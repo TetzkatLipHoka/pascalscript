@@ -648,7 +648,7 @@ begin
     Item := FCurrentLineInfo.Add;
     current := FCurrentLineInfo.Count -1;
     FCurrentLineInfo.Current := current;
-    Item.FStartPos := Dest.Position;
+    Item.FStartPos := Dest.Position div SizeOf(TbtChar);
     Item.FFileName := FileName;
     Parser.SetText(dta);
     while Parser.TokenId <> ptEOF do
@@ -691,7 +691,7 @@ begin
               FAddedPosition := 0;
               IntPreProcess(Level +1, FileName, s, Dest);
               FCurrentLineInfo.Current := current;
-              FAddedPosition := Cardinal(Dest.Position) - Item.StartPos - Parser.Pos;
+              FAddedPosition := Cardinal(Dest.Position div SizeOf(TbtChar)) - Item.StartPos - Parser.Pos;
             end;
           end else if (Name = 'DEFINE') then
           begin
@@ -971,7 +971,7 @@ begin
       Dest.Write(s[1], length(s)*SizeOf( TbtChar ));
       Parser.Next;
     end;
-    Item.FEndPos := Dest.Position;
+    Item.FEndPos := Dest.Position div SizeOf(TbtChar);
   finally
     Parser.Free;
   end;
@@ -1006,14 +1006,9 @@ begin
     if iSz = 0 then
       Output := ''
     else begin
-      {$if SizeOf(TbtChar)=2}
-      iSz := (iSz + 1) div 2 * 2;
-      SetLength(Output, iSz);
-      Output[iSz] := TbtChar(#0);
-      {$ELSE}
-      SetLength(Output, iSz);
-      {$IFEND}
-      Stream.Read(Output[1], Stream.Size);
+      // iSz is in bytes, SetLength counts chars
+      SetLength(Output, iSz div SizeOf(TbtChar));
+      Stream.Read(Output[1], iSz);
     end;
   finally
     Stream.Free;
