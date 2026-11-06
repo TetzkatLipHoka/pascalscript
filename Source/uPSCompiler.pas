@@ -4044,6 +4044,7 @@ begin
 //    ((p1.BaseType = btEnum) and (p2.BaseType = btEnum)) or
 //    (Cast and IsIntType(P1.BaseType) and (p2.baseType = btEnum)) or
 //    (Cast and (p1.baseType = btEnum) and IsIntType(P2.BaseType))
+    (IsBoolean(p1) and IsBoolean(p2)) or // every Boolean type takes any other, by its truth, as in Delphi
     ((p1.BaseType = btEnum) and (p2.BaseType = btEnum) and (p1.Name = p2.Name)) or // Only enums with the same could be compatible
     ((Cast or aEnumAsInt) and IsIntType(P1.BaseType) and (p2.baseType = btEnum)) or // no enum strict flag
     ((Cast or aEnumAsInt) and (p1.baseType = btEnum) and IsIntType(P2.BaseType))
@@ -8755,6 +8756,16 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       Result := nil;
   end;
 
+  { the type of a value of any Boolean type, else nil }
+  function _BoolType(aVal: TPSValue): TPSType;
+  begin
+    Result := GetTypeNo(BlockInfo, aVal);
+    if Result <> nil then
+      Result := GetTypeCopyLink(Result);
+    if (Result <> nil) and not IsBoolean(Result) then
+      Result := nil;
+  end;
+
   { a constant whose bits are all zero -- a ByteBool, WordBool or LongBool False, which an integer operation
     compares exactly as its truth would }
   function _IsZeroData(aVal: TPSValue): Boolean;
@@ -8798,23 +8809,25 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     lCur: Currency;
     jend, jover: Cardinal;
     procno: Cardinal;
-    lWide: TPSType;
+    lBool1, lBool2: TPSType;
     lA, lB, lOp: TPSBinValueOp;
     lPrepOut, lPrep1, lPrep2: Boolean;
 
   begin
-    { two ByteBool, WordBool or LongBool values are combined and compared by their truth, as in Delphi: as
+    { two values of Boolean types, at least one of them not Boolean itself: as in Delphi, a ByteBool, WordBool
+      or LongBool value is combined and compared by its truth, also with a Boolean. As
       integers, the WordBools 256 and 1 (both True) gave False for and and for =, and True for xor. A
       comparison with a False constant is left to the integer operation, which gives the same answer and keeps
       the truth test (`x <> 0`) from coming back here; and, or and xor with one combine the truths, a Boolean }
-    lWide := _WideBoolType(BVal.FVal1);
-    if (lWide <> nil) and (BVal.Operator in [otAnd, otOr, otXor, otEqual, otNotEqual]) and
-      (_WideBoolType(BVal.FVal2) <> nil) and
+    lBool1 := _BoolType(BVal.FVal1);
+    lBool2 := _BoolType(BVal.FVal2);
+    if (lBool1 <> nil) and (lBool2 <> nil) and ((lBool1 <> FDefaultBoolType) or (lBool2 <> FDefaultBoolType)) and
+      (BVal.Operator in [otAnd, otOr, otXor, otEqual, otNotEqual]) and
       not ((BVal.Operator in [otEqual, otNotEqual]) and (_IsZeroData(BVal.FVal1) or _IsZeroData(BVal.FVal2))) and
       not _IsUnwrappedReplace(BVal.FVal1) and not _IsUnwrappedReplace(BVal.FVal2) then
     begin
-      lA := _BoolTruth(BVal.FVal1, lWide);
-      lB := _BoolTruth(BVal.FVal2, _WideBoolType(BVal.FVal2));
+      lA := _BoolTruth(BVal.FVal1, lBool1);
+      lB := _BoolTruth(BVal.FVal2, lBool2);
       lOp := TPSBinValueOp.Create;
       lOp.Pos := BVal.Pos;
       lOp.Row := BVal.Row;
@@ -11831,6 +11844,9 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               Result := t2
             else if IsIntType(t1.BaseType) and IsIntType(t2.BaseType) then
               Result := t1
+            else if IsBoolean(t1) and IsBoolean(t2) and (t1 <> t2) then
+              { two different Boolean types combine by their truths (DoBinCalc): a Boolean, as in Delphi }
+              Result := FDefaultBoolType
             else if (IsBoolean(t1)) and ((t2 = t1)  or ((t2.BaseType = btVariant)
               or (t2.BaseType = btNotificationVariant))) then
             begin
@@ -12001,6 +12017,8 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               Result := FDefaultBoolType
             else if IsIntRealType(t1.BaseType) and
               IsIntRealType(t2.BaseType) then
+              Result := FDefaultBoolType
+            else if IsBoolean(t1) and IsBoolean(t2) then
               Result := FDefaultBoolType
             else if
             IsStringOrCharType(t1.BaseType) and IsStringType(t2.BaseType) or
