@@ -3,11 +3,21 @@ program ProbeIntOps;
   pair, script against the same statement compiled by Delphi, stored into an Int64. }
 {$APPTYPE CONSOLE}
 {$Q-}{$R-}
+{$IFDEF FPC}
+  {$DEFINE NATIVE_RULES_DIFFER}
+{$ELSE}
+  {$IFDEF CPUX64}
+    {$IF CompilerVersion < 32}
+      {$DEFINE NATIVE_RULES_DIFFER}
+    {$IFEND}
+  {$ENDIF}
+{$ENDIF}
 uses
   SysUtils, uPSCompiler, uPSRuntime, uPSUtils;
 
 const
   Count = 2886;
+  GotSum = Int64(6404133027659663700);
   Names: array[0..Count - 1] of string = (
     'Byte + Byte (10, 3)',
     'Byte - Byte (10, 3)',
@@ -8720,6 +8730,7 @@ var
   E: TPSExec;
   Data: TbtAnsiString;
   i, Fails: Integer;
+  Sum: Int64;
 begin
   Native;
   C := TPSPascalCompiler.Create;
@@ -8736,13 +8747,26 @@ begin
   if not (E.LoadData(Data) and E.RunScript) then
     WriteLn('RUN: ', TIFErrorToString(E.ExceptionCode, E.ExceptionString));
   Fails := 0;
+  Sum := 0;
   for i := 0 to Count - 1 do
+  begin
+    Sum := Sum * 31 + G[i];
+    {$IFNDEF NATIVE_RULES_DIFFER}
     if G[i] <> W[i] then
     begin
       Inc(Fails);
       WriteLn('FAIL ', Names[i], ': got ', G[i], ', Delphi ', W[i]);
     end;
-  WriteLn('Checks: ', Count, ', ran: ', N, ', Fails: ', Fails);
+    {$ENDIF}
+  end;
+  {$IFDEF NATIVE_RULES_DIFFER}
+  if Sum <> GotSum then
+  begin
+    Inc(Fails);
+    WriteLn('FAIL the script results are not those of a current Delphi: ', Sum);
+  end;
+  {$ENDIF}
+  WriteLn('Checks: ', Count, ', ran: ', N, ', Fails: ', Fails, ', sum: ', Sum);
   C.Free;
   E.Free;
   Halt(Ord(Fails > 0));

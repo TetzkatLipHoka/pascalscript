@@ -202,7 +202,8 @@ begin
   b := WordBool(1);
   y := a and b; Result := B2S(y);
   y := a or b; Result := Result + ',' + B2S(y);
-  y := a xor b; Result := Result + ',' + B2S(y);
+  // FPC takes xor of these bitwise, 256 xor 1 being true; the script follows Delphi, where <> is the same
+  y := {$IFDEF FPC}a <> b{$ELSE}a xor b{$ENDIF}; Result := Result + ',' + B2S(y);
   y := a = b; Result := Result + ',' + B2S(y);
   y := a <> b; Result := Result + ',' + B2S(y);
   y := not a; Result := Result + ',' + B2S(y);
@@ -219,8 +220,8 @@ begin
   y := x and a; Result := Result + ',' + B2S(y);
   y := a or f; Result := Result + ',' + B2S(y);
   y := f or a; Result := Result + ',' + B2S(y);
-  y := a xor x; Result := Result + ',' + B2S(y);
-  y := x xor a; Result := Result + ',' + B2S(y);
+  y := {$IFDEF FPC}a <> x{$ELSE}a xor x{$ENDIF}; Result := Result + ',' + B2S(y);
+  y := {$IFDEF FPC}x <> a{$ELSE}x xor a{$ENDIF}; Result := Result + ',' + B2S(y);
   y := a = x; Result := Result + ',' + B2S(y);
   y := x = a; Result := Result + ',' + B2S(y);
   y := a <> x; Result := Result + ',' + B2S(y);

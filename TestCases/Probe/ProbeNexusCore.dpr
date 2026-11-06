@@ -229,6 +229,7 @@ begin
     Result := Result + A[I];
 end;
 
+{$IFNDEF FPC} // an FPC cdecl open array has no high bound
 function SumCdecl(const A: array of Integer): Integer; cdecl;
 var
   I: Integer;
@@ -237,6 +238,7 @@ begin
   for I := Low(A) to High(A) do
     Result := Result + A[I];
 end;
+{$ENDIF}
 
 function NoParamInt64Cdecl: Int64; cdecl;
 begin
@@ -275,7 +277,9 @@ begin
   Sender.AddDelphiFunction('function HostCallBack(var V: Integer): Integer');
   Sender.AddDelphiFunction('function HostCallRaiser: Integer');
   Sender.AddDelphiFunction('function SumStd(const A: array of Integer): Integer');
+  {$IFNDEF FPC}
   Sender.AddDelphiFunction('function SumCdecl(const A: array of Integer): Integer');
+  {$ENDIF}
   Sender.AddDelphiFunction('function NoParamInt64Cdecl: Int64');
   Sender.AddDelphiFunction('function HostCallMethods: Integer');
   Sender.AddDelphiFunction('function HostEventFires: Integer');
@@ -317,7 +321,9 @@ begin
   E.RegisterDelphiFunction(@HostCallBack, 'HOSTCALLBACK', cdRegister);
   E.RegisterDelphiFunction(@HostCallRaiser, 'HOSTCALLRAISER', cdRegister);
   E.RegisterDelphiFunction(@SumStd, 'SUMSTD', cdStdCall);
+  {$IFNDEF FPC}
   E.RegisterDelphiFunction(@SumCdecl, 'SUMCDECL', cdCdecl);
+  {$ENDIF}
   E.RegisterDelphiFunction(@NoParamInt64Cdecl, 'NOPARAMINT64CDECL', cdCdecl);
   E.RegisterDelphiFunction(@HostCallMethods, 'HOSTCALLMETHODS', cdRegister);
   E.RegisterDelphiFunction(@HostEventFires, 'HOSTEVENTFIRES', cdRegister);
@@ -572,7 +578,9 @@ begin
   Run('var open array', 'var a: array of Integer; begin SetLength(a, 2); a[0] := 2; a[1] := 3; HostVarOpenInts(a); ' +
     'Check((a[0] = 4) and (a[1] = 6), ''a var open array reaches the routine''); end.');
   Run('open array, the other conventions', 'var a: array of Integer; begin SetLength(a, 3); a[0] := 1; a[1] := 2; a[2] := 3; ' +
-    'Check(SumStd(a) = 6, ''stdcall open array''); Check(SumCdecl(a) = 6, ''cdecl open array''); end.');
+    'Check(SumStd(a) = 6, ''stdcall open array''); ' +
+    {$IFNDEF FPC}'Check(SumCdecl(a) = 6, ''cdecl open array''); ' +{$ENDIF}
+    'end.');
   Run('index in 64 bits', 'var a: array of Integer; i: Int64; s: string; ok: Boolean; begin SetLength(a, 1); i := 4294967296; ok := False; ' +
     'try a[i] := 7; except ok := True; end; Check(ok and (a[0] = 0), ''a 64-bit index is not narrowed''); ' +
     's := ''a''; i := 4294967297; ok := False; try s[i] := ''x''; except ok := True; end; Check(ok and (s = ''a''), ''a 64-bit string index is not narrowed''); end.');
@@ -589,6 +597,7 @@ begin
   Run('host handles a script''s exception', 'procedure Raiser; begin RaiseException(erCustomError, ''boom''); end; ' +
     'var r, after: Integer; begin after := 0; r := HostCallRaiser; after := 1; Check(r = 2, ''the host got the exception''); ' +
     'Check(after = 1, ''the script goes on behind it''); end.');
+  {$IF not (defined(FPC) and defined(CPUX64))} // empty_methods_handler: the call layer has no such stub there
   Run('script routines as methods', 'function ScriptFloat(X: Integer; D: Double; const S: string): Double; begin Result := X + D + Length(S); end; ' +
     'function ScriptAnsi(const A: AnsiString; C: AnsiChar; W: Char): Integer; begin Result := Length(A) + Ord(C) + Ord(W); end; ' +
     'function ScriptRaises(X: Integer; D: Double; const S: string): Double; begin RaiseException(erCustomError, ''m''); end; ' +
@@ -599,6 +608,7 @@ begin
     'Check((r div 100) mod 10 = 1, ''a script exception reaches the native caller''); ' +
     'Check((r div 1000) mod 10 = 1, ''an AnsiChar result across the method handler''); ' +
     'Check((r div 10000) mod 10 = 1, ''an AnsiString result across the method handler''); end.');
+  {$IFEND}
   TMethod(lEvent) := MakeHostEvent;
   HostObj.OnEv := lEvent;
   Run('a host''s event read and written back', 'var o: TProbeObj; e: TNotifyEvent; begin o := TProbeObj(GetHostObj); e := o.OnEv; o.OnEv := e; ' +

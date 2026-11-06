@@ -1,6 +1,11 @@
-"""Full acceptance matrix for the workdir. usage: matrix.py <workdir> <out>
+"""Acceptance matrix: builds and runs the test programs on every installed Windows compiler.
 
-Own process tree only on timeout; D7 builds in a local copy with closed stdin.
+usage: python TestCases/tools/matrix.py <workdir> <out> [filter]
+filter: only configurations whose name contains it, e.g. 12.3, dcc64, classic, fpc, D7.
+Builds outside the repository. Delphi 7 and 2009 build in a local copy (long paths can hang D7).
+On a timeout only its own process tree is killed, parallel builds stay alive.
+Mobile, macOS and Linux compilers do not count here; the programs are plain console programs,
+so on those platforms somebody can just build and run them.
 """
 import os
 import re
@@ -8,7 +13,9 @@ import shutil
 import subprocess
 import sys
 
-wd, out = sys.argv[1:3]
+wd = os.path.abspath(sys.argv[1])
+out = os.path.abspath(sys.argv[2])
+flt = sys.argv[3] if len(sys.argv) > 3 else ''
 os.makedirs(out, exist_ok=True)
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 PROGS = [('TestCases', 'PascalScriptTestSuite', ['-strict']),
@@ -20,12 +27,14 @@ PROGS = [('TestCases', 'PascalScriptTestSuite', ['-strict']),
          ('TestCases/Probe', 'ProbeInvokeSets', []),
          ('TestCases/Probe', 'ProbePreProcess', []),
          ('TestCases/Probe', 'ProbePropStrict', [])]
-CONFIGS = [('12.3', 'dcc32', []), ('12.3', 'dcc64', []),
-           ('12.3', 'dcc32', ['-DPS_USECLASSICINVOKE']), ('12.3', 'dcc64', ['-DPS_USECLASSICINVOKE']),
-           ('13.2', 'dcc32', []), ('13.2', 'dcc64', [])]
+# NexusChecks is written for current compilers, ProbeInvokeSets tests the Rtti.Invoke path only
+OLD_SKIP = {'NexusChecks', 'ProbeInvokeSets'}
+# the non-core units need the LCL on FPC
+FPC_SKIP = OLD_SKIP | {'ProbeNexusNonCore'}
+NATIVE = {'PascalScriptTestSuite', 'NexusChecks'}
 
 
-def run(cmd, cwd=None, timeout=240):
+def run(cmd, cwd=None, timeout=300):
     p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     try:
         o, _ = p.communicate(timeout=timeout)
@@ -35,58 +44,82 @@ def run(cmd, cwd=None, timeout=240):
         return -1, 'TIMEOUT'
 
 
-def verdict(rc, text):
-    fails = [x for x in text.splitlines() if x.startswith('FAIL')]
-    last = [x for x in text.splitlines() if re.search(r'Total|Fails:|Passed:|Checks:', x)]
-    s = (last[-1].strip() if last else text.strip()[-60:])[:60]
-    return rc, s, fails
-
-
+ERR = re.compile(r'\b(Fehler|Error|Fatal|Schwerwiegend)\b')
 bad = 0
-for ver, dc, defs in CONFIGS:
+
+
+def report(tag, prog, exe, args, build_out, cwd=None):
+    global bad
+    if not os.path.exists(exe):
+        e = [re.sub(r'^.*[\\/]', '', x.strip()) for x in build_out.splitlines() if ERR.search(x) and 'Warn' not in x][:3]
+        print(f'{tag:24}{prog:24} KEIN BUILD {e}'[:220], flush=True)
+        bad += 1
+        return
+    rc, t = run([exe] + args, cwd=cwd or os.path.dirname(exe))
+    fails = [x for x in t.splitlines() if x.startswith('FAIL')]
+    last = [x for x in t.splitlines() if re.search(r'Total|Fails:|Passed:|Checks:', x)]
+    s = (last[-1].strip() if last else t.strip()[-70:])[:70]
+    print(f'{tag:24}{prog:24} rc={rc} {s}{"  <--" if rc else ""}', flush=True)
+    bad += 1 if rc else 0
+    for x in fails[:8]:
+        print('    ' + x[:125], flush=True)
+
+
+def delphi(ver, dc, defs=()):
     tag = f'{ver}/{dc}' + ('/classic' if defs else '')
+    if flt and flt not in tag:
+        return
     for d, prog, args in PROGS:
         if defs and prog == 'ProbeInvokeSets':
             continue  # the set fixes are Rtti only, known
         o = os.path.join(out, f'{ver}_{dc}_{"c" if defs else "r"}_{prog}')
         os.makedirs(o, exist_ok=True)
-        extra = ['-DPS_NATIVESTRINGS'] if prog in ('PascalScriptTestSuite', 'NexusChecks') else []
-        rc, t = run([f'C:/Delphi/{ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{wd}', f'-U{wd}', f'-E{o}', f'-N{o}'] + extra + defs +
+        extra = ['-DPS_NATIVESTRINGS'] if prog in NATIVE else []
+        lib = f'C:/Delphi/{ver}/lib/{"win32" if dc == "dcc32" else "win64"}/release'  # not every dcc32.cfg names it
+        rc, t = run([f'C:/Delphi/{ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}'] + extra + list(defs) +
                     [prog + '.dpr'], cwd=os.path.join(wd, d))
-        exe = os.path.join(o, prog + '.exe')
-        if not os.path.exists(exe):
-            e = [x for x in t.splitlines() if 'Fehler' in x or 'Error' in x or 'Fatal' in x][:2]
-            print(f'{tag:24}{prog:24} KEIN BUILD {e}')
-            bad += 1
-            continue
-        rc, t = run([exe] + args, cwd=o)
-        rc, s, fails = verdict(rc, t)
-        flag = '' if rc == 0 else '  <--'
-        bad += 1 if rc else 0
-        print(f'{tag:24}{prog:24} rc={rc} {s}{flag}')
-        for x in fails[:6]:
-            print('    ' + x[:110])
+        report(tag, prog, os.path.join(o, prog + '.exe'), args, t)
 
-d7 = os.path.join(out, 'd7')
-os.makedirs(d7, exist_ok=True)
-for f in os.listdir(wd):
-    if f.endswith(('.pas', '.inc')):
-        shutil.copy(os.path.join(wd, f), d7)
-for d, prog, args in PROGS:
-    if prog in ('ProbeInvokeSets', 'NexusChecks'):
-        continue
-    shutil.copy(os.path.join(wd, d, prog + '.dpr'), d7)
-    rc, t = run(['C:/Delphi/7/bin/dcc32.exe', '-B', '-UC:/Delphi/7/lib', '-IC:/Delphi/7/lib', prog + '.dpr'], cwd=d7)
-    exe = os.path.join(d7, prog + '.exe')
-    if rc != 0 or not os.path.exists(exe):
-        e = [x for x in t.splitlines() if 'Error' in x or 'Fatal' in x][:2]
-        print(f'{"D7":24}{prog:24} KEIN BUILD {e}')
-        bad += 1
-        continue
-    rc, t = run([exe] + args, cwd=d7)
-    rc, s, fails = verdict(rc, t)
-    bad += 1 if rc else 0
-    print(f'{"D7":24}{prog:24} rc={rc} {s}{"  <--" if rc else ""}')
-    for x in fails[:6]:
-        print('    ' + x[:110])
-print('Auffaellig:', bad)
+
+def classic_compiler(ver):
+    tag = 'D' + ver
+    if flt and flt not in tag:
+        return
+    d0 = os.path.join(out, 'local_' + ver)
+    os.makedirs(d0, exist_ok=True)
+    for f in os.listdir(wd):
+        if f.endswith(('.pas', '.inc')):
+            shutil.copy(os.path.join(wd, f), d0)
+    for d, prog, args in PROGS:
+        if prog in OLD_SKIP:
+            continue
+        shutil.copy(os.path.join(wd, d, prog + '.dpr'), d0)
+        lib = f'C:/Delphi/{ver}/lib'
+        extra = ['-DPS_NATIVESTRINGS'] if (prog in NATIVE and ver != '7') else []
+        rc, t = run([f'C:/Delphi/{ver}/bin/dcc32.exe', '-B', '-U' + lib, '-I' + lib] + extra + [prog + '.dpr'], cwd=d0)
+        report(tag, prog, os.path.join(d0, prog + '.exe') if rc == 0 else '', args, t, cwd=d0)
+
+
+def fpc(name, drv):
+    if flt and flt not in name:
+        return
+    for d, prog, args in PROGS:
+        if prog in FPC_SKIP:
+            continue
+        o = os.path.join(out, f'{name}_{prog}')
+        os.makedirs(o, exist_ok=True)
+        rc, t = run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv +
+                    ['-dPS_NATIVESTRINGS'] * (prog in NATIVE) + [prog + '.dpr'], cwd=os.path.join(wd, d))
+        report(name, prog, os.path.join(o, prog + '.exe') if rc == 0 else '', args, t)
+
+
+classic_compiler('7')
+classic_compiler('2009')
+for v in ['10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2']:
+    for dc in ['dcc32', 'dcc64']:
+        delphi(v, dc)
+for dc in ['dcc32', 'dcc64']:
+    delphi('12.3', dc, ['-DPS_USECLASSICINVOKE'])
+fpc('fpc-w32', [])
+fpc('fpc-w64', ['-Twin64', '-Px86_64'])
+print('Auffaellig:', bad, flush=True)
