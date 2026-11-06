@@ -203,11 +203,6 @@ begin
   cl.AddTypeS('TPenMode', '(pmBlack, pmWhite, pmNop, pmNot, pmCopy, pmNotCopy, pmMergePenNot, pmMaskPenNot, pmMergeNotPen, pmMaskNotPen, pmMerge, pmNotMerge, pmMask, pmNotMask, pmXor, pmNotXor)');
   cl.AddTypeS('TBrushStyle', '(bsSolid, bsClear, bsHorizontal, bsVertical, bsFDiagonal, bsBDiagonal, bsCross, bsDiagCross)');
   cl.addTypeS('TColor', 'Integer');
-{$IFNDEF CLX}
-  cl.AddTypeS('TCopyMode', 'Longint');
-{$ELSE}
-  cl.AddTypeS('TCopyMode', '(cmBlackness, cmDstInvert, cmMergeCopy, cmMergePaint, cmNotSrcCopy, cmNotSrcErase, cmPatCopy, cmPatInvert, cmPatPaint, cmSrcAnd, cmSrcCopy, cmSrcErase, cmSrcInvert, cmSrcPaint, cmWhiteness, cmCreateMask)');
-{$ENDIF}
 
 {$IFNDEF CLX}
   if cl.FindType('HBITMAP') = nil then
@@ -218,6 +213,11 @@ begin
     cl.AddTypeS('HFONT', 'NativeUInt');
   if cl.FindType('HDC') = nil then
     cl.AddTypeS('HDC', 'NativeUInt');
+{$ENDIF}
+{$IFNDEF CLX}
+  cl.AddTypeS('TCopyMode', 'Longint');
+{$ELSE}
+  cl.AddTypeS('TCopyMode', '(cmBlackness, cmDstInvert, cmMergeCopy, cmMergePaint, cmNotSrcCopy, cmNotSrcErase, cmPatCopy, cmPatInvert, cmPatPaint, cmSrcAnd, cmSrcCopy, cmSrcErase, cmSrcInvert, cmSrcPaint, cmWhiteness, cmCreateMask)');
 {$ENDIF}
 end;
 
@@ -253,9 +253,9 @@ begin
 {$ENDIF}
 
     {$IFNDEF PS_MINIVCL}
-{$IFNDEF FPC}
+    {$IFNDEF FPC}
     RegisterMethod('procedure Dormant');
-{$ENDIF}
+    {$ENDIF}
     RegisterMethod('procedure FreeImage');
 {$IFNDEF CLX}
     RegisterMethod('procedure LoadFromClipboardFormat(AFormat: Word; AData: THandle; APalette: HPALETTE)');
@@ -268,9 +268,9 @@ begin
     RegisterMethod('procedure SaveToClipboardFormat(var Format: Word; var Data: THandle; var APalette: HPALETTE)');
     RegisterProperty('Monochrome', 'Boolean', iptrw);
     RegisterProperty('Palette', 'HPALETTE', iptrw);
-{$IFNDEF FPC}
+    {$IFNDEF FPC}
     RegisterProperty('IgnorePalette', 'Boolean', iptrw);
-{$ENDIF}
+    {$ENDIF}
 {$ENDIF}
     RegisterProperty('TransparentColor', 'TColor', iptr);
     {$ENDIF}

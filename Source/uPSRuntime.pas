@@ -1,5 +1,4 @@
 unit uPSRuntime;
-{$I PascalScript.inc}
 {
 
 RemObjects Pascal Script III
@@ -8,11 +7,32 @@ Copyright (C) 2000-2009 by Carlo Kok (ck@carlo-kok.com)
 }
 
 interface
+
+{$I PascalScript.inc}
+
 uses
-  {$IFNDEF FPC} {$IFDEF DELPHI2010UP} System.Rtti,{$ENDIF} {$ENDIF}
+  {$IFNDEF FPC} {$IFDEF DELPHI2010UP} Types, Rtti, Generics.Collections,{$ENDIF} {$ENDIF}
+//  {$IFNDEF FPC} {$IFDEF DELPHI2010UP} System.Rtti,{$ENDIF} {$ENDIF}
   {$IFDEF FPC}{$IFDEF USEINVOKECALL}Rtti,{$ENDIF}{$ENDIF}
   SysUtils, uPSUtils{$IFDEF DELPHI6UP}, variants{$ENDIF}
-  {$IFNDEF PS_NOIDISPATCH}{$IFDEF DELPHI3UP}, ActiveX, Windows{$ELSE}, Ole2{$ENDIF}{$ENDIF};
+  {$IFNDEF PS_NOIDISPATCH}{$IFDEF DELPHI3UP}, ActiveX, Windows{$ELSE}, Ole2{$ENDIF}{$ENDIF}
+  ;
+
+const // TPSRuntimeClass.Register*  => RTCLRG_*
+  RTCLRG_CONSTRUCTOR     = 4;
+  RTCLRG_CONTRUCTOR_VIRT = 5;
+
+  RTCLRG_METHOD               = 0;
+  RTCLRG_METHOD_NAME          = 8;
+  RTCLRG_METHOD_VIRT_ABSTRACT = 1;
+  RTCLRG_METHOD_VIRT          = 1;
+
+//RTCLRG_PROP_INFO        = 2;
+  RTCLRG_PROP_HELPER      = 3;
+  RTCLRG_PROP_HELPER_NAME = 7;
+  RTCLRG_PROP_NAME_HELPER = 9;
+
+  RTCLRG_EVENT_PROP_HELPER = 6;
 
 
 type
@@ -26,7 +46,8 @@ type
     erOutOfGlobalVarsRange, erOutOfProcRange, ErOutOfRange, erOutOfStackRange,
     ErTypeMismatch, erUnexpectedEof, erVersionError, ErDivideByZero, ErMathError,
     erCouldNotCallProc, erOutofRecordRange, erOutOfMemory, erException,
-    erNullPointerException, erNullVariantError, erInterfaceNotSupported, erCustomError);
+    erNullPointerException, erNullVariantError, erInterfaceNotSupported, erCustomError,
+    erOutOfArrayRange);
 
   TPSStatus = (isNotLoaded, isLoaded, isRunning, isPaused);
 
@@ -71,6 +92,8 @@ type
     FName: tbtstring;
     FProcPtr: TPSProcPtr;
     FDecl: tbtstring;
+//    FRCL: Pointer; // == TPSRuntimeClass;
+//    FWrap: Boolean;
   public
 
     property Name: tbtstring read FName write FName;
@@ -241,9 +264,55 @@ type
 
   PPSVariantData = ^TPSVariantData;
 
+  TNullRecord = packed record end;
+  PNullRecord = ^TNullRecord;
+
+  TPSVarRec = packed record
+   case Byte of
+    btReturnAddress: (vRet: Pointer);
+    btU8           : (vU8: tbtU8);
+    btS8           : (vS8: tbtS8);
+    btU16          : (vU16: tbtU16);
+    btS16          : (vS16: tbtS16);
+    btU32          : (vU32: tbtU32);
+    btS32          : (vS32: tbtS32);
+    btSingle       : (vSingle: tbtSingle);
+    btDouble       : (vDouble: tbtDouble);
+    btExtended     : (vExtended: tbtExtended);
+    btString       : (vString: ^TbtString);
+    btRecord       : (vRecord: TNullRecord);
+    btArray        : (vArray: array[0..0] of Byte);
+    btPointer      : (vPt: Pointer);
+    btPChar        : (vPChar: ^tbtChar);
+    btResourcePointer : (vResPtr: Pointer);
+    btVariant      : (vVar: TVarData);
+    {$IFNDEF PS_NOINT64}
+    btS64          : (vS64: tbtS64);
+    {$ENDIF}
+    btChar         : (vChar: AnsiChar);
+    {$IFNDEF PS_NOWIDESTRING}
+    btWideString   : (vWideString: ^tbtWideString);
+    btWideChar     : (vWideChar: TbtWideChar);
+    btPWideChar    : (vPWideChar: ^TbtWideChar);
+    {$ENDIF}
+    btProcPtr      : (vProcPtr: Pointer); // PPSVariantProcPtr
+    btStaticArray  : (vStaticArray: TPSTypeRec_StaticArray);
+    btSet          : (vSet: TPSTypeRec_Set);
+    btCurrency     : (vCurrency: tbtCurrency);
+    btClass        : (vClass: TObject);
+    btInterface    : (vIntf: Pointer);
+    btNotificationVariant: (vNotifVar: Pointer);
+    btUnicodeString: (vUnicodeString: ^TbtUnicodeString);
+    //btType         : ;
+    btEnum         : (vEnum8: tbtU8; vEnum16: tbtU16; vEnum32: tbtU32);
+    //btExtClass     : ; // TPSUndefinedClassType
+  end;
+  PPSVarRec = ^TPSVarRec;
+
   TPSVariantData = packed record
     VI: TPSVariant;
-    Data: array[0..0] of Byte;
+//    Data: array[0..0] of Byte;
+    Data: TNullRecord;
   end;
 
   PPSVariantU8 = ^TPSVariantU8;
@@ -300,6 +369,9 @@ type
     VI: TPSVariant;
     Data: tbts64;
   end;
+{$ENDIF}
+
+{$IFNDEF PS_NOUINT64}
 
   PPSVariantU64 = ^TPSVariantU64;
 
@@ -331,6 +403,13 @@ type
   TPSVariantAString = packed record
     VI: TPSVariant;
     Data: tbtString;
+  end;
+
+  PPSVariantAnsiString = ^TPSVariantAnsiString;
+
+  TPSVariantAnsiString = packed record
+    VI: TPSVariant;
+    Data: TbtAnsiString;
   end;
 
 {$IFNDEF PS_NOWIDESTRING}
@@ -479,7 +558,7 @@ type
     aType: TPSTypeRec;
     FreeType: TPSVarFreeType;
   end;
-
+  PPSResultData = ^TPSResultData;
 
   PPSResource = ^TPSResource;
 
@@ -514,13 +593,15 @@ type
 
     b: byte;
     case byte of
-    0: (Ptr: Pointer);
-    1: (PointerInList: Pointer);
-    3: (FReadFunc, FWriteFunc: Pointer); {Property Helper}
-    4: (Ptr2: Pointer);
-    5: (PointerInList2: Pointer);
-    6: (); {Property helper, like 3}
-    7: (); {Property helper that will pass it's name}
+    RTCLRG_METHOD: (Ptr: Pointer);
+      RTCLRG_METHOD_VIRT: (PointerInList, ClassTypeP: Pointer); // == RTCLRG_METHOD_VIRT_ABSTRACT
+    RTCLRG_PROP_HELPER: (FReadFunc, FWriteFunc: Pointer); {Property Helper}
+    RTCLRG_CONSTRUCTOR: (Ptr2{, ClassTypeP}: Pointer);
+    RTCLRG_CONTRUCTOR_VIRT: (PointerInList2: Pointer);
+    RTCLRG_EVENT_PROP_HELPER: (); {Property helper, like RTCLRG_PROP_HELPER}
+    RTCLRG_PROP_HELPER_NAME: (); {Property helper that will pass it's name}
+    RTCLRG_METHOD_NAME: (ProcPtr: TPSProcPtr; Ext1, Ext2: Pointer);
+    RTCLRG_PROP_NAME_HELPER: (ReadProcPtr, WriteProcPtr: TPSProcPtr; ExtRead1, ExtRead2, ExtWrite1, ExtWrite2: Pointer); // Property Helper
   end;
 
 
@@ -612,7 +693,7 @@ type
     function ReadLong(var b: Cardinal): Boolean;
     function DoCalc(var1, Var2: Pointer; var1Type, var2type: TPSTypeRec; CalcType: Cardinal): Boolean;
     function DoBooleanCalc(var1, Var2, into: Pointer; var1Type, var2type, intotype: TPSTypeRec; Cmd: Cardinal): Boolean;
-    function SetVariantValue(dest, Src: Pointer; desttype, srctype: TPSTypeRec): Boolean;
+    function SetVariantValue(dest, Src: Pointer; desttype, srctype: TPSTypeRec; sd: PPSResultData = nil): Boolean;
     function ReadVariable(var Dest: TPSResultData; UsePointer: Boolean): Boolean;
     function DoBooleanNot(Dta: Pointer; aType: TPSTypeRec): Boolean;
     function DoMinus(Dta: Pointer; aType: TPSTypeRec): Boolean;
@@ -689,13 +770,11 @@ type
     function LastEx: TPSError;
     function LastExParam: tbtstring;
     function LastExProc: Integer;
-    function LastExPos: Integer;
+    function LastExPos: Cardinal;
     function LastExObject: TObject;
-    procedure CMD_Err(EC: TPSError);
 
-    procedure CMD_Err2(EC: TPSError; const Param: tbtstring);
-
-    procedure CMD_Err3(EC: TPSError; const Param: tbtstring; ExObject: TObject);
+    procedure CMD_Err(EC: TPSError; const Param: tbtstring = ''; ExObject: TObject = nil);
+    procedure CMD_Err2(EC: TPSError; const Param: tbtstring); // upstream-compatible alias for CMD_Err
 
     property Id: Pointer read FID write FID;
 
@@ -741,7 +820,7 @@ type
     function RunScript: Boolean;
 
 
-    function LoadData(const s: tbtstring): Boolean; virtual;
+    function LoadData(const s: TbtAnsiString): Boolean; virtual;
 
     procedure Clear; Virtual;
 
@@ -766,7 +845,7 @@ type
 
     procedure RegisterDelphiFunction(ProcPtr: Pointer; const Name: tbtstring; CC: TPSCallingConvention);
 
-    procedure RegisterDelphiMethod(Slf, ProcPtr: Pointer; const Name: tbtstring; CC: TPSCallingConvention);
+    procedure RegisterDelphiMethod(ASelf, ProcPtr: Pointer; const Name: tbtstring; CC: TPSCallingConvention);
 
     function GetProcAsMethod(const ProcNo: Cardinal): TMethod;
 
@@ -835,6 +914,8 @@ type
     function GetUInt(ItemNo: Longint): Cardinal;
 {$IFNDEF PS_NOINT64}
     function GetInt64(ItemNo: Longint): Int64;
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
     function GetUInt64(ItemNo: Longint): UInt64;
 {$ENDIF}
     function GetString(ItemNo: Longint): string; // calls the native method
@@ -852,6 +933,8 @@ type
     procedure SetUInt(ItemNo: Longint; const Data: Cardinal);
 {$IFNDEF PS_NOINT64}
     procedure SetInt64(ItemNo: Longint; const Data: Int64);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
     procedure SetUInt64(ItemNo: Longint; const Data: UInt64);
 {$ENDIF}
     procedure SetString(ItemNo: Longint; const Data: string);
@@ -874,12 +957,13 @@ type
   end;
 {$WARNINGS ON}
 
+function PSParamTypeToStr(P: PPSVariantIFC): string;
 function PSErrorToString(x: TPSError; const Param: tbtstring): tbtstring;
 function TIFErrorToString(x: TPSError; const Param: tbtstring): tbtstring;
 function CreateHeapVariant(aType: TPSTypeRec): PPSVariant;
 procedure DestroyHeapVariant(v: PPSVariant);
 
-procedure FreePIFVariantList(l: TPSList);
+procedure FreePIFVariantList(l: TPSList); {$ifdef INLINE_SUPPORT}inline;{$endif}
 procedure FreePSVariantList(l: TPSList);
 
 const
@@ -893,6 +977,22 @@ function ResultAsRegister(b: TPSTypeRec): Boolean;
 
 function PSGetRecField(const avar: TPSVariantIFC; Fieldno: Longint): TPSVariantIFC;
 function PSGetArrayField(const avar: TPSVariantIFC; Fieldno: Longint): TPSVariantIFC;
+
+type
+  { P-Char slots own their content as managed strings. When a slot is passed by
+    reference to external code, the callee may overwrite the raw pointer. These
+    helpers move the slot's ownership into a holder before the call (the slot
+    keeps its raw pointer value for the callee) and afterwards either give the
+    reference back (untouched) or copy the foreign data into an owned string. }
+  TPSPCharBorrowEntry = record
+    Slot: Pointer;          // address of the P-Char slot
+    BaseType: TPSBaseType;
+    Holder: Pointer;        // borrowed string reference (owned while borrowed)
+  end;
+  TPSPCharBorrowList = array of TPSPCharBorrowEntry;
+
+procedure PSBorrowPCharOwnership(aType: TPSTypeRec; Dta: Pointer; var List: TPSPCharBorrowList);
+procedure PSReownPCharOwnership(var List: TPSPCharBorrowList);
 function NewTPSVariantRecordIFC(avar: PPSVariant; Fieldno: Longint): TPSVariantIFC;
 
 function NewTPSVariantIFC(avar: PPSVariant; varparam: boolean): TPSVariantIFC;
@@ -908,14 +1008,18 @@ function PSGetObject(Src: Pointer; aType: TPSTypeRec): TObject;
 function PSGetUInt(Src: Pointer; aType: TPSTypeRec): Cardinal;
 {$IFNDEF PS_NOINT64}
 function PSGetInt64(Src: Pointer; aType: TPSTypeRec): Int64;
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
 function PSGetUInt64(Src: Pointer; aType: TPSTypeRec): UInt64;
 {$ENDIF}
 function PSGetReal(Src: Pointer; aType: TPSTypeRec): Extended;
 function PSGetCurrency(Src: Pointer; aType: TPSTypeRec): Currency;
 function PSGetInt(Src: Pointer; aType: TPSTypeRec): Longint;
 function PSGetString(Src: Pointer; aType: TPSTypeRec): string;
+function PSGetAnsiChar(Src: Pointer; aType: TPSTypeRec): tbtchar;
 function PSGetAnsiString(Src: Pointer; aType: TPSTypeRec): tbtString;
 {$IFNDEF PS_NOWIDESTRING}
+function PSGetWideChar(Src: Pointer; aType: TPSTypeRec): TbtWideChar;
 function PSGetWideString(Src: Pointer; aType: TPSTypeRec): tbtWideString;
 function PSGetUnicodeString(Src: Pointer; aType: TPSTypeRec): tbtunicodestring;
 {$ENDIF}
@@ -924,6 +1028,8 @@ procedure PSSetObject(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; Const va
 procedure PSSetUInt(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: Cardinal);
 {$IFNDEF PS_NOINT64}
 procedure PSSetInt64(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: Int64);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
 procedure PSSetUInt64(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: UInt64);
 {$ENDIF}
 procedure PSSetReal(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: Extended);
@@ -943,6 +1049,9 @@ function VNGetUInt(const Src: TPSVariantIFC): Cardinal;
 {$IFNDEF PS_NOINT64}
 function VNGetInt64(const Src: TPSVariantIFC): Int64;
 {$ENDIF}
+{$IFNDEF PS_NOUINT64}
+function VNGetUInt64(const Src: TPSVariantIFC): UInt64;
+{$ENDIF}
 function VNGetReal(const Src: TPSVariantIFC): Extended;
 function VNGetCurrency(const Src: TPSVariantIFC): Currency;
 function VNGetInt(const Src: TPSVariantIFC): Longint;
@@ -957,6 +1066,8 @@ procedure VNSetObject(const Src: TPSVariantIFC; const Val: TObject);
 procedure VNSetUInt(const Src: TPSVariantIFC; const Val: Cardinal);
 {$IFNDEF PS_NOINT64}
 procedure VNSetInt64(const Src: TPSVariantIFC; const Val: Int64);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
 procedure VNSetUInt64(const Src: TPSVariantIFC; const Val: UInt64);
 {$ENDIF}
 procedure VNSetReal(const Src: TPSVariantIFC; const Val: Extended);
@@ -973,6 +1084,9 @@ function VGetUInt(const Src: PIFVariant): Cardinal;
 {$IFNDEF PS_NOINT64}
 function VGetInt64(const Src: PIFVariant): Int64;
 {$ENDIF}
+{$IFNDEF PS_NOUINT64}
+function VGetUInt64(const Src: PIFVariant): UInt64;
+{$ENDIF}
 function VGetReal(const Src: PIFVariant): Extended;
 function VGetCurrency(const Src: PIFVariant): Currency;
 function VGetInt(const Src: PIFVariant): Longint;
@@ -987,6 +1101,9 @@ procedure VSetPointerTo(const Src: PIFVariant; Data: Pointer; aType: TPSTypeRec)
 procedure VSetUInt(const Src: PIFVariant; const Val: Cardinal);
 {$IFNDEF PS_NOINT64}
 procedure VSetInt64(const Src: PIFVariant; const Val: Int64);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
+procedure VSetUInt64(const Src: PIFVariant; const Val: UInt64);
 {$ENDIF}
 procedure VSetReal(const Src: PIFVariant; const Val: Extended);
 procedure VSetCurrency(const Src: PIFVariant; const Val: Currency);
@@ -1031,16 +1148,24 @@ type
 
     procedure RegisterVirtualConstructor(ProcPtr: Pointer; const Name: tbtstring);
 
+    procedure RegisterVirtualConstructorWrapper(ProcPtr, AClassType: Pointer; const Name: TbtString);
     procedure RegisterMethod(ProcPtr: Pointer; const Name: tbtstring);
 
+    procedure RegisterMethodName(const Name: TbtString; ProcPtr: TPSProcPtr; Ext1, Ext2: Pointer);
+
     procedure RegisterVirtualMethod(ProcPtr: Pointer; const Name: tbtstring);
+
+    procedure RegisterVirtualMethodWrapper(ProcPtr, AClassType: Pointer; const Name: TbtString);
 
     procedure RegisterVirtualAbstractMethod(ClassDef: TClass; ProcPtr: Pointer; const Name: tbtstring);
 
     procedure RegisterPropertyHelper(ReadFunc, WriteFunc: Pointer; const Name: tbtstring);
 
     procedure RegisterPropertyHelperName(ReadFunc, WriteFunc: Pointer; const Name: tbtstring);
-
+    procedure RegisterPropertyNameHelper(const Name: TbtString; ProcPtr: TPSProcPtr;
+      ExtRead1, ExtRead2, ExtWrite1, ExtWrite2: Pointer); overload;
+    procedure RegisterPropertyNameHelper(const Name: TbtString; ProcReadPtr, ProcWritePtr: TPSProcPtr;
+      ExtRead1, ExtRead2, ExtWrite1, ExtWrite2: Pointer); overload;
     procedure RegisterEventPropertyHelper(ReadFunc, WriteFunc: Pointer; const Name: tbtstring);
 
     constructor Create(aClass: TClass; const AName: tbtstring);
@@ -1112,39 +1237,60 @@ procedure PSDynArraySetLength(var arr: Pointer; aType: TPSTypeRec; NewLength: Lo
 function  GetPSArrayLength(Arr: PIFVariant): Longint;
 procedure SetPSArrayLength(Arr: PIFVariant; NewLength: Longint);
 
-function PSVariantToString(const p: TPSVariantIFC; const ClassProperties: tbtstring): tbtstring;
+function PSVariantToString(const p: TPSVariantIFC; const ClassProperties: tbtstring): tbtstring; overload;
+{ debug/watch helpers: render any script value as text and parse it back }
+function PSVariantToString(const V: TPSVariantIFC; AppendType: Boolean; NoQuotes: Boolean = False): string; overload;
+function VarTypeToString(BaseType: TVarType): string;
+procedure StringToPSVariant(const V: TPSVariantIFC; const Value: string);
+
+function PSBaseTypeToStr(BaseType: TPSBaseType; DelphiNames : Boolean = False): string; overload;
+function PSBaseTypeToStr(P: PIFTypeRec; DelphiNames : Boolean = False): string; overload;
+
 function MakeString(const s: tbtstring): tbtstring;
 {$IFNDEF PS_NOWIDESTRING}
-function MakeWString(const s: tbtunicodestring): tbtstring;
+function MakeWString(const s: tbtunicodestring): tbtstring; {$ifdef INLINE_SUPPORT}inline;{$endif}
 {$ENDIF}
 
 {$IFNDEF PS_NOIDISPATCH}
-function IDispatchInvoke(Self: IDispatch; PropertySet: Boolean; const Name: tbtString; const Par: array of Variant): Variant;
+function IDispatchInvoke(Self: IDispatch; PropertySet: Boolean; const Name: String; const Par: array of Variant): Variant;
 {$ENDIF}
 
-
 implementation
+
 uses
-  TypInfo {$IFDEF DELPHI3UP}
-  {$IFNDEF FPC}{$IFDEF MSWINDOWS} , ComObj {$ENDIF}{$ENDIF}{$ENDIF}
+  Classes, // TStrings access in PSVariantToString/StringToPSVariant
+  TypInfo
+  {$IFDEF DELPHI3UP}
+    {$IFNDEF FPC}{$IFDEF MSWINDOWS}, ComObj {$ENDIF}{$ENDIF}
+  {$ENDIF}
   {$IFDEF PS_FPC_HAS_COM}, ComObj{$ENDIF}
   {$IF NOT DEFINED (NEXTGEN) AND NOT DEFINED (MACOS) AND  DEFINED (DELPHI_TOKYO_UP)}, AnsiStrings{$IFEND};
 
 {$UNDEF LOG}
 {$IFDEF uPSRuntime_DEBUG}{$DEFINE LOG}{$ENDIF}
 {$IFDEF LOG}
-procedure __Log(aMessage:string);
+{.$DEFINE LOG_TO_CONSOLE}
+procedure __Log(aMessage:string); {$ifdef INLINE_SUPPORT}inline;{$endif}
 begin
+  {$IFDEF FPC}
   OutputDebugStringW(PWideChar(WideString(aMessage)));
+  {$ELSE}
+  OutputDebugString(PChar(aMessage));
+  {$ENDIF}
+
+  {$IFDEF LOG_TO_CONSOLE}
+  if IsConsole then
+    WriteLn(aMessage);
+  {$ENDIF}
 end;
 
 procedure ODS_stack(stack: TPSStack);forward;
 {$ENDIF}
-{$IFDEF DELPHI3UP }
+{$if Defined( DELPHI3UP ) or Defined( FPC )}
 resourceString
-{$ELSE }
+{$ELSE}
 const
-{$ENDIF }
+{$IFEND}
 
   RPS_UnknownIdentifier = 'Unknown Identifier';
   RPS_Exception = 'Exception: %s';
@@ -1353,17 +1499,6 @@ begin
   p.Free;
 end;
 
-function Trim(const s: tbtstring): tbtstring;
-begin
-  Result := s;
-  while (Length(result) > 0) and (Result[1] = #32) do Delete(Result, 1, 1);
-  while (Length(result) > 0) and (Result[Length(Result)] = #32) do Delete(Result, Length(Result), 1);
-end;
-(*function FloatToStr(E: Extended): tbtstring;
-begin
-  Result := Sysutils.FloatToStr(e);
-end;*)
-
 //-------------------------------------------------------------------
 
 function Padl(s: tbtstring; i: longInt): tbtstring;
@@ -1420,58 +1555,6 @@ begin
 end;
 
 {$ENDIF}
-{$IFNDEF PS_NOWIDESTRING}
-function MakeWString(const s: tbtunicodestring): tbtString;
-var
-  i: Longint;
-  e: tbtString;
-  b: boolean;
-begin
-  Result := tbtString(s);
-  i := 1;
-  b := false;
-  while i <= length(result) do
-  begin
-    if Result[i] = '''' then
-    begin
-      if not b then
-      begin
-        b := true;
-        Insert('''', Result, i);
-        inc(i);
-      end;
-      Insert('''', Result, i);
-      inc(i, 2);
-    end else if (Result[i] < #32) or (Result[i] > #255) then
-    begin
-      e := '#'+inttostr(ord(Result[i]));
-      Delete(Result, i, 1);
-      if b then
-      begin
-        b := false;
-        Insert('''', Result, i);
-        inc(i);
-      end;
-      Insert(e, Result, i);
-      inc(i, length(e));
-    end else begin
-      if not b then
-      begin
-        b := true;
-        Insert('''', Result, i);
-        inc(i, 2);
-      end else
-        inc(i);
-    end;
-  end;
-  if b then
-  begin
-    Result := Result + '''';
-  end;
-  if Result = '' then
-    Result := '''''';
-end;
-{$ENDIF}
 function MakeString(const s: tbtString): tbtString;
 var
   i: Longint;
@@ -1523,26 +1606,83 @@ begin
     Result := '''''';
 end;
 
+{$IFNDEF PS_NOWIDESTRING}
+function MakeWString(const s: tbtunicodestring): tbtString; {$ifdef INLINE_SUPPORT}inline;{$endif}
+var
+  i: Longint;
+  e: tbtString;
+  b: boolean;
+begin
+  Result := tbtString(s);
+  i := 1;
+  b := false;
+  while i <= length(result) do
+  begin
+    if Result[i] = '''' then
+    begin
+      if not b then
+      begin
+        b := true;
+        Insert('''', Result, i);
+        inc(i);
+      end;
+      Insert('''', Result, i);
+      inc(i, 2);
+    end else if (Result[i] < #32) or (Result[i] > #255) then
+    begin
+      e := '#'+inttostr(ord(Result[i]));
+      Delete(Result, i, 1);
+      if b then
+      begin
+        b := false;
+        Insert('''', Result, i);
+        inc(i);
+      end;
+      Insert(e, Result, i);
+      inc(i, length(e));
+    end else begin
+      if not b then
+      begin
+        b := true;
+        Insert('''', Result, i);
+        inc(i, 2);
+      end else
+        inc(i);
+    end;
+  end;
+  if b then
+  begin
+    Result := Result + '''';
+  end;
+  if Result = '' then
+    Result := '''''';
+end;
+{$ENDIF}
+
+
 function SafeStr(const s: tbtString): tbtString;
 var
  i : Longint;
 begin
-  Result := s;
   for i := 1 to length(s) do
   begin
-    if s[i] in [#0..#31] then
+    {$if declared(CharInSet)}
+    if CharInSet(S[i],   [#0..#31]) then
+    {$else}
+    if (         S[i] in [#0..#31]) then
+    {$ifend}
     begin
       Result := Copy(s, 1, i-1);
       exit;
     end;
   end;
-
+  Result := s;
 end;
 
 function PropertyToString(Instance: TObject; PName: tbtString): tbtString;
 var
   s: tbtString;
-  i: Longint;
+  i: Integer;
   PP: PPropInfo;
 begin
   if PName = '' then
@@ -1567,25 +1707,25 @@ begin
 
     case pp^.PropType^.Kind of
       tkInteger: begin Result := IntToStr(GetOrdProp(Instance, pp)); exit; end;
-      tkChar, tkWChar: begin Result := '#'+IntToStr(GetOrdProp(Instance, pp)); exit; end;
+      tkChar: begin Result := '#'+IntToStr(GetOrdProp(Instance, pp)); exit; end;
       tkEnumeration: begin Result := tbtstring(GetEnumName(pp^.PropType{$IFNDEF FPC}{$IFDEF DELPHI3UP}^{$ENDIF}{$ENDIF}, GetOrdProp(Instance, pp))); exit; end;
       {$IFNDEF PS_NOINT64}
-      tkInt64: begin Result := tbtString(SysUtils.IntToStr(GetInt64Prop(Instance, pp))); exit; end;
-     {$ENDIF}
+      tkInt64: begin Result := IntToStr(GetInt64Prop(Instance, pp)); exit; end;
+      {$ENDIF}
       tkFloat: begin Result := FloatToStr(GetFloatProp(Instance, PP)); exit; end;
       tkString, tkLString: begin Result := ''''+tbtString(GetStrProp(Instance, PP))+''''; exit; end;
       tkSet: begin Result := '[Set]'; exit; end;
       tkClass: begin Instance := TObject(GetOrdProp(Instance, pp)); end;
       tkMethod: begin Result := '[Method]'; exit; end;
       tkVariant: begin Result := '[Variant]'; exit; end;
-	  {$IFDEF DELPHI6UP}
-	  {$IFNDEF PS_NOWIDESTRING}
+    {$IFDEF DELPHI6UP}
+    {$IFNDEF PS_NOWIDESTRING}
       tkWString: begin Result := ''''+tbtString(GetWideStrProp(Instance, pp))+''''; exit; end;
-	  {$IFDEF DELPHI2009UP}
+    {$IFDEF UNICODE}
       tkUString: begin Result := ''''+tbtString({$IFDEF DELPHI_TOKYO_UP}GetStrProp{$ELSE}GetUnicodeStrProp{$ENDIF}(Instance, pp))+''''; exit; end;
-	  {$ENDIF}
+    {$ENDIF}
       {$ENDIF}
-	  {$ENDIF}
+    {$ENDIF}
       else begin Result := '[Unknown]'; exit; end;
     end;
     if Instance = nil then begin result := 'nil'; exit; end;
@@ -1606,10 +1746,409 @@ begin
   else Result := tbtstring(RPS_InvalidType);
 end;
 
+function VarTypeToString(BaseType: TVarType): string;
+var
+  IsArr: Boolean;
+begin
+  IsArr := (BaseType and varArray) <> 0;
+  BaseType := BaseType and varTypeMask;
+  case BaseType of
+    varEmpty    : Result := 'Empty';
+    varNull     : Result := 'Null';
+    varSmallint : Result := 'Smallint';
+    varInteger  : Result := 'Integer';
+    varSingle   : Result := 'Single';
+    varDouble   : Result := 'Double';
+    varCurrency : Result := 'Currency';
+    varDate     : Result := 'Date';
+    varOleStr   : Result := 'OleStr';
+    varDispatch : Result := 'Dispatch';
+    varError    : Result := 'Error';
+    varBoolean  : Result := 'Boolean';
+    varVariant  : Result := 'Variant';
+    varUnknown  : Result := 'Unknown';
+    {$if declared(varShortInt)}
+    varShortInt : Result := 'ShortInt';
+    {$ifend}
+    varByte     : Result := 'Byte';
+    {$if declared(varWord)}
+    varWord     : Result := 'Word';
+    varLongWord : Result := 'LongWord'; // = varUInt32
+    varInt64    : Result := 'Int64';
+    {$ifend}
+    {$if declared(varUInt64)}
+    varUInt64   : Result := 'UInt64';
+    {$ifend}
+    {$if declared(varRecord)}
+    varRecord   : Result := 'Record';
+    {$ifend}
+    {$if declared(varObject)}
+    varObject   : Result := 'Object';
+    {$ifend}
+    {$if declared(varUString)}
+    varUString  : Result := 'UnicodeString';
+    {$ifend}
+    varStrArg   : Result := 'StrArg';
+    {$if declared(varUStrArg)}
+    varUStrArg  : Result := 'UStrArg';
+    {$ifend}
+    varString   : Result := 'String';
+    varAny      : Result := 'Any';
+  else
+    Result := 'VarType(' + SysUtils.IntToStr(BaseType) + ')';
+  end;
+  if IsArr then
+    Result := 'Array of ' + Result;
+end;
+
+function PSVariantToString(const V: TPSVariantIFC; AppendType: Boolean; NoQuotes: Boolean = False): string;
+const
+  MAX_LEN = 50;
+
+  function WithType(const VV: TPSVariantIFC; const val: string): string;
+  begin
+    case VV.aType.BaseType of
+      btPointer:
+        if (VV.Dta <> nil) and (TPSTypeRec(Pointer(IPointer(VV.Dta)+PointerSize)^) <> nil) then
+          Result := PSBaseTypeToStr(VV.aType.BaseType, True) + ' (' +
+            PSBaseTypeToStr(TPSTypeRec(Pointer(IPointer(VV.Dta)+PointerSize)^).BaseType, True) + ') = ' + val
+        else
+          Result := PSBaseTypeToStr(VV.aType.BaseType, True) + ' = ' + val;
+      btVariant:
+        Result := PSBaseTypeToStr(VV.aType.BaseType, True) + ' (' +
+          VarTypeToString(TVarData(VV.Dta^).VType) + ') = ' + val;
+      btRecord, btStaticArray, btArray: Result := val;
+    else
+      Result := PSBaseTypeToStr(VV.aType.BaseType, True) + ' = ' + val;
+    end;
+  end;
+
+var
+  i, lo, hi: Integer;
+  S: string;
+  V2: TPSVariantIFC;
+  StrL: TStrings;
+  Obj: TObject;
+begin
+  Result := '';
+  if (V.Dta = nil) or (V.aType = nil) then
+    Exit;
+  case V.aType.BaseType of
+    btU8              : Result := {$if declared(UIntToStr)}UIntToStr{$else}SysUtils.IntToStr{$ifend}(tbtU8(V.Dta^));
+    btS8              : Result := SysUtils.IntToStr(tbtS8(V.Dta^));
+    btU16             : Result := {$if declared(UIntToStr)}UIntToStr{$else}SysUtils.IntToStr{$ifend}(tbtU16(V.Dta^));
+    btS16             : Result := SysUtils.IntToStr(tbtS16(V.Dta^));
+    btU32             : Result := {$if declared(UIntToStr)}UIntToStr{$else}SysUtils.IntToStr{$ifend}(tbtU32(V.Dta^));
+    btS32             : Result := SysUtils.IntToStr(tbtS32(V.Dta^));
+    {$IFNDEF PS_NOINT64}
+    btS64             : Result := SysUtils.IntToStr(tbtS64(V.Dta^));
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btU64             : Result := {$if declared(UIntToStr)}UIntToStr{$else}SysUtils.IntToStr{$ifend}(tbtU64(V.Dta^));
+    {$ENDIF}
+    btSingle          : Result := FloatToStr(tbtSingle(V.Dta^));
+    btDouble          : Result := FloatToStr(tbtDouble(V.Dta^));
+    btExtended        : Result := FloatToStr(tbtExtended(V.Dta^));
+    btCurrency        : Result := CurrToStr(tbtCurrency(V.Dta^));
+    btString          : if NoQuotes then
+                          Result := string(tbtstring(V.Dta^))
+                        else
+                          Result := string(MakeString(tbtstring(V.Dta^)));
+    btAnsiString      : if NoQuotes then
+                          Result := string(TbtAnsiString(V.Dta^))
+                        else
+                          Result := string(MakeString(tbtstring(TbtAnsiString(V.Dta^))));
+    btAnsiChar        : if NoQuotes then
+                          Result := string(TbtAnsiChar(V.Dta^))
+                        else
+                          Result := string(MakeString(tbtstring(TbtAnsiChar(V.Dta^))));
+    btChar            : begin
+                        {$if SizeOf(TbtChar) = 2}
+                        if NoQuotes then
+                          Result := tbtChar(V.Dta^)
+                        else
+                          Result := string(MakeWString(tbtChar(V.Dta^)));
+                        {$else}
+                        if NoQuotes then
+                          Result := string(tbtChar(V.Dta^))
+                        else
+                          Result := string(MakeString(tbtstring(tbtChar(V.Dta^))));
+                        {$ifend}
+                        end;
+    {$IFNDEF PS_NOWIDESTRING}
+    btWideChar        : if NoQuotes then
+                          Result := string(tbtWideChar(V.Dta^))
+                        else
+                          Result := string(MakeWString(tbtWideChar(V.Dta^)));
+    btWideString      : if NoQuotes then
+                          Result := string(tbtWideString(V.Dta^))
+                        else
+                          Result := string(MakeWString(tbtWideString(V.Dta^)));
+    {$ENDIF}
+    btUnicodeString   : if NoQuotes then
+                          Result := string(tbtUnicodeString(V.Dta^))
+                        else
+                          Result := string(MakeWString(tbtUnicodeString(V.Dta^)));
+    btPChar           : if TbtPChar(V.Dta^) <> nil then
+                        begin
+                          if NoQuotes then
+                            Result := string(TbtPChar(V.Dta^))
+                          else
+                            {$if SizeOf(TbtChar) = 2}
+                            Result := string(MakeWString(TbtPChar(V.Dta^)));
+                            {$else}
+                            Result := string(MakeString(TbtPChar(V.Dta^)));
+                            {$ifend}
+                        end;
+    btPAnsiChar       : if PAnsiChar(V.Dta^) <> nil then
+                        begin
+                          if NoQuotes then
+                            Result := string(TbtAnsiString(PAnsiChar(V.Dta^)))
+                          else
+                            Result := string(MakeString(tbtstring(TbtAnsiString(PAnsiChar(V.Dta^)))));
+                        end;
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar       : if PWideChar(V.Dta^) <> nil then
+                        begin
+                          if NoQuotes then
+                            Result := PWideChar(V.Dta^)
+                          else
+                            Result := string(MakeWString(PWideChar(V.Dta^)));
+                        end;
+    {$ENDIF}
+    btPointer         : begin
+                        V2.Dta := Pointer(V.Dta^);
+                        V2.aType := TPSTypeRec(Pointer(IPointer(V.Dta)+PointerSize)^);
+                        V2.VarParam := False;
+                        if (V2.Dta = nil) or (V2.aType = nil) then
+                          Result := 'nil'
+                        else
+                          Result := PSVariantToString(V2, False, NoQuotes);
+                        end;
+    btProcPtr         : Result := 'ProcPtr(' + SysUtils.IntToStr(tbtU32(V.Dta^)) + ')';
+    btSet             : begin
+                        for i := 0 to TPSTypeRec_Set(V.aType).aBitSize - 1 do
+                          if (PByteArray(V.Dta)^[i shr 3] and (1 shl (i and 7))) <> 0 then
+                          begin
+                            if Result <> '' then
+                              Result := Result + ', ';
+                            if Length(Result) > MAX_LEN then
+                            begin
+                              Result := Result + '..';
+                              Break;
+                            end;
+                            Result := Result + SysUtils.IntToStr(i);
+                          end;
+                        Result := '[' + Result + ']';
+                        end;
+    btRecord          : begin
+                        Result := 'Record = (';
+                        for i := 0 to TPSTypeRec_Record(V.aType).FieldTypes.Count - 1 do
+                        begin
+                          V2 := PSGetRecField(V, i);
+                          S := PSVariantToString(V2, False, NoQuotes);
+                          if (S <> '') and AppendType then
+                            S := WithType(V2, S);
+                          Result := Result + S;
+                          if i < TPSTypeRec_Record(V.aType).FieldTypes.Count - 1 then
+                          begin
+                            if Length(Result) > MAX_LEN then
+                            begin
+                              Result := Result + '..';
+                              Break;
+                            end;
+                            Result := Result + ', ';
+                          end;
+                        end;
+                        Result := Result + ')';
+                        end;
+    btStaticArray,
+    btArray           : begin
+                        if V.aType.BaseType = btStaticArray then
+                          hi := TPSTypeRec_StaticArray(V.aType).Size
+                        else
+                          hi := PSDynArrayGetLength(Pointer(V.Dta^), V.aType);
+                        if hi > 0 then
+                        begin
+                          for i := 0 to hi - 1 do
+                          begin
+                            if Result <> '' then
+                              Result := Result + ', ';
+                            if Length(Result) > MAX_LEN then
+                            begin
+                              Result := Result + '..';
+                              Break;
+                            end;
+                            V2 := PSGetArrayField(V, i);
+                            if i = 0 then
+                              Result := 'Array of ' + PSBaseTypeToStr(V2.aType.BaseType, True) + ' = [ ' + Result;
+                            Result := Result + PSVariantToString(V2, False, NoQuotes);
+                          end;
+                          Result := Result + ' ]';
+                        end
+                        else
+                          Result := 'Array (empty)';
+                        end;
+    btVariant         : begin
+                        try
+                          if TVarData(V.Dta^).VType = varDispatch then
+                            Result := 'Variant(IDispatch)'
+                          else if TVarData(V.Dta^).VType = varNull then
+                            Result := 'Null'
+                          else if (TVarData(V.Dta^).VType = varOleStr) and not NoQuotes then
+                            {$IFDEF PS_NOWIDESTRING}
+                            Result := string(MakeString(Variant(V.Dta^)))
+                            {$ELSE}
+                            Result := string(MakeWString(Variant(V.Dta^)))
+                            {$ENDIF}
+                          else if (TVarData(V.Dta^).VType = varString) and not NoQuotes then
+                            Result := string(MakeString(tbtstring(Variant(V.Dta^))))
+                          {$if declared(varUString)}
+                          else if (TVarData(V.Dta^).VType = varUString) and not NoQuotes then
+                            Result := string(MakeWString(Variant(V.Dta^)))
+                          {$ifend}
+                          else if VarIsArray(Variant(V.Dta^)) then
+                          begin
+                            // one generic loop covers every element type (and
+                            // non-zero low bounds, unlike a hardcoded "i = 0")
+                            lo := VarArrayLowBound(Variant(V.Dta^), 1);
+                            hi := VarArrayHighBound(Variant(V.Dta^), 1);
+                            for i := lo to hi do
+                            begin
+                              if Result <> '' then
+                                Result := Result + ', ';
+                              if Length(Result) > MAX_LEN then
+                              begin
+                                Result := Result + '..';
+                                Break;
+                              end;
+                              Result := Result + VarToStr(Variant(V.Dta^)[i]);
+                            end;
+                            Result := VarTypeToString(TVarData(V.Dta^).VType) + ' = [ ' + Result + ' ]';
+                          end
+                          else
+                            Result := VarToStr(Variant(V.Dta^));
+                        except
+                          Result := '';
+                          Exit;
+                        end;
+                        end;
+    btClass           : begin
+                        Obj := TObject(V.Dta^);
+                        if Obj = nil then
+                          Result := 'nil'
+                        else
+                        try
+                          if Obj is TStrings then
+                            Result := TStrings(Obj).Text
+                          else if IsPublishedProp(Obj, 'Caption') then
+                            Result := GetPropValue(Obj, 'Caption')
+                          else if IsPublishedProp(Obj, 'Title') then
+                            Result := GetPropValue(Obj, 'Title')
+                          else if IsPublishedProp(Obj, 'Text') then
+                            Result := GetPropValue(Obj, 'Text')
+                          else if IsPublishedProp(Obj, 'Lines') then
+                          begin
+                            StrL := TStrings(GetObjectProp(Obj, 'Lines'));
+                            if StrL <> nil then
+                              Result := StrL.Text;
+                          end
+                          else if IsPublishedProp(Obj, 'Strings') then
+                          begin
+                            StrL := TStrings(GetObjectProp(Obj, 'Strings'));
+                            if StrL <> nil then
+                              Result := StrL.Text;
+                          end
+                          else
+                            Result := Obj.ClassName;
+                        except
+                          Result := Obj.ClassName;
+                        end;
+                        end;
+    btInterface       : Result := string(PSVariantToString(V, ''));
+  else
+    Result := '';
+  end;
+  if (Result <> '') and AppendType then
+    Result := WithType(V, Result);
+end;
+
+procedure StringToPSVariant(const V: TPSVariantIFC; const Value: string);
+var
+  StrL: TStrings;
+  Obj: TObject;
+begin
+  if (V.Dta = nil) or (V.aType = nil) then
+    Exit;
+  case V.aType.BaseType of
+    btU8              : tbtU8(V.Dta^) := {$if declared(StrToUIntDef)}StrToUIntDef{$else}StrToIntDef{$ifend}(Value, 0);
+    btS8              : tbtS8(V.Dta^) := StrToIntDef(Value, 0);
+    btU16             : tbtU16(V.Dta^) := {$if declared(StrToUIntDef)}StrToUIntDef{$else}StrToIntDef{$ifend}(Value, 0);
+    btS16             : tbtS16(V.Dta^) := StrToIntDef(Value, 0);
+    btU32             : tbtU32(V.Dta^) := {$if declared(StrToUIntDef)}StrToUIntDef{$else}StrToIntDef{$ifend}(Value, 0);
+    btS32             : tbtS32(V.Dta^) := StrToIntDef(Value, 0);
+    {$IFNDEF PS_NOINT64}
+    btS64             : tbtS64(V.Dta^) := StrToInt64Def(Value, 0);
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btU64             : tbtU64(V.Dta^) := {$if declared(StrToUInt64Def)}StrToUInt64Def{$else}StrToInt64Def{$ifend}(Value, 0);
+    {$ENDIF}
+    btSingle          : tbtSingle(V.Dta^) := StrToFloatDef(Value, 0);
+    btDouble          : tbtDouble(V.Dta^) := StrToFloatDef(Value, 0);
+    btExtended        : tbtExtended(V.Dta^) := StrToFloatDef(Value, 0);
+    btCurrency        : tbtCurrency(V.Dta^) := StrToFloatDef(Value, 0);
+    btString          : tbtstring(V.Dta^) := tbtstring(Value);
+    btAnsiString      : TbtAnsiString(V.Dta^) := TbtAnsiString(Value);
+    btChar            : if Value <> '' then tbtChar(V.Dta^) := tbtChar(Value[1]);
+    btAnsiChar        : if Value <> '' then TbtAnsiChar(V.Dta^) := TbtAnsiString(Value)[1];
+    {$IFNDEF PS_NOWIDESTRING}
+    btWideChar        : if Value <> '' then tbtWideChar(V.Dta^) := tbtWideChar(Value[1]);
+    btWideString      : tbtWideString(V.Dta^) := tbtWideString(Value);
+    {$ENDIF}
+    btUnicodeString   : tbtUnicodeString(V.Dta^) := tbtUnicodeString(Value);
+    // P-Char slots own their content as a managed string
+    btPChar           : tbtstring(V.Dta^) := tbtstring(Value);
+    btPAnsiChar       : TbtAnsiString(V.Dta^) := TbtAnsiString(Value);
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar       : tbtUnicodeString(V.Dta^) := tbtUnicodeString(Value);
+    {$ENDIF}
+    btVariant         : try
+                          Variant(V.Dta^) := Value;
+                        except
+                        end;
+    btClass           : begin
+                        Obj := TObject(V.Dta^);
+                        if Obj = nil then
+                          Exit;
+                        try
+                          if Obj is TStrings then
+                            TStrings(Obj).Text := Value
+                          else if IsPublishedProp(Obj, 'Caption') then
+                            SetPropValue(Obj, 'Caption', Value)
+                          else if IsPublishedProp(Obj, 'Text') then
+                            SetPropValue(Obj, 'Text', Value)
+                          else if IsPublishedProp(Obj, 'Lines') then
+                          begin
+                            StrL := TStrings(GetObjectProp(Obj, 'Lines'));
+                            if StrL <> nil then
+                              StrL.Text := Value;
+                          end
+                          else if IsPublishedProp(Obj, 'Strings') then
+                          begin
+                            StrL := TStrings(GetObjectProp(Obj, 'Strings'));
+                            if StrL <> nil then
+                              StrL.Text := Value;
+                          end;
+                        except
+                        end;
+                        end;
+  end;
+end;
+
 function PSVariantToString(const p: TPSVariantIFC; const ClassProperties: tbtString): tbtString;
 var
   i, n: Longint;
-  b: Boolean;
+  b   : Boolean;
 begin
   if p.Dta = nil then
   begin
@@ -1623,7 +2162,7 @@ begin
         Result := 'Variant(IDispatch)'
       else if TVarData(p.Dta^).VType = varNull then
         REsult := 'Null'
-      else if (TVarData(p.Dta^).VType = varOleStr){$IFDEF UNICODE} or (TVarData(p.Dta^).VType = varUString){$ENDIF} then
+      else if (TVarData(p.Dta^).VType = varOleStr) then
       {$IFDEF PS_NOWIDESTRING}
         Result := MakeString(Variant(p.Dta^))
       {$ELSE}
@@ -1654,21 +2193,26 @@ begin
     btString: Result := makestring(tbtString(p.dta^));
     btPChar:
       begin
-        if PansiChar(p.dta^) = nil then
+        if TbtPChar(p.dta^) = nil then
           Result := 'nil'
         else
-          Result := MakeString(PAnsiChar(p.dta^));
+          Result := MakeString(TbtPChar(p.dta^));
       end;
     btchar: Result := MakeString(tbtchar(p.dta^));
     {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar:
+    begin
+      if PWideChar(p.dta^) = nil then
+        Result := 'nil'
+      else
+        Result := MakeWString(PWideChar(p.dta^));
+    end;
     btwidechar: Result := MakeWString(tbtwidechar(p.dta^));
     btWideString: Result := MakeWString(tbtwidestring(p.dta^));
     btUnicodeString: Result := MakeWString(tbtUnicodeString(p.dta^));
     {$ENDIF}
-    {$IFNDEF PS_NOINT64}
-    btS64: str(tbts64(p.dta^), Result);
-    btU64: str(tbtu64(p.dta^), Result);
-    {$ENDIF}
+    {$IFNDEF PS_NOINT64}btS64: str(tbts64(p.dta^), Result);{$ENDIF}
+    {$IFNDEF PS_NOUINT64}btU64: str(tbtu64(p.dta^), Result);{$ENDIF}
     btStaticArray, btArray:
       begin
         Result := '';
@@ -1718,11 +2262,148 @@ begin
   end;
 end;
 
+function PSBaseTypeToStr(BaseType: TPSBaseType; DelphiNames : Boolean = False): string; // overload;
+begin
+  case BaseType of
+    btReturnAddress       : Result := 'ReturnAddress';
+    btU8                  : begin
+                            if DelphiNames then
+                              Result := 'Byte'
+                            else
+                              Result := 'U8';
+                            end;
+    btS8                  : begin
+                            if DelphiNames then
+                              Result := 'ShortInt'
+                            else
+                              Result := 'S8';
+                            end;
+    btU16                 : begin
+                            if DelphiNames then
+                              Result := 'Word'
+                            else
+                              Result := 'U16';
+                            end;
+    btS16                 : begin
+                            if DelphiNames then
+                              Result := 'SmallInt'
+                            else
+                              Result := 'S16';
+                            end;
+    btU32                 : begin
+                            if DelphiNames then
+                              Result := 'Cardinal'
+                            else
+                              Result := 'U32';
+                            end;
+    btS32                 : begin
+                            if DelphiNames then
+                              Result := 'Integer'
+                            else
+                              Result := 'S32';
+                            end;
+    {$IFNDEF PS_NOINT64}
+    btS64                 : begin
+                            if DelphiNames then
+                              Result := 'Int64'
+                            else
+                              Result := 'S64';
+                            end;
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btU64                 : begin
+                            if DelphiNames then
+                              Result := 'UInt64'
+                            else
+                              Result := 'U64';
+                            end;
+    {$ENDIF}
+    btSingle              : Result := 'Single';
+    btDouble              : Result := 'Double';
+    btExtended            : Result := 'Extended';
+//    btString              : if TypeInfo(tbtString) = TypeInfo(AnsiString) then  Result := 'AnsiString' else Result := 'string';
+    btString              : Result := {$if SizeOf(TbtChar)=2}'UnicodeString'{$ELSE}'AnsiString'{$IFEND};
+    btRecord              : Result := 'Record';
+    btArray               : Result := 'Array';
+    btPointer             : Result := 'Pointer';
+    btPChar               : Result := {$if SizeOf(TbtChar)=2}'PWideChar'{$ELSE}'PAnsiChar'{$IFEND};
+    btResourcePointer     : Result := 'ResourcePointer';
+    btVariant             : Result := 'Variant';
+    btChar                : Result := {$if SizeOf(TbtChar)=2}'WideChar'{$ELSE}'AnsiChar'{$IFEND};
+  {$IFNDEF PS_NOWIDESTRING}
+    btWideString          : Result := 'WideString';
+    btWideChar            : Result := 'WideChar';
+  {$ELSE}
+    {$IFDEF UNICODE}
+    btWideChar            : Result := 'WideChar';
+    {$ENDIF}
+  {$ENDIF}
+    btProcPtr             : Result := 'ProcPtr';
+    btStaticArray         : Result := 'StaticArray';
+    btSet                 : Result := 'Set';
+    btCurrency            : Result := 'Currency';
+    btClass               : Result := 'Class';
+    btInterface           : Result := 'Interface';
+    btNotificationVariant : Result := 'NotificationVariant';
+    btUnicodeString       : Result := 'UnicodeString';
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar           : Result := 'PWideChar';
+    {$ENDIF}
+    btAnsiChar            : Result := 'AnsiChar';
+    btAnsiString          : Result := 'AnsiString';
+    btPAnsiChar           : Result := 'PAnsiChar';
+    btType                : Result := 'Type';
+    btEnum                : Result := 'Enum';
+    btExtClass            : Result := 'ExtClass';
+  else
+    Result := 'Unknown ' + SysUtils.IntToStr(BaseType);
+  end; // case
+end; // function PSBaseTypeToStr
 
+function PSBaseTypeToStr(P: PIFTypeRec; DelphiNames : Boolean = False): string;
+var
+  i: Longint;
+begin
+  case p.BaseType of
+    btRecord              : begin
+                            Result := 'Record(';
+                            for i := 0 to TPSTypeRec_Record(P).FieldTypes.Count-1 do
+                              begin
+                              if i <> 0 then Result := Result+',';
+                              Result := Result + PSBaseTypeToStr(PIFTypeRec(TPSTypeRec_Record(P).FieldTypes[i]), DelphiNames);
+                              end;
+                            Result := Result + ')';
+                            end;
+    btArray               : Result := 'Array of ' + PSBaseTypeToStr(TPSTypeRec_Array(P).ArrayType, DelphiNames);
+    btStaticArray         : Result := 'StaticArray['+IntToStr(TPSTypeRec_StaticArray(P).StartOffset)+'..'+IntToStr(TPSTypeRec_StaticArray(P).StartOffset+TPSTypeRec_StaticArray(P).Size-1)+'] of '+PSBaseTypeToStr(TPSTypeRec_Array(P).ArrayType, DelphiNames);
+    btClass               : Result := 'Class :' + TPSTypeRec_Class(P).CN;
+  else
+    result := PSBaseTypeToStr( p.BaseType, DelphiNames );
+  end;
+end;
 
 function TIFErrorToString(x: TPSError; const Param: tbtString): tbtString;
 begin
   Result := PSErrorToString(x,param);
+end;
+
+function PSParamTypeToStr(P: PPSVariantIFC): string;
+begin
+   Result := '';
+   if P = nil then
+     Exit;
+
+  Result := 'type var: '+BoolToTxt(P.VarParam)+' "'
+    + 'BT: '+SysUtils.IntToStr(Integer(P.aType.BaseType))
+    + ', ' + PSBaseTypeToStr( P.aType )
+  ;
+  if P.aType.ExportName <> '' then
+    Result := Result
+    + '; EN: '+string(P.aType.ExportName);
+  Result := Result
+    + '; SZ: '+string(UIntToStr(P.aType.RealSize))
+    + '"'
+  ;
 end;
 
 function PSErrorToString(x: TPSError; const Param: tbtString): tbtString;
@@ -1745,7 +2426,17 @@ begin
     erVersionError: Result := tbtString(RPS_VersionError);
     ErDivideByZero: Result := tbtString(RPS_DivideByZero);
     erMathError: Result := tbtString(RPS_MathError);
-    erCouldNotCallProc: begin Result := tbtString(RPS_CouldNotCallProc); if (Param <> '') then Result := result +' ('+Param+')'; end;
+    erCouldNotCallProc:
+      begin
+      Result := tbtString(RPS_CouldNotCallProc);
+      if (Param <> '') then
+        begin
+          if Pos(Result, Param) > 0 then
+            Result := Param
+          else //if (Param <> Result) then
+            Result := Result +' ('+Param+')'
+        end;
+      end;
     erOutofRecordRange: Result := tbtString(RPS_OutofRecordRange);
     erNullPointerException: Result := tbtString(RPS_NullPointerException);
     erNullVariantError: Result := tbtString(RPS_NullVariantError);
@@ -1764,17 +2455,18 @@ procedure TPSTypeRec.CalcSize;
 begin
   case BaseType of
     btVariant: FRealSize := sizeof(Variant);
-    btChar, bts8, btU8: FrealSize := 1 ;
+    btChar: FRealSize := SizeOf(TbtChar);
+    bts8, btU8, btAnsiChar: FrealSize := 1;
     {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}bts16, btU16: FrealSize := 2;
     {$IFNDEF PS_NOWIDESTRING}btWideString,
     btUnicodeString,
     {$ENDIF}{$IFNDEF PS_NOINTERFACES}btInterface, {$ENDIF}
-    btclass, btPChar, btString: FrealSize := PointerSize;
+    btclass, btPChar, btString, btAnsiString, btPAnsiChar {$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}: FrealSize := PointerSize;
     btSingle, bts32, btU32: FRealSize := 4;
     btProcPtr: FRealSize := 3 * sizeof(Pointer);
     btCurrency: FrealSize := Sizeof(Currency);
     btPointer: FRealSize := 3 * sizeof(Pointer); // ptr, type, freewhendone
-    btDouble{$IFNDEF PS_NOINT64}, bts64, btU64{$ENDIF}: FrealSize := 8;
+    btDouble{$IFNDEF PS_NOINT64}, bts64{$ENDIF}{$IFNDEF PS_NOUINT64}, btu64{$ENDIF}: FrealSize := 8;
     btExtended: FrealSize := SizeOf(Extended);
     btReturnAddress: FrealSize := Sizeof(TBTReturnAddress);
   else
@@ -1791,7 +2483,7 @@ end;
 destructor TPSTypeRec.Destroy;
 begin
   FAttributes.Free;
-  inherited destroy;
+  inherited;
 end;
 
 { TPSTypeRec_Record }
@@ -1814,7 +2506,7 @@ destructor TPSTypeRec_Record.Destroy;
 begin
   FFieldTypes.Free;
   FRealFieldOffsets.Free;
-  inherited Destroy;
+  inherited;
 end;
 
 
@@ -1826,12 +2518,14 @@ var
   t: TPSTypeRec;
   i: Longint;
 begin
+  if ( p = nil ) then
+    Exit;
   case aType.BaseType of
-    btChar, bts8, btU8: tbtu8(p^) := 0;
+    btChar, bts8, btU8, btAnsiChar: tbtu8(p^) := 0;
     {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}bts16, btU16: tbtu16(p^) := 0;
     btSingle: TbtSingle(P^) := 0;
     bts32, btU32: TbtU32(P^) := 0;
-    btPChar, btString, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}btClass,
+    btPChar, btString, btAnsiString, btPAnsiChar, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, btPWideChar, {$ENDIF}btClass,
     btInterface, btArray: Pointer(P^) := nil;
     btPointer:
       begin
@@ -1846,7 +2540,7 @@ begin
         Pointer(Pointer(IPointer(p)+(2*PointerSize))^) := nil;
       end;
     btCurrency: tbtCurrency(P^) := 0;
-    btDouble{$IFNDEF PS_NOINT64}, bts64, btU64{$ENDIF}: {$IFNDEF PS_NOINT64}tbtS64(P^) := 0{$ELSE}tbtdouble(p^) := 0 {$ENDIF};
+    btDouble{$IFNDEF PS_NOINT64}, bts64{$ENDIF}{$IFNDEF PS_NOUINT64}, btu64{$ENDIF}: {$IFNDEF PS_NOINT64}tbtS64(P^) := 0{$ELSE}tbtdouble(p^) := 0 {$ENDIF};
     btExtended: tbtExtended(p^) := 0;
     btVariant: Initialize(Variant(p^));
     btReturnAddress:; // there is no point in initializing a return address
@@ -1878,7 +2572,7 @@ end;
 procedure DestroyHeapVariant2(v: Pointer; aType: TPSTypeRec); forward;
 
 const
-  NeedFinalization = [btStaticArray, btRecord, btArray, btPointer, btVariant {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}, btString {$IFNDEF PS_NOWIDESTRING}, btUnicodestring,btWideString{$ENDIF}];
+  NeedFinalization = [btStaticArray, btRecord, btArray, btPointer, btVariant {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}, btString, btAnsiString, btPChar, btPAnsiChar {$IFNDEF PS_NOWIDESTRING}, btUnicodestring, btWideString, btPWideChar{$ENDIF}];
 
 type
   TDynArrayRecHeader = packed record
@@ -1940,14 +2634,18 @@ procedure FinalizeVariant(p: Pointer; aType: TPSTypeRec);
 var
   t: TPSTypeRec;
   elsize: Cardinal;
-  i, l: Longint;
+  i, l: NativeInt;
   darr: PDynArrayRec;
 begin
+  if (p = nil) then
+    Exit;
   case aType.BaseType of
-    btString: tbtString(p^) := '';
+    btString, btPChar: tbtString(p^) := '';
+    btAnsiString, btPAnsiChar: TbtAnsiString(p^) := '';
     {$IFNDEF PS_NOWIDESTRING}
     btWideString: tbtwidestring(p^) := '';
     btUnicodeString: tbtunicodestring(p^) := '';
+    btPWideChar: tbtunicodestring(p^) := '';
     {$ENDIF}
     {$IFNDEF PS_NOINTERFACES}btInterface:
       begin
@@ -1972,7 +2670,7 @@ begin
       end;
     btArray:
       begin
-        if IPointer(P^) = 0 then exit;
+        if (IPointer(P^) = 0) then exit;
         darr := PDynArrayRec(IPointer(p^) - sizeof(TDynArrayRecHeader));
         if darr^.header.refCnt < 0 then exit;// refcount < 0 means don't free
         Dec(darr^.header.refCnt);
@@ -1985,17 +2683,13 @@ begin
         l := darr^.header.length;
         {$ENDIF FPC}
         darr := @darr^.datas;
-        case t.BaseType of
-          btString, {$IFNDEF PS_NOWIDESTRING}
-          btUnicodeString, btWideString, {$ENDIF}{$IFNDEF PS_NOINTERFACES}btInterface, {$ENDIF}btArray, btStaticArray,
-          btRecord, btPointer, btVariant:
-            begin
-              for i := 0 to l -1 do
-              begin
-                FinalizeVariant(darr, t);
-                darr := Pointer(IPointer(darr) + elsize);
-              end;
-            end;
+        if t.BaseType in NeedFinalization then
+        begin
+          for i := 0 to l - 1 do // finalize EVERY element, not just the first
+          begin
+            FinalizeVariant(darr, t);
+            darr := Pointer(IPointer(darr) + elsize);
+          end;
         end;
         FreeMem(Pointer(IPointer(p^) - SizeOf(TDynArrayRecHeader)), IPointer(Cardinal(l) * elsize) + SizeOf(TDynArrayRecHeader));
         Pointer(P^) := nil;
@@ -2005,21 +2699,16 @@ begin
         for i := 0 to TPSTypeRec_Record(aType).FFieldTypes.Count -1 do
         begin
           t := TPSTypeRec_Record(aType).FieldTypes[i];
-          case t.BaseType of
-            btString, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}{$IFNDEF PS_NOINTERFACES}btInterface, {$ENDIF}btArray, btStaticArray,
-            btRecord, btPointer, btVariant: FinalizeVariant(p, t);
-          end;
+          if t.BaseType in NeedFinalization then
+            FinalizeVariant(p, t);
           p := Pointer(IPointer(p) + t.FrealSize);
         end;
       end;
     btStaticArray:
       begin
         t := TPSTypeRec_Array(aType).ArrayType;
-        case t.BaseType of
-          btString, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}{$IFNDEF PS_NOINTERFACES}btInterface, {$ENDIF}btArray, btStaticArray,
-          btRecord, btPointer, btVariant: ;
-          else Exit;
-        end;
+        if not (t.BaseType in NeedFinalization) then
+          Exit;
         for i := 0 to TPSTypeRec_StaticArray(aType).Size -1 do
         begin
           FinalizeVariant(p, t);
@@ -2031,8 +2720,76 @@ end;
 
 function CreateHeapVariant2(aType: TPSTypeRec): Pointer;
 begin
-  GetMem(Result, aType.RealSize);
+  GetMem(Result, aType.FRealSize);
+  FillChar(Result^, aType.FRealSize, 0); // safe
   InitializeVariant(Result, aType);
+end;
+
+procedure PSBorrowPCharOwnership(aType: TPSTypeRec; Dta: Pointer; var List: TPSPCharBorrowList);
+var
+  i, n: Longint;
+begin
+  if (aType = nil) or (Dta = nil) then
+    Exit;
+  case aType.BaseType of
+    btPChar, btPAnsiChar{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}:
+      begin
+        n := Length(List);
+        SetLength(List, n + 1);
+        List[n].Slot := Dta;
+        List[n].BaseType := aType.BaseType;
+        List[n].Holder := Pointer(Dta^); // steal the reference; the slot keeps the raw pointer
+      end;
+    btRecord:
+      for i := 0 to TPSTypeRec_Record(aType).FieldTypes.Count - 1 do
+        PSBorrowPCharOwnership(TPSTypeRec_Record(aType).FieldTypes[i],
+          Pointer(IPointer(Dta) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])), List);
+    btStaticArray:
+      for i := 0 to TPSTypeRec_StaticArray(aType).Size - 1 do
+        PSBorrowPCharOwnership(TPSTypeRec_StaticArray(aType).ArrayType,
+          Pointer(IPointer(Dta) + IPointer(Cardinal(i) * TPSTypeRec_StaticArray(aType).ArrayType.RealSize)), List);
+  end;
+end;
+
+procedure PSReownPCharOwnership(var List: TPSPCharBorrowList);
+var
+  i: Longint;
+  s: Pointer;
+begin
+  for i := 0 to Length(List) - 1 do
+    with List[i] do
+    begin
+      if Pointer(Slot^) = Holder then
+        // untouched by the callee: the slot silently keeps its reference
+        Holder := nil
+      else
+      begin
+        // the callee stored a foreign pointer: copy its data into an owned
+        // string and release the original (still owned via the holder)
+        s := nil;
+        case BaseType of
+          btPChar:
+            begin
+              tbtstring(s) := tbtstring(TbtPChar(Slot^));
+              tbtstring(Holder) := '';
+            end;
+          btPAnsiChar:
+            begin
+              TbtAnsiString(s) := TbtAnsiString(PAnsiChar(Slot^));
+              TbtAnsiString(Holder) := '';
+            end;
+          {$IFNDEF PS_NOWIDESTRING}
+          btPWideChar:
+            begin
+              tbtunicodestring(s) := tbtunicodestring(PWideChar(Slot^));
+              tbtunicodestring(Holder) := '';
+            end;
+          {$ENDIF}
+        end;
+        Pointer(Slot^) := s; // transfer ownership of the copy into the slot
+      end;
+    end;
+  SetLength(List, 0);
 end;
 
 procedure DestroyHeapVariant2(v: Pointer; aType: TPSTypeRec);
@@ -2040,7 +2797,7 @@ begin
   if v = nil then exit;
   if atype.BaseType in NeedFinalization then
     FinalizeVariant(v, aType);
-  FreeMem(v, aType.RealSize);
+  FreeMem(v, aType.FRealSize);
 end;
 
 
@@ -2050,6 +2807,7 @@ var
 begin
   aSize := aType.RealSize + RTTISize;
   GetMem(Result, aSize);
+  FillChar(Result^, aSize, 0); // safe
   Result.FType := aType;
   InitializeVariant(Pointer(IPointer(Result)+PointerSize), aType);
 end;
@@ -2066,6 +2824,7 @@ procedure FreePSVariantList(l: TPSList);
 var
   i: Longint;
 begin
+  if l = nil then exit;  
   for i:= l.count -1 downto 0 do
     DestroyHeapVariant(l[i]);
   l.free;
@@ -2128,6 +2887,7 @@ var
   temp: PPSResource;
   Proc: TPSResourceFreeProc;
   pp: TPSExceptionHandler;
+  ptr: Pointer;
 begin
   for i := Longint(FExceptionStack.Count) -1 downto 0 do
   begin
@@ -2137,18 +2897,29 @@ begin
   for i := Longint(FResources.Count) -1 downto 0 do
   begin
     Temp := FResources.Data^[i];
+    if Temp = nil then
+      Continue;
     Proc := Temp^.Proc;
     Proc(Self, Temp^.P);
     Dispose(Temp);
   end;
   for i := Longint(FExportedVars.Count) -1 downto 0 do
-    Dispose(PPSExportedVar(FExportedVars.Data^[I]));
+    begin
+    ptr := FExportedVars.Data^[I];
+    if ptr = nil then
+      Continue;
+    Dispose(PPSExportedVar(ptr));
+    end;
   for I := Longint(FProcs.Count) - 1downto 0  do
-    TPSProcRec(FProcs.Data^[i]).Destroy;
+    begin
+      ptr := FProcs.Data^[i];
+      if ptr = nil then
+        Continue;
+      TPSProcRec(ptr).Destroy;
+    end;
   FProcs.Clear;
   FGlobalVars.Clear;
   FStack.Clear;
-  FTempVars.Clear;
   for I := Longint(FTypes.Count) - 1downto 0  do
     TPSTypeRec(FTypes.Data^[i]).Free;
   FTypes.Clear;
@@ -2200,11 +2971,13 @@ begin
   FVariantType.Free;
   FVariantArrayType.Free;
 
-  if ExObject <> nil then ExObject.Free;
+  if ExObject <> nil then
+    ExObject.Free;
   for I := FSpecialProcList.Count -1 downto 0 do
   begin
     P := FSpecialProcList.Data^[I];
-    Dispose(p);
+    if (p <> nil) then
+      Dispose(p);
   end;
   FResources.Free;
   FExportedVars.Free;
@@ -2217,17 +2990,18 @@ begin
   for i := FRegProcs.Count - 1 downto 0 do
   begin
     x := FRegProcs.Data^[i];
-    if @x^.FreeProc <> nil then x^.FreeProc(Self, x);
+    if (x = nil) then
+      Continue;
+    if @x^.FreeProc <> nil then
+      x^.FreeProc(Self, x);
     Dispose(x);
   end;
   FRegProcs.Free;
   FExceptionStack.Free;
   for i := FAttributeTypes.Count -1 downto 0 do
-  begin
     TPSAttributeType(FAttributeTypes[i]).Free;
-  end;
   FAttributeTypes.Free;
-  inherited Destroy;
+  inherited;
 end;
 
 procedure TPSExec.ExceptionProc(proc, Position: Cardinal; Ex: TPSError; const s: tbtString; NewObject: TObject);
@@ -2370,20 +3144,18 @@ begin
   Result := P;
 end;
 
-function TPSExec.LoadData(const s: tbtString): Boolean;
+function TPSExec.LoadData(const s: TbtAnsiString): Boolean;
 var
   HDR: TPSHeader;
   Pos: Cardinal;
 
   function read(var Data; Len: Cardinal): Boolean;
   begin
-    if Longint(Pos + Len) <= Length(s) then begin
+    Result := Longint(Pos + Len) <= Length(s);
+    if Result then begin
       Move(s[Pos + 1], Data, Len);
       Pos := Pos + Len;
-      read := True;
-    end
-    else
-      read := False;
+    end;
   end;
   function ReadAttributes(Dest: TPSRuntimeAttributes): Boolean;
   var
@@ -2400,23 +3172,23 @@ var
       varp: PIFVariant;
 
     begin
-      if (not Read(NameLen, 4)) or (NameLen < 0) or (NameLen > Length(s) - Longint(Pos)) then
+      if (not Read(NameLen, 4)) or (NameLen > Length(s) - Longint(Pos)) then
       begin
         CMD_Err(ErOutOfRange);
         Result := false;
         exit;
       end;
       SetLength(Name, NameLen);
-      if not Read(Name[1], NameLen) then
+      result := Read(Name[1], NameLen*SizeOf(TbtChar));
+      if not result then
       begin
         CMD_Err(ErOutOfRange);
-        Result := false;
         exit;
       end;
-      if not Read(FieldCount, 4) then
+      result := Read(FieldCount, 4);
+      if not result then
       begin
         CMD_Err(ErOutOfRange);
-        Result := false;
         exit;
       end;
       att := Dest.Add;
@@ -2424,10 +3196,10 @@ var
       att.AttribTypeHash := MakeHash(att.AttribType);
       for i := 0 to FieldCount -1 do
       begin
-        if (not Read(TypeNo, 4)) or (TypeNo >= Cardinal(FTypes.Count)) then
+        Result := Read(TypeNo, 4) and (TypeNo < Cardinal(FTypes.Count));
+        if not Result then
         begin
           CMD_Err(ErOutOfRange);
-          Result := false;
           exit;
         end;
 
@@ -2435,20 +3207,36 @@ var
         case VarP^.FType.BaseType of
           btSet:
             begin
-              if not read(PPSVariantSet(varp).Data, TPSTypeRec_Set(varp.FType).aByteSize) then
+              result := read(PPSVariantSet(varp).Data, TPSTypeRec_Set(varp.FType).aByteSize);
+              if not result then
               begin
+                CMD_Err(erOutOfRange);
+                exit;
+              end;
+            end;
+          btAnsiString:
+            begin
+              result := read(NameLen, 4);
+              if not result then
+              begin
+                Cmd_Err(erOutOfRange);
+                exit;
+              end;
+              SetLength(PPSVariantAnsiString(varp)^.Data, NameLen);
+              if (NameLen > 0) and not read(PPSVariantAnsiString(varp)^.Data[1], NameLen) then begin
                 CMD_Err(erOutOfRange);
                 Result := False;
                 exit;
               end;
             end;
-          bts8, btchar, btU8: if not read(PPSVariantU8(VarP)^.data, SizeOf(tbtu8)) then
+          bts8, btU8, btAnsiChar{$IF SizeOf(TbtChar) = 1}, btchar{$IFEND}: if not read(PPSVariantU8(VarP)^.data, SizeOf(tbtu8)) then
           begin
               CMD_Err(erOutOfRange);
               Result := False;
               exit;
             end;
-          bts16, {$IFNDEF PS_NOWIDESTRING}btwidechar,{$ENDIF} btU16: if not read(PPSVariantU16(Varp)^.Data, SizeOf(TbtU16)) then begin
+          bts16, {$IFNDEF PS_NOWIDESTRING}btwidechar,{$ENDIF}
+          {$IF SizeOf(TbtChar) = 2}btchar,{$IFEND} btU16: if not read(PPSVariantU16(Varp)^.Data, SizeOf(TbtU16)) then begin
               CMD_Err(ErOutOfRange);
               Result := False;
               exit;
@@ -2466,7 +3254,9 @@ var
               Result := False;
               exit;
             end;
-          btU64: if not read(PPSVariantU64(VarP)^.Data, sizeof(tbtu64)) then
+          {$ENDIF}
+          {$IFNDEF PS_NOUINT64}
+          btu64: if not read(PPSVariantU64(VarP)^.Data, sizeof(tbtu64)) then
             begin
               CMD_Err(erOutOfRange);
               Result := False;
@@ -2499,23 +3289,24 @@ var
             end;
           btPchar, btString:
           begin
-            if (not read(NameLen, 4)) or (NameLen < 0) or (NameLen > Length(s) - Longint(Pos)) then
+            if not read(NameLen, 4) then
             begin
                 Cmd_Err(erOutOfRange);
                 Result := False;
                 exit;
               end;
               SetLength(PPSVariantAString(varp)^.Data, NameLen);
-              if not read(PPSVariantAString(varp)^.Data[1], NameLen) then begin
+              if not read(PPSVariantAString(varp)^.Data[1], NameLen*SizeOf(TbtChar)) then begin
                 CMD_Err(erOutOfRange);
                 Result := False;
                 exit;
               end;
             end;
           {$IFNDEF PS_NOWIDESTRING}
+          btPWideChar,
           btWidestring:
             begin
-              if (not read(NameLen, 4)) or (NameLen < 0) or (NameLen > (Length(s) - Longint(Pos)) div 2) then
+              if not read(NameLen, 4) then
               begin
                 Cmd_Err(erOutOfRange);
                 Result := False;
@@ -2530,7 +3321,7 @@ var
             end;
           btUnicodeString:
             begin
-              if (not read(NameLen, 4)) or (NameLen < 0) or (NameLen > (Length(s) - Longint(Pos)) div 2) then
+              if not read(NameLen, 4) then
               begin
                 Cmd_Err(erOutOfRange);
                 Result := False;
@@ -2622,10 +3413,12 @@ var
       end else
         fe := False;
       case currf.BaseType of
-        {$IFNDEF PS_NOINT64}bts64, btU64, {$ENDIF}
+        {$IFNDEF PS_NOINT64}bts64, {$ENDIF}
+        {$IFNDEF PS_NOUINT64}btu64, {$ENDIF}
         btU8, btS8, btU16, btS16, btU32, btS32, btSingle, btDouble, btCurrency,
-        btExtended, btString, btPointer, btPChar,
-        btVariant, btChar{$IFNDEF PS_NOWIDESTRING}, btUnicodeString, btWideString, btWideChar{$ENDIF}: begin
+        btExtended, btString, btPointer,
+        btAnsiChar, btAnsiString, btPAnsiChar, btPChar,
+        btVariant, btChar{$IFNDEF PS_NOWIDESTRING}, btUnicodeString, btWideString, btWideChar, btPWideChar{$ENDIF}: begin
             curr := TPSTypeRec.Create(self);
             Curr.BaseType := currf.BaseType;
             FTypes.Add(Curr);
@@ -2641,7 +3434,7 @@ var
               exit;
             end;
             setlength(TPSTypeRec_Class(Curr).FCN, d);
-            if not Read(TPSTypeRec_Class(Curr).FCN[1], d) then
+            if not Read(TPSTypeRec_Class(Curr).FCN[1], d*SizeOf(TbtChar)) then
             begin
               curr.Free;
               cmd_err(erUnexpectedEof);
@@ -2662,7 +3455,7 @@ var
               exit;
             end;
             setlength(TPSTypeRec_ProcPtr(Curr).FParamInfo, d);
-            if not Read(TPSTypeRec_ProcPtr(Curr).FParamInfo[1], d) then
+            if not Read(TPSTypeRec_ProcPtr(Curr).FParamInfo[1], d*SizeOf(TbtChar)) then
             begin
               curr.Free;
               cmd_err(erUnexpectedEof);
@@ -2834,7 +3627,7 @@ var
           exit;
         end;
         SetLength(Curr.FExportName, d);
-        if not read(Curr.fExportName[1], d) then
+        if not read(Curr.fExportName[1], d*SizeOf(TbtChar)) then
         begin
           cmd_err(erUnexpectedEof);
           LoadTypes := False;
@@ -2879,7 +3672,7 @@ var
           exit;
         end;
         SetLength(n, b);
-        if not read(n[1], b) then begin
+        if not read(n[1], b*SizeOf(TbtChar)) then begin
           Curr.Free;
           cmd_err(erUnexpectedEof);
           LoadProcs := False;
@@ -2888,7 +3681,7 @@ var
         TPSExternalProcRec(Curr).Name := n;
         if (Rec.Flags and 3 = 3) then
         begin
-          if (not Read(L2, 4)) or (L2 < 0) or (L2 > Length(s) - Pos) then
+          if (not Read(L2, 4)) or (L2 > Length(s) - Pos) then
           begin
             Curr.Free;
             cmd_err(erUnexpectedEof);
@@ -2896,14 +3689,14 @@ var
             exit;
           end;
           SetLength(n, L2);
-          Read(n[1], L2); // no check is needed
+          Read(n[1], L2*SizeOf(TbtChar)); // no check is needed
           TPSExternalProcRec(Curr).FDecl := n;
         end;
         if not ImportProc(TPSExternalProcRec(Curr).Name, TPSExternalProcRec(Curr)) then begin
           if TPSExternalProcRec(Curr).Name <> '' then
-            CMD_Err2(erCannotImport, TPSExternalProcRec(Curr).Name)
+            CMD_Err(erCannotImport, TPSExternalProcRec(Curr).Name)
           else
-            CMD_Err2(erCannotImport, TPSExternalProcRec(curr).Decl);
+            CMD_Err(erCannotImport, TPSExternalProcRec(curr).Decl);
           Curr.Free;
           LoadProcs := False;
           exit;
@@ -2922,7 +3715,7 @@ var
           LoadProcs := False;
           exit;
         end;
-        if (L2 < 0) or (L3 <= 0) or (L2 >= Length(s)) or (Int64(L2) + L3 > Length(s)) then begin
+        if (L2 < 0) or (L2 >= Length(s)) or (L2 + L3 > Length(s)) or (L3 = 0) then begin
           Curr.Free;
           cmd_err(erUnexpectedEof);
           LoadProcs := False;
@@ -2939,14 +3732,14 @@ var
             LoadProcs := False;
             exit;
           end;
-          if (L3 < 0) or (L3 > PSAddrNegativeStackStart) then begin
+          if L3 > PSAddrNegativeStackStart then begin
             Curr.Free;
             cmd_err(erUnexpectedEof);
             LoadProcs := False;
             exit;
           end;
           SetLength(TPSInternalProcRec(Curr).FExportName, L3);
-          if not read(TPSInternalProcRec(Curr).FExportName[1], L3) then begin
+          if not read(TPSInternalProcRec(Curr).FExportName[1], L3*SizeOf(TbtChar)) then begin
             Curr.Free;
             cmd_err(erUnexpectedEof);
             LoadProcs := False;
@@ -2958,14 +3751,14 @@ var
             LoadProcs := False;
             exit;
           end;
-          if (L3 < 0) or (L3 > PSAddrNegativeStackStart) then begin
+          if L3 > PSAddrNegativeStackStart then begin
             Curr.Free;
             cmd_err(erUnexpectedEof);
             LoadProcs := False;
             exit;
           end;
           SetLength(TPSInternalProcRec(Curr).FExportDecl, L3);
-          if not read(TPSInternalProcRec(Curr).FExportDecl[1], L3) then begin
+          if not read(TPSInternalProcRec(Curr).FExportDecl[1], L3*SizeOf(TbtChar)) then begin
             Curr.Free;
             cmd_err(erUnexpectedEof);
             LoadProcs := False;
@@ -2979,6 +3772,8 @@ var
         if not ReadAttributes(Curr.Attributes) then
         begin
           Curr.Free;
+          if ExEx = erNoError then
+            CMD_Err(erCustomError, TbtString('Failed LoadProcs, ReadAttributes'));
           LoadProcs := False;
           exit;
         end;
@@ -2995,39 +3790,39 @@ var
     Rec: TPSVar;
     Curr: PIfVariant;
   begin
-    LoadVars := True;
+    Result := True;
     for l := 0 to HDR.VarCount - 1 do begin
       if not read(Rec, SizeOf(Rec)) then begin
         cmd_err(erUnexpectedEof);
-        LoadVars := False;
+        Result := False;
         exit;
       end;
       if Rec.TypeNo >= HDR.TypeCount then begin
         cmd_err(erInvalidType);
-        LoadVars := False;
+        Result := False;
         exit;
       end;
       Curr := FGlobalVars.PushType(FTypes.Data^[Rec.TypeNo]);
       if Curr = nil then begin
         cmd_err(erInvalidType);
-        LoadVars := False;
+        Result := False;
         exit;
       end;
       if (Rec.Flags and 1) <> 0 then
       begin
-        if (not read(n, 4)) or (n < 0) or (n > Length(s) - Longint(Pos)) then begin
+        if not read(n, 4) then begin
           cmd_err(erUnexpectedEof);
-          LoadVars := False;
+          Result := False;
           exit;
         end;
         new(e);
         try
           SetLength(e^.FName, n);
-          if not Read(e^.FName[1], n) then
+          if not Read(e^.FName[1], n*SizeOf(TbtChar)) then
           begin
             dispose(e);
             cmd_err(erUnexpectedEof);
-            LoadVars := False;
+            Result := False;
             exit;
           end;
           e^.FNameHash := MakeHash(e^.FName);
@@ -3036,7 +3831,7 @@ var
         except
           dispose(e);
           cmd_err(erInvalidType);
-          LoadVars := False;
+          Result := False;
           exit;
         end;
       end;
@@ -3064,16 +3859,22 @@ begin
   if not LoadTypes then
   begin
     Clear;
+    if ExEx = erNoError then
+      CMD_Err(erCustomError, TbtString('Failed LoadTypes'));
     exit;
   end;
   if not LoadProcs then
   begin
     Clear;
+    if ExEx = erNoError then
+      CMD_Err(erCustomError, TbtString('Failed Define/Load Procs'));
     exit;
   end;
   if not LoadVars then
   begin
     Clear;
+    if ExEx = erNoError then
+      CMD_Err(erCustomError, TbtString('Failed LoadVars'));
     exit;
   end;
   if (HDR.MainProcNo >= FProcs.Count) and (HDR.MainProcNo <> InvalidVal)then begin
@@ -3105,10 +3906,6 @@ begin
     Result := False;
 end;
 
-procedure TPSExec.CMD_Err(EC: TPSError); // Error
-begin
-  CMD_Err3(ec, '', nil);
-end;
 
 procedure VNSetPointerTo(const Src: TPSVariantIFC; Data: Pointer; aType: TPSTypeRec);
 begin
@@ -3136,6 +3933,13 @@ end;
 function VNGetInt64(const Src: TPSVariantIFC): Int64;
 begin
   Result := PSGetInt64(Src.Dta, Src.aType);
+end;
+{$ENDIF}
+
+{$IFNDEF PS_NOUINT64}
+function VNGetUInt64(const Src: TPSVariantIFC): UInt64;
+begin
+  Result := PSGetUInt64(Src.Dta, Src.aType);
 end;
 {$ENDIF}
 
@@ -3192,7 +3996,9 @@ var
 begin
   PSSetInt64(Src.Dta, Src.aType, Dummy, Val);
 end;
+{$ENDIF}
 
+{$IFNDEF PS_NOINT64}
 procedure VNSetUInt64(const Src: TPSVariantIFC; const Val: UInt64);
 var
   Dummy: Boolean;
@@ -3232,11 +4038,11 @@ end;
 function VNGetString(const Src: TPSVariantIFC): String;
 begin
   {$IFNDEF PS_NOWIDESTRING}
-    {$IFDEF DELPHI2009UP}
-    Result := VNGetUnicodeString(Src);
-    {$ELSE}
-    Result := VNGetAnsiString(Src);
-    {$ENDIF}
+      {$if SizeOf(TbtChar)=1}
+      Result := VNGetAnsiString(Src);
+      {$else}
+      Result := VNGetUnicodeString(Src);
+      {$ifend}
   {$ELSE}
   Result := VNGetAnsiString(Src);
   {$ENDIF}
@@ -3245,11 +4051,11 @@ end;
 procedure VNSetString(const Src: TPSVariantIFC; const Val: String);
 begin
   {$IFNDEF PS_NOWIDESTRING}
-    {$IFDEF DELPHI2009UP}
-    VNSetUnicodeString(Src, Val);
-    {$ELSE}
+    {$if SizeOf(TbtChar)=1}
     VNSetAnsiString(Src, Val);
-    {$ENDIF}
+    {$else}
+    VNSetUnicodeString(Src, Val);
+    {$ifend}
   {$ELSE}
   VNSetAnsiString(Src, Val);
   {$ENDIF}
@@ -3281,6 +4087,13 @@ end;
 function VGetInt64(const Src: PIFVariant): Int64;
 begin
   Result := PSGetInt64(@PPSVariantData(src).Data, src.FType);
+end;
+{$ENDIF}
+
+{$IFNDEF PS_NOUINT64}
+function VGetUInt64(const Src: PIFVariant): UInt64;
+begin
+  Result := PSGetUInt64(@PPSVariantData(src).Data, src.FType);
 end;
 {$ENDIF}
 
@@ -3345,6 +4158,15 @@ begin
 end;
 {$ENDIF}
 
+{$IFNDEF PS_NOINT64}
+procedure VSetUInt64(const Src: PIFVariant; const Val: UInt64);
+var
+  Dummy: Boolean;
+begin
+  PSSetUInt64(@PPSVariantData(src).Data, src.FType, Dummy, Val);
+end;
+{$ENDIF}
+
 procedure VSetReal(const Src: PIFVariant; const Val: Extended);
 var
   Dummy: Boolean;
@@ -3376,7 +4198,7 @@ end;
 function VGetString(const Src: PIFVariant): String;
 begin
   {$IFNDEF PS_NOWIDESTRING}
-    {$IFDEF DELPHI2009UP}
+    {$IFDEF UNICODE}
     Result := PSGetUnicodeString(@PPSVariantData(src).Data, src.FType);
     {$ELSE}
     Result := PSGetAnsiString(@PPSVariantData(src).Data, src.FType);
@@ -3391,7 +4213,7 @@ var
   Dummy: Boolean;
 begin
   {$IFNDEF PS_NOWIDESTRING}
-    {$IFDEF DELPHI2009UP}
+    {$IFDEF UNICODE}
     PSSetUnicodeString(@PPSVariantData(src).Data, src.FType, Dummy, Val);
     {$ELSE}
     PSSetAnsiString(@PPSVariantData(src).Data, src.FType, Dummy, Val);
@@ -3417,13 +4239,9 @@ begin
   PSSetUnicodeString(@PPSVariantData(src).Data, src.FType, Dummy, Val);
 end;
 
-
-{$ENDIF}
-
-{$IFNDEF PS_NOWIDESTRING}
 function VarToWideStr(const Data: Variant): tbtunicodestring;
 begin
-  if not VarIsNull(Data) then
+  if not (VarIsEmpty(Data) or VarIsNull(Data)) then
     Result := Data
   else
     Result := '';
@@ -3445,14 +4263,18 @@ begin
     btS16: Result := tbts16(src^);
     btU32: Result := tbtu32(src^);
     btS32: Result := tbts32(src^);
-  {$IFNDEF PS_NOINT64}
+{$IFNDEF PS_NOINT64}
     btS64: Result := tbts64(src^);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
     btU64: Result := tbtu64(src^);
 {$ENDIF}
     btChar: Result := Ord(tbtchar(Src^));
+    btAnsiChar: Result := Ord(TbtAnsiChar(Src^));
 {$IFNDEF PS_NOWIDESTRING}    btWideChar: Result := Ord(tbtwidechar(Src^));{$ENDIF}
     btVariant:
-      case VarType(Variant(Src^)) of
+//      case VarType(Variant(Src^)) of
+      case TVarData(Variant(Src^)).VType of
         varString:
           if Length(VarToStr(Variant(Src^))) = 1 then
             Result := Ord(VarToStr(Variant(Src^))[1])
@@ -3468,6 +4290,7 @@ begin
        else
         Result := Variant(src^);
        end;
+    btSet: Result := tbtU8(Src^);
     else raise Exception.Create(RPS_TypeMismatch);
   end;
 end;
@@ -3500,7 +4323,6 @@ begin
   end;
 end;
 
-
 {$IFNDEF PS_NOINT64}
 function PSGetInt64(Src: Pointer; aType: TPSTypeRec): Int64;
 begin
@@ -3520,16 +4342,22 @@ begin
     btS64: Result := tbts64(src^);
     btU64: Result := tbtu64(src^);
     btChar: Result := Ord(tbtchar(Src^));
+    btAnsiChar: Result := Ord(TbtAnsiChar(Src^));
 {$IFNDEF PS_NOWIDESTRING}
     btWideChar: Result := Ord(tbtwidechar(Src^));
 {$ENDIF}
 {$IFDEF DELPHI6UP}
     btVariant:   Result := Variant(src^);
 {$ENDIF}
+    {$IFDEF CPUX64}
+    btPointer, btPChar, btClass, btInterface {$IFNDEF PS_NOWIDESTRING},btPWideChar{$ENDIF}: Result := tbtS64(Src^);
+    {$ENDIF CPUX64}
     else raise Exception.Create(RPS_TypeMismatch);
   end;
 end;
+{$ENDIF}
 
+{$IFNDEF PS_NOUINT64}
 function PSGetUInt64(Src: Pointer; aType: TPSTypeRec): UInt64;
 begin
   if aType.BaseType = btPointer then
@@ -3548,6 +4376,7 @@ begin
     btS64: Result := tbts64(src^);
     btU64: Result := tbtu64(src^);
     btChar: Result := Ord(tbtchar(Src^));
+    btAnsiChar: Result := Ord(TbtAnsiChar(Src^));
 {$IFNDEF PS_NOWIDESTRING}
     btWideChar: Result := Ord(tbtwidechar(Src^));
 {$ENDIF}
@@ -3574,10 +4403,8 @@ begin
     btS16: Result := tbts16(src^);
     btU32: Result := tbtu32(src^);
     btS32: Result := tbts32(src^);
-{$IFNDEF PS_NOINT64}
-    btS64: Result := tbts64(src^);
-    btU64: Result := tbtu64(src^);
-{$ENDIF}
+{$IFNDEF PS_NOINT64}    btS64: Result := tbts64(src^);{$ENDIF}
+{$IFNDEF PS_NOUINT64}    btu64: Result := tbtu64(src^);{$ENDIF}
     btSingle: Result := tbtsingle(Src^);
     btDouble: Result := tbtdouble(Src^);
     btExtended: Result := tbtextended(Src^);
@@ -3602,10 +4429,8 @@ begin
     btS16: Result := tbts16(src^);
     btU32: Result := tbtu32(src^);
     btS32: Result := tbts32(src^);
-  {$IFNDEF PS_NOINT64}
-    btS64: Result := tbts64(src^);
-    btU64: Result := tbtu64(src^);
-  {$ENDIF}
+{$IFNDEF PS_NOINT64} btS64: Result := tbts64(src^);{$ENDIF}
+{$IFNDEF PS_NOUINT64} btU64: Result := tbtu64(src^);{$ENDIF}
     btSingle: Result := tbtsingle(Src^);
     btDouble: Result := tbtdouble(Src^);
     btExtended: Result := tbtextended(Src^);
@@ -3631,11 +4456,10 @@ begin
     btS16: Result := tbts16(src^);
     btU32: Result := tbtu32(src^);
     btS32: Result := tbts32(src^);
-{$IFNDEF PS_NOINT64}
-    btS64: Result := tbts64(src^);
-    btU64: Result := tbtu64(src^);
-{$ENDIF}
+{$IFNDEF PS_NOINT64} btS64: Result := tbts64(src^);{$ENDIF}
+{$IFNDEF PS_NOUINT64} btU64: Result := tbtu64(src^);{$ENDIF}
     btChar: Result := Ord(tbtchar(Src^));
+    btAnsiChar: Result := Ord(TbtAnsiChar(Src^));
 {$IFNDEF PS_NOWIDESTRING}    btWideChar: Result := Ord(tbtwidechar(Src^));{$ENDIF}
     btVariant: Result := Variant(src^);
     else raise Exception.Create(RPS_TypeMismatch);
@@ -3647,7 +4471,7 @@ var Res : tbtString;
 begin
   Res := PSGetAnsiString(Src,aType);
   if Length(Res) > 0 then
-    Result := Res[{$IFDEF DELPHI2009UP}Low(Res){$ELSE}1{$ENDIF}]
+    Result := Res[{$IFDEF UNICODE}Low(Res){$ELSE}1{$ENDIF}]
   else
     Result := #0;
 end;
@@ -3663,8 +4487,14 @@ begin
   case aType.BaseType of
     btU8: Result := tbtchar(tbtu8(src^));
     btChar: Result := tbtchar(Src^);
-    btPchar: Result := pansichar(src^);
-{$IFNDEF PS_NOWIDESTRING}    btWideChar: Result := tbtString(tbtwidechar(Src^));{$ENDIF}
+    btPchar: Result := tbtString(TbtPChar(src^));
+    btAnsiChar: Result := tbtString(TbtAnsiChar(Src^));
+    btPAnsiChar: Result := tbtString(TbtAnsiString(PAnsiChar(Src^)));
+    btAnsiString: Result := tbtString(TbtAnsiString(src^));
+{$IFNDEF PS_NOWIDESTRING}
+    btWideChar: Result := tbtString(tbtwidechar(Src^));
+    btPWideChar: Result := tbtString(WideString(PWideChar(Src^)));
+{$ENDIF}
     btString: Result := tbtstring(src^);
 {$IFNDEF PS_NOWIDESTRING}
     btUnicodeString: result := tbtString(tbtUnicodestring(src^));
@@ -3674,7 +4504,19 @@ begin
   end;
 end;
 {$IFNDEF PS_NOWIDESTRING}
+function PSGetWideChar(Src: Pointer; aType: TPSTypeRec): TbtWideChar;
+var Res : tbtWideString;
+begin
+  Res := PSGetWideString(Src,aType);
+  if Length(Res) > 0 then
+    Result := Res[{$IFDEF UNICODE}Low(Res){$ELSE}1{$ENDIF}]
+  else
+    Result := #0;
+end;
+
 function PSGetWideString(Src: Pointer; aType: TPSTypeRec): tbtWideString;
+var
+  n: integer;
 begin
   if aType.BaseType = btPointer then
   begin
@@ -3685,18 +4527,48 @@ begin
   case aType.BaseType of
     btU8: Result := chr(tbtu8(src^));
     btU16: Result := widechar(src^);
+    btU32, btS32: Result := tbtWideString(WideChar(Word(tbtU32(Src^))));
+    {$IFNDEF PS_NOINT64}
+    btS64: Result := tbtWideString(WideChar(Word(tbtS64(Src^))));
+    {$ENDIF !PS_NOINT64}
+    {$IFNDEF PS_NOUINT64}
+    btU64: Result := tbtWideString(WideChar(Word(tbtU64(Src^))));
+    {$ENDIF !PS_NOUINT64}
     btChar: Result := tbtwidestring(tbtchar(Src^));
-    btPchar: Result := tbtwidestring(pansichar(src^));
+    btPchar: Result := tbtwidestring(TbtPChar(src^));
+    btAnsiChar: Result := tbtwidestring(TbtAnsiChar(Src^));
+    btPAnsiChar: Result := tbtwidestring(TbtAnsiString(PAnsiChar(Src^)));
+    btAnsiString: Result := tbtwidestring(TbtAnsiString(Src^));
+    btPWideChar: Result := tbtWideString(WideString(PWideChar(Src^)));
     btWideChar: Result := tbtwidechar(Src^);
     btString: Result := tbtwidestring(tbtstring(src^));
     btWideString: Result := tbtwidestring(src^);
     btVariant:   Result := Variant(src^);
     btUnicodeString: result := tbtUnicodeString(src^);
+    btArray: begin
+      if IsIntType(TPSTypeRec_Array(aType).FArrayType.FBaseType) then
+      begin // autocopy Array Of IntType into WideString
+        n := PSDynArrayGetLength(Pointer(Src^), aType);
+        n := n * {elSize:}LongInt(TPSTypeRec_Array(aType).FArrayType.FRealSize);
+        n := n div 2;
+        SetLength(Result, n);
+        if n > 0 then
+        begin
+          n := n * 2;
+          // TODO: ? analyze/remove first BOM: {#$FEFF, "UNICODE MARKER (BOM)"}
+          Move({src:}Pointer(@(PDynArrayRec(Pointer(NativeUInt(NativeInt(Src^) -SizeOf(TDynArrayRecHeader)))).datas))^, Pointer(Result)^, n);
+        end;
+      end
+      else raise Exception.Create(RPS_TypeMismatch);
+    end;
+    btStaticArray: raise Exception.Create(RPS_TypeMismatch);
     else raise Exception.Create(RPS_TypeMismatch);
   end;
 end;
 
 function PSGetUnicodeString(Src: Pointer; aType: TPSTypeRec): tbtunicodestring;
+var
+  n: integer;
 begin
   if aType.BaseType = btPointer then
   begin
@@ -3707,13 +4579,43 @@ begin
   case aType.BaseType of
     btU8: Result := chr(tbtu8(src^));
     btU16: Result := widechar(src^);
+    btU32, btS32: Result := TbtUnicodeString(WideChar(Word(tbtU32(Src^))));
+    {$IFNDEF PS_NOINT64}
+    btS64: Result := TbtUnicodeString(WideChar(Word(tbtS64(Src^))));
+    {$ENDIF !PS_NOINT64}
+    {$IFNDEF PS_NOUINT64}
+    btU64: Result := TbtUnicodeString(WideChar(Word(tbtU64(Src^))));
+    {$ENDIF !PS_NOUINT64}
     btChar: Result := tbtunicodestring(tbtchar(Src^));
-    btPchar: Result := tbtunicodestring(pansichar(src^));
-    btWideChar: Result := tbtwidechar(Src^);
+    btPChar: Result := TbtUnicodeString(TbtString(TbtPChar(Src^)));
+    btAnsiChar: Result := tbtunicodestring(TbtAnsiChar(Src^));
+    btPAnsiChar: Result := tbtunicodestring(TbtAnsiString(PAnsiChar(Src^)));
+    btAnsiString: Result := tbtunicodestring(TbtAnsiString(Src^));
     btString: Result := tbtunicodestring(tbtstring(src^));
+    {$IFNDEF PS_NOWIDESTRING}
+    btWideChar: Result := WideChar(Src^);
+    btPWideChar: Result := TbtUnicodeString(WideString(PWideChar(src^)));
     btWideString: Result := tbtwidestring(src^);
+    {$ENDIF}
     btVariant:   Result := Variant(src^);
     btUnicodeString: result := tbtUnicodeString(src^);
+    btArray: begin 
+      if IsIntType(TPSTypeRec_Array(aType).FArrayType.FBaseType) then
+      begin // autocopy Array Of IntType into WideString
+        n := PSDynArrayGetLength(Pointer(Src^), aType);
+        n := n * {elSize:}LongInt(TPSTypeRec_Array(aType).FArrayType.FRealSize);
+        n := n div 2; // elSize := TPSTypeRec_Array(aType).ArrayType.RealSize;
+        SetLength(Result, n);
+        if n > 0 then
+        begin
+          n := n * 2;
+          // TODO: ? analyze/remove first BOM: {#$FEFF, "UNICODE MARKER (BOM)"}
+          Move({src:}Pointer(@(PDynArrayRec(Pointer(NativeUInt(NativeInt(Src^) -SizeOf(TDynArrayRecHeader)))).datas))^, Pointer(Result)^, n);
+        end;
+      end
+      else raise Exception.Create(RPS_TypeMismatch);
+    end;
+    btStaticArray: raise Exception.Create(RPS_TypeMismatch);
     else raise Exception.Create(RPS_TypeMismatch);
   end;
 end;
@@ -3741,11 +4643,10 @@ begin
       end;
     btU32: tbtu32(src^) := Val;
     btS32: tbts32(src^) := Val;
-{$IFNDEF PS_NOINT64}
-    btS64: tbts64(src^) := Val;
-    btU64: tbtu64(src^) := Val;
-{$ENDIF}
+{$IFNDEF PS_NOINT64}    btS64: tbts64(src^) := Val;{$ENDIF}
+{$IFNDEF PS_NOUINT64}    btU64: tbtu64(src^) := Val;{$ENDIF}
     btChar: tbtchar(Src^) := tbtChar(Val);
+    btAnsiChar: TbtAnsiChar(Src^) := TbtAnsiChar(Val);
 {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtwidechar(Src^) := tbtwidechar(Val);{$ENDIF}
     btSingle: tbtSingle(src^) := Val;
     btDouble: tbtDouble(src^) := Val;
@@ -3783,6 +4684,7 @@ begin
     btS64: tbts64(src^) := Val;
     btU64: tbtu64(src^) := Val;
     btChar: tbtchar(Src^) := tbtChar(Val);
+    btAnsiChar: TbtAnsiChar(Src^) := TbtAnsiChar(Val);
 {$IFNDEF PS_NOWIDESTRING}
     btWideChar: tbtwidechar(Src^) := tbtwidechar(Val);
 {$ENDIF}
@@ -3803,47 +4705,92 @@ begin
     else ok := false;
   end;
 end;
+{$ENDIF}
 
-procedure PSSetUInt64(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: UInt64);
+{$IFNDEF PS_NOINT64}
+procedure PSSetuInt64(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: UInt64);
 begin
   if (Src = nil) or (aType = nil) then begin Ok := false; exit; end;
   if aType.BaseType = btPointer then
   begin
-    aType := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+    atype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
     Src := Pointer(Src^);
-    if (Src = nil) or (aType = nil) then begin Ok := false; exit; end;
+    if (src = nil) or (aType = nil) then begin Ok := false; exit; end;
   end;
   case aType.BaseType of
-    btU8: tbtu8(Src^) := Val;
-    btS8: tbts8(Src^) := Val;
-    btU16: tbtu16(Src^) := Val;
-    btS16: tbts16(Src^) := Val;
-    btU32: tbtu32(Src^) := Val;
-    btS32: tbts32(Src^) := Val;
-    btS64: tbts64(Src^) := Val;
-    btU64: tbtu64(Src^) := Val;
+    btU8: tbtu8(src^) := Val;
+    btS8: tbts8(src^) := Val;
+    btU16: tbtu16(src^) := Val;
+    btS16: tbts16(src^) := Val;
+    btU32: tbtu32(src^) := Val;
+    btS32: tbts32(src^) := Val;
+    btS64: tbts64(src^) := Val;
+    btU64: tbtu64(src^) := Val;
     btChar: tbtchar(Src^) := tbtChar(Val);
+    btAnsiChar: TbtAnsiChar(Src^) := TbtAnsiChar(Val);
 {$IFNDEF PS_NOWIDESTRING}
     btWideChar: tbtwidechar(Src^) := tbtwidechar(Val);
 {$ENDIF}
-    btSingle: tbtSingle(Src^) := Val;
-    btDouble: tbtDouble(Src^) := Val;
-    btCurrency: tbtCurrency(Src^) := Val;
-    btExtended: tbtExtended(Src^) := Val;
+    btSingle: tbtSingle(src^) := Val;
+    btDouble: tbtDouble(src^) := Val;
+    btCurrency: tbtCurrency(src^) := Val;
+    btExtended: tbtExtended(src^) := Val;
 {$IFDEF DELPHI6UP}
     btVariant:
       begin
         try
-          Variant(Src^) := Val;
+          Variant(src^) := Val;
         except
           Ok := false;
         end;
       end;
 {$ENDIF}
-    else Ok := false;
+    else ok := false;
   end;
 end;
+{$ENDIF}
 
+{$IFNDEF PS_NOUINT64}
+procedure PSSetuUInt64(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: UInt64);
+begin
+  if (Src = nil) or (aType = nil) then begin Ok := false; exit; end;
+  if aType.BaseType = btPointer then
+  begin
+    atype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+    Src := Pointer(Src^);
+    if (src = nil) or (aType = nil) then begin Ok := false; exit; end;
+  end;
+  case aType.BaseType of
+    btU8: tbtu8(src^) := Val;
+    btS8: tbts8(src^) := Val;
+    btU16: tbtu16(src^) := Val;
+    btS16: tbts16(src^) := Val;
+    btU32: tbtu32(src^) := Val;
+    btS32: tbts32(src^) := Val;
+    btS64: tbts64(src^) := Val;
+    btU64: tbtu64(src^) := Val;
+    btChar: tbtchar(Src^) := tbtChar(Val);
+    btAnsiChar: TbtAnsiChar(Src^) := TbtAnsiChar(Val);
+{$IFNDEF PS_NOWIDESTRING}
+    btWideChar: tbtwidechar(Src^) := tbtwidechar(Val);
+{$ENDIF}
+    btSingle: tbtSingle(src^) := Val;
+    btDouble: tbtDouble(src^) := Val;
+    btCurrency: tbtCurrency(src^) := Val;
+    btExtended: tbtExtended(src^) := Val;
+{$IFDEF DELPHI6UP}
+    btVariant:
+      begin
+        try
+          Variant(src^) := Val;
+        except
+          Ok := false;
+        end;
+      end;
+{$ENDIF}
+    else ok := false;
+  end;
+end;
 {$ENDIF}
 
 procedure PSSetReal(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: Extended);
@@ -3920,11 +4867,10 @@ begin
       end;
     btU32: tbtu32(src^) := Val;
     btS32: tbts32(src^) := Val;
-{$IFNDEF PS_NOINT64}
-    btS64: tbts64(src^) := Val;
-    btU64: tbtu64(src^) := Val;
-{$ENDIF}
+{$IFNDEF PS_NOINT64}    btS64: tbts64(src^) := Val;{$ENDIF}
+{$IFNDEF PS_NOUINT64}    btU64: tbtu64(src^) := Val;{$ENDIF}
     btChar: tbtchar(Src^) := tbtChar(Val);
+    btAnsiChar: TbtAnsiChar(Src^) := TbtAnsiChar(Val);
 {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtwidechar(Src^) := tbtwidechar(Val);{$ENDIF}
     btSingle: tbtSingle(src^) := Val;
     btDouble: tbtDouble(src^) := Val;
@@ -3954,11 +4900,13 @@ begin
   end;
   case aType.BaseType of
     btString: tbtstring(src^) := val;
-    btChar: if AnsiString(val) <> '' then tbtchar(src^) := AnsiString(val)[1];
+    btChar: if val <> '' then TbtChar(Src^) := Val[1];
+    btAnsiString: TbtAnsiString(src^) := TbtAnsiString(val);
+    btAnsiChar: if val <> '' then TbtAnsiChar(Src^) := TbtAnsiChar(Val[1]);
 {$IFNDEF PS_NOWIDESTRING}
-    btUnicodeString: tbtunicodestring(src^) := tbtUnicodeString(AnsiString(val));
-    btWideString: tbtwidestring(src^) := tbtwidestring(AnsiString(val));
-    btWideChar: if AnsiString(val) <> '' then tbtwidechar(src^) := tbtwidechar(AnsiString(val)[1]);
+    btUnicodeString: tbtunicodestring(src^) := tbtUnicodeString(val);
+    btWideString: tbtwidestring(src^) := tbtwidestring(val);
+    btWideChar: if val <> '' then tbtwidechar(src^) := tbtwidechar(val[1]);
     {$ENDIF}
     btVariant:
       begin
@@ -3985,6 +4933,8 @@ begin
     btChar: if val <> '' then tbtchar(src^) := tbtChar(val[1]);
     btWideChar: if val <> '' then tbtwidechar(src^) := val[1];
     btString: tbtstring(src^) := tbtString(val);
+    btAnsiString: TbtAnsiString(src^) := TbtAnsiString(val);
+    btAnsiChar: if val <> '' then TbtAnsiChar(src^) := TbtAnsiChar(val[1]);
     btWideString: tbtwidestring(src^) := val;
     btUnicodeString: tbtunicodestring(src^) := val;
     btVariant:
@@ -4012,6 +4962,8 @@ begin
     btChar: if val <> '' then tbtchar(src^) := tbtChar(val[1]);
     btWideChar: if val <> '' then tbtwidechar(src^) := val[1];
     btString: tbtstring(src^) := tbtString(val);
+    btAnsiString: TbtAnsiString(src^) := TbtAnsiString(val);
+    btAnsiChar: if val <> '' then TbtAnsiChar(src^) := TbtAnsiChar(val[1]);
     btWideString: tbtwidestring(src^) := val;
     btUnicodeString: tbtunicodestring(src^) := val;
     btVariant:
@@ -4030,7 +4982,7 @@ end;
 function PSGetString(Src: Pointer; aType: TPSTypeRec): string;
 begin
   {$IFNDEF PS_NOWIDESTRING}
-    {$IFDEF DELPHI2009UP}
+    {$IFDEF UNICODE}
     result := PSGetUnicodeString(Src, aType);
     {$ELSE}
     result := PSGetAnsiString(Src, aType);
@@ -4043,7 +4995,7 @@ end;
 procedure PSSetString(Src: Pointer; aType: TPSTypeRec; var Ok: Boolean; const Val: String);
 begin
   {$IFNDEF PS_NOWIDESTRING}
-    {$IFDEF DELPHI2009UP}
+    {$IFDEF UNICODE}
     PSSetUnicodeString(Src, aType, Ok, Val);
     {$ELSE}
     PSSetAnsiString(Src, aType, Ok, Val);
@@ -4058,12 +5010,13 @@ function CopyArrayContents(dest, src: Pointer; Len: Longint; aType: TPSTypeRec):
 
 function CopyRecordContents(dest, src: Pointer; aType: TPSTypeRec_Record): Boolean;
 var
-  o, i: Longint;
+  i: Longint;
+  o: Cardinal;
 begin
   for i := 0 to aType.FieldTypes.Count -1 do
   begin
-    o := Longint(atype.RealFieldOffsets[i]);
-    if not CopyArrayContents(Pointer(IPointer(Dest)+Cardinal(o)), Pointer(IPointer(Src)+Cardinal(o)), 1, aType.FieldTypes[i]) then begin result := false; exit; end;
+    o := Cardinal(atype.RealFieldOffsets[i]);
+    if not CopyArrayContents(Pointer(IPointer(Dest)+o), Pointer(IPointer(Src)+o), 1, aType.FieldTypes[i]) then begin result := false; exit; end;
   end;
   Result := true;
 end;
@@ -4096,7 +5049,14 @@ var
 begin
   try
     case aType.BaseType of
-      btU8, btS8, btChar:
+      btChar:
+        for i := 0 to Len -1 do
+        begin
+          TbtChar(Dest^) := TbtChar(Src^);
+          Dest := Pointer(IPointer(Dest) + SizeOf(TbtChar));
+          Src := Pointer(IPointer(Src) + SizeOf(TbtChar));
+        end;
+      btU8, btS8, btAnsiChar:
         for i := 0 to Len -1 do
         begin
           tbtU8(Dest^) := tbtU8(Src^);
@@ -4123,7 +5083,7 @@ begin
           Dest := Pointer(IPointer(Dest) + PointerSize);
           Src := Pointer(IPointer(Src) + PointerSize);
         end;
-      btClass, btpchar:
+      btClass:
         for i := 0 to Len -1 do
         begin
           Pointer(Dest^) := Pointer(Src^);
@@ -4151,7 +5111,9 @@ begin
           Dest := Pointer(IPointer(Dest) + 8);
           Src := Pointer(IPointer(Src) + 8);
         end;
-      btU64:
+      {$ENDIF}
+      {$IFNDEF PS_NOUINT64}
+      btu64:
         for i := 0 to Len -1 do
         begin
           tbtu64(Dest^) := tbtu64(Src^);
@@ -4180,15 +5142,22 @@ begin
           Dest := Pointer(IPointer(Dest) + Sizeof(Variant));
           Src := Pointer(IPointer(Src) + Sizeof(Variant));
         end;
-      btString:
+      btString, btPChar:
         for i := 0 to Len -1 do
         begin
           tbtString(Dest^) := tbtString(Src^);
           Dest := Pointer(IPointer(Dest) + PointerSize);
           Src := Pointer(IPointer(Src) + PointerSize);
         end;
+      btAnsiString, btPAnsiChar:
+        for i := 0 to Len -1 do
+        begin
+          TbtAnsiString(Dest^) := TbtAnsiString(Src^);
+          Dest := Pointer(IPointer(Dest) + PointerSize);
+          Src := Pointer(IPointer(Src) + PointerSize);
+        end;
       {$IFNDEF PS_NOWIDESTRING}
-      btUnicodeString:
+      btUnicodeString, btPWideChar:
         for i := 0 to Len -1 do
         begin
           tbtunicodestring(Dest^) := tbtunicodestring(Src^);
@@ -4269,17 +5238,17 @@ begin
               IUnknown(Dest^).Release;
               IUnknown(Dest^) := nil;
             end;
-            {$ENDIF}
+            {$ENDIF !DELPHI3UP}
             IUnknown(Dest^) := IUnknown(Src^);
             {$IFNDEF DELPHI3UP}
             if IUnknown(Dest^) <> nil then
               IUnknown(Dest^).AddRef;
-            {$ENDIF}
+            {$ENDIF !DELPHI3UP}
             Dest := Pointer(IPointer(Dest) + PointerSize);
             Src := Pointer(IPointer(Src) + PointerSize);
           end;
         end;
-{$ENDIF}
+{$ENDIF !PS_NOINTERFACES}
       btPointer:
         begin
           if (Pointer(Pointer(IPointer(Dest)+PointerSize2)^) = nil) and (Pointer(Pointer(IPointer(Src)+PointerSize2)^) = nil) then
@@ -4333,8 +5302,10 @@ begin
 //      btResourcePointer = 15;
 //      btVariant = 16;
     else
+    begin
       Result := False;
       exit;
+    end;
     end;
   except
     Result := False;
@@ -4357,7 +5328,10 @@ end;
 function PSDynArrayGetLength(arr: Pointer; aType: TPSTypeRec): Longint;
 begin
   if aType.BaseType <> btArray then raise Exception.Create(RPS_InvalidArray);
-  if arr = nil then Result := 0 else result:=PDynArrayRec(PAnsiChar(arr) - SizeOf(TDynArrayRecHeader))^.header.{$IFDEF FPC}high + 1{$ELSE}length{$ENDIF FPC};
+  if arr = nil then
+    Result := 0
+  else
+    result:=PDynArrayRec(PAnsiChar(arr) - SizeOf(TDynArrayRecHeader))^.header.{$IFDEF FPC}high + 1{$ELSE}length{$ENDIF FPC};
 end;
 
 procedure PSDynArraySetLength(var arr: Pointer; aType: TPSTypeRec; NewLength: Longint);
@@ -4391,6 +5365,9 @@ begin
     darr^.header.high := NewLength  -1;
     {$ELSE}
     darr^.header.length := NewLength;
+    {$IFDEF CPUX64}
+    darr^.header._Padding := 0; //+Vizit0r
+    {$ENDIF}
     {$ENDIF}
     arr := @darr^.datas;
     for i := OldLen to NewLength -1 do
@@ -4433,10 +5410,11 @@ end;
 
 
 {$IFDEF FPC}
-{$DEFINE FPC_OR_KYLIX}
-{$ENDIF}
-{$IFDEF KYLIX}
-{$DEFINE FPC_OR_KYLIX}
+  {$DEFINE FPC_OR_KYLIX}
+{$ELSE}
+  {$IFDEF KYLIX}
+    {$DEFINE FPC_OR_KYLIX}
+  {$ENDIF}
 {$ENDIF}
 
 {$IFDEF FPC_OR_KYLIX}
@@ -4515,18 +5493,111 @@ begin
   end;
   AssignInterface(IUnknown(Dest), NewDest);
 end;
-{$ENDIF}
+{$ENDIF !DELPHI3UP}
 
-function TPSExec.SetVariantValue(dest, Src: Pointer; desttype, srctype: TPSTypeRec): Boolean;
+{$IFNDEF PS_NOINTERFACES}
+const
+  GUID_NULL: TGUID = '{00000000-0000-0000-0000-000000000000}';
+  IUnknown_GUID: TGUID = '{00000000-0000-0000-C000-000000000046}';
+
+// variant payload as IUnknown, no conversion (varAny/CORBA not supported)
+function VarToIInterface(const Value: TVarData; out Obj): Boolean;
+var
+  Intf: IUnknown absolute Obj;
+begin
+  Pointer(Obj) := nil;
+  case Value.VType of
+    varUnknown, varDispatch:
+      if Assigned(Value.VUnknown) then
+        Intf := IUnknown(Value.VUnknown);
+    varUnknown + varByRef, varDispatch + varByRef:
+      if Assigned(Value.VPointer) then
+        Intf := IUnknown(PPointer(Value.VPointer)^);
+  end;
+  Result := Assigned(Intf);
+end;
+
+// assign a Variant to an interface slot, casting to the destination GUID via
+// QueryInterface; empty/nil variants assign nil when AllowEmptyAssign
+function AssignIInterfaceFromVariant(var Dest: IUnknown; const Src: Variant;
+  const DestGuid: TGUID; AllowEmptyAssign: Boolean = True): Boolean;
+var
+  iObj: IUnknown;
+begin
+  Dest := nil;
+  case TVarData(Src).VType of
+    varEmpty, varNull:
+      begin
+        Result := AllowEmptyAssign;
+        Exit;
+      end;
+    varDispatch, varUnknown:
+      if TVarData(Src).VUnknown = nil then
+      begin
+        Result := AllowEmptyAssign;
+        Exit;
+      end;
+  end;
+  if VarToIInterface(TVarData(Src), iObj) then
+  begin
+    // GUID-less destinations (IUnknown or script interfaces declared without
+    // a GUID) get the reference as-is, everything else must support the GUID
+    if IsEqualGUID(DestGuid, IUnknown_GUID) or IsEqualGUID(DestGuid, GUID_NULL) then
+      Dest := iObj
+    else if iObj.QueryInterface(DestGuid, Dest) <> 0 then
+      Dest := nil;
+  end;
+  Result := Dest <> nil;
+end;
+
+// assign between interface slots of different declared types (cast via
+// QueryInterface); same GUID-less fallback as above
+function AssignIntfFromIntf(var Dest: IUnknown; const Src: IUnknown;
+  const DestGuid: TGUID; AllowNilAssign: Boolean = True): Boolean;
+begin
+  Dest := nil;
+  if Src = nil then
+  begin
+    Result := AllowNilAssign;
+    Exit;
+  end;
+  if IsEqualGUID(DestGuid, IUnknown_GUID) or IsEqualGUID(DestGuid, GUID_NULL) then
+    Dest := Src
+  else if Src.QueryInterface(DestGuid, Dest) <> 0 then
+    Dest := nil;
+  Result := Dest <> nil;
+end;
+
+// 'Cannot cast an interface' plus the target's name (or GUID when unnamed)
+function PSIntfCastErrorMsg(const BaseMsg: TbtString; DestType: TPSTypeRec): TbtString;
+begin
+  Result := BaseMsg;
+  if DestType.ExportName <> '' then
+    Result := Result + TbtString(' ') + DestType.ExportName
+  else
+    Result := Result + TbtString(' ') + TbtString(GUIDToString(TPSTypeRec_Interface(DestType).Guid));
+end;
+{$ENDIF !PS_NOINTERFACES}
+
+function TPSExec.SetVariantValue(dest, Src: Pointer; desttype, srctype: TPSTypeRec; sd: PPSResultData = nil): Boolean;
 var
   Tmp: TObject;
   tt: TPSVariantPointer;
+  dest_ArrayType: TPSTypeRec;
+  n, len, elSize: Longint;
+  ps: Pointer;
 begin
   Result := True;
   try
     case desttype.BaseType of
       btSet:
         begin
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
           if desttype = srctype then
             Move(Src^, Dest^, TPSTypeRec_Set(desttype).aByteSize)
           else
@@ -4545,12 +5616,20 @@ begin
             if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
           end;
           case srctype.BaseType of
-            btu32:
+            btu32, bts32:
               begin
                 tbtu32(Dest^) := tbtu32(Src^);
                 Pointer(Pointer(IPointer(Dest)+PointerSize)^) := nil;
                 Pointer(Pointer(IPointer(Dest)+PointerSize2)^) := nil;
               end;
+            {$IFDEF CPUX64}{$IFNDEF PS_NOINT64}
+            bts64: begin
+              Pointer(Dest^) := Pointer(Src^); // TODO: ?: Pointer(Dest^) := Pointer(bts64(Src^));
+            end;
+            {$ENDIF PS_NOINT64}{$ENDIF CPUX64}
+            btPointer: begin
+              Pointer(Dest^) := Pointer(Src^);
+            end;
             btProcPtr:
               begin
                 tbtu32(Dest^) := tbtu32(Src^);
@@ -4575,15 +5654,16 @@ begin
             btS16: tbtu32(Dest^) := tbts16(src^);
             btU32: tbtu32(Dest^) := tbtu32(src^);
             btS32: tbtu32(Dest^) := tbts32(src^);
-          {$IFNDEF PS_NOINT64}
-            btS64: tbtu32(Dest^) := tbts64(src^);
-            btU64: tbtu32(Dest^) := tbtu64(src^);
-          {$ENDIF}
+        {$IFNDEF PS_NOINT64} btS64: tbtu32(Dest^) := tbts64(src^);{$ENDIF}
+        {$IFNDEF PS_NOUINT64} btU64: tbtu32(Dest^) := tbtu64(src^);{$ENDIF}
             btChar: tbtu32(Dest^) := Ord(tbtchar(Src^));
+            btAnsiChar: tbtu32(Dest^) := Ord(TbtAnsiChar(Src^));
         {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtu32(Dest^) := Ord(tbtwidechar(Src^));{$ENDIF}
             btVariant: tbtu32(Dest^) := Variant(src^);
-            {$IFNDEF CPU64}
+            {$IFDEF CPU32}
             // see below
+            btPointer, btPChar, btInterface,
+            {$IFNDEF PS_NOWIDESTRING}btPWideChar,{$ENDIF}
             btClass: tbtu32(Dest^) := tbtu32(src^);
             {$ENDIF}
             else raise Exception.Create(RPS_TypeMismatch);
@@ -4604,15 +5684,16 @@ begin
             btS16: tbts32(Dest^) := tbts16(src^);
             btU32: tbts32(Dest^) := tbtu32(src^);
             btS32: tbts32(Dest^) := tbts32(src^);
-          {$IFNDEF PS_NOINT64}
-            btS64: tbts32(Dest^) := tbts64(src^);
-            btU64: tbts32(Dest^) := tbtu64(src^);
-          {$ENDIF}
+        {$IFNDEF PS_NOINT64} btS64: tbts32(Dest^) := tbts64(src^);{$ENDIF}
+        {$IFNDEF PS_NOUINT64} btU64: tbts32(Dest^) := tbtu64(src^);{$ENDIF}
             btChar: tbts32(Dest^) := Ord(tbtchar(Src^));
+            btAnsiChar: tbts32(Dest^) := Ord(TbtAnsiChar(Src^));
         {$IFNDEF PS_NOWIDESTRING}  btWideChar: tbts32(Dest^) := Ord(tbtwidechar(Src^));{$ENDIF}
             btVariant: tbts32(Dest^) := Variant(src^);
-            {$IFNDEF CPU64}
+            {$IFDEF CPU32}
             // nx change start - allow assignment of class
+            btPointer, btPChar, btInterface,
+            {$IFNDEF PS_NOWIDESTRING}btPWideChar,{$ENDIF}
             btClass: tbts32(Dest^) := tbts32(src^);
             // nx change end
             {$ENDIF}
@@ -4636,17 +5717,20 @@ begin
             btU32: tbts64(Dest^) := tbtu32(src^);
             btS32: tbts64(Dest^) := tbts32(src^);
             btS64: tbts64(Dest^) := tbts64(src^);
-            btU64: tbts64(Dest^) := tbtu64(src^);
+            {$IFNDEF PS_NOUINT64} btU64: tbts64(Dest^) := tbtu64(src^);{$ENDIF}
             btChar: tbts64(Dest^) := Ord(tbtchar(Src^));
+            btAnsiChar: tbts64(Dest^) := Ord(TbtAnsiChar(Src^));
         {$IFNDEF PS_NOWIDESTRING}  btWideChar: tbts64(Dest^) := Ord(tbtwidechar(Src^));{$ENDIF}
             btVariant: tbts64(Dest^) := Variant(src^);
-            {$IFDEF CPU64}
+            {$IFDEF CPUX64}
             // see above
             btClass: tbts64(Dest^) := tbtu64(src^);
             {$ENDIF}
             else raise Exception.Create(RPS_TypeMismatch);
           end;
         end;
+      {$ENDIF}
+      {$IFNDEF PS_NOUINT64}
       btU64:
         begin
           if srctype.BaseType = btPointer then
@@ -4662,12 +5746,13 @@ begin
             btS16: tbtu64(Dest^) := tbts16(src^);
             btU32: tbtu64(Dest^) := tbtu32(src^);
             btS32: tbtu64(Dest^) := tbts32(src^);
-            btS64: tbtu64(Dest^) := tbts64(src^);
+            {$IFNDEF PS_NOINT64} btS64: tbtu64(Dest^) := tbts64(src^);{$ENDIF}
             btU64: tbtu64(Dest^) := tbtu64(src^);
             btChar: tbtu64(Dest^) := Ord(tbtchar(Src^));
+            btAnsiChar: tbtu64(Dest^) := Ord(TbtAnsiChar(Src^));
         {$IFNDEF PS_NOWIDESTRING}  btWideChar: tbtu64(Dest^) := Ord(tbtwidechar(Src^));{$ENDIF}
             btVariant: tbtu64(Dest^) := Variant(src^);
-            {$IFDEF CPU64}
+            {$IFDEF CPUX64}
             // see above
             btClass: tbtu64(Dest^) := tbtu64(src^);
             {$ENDIF}
@@ -4690,10 +5775,8 @@ begin
             btS16: tbtsingle(Dest^) := tbts16(src^);
             btU32: tbtsingle(Dest^) := tbtu32(src^);
             btS32: tbtsingle(Dest^) := tbts32(src^);
-          {$IFNDEF PS_NOINT64}
-            btS64: tbtsingle(Dest^) := tbts64(src^);
-            btU64: tbtsingle(Dest^) := tbtu64(src^);
-          {$ENDIF}
+        {$IFNDEF PS_NOINT64}    btS64: tbtsingle(Dest^) := tbts64(src^);{$ENDIF}
+        {$IFNDEF PS_NOUINT64}    btU64: tbtsingle(Dest^) := tbtu64(src^);{$ENDIF}
             btSingle: tbtsingle(Dest^) := tbtsingle(Src^);
             btDouble: tbtsingle(Dest^) := tbtdouble(Src^);
             btExtended: tbtsingle(Dest^) := tbtextended(Src^);
@@ -4717,15 +5800,22 @@ begin
             btS16: tbtdouble(Dest^) := tbts16(src^);
             btU32: tbtdouble(Dest^) := tbtu32(src^);
             btS32: tbtdouble(Dest^) := tbts32(src^);
-          {$IFNDEF PS_NOINT64}
-            btS64: tbtdouble(Dest^) := tbts64(src^);
-            btU64: tbtdouble(Dest^) := tbtu64(src^);
-          {$ENDIF}
+        {$IFNDEF PS_NOINT64}    btS64: tbtdouble(Dest^) := tbts64(src^);{$ENDIF}
+        {$IFNDEF PS_NOUINT64}    btU64: tbtdouble(Dest^) := tbtu64(src^);{$ENDIF}
             btSingle: tbtdouble(Dest^) := tbtsingle(Src^);
             btDouble: tbtdouble(Dest^) := tbtdouble(Src^);
             btExtended: tbtdouble(Dest^) := tbtextended(Src^);
             btCurrency: tbtdouble(Dest^) := tbtcurrency(Src^);
             btVariant:  tbtdouble(Dest^) := Variant(src^);
+            {$IFDEF CPUX64}
+            btPointer, btPChar, btClass, btInterface
+            {$IFNDEF PS_NOWIDESTRING},btPWideChar{$ENDIF}:
+              TbtDouble(Dest^) := NativeUInt(Pointer(Src^));
+            {$ELSE}
+            btPointer, btPChar, btClass, btInterface
+            {$IFNDEF PS_NOWIDESTRING},btPWideChar{$ENDIF}:
+              TbtDouble(Dest^) := TbtU32(Src^);
+            {$ENDIF ~CPUX64}
             else raise Exception.Create(RPS_TypeMismatch);
           end;
 
@@ -4745,30 +5835,85 @@ begin
             btS16: tbtextended(Dest^) := tbts16(src^);
             btU32: tbtextended(Dest^) := tbtu32(src^);
             btS32: tbtextended(Dest^) := tbts32(src^);
-          {$IFNDEF PS_NOINT64}
-            btS64: tbtextended(Dest^) := tbts64(src^);
-            btU64: tbtextended(Dest^) := tbtu64(src^);
-          {$ENDIF}
+        {$IFNDEF PS_NOINT64}    btS64: tbtextended(Dest^) := tbts64(src^);{$ENDIF}
+        {$IFNDEF PS_NOUINT64}    btU64: tbtextended(Dest^) := tbtu64(src^);{$ENDIF}
             btSingle: tbtextended(Dest^) := tbtsingle(Src^);
             btDouble: tbtextended(Dest^) := tbtdouble(Src^);
             btExtended: tbtextended(Dest^) := tbtextended(Src^);
             btCurrency: tbtextended(Dest^) := tbtcurrency(Src^);
             btVariant:  tbtextended(Dest^) := Variant(src^);
+            {$IFDEF CPUX64}
+            btPointer, btPChar, btClass, btInterface
+            {$IFNDEF PS_NOWIDESTRING}
+            ,btPWideChar
+            {$ENDIF}:
+              TbtExtended(Dest^) := NativeUInt(Pointer(Src^));
+            {$ELSE}
+            btPointer, btPChar, btClass, btInterface
+            {$IFNDEF PS_NOWIDESTRING}
+            ,btPWideChar
+            {$ENDIF}:
+              TbtExtended(Dest^) := TbtU32(Src^);
+            {$ENDIF}
             else raise Exception.Create(RPS_TypeMismatch);
           end;
         end;
       btCurrency: tbtcurrency(Dest^) := PSGetCurrency(Src, srctype);
-      btPChar: pansichar(dest^) := pansichar(PSGetAnsiString(Src, srctype));
+      btPChar:
+        // the slot owns a managed string; its payload pointer IS the P-Char value
+        tbtstring(dest^) := PSGetAnsiString(Src, srcType);
       btString:
         tbtstring(dest^) := PSGetAnsiString(Src, srctype);
       btChar: tbtchar(dest^) := PSGetAnsiChar(Src, srctype);
+      btAnsiChar: TbtAnsiChar(dest^) := TbtAnsiChar(PSGetAnsiChar(Src, srctype));
+      btAnsiString:
+        begin
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
+        case srctype.BaseType of
+          btAnsiString: TbtAnsiString(dest^) := TbtAnsiString(Src^);
+          btAnsiChar: TbtAnsiString(dest^) := TbtAnsiChar(Src^);
+          btPAnsiChar: TbtAnsiString(dest^) := TbtAnsiString(PAnsiChar(Src^));
+          else TbtAnsiString(dest^) := TbtAnsiString(
+            {$IFNDEF PS_NOWIDESTRING}PSGetUnicodeString(Src, srctype){$ELSE}PSGetAnsiString(Src, srctype){$ENDIF});
+        end;
+        end;
+      btPAnsiChar: begin
+        // the slot owns a managed Ansi string; payload pointer IS the P-Char value
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
+        case srctype.BaseType of
+          btAnsiString: TbtAnsiString(Dest^) := TbtAnsiString(Src^);
+          btAnsiChar: TbtAnsiString(Dest^) := TbtAnsiChar(Src^);
+          btPAnsiChar: TbtAnsiString(Dest^) := TbtAnsiString(PAnsiChar(Src^));
+          else TbtAnsiString(Dest^) := TbtAnsiString(
+            {$IFNDEF PS_NOWIDESTRING}PSGetUnicodeString(Src, srctype){$ELSE}PSGetAnsiString(Src, srctype){$ENDIF});
+        end;
+      end;
       {$IFNDEF PS_NOWIDESTRING}
+      btPWideChar:
+        // the slot owns a managed string; its payload pointer IS the P-Char value
+        tbtunicodestring(dest^) := PSGetUnicodeString(Src, srcType);
       btWideString: tbtwidestring(dest^) := PSGetWideString(Src, srctype);
       btUnicodeString: tbtUnicodeString(dest^) := PSGetUnicodeString(Src, srctype);
-      btWideChar: tbtwidechar(dest^) := widechar(PSGetUInt(Src, srctype));
+      btWideChar: TbtWideChar(dest^) := PSGetWideChar(Src, srcType); // OLD: widechar(PSGetUInt(Src, srctype));
       {$ENDIF}
       btStaticArray:
         begin
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
           if desttype <> srctype then
             Result := False
           else
@@ -4776,7 +5921,45 @@ begin
         end;
       btArray:
         begin
-          if (srctype.BaseType = btStaticArray) and (TPSTypeRec_Array(desttype).ArrayType = TPSTypeRec_Array(srctype).ArrayType) then
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
+          dest_ArrayType := TPSTypeRec_Array(desttype).ArrayType;
+          if IsStringOrCharType(srctype.BaseType) and IsIntType(dest_ArrayType.BaseType) then
+          begin
+            // autocopy StrType into Array Of IntType; counterpart of the
+            // "autocopy Array Of IntType into WideString" in PSGetWideString
+            len := 0;
+            ps := nil;
+            if Src <> nil then
+            begin
+              case srctype.BaseType of
+                btChar: begin len := SizeOf(TbtChar); ps := Src; end;
+                btPChar: begin len := Length(TbtString(TbtPChar(Src^))) * SizeOf(TbtChar); ps := Pointer(Src^); end;
+                btString: begin len := Length(TbtString(Src^)) * SizeOf(TbtChar); ps := Pointer(Src^); end;
+                btAnsiChar: begin len := 1; ps := Src; end;
+                btPAnsiChar: begin len := Length(TbtAnsiString(PAnsiChar(Src^))); ps := Pointer(Src^); end;
+                btAnsiString: begin len := Length(TbtAnsiString(Src^)); ps := Pointer(Src^); end;
+                {$IFNDEF PS_NOWIDESTRING}
+                btWideChar: begin len := 2; ps := Src; end;
+                btPWideChar: begin len := 2 * Length(TbtWideString(PWideChar(Src^))); ps := Pointer(Src^); end;
+                btWideString: begin len := 2 * Length(TbtWideString(Src^)); ps := Pointer(Src^); end;
+                btUnicodeString: begin len := 2 * Length(TbtUnicodeString(Src^)); ps := Pointer(Src^); end;
+                {$ENDIF !PS_NOWIDESTRING}
+              end;
+            end;
+            elSize := dest_ArrayType.RealSize;
+            n := len div elSize;
+            PSDynArraySetLength(Pointer(Dest^), desttype, n);
+            if (n > 0) and (ps <> nil) then
+              Move(ps^,
+                Pointer(@(PDynArrayRec(Pointer(NativeUInt(NativeInt(dest^) -SizeOf(TDynArrayRecHeader)))).datas))^,
+                n * elSize);
+          end
+          else if (srctype.BaseType = btStaticArray) and (TPSTypeRec_Array(desttype).ArrayType = TPSTypeRec_Array(srctype).ArrayType) then
           begin
             PSDynArraySetLength(Pointer(Dest^), desttype, TPSTypeRec_StaticArray(srctype).Size);
             CopyArrayContents(Pointer(dest^), Src, TPSTypeRec_StaticArray(srctype).Size, TPSTypeRec_StaticArray(srctype).ArrayType);
@@ -4795,6 +5978,12 @@ begin
         end;
       btRecord:
         begin
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
           if desttype <> srctype then
             Result := False
           else
@@ -4825,15 +6014,25 @@ begin
         end;
       btClass:
         begin
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
           if srctype.BaseType = btClass then
             TObject(Dest^) := TObject(Src^)
           else
           if srctype.BaseType = btVariant then
+            {$IFDEF CPUX64}
+            TbtU64(Dest^) := Variant(Src^)
+            {$ELSE}
             TbtU32(Dest^) := Variant(Src^)
+            {$ENDIF}
           else
           // nx change start
-          if (srctype.BaseType in {$IFDEF CPU64} [btU64, btS64] {$ELSE} [btU32, btS32] {$ENDIF}) then
-            {$IFDEF CPU64} TbtU64(Dest^) := TbtU64(Src^) {$ELSE} TbtU32(Dest^) := TbtU32(Src^) {$ENDIF}
+          if (srctype.BaseType in {$IFDEF CPUX64} [btU64, btS64] {$ELSE} [btU32, btS32] {$ENDIF}) then
+            {$IFDEF CPUX64} TbtU64(Dest^) := TbtU64(Src^) {$ELSE} TbtU32(Dest^) := TbtU32(Src^) {$ENDIF}
           else
           // nx change end
             Result := False;
@@ -4841,6 +6040,12 @@ begin
 {$IFNDEF PS_NOINTERFACES}
       btInterface:
         begin
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
           if Srctype.BaseType = btVariant then
           begin
             if desttype.ExportName = 'IDISPATCH' then
@@ -4851,7 +6056,13 @@ begin
               AssignIDispatchFromVariant(IDispatch(Dest^), Variant(Src^));
               {$ENDIF}
             end else
+            {$IFDEF Delphi3UP}
+            if not AssignIInterfaceFromVariant(IUnknown(Dest^), Variant(Src^),
+              TPSTypeRec_Interface(desttype).Guid) then
+              raise Exception.Create(string(PSIntfCastErrorMsg(TbtString(RPS_CannotCastInterface), desttype)));
+            {$ELSE}
               Result := False;
+            {$ENDIF}
 {$IFDEF Delphi3UP}
           end else
           if srctype.BaseType = btClass then
@@ -4859,21 +6070,28 @@ begin
             if (TObject(Src^) = nil) or not TObject(Src^).GetInterface(TPSTypeRec_Interface(desttype).Guid, IUnknown(Dest^)) then
             begin
               Result := false;
-              Cmd_Err(erInterfaceNotSupported);
+              Cmd_Err(erInterfaceNotSupported, PSIntfCastErrorMsg(TbtString(RPS_CannotCastInterface), desttype));
               exit;
             end;
 {$ENDIF}
           end else if srctype.BaseType = btInterface then
           begin
-            {$IFNDEF Delphi3UP}
+            {$IFDEF Delphi3UP}
+            // same declared type (or nil source): plain assignment, otherwise
+            // cast to the destination interface via QueryInterface
+            if (Pointer(Src^) = nil) or
+               IsEqualGUID(TPSTypeRec_Interface(srctype).Guid, TPSTypeRec_Interface(desttype).Guid) then
+              IUnknown(Dest^) := IUnknown(Src^)
+            else if not AssignIntfFromIntf(IUnknown(Dest^), IUnknown(Src^),
+              TPSTypeRec_Interface(desttype).Guid) then
+              raise Exception.Create(string(PSIntfCastErrorMsg(TbtString(RPS_CannotCastInterface), desttype)));
+            {$ELSE}
             if IUnknown(Dest^) <> nil then
             begin
               IUnknown(Dest^).Release;
               IUnknown(Dest^) := nil;
             end;
-            {$ENDIF}
             IUnknown(Dest^) := IUnknown(Src^);
-            {$IFNDEF Delphi3UP}
             if IUnknown(Dest^) <> nil then
               IUnknown(Dest^).AddRef;
             {$ENDIF}
@@ -4904,32 +6122,31 @@ begin
       begin
         Result := False;
         ExceptionProc(EPSException(tmp).ProcNo, EPSException(tmp).ProcPos, erCustomError, tbtString(EPSException(tmp).Message), nil);
-        Tmp.Free;
         exit;
       end else
       if Tmp is EDivByZero then
       begin
         Result := False;
-        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
       if Tmp is EZeroDivide then
       begin
         Result := False;
-        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
       if Tmp is EMathError then
       begin
         Result := False;
-        CMD_Err3(erMathError, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erMathError, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
     end;
     if (tmp <> nil) and (Tmp is Exception) then
-      CMD_Err3(erException, tbtString(Exception(Tmp).Message), Tmp)
+      CMD_Err(erException, tbtString(Exception(Tmp).Message), Tmp)
     else
-      CMD_Err3(erException, '', Tmp);
+      CMD_Err(erException, '', Tmp);
     Result := False;
   end;
 end;
@@ -4942,7 +6159,7 @@ var
   R: TPSRuntimeClassImporter;
   cc: TPSRuntimeClass;
 begin
-  if Obj = nil then
+  if (Obj = nil) or (Obj.ClassType = nil) then
   begin
     Result := false;
     exit;
@@ -5004,6 +6221,8 @@ var
       btS32: tbts32(Into^) := Longint(b);
       {$IFNDEF PS_NOINT64}
         btS64: tbts64(Into^) := Longint(b);
+      {$ENDIF}
+      {$IFNDEF PS_NOUINT64}
         btU64: tbtu64(Into^) := Cardinal(b);
       {$ENDIF}
       btVariant: Variant(Into^) := b;
@@ -5022,6 +6241,11 @@ begin
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) >= PSGetAnsiString(Var2, var2type)
+            {$IFNDEF PS_NOWIDESTRING}
+            else if (var2Type.BaseType = btWideString) 
+                    or (Var2Type.BaseType = btPWideChar) then
+              b := TbtWideChar(tbtu16(var1^)) >= PSGetWideString(Var2, var2type)
+            {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) >= PSGetUInt(Var2, var2type);
             btS8: b := tbts8(var1^) >= PSGetInt(Var2, var2type);
@@ -5047,10 +6271,8 @@ begin
                   btSingle: B := psGetReal(Var1, var1Type) >= tbtsingle(var2^);
                   btExtended: B := psGetReal(Var1, var1Type) >= tbtExtended(var2^);
                   btCurrency: b := PSGetReal(Var1, var1type) >= tbtcurrency(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: b := tbts32(var1^) >= tbts64(Var2^);
-                    btU64: b := tbts32(var1^) >= tbtu64(Var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) >= tbts64(Var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) >= tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) >= Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) >= Ord(tbtwidechar(Var2^));{$ENDIF}
                   btVariant: b := tbts32(var1^) >= Variant(Var2^);
@@ -5063,13 +6285,18 @@ begin
             btExtended: b := tbtextended(var1^) >= PSGetReal(Var2, var2type);
             {$IFNDEF PS_NOINT64}
             btS64: b := tbts64(var1^) >= PSGetInt64(Var2, var2type);
+            {$ENDIF}
+            {$IFNDEF PS_NOUINT64}
             btU64: b := tbtu64(var1^) >= PSGetUInt64(Var2, var2type);
             {$ENDIF}
             btPChar,btString: b := tbtstring(var1^) >= PSGetAnsiString(Var2, var2type);
+            btAnsiChar: b := TbtAnsiChar(var1^) >= TbtAnsiString(PSGetAnsiString(Var2, var2type));
+            btPAnsiChar, btAnsiString: b := TbtAnsiString(var1^) >= TbtAnsiString(PSGetAnsiString(Var2, var2type));
             btChar: b := tbtchar(var1^) >= PSGetAnsiString(Var2, var2type);
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: b := tbtwidechar(var1^) >= PSGetWideString(Var2, var2type);
             btWideString: b := tbtwidestring(var1^) >= PSGetWideString(Var2, var2type);
+            btPWideChar, // slot owns a tbtunicodestring
             btUnicodeString: b := tbtUnicodestring(var1^) >= PSGetUnicodeString(Var2, var2type);
             {$ENDIF}
             btVariant:
@@ -5103,6 +6330,10 @@ begin
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) <= PSGetAnsiString(Var2, var2type)
+            {$IFNDEF PS_NOWIDESTRING}
+            else if (var2Type.BaseType = btWideString) or (Var2Type.BaseType = btPWideChar) then
+              b := TbtWideChar(tbtu16(var1^)) <= PSGetWideString(Var2, var2type)
+            {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) <= PSGetUInt(Var2, var2type);
             btS8: b := tbts8(var1^) <= PSGetInt(Var2, var2type);
@@ -5128,10 +6359,8 @@ begin
                   btSingle: B := psGetReal(Var1, var1Type) <= tbtsingle(var2^);
                   btExtended: B := psGetReal(Var1, var1Type) <= tbtExtended(var2^);
                   btCurrency: b := PSGetReal(Var1, var1type) <= tbtcurrency(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: b := tbts32(var1^) <= tbts64(Var2^);
-                    btU64: b := tbts32(var1^) <= tbtu64(Var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) <= tbts64(Var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) <= tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) <= Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) <= Ord(tbtwidechar(Var2^));{$ENDIF}
                   btVariant: b := tbts32(var1^) <= Variant(Var2^);
@@ -5143,13 +6372,18 @@ begin
             btExtended: b := tbtextended(var1^) <= PSGetReal(Var2, var2type);
             {$IFNDEF PS_NOINT64}
             btS64: b := tbts64(var1^) <= PSGetInt64(Var2, var2type);
+            {$ENDIF}
+            {$IFNDEF PS_NOUINT64}
             btU64: b := tbtu64(var1^) <= PSGetUInt64(Var2, var2type);
             {$ENDIF}
             btPChar,btString: b := tbtstring(var1^) <= PSGetAnsiString(Var2, var2type);
+            btAnsiChar: b := TbtAnsiChar(var1^) <= TbtAnsiString(PSGetAnsiString(Var2, var2type));
+            btPAnsiChar, btAnsiString: b := TbtAnsiString(var1^) <= TbtAnsiString(PSGetAnsiString(Var2, var2type));
             btChar: b := tbtchar(var1^) <= PSGetAnsiString(Var2, var2type);
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: b := tbtwidechar(var1^) <= PSGetWideString(Var2, var2type);
             btWideString: b := tbtwidestring(var1^) <= PSGetWideString(Var2, var2type);
+            btPWideChar, // slot owns a tbtunicodestring
             btUnicodeString: b := tbtUnicodestring(var1^) <= PSGetUnicodeString(Var2, var2type);
             {$ENDIF}
             btVariant:
@@ -5183,6 +6417,10 @@ begin
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) > PSGetAnsiString(Var2, var2type)
+            {$IFNDEF PS_NOWIDESTRING}
+            else if (var2Type.BaseType = btWideString) or (Var2Type.BaseType = btPWideChar) then
+              b := TbtWideChar(tbtu16(var1^)) > PSGetWideString(Var2, var2type)
+            {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) > PSGetUInt(Var2, var2type);
             btS8: b := tbts8(var1^) > PSGetInt(Var2, var2type);
@@ -5208,10 +6446,8 @@ begin
                   btSingle: B := psGetReal(Var1, var1Type) > tbtsingle(var2^);
                   btExtended: B := psGetReal(Var1, var1Type) > tbtExtended(var2^);
                   btCurrency: b := PSGetReal(Var1, var1type) > tbtcurrency(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: b := tbts32(var1^) > tbts64(Var2^);
-                    btU64: b := tbts32(var1^) > tbtu64(Var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) > tbts64(Var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) > tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) > Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) > Ord(tbtwidechar(Var2^));{$ENDIF}
                   btVariant: b := tbts32(var1^) > Variant(Var2^);
@@ -5223,13 +6459,18 @@ begin
             btCurrency: b := tbtcurrency(var1^) > PSGetCurrency(Var2, var2type);
             {$IFNDEF PS_NOINT64}
             btS64: b := tbts64(var1^) > PSGetInt64(Var2, var2type);
+            {$ENDIF}
+            {$IFNDEF PS_NOINT64}
             btU64: b := tbtu64(var1^) > PSGetUInt64(Var2, var2type);
             {$ENDIF}
             btPChar,btString: b := tbtstring(var1^) > PSGetAnsiString(Var2, var2type);
+            btAnsiChar: b := TbtAnsiChar(var1^) > TbtAnsiString(PSGetAnsiString(Var2, var2type));
+            btPAnsiChar, btAnsiString: b := TbtAnsiString(var1^) > TbtAnsiString(PSGetAnsiString(Var2, var2type));
             btChar: b := tbtchar(var1^) > PSGetAnsiString(Var2, var2type);
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: b := tbtwidechar(var1^) > PSGetWideString(Var2, var2type);
             btWideString: b := tbtwidestring(var1^) > PSGetWideString(Var2, var2type);
+            btPWideChar, // slot owns a tbtunicodestring
             btUnicodeString: b := tbtUnicodestring(var1^) > PSGetUnicodeString(Var2, var2type);
             {$ENDIF}
             btVariant:
@@ -5256,6 +6497,10 @@ begin
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) < PSGetAnsiString(Var2, var2type)
+            {$IFNDEF PS_NOWIDESTRING}
+            else if (var2Type.BaseType = btWideString) or (Var2Type.BaseType = btPWideChar) then
+              b := TbtWideChar(tbtu16(var1^)) < PSGetWideString(Var2, var2type)
+            {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) < PSGetUInt(Var2, var2type);
             btS8: b := tbts8(var1^) < PSGetInt(Var2, var2type);
@@ -5281,10 +6526,8 @@ begin
                   btSingle: B := psGetReal(Var1, var1Type) < tbtsingle(var2^);
                   btExtended: B := psGetReal(Var1, var1Type) < tbtExtended(var2^);
                   btCurrency: b := PSGetReal(Var1, var1type) < tbtcurrency(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: b := tbts32(var1^) < tbts64(Var2^);
-                    btU64: b := tbts32(var1^) < tbtu64(Var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) < tbts64(Var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) < tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) < Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) < Ord(tbtwidechar(Var2^));{$ENDIF}
                   btVariant: b := tbts32(var1^) < Variant(Var2^);
@@ -5296,13 +6539,18 @@ begin
             btExtended: b := tbtextended(var1^) < PSGetReal(Var2, var2type);
             {$IFNDEF PS_NOINT64}
             btS64: b := tbts64(var1^) < PSGetInt64(Var2, var2type);
+            {$ENDIF}
+            {$IFNDEF PS_NOINT64}
             btU64: b := tbtu64(var1^) < PSGetUInt64(Var2, var2type);
             {$ENDIF}
             btPChar,btString: b := tbtstring(var1^) < PSGetAnsiString(Var2, var2type);
+            btAnsiChar: b := TbtAnsiChar(var1^) < TbtAnsiString(PSGetAnsiString(Var2, var2type));
+            btPAnsiChar, btAnsiString: b := TbtAnsiString(var1^) < TbtAnsiString(PSGetAnsiString(Var2, var2type));
             btChar: b := tbtchar(var1^) < PSGetAnsiString(Var2, var2type);
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: b := tbtwidechar(var1^) < PSGetWideString(Var2, var2type);
             btWideString: b := tbtwidestring(var1^) < PSGetWideString(Var2, var2type);
+            btPWideChar, // slot owns a tbtunicodestring
             btUnicodeString: b := tbtUnicodestring(var1^) < PSGetUnicodeString(Var2, var2type);
             {$ENDIF}
             btVariant:
@@ -5343,6 +6591,11 @@ begin
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) <> PSGetAnsiString(Var2, var2type)
+            {$IFNDEF PS_NOWIDESTRING}
+            else if (var2Type.BaseType = btWideString)
+              or (Var2Type.BaseType = btPWideChar) then
+              b := TbtWideChar(tbtu16(var1^)) <> PSGetWideString(Var2, var2type)
+            {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) <> PSGetUInt(Var2, var2type);
             btS8: b := tbts8(var1^) <> PSGetInt(Var2, var2type);
@@ -5379,10 +6632,8 @@ begin
                   btSingle: B := psGetReal(Var1, var1Type) <> tbtsingle(var2^);
                   btExtended: B := psGetReal(Var1, var1Type) <> tbtExtended(var2^);
                   btCurrency: b := PSGetReal(Var1, var1type) <> tbtcurrency(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: b := tbts32(var1^) <> tbts64(Var2^);
-                    btU64: b := tbts32(var1^) <> tbtu64(Var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) <> tbts64(Var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) <> tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) <> Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) <> Ord(tbtwidechar(Var2^));{$ENDIF}
                   btVariant: b := tbts32(var1^) <> Variant(Var2^);
@@ -5393,14 +6644,19 @@ begin
             btExtended: b := tbtextended(var1^) <> PSGetReal(Var2, var2type);
             btCurrency: b := tbtcurrency(var1^) <> PSGetCurrency(Var2, var2type);
             btPChar,btString: b := tbtstring(var1^) <> PSGetAnsiString(Var2, var2type);
+            btAnsiChar: b := TbtAnsiChar(var1^) <> TbtAnsiString(PSGetAnsiString(Var2, var2type));
+            btPAnsiChar, btAnsiString: b := TbtAnsiString(var1^) <> TbtAnsiString(PSGetAnsiString(Var2, var2type));
             {$IFNDEF PS_NOINT64}
             btS64: b := tbts64(var1^) <> PSGetInt64(Var2, var2type);
+            {$ENDIF}
+            {$IFNDEF PS_NOUINT64}
             btU64: b := tbtu64(var1^) <> PSGetUInt64(Var2, var2type);
             {$ENDIF}
             btChar: b := tbtchar(var1^) <> PSGetAnsiString(Var2, var2type);
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: b := tbtwidechar(var1^) <> PSGetWideString(Var2, var2type);
             btWideString: b := tbtwidestring(var1^) <> PSGetWideString(Var2, var2type);
+            btPWideChar, // slot owns a tbtunicodestring
             btUnicodeString: b := tbtUnicodeString(var1^) <> PSGetUnicodeString(Var2, var2type);
             {$ENDIF}
             btVariant:
@@ -5458,6 +6714,11 @@ begin
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) = PSGetAnsiString(Var2, var2type)
+            {$IFNDEF PS_NOWIDESTRING}
+            else if (var2Type.BaseType = btWideString)
+              or (Var2Type.BaseType = btPWideChar) then
+              b := TbtWideChar(tbtu16(var1^)) = PSGetWideString(Var2, var2type)
+            {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) = PSGetUInt(Var2, var2type);
             btS8: b := tbts8(var1^) = PSGetInt(Var2, var2type);
@@ -5494,10 +6755,8 @@ begin
                   btSingle: B := psGetReal(Var1, var1Type) = tbtsingle(var2^);
                   btExtended: B := psGetReal(Var1, var1Type) = tbtExtended(var2^);
                   btCurrency: b := PSGetReal(Var1, var1type) = tbtcurrency(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: b := tbts32(var1^) = tbts64(Var2^);
-                    btU64: b := tbts32(var1^) = tbtu64(Var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) = tbts64(Var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) = tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) = Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) = Ord(tbtwidechar(Var2^));{$ENDIF}
                   btVariant: b := tbts32(var1^) = Variant(Var2^);
@@ -5508,14 +6767,19 @@ begin
             btExtended: b := tbtextended(var1^) = PSGetReal(Var2, var2type);
             btCurrency: b := tbtcurrency(var1^) = PSGetCurrency(Var2, var2type);
             btPchar, btString: b := tbtstring(var1^) = PSGetAnsiString(Var2, var2type);
+            btAnsiChar: b := TbtAnsiChar(var1^) = TbtAnsiString(PSGetAnsiString(Var2, var2type));
+            btPAnsiChar, btAnsiString: b := TbtAnsiString(var1^) = TbtAnsiString(PSGetAnsiString(Var2, var2type));
             {$IFNDEF PS_NOINT64}
             btS64: b := tbts64(var1^) = PSGetInt64(Var2, var2type);
+            {$ENDIF}
+            {$IFNDEF PS_NOUINT64}
             btU64: b := tbtu64(var1^) = PSGetUInt64(Var2, var2type);
             {$ENDIF}
             btChar: b := tbtchar(var1^) = PSGetAnsiString(Var2, var2type);
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: b := tbtwidechar(var1^) = PSGetWideString(Var2, var2type);
             btWideString: b := tbtwidestring(var1^) = PSGetWideString(Var2, var2type);
+            btPWideChar, // slot owns a tbtunicodestring
             btUnicodeString: b := tbtUnicodestring(var1^) = PSGetUnicodeString(Var2, var2type);
             {$ENDIF}
             btVariant:
@@ -5560,6 +6824,11 @@ begin
           if var2Type.BaseType = btSet then
           begin
             Cmd := PSGetUInt(var1, var1type);
+            if not Result then
+            begin
+              CMD_Err(erTypeMismatch);
+              exit;
+            end;
             if Cmd >= Cardinal(TPSTypeRec_Set(var2Type).aBitSize) then
             begin
               cmd_Err(erOutofRecordRange);
@@ -5625,39 +6894,39 @@ begin
       begin
         Result := False;
         ExceptionProc(EPSException(tmp).ProcNo, EPSException(tmp).ProcPos, erCustomError, tbtString(EPSException(tmp).Message), nil);
-        Tmp.Free;
         exit;
       end else
       if Tmp is EDivByZero then
       begin
         Result := False;
-        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
       if Tmp is EZeroDivide then
       begin
         Result := False;
-        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
       if Tmp is EMathError then
       begin
         Result := False;
-        CMD_Err3(erMathError, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erMathError, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
     end;
     if (tmp <> nil) and (Tmp is Exception) then
-      CMD_Err3(erException, tbtString(Exception(Tmp).Message), Tmp)
+      CMD_Err(erException, tbtString(Exception(Tmp).Message), Tmp)
     else
-      CMD_Err3(erException, '', Tmp);
+      CMD_Err(erException, '', Tmp);
     Result := False;
   end;
 end;
 
 function VarIsFloat(const V: Variant): Boolean;
 begin
-  Result := VarType(V) in [varSingle, varDouble, varCurrency];
+//  Result := VarType(V) in [varSingle, varDouble, varCurrency];
+  Result := TVarData(V).VType in [varSingle, varDouble, varCurrency];
 end;
 
 function TPSExec.DoCalc(var1, Var2: Pointer; var1Type, var2type: TPSTypeRec; CalcType: Cardinal): Boolean;
@@ -5691,10 +6960,8 @@ begin
                   btS16: tbtU32(var1^) := tbtU32(var1^) + cardinal(longint(tbts16(var2^)));
                   btU32: tbtU32(var1^) := tbtU32(var1^) + tbtu32(var2^);
                   btS32: tbtU32(var1^) := tbtU32(var1^) + cardinal(tbts32(var2^));
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtU32(var1^) := tbtU32(var1^) + tbts64(var2^);
-                    btU64: tbtU32(var1^) := tbtU32(var1^) + tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbtU32(var1^) := tbtU32(var1^) + tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbtU32(var1^) := tbtU32(var1^) + tbtu64(var2^);{$ENDIF}
                   btChar: tbtU32(var1^) := tbtU32(var1^) +  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtU32(var1^) := tbtU32(var1^) + Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbtU32(var1^) := tbtU32(var1^) + Variant(var2^);
@@ -5716,10 +6983,8 @@ begin
                   btS16: tbts32(var1^) := tbts32(var1^) + tbts16(var2^);
                   btU32: tbts32(var1^) := tbts32(var1^) + Longint(tbtu32(var2^));
                   btS32: tbts32(var1^) := tbts32(var1^) + tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbts32(var1^) := tbts32(var1^) + tbts64(var2^);
-                    btU64: tbts32(var1^) := tbts32(var1^) + tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbts32(var1^) := tbts32(var1^) + tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := tbts32(var1^) + tbtu64(var2^);{$ENDIF}
                   btChar: tbts32(var1^) := tbts32(var1^) +  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbts32(var1^) := tbts32(var1^) + Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbts32(var1^) := tbts32(var1^) + Variant(var2^);
@@ -5728,6 +6993,8 @@ begin
               end;
            {$IFNDEF PS_NOINT64}
             btS64:  tbts64(var1^) := tbts64(var1^) + PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64:  tbtu64(var1^) := tbtu64(var1^) + PSGetUInt64(var2, var2type);
            {$ENDIF}
             btSingle:
@@ -5745,10 +7012,8 @@ begin
                   btS16: tbtsingle(var1^) := tbtsingle(var1^) + tbts16(var2^);
                   btU32: tbtsingle(var1^) := tbtsingle(var1^) + tbtu32(var2^);
                   btS32: tbtsingle(var1^) := tbtsingle(var1^) + tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtsingle(var1^) := tbtsingle(var1^) + tbts64(var2^);
-                    btU64: tbtsingle(var1^) := tbtsingle(var1^) + tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtsingle(var1^) := tbtsingle(var1^) + tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtsingle(var1^) := tbtsingle(var1^) + tbtu64(var2^);{$ENDIF}
                   btSingle: tbtsingle(var1^) := tbtsingle(var1^) + tbtsingle(var2^);
                   btDouble: tbtsingle(var1^) := tbtsingle(var1^) + tbtdouble(var2^);
                   btExtended: tbtsingle(var1^) := tbtsingle(var1^) + tbtextended(var2^);
@@ -5772,10 +7037,8 @@ begin
                   btS16: tbtdouble(var1^) := tbtdouble(var1^) + tbts16(var2^);
                   btU32: tbtdouble(var1^) := tbtdouble(var1^) + tbtu32(var2^);
                   btS32: tbtdouble(var1^) := tbtdouble(var1^) + tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtdouble(var1^) := tbtdouble(var1^) + tbts64(var2^);
-                    btU64: tbtdouble(var1^) := tbtdouble(var1^) + tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtdouble(var1^) := tbtdouble(var1^) + tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtdouble(var1^) := tbtdouble(var1^) + tbtu64(var2^);{$ENDIF}
                   btSingle: tbtdouble(var1^) := tbtdouble(var1^) + tbtsingle(var2^);
                   btDouble: tbtdouble(var1^) := tbtdouble(var1^) + tbtdouble(var2^);
                   btExtended: tbtdouble(var1^) := tbtdouble(var1^) + tbtextended(var2^);
@@ -5799,10 +7062,8 @@ begin
                   btS16: tbtcurrency(var1^) := tbtcurrency(var1^) + tbts16(var2^);
                   btU32: tbtcurrency(var1^) := tbtcurrency(var1^) + tbtu32(var2^);
                   btS32: tbtcurrency(var1^) := tbtcurrency(var1^) + tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) + tbts64(var2^);
-                    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) + tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) + tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) + tbtu64(var2^);{$ENDIF}
                   btSingle: tbtcurrency(var1^) := tbtcurrency(var1^) + tbtsingle(var2^);
                   btDouble: tbtcurrency(var1^) := tbtcurrency(var1^) + tbtdouble(var2^);
                   btExtended: tbtcurrency(var1^) := tbtcurrency(var1^) + tbtextended(var2^);
@@ -5826,10 +7087,8 @@ begin
                   btS16: tbtextended(var1^) := tbtextended(var1^) + tbts16(var2^);
                   btU32: tbtextended(var1^) := tbtextended(var1^) + tbtu32(var2^);
                   btS32: tbtextended(var1^) := tbtextended(var1^) + tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtextended(var1^) := tbtextended(var1^) + tbts64(var2^);
-                    btU64: tbtextended(var1^) := tbtextended(var1^) + tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtextended(var1^) := tbtextended(var1^) + tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtextended(var1^) := tbtextended(var1^) + tbtu64(var2^);{$ENDIF}
                   btSingle: tbtextended(var1^) := tbtextended(var1^) + tbtsingle(var2^);
                   btDouble: tbtextended(var1^) := tbtextended(var1^) + tbtdouble(var2^);
                   btExtended: tbtextended(var1^) := tbtextended(var1^) + tbtextended(var2^);
@@ -5839,10 +7098,12 @@ begin
                 end;
               end;
             btPchar, btString: tbtstring(var1^) := tbtstring(var1^) + PSGetAnsiString(Var2, var2type);
+            btAnsiString: TbtAnsiString(var1^) := TbtAnsiString(var1^) + TbtAnsiString(PSGetAnsiString(Var2, var2type));
             btChar: tbtchar(var1^) := tbtchar(ord(tbtchar(var1^)) +  PSGetUInt(Var2, var2type));
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: tbtwidechar(var1^) := widechar(ord(tbtwidechar(var1^)) + PSGetUInt(Var2, var2type));
             btWideString: tbtwidestring(var1^) := tbtwidestring(var1^) + PSGetWideString(Var2, var2type);
+            btPWideChar, // slot owns a tbtunicodestring
             btUnicodeString: tbtUnicodestring(var1^) := tbtUnicodestring(var1^) + PSGetUnicodeString(Var2, var2type);
             {$ENDIF}
             btVariant:
@@ -5895,10 +7156,8 @@ begin
                   btS16: tbtU32(var1^) := tbtU32(var1^) - cardinal(longint(tbts16(var2^)));
                   btU32: tbtU32(var1^) := tbtU32(var1^) - tbtu32(var2^);
                   btS32: tbtU32(var1^) := tbtU32(var1^) - cardinal(tbts32(var2^));
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtU32(var1^) := tbtU32(var1^) - tbts64(var2^);
-                    btU64: tbtU32(var1^) := tbtU32(var1^) - tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbtU32(var1^) := tbtU32(var1^) - tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbtU32(var1^) := tbtU32(var1^) - tbtu64(var2^);{$ENDIF}
                   btChar: tbtU32(var1^) := tbtU32(var1^) -  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtU32(var1^) := tbtU32(var1^) - Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbtU32(var1^) := tbtU32(var1^) - Variant(var2^);
@@ -5920,10 +7179,8 @@ begin
                   btS16: tbts32(var1^) := tbts32(var1^) - tbts16(var2^);
                   btU32: tbts32(var1^) := tbts32(var1^) - Longint(tbtu32(var2^));
                   btS32: tbts32(var1^) := tbts32(var1^) - tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbts32(var1^) := tbts32(var1^) - tbts64(var2^);
-                    btU64: tbts32(var1^) := tbts32(var1^) - tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbts32(var1^) := tbts32(var1^) - tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := tbts32(var1^) - tbtu64(var2^);{$ENDIF}
                   btChar: tbts32(var1^) := tbts32(var1^) -  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbts32(var1^) := tbts32(var1^) - Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbts32(var1^) := tbts32(var1^) - Variant(var2^);
@@ -5932,6 +7189,8 @@ begin
               end;
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) - PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) - PSGetUInt64(var2, var2type);
            {$ENDIF}
             btSingle:
@@ -5949,10 +7208,8 @@ begin
                   btS16: tbtsingle(var1^) := tbtsingle(var1^) - tbts16(var2^);
                   btU32: tbtsingle(var1^) := tbtsingle(var1^) - tbtu32(var2^);
                   btS32: tbtsingle(var1^) := tbtsingle(var1^) - tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtsingle(var1^) := tbtsingle(var1^) - tbts64(var2^);
-                    btU64: tbtsingle(var1^) := tbtsingle(var1^) - tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtsingle(var1^) := tbtsingle(var1^) - tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtsingle(var1^) := tbtsingle(var1^) - tbtu64(var2^);{$ENDIF}
                   btSingle: tbtsingle(var1^) := tbtsingle(var1^) - tbtsingle(var2^);
                   btDouble: tbtsingle(var1^) := tbtsingle(var1^) - tbtdouble(var2^);
                   btExtended: tbtsingle(var1^) := tbtsingle(var1^) - tbtextended(var2^);
@@ -5976,10 +7233,8 @@ begin
                   btS16: tbtcurrency(var1^) := tbtcurrency(var1^) - tbts16(var2^);
                   btU32: tbtcurrency(var1^) := tbtcurrency(var1^) - tbtu32(var2^);
                   btS32: tbtcurrency(var1^) := tbtcurrency(var1^) - tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) - tbts64(var2^);
-                    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) - tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) - tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) - tbtu64(var2^);{$ENDIF}
                   btSingle: tbtcurrency(var1^) := tbtcurrency(var1^) - tbtsingle(var2^);
                   btDouble: tbtcurrency(var1^) := tbtcurrency(var1^) - tbtdouble(var2^);
                   btExtended: tbtcurrency(var1^) := tbtcurrency(var1^) - tbtextended(var2^);
@@ -6003,10 +7258,8 @@ begin
                   btS16: tbtdouble(var1^) := tbtdouble(var1^) - tbts16(var2^);
                   btU32: tbtdouble(var1^) := tbtdouble(var1^) - tbtu32(var2^);
                   btS32: tbtdouble(var1^) := tbtdouble(var1^) - tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtdouble(var1^) := tbtdouble(var1^) - tbts64(var2^);
-                    btU64: tbtdouble(var1^) := tbtdouble(var1^) - tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtdouble(var1^) := tbtdouble(var1^) - tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtdouble(var1^) := tbtdouble(var1^) - tbtu64(var2^);{$ENDIF}
                   btSingle: tbtdouble(var1^) := tbtdouble(var1^) - tbtsingle(var2^);
                   btDouble: tbtdouble(var1^) := tbtdouble(var1^) - tbtdouble(var2^);
                   btExtended: tbtdouble(var1^) := tbtdouble(var1^) - tbtextended(var2^);
@@ -6030,10 +7283,8 @@ begin
                   btS16: tbtextended(var1^) := tbtextended(var1^) - tbts16(var2^);
                   btU32: tbtextended(var1^) := tbtextended(var1^) - tbtu32(var2^);
                   btS32: tbtextended(var1^) := tbtextended(var1^) - tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtextended(var1^) := tbtextended(var1^) - tbts64(var2^);
-                    btU64: tbtextended(var1^) := tbtextended(var1^) - tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtextended(var1^) := tbtextended(var1^) -+tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtextended(var1^) := tbtextended(var1^) -+tbtu64(var2^);{$ENDIF}
                   btSingle: tbtextended(var1^) := tbtextended(var1^) - tbtsingle(var2^);
                   btDouble: tbtextended(var1^) := tbtextended(var1^) - tbtdouble(var2^);
                   btExtended: tbtextended(var1^) := tbtextended(var1^) - tbtextended(var2^);
@@ -6094,10 +7345,8 @@ begin
                   btS16: tbtU32(var1^) := tbtU32(var1^) * cardinal(longint(tbts16(var2^)));
                   btU32: tbtU32(var1^) := tbtU32(var1^) * tbtu32(var2^);
                   btS32: tbtU32(var1^) := tbtU32(var1^) * cardinal(tbts32(var2^));
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtU32(var1^) := tbtU32(var1^) * tbts64(var2^);
-                    btU64: tbtU32(var1^) := tbtU32(var1^) * tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbtU32(var1^) := tbtU32(var1^) * tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbtU32(var1^) := tbtU32(var1^) * tbtu64(var2^);{$ENDIF}
                   btChar: tbtU32(var1^) := tbtU32(var1^) *  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtU32(var1^) := tbtU32(var1^) * Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbtU32(var1^) := tbtU32(var1^) * Variant(var2^);
@@ -6119,10 +7368,8 @@ begin
                   btS16: tbts32(var1^) := tbts32(var1^) * tbts16(var2^);
                   btU32: tbts32(var1^) := tbts32(var1^) * Longint(tbtu32(var2^));
                   btS32: tbts32(var1^) := tbts32(var1^) * tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbts32(var1^) := tbts32(var1^) * tbts64(var2^);
-                    btU64: tbts32(var1^) := tbts32(var1^) * tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbts32(var1^) := tbts32(var1^) * tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := tbts32(var1^) * tbtu64(var2^);{$ENDIF}
                   btChar: tbts32(var1^) := tbts32(var1^) *  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbts32(var1^) := tbts32(var1^) * Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbts32(var1^) := tbts32(var1^) * Variant(var2^);
@@ -6131,6 +7378,8 @@ begin
               end;
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) * PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) * PSGetUInt64(var2, var2type);
            {$ENDIF}
             btCurrency:
@@ -6148,10 +7397,8 @@ begin
                   btS16: tbtcurrency(var1^) := tbtcurrency(var1^) * tbts16(var2^);
                   btU32: tbtcurrency(var1^) := tbtcurrency(var1^) * tbtu32(var2^);
                   btS32: tbtcurrency(var1^) := tbtcurrency(var1^) * tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) * tbts64(var2^);
-                    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) * tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) * tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) * tbtu64(var2^);{$ENDIF}
                   btSingle: tbtcurrency(var1^) := tbtcurrency(var1^) * tbtsingle(var2^);
                   btDouble: tbtcurrency(var1^) := tbtcurrency(var1^) * tbtdouble(var2^);
                   btExtended: tbtcurrency(var1^) := tbtcurrency(var1^) * tbtextended(var2^);
@@ -6175,10 +7422,8 @@ begin
                   btS16: tbtsingle(var1^) := tbtsingle(var1^) *tbts16(var2^);
                   btU32: tbtsingle(var1^) := tbtsingle(var1^) *tbtu32(var2^);
                   btS32: tbtsingle(var1^) := tbtsingle(var1^) *tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtsingle(var1^) := tbtsingle(var1^) *tbts64(var2^);
-                    btU64: tbtsingle(var1^) := tbtsingle(var1^) *tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtsingle(var1^) := tbtsingle(var1^) *tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtsingle(var1^) := tbtsingle(var1^) *tbtu64(var2^);{$ENDIF}
                   btSingle: tbtsingle(var1^) := tbtsingle(var1^) *tbtsingle(var2^);
                   btDouble: tbtsingle(var1^) := tbtsingle(var1^) *tbtdouble(var2^);
                   btExtended: tbtsingle(var1^) := tbtsingle(var1^) *tbtextended(var2^);
@@ -6202,10 +7447,8 @@ begin
                   btS16: tbtdouble(var1^) := tbtdouble(var1^) *tbts16(var2^);
                   btU32: tbtdouble(var1^) := tbtdouble(var1^) *tbtu32(var2^);
                   btS32: tbtdouble(var1^) := tbtdouble(var1^) *tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtdouble(var1^) := tbtdouble(var1^) *tbts64(var2^);
-                    btU64: tbtdouble(var1^) := tbtdouble(var1^) *tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtdouble(var1^) := tbtdouble(var1^) *tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtdouble(var1^) := tbtdouble(var1^) *tbtu64(var2^);{$ENDIF}
                   btSingle: tbtdouble(var1^) := tbtdouble(var1^) *tbtsingle(var2^);
                   btDouble: tbtdouble(var1^) := tbtdouble(var1^) *tbtdouble(var2^);
                   btExtended: tbtdouble(var1^) := tbtdouble(var1^) *tbtextended(var2^);
@@ -6229,10 +7472,8 @@ begin
                   btS16: tbtextended(var1^) := tbtextended(var1^) *tbts16(var2^);
                   btU32: tbtextended(var1^) := tbtextended(var1^) *tbtu32(var2^);
                   btS32: tbtextended(var1^) := tbtextended(var1^) *tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtextended(var1^) := tbtextended(var1^) *tbts64(var2^);
-                    btU64: tbtextended(var1^) := tbtextended(var1^) *tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtextended(var1^) := tbtextended(var1^) *tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtextended(var1^) := tbtextended(var1^) *tbtu64(var2^);{$ENDIF}
                   btSingle: tbtextended(var1^) := tbtextended(var1^) *tbtsingle(var2^);
                   btDouble: tbtextended(var1^) := tbtextended(var1^) *tbtdouble(var2^);
                   btExtended: tbtextended(var1^) := tbtextended(var1^) *tbtextended(var2^);
@@ -6289,10 +7530,8 @@ begin
                   btS16: tbtU32(var1^) := tbtU32(var1^) div cardinal(longint(tbts16(var2^)));
                   btU32: tbtU32(var1^) := tbtU32(var1^) div tbtu32(var2^);
                   btS32: tbtU32(var1^) := tbtU32(var1^) div cardinal(tbts32(var2^));
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtU32(var1^) := tbtU32(var1^) div tbts64(var2^);
-                    btU64: tbtU32(var1^) := tbtU32(var1^) div tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbtU32(var1^) := tbtU32(var1^) div tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbtU32(var1^) := tbtU32(var1^) div tbtu64(var2^);{$ENDIF}
                   btChar: tbtU32(var1^) := tbtU32(var1^) div  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtU32(var1^) := tbtU32(var1^) div Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbtU32(var1^) := tbtU32(var1^) div Variant(var2^);
@@ -6314,10 +7553,8 @@ begin
                   btS16: tbts32(var1^) := tbts32(var1^) div tbts16(var2^);
                   btU32: tbts32(var1^) := tbts32(var1^) div Longint(tbtu32(var2^));
                   btS32: tbts32(var1^) := tbts32(var1^) div tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbts32(var1^) := tbts32(var1^) div tbts64(var2^);
-                    btU64: tbts32(var1^) := tbts32(var1^) div tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbts32(var1^) := tbts32(var1^) div tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := tbts32(var1^) div tbtu64(var2^);{$ENDIF}
                   btChar: tbts32(var1^) := tbts32(var1^) div  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbts32(var1^) := tbts32(var1^) div Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbts32(var1^) := tbts32(var1^) div Variant(var2^);
@@ -6326,7 +7563,9 @@ begin
               end;
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) div PSGetInt64(var2, var2type);
-            btU64: tbtu64(var1^) := tbtu64(var1^) div PSGetUInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
+            btU64: tbts64(var1^) := tbtu64(var1^) div PSGetUInt64(var2, var2type);
            {$ENDIF}
             btSingle:
               begin
@@ -6343,10 +7582,8 @@ begin
                   btS16: tbtsingle(var1^) := tbtsingle(var1^) / tbts16(var2^);
                   btU32: tbtsingle(var1^) := tbtsingle(var1^) / tbtu32(var2^);
                   btS32: tbtsingle(var1^) := tbtsingle(var1^) / tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtsingle(var1^) := tbtsingle(var1^) / tbts64(var2^);
-                    btU64: tbtsingle(var1^) := tbtsingle(var1^) / tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtsingle(var1^) := tbtsingle(var1^) / tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtsingle(var1^) := tbtsingle(var1^) / tbtu64(var2^);{$ENDIF}
                   btSingle: tbtsingle(var1^) := tbtsingle(var1^) / tbtsingle(var2^);
                   btDouble: tbtsingle(var1^) := tbtsingle(var1^) / tbtdouble(var2^);
                   btExtended: tbtsingle(var1^) := tbtsingle(var1^) / tbtextended(var2^);
@@ -6370,10 +7607,8 @@ begin
                   btS16: tbtcurrency(var1^) := tbtcurrency(var1^) / tbts16(var2^);
                   btU32: tbtcurrency(var1^) := tbtcurrency(var1^) / tbtu32(var2^);
                   btS32: tbtcurrency(var1^) := tbtcurrency(var1^) / tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) / tbts64(var2^);
-                    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) / tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtcurrency(var1^) := tbtcurrency(var1^) / tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtcurrency(var1^) := tbtcurrency(var1^) / tbtu64(var2^);{$ENDIF}
                   btSingle: tbtcurrency(var1^) := tbtcurrency(var1^) / tbtsingle(var2^);
                   btDouble: tbtcurrency(var1^) := tbtcurrency(var1^) / tbtdouble(var2^);
                   btExtended: tbtcurrency(var1^) := tbtcurrency(var1^) / tbtextended(var2^);
@@ -6397,10 +7632,8 @@ begin
                   btS16: tbtdouble(var1^) := tbtdouble(var1^) / tbts16(var2^);
                   btU32: tbtdouble(var1^) := tbtdouble(var1^) / tbtu32(var2^);
                   btS32: tbtdouble(var1^) := tbtdouble(var1^) / tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtdouble(var1^) := tbtdouble(var1^) / tbts64(var2^);
-                    btU64: tbtdouble(var1^) := tbtdouble(var1^) / tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtdouble(var1^) := tbtdouble(var1^) / tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtdouble(var1^) := tbtdouble(var1^) / tbtu64(var2^);{$ENDIF}
                   btSingle: tbtdouble(var1^) := tbtdouble(var1^) / tbtsingle(var2^);
                   btDouble: tbtdouble(var1^) := tbtdouble(var1^) / tbtdouble(var2^);
                   btExtended: tbtdouble(var1^) := tbtdouble(var1^) / tbtextended(var2^);
@@ -6424,10 +7657,8 @@ begin
                   btS16: tbtextended(var1^) := tbtextended(var1^) / tbts16(var2^);
                   btU32: tbtextended(var1^) := tbtextended(var1^) / tbtu32(var2^);
                   btS32: tbtextended(var1^) := tbtextended(var1^) / tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtextended(var1^) := tbtextended(var1^) / tbts64(var2^);
-                    btU64: tbtextended(var1^) := tbtextended(var1^) / tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64}    btS64: tbtextended(var1^) := tbtextended(var1^) / tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64}    btU64: tbtextended(var1^) := tbtextended(var1^) / tbtu64(var2^);{$ENDIF}
                   btSingle: tbtextended(var1^) := tbtextended(var1^) / tbtsingle(var2^);
                   btDouble: tbtextended(var1^) := tbtextended(var1^) / tbtdouble(var2^);
                   btExtended: tbtextended(var1^) := tbtextended(var1^) / tbtextended(var2^);
@@ -6482,10 +7713,8 @@ begin
                   btS16: tbtU32(var1^) := tbtU32(var1^) mod cardinal(longint(tbts16(var2^)));
                   btU32: tbtU32(var1^) := tbtU32(var1^) mod tbtu32(var2^);
                   btS32: tbtU32(var1^) := tbtU32(var1^) mod cardinal(tbts32(var2^));
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbtU32(var1^) := tbtU32(var1^) mod tbts64(var2^);
-                    btU64: tbtU32(var1^) := tbtU32(var1^) mod tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbtU32(var1^) := tbtU32(var1^) mod tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbtU32(var1^) := tbtU32(var1^) mod tbtu64(var2^);{$ENDIF}
                   btChar: tbtU32(var1^) := tbtU32(var1^) mod  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtU32(var1^) := tbtU32(var1^) mod Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbtU32(var1^) := tbtU32(var1^) mod Variant(var2^);
@@ -6507,10 +7736,8 @@ begin
                   btS16: tbts32(var1^) := tbts32(var1^) mod tbts16(var2^);
                   btU32: tbts32(var1^) := tbts32(var1^) mod Longint(tbtu32(var2^));
                   btS32: tbts32(var1^) := tbts32(var1^) mod tbts32(var2^);
-                  {$IFNDEF PS_NOINT64}
-                    btS64: tbts32(var1^) := tbts32(var1^) mod tbts64(var2^);
-                    btU64: tbts32(var1^) := tbts32(var1^) mod tbtu64(var2^);
-                  {$ENDIF}
+              {$IFNDEF PS_NOINT64} btS64: tbts32(var1^) := tbts32(var1^) mod tbts64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := tbts32(var1^) mod tbtu64(var2^);{$ENDIF}
                   btChar: tbts32(var1^) := tbts32(var1^) mod  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbts32(var1^) := tbts32(var1^) mod Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbts32(var1^) := tbts32(var1^) mod Variant(var2^);
@@ -6519,6 +7746,8 @@ begin
               end;
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) mod PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) mod PSGetUInt64(var2, var2type);
            {$ENDIF}
             btVariant:
@@ -6549,6 +7778,8 @@ begin
             btS32: tbts32(var1^) := tbts32(var1^) shl PSGetInt(Var2, var2type);
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) shl PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) shl PSGetUInt64(var2, var2type);
            {$ENDIF}
             btVariant:
@@ -6579,6 +7810,8 @@ begin
             btS32: tbts32(var1^) := tbts32(var1^) shr PSGetInt(Var2, var2type);
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) shr PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) shr PSGetUInt64(var2, var2type);
            {$ENDIF}
             btVariant:
@@ -6609,6 +7842,8 @@ begin
             btS32: tbts32(var1^) := tbts32(var1^) and PSGetInt(Var2, var2type);
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) and PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) and PSGetUInt64(var2, var2type);
            {$ENDIF}
             btVariant:
@@ -6639,6 +7874,8 @@ begin
             btS32: tbts32(var1^) := tbts32(var1^) or PSGetInt(Var2, var2type);
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) or PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) or PSGetUInt64(var2, var2type);
            {$ENDIF}
             btVariant:
@@ -6669,6 +7906,8 @@ begin
             btS32: tbts32(var1^) := tbts32(var1^) xor PSGetInt(Var2, var2type);
            {$IFNDEF PS_NOINT64}
             btS64: tbts64(var1^) := tbts64(var1^) xor PSGetInt64(var2, var2type);
+           {$ENDIF}
+           {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) xor PSGetUInt64(var2, var2type);
            {$ENDIF}
             btVariant:
@@ -6703,7 +7942,7 @@ begin
                     Result := false
                   else
                   begin
-                    if (TObject(var1^) <> nil) and not Class_IS(Self, TObject(var1^), var2type) then
+                    if not Class_IS(Self, TObject(var1^), var2type) then
                       Result := false
                   end;
                 end;
@@ -6742,32 +7981,31 @@ begin
       begin
         Result := False;
         ExceptionProc(EPSException(tmp).ProcNo, EPSException(tmp).ProcPos, erCustomError, tbtString(EPSException(tmp).Message), nil);
-        Tmp.Free;
         exit;
       end else
       if Tmp is EDivByZero then
       begin
         Result := False;
-        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
       if Tmp is EZeroDivide then
       begin
         Result := False;
-        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
       if Tmp is EMathError then
       begin
         Result := False;
-        CMD_Err3(erMathError,tbtString(Exception(Tmp).Message), Tmp);
+        CMD_Err(erMathError,tbtString(Exception(Tmp).Message), Tmp);
         Exit;
       end;
     end;
     if (tmp <> nil) and (Tmp is Exception) then
-      CMD_Err3(erException, tbtString(Exception(Tmp).Message), Tmp)
+      CMD_Err(erException, tbtString(Exception(Tmp).Message), Tmp)
     else
-      CMD_Err3(erException, '', Tmp);
+      CMD_Err(erException, '', Tmp);
     Result := False;
   end;
 end;
@@ -6788,11 +8026,7 @@ begin
   end;
   VarType := FData^[FCurrentPosition];
   Inc(FCurrentPosition);
-  {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-  Param := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-  {$else}
-  Param := Cardinal((@FData^[FCurrentPosition])^);
-  {$endif}
+  Param := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
   Inc(FCurrentPosition, 4);
   case VarType of
     0:
@@ -6876,7 +8110,7 @@ begin
                 exit;
               end;
             end;
-          bts8, btchar, btU8:
+          bts8, btU8, btAnsiChar{$IF SizeOf(TbtChar) = 1}, btchar{$IFEND}:
             begin
               if FCurrentPosition >= FDataLength then
               begin
@@ -6888,7 +8122,8 @@ begin
               tbtu8(dest.p^) := FData^[FCurrentPosition];
               Inc(FCurrentPosition);
             end;
-          bts16, {$IFNDEF PS_NOWIDESTRING}btwidechar,{$ENDIF} btU16:
+          bts16, {$IFNDEF PS_NOWIDESTRING}btwidechar,{$ENDIF}
+          {$IF SizeOf(TbtChar) = 2}btchar,{$IFEND} btU16:
             begin
               if FCurrentPosition + 1>= FDataLength then
               begin
@@ -6896,12 +8131,8 @@ begin
                 FTempVars.Pop;
                 Result := False;
                 exit;
-              end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              tbtu16(dest.p^) := unaligned(tbtu16((@FData^[FCurrentPosition])^));
-	      {$else}
-              tbtu16(dest.p^) := tbtu16((@FData^[FCurrentPosition])^);
-	      {$endif}
+              end;        
+              tbtu16(dest.p^) := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(tbtu16((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 2);
             end;
           bts32, btU32:
@@ -6913,11 +8144,7 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              tbtu32(dest.p^) := unaligned(tbtu32((@FData^[FCurrentPosition])^));
-	      {$else}
-              tbtu32(dest.p^) := tbtu32((@FData^[FCurrentPosition])^);
-	      {$endif}
+              tbtu32(dest.p^) := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(tbtu32((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
             end;
           btProcPtr:
@@ -6948,14 +8175,12 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              tbts64(dest.p^) := unaligned(tbts64((@FData^[FCurrentPosition])^));
-	      {$else}
-              tbts64(dest.p^) := tbts64((@FData^[FCurrentPosition])^);
-	      {$endif}
+              tbts64(dest.p^) := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(tbts64((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 8);
             end;
-          btU64:
+          {$ENDIF !PS_NOINT64}
+          {$IFNDEF PS_NOUINT64}
+          btu64:
             begin
               if FCurrentPosition + 7>= FDataLength then
               begin
@@ -6964,14 +8189,10 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              tbtu64(dest.p^) := unaligned(tbtu64((@FData^[FCurrentPosition])^));
-	      {$else}
-              tbtu64(dest.p^) := tbtu64((@FData^[FCurrentPosition])^);
-	      {$endif}
+              tbtu64(dest.p^) := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(tbtu64((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 8);
             end;
-          {$ENDIF}
+          {$ENDIF PS_NOUINT64}
           btSingle:
             begin
               if FCurrentPosition + (Sizeof(Single)-1)>= FDataLength then
@@ -6981,11 +8202,7 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              tbtsingle(dest.p^) := unaligned(tbtsingle((@FData^[FCurrentPosition])^));
-	      {$else}
-              tbtsingle(dest.p^) := tbtsingle((@FData^[FCurrentPosition])^);
-	      {$endif}
+              tbtsingle(dest.p^) := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(tbtsingle((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, Sizeof(Single));
             end;
           btDouble:
@@ -6997,11 +8214,7 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              tbtdouble(dest.p^) := unaligned(tbtdouble((@FData^[FCurrentPosition])^));
-	      {$else}
-              tbtdouble(dest.p^) := tbtdouble((@FData^[FCurrentPosition])^);
-	      {$endif}
+              tbtdouble(dest.p^) := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(tbtdouble((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, Sizeof(double));
             end;
 
@@ -7014,11 +8227,7 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              tbtextended(dest.p^) := unaligned(tbtextended((@FData^[FCurrentPosition])^));
-	      {$else}
-              tbtextended(dest.p^) := tbtextended((@FData^[FCurrentPosition])^);
-	      {$endif}
+              tbtextended(dest.p^) := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(tbtextended((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, sizeof(Extended));
             end;
           btCurrency:
@@ -7046,26 +8255,47 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              Param := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              Param := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              Param := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               Pointer(Dest.P^) := nil;
               SetLength(tbtstring(Dest.P^), Param);
               if Param <> 0 then begin
-              if not ReadData(tbtstring(Dest.P^)[1], Param) then
+              if not ReadData(tbtstring(Dest.P^)[1], Param*SizeOf(TbtChar)) then
               begin
                 CMD_Err(erOutOfRange);
                 FTempVars.Pop;
                 Result := False;
                 exit;
               end;
-                pansichar(dest.p^)[Param] := #0;
+                TbtPChar(dest.p^)[Param] := #0;
+              end;
+            end;
+          btPAnsiChar, btAnsiString:
+          begin
+              if FCurrentPosition + 3 >= FDataLength then
+              begin
+                Cmd_Err(erOutOfRange);
+                FTempVars.Pop;
+                Result := False;
+                exit;
+              end;
+              Param := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
+              Inc(FCurrentPosition, 4);
+              Pointer(Dest.P^) := nil;
+              SetLength(TbtAnsiString(Dest.P^), Param);
+              if Param <> 0 then begin
+              if not ReadData(TbtAnsiString(Dest.P^)[1], Param) then
+              begin
+                CMD_Err(erOutOfRange);
+                FTempVars.Pop;
+                Result := False;
+                exit;
+              end;
+                PAnsiChar(dest.p^)[Param] := #0;
               end;
             end;
           {$IFNDEF PS_NOWIDESTRING}
+          btPWideChar,
           btWidestring:
             begin
               if FCurrentPosition + 3 >= FDataLength then
@@ -7075,11 +8305,9 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              Param := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              Param := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              Param := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(
+                Cardinal((@FData[FCurrentPosition])^)
+              );
               Inc(FCurrentPosition, 4);
               Pointer(Dest.P^) := nil;
               SetLength(tbtwidestring(Dest.P^), Param);
@@ -7100,11 +8328,9 @@ begin
                 Result := False;
                 exit;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              Param := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              Param := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              Param := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(
+                Cardinal((@FData[FCurrentPosition])^)
+              );
               Inc(FCurrentPosition, 4);
               Pointer(Dest.P^) := nil;
               SetLength(tbtUnicodestring(Dest.P^), Param);
@@ -7168,11 +8394,9 @@ begin
           Result := False;
           exit;
         end;
-	{$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-        Param := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	{$else}
-        Param := Cardinal((@FData^[FCurrentPosition])^);
-	{$endif}
+        Param := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(
+          Cardinal((@FData[FCurrentPosition])^)
+        );
         Inc(FCurrentPosition, 4);
         case Dest.aType.BaseType of
           btRecord:
@@ -7190,7 +8414,7 @@ begin
             begin
               if Param >= Cardinal(PSDynArrayGetLength(Pointer(Dest.P^), dest.aType)) then
               begin
-                CMD_Err2(erCustomError,
+                CMD_Err(erCustomError,
                          tbtstring(Format('Array index out of bounds (%d). Length is %d.',
                                 [Param, Cardinal(PSDynArrayGetLength(Pointer(Dest.P^), dest.aType))])));
                 Result := False;
@@ -7203,7 +8427,7 @@ begin
             begin
               if Param >= Cardinal(TPSTypeRec_StaticArray(Dest.aType).Size) then
               begin
-                CMD_Err2(erCustomError,
+                CMD_Err(erCustomError,
                          tbtstring(Format('Static array index out of bounds (%d). Length is %d.',
                                 [Param, Cardinal(TPSTypeRec_StaticArray(Dest.aType).Size)])));
                 Result := False;
@@ -7331,6 +8555,12 @@ begin
                 exit;
               end;
             end;
+          {$IFNDEF PS_NOINT64}
+          btS64: Param := PPSVariantS64(Tmp).Data;
+          {$ENDIF}
+          {$IFNDEF PS_NOUINT64}
+          btU64: Param := PPSVariantU64(Tmp).Data;
+          {$ENDIF}
         else
           CMD_Err(ErTypeMismatch);
           Result := false;
@@ -7352,7 +8582,7 @@ begin
             begin
               if Cardinal(Param) >= Cardinal(PSDynArrayGetLength(Pointer(Dest.P^), dest.aType)) then
               begin
-                CMD_Err2(erCustomError,
+                CMD_Err(erCustomError,
                          tbtstring(Format('Array index out of bounds (%d). Length is %d.',
                                 [Param, Cardinal(PSDynArrayGetLength(Pointer(Dest.P^), dest.aType))])));
                 Result := False;
@@ -7365,7 +8595,7 @@ begin
             begin
               if Param >= Cardinal(TPSTypeRec_StaticArray(Dest.aType).Size) then
               begin
-                CMD_Err2(erCustomError,
+                CMD_Err(erCustomError,
                          tbtstring(Format('Static array index out of bounds (%d). Length is %d.',
                                 [Param, Cardinal(TPSTypeRec_StaticArray(Dest.aType).Size)])));
                 Result := False;
@@ -7411,7 +8641,9 @@ begin
     btS32: tbts32(dta^) := -tbts32(dta^);
     {$IFNDEF PS_NOINT64}
     bts64: tbts64(dta^) := -tbts64(dta^);
-    btU64: tbtu64(dta^) := -tbtu64(dta^);
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btu64: tbtu64(dta^) := -tbtu64(dta^);
     {$ENDIF}
     btSingle: tbtsingle(dta^) := -tbtsingle(dta^);
     btDouble: tbtdouble(dta^) := -tbtdouble(dta^);
@@ -7448,7 +8680,9 @@ begin
     btS32: tbts32(dta^) := tbts32(tbts32(dta^) = 0);
     {$IFNDEF PS_NOINT64}
     bts64: tbts64(dta^) := tbts64(tbts64(dta^) = 0);
-    btU64: tbtu64(dta^) := tbtu64(tbtu64(dta^) = 0);
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btu64: tbtu64(dta^) := tbtu64(tbtu64(dta^) = 0);
     {$ENDIF}
     btVariant:
       begin
@@ -7482,15 +8716,12 @@ begin
   end;
 end;
 
-
 function TPSExec.ReadLong(var b: Cardinal): Boolean;
 begin
   if FCurrentPosition + 3 < FDataLength then begin
-    {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-    b := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-    {$else}
-    b := Cardinal((@FData^[FCurrentPosition])^);
-    {$endif}
+    b := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(
+      Cardinal((@FData[FCurrentPosition])^)
+    );
     Inc(FCurrentPosition, 4);
     Result := True;
   end
@@ -7507,6 +8738,7 @@ var
   Proc: TPSInternalProcRec;
   i: Longint;
 begin
+  Result := VarEmpty;
   if ProcNo >= FProcs.Count then raise Exception.Create(RPS_UnknownProcedure);
   Proc := GetProcNo(ProcNo) as TPSInternalProcRec;
   ParamList := TPSList.Create;
@@ -7556,6 +8788,7 @@ var
   Proc: TPSInternalProcRec;
   i: Longint;
 begin
+  Result := VarEmpty;
   if ProcNo >= FProcs.Count then raise Exception.Create(RPS_UnknownProcedure);
   Proc := GetProcNo(ProcNo) as TPSInternalProcRec;
   ParamList := TPSList.Create;
@@ -7696,31 +8929,30 @@ begin
           begin
             Result := False;
             ExceptionProc(EPSException(tmp).ProcNo, EPSException(tmp).ProcPos, erCustomError, tbtString(EPSException(tmp).Message), nil);
-            Tmp.Free;
             exit;
           end else
           if Tmp is EDivByZero then
           begin
             Result := False;
-            CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+            CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
             Exit;
           end;
           if Tmp is EZeroDivide then
           begin
             Result := False;
-            CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+            CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
             Exit;
           end;
           if Tmp is EMathError then
           begin
             Result := False;
-            CMD_Err3(erMathError, tbtString(Exception(Tmp).Message), Tmp);
+            CMD_Err(erMathError, tbtString(Exception(Tmp).Message), Tmp);
             Exit;
           end;
         end;
         if (Tmp <> nil) and (Tmp is Exception) then
-          CMD_Err3(erException, tbtString(Exception(Tmp).Message), Tmp) else
-          CMD_Err3(erException, '', Tmp);
+          CMD_Err(erException, tbtString(Exception(Tmp).Message), Tmp) else
+          CMD_Err(erException, '', Tmp);
         Result := false;
         exit;
       end;
@@ -7765,7 +8997,6 @@ var
   l: Cardinal;
 begin
   FindType2 := FindType(0, BaseType, l);
-
 end;
 
 function TPSExec.FindType(StartAt: Cardinal; BaseType: TPSBaseType; var l: Cardinal): PIFTypeRec;
@@ -7918,11 +9149,22 @@ begin
     FOnRunLine(Self);
 end;
 
-procedure TPSExec.CMD_Err3(EC: TPSError; const Param: tbtString; ExObject: TObject);
+procedure TPSExec.CMD_Err2(EC: TPSError; const Param: tbtstring);
+begin
+  CMD_Err(EC, Param);
+end;
+
+procedure TPSExec.CMD_Err(EC: TPSError; const Param: tbtString; ExObject: TObject);
 var
   l: Longint;
   C: Cardinal;
+  sParam: TbtString;
 begin
+  if ( Param = '' ) then
+    sParam := PSErrorToString(ec, '')
+  else
+    sParam := Param;
+
   C := InvalidVal;
   for l := FProcs.Count - 1 downto 0 do begin
     if FProcs.Data^[l] = FCurrProc then begin
@@ -7931,8 +9173,8 @@ begin
     end;
   end;
   if @FOnException <> nil then
-    FOnException(Self, Ec, Param, ExObject, C, FCurrentPosition);
-  ExceptionProc(C, FCurrentPosition, EC, Param, ExObject);
+    FOnException({Sender:}Self, {ExError:}Ec, {ExParam:}sParam, {ExObject:}ExObject, {ProcNo:}C, {Position:}FCurrentPosition);
+  ExceptionProc({proc:}C, {Position:}FCurrentPosition, {Ex:}EC, {S:}sParam, {NewObject:}ExObject);
 end;
 
 procedure TPSExec.AddSpecialProcImport(const FName: tbtString;
@@ -7995,7 +9237,9 @@ begin
     btS32: tbts32(dta^) := not tbts32(dta^);
     {$IFNDEF PS_NOINT64}
     bts64: tbts64(dta^) := not tbts64(dta^);
-    btU64: tbtu64(dta^) := not tbtu64(dta^);
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btu64: tbtu64(dta^) := not tbtu64(dta^);
     {$ENDIF}
     btVariant:
       begin
@@ -8066,6 +9310,10 @@ var
   t: Pointer;
   s: string;
 begin
+  if (stack = nil) then
+    Exit;
+  if (stack.ClassType = nil) then
+    Exit;
   __Log('** stack **');
   for i := 0 to stack.Count-1 do begin
     k := PPSVariantData(stack[i]);
@@ -8119,13 +9367,13 @@ begin
     FExceptionStack.Clear;
   end;
   ExceptionProc(InvalidVal, InvalidVal, erNoError, '', nil);
-  RunScript := True;
+  Result := True;
   FOldStatus := FStatus;
   case FStatus of
     isLoaded: begin
         if FMainProc = InvalidVal then
         begin
-          RunScript := False;
+          Result := False;
           exit;
         end;
         FStatus := isRunning;
@@ -8144,7 +9392,7 @@ begin
         FStatus := isRunning;
       end;
   else begin
-      RunScript := False;
+      Result := False;
       exit;
     end;
   end;
@@ -8191,6 +9439,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
 
                 CMD_Err(erInvalidOpcodeParameter);
                 break;
@@ -8208,7 +9457,7 @@ begin
                 DWord(vd.P^):=Dword(vs.P^)
               else}
               // nx change end
-              if not SetVariantValue(vd.P, vs.P, vd.aType, vs.aType) then
+              if not SetVariantValue(vd.P, vs.P, vd.aType, vs.aType, @vd) then
               begin
                 if vs.FreeType <> vtNone then
                 begin
@@ -8221,6 +9470,7 @@ begin
                   if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                   {$ENDIF}
                   FTempVars.FLength := P;
+                  if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
                 end;
                 Break;
               end;
@@ -8235,6 +9485,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
               end;
               {$IFDEF LOG}
               ODSvar('  = dest', vd);
@@ -8282,6 +9533,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
                 CMD_Err(erInvalidOpcodeParameter);
                 break;
               end;
@@ -8300,6 +9552,7 @@ begin
                   if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                   {$ENDIF}
                   FTempVars.FLength := P;
+                  if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
                 end;
                 Break;
               end;
@@ -8314,6 +9567,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
               end;
             end;
           CM_P:
@@ -8328,7 +9582,7 @@ begin
               vd.P := Pointer(IPointer(vtemp)+PointerSize);
               vd.aType := Pointer(vtemp^);
               vd.FreeType := vtNone;
-              if not SetVariantValue(Vd.P, vs.P, vd.aType, vs.aType) then
+              if not SetVariantValue(Vd.P, vs.P, vd.aType, vs.aType, @vd) then
               begin
                 if vs.FreeType <> vtnone then
                 begin
@@ -8341,6 +9595,7 @@ begin
                   if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                   {$ENDIF}
                   FTempVars.FLength := P;
+                  if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
                 end;
                 break;
               end;
@@ -8355,6 +9610,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
               end;
             end;
           CM_PV:
@@ -8437,11 +9693,9 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-              {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-              {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-              {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(
+                Cardinal((@FData[FCurrentPosition])^)
+              );
               Inc(FCurrentPosition, 4);
               if p >= FProcs.Count then begin
                 CMD_Err(erOutOfProcRange);
@@ -8474,28 +9728,27 @@ begin
                     if Tmp is EPSException then
                     begin
                       ExceptionProc(EPSException(tmp).ProcNo, EPSException(tmp).ProcPos, erCustomError, tbtString(EPSException(tmp).Message), nil);
-                      Tmp.Free;
                       Break;
                     end else
                     if Tmp is EDivByZero then
                     begin
-                      CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+                      CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
                       Break;
                     end;
                     if Tmp is EZeroDivide then
                     begin
-                      CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+                      CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
                       Break;
                     end;
                     if Tmp is EMathError then
                     begin
-                      CMD_Err3(erMathError, tbtString(Exception(Tmp).Message), Tmp);
+                      CMD_Err(erMathError, tbtString(Exception(Tmp).Message), Tmp);
                       Break;
                     end;
                   end;
                   if (Tmp <> nil) and (Tmp is Exception) then
-                    CMD_Err3(erException, tbtString(Exception(Tmp).Message), Tmp) else
-                    CMD_Err3(erException, '', Tmp);
+                    CMD_Err(erException, tbtString(Exception(Tmp).Message), Tmp) else
+                    CMD_Err(erException, '', Tmp);
                   Break;
                 end;
                 {$IFDEF LOG}
@@ -8534,11 +9787,7 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               FCurrentPosition := FCurrentPosition + p;
             end;
@@ -8555,11 +9804,7 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               FCurrentPosition := FCurrentPosition + p;
             end;
@@ -8574,11 +9819,7 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               FCurrentPosition := FCurrentPosition + p;
             end;
@@ -8594,11 +9835,7 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               btemp := true;
               if not ReadVariable(vs, btemp) then
@@ -8641,11 +9878,7 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               btemp := true;
               if not ReadVariable(vs, BTemp) then
@@ -8755,11 +9988,7 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               if p >= FTypes.Count then
               begin
@@ -8866,11 +10095,7 @@ begin
                 Cmd_Err(erOutOfRange);
                 Break;
               end;
-	      {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}
-              p := unaligned(Cardinal((@FData^[FCurrentPosition])^));
-	      {$else}
-              p := Cardinal((@FData^[FCurrentPosition])^);
-	      {$endif}
+              p := {$ifdef FPC_REQUIRES_PROPER_ALIGNMENT}unaligned{$endif}(Cardinal((@FData^[FCurrentPosition])^));
               Inc(FCurrentPosition, 4);
               if FJumpFlag then
                 FCurrentPosition := FCurrentPosition + p;
@@ -8888,7 +10113,7 @@ begin
             begin
               pp := TPSExceptionHandler.Create;
               pp.CurrProc := FCurrProc;
-              pp.BasePtr :=FCurrStackBase;
+              pp.BasePtr := FCurrStackBase;
               pp.StackSize := FStack.Count;
               pp.ExitPoint := InvalidVal;
               if not ReadLong(pp.FinallyOffset) then begin
@@ -8978,11 +10203,6 @@ begin
                   end;
                 0:
                   begin
-                    if (FExceptionStack.Count = 0) then
-                    begin
-                      cmd_err(ErOutOfRange);
-                      Break;
-                    end;
                     pp := FExceptionStack.Data^[FExceptionStack.Count -1];
                     if pp = nil then begin
                       cmd_err(ErOutOfRange);
@@ -9014,11 +10234,6 @@ begin
                   end;
                 1:
                   begin
-                    if (FExceptionStack.Count = 0) then
-                    begin
-                      cmd_err(ErOutOfRange);
-                      Break;
-                    end;
                     pp := FExceptionStack.Data^[FExceptionStack.Count -1];
                     if pp = nil then begin
                       cmd_err(ErOutOfRange);
@@ -9055,11 +10270,6 @@ begin
                   end;
                 3:
                   begin
-                    if (FExceptionStack.Count = 0) then
-                    begin
-                      cmd_err(ErOutOfRange);
-                      Break;
-                    end;
                     pp := FExceptionStack.Data^[FExceptionStack.Count -1];
                     if pp = nil then begin
                       cmd_err(ErOutOfRange);
@@ -9165,7 +10375,9 @@ begin
                 bts32: dec(tbts32(vd.P^));
 {$IFNDEF PS_NOINT64}
                 bts64: dec(tbts64(vd.P^));
-                btU64: dec(tbtu64(vd.P^));
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
+                btu64: dec(tbtu64(vd.P^));
 {$ENDIF}
                 btVariant: dec(Variant(vd.P^));
               else
@@ -9198,7 +10410,9 @@ begin
                 bts32: Inc(tbts32(vd.P^));
 {$IFNDEF PS_NOINT64}
                 bts64: Inc(tbts64(vd.P^));
-                btU64: Inc(tbtu64(vd.P^));
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
+                btu64: Inc(tbtu64(vd.P^));
 {$ENDIF}
                 btVariant: Inc(Variant(vd.P^));
               else
@@ -9300,28 +10514,27 @@ begin
                       if Tmp is EPSException then
                       begin
                         ExceptionProc(EPSException(tmp).ProcNo, EPSException(tmp).ProcPos, erCustomError, tbtString(EPSException(tmp).Message), nil);
-                        Tmp.Free;
                         break;
                       end else
                       if Tmp is EDivByZero then
                       begin
-                        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+                        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
                         break;
                       end;
                       if Tmp is EZeroDivide then
                       begin
-                        CMD_Err3(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
+                        CMD_Err(erDivideByZero, tbtString(Exception(Tmp).Message), Tmp);
                         break;
                       end;
                       if Tmp is EMathError then
                       begin
-                        CMD_Err3(erMathError, tbtString(Exception(Tmp).Message), Tmp);
+                        CMD_Err(erMathError, tbtString(Exception(Tmp).Message), Tmp);
                         break;
                       end;
                     end;
                     if (Tmp <> nil) and (Tmp is Exception) then
-                      CMD_Err3(erException, tbtString(Exception(Tmp).Message), Tmp) else
-                      CMD_Err3(erException, '', Tmp);
+                      CMD_Err(erException, tbtString(Exception(Tmp).Message), Tmp) else
+                      CMD_Err(erException, '', Tmp);
                     Break;
                   end;
                 end
@@ -9376,6 +10589,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
                 CMD_Err(erInvalidOpcodeParameter);
                 break;
               end;
@@ -9394,6 +10608,7 @@ begin
                   if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                   {$ENDIF}
                   FTempVars.FLength := P;
+                  if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
                 end;
                 Break;
               end;
@@ -9409,6 +10624,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
               end;
               if vs.FreeType <> vtNone then
               begin
@@ -9421,6 +10637,7 @@ begin
                 if FTempVars.FCheckCount > FMaxCheckCount then FTempVars.Recreate;
                 {$ENDIF}
                 FTempVars.FLength := P;
+                if ((FTempVars.FCapacity - FTempVars.FLength) shr 12) > 2 then FTempVars.AdjustLength;
               end;
             end;
 
@@ -9444,7 +10661,7 @@ function NVarProc(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStac
 var
   tmp: TPSVariantIFC;
 begin
-   case Longint(p.Ext1) of
+   case NativeUInt(p.Ext1) of
     0:
       begin
         if @Caller.FOnSetNVariant = nil then begin Result := False; exit; end;
@@ -9466,6 +10683,53 @@ begin
   end;
 end;
 
+{$IFDEF DELPHI6UP}
+function VarArrayGet_(var S : Variant; I : Integer) : Variant;
+begin
+  result := VarArrayGet(S, [I]);
+end;
+
+procedure VarArraySet_(const c : Variant; I : Integer; var s : Variant);
+begin
+  VarArrayPut(s, c, [i]);
+end;
+
+function VarIsArray_(const A: Variant): Boolean;
+begin
+  Result := {Variants.}VarIsArray(A);
+end;
+
+function VarIsEmptyOrNull(const Value: TVarData): Boolean; overload;
+begin
+  with Value do begin
+    Result :=
+      // var is not valid
+      (Integer(VType) < 0) or (Integer(VType) > Integer(High(VType)))
+      or (
+        // var is empty or null
+        (VType = varEmpty) or (VType = varNull)
+        // var is unassigned dispatch
+        or ((VType = varDispatch) and (VDispatch = nil))
+        or ((VType = varUnknown) and (VUnknown = nil))
+      );
+  end;
+end;
+
+function VarIsEmptyOrNull(const Value: Variant): Boolean; overload; {$ifdef INLINE_SUPPORT} inline; {$endif}
+begin
+  Result := VarIsEmptyOrNull(TVarData(Value));
+end;
+
+function VarToStr_(const V: Variant): string;
+begin
+  if not VarIsEmptyOrNull(V) then
+    //-Result := Variants.VarToStr(V)
+    Result := V
+  else
+    Result := '';
+end;
+{$ENDIF}
+
 function DefProc(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
 var
   temp: TPSVariantIFC;
@@ -9480,7 +10744,7 @@ begin
     -UPSRuntime.DefProc
     -UPSRuntime.TPSExec.RegisterStandardProcs
   }
-  case Longint(p.Ext1) of
+  case NativeUInt(p.Ext1) of
     0: Stack.SetAnsiString(-1, tbtstring(SysUtils.IntToStr(Stack.{$IFNDEF PS_NOINT64}GetInt64{$ELSE}GetInt{$ENDIF}(-2)))); // inttostr
     1: Stack.SetInt(-1, StrToInt(Stack.GetAnsiString(-2))); // strtoint
     2: Stack.SetInt(-1, StrToIntDef(Stack.GetAnsiString(-2), Stack.GetInt(-3))); // strtointdef
@@ -9512,6 +10776,9 @@ begin
         if (temp.Dta <> nil) and (temp.aType.BaseType = btWideString) then
         begin
           Delete(tbtwidestring(temp.Dta^), Stack.GetInt(-2), Stack.GetInt(-3));
+        end else if (temp.Dta <> nil) and (temp.aType.BaseType = btAnsiString) then
+        begin
+          Delete(TbtAnsiString(temp.Dta^), Stack.GetInt(-2), Stack.GetInt(-3));
         end else {$ENDIF} begin
           if (temp.Dta = nil) or (temp.aType.BaseType <> btString) then
           begin
@@ -9529,6 +10796,9 @@ begin
           Insert(Stack.GetUnicodeString(-1), tbtUnicodeString(temp.Dta^), Stack.GetInt(-3));
         end else if (temp.Dta <> nil) and (temp.aType.BaseType = btWideString) then begin
           Insert(Stack.GetWideString(-1), tbtwidestring(temp.Dta^), Stack.GetInt(-3));
+        end else if (temp.Dta <> nil) and (temp.aType.BaseType = btAnsiString) then
+        begin
+          Insert(TbtAnsiString(Stack.GetAnsiString(-1)), TbtAnsiString(temp.Dta^), Stack.GetInt(-3));
         end else {$ENDIF} begin
           if (temp.Dta = nil) or (temp.aType.BaseType <> btString) then
           begin
@@ -9567,6 +10837,17 @@ begin
                 exit;
               end;
               Stack.SetInt(-1,Ord(tbtUnicodeString(temp.Dta^)[i]));
+            end;
+          btAnsiString:
+            begin
+              I := Stack.GetInt(-3);
+              if (i<1) or (i>length(TbtAnsiString(temp.Dta^))) then
+              begin
+                Caller.CMD_Err2(erCustomError, tbtString(RPS_OutOfStringRange));
+                Result := True;
+                exit;
+              end;
+              Stack.SetInt(-1,Ord(TbtAnsiString(temp.Dta^)[i]));
             end;
 
         else
@@ -9607,7 +10888,17 @@ begin
               end;
               tbtUnicodeString(temp.Dta^)[i] := WideChar(Stack.GetInt(-1));
             end;
-
+          btAnsiString:
+            begin
+              I := Stack.GetInt(-2);
+              if (i<1) or (i>length(TbtAnsiString(temp.Dta^))) then
+              begin
+                Caller.CMD_Err2(erCustomError, tbtString(RPS_OutOfStringRange));
+                Result := True;
+                exit;
+              end;
+              TbtAnsiString(temp.Dta^)[i] := TbtAnsiChar(Stack.GetInt(-1));
+            end;
         else
           begin
             Result := False;
@@ -9654,6 +10945,12 @@ begin
     14: // SetLength
       begin
         temp := NewTPSVariantIFC(Stack[Stack.Count -1], True);
+        if (temp.Dta <> nil) and (temp.aType.BaseType = btAnsiString) then
+        begin
+          SetLength(TbtAnsiString(temp.Dta^), Stack.GetInt(-2));
+          Result := True;
+          exit;
+        end;
         if (temp.Dta = nil) or (temp.aType.BaseType <> btString) then
         begin
           Result := False;
@@ -9719,11 +11016,14 @@ begin
           btU16, btS16: b := tbtu16(temp.dta^) <> 0;
           btU32, btS32: b := tbtu32(temp.dta^) <> 0;
           btString, btPChar: b := tbtstring(temp.dta^) <> '';
+          btAnsiString, btPAnsiChar: b := TbtAnsiString(temp.dta^) <> '';
+          btAnsiChar: b := TbtAnsiChar(temp.dta^) <> #0;
 {$IFNDEF PS_NOWIDESTRING}
           btWideString: b := tbtwidestring(temp.dta^)<> '';
-          btUnicodeString: b := tbtUnicodeString(temp.dta^)<> '';
+          btUnicodeString, btPWideChar: b := tbtUnicodeString(temp.dta^)<> '';
 {$ENDIF}
           btArray, btClass{$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}: b := Pointer(temp.dta^) <> nil;
+          btVariant: b := not VarIsEmptyOrNull(Variant(temp.dta^));
         else
           Result := False;
           Exit;
@@ -9744,7 +11044,7 @@ begin
           end;
         end;
       end;
-    31: Caller.CMD_Err2(TPSError(Stack.GetInt(-1)), Stack.GetAnsiString(-2)); {RaiseExeption}
+    31: Caller.CMD_Err(TPSError(Stack.GetInt(-1)), Stack.GetAnsiString(-2)); {RaiseExeption}
     32: Stack.SetInt(-1, Ord(Caller.LastEx)); {ExceptionType}
     33: Stack.SetAnsiString(-1, Caller.LastExParam); {ExceptionParam}
     34: Stack.SetInt(-1, Caller.LastExProc); {ExceptionProc}
@@ -9756,11 +11056,13 @@ begin
     39: Stack.SetInt64(-1, StrToInt64(string(Stack.GetAnsiString(-2))));  // StrToInt64
     40: Stack.SetAnsiString(-1, tbtstring(SysUtils.IntToStr(Stack.GetInt64(-2))));// Int64ToStr
     41: Stack.SetInt64(-1, StrToInt64Def(string(Stack.GetAnsiString(-2)), Stack.GetInt64(-3))); // StrToInt64Def
+{$IFNDEF PS_NOUINT64}
     45: Stack.SetUInt64(-1, StrToUInt64(string(Stack.GetAnsiString(-2))));  // StrToUInt64
-    46: Stack.SetAnsiString(-1, tbtstring(SysUtils.UIntToStr(Stack.GetUInt64(-2))));// UInt64ToStr
+    46: Stack.SetAnsiString(-1, tbtstring(UIntToStr(Stack.GetUInt64(-2))));// UInt64ToStr
     47: Stack.SetUInt64(-1, StrToUInt64Def(string(Stack.GetAnsiString(-2)), Stack.GetUInt64(-3))); // StrToUInt64Def
 {$ENDIF}
-    48: Stack.SetAnsiString(-1, tbtstring(SysUtils.UIntToStr({$IFNDEF PS_NOINT64}Stack.GetUInt64(-2){$ELSE}Stack.GetUInt(-2){$ENDIF}))); // UIntToStr
+{$ENDIF}
+    48: Stack.SetAnsiString(-1, tbtstring(UIntToStr({$IF NOT DEFINED(PS_NOINT64) AND NOT DEFINED(PS_NOUINT64)}Stack.GetUInt64(-2){$ELSE}Stack.GetUInt(-2){$IFEND}))); // UIntToStr
     42:  // sizeof
       begin
         temp := NewTPSVariantIFC(Stack[Stack.Count -2], False);
@@ -9822,7 +11124,7 @@ begin
               I := Stack.GetInt(-2);
               if (i<1) or (i>length(tbtWidestring(temp.Dta^))) then
               begin
-                Caller.CMD_Err2(erCustomError, tbtString(RPS_OutOfStringRange));
+                Caller.CMD_Err(erCustomError, tbtString(RPS_OutOfStringRange));
                 Result := True;
                 exit;
               end;
@@ -9834,7 +11136,7 @@ begin
               I := Stack.GetInt(-2);
               if (i<1) or (i>length(tbtunicodestring(temp.Dta^))) then
               begin
-                Caller.CMD_Err2(erCustomError, tbtString(RPS_OutOfStringRange));
+                Caller.CMD_Err(erCustomError, tbtString(RPS_OutOfStringRange));
                 Result := True;
                 exit;
               end;
@@ -9849,6 +11151,32 @@ begin
       end;
 {$ENDIF}
     //45-48: see above
+    49: Stack.SetInt(-1, ParamCount); // ParamCount
+    50: Stack.SetString(-1, ParamStr(Stack.GetInt(-2))); // ParamStr
+    51: begin // OutputDebugString
+        temp := NewTPSVariantIFC(Stack[Stack.Count -1], True);
+        if (temp.Dta = nil)  then
+        begin
+          Result := False;
+          exit;
+        end;
+
+        case temp.aType.BaseType of
+          btString,
+          btPChar,
+          btchar          :
+            {$if SizeOf(TbtChar) = 2}
+            OutputDebugStringW( PWideChar( Stack.GetWideString(-1) ) );
+            {$else}
+            OutputDebugStringA( PAnsiChar( Stack.GetAnsiString(-1) ) );
+            {$ifend}
+          {$IFNDEF PS_NOWIDESTRING}
+          btwidechar,
+          btWideString,
+          btUnicodeString : OutputDebugStringW( PWideChar( Stack.GetWideString(-1) ) );
+          {$ENDIF}
+        end;
+        end;
     else
     begin
       Result := False;
@@ -9928,7 +11256,12 @@ begin
         Stack.SetInt(-1,length(tbtstring(arr.Dta^)));
         Result:=true;
       end;
-    btChar:
+    btAnsiString:
+      begin
+        Stack.SetInt(-1,length(TbtAnsiString(arr.Dta^)));
+        Result:=true;
+      end;
+    btChar, btAnsiChar:
       begin
         Stack.SetInt(-1, 1);
         Result:=true;
@@ -9944,6 +11277,11 @@ begin
         Stack.SetInt(-1,length(tbtUnicodeString(arr.Dta^)));
         Result:=true;
       end;
+    btWideChar:
+      begin
+        Stack.SetInt(-1, 1);
+        Result:=True;
+      end;
     {$ENDIF}
     btvariant:
       begin
@@ -9958,6 +11296,14 @@ begin
   end;
 end;
 
+function FillChar_(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+var
+  arr: TPSVariantIFC;
+begin
+  Result:=True;
+  arr:=NewTPSVariantIFC(Stack[Stack.Count-1],true);
+  FillChar( arr.Dta^, STack.GetInt(-2), STack.GetInt(-3) );
+end;
 
 function SetLength_(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
 var
@@ -9973,6 +11319,11 @@ begin
   if arr.aType.BaseType=btString then
   begin
     SetLength(tbtstring(arr.Dta^),STack.GetInt(-2));
+    Result:=true;
+  end else
+  if arr.aType.BaseType=btAnsiString then
+  begin
+    SetLength(TbtAnsiString(arr.Dta^),STack.GetInt(-2));
     Result:=true;
 {$IFNDEF PS_NOWIDESTRING}
   end else
@@ -9998,25 +11349,35 @@ begin
   case arr.aType.BaseType of
     btArray      : Stack.SetInt(-1,0);
     btStaticArray: Stack.SetInt(-1,TPSTypeRec_StaticArray(arr.aType).StartOffset);
-    btString     : Stack.SetInt(-1,1);
-{$IFNDEF PS_NOWIDESTRING}
-    btWideString,
-    btUnicodeString: Stack.SetInt(-1,1);
-{$ENDIF}
-    btChar,
+    btString, btAnsiString: Stack.SetInt(-1,1);
     btU8         : Stack.SetInt(-1,Low(Byte));        //Byte: 0
     btS8         : Stack.SetInt(-1,Low(ShortInt));    //ShortInt: -128
-{$IFNDEF PS_NOWIDESTRING}
-    btWideChar,
-{$ENDIF}
     btU16        : Stack.SetInt(-1,Low(Word));        //Word: 0
     btS16        : Stack.SetInt(-1,Low(SmallInt));    //SmallInt: -32768
     btU32        : Stack.SetInt(-1,Low(Cardinal));    //Cardinal/LongWord: 0
     btS32        : Stack.SetInt(-1,Low(Integer));     //Integer/LongInt: -2147483648
 {$IFNDEF PS_NOINT64}
     btS64        : Stack.SetInt64(-1,Low(Int64));     //Int64: -9223372036854775808
-    btU64        : Stack.SetUInt64(-1,Low(UInt64));   //UInt64: 0
 {$ENDIF}
+{$IFNDEF PS_NOINT64}
+    {$IFNDEF FPC}
+    {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+      {$IFOPT R+}
+        {$DEFINE RANGECHECK_REENABLE}
+        {$RANGECHECKS OFF} // {$R-}
+      {$ENDIF}
+    {$IFEND CompilerVersion <= 20}
+    {$ENDIF ~FPC}
+    btU64        : Stack.SetUInt64(-1, UInt64( 0 ) );     //UInt64: 0
+    {$IFNDEF FPC}
+    {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+      {$IFDEF RANGECHECK_REENABLE}
+        {$RANGECHECKS ON} // {$R+}
+        {$UNDEF RANGECHECK_REENABLE}
+      {$ENDIF}
+    {$IFEND CompilerVersion <= 20} 
+    {$ENDIF ~FPC}
+{$ENDIF}   
     else Result:=false;
   end;
 end;
@@ -10031,23 +11392,22 @@ begin
     btArray      : Stack.SetInt(-1,PSDynArrayGetLength(Pointer(arr.Dta^),arr.aType)-1);
     btStaticArray: Stack.SetInt(-1,TPSTypeRec_StaticArray(arr.aType).StartOffset+TPSTypeRec_StaticArray(arr.aType).Size-1);
     btString     : Stack.SetInt(-1,Length(tbtstring(arr.Dta^)));
-{$IFNDEF PS_NOWIDESTRING}
-    btWideString : Stack.SetInt(-1,Length(tbtWidestring(arr.Dta^)));
-    btUnicodeString: Stack.SetInt(-1,Length(tbtUnicodeString(arr.Dta^)));
-{$ENDIF}
-    btChar,
+    btAnsiString : Stack.SetInt(-1,Length(TbtAnsiString(arr.Dta^)));
     btU8         : Stack.SetInt(-1,High(Byte));       //Byte: 255
     btS8         : Stack.SetInt(-1,High(ShortInt));   //ShortInt: 127
-{$IFNDEF PS_NOWIDESTRING}
-    btWideChar,
-{$ENDIF}
     btU16        : Stack.SetInt(-1,High(Word));       //Word: 65535
     btS16        : Stack.SetInt(-1,High(SmallInt));   //SmallInt: 32767
     btU32        : Stack.SetUInt(-1,High(Cardinal));  //Cardinal/LongWord: 4294967295
     btS32        : Stack.SetInt(-1,High(Integer));    //Integer/LongInt: 2147483647
 {$IFNDEF PS_NOINT64}
     btS64        : Stack.SetInt64(-1,High(Int64));    //Int64: 9223372036854775807
-    btU64        : Stack.SetUInt64(-1,High(UInt64));  //UInt64: 18446744073709551615
+{$ENDIF}
+{$IFNDEF PS_NOINT64}
+    {$IF Defined( FPC ) OR ( CompilerVersion >= 23 )}
+    btU64        : Stack.SetUInt64(-1,High(UInt64));    //UInt64: 18446744073709551615
+    {$ELSE}
+    btU64        : Stack.SetUInt64(-1,UInt64( $FFFFFFFFFFFFFFFF ) );    //UInt64: 18446744073709551615
+    {$IFEND}
 {$ENDIF}
     else Result:=false;
   end;
@@ -10068,7 +11428,25 @@ begin
     btS32        : Stack.SetInt(-1,Tbts32(arr.dta^)-1);    //Integer/LongInt
 {$IFNDEF PS_NOINT64}
     btS64        : Stack.SetInt64(-1,Tbts64(arr.dta^)-1);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
+    {$IFNDEF FPC}
+    {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+      {$IFOPT R+}
+        {$DEFINE RANGECHECK_REENABLE}
+        {$RANGECHECKS OFF} // {$R-}
+      {$ENDIF}
+    {$IFEND CompilerVersion <= 20} 
+    {$ENDIF ~FPC}
     btU64        : Stack.SetUInt64(-1,Tbtu64(arr.dta^)-1);
+    {$IFNDEF FPC}
+    {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+      {$IFDEF RANGECHECK_REENABLE}
+        {$RANGECHECKS ON} // {$R+}
+        {$UNDEF RANGECHECK_REENABLE}
+      {$ENDIF}
+    {$IFEND CompilerVersion <= 20} 
+    {$ENDIF ~FPC}
 {$ENDIF}
     else Result:=false;
   end;
@@ -10089,7 +11467,25 @@ begin
     btS32        : Stack.SetInt(-1,Tbts32(arr.dta^)+1);    //Integer/LongInt
 {$IFNDEF PS_NOINT64}
     btS64        : Stack.SetInt64(-1,Tbts64(arr.dta^)+1);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
+    {$IFNDEF FPC}
+    {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+      {$IFOPT R+}
+        {$DEFINE RANGECHECK_REENABLE}
+        {$RANGECHECKS OFF} // {$R-}
+      {$ENDIF}
+    {$IFEND CompilerVersion <= 20} 
+    {$ENDIF ~FPC}
     btU64        : Stack.SetUInt64(-1,Tbtu64(arr.dta^)+1);
+    {$IFNDEF FPC}
+    {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+      {$IFDEF RANGECHECK_REENABLE}
+        {$RANGECHECKS ON} // {$R+}
+        {$UNDEF RANGECHECK_REENABLE}
+      {$ENDIF}
+    {$IFEND CompilerVersion <= 20} 
+    {$ENDIF ~FPC}
 {$ENDIF}
     else Result:=false;
   end;
@@ -10099,44 +11495,82 @@ function Include_(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStac
 var
   TheSet, NewMember: TPSVariantIFC;
   SetData: PByteArray;
-  Val: Tbtu8;
+  valS: Tbts8;
+  valU: Tbtu8;
 begin
   TheSet:=NewTPSVariantIFC(Stack[Stack.Count-1],true);
   NewMember:=NewTPSVariantIFC(Stack[Stack.Count-2],false);
-  Result := (TheSet.aType.BaseType = btSet) and (NewMember.aType.BaseType = btU8);
+  // Enums using unsigned integers, while char and byte sets use btu8
+  Result := (TheSet.aType.BaseType = btSet) and ((NewMember.aType.BaseType = bts8) or (NewMember.aType.BaseType = btu8));
   if not Result then Exit;
-  SetData := TheSet.Dta;
-  Val := Tbtu8(NewMember.dta^);
-  SetData^[Val shr 3] := SetData^[Val shr 3] or (1 shl (Val and 7));
+  SetData := TheSet.Dta;  
+  if (NewMember.aType.BaseType = bts8) then
+  begin
+    valS := Tbts8(NewMember.dta^);
+    SetData^[valS shr 3] := SetData^[valS shr 3] or (1 shl (valS and 7));
+  end
+  else
+  if (NewMember.aType.BaseType = btu8) then
+  begin
+    valU := Tbtu8(NewMember.dta^);
+    SetData^[valU shr 3] := SetData^[valU shr 3] or (1 shl (valU and 7));
+  end;
 end;
 
 function Exclude_(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
 var
   TheSet, NewMember: TPSVariantIFC;
   SetData: PByteArray;
-  Val: Tbtu8;
+  valS: Tbts8;
+  valU: Tbtu8;
 begin
   TheSet:=NewTPSVariantIFC(Stack[Stack.Count-1],true);
   NewMember:=NewTPSVariantIFC(Stack[Stack.Count-2],false);
-  Result := (TheSet.aType.BaseType = btSet) and (NewMember.aType.BaseType = btU8);
+  Result := (TheSet.aType.BaseType = btSet) and ((NewMember.aType.BaseType = bts8) or (NewMember.aType.BaseType = btu8));
   if not Result then Exit;
   SetData := TheSet.Dta;
-  Val := Tbtu8(NewMember.dta^);
-  SetData^[Val shr 3] := SetData^[Val shr 3] and not (1 shl (Val and 7));
+  if (NewMember.aType.BaseType = bts8) then
+  begin
+    valS := Tbts8(NewMember.dta^);
+    SetData^[valS shr 3] := SetData^[valS shr 3] and not (1 shl (valS and 7));
+  end
+  else
+  if (NewMember.aType.BaseType = btu8) then
+  begin
+    valU := Tbtu8(NewMember.dta^);
+    SetData^[valU shr 3] := SetData^[valU shr 3] and not (1 shl (valU and 7));
+  end;
 end;
 
-
-{$IFDEF DELPHI6UP}
-function _VarArrayGet(var S : Variant; I : Integer) : Variant;
+function GetFileSize_(const FileName: string): Int64;
+var
+  {$IFDEF MSWINDOWS}
+  Handle: THandle;
+  FindData: TWin32FindData;
+  {$ELSE}
+  stm: {Classes.}TFileStream;
+  {$ENDIF}
 begin
-  result := VarArrayGet(S, [I]);
+  {$IFDEF MSWINDOWS}
+  Handle := FindFirstFile(PChar(FileName), FindData);
+  if Handle <> INVALID_HANDLE_VALUE then begin
+    Windows.FindClose(Handle);
+    if (FindData.dwFileAttributes and FILE_ATTRIBUTE_DIRECTORY) = 0 then begin
+      Result := FindData.nFileSizeLow or Int64(FindData.nFileSizeHigh) shl 32;
+      Exit;
+    end;
+  end;
+  Result := -1;
+  {$ELSE !MSWINDOWS}
+  stm := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
+  try
+    Result := stm.Size;
+  except
+    Result := -1;
+  end;
+  stm.Free;
+  {$ENDIF !MSWINDOWS}
 end;
-
-procedure _VarArraySet(const c : Variant; I : Integer; var s : Variant);
-begin
-  VarArrayPut(s, c, [i]);
-end;
-{$ENDIF}
 
 procedure TPSExec.RegisterStandardProcs;
 begin
@@ -10165,6 +11599,7 @@ begin
 
   RegisterFunctionName('Length',Length_,nil,nil);
   RegisterFunctionName('SetLength',SetLength_,nil,nil);
+  RegisterFunctionName('FillChar',FillChar_,nil,nil);
   RegisterFunctionName('Low',Low_,nil,nil);
   RegisterFunctionName('High',High_,nil,nil);
   RegisterFunctionName('Dec',Dec_,nil,nil);
@@ -10219,9 +11654,11 @@ begin
   RegisterFunctionName('StrToInt64', DefProc, Pointer(39), nil);
   RegisterFunctionName('Int64ToStr', DefProc, Pointer(40), nil);
   RegisterFunctionName('StrToInt64Def', DefProc, Pointer(41), nil);
+  {$IFNDEF PS_NOUINT64}
   RegisterFunctionName('StrToUInt64', DefProc, Pointer(45), nil);
   RegisterFunctionName('UInt64ToStr', DefProc, Pointer(46), nil);
   RegisterFunctionName('StrToUInt64Def', DefProc, Pointer(47), nil);
+  {$ENDIF}
   {$ENDIF}
   RegisterFunctionName('SizeOf', DefProc, Pointer(42), nil);
 
@@ -10231,9 +11668,22 @@ begin
 
   {$ENDIF}
   {$IFDEF DELPHI6UP}
-  RegisterDelphiFunction(@_VarArrayGet, 'VarArrayGet', cdRegister);
-  RegisterDelphiFunction(@_VarArraySet, 'VarArraySet', cdRegister);
+  RegisterDelphiFunction(@VarToStr_, 'VarToStr', cdRegister);
+  RegisterDelphiFunction(@VarArrayDimCount, 'VarArrayDimCount', cdRegister);
+  RegisterDelphiFunction(@VarArrayLowBound, 'VarArrayLowBound', cdRegister);
+  RegisterDelphiFunction(@VarArrayHighBound, 'VarArrayHighBound', cdRegister);
+  RegisterDelphiFunction(@VarIsArray_, 'VarIsArray', cdRegister);
+  RegisterDelphiFunction(@VarArrayGet_, 'VarArrayGet', cdRegister);
+  RegisterDelphiFunction(@VarArraySet_, 'VarArraySet', cdRegister);
   {$ENDIF}
+
+  RegisterDelphiFunction(@GetFileSize_, 'GetFileSize', cdRegister);
+
+  RegisterFunctionName('OutputDebugString', DefProc, Pointer(51), nil);
+
+  RegisterFunctionName('ParamCount', DefProc, Pointer(49), nil);
+  RegisterFunctionName('ParamStr', DefProc, Pointer(50), nil);
+
   RegisterInterfaceLibraryRuntime(Self);
 end;
 
@@ -10243,6 +11693,14 @@ begin
   SetString(Result, p,
   {$IF NOT DEFINED (NEXTGEN) AND NOT DEFINED (MACOS) AND DEFINED (DELPHI_TOKYO_UP)}AnsiStrings.StrLen(p){$ELSE}Length(p){$IFEND});
 end;
+
+{$IFNDEF PS_NOWIDESTRING}
+function ToWideString(p: PWideChar): tbtWideString;
+begin
+  //SetString(Result, p, uPSUtils.StrLenW(p));
+  Result := p;
+end;
+{$ENDIF}
 
 function IntPIFVariantToVariant(Src: pointer; aType: TPSTypeRec; var Dest: Variant): Boolean;
   function BuildArray(P: Pointer; aType: TPSTypeRec; Len: Longint): Boolean;
@@ -10302,17 +11760,36 @@ begin
       end;
     btExtended: Dest := tbtExtended(Src^);
     btString: Dest := tbtString(Src^);
-    btPChar: Dest := ToString(PansiChar(Src^));
+    btPChar: Dest := TbtString(TbtPChar(Src^));
+    btAnsiString: Dest := TbtAnsiString(Src^);
+    btAnsiChar: Dest := TbtAnsiString(TbtAnsiChar(src^));
+    btPAnsiChar: Dest := TbtAnsiString(PAnsiChar(Src^));
   {$IFNDEF PS_NOINT64}
   {$IFDEF DELPHI6UP}
     btS64: Dest := tbts64(Src^);
-    btU64: Dest := tbtu64(Src^);
   {$ELSE}
-    btS64, btU64: begin Result := False; exit; end;
+    bts64: begin Result := False; exit; end;
+  {$ENDIF}
+  {$ENDIF}
+  {$IFNDEF PS_NOUINT64}
+  {$IFDEF DELPHI6UP}
+    btU64: Dest := tbtu64(Src^); 
+  {$ELSE} 
+    btu64: begin Result := False; exit; end; 
   {$ENDIF}
   {$ENDIF}
     btChar: Dest := tbtString(tbtchar(src^));
+    {$IFDEF CPU32}
+    btPointer, btClass: Dest := tbtu32(src^);
+    {$ENDIF}
+
+    {$IFDEF CPUX64}
+    btPointer, btClass: Dest := IPointer(Pointer(src^));
+    {$ENDIF}
+    btInterface: Dest := IUnknown(src^);
   {$IFNDEF PS_NOWIDESTRING}
+
+    btPWideChar: Dest := ToWideString(PWideChar(Src^));
     btWideString: Dest := tbtWideString(src^);
     btWideChar: Dest := tbtwidestring(tbtwidechar(src^));
     btUnicodeString: Dest := tbtUnicodeString(src^);
@@ -10347,13 +11824,13 @@ end;
 type
   POpenArray = ^TOpenArray;
   TOpenArray = record
-    AType: Byte; {0} { Must be first field, matching x64.inc's TMethodCallData }
-    OrgVar: PPSVariantIFC;
-    FreeIt: Boolean;
-    ElementSize,
-    ItemCount: Longint;
-    Data: Pointer;
-    VarParam: Boolean;
+    AType       : Byte; {0} { Must be first field, matching x64.inc's TMethodCallData }
+    OrgVar      : PPSVariantIFC;
+    FreeIt      : Boolean;
+    ElementSize : Longint;
+    ItemCount   : Longint;
+    Data        : Pointer;
+    VarParam    : Boolean;
   end;
 function CreateOpenArray(VarParam: Boolean; Sender: TPSExec; val: PPSVariantIFC): POpenArray;
 var
@@ -10362,7 +11839,7 @@ var
   cp: Pointer;
   i: Longint;
 begin
-  if (Val.aType.BaseType <> btArray) and (val.aType.BaseType <> btStaticArray) then
+  if (val = nil) or ((Val.aType.BaseType <> btArray) and (val.aType.BaseType <> btStaticArray)) then
   begin
     Result := nil;
     exit;
@@ -10395,6 +11872,7 @@ begin
   Result.ElementSize := sizeof(TVarRec);
   GetMem(Result.Data, Result.ItemCount * Result.ElementSize);
   P := Result.Data;
+  if p = nil then Exit;
   FillChar(p^, Result^.ItemCount * Result^.ElementSize, 0);
   for i := 0 to Result^.ItemCount -1 do
   begin
@@ -10411,8 +11889,13 @@ begin
           tvarrec(p^).VVariant := cp;
         end;
         btchar: begin
-            tvarrec(p^).VType := vtChar;
-            tvarrec(p^).VChar := tbtChar(tbtchar(cp^));
+          {$if SizeOf(TbtChar)=2}
+          TVarRec(p^).VType := vtPWideChar;
+          TVarRec(p^).VPWideChar := Pointer(cp^);
+          {$else}
+          tvarrec(p^).VType := vtChar;
+          tvarrec(p^).VChar := tbtChar(tbtchar(cp^));
+          {$ifend}
           end;
         btSingle:
           begin
@@ -10432,30 +11915,28 @@ begin
             New(tvarrec(p^).VExtended);
             tvarrec(p^).VExtended^ := tbtdouble(cp^);
           end;
-        btCurrency:
-          begin
-            tvarrec(p^).VType := vtCurrency;
-            New(tvarrec(p^).VCurrency);
-            tvarrec(p^).VCurrency^ := tbtcurrency(cp^);
-          end;
         {$IFNDEF PS_NOWIDESTRING}
+        btPWideChar: begin
+          TVarRec(p^).VType := vtPWideChar;
+          TVarRec(p^).VPWideChar := Pointer(cp^);
+        end;
         btwidechar: begin
             tvarrec(p^).VType := vtWideChar;
             tvarrec(p^).VWideChar := tbtwidechar(cp^);
           end;
-        {$IFDEF DELPHI2009UP}
+        {$IFDEF UNICODE}
         btUnicodeString: begin
           tvarrec(p^).VType := vtUnicodeString;
           tbtunicodestring(TVarRec(p^).VUnicodeString) := tbtunicodestring(cp^);
         end;
-        {$ELSE}
+        {$ELSE !UNICODE}
         btUnicodeString,
-        {$ENDIF}
+        {$ENDIF !UNICODE}
         btwideString: begin
           tvarrec(p^).VType := vtWideString;
           tbtwidestring(TVarRec(p^).VWideString) := tbtwidestring(cp^);
         end;
-        {$ENDIF}
+        {$ENDIF !PS_NOWIDESTRING}
         btU8: begin
             tvarrec(p^).VType := vtInteger;
             tvarrec(p^).VInteger := tbtu8(cp^);
@@ -10486,6 +11967,8 @@ begin
             New(tvarrec(p^).VInt64);
             tvarrec(p^).VInt64^ := tbts64(cp^);
           end;
+        {$ENDIF}
+        {$IFNDEF PS_NOUINT64}
         btU64: begin
             tvarrec(p^).VType := vtInt64;
             New(tvarrec(p^).VInt64);
@@ -10493,13 +11976,37 @@ begin
           end;
         {$ENDIF}
         btString: begin
+          {$if SizeOf(TbtChar) = 2}
+          tvarrec(p^).VType := vtUnicodeString;
+          tbtunicodestring(TVarRec(p^).VUnicodeString) := tbtunicodestring(cp^);
+          {$else}
           tvarrec(p^).VType := vtAnsiString;
           tbtString(TVarRec(p^).VAnsiString) := tbtstring(cp^);
+          {$ifend}
+        end;
+        btAnsiString: begin
+          tvarrec(p^).VType := vtAnsiString;
+          TbtAnsiString(TVarRec(p^).VAnsiString) := TbtAnsiString(cp^);
+        end;
+        btAnsiChar: begin
+          tvarrec(p^).VType := vtChar;
+          tvarrec(p^).VChar := AnsiChar(TbtAnsiChar(cp^));
+        end;
+        btPAnsiChar: begin
+          tvarrec(p^).VType := vtPchar;
+          TVarRec(p^).VPChar := pointer(cp^);
         end;
         btPChar:
         begin
+          { the slot owns its payload; the pointer is the p-char value, but its
+            width follows TbtChar }
+          {$if SizeOf(TbtChar) = 2}
+          tvarrec(p^).VType := vtPWideChar;
+          TVarRec(p^).VPWideChar := pointer(cp^);
+          {$else}
           tvarrec(p^).VType := vtPchar;
           TVarRec(p^).VPChar := pointer(cp^);
+          {$ifend}
         end;
         btClass:
         begin
@@ -10530,9 +12037,11 @@ var
   p: PVarRec;
   i: Longint;
 begin
+  if V = nil then Exit;
   if v.FreeIt then // basetype = btPointer
   begin
     p := v^.Data;
+    if p = nil then Exit;
     if v.OrgVar.aType.BaseType = btStaticArray then
       datap := v.OrgVar.Dta
     else
@@ -10541,35 +12050,36 @@ begin
     begin
       ctype := Pointer(Pointer(IPointer(datap)+PointerSize)^);
       cp := Pointer(Datap^);
+      if cp <> nil then 
       case ctype.BaseType of
         btU8:
           begin
             if v^.varParam then
-              tbtu8(cp^) := tvarrec(p^).VInteger
+              tbtu8(cp^) := tvarrec(p^).VInteger;
           end;
         btS8: begin
             if v^.varParam then
-              tbts8(cp^) := tvarrec(p^).VInteger
+              tbts8(cp^) := tvarrec(p^).VInteger;
           end;
         btU16: begin
             if v^.varParam then
-              tbtu16(cp^) := tvarrec(p^).VInteger
+              tbtu16(cp^) := tvarrec(p^).VInteger;
           end;
         btS16: begin
             if v^.varParam then
-              tbts16(cp^) := tvarrec(p^).VInteger
+              tbts16(cp^) := tvarrec(p^).VInteger;
           end;
         btU32: begin
             if v^.varParam then
-              tbtu32(cp^) := tvarrec(p^).VInteger
+              tbtu32(cp^) := tvarrec(p^).VInteger;
           end;
         btS32: begin
             if v^.varParam then
-              tbts32(cp^) := tvarrec(p^).VInteger
+              tbts32(cp^) := tvarrec(p^).VInteger;
           end;
         btChar: begin
             if v^.VarParam then
-              tbtchar(cp^) := tbtChar(tvarrec(p^).VChar)
+              tbtchar(cp^) := tbtChar(tvarrec(p^).VChar);
           end;
         btSingle: begin
           if v^.VarParam then
@@ -10586,21 +12096,18 @@ begin
             tbtextended(cp^) := tvarrec(p^).vextended^;
           dispose(tvarrec(p^).vextended);
         end;
-        btCurrency: begin
-          if v^.VarParam then
-            tbtcurrency(cp^) := tvarrec(p^).VCurrency^;
-          dispose(tvarrec(p^).VCurrency);
-        end;
         {$IFNDEF PS_NOINT64}
         btS64: begin
             if v^.VarParam then
               tbts64(cp^) := tvarrec(p^).vInt64^;
             dispose(tvarrec(p^).VInt64);
           end;
+        {$ENDIF}
+        {$IFNDEF PS_NOUINT64}
         btU64: begin
             if v^.VarParam then
               tbtu64(cp^) := tvarrec(p^).vInt64^;
-            dispose(tvarrec(p^).VInt64);
+            dispose(tvarrec(p^).vInt64);
           end;
         {$ENDIF}
         {$IFNDEF PS_NOWIDESTRING}
@@ -10608,7 +12115,7 @@ begin
             if v^.varParam then
               tbtwidechar(cp^) := tvarrec(p^).VWideChar;
           end;
-        {$IFDEF DELPHI2009UP}
+        {$IFDEF UNICODE}
         btUnicodeString:
           begin
           if v^.VarParam then
@@ -10626,9 +12133,24 @@ begin
           end;
         {$ENDIF}
         btString: begin
+          {$if SizeOf(TbtChar) = 2}
+          if v^.VarParam then
+            tbtstring(cp^) := tbtstring(tbtunicodestring(TVarRec(p^).VUnicodeString));
+          finalize(tbtunicodestring(TVarRec(p^).VUnicodeString));
+          {$else}
           if v^.VarParam then
             tbtstring(cp^) := tbtstring(TVarRec(p^).VString);
           finalize(tbtString(TVarRec(p^).VAnsiString));
+          {$ifend}
+        end;
+        btAnsiString: begin
+          if v^.VarParam then
+            TbtAnsiString(cp^) := TbtAnsiString(TVarRec(p^).VAnsiString);
+          finalize(TbtAnsiString(TVarRec(p^).VAnsiString));
+        end;
+        btAnsiChar: begin
+          if v^.VarParam then
+            TbtAnsiChar(cp^) := TbtAnsiChar(tvarrec(p^).VChar);
         end;
         btClass: begin
           if v^.VarParam then
@@ -10647,7 +12169,8 @@ begin
       datap := Pointer(IPointer(datap)+ (3*sizeof(Pointer)));
       p := Pointer(IPointer(p) + Cardinal(v^.ElementSize));
     end;
-    FreeMem(v.Data, v.ElementSize * v.ItemCount);
+    if v.Data <> nil then
+      FreeMem(v.Data, v.ElementSize * v.ItemCount);
   end;
   Dispose(V);
 end;
@@ -10680,7 +12203,7 @@ end;
     {$ENDIF}
   {$ENDIF}
 {$ELSE}
-  
+
   {$IFDEF USEINVOKECALL}
     {$include InvokeCall.inc}
     {$DEFINE _INVOKECALL_INC_}
@@ -10744,14 +12267,14 @@ begin
   I := 2147483647;
   repeat
     pp := Se.FindProcResource2(@PFree, I);
-    if (i <> -1) and (pp^.ProcNo = ProcNo) then
+    if (i <> -1) and ( pp <> nil ) and (pp^.ProcNo = ProcNo) then
     begin
       Result := Pp;
       exit;
     end;
   until i = -1;
   New(pp);
-  pp^.Se := TPSExec(Se);
+  pp^.Se := SE;
   pp^.ProcNo := Procno;
   Se.AddResource(@PFree, pp);
   Result := pp;
@@ -10764,41 +12287,40 @@ end;
 type
   TPtrArr = array[0..1000] of Pointer;
   PPtrArr = ^TPtrArr;
-  TByteArr = array[0..1000] of byte;
-  PByteArr = ^TByteArr;
   PPointer = ^Pointer;
 
 
 function VirtualMethodPtrToPtr(Ptr, FSelf: Pointer): Pointer;
 {$IFDEF FPC}
 var
- x : PPtrArr;
+  x : PPtrArr;
 {$ENDIF}
 begin
- {$IFDEF FPC}
- x := Pointer(TObject(FSelf).ClassType) + vmtMethodStart;
- Result := x^[Longint(Ptr)];
- {$ELSE}
- Result := PPtrArr(PPointer(FSelf)^)^[Longint(Ptr)];
- {$ENDIF}
+  {$IFDEF FPC}
+  x := Pointer(TObject(FSelf).ClassType) + vmtMethodStart;
+  Result := x^[NativeUInt(Ptr)];
+  {$ELSE}
+  Result := PPtrArr(PPointer(FSelf)^)^[NativeUInt(Ptr)];
+  {$ENDIF}
 end;
 
 function VirtualClassMethodPtrToPtr(Ptr, FSelf: Pointer): Pointer;
 {$IFDEF FPC}
 var
- x : PPtrArr;
+  x : PPtrArr;
 {$ENDIF}
 begin
   {$IFDEF FPC}
   x := Pointer(FSelf) + vmtMethodStart;
-  Result := x^[Longint(Ptr)];
+  Result := x^[NativeUInt(Ptr)];
   {$ELSE}
-  Result := PPtrArr(FSelf)^[Longint(Ptr)];
+  Result := PPtrArr(FSelf)^[NativeUInt(Ptr)];
   {$ENDIF}
 end;
 
 
-procedure CheckPackagePtr(var P: PByteArr);
+{$IFNDEF FPC}
+procedure CheckPackagePtr(var P: PByteArray);
 begin
   {$ifdef Win32}
   if (word((@p[0])^) = $25FF) and (word((@p[6])^)=$C08B)then
@@ -10806,18 +12328,16 @@ begin
     p := PPointer((@p[2])^)^;
   end;
   {$endif}
-  {$ifdef Win64}
+  {$ifdef CPUX64}
   if (word((@p[0])^) = $25FF) {and (word((@p[6])^)=$C08B)}then
   begin
-    p := PPointer(NativeUInt(@P[0]) + Cardinal((@p[2])^) + 6{Instruction Size})^
+    p := PPointer(NativeUInt(@P[0]) + Cardinal((@p[2])^) + 6{Instruction Size})^;
   end;
-  {$endif}
+  {$endif CPUX64}
 end;
 
 {$IFDEF VER90}{$DEFINE NO_vmtSelfPtr}{$ENDIF}
-{$IFDEF FPC}{$DEFINE NO_vmtSelfPtr}{$ENDIF}
-
-{$IFNDEF FPC}
+//{$IFDEF FPC}{$DEFINE NO_vmtSelfPtr}{$ENDIF}
 
 function FindVirtualMethodPtr(Ret: TPSRuntimeClass; FClass: TClass; Ptr: Pointer): Pointer;
 // Idea of getting the number of VMT items from GExperts
@@ -10826,7 +12346,7 @@ var
   I: Longint;
 begin
   p := Pointer(FClass);
-  CheckPackagePtr(PByteArr(Ptr));
+  CheckPackagePtr(PByteArray(Ptr));
   if Ret.FEndOfVMT = MaxInt then
   begin
     I := {$IFDEF NO_vmtSelfPtr}-48{$ELSE}vmtSelfPtr{$ENDIF} div SizeOf(Pointer) + 1;
@@ -10836,12 +12356,44 @@ begin
       begin
         if I <> ({$IFDEF VER90}-44{$ELSE}vmtTypeInfo{$ENDIF} div SizeOf(Pointer)) then
         begin // from GExperts code
+        {$IFNDEF FPC}
+        {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+          {$IFOPT R+}
+            {$DEFINE RANGECHECK_REENABLE}
+            {$RANGECHECKS OFF} // {$R-}
+          {$ENDIF}
+        {$IFEND CompilerVersion <= 20} 
+        {$ENDIF ~FPC}
           if (IPointer(p^[I]) > IPointer(p)) and ((IPointer(p^[I]) - IPointer(p))
+        {$IFNDEF FPC}
+        {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+          {$IFDEF RANGECHECK_REENABLE}
+            {$RANGECHECKS ON} // {$R+}
+            {$UNDEF RANGECHECK_REENABLE}
+          {$ENDIF}
+        {$IFEND CompilerVersion <= 20} 
+        {$ENDIF ~FPC}
             div
             //PointerSize < Ret.FEndOfVMT) then
             PointerSize < Cardinal(Ret.FEndOfVMT)) then
           begin
+          {$IFNDEF FPC}
+          {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+            {$IFOPT R+}
+              {$DEFINE RANGECHECK_REENABLE}
+              {$RANGECHECKS OFF} // {$R-}
+            {$ENDIF}
+          {$IFEND CompilerVersion <= 20} 
+          {$ENDIF ~FPC}
             Ret.FEndOfVMT := (IPointer(p^[I]) - IPointer(p)) div SizeOf(Pointer);
+          {$IFNDEF FPC}
+          {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+            {$IFDEF RANGECHECK_REENABLE}
+              {$RANGECHECKS ON} // {$R+}
+              {$UNDEF RANGECHECK_REENABLE}
+            {$ENDIF}
+          {$IFEND CompilerVersion <= 20} 
+          {$ENDIF ~FPC}
           end;
         end;
       end;
@@ -10871,9 +12423,12 @@ end;
 
 function FindVirtualMethodPtr(Ret: TPSRuntimeClass; FClass: TClass; Ptr: Pointer): Pointer;
 var
-  x,p: PPtrArr;
+  p: PPtrArr;
   I: Longint;
-  t : Pointer;
+  {$IFDEF DEBUG_IDE}
+  x: PPtrArr;
+  t: Pointer;
+  {$ENDIF}
 begin
   p := Pointer(FClass) + vmtMethodStart;
   I := 0;
@@ -10882,9 +12437,11 @@ begin
     if p^[I] = Ptr then
     begin
       Result := Pointer(I);
+      {$IFDEF DEBUG_IDE}
       x := Pointer(FClass) + vmtMethodStart;
       t := x^[I];
       Assert(t=Ptr,'Computation of virtual method pointer fail : t<>Ptr');
+      {$ENDIF}
       exit;
     end;
     I := I + 1;
@@ -11000,10 +12557,12 @@ begin
     Dispose(avar);
 end;
 
-procedure DisposePPSVariantIFCList(list: TPSList);
+procedure DisposePPSVariantIFCList(List: TPSList);
 var
   i: Longint;
 begin
+  if (List = nil) then
+    Exit;
   for i := list.Count -1 downto 0 do
     DisposePPSVariantIFC(list[i]);
   list.free;
@@ -11117,7 +12676,7 @@ begin
   Delete(s, 1, 1);
   CurrStack := Cardinal(Stack.Count) - Cardinal(length(s)) -1;
   if s[1] = #0 then inc(CurrStack);
-  {$IFDEF CPU64}
+  {$IFDEF CPUX64}
   IntVal := CreateHeapVariant(Caller.FindType2(btS64));
   {$ELSE}
   IntVal := CreateHeapVariant(Caller.FindType2(btU32));
@@ -11131,7 +12690,7 @@ begin
   // under FPC a constructor it's called with self=0 (EAX) and
   // the VMT class pointer in EDX so they are effectively swaped
   // using register calling convention
-  {$IFDEF CPU64}
+  {$IFDEF CPUX64}
   PPSVariantS64(IntVal).Data := Int64(FSelf);
   {$ELSE}
   PPSVariantU32(IntVal).Data := Cardinal(FSelf);
@@ -11290,8 +12849,8 @@ begin
     IUnknown(resvar.Dta^) := nil;
     if (IUnknown(invar.Dta^) = nil) or (IUnknown(invar.Dta^).QueryInterface(TPSTypeRec_Interface(ResVar.aType).Guid, IUnknown(resvar.Dta^)) <> 0) then
     begin
-      Caller.CMD_Err2(erCustomError, tbtString(RPS_CannotCastInterface));
-      Result := False;
+      Caller.CMD_Err(erCustomError, PSIntfCastErrorMsg(tbtString(RPS_CannotCastInterface), ResVar.aType));
+      Result := True; // error already dispatched by CMD_Err
       exit;
     end;
 {$IFDEF Delphi3UP}
@@ -11304,8 +12863,8 @@ begin
     IUnknown(resvar.Dta^) := nil;
     if (TObject(invar.Dta^)= nil) or (not TObject(invar.dta^).GetInterface(TPSTypeRec_Interface(ResVar.aType).Guid, IUnknown(resvar.Dta^))) then
     begin
-      Caller.CMD_Err2(erCustomError, tbtString(RPS_CannotCastInterface));
-      Result := False;
+      Caller.CMD_Err(erCustomError, PSIntfCastErrorMsg(tbtString(RPS_CannotCastInterface), ResVar.aType));
+      Result := True; // error already dispatched by CMD_Err
       exit;
     end;
 {$ENDIF}
@@ -11335,8 +12894,8 @@ begin
     try
       TObject(ResVar.Dta^) := TObject(InVar.Dta^) as FSelf;
     except
-      Result := False;
-      Caller.CMD_Err2(erCustomError, tbtString(RPS_CannotCastObject));
+      Caller.CMD_Err(erCustomError, tbtString(RPS_CannotCastObject));
+      Result := True; // error already dispatched by CMD_Err
       exit;
     end;
   end else
@@ -11473,6 +13032,7 @@ var
   FSelf: Pointer;
   m: TMethod;
 begin
+  Result := False;
   try
     {$IFDEF DELPHI10UP}{$REGION 'p.Ext2 = Pointer(0)'}{$ENDIF}
     if p.Ext2 = Pointer(0) then
@@ -11480,7 +13040,6 @@ begin
       n := NewTPSVariantIFC(Stack[Stack.Count -1], False);
       if (n.Dta = nil) or (n.aType.BaseType <> btclass)  then
       begin
-        result := false;
         Caller.CMD_Err(erNullPointerException);
         exit;
       end;
@@ -11488,7 +13047,6 @@ begin
       if FSelf = nil then
       begin
         Caller.CMD_Err(erCouldNotCallProc);
-        Result := False;
         exit;
       end;
       n := NewTPSVariantIFC(Stack[Stack.Count -2], false);
@@ -11511,6 +13069,8 @@ begin
         btS32: SetOrdProp(TObject(FSelf), PPropInfo(p.Ext1), tbts32(n.Dta^));
         {$IFNDEF PS_NOINT64}
         btS64: SetInt64Prop(TObject(FSelf), PPropInfo(p.Ext1), tbts64(n.Dta^));
+        {$ENDIF}
+        {$IFNDEF PS_NOUINT64}
         btU64: SetInt64Prop(TObject(FSelf), PPropInfo(p.Ext1), tbtu64(n.Dta^));
         {$ENDIF}
         btSingle: SetFloatProp(TObject(FSelf), p.Ext1, tbtsingle(n.Dta^));
@@ -11519,20 +13079,23 @@ begin
         btString: SetStrProp(TObject(FSelf), p.Ext1, string(tbtString(n.Dta^)));
         btPChar: SetStrProp(TObject(FSelf), p.Ext1, string(pansichar(n.Dta^)));
         btClass: SetOrdProp(TObject(FSelf), P.Ext1, IPointer(n.Dta^));
-	  {$IFDEF DELPHI6UP}
+    {$IFDEF DELPHI6UP}
 {$IFNDEF PS_NOWIDESTRING}
-{$IFNDEF DELPHI2009UP}btUnicodeString,{$ENDIF}
-  btWideString: SetWideStrProp(TObject(FSelf), P.Ext1, tbtWidestring(n.dta^));
-{$IFDEF DELPHI2009UP}
-  btUnicodeString: {$IFDEF DELPHI_TOKYO_UP}SetStrProp{$ELSE}SetUnicodeStrProp{$ENDIF}(TObject(FSelf), P.Ext1, tbtUnicodestring(n.dta^));
-{$ENDIF}
-  {$ENDIF}
-{$ENDIF}
+        btPWideChar:
+          {$IFDEF UNICODE}
+          SetWideStrProp(TObject(FSelf), p.Ext1, WideString(PWideChar(n.Dta^)));
+          {$ELSE}
+          SetStrProp(TObject(FSelf), p.Ext1, string(WideString(PWideChar(n.Dta^))));
+          {$ENDIF}
+          {$IFNDEF UNICODE}btUnicodeString,{$ENDIF}
+          btWideString: SetWideStrProp(TObject(FSelf), P.Ext1, tbtWidestring(n.dta^));
+          {$IFDEF UNICODE}
+          btUnicodeString: {$IFDEF DELPHI_TOKYO_UP}SetStrProp{$ELSE}SetUnicodeStrProp{$ENDIF}(TObject(FSelf), P.Ext1, tbtUnicodestring(n.dta^));
+          {$ENDIF}
+        {$ENDIF}
+        {$ENDIF}
         else
-        begin
-          Result := False;
-          exit;
-        end;
+          Exit;
       end;
       Result := true;
     end
@@ -11542,7 +13105,6 @@ begin
       n := NewTPSVariantIFC(Stack[Stack.Count -2], False);
       if (n.dta = nil) or (n.aType.BaseType <> btClass)then
       begin
-        result := false;
         Caller.CMD_Err(erNullPointerException);
         exit;
       end;
@@ -11550,7 +13112,6 @@ begin
       if FSelf = nil then
       begin
         Caller.CMD_Err(erCouldNotCallProc);
-        Result := False;
         exit;
       end;
       n := NewTPSVariantIFC(Stack[Stack.Count -1], false);
@@ -11570,14 +13131,16 @@ begin
             ltemp := GetOrdProp(TObject(FSelf), PPropInfo(p.Ext1));
             move(ltemp, Byte(n.Dta^), TPSTypeRec_Set(n.aType).aByteSize);
           end;
-        btChar, btU8: tbtu8(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
+        btU8: tbtu8(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
         btS8: tbts8(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
-        {$IFNDEF PS_NOWIDESTRING}btwidechar, {$ENDIF}btU16: tbtu16(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
+        btU16: tbtu16(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
         btS16: tbts16(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
         btU32: tbtu32(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
         btS32: tbts32(n.Dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
         {$IFNDEF PS_NOINT64}
         btS64: tbts64(n.Dta^) := GetInt64Prop(TObject(FSelf), p.Ext1);
+        {$ENDIF}
+        {$IFNDEF PS_NOUINT64}
         btU64: tbtu64(n.Dta^) := GetInt64Prop(TObject(FSelf), p.Ext1);
         {$ENDIF}
         btSingle: tbtsingle(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
@@ -11585,9 +13148,9 @@ begin
         btExtended: tbtextended(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
         btString: tbtString(n.Dta^) := tbtString(GetStrProp(TObject(FSelf), p.Ext1));
         btClass: IPointer(n.dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
-	  {$IFDEF DELPHI6UP}
+    {$IFDEF DELPHI6UP}
 {$IFNDEF PS_NOWIDESTRING}
-        {$IFDEF DELPHI2009UP}
+        {$IFDEF UNICODE}
         btUnicodeString: tbtUnicodeString(n.dta^) := {$IFDEF DELPHI_TOKYO_UP}GetStrProp{$ELSE}GetUnicodeStrProp{$ENDIF}(TObject(FSelf), P.Ext1);
         {$ELSE}
         btUnicodeString,
@@ -11597,7 +13160,6 @@ begin
 {$ENDIF}
       else
         begin
-          Result := False;
           exit;
         end;
       end;
@@ -11801,12 +13363,6 @@ begin
       exit;
     end;
     FSelf := Tobject(n.dta^);
-    if FSelf = nil then
-    begin
-      Caller.CMD_Err(erCouldNotCallProc);
-      Result := False;
-      exit;
-    end;
     n := NewTPSVariantIFC(Stack[Longint(Stack.Count) - 1], True); // Result
     if (n.aType.BaseType <> btU32) and (n.aType.BaseType <> btProcPtr) then
     begin
@@ -11821,7 +13377,7 @@ begin
       exit;
     end;
     Params := TPSList.Create;
-//{$IFDEF CPU64}
+//{$IFDEF CPUX64}
 //{$ELSE}
     data.Code := nil;
     data.Data := nil;
@@ -11839,6 +13395,9 @@ begin
         Pointer(Pointer((IPointer(n.dta)+PointerSize))^) := data.Data;
         Pointer(Pointer((IPointer(n.dta)+PointerSize2))^) := data.Code;
       end;
+      // n2 is a btPChar variant abused as a raw pointer carrier (@data);
+      // clear it before destroy - finalization would treat it as a string
+      PPSVariantDynamicArray(n2)^.Data := nil;
       DestroyHeapVariant(n2);
       DisposePPSVariantIFCList(Params);
     end;
@@ -11851,12 +13410,6 @@ begin
       exit;
     end;
     FSelf := Tobject(n.dta^);
-    if FSelf = nil then
-    begin
-      Caller.CMD_Err(erCouldNotCallProc);
-      Result := False;
-      exit;
-    end;
     n := NewTPSVariantIFC(Stack[Longint(Stack.Count) - 2], false);
     if (n.Dta = nil) or ((n.aType.BaseType <> btu32) and (n.aType.BaseType <> btProcPtr)) then
     begin
@@ -11899,6 +13452,11 @@ end;
 For property write functions there is an '@' after the funcname.
 }
 function SpecImport(Sender: TPSExec; p: TPSExternalProcRec; Tag: Pointer): Boolean;
+//  #
+//  # 'class:'+CLASSNAME+'|'+FUNCNAME+'|'+chr(CallingConv)+chr(hasresult)+params
+//  #
+//  # For property write functions there is an '@' after the funcname.
+//  #
 var
   H, I: Longint;
   S, s2: tbtString;
@@ -11949,6 +13507,7 @@ begin
   end else
     isRead := True;
   p.Name := s2;
+//  p.FRCL := CL;
   H := MakeHash(s2);
   for i := cl.FClassItems.Count -1 downto 0 do
   begin
@@ -11957,25 +13516,31 @@ begin
     begin
       p.Decl := s;
       case px^.b of
-  {0: ext1=ptr}
-  {1: ext1=pointerinlist}
+  {RTCLRG_METHOD: ext1=ptr}
+  {RTCLRG_METHOD_VIRT: ext1=pointerinlist}
   {2: ext1=propertyinfo}
   {3: ext1=readfunc; ext2=writefunc}
-        4:
+        RTCLRG_CONSTRUCTOR:
           begin
             p.ProcPtr := ClassCallProcConstructor;
             p.Ext1 := px^.Ptr;
             if p.Ext1 = nil then begin result := false; exit; end;
             p.Ext2 := Tag;
           end;
-        5:
+        RTCLRG_CONTRUCTOR_VIRT:
           begin
             p.ProcPtr := ClassCallProcVirtualConstructor;
             p.Ext1 := px^.Ptr;
-           if p.Ext1 = nil then begin result := false; exit; end;
+//           if p.Ext1 = nil then begin result := false; exit; end;
+            if (p.Ext1 = nil) or (p.Ext1 = Pointer(-1)) then begin
+              Sender.CMD_Err(erCustomError, TbtString('Failed Define/Load Procs: '+CL.FClassName+'.'+s2));
+              Result := False;
+              Exit;
+            end;
             p.Ext2 := Tag;
+//            p.FWrap := Assigned(px^.ClassTypeP);
           end;
-        6:
+        RTCLRG_EVENT_PROP_HELPER:
           begin
             p.ProcPtr := ClassCallProcEventPropertyHelper;
             if IsRead then
@@ -11990,21 +13555,28 @@ begin
               if p.Ext2 = nil then begin result := false; exit; end;
             end;
           end;
-        0:
+        RTCLRG_METHOD: // ext1=ptr
           begin
             p.ProcPtr := ClassCallProcMethod;
             p.Ext1 := px^.Ptr;
             if p.Ext1 = nil then begin result := false; exit; end;
             p.Ext2 := nil;
           end;
-        1:
+        RTCLRG_METHOD_VIRT{==RTCLRG_METHOD_VIRT_ABSTRACT}: // ext1=pointerinlist
           begin
             p.ProcPtr := ClassCallProcMethod;
             p.Ext1 := px^.PointerInList;
             //if p.Ext1 = nil then begin result := false; exit; end;
+            if (p.Ext1 = Pointer(-1)) then
+            begin
+              Sender.CMD_Err(erCustomError, TbtString('Failed Define/Load Procs: '+CL.FClassName+'.'+s2));
+              Result := False;
+              Exit;
+            end;
             p.ext2 := pointer(1);
+//            p.FWrap := Assigned(px^.ClassTypeP);
           end;
-        3:
+        RTCLRG_PROP_HELPER:
           begin
             p.ProcPtr := ClassCallProcPropertyHelper;
             if IsRead then
@@ -12019,7 +13591,7 @@ begin
               if p.Ext2 = nil then begin result := false; exit; end;
             end;
           end;
-        7:
+        RTCLRG_PROP_HELPER_NAME:
           begin
             p.ProcPtr := ClassCallProcPropertyHelperName;
             if IsRead then
@@ -12032,6 +13604,24 @@ begin
               p.Ext1 := nil;
               p.Ext2 := px^.FWriteFunc;
               if p.Ext2 = nil then begin result := false; exit; end;
+            end;
+          end;
+        RTCLRG_METHOD_NAME:
+          begin
+            p.ProcPtr := px^.ProcPtr;
+            p.Ext1 := px^.Ext1;
+            p.Ext2 := px^.Ext2;
+          end;
+        RTCLRG_PROP_NAME_HELPER:
+          begin
+            if IsRead then begin
+              p.ProcPtr := px^.ReadProcPtr;
+              p.Ext1 := px^.ExtRead1;
+              p.Ext2 := px^.ExtRead2;
+            end else begin
+              p.ProcPtr := px^.WriteProcPtr;
+              p.Ext1 := px^.ExtWrite1;
+              p.Ext2 := px^.ExtWrite2;
             end;
           end;
         else
@@ -12096,11 +13686,6 @@ begin
     raise ExObj;
   end;
   raise EPSException.Create(PSErrorToString(ExceptionCode, ExceptionString), Self, ExProc, ExPos);
-end;
-
-procedure TPSExec.CMD_Err2(EC: TPSError; const Param: tbtString);
-begin
-  CMD_Err3(EC, Param, Nil);
 end;
 
 function TPSExec.GetProcAsMethod(const ProcNo: Cardinal): TMethod;
@@ -12192,9 +13777,9 @@ begin
     inc(CurrStack);
   end;
   if s[1] <> #0 then
-  begin
-    res := NewPPSVariantIFC(FStack[CurrStack + 1], True);
-  end else res := nil;
+    res := NewPPSVariantIFC(FStack[CurrStack + 1], True)
+  else
+    res := nil;
   Result := InnerfuseCall(Slf, Ptr, cdRegister, MyList, Res);
 
   DisposePPSVariantIFC(res);
@@ -12225,7 +13810,7 @@ begin
   result := pp.ExceptionParam;
 end;
 
-function TPSExec.LastExPos: Integer;
+function TPSExec.LastExPos: Cardinal;
 var
   pp: TPSExceptionHandler;
 begin
@@ -12287,11 +13872,12 @@ var
 begin
   for i:= FClassItems.Count -1 downto 0 do
   begin
-    P := FClassItems[I];
-    Dispose(p);
+    P := FClassItems.Data[I];
+    if (p <> nil) then
+      Dispose(p);
   end;
   FClassItems.Free;
-  inherited Destroy;
+  inherited;
 end;
 
 procedure TPSRuntimeClass.RegisterVirtualAbstractMethod(ClassDef: TClass;
@@ -12300,9 +13886,10 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 1;
+  p^.b := RTCLRG_METHOD_VIRT_ABSTRACT;
   p^.PointerInList := FindVirtualMethodPtr(Self, ClassDef, ProcPtr);
   FClassItems.Add(p);
 end;
@@ -12313,9 +13900,10 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 4;
+  p^.b := RTCLRG_CONSTRUCTOR;
   p^.Ptr := ProcPtr;
   FClassItems.Add(p);
 end;
@@ -12325,13 +13913,28 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 0;
+  p^.b := RTCLRG_METHOD;
   p^.Ptr := ProcPtr;
   FClassItems.Add(p);
 end;
 
+procedure TPSRuntimeClass.RegisterMethodName(const Name: TbtString; ProcPtr: TPSProcPtr; Ext1, Ext2: Pointer);
+var
+  P: PClassItem;
+begin
+  New(P);
+  FillChar(P^, SizeOf(P^), 0);
+  p^.FName := FastUppercase(Name);
+  p^.FNameHash := MakeHash(p^.FName);
+  p^.b := RTCLRG_METHOD_NAME;
+  p^.ProcPtr := ProcPtr;
+  p^.Ext1 := Ext1;
+  p^.Ext2 := Ext2;
+  FClassItems.Add(p);
+end;
 
 procedure TPSRuntimeClass.RegisterPropertyHelper(ReadFunc,
   WriteFunc: Pointer; const Name: tbtString);
@@ -12339,9 +13942,10 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 3;
+  p^.b := RTCLRG_PROP_HELPER;
   p^.FReadFunc := ReadFunc;
   p^.FWriteFunc := WriteFunc;
   FClassItems.Add(p);
@@ -12353,10 +13957,25 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 5;
+  p^.b := RTCLRG_CONTRUCTOR_VIRT;
   p^.PointerInList := FindVirtualMethodPtr(Self, FClass, ProcPtr);
+  FClassItems.Add(p);
+end;
+
+procedure TPSRuntimeClass.RegisterVirtualConstructorWrapper(ProcPtr, AClassType: Pointer; const Name: TbtString);
+var
+  P: PClassItem;
+begin
+  New(P);
+  FillChar(P^, SizeOf(P^), 0);
+  p^.FName := FastUpperCase(Name);
+  p^.FNameHash := MakeHash(p^.FName);
+  p^.b := RTCLRG_CONTRUCTOR_VIRT;
+  p^.Ptr := ProcPtr;
+  P^.ClassTypeP := AClassType;
   FClassItems.Add(p);
 end;
 
@@ -12365,10 +13984,25 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 1;
+  p^.b := RTCLRG_METHOD_VIRT;
   p^.PointerInList := FindVirtualMethodPtr(Self, FClass, ProcPtr);
+  FClassItems.Add(p);
+end;
+
+procedure TPSRuntimeClass.RegisterVirtualMethodWrapper(ProcPtr, AClassType: Pointer; const Name: TbtString);
+var
+  P: PClassItem;
+begin
+  New(P);
+  FillChar(P^, SizeOf(P^), 0);
+  p^.FName := FastUpperCase(Name);
+  p^.FNameHash := MakeHash(p^.FName);
+  p^.b := RTCLRG_METHOD_VIRT;
+  p^.Ptr := ProcPtr;
+  P^.ClassTypeP := AClassType;
   FClassItems.Add(p);
 end;
 
@@ -12378,9 +14012,10 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 6;
+  p^.b := RTCLRG_EVENT_PROP_HELPER;
   p^.FReadFunc := ReadFunc;
   p^.FWriteFunc := WriteFunc;
   FClassItems.Add(p);
@@ -12393,11 +14028,51 @@ var
   P: PClassItem;
 begin
   New(P);
+  FillChar(P^, SizeOf(P^), 0);
   p^.FName := FastUppercase(Name);
   p^.FNameHash := MakeHash(p^.FName);
-  p^.b := 7;
+  p^.b := RTCLRG_PROP_HELPER_NAME;
   p^.FReadFunc := ReadFunc;
   p^.FWriteFunc := WriteFunc;
+  FClassItems.Add(p);
+end;
+
+procedure TPSRuntimeClass.RegisterPropertyNameHelper(const Name: TbtString;
+  ProcPtr: TPSProcPtr; ExtRead1, ExtRead2, ExtWrite1, ExtWrite2: Pointer);
+var
+  P: PClassItem;
+begin
+  New(P);
+  FillChar(P^, SizeOf(P^), 0);
+  p^.FName := FastUppercase(Name);
+  p^.FNameHash := MakeHash(p^.FName);
+  p^.b := RTCLRG_PROP_NAME_HELPER;
+  p^.ReadProcPtr := ProcPtr;
+  p^.WriteProcPtr := ProcPtr;
+  p^.ExtRead1 := ExtRead1;
+  p^.ExtRead2 := ExtRead2;
+  p^.ExtWrite1 := ExtWrite1;
+  p^.ExtWrite2 := ExtWrite2;
+  FClassItems.Add(p);
+end;
+
+procedure TPSRuntimeClass.RegisterPropertyNameHelper(const Name: TbtString;
+  ProcReadPtr, ProcWritePtr: TPSProcPtr;
+  ExtRead1, ExtRead2, ExtWrite1, ExtWrite2: Pointer);
+var
+  P: PClassItem;
+begin
+  New(P);
+  FillChar(P^, SizeOf(P^), 0);
+  p^.FName := FastUppercase(Name);
+  p^.FNameHash := MakeHash(p^.FName);
+  p^.b := RTCLRG_PROP_NAME_HELPER;
+  p^.ReadProcPtr := ProcReadPtr;
+  p^.WriteProcPtr := ProcWritePtr;
+  p^.ExtRead1 := ExtRead1;
+  p^.ExtRead2 := ExtRead2;
+  p^.ExtWrite1 := ExtWrite1;
+  p^.ExtWrite2 := ExtWrite2;
   FClassItems.Add(p);
 end;
 
@@ -12452,7 +14127,7 @@ destructor TPSRuntimeClassImporter.Destroy;
 begin
   Clear;
   FClasses.Free;
-  inherited Destroy;
+  inherited;
 end;
 
 {$IFNDEF PS_NOINTERFACES}
@@ -12518,7 +14193,11 @@ begin
 end;
 
 {$ifdef fpc}
-  {$if defined(cpupowerpc) or defined(cpuarm) or defined(cpu64)}
+  {$if defined(cpupowerpc) or defined(cpuarm) or defined(CPUX64)}
+    {$define empty_methods_handler}
+  {$ifend}
+{$else}
+  {$if defined(cpuarm) or defined(cpuarm64)}
     {$define empty_methods_handler}
   {$ifend}
 {$else}
@@ -12534,14 +14213,14 @@ end;
 {$else}
 
 
-{$IFDEF CPU64}
+{$IFDEF CPUX64}
 function MyAllMethodsHandler64(Self: PScriptMethodInfo; _RDX, _R8, _R9:Pointer; Stack: PPointer;  _XMM1, _XMM2, _XMM3: Pointer; {$IFDEF DELPHI} ResPtr: Pointer {$ENDIF}): Integer; forward;
 {$ELSE}
 function MyAllMethodsHandler32(Self: PScriptMethodInfo; const Stack: PPointer; _EDX, _ECX: Pointer{$IFDEF DELPHI}; ResPtr: Pointer{$ENDIF}): Integer; forward;
 {$ENDIF}
 
 procedure MyAllMethodsHandler;
-{$ifdef CPU64}
+{$ifdef CPUX64}
 //  On entry:
 //  RCX = Self pointer
 //  - function:
@@ -12679,10 +14358,13 @@ begin
 {$ENDIF}
 {$IFNDEF PS_NOINT64}
     bts64,
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
     btU64,
 {$ENDIF}
     btPChar,
 {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar,
     btWideChar,
 {$ENDIF}
     btChar,
@@ -12717,9 +14399,11 @@ begin
     btu16,
     bts32,
     btu32,
-{$IFDEF CPU64} 
+{$IFDEF CPUX64} 
 {$IFNDEF PS_NOINT64}
     bts64,
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
     btU64,
 {$ENDIF}
 {$ENDIF}
@@ -12730,6 +14414,7 @@ begin
 {$ENDIF}
     btPChar,
 {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar,
     btwidestring,
     btUnicodeString,
     btWideChar,
@@ -13131,7 +14816,10 @@ begin
         CopyArrayContents(ResPtr, @PPSVariantData(res)^.Data, 1, Res^.FType);
 {$ELSE}
 {$IFNDEF PS_NOINT64}
-  if (res^.FType.BaseType <> btS64) and (res^.FType.BaseType <> btU64) then
+        if res^.FType.BaseType <> btS64 then
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
+        if res^.FType.BaseType <> btU64 then
 {$ENDIF}
           CopyArrayContents(Pointer(IPointer(Stack)-PointerSize2), @PPSVariantData(res)^.Data, 1, Res^.FType);
 {$ENDIF}
@@ -13153,7 +14841,7 @@ begin
       raise EPSException.Create(PSErrorToString(Self.SE.ExceptionCode, Self.Se.ExceptionString), Self.Se, Self.Se.ExProc, Self.Se.ExPos);
   end;
 end;
-{$ENDIF CPU64}
+{$ENDIF CPUX64}
 {$endif empty_methods_handler}
 
 function TPSRuntimeClassImporter.FindClass(const Name: tbtString): TPSRuntimeClass;
@@ -13178,23 +14866,25 @@ end;
 
 function DelphiFunctionProc(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack; CC: TPSCallingConvention): Boolean;
 var
-  i: Integer;
+  i, L: Integer;
   MyList: TPSList;
   n: PPSVariantIFC;
   CurrStack: Cardinal;
   s: tbtString;
 begin
+  Result := False;
   s := P.Decl;
-  if length(s) = 0 then begin Result := False; exit; end;
+  L := Length(S);
+  if (L = 0) then exit;
   CurrStack := Cardinal(Stack.Count) - Cardinal(length(s));
   if s[1] = #0 then inc(CurrStack);
   MyList := TPSList.Create;
 
-  for i := 2 to length(s) do
+  for i := 2 to L do
   begin
     MyList.Add(nil);
   end;
-  for i := length(s) downto 2 do
+  for i := L downto 2 do
   begin
     MyList[i - 2] := NewPPSVariantIFC(Stack[CurrStack], s[i] <> #0);
     inc(CurrStack);
@@ -13235,18 +14925,18 @@ end;
 procedure TPSExec.RegisterDelphiFunction(ProcPtr: Pointer;
   const Name: tbtString; CC: TPSCallingConvention);
 begin
-  RegisterDelphiMethod(nil, ProcPtr, FastUppercase(Name), CC);
+  RegisterDelphiMethod(nil, ProcPtr, Name, CC);
 end;
 
-procedure TPSExec.RegisterDelphiMethod(Slf, ProcPtr: Pointer;
+procedure TPSExec.RegisterDelphiMethod(ASelf, ProcPtr: Pointer;
   const Name: tbtString; CC: TPSCallingConvention);
 begin
   case cc of
-    cdRegister: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Register, ProcPtr, Slf);
-    cdPascal: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Pascal, ProcPtr, Slf);
-    cdStdCall: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Stdcall, ProcPtr, Slf);
-    cdSafeCall: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Safecall, ProcPtr, Slf);
-    cdCdecl: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_CDECL, ProcPtr, Slf);
+    cdRegister: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Register, ProcPtr, ASelf);
+    cdPascal: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Pascal, ProcPtr, ASelf);
+    cdStdCall: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Stdcall, ProcPtr, ASelf);
+    cdSafeCall: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_Safecall, ProcPtr, ASelf);
+    cdCdecl: RegisterFunctionName(FastUppercase(Name), DelphiFunctionProc_CDECL, ProcPtr, ASelf);
   end;
 end;
 
@@ -13290,7 +14980,7 @@ end;
 destructor TPSRuntimeAttribute.Destroy;
 begin
   FValues.Free;
-  inherited Destroy;
+  inherited;
 end;
 
 function TPSRuntimeAttribute.GetValue(I: Longint): PIFVariant;
@@ -13331,7 +15021,7 @@ begin
   for i := FAttributes.Count -1 downto 0 do
     TPSRuntimeAttribute(FAttributes[i]).Free;
   FAttributes.Free;
-  inherited Destroy;
+  inherited;
 end;
 
 function TPSRuntimeAttributes.FindAttribute(
@@ -13367,7 +15057,7 @@ destructor TPSInternalProcRec.Destroy;
 begin
   if FData <> nil then
     Freemem(Fdata, FLength);
-  inherited Destroy;
+  inherited;
 end;
 
 { TPsProcRec }
@@ -13381,7 +15071,7 @@ end;
 destructor TPSProcRec.Destroy;
 begin
   FAttributes.Free;
-  inherited Destroy;
+  inherited;
 end;
 
 { TPSTypeRec_Array }
@@ -13411,7 +15101,6 @@ const
 { TPSStack }
 
 procedure TPSStack.AdjustLength;
-{ Only grows, never shrinks }
 var
   MyLen: Longint;
 begin
@@ -13424,12 +15113,18 @@ procedure TPSStack.Clear;
 var
   v: Pointer;
   i: Longint;
+  r: TPSTypeRec;
 begin
   for i := Count -1 downto 0 do
   begin
-    v := Data[i];
-    if TPSTypeRec(v^).BaseType in NeedFinalization then
-      FinalizeVariant(Pointer(IPointer(v)+PointerSize), TPSTypeRec(v^));
+    v := FData[i];
+    if ( v = nil ) then 
+      Continue;
+    r := TPSTypeRec(v^);
+    if ( r = nil ) then 
+      Continue;
+    if r.BaseType in NeedFinalization then
+      FinalizeVariant(Pointer(IPointer(v)+PointerSize), r);
   end;
   inherited Clear;
   FLength := 0;
@@ -13446,17 +15141,23 @@ end;
 
 destructor TPSStack.Destroy;
 var
-  v: Pointer;
   i: Longint;
+  v: Pointer;
+  r: TPSTypeRec;
 begin
   for i := Count -1 downto 0 do
   begin
-    v := Data[i];
-    if TPSTypeRec(v^).BaseType in NeedFinalization then
-    FinalizeVariant(Pointer(IPointer(v)+PointerSize), Pointer(v^));
+    v := FData[i];
+    if (v = nil) then
+      Continue;
+    r := TPSTypeRec(v^);
+    if (r = nil) then
+      Continue;
+    if r.BaseType in NeedFinalization then
+    FinalizeVariant(Pointer(IPointer(v)+PointerSize), Pointer(r));
   end;
   FreeMem(FDataPtr, FCapacity);
-  inherited Destroy;
+  inherited;
 end;
 
 function TPSStack.GetBool(ItemNo: Longint): Boolean;
@@ -13514,7 +15215,9 @@ begin
     val := items[ItemNo];
   Result := PSGetInt64(@PPSVariantData(val).Data, val.FType);
 end;
+{$ENDIF}
 
+{$IFNDEF PS_NOUINT64}
 function TPSStack.GetUInt64(ItemNo: Longint): UInt64;
 var
   val: PPSVariant;
@@ -13559,7 +15262,7 @@ end;
 
 function TPSStack.GetString(ItemNo: Longint): string; // calls the native method
 begin
-  result := {$IFNDEF PS_NOWIDESTRING}{$IFDEF DELPHI2009UP}GetUnicodeString(ItemNo){$ELSE}GetAnsiString(ItemNo){$ENDIF}{$ELSE}GetAnsiString(ItemNo){$ENDIF};
+  result := {$IFNDEF PS_NOWIDESTRING}{$IFDEF UNICODE}GetUnicodeString(ItemNo){$ELSE}GetAnsiString(ItemNo){$ENDIF}{$ELSE}GetAnsiString(ItemNo){$ENDIF};
 end;
 
 function TPSStack.GetUInt(ItemNo: Longint): Cardinal;
@@ -13579,7 +15282,7 @@ var
   val: PPSVariant;
 begin
   if ItemNo < 0 then
-    val := items[Longint(ItemNo) + Longint(Count)]
+    val := items[ItemNo + Longint(Count)]
   else
     val := items[ItemNo];
   Result := PSGetUnicodeString(@PPSVariantData(val).Data, val.FType);
@@ -13608,6 +15311,7 @@ begin
   FLength := IPointer(p1) - IPointer(FDataPtr);
   if TPSTypeRec(p1^).BaseType in NeedFinalization then
     FinalizeVariant(Pointer(IPointer(p1)+PointerSize), Pointer(p1^));
+  if ((FCapacity - FLength) shr 12) > 2 then AdjustLength;
 end;
 
 function TPSStack.Push(TotalSize: Longint): PPSVariant;
@@ -13749,7 +15453,9 @@ begin
   PSSetInt64(@PPSVariantData(val).Data, val.FType, ok, Data);
   if not ok then raise Exception.Create(RPS_TypeMismatch);
 end;
+{$ENDIF}
 
+{$IFNDEF PS_NOUINT64}
 procedure TPSStack.SetUInt64(ItemNo: Longint; const Data: UInt64);
 var
   val: PPSVariant;
@@ -13796,7 +15502,7 @@ end;
 procedure TPSStack.SetString(ItemNo: Longint; const Data: string);
 begin
   {$IFNDEF PS_NOWIDESTRING}
-    {$IFDEF DELPHI2009UP}
+    {$IFDEF UNICODE}
     SetUnicodeString(ItemNo, Data);
     {$ELSE}
     SetAnsiString(ItemNo, Data);
@@ -13861,15 +15567,17 @@ var
 const
   LOCALE_SYSTEM_DEFAULT = 2 shl 10; // Delphi 2 doesn't define this
 
-function IDispatchInvoke(Self: IDispatch; PropertySet: Boolean; const Name: tbtString; const Par: array of Variant): Variant;
+function IDispatchInvoke(Self: IDispatch; PropertySet: Boolean; const Name: string; const Par: array of Variant): Variant;
 var
   Param: Word;
-  i, ArgErr: Longint;
+  i, ArgErr, aSize: Longint;
   DispatchId: Longint;
   DispParam: TDispParams;
   ExceptInfo: TExcepInfo;
   aName: PWideChar;
   WSFreeList: TPSList;
+  ArgType: Word;
+  DispArg: PVariantArg;
 begin
   if Self = nil then begin
     raise EPSException.Create('Variant is null, cannot invoke', nil, 0, 0);
@@ -13902,36 +15610,45 @@ begin
 
   WSFreeList := TPSList.Create;
   try
-    GetMem(DispParam.rgvarg, sizeof(TVariantArg) * (High(Par) + 1));
-    FillCHar(DispParam.rgvarg^, sizeof(TVariantArg) * (High(Par) + 1), 0);
+    aSize := SizeOf(TVariantArg) * (High(Par) + 1);
+    GetMem(DispParam.rgvarg, aSize);
+    FillChar(DispParam.rgvarg^, aSize, 0);
     try
       for i := 0 to High(Par)  do
       begin
-        if PVarData(@Par[High(Par)-i]).VType = varString then
+        ArgType := PVarData(@Par[High(Par)-i]).VType;
+        DispArg := @(DispParam.rgvarg{$IFDEF FPC}^{$ENDIF}[i]);
+        if ArgType = varString then
         begin
-          DispParam.rgvarg[i].vt := VT_BSTR;
-          DispParam.rgvarg[i].bstrVal := StringToOleStr(AnsiString(Par[High(Par)-i]));
-          WSFreeList.Add(DispParam.rgvarg[i].bstrVal);
+          DispArg.vt := VT_BSTR;
+          DispArg.bstrVal := StringToOleStr(AnsiString(Par[High(Par)-i]));
+          WSFreeList.Add(DispArg.bstrVal);
         {$IFDEF UNICODE}
-        end else if (PVarData(@Par[High(Par)-i]).VType = varOleStr) or (PVarData(@Par[High(Par)-i]).VType = varUString) then
+        end else if (ArgType = varOleStr) or (ArgType = varUString) then
         begin
-          DispParam.rgvarg[i].vt := VT_BSTR;
-          DispParam.rgvarg[i].bstrVal := StringToOleStr(UnicodeString(Par[High(Par)-i]));
-          WSFreeList.Add(DispParam.rgvarg[i].bstrVal);
+          DispArg.vt := VT_BSTR;
+          DispArg.bstrVal := StringToOleStr(UnicodeString(Par[High(Par)-i]));
+          WSFreeList.Add(DispArg.bstrVal);
         {$ENDIF}
+        end else if ArgType = varDispatch then
+        begin
+          // pass COM objects as VT_DISPATCH instead of a byref variant:
+          // fixes IDispatch-valued arguments and setting IDispatch properties
+          // (e.g. .NET interop over COM); deliberately without VT_BYREF,
+          // which crashed several COM servers
+          DispArg.vt := VT_DISPATCH;
+          DispArg.dispVal := PVarData(@Par[High(Par)-i]).VDispatch;
         end else
         begin
-          DispParam.rgvarg[i].vt := VT_VARIANT or VT_BYREF;
+          DispArg.vt := VT_VARIANT or VT_BYREF;
           New(
           {$IFDEF DELPHI4UP}
           POleVariant
           {$ELSE}
           PVariant{$ENDIF}
-           (DispParam.rgvarg[i].pvarVal));
-
-          { Must be an owned copy because the Dispose below releases it.
-            PVariant does not convert the type, unlike POleVariant. }
-          PVariant(DispParam.rgvarg[i].pvarVal)^ := Par[High(Par)-i];
+           (DispArg.pvarVal));
+          Move(Par[High(Par)-i],Pointer(DispArg.pvarVal)^,
+           Sizeof({$IFDEF DELPHI4UP}OleVariant{$ELSE}Variant{$ENDIF}));
         end;
       end;
       i :=Self.Invoke(DispatchId, GUID_NULL, LOCALE_SYSTEM_DEFAULT, Param, DispParam, @Result, @ExceptInfo, @ArgErr);
@@ -13965,20 +15682,21 @@ begin
     finally
       for i := 0 to High(Par)  do
       begin
-        if DispParam.rgvarg[i].vt = (VT_VARIANT or VT_BYREF) then
+        DispArg := @(DispParam.rgvarg{$IFDEF FPC}^{$ENDIF}[i]);
+        if (DispArg.vt and VT_BYREF) = VT_BYREF then
         begin
           if{$IFDEF DELPHI4UP}POleVariant{$ELSE}PVariant{$ENDIF}
-            (DispParam.rgvarg[i].pvarVal) <> nil then
+            (DispArg.pvarVal) <> nil then
             Dispose(
             {$IFDEF DELPHI4UP}
              POleVariant
             {$ELSE}
              PVariant
             {$ENDIF}
-             (DispParam.rgvarg[i].pvarVal));
+             (DispArg.pvarVal));
         end;
       end;
-      FreeMem(DispParam.rgvarg, sizeof(TVariantArg) * (High(Par) + 1));
+      FreeMem(DispParam.rgvarg, aSize);
     end;
   finally
     for i := WSFreeList.Count -1 downto 0 do

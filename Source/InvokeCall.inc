@@ -1,5 +1,6 @@
 type
   ptbtChar = ^tbtchar;
+  ptbtAnsiChar = ^tbtAnsiChar;
   PtbtPChar = ^tbtPChar;
   ptbtWideChar = ^tbtwidechar;
   ptbtString = ^TbtString;
@@ -19,12 +20,17 @@ type
     DataString: TArray<TArray<tbtString>>;
     DataPointer: TArray<TArray<Pointer>>;
     DataPChar: TArray<TArray<tbtPChar>>;
+    DataPAnsiChar: TArray<TArray<PAnsiChar>>;
+    DataPWideChar: TArray<TArray<PWideChar>>;
     DataVariant: TArray<TArray<Variant>>;
     {$IFNDEF PS_NOINT64}
     DataS64: TArray<TArray<Int64>>;
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
     DataU64: TArray<TArray<UInt64>>;
     {$ENDIF}
     DataChar: TArray<TArray<tbtChar>>;
+    DataAnsiChar: TArray<TArray<tbtAnsiChar>>;
     {$IFNDEF PS_NOWIDESTRING}
     DataWideString: TArray<TArray<tbtWideString>>;
     DataWideChar: TArray<TArray<tbtWideChar>>;
@@ -49,6 +55,7 @@ var
   methodValue: TValue;
   rttiType: TRttiType;
   elemIFC: TPSVariantIFC;
+  elemTypes: TArray<TPSBaseType>;
 begin
   Result := Assigned(aValue^.aType) and (IPointer(aValue^.aType) > $FFFF);
   if Result then
@@ -67,6 +74,14 @@ begin
       btExtended:                        aValues := aValues + [TValue.From<Extended>(PExtended(aValue^.dta)^)];
       //10
       btString:                          aValues := aValues + [TValue.From<TbtString>(pTbtString(aValue^.dta)^)];
+      //32
+      btAnsiString:                     aValues := aValues + [TValue.From<AnsiString>(PAnsiString(aValue^.dta)^)];
+      //31
+      btAnsiChar:                       aValues := aValues + [TValue.From<AnsiChar>(PAnsiChar(aValue^.dta)^)];
+      //33 - nil is passed as pointer to #0, matching the asm paths
+      btPAnsiChar:                      if Pointer(aValue^.dta^) = nil
+                                        then aValues := aValues + [TValue.From<PAnsiChar>(PAnsiChar(''))]
+                                        else aValues := aValues + [TValue.From<PAnsiChar>(PPAnsiChar(aValue^.dta)^)];
       //11
       btRecord:                          aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
       //12
@@ -161,6 +176,26 @@ begin
                  aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataPChar[High(aOpenArrayData^.DataPChar)][0])];
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
                end;
+               btPAnsiChar: begin
+                 aOpenArrayData^.DataPAnsiChar := aOpenArrayData^.DataPAnsiChar + [[]];
+                 SetLength(aOpenArrayData^.DataPAnsiChar[High(aOpenArrayData^.DataPAnsiChar)], l_high + 1);
+                 for i := 0 to l_high do begin
+                   elemIFC := PSGetArrayField(aValue^, i);
+                   aOpenArrayData^.DataPAnsiChar[High(aOpenArrayData^.DataPAnsiChar)][i] := PPAnsiChar(elemIFC.Dta)^;
+                 end;
+                 aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataPAnsiChar[High(aOpenArrayData^.DataPAnsiChar)][0])];
+                 aValues := aValues + [TValue.From<NativeInt>(l_high)];
+               end;
+               btPWideChar: begin
+                 aOpenArrayData^.DataPWideChar := aOpenArrayData^.DataPWideChar + [[]];
+                 SetLength(aOpenArrayData^.DataPWideChar[High(aOpenArrayData^.DataPWideChar)], l_high + 1);
+                 for i := 0 to l_high do begin
+                   elemIFC := PSGetArrayField(aValue^, i);
+                   aOpenArrayData^.DataPWideChar[High(aOpenArrayData^.DataPWideChar)][i] := PPWideChar(elemIFC.Dta)^;
+                 end;
+                 aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataPWideChar[High(aOpenArrayData^.DataPWideChar)][0])];
+                 aValues := aValues + [TValue.From<NativeInt>(l_high)];
+               end;
                btVariant, btNotificationVariant: begin
                  //For array of variant we need IntPIFVariantToVariant to get actual Variant values
                  aOpenArrayData^.DataVariant := aOpenArrayData^.DataVariant + [[]];
@@ -186,6 +221,8 @@ begin
                  aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataS64[High(aOpenArrayData^.DataS64)][0])];
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
                end;
+               {$ENDIF}
+               {$IFNDEF PS_NOUINT64}
                btU64: begin
                  aOpenArrayData^.DataU64 := aOpenArrayData^.DataU64 + [[]];
                  SetLength(aOpenArrayData^.DataU64[High(aOpenArrayData^.DataU64)], l_high + 1);
@@ -205,6 +242,16 @@ begin
                    aOpenArrayData^.DataChar[High(aOpenArrayData^.DataChar)][i] := ptbtChar(elemIFC.Dta)^;
                  end;
                  aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataChar[High(aOpenArrayData^.DataChar)][0])];
+                 aValues := aValues + [TValue.From<NativeInt>(l_high)];
+               end;
+               btAnsiChar: begin
+                 aOpenArrayData^.DataAnsiChar := aOpenArrayData^.DataAnsiChar + [[]];
+                 SetLength(aOpenArrayData^.DataAnsiChar[High(aOpenArrayData^.DataAnsiChar)], l_high + 1);
+                 for i := 0 to l_high do begin
+                   elemIFC := PSGetArrayField(aValue^, i);
+                   aOpenArrayData^.DataAnsiChar[High(aOpenArrayData^.DataAnsiChar)][i] := ptbtAnsiChar(elemIFC.Dta)^;
+                 end;
+                 aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataAnsiChar[High(aOpenArrayData^.DataAnsiChar)][0])];
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
                end;
                {$IFNDEF PS_NOWIDESTRING}
@@ -272,17 +319,33 @@ begin
                btPointer: begin
                  //For array of const we need TValueArrayToArrayOfConst to get a TVarRec array
                  SetLength(arr, 0);
+                 SetLength(elemTypes, l_high + 1);
                  for i := 0 to l_high do begin
                    elemIFC := PSGetArrayField(aValue^, i);
+                   elemTypes[i] := elemIFC.aType.BaseType;
                    if not PSVariantIFCToTValue(@elemIFC, arr, aValues1, aValues2, aOpenArrayData, aSelf) then begin
                      Result := False;
                      Exit;
                    end;
-                   if elemIFC.aType.BaseType in [btSingle, btDouble] then
-                     arr[High(arr)] := TValue.From<Extended>(arr[High(arr)].AsExtended);
                  end;
                  aValues1 := aValues1 + arr;
                  arr_varrec := TValueArrayToArrayOfConst(arr);
+                 { TValueArrayToArrayOfConst turns p-char TValues into plain
+                   vtPointer entries; consumers like Format need the proper
+                   p-char VTypes (the data slot is shared, only VType differs) }
+                 for i := 0 to High(arr_varrec) do
+                   case elemTypes[i] of
+                     btPChar:
+                       {$if SizeOf(TbtChar) = 2}
+                       arr_varrec[i].VType := vtPWideChar;
+                       {$else}
+                       arr_varrec[i].VType := vtPChar;
+                       {$ifend}
+                     btPAnsiChar: arr_varrec[i].VType := vtPChar;
+                     {$IFNDEF PS_NOWIDESTRING}
+                     btPWideChar: arr_varrec[i].VType := vtPWideChar;
+                     {$ENDIF}
+                   end;
                  aValues2 := aValues2 + arr_varrec;
                  aValues := aValues + [TValue.From<Pointer>(@arr_varrec[0])];
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
@@ -298,7 +361,10 @@ begin
       //13
       btPointer:                        aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
       //14
-      btPChar:                          aValues := aValues + [TValue.From<tbtPChar>(PtbtPChar(aValue^.dta)^)];
+      // nil is passed as pointer to #0, matching the asm paths (EmptyPchar in x86.inc/x64.inc)
+      btPChar:                          if Pointer(aValue^.dta^) = nil
+                                        then aValues := aValues + [TValue.From<tbtPChar>(tbtPChar(''))]
+                                        else aValues := aValues + [TValue.From<tbtPChar>(PtbtPChar(aValue^.dta)^)];
       //15
       //btResourcePointer
       //16
@@ -306,15 +372,23 @@ begin
       {$IFNDEF PS_NOINT64}
       //17
       btS64:                            aValues := aValues + [TValue.From<Int64>(PInt64(aValue^.dta)^)];
+      {$ENDIF}
+      // 29
+      {$IFNDEF PS_NOUINT64}
       btU64:                            aValues := aValues + [TValue.From<UInt64>(PUInt64(aValue^.dta)^)];
       {$ENDIF}
       //18
-      btChar:                            aValues := aValues + [TValue.From<tbtchar>(ptbtchar(aValue^.dta)^)];
+      btChar:                           aValues := aValues + [TValue.From<tbtchar>(ptbtchar(aValue^.dta)^)];
       {$IFNDEF PS_NOWIDESTRING}
       //19
-      btWideString:                      aValues := aValues + [TValue.From<tbtWideString>(ptbtWideString(aValue^.dta)^)];
+      btWideString:                     aValues := aValues + [TValue.From<tbtWideString>(ptbtWideString(aValue^.dta)^)];
       //20
-      btWideChar:                        aValues := aValues + [TValue.From<tbtWideChar>(ptbtWideChar(aValue^.dta)^)];
+      btWideChar:                       aValues := aValues + [TValue.From<tbtWideChar>(ptbtWideChar(aValue^.dta)^)];
+      //30
+      // nil is passed as pointer to #0, matching the asm paths (EmptyPchar in x86.inc/x64.inc)
+      btPWideChar:                      if Pointer(aValue^.dta^) = nil
+                                        then aValues := aValues + [TValue.From<PWideChar>(PWideChar(''))]
+                                        else aValues := aValues + [TValue.From<PWideChar>(pPWideChar(aValue^.dta)^)];
       {$ENDIF}
       //21
       btProcPtr:
@@ -388,6 +462,7 @@ var SysCalConv : TCallConv;
     ctx: TRTTIContext;
     RttiType : TRttiType;
     ResValue : TValue;
+    BorrowList: TPSPCharBorrowList;
 begin
   Result := False;
   IsStatic := _Self = nil;
@@ -397,8 +472,10 @@ begin
     cdCdecl : SysCalConv := ccCdecl;
     cdStdCall : SysCalConv := ccStdCall;
     cdSafeCall : SysCalConv := ccSafeCall;
+  {$IFNDEF FPC}
   else
     SysCalConv := ccReg;//to prevent warning "W1036 Variable might not have been initialized"
+  {$ENDIF}
   end;
 
   FillChar(OpenArrayData, SizeOf(OpenArrayData), 0);
@@ -420,11 +497,18 @@ begin
     if fvar.varparam then
     begin { var param }
       case fvar.aType.BaseType of
-        btArray, btVariant, btSet, btStaticArray, btRecord, btInterface, btClass, {$IFNDEF PS_NOWIDESTRING} btWideString, btWideChar, {$ENDIF}
+        btArray, btVariant, btSet, btStaticArray, btRecord, btInterface, btClass, {$IFNDEF PS_NOWIDESTRING} btWideString, btWideChar, btPWideChar, {$ENDIF}
+        btAnsiString, btAnsiChar, btPAnsiChar,
         btU8, btS8, btU16, btS16, btU32, btS32, btSingle, btDouble, btExtended, btString, btPChar, btChar, btCurrency,
         btUnicodeString
-        {$IFNDEF PS_NOINT64}, bts64, btU64{$ENDIF}:
-          Arg := TValue.From<Pointer>( Pointer(fvar.dta) );
+        {$IFNDEF PS_NOINT64}, bts64{$ENDIF}
+        {$IFNDEF PS_NOUINT64}, btU64{$ENDIF}:
+          begin
+            // the callee may overwrite P-Char slots (directly or inside
+            // records/static arrays); borrow their ownership around the call
+            PSBorrowPCharOwnership(fvar.aType, fvar.dta, BorrowList);
+            Arg := TValue.From<Pointer>( Pointer(fvar.dta) );
+          end;
         else
           begin
             Exit;
@@ -445,6 +529,7 @@ begin
   {$ENDIF CPUX86}
 
   IsConstr := (Integer(CallingConv) and 64) <> 0;
+  try
   if not assigned(res) then
   begin
     Invoke(Address, Args, SysCalConv, nil);  { ignore return }
@@ -465,6 +550,9 @@ begin
       btExtended:              PExtended(res.dta)^ := Extended(Invoke(Address,Args,SysCalConv,TypeInfo(Extended),IsStatic).AsExtended);
       //10
       btString:                tbtString(res.dta^) := tbtString(Invoke(Address,Args,SysCalConv,TypeInfo(tbtString),IsStatic).AsString);
+      btAnsiString:            AnsiString(res.dta^) := AnsiString(Invoke(Address,Args,SysCalConv,TypeInfo(AnsiString),IsStatic).AsType<AnsiString>());
+      btAnsiChar:              PAnsiChar(res.dta)^ := AnsiChar(Invoke(Address,Args,SysCalConv,TypeInfo(AnsiChar),IsStatic).AsType<AnsiChar>());
+      btPAnsiChar:             TbtAnsiString(res.dta^) := TbtAnsiString(PAnsiChar(Invoke(Address,Args,SysCalConv,TypeInfo(PAnsiChar),IsStatic).AsType<PAnsiChar>()));
       {$IFNDEF FPC}
       //11
       btRecord:
@@ -496,9 +584,9 @@ begin
       //14
       btPChar:
         {$IFDEF FPC}
-          ptbtPChar(res.dta)^ := tbtPChar(Invoke(Address,Args,SysCalConv,TypeInfo(tbtPChar),IsStatic).AsOrdinal);
+          tbtstring(res.dta^) := tbtstring(tbtPChar(Invoke(Address,Args,SysCalConv,TypeInfo(tbtPChar),IsStatic).AsOrdinal));
         {$ELSE}
-          ptbtPChar(res.dta)^ := tbtPChar(Invoke(Address,Args,SysCalConv,TypeInfo(tbtPChar),IsStatic).AsType<tbtPChar>());
+          tbtstring(res.dta^) := tbtstring(tbtPChar(Invoke(Address,Args,SysCalConv,TypeInfo(tbtPChar),IsStatic).AsType<tbtPChar>()));
         {$ENDIF}
       //15
       //btResourcePointer
@@ -507,6 +595,8 @@ begin
       {$IFNDEF PS_NOINT64}
       //17
       bts64:                   PInt64(res.dta)^ := Int64(Invoke(Address,Args,SysCalConv,TypeInfo(Int64),IsStatic).AsInt64);
+      {$ENDIF}
+      {$IFNDEF PS_NOUINT64}
       btU64:                   PUInt64(res.dta)^ := UInt64(Invoke(Address,Args,SysCalConv,TypeInfo(UInt64),IsStatic).AsUInt64);
       {$ENDIF}
       //18
@@ -516,7 +606,7 @@ begin
         {$ELSE}
           ptbtchar(res.dta)^ := tbtchar(Invoke(Address,Args,SysCalConv,TypeInfo(tbtchar),IsStatic).AsType<tbtchar>());
         {$ENDIF}
-      {$IFNDEF PS_NOWIDESTRING}
+     {$IFNDEF PS_NOWIDESTRING}
       //19
       btWideString:
         {$IFDEF FPC}
@@ -530,6 +620,13 @@ begin
           ptbtWideChar(res.dta)^ := tbtWideChar(Invoke(Address,Args,SysCalConv,TypeInfo(tbtWideChar),IsStatic).AsWideChar);
         {$ELSE}
           ptbtWideChar(res.dta)^ := tbtWideChar(Invoke(Address,Args,SysCalConv,TypeInfo(tbtWideChar),IsStatic).AsType<tbtWideChar>());
+        {$ENDIF}
+      //30
+      btPWideChar:
+        {$IFDEF FPC}
+          tbtunicodestring(res.dta^) := tbtunicodestring(PWideChar(Invoke(Address,Args,SysCalConv,TypeInfo(PWideChar),IsStatic).AsOrdinal));
+        {$ELSE}
+          tbtunicodestring(res.dta^) := tbtunicodestring(PWideChar(Invoke(Address,Args,SysCalConv,TypeInfo(PWideChar),IsStatic).AsType<PWideChar>()));
         {$ENDIF}
       {$ENDIF}
       //21
@@ -608,6 +705,9 @@ begin
         Exit;
     end;  { case }
   end; //assigned(res)
+  finally
+    PSReownPCharOwnership(BorrowList);
+  end;
   SetLength(Args, 0);
   SetLength(old_Args, 0);
   SetLength(old_Args2, 0);

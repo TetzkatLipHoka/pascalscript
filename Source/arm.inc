@@ -37,6 +37,7 @@ const
   rtINT = 0;
   rtINT64 = 1;
   rtFLOAT = 2;
+  EmptyPchar: array[0..1] of char = (#0, #0);
 
 type
   Trint = array[1..4] of dword;
@@ -62,96 +63,96 @@ label
 { resulttype: 0 = int, 1 = int64, 2 = float }
 function armasmcall(constref rint: Trint;constref rfloat: Trfloat; proc, stack: pointer; stacksize, resulttype: integer): int64; assembler; nostackframe;
 asm
-	mov	r12, r13
-	stmfd	r13!, {r4, r5, r6, r7, r8, r9, r10, r11, r12, r14, r15}
-	sub	r11, r12, #4
-	mov	r4, #80			(* space for preserved registers and parameters *)
-	ldr	r5, [r11, #4]		(* stacksize we need for subroutine *)
-	add	r4, r4, r5
-	sub	r13, r13, r4		(* create stack space *)
+  mov  r12, r13
+  stmfd  r13!, {r4, r5, r6, r7, r8, r9, r10, r11, r12, r14, r15}
+  sub  r11, r12, #4
+  mov  r4, #80      (* space for preserved registers and parameters *)
+  ldr  r5, [r11, #4]    (* stacksize we need for subroutine *)
+  add  r4, r4, r5
+  sub  r13, r13, r4    (* create stack space *)
 
 {$ifdef FPC_abi_eabi}
-	(* EABI requires 8 byte aligned stack pointer for procedure calls, ensure alignment. *)
-	bic	r13, r13, #7
+  (* EABI requires 8 byte aligned stack pointer for procedure calls, ensure alignment. *)
+  bic  r13, r13, #7
 {$endif}
 
-	(* store parameters on stack *)
-	str	r0, [r11, #-44]		(* rint *)
-	str	r1, [r11, #-48]		(* rfloat *)
-	str	r2, [r11, #-52]		(* proc *)
-	str	r3, [r11, #-56] 	(* stack *)
-	ldr	r0, [r11, #4]
-	str	r0, [r11, #-60]		(* stacksize *)
-	ldr	r0, [r11, #8]		
-	str	r0, [r11, #-64]		(* resulttype *)
+  (* store parameters on stack *)
+  str  r0, [r11, #-44]    (* rint *)
+  str  r1, [r11, #-48]    (* rfloat *)
+  str  r2, [r11, #-52]    (* proc *)
+  str  r3, [r11, #-56]   (* stack *)
+  ldr  r0, [r11, #4]
+  str  r0, [r11, #-60]    (* stacksize *)
+  ldr  r0, [r11, #8]    
+  str  r0, [r11, #-64]    (* resulttype *)
 
-	(* store params for sub-routine that don't fit into r0-r3 at start of stack *)
-	ldr	r0, [r11, #-60]		(* stacksize *)
-	cmp	r0, #0
-	beq	load_regs		(* skip if no stack *)
-	mov	r1, r13			(* this points to the bottom now *)
-	ldr	r2, [r11, #-56]		(* stack pointer *)
+  (* store params for sub-routine that don't fit into r0-r3 at start of stack *)
+  ldr  r0, [r11, #-60]    (* stacksize *)
+  cmp  r0, #0
+  beq  load_regs    (* skip if no stack *)
+  mov  r1, r13      (* this points to the bottom now *)
+  ldr  r2, [r11, #-56]    (* stack pointer *)
 stack_loop:
-	ldmia	r2!, {r4}		(* get stack + update pos *)
-	stmia	r1!, {r4}		(* store stack + update pos *)
-	subs	r0, r0, #4
-	bne	stack_loop
+  ldmia  r2!, {r4}    (* get stack + update pos *)
+  stmia  r1!, {r4}    (* store stack + update pos *)
+  subs  r0, r0, #4
+  bne  stack_loop
 
 load_regs:
-	(* load general regs *)
-	ldr	r4, [r11, #-44]	(* rint *)
-	ldr	r0, [r4]
-	ldr	r1, [r4, #4]
-	ldr	r2, [r4, #8]
-	ldr	r3, [r4, #12]
+  (* load general regs *)
+  ldr  r4, [r11, #-44]  (* rint *)
+  ldr  r0, [r4]
+  ldr  r1, [r4, #4]
+  ldr  r2, [r4, #8]
+  ldr  r3, [r4, #12]
 
 {$ifdef FPUFPA}
-	(* load float regs *)
-	ldr	r4, [r11, #-48]	(* rfloat *)
-	ldfd	f0, [r4]
-	ldfd	f1, [r4, #8]
-	ldfd	f2, [r4, #16]
-	ldfd	f3, [r4, #24]
+  (* load float regs *)
+  ldr  r4, [r11, #-48]  (* rfloat *)
+  ldfd  f0, [r4]
+  ldfd  f1, [r4, #8]
+  ldfd  f2, [r4, #16]
+  ldfd  f3, [r4, #24]
 {$endif}
 {$ifdef FPC_abi_eabihf}
-	(* load float regs *)
-	ldr	r4, [r11, #-48]	(* rfloat *)
-	fldmiad r4, {d0,d1,d2,d3,d4,d5,d6,d7}
+  (* load float regs *)
+  ldr  r4, [r11, #-48]  (* rfloat *)
+  fldmiad r4, {d0,d1,d2,d3,d4,d5,d6,d7}
 {$endif}
 
-	(* branch to the proc pointer *)
-	ldr	r4, [r11, #-52]
+  (* branch to the proc pointer *)
+  ldr  r4, [r11, #-52]
 
 {$ifdef FPC_abi_eabi}
-	blx	r4
+  blx  r4
 {$else}
-	mov	r14, r15
-	mov	r15, r4
+  mov  r14, r15
+  mov  r15, r4
 {$endif}
 
-	ldr	r4, [r11, #-64]		(* get resulttype *)
-	cmp	r4, #1
+  ldr  r4, [r11, #-64]    (* get resulttype *)
+  cmp  r4, #1
 
-	ble     asmcall_end
+  ble     asmcall_end
 {$ifdef FPUFPA}
-	stfd f0, [r11, #-72]
-	ldr r0, [r11, #-72]
-	ldr r1, [r11, #-68]
+  stfd f0, [r11, #-72]
+  ldr r0, [r11, #-72]
+  ldr r1, [r11, #-68]
 {$endif}
 {$IFDEF FPC_abi_eabihf}
-	fmrrd    r0, r1, d0
+  fmrrd    r0, r1, d0
 {$endif}
 
 
 asmcall_end:
-	ldmea	r11,{r4,r5,r6,r7,r8,r9,r10,r11,r13,r15}
+  ldmea  r11,{r4,r5,r6,r7,r8,r9,r10,r11,r13,r15}
 end;
 
 function TPSExec.InnerfuseCall(_Self, Address: Pointer; CallingConv: TPSCallingConvention; Params: TPSList; res: PPSVariantIFC): Boolean;
 var
-  rint: Trint;			{ registers r0 to r3 }
-  rfloat: Trfloat;		{ registers f0 to f3 }
-  st: packed array of byte;	{ stack }
+  rint: Trint;      { registers r0 to r3 }
+  rfloat: Trfloat;    { registers f0 to f3 }
+  st: packed array of byte;  { stack }
   i, j, rindex, findex, stindex,sindex: integer;
   fvar: PPSVariantIFC;
   IsConstructor: Boolean;
@@ -256,6 +257,7 @@ var
 var
   tempdw : dword;
   tempqw : qword;
+  BorrowList: TPSPCharBorrowList;
 begin
   if (Integer(CallingConv) and 64) <> 0 then begin
     IsConstructor := true;
@@ -277,7 +279,8 @@ begin
   if assigned(res)
     then begin
       case res.atype.basetype of
-        btStaticArray, btRecord,btString: addgen(dword(res.dta));
+        btStaticArray, btRecord, btString, btAnsiString
+        {$IFNDEF PS_NOWIDESTRING}, btWideString, btUnicodeString{$ENDIF}: addgen(dword(res.dta));
       end;
     end;
 
@@ -295,9 +298,17 @@ begin
       then begin  { var param }
         case fvar.aType.BaseType of
           { add var params here }
-          btArray, btVariant, btSet, btStaticArray, btRecord, btInterface, btClass, {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, btWideChar, {$ENDIF}
+          btArray, btVariant, btSet, btStaticArray, btRecord, btInterface, btClass, {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, btWideChar, btPWideChar, {$ENDIF}
+          btAnsiString, btAnsiChar, btPAnsiChar,
           btU8, btS8, btU16, btS16, btU32, btS32, btSingle, btDouble, btExtended, btString, btPChar, btChar, btCurrency
-          {$IFNDEF PS_NOINT64}, bts64, btU64{$ENDIF}: addgen(dword(fvar.dta));
+          {$IFNDEF PS_NOINT64}, bts64{$ENDIF}
+          {$IFNDEF PS_NOUINT64}, btU64{$ENDIF}:
+            begin
+              // the callee may overwrite P-Char slots (directly or inside
+              // records/static arrays); borrow their ownership around the call
+              PSBorrowPCharOwnership(fvar.aType, fvar.dta, BorrowList);
+              addgen(dword(fvar.dta));
+            end;
           else begin
             writeln(stderr, 'Parameter type not recognised!');
             Exit;
@@ -307,40 +318,54 @@ begin
         case fvar.aType.BaseType of
 //          btArray, btVariant, btSet, btStaticArray, btRecord, btInterface, btClass, {$IFNDEF PS_NOWIDESTRING} btWideString, btWideChar, {$ENDIF}
 //          btU8, btS8, btU16, btS16, btU32, btS32, btSingle, btDouble, btExtended, btString, btPChar, btChar, btCurrency
-//          {$IFNDEF PS_NOINT64}, bts64{$ENDIF}: writeln('normal param');
+//          {$IFNDEF PS_NOINT64}, bts64{$ENDIF}
+//          {$IFNDEF PS_NOUINT64}, btU64{$ENDIF}: writeln('normal param');
 
           { add normal params here }
           btString:                            addgen(dword(pstring(fvar.dta)^));
           btU8, btS8:                          addgen(dword(pbyte(fvar.dta)^));
-          btU16, BtS16:                        addgen(dword(pword(fvar.dta)^));
+          btU16, BtS16
+          {$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}:
+                                               addgen(dword(pword(fvar.dta)^));
           btU32, btS32:                        addgen(dword(pdword(fvar.dta)^));
           btSingle:                            {$if defined(FPUFPA) or defined(FPC_abi_eabihf)}
-	                                         addfloat(fvar.dta, 1);
-	                                       {$else}
-					         addgen(dword(psingle(fvar.dta)^));
-					       {$endif}
-          btDouble{, btExtended}:              {$if defined(FPUFPA) or defined(FPC_abi_eabihf)}
-	                                         addfloat(fvar.dta, 2);
-	                                       {$else}
-					         begin
-					           {$IFDEF FPC_abi_eabi}
-					           addgend(qword(pint64(fvar.dta)^));
-					           {$ELSE}
-					           addgen(lo(qword(pdouble(fvar.dta)^)));
-					           addgen(hi(qword(pdouble(fvar.dta)^)));
-					           {$ENDIF}
-						 end;
-					       {$endif}
-          btPChar:                             addgen(dword(ppchar(fvar.dta)^));
+                                           addfloat(fvar.dta, 1);
+                                         {$else}
+                   addgen(dword(psingle(fvar.dta)^));
+                 {$endif}
+          btDouble, btExtended:                {$if defined(FPUFPA) or defined(FPC_abi_eabihf)}
+                                           addfloat(fvar.dta, 2);
+                                         {$else}
+                   begin
+                     {$IFDEF FPC_abi_eabi}
+                     addgend(qword(pint64(fvar.dta)^));
+                     {$ELSE}
+                     addgen(lo(qword(pdouble(fvar.dta)^)));
+                     addgen(hi(qword(pdouble(fvar.dta)^)));
+                     {$ENDIF}
+             end;
+                 {$endif}
+          btPChar, btPAnsiChar:                if ppointer(fvar.dta)^ = nil
+                                                 then addgen(dword(@EmptyPchar))
+                                                 else addgen(dword(ppointer(fvar.dta)^));
+          btAnsiString:                        addgen(dword(ppointer(fvar.dta)^));
+          btAnsiChar:                          addgen(dword(pbyte(fvar.dta)^));
           btChar:                              addgen(dword(pchar(fvar.dta)^));
-          {$IFNDEF PS_NOINT64}bts64:           begin
+          {$IFNDEF PS_NOWIDESTRING}
+          btPWideChar:                         if ppointer(fvar.dta)^ = nil
+                                                 then addgen(dword(@EmptyPchar))
+                                                 else addgen(dword(ppWideChar(fvar.dta)^));
+          btWideString, btUnicodeString:       addgen(dword(ppointer(fvar.dta)^));
+          {$ENDIF}
+          {$IFNDEF PS_NOINT64}bts64:   begin
                                                  {$IFDEF FPC_abi_eabi}
                                                  addgend(qword(pint64(fvar.dta)^));
                                                  {$ELSE}
                                                  addgen(dword(pint64(fvar.dta)^ and $ffffffff));
                                                  addgen(dword(pint64(fvar.dta)^ shr 32));
                                                  {$ENDIF}
-                                               end;
+                                               end;{$ENDIF PS_NOINT64}
+          {$IFNDEF PS_NOUINT64}
           btU64:                               begin
                                                  {$IFDEF FPC_abi_eabi}
                                                  addgend(qword(puint64(fvar.dta)^));
@@ -348,7 +373,17 @@ begin
                                                  addgen(dword(puint64(fvar.dta)^ and $ffffffff));
                                                  addgen(dword(puint64(fvar.dta)^ shr 32));
                                                  {$ENDIF}
-                                               end;{$ENDIF}
+                                               end;{$ENDIF PS_NOUINT64}
+          btCurrency:                          begin
+                                                 {$IFDEF FPC_abi_eabi}
+                                                 addgend(qword(pint64(fvar.dta)^));
+                                                 {$ELSE}
+                                                 addgen(dword(pint64(fvar.dta)^ and $ffffffff));
+                                                 addgen(dword(pint64(fvar.dta)^ shr 32));
+                                                 {$ENDIF}
+                                               end;
+          btVariant:                           addgen(dword(fvar.dta));
+          btClass, btInterface:                addgen(dword(ppointer(fvar.dta)^));
           btStaticArray:                       addgen(dword(fvar.dta));
           btRecord:                            for j := 0 to (fvar.atype.realsize div 4)-1 do
                                                  addgen(pdword(fvar.dta + j*4)^);
@@ -371,13 +406,32 @@ begin
     else begin
       case res.atype.basetype of
         { add result types here }
-        btU8, btS8, btChar:      pbyte(res.dta)^ := lo(lo(lo(armasmcall(rint, rfloat, address, st, stindex, rtINT))));
-        btU16, btS16:            pword(res.dta)^ := lo(lo(armasmcall(rint, rfloat, address, st, stindex, rtINT)));
-        btU32, btS32,btPChar:    pdword(res.dta)^ := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));
+        btU8, btS8, btChar, btAnsiChar: pbyte(res.dta)^ := lo(lo(lo(armasmcall(rint, rfloat, address, st, stindex, rtINT))));
+        btU16, btS16{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}:
+                                 pword(res.dta)^ := lo(lo(armasmcall(rint, rfloat, address, st, stindex, rtINT)));
+        btU32, btS32:            pdword(res.dta)^ := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));
+        // P-Char slots own their content: copy the returned data
+        btPChar:                 begin
+                                   tempdw := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));
+                                   tbtstring(res.dta^) := tbtstring(TbtPChar(tempdw));
+                                 end;
+        btPAnsiChar:             begin
+                                   tempdw := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));
+                                   TbtAnsiString(res.dta^) := TbtAnsiString(PAnsiChar(tempdw));
+                                 end;
+        {$IFNDEF PS_NOWIDESTRING}
+        btPWideChar:             begin
+                                   tempdw := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));
+                                   tbtunicodestring(res.dta^) := tbtunicodestring(PWideChar(tempdw));
+                                 end;
+        {$ENDIF}
 {$IFNDEF PS_NOINT64}
         btS64:                   pqword(res.dta)^ := armasmcall(rint, rfloat, address, st, stindex,rtINT);
+{$ENDIF PS_NOINT64}
+{$IFNDEF PS_NOUINT64}
         btU64:                   puint64(res.dta)^ := armasmcall(rint, rfloat, address, st, stindex,rtINT);
-{$ENDIF}
+{$ENDIF PS_NOUINT64}
+        btCurrency:              pqword(res.dta)^ := armasmcall(rint, rfloat, address, st, stindex, rtINT);
 {$IFDEF FPC_abi_eabi}
         btSingle:                pdword(res.dta)^ := lo(armasmcall(rint, rfloat, address, st, stindex, rtFLOAT));
 {$ELSE}
@@ -392,13 +446,16 @@ begin
                                     pdword(res.dta)^:=tempdw;
                                  end;
         btDouble:pqword(res.dta)^ := armasmcall(rint, rfloat, address, st, stindex, rtFLOAT);
-        btStaticArray, btRecord,btString: armasmcall(rint, rfloat, address, st, stindex, rtINT);
+        btStaticArray, btRecord, btString, btAnsiString
+        {$IFNDEF PS_NOWIDESTRING}, btWideString, btUnicodeString{$ENDIF}: armasmcall(rint, rfloat, address, st, stindex, rtINT);
         else begin
           writeln(stderr, 'Result type not implemented!');
           exit;
         end;  { else }
       end;  { case }
     end;
+
+  PSReownPCharOwnership(BorrowList);
 
   { cook dynamic arrays - fpc stores size-1 at @array-4 }
   for i := 0 to Params.Count-1 do begin

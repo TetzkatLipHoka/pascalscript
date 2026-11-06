@@ -1,13 +1,13 @@
-
-
 unit uPSDisassembly;
-{$I PascalScript.inc}
 
 interface
+
+{$I PascalScript.inc}
+
 uses
   uPSRuntime, uPSUtils, sysutils;
 
-function IFPS3DataToText(const Input: tbtstring; var Output: string): Boolean;
+function IFPS3DataToText(const Input: TbtAnsiString; var Output: string): Boolean;
 implementation
 
 type
@@ -43,65 +43,15 @@ begin
   end;
 end;
 
-
-function IFPS3DataToText(const Input: tbtstring; var Output: string): Boolean;
+function IFPS3DataToText(const Input: TbtAnsiString; var Output: string): Boolean;
 var
   I: TMyPSExec;
 
-  procedure Writeln(const s: string);
+  procedure Writeln(const s: String);
   begin
     Output := Output + s + #13#10;
   end;
-  function BT2S(P: PIFTypeRec): string;
-  var
-    i: Longint;
-  begin
-    case p.BaseType of
-      btU8: Result := 'U8';
-      btS8: Result := 'S8';
-      btU16: Result := 'U16';
-      btS16: Result := 'S16';
-      btU32: Result := 'U32';
-      btS32: Result := 'S32';
-      {$IFNDEF PS_NOINT64}bts64: Result := 'S64'; {$ENDIF}
-      btChar: Result := {$IFDEF PS_PANSICHAR}'AnsiChar'{$ELSE}'Char'{$ENDIF};
-      {$IFNDEF PS_NOWIDESTRING}
-      btWideChar: Result := 'WideChar';
-      btWideString: Result := 'WideString';
-      {$ENDIF}
-      btSet: Result := 'Set';
-      btSingle: Result := 'Single';
-      btDouble: Result := 'Double';
-      btExtended: Result := 'Extended';
-      btString: if TypeInfo(tbtString) = TypeInfo(AnsiString) then  Result := 'AnsiString' else Result := 'string';
-      btRecord:
-        begin
-          Result := 'Record(';
-          for i := 0 to TPSTypeRec_Record(p).FieldTypes.Count-1 do
-          begin
-            if i <> 0 then Result := Result+',';
-            Result := Result + BT2S(PIFTypeRec(TPSTypeRec_Record(p).FieldTypes[i]));
-          end;
-          Result := Result + ')';
-        end;
-      btArray: Result := 'Array of '+BT2S(TPSTypeRec_Array(p).ArrayType);
-      btResourcePointer: Result := 'ResourcePointer';
-      btPointer: Result := 'Pointer';
-      btVariant: Result := 'Variant';
-      btClass: Result := 'Class';
-      btProcPtr: Result := 'ProcPtr';
-      btStaticArray: Result := 'StaticArray['+inttostR(TPSTypeRec_StaticArray(p).Size)+'] of '+BT2S(TPSTypeRec_Array(p).ArrayType);
-      btPChar: Result := 'PChar';
-      btCurrency: Result := 'Currency';
-      btUnicodeString: Result := 'UnicodeString';
-      btInterface: Result := 'Interface';
-      btType: Result := 'Type';
-      btEnum: Result := 'Enum';
-      btExtClass: Result := 'ExtClass';
-    else
-      Result := 'Unknown '+inttostr(p.BaseType);
-    end;
-  end;
+
   procedure WriteTypes;
   var
     T: Longint;
@@ -110,14 +60,12 @@ var
     for T := 0 to i.FTypes.Count -1 do
     begin
       if PIFTypeRec(i.FTypes[t]).ExportName <> '' then
-        Writeln('Type ['+inttostr(t)+']: '+bt2s(PIFTypeRec(i.FTypes[t]))+' Export: '+PIFTypeRec(i.FTypes[t]).ExportName)
+        Writeln('Type ['+inttostr(t)+']: '+PSBaseTypeToStr(PIFTypeRec(i.FTypes[t]))+' Export: '+PIFTypeRec(i.FTypes[t]).ExportName)
       else
-        Writeln('Type ['+inttostr(t)+']: '+bt2s(PIFTypeRec(i.FTypes[t])));
+        Writeln('Type ['+inttostr(t)+']: '+PSBaseTypeToStr(PIFTypeRec(i.FTypes[t])));
     end;
   end;
   procedure WriteVars;
-  var
-    T: Longint;
     function FindType(p: Pointer): Cardinal;
     var
       T: Longint;
@@ -131,11 +79,13 @@ var
         end;
       end;
     end;
+  var
+    T: Longint;
   begin
     Writeln('[VARS]');
     for t := 0 to i.FGlobalVars.count -1 do
     begin
-      Writeln('Var ['+inttostr(t)+']: '+ IntToStr(FindType(PIFVariant(i.FGlobalVars[t])^.FType)) + ' '+ bt2s(PIFVariant(i.FGlobalVars[t])^.Ftype) + ' '+ PIFVariant(i.FGlobalVars[t])^.Ftype.ExportName);
+      Writeln('Var ['+inttostr(t)+']: '+ IntToStr(FindType(PIFVariant(i.FGlobalVars[t])^.FType)) + ' '+ PSBaseTypeToStr(PIFVariant(i.FGlobalVars[t])^.Ftype) + ' '+ PIFVariant(i.FGlobalVars[t])^.Ftype.ExportName);
     end;
   end;
 
@@ -181,11 +131,12 @@ var
           w: word;
           l: Cardinal;
           {$IFNDEF PS_NOINT64}ff: Int64;{$ENDIF}
+          {$IFNDEF PS_NOUINT64}ui: UInt64;{$ENDIF}
           e: extended;
           ss: single;
           d: double;
-          s: ansistring;
-          c: char;
+          s: TbtString;
+          c: TbtChar;
           {$IFNDEF PS_NOWIDESTRING}
           wc: WideChar;
           ws: WideString;
@@ -204,10 +155,11 @@ var
             btU32: begin if not ReadData(l, 4) then exit; Result := IntToStr(tbtu32(l)); end;
             btS32: begin if not ReadData(l, 4) then exit; Result := IntToStr(tbts32(l)); end;
             {$IFNDEF PS_NOINT64}bts64: begin if not ReadData(ff, 8) then exit; Result := IntToStr(ff); end;{$ENDIF}
+            {$IFNDEF PS_NOUINT64}btu64: begin if not ReadData(ui, 8) then exit; Result := UIntToStr(ui); end;{$ENDIF}
             btSingle: begin if not ReadData(ss, Sizeof(tbtsingle)) then exit; Result := FloatToStr(ss); end;
             btDouble: begin if not ReadData(d, Sizeof(tbtdouble)) then exit; Result := FloatToStr(d); end;
             btExtended: begin if not ReadData(e, Sizeof(tbtextended)) then exit; Result := FloatToStr(e); end;
-            btPChar, btString: begin if not ReadData(l, 4) then exit; SetLength(s, l); if not readData(s[1], l) then exit; Result := MakeString(s); end;
+            btPChar, btString: begin if not ReadData(l, 4) then exit; SetLength(s, l); if not readData(s[1], l*SizeOf(TbtChar)) then exit; Result := MakeString(s); end;
             btSet:
               begin
                 SetLength(s, TPSTypeRec_Set(f).aByteSize);
@@ -215,9 +167,10 @@ var
                 result := MakeString(s);
 
               end;
-            btChar: begin if not ReadData(c, 1) then exit; Result := '#'+IntToStr(ord(c)); end;
+            btChar: begin if not ReadData(c, SizeOf(TbtChar)) then exit; Result := '#'+IntToStr(ord(c)); end;
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: begin if not ReadData(wc, 2) then exit; Result := '#'+IntToStr(ord(wc)); end;
+            btPWideChar,
             btWideString: begin if not ReadData(l, 4) then exit; SetLength(ws, l); if not readData(ws[1], l*2) then exit; Result := MakeWString(ws); end;
             {$ENDIF}
           end;
@@ -325,29 +278,29 @@ var
           Cm_PG:
           begin
             if not ReadLong(D1) then exit;
-            Writeln(' ['+inttostr(dp)+'] POP/GOTO currpos + '+IntToStr(d1)+' ['+IntToStr(CP+d1)+']');
+            Writeln(' ['+inttostr(dp)+'] POP/GOTO currpos + '+UIntToStr(d1)+' ['+UIntToStr(CP+d1)+']');
           end;
           Cm_P2G:
           begin
             if not ReadLong(D1) then exit;
-            Writeln(' ['+inttostr(dp)+'] POP2/GOTO currpos + '+IntToStr(d1)+' ['+IntToStr(CP+d1)+']');
+            Writeln(' ['+inttostr(dp)+'] POP2/GOTO currpos + '+UIntToStr(d1)+' ['+UIntToStr(CP+d1)+']');
           end;
           Cm_G:
           begin
             if not ReadLong(D1) then exit;
-            Writeln(' ['+inttostr(dp)+'] GOTO currpos + '+IntToStr(d1)+' ['+IntToStr(CP+d1)+']');
+            Writeln(' ['+UIntToStr(dp)+'] GOTO currpos + '+UIntToStr(d1)+' ['+UIntToStr(CP+d1)+']');
           end;
           Cm_CG:
           begin
             if not ReadLong(D1) then exit;
-            Writeln(' ['+inttostr(dp)+'] COND_GOTO currpos + '+IntToStr(d1)+' '+ReadWriteVariable+' ['+IntToStr(CP+d1)+']');
+            Writeln(' ['+UIntToStr(dp)+'] COND_GOTO currpos + '+UIntToStr(d1)+' '+ReadWriteVariable+' ['+UIntToStr(CP+d1)+']');
           end;
           Cm_CNG:
           begin
             if not ReadLong(D1) then exit;
-            Writeln(' ['+inttostr(dp)+'] COND_NOT_GOTO currpos + '+IntToStr(d1)+' '+ReadWriteVariable+' ['+IntToStr(CP+d1)+']');
+            Writeln(' ['+UIntToStr(dp)+'] COND_NOT_GOTO currpos + '+UIntToStr(d1)+' '+ReadWriteVariable+' ['+UIntToStr(CP+d1)+']');
           end;
-          Cm_R: Writeln(' ['+inttostr(dp)+'] RET');
+          Cm_R: Writeln(' ['+UIntToStr(dp)+'] RET');
           Cm_ST:
           begin
             if not ReadLong(d1) or not readLong(d2) then exit;
@@ -357,7 +310,7 @@ var
           begin
             Inc(sc);
             if not ReadLong(D1) then exit;
-            Writeln(' ['+inttostr(dp)+'] PUSHTYPE '+inttostr(d1) + '('+BT2S(TPSTypeRec(I.FTypes[d1]))+') // '+inttostr(sc));
+            Writeln(' ['+inttostr(dp)+'] PUSHTYPE '+inttostr(d1) + '('+PSBaseTypeToStr(TPSTypeRec(I.FTypes[d1]))+') // '+inttostr(sc));
           end;
           CM_CO:
           begin
@@ -417,7 +370,7 @@ var
            cm_fg:
            begin
              if not ReadLong(D1) then exit;
-             Writeln(' ['+inttostr(dp)+'] FLAGGOTO currpos + '+IntToStr(d1)+' ['+IntToStr(CP+d1)+']');
+             Writeln(' ['+inttostr(dp)+'] FLAGGOTO currpos + '+UIntToStr(d1)+' ['+UIntToStr(CP+d1)+']');
            end;
            cm_puexh:
            begin

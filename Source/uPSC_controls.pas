@@ -182,7 +182,11 @@ begin
   cl.addTypeS('TAnchors','set of TAnchorKind');
   {$ENDIF}
   {$IFDEF FPC}
-  cl.addTypeS('TAnchorKind', '(akTop, akLeft, akRight, akBottom)');
+//  {$if (not declared(fpc_version)) or (fpc_version<=2)} // TAnchorKind = (akTop, akLeft, akRight, akBottom);
+//    cl.addType({System.}TypeInfo(TAnchorKind)); // tkEnumeration
+//  {$else}
+    cl.addTypeS('TAnchorKind', '(akLeft, akTop, akRight, akBottom)');
+//  {$ifend}
   cl.addTypeS('TAnchors','set of TAnchorKind');
   {$ENDIF}
   cl.AddTypeS('TModalResult', 'Integer');

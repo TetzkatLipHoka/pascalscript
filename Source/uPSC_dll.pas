@@ -2,21 +2,28 @@
 unit uPSC_dll;
 
 {$I PascalScript.inc}
+
 interface
 { Function FindWindow(c1, c2: PChar): Cardinal; external 'FindWindow@user32.dll stdcall'; }
 uses
   uPSCompiler, uPSUtils;
 
-{$IFDEF DELPHI3UP }
+{$if Defined( DELPHI3UP ) or Defined( FPC )}
 resourceString
-{$ELSE }
+{$ELSE}
 const
-{$ENDIF }
+{$IFEND}
   RPS_Invalid_External = 'Invalid External';
   RPS_InvalidCallingConvention = 'Invalid Calling Convention';
 
 type
-  TDllCallingConvention = (clRegister, clPascal, ClCdecl, ClStdCall);
+
+  TDllCallingConvention = (
+    clRegister,
+    clPascal,
+    ClCdecl,
+    ClStdCall
+  );
 
 var
   DefaultCC: TDllCallingConvention;
@@ -33,7 +40,11 @@ var
   i: Longint;
 begin
   for i := length(s) downto 1 do
-  if s[i] = ch then begin Result := i; exit; end;
+  if s[i] = ch then
+    begin
+    Result := i;
+    exit;
+    end;
   result := 0;
 end;
 
@@ -49,7 +60,7 @@ function DllExternalProc(Sender: TPSPascalCompiler; Decl: TPSParametersDecl; con
 var
   FuncName,
   Name,
-  FuncCC, s, s2: AnsiString;
+  FuncCC, s, s2: tbtstring;
   CC: TDllCallingConvention;
   DelayLoad, LoadWithAlteredSearchPath: Boolean;
 
@@ -72,7 +83,7 @@ begin
     if FuncCC[1] = '"' then
     begin
       Delete(FuncCC, 1, 1);
-      FuncName := copy(FuncCC, 1, pos(tbtchar('"'), FuncCC)-1)+#0+FuncName;
+      FuncName := RemoveQuotes(copy(FuncCC, 1, pos(tbtchar('"'), FuncCC)-1))+#0+FuncName;
       Delete(FuncCC,1, pos(tbtchar('"'), FuncCC));
       if (FuncCC <> '') and( FuncCC[1] = ' ') then delete(FuncCC,1,1);
     end else
@@ -84,6 +95,7 @@ begin
     begin
       s := Copy(FuncCC, pos(tbtchar(' '), Funccc)+1, MaxInt);
       FuncCC := FastUpperCase(Copy(FuncCC, 1, pos(tbtchar(' '), FuncCC)-1));
+      Delete(FuncCC, pos(tbtchar(' '), Funccc), MaxInt);
       repeat
         if pos(tbtchar(' '), s) > 0 then begin
           s2 := Copy(s, 1, pos(tbtchar(' '), s)-1);
@@ -109,11 +121,15 @@ begin
 
     end else
       FuncCC := FastUpperCase(FuncCC);
-    if FuncCC = 'STDCALL' then cc := ClStdCall else
-    if FuncCC = 'CDECL' then cc := ClCdecl else
-    if FuncCC = 'REGISTER' then cc := clRegister else
-    if FuncCC = 'PASCAL' then cc := clPascal else
-    if FuncCC = '' then cc := DefaultCC else
+    if FuncCC = 'STDCALL' then
+      cc := ClStdCall
+    else if FuncCC = 'CDECL' then 
+      cc := ClCdecl
+    else if FuncCC = 'REGISTER' then
+      cc := clRegister
+    else if FuncCC = 'PASCAL' then
+      cc := clPascal
+    else
     begin
       Sender.MakeError('', ecCustomError, tbtstring(RPS_InvalidCallingConvention));
       Result := nil;

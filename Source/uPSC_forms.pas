@@ -190,15 +190,7 @@ begin
   with Cl.AddClassN(cl.FindClass('TComponent'), 'TApplication') do
   begin
     RegisterMethod('procedure BringToFront');
-{$IFDEF PS_PANSICHAR}
-    RegisterMethod('function MessageBox(Text,Caption: PAnsiChar; Flags: Longint): Integer');
-{$ELSE}
-{$IFDEF UNICODE}
-    RegisterMethod('function MessageBox(Text,Caption: string; Flags: Longint): Integer');
-  {$ELSE}
     RegisterMethod('function MessageBox(Text,Caption: PChar; Flags: Longint): Integer');
-  {$ENDIF}
-{$ENDIF}
     {$IFNDEF FPC}
     RegisterMethod('procedure Minimize');
     RegisterMethod('procedure Restore');

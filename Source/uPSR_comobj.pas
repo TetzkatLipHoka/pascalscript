@@ -1,9 +1,9 @@
-
-
 unit uPSR_comobj;
 
-{$I PascalScript.inc}
 interface
+
+{$I PascalScript.inc}
+
 uses
   uPSRuntime, uPSUtils;
 
@@ -11,15 +11,17 @@ uses
 procedure RIRegister_ComObj(cl: TPSExec);
 
 implementation
+uses
+  SysUtils,
 {$IFDEF FPC}
   {$IFDEF PS_FPC_HAS_COM}
-   uses SysUtils, ComObj;
+  ComObj;
   {$ENDIF}
 {$ELSE}
   {$IFDEF DELPHI3UP}
-   uses ComObj;
+  ComObj;
   {$ELSE}
-   uses SysUtils, Ole2;
+  Ole2;
   {$ENDIF}
 {$ENDIF}
 {$IFNDEF DELPHI3UP}
@@ -89,25 +91,29 @@ end;
 
 procedure RIRegister_ComObj(cl: TPSExec);
 begin
+{$if (defined(DELPHI3UP) or defined(FPC))}
+  cl.RegisterDelphiFunction(@CreateGUID, 'CreateGUID', cdRegister);
+  cl.RegisterDelphiFunction(@StringToGUID, 'StringToGUID', cdRegister);
+  cl.RegisterDelphiFunction(@GUIDToString, 'GUIDToString', cdRegister);
+  cl.RegisterDelphiFunction(@IsEqualGUID, 'IsEqualGUID', cdRegister);
+{$ifend}
 {$IFDEF FPC}
-    {$IFDEF PS_FPC_HAS_COM}
+    {$IFNDEF PS_NOINTERFACES}{$IFDEF PS_FPC_HAS_COM}
     cl.RegisterDelphiFunction(@OleCheck, 'OleCheck', cdRegister);
-    cl.RegisterDelphiFunction(@StringToGUID, 'StringToGUID', cdRegister);
     cl.RegisterDelphiFunction(@CreateComObject, 'CreateComObject', cdRegister);
     cl.RegisterDelphiFunction(@CreateOleObject, 'CreateOleObject', cdRegister);
     cl.RegisterDelphiFunction(@GetActiveOleObject, 'GetActiveOleObject', cdRegister);
-    {$ENDIF}
-{$ELSE}
+    {$ENDIF}{$ENDIF}
+{$ELSE !FPC}
   cl.RegisterDelphiFunction(@OleCheck, 'OleCheck', cdRegister);
 {$IFNDEF PS_NOINTERFACES}
 {$IFDEF DELPHI3UP}
-  cl.RegisterDelphiFunction(@StringToGUID, 'StringToGUID', cdRegister);
   cl.RegisterDelphiFunction(@CreateComObject, 'CreateComObject', cdRegister);
 {$ENDIF}
 {$ENDIF}
   cl.RegisterDelphiFunction(@CreateOleObject, 'CreateOleObject', cdRegister);
   cl.RegisterDelphiFunction(@GetActiveOleObject, 'GetActiveOleObject', cdRegister);
-{$ENDIF}  
+{$ENDIF !FPC}
 end;
 
 end.

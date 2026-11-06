@@ -29,8 +29,11 @@ If you have any questions concerning this license write to Carlo Kok:
   ck@carlo-kok.com or try the newsserver:
   news://news.carlo-kok.com/
 }
-{$I PascalScript.inc}
+
 Interface
+
+{$I PascalScript.inc}
+
 uses
   uPSCompiler;
 
@@ -83,9 +86,11 @@ procedure SIRegisterTNAMEDITEM(CL: TPSPascalCompiler);
 procedure SIRegister_DB(Cl: TPSPascalCompiler);
 
 implementation
-Uses Sysutils;
 
-Function RegClassS(cl : TPSPascalCompiler;Const InheritsFrom,Classname : String) : TPSCompileTimeClass;
+uses
+  Sysutils;
+
+Function RegClassS(cl : TPSPascalCompiler;Const InheritsFrom,Classname : AnsiString) : TPSCompileTimeClass;
 begin
 Result := cl.FindClass(Classname);
 if Result = nil then

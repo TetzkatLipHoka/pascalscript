@@ -6,7 +6,7 @@
 { implementation of x64 abi }
 //procedure DebugBreak; external 'Kernel32.dll';
 const
-  EmptyPchar: array[0..0] of char = #0;
+  EmptyPchar: array[0..1] of char = (#0, #0);
 {$IFDEF FPC}
 {$ASMMODE INTEL}
 {$ENDIF}
@@ -522,6 +522,7 @@ _XMM0: Double;
   I: Integer;
   pp: ^Byte;
   IsSafeCall: Boolean;
+  BorrowList: TPSPCharBorrowList;
 
   function rp(p: PPSVariantIFC): PPSVariantIFC;
   begin
@@ -731,10 +732,16 @@ _XMM0: Double;
         btRecord,
         btInterface,
         btClass,
-        {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, btWideChar, {$ENDIF} btU8, btS8, btU16,
+        {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, btWideChar, btPWideChar,{$ENDIF}
+        btAnsiString, btAnsiChar, btPAnsiChar,
+        btU8, btS8, btU16,
         btS16, btU32, btS32, btSingle, btDouble, btExtended, btString, btPChar, btChar, btCurrency
-        {$IFNDEF PS_NOINT64}, bts64, btU64{$ENDIF}:
+        {$IFNDEF PS_NOINT64}, bts64{$ENDIF}
+        {$IFNDEF PS_NOUINT64}, btu64{$ENDIF}:
           begin
+            // the callee may overwrite P-Char slots (directly or inside
+            // records/static arrays); borrow their ownership around the call
+            PSBorrowPCharOwnership(fvar.aType, fvar.Dta, BorrowList);
             Varptr := fvar.Dta;
           end;
       else begin
@@ -834,7 +841,8 @@ _XMM0: Double;
 
         btChar,
         btU8,
-        btS8: begin
+        btS8,
+        btAnsiChar: begin
             StoreReg(IPointer(byte(fVar^.dta^)));
           end;
         {$IFNDEF PS_NOWIDESTRING} btWideChar, {$ENDIF}
@@ -851,7 +859,22 @@ _XMM0: Double;
             else
               StoreReg(IPointer(fvar^.dta^));
           end;
-        btclass, btinterface, btString:
+        btPAnsiChar:
+          begin
+            if pointer(fvar^.dta^) = nil then
+              StoreReg(IPointer(@EmptyPchar))
+            else
+              StoreReg(IPointer(fvar^.dta^));
+          end;
+        {$IFNDEF PS_NOWIDESTRING}
+        btPWideChar: begin
+          if Pointer(fVar^.Dta^) = nil then
+            StoreReg(IPointer(@EmptyPchar))
+          else
+            StoreReg(IPointer(fVar^.Dta^));
+        end;
+        {$ENDIF}
+        btclass, btinterface, btString, btAnsiString:
           begin
             StoreReg(IPointer(fvar^.dta^));
           end;
@@ -887,6 +910,8 @@ _XMM0: Double;
           begin
             StoreReg(IPointer(int64(fvar^.dta^)));
         end;
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
         btU64:
           begin
             StoreReg(IPointer(tbtu64(fvar^.dta^)));
@@ -911,7 +936,7 @@ begin
   {$ENDIF}
   IsSafeCall := CallingConv = cdSafeCall;
 
-  InnerfuseCall := False;
+  Result := False;
   if Address = nil then
     exit; // need address
   SetLength(Stack, 0);
@@ -939,7 +964,7 @@ begin
       DisposePPSVariantIFC(Params[0]);
       Params.Delete(0);
     end;
-    {$ENDIF}
+    {$IFEND}
     if assigned(_Self) then begin
       StoreReg(IPointer(_Self));
     end;
@@ -950,7 +975,7 @@ begin
    if assigned(res) and not IsSafeCall then begin
     case res^.aType.BaseType of
       {$IFDEF x64_string_result_as_varparameter}
-      btstring, btWideString, btUnicodeString,
+      btstring, btWideString, btUnicodeString, btAnsiString,
       {$ENDIF}
       btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
         GetPtr(res);
@@ -972,7 +997,7 @@ begin
 {$IFNDEF PS_RESBEFOREPARAMETERS}
       case res^.aType.BaseType of
         {$IFDEF x64_string_result_as_varparameter}
-        btstring, btWideString, btUnicodeString,
+        btstring, btWideString, btUnicodeString, btAnsiString,
         {$ENDIF}
         btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
           GetPtr(res);
@@ -992,7 +1017,7 @@ begin
 {$IFDEF WINDOWS}
       Registers.Stack := pp;
       Registers.Items := Length(Stack) div 8;
-      x64call(Address, _RAX, _XMM0, Registers);
+      x64call({RCX}Address, {RDX: out IPointer:}_RAX, {R8: var Double:}_XMM0, {R9: var TRegisters:}Registers);
 {$ELSE}
       x64call(Address, _RAX, Registers, pp, Length(Stack) div 8, _XMM0);
 {$ENDIF}
@@ -1023,24 +1048,31 @@ begin
         btSingle:      tbtsingle(res.Dta^) := _XMM0;
         btDouble:      tbtdouble(res.Dta^) := _XMM0;
         btExtended:    tbtextended(res.Dta^) := _XMM0;
-        btchar,btU8, btS8:    tbtu8(res.dta^) := _RAX;
-        {$IFNDEF PS_NOWIDESTRING} btWideChar, {$ENDIF} btu16, bts16:  tbtu16(res.dta^) := _RAX;
+        btchar,btU8, btS8, btAnsiChar:    tbtu8(res.dta^) := _RAX;
+        {$IFNDEF PS_NOWIDESTRING} btWideChar, {$ENDIF}
+        btu16, bts16:  tbtu16(res.dta^) := _RAX;
         btClass : IPointer(res.dta^) := _RAX;
         btu32,bts32:   tbtu32(res.dta^) := _RAX;
-        btPChar:       pansichar(res.dta^) := Pansichar(_RAX);
+        btPChar:       tbtstring(res.dta^) := tbtstring(TbtPChar(_RAX));
+        btPAnsiChar:   TbtAnsiString(res.dta^) := TbtAnsiString(PAnsiChar(_RAX));
+{$IFNDEF PS_NOWIDESTRING}
+        btPWideChar:   tbtunicodestring(res.dta^) := tbtunicodestring(PWideChar(_RAX));
+{$ENDIF}
 {$IFNDEF PS_NOINT64}
         bts64: tbts64(res.dta^) := Int64(_RAX);
+{$ENDIF}
+{$IFNDEF PS_NOUINT64}
         btU64: tbtu64(res.dta^) := UInt64(_RAX);
 {$ENDIF}
         btCurrency:    tbts64(res.Dta^) := Int64(_RAX); { Currency is returned in RAX as its scaled Int64 backing, not its logical value }
         btInterface,
         btVariant,
         {$IFDEF x64_string_result_as_varparameter}
-        btWidestring,btUnicodestring, btstring ,
+        btWidestring,btUnicodestring, btstring, btAnsiString,
         {$ENDIF}
         {$IFNDEF DELPHI_and_WINDOWS}btStaticArray, {$ENDIF}btArray:;
         {$IFNDEF x64_string_result_as_varparameter}
-        btUnicodeString, btWideString, btstring:  Int64(res.dta^) := _RAX;
+        btUnicodeString, btWideString, btstring, btAnsiString:  Int64(res.dta^) := _RAX;
         {$ENDIF}
       else
         exit;
@@ -1051,7 +1083,7 @@ begin
         SetLength(Stack, Length(Stack)+16 - (Length(Stack) mod 16));
       end;
       {$ENDIF} 
-	if Stack = nil then pp := nil else pp := @Stack[{$IFDEF REG_STACK_PTR_OFFSET0}0{$ELSE}Length(Stack) -8{$ENDIF}];
+  if Stack = nil then pp := nil else pp := @Stack[{$IFDEF REG_STACK_PTR_OFFSET0}0{$ELSE}Length(Stack) -8{$ENDIF}];
 {$IFDEF WINDOWS}
         Registers.Stack := pp;
         Registers.Items := Length(Stack) div 8;
@@ -1064,6 +1096,7 @@ begin
     end;
     Result := True;
   finally
+    PSReownPCharOwnership(BorrowList);
     if CallData <> nil then begin
       for i := CallData.Count -1 downto 0 do
       begin
@@ -1077,5 +1110,3 @@ begin
     end;
   end;
 end;
-
-

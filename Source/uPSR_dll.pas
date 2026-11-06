@@ -1,7 +1,9 @@
 unit uPSR_dll;
 
-{$I PascalScript.inc}
 interface
+
+{$I PascalScript.inc}
+
 uses
   uPSRuntime, uPSUtils;
 
@@ -16,19 +18,13 @@ function UnloadProc(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSSt
 
 implementation
 uses
+  {$IFNDEF UNIX}SysUtils{$ENDIF}
   {$IFDEF UNIX}
-  {$IFDEF FPC}
-  SysUtils, Unix, baseunix, dynlibs, termio, sockets;
+  , Unix, baseunix, dynlibs, termio, sockets
   {$ELSE}
-  Unix, baseunix, dynlibs, termio, sockets;
+  {$IFDEF MSWINDOWS}, Windows{$ENDIF}  
   {$ENDIF}
-  {$ELSE}
-  {$IFDEF MSWINDOWS}
-  SysUtils, Windows;
-  {$ELSE}
-  SysUtils;
-  {$ENDIF}
-  {$ENDIF}
+  ;
 
 {
 p^.Ext1 contains the pointer to the Proc function
@@ -78,31 +74,40 @@ end;
 
 procedure DllFree(Sender: TPSExec; P: PLoadedDll);
 begin
-  FreeLibrary(p^.dllhandle);
+  if ( P = nil ) then
+    Exit;
+  if P^.dllHandle <> 0 then
+    FreeLibrary(p^.dllhandle);
   Dispose(p);
 end;
 
 function LoadDll(Caller: TPSExec; P: TPSExternalProcRec; var ErrorCode: LongInt): Boolean;
+{$IF NOT Declared( ERROR_MOD_NOT_FOUND )}
 const
   ERROR_MOD_NOT_FOUND = 126;
+{$IFEND}
 var
-  s, s2, s3: tbtstring;
+  s, s2, s3 : tbtstring;
   h, i: Longint;
   ph: PLoadedDll;
   dllhandle: THandle;
+  {$IFDEF MSWINDOWS}
   loadwithalteredsearchpath: Boolean;
+  {$ENDIF}
   {$IFNDEF UNIX}
   Filename: String;
   {$ENDIF}
 begin
   s := p.Decl;
   Delete(s, 1, 4);
-  s2 := copy(s, 1, pos(tbtchar(#0), s)-1);
+  s2 := copy(s, 1, pos(#0, s)-1);
   delete(s, 1, length(s2)+1);
   h := makehash(s2);
-  s3 := copy(s, 1, pos(tbtchar(#0), s)-1);
+  s3 := copy(s, 1, pos(#0, s)-1);
   delete(s, 1, length(s3)+1);
+  {$IFDEF MSWINDOWS}
   loadwithalteredsearchpath := bytebool(s[3]);
+  {$ENDIF}
   i := 2147483647; // maxint
   dllhandle := 0;
   repeat
@@ -127,20 +132,34 @@ begin
 
       {$IFDEF UNIX_OR_KYLIX}
       dllhandle := LoadLibrary(PChar(s2));
-      {$ELSE}
+      {$ELSE !UNIX_OR_KYLIX}
       {$IFDEF UNICODE}
       if Copy(s2, 1, 6) = '<utf8>' then
-        Filename := UTF8ToUnicodeString(Copy(s2, 7, Maxint))
+        Filename := {$if declared(UTF8ToUnicodeString)}UTF8ToUnicodeString{$else}UTF8Decode{$ifend}(Copy(s2, 7, Maxint))
       else
         Filename := String(s2);
       {$ELSE}
       Filename := s2;
-      {$ENDIF}
+      {$ENDIF !UNICODE}
+      {$IFDEF MSWINDOWS}
       if loadwithalteredsearchpath then
-        dllhandle := LoadLibraryEx(PChar(Filename), 0, LOAD_WITH_ALTERED_SEARCH_PATH)
+      begin
+        {$ifdef wince}
+        dllHandle := LoadLibraryEx(PWideChar(WideString(FileName)), 0, LOAD_WITH_ALTERED_SEARCH_PATH);
+        {$else}
+        dllHandle := LoadLibraryEx(PChar(FileName), 0, LOAD_WITH_ALTERED_SEARCH_PATH);
+        {$endif}
+      end
       else
-        dllhandle := LoadLibrary(PChar(Filename));
-      {$ENDIF}
+      {$ENDIF MSWINDOWS}
+      begin
+        {$ifdef wince}
+        dllHandle := LoadLibrary(PWideChar(WideString(FileName)));
+        {$else}
+        dllHandle := LoadLibrary(PChar(FileName));
+        {$endif}
+      end;
+      {$ENDIF !UNIX_OR_KYLIX}
       if dllhandle = 0 then
       begin
         p.Ext2 := Pointer(1);
@@ -159,7 +178,14 @@ begin
       dllhandle := ph^.dllhandle;
     end;
   until dllhandle <> 0;
-  p.Ext1 := GetProcAddress(dllhandle, pansichar(s3));
+  {$ifdef wince}
+  p.Ext1 := GetProcAddress(dllHandle, pwidechar(widestring(s3)));
+  {$else}
+  // GetProcAddress takes an ANSI name; do not pass TbtPChar here: under
+  // PS_NATIVESTRINGS that is PWideChar and only newer Delphi versions have a
+  // converting overload for it
+  p.Ext1 := GetProcAddress(dllHandle, PAnsiChar(TbtAnsiString(s3)));
+  {$endif}
   if p.Ext1 = nil then
   begin
     p.Ext2 := Pointer(1);
@@ -240,10 +266,10 @@ end;
 
 function ProcessDllImportEx(Caller: TPSExec; P: TPSExternalProcRec; ForceDelayLoad: Boolean): Boolean;
 var
-  Dummy1: Boolean;
-  Dummy2: LongInt;
+  DelayLoad: Boolean;
+  ErrorCode: LongInt;
 begin
-  Result := ProcessDllImportEx2(Caller, P, ForceDelayLoad, Dummy1, Dummy2);
+  Result := ProcessDllImportEx2(Caller, P, ForceDelayLoad, DelayLoad, ErrorCode);
 end;
 
 function ProcessDllImportEx2(Caller: TPSExec; P: TPSExternalProcRec; ForceDelayLoad: Boolean; var DelayLoad: Boolean; var ErrorCode: LongInt): Boolean;

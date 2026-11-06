@@ -122,6 +122,9 @@
 { DARWIN64        64bit Mac OS X                                             }
 {----------------------------------------------------------------------------}
 
+{$IFNDEF FPC}
+// -----------------------------------------------------------------------------
+
 { defines for Delphi XE16 (Delphi 13 Florence) }
 {$IFDEF VER370}
   {$DEFINE BDS37}{$DEFINE DELPHIXE16}{$DEFINE DELPHI_FLORENCE}{$DEFINE DELPHI37}
@@ -220,15 +223,11 @@
   {$DEFINE DELPHI21UP}
   {$DEFINE BDS16UP}{$DEFINE DELPHIXE8UP}
   {$IFDEF CPU64BITS}
-    {$UNDEF 32BIT}
     {$UNDEF CPU32}
-    {$DEFINE 64BIT}
     {$DEFINE CPU64}
   {$ELSE}
     {$IFDEF CPU32BITS}
-      {$DEFINE 32BIT}
       {$DEFINE CPU32}
-      {$UNDEF 64BIT}
       {$UNDEF CPU64}
     {$ELSE}
       error: CPU32BITS or CPU64BITS have to declared!
@@ -391,7 +390,7 @@
     {$DEFINE DELPHI_16BIT}{$DEFINE WIN16}
     {$DEFINE 16BIT}{$DEFINE CPU16}
   {$ENDIF}
-{$ENDIF}
+{$ENDIF MSWINDOWS}
 
 {$IFDEF DELPHI15UP}
   {$DEFINE DELPHI14UP}
@@ -604,7 +603,60 @@
   {$ENDIF DelphiXE11UP}
 {$ENDIF}
 
+// -----------------------------------------------------------------------------
+{$ENDIF !FPC}
+
 { CPU }
+
+{$IFDEF FPC}
+// -----------------------------------------------------------------------------
+  //
+  // FPC:
+  //
+  {$if defined(CPUX86_64)}
+    {$DEFINE CPUX64}
+  {$elseif defined(CPU86) and (not (defined(cpuarm) or defined(cpupowerpc)))}
+    {$DEFINE CPUX86}
+  {$ifend}
+  {$DEFINE CONDITIONALEXPRESSIONS}
+{$ELSE !FPC}
+  //
+  // DELPHI:
+  //
+  {$IFNDEF DELPHI11UP}
+    {$DEFINE CPUX86}
+  {$ELSE DELPHI11UP}
+    {$IFDEF CPU386} // DELPHI11UP == DELPHI2007UP
+      {$DEFINE CPUX86}
+    {$ELSE !CPU386}
+
+      // XE2-XE7 (CPUX64), XE8+ (CPU64BITS)
+      // DELPHI22UP == DELPHIXE8UP
+      {$if (not defined(CPUX86))
+        and (not defined(CPUX64))
+        and (not defined(CPU64BITS))
+        and (not defined(DELPHI22UP))
+      }
+        {$DEFINE CPUX86}
+      {$ifend}
+
+      {$IFNDEF DELPHI22UP}{$IFDEF CPUX64}{$IFNDEF CPU64BITS}
+        {$DEFINE CPU64BITS}
+      {$ENDIF}{$ENDIF}{$ENDIF}
+
+      {$IFDEF CPU64BITS}
+        {$UNDEF 32BIT}
+        {$UNDEF CPU32}
+        {$DEFINE CPU64}
+      {$ELSE !CPU64BITS}
+        {$DEFINE 32BIT}
+        {$DEFINE CPU32}
+      {$ENDIF !CPU64BITS}
+
+    {$ENDIF !CPU386}
+  {$ENDIF DELPHI11UP}
+// -----------------------------------------------------------------------------
+{$ENDIF !FPC}
 
 {$IFDEF FPC}
   {$IFDEF MSWINDOWS}
@@ -634,6 +686,12 @@
     {$DEFINE WIDESTRING_EQUAL_UNICODESTRING}
   {$ENDIF}
   {$DEFINE UNICODE_SUPPORT}
+  {$IFDEF UNICODE_SUPPORT}
+    {$DEFINE UNICODE} { optional : recomended }
+  {$ENDIF}
+
+//  {$ALIGN 8} // For packed record
+//  {$MINENUMSIZE 1}
 {$ELSE}
   {$DEFINE ENDIAN_LITTLE} // To have endianness symbol defined in Delphi too
 {$ENDIF}
@@ -657,20 +715,20 @@
 {$IFDEF DELPHI}
   {$IFDEF MACOS}
     {$DEFINE DELPHI_OSX}
-    {$IFDEF CPUX64}
+    {$IF DEFINED(CPUX64) OR DEFINED(CPU64BITS)}
       {$DEFINE DELPHI_OSX64}
     {$ELSE}
       {$DEFINE DELPHI_OSX32}
-    {$ENDIF}
+    {$IFEND}
   {$ENDIF}
 
   {$IFDEF ANDROID}
     {$DEFINE DELPHI_ANDROID}
-    {$IFDEF CPUX64}
+    {$IF DEFINED(CPUX64) OR DEFINED(CPU64BITS)}
       {$DEFINE DELPHI_ANDROID64}
     {$ELSE}
       {$DEFINE DELPHI_ANDROID32}
-    {$ENDIF}
+    {$IFEND}
   {$ENDIF}
 
   {$IFDEF LINUX}

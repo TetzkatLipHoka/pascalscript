@@ -1,12 +1,13 @@
 unit uPSUtils;
-{$I PascalScript.inc}
 
 interface
+
+{$I PascalScript.inc}
+
 uses
   Classes, SysUtils {$IFDEF VER130}, Windows {$ENDIF};
 
 const
-
   PSMainProcName = '!MAIN';
 
   PSMainProcNameOrg = 'Main Proc';
@@ -16,28 +17,72 @@ const
   PSCurrentBuildNo = 23;
 
   PSCurrentversion = '1.31';
+  (*
+  // Sample for checking library version:
+  uses ... uPSUtils ...
+  {$warn comparison_true off}
+  {$if (not declared(PSCurrentversion)) or (PSCurrentversion < 1.31)}
+    //{$warn message_directive on}{$MESSAGE WARN 'Need update RemObjects Pascal Script Library'}
+    {$MESSAGE FATAL 'Need update RemObjects Pascal Script Library'}
+  {$ifend}{$warnings on}
+  *)
 
-  PSValidHeader = 1397769801;
+  PSValidHeader = 1397769801; // == "IFPS"
 
   PSAddrStackStart = 1610612736;
 
   PSAddrNegativeStackStart = 1073741824;
 type
-  {$IFDEF FPC}
-    {$IFDEF FPC_UNICODE}
-    tbtString = AnsiString;
-    tbtPChar  = PAnsiChar;
-    tbtChar   = AnsiChar;
-    {$ELSE}
-    tbtString = string;
-    tbtPChar  = PChar;
-    tbtChar   = Char;
-    {$ENDIF}
-  {$ELSE}
-  tbtString = {$IFDEF DELPHI2009UP}AnsiString{$ELSE}string{$ENDIF};
-  tbtPChar  = {$IFDEF DELPHI2009UP}PAnsiChar{$ELSE}PChar{$ENDIF};
-  tbtChar   = {$IFDEF DELPHI4UP}AnsiChar{$ELSE}CHAR{$ENDIF};
+  {$IFDEF NEXTGEN}
+    AnsiChar = UTF8Char;
+    PAnsiChar = PUTF8Char;
+    AnsiString = RawByteString;
+    WideString = String;
+  {$ELSE !NEXTGEN}
+    {.$if not declared(AnsiChar)}
+    {$IFNDEF FPC}{$IFNDEF DELPHI4UP}
+    AnsiChar = Char;
+    PAnsiChar = ^AnsiChar;
+    {$ENDIF}{$ENDIF}
+    {.$ifend}
+    //
+    {.$if not declared(AnsiString)}
+    {$IFNDEF FPC}{$IFNDEF DELPHI4UP}
+    AnsiString = string;
+    PAnsiString = ^AnsiString;
+    {$ENDIF}{$ENDIF}
+    {.$ifend}
+  {$ENDIF !NEXTGEN}
+
+  { pre-D2010 declares NativeInt/NativeUInt as Int64 (or not at all, D7);
+    redeclare platform-sized. FPC has correct ones and no CompilerVersion. }
+  {$IFNDEF FPC}
+  {$IF CompilerVersion <= 20}
+  NativeUInt = Cardinal;
+  NativeInt  = Integer;
+  {$IFEND}
   {$ENDIF}
+
+  { PS_NATIVESTRINGS: TbtChar/TbtPChar/TbtString follow the host compiler's
+    native types (Delphi 2009+ = Unicode); without it they are the Ansi types }
+  {$IFDEF PS_NATIVESTRINGS}
+  TbtChar = Char;
+  TbtPChar = PChar;
+  TbtString = {$IFDEF FPC}type {$ENDIF} string;
+  TbtPString = PString;
+  {$ELSE !PS_NATIVESTRINGS}
+  TbtChar = {$IFDEF DELPHI4UP}AnsiChar{$ELSE}CHAR{$ENDIF};
+  TbtPChar = PAnsiChar;
+  TbtString = {$IFDEF FPC}type {$ENDIF} AnsiString;
+  TbtPString = PAnsiString;
+  {$ENDIF !PS_NATIVESTRINGS}
+  TbtAnsiChar = {$if declared(AnsiChar)}AnsiChar{$else}{$if SizeOf(Char)=1}Char{$else}Byte{$ifend}{$ifend};
+  { always-Ansi string, independent of PS_NATIVESTRINGS; used for the script
+    AnsiString type (btAnsiString) and for compiled bytecode buffers, which the
+    runtime executes byte-wise }
+  TbtAnsiString = AnsiString;
+  TbtPAnsiChar = PAnsiChar;
+//  TbtWideChar = WideChar;
 
   TPSBaseType = Byte;
 
@@ -107,9 +152,20 @@ const
 
   btUnicodeString   = 28;
 
-{$IFNDEF PS_NOINT64}
-  btU64             = 29;
+{$IFNDEF PS_NOUINT64}
+  btu64             = 29;
 {$ENDIF}
+
+  btPWideChar       = 30;
+
+  { always-Ansi base types: with PS_NATIVESTRINGS the btChar/btString/btPChar
+    base types follow the compiler's native (wide) types, so the script types
+    AnsiChar/AnsiString/PAnsiChar need their own base types }
+  btAnsiChar        = 31;
+
+  btAnsiString      = 32;
+
+  btPAnsiChar       = 33;
 
   btType = 130;
 
@@ -117,7 +173,10 @@ const
 
   btExtClass = 131;
 
-function MakeHash(const s:  TbtString): Longint;
+// Small hash maker:
+function MakeHash(const s: ShortString): Longint; overload;
+function MakeHash(const S: AnsiString): Longint; overload;
+function MakeHash(const V: WideString): Longint; overload;
 
 const
 { Script internal command: Assign command<br>
@@ -316,21 +375,27 @@ type
 
   TbtSingle = Single;
 
-  TbtDouble = Double;
+  TbtDouble = double;
 
   TbtExtended = Extended;
 
   tbtCurrency = Currency;
 
 {$IFNDEF PS_NOINT64}
-
   tbts64 = int64;
-  tbtu64 = uint64;
+{$ENDIF}
+
+{$IFNDEF PS_NOUINT64}
+  {$if declared(UInt64)}
+  TbtU64 = UInt64;
+  {$else}
+  TbtU64 = Int64;
+  {$ifend}
 {$ENDIF}
 
 
 {$IFNDEF PS_NOWIDESTRING}
-  tbtWideString = WideString;
+  TbtWideString = WideString;
 
   tbtUnicodeString =
     {$IFDEF FPC}
@@ -339,7 +404,7 @@ type
       {$IFDEF UNICODE}UnicodeString{$ELSE}WideString{$ENDIF}
     {$ENDIF};
 
-  tbtWideChar = WideChar;
+  tbtwidechar = widechar;
   tbtNativeString = {$IFDEF DELPHI2009UP}tbtUnicodeString{$ELSE}tbtString{$ENDIF};
 {$ENDIF}
 {$IFDEF FPC}
@@ -356,7 +421,7 @@ type
 
 const
 
-  PointerSize = IPointer({$IFDEF CPU64}8{$ELSE}4{$ENDIF});
+  PointerSize = IPointer(SizeOf( Pointer ));
   PointerSize2 = IPointer(2*PointerSize);
   MaxListSize = Maxint div 16;
 
@@ -449,13 +514,13 @@ type
 
     destructor Destroy; override;
 
-    procedure AddUses(pUnitName: TbtString);
+    procedure AddUses(const pUnitName: TbtString);
 
     function HasUses(pUnitName: TbtString): Boolean;
 
-    {$WARNINGS OFF}
+    {.$WARNINGS OFF}
     property UnitName: TbtString read fUnitName write SetUnitName;
-    {$WARNINGS ON}
+    {.$WARNINGS ON}
   end;
 
   TPSUnitList = class
@@ -578,19 +643,30 @@ type
     CSTII_nil
     );
 
-  TPSParserErrorKind = (iNoError
-  , iCommentError
-  , iStringError
-  , iCharError
-  , iSyntaxError
+  TPSParserErrorKind = (
+    iNoError,
+    iCommentError,
+    iStringError,
+    iCharError,
+    iSyntaxError
   );
   TPSParserErrorEvent = procedure (Parser: TObject; Kind: TPSParserErrorKind) of object;
 
 
-  TPSPascalParser = class(TObject)
+  TPSPascalParserStateLevel = (pslMini, pslFull);
+  TPSPascalParserStateData = record
+    FLevel: TPSPascalParserStateLevel;
+    //
+    FLastEnterPos, FRow, FRealPosition, FTokenLength: Cardinal;
+    FTokenId: TPSPasToken;
+    FToken: TbtString;
+    FOriginalToken: TbtString;
+  end;
+
+  TPSPascalParser = class
   protected
     FData: TbtString;
-    FText: {$IFDEF DELPHI4UP}PAnsiChar{$ELSE}PChar{$ENDIF};
+    FText: TbtPChar;
     FLastEnterPos, FRow, FRealPosition, FTokenLength: Cardinal;
     FTokenId: TPSPasToken;
     FToken: TbtString;
@@ -601,6 +677,8 @@ type
     function GetCol: Cardinal;
     // only applicable when Token in [CSTI_Identifier, CSTI_Integer, CSTI_Real, CSTI_String, CSTI_Char, CSTI_HexInt]
   public
+    procedure StateSave(out AState: TPSPascalParserStateData; ALevel: TPSPascalParserStateLevel);
+    procedure StateRestore(var AState: TPSPascalParserStateData);
 
     property EnableComments: Boolean read FEnableComments write FEnableComments;
 
@@ -613,6 +691,7 @@ type
     property OriginalToken: TbtString read FOriginalToken;
 
     property CurrTokenPos: Cardinal read FRealPosition;
+    property CurrTokenLength: Cardinal read FTokenLength;
 
     property CurrTokenID: TPSPasToken read FTokenId;
 
@@ -625,20 +704,9 @@ type
     property OnParserError: TPSParserErrorEvent read FParserError write FParserError;
   end;
 
-function FloatToStr(E: Extended): TbtString;
-
-function CurrToStr(C: Currency): TbtString;
-
 function FastLowerCase(const s: TbtString): TbtString;
 
 function Fw(const S: TbtString): TbtString;
-
-function IntToStr(I: LongInt): TbtString;
-
-function StrToIntDef(const S: TbtString; Def: LongInt): LongInt;
-
-function StrToInt(const S: TbtString): LongInt;
-function StrToFloat(const s: TbtString): Extended;
 
 function FastUpperCase(const s: TbtString): TbtString;
 
@@ -657,14 +725,54 @@ const
 function WideUpperCase(const S: WideString): WideString;
 function WideLowerCase(const S: WideString): WideString;
 {$ENDIF}
+
+{$IF CompilerVersion < 23}
+function StrToUInt64( const s: string ): UInt64;
+function StrToUInt64Def( const s: string; Default : UInt64 ): UInt64;
+function UIntToStr( UInt : UInt64 ): string;
+{$IFEND}
+
+function IsIntType(b: TPSBaseType): Boolean;
+function IsCharType(b: TPSBaseType): Boolean;
+function IsStringType(b: TPSBaseType): Boolean;
+function IsStringOrCharType(b: TPSBaseType): Boolean;
+function IsRealType(b: TPSBaseType): Boolean;
+function IsIntRealType(b: TPSBaseType): Boolean;
+function BoolToTxt(B: Boolean): string; {$ifdef INLINE_SUPPORT} inline; {$endif}
+
+{ locale-independent float parsing ('.' decimal separator) for the script
+  builtin StrToFloat; raises on invalid input (upstream helper) }
+function StrToFloat(const s: TbtString): Extended;
+
 implementation
 
-{$IFDEF DELPHI3UP }
+{$IF CompilerVersion < 23}
+uses
+  Variants;
+{$IFEND}
+
+{$if Defined( DELPHI3UP ) or Defined( FPC )}
 resourceString
-{$ELSE }
+{$ELSE}
 const
-{$ENDIF }
+{$IFEND}
   RPS_InvalidFloat = 'Invalid float';
+
+function StrToFloat(const s: TbtString): Extended;
+var
+  i: longint;
+begin
+  // upstream PR #299: Val() misparses on Delphi/Linux, use the invariant
+  // RTL parser there (POSIX instead of LINUX so Kylix keeps the Val path)
+  {$IFDEF POSIX}
+  {$IFNDEF FPC}
+  Result := SysUtils.StrToFloat(string(s), TFormatSettings.Invariant);
+  Exit;
+  {$ENDIF}
+  {$ENDIF}
+  Val(string(s), Result, i);
+  if i <> 0 then raise Exception.Create(RPS_InvalidFloat);
+end;
 
 {$IFDEF VER130}
 
@@ -700,8 +808,14 @@ end;
 
 {$ENDIF}
 
+function BoolToTxt(B: Boolean): string;
+begin
+  if B
+  then Result := 'True'
+  else Result := 'False';
+end;
 
-function MakeHash(const s: TbtString): Longint;
+function MakeHash(const s: ShortString): Longint;
 {small hash maker}
 var
   I: Integer;
@@ -709,6 +823,25 @@ begin
   Result := 0;
   for I := 1 to Length(s) do
     Result := ((Result shl 7) or (Result shr 25)) + Ord(s[I]);
+end;
+
+function MakeHash(const S: AnsiString): Longint;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 1 to Length(S) do
+    Result := ((Result shl 7) or (Result shr 25)) + Ord(S[I]);
+end;
+function MakeHash(const V: WideString): Longint;
+var
+  I: Integer;
+  S: AnsiString;
+begin
+  Result := 0;
+  S := AnsiString(V);
+  for I := 1 to Length(S) do
+    Result := ((Result shl 7) or (Result shr 25)) + Ord(S[I]);
 end;
 
 function GRFW(var s: TbtString): TbtString;
@@ -749,84 +882,6 @@ begin
   s := '';
 end;
 
-function StrToFloat(const s: TbtString): Extended;
-var
-  i: longint;
-begin
-  Val(string(s), Result, i);
-  if i <> 0 then raise Exception.Create(RPS_InvalidFloat);
-end;
-//-------------------------------------------------------------------
-
-function IntToStr(I: LongInt): TbtString;
-var
-  s: tbtstring;
-begin
-  Str(i, s);
-  Result := s;
-end;
-//-------------------------------------------------------------------
-
-{$IFDEF FPC}{$DEFINE PS_HAVEFORMATSETTINGS}{$ENDIF}
-{$IFDEF DELPHIXEUP}{$DEFINE PS_HAVEFORMATSETTINGS}{$ENDIF}
-
-{$IFDEF PS_HAVEFORMATSETTINGS}
-var
-  DotFormatSettings: TFormatSettings;
-{$ENDIF}
-
-function FloatToStr(E: Extended): TbtString;
-{$IFNDEF PS_HAVEFORMATSETTINGS}
-var
-  s: tbtstring;
-{$ENDIF}
-begin
-{$IFDEF PS_HAVEFORMATSETTINGS}
-  Result := TbtString(SysUtils.FloatToStr(E, DotFormatSettings));
-{$ELSE}
-  Str(e:0:12, s);
-  Result := s;
-{$ENDIF}
-end;
-
-function CurrToStr(C: Currency): TbtString;
-{$IFNDEF PS_HAVEFORMATSETTINGS}
-var
-  s: tbtstring;
-{$ENDIF}
-begin
-{$IFDEF PS_HAVEFORMATSETTINGS}
-  Result := TbtString(SysUtils.CurrToStr(C, DotFormatSettings));
-{$ELSE}
-  Str(c:0:4, s);
-  Result := s;
-{$ENDIF}
-end;
-
-function StrToInt(const S: TbtString): LongInt;
-var
-  e: Integer;
-  Res: LongInt;
-begin
-  Val(string(S), Res, e);
-  if e <> 0 then
-    StrToInt := -1
-  else
-    StrToInt := Res;
-end;
-//-------------------------------------------------------------------
-
-function StrToIntDef(const S: TbtString; Def: LongInt): LongInt;
-var
-  e: Integer;
-  Res: LongInt;
-begin
-  Val(string(S), Res, e);
-  if e <> 0 then
-    StrToIntDef := Def
-  else
-    StrToIntDef := Res;
-end;
 //-------------------------------------------------------------------
 
 constructor TPSList.Create;
@@ -974,7 +1029,7 @@ end;
 destructor TPSList.Destroy;
 begin
   FreeMem(FData, FCapacity * PointerSize);
-  inherited Destroy;
+  inherited;
 end;
 //-------------------------------------------------------------------
 
@@ -1000,29 +1055,32 @@ end;
 
 function TPSStringList.Count: LongInt;
 begin
-  count := List.count;
+  if Assigned( self ) and Assigned(List) then
+    Result := List.Count
+  else
+     Result := 0;
 end;
-type pStr = ^TbtString;
 
 //-------------------------------------------------------------------
 
 function TPSStringList.GetItem(Nr: LongInt): TbtString;
 var
-  S: PStr;
+  S: TbtPString;
 begin
-  s := List.GetItem(Nr);
-  if s = nil then
-    Result := ''
-  else
-
-    Result := s^;
+  Result := '';
+  if Assigned( self ) and Assigned(List) then
+    begin
+    s := List.GetItem(Nr);
+    if s <> nil then
+      Result := s^;
+    end;
 end;
 //-------------------------------------------------------------------
 
 
 procedure TPSStringList.SetItem(Nr: LongInt; const s: TbtString);
 var
-  p: PStr;
+  p: TbtPString;
 begin
   p := List.GetItem(Nr);
   if p = nil
@@ -1034,7 +1092,7 @@ end;
 
 procedure TPSStringList.Add(const P: TbtString);
 var
-  w: PStr;
+  w: TbtPString;
 begin
   new(w);
   w^ := p;
@@ -1044,7 +1102,7 @@ end;
 
 procedure TPSStringList.Delete(NR: LongInt);
 var
-  W: PStr;
+  W: TbtPString;
 begin
   W := list.getitem(nr);
   if w<>nil then
@@ -1055,8 +1113,23 @@ begin
 end;
 
 procedure TPSStringList.Clear;
+var
+  W: TbtPString;
+  i: Integer;
 begin
-  while List.Count > 0 do Delete(Pred(List.Count));
+  if ( List.Count < 1 ) then
+    Exit;
+
+  for i := List.Count-1 downto 0 do
+  begin
+    W := List.FData[i]; // == List.GetItem(i);
+    if (W <> nil) then
+    begin
+      List.FData[i] := nil;
+      Dispose(W);
+    end;
+  end;
+  List.Clear;
 end;
 
 
@@ -1069,8 +1142,8 @@ end;
 destructor TPSStringList.Destroy;
 begin
   Clear;
-  List.Destroy;
-  inherited Destroy;
+  List.free;
+  inherited;
 end;
 
 //-------------------------------------------------------------------
@@ -1087,37 +1160,60 @@ begin
 end;
 //-------------------------------------------------------------------
 function FastUpperCase(const s: TbtString): TbtString;
+{$if SizeOf(TbtChar)=2}
+begin
+  Result := UpperCase(S);
+end;
+{$ELSE}
 {Fast uppercase}
 var
-  I: Integer;
-  C: tbtChar;
+  p: TbtPChar;
 begin
   Result := S;
-  I := Length(Result);
-  while I > 0 do
+  if Length(Result) > 0 then
   begin
-    C := Result[I];
-    if c in [#97..#122] then
-      Result[I] := tbtchar(Ord(Result[I]) -32);
-    Dec(I);
+    p := TbtPChar(Result);
+    while p^ <> #0 do
+    begin
+      {$if declared(CharInSet)}
+      if CharInSet(p^,   [#97..#122]) then
+      {$else}
+      if (         p^ in [#97..#122]) then
+      {$ifend}
+        p^ := TbtChar(Ord(p^) - 32);
+      Inc(p);
+    end;
   end;
 end;
+{$IFEND}
+
 function FastLowerCase(const s: TbtString): TbtString;
+{$if SizeOf(TbtChar)=2}
+begin
+  Result := LowerCase(S);
+end;
+{$ELSE}
 {Fast lowercase}
 var
-  I: Integer;
-  C: tbtChar;
+  p: TbtPChar;
 begin
   Result := S;
-  I := Length(Result);
-  while I > 0 do
+  if Length(Result) > 0 then
   begin
-    C := Result[I];
-    if C in [#65..#90] then
-      Result[I] := tbtchar(Ord(Result[I]) + 32);
-    Dec(I);
+    p := TbtPChar(Result);
+    while p^ <> #0 do
+    begin
+      {$if declared(CharInSet)}
+      if CharInSet(p^,   [#65..#90]) then
+      {$else}
+      if (         p^ in [#65..#90]) then
+      {$ifend}
+        p^ := TbtChar(Ord(p^) + 32);
+      Inc(p);
+    end;
   end;
 end;
+{$IFEND}
 //-------------------------------------------------------------------
 
 type
@@ -1202,11 +1298,46 @@ begin
   Result := FRealPosition - FLastEnterPos + 1;
 end;
 
+procedure TPSPascalParser.StateSave(out AState: TPSPascalParserStateData; ALevel: TPSPascalParserStateLevel);
+begin
+  AState.FLevel := ALevel;
+  //
+  // pslMini
+  AState.FRealPosition := FRealPosition;
+  AState.FTokenLength := FTokenLength;
+  if ALevel > pslMini then begin
+    //
+    // pslFull
+    AState.FLastEnterPos := FLastEnterPos;
+    AState.FRow := FRow;
+    AState.FTokenId := FTokenId;
+    AState.FToken := FToken;
+    AState.FOriginalToken := FOriginalToken;
+  end;
+end;
+
+procedure TPSPascalParser.StateRestore(var AState: TPSPascalParserStateData);
+begin
+  //
+  // pslMini
+  FRealPosition := AState.FRealPosition;
+  FTokenLength := AState.FTokenLength;
+  if AState.FLevel > pslMini then
+  begin
+    //
+    // pslFull
+    FLastEnterPos := AState.FLastEnterPos;
+    FRow := AState.FRow;
+    FTokenId := AState.FTokenId;
+    FToken := AState.FToken;
+    FOriginalToken := AState.FOriginalToken;
+  end;
+end;
 procedure TPSPascalParser.Next;
 var
   Err: TPSParserErrorKind;
   FLastUpToken: TbtString;
-  function CheckReserved(Const S: ShortString; var CurrTokenId: TPSPasToken): Boolean;
+  function CheckReserved(Const S: TbtString; var CurrTokenId: TPSPasToken): Boolean;
   var
     L, H, I: LongInt;
     J: SmallInt;
@@ -1223,7 +1354,7 @@ var
       begin
         if S = SName then
         begin
-          CheckReserved := True;
+          Result := True;
           CurrTokenId := LookupTable[I].c;
           Exit;
         end;
@@ -1237,7 +1368,7 @@ var
         else
           H := I - 1;
     end;
-    CheckReserved := False;
+    Result := False;
   end;
   //-------------------------------------------------------------------
 
@@ -1246,7 +1377,7 @@ var
     s: tbtString;
   begin
     SetLength(s, CurrTokenLen);
-    Move(FText[CurrTokenPos], S[1], CurrtokenLen);
+    Move(FText[CurrTokenPos], S[1], CurrtokenLen*SizeOf( TbtChar ));
     Result := s;
   end;
 
@@ -1255,9 +1386,12 @@ var
   var
     ct, ci: Cardinal;
     hs: Boolean;
+
+    {$if SizeOf(TbtChar) <> 2}
     p: {$IFDEF DELPHI4UP}PAnsiChar{$ELSE}PChar{$ENDIF};
+    {$IFEND}
   begin
-    ParseToken := iNoError;
+    Result := iNoError;
     ct := CurrTokenPos;
     case FText[ct] of
       #0:
@@ -1268,19 +1402,32 @@ var
       'A'..'Z', 'a'..'z', '_':
         begin
           ci := ct + 1;
-          while (FText[ci] in ['_', '0'..'9', 'a'..'z', 'A'..'Z']) do begin
+          while {$if declared(CharInSet)}
+                CharInSet(FText[ci],   ['_', '0'..'9', 'a'..'z', 'A'..'Z'])
+                {$else}
+                (         FText[ci] in ['_', '0'..'9', 'a'..'z', 'A'..'Z'])
+                {$ifend}
+          do begin
             Inc(ci);
           end;
           CurrTokenLen := ci - ct;
 
           FLastUpToken := _GetToken(CurrTokenPos, CurrtokenLen);
-          p := {$IFDEF DELPHI4UP}PAnsiChar{$ELSE}pchar{$ENDIF}(FLastUpToken);
+          {$if SizeOf(TbtChar) = 2}
+          FLastUpToken := {Fast}UpperCase(FLastUpToken);
+          {$ELSE}
+          p := TbtPChar(FLastUpToken);
           while p^<>#0 do
           begin
-            if p^ in [#97..#122] then
-              Dec(Byte(p^), 32);
+            {$if declared(CharInSet)}
+            if CharInSet(p^,   [#97..#122]) then
+            {$else}
+            if (         p^ in [#97..#122]) then
+            {$ifend}
+            p^ := TbtChar(Ord(p^) - 32);
             inc(p);
           end;
+          {$IFEND}
           if not CheckReserved(FLastUpToken, CurrTokenId) then
           begin
             CurrTokenId := CSTI_Identifier;
@@ -1290,8 +1437,13 @@ var
         begin
           ci := ct + 1;
 
-          while (FText[ci] in ['0'..'9', 'a'..'f', 'A'..'F'])
-            do Inc(ci);
+        while {$if declared(CharInSet)}
+              CharInSet(FText[ci],   ['0'..'9', 'a'..'f', 'A'..'F'])
+              {$else}
+              (         FText[ci] in ['0'..'9', 'a'..'f', 'A'..'F'])
+              {$ifend}
+        do
+          Inc(ci);
 
           CurrTokenId := CSTI_HexInt;
           CurrTokenLen := ci - ct;
@@ -1301,8 +1453,12 @@ var
         begin
           hs := False;
           ci := ct;
-          while (FText[ci] in ['0'..'9']) do
-          begin
+        while {$if declared(CharInSet)}
+              CharInSet(FText[ci],   ['0'..'9'])
+              {$else}
+              (         FText[ci] in ['0'..'9'])
+              {$ifend}
+        do begin
             Inc(ci);
             if (FText[ci] = '.') and (not hs) then
             begin
@@ -1311,16 +1467,59 @@ var
               Inc(ci);
             end;
           end;
-          if (FText[ci] in ['E','e']) and ((FText[ci+1] in ['0'..'9'])
-            or ((FText[ci+1] in ['+','-']) and (FText[ci+2] in ['0'..'9']))) then
+
+        if {$if declared(CharInSet)}
+           CharInSet(FText[ci],   ['E','e'])
+           {$else}
+           (         FText[ci] in ['E','e'])
+           {$ifend}
+           //
+           and
+           //
+           (
+             {$if declared(CharInSet)}
+             CharInSet(FText[ci+1],  ['0'..'9'])
+             {$else}
+             (         FText[ci+1] in ['0'..'9'])
+             {$ifend}
+             //
+             or
+             //
+             (
+               {$if declared(CharInSet)}
+               CharInSet(FText[ci+1],   ['+','-'])
+               {$else}
+               (         FText[ci+1] in ['+','-'])
+               {$ifend}
+               //
+               and
+               //
+               {$if declared(CharInSet)}
+               CharInSet(FText[ci+2],   ['0'..'9'])
+               {$else}
+               (         FText[ci+2] in ['0'..'9'])
+               {$ifend}
+             )
+           ) then
           begin
             hs := True;
             Inc(ci);
-            if FText[ci] in ['+','-'] then
+            if {$if declared(CharInSet)}
+               CharInSet(FText[ci],   ['+','-'])
+               {$else}
+               (         FText[ci] in ['+','-'])
+               {$ifend}
+            then
               Inc(ci);
             repeat
               Inc(ci);
-            until not (FText[ci] in ['0'..'9']);
+            until (not
+              {$if declared(CharInSet)}
+              CharInSet(FText[ci],   ['0'..'9'])
+              {$else}
+              (         FText[ci] in ['0'..'9'])
+              {$ifend}
+            );
           end;
 
           if hs
@@ -1351,7 +1550,7 @@ var
           else
           begin
             CurrTokenId := CSTI_String;
-            ParseToken := iStringError;
+            Result := iStringError;
           end;
           CurrTokenLen := ci - ct + 1;
         end;
@@ -1361,20 +1560,35 @@ var
           if FText[ci] = '$' then
           begin
             inc(ci);
-            while (FText[ci] in ['A'..'F', 'a'..'f', '0'..'9']) do begin
+            while  {$if declared(CharInSet)}
+                   CharInSet(FText[ci],   ['A'..'F', 'a'..'f', '0'..'9'])
+                   {$else}
+                   (         FText[ci] in ['A'..'F', 'a'..'f', '0'..'9'])
+                   {$ifend}
+            do begin
               Inc(ci);
             end;
             if ci = ct + 2 then
-              ParseToken := iCharError;
+              result := iCharError;
             CurrTokenId := CSTI_Char;
             CurrTokenLen := ci - ct;
           end else
           begin
-            while (FText[ci] in ['0'..'9']) do begin
+            while  {$if declared(CharInSet)}
+                   CharInSet(FText[ci],   ['0'..'9'])
+                   {$else}
+                   (         FText[ci] in ['0'..'9'])
+                   {$ifend}
+            do begin
               Inc(ci);
             end;
-            if (ci = ct + 1) or (FText[ci] in ['A'..'Z', 'a'..'z', '_']) then
-              ParseToken := iCharError;
+            if (ci = ct + 1) or
+               {$if declared(CharInSet)}
+               CharInSet(FText[ci],   ['A'..'Z', 'a'..'z', '_'])
+               {$else}
+               (         FText[ci] in ['A'..'Z', 'a'..'z', '_'])
+               {$ifend} then
+              Result := iCharError;
             CurrTokenId := CSTI_Char;
             CurrTokenLen := ci - ct;
           end;
@@ -1386,72 +1600,59 @@ var
         end;
       '>':
         begin
-          if FText[ct + 1] = '=' then
-          begin
+          if FText[ct + 1] = '=' then begin
             CurrTokenid := CSTI_GreaterEqual;
             CurrTokenLen := 2;
-          end else
-          begin
+          end else begin
             CurrTokenid := CSTI_Greater;
             CurrTokenLen := 1;
           end;
         end;
       '<':
         begin
-          if FText[ct + 1] = '=' then
-          begin
+          if FText[ct + 1] = '=' then begin
             CurrTokenId := CSTI_LessEqual;
             CurrTokenLen := 2;
           end else
-            if FText[ct + 1] = '>' then
-            begin
+            if FText[ct + 1] = '>' then begin
               CurrTokenId := CSTI_NotEqual;
               CurrTokenLen := 2;
-            end else
-            begin
+            end else begin
               CurrTokenId := CSTI_Less;
               CurrTokenLen := 1;
             end;
         end;
-      ')':
-        begin
+      ')': begin
           CurrTokenId := CSTI_CloseRound;
           CurrTokenLen := 1;
         end;
       '(':
         begin
-          if FText[ct + 1] = '*' then
-          begin
+          if FText[ct + 1] = '*' then begin
             ci := ct + 1;
             while (FText[ci] <> #0) do begin
               if (FText[ci] = '*') and (FText[ci + 1] = ')') then
                 Break;
-              if FText[ci] = #13 then
-              begin
+              if FText[ci] = #13 then begin
                 inc(FRow);
                 if FText[ci+1] = #10 then
                   inc(ci);
                 FLastEnterPos := ci +1;
-              end else if FText[ci] = #10 then
-              begin
+              end else if FText[ci] = #10 then begin
                 inc(FRow);
                 FLastEnterPos := ci +1;
               end;
               Inc(ci);
             end;
-            if (FText[ci] = #0) then
-            begin
+            if (FText[ci] = #0) then begin
               CurrTokenId := CSTIINT_Comment;
-              ParseToken := iCommentError;
-            end else
-            begin
+              Result := iCommentError;
+            end else begin
               CurrTokenId := CSTIINT_Comment;
               Inc(ci, 2);
             end;
             CurrTokenLen := ci - ct;
-          end
-          else
-          begin
+          end else begin
             CurrTokenId := CSTI_OpenRound;
             CurrTokenLen := 1;
           end;
@@ -1473,12 +1674,10 @@ var
         end;
       '.':
         begin
-          if FText[ct + 1] = '.' then
-          begin
+          if FText[ct + 1] = '.' then begin
             CurrTokenLen := 2;
             CurrTokenId := CSTI_TwoDots;
-          end else
-          begin
+          end else begin
             CurrTokenId := CSTI_Period;
             CurrTokenLen := 1;
           end;
@@ -1500,12 +1699,10 @@ var
         end;
       ':':
         begin
-          if FText[ct + 1] = '=' then
-          begin
+          if FText[ct + 1] = '=' then begin
             CurrTokenId := CSTI_Assignment;
             CurrTokenLen := 2;
-          end else
-          begin
+          end else begin
             CurrTokenId := CSTI_Colon;
             CurrTokenLen := 1;
           end;
@@ -1545,7 +1742,12 @@ var
       #32, #9, #13, #10:
         begin
           ci := ct;
-          while (FText[ci] in [#32, #9, #13, #10]) do
+          while
+            {$if declared(CharInSet)}
+            CharInSet(FText[ci],   [#32, #9, #13, #10])
+            {$else}
+            (         FText[ci] in [#32, #9, #13, #10])
+            {$ifend} do
           begin
             if FText[ci] = #13 then
             begin
@@ -1583,14 +1785,14 @@ var
           if (FText[ci] = #0) then
           begin
             CurrTokenId := CSTIINT_Comment;
-            ParseToken := iCommentError;
+            Result := iCommentError;
           end else
             CurrTokenId := CSTIINT_Comment;
           CurrTokenLen := ci - ct + 1;
         end;
     else
       begin
-        ParseToken := iSyntaxError;
+        Result := iSyntaxError;
         CurrTokenId := CSTIINT_Comment;
         CurrTokenLen := 1;
       end;
@@ -1622,31 +1824,37 @@ begin
       CSTIINT_Comment: if not FEnableComments then Continue else
         begin
           SetLength(FOriginalToken, FTokenLength);
-          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength);
+          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength*SizeOf( TbtChar ));
           FToken := FOriginalToken;
         end;
       CSTIINT_WhiteSpace: if not FEnableWhitespaces then Continue else
         begin
           SetLength(FOriginalToken, FTokenLength);
-          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength);
+          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength*SizeOf( TbtChar ));
           FToken := FOriginalToken;
         end;
       CSTI_Integer, CSTI_Real, CSTI_String, CSTI_Char, CSTI_HexInt:
         begin
           SetLength(FOriginalToken, FTokenLength);
-          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength);
+          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength*SizeOf( TbtChar ));
           FToken := FOriginalToken;
         end;
       CSTI_Identifier:
         begin
           SetLength(FOriginalToken, FTokenLength);
-          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength);
+          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength*SizeOf( TbtChar ));
           FToken := FLastUpToken;
         end;
     else
       begin
-        FOriginalToken := '';
+
+        if FTokenID >= CSTII_and then begin // NEW: allow variant/interface call like: vOutlook.Class or vOutlook.Type
+          SetLength(FOriginalToken, FTokenLength);
+          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength*SizeOf( TbtChar ));
+        end else begin
+          FOriginalToken := '';
         FToken := '';
+        end;
       end;
     end;
     Break;
@@ -1687,14 +1895,15 @@ end;
 
 function TPSUnitList.Add: TPSUnit;
 begin
-  result:=TPSUnit.Create(Self);
+  result := TPSUnit.Create(Self);
 
   fList.Add(result);
 end;
 
 constructor TPSUnitList.Create;
 begin
-  fList:=TPSList.Create;
+  inherited Create;
+  fList := TPSList.Create;
 end;
 
 destructor TPSUnitList.Destroy;
@@ -1730,7 +1939,7 @@ end;
 
 { TPSUnit }
 
-procedure TPSUnit.AddUses(pUnitName: TbtString);
+procedure TPSUnit.AddUses(const pUnitName: TbtString);
 var
   UsesUnit: TPSUnit;
 begin
@@ -1740,9 +1949,9 @@ end;
 
 constructor TPSUnit.Create(List: TPSUnitList);
 begin
-  fUnits:=TPSList.Create;
-
-  fList:=List;
+  inherited Create;
+  fUnits := TPSList.Create;
+  fList := List;
 end;
 
 destructor TPSUnit.Destroy;
@@ -1779,16 +1988,91 @@ begin
   fUnitName := FastUpperCase(Value);
 end;
 
-{$IFDEF PS_HAVEFORMATSETTINGS}
-initialization
-  DotFormatSettings := {$IFDEF FPC}DefaultFormatSettings{$ELSE}FormatSettings{$ENDIF};
-  { Always use a dot, like Str and Val do }
-  DotFormatSettings.DecimalSeparator := '.';
-  { FPC's FloatToStr and CurrToStr use ThousandSeparator to decide whether to remove
-    a minus sign. #0 never occurs in their output, so then it has no effect, like with Str. }
-  DotFormatSettings.ThousandSeparator := #0;
+{$IF CompilerVersion < 23}
+{$IFOPT R+}
+  {$DEFINE RANGECHECK_REENABLE}
+  {$RANGECHECKS OFF} // {$R-}
 {$ENDIF}
+function StrToUInt64( const s: string ): UInt64;
+const
+  SInvalidUInt64 = '''%s'' is not a valid UInt64 value';
+var
+  Error: Integer;
+begin
+  Val( S, result, Error );
+  if Error <> 0 then
+    Raise Exception.Create( Format( SInvalidUInt64, [ S ] ) );
+end;
+
+function StrToUInt64Def( const s: string; Default : UInt64 ): UInt64;
+var
+  Error: Integer;
+begin
+  Val( S, result, Error );
+  if Error <> 0 then
+    result := Default;
+end;
+
+function UIntToStr( UInt : UInt64 ): string;
+begin
+  result := VarToStr( UInt );
+end;
+{$IFDEF RANGECHECK_REENABLE}
+  {$RANGECHECKS ON} // {$R+}
+  {$UNDEF RANGECHECK_REENABLE}
+{$ENDIF}  
+{$IFEND}
+
+function IsIntType(b: TPSBaseType): Boolean;
+begin
+  case b of
+    btU8, btS8, btU16, btS16, btU32, btS32{$IFNDEF PS_NOINT64}, btS64{$ENDIF}{$IFNDEF PS_NOUINT64}, btU64{$ENDIF}: Result := True;
+  else
+    Result := False;
+  end;
+end;
+
+function IsCharType(b: TPSBaseType): Boolean;
+begin
+  case b of
+    btChar, btPChar, btAnsiChar, btPAnsiChar{$IFNDEF PS_NOWIDESTRING}, btWideChar, btPWideChar{$ENDIF}: Result := True;
+  else
+    Result := False;
+  end;
+end;
+
+function IsStringType(b: TPSBaseType): Boolean;
+begin
+  case b of
+    btString, btAnsiString{$IFNDEF PS_NOWIDESTRING}, btWideString, btUnicodeString{$ENDIF}: Result := True;
+  else
+    Result := False;
+  end;
+end;
+
+function IsStringOrCharType(b: TPSBaseType): Boolean;
+begin
+  Result := IsStringType(b) or IsCharType(b);
+end;
+
+function IsRealType(b: TPSBaseType): Boolean;
+begin
+  case b of
+    btSingle, btDouble, btCurrency, btExtended: Result := True;
+  else
+    Result := False;
+  end;
+end;
+
+function IsIntRealType(b: TPSBaseType): Boolean;
+begin
+  case b of
+    btSingle, btDouble, btCurrency, btExtended, btU8, btS8, btU16, btS16, btU32, btS32{$IFNDEF PS_NOINT64}, btS64{$ENDIF}{$IFNDEF PS_NOUINT64}, btU64{$ENDIF}:
+      Result := True;
+  else
+    Result := False;
+  end;
+
+end;
+
 end.
-
-
-

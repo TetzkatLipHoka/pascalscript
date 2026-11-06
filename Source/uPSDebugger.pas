@@ -1,7 +1,9 @@
-
 unit uPSDebugger;
-{$I PascalScript.inc}
+
 interface
+
+{$I PascalScript.inc}
+
 uses
   SysUtils, uPSRuntime, uPSUtils;
 
@@ -9,12 +11,14 @@ type
   
   TDebugMode = (dmRun 
   , dmStepOver 
-  , dmStepInto 
+  , dmStepInto
+  , dmStepTo
   , dmPaused 
   );
   
   TPSCustomDebugExec = class(TPSExec)
   protected
+    FDebugDataLoaded: Boolean;
     FDebugDataForProcs: TIfList;
     FLastProc: TPSProcRec;
     FCurrentDebugProc: Pointer;
@@ -22,45 +26,59 @@ type
     FGlobalVarNames: TIfStringList;
     FCurrentSourcePos, FCurrentRow, FCurrentCol: Cardinal;
     FCurrentFile: tbtstring;
-    
+
     function GetCurrentProcParams: TIfStringList;
-    
+
     function GetCurrentProcVars: TIfStringList;
   protected
-    
+
     procedure ClearDebug; virtual;
   public
-    
     function GetCurrentProcNo: Cardinal;
-    
+
     function GetCurrentPosition: Cardinal;
-    
+
     function TranslatePosition(Proc, Position: Cardinal): Cardinal;
-    
+
     function TranslatePositionEx(Proc, Position: Cardinal; var Pos, Row, Col: Cardinal; var Fn: tbtstring): Boolean;
-    
-    procedure LoadDebugData(const Data: tbtstring);
-	
+
+    { True when any opcode of any procedure maps to source row Row. This is
+      the exact "may a breakpoint sit on this line" test for IDEs - only
+      meaningful while DebugDataLoaded is True. Fn filters by source/module
+      name ('' = any file). }
+    function HasCodeAtRow(Row: Cardinal; const Fn: tbtstring = ''): Boolean;
+
+    function LoadDebugData(const Data: tbtstring): Longint;
+
     procedure Clear; override;
     
+    property DebugDataLoaded: Boolean read FDebugDataLoaded;
     property GlobalVarNames: TIfStringList read FGlobalVarNames;
-	
+  
     property ProcNames: TIfStringList read FProcNames;
-	
+  
     property CurrentProcVars: TIfStringList read GetCurrentProcVars;
-	
+  
     property CurrentProcParams: TIfStringList read GetCurrentProcParams;
-    
-    function GetGlobalVar(I: Cardinal): PIfVariant;
-	
-    function GetProcVar(I: Cardinal): PIfVariant;
-	
-    function GetProcParam(I: Cardinal): PIfVariant;
+
+    function FindVariable(Name : AnsiString): PIfVariant;
+
+    function GetGlobalVar(Name : AnsiString): PIfVariant; overload;
+
+    function GetGlobalVar(I: Cardinal): PIfVariant; overload;
+
+    function GetProcVar(Name : AnsiString): PIfVariant; overload;
+
+    function GetProcVar(I: Cardinal): PIfVariant; overload;
+
+    function GetProcParam(Name : AnsiString): PIfVariant; overload;
+
+    function GetProcParam(I: Cardinal): PIfVariant; overload;
   
     function GetCallStack(var Count: Cardinal): tbtString;
   
     constructor Create;
-	
+  
     destructor Destroy; override;
   end;
   TPSDebugExec = class;
@@ -77,6 +95,7 @@ type
     FOnIdleCall: TOnIdleCall;
     FOnSourceLine: TOnSourceLine;
     FDebugEnabled: Boolean;
+    FStepToLine: Cardinal;
   protected
     
     procedure SourceChanged;
@@ -85,7 +104,7 @@ type
   public
     constructor Create;
     
-    function LoadData(const s: tbtstring): Boolean; override;
+    function LoadData(const s: TbtAnsiString): Boolean; override;
     
     procedure Pause; override;
     
@@ -94,13 +113,15 @@ type
     procedure StepInto;
     
     procedure StepOver;
+
+    procedure StepTo( Line : Cardinal );
     
     procedure Stop; override;
-	
+  
     property DebugMode: TDebugMode read FDebugMode;
     
     property OnSourceLine: TOnSourceLine read FOnSourceLine write FOnSourceLine;
-	
+  
     property OnIdleCall: TOnIdleCall read FOnIdleCall write FOnIdleCall;
     
     property DebugEnabled: Boolean read FDebugEnabled write FDebugEnabled;
@@ -109,11 +130,11 @@ type
 
 implementation
 
-{$IFDEF DELPHI3UP }
+{$if Defined( DELPHI3UP ) or Defined( FPC )}
 resourceString
-{$ELSE }
+{$ELSE}
 const
-{$ENDIF }
+{$IFEND}
 
   RPS_ExpectedReturnAddressStackBase = 'Expected return address at stack base';
 
@@ -139,32 +160,46 @@ type
 procedure TPSCustomDebugExec.Clear;
 begin
   inherited Clear;
-  if FGlobalVarNames <> nil then ClearDebug;
+  ClearDebug;
 end;
 
 procedure TPSCustomDebugExec.ClearDebug;
 var
   i, j: Longint;
   p: PFunctionInfo;
+  ppd: PPositionData;
 begin
   FCurrentDebugProc := nil;
   FLastProc := nil;
-  FProcNames.Clear;
-  FGlobalVarNames.Clear;
+  FDebugDataLoaded := False;
+  if (FProcNames <> nil) then
+    FProcNames.Clear;
+  if (FGlobalVarNames <> nil) then
+    FGlobalVarNames.Clear;
   FCurrentSourcePos := 0;
   FCurrentRow := 0;
   FCurrentCol := 0;
   FCurrentFile := '';
+  if (FDebugDataForProcs = nil) then
+    Exit;
   for i := 0 to FDebugDataForProcs.Count -1 do
   begin
     p := FDebugDataForProcs[I];
+    if p = nil then
+      Continue;
     for j := 0 to p^.FPositionTable.Count -1 do
     begin
-      Dispose(PPositionData(P^.FPositionTable[J]));
+      ppd := PPositionData(P^.FPositionTable[J]);
+      if (ppd <> nil) then
+        Dispose(ppd);
     end;
     p^.FPositionTable.Free;
+    p^.FPositionTable := nil;
     p^.FParamNames.Free;
+    p^.FParamNames := nil;
     p^.FVariableNames.Free;
+    p^.FVariableNames := nil;
+    FDebugDataForProcs[I] := nil;
     Dispose(p);
   end;
   FDebugDataForProcs.Clear;
@@ -182,16 +217,16 @@ begin
   FCurrentDebugProc := nil;
   FProcNames := TIFStringList.Create;
   FGlobalVarNames := TIfStringList.Create;
+  FDebugDataLoaded := False;
 end;
 
 destructor TPSCustomDebugExec.Destroy;
 begin
   Clear;
-  FDebugDataForProcs.Free;
-  FProcNames.Free;
-  FGlobalVarNames.Free;
-  FGlobalVarNames := nil;
-  inherited Destroy;
+  FreeAndNil( FDebugDataForProcs );
+  FreeAndNil( FProcNames );
+  FreeAndNil( FGlobalVarNames );
+  inherited;
 end;
 
 function TPSCustomDebugExec.GetCurrentPosition: Cardinal;
@@ -230,14 +265,71 @@ begin
   end else Result := nil;
 end;
 
+function TPSCustomDebugExec.FindVariable(Name : AnsiString): PIfVariant;
+begin
+  result := GetGlobalVar( Name );
+  if NOT Assigned( result ) then
+    result := GetProcParam( Name );
+  if NOT Assigned( result ) then
+    result := GetProcVar( Name );
+end;
+
+function TPSCustomDebugExec.GetGlobalVar(Name : AnsiString): PIfVariant;
+var
+  i: integer;
+begin
+  result := nil;
+  Name := FastUppercase( Name );
+  for i := 0 to FGlobalVarNames.Count-1 do
+    begin
+    if ( FGlobalVarNames[ i ] = Name ) then
+      begin
+      result := FGlobalVars[i];
+      break;
+      end;
+    end;
+end;
+
 function TPSCustomDebugExec.GetGlobalVar(I: Cardinal): PIfVariant;
 begin
   Result := FGlobalVars[I];
 end;
 
+function TPSCustomDebugExec.GetProcParam(Name : AnsiString): PIfVariant;
+var
+  i: integer;
+begin
+  result := nil;
+  Name := FastUppercase( Name );
+  for i := 0 to CurrentProcParams.Count-1 do
+    begin
+    if ( CurrentProcParams[ i ] = Name ) then
+      begin
+      result := FStack[Cardinal(Longint(FCurrStackBase) - Longint(I) - 1)];
+      break;
+      end;
+    end;
+end;
+
 function TPSCustomDebugExec.GetProcParam(I: Cardinal): PIfVariant;
 begin
   Result := FStack[Cardinal(Longint(FCurrStackBase) - Longint(I) - 1)];
+end;
+
+function TPSCustomDebugExec.GetProcVar(Name : AnsiString): PIfVariant;
+var
+  i: integer;
+begin
+  result := nil;
+  Name := FastUppercase( Name );
+  for i := 0 to CurrentProcVars.Count-1 do
+    begin
+    if ( CurrentProcVars[ i ] = Name ) then
+      begin
+      result := FStack[Cardinal(Longint(FCurrStackBase) + Longint(I) + 1)];
+      break;
+      end;
+    end;
 end;
 
 function TPSCustomDebugExec.GetProcVar(I: Cardinal): PIfVariant;
@@ -273,7 +365,33 @@ begin
   REsult := c;
 end;
 
-procedure TPSCustomDebugExec.LoadDebugData(const Data: tbtstring);
+function TPSCustomDebugExec.HasCodeAtRow(Row: Cardinal; const Fn: tbtstring): Boolean;
+var
+  i, j: Longint;
+  fi: PFunctionInfo;
+  r: PPositionData;
+begin
+  Result := False;
+  if FDebugDataForProcs = nil then
+    Exit;
+  for i := 0 to FDebugDataForProcs.Count - 1 do
+  begin
+    fi := FDebugDataForProcs[i];
+    if fi^.FPositionTable = nil then
+      Continue;
+    for j := 0 to fi^.FPositionTable.Count - 1 do
+    begin
+      r := PPositionData(fi^.FPositionTable[j]);
+      if (r^.Row = Row) and ((Fn = '') or (r^.FileName = Fn)) then
+      begin
+        Result := True;
+        Exit;
+      end;
+    end;
+  end;
+end;
+
+function TPSCustomDebugExec.LoadDebugData(const Data: tbtstring): Longint;
 var
   CP, I: Longint;
   c: tbtchar;
@@ -282,156 +400,159 @@ var
   NewLoc: PPositionData;
   s: tbtstring;
 begin
+  Result := 0;
   ClearDebug;
   if FStatus = isNotLoaded then exit;
-  CP := 1;
-  LastProcNo := Cardinal(-1);
-  LastProc := nil;
-  while CP <= length(Data) do
-  begin
-    c := Data[CP];
-    inc(cp);
-    case c of
-      #0:
-        begin
-          i := cp;
-          if i > length(data) then exit;
-          while Data[i] <> #0 do
+  FDebugDataLoaded := False;
+  try
+    CP := 1;
+    LastProcNo := Cardinal(-1);
+    LastProc := nil;
+    while CP <= length(Data) do
+    begin
+      c := Data[CP];
+      inc(cp);
+      case c of
+        #0:
           begin
-            if Data[i] = #1 then
+            i := cp;
+            if i > length(data) then exit;
+            while Data[i] <> #0 do
             begin
-              FProcNames.Add(Copy(Data, cp, i-cp));
-              cp := I + 1;
+              if Data[i] = #1 then
+              begin
+                FProcNames.Add(Copy(Data, cp, i-cp));
+                cp := I + 1;
+                Inc(Result);
+              end;
+              inc(I);
+              if I > length(data) then exit;
             end;
-            inc(I);
-            if I > length(data) then exit;
+            cp := i + 1;
           end;
-          cp := i + 1;
-        end;
-      #1:
-        begin
-          i := cp;
-          if i > length(data) then exit;
-          while Data[i] <> #0 do
+        #1:
           begin
-            if Data[i] = #1 then
+            i := cp;
+            if i > length(data) then exit;
+            while Data[i] <> #0 do
             begin
-              FGlobalVarNames.Add(Copy(Data, cp, i-cp));
-              cp := I + 1;
+              if Data[i] = #1 then
+              begin
+                FGlobalVarNames.Add(Copy(Data, cp, i-cp));
+                cp := I + 1;
+                Inc(Result);
+              end;
+              inc(I);
+              if I > length(data) then exit;
             end;
-            inc(I);
-            if I > length(data) then exit;
+            cp := i + 1;
           end;
-          cp := i + 1;
-        end;
-      #2:
-        begin
-          if cp + 4 - 1 > Length(data) then exit;
-          CurrProcNo := Cardinal((@Data[cp])^);
-          if CurrProcNo = Cardinal(-1) then Exit;
-          if CurrProcNo <> LastProcNo then
+        #2:
           begin
-            LastProcNo := CurrProcNo;
-            LastProc := GetProcDebugInfo(FDebugDataForProcs, FProcs[CurrProcNo]);
-            if LastProc = nil then exit;
-          end;
-          inc(cp, 4);
+            if cp + 4 > Length(data) then exit;
+            CurrProcNo := Cardinal((@Data[cp])^);
+            if CurrProcNo = Cardinal(-1) then Exit;
+            if CurrProcNo <> LastProcNo then
+            begin
+              LastProcNo := CurrProcNo;
+              LastProc := GetProcDebugInfo(FDebugDataForProcs, FProcs[CurrProcNo]);
+              if LastProc = nil then exit;
+              Inc(Result);
+            end;
+            inc(cp, 4);
 
-          i := cp;
-          if i > length(data) then exit;
-          while Data[i] <> #0 do
-          begin
-            if Data[i] = #1 then
+            i := cp;
+            if i > length(data) then exit;
+            while Data[i] <> #0 do
             begin
-              LastProc^.FParamNames.Add(Copy(Data, cp, i-cp));
-              cp := I + 1;
+              if Data[i] = #1 then
+              begin
+                LastProc^.FParamNames.Add(Copy(Data, cp, i-cp));
+                cp := I + 1;
+                Inc(Result);
+              end;
+              inc(I);
+              if I > length(data) then exit;
             end;
-            inc(I);
-            if I > length(data) then exit;
+            cp := i + 1;
           end;
-          cp := i + 1;
-        end;
-      #3:
-        begin
-          if cp + 4 - 1 > Length(data) then exit;
-          CurrProcNo := Cardinal((@Data[cp])^);
-          if CurrProcNo = Cardinal(-1) then Exit;
-          if CurrProcNo <> LastProcNo then
+        #3:
           begin
-            LastProcNo := CurrProcNo;
-            LastProc := GetProcDebugInfo(FDebugDataForProcs, FProcs[CurrProcNo]);
-            if LastProc = nil then exit;
-          end;
-          inc(cp, 4);
+            if cp + 4 > Length(data) then exit;
+            CurrProcNo := Cardinal((@Data[cp])^);
+            if CurrProcNo = Cardinal(-1) then Exit;
+            if CurrProcNo <> LastProcNo then
+            begin
+              LastProcNo := CurrProcNo;
+              LastProc := GetProcDebugInfo(FDebugDataForProcs, FProcs[CurrProcNo]);
+              if LastProc = nil then exit;
+              Inc(Result);
+            end;
+            inc(cp, 4);
 
-          i := cp;
-          if i > length(data) then exit;
-          while Data[i] <> #0 do
-          begin
-            if Data[i] = #1 then
+            i := cp;
+            if i > length(data) then exit;
+            while Data[i] <> #0 do
             begin
-              LastProc^.FVariableNames.Add(Copy(Data, cp, i-cp));
-              cp := I + 1;
+              if Data[i] = #1 then
+              begin
+                LastProc^.FVariableNames.Add(Copy(Data, cp, i-cp));
+                cp := I + 1;
+                Inc(Result);
+              end;
+              inc(I);
+              if I > length(data) then exit;
             end;
-            inc(I);
-            if I > length(data) then exit;
+            cp := i + 1;
           end;
-          cp := i + 1;
-        end;
-      #4:
-        begin
-          i := cp;
-          if i > length(data) then exit;
-          while Data[i] <> #0 do
+        #4:
           begin
-            if Data[i] = #1 then
+            i := cp;
+            if i > length(data) then exit;
+            while Data[i] <> #0 do
             begin
-              s := Copy(Data, cp, i-cp);
-              cp := I + 1;
-              Break;
+              if Data[i] = #1 then
+              begin
+                s := Copy(Data, cp, i-cp);
+                cp := I + 1;
+                Break;
+              end;
+              inc(I);
+              if I > length(data) then exit;
             end;
-            inc(I);
-            if I > length(data) then exit;
+            if cp + 4 > Length(data) then exit;
+            CurrProcNo := Cardinal((@Data[cp])^);
+            if CurrProcNo = Cardinal(-1) then Exit;
+            if CurrProcNo <> LastProcNo then
+            begin
+              LastProcNo := CurrProcNo;
+              LastProc := GetProcDebugInfo(FDebugDataForProcs, FProcs[CurrProcNo]);
+              if LastProc = nil then exit;
+              Inc(Result);
+            end;
+            inc(cp, 4);
+            if cp + 16 > Length(data) then exit;
+            new(NewLoc);
+            NewLoc^.Position := Cardinal((@Data[Cp])^);
+            NewLoc^.FileName := s;
+            NewLoc^.SourcePosition := Cardinal((@Data[Cp+4])^);
+            NewLoc^.Row := Cardinal((@Data[Cp+8])^);
+            NewLoc^.Col := Cardinal((@Data[Cp+12])^);
+            inc(cp, 16);
+            LastProc^.FPositionTable.Add(NewLoc);
+            Inc(Result);
           end;
-          if Data[i] <> #1 then
+        else
           begin
             ClearDebug;
             Exit;
           end;
-          if cp + 4 - 1 > Length(data) then exit;
-          CurrProcNo := Cardinal((@Data[cp])^);
-          if CurrProcNo = Cardinal(-1) then Exit;
-          if CurrProcNo <> LastProcNo then
-          begin
-            LastProcNo := CurrProcNo;
-            LastProc := GetProcDebugInfo(FDebugDataForProcs, FProcs[CurrProcNo]);
-            if LastProc = nil then exit;
-          end;
-          inc(cp, 4);
-          if cp + 16 - 1 > Length(data) then exit;
-          new(NewLoc);
-          NewLoc^.Position := Cardinal((@Data[Cp])^);
-          NewLoc^.FileName := s;
-          NewLoc^.SourcePosition := Cardinal((@Data[Cp+4])^);
-          NewLoc^.Row := Cardinal((@Data[Cp+8])^);
-          NewLoc^.Col := Cardinal((@Data[Cp+12])^);
-          inc(cp, 16);
-          LastProc^.FPositionTable.Add(NewLoc);
-        end;
-      else
-        begin
-          ClearDebug;
-          Exit;
-        end;
+      end;
     end;
-
+  finally
+    FDebugDataLoaded := Result > 0;
   end;
 end;
-
-
-
-
-
 
 function TPSCustomDebugExec.TranslatePosition(Proc, Position: Cardinal): Cardinal;
 var
@@ -447,33 +568,39 @@ function TPSCustomDebugExec.TranslatePositionEx(Proc, Position: Cardinal;
 // Made by Martijn Laan (mlaan@wintax.nl)
 var
   i: LongInt;
-  fi: PFunctionInfo;
+  fi, fitmp: PFunctionInfo;
   pt: TIfList;
   r: PPositionData;
   lastfn: tbtstring;
   LastPos, LastRow, LastCol: Cardinal;
   pp: TPSProcRec;
 begin
+  Result := False;
   fi := nil;
   pp := FProcs[Proc];
+  if pp = nil then Exit;
   for i := 0 to FDebugDataForProcs.Count -1 do
   begin
-    fi := FDebugDataForProcs[i];
-    if fi^.Func = pp then
+    fitmp := FDebugDataForProcs[i];
+    if fitmp^.Func = pp then
+    begin
+      fi := fitmp;
       Break;
-    fi := nil;
+    end;
   end;
+
+  if fi <> nil then begin
+  LastFn := '';
   LastPos := 0;
   LastRow := 0;
   LastCol := 0;
-  if fi <> nil then begin
     pt := fi^.FPositionTable;
     for i := 0 to pt.Count -1 do
     begin
       r := pt[I];
       if r^.Position >= Position then
       begin
-        if r^.Position = Position then
+        if (r^.Position = Position) or (LastRow = 0) then
         begin
           Pos := r^.SourcePosition;
           Row := r^.Row;
@@ -502,9 +629,6 @@ begin
     Col := LastCol;
     Fn := LastFn;
     Result := True;
-  end else
-  begin
-    Result := False;
   end;
 end;
 
@@ -547,13 +671,18 @@ var
   Name: tbtString;
   I: Integer;
 begin
-  Result := ProcNames[GetProcIndex(FCurrProc)] + '(' +
-            ParseParams(GetCurrentProcParams, FCurrStackBase) + ')';
-  Count := 1;
+  Count := 0;
+
+  StackBase := GetProcIndex(FCurrProc);
+  if (StackBase <> Cardinal(-1)) then
+  begin
+    Result := ProcNames[StackBase] + '(' + ParseParams(GetCurrentProcParams, FCurrStackBase) + ')';
+    Inc(Count);
+  end;
 
   StackBase := FCurrStackBase;
 
-  while StackBase > 0 do
+  while (StackBase > 0) and (FStack[StackBase] <> nil) do
   begin
     DebugProc := nil;
 
@@ -565,11 +694,13 @@ begin
       end;
 
     I := GetProcIndex(PPSVariantReturnAddress(FStack[StackBase]).Addr.ProcNo);
-    if I <= 0 then
+      if (I <= 0) then
+      begin
       if Assigned(PPSVariantReturnAddress(FStack[StackBase]).Addr.ProcNo) then
         Name := PPSVariantReturnAddress(FStack[StackBase]).Addr.ProcNo.ExportName
       else
-        Exit
+        Exit;
+      end
     else
       Name := ProcNames[I];
 
@@ -590,7 +721,7 @@ begin
   FDebugMode := dmRun;
 end;
 
-function TPSDebugExec.LoadData(const s: tbtstring): Boolean;
+function TPSDebugExec.LoadData(const s: TbtAnsiString): Boolean;
 begin
   Result := inherited LoadData(s);
   FDebugMode := dmRun;
@@ -603,7 +734,7 @@ var
   r: PPositionData;
 begin
   inherited RunLine;
-  if not DebugEnabled then exit;
+  if NOT DebugEnabled OR NOT FDebugDataLoaded then exit;
   if FCurrProc <> FLastProc then
   begin
     FLastProc := FCurrProc;
@@ -643,9 +774,8 @@ begin
   while FDebugMode = dmPaused do
   begin
     if @FOnIdleCall <> nil then
-    begin
-      FOnIdleCall(Self);
-    end else break; // endless loop
+      FOnIdleCall(Self)
+    else break; // endless loop
   end;
 end;
 
@@ -682,22 +812,21 @@ procedure TPSDebugExec.SourceChanged;
 
 begin
   case FDebugMode of
-    dmStepInto:
-      begin
-        FDebugMode := dmPaused;
-      end;
+    dmStepInto: FDebugMode := dmPaused;
     dmStepOver:
       begin
         if StepOverShouldPause then
-        begin
           FDebugMode := dmPaused;
-        end;
+      end;
+    dmStepTo:
+      begin
+      if FCurrentRow = FStepToLine then
+        FDebugMode := dmPaused;
       end;
   end;
   if @FOnSourceLine <> nil then
     FOnSourceLine(Self, FCurrentFile, FCurrentSourcePos, FCurrentRow, FCurrentCol);
 end;
-
 
 procedure TPSDebugExec.Pause;
 begin
@@ -727,6 +856,11 @@ begin
   FDebugMode := dmStepOver;
 end;
 
+procedure TPSDebugExec.StepTo( Line : Cardinal );
+begin
+  FStepToLine := Line;
+  FDebugMode := dmStepTo;
+end;
 
 constructor TPSDebugExec.Create;
 begin

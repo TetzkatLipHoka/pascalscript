@@ -27,6 +27,8 @@ begin
   begin
     RegisterMethod('constructor Create');
     RegisterMethod('procedure Free');
+    RegisterMethod('procedure Destroy');
+    RegisterMethod('function ClassName: string');
   end;
 end;
 
@@ -78,4 +80,4 @@ end;
 // PS_MINIVCL changes by Martijn Laan
 
 
-end.
+end.

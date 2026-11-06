@@ -2,14 +2,15 @@
 {$ifdef FPC}
 {$define PS_ARRAY_ON_STACK}
 {$endif}
-{ Pure assembler: Delphi 12.3 sometimes generates a bad instruction for the
-  Result of a float function that contains an asm block }
 function RealFloatCall_Register(p: Pointer;
   _EAX, _EDX, _ECX: Cardinal;
   StackData: Pointer;
   StackDataLen: Longint // stack length are in 4 bytes. (so 1 = 4 bytes)
   ): Extended; Stdcall; // make sure all things are on stack
-asm
+var
+  E: Extended;
+begin
+  asm
     mov ecx, stackdatalen
     jecxz @@2
     mov eax, stackdata
@@ -25,14 +26,19 @@ asm
     mov edx,_EDX
     mov ecx,_ECX
     call p
-    mov esp, ebp // restore esp even if the callee popped the wrong size
+    fstp tbyte ptr [e]
+  end;
+  Result := E;
 end;
-
+                 
 function RealFloatCall_Other(p: Pointer;
   StackData: Pointer;
   StackDataLen: Longint // stack length are in 4 bytes. (so 1 = 4 bytes)
   ): Extended; Stdcall; // make sure all things are on stack
-asm
+var
+  E: Extended;
+begin
+  asm
     mov ecx, stackdatalen
     jecxz @@2
     mov eax, stackdata
@@ -45,14 +51,19 @@ asm
     jnz @@1
     @@2:
     call p
-    mov esp, ebp // restore esp even if the callee popped the wrong size
+    fstp tbyte ptr [e]
+  end;
+  Result := E;
 end;
 
 function RealFloatCall_CDecl(p: Pointer;
   StackData: Pointer;
   StackDataLen: Longint // stack length are in 4 bytes. (so 1 = 4 bytes)
   ): Extended; Stdcall; // make sure all things are on stack
-asm
+var
+  E: Extended;
+begin
+  asm
     mov ecx, stackdatalen
     jecxz @@2
     mov eax, stackdata
@@ -65,7 +76,17 @@ asm
     jnz @@1
     @@2:
     call p
-    mov esp, ebp // pops the parameters
+    fstp tbyte ptr [e]
+    mov ecx, stackdatalen
+    jecxz @@4
+    @@3:
+    pop edx
+    dec ecx
+    or ecx, ecx
+    jnz @@3
+    @@4:
+  end;
+  Result := E;
 end;
 
 function RealCall_Register(p: Pointer;
@@ -221,7 +242,7 @@ begin
 end;
 
 const
-  EmptyPchar: array[0..0] of char = #0;
+  EmptyPchar: array[0..1] of char = (#0, #0);
 
 {$IFDEF DELPHI}{$IFDEF MSWINDOWS}{$DEFINE DELPHI_and_MSWINDOWS}{$ENDIF}{$ENDIF}
 
@@ -249,10 +270,11 @@ var
 {$ENDIF}
 
   EAX, EDX, ECX: Longint;
+  BorrowList: TPSPCharBorrowList;
 
   function rp(p: PPSVariantIFC): PPSVariantIFC;
   begin
-    if p = nil then
+    if (p = nil) or (p.aType = nil) then
     begin
       result := nil;
       exit;
@@ -292,12 +314,13 @@ var
   var
     varPtr: Pointer;
     UseReg: Boolean;
-    tempstr: tbtstring;
+    tempstr: TbtAnsiString; // raw byte buffer: MUST stay Ansi (see Stack)
     p: Pointer;
     DataSize: Cardinal;
   begin
     Result := False;
-    if FVar = nil then exit;
+    if FVar = nil then
+      Exit;
     if fVar.VarParam then
     begin
       case fvar.aType.BaseType of
@@ -306,7 +329,13 @@ var
             if Copy(fvar.aType.ExportName, 1, 10) = '!OPENARRAY' then
             begin
               p := CreateOpenArray(True, Self, FVar);
-              if p = nil then exit;
+              if p = nil then
+                Exit;
+              // [#velter#]: https://github.com/remobjects/pascalscript/pull/107
+              //                 https://github.com/velter/pascalscript/commit/406ae70bd5ce46aa36c1c3e00911e761ce1e5660
+              //                 https://github.com/remobjects/pascalscript/pull/107/files#diff-1
+              if CallData = nil then
+                CallData := TPSList.Create();
               CallData.Add(p);
               case RegUsage of
                 0: begin EAX := Longint(POpenArray(p)^.Data); Inc(RegUsage); end;
@@ -318,7 +347,7 @@ var
                 end;
               end;
               case RegUsage of
-                0: begin EAX := Longint(POpenArray(p)^.ItemCount - 1); Inc(RegUsage); end;
+                0: begin EAX := Longint(POpenArray(p)^.ItemCount -1); Inc(RegUsage); end;
                 1: begin EDX := Longint(POpenArray(p)^.ItemCount -1); Inc(RegUsage); end;
                 2: begin ECX := Longint(POpenArray(p)^.ItemCount -1); Inc(RegUsage); end;
                 else begin
@@ -335,17 +364,23 @@ var
               Exit;
             {$ENDIF}
             end;
-          end;
+          end; // btArray
         btVariant,
         btSet,
         btStaticArray,
         btRecord,
         btInterface,
         btClass,
-        {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, btWideChar, {$ENDIF} btU8, btS8, btU16,
-        btS16, btU32, btS32, btSingle, btDouble, btExtended, btString, btPChar, btChar, btCurrency
-        {$IFNDEF PS_NOINT64}, bts64, btU64{$ENDIF}:
+        {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, btWideChar, btPWideChar,{$ENDIF}
+        btAnsiString, btAnsiChar, btPAnsiChar,
+        btU8, btS8, btU16, btS16, btU32, btS32, btSingle, btDouble, btExtended, btString, btPChar, btChar,
+        btCurrency
+        {$IFNDEF PS_NOINT64}, bts64{$ENDIF}
+        {$IFNDEF PS_NOUINT64}, btu64{$ENDIF}:
           begin
+            // the callee may overwrite P-Char slots (directly or inside
+            // records/static arrays); borrow their ownership around the call
+            PSBorrowPCharOwnership(fvar.aType, fvar.Dta, BorrowList);
             Varptr := fvar.Dta;
           end;
       else begin
@@ -432,7 +467,10 @@ var
             if Copy(fvar^.aType.ExportName, 1, 10) = '!OPENARRAY' then
             begin
               p := CreateOpenArray(False, SElf, FVar);
-              if p =nil then exit;
+              if p =nil then
+                exit;
+              if CallData = nil then
+                CallData := TPSList.Create();
               CallData.Add(p);
               case RegUsage of
                 0: begin EAX := Longint(POpenArray(p)^.Data); Inc(RegUsage); end;
@@ -459,11 +497,11 @@ var
               TempStr := StringOfChar(AnsiChar(#0),4);
               Pointer((@TempStr[1])^) := Pointer(fvar.Dta^);
             {$IFDEF PS_ARRAY_ON_STACK}
-            UseReg := false;
+              UseReg := false;
             {$ENDIF}
-            {$ELSE}
+            {$ELSE !PS_DYNARRAY}
               Exit;
-            {$ENDIF}
+            {$ENDIF !PS_DYNARRAY}
             end;
           end;
         btVariant, btStaticArray:
@@ -517,11 +555,20 @@ var
             TempStr:= StringOfChar(AnsiChar(#0),12);
             Extended((@TempStr[1])^) := extended(fvar.dta^);
           end;
-        btChar,
+        btChar: begin
+            TempStr := StringOfChar(AnsiChar(#0),4);
+            {$if SizeOf(TbtChar) = 2}
+            Word((@TempStr[1])^) := Word(fVar^.dta^);
+            {$else}
+            Byte((@TempStr[1])^) := Byte(fVar^.dta^);
+            {$ifend}
+          end;
         btU8,
         btS8: begin
-            TempStr := tbtchar(fVar^.dta^) + tbtstring(StringOfChar(AnsiChar(#0),3));
+            TempStr := StringOfChar(AnsiChar(#0),4);
+            Byte((@TempStr[1])^) := Byte(fVar^.dta^);
           end;
+
         {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}
         btu16, btS16: begin
             TempStr := StringOfChar(AnsiChar(#0),4);
@@ -539,12 +586,35 @@ var
             else
               Pointer((@TempStr[1])^) := pointer(fvar^.dta^);
           end;
-        btclass, btinterface, btString:
+        btPAnsiChar:
+          begin
+            TempStr := StringOfChar(AnsiChar(#0),4);
+            if pointer(fvar^.dta^) = nil then
+              Pointer((@TempStr[1])^) := @EmptyPchar
+            else
+              Pointer((@TempStr[1])^) := pointer(fvar^.dta^);
+          end;
+        btAnsiChar:
+          begin
+            TempStr := StringOfChar(AnsiChar(#0),4);
+            Byte((@TempStr[1])^) := Byte(fVar^.dta^);
+          end;
+        {$IFNDEF PS_NOWIDESTRING}
+        btPWideChar:
+          begin
+          TempStr := StringOfChar(AnsiChar(#0),4);
+          if Pointer(fvar^.Dta^) = nil then
+            Pointer((@TempStr[1])^) := @EmptyPChar
+          else
+            Pointer((@TempStr[1])^) := Pointer(fvar^.Dta^);
+          end;
+        {$ENDIF !PS_NOWIDESTRING}
+        btclass, btinterface, btString, btAnsiString:
           begin
             TempStr := StringOfChar(AnsiChar(#0),4);
             Pointer((@TempStr[1])^) := pointer(fvar^.dta^);
           end;
-          {$IFNDEF PS_NOWIDESTRING}
+        {$IFNDEF PS_NOWIDESTRING}
         btWideString: begin
             TempStr := StringOfChar(AnsiChar(#0),4);
             Pointer((@TempStr[1])^) := pointer(fvar^.dta^);
@@ -553,31 +623,47 @@ var
             TempStr := StringOfChar(AnsiChar(#0),4);
             Pointer((@TempStr[1])^) := pointer(fvar^.dta^);
           end;
-          {$ENDIF}
+        {$ENDIF !PS_NOWIDESTRING}
 
         btProcPtr:
           begin
-{$IFDEF FPC}
+          {$IFDEF FPC}
             MethodData := MKMethod(Self, Longint(FVar.Dta^));
             TempStr := StringOfChar(AnsiChar(#0),4);
             Pointer((@TempStr[1])^) := @MethodData;
-{$ELSE}
+          {$ELSE !FPC}
             TempStr := StringOfChar(AnsiChar(#0),8);
             TMethod((@TempStr[1])^) := MKMethod(Self, Longint(FVar.Dta^));
             UseReg := false;
-{$ENDIF}
+          {$ENDIF !FPC}
           end;
 
-        {$IFNDEF PS_NOINT64}bts64:
-          begin
+        {$IFNDEF PS_NOINT64}
+        bts64: begin
             TempStr:= StringOfChar(AnsiChar(#0),8);
             Int64((@TempStr[1])^) := int64(fvar^.dta^);
             UseReg := False;
-        end;
-        btU64:
-          begin
-            TempStr := StringOfChar(AnsiChar(#0),8);
+        end;{$ENDIF}
+        {$IFNDEF PS_NOUINT64}
+        btu64: begin
+            TempStr:= StringOfChar(AnsiChar(#0),8);
+            {$IFNDEF FPC}
+            {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+              {$IFOPT R+}
+                {$DEFINE RANGECHECK_REENABLE}
+                {$RANGECHECKS OFF} // {$R-}
+              {$ENDIF}
+            {$IFEND CompilerVersion <= 20} 
+            {$ENDIF ~FPC}
             UInt64((@TempStr[1])^) := tbtu64(fvar^.dta^);
+            {$IFNDEF FPC}
+            {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+              {$IFDEF RANGECHECK_REENABLE}
+                {$RANGECHECKS ON} // {$R+}
+                {$UNDEF RANGECHECK_REENABLE}
+              {$ENDIF}
+            {$IFEND CompilerVersion <= 20} 
+            {$ENDIF ~FPC}            
             UseReg := False;
         end;{$ENDIF}
       end; {case}
@@ -619,12 +705,13 @@ begin
     CAllingConv := TPSCallingConvention(Integer(CallingConv) and not 64);
   end else
     IsConstructor := false;
-  {$ENDIF}
-  InnerfuseCall := False;
+  {$ENDIF FPC}
+  Result := False;
   if Address = nil then
     exit; // need address
   Stack := '';
-  CallData := TPSList.Create;
+//  CallData := TPSList.Create;
+  CallData := nil;
   res := rp(res);
   if res <> nil then
     res.VarParam := true;
@@ -636,7 +723,7 @@ begin
           ECX := 0;
           RegUsage := 0;
 
-{$IFDEF FPC} // FIX FOR FPC constructor calls
+          {$IFDEF FPC} // FIX FOR FPC constructor calls
           if IsConstructor then begin
             if not GetPtr(rp(Params[0])) then exit; // this goes first
             RegUsage := 2;
@@ -644,7 +731,7 @@ begin
             DisposePPSVariantIFC(Params[0]);
             Params.Delete(0);
           end else
-{$ENDIF}
+          {$ENDIF FPC}
           if assigned(_Self) then begin
             RegUsage := 1;
             EAX := Longint(_Self);
@@ -657,22 +744,29 @@ begin
 
           if assigned(res) then begin
             case res^.aType.BaseType of
-              {$IFNDEF PS_NOWIDESTRING}btWideString, btUnicodeString, {$ENDIF}
-              btInterface, {$IFNDEF FPC} btArray, {$ENDIF}{$IFNDEF PS_FPCSTRINGWORKAROUND}btstring, {$ENDIF}btVariant{$IFNDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}: GetPtr(res);
-              btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
+              {$IFNDEF PS_NOWIDESTRING}btWideString, btUnicodeString,{$ENDIF}
+              {$IFNDEF PS_FPCSTRINGWORKAROUND}btstring,{$ENDIF}
+              btAnsiString,
+              {$IFNDEF FPC}btArray,{$ENDIF}
+              btInterface, btVariant, btStaticArray: GetPtr(res);
+              btRecord:
                 begin
-                  if ResultUsesResultPointer(res) then GetPtr(res);
+                  {$IFDEF MSWINDOWS}
+                  if res.aType.RealSize > 4 then GetPtr(res);
+                  {$ELSE}
+                  GetPtr(res);
+                  {$ENDIF}
                 end;
-              btSet:
-                begin
-                  if TPSTypeRec_Set(res.aType).aByteSize >4 then GetPtr(res);
-                end;
+              btSet: begin
+                if TPSTypeRec_Set(res.aType).aByteSize >4 then
+                  GetPtr(res);
+              end;
             end;
             {$IFDEF DARWIN}
             if (length(Stack) mod 16) <> 0 then begin
               Stack := Stack + StringOfChar(ansichar(#32), 16 - (Length(Stack) mod 16)) ;
             end;
-            {$ENDIF} 			
+            {$ENDIF}       
             case res^.aType.BaseType of
               btSet:
                 begin
@@ -690,10 +784,10 @@ begin
               btSingle:      tbtsingle(res.Dta^) := RealFloatCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btDouble:      tbtdouble(res.Dta^) := RealFloatCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btExtended:    tbtextended(res.Dta^) := RealFloatCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4);
-              btchar,btU8, btS8:    tbtu8(res.dta^) := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
-              {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}btu16, bts16:  tbtu16(res.dta^) := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 2, nil);
-              btClass :
-              begin
+              btchar,btU8, btS8, btAnsiChar:    tbtu8(res.dta^) := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
+              {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}
+              btu16, bts16:  tbtu16(res.dta^) := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 2, nil);
+              btClass : begin
               {$IF DEFINED (fpc) and (fpc_version < 3)}
                 if IsConstructor or IsVirtualCons then
                   tbtu32(res.dta^) := RealCall_Register(Address, EDX, EAX, ECX,
@@ -704,24 +798,53 @@ begin
                   @Stack[Length(Stack) - 3], Length(Stack) div 4, 4, nil);
               end;
 
-              btu32,bts32{$IFDEF FPC},btArray{$ENDIF}:   tbtu32(res.dta^) := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil);
-              btPChar:       pansichar(res.dta^) := Pansichar(RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil));
-              {$IFNDEF PS_NOINT64}bts64, btU64:
+              {$IFDEF FPC}btArray,{$ENDIF}
+              btu32,bts32:   tbtu32(res.dta^) := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil);
+              btPChar:       tbtstring(res.dta^) := tbtstring(TbtPChar(RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              btPAnsiChar:   TbtAnsiString(res.dta^) := TbtAnsiString(PAnsiChar(RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+            {$IFNDEF PS_NOWIDESTRING}
+            btPWideChar: tbtunicodestring(res.Dta^) := tbtunicodestring(PWideChar(RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+            {$ENDIF !PS_NOWIDESTRING}
+              {$IFNDEF PS_NOINT64}bts64:
                 begin
                   EAX := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
-                  if res^.aType.BaseType = btU64 then
-                    tbtu64(res.dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX)
-                  else
-                    tbts64(res.dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  tbts64(res.dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                end;
+              {$ENDIF}
+              {$IFNDEF PS_NOUINT64}btu64:
+                begin
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFOPT R+}
+                      {$DEFINE RANGECHECK_REENABLE}
+                      {$RANGECHECKS OFF} // {$R-}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20} 
+                  {$ENDIF ~FPC}
+                  EAX := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
+                  tbtu64(res.dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFDEF RANGECHECK_REENABLE}
+                      {$RANGECHECKS ON} // {$R+}
+                      {$UNDEF RANGECHECK_REENABLE}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20}     
+                  {$ENDIF ~FPC}
                 end;
               {$ENDIF}
               btCurrency:    tbtCurrency(res.Dta^) := RealFloatCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4) / 10000;
               btInterface,
-              {$IFNDEF PS_NOWIDESTRING}btWidestring,btUnicodestring, {$ENDIF}
-              btVariant{$IFNDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}{$IFNDEF FPC}, btArray{$ENDIF}{$IFNDEF PS_FPCSTRINGWORKAROUND}, btstring{$ENDIF}: RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
-              btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
+              btVariant,
+              {$IFNDEF PS_NOWIDESTRING}btWidestring,btUnicodestring,{$ENDIF}
+              {$IFNDEF FPC} btArray,{$ENDIF}
+              {$IFNDEF PS_FPCSTRINGWORKAROUND}btstring,{$ENDIF}
+              btAnsiString,
+              btStaticArray: RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
+              btRecord:
                 begin
-                  if not ResultUsesResultPointer(res) then
+                  {$IFDEF MSWINDOWS}
+                  if res.aType.RealSize <= 4 then
                     case res.aType.RealSize of
                       1: PByte(res.Dta)^ := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
                       2: PWord(res.Dta)^ := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 2, nil);
@@ -730,26 +853,29 @@ begin
                     end
                   else
                     RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
+                  {$ELSE}
+                  RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
+                  {$ENDIF}
                 end;
               {$IFDEF PS_FPCSTRINGWORKAROUND}
               btstring: begin
                  eax := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil);
                  Longint(res.dta^) := eax;
               end;
-              {$ENDIF}
+              {$ENDIF PS_FPCSTRINGWORKAROUND}
             else
               exit;
-            end;
+            end; // case res^.aType.BaseType
           end else begin
             {$IFDEF DARWIN}
             if (length(Stack) mod 16) <> 0 then begin
               Stack := Stack + StringOfChar(ansichar(#32), 16 - (Length(Stack) mod 16)) ;
             end;
-            {$ENDIF} 		  
+            {$ENDIF}       
             RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
-		  end;
+    end;
           Result := True;
-        end;
+        end; // cdRegister
       cdPascal: begin
           RegUsage := 3;
           for I :=  0 to Params.Count - 1 do begin
@@ -757,7 +883,7 @@ begin
           end;
           if assigned(res) then begin
             case res^.aType.BaseType of
-              {$IFNDEF PS_NOWIDESTRING}btWideString, btUnicodeString, {$ENDIF}btInterface, btArray, btString, btVariant: GetPtr(res);
+              {$IFNDEF PS_NOWIDESTRING}btWideString, btUnicodeString, {$ENDIF}btInterface, btArray, btString, btAnsiString, btVariant: GetPtr(res);
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if ResultUsesResultPointer(res) then GetPtr(res);
@@ -785,21 +911,44 @@ begin
               btDouble:      tbtdouble(res^.Dta^) := RealFloatCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btExtended:    tbtextended(res^.Dta^) := RealFloatCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btCurrency:    tbtCurrency(res^.Dta^) := RealFloatCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4) / 10000;
-              btChar, btU8, btS8:    tbtu8(res^.Dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
+              btChar, btU8, btS8, btAnsiChar:    tbtu8(res^.Dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
               {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}btu16, bts16:  tbtu16(res^.Dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 2, nil);
               btClass, btu32, bts32:  tbtu32(res^.Dta^):= RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil);
-              btPChar:       pansichar(res^.dta^) := Pansichar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil));
-              {$IFNDEF PS_NOINT64}bts64, btU64:
+              btPChar:       tbtstring(res^.dta^) := tbtstring(TbtPChar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              btPAnsiChar:   TbtAnsiString(res^.dta^) := TbtAnsiString(PAnsiChar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              {$IFNDEF PS_NOWIDESTRING}
+              btPWideChar: tbtunicodestring(res^.Dta^) := tbtunicodestring(PWideChar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              {$ENDIF !PS_NOWIDESTRING}
+              {$IFNDEF PS_NOINT64}bts64:
                 begin
                   EAX := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
-                  if res^.aType.BaseType = btU64 then
-                    tbtu64(res^.dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX)
-                  else
-                    tbts64(res^.dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  tbts64(res^.dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                end;
+              {$ENDIF}
+              {$IFNDEF PS_NOUINT64}btu64:
+                begin
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFOPT R+}
+                      {$DEFINE RANGECHECK_REENABLE}
+                      {$RANGECHECKS OFF} // {$R-}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20} 
+                  {$ENDIF ~FPC}
+                  EAX := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
+                  tbtu64(res^.dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFDEF RANGECHECK_REENABLE}
+                      {$RANGECHECKS ON} // {$R+}
+                      {$UNDEF RANGECHECK_REENABLE}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20}
+                  {$ENDIF ~FPC}
                 end;
               {$ENDIF}
               btVariant, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}
-              btInterface, btArray, btstring: RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
+              btInterface, btArray, btstring, btAnsiString: RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if not ResultUsesResultPointer(res) then
@@ -853,7 +1002,7 @@ begin
           {$ENDIF}
           OleCheck(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil));
           Result := True;
-        end;
+        end; // cdSafeCall
 
       CdCdecl: begin
           RegUsage := 3;
@@ -875,21 +1024,44 @@ begin
               btDouble:      tbtdouble(res^.dta^) := RealFloatCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btExtended:    tbtextended(res^.dta^) := RealFloatCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btCurrency:    tbtCurrency(res^.dta^) := RealFloatCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4) / 10000;
-              btCHar, btU8, btS8:    tbtu8(res^.dta^) := RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
+              btCHar, btU8, btS8, btAnsiChar:    tbtu8(res^.dta^) := RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
               {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}btu16, bts16:  tbtu16(res^.dta^) := RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 2, nil);
               btClass, btu32, bts32:  tbtu32(res^.dta^) := RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil);
-              btPChar:       pansichar(res^.dta^) := Pansichar(RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil));
-              {$IFNDEF PS_NOINT64}bts64, btU64:
+              btPChar:       tbtstring(res^.dta^) := tbtstring(TbtPChar(RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              btPAnsiChar:   TbtAnsiString(res^.dta^) := TbtAnsiString(PAnsiChar(RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+            {$IFNDEF PS_NOWIDESTRING}
+            btPWideChar: tbtunicodestring(res^.Dta^) := tbtunicodestring(PWideChar(RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+            {$ENDIF !PS_NOWIDESTRING}
+              {$IFNDEF PS_NOINT64}bts64:
                 begin
                   EAX := RealCall_CDecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
-                  if res^.aType.BaseType = btU64 then
-                    tbtu64(res^.Dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX)
-                  else
-                    tbts64(res^.Dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  tbts64(res^.Dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                end;
+              {$ENDIF}
+              {$IFNDEF PS_NOUINT64}btu64:
+                begin
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFOPT R+}
+                      {$DEFINE RANGECHECK_REENABLE}
+                      {$RANGECHECKS OFF} // {$R-}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20} 
+                  {$ENDIF ~FPC}
+                  EAX := RealCall_CDecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
+                  tbtu64(res^.Dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFDEF RANGECHECK_REENABLE}
+                      {$RANGECHECKS ON} // {$R+}
+                      {$UNDEF RANGECHECK_REENABLE}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20}  
+                  {$ENDIF ~FPC}
                 end;
               {$ENDIF}
               btVariant, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}
-              btInterface, btArray, btstring: begin GetPtr(res); RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
+              btInterface, btArray, btstring, btAnsiString: begin GetPtr(res); RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if ResultUsesResultPointer(res) then
@@ -946,21 +1118,45 @@ begin
               btDouble:      tbtdouble(res^.dta^) := RealFloatCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btExtended:    tbtextended(res^.dta^):= RealFloatCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4);
               btCurrency:    tbtCurrency(res^.dta^) := RealFloatCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4) / 10000;
-              btChar, btU8, btS8:    tbtu8(res^.dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
-              {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}btu16, bts16:  tbtu16(res^.dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 2, nil);
+              btChar, btU8, btS8, btAnsiChar:    tbtu8(res^.dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 1, nil);
+              {$IFNDEF PS_NOWIDESTRING}btWideChar, {$ENDIF}
+              btu16, bts16:  tbtu16(res^.dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 2, nil);
               btclass, btu32, bts32:  tbtu32(res^.dta^) := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil);
-              btPChar:       pansichar(res^.dta^) := Pansichar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil));
-              {$IFNDEF PS_NOINT64}bts64, btU64:
+              btPChar:       tbtstring(res^.dta^) := tbtstring(TbtPChar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              btPAnsiChar:   TbtAnsiString(res^.dta^) := TbtAnsiString(PAnsiChar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              {$IFNDEF PS_NOWIDESTRING}
+              btPWideChar: tbtunicodestring(res^.Dta^) := tbtunicodestring(PWideChar(RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
+              {$ENDIF !PS_NOWIDESTRING}
+              {$IFNDEF PS_NOINT64}bts64:
                 begin
                   EAX := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
-                  if res^.aType.BaseType = btU64 then
-                    tbtu64(res^.dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX)
-                  else
-                    tbts64(res^.dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  tbts64(res^.dta^) := Int64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                end;
+              {$ENDIF}
+              {$IFNDEF PS_NOUINT64}btu64:
+                begin
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFOPT R+}
+                      {$DEFINE RANGECHECK_REENABLE}
+                      {$RANGECHECKS OFF} // {$R-}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20} 
+                  {$ENDIF ~FPC}
+                  EAX := RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, @EDX);
+                  tbtu64(res^.dta^) := UInt64(Cardinal(EDX)) shl 32 or Cardinal(EAX);
+                  {$IFNDEF FPC}
+                  {$IF CompilerVersion <= 20} // RangeCheck might cause Internal-Error C1118
+                    {$IFDEF RANGECHECK_REENABLE}
+                      {$RANGECHECKS ON} // {$R+}
+                      {$UNDEF RANGECHECK_REENABLE}
+                    {$ENDIF}
+                  {$IFEND CompilerVersion <= 20}  
+                  {$ENDIF ~FPC}
                 end;
               {$ENDIF}
               btVariant, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}
-              btInterface, btArray, btstring: begin GetPtr(res); RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
+              btInterface, btArray, btstring, btAnsiString: begin GetPtr(res); RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if ResultUsesResultPointer(res) then
@@ -996,7 +1192,7 @@ begin
               {$ENDIF}
             else
               exit;
-            end;
+            end; // case res^.aType.BaseType
           end else begin
             RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
           end;
@@ -1004,13 +1200,17 @@ begin
         end;
     end;
   finally
-    for i := CallData.Count -1 downto 0 do
+    PSReownPCharOwnership(BorrowList);
+    if CallData<>nil then
     begin
-      pp := CallData[i];
-      case pp^ of
-        0: DestroyOpenArray(Self, Pointer(pp));
+      for i := CallData.Count-1 downto 0 do
+      begin
+        pp := CallData[i];
+        case pp^ of
+          0: DestroyOpenArray(Self, Pointer(pp));
+        end;
       end;
+      CallData.Free;
     end;
-    CallData.Free;
   end;
 end;

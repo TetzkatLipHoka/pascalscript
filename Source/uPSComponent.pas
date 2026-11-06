@@ -1,6 +1,8 @@
 unit uPSComponent;
-{$I PascalScript.inc}
+
 interface
+
+{$I PascalScript.inc}
 
 uses
   SysUtils, Classes, uPSRuntime, uPSDebugger, uPSUtils,
@@ -91,6 +93,8 @@ type
   
   TPSOnCompImportEvent = procedure (Sender: TObject; x: TPSPascalCompiler) of object;
 
+  TPSOnCompUsesEvent = function (Sender: TObject; x: TPSPascalCompiler; Name : tbtstring) : boolean of object;
+
   TPSOnExecImportEvent = procedure (Sender: TObject; se: TPSExec; x: TPSRuntimeClassImporter) of object;
   {Script engine event function}
   TPSOnNeedFile = function (Sender: TObject; const OrginFileName: tbtstring; var FileName, Output: tbtstring): Boolean of object;
@@ -116,6 +120,7 @@ type
     FUseDebugInfo: Boolean;
     FOnAfterExecute, FOnCompile, FOnExecute: TPSEvent;
     FOnCompImport: TPSOnCompImportEvent;
+    FOnCompUses: TPSOnCompUsesEvent;
     FOnExecImport: TPSOnExecImportEvent;
     RI: TPSRuntimeClassImporter;
     FPlugins: TPSPlugins;
@@ -198,9 +203,9 @@ type
 
     property Running: Boolean read GetRunning;
 
-    procedure GetCompiled(var data: tbtstring);
+    procedure GetCompiled(var data: TbtAnsiString);
 
-    procedure SetCompiled(const Data: tbtstring);
+    procedure SetCompiled(const Data: TbtAnsiString);
 
     property Comp: TPSPascalCompiler read FComp;
 
@@ -275,6 +280,8 @@ type
     
     property OnCompImport: TPSOnCompImportEvent read FOnCompImport write FOnCompImport;
 
+    property OnCompUses: TPSOnCompUsesEvent read FOnCompUses write FOnCompUses;
+
     property OnExecImport: TPSOnExecImportEvent read FOnExecImport write FOnExecImport;
 
     property UseDebugInfo: Boolean read FUseDebugInfo write FUseDebugInfo default True;
@@ -344,7 +351,9 @@ type
     procedure StepInto; virtual;
 
     procedure StepOver; virtual;
-    
+
+    procedure StepTo( Line : Cardinal ); virtual;
+
     procedure SetBreakPoint(const Fn: tbtstring; Line: Longint);
 
     procedure ClearBreakPoint(const Fn: tbtstring; Line: Longint);
@@ -358,7 +367,7 @@ type
     procedure ClearBreakPoints;
 
     function GetVarContents(const Name: tbtstring): tbtstring;
-	function GetVarValue(const Name: tbtstring): Pointer;	
+  function GetVarValue(const Name: tbtstring): Pointer;  
   published
 
     property OnIdle: TNotifyEvent read FOnIdle write FOnIdle;
@@ -399,12 +408,11 @@ type
 implementation
 
 
-{$IFDEF DELPHI3UP }
+{$if Defined( DELPHI3UP ) or Defined( FPC )}
 resourceString
-{$ELSE }
+{$ELSE}
 const
-{$ENDIF }
-
+{$IFEND}
   RPS_UnableToReadVariant = 'Unable to read variant';
   RPS_UnableToWriteVariant = 'Unable to write variant';
   RPS_ScripEngineAlreadyRunning = 'Script engine already running';
@@ -594,6 +602,7 @@ begin
   begin
     FPP.Clear;
     FPP.Defines.Assign(FDefines);
+    FPP.Compiler := FComp;
     FComp.OnTranslateLineInfo := CompTranslateLineInfo;
     Fpp.OnProcessDirective := callObjectOnProcessDirective;
     Fpp.OnProcessUnknowDirective := callObjectOnProcessUnknowDirective;
@@ -657,16 +666,15 @@ end;
 
 destructor TPSScript.Destroy;
 begin
-  FDefines.Free;
+  FreeAndNil( FDefines );
 
-  FPP.Free;
-  RI.Free;
-  FPlugins.Free;
-  FPlugins := nil;
-  FScript.Free;
-  FExec.Free;
-  FComp.Free;
-  inherited Destroy;
+  FreeAndNil( FPP );
+  FreeAndNil( RI );
+  FreeAndNil( FPlugins );
+  FreeAndNil( FScript );
+  FreeAndNil( FExec );
+  FreeAndNil( FComp );
+  inherited;
 end;
 
 function TPSScript.Execute: Boolean;
@@ -688,7 +696,7 @@ begin
   Result := TPSExec.About;
 end;
 
-procedure TPSScript.GetCompiled(var data: tbtstring);
+procedure TPSScript.GetCompiled(var data: TbtAnsiString);
 begin
   if not FComp.GetOutput(Data) then
     raise Exception.Create(RPS_ScriptNotCompiled);
@@ -741,7 +749,8 @@ end;
 
 function TPSScript.LoadExec: Boolean;
 var
-  s: tbtstring;
+  s: TbtAnsiString;
+  d: tbtstring;
 begin
   if (not FComp.GetOutput(s)) or (not FExec.LoadData(s)) then
   begin
@@ -750,8 +759,8 @@ begin
   end;
   if FUseDebugInfo then
   begin
-    FComp.GetDebugOutput(s);
-    FExec.LoadDebugData(s);
+    FComp.GetDebugOutput(d);
+    FExec.LoadDebugData(d);
   end;
   Result := True;
 end;
@@ -789,14 +798,22 @@ begin
       if Sender.Msg[i] is TPSPascalCompilerError then Result := false;
     end;
   end
-  else begin
+  else
+    begin
+    if ( @FOnCompUses <> nil ) then
+      begin
+      result := FOnCompUses( Self, Sender, Name );
+      if result then
+        Exit;
+      end;
+
     Result := DoOnUnknowUses (Sender, Name);
 {    If Not Result then
       Sender.MakeError('', ecUnknownIdentifier, Name);}
-  end;
+    end;
 end;
 
-procedure TPSScript.SetCompiled(const Data: tbtstring);
+procedure TPSScript.SetCompiled(const Data: TbtAnsiString);
 var
   i: Integer;
 begin
@@ -1082,7 +1099,7 @@ begin
       Result := false;
     end;
   end else begin
-    FComp.MakeError(FComp.UnitName, ecUnknownIdentifier, lName);
+    FComp.MakeError(FComp.UnitName, ecUnknownIdentifier, Name);
     result := false;
   end;
 end;
@@ -1472,7 +1489,13 @@ begin
     raise Exception.Create(RPS_NoScript);
 end;
 
-
+procedure TPSScriptDebugger.StepTo( Line : Cardinal );
+begin
+  if (FExec.Status = isRunning) or (FExec.Status = isLoaded) then
+    FExec.StepTo( Line )
+  else
+    raise Exception.Create(RPS_NoScript);
+end;
 
 { TPSPluginItem }
 

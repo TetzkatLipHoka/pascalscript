@@ -175,9 +175,9 @@ begin
   with Cl.AddClassN(cl.FindClass('TCustomPanel'), 'TPanel') do
   begin
     RegisterProperty('Alignment', 'TAlignment', iptrw);
-    {$IFDEF DELPHI4UP}
+    {$IF Defined( DELPHI4UP ) OR Defined( FPC )}
     RegisterProperty('Anchors', 'TAnchors', iptrw);
-    {$ENDIF}
+    {$IFEND}
     RegisterProperty('BevelInner', 'TPanelBevel', iptrw);
     RegisterProperty('BevelOuter', 'TPanelBevel', iptrw);
     {$IFDEF DELPHI2009UP}
@@ -228,9 +228,9 @@ begin
   with Cl.AddClassN(cl.FindClass('TCustomControl'), 'TNotebook') do
   begin
     RegisterProperty('ActivePage', 'string', iptrw);
-    {$IFDEF DELPHI4UP}
+    {$IF Defined( DELPHI4UP ) OR Defined( FPC )}
     RegisterProperty('Anchors', 'TAnchors', iptrw);
-    {$ENDIF}
+    {$IFEND}
     RegisterProperty('Color', 'TColor', iptrw);
     RegisterProperty('Font', 'TFont', iptrw);
     RegisterProperty('PageIndex', 'Integer', iptrw);
@@ -294,9 +294,9 @@ procedure SIRegisterTRADIOGROUP(Cl: TPSPascalCompiler);
 begin
   with Cl.AddClassN(cl.FindClass('TCustomRadioGroup'), 'TRadioGroup') do
   begin
-    {$IFDEF DELPHI4UP}
+    {$IF Defined( DELPHI4UP ) OR Defined( FPC )}
     RegisterProperty('Anchors', 'TAnchors', iptrw);
-    {$ENDIF}
+    {$IFEND}
     RegisterProperty('Caption', 'string', iptrw);
     RegisterProperty('Color', 'TColor', iptrw);
     RegisterProperty('Columns', 'Integer', iptrw);

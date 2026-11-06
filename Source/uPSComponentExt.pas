@@ -3,15 +3,17 @@
 A component wrapper for IFPS3, including debugging support.
 
 }
-{$I PascalScript.inc}
-
 unit uPSComponentExt;
 
 interface
 
+{$I PascalScript.inc}
+
 uses
-  {$IFNDEF LINUX} Windows, {$ENDIF} SysUtils, Classes, uPSRuntime, uPSDebugger, uPSUtils, uPSComponent,
-  contnrs, uPSCompiler, uPSC_dll, uPSR_dll, uPSPreProcessor, typInfo;
+  {$IFNDEF LINUX}Windows,{$ENDIF}
+  SysUtils, Classes, Contnrs, TypInfo,
+  uPSRuntime, uPSDebugger, uPSUtils, uPSComponent,
+  uPSCompiler, uPSC_dll, uPSR_dll, uPSPreProcessor;
 
 const
   {alias to @link(ifps3.cdRegister)}
@@ -156,15 +158,23 @@ type
 
 implementation
 
-resourcestring
+{$if Defined( DELPHI3UP ) or Defined( FPC )}
+resourceString
+{$ELSE}
+const
+{$IFEND}
   sMissingEndStatment = 'Missing some ''End'' statments';
 
 
-function CompExportCheck(Sender: TPSPascalCompiler; Proc: TPSInternalProcedure; const ProcDecl: tbtstring): Boolean;
+function CompExportCheck(Sender: TPSPascalCompiler; Proc: TPSInternalProcedure; const ProcDecl: TbtString): Boolean;
 begin
+{$IFDEF FPC}{$push}
+  {$warn 5060 off}  // FPC: Hint: Function result variable does not seem to be initialized
+  {$warn 5057 off}  // FPC: Hint: Local variable "$1" does not seem to be initialized
+{$ENDIF}
   TPSScriptExtension(Sender.ID).DoVerifyProc(Sender.Id, Proc, ProcDecl, Result);
   Result := not Result;
-end;
+end; {$IFDEF FPC}{$pop}{$ENDIF}
 
 Function BeforeCleanup(Sender: TPSPascalCompiler):Boolean;
 begin
@@ -206,7 +216,7 @@ destructor TPSScriptExtension.Destroy;
 begin
   FMethodList.Free;
   FMethodList := nil;
-  inherited Destroy;
+  inherited;
 end;
 
 procedure TPSScriptExtension.DoVerifyProc(Sender: TPSScript;
@@ -287,7 +297,7 @@ Procedure TPSScriptExtension.GetCodeProps;
     Show := aZoek='';
     Zoek := aZoek;
     If Pos('.',aZoek)>0 then begin
-      Zoek  := copy(aZoek, 1 ,Pos('.',aZoek)-1);
+      Zoek  := copy(aZoek, 1, Pos('.',aZoek)-1);
       bZoek := copy(aZoek, Pos('.',aZoek)+1, 999);
     end else bZoek := '';
 
@@ -317,7 +327,8 @@ Procedure TPSScriptExtension.GetCodeProps;
           If (tci.decl.Result <> nil) and (tci.Name = Zoek) then
             result := getTypeDef(tci.decl.Result, bZoek);
         end;
-        If result and not show then exit;
+        If result and not show then
+          Exit;
       end;
       result := getClassDef(XC.ClassInheritsFrom, aZoek) or result;
     end;
@@ -367,7 +378,8 @@ Procedure TPSScriptExtension.GetCodeProps;
   begin
     Hh := MakeHash(aVarName);
     result := False;
-    If FScriptPos =0 then exit;
+    If FScriptPos =0 then
+      Exit;
     for i := Comp.GetProcCount -1 downto 0 do begin
       Proc := Comp.GetProc(i);
       If (Proc.ClassType = TPSInternalProcedure) and
@@ -631,43 +643,47 @@ var
   // yes it's ugly, but I don't know an other way to fix it
   function GetParamFlags(P: Byte): TParamFlags;
   begin
-	result := [];
-	if (Ord(pfVar) and P <> 0) then Include(result, pfVar);
-	if (Ord(pfConst) and P <> 0) then Include(result, pfConst);
-	if (Ord(pfArray) and P <> 0) then Include(result, pfArray);
-	if (Ord(pfAddress) and P <> 0) then Include(result, pfAddress);
-	if (Ord(pfReference) and P <> 0) then Include(result, pfReference);
-	if (Ord(pfOut) and P <> 0) then Include(result, pfOut);
+  result := [];
+  if (Ord(pfVar) and P <> 0) then Include(result, pfVar);
+  if (Ord(pfConst) and P <> 0) then Include(result, pfConst);
+  if (Ord(pfArray) and P <> 0) then Include(result, pfArray);
+  if (Ord(pfAddress) and P <> 0) then Include(result, pfAddress);
+  if (Ord(pfReference) and P <> 0) then Include(result, pfReference);
+  if (Ord(pfOut) and P <> 0) then Include(result, pfOut);
   end;
   {$ENDIF}
 
 begin
   WITH aPropType do begin
-    if MethodKind=mkProcedure then NewProc:='procedure '
+    if MethodKind = mkProcedure then NewProc:='procedure '
                               else NewProc:='function ';
-    NewProc:=NewProc + ProcName+'(';
+    NewProc := NewProc + ProcName + '(';
     P:=PByte(@ParamList);
     for i:=0 to Pred(ParamCount) do
     begin
       {$IFDEF FPC}
-      pf:=GetParamFlags(P^);
+      pf := GetParamFlags(P^);
       {$ELSE}
-      pf:=TParamFlags(P^);
+      pf := TParamFlags(P^);
       {$ENDIF}
-      if pfVar in pf then NewProc:=NewProc+'var ';
-      if pfConst in pf then NewProc:=NewProc+'const ';
+      if pfVar in pf then 
+        NewProc := NewProc + 'var ';
+      if pfConst in pf then
+        NewProc := NewProc + 'const ';
       Inc(P);
-      NewProc:=NewProc +PShortString(P)^ +' : ';
+      NewProc := NewProc + PShortString(P)^ +' : ';
       Inc(P,Succ(P^));
-      if pfArray in pf then NewProc:=NewProc+'array of ';
+      if pfArray in pf then
+        NewProc := NewProc+'array of ';
       NewProc := NewProc + PShortString(P)^;
       Inc(P,Succ(P^));
-      If i < Pred(ParamCount) then NewProc := NewProc + '; ';
+      If i < Pred(ParamCount) then
+        NewProc := NewProc + '; ';
     end;
     NewProc := NewProc +')' ;
-    if (MethodKind=mkFunction) then
-      NewProc := NewProc +':'+ PShortString(P)^;
-    NewProc:=NewProc+';'^m^j
+    if (MethodKind = mkFunction) then
+      NewProc := NewProc + ':' + PShortString(P)^;
+    NewProc := NewProc + ';'^m^j
                     +'Begin'^m^j^m^j
                     +'End;'^m^j;
     If @fowner.FOnInsertMethod <> nil then begin
@@ -694,9 +710,26 @@ var
   begin
     repeat
       nPos := pos(item,line);
-      result := ((npos>0) and ((length(Line)-nPos<= length(item)) or not(line[nPos+length(item)] in ['0'..'9','A'..'Z','_'])) And
-                ((Npos = 1) or ((not first) and not(line[nPos-1] in ['0'..'9','A'..'Z','_']))));
-      if nPos <> 0 then line := copy(line,nPos+Length(Item),Length(line));
+      Result := (
+        (nPos>0) and
+        ((Length(Line)-nPos <= Length(item)) or (not (
+          {$if declared(CharInSet)}
+          CharInSet(line[nPos+Length(item)],   ['0'..'9','A'..'Z','_'])
+          {$else}
+          (         line[nPos+Length(item)] in ['0'..'9','A'..'Z','_'])
+          {$ifend}
+          ))
+        ) and
+        ((nPos = 1) or ((not first) and (not(
+          {$if declared(CharInSet)}
+          CharInSet(line[nPos-1],   ['0'..'9','A'..'Z','_'])
+          {$else}
+          (         line[nPos-1] in ['0'..'9','A'..'Z','_'])
+          {$ifend}
+        ))))
+      );
+      if nPos <> 0 then
+        line := copy(line,nPos+Length(Item),Length(line));
     until (Result) or (nPos = 0);
   end;
 
@@ -730,7 +763,8 @@ var
     while not IsItem(sProcDecl,'BEGIN') do
     begin
       inc(iLineNo);
-      if iLineNo > (fowner.script.Count - 1) then exit;
+      if iLineNo > (fowner.script.Count - 1) then 
+        Exit;
       sProcDecl := sProcDecl + ' ' + uppercase(trim(fowner.script[iLineNo])) + ' ';
     end;
  
@@ -835,8 +869,10 @@ var
 begin
   fOwner.CompileIfNeeded;
   x := methodIndexOf(Instance,PropName);
-  If x>=0 then result := Methods[x].ProcName
-          else result := '';
+  If x>=0 then
+    result := Methods[x].ProcName
+  else
+     result := '';
 end;
 
 function TMethodList.GetObject(Index: Integer): TMethodObj;
@@ -853,7 +889,8 @@ procedure TMethodList.ListEventsName(EventType: tbtstring; List: TStrings);
 var
   x : Integer;
 begin
-  If List = nil then exit;
+  If List = nil then
+    Exit;
   EventType := Uppercase(EventType);
   List.Clear;
   fOwner.CompileIfNeeded;
@@ -909,13 +946,10 @@ var
   var
     PropInfo: PPropInfo;
   begin
-    // assume failure
-    Result := Nil;
+    Result := nil; // assume failure
     PropInfo := GetPropInfo(Instance, PropName);
     if PropInfo <> nil then
-    begin
       Result:= GetTypeData(PropInfo^.PropType{$IFNDEF FPC}^{$ENDIF});
-    end
   end;
 
 begin
@@ -929,7 +963,8 @@ begin
   end else begin
     x := methodIndexOf(Instance, PropName);
     if value = '' then begin
-       if x >= 0 then fEventList.Delete(x);
+       if x >= 0 then
+         fEventList.Delete(x);
     end else begin
       fOwner.CompileIfNeeded;
       y := ProcIndexOf(Value);
@@ -971,18 +1006,21 @@ begin
 end;
 
 destructor TProcObj.Destroy;
-
-var x : Integer;
-  m :TMethod;
+var
+  x : Integer;
+  m : TMethod;
 begin
-  m.Code := nil;
-  m.Data := nil;
-  If ((Method.Data <> nil) or (method.Code<> nil)) and (fOwner<>nil) and assigned(fOwner) then begin
+  If ((Method.Data <> nil) or (method.Code<> nil)) and (fOwner<>nil) then
+  begin
+    m.Code := nil;
+    m.Data := nil;
     for x := 0 to fOwner.MethodCount-1 do begin
-      If (name = fOwner.Methods[x].ProcName) and assigned(fOwner.Methods[x].Instance) then begin
+      If (name = fOwner.Methods[x].ProcName) and assigned(fOwner.Methods[x].Instance) then
+      begin
         Try
           SetMethodProp(fOwner.Methods[x].Instance, fOwner.Methods[x].PropName,m);
-        except; end;
+        except;
+        end;
       end;
     end;
   end;
@@ -995,7 +1033,7 @@ var
   x : Integer;
 begin
   If FName <> Value then begin
-    If fName<>'' then begin
+    If fName <> '' then begin
       for x := 0 to fOwner.MethodCount-1 do begin
         If Fname = fOwner.Methods[x].ProcName then begin
           fOwner.Methods[x].ProcName := Value;
