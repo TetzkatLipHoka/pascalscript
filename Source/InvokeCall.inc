@@ -41,6 +41,8 @@ type
     DataInterface: TArray<TArray<IInterface>>;
     //Zero-padded copies of sets Delphi keeps wider than PS does
     DataSet: TArray<TArray<Byte>>;
+    //A method passed by reference, Win64
+    DataMethod: TArray<TArray<TMethod>>;
   end;
   POpenArrayData = ^TOpenArrayData;
 
@@ -51,6 +53,9 @@ type
 //and the Delphi size of the native set type a PS set export maps to: a type
 //with the same name and size if there is one, otherwise the same name at
 //Delphi's size. nil when RTTI has no such type.
+type
+  TPSAnyMethod = procedure of object;
+
 function FindNativeSetType(const AExportName: string; APSByteSize: Integer; out ASize: Integer): PTypeInfo;
 var
   ctx: TRttiContext;
@@ -82,7 +87,6 @@ var
   i: Integer;
   arr: TArray<TValue>;
   arr_varrec: TArray<TVarRec>;
-  procPtr: PPSVariantProcPtr;
   method: TMethod;
   ctx: TRttiContext;
   methodValue: TValue;
@@ -393,6 +397,14 @@ begin
                  aValues := aValues + [TValue.From<Pointer>(@arr_varrec[0])];
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
                end;
+               btRecord, btStaticArray: begin
+                 //the elements lie in place, in the script's layout, as the classic layers pass them
+                 if l_high >= 0 then
+                   aValues := aValues + [TValue.From<Pointer>(PSGetArrayField(aValue^, 0).Dta)]
+                 else
+                   aValues := aValues + [TValue.From<Pointer>(nil)];
+                 aValues := aValues + [TValue.From<NativeInt>(l_high)];
+               end;
              else
               Result := False;
               exit;
@@ -437,23 +449,24 @@ begin
       //21
       btProcPtr:
         begin
-          procPtr := PPSVariantProcPtr(Pointer(IPointer(aValue^.dta) - SizeOf(TPSVariant)));
-          if procPtr^.ProcNo <> 0 then
-            method := MKMethod(aSelf, procPtr^.ProcNo)
-          else begin
-            method.Data := procPtr^.Self;
-            method.Code := procPtr^.Ptr;
-          end;
+          //not through TPSVariantProcPtr: it is packed, so on Win64 its Self is not where the
+          //runtime keeps it (ProcNo is followed by pointer-aligned slots)
+          method := ProcPtrToMethod(aSelf, aValue^.dta);
 
-          Result := False;
-          for rttiType in ctx.GetTypes do
-            if (rttiType.TypeKind = tkMethod) and (rttiType.Name.ToUpper = String(aValue^.aType.ExportName)) then
-            begin
-              TValue.Make(@method, rttiType.Handle, methodValue);
-              aValues := aValues + [methodValue];
-              Result := True;
-              Break;
-            end;
+          {$IFDEF CPUX64}
+          //Win64 passes a method by reference (PassByRef in System.Rtti), and Invoke
+          //takes its arguments as they reach the call
+          aOpenArrayData^.DataMethod := aOpenArrayData^.DataMethod + [[]];
+          SetLength(aOpenArrayData^.DataMethod[High(aOpenArrayData^.DataMethod)], 1);
+          aOpenArrayData^.DataMethod[High(aOpenArrayData^.DataMethod)][0] := method;
+          aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataMethod[High(aOpenArrayData^.DataMethod)][0])];
+          {$ELSE}
+          //Only the method's two pointers travel, the same for every method type: any
+          //type info does, so a type the linker dropped from the RTTI no longer stops the call
+          TValue.Make(@method, TypeInfo(TPSAnyMethod), methodValue);
+          aValues := aValues + [methodValue];
+          {$ENDIF}
+          Result := True;
         end;
       //22
       btStaticArray:                     aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
