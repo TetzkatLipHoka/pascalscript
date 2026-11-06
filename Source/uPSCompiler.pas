@@ -11691,6 +11691,57 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       Result := NewVar;
     end; // ReadFactor
 
+    { a literal >= 0 counts as unsigned beside an unsigned operand, as in Delphi }
+    function IsNonNegativeConst(aVal: TPSValue): Boolean;
+    begin
+      Result := False;
+      if (aVal is TPSValueData) and (TPSValueData(aVal).Data <> nil) then
+        case TPSValueData(aVal).Data^.FType.BaseType of
+          btS8: Result := TPSValueData(aVal).Data^.ts8 >= 0;
+          btS16: Result := TPSValueData(aVal).Data^.ts16 >= 0;
+          btS32: Result := TPSValueData(aVal).Data^.ts32 >= 0;
+        end;
+    end;
+
+    { the type two integer operands are computed in, as in Delphi: Integer up to 32 bits, a Cardinal
+      stays one with an unsigned operand and goes to Int64 with a signed one, a 64-bit operand wins,
+      and the product of two narrow unsigned operands is a Cardinal.
+      Keeping the left type gave 188 for a Byte 100 * 7 and 253 for a Byte 10 div -3 }
+    function IntResultType(t1, t2: TPSType; p1, p2: TPSValue; aCmd: TPSBinOperatorType): TPSType;
+    var
+      lBase, b1, b2: TPSBaseType;
+    begin
+      b1 := t1.BaseType;
+      b2 := t2.BaseType;
+      if IsNonNegativeConst(p1) then
+        b1 := btU8;
+      if IsNonNegativeConst(p2) then
+        b2 := btU8;
+      {$IFNDEF PS_NOUINT64}
+      if (b1 = btU64) or (b2 = btU64) then
+        lBase := btU64
+      else
+      {$ENDIF}
+      {$IFNDEF PS_NOINT64}
+      if (b1 = btS64) or (b2 = btS64) or
+        ((b1 = btU32) and (b2 in [btS8, btS16, btS32])) or
+        ((b2 = btU32) and (b1 in [btS8, btS16, btS32])) then
+        lBase := btS64
+      else
+      {$ENDIF}
+      if (b1 = btU32) or (b2 = btU32) or
+        ((aCmd = otMul) and (b1 in [btU8, btU16]) and (b2 in [btU8, btU16])) then
+        lBase := btU32
+      else
+        lBase := btS32;
+      if lBase = t1.BaseType then
+        Result := t1
+      else if lBase = t2.BaseType then
+        Result := t2
+      else
+        Result := at2ut(FindBaseType(lBase));
+    end;
+
     function GetResultType(p1, P2: TPSValue; Cmd: TPSBinOperatorType): TPSType;
     var
       pp, t1, t2: PIFPSType;
@@ -11750,7 +11801,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
             else if (t2.BaseType = btEnum) and IsIntType(t1.BaseType) then
               Result := t2
             else if IsIntType(t1.BaseType) and IsIntType(t2.BaseType) then
-              Result := t1
+              Result := IntResultType(t1, t2, p1, p2, Cmd)
             else if IsIntRealType(t1.BaseType) and
               IsIntRealType(t2.BaseType) then
             begin
@@ -11806,7 +11857,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
 {$ENDIF}
             end
             else if IsIntType(t1.BaseType) and IsIntType(t2.BaseType) then begin
-              Result := t1;
+              Result := IntResultType(t1, t2, p1, p2, Cmd);
 {$IFDEF PS_DELPHIDIV}
               if Cmd = otDiv then
                 result := FindBaseType(btExtended);
@@ -11843,7 +11894,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               (isIntType(t1.BaseType))) then
               Result := t2
             else if IsIntType(t1.BaseType) and IsIntType(t2.BaseType) then
-              Result := t1
+              Result := IntResultType(t1, t2, p1, p2, Cmd)
             else if IsBoolean(t1) and IsBoolean(t2) and (t1 <> t2) then
               { two different Boolean types combine by their truths (DoBinCalc): a Boolean, as in Delphi }
               Result := FDefaultBoolType
@@ -11954,7 +12005,12 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               (isIntType(t1.BaseType))) then
               Result := t2
             else if IsIntType(t1.BaseType) and IsIntType(t2.BaseType) then
-              Result := t1;
+            begin
+              if Cmd = otMod then
+                Result := IntResultType(t1, t2, p1, p2, Cmd)
+              else { a shift is computed in the left operand's type, the count does not widen it }
+                Result := IntResultType(t1, t1, p1, p1, Cmd);
+            end;
           end;
         otGreater, otLess, otGreaterEqual, otLessEqual: { >=, <=, >, <}
           begin
