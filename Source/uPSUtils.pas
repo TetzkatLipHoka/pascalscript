@@ -1320,6 +1320,8 @@ begin
   Result := S;
   if Length(Result) > 0 then
   begin
+    { the cast below does not make the text unique: S's other references would change too }
+    UniqueString(Result);
     p := TbtPChar(Result);
     while p^ <> #0 do
     begin
@@ -1348,6 +1350,8 @@ begin
   Result := S;
   if Length(Result) > 0 then
   begin
+    { the cast below does not make the text unique: S's other references would change too }
+    UniqueString(Result);
     p := TbtPChar(Result);
     while p^ <> #0 do
     begin
