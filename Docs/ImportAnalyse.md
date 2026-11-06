@@ -726,6 +726,36 @@ als Notbehelf für einfache Units. Zwischenstand nach jeder Schicht ist nutzbar 
 
 Sinnvolle Reihenfolge: Math -> DateUtils -> Masks -> IniFiles -> Hash.
 
+### 5.7 Vergleichsfall: Dlluminator / CImporter (tinyBigGAMES, Apache-2.0)
+
+Nur gelesen (README, Quelltext-Gliederung von `Dlluminator.CImporter.pas`, 4388 Zeilen), nicht gebaut oder ausgeführt. Das Projekt besteht aus
+zwei Teilen: einem Win64-Lader für DLLs aus dem Speicher (`Dlluminator.pas`, Haken auf `LdrGetDllHandle`/`LdrLoadDll`) und **CImporter**, der
+**C-Header** mit dem mitgelieferten tinycc vorverarbeitet, parst und daraus **Delphi-Importunits für DLLs** erzeugt (`external`, verzögert,
+oder Laden aus eingebetteter Ressource). Es ist also kein Delphi-Unit -> PascalScript-Importer, und seine Eingabesprache hat keine Klassen,
+Properties, Überladungen, Default-Parameter, Sichtbarkeit oder Versionen, also genau die Dinge, an denen unsere Aufgabe hängt.
+
+Übertragbar ist die **Architektur**, nicht der Code:
+
+* Lexer -> rekursiver Parser -> **Modellsätze** (`TDlmCStructInfo`, `TDlmCEnumInfo`, `TDlmCFunctionInfo`, `TDlmCTypedefInfo`, `TDlmCDefineInfo`)
+  -> getrennte Erzeuger. Das ist die Aufteilung, die 5.6 für den Neubau vorschlägt und die `ParserU` nicht hat.
+* **Regeltabelle als Konfiguration** (TOML je Bibliothek: ausgeschlossene Typen/Funktionen, Umbenennungen, zusätzliche `uses`, Texteinschübe),
+  reproduzierbar eingecheckt: das ist das Feld "Behandlung" je Deklaration aus 4.3 und 5.6.
+* **Mehrere Ausgabeformen aus einem Modell** (fünf Bindungsarten): entspricht `uPSC_`/`uPSR_` gegen `uPSI_` aus einem Modell.
+* **Enums als `Cardinal` + Konstanten**: dieselbe Lösung wie unsere Wrapper-Zeile 12 (Aufzählung mit Werten), hier an realen Bibliotheken erprobt.
+* Ein **echter Präprozessor vor dem Parser** löst Makros und Bedingungen sauber. Für Pascal gibt es kein Gegenstück; unser Ersatz ist die
+  Bedingungsauswertung je Version (`passcan.cond_filter`, 2.4) oder die RTTI als "fragen, was der Compiler weiß" (Abschnitt 1, 99,8 %).
+
+Nicht übertragbar: der Speicherlader (nur Win64, Eingriffe in ntdll, kein Win32/FPC/Linux; die Hauptlinie hier ist Win32+Win64 und
+HostApp hat eigene Speicherlade-Erfahrung); die C-Typabbildung (`char` -> `UTF8Char`, `void*` -> `Pointer`) hilft für Delphi-Quellen nicht.
+
+Wo es **für PascalScript nützlich** sein könnte: wenn Scripts C-Bibliotheken (raylib, SDL) aufrufen sollen. PascalScript importiert DLL-Funktionen
+selbst (`uPSC_dll`/`uPSR_dll`, `external`-Deklarationen im Script); ein CImporter-artiger Erzeuger könnte statt Delphi-Units die
+PS-Deklarationen liefern (Funktionen mit Aufrufkonvention, Records, Aufzählungen als Konstanten). Typisierte Zeiger und Unions sind in PS
+abgelehnt (4.1), müssten also auf `Pointer` bzw. flache Records abgebildet werden. Das ist ein **eigenes, kleines Vorhaben neben dem
+Delphi-Import** (C-Bibliotheken statt RTL/VCL) und nicht Teil der Wellenplanung; ein Wegwerf-Versuch (ein Header, z. B. zlib oder raylib, nach
+PS-Deklarationen, außerhalb des Repos) würde in wenigen Tagen zeigen, ob es trägt. Die Lizenz (Apache-2.0, GitHub zeigt wegen des
+Copyright-Vorspanns "Other") erlaubt Wiederverwendung mit Namensnennung; die Frage ist hier nicht Recht, sondern Passung.
+
 ## 6. Stufenplan
 
 Die Versionsspanne je Unit steht in Anhang A (Spalte "Spanne"). Reihenfolge ergibt sich aus Abhängigkeiten und Nutzen; "wie" = `gen` Importer plausibel, `wrap` handgeschriebener
