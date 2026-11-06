@@ -439,6 +439,7 @@ class Scanner:
                     cnt += 1
             ent['kind'] = 'enum'
             ent['items'] = cnt
+            ent['explicit'] = any(self.tk(m) == '=' for m in range(i + 1, k - 1))
             sink.append(ent)
             return self.skip_stmt(k)
         if x == 'set':
@@ -457,8 +458,18 @@ class Scanner:
             return self.absorb_directives(j)
         elif x == 'file':
             ent['kind'] = 'file'
+        j = self.skip_stmt(i)
+        if ent['kind'] == 'alias':
+            d = 0
+            for m in range(i, j):
+                if self.tk(m) in ('(', '['):
+                    d += 1
+                elif self.tk(m) in (')', ']'):
+                    d -= 1
+                elif self.tk(m) == '..' and d == 0:
+                    ent['subrange'] = True
         sink.append(ent)
-        return self.skip_stmt(i)
+        return j
 
     def skip_after_end(self, j):
         # j at 'end' (or beyond); skip 'end' and trailing ';' / directives
@@ -760,6 +771,26 @@ def summarize(u):
         cc = Counter(m['name'].lower() for m in t['members'] if m['k'] in ROUTINE_KW)
         ov += sum(v for v in cc.values() if v > 1)
     s['overload_methods'] = ov
+    # additional language-feature counters (for the PascalScript limits table)
+    allm = [m for t in types for m in t['members'] if m['k'] in ROUTINE_KW]
+    s['static_methods'] = sum(1 for m in allm if m.get('static')) +         sum(1 for r in u['routines'] if r.get('static'))
+    s['static_props'] = sum(1 for m in members if m['k'] == 'property' and m.get('static'))
+    s['class_fields'] = sum(1 for m in members if m['k'] == 'field' and m.get('static'))
+    s['enums'] = kinds.get('enum', 0)
+    s['enum_explicit'] = sum(1 for t in types if t['kind'] == 'enum' and t.get('explicit'))
+    s['subrange'] = sum(1 for t in types if t.get('subrange'))
+    s['variant_records'] = sum(1 for t in types if t.get('variant'))
+    s['records'] = kinds.get('record', 0)
+    s['nested_types'] = sum(len(t.get('nested', [])) for t in types)
+    s['interfaces'] = kinds.get('interface', 0)
+    s['classes'] = kinds.get('class', 0)
+    s['events'] = sum(1 for t in types if t['kind'] == 'proctype' and t.get('ofobject'))
+    s['proctypes'] = kinds.get('proctype', 0)
+    s['pointer_types'] = kinds.get('pointer', 0)
+    s['exception_classes'] = sum(1 for t in types if t['kind'] == 'class' and
+                                 any(b.lower() in ('exception',) or (b[:1] == 'E' and b[1:2].isupper()) for b in t['bases']))
+    s['methods_all'] = len(allm) + len(u['routines'])
+    s['props_all'] = s['props_pub']
     return s
 
 

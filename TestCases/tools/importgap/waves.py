@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """waves.py - the staged plan as data, joined with the measured feasibility.
 
-    python waves.py <feasibility.tsv> [detail]
+    python waves.py <feasibility.tsv> [detail [versions.tsv]]
 
 The wave assignment and the 'how' column are JUDGEMENT (see Docs/ImportAnalyse.md
 section 5); everything else comes from feasibility.tsv.  Prints Markdown tables
@@ -9,8 +9,12 @@ and a summary per wave: units, declarations, estimated generated lines
 (declarations x 3.85, the median of generator output measured on compile-OK
 units; the hand-written repo units run at about 4.9 lines per registered entry).
 """
+import os
 import sys
 import csv
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import inventory  # noqa: E402
 
 LINES_PER_DECL = 3.85
 
@@ -100,14 +104,18 @@ EXCLUDE = [
 ]
 
 
-def main(path, detail=False):
+def main(path, detail=False, versions=None):
+    vers = {}
+    if versions:
+        for r in csv.DictReader(open(versions, encoding='utf-8'), delimiter=chr(9)):
+            vers[inventory.short_key(r['unit']).lower()] = r
     rows = {r['unit'].lower(): r for r in csv.DictReader(open(path, encoding='utf-8'), delimiter=chr(9))}
     known = set(rows)
     tot_u = tot_d = 0
     for w, (define, units) in WAVES.items():
         print('\n### Wave %d  (%s)\n' % (w, define))
         if detail:
-            print('| unit | how | decls | win | first | missing importers (deps) | gen/anon/recm/cref/defp/ovl |')
+            print('| unit | how | decls | Spanne (Quellen) | API-Änderungen (neu/entfallen) | missing importers (deps) | gen/anon/recm/cref/defp/ovl |')
             print('|---|---|---|---|---|---|---|')
         else:
             print('| unit | how | decls | classes | note |')
@@ -125,8 +133,11 @@ def main(path, detail=False):
             dec = ('%d (plan %d)' % (d, planned)) if planned != d else str(d)
             if detail:
                 deps = [x for x in r['deps_missing'].split(',') if x in known and x != u.lower()]
+                v = vers.get(inventory.short_key(r['full']).lower(), {})
+                span = ('D%s-%s%s' % (v['first'], v['last'], '' if v['contiguous'] == 'Y' else ' (Lücke)')) if v else r['first']
+                chg = ('+%s/-%s' % (v['introduced_after_first'], v['removed_before_last'])) if v else ''
                 print('| %s | %s | %s | %s | %s | %s | %s/%s/%s/%s/%s/%s |' % (
-                    u, how, dec, r['win'] or '', r['first'], ', '.join(deps),
+                    u, how, dec, span, chg, ', '.join(deps),
                     r['gen'], r['anon'], r['recm'], r['cref'], r['defp'], r['ovl']))
             else:
                 print('| %s | %s | %s | %s | %s |' % (u, how, dec, r['classes'], note))
@@ -140,4 +151,4 @@ def main(path, detail=False):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == 'detail')
+    main(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == 'detail', sys.argv[3] if len(sys.argv) > 3 else None)
