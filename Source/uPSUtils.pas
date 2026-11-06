@@ -743,6 +743,9 @@ function BoolToTxt(B: Boolean): string; {$ifdef INLINE_SUPPORT} inline; {$endif}
 { locale-independent float parsing ('.' decimal separator) for the script
   builtin StrToFloat; raises on invalid input (upstream helper) }
 function StrToFloat(const s: TbtString): Extended;
+{ Always use a dot as decimal separator, like StrToFloat expects }
+function FloatToStr(E: Extended): TbtString;
+function CurrToStr(C: Currency): TbtString;
 
 implementation
 
@@ -772,6 +775,42 @@ begin
   {$ENDIF}
   Val(string(s), Result, i);
   if i <> 0 then raise Exception.Create(RPS_InvalidFloat);
+end;
+
+{$IFDEF FPC}{$DEFINE PS_HAVEFORMATSETTINGS}{$ENDIF}
+{$IFDEF DELPHIXEUP}{$DEFINE PS_HAVEFORMATSETTINGS}{$ENDIF}
+
+{$IFDEF PS_HAVEFORMATSETTINGS}
+var
+  DotFormatSettings: TFormatSettings;
+{$ENDIF}
+
+function FloatToStr(E: Extended): TbtString;
+{$IFNDEF PS_HAVEFORMATSETTINGS}
+var
+  s: tbtstring;
+{$ENDIF}
+begin
+{$IFDEF PS_HAVEFORMATSETTINGS}
+  Result := TbtString(SysUtils.FloatToStr(E, DotFormatSettings));
+{$ELSE}
+  Str(e:0:12, s);
+  Result := s;
+{$ENDIF}
+end;
+
+function CurrToStr(C: Currency): TbtString;
+{$IFNDEF PS_HAVEFORMATSETTINGS}
+var
+  s: tbtstring;
+{$ENDIF}
+begin
+{$IFDEF PS_HAVEFORMATSETTINGS}
+  Result := TbtString(SysUtils.CurrToStr(C, DotFormatSettings));
+{$ELSE}
+  Str(c:0:4, s);
+  Result := s;
+{$ENDIF}
 end;
 
 {$IFDEF VER130}
@@ -2075,4 +2114,13 @@ begin
 
 end;
 
+{$IFDEF PS_HAVEFORMATSETTINGS}
+initialization
+  DotFormatSettings := {$IFDEF FPC}DefaultFormatSettings{$ELSE}FormatSettings{$ENDIF};
+  { Always use a dot, like Str and Val do }
+  DotFormatSettings.DecimalSeparator := '.';
+  { FPC's FloatToStr and CurrToStr use ThousandSeparator to decide whether to remove
+    a minus sign. #0 never occurs in their output, so then it has no effect, like with Str. }
+  DotFormatSettings.ThousandSeparator := #0;
+{$ENDIF}
 end.
