@@ -521,7 +521,7 @@ type
     CopyLen: Integer;
   end;
 
-function TPSExec.InnerfuseCall(_Self, Address: Pointer; CallingConv: TPSCallingConvention; Params: TPSList; res: PPSVariantIFC): Boolean;
+function TPSExec.PlatformInnerfuseCall(_Self, Address: Pointer; CallingConv: TPSCallingConvention; Params: TPSList; res: PPSVariantIFC): Boolean;
 var SysCalConv : TCallConv;
     Args: TArray<TValue>;
     old_Args: TArray<TValue>;
@@ -611,6 +611,20 @@ begin
         {$IFNDEF PS_NOINT64}, bts64{$ENDIF}
         {$IFNDEF PS_NOUINT64}, btU64{$ENDIF}:
           begin
+            { a var open array is two values, as x86.inc and x64.inc pass it: the elements
+              in place and the high bound; an array of const is built apart, by value }
+            if (fvar.aType.BaseType = btArray) and (Copy(fvar.aType.ExportName, 1, 10) = '!OPENARRAY') then
+            begin
+              if TPSTypeRec_Array(fvar.aType).ArrayType.BaseType = btPointer then
+              begin
+                if not PSVariantIFCToTValue(fvar, Args, old_Args, old_Args2, @OpenArrayData, Self) then Exit;
+              end else
+              begin
+                Args := Args + [TValue.From<Pointer>( Pointer(fvar.dta^) )];
+                Args := Args + [TValue.From<NativeInt>( PSDynArrayGetLength(Pointer(fvar.dta^), fvar.aType) - 1 )];
+              end;
+              Continue;
+            end;
             // the callee may overwrite P-Char slots (directly or inside
             // records/static arrays); borrow their ownership around the call
             PSBorrowPCharOwnership(fvar.aType, fvar.dta, BorrowList);
@@ -650,9 +664,9 @@ begin
       //5,6
       btU32, btS32:            PCardinal(res.dta)^ := Cardinal(Invoke(Address,Args,SysCalConv,TypeInfo(Cardinal),IsStatic).AsInteger);
       //7
-      btSingle:                PSingle(res.dta)^ := Single(Invoke(Address,Args,SysCalConv,TypeInfo(Single),IsStatic).AsExtended);
+      btSingle:                PSingle(res.dta)^ := Invoke(Address,Args,SysCalConv,TypeInfo(Single),IsStatic).AsExtended;
       //8
-      btDouble:                PDouble(res.dta)^ := Double(Invoke(Address,Args,SysCalConv,TypeInfo(Double),IsStatic).AsExtended);
+      btDouble:                PDouble(res.dta)^ := Invoke(Address,Args,SysCalConv,TypeInfo(Double),IsStatic).AsExtended;
       //9
       btExtended:              PExtended(res.dta)^ := Extended(Invoke(Address,Args,SysCalConv,TypeInfo(Extended),IsStatic).AsExtended);
       //10

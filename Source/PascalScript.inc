@@ -98,7 +98,9 @@ Defines:
 //  {$warn 4081 off}  // FPC: Hint: Converting the operands to "$1" before doing the multiply could prevent overflow errors.
 //  {-warn 5057 off}  // FPC: Hint: Local variable "$1" does not seem to be initialized  
 {$ELSE !FPC}
-  {$IFDEF DELPHI2005UP}
+  { Delphi 2005 and 2006 stop with an internal error on a class derived directly from one that a run-time
+    library unit the declaring unit uses has a class helper for, so they take the procedure form, as Delphi 7 does }
+  {$IFDEF DELPHI2007UP}
     {$DEFINE class_helper_present}
   {$ENDIF}
 

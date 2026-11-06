@@ -148,7 +148,7 @@ asmcall_end:
   ldmea  r11,{r4,r5,r6,r7,r8,r9,r10,r11,r13,r15}
 end;
 
-function TPSExec.InnerfuseCall(_Self, Address: Pointer; CallingConv: TPSCallingConvention; Params: TPSList; res: PPSVariantIFC): Boolean;
+function TPSExec.PlatformInnerfuseCall(_Self, Address: Pointer; CallingConv: TPSCallingConvention; Params: TPSList; res: PPSVariantIFC): Boolean;
 var
   rint: Trint;      { registers r0 to r3 }
   rfloat: Trfloat;    { registers f0 to f3 }
@@ -332,7 +332,7 @@ begin
                                            addfloat(fvar.dta, 1);
                                          {$else}
                    addgen(dword(psingle(fvar.dta)^));
-                 {$endif}
+                 {$IFEND}
           btDouble, btExtended:                {$if defined(FPUFPA) or defined(FPC_abi_eabihf)}
                                            addfloat(fvar.dta, 2);
                                          {$else}
@@ -344,7 +344,7 @@ begin
                      addgen(hi(qword(pdouble(fvar.dta)^)));
                      {$ENDIF}
              end;
-                 {$endif}
+                 {$IFEND}
           btPChar, btPAnsiChar:                if ppointer(fvar.dta)^ = nil
                                                  then addgen(dword(@EmptyPchar))
                                                  else addgen(dword(ppointer(fvar.dta)^));
