@@ -92,7 +92,18 @@ RES = {
         0: """    property Defines: TStringList read FDefines write SetDefines;
     property Compiler : TPSPascalCompiler read fCompiler write fCompiler;
 """,
-        1: 'o',
+        # their ci := FPos makes the line-break prefix of vizit0r superfluous; ours kept the old row start
+        1: """        { from its first character: a token that starts with a line break
+          follows a // comment }
+        ci := FPos;
+        while not
+          {$if declared(CharInSet)}
+          CharInSet(FText[ci],   [#0,'{', '(', '''', '/'])
+          {$else}
+          (         FText[ci] in [#0,'{', '(', '''', '/'])
+          {$ifend}
+          do
+""",
         2: """{ the place of the first blank in aText -- a space, a tab, a line break or
   any other character up to a space -- or 0 }
 function _BlankPos(const aText: tbtstring): Longint;
