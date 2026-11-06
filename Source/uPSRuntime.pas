@@ -14852,6 +14852,11 @@ begin
       exit;
     end;
     n2 := CreateHeapVariant(Caller.FindType2(btPChar));
+    {$IFNDEF PS_NOWIDESTRING}
+    { with native strings a script has no btPChar type; the wide one carries the pointer just as well }
+    if n2 = nil then
+      n2 := CreateHeapVariant(Caller.FindType2(btPWideChar));
+    {$ENDIF}
     if n2 = nil then
     begin
       Result := False;

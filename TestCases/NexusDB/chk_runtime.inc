@@ -554,6 +554,23 @@ begin
   WantNoLeak(DoStoredRaise);
 end;
 
+procedure DoEventRead;
+var
+  Err: string;
+begin
+  { no event is assigned here: the series deliberately never frees the record behind a method made
+    from a script routine (PFree), so an event that outlives the script is refused instead of crashing }
+  RunSrc(Q('var sl: TStringList; e: TNotifyEvent; ' +
+    'begin sl := TStringList.Create; e := sl.OnChange; sl.Free; end.'), Err);
+end;
+
+procedure ChkEventReadLeak;
+begin
+  { this tree: the read helper's carrier variant owns no text, also where it is a btPWideChar }
+  GHosts := [hClasses];
+  WantNoLeak(DoEventRead);
+end;
+
 { -- table ----------------------------------------------------------------- }
 
 { R with the holder object as the script's first global H }
@@ -697,4 +714,5 @@ begin
   P('published event read and written back stays', ChkPublishedEventWriteBack);
   P('stored native method that raises reaches the except', ChkStoredRaises);
   P('stored native method that raises does not leak', ChkStoredRaiseLeak);
+  P('event property read does not leak', ChkEventReadLeak);
 end;

@@ -357,6 +357,12 @@ begin
                  SetLength(elemTypes, l_high + 1);
                  for i := 0 to l_high do begin
                    elemIFC := PSGetArrayField(aValue^, i);
+                   if elemIFC.aType = nil then begin
+                     //an unset element of a script array goes as the classic layers pass it: a nil pointer
+                     elemTypes[i] := btPointer;
+                     arr := arr + [TValue.From<Pointer>(nil)];
+                     Continue;
+                   end;
                    elemTypes[i] := elemIFC.aType.BaseType;
                    if not PSVariantIFCToTValue(@elemIFC, arr, aValues1, aValues2, aOpenArrayData, aSelf) then begin
                      Result := False;
