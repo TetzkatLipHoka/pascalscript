@@ -1,8 +1,8 @@
 unit uPSR_SysUtils;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   uPSRuntime;
@@ -119,11 +119,17 @@ begin
   S.RegisterDelphiFunction( @ByteToCharLen, 'ByteToCharLen', cdRegister );
   S.RegisterDelphiFunction( @CharToByteLen, 'CharToByteLen', cdRegister );
   S.RegisterDelphiFunction( @ByteToCharIndex, 'ByteToCharIndex', cdRegister );
+  {$IF Declared(CharToByteIndex)}
   S.RegisterDelphiFunction( @CharToByteIndex, 'CharToByteIndex', cdRegister );
+  {$IFEND}
   S.RegisterDelphiFunction( @StrCharLength, 'StrCharLength', cdRegister );
   S.RegisterDelphiFunction( @StrNextChar, 'StrNextChar', cdRegister );
+  {$IF Declared(CharLength)}
   S.RegisterDelphiFunction( @CharLength, 'CharLength', cdRegister );
+  {$IFEND}
+  {$IF Declared(NextCharIndex)}
   S.RegisterDelphiFunction( @NextCharIndex, 'NextCharIndex', cdRegister );
+  {$IFEND}
   S.RegisterDelphiFunction( @IsPathDelimiter, 'IsPathDelimiter', cdRegister );
   S.RegisterDelphiFunction( @IsDelimiter, 'IsDelimiter', cdRegister );
   S.RegisterDelphiFunction( @IncludeTrailingPathDelimiter, 'IncludeTrailingPathDelimiter', cdRegister );
@@ -155,7 +161,9 @@ begin
   S.RegisterDelphiFunction( @FileGetDate, 'FileGetDate', cdRegister );
   S.RegisterDelphiFunction( @FileSetDate, 'FileSetDate', cdRegister );
   S.RegisterDelphiFunction( @FileIsReadOnly, 'FileIsReadOnly', cdRegister );
+  {$IF Declared(FileSetReadOnly)}
   S.RegisterDelphiFunction( @FileSetReadOnly, 'FileSetReadOnly', cdRegister );
+  {$IFEND}
   S.RegisterDelphiFunction( @DeleteFile, 'DeleteFile', cdRegister );
   S.RegisterDelphiFunction( @RenameFile, 'RenameFile', cdRegister );
   S.RegisterDelphiFunction( @ChangeFileExt, 'ChangeFileExt', cdRegister );
@@ -238,7 +246,9 @@ begin
   S.RegisterDelphiFunction( @TryStrToInt64, 'TryStrToInt64', cdRegister );
 
   S.RegisterDelphiFunction( @LoadStr, 'LoadStr', cdRegister );
+  {$IF Declared(FmtLoadStr)}
   S.RegisterDelphiFunction( @FmtLoadStr, 'FmtLoadStr', cdRegister );
+  {$IFEND}
   S.RegisterDelphiFunction( @FileOpen, 'FileOpen', cdRegister );
   S.RegisterDelphiFunction( @FileCreate, 'FileCreate', cdRegister );
   S.RegisterDelphiFunction( @FileCreate, 'FileCreateA', cdRegister );
@@ -266,9 +276,11 @@ begin
   S.RegisterDelphiFunction( @IntToHex, 'Int64ToHex', cdRegister );
   S.RegisterDelphiFunction( @IntToHex, 'UInt64ToHex', cdRegister );
   S.RegisterDelphiFunction( @IntToHex, 'UInt64ToHexD', cdRegister );
+  {$IF Declared(StrToUInt)} // public from 10.2
   S.RegisterDelphiFunction( @StrToUInt, 'StrToUInt', cdRegister );
   S.RegisterDelphiFunction( @StrToUIntDef, 'StrToUIntDef', cdRegister );
   S.RegisterDelphiFunction( @TryStrToUInt, 'TryStrToUInt', cdRegister );
+  {$IFEND}
   S.RegisterDelphiFunction( @StrToUInt64Def, 'StrToUInt64Def', cdRegister );
   S.RegisterDelphiFunction( @TryStrToUInt64, 'TryStrToUInt64', cdRegister );
   S.RegisterDelphiFunction( @IsRelativePath, 'IsRelativePath', cdRegister );

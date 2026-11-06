@@ -1,8 +1,8 @@
 unit uPSC_SysUtils;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   uPSCompiler, uPSUtils;
@@ -62,8 +62,12 @@ begin
   S.AddConstant('DriveDelim', tbtChar( DriveDelim ) );
   S.AddConstant('PathSep', tbtChar( PathSep ) );
 
+  {$IF Declared(DefaultTrueBoolStr)}
   S.AddConstant('DefaultTrueBoolStr', DefaultTrueBoolStr);
+  {$IFEND}
+  {$IF Declared(DefaultFalseBoolStr)}
   S.AddConstant('DefaultFalseBoolStr', DefaultFalseBoolStr);
+  {$IFEND}
 
   S.AddConstant('MinCurrency', MinCurrency);
   S.AddConstant('MaxCurrency', MaxCurrency);
@@ -214,11 +218,17 @@ begin
   s.AddDelphiFunction('function ByteToCharLen(const S: string; MaxLen: Integer): Integer;');
   s.AddDelphiFunction('function CharToByteLen(const S: string; MaxLen: Integer): Integer;');
   s.AddDelphiFunction('function ByteToCharIndex(const S: string; Index: Integer): Integer;');
+  {$IF Declared(CharToByteIndex)}
   s.AddDelphiFunction('function CharToByteIndex(const S: string; Index: Integer): Integer;');
+  {$IFEND}
   s.AddDelphiFunction('function StrCharLength(const Str: PChar): Integer;');
   s.AddDelphiFunction('function StrNextChar(const Str: PChar): PChar;');
+  {$IF Declared(CharLength)}
   s.AddDelphiFunction('function CharLength(const S: String; Index: Integer): Integer;');
+  {$IFEND}
+  {$IF Declared(NextCharIndex)}
   s.AddDelphiFunction('function NextCharIndex(const S: String; Index: Integer): Integer;');
+  {$IFEND}
   s.AddDelphiFunction('function IsPathDelimiter(const S: string; Index: Integer): Boolean;');
   s.AddDelphiFunction('function IsDelimiter(const Delimiters, S: string; Index: Integer): Boolean;');
   s.AddDelphiFunction('function IncludeTrailingPathDelimiter(const S: string): string;');
@@ -257,7 +267,9 @@ begin
   {$IFEND}
 
   s.AddDelphiFunction('function FileIsReadOnly(const FileName: string): Boolean;');
+  {$IF Declared(FileSetReadOnly)}
   s.AddDelphiFunction('function FileSetReadOnly(const FileName: string; ReadOnly: Boolean): Boolean;');
+  {$IFEND}
   s.AddDelphiFunction('function DeleteFile(const FileName: string): Boolean;');
   s.AddDelphiFunction('function RenameFile(const OldName, NewName: string): Boolean;');
   s.AddDelphiFunction('function ChangeFileExt(const FileName, Extension: string): string;');
@@ -359,10 +371,14 @@ begin
 
   {$IF CompilerVersion >= 28}
   s.AddDelphiFunction('function LoadStr(Ident: NativeUInt): string;');
+  {$IF Declared(FmtLoadStr)}
   s.AddDelphiFunction('function FmtLoadStr(Ident: NativeUInt; const Args: array of const): string;');
+  {$IFEND}
   {$ELSE}
   s.AddDelphiFunction('function LoadStr(Ident: Integer): string;');
+  {$IF Declared(FmtLoadStr)}
   s.AddDelphiFunction('function FmtLoadStr(Ident: Integer; const Args: array of const): string;');
+  {$IFEND}
   {$IFEND}
   s.AddDelphiFunction('function FileOpen(const FileName: string; Mode: LongWord): THandle;');
   s.AddDelphiFunction('function FileCreate(const FileName: string): THandle;');
@@ -398,9 +414,11 @@ begin
   s.AddDelphiFunction('function Int64ToHex(Value: Int64): string;');
   s.AddDelphiFunction('function UInt64ToHex(Value: UInt64): string;');
   s.AddDelphiFunction('function UInt64ToHexD(Value: UInt64; Digits: Integer): string;');
+  {$IF Declared(StrToUInt)} // public from 10.2
   s.AddDelphiFunction('function StrToUInt(const S: string): Cardinal;');
   s.AddDelphiFunction('function StrToUIntDef(const S: string; Default: Cardinal): Cardinal;');
   s.AddDelphiFunction('function TryStrToUInt(const S: string; out Value: Cardinal): Boolean;');
+  {$IFEND}
   s.AddDelphiFunction('function StrToUInt64Def(const S: string; const Default: UInt64): UInt64;');
   s.AddDelphiFunction('function TryStrToUInt64(const S: string; out Value: UInt64): Boolean;');
   s.AddDelphiFunction('function IsRelativePath(const Path: string): Boolean;');

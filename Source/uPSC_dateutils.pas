@@ -1,6 +1,7 @@
 { Compile time Date Time library }
 unit uPSC_DateUtils;
 
+{$I PascalScript.inc}
 interface
 
 uses
@@ -58,7 +59,7 @@ begin
   {$IFEND}
 
   S.AddConstant('DateDelta', DateDelta);
-  S.AddConstant('UnixDateDelta', UnixDateDelta);
+  S.AddConstant('UnixDateDelta', Integer(UnixDateDelta));
 
   s.AddDelphiFunction('function DateTimeToTimeStamp(DateTime: TDateTime): TTimeStamp;');
   s.AddDelphiFunction('function TimeStampToDateTime(const TimeStamp: TTimeStamp): TDateTime;');
@@ -121,7 +122,9 @@ begin
   s.AddDelphiFunction('procedure DateTimeToString(var Result: string; const Format: string; DateTime: TDateTime);');
   s.AddDelphiFunction('procedure DateTimeToStringS(var Result: string; const Format: string; DateTime: TDateTime; const AFormatSettings: TFormatSettings);');
   s.AddDelphiFunction('function FloatToDateTime(const Value: Extended): TDateTime;');
+  {$IF Declared(TryFloatToDateTime)}
   s.AddDelphiFunction('function TryFloatToDateTime(const Value: Extended; out AResult: TDateTime): Boolean;');
+  {$IFEND}
   s.AddDelphiFunction('function FileDateToDateTime(FileDate: LongInt): TDateTime;' );
   s.AddDelphiFunction('function DateTimeToFileDate(DateTime: TDateTime): LongInt;' );
 
@@ -285,8 +288,10 @@ begin
   s.AddDelphiFunction('function DateTimeToUnix(const AValue: TDateTime; AInputIsUTC: Boolean{ = True}): Int64;');
   s.AddDelphiFunction('function UnixToDateTime(const AValue: Int64; AReturnUTC: Boolean{ = True}): TDateTime;');
   {$IF CompilerVersion > 23}
+  {$IF Declared(DateTimeToMilliseconds)} // public from 10.3
   s.AddDelphiFunction('function DateTimeToMilliseconds(const ADateTime: TDateTime): Int64;');
   s.AddDelphiFunction('function TimeToMilliseconds(const ATime: TTime): Integer;');
+  {$IFEND}
   s.AddDelphiFunction('function ISO8601ToDate(const AISODate: string; AReturnUTC: Boolean{ = True}): TDateTime;');
   s.AddDelphiFunction('function TryISO8601ToDate(const AISODate: string; out Value: TDateTime; AReturnUTC: Boolean{ = True}): Boolean;');
   s.AddDelphiFunction('function DateToISO8601(const ADate: TDateTime; AInputIsUTC: Boolean{ = True}): string;');  

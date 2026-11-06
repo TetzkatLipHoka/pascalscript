@@ -1,8 +1,8 @@
 unit uPSR_dll;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   uPSRuntime, uPSUtils;

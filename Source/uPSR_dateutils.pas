@@ -1,8 +1,8 @@
 unit uPSR_DateUtils;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   SysUtils, uPSRuntime;
@@ -139,7 +139,9 @@ begin
   S.RegisterDelphiFunction(@DateTimeToString, 'DateTimeToString', cdRegister);
   S.RegisterDelphiFunction(@DateTimeToString, 'DateTimeToStringS', cdRegister);
   S.RegisterDelphiFunction(@FloatToDateTime, 'FloatToDateTime', cdRegister);
+  {$IF Declared(TryFloatToDateTime)}
   S.RegisterDelphiFunction(@TryFloatToDateTime, 'TryFloatToDateTime', cdRegister);
+  {$IFEND}
   S.RegisterDelphiFunction(@FileDateToDateTime, 'FileDateToDateTime', cdRegister);
   S.RegisterDelphiFunction(@DateTimeToFileDate, 'DateTimeToFileDate', cdRegister);
 
@@ -304,8 +306,10 @@ begin
   S.RegisterDelphiFunction(@UnixToDateTime, 'UnixToDateTime', cdRegister);
 
   {$IF CompilerVersion > 23}
+  {$IF Declared(DateTimeToMilliseconds)} // public from 10.3
   S.RegisterDelphiFunction(@DateTimeToMilliseconds, 'DateTimeToMilliseconds', cdRegister);
   S.RegisterDelphiFunction(@TimeToMilliseconds, 'TimeToMilliseconds', cdRegister);
+  {$IFEND}
   S.RegisterDelphiFunction(@ISO8601ToDate, 'ISO8601ToDate', cdRegister);
   S.RegisterDelphiFunction(@TryISO8601ToDate, 'TryISO8601ToDate', cdRegister);
   S.RegisterDelphiFunction(@DateToISO8601, 'DateToISO8601', cdRegister);  

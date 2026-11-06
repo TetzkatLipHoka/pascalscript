@@ -1,9 +1,9 @@
 { Compile time Date Time library }
 unit uPSC_Math;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   uPSCompiler, uPSUtils;
@@ -24,10 +24,18 @@ begin
   S.AddConstant( 'MaxSingle', MaxSingle );
   S.AddConstant( 'MinDouble', MinDouble );
   S.AddConstant( 'MaxDouble', MaxDouble );
+  {$IF Declared(MinExtended)}
   S.AddConstant( 'MinExtended', MinExtended );
+  {$IFEND}
+  {$IF Declared(MaxExtended)}
   S.AddConstant( 'MaxExtended', MaxExtended );
+  {$IFEND}
+  {$IF Declared(MinComp)}
   S.AddConstant( 'MinComp', MinComp );
+  {$IFEND}
+  {$IF Declared(MaxComp)}
   S.AddConstant( 'MaxComp', MaxComp );
+  {$IFEND}
   S.AddConstant( 'NaN', NaN );
   S.AddConstant( 'Infinity', Infinity );
   S.AddConstant( 'NegInfinity', NegInfinity );
@@ -64,34 +72,60 @@ begin
   s.AddDelphiFunction('function RadToCycle(const Radians: Extended): Extended;');
   s.AddDelphiFunction('function DegToRad(const Degrees: Extended): Extended;');
   s.AddDelphiFunction('function DegToGrad(const Degrees: Extended): Extended;');
+  {$IF Declared(DegToCycle)}
   s.AddDelphiFunction('function DegToCycle(const Degrees: Extended): Extended;');
+  {$IFEND}
   {$IF CompilerVersion >= 23}
   s.AddDelphiFunction('function DegNormalize(const Degrees: Extended): Extended;');
   {$IFEND}
   s.AddDelphiFunction('function GradToRad(const Grads: Extended): Extended;');
   s.AddDelphiFunction('function GradToDeg(const Grads: Extended): Extended;');
+  {$IF Declared(GradToCycle)}
   s.AddDelphiFunction('function GradToCycle(const Grads: Extended): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function CycleToRad(const Cycles: Extended): Extended;');
+  {$IF Declared(CycleToDeg)}
   s.AddDelphiFunction('function CycleToDeg(const Cycles: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(CycleToGrad)}
   s.AddDelphiFunction('function CycleToGrad(const Cycles: Extended): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function Cot(const X: Extended): Extended;');
   s.AddDelphiFunction('function Sec(const X: Extended): Extended;');
   s.AddDelphiFunction('function Csc(const X: Extended): Extended;');
   s.AddDelphiFunction('function Cosh(const X: Extended): Extended;');
   s.AddDelphiFunction('function Sinh(const X: Extended): Extended;');
   s.AddDelphiFunction('function Tanh(const X: Extended): Extended;');
+  {$IF Declared(CotH)}
   s.AddDelphiFunction('function CotH(const X: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(SecH)}
   s.AddDelphiFunction('function SecH(const X: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(CscH)}
   s.AddDelphiFunction('function CscH(const X: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(ArcCot)}
   s.AddDelphiFunction('function ArcCot(const X: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(ArcSec)}
   s.AddDelphiFunction('function ArcSec(const X: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(ArcCsc)}
   s.AddDelphiFunction('function ArcCsc(const X: Extended): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function ArcCosh(const X: Extended): Extended;');
   s.AddDelphiFunction('function ArcSinh(const X: Extended): Extended;');
   s.AddDelphiFunction('function ArcTanh(const X: Extended): Extended;');
+  {$IF Declared(ArcCotH)}
   s.AddDelphiFunction('function ArcCotH(const X: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(ArcSecH)}
   s.AddDelphiFunction('function ArcSecH(const X: Extended): Extended;');
+  {$IFEND}
+  {$IF Declared(ArcCscH)}
   s.AddDelphiFunction('function ArcCscH(const X: Extended): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function LnXP1(const X: Extended): Extended;');
   s.AddDelphiFunction('function Log10(const X: Extended): Extended;');
   s.AddDelphiFunction('function Log2(const X: Extended): Extended;');
@@ -102,7 +136,9 @@ begin
   s.AddDelphiFunction('function Ldexp(const X: Extended; const P: Integer): Extended;');
   s.AddDelphiFunction('function Ceil(const X: Extended): Integer;');
   s.AddDelphiFunction('function Floor(const X: Extended): Integer;');
+  {$IF Declared(Poly)}
   s.AddDelphiFunction('function Poly(const X: Extended; const Coefficients: array of Extended): Extended;');
+  {$IFEND}
   {$IF CompilerVersion < 22}
   s.AddDelphiFunction('function Mean(const Data: array of Double): Extended;');
   s.AddDelphiFunction('function Sum(const Data: array of Double): Extended;');
@@ -191,18 +227,32 @@ begin
   {$ELSE}
   s.AddDelphiFunction('function SimpleRoundTo(const AValue: Extended; const ADigit: ShortInt{TRoundToRange = -2}): Extended;');
   {$IFEND}
+  {$IF Declared(DoubleDecliningBalance)}
   s.AddDelphiFunction('function DoubleDecliningBalance(const Cost, Salvage: Extended; Life, Period: Integer): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function FutureValue(const Rate: Extended; NPeriods: Integer; const Payment, PresentValue: Extended; PaymentTime: TPaymentTime): Extended;');
+  {$IF Declared(InterestPayment)}
   s.AddDelphiFunction('function InterestPayment(const Rate: Extended; Period, NPeriods: Integer; const PresentValue, FutureValue: Extended; PaymentTime: TPaymentTime): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function InterestRate(NPeriods: Integer; const Payment, PresentValue, FutureValue: Extended; PaymentTime: TPaymentTime): Extended;');
+  {$IF Declared(InternalRateOfReturn)}
   s.AddDelphiFunction('function InternalRateOfReturn(const Guess: Extended; const CashFlows: array of Double): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function NumberOfPeriods(const Rate: Extended; Payment: Extended; const PresentValue, FutureValue: Extended; PaymentTime: TPaymentTime): Extended;');
+  {$IF Declared(NetPresentValue)}
   s.AddDelphiFunction('function NetPresentValue(const Rate: Extended; const CashFlows: array of Double; PaymentTime: TPaymentTime): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function Payment(Rate: Extended; NPeriods: Integer; const PresentValue, FutureValue: Extended; PaymentTime: TPaymentTime): Extended;');
+  {$IF Declared(PeriodPayment)}
   s.AddDelphiFunction('function PeriodPayment(const Rate: Extended; Period, NPeriods: Integer; const PresentValue, FutureValue: Extended; PaymentTime: TPaymentTime): Extended;');
+  {$IFEND}
   s.AddDelphiFunction('function PresentValue(const Rate: Extended; NPeriods: Integer; const Payment, FutureValue: Extended; PaymentTime: TPaymentTime): Extended;');
+  {$IF Declared(SLNDepreciation)}
   s.AddDelphiFunction('function SLNDepreciation(const Cost, Salvage: Extended; Life: Integer): Extended;');
+  {$IFEND}
+  {$IF Declared(SYDDepreciation)}
   s.AddDelphiFunction('function SYDDepreciation(const Cost, Salvage: Extended; Life, Period: Integer): Extended;');
+  {$IFEND}
 end;
 
 end.

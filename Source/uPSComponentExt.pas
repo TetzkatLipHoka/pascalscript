@@ -5,9 +5,9 @@ A component wrapper for IFPS3, including debugging support.
 }
 unit uPSComponentExt;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   {$IFNDEF LINUX}Windows,{$ENDIF}

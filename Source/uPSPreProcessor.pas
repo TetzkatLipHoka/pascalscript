@@ -1,8 +1,8 @@
 unit uPSPreProcessor;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 {$IFDEF FPC}        // FPC: {%H-} https://wiki.freepascal.org/Turn_warnings_and_hints_on_or_off
   {-warn 4015 off}  // FPC: Hint: Use DIV instead to get an integer result

@@ -111,7 +111,9 @@ const
   s.AddDelphiFunction('function RandomFrom(const AValues: array of string): string;');
   s.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: string; AFalse: string{ = ''}): string;');
   {$IFDEF UNICODE}
+  {$IF Declared(SplitString)} // from Delphi 2010
   s.AddDelphiFunction('function SplitString(const S, Delimiters: string): TStringDynArray;');
+  {$IFEND}
   {$ENDIF UNICODE}
 
   {$IFDEF UNICODE}

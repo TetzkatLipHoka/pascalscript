@@ -30,9 +30,9 @@ If you have any questions concerning this license write to Carlo Kok:
   news://news.carlo-kok.com/
 }
 
+{$I PascalScript.inc}
 Interface
 
-{$I PascalScript.inc}
 
 uses
   uPSCompiler;

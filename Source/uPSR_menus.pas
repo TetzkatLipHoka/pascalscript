@@ -1,8 +1,8 @@
 Unit uPSR_menus;
 
+{$I PascalScript.inc}
 Interface
 
-{$I PascalScript.inc}
 
 Uses uPSRuntime;
 

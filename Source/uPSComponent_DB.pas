@@ -1,7 +1,7 @@
  unit uPSComponent_DB;
 
-interface
 {$I PascalScript.inc}
+interface
 uses
   SysUtils, Classes, uPSComponent, uPSRuntime, uPSCompiler;
 type

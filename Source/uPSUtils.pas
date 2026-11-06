@@ -1,8 +1,8 @@
 unit uPSUtils;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   Classes, SysUtils {$IFDEF VER130}, Windows {$ENDIF};

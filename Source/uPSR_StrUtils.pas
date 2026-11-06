@@ -1,8 +1,8 @@
 unit uPSR_StrUtils;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   uPSRuntime;
@@ -77,7 +77,9 @@ begin
   S.RegisterDelphiFunction( @RandomFrom, 'RandomFrom', cdRegister );
   S.RegisterDelphiFunction( @IfThen, 'IfThen', cdRegister );
   {$IFDEF UNICODE}
+  {$IF Declared(SplitString)} // from Delphi 2010
   S.RegisterDelphiFunction( @SplitString, 'SplitString', cdRegister );
+  {$IFEND}
   {$ENDIF UNICODE}
   S.RegisterDelphiFunction( @LeftStr, 'LeftStr', cdRegister );
   S.RegisterDelphiFunction( @RightStr, 'RightStr', cdRegister );

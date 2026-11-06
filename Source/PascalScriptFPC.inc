@@ -1,3 +1,8 @@
+  { FPC has no CompilerVersion. 23 is what the version guards of this library need to select what
+    FPC has: the StrToUInt64 family and UIntToStr (no fallbacks), but no newer overloads either }
+  {$MACRO ON}
+  {$DEFINE CompilerVersion:=23}
+
   {.$DEFINE FPC_UNICODE}
 
   {$IFDEF FPC_UNICODE}

@@ -1,8 +1,8 @@
 unit uPSDebugger;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   SysUtils, uPSRuntime, uPSUtils;

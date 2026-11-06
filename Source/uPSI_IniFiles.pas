@@ -7,9 +7,9 @@ UnitParser. Components of ROPS are used in the construction of UnitParser,
 code implementing the class wrapper is taken from Carlo Kok's conv utility
 
 }
+{$I PascalScript.inc}
 interface
  
-{$I PascalScript.inc}
  
 uses
    SysUtils

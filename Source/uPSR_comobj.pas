@@ -1,8 +1,8 @@
 unit uPSR_comobj;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   uPSRuntime, uPSUtils;

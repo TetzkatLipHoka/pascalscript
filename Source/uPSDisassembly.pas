@@ -1,8 +1,8 @@
 unit uPSDisassembly;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   uPSRuntime, uPSUtils, sysutils;

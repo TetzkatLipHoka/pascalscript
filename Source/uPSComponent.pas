@@ -1,8 +1,8 @@
 unit uPSComponent;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 uses
   SysUtils, Classes, uPSRuntime, uPSDebugger, uPSUtils,

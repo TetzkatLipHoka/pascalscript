@@ -1,8 +1,8 @@
 unit uPSCompiler;
 
+{$I PascalScript.inc}
 interface
 
-{$I PascalScript.inc}
 
 {$IFDEF DEBUG}
   {.$DEFINE IDE_DEBUG} // Optional
@@ -1283,7 +1283,9 @@ type
     {$IFEND}
     {$ENDIF PS_NOWIDESTRING}
     function AddConstant(const Name: tbtString; const Value: Double): TPSConstant; overload;
+    {$IF not defined(FPC) or defined(FPC_HAS_TYPE_EXTENDED)} // on FPC for Win64 Extended is Double
     function AddConstant(const Name: tbtString; const Value: Extended): TPSConstant; overload;
+    {$IFEND}
     {$IF CompilerVersion > 23}
     function AddConstant(const Name: tbtString; const Value: TDateTime): TPSConstant; overload;
     {$IFEND}
@@ -18551,11 +18553,13 @@ begin
   result.SetExtended( Value );
 end;
 
+{$IF not defined(FPC) or defined(FPC_HAS_TYPE_EXTENDED)}
 function TPSPascalCompiler.AddConstant(const Name: tbtString; const Value: Extended): TPSConstant;
 begin
   result := AddConstant( Name, FindType( 'Extended' ) ); // EXTENDED
   result.SetExtended( Value );
 end;
+{$IFEND}
 
 {$IF CompilerVersion > 23}
 function TPSPascalCompiler.AddConstant(const Name: tbtString; const Value: TDateTime): TPSConstant;
