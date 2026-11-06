@@ -678,12 +678,17 @@ begin
       //11
       btRecord:
       begin
+        { the type gives the result ABI: without it the call fails instead of silently leaving the result empty }
+        ArrTypeInfo := nil;
         for RttiType in ctx.GetTypes do
           if (RttiType.Name.ToUpper.EndsWith(String(res.aType.FExportName))) and (RttiType.TypeKind = tkRecord) then
           begin
-            CopyArrayContents(res.dta, (Invoke(Address,Args,SysCalConv,RttiType.Handle,IsStatic).GetReferenceToRawData), 1, res.aType);
+            ArrTypeInfo := RttiType.Handle;
             Break;
           end;
+        if ArrTypeInfo = nil then
+          Exit;
+        CopyArrayContents(res.dta, (Invoke(Address,Args,SysCalConv,ArrTypeInfo,IsStatic).GetReferenceToRawData), 1, res.aType);
       end;
       {$ENDIF}
       //12
@@ -796,12 +801,17 @@ begin
       {$IFNDEF FPC}
       btStaticArray:
       begin
+        { as for a record }
+        ArrTypeInfo := nil;
         for RttiType in ctx.GetTypes do
           if (RttiType.Name.ToUpper.EndsWith(String(res.aType.FExportName))) and (RttiType.TypeKind = tkArray) then
           begin
-            CopyArrayContents(res.dta, Invoke(Address,Args,SysCalConv,RttiType.Handle,IsStatic).GetReferenceToRawData, TPSTypeRec_StaticArray(res.aType).Size, TPSTypeRec_StaticArray(res.aType).ArrayType);
+            ArrTypeInfo := RttiType.Handle;
             Break;
           end;
+        if ArrTypeInfo = nil then
+          Exit;
+        CopyArrayContents(res.dta, Invoke(Address,Args,SysCalConv,ArrTypeInfo,IsStatic).GetReferenceToRawData, TPSTypeRec_StaticArray(res.aType).Size, TPSTypeRec_StaticArray(res.aType).ArrayType);
       end;
       {$ENDIF}
       //23
@@ -843,15 +853,8 @@ begin
       //24
       btCurrency: PCurrency(res.dta)^ := Currency(Invoke(Address,Args,SysCalConv,TypeInfo(Currency),IsStatic).AsCurrency);
       //25
-      btClass:
-      begin
-        {$IFNDEF FPC}for RttiType in ctx.GetTypes do
-          if (RttiType.Name.ToUpper.EndsWith(String(res.aType.FExportName))) and (RttiType.TypeKind = tkClass) then{$ENDIF}
-          begin
-            TObject(res.dta^) := Invoke(Address,Args,SysCalConv,{$IFDEF FPC}TypeInfo(TObject){$ELSE}RttiType.Handle{$ENDIF},IsStatic, IsConstr).AsObject;
-            {$IFNDEF FPC}Break;{$ENDIF}
-          end;
-      end;
+      { any class type gives the result ABI: looked up by name, a class GetTypes does not list skipped the call }
+      btClass: TObject(res.dta^) := Invoke(Address,Args,SysCalConv,TypeInfo(TObject),IsStatic, IsConstr).AsObject;
       //26
       btInterface: PIInterface(res.dta)^ := IInterface(Invoke(Address,Args,SysCalConv,TypeInfo(IInterface),IsStatic).AsInterface);
       //27, the same as btVariant

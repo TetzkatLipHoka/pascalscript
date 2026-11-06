@@ -6,10 +6,35 @@ program ProbeNexusCore;
   SizeOf(TbtChar). }
 {$APPTYPE CONSOLE}
 uses
-  SysUtils, Classes, uPSUtils, uPSCompiler, uPSRuntime, uPSC_std, uPSR_std, ProbeNexusCoreTypes;
+  SysUtils, Classes, uPSUtils, uPSCompiler, uPSRuntime, uPSC_std, uPSR_std;
 
 type
   TScrStr = {$IFDEF UNICODE}UnicodeString{$ELSE}string{$ENDIF};
+  TSmall = (s0, s1);
+
+  { in the program file on purpose: TRttiContext.GetTypes does not list it, which skipped the call of a routine
+    returning it on the Rtti path }
+  TProbeObj = class(TPersistent)
+  private
+    FC: Char;
+    FI: Integer;
+    FOnEv: TNotifyEvent;
+    FSm: TSmall;
+  public
+    function GetSelfInt(X: Integer): Integer; cdecl;
+    function GetSelfIntStd(X: Integer): Integer; stdcall;
+  published
+    property C: Char read FC write FC;
+    property I: Integer read FI write FI;
+    property OnEv: TNotifyEvent read FOnEv write FOnEv;
+    property Sm: TSmall read FSm write FSm;
+  end;
+
+  THostRec = record
+    A, B, C: Integer;
+  end;
+  THostArr = array[0..2] of Integer;
+
   TFloatMethod = function(X: Integer; D: Double; const S: TbtString): Double of object;
   TAnsiMethod = function(const A: TbtAnsiString; C: AnsiChar; W: TbtChar): Integer of object;
   TAnsiResultMethod = function(X: Integer): AnsiChar of object;
@@ -24,6 +49,16 @@ var
   HostPWide: array[0..3] of WideChar;
   HostPAnsi: array[0..3] of AnsiChar;
   HostObj: TProbeObj;
+
+function TProbeObj.GetSelfInt(X: Integer): Integer;
+begin
+  Result := FI + X;
+end;
+
+function TProbeObj.GetSelfIntStd(X: Integer): Integer;
+begin
+  Result := FI + X;
+end;
 
 procedure Report(Ok: Boolean; const Title: string; const Extra: string = '');
 begin
@@ -56,6 +91,27 @@ begin
   {$ELSE}
   Result := TbtChar($E4);
   {$IFEND}
+end;
+
+function HostNewObj: TProbeObj;
+begin
+  Inc(CbCalls);
+  Result := TProbeObj.Create;
+  Result.I := 9;
+end;
+
+function HostRecord: THostRec;
+begin
+  Result.A := 7;
+  Result.B := 8;
+  Result.C := 9;
+end;
+
+function HostStaticArray: THostArr;
+begin
+  Result[0] := 7;
+  Result[1] := 8;
+  Result[2] := 9;
 end;
 
 function HostAnsiChar: AnsiChar;
@@ -235,6 +291,11 @@ begin
   cl.RegisterProperty('C', 'Char', iptRW);
   cl.RegisterProperty('I', 'Integer', iptRW);
   cl.RegisterProperty('OnEv', 'TNotifyEvent', iptRW);
+  Sender.AddDelphiFunction('function HostNewObj: TProbeObj');
+  Sender.AddTypeS('THostRec', 'record A, B, C: Integer; end');
+  Sender.AddTypeS('THostArr', 'array[0..2] of Integer');
+  Sender.AddDelphiFunction('function HostRecord: THostRec');
+  Sender.AddDelphiFunction('function HostStaticArray: THostArr');
   Sender.AddDelphiFunction('function ObjCdecl(X: Integer): Integer');
   Sender.AddDelphiFunction('function GetHostObj: TPersistent');
   Sender.AddDelphiFunction('function ObjStd(X: Integer): Integer');
@@ -261,6 +322,9 @@ begin
   E.RegisterDelphiFunction(@HostCallMethods, 'HOSTCALLMETHODS', cdRegister);
   E.RegisterDelphiFunction(@HostEventFires, 'HOSTEVENTFIRES', cdRegister);
   E.RegisterDelphiFunction(@GetHostObj, 'GETHOSTOBJ', cdRegister);
+  E.RegisterDelphiFunction(@HostNewObj, 'HOSTNEWOBJ', cdRegister);
+  E.RegisterDelphiFunction(@HostRecord, 'HOSTRECORD', cdRegister);
+  E.RegisterDelphiFunction(@HostStaticArray, 'HOSTSTATICARRAY', cdRegister);
   E.RegisterDelphiFunction(@HostVarOpenInts, 'HOSTVAROPENINTS', cdRegister);
   RIRegister_Std(CI);
   rc := CI.Add(TProbeObj);
@@ -547,6 +611,17 @@ begin
   Run('Variant into an object', 'var o: TObject; v: Variant; begin o := nil; o := v; Check(o = nil, ''an empty Variant makes nil''); end.');
 end;
 
+{ a result whose type the Rtti path cannot find: called, or refused with an error -- never skipped in silence }
+procedure ResultTypes;
+begin
+  Run('class results', 'var o: TProbeObj; begin o := HostNewObj; Check((o <> nil) and (o.I = 9), ''a routine returning a class runs''); o.Free; ' +
+    'o := TProbeObj.Create; Check(o <> nil, ''a constructor runs''); o.Free; end.');
+  Run('record result', 'var r: THostRec; ok: Boolean; begin ok := True; r.A := 0; try r := HostRecord; except ok := False; end; ' +
+    'Check((ok and (r.A = 7) and (r.C = 9)) or (not ok and (r.A = 0)), ''a record result is called or refused''); end.');
+  Run('static array result', 'var r: THostArr; ok: Boolean; begin ok := True; r[0] := 0; try r := HostStaticArray; except ok := False; end; ' +
+    'Check((ok and (r[0] = 7) and (r[2] = 9)) or (not ok and (r[0] = 0)), ''a static array result is called or refused''); end.');
+end;
+
 procedure CrashPChars;
 begin
   Run('PChar owns its text', 'var a, b: PChar; s: string; begin s := ''one''; a := s; b := a; a := ''two''; s := b; ' +
@@ -586,6 +661,7 @@ begin
   CrashCompile;
   CrashArrays;
   CrashHostCalls;
+  ResultTypes;
   CrashPChars;
   SemanticGroups;
   WriteLn;
