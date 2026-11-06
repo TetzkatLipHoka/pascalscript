@@ -24,6 +24,25 @@ uses
   Ole2;
   {$ENDIF}
 {$ENDIF}
+{$IFDEF PS_FPC_HAS_COM}
+{ Free Pascal's StringToGUID, CreateOleObject and GetActiveOleObject take the RTL's
+  string, an AnsiString in the Unicode mode: called through these, so the script's
+  text converts rather than arriving as UTF-16 bytes. }
+function _PsStringToGUID(const S: string): TGUID;
+begin
+  Result := StringToGUID(S);
+end;
+
+function _PsCreateOleObject(const ClassName: string): IDispatch;
+begin
+  Result := CreateOleObject(ClassName);
+end;
+
+function _PsGetActiveOleObject(const ClassName: string): IDispatch;
+begin
+  Result := GetActiveOleObject(ClassName);
+end;
+{$ENDIF}
 {$IFNDEF DELPHI3UP}
 
 const
@@ -93,7 +112,7 @@ procedure RIRegister_ComObj(cl: TPSExec);
 begin
 {$if (defined(DELPHI3UP) or defined(FPC))}
   cl.RegisterDelphiFunction(@CreateGUID, 'CreateGUID', cdRegister);
-  cl.RegisterDelphiFunction(@StringToGUID, 'StringToGUID', cdRegister);
+  cl.RegisterDelphiFunction({$IFDEF PS_FPC_HAS_COM}@_PsStringToGUID{$ELSE}@StringToGUID{$ENDIF}, 'StringToGUID', cdRegister);
   cl.RegisterDelphiFunction(@GUIDToString, 'GUIDToString', cdRegister);
   cl.RegisterDelphiFunction(@IsEqualGUID, 'IsEqualGUID', cdRegister);
 {$ifend}
@@ -101,8 +120,8 @@ begin
     {$IFNDEF PS_NOINTERFACES}{$IFDEF PS_FPC_HAS_COM}
     cl.RegisterDelphiFunction(@OleCheck, 'OleCheck', cdRegister);
     cl.RegisterDelphiFunction(@CreateComObject, 'CreateComObject', cdRegister);
-    cl.RegisterDelphiFunction(@CreateOleObject, 'CreateOleObject', cdRegister);
-    cl.RegisterDelphiFunction(@GetActiveOleObject, 'GetActiveOleObject', cdRegister);
+    cl.RegisterDelphiFunction(@_PsCreateOleObject, 'CreateOleObject', cdRegister);
+    cl.RegisterDelphiFunction(@_PsGetActiveOleObject, 'GetActiveOleObject', cdRegister);
     {$ENDIF}{$ENDIF}
 {$ELSE !FPC}
   cl.RegisterDelphiFunction(@OleCheck, 'OleCheck', cdRegister);

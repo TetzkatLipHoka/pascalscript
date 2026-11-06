@@ -154,10 +154,10 @@ procedure RIRegisterTPOPUPMENU(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TPopupMenu) do
   begin
-    RegisterConstructor(@TPopupMenu.CREATE, 'Create');
-    RegisterVirtualMethod(@TPopupMenu.POPUP, 'Popup');
-    RegisterPropertyHelper(@TPopupMenu.POPUPCOMPONENT_R,@TPopupMenu.POPUPCOMPONENT_W,'PopupComponent');
-    RegisterEventPropertyHelper(@TPopupMenu.ONPOPUP_R,@TPopupMenu.ONPOPUP_W,'OnPopup');
+		RegisterVirtualConstructor(@TPopupMenu.CREATE, 'Create');
+		RegisterVirtualMethod(@TPopupMenu.POPUP, 'Popup');
+		RegisterPropertyHelper(@TPopupMenu.POPUPCOMPONENT_R,@TPopupMenu.POPUPCOMPONENT_W,'PopupComponent');
+		RegisterEventPropertyHelper(@TPopupMenu.ONPOPUP_R,@TPopupMenu.ONPOPUP_W,'OnPopup');
 {$IFNDEF FPC}
     RegisterPropertyHelper(@TPopupMenu.ALIGNMENT_R,@TPopupMenu.ALIGNMENT_W,'Alignment');
     RegisterPropertyHelper(@TPopupMenu.AUTOPOPUP_R,@TPopupMenu.AUTOPOPUP_W,'AutoPopup');
@@ -219,10 +219,10 @@ procedure RIRegisterTPOPUPMENU(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TPOPUPMENU) do
   begin
-    RegisterConstructor(@TPOPUPMENU.CREATE, 'Create');
-    RegisterVirtualMethod(@TPOPUPMENU.POPUP, 'Popup');
-    RegisterPropertyHelper(@TPOPUPMENUPOPUPCOMPONENT_R,@TPOPUPMENUPOPUPCOMPONENT_W,'PopupComponent');
-    RegisterEventPropertyHelper(@TPOPUPMENUONPOPUP_R,@TPOPUPMENUONPOPUP_W,'OnPopup');
+		RegisterVirtualConstructor(@TPOPUPMENU.CREATE, 'Create');
+		RegisterVirtualMethod(@TPOPUPMENU.POPUP, 'Popup');
+		RegisterPropertyHelper(@TPOPUPMENUPOPUPCOMPONENT_R,@TPOPUPMENUPOPUPCOMPONENT_W,'PopupComponent');
+		RegisterEventPropertyHelper(@TPOPUPMENUONPOPUP_R,@TPOPUPMENUONPOPUP_W,'OnPopup');
 {$IFNDEF FPC}
     RegisterPropertyHelper(@TPOPUPMENUALIGNMENT_R,@TPOPUPMENUALIGNMENT_W,'Alignment');
     RegisterPropertyHelper(@TPOPUPMENUAUTOPOPUP_R,@TPOPUPMENUAUTOPOPUP_W,'AutoPopup');
@@ -295,6 +295,27 @@ end;
 {$ENDIF class_helper_present}
 {$IFDEF DELPHI10UP}{$ENDREGION}{$ENDIF}
 
+{ Members that are dynamic methods, bound through routines that call them: a descendant's
+  override then runs, where bound by address a script ran this class's own code. }
+function TMenuItemGetParentComponent_P(Self: TMenuItem): TComponent;
+begin
+  Result := Self.GetParentComponent;
+end;
+
+function TMenuItemHasParent_P(Self: TMenuItem): Boolean;
+begin
+  Result := Self.HasParent;
+end;
+
+{$IFNDEF FPC}
+{ ParentBiDiModeChanged is overloaded; bound through a routine, the script's call reaches the overload
+  that takes the control. }
+procedure TMenuParentBiDiModeChanged_P(Self: TMenu; AControl: TObject);
+begin
+  Self.ParentBiDiModeChanged(AControl);
+end;
+{$ENDIF}
+
 {$IFDEF DELPHI10UP}{$REGION 'TMenu'}{$ENDIF}
 {$IFDEF class_helper_present}
 type
@@ -349,13 +370,25 @@ procedure TMenu_PSHelper.BIDIMODE_R(var T: TBIDIMODE);
 begin T := Self.BIDIMODE; end;
 
 procedure TMenu_PSHelper.AUTOLINEREDUCTION_W(const T: TMENUAUTOFLAG);
-begin Self.AUTOLINEREDUCTION := T; end;
+var
+  lRaw : Byte absolute T;
+begin
+  if lRaw > Ord(High(TMenuAutoFlag)) then
+    raise ERangeError.Create('Out Of Range');
+  Self.AUTOLINEREDUCTION := T;
+end;
 
 procedure TMenu_PSHelper.AUTOLINEREDUCTION_R(var T: TMENUAUTOFLAG);
 begin T := Self.AUTOLINEREDUCTION; end;
 
 procedure TMenu_PSHelper.AUTOHOTKEYS_W(const T: TMENUAUTOFLAG);
-begin Self.AUTOHOTKEYS := T; end;
+var
+  lRaw : Byte absolute T;
+begin
+  if lRaw > Ord(High(TMenuAutoFlag)) then
+    raise ERangeError.Create('Out Of Range');
+  Self.AUTOHOTKEYS := T;
+end;
 
 procedure TMenu_PSHelper.AUTOHOTKEYS_R(var T: TMENUAUTOFLAG);
 begin T := Self.AUTOHOTKEYS; end;
@@ -372,26 +405,26 @@ begin T := Self.IMAGES; end;
 
 procedure RIRegisterTMENU(Cl: TPSRuntimeClassImporter);
 begin
-  with Cl.Add(TMENU) do
-  begin
-    RegisterConstructor(@TMENU.CREATE, 'Create');
-    RegisterMethod(@TMENU.DISPATCHCOMMAND, 'DispatchCommand');
-    RegisterMethod(@TMENU.FINDITEM, 'FindItem');
-    RegisterPropertyHelper(@TMENU.IMAGES_R,@TMENU.IMAGES_W,'Images');
-    RegisterMethod(@TMENU.ISRIGHTTOLEFT, 'IsRightToLeft');
-    RegisterPropertyHelper(@TMENU.HANDLE_R,nil,'Handle');
-    RegisterPropertyHelper(@TMENU.ITEMS_R,nil,'Items');
+	with Cl.Add(TMENU) do
+	begin
+		RegisterVirtualConstructor(@TMENU.CREATE, 'Create');
+		RegisterMethod(@TMENU.DISPATCHCOMMAND, 'DispatchCommand');
+		RegisterMethod(@TMENU.FINDITEM, 'FindItem');
+		RegisterPropertyHelper(@TMENU.IMAGES_R,@TMENU.IMAGES_W,'Images');
+		RegisterMethod(@TMENU.ISRIGHTTOLEFT, 'IsRightToLeft');
+		RegisterPropertyHelper(@TMENU.HANDLE_R,nil,'Handle');
+		RegisterPropertyHelper(@TMENU.ITEMS_R,nil,'Items');
 {$IFNDEF FPC}
-    RegisterMethod(@TMENU.DISPATCHPOPUP, 'DispatchPopup');
-    RegisterMethod(@TMENU.PARENTBIDIMODECHANGED, 'ParentBiDiModeChanged');
-    RegisterMethod(@TMENU.PROCESSMENUCHAR, 'ProcessMenuChar');
-    RegisterPropertyHelper(@TMENU.AUTOHOTKEYS_R,@TMENU.AUTOHOTKEYS_W,'AutoHotkeys');
-    RegisterPropertyHelper(@TMENU.AUTOLINEREDUCTION_R,@TMENU.AUTOLINEREDUCTION_W,'AutoLineReduction');
-    RegisterPropertyHelper(@TMENU.BIDIMODE_R,@TMENU.BIDIMODE_W,'BiDiMode');
-    RegisterMethod(@TMENU.GETHELPCONTEXT, 'GetHelpContext');
-    RegisterPropertyHelper(@TMENU.OWNERDRAW_R,@TMENU.OWNERDRAW_W,'OwnerDraw');
-    RegisterPropertyHelper(@TMENU.PARENTBIDIMODE_R,@TMENU.PARENTBIDIMODE_W,'ParentBiDiMode');
-    RegisterPropertyHelper(@TMENU.WINDOWHANDLE_R,@TMENU.WINDOWHANDLE_W,'WindowHandle');
+		RegisterMethod(@TMENU.DISPATCHPOPUP, 'DispatchPopup');
+		RegisterMethod(@TMenuParentBiDiModeChanged_P, 'ParentBiDiModeChanged');
+		RegisterMethod(@TMENU.PROCESSMENUCHAR, 'ProcessMenuChar');
+		RegisterPropertyHelper(@TMENU.AUTOHOTKEYS_R,@TMENU.AUTOHOTKEYS_W,'AutoHotkeys');
+		RegisterPropertyHelper(@TMENU.AUTOLINEREDUCTION_R,@TMENU.AUTOLINEREDUCTION_W,'AutoLineReduction');
+		RegisterPropertyHelper(@TMENU.BIDIMODE_R,@TMENU.BIDIMODE_W,'BiDiMode');
+		RegisterMethod(@TMENU.GETHELPCONTEXT, 'GetHelpContext');
+		RegisterPropertyHelper(@TMENU.OWNERDRAW_R,@TMENU.OWNERDRAW_W,'OwnerDraw');
+		RegisterPropertyHelper(@TMENU.PARENTBIDIMODE_R,@TMENU.PARENTBIDIMODE_W,'ParentBiDiMode');
+		RegisterPropertyHelper(@TMENU.WINDOWHANDLE_R,@TMENU.WINDOWHANDLE_W,'WindowHandle');
 {$ENDIF}
   end;
 end;
@@ -425,13 +458,25 @@ procedure TMENUBIDIMODE_R(Self: TMENU; var T: TBIDIMODE);
 begin T := Self.BIDIMODE; end;
 
 procedure TMENUAUTOLINEREDUCTION_W(Self: TMENU; const T: TMENUAUTOFLAG);
-begin Self.AUTOLINEREDUCTION := T; end;
+var
+  lRaw : Byte absolute T;
+begin
+  if lRaw > Ord(High(TMenuAutoFlag)) then
+    raise ERangeError.Create('Out Of Range');
+  Self.AUTOLINEREDUCTION := T;
+end;
 
 procedure TMENUAUTOLINEREDUCTION_R(Self: TMENU; var T: TMENUAUTOFLAG);
 begin T := Self.AUTOLINEREDUCTION; end;
 
 procedure TMENUAUTOHOTKEYS_W(Self: TMENU; const T: TMENUAUTOFLAG);
-begin Self.AUTOHOTKEYS := T; end;
+var
+  lRaw : Byte absolute T;
+begin
+  if lRaw > Ord(High(TMenuAutoFlag)) then
+    raise ERangeError.Create('Out Of Range');
+  Self.AUTOHOTKEYS := T;
+end;
 
 procedure TMENUAUTOHOTKEYS_R(Self: TMENU; var T: TMENUAUTOFLAG);
 begin T := Self.AUTOHOTKEYS; end;
@@ -453,26 +498,26 @@ begin T := Self.IMAGES; end;
 
 procedure RIRegisterTMENU(Cl: TPSRuntimeClassImporter);
 begin
-  with Cl.Add(TMENU) do
-  begin
-    RegisterConstructor(@TMENU.CREATE, 'Create');
-    RegisterMethod(@TMENU.DISPATCHCOMMAND, 'DispatchCommand');
-    RegisterMethod(@TMENU.FINDITEM, 'FindItem');
-    RegisterPropertyHelper(@TMENUIMAGES_R,@TMENUIMAGES_W,'Images');
-    RegisterMethod(@TMENU.ISRIGHTTOLEFT, 'IsRightToLeft');
-    RegisterPropertyHelper(@TMENUHANDLE_R,nil,'Handle');
-    RegisterPropertyHelper(@TMENUITEMS_R,nil,'Items');
+	with Cl.Add(TMENU) do
+	begin
+		RegisterVirtualConstructor(@TMENU.CREATE, 'Create');
+		RegisterMethod(@TMENU.DISPATCHCOMMAND, 'DispatchCommand');
+		RegisterMethod(@TMENU.FINDITEM, 'FindItem');
+		RegisterPropertyHelper(@TMENUIMAGES_R,@TMENUIMAGES_W,'Images');
+		RegisterMethod(@TMENU.ISRIGHTTOLEFT, 'IsRightToLeft');
+		RegisterPropertyHelper(@TMENUHANDLE_R,nil,'Handle');
+		RegisterPropertyHelper(@TMENUITEMS_R,nil,'Items');
 {$IFNDEF FPC}
-    RegisterMethod(@TMENU.DISPATCHPOPUP, 'DispatchPopup');
-    RegisterMethod(@TMENU.PARENTBIDIMODECHANGED, 'ParentBiDiModeChanged');
-    RegisterMethod(@TMENU.PROCESSMENUCHAR, 'ProcessMenuChar');
-    RegisterPropertyHelper(@TMENUAUTOHOTKEYS_R,@TMENUAUTOHOTKEYS_W,'AutoHotkeys');
-    RegisterPropertyHelper(@TMENUAUTOLINEREDUCTION_R,@TMENUAUTOLINEREDUCTION_W,'AutoLineReduction');
-    RegisterPropertyHelper(@TMENUBIDIMODE_R,@TMENUBIDIMODE_W,'BiDiMode');
-    RegisterMethod(@TMENU.GETHELPCONTEXT, 'GetHelpContext');
-    RegisterPropertyHelper(@TMENUOWNERDRAW_R,@TMENUOWNERDRAW_W,'OwnerDraw');
-    RegisterPropertyHelper(@TMENUPARENTBIDIMODE_R,@TMENUPARENTBIDIMODE_W,'ParentBiDiMode');
-    RegisterPropertyHelper(@TMENUWINDOWHANDLE_R,@TMENUWINDOWHANDLE_W,'WindowHandle');
+		RegisterMethod(@TMENU.DISPATCHPOPUP, 'DispatchPopup');
+		RegisterMethod(@TMenuParentBiDiModeChanged_P, 'ParentBiDiModeChanged');
+		RegisterMethod(@TMENU.PROCESSMENUCHAR, 'ProcessMenuChar');
+		RegisterPropertyHelper(@TMENUAUTOHOTKEYS_R,@TMENUAUTOHOTKEYS_W,'AutoHotkeys');
+		RegisterPropertyHelper(@TMENUAUTOLINEREDUCTION_R,@TMENUAUTOLINEREDUCTION_W,'AutoLineReduction');
+		RegisterPropertyHelper(@TMENUBIDIMODE_R,@TMENUBIDIMODE_W,'BiDiMode');
+		RegisterMethod(@TMENU.GETHELPCONTEXT, 'GetHelpContext');
+		RegisterPropertyHelper(@TMENUOWNERDRAW_R,@TMENUOWNERDRAW_W,'OwnerDraw');
+		RegisterPropertyHelper(@TMENUPARENTBIDIMODE_R,@TMENUPARENTBIDIMODE_W,'ParentBiDiMode');
+		RegisterPropertyHelper(@TMENUWINDOWHANDLE_R,@TMENUWINDOWHANDLE_W,'WindowHandle');
 {$ENDIF}
   end;
 end;
@@ -684,14 +729,14 @@ begin T := Self.COMMAND; end;
 
 procedure RIRegisterTMENUITEM(Cl: TPSRuntimeClassImporter);
 begin
-  with Cl.Add(TMenuItem) do
-  begin
-    RegisterConstructor(@TMenuItem.CREATE, 'Create');
-    RegisterVirtualMethod(@TMenuItem.INITIATEACTION, 'InitiateAction');
-    RegisterMethod(@TMenuItem.INSERT, 'Insert');
-    RegisterMethod(@TMenuItem.DELETE, 'Delete');
-    RegisterMethod(@TMenuItem.CLEAR, 'Clear');
-    RegisterVirtualMethod(@TMenuItem.CLICK, 'Click');
+	with Cl.Add(TMenuItem) do
+	begin
+		RegisterVirtualConstructor(@TMenuItem.CREATE, 'Create');
+		RegisterVirtualMethod(@TMenuItem.INITIATEACTION, 'InitiateAction');
+		RegisterMethod(@TMenuItem.INSERT, 'Insert');
+		RegisterMethod(@TMenuItem.DELETE, 'Delete');
+		RegisterMethod(@TMenuItem.CLEAR, 'Clear');
+		RegisterVirtualMethod(@TMenuItem.CLICK, 'Click');
 {$IFNDEF FPC}
     RegisterMethod(@TMenuItem.FIND, 'Find');
     RegisterMethod(@TMenuItem.NEWTOPLINE, 'NewTopLine');
@@ -702,13 +747,13 @@ begin
     RegisterMethod(@TMenuItem.RETHINKLINES, 'RethinkLines');
     RegisterMethod(@TMenuItem.ISLINE, 'IsLine');
 {$ENDIF}
-    RegisterMethod(@TMenuItem.INDEXOF, 'IndexOf');
-    RegisterMethod(@TMenuItem.GETIMAGELIST, 'GetImageList');
-    RegisterMethod(@TMenuItem.GETPARENTCOMPONENT, 'GetParentComponent');
-    RegisterMethod(@TMenuItem.GETPARENTMENU, 'GetParentMenu');
-    RegisterMethod(@TMenuItem.HASPARENT, 'HasParent');
-    RegisterMethod(@TMenuItem.ADD, 'Add');
-    RegisterMethod(@TMenuItem.REMOVE, 'Remove');
+		RegisterMethod(@TMenuItem.INDEXOF, 'IndexOf');
+		RegisterMethod(@TMenuItem.GETIMAGELIST, 'GetImageList');
+		RegisterMethod(@TMenuItemGetParentComponent_P, 'GetParentComponent');
+		RegisterMethod(@TMenuItem.GETPARENTMENU, 'GetParentMenu');
+		RegisterMethod(@TMenuItemHasParent_P, 'HasParent');
+		RegisterMethod(@TMenuItem.ADD, 'Add');
+		RegisterMethod(@TMenuItem.REMOVE, 'Remove');
 {$IFNDEF FPC}
     RegisterPropertyHelper(@TMenuItem.AUTOHOTKEYS_R,@TMenuItem.AUTOHOTKEYS_W,'AutoHotkeys');
     RegisterPropertyHelper(@TMenuItem.AUTOLINEREDUCTION_R,@TMenuItem.AUTOLINEREDUCTION_W,'AutoLineReduction');
@@ -889,14 +934,14 @@ begin T := Self.COMMAND; end;
 
 procedure RIRegisterTMENUITEM(Cl: TPSRuntimeClassImporter);
 begin
-  with Cl.Add(TMENUITEM) do
-  begin
-    RegisterConstructor(@TMENUITEM.CREATE, 'Create');
-    RegisterVirtualMethod(@TMENUITEM.INITIATEACTION, 'InitiateAction');
-    RegisterMethod(@TMENUITEM.INSERT, 'Insert');
-    RegisterMethod(@TMENUITEM.DELETE, 'Delete');
-    RegisterMethod(@TMENUITEM.CLEAR, 'Clear');
-    RegisterVirtualMethod(@TMENUITEM.CLICK, 'Click');
+	with Cl.Add(TMENUITEM) do
+	begin
+		RegisterVirtualConstructor(@TMENUITEM.CREATE, 'Create');
+		RegisterVirtualMethod(@TMENUITEM.INITIATEACTION, 'InitiateAction');
+		RegisterMethod(@TMENUITEM.INSERT, 'Insert');
+		RegisterMethod(@TMENUITEM.DELETE, 'Delete');
+		RegisterMethod(@TMENUITEM.CLEAR, 'Clear');
+		RegisterVirtualMethod(@TMENUITEM.CLICK, 'Click');
 {$IFNDEF FPC}
     RegisterMethod(@TMENUITEM.FIND, 'Find');
     RegisterMethod(@TMENUITEM.NEWTOPLINE, 'NewTopLine');
@@ -907,13 +952,13 @@ begin
     RegisterMethod(@TMENUITEM.RETHINKLINES, 'RethinkLines');
     RegisterMethod(@TMENUITEM.ISLINE, 'IsLine');
 {$ENDIF}
-    RegisterMethod(@TMENUITEM.INDEXOF, 'IndexOf');
-    RegisterMethod(@TMENUITEM.GETIMAGELIST, 'GetImageList');
-    RegisterMethod(@TMENUITEM.GETPARENTCOMPONENT, 'GetParentComponent');
-    RegisterMethod(@TMENUITEM.GETPARENTMENU, 'GetParentMenu');
-    RegisterMethod(@TMENUITEM.HASPARENT, 'HasParent');
-    RegisterMethod(@TMENUITEM.ADD, 'Add');
-    RegisterMethod(@TMENUITEM.REMOVE, 'Remove');
+		RegisterMethod(@TMENUITEM.INDEXOF, 'IndexOf');
+		RegisterMethod(@TMENUITEM.GETIMAGELIST, 'GetImageList');
+		RegisterMethod(@TMenuItemGetParentComponent_P, 'GetParentComponent');
+		RegisterMethod(@TMENUITEM.GETPARENTMENU, 'GetParentMenu');
+		RegisterMethod(@TMenuItemHasParent_P, 'HasParent');
+		RegisterMethod(@TMENUITEM.ADD, 'Add');
+		RegisterMethod(@TMENUITEM.REMOVE, 'Remove');
 {$IFNDEF FPC}
     RegisterPropertyHelper(@TMENUITEMAUTOHOTKEYS_R,@TMENUITEMAUTOHOTKEYS_W,'AutoHotkeys');
     RegisterPropertyHelper(@TMENUITEMAUTOLINEREDUCTION_R,@TMENUITEMAUTOLINEREDUCTION_W,'AutoLineReduction');
@@ -978,14 +1023,17 @@ end;
 
 procedure RIRegister_Menus(CL: TPSRuntimeClassImporter);
 begin
-  RIRegisterTMENUITEM(Cl);
-  RIRegisterTMENU(Cl);
-  RIRegisterTPOPUPMENU(Cl);
-  RIRegisterTMAINMENU(Cl);
-  {$IFNDEF FPC}
-  RIRegisterTPOPUPLIST(Cl);
-  RIRegisterTMENUITEMSTACK(Cl);
-  {$ENDIF}
+	RIRegisterTMENUITEM(Cl);
+	RIRegisterTMENU(Cl);
+	RIRegisterTPOPUPMENU(Cl);
+	RIRegisterTMAINMENU(Cl);
+	{$IFNDEF FPC}
+	RIRegisterTPOPUPLIST(Cl);
+	RIRegisterTMENUITEMSTACK(Cl);
+	{ declared to scripts under ancestors a host can supply }
+	Cl.Add(EMenuError);
+	Cl.Add(TMenuActionLink);
+	{$ENDIF}
 end;
 
 end.

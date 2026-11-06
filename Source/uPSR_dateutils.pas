@@ -34,15 +34,48 @@ begin
   end;
 end;
 
+{ A TDateTime before 30 December 1899 is negative, and its time of day is still
+  added to the day, not subtracted: noon of 29 December 1899 is -1.5.  These
+  convert through a count of days on which time runs forward. }
 function DateTimeToUnix(D: TDateTime): Int64;
+var
+  lDays: Double;
 begin
-  Result := Round((D - 25569) * 86400);
+  if D < 0 then
+    lDays := Int(D) - Frac(D)
+  else
+    lDays := D;
+  Result := Round((lDays - 25569) * 86400);
 end;
 
 function UnixToDateTime(U: Int64): TDateTime;
+var
+  lDays, lDay: Double;
 begin
-  Result := U / 86400 + 25569;
+  lDays := U / 86400 + 25569;
+  if lDays < 0 then begin
+    lDay := Int(lDays);
+    if lDay <> lDays then
+      lDay := lDay - 1;
+    Result := lDay - (lDays - lDay);
+  end else
+    Result := lDays;
 end;
+
+{$IFDEF FPC}
+{ Free Pascal declares StrToDate's ShortString form first, and FormatDateTime with a
+  third, defaulted parameter, so a binding by address would take neither as the
+  script declares it: these routines do. }
+function StrToDate_P(const S: AnsiString): TDateTime;
+begin
+  Result := StrToDate(S);
+end;
+
+function FormatDateTime_P(const fmt: AnsiString; D: TDateTime): AnsiString;
+begin
+  Result := FormatDateTime(fmt, D);
+end;
+{$ENDIF}
 
 procedure RegisterDateTimeLibrary_R(S: TPSExec);
 begin
