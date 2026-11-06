@@ -10398,7 +10398,7 @@ begin
 {$IFNDEF PS_NOUINT64}
                 btu64: dec(tbtu64(vd.P^));
 {$ENDIF}
-                btVariant: dec(Variant(vd.P^));
+                btVariant: Variant(vd.P^) := Variant(vd.P^) - 1;
               else
                 begin
                   CMD_Err(ErTypeMismatch);
@@ -10433,7 +10433,7 @@ begin
 {$IFNDEF PS_NOUINT64}
                 btu64: Inc(tbtu64(vd.P^));
 {$ENDIF}
-                btVariant: Inc(Variant(vd.P^));
+                btVariant: Variant(vd.P^) := Variant(vd.P^) + 1;
               else
                 begin
                   CMD_Err(ErTypeMismatch);
@@ -11923,8 +11923,8 @@ begin
         end;
         btchar: begin
           {$if SizeOf(TbtChar)=2}
-          TVarRec(p^).VType := vtPWideChar;
-          TVarRec(p^).VPWideChar := Pointer(cp^);
+          tvarrec(p^).VType := vtWideChar;
+          tvarrec(p^).VWideChar := tbtchar(cp^);
           {$else}
           tvarrec(p^).VType := vtChar;
           tvarrec(p^).VChar := tbtChar(tbtchar(cp^));
