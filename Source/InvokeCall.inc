@@ -43,58 +43,67 @@ type
     DataSet: TArray<TArray<Byte>>;
     //A method passed by reference, Win64
     DataMethod: TArray<TArray<TMethod>>;
+    //The array of const buffers of this call, made by CreateOpenArray
+    ConstArrays: TPSList;
   end;
   POpenArrayData = ^TOpenArrayData;
 
-{$IFNDEF FPC}
-//PS sizes a set as ceil(members / 8) bytes. Delphi rounds 3 bytes up to 4,
-//and on Win64 5..7 bytes up to 8, so the two disagree for 17..24 members, and
-//on Win64 also for 33..56. The real size is taken from RTTI. Returns the TypeInfo
-//and the Delphi size of the native set type a PS set export maps to: a type
-//with the same name and size if there is one, otherwise the same name at
-//Delphi's size. nil when RTTI has no such type.
 type
   TPSAnyMethod = procedure of object;
+  { The result ABI of a set above 4 bytes on Windows: it comes back as a record of its size.
+    The callee writes its own size through the pointer, and through 10 Seattle
+    System.Rtti knows no set above 4 bytes ("big sets have no typeinfo") }
+  TPSSetResultInReg = record Bytes: array[0..7] of Byte; end;
+  TPSSetResultByPtr = record Bytes: array[0..31] of Byte; end;
 
-function FindNativeSetType(const AExportName: string; APSByteSize: Integer; out ASize: Integer): PTypeInfo;
+//PS sizes a set as ceil(members / 8) bytes, the compiler rounds some of these up:
+//3 to 4 bytes, and on Win64 5..7 to 8. Asking it needs no RTTI for the set type
+function NativeSetSize(APSByteSize: Integer): Integer;
+type
+  TSet3 = set of 0..23;
+  TSet5 = set of 0..39;
+  TSet6 = set of 0..47;
+  TSet7 = set of 0..55;
+begin
+  case APSByteSize of
+    3: Result := SizeOf(TSet3);
+    5: Result := SizeOf(TSet5);
+    6: Result := SizeOf(TSet6);
+    7: Result := SizeOf(TSet7);
+  else
+    Result := APSByteSize;
+  end;
+end;
+
+{$IF not defined(FPC) and not defined(MSWINDOWS)}
+//Outside Windows the ABI of a set result differs from a record's: System.Rtti
+//needs the type itself, found by name
+function FindNativeSetType(const AExportName: string): PTypeInfo;
 var
   ctx: TRttiContext;
   RttiType: TRttiType;
 begin
   Result := nil;
-  ASize := 0;
   for RttiType in ctx.GetTypes do
     if (RttiType.TypeKind = tkSet) and RttiType.Name.ToUpper.EndsWith(AExportName) then
-    begin
-      if RttiType.TypeSize = APSByteSize then
-      begin
-        ASize := APSByteSize;
-        Exit(RttiType.Handle);
-      end;
-      if Result = nil then
-      begin
-        Result := RttiType.Handle;
-        ASize := RttiType.TypeSize;
-      end;
-    end;
+      Exit(RttiType.Handle);
 end;
-{$ENDIF}
+{$IFEND}
 
-function PSVariantIFCToTValue(aValue: PPSVariantIFC; var aValues: TArray<TValue>; var aValues1: TArray<TValue>; var aValues2: TArray<TVarRec>; aOpenArrayData: POpenArrayData; aSelf: TPSExec): Boolean;
-//aValues1, aValues2 and aOpenArrayData are just used to keep references alive when this function exits, you can put anything in them
+function PSVariantIFCToTValue(aValue: PPSVariantIFC; var aValues: TArray<TValue>; aOpenArrayData: POpenArrayData; aSelf: TPSExec; aCallingConv: TPSCallingConvention): Boolean;
+//aOpenArrayData is just used to keep references alive when this function exits
 var
   l_high: Integer;
   i: Integer;
-  arr: TArray<TValue>;
-  arr_varrec: TArray<TVarRec>;
+  constArray: POpenArray;
   method: TMethod;
   ctx: TRttiContext;
   methodValue: TValue;
   rttiType: TRttiType;
   elemIFC: TPSVariantIFC;
-  elemTypes: TArray<TPSBaseType>;
   setSize, nativeSize: Integer;
   setU32: Cardinal;
+  setU64: UInt64;
 begin
   Result := Assigned(aValue^.aType) and (IPointer(aValue^.aType) > $FFFF);
   if Result then
@@ -356,45 +365,13 @@ begin
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
                end;
                btPointer: begin
-                 //For array of const we need TValueArrayToArrayOfConst to get a TVarRec array
-                 SetLength(arr, 0);
-                 SetLength(elemTypes, l_high + 1);
-                 for i := 0 to l_high do begin
-                   elemIFC := PSGetArrayField(aValue^, i);
-                   if elemIFC.aType = nil then begin
-                     //an unset element of a script array goes as the classic layers pass it: a nil pointer
-                     elemTypes[i] := btPointer;
-                     arr := arr + [TValue.From<Pointer>(nil)];
-                     Continue;
-                   end;
-                   elemTypes[i] := elemIFC.aType.BaseType;
-                   if not PSVariantIFCToTValue(@elemIFC, arr, aValues1, aValues2, aOpenArrayData, aSelf) then begin
-                     Result := False;
-                     Exit;
-                   end;
-                   if elemIFC.aType.BaseType in [btSingle, btDouble] then
-                     arr[High(arr)] := TValue.From<Extended>(arr[High(arr)].AsExtended);
-                 end;
-                 aValues1 := aValues1 + arr;
-                 arr_varrec := TValueArrayToArrayOfConst(arr);
-                 { TValueArrayToArrayOfConst turns p-char TValues into plain
-                   vtPointer entries; consumers like Format need the proper
-                   p-char VTypes (the data slot is shared, only VType differs) }
-                 for i := 0 to High(arr_varrec) do
-                   case elemTypes[i] of
-                     btPChar:
-                       {$if SizeOf(TbtChar) = 2}
-                       arr_varrec[i].VType := vtPWideChar;
-                       {$else}
-                       arr_varrec[i].VType := vtPChar;
-                       {$ifend}
-                     btPAnsiChar: arr_varrec[i].VType := vtPChar;
-                     {$IFNDEF PS_NOWIDESTRING}
-                     btPWideChar: arr_varrec[i].VType := vtPWideChar;
-                     {$ENDIF}
-                   end;
-                 aValues2 := aValues2 + arr_varrec;
-                 aValues := aValues + [TValue.From<Pointer>(@arr_varrec[0])];
+                 //The buffer of the classic layers. TValue.AsVarRec cannot do this: before 10.4
+                 //it refuses chars and p-chars and hands out a temporary for an AnsiString
+                 if aOpenArrayData^.ConstArrays = nil then
+                   aOpenArrayData^.ConstArrays := TPSList.Create;
+                 constArray := CreateOpenArray(aValue^.VarParam, aSelf, aValue, aOpenArrayData^.ConstArrays);
+                 aOpenArrayData^.ConstArrays.Add(constArray);
+                 aValues := aValues + [TValue.From<Pointer>(constArray^.Data)];
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
                end;
                btRecord, btStaticArray: begin
@@ -488,10 +465,18 @@ begin
             4: aValues := aValues + [TValue.From<Cardinal>(pCardinal(aValue^.dta)^)];
           else
             begin
-              nativeSize := 0;
-              {$IFNDEF FPC}
-              FindNativeSetType(String(aValue^.aType.FExportName), setSize, nativeSize);
-              {$ENDIF}
+              nativeSize := NativeSetSize(setSize);
+              {$IF defined(CPUX64) and defined(MSWINDOWS) and not defined(FPC) and not defined(DELPHI_SYDNEY_UP)}
+              //As in x64.inc: an 8-byte native set goes by value under every convention
+              //before 10.3, under all but the register convention in 10.3, then by reference
+              if (nativeSize = 8) {$IFDEF DELPHI_RIO_UP} and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]) {$ENDIF} then
+              begin
+                setU64 := 0;
+                Move(aValue^.dta^, setU64, setSize);
+                aValues := aValues + [TValue.From<UInt64>(setU64)];
+                Exit;
+              end;
+              {$IFEND}
               //Passed by reference, and the callee reads its own set size from
               //the buffer: when that is wider than the script variable, hand
               //over a zero-padded copy
@@ -543,15 +528,10 @@ type
 function TPSExec.PlatformInnerfuseCall(_Self, Address: Pointer; CallingConv: TPSCallingConvention; Params: TPSList; res: PPSVariantIFC): Boolean;
 var SysCalConv : TCallConv;
     Args: TArray<TValue>;
-    old_Args: TArray<TValue>;
-    old_Args2: TArray<TVarRec>;
     OpenArrayData: TOpenArrayData;
     SetBounces: TArray<TSetBounce>;
     SetSize, NativeSize: Integer;
     SetU32: Cardinal;
-    {$IFNDEF FPC}
-    SetTypeInfo: PTypeInfo;
-    {$ENDIF}
     Arg : TValue;
     i : Integer;
     fvar: PPSVariantIFC;
@@ -578,6 +558,7 @@ begin
   {$ENDIF}
   end;
 
+  try
   FillChar(OpenArrayData, SizeOf(OpenArrayData), 0);
 
   if not IsStatic then begin
@@ -587,7 +568,6 @@ begin
       Args := Args + [TValue.From<Pointer>( _Self )];
   end;
 
-  old_Args := [];
   for I := 0 to Params.Count - 1 do
   begin
     if Params[i] = nil
@@ -600,18 +580,11 @@ begin
         btSet:
           begin
             Arg := TValue.From<Pointer>( Pointer(fvar.dta) );
-            //The callee writes its own set size through this pointer. Delphi
-            //has no 3-byte sets, and above 4 bytes its size comes from RTTI:
-            //when it is wider than the script variable, pass a buffer of that
-            //size and copy the script's share back after the call
+            //The callee writes its own set size through this pointer: when that is
+            //wider than the script variable, pass a buffer of that size and copy the
+            //script's share back after the call
             SetSize := TPSTypeRec_Set(fvar.aType).aByteSize;
-            NativeSize := 0;
-            if SetSize = 3 then
-              NativeSize := 4
-            {$IFNDEF FPC}
-            else if SetSize > 4 then
-              FindNativeSetType(String(fvar.aType.FExportName), SetSize, NativeSize)
-            {$ENDIF};
+            NativeSize := NativeSetSize(SetSize);
             if NativeSize > SetSize then
             begin
               SetLength(SetBounces, Length(SetBounces) + 1);
@@ -636,7 +609,7 @@ begin
             begin
               if TPSTypeRec_Array(fvar.aType).ArrayType.BaseType = btPointer then
               begin
-                if not PSVariantIFCToTValue(fvar, Args, old_Args, old_Args2, @OpenArrayData, Self) then Exit;
+                if not PSVariantIFCToTValue(fvar, Args, @OpenArrayData, Self, CallingConv) then Exit;
               end else
               begin
                 Args := Args + [TValue.From<Pointer>( Pointer(fvar.dta^) )];
@@ -657,7 +630,7 @@ begin
       Args := Args + [Arg];
     end
     else begin
-      if not PSVariantIFCToTValue(fvar, Args, old_Args, old_Args2, @OpenArrayData, Self) then Exit;
+      if not PSVariantIFCToTValue(fvar, Args, @OpenArrayData, Self, CallingConv) then Exit;
     end;
   end;
 
@@ -669,7 +642,6 @@ begin
   {$ENDIF CPUX86}
 
   IsConstr := (Integer(CallingConv) and 64) <> 0;
-  try
   if not assigned(res) then
   begin
     Invoke(Address, Args, SysCalConv, nil);  { ignore return }
@@ -850,21 +822,22 @@ begin
             {$IFNDEF FPC}
             else
             begin
-              //The size is a preference, not a filter: on Win64 Delphi keeps
-              //e.g. a 44-member set in 8 bytes where PS has 6, and filtering on
-              //size skipped the call altogether
               SetSize := TPSTypeRec_Set(res.aType).aByteSize;
-              SetTypeInfo := FindNativeSetType(String(res.aType.FExportName), SetSize, NativeSize);
-              if SetTypeInfo <> nil then
-              begin
-                ResValue := Invoke(Address,Args,SysCalConv,SetTypeInfo,IsStatic);
-                //Copy only what both sides have
-                if NativeSize < SetSize then
-                  FillChar(res.dta^, SetSize, 0)
-                else
-                  NativeSize := SetSize;
-                Move(ResValue.GetReferenceToRawData^, res.dta^, NativeSize);
-              end;
+              {$IFDEF MSWINDOWS}
+              {$IFDEF CPUX64}
+              if NativeSetSize(SetSize) = SizeOf(TPSSetResultInReg) then
+                ResValue := Invoke(Address,Args,SysCalConv,TypeInfo(TPSSetResultInReg),IsStatic)
+              else
+              {$ENDIF}
+                ResValue := Invoke(Address,Args,SysCalConv,TypeInfo(TPSSetResultByPtr),IsStatic);
+              {$ELSE}
+              { the type gives the result ABI: without it the call fails instead of silently leaving the result empty }
+              ArrTypeInfo := FindNativeSetType(String(res.aType.FExportName));
+              if ArrTypeInfo = nil then
+                Exit;
+              ResValue := Invoke(Address,Args,SysCalConv,ArrTypeInfo,IsStatic);
+              {$ENDIF}
+              Move(ResValue.GetReferenceToRawData^, res.dta^, SetSize);
             end;
             {$ENDIF}
           end;
@@ -901,12 +874,15 @@ begin
   for i := 0 to High(SetBounces) do
     Move(SetBounces[i].Buf[0], SetBounces[i].PSData^, SetBounces[i].CopyLen);
 
+  //OpenArrayData's arrays are cleaned up automatically when the record goes out of scope
+  Result := True;
   finally
     PSReownPCharOwnership(BorrowList);
+    if OpenArrayData.ConstArrays <> nil then
+    begin
+      for i := OpenArrayData.ConstArrays.Count - 1 downto 0 do
+        DestroyOpenArray(Self, OpenArrayData.ConstArrays[i]);
+      OpenArrayData.ConstArrays.Free;
+    end;
   end;
-  SetLength(Args, 0);
-  SetLength(old_Args, 0);
-  SetLength(old_Args2, 0);
-  //OpenArrayData arrays are cleaned up automatically when the record goes out of scope
-  Result := True;
 end;
