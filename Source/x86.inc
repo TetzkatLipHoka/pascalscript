@@ -905,7 +905,7 @@ begin
               {$IFNDEF PS_NOWIDESTRING}btWideString, btUnicodeString,{$ENDIF}
               {$IFNDEF PS_FPCSTRINGWORKAROUND}btstring,{$ENDIF}
               btAnsiString,
-              {$IFNDEF FPC}btArray,{$ENDIF}
+              btArray,
               btInterface, btVariant, btStaticArray: GetPtr(res);
               btRecord:
                 begin
@@ -956,7 +956,6 @@ begin
                   @Stack[Length(Stack) - 3], Length(Stack) div 4, 4, nil);
               end;
 
-              {$IFDEF FPC}btArray,{$ENDIF}
               btu32,bts32:   tbtu32(res.dta^) := RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil);
               btPChar:       tbtstring(res.dta^) := tbtstring(TbtPChar(RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
               btPAnsiChar:   TbtAnsiString(res.dta^) := TbtAnsiString(PAnsiChar(RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 4, nil)));
@@ -995,7 +994,7 @@ begin
               btInterface,
               btVariant,
               {$IFNDEF PS_NOWIDESTRING}btWidestring,btUnicodestring,{$ENDIF}
-              {$IFNDEF FPC} btArray,{$ENDIF}
+              btArray,
               {$IFNDEF PS_FPCSTRINGWORKAROUND}btstring,{$ENDIF}
               btAnsiString,
               btStaticArray: RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);

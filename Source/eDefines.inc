@@ -686,9 +686,6 @@
     {$DEFINE WIDESTRING_EQUAL_UNICODESTRING}
   {$ENDIF}
   {$DEFINE UNICODE_SUPPORT}
-  {$IFDEF UNICODE_SUPPORT}
-    {$DEFINE UNICODE} { optional : recomended }
-  {$ENDIF}
 
 //  {$ALIGN 8} // For packed record
 //  {$MINENUMSIZE 1}
