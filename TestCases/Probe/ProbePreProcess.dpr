@@ -47,7 +47,7 @@ function NeedFile(Sender: TPSPreProcessor; const CallingFileName: TbtString;
 begin
   Result := True;
   if FileName = 'BAD.INC' then
-    Output := TbtString('var i: Integer;' + #13#10 + 'var j: Integer' + #13#10)
+    Output := TbtString('var i: Integer;' + #13#10 + 'var j: TUnknown;' + #13#10)
   else
     Output := TbtString('var i: Integer;' + #13#10);
 end;
@@ -139,7 +139,7 @@ begin
   m := ErrorPlace(TbtString('{$I OK.INC}' + CR + 'begin' + CR + '  i := ''x'';' + CR + 'end.' + CR));
   Check(m = 'UNNAMED:3', 'error row behind an include', m);
   m := ErrorPlace(TbtString('{$I BAD.INC}' + CR + 'begin' + CR + 'end.' + CR));
-  Check(Pos('BAD.INC:', m) = 1, 'error inside an include names the include', m);
+  Check(m = 'BAD.INC:2', 'error inside an include names the include', m);
 
   WriteLn('Fails: ', Fails);
   Halt(Ord(Fails > 0));
