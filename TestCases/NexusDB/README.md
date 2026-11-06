@@ -226,18 +226,18 @@ Diese Checks bestehen auf Upstream in allen vier Konfigurationen, sind dort also
 
 ## Nachtrag: Stand nach den Korrekturen
 
-Die Tabellen oben sind der Messstand `f644b3c`. Danach kamen in dieses Repo: die Boolean-Regel (jeder Boolean-Typ nimmt jeden
-anderen über seine Wahrheit, auch gemischt in `and`, `or`, `xor`, `=`, `<>`, geprüft gegen Delphi in `TestCases/Probe/ProbeBooleans.dpr`),
-der Träger `btPWideChar` beim Lesen von Event-Properties und ein leeres Element in `array of const` im Rtti-Pfad als nil-Zeiger, wie
-ihn der klassische Pfad übergibt. Dazu ein Leak-Check fürs Lesen von Events (329 Checks).
+Die Tabellen oben sind der Messstand `f644b3c`. Danach kamen in dieses Repo:
 
-| D12.3, `-strict` | PASS | FAIL | SKIP |
+- die Boolean-Regel (jeder Boolean-Typ nimmt jeden anderen über seine Wahrheit, auch gemischt in `and`, `or`, `xor`, `=`, `<>`, geprüft gegen Delphi in `TestCases/Probe/ProbeBooleans.dpr`);
+- die Integer-Regel: Operatoren rechnen im Typ, den Delphi nimmt, statt im linken Typ (R23, R25, geprüft in `TestCases/Probe/ProbeIntOps.dpr`, generiert von `TestCases/tools/gen_intops.py`, 2886 Kombinationen gegen den Compiler);
+- im Rtti-Pfad: der Träger `btPWideChar` beim Lesen von Event-Properties (R49, B11, V11), ein leeres Element in `array of const` als nil-Zeiger (R08), offene Arrays von Records (R07), Event-Werte als Argument (K20, auf Win64 per Referenz);
+- ein Leak-Check fürs Lesen von Events (329 Checks).
+
+| `-strict` | PASS | FAIL | SKIP |
 |---|---:|---:|---:|
-| Win32 und Win64, Standard | 324 | 4 | 1 |
-| Win32 und Win64, klassisch | 326 | 2 | 1 |
+| D12.3 und D13.2, Win32 und Win64, Standard | 328 | 0 | 1 |
+| D12.3, Win32 und Win64, klassisch | 328 | 0 | 1 |
 
-Offen: R23 und R25 (`div` behält den linken Typ, alle Konfigurationen), R07 und K20 (Grenzen der Serie im Rtti-Pfad).
+`TestCases/tools/matrix.py` wiederholt diese Abnahme samt Suite und Probes, auch auf D7.
 
-Kein Fehler, aber wissenswert: Jede Script-Routine, die einmal einem nativen Event zugewiesen wurde, hinterlässt einen Datensatz von
-12 Byte (Win32) bzw. 24 Byte (Win64) je Lauf und Routine. Die Serie gibt ihn absichtlich nie frei (`PFree`), damit ein Event, das das
-Script überlebt, sauber abgelehnt wird, statt ins Leere zu springen. Gemessen auf diesem Baum und auf `refs/pr/333`.
+Kein Fehler, aber wissenswert: Jede Script-Routine, die einmal einem nativen Event zugewiesen wurde, hinterlässt einen Datensatz von 12 Byte (Win32) bzw. 24 Byte (Win64) je Lauf und Routine. Die Serie gibt ihn absichtlich nie frei (`PFree`), damit ein Event, das das Script überlebt, sauber abgelehnt wird, statt ins Leere zu springen. Gemessen auf diesem Baum und auf `refs/pr/333`.
