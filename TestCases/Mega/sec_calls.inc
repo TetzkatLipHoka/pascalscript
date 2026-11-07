@@ -410,6 +410,7 @@ type
     property PSm8: TCaHandSm read FSm write FSm;
     property PStrP: string read FStr write FStr;
     property PStrA: string read FStr write FStr;
+    property PStrT: string read FStr write FStr;
     property PNum: TCaHandEv read FEv write FEv;
   end;
 
@@ -424,6 +425,41 @@ type
     function V0(a: Integer): Integer; virtual;
     function NotV(a: Integer): Integer;
   end;
+
+  { the conventions named in the declaration of an interface method }
+  ICaDir = interface(IUnknown)
+    function FReg(a: Integer): Integer; register;
+    function FPas(a: Integer): Integer; pascal;
+    function FCde(a: Integer): Integer; cdecl;
+    function FStd(a: Integer): Integer; stdcall;
+    function FSaf(a: Integer): Integer; safecall;
+  end;
+  TCaDir = class(TInterfacedObject, ICaDir)
+  public
+    function FReg(a: Integer): Integer; register;
+    function FPas(a: Integer): Integer; pascal;
+    function FCde(a: Integer): Integer; cdecl;
+    function FStd(a: Integer): Integer; stdcall;
+    function FSaf(a: Integer): Integer; safecall;
+  end;
+
+  { a Variant nothing can copy: what an event does when the copy of its parameter fails }
+  TCaBadVarType = class(TCustomVariantType)
+  public
+    procedure Clear(var V: TVarData); override;
+    procedure Copy(var Dest: TVarData; const Source: TVarData; const Indirect: Boolean); override;
+  end;
+
+  TCaHandAdded = class(TObject)
+  public
+    procedure Added(Declaration: tbtString);
+  end;
+
+  { a record System.Rtti cannot find: the program has none in its list of types }
+  TCaHandRec = packed record
+    a, b, c: Integer;
+  end;
+  TCaHandRecs = array of TCaHandRec;
 
   TCaHandBare = class(TObject)  { no RTTI: a property the importer does not know cannot be found }
   public
@@ -544,6 +580,27 @@ begin
   raise ECaMine.Create('intf');
 end;
 
+function TCaDir.FReg(a: Integer): Integer; begin Result := a + 1; end;
+function TCaDir.FPas(a: Integer): Integer; begin Result := a + 2; end;
+function TCaDir.FCde(a: Integer): Integer; begin Result := a + 3; end;
+function TCaDir.FStd(a: Integer): Integer; begin Result := a + 4; end;
+function TCaDir.FSaf(a: Integer): Integer; begin Result := a + 5; end;
+
+procedure TCaBadVarType.Clear(var V: TVarData);
+begin
+  V.VType := varEmpty;
+end;
+
+procedure TCaBadVarType.Copy(var Dest: TVarData; const Source: TVarData; const Indirect: Boolean);
+begin
+  raise Exception.Create('cannot copy');
+end;
+
+procedure TCaHandAdded.Added(Declaration: tbtString);
+begin
+  RS('added:' + string(Declaration));
+end;
+
 function TCaHandV.V0(a: Integer): Integer;
 begin
   Result := a + 700;
@@ -604,6 +661,51 @@ end;
 procedure CaOpenPC(var a: array of PChar);
 begin
   a[0] := CaPC('keep');
+end;
+
+function CaMakeDir: IUnknown;
+begin
+  Result := ICaDir(TCaDir.Create);
+end;
+
+function CaRecR: TCaHandRec;
+begin
+  Result.a := 1;
+  Result.b := 2;
+  Result.c := 3;
+end;
+
+function CaRecsR: TCaHandRecs;
+begin
+  SetLength(Result, 1);
+  Result[0].b := 22;
+end;
+
+{ a routine the way the engine's own are written: it answers False with nothing raised, or reports its error itself }
+function CaHFalse(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+begin
+  Result := False;
+end;
+
+function CaHErr(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+begin
+  Caller.CMD_Err(erCustomError, 'named');
+  Result := True;
+end;
+
+{ takes a parameter of any type, and says what it got }
+function CaHAny(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+var
+  v: TPSVariantIFC;
+begin
+  v := NewTPSVariantIFC(Stack[Stack.Count - 1], False);
+  RI(Ord(v.aType.BaseType));
+  Result := True;
+end;
+
+procedure CaStopIt;
+begin
+  GCaExec.Stop;
 end;
 
 function CaNilH: TCaHand;
@@ -668,6 +770,20 @@ end;
 procedure CaHNW(Self: TCaHand; const T: Integer; const N: tbtString);
 begin
   RS(string(N));
+  RI(T);
+end;
+
+procedure CaHNIR(Self: TCaHand; var T: Integer; i: Integer; const N: tbtString);
+begin
+  RS(string(N));
+  RI(i);
+  T := 19;
+end;
+
+procedure CaHNIW(Self: TCaHand; const T: Integer; i: Integer; const N: tbtString);
+begin
+  RS(string(N));
+  RI(i);
   RI(T);
 end;
 
@@ -740,6 +856,41 @@ begin
   end;
 end;
 
+type
+  TCaHandEv2 = procedure(var a: TCaHandEv; var b: TCaHandEv) of object;
+  TCaHandEvV = procedure(const a: Variant) of object;
+
+procedure CaFireSame(ev: TCaHandEv2);
+var
+  m: TCaHandEv;
+begin
+  m := nil;
+  ev(m, m);
+  if Assigned(m) then
+    m(9)
+  else
+    RN('nil');
+end;
+
+var
+  GCaBadVar: TCaBadVarType = nil;
+
+procedure CaFireBadVar(ev: TCaHandEvV);
+var
+  v: Variant;
+begin
+  if GCaBadVar = nil then
+    GCaBadVar := TCaBadVarType.Create;
+  TVarData(v).VType := GCaBadVar.VarType;
+  try
+    ev(v);
+    RN('called');
+  except
+    on E: Exception do
+      RN(E.Message);
+  end;
+end;
+
 { a method native code keeps beyond the end of its script }
 procedure CaKeep(ev: TCaHandEv);
 begin
@@ -809,8 +960,11 @@ begin
   cl.RegisterProperty('N', 'Integer', iptRW);
   cl.RegisterProperty('NP', 'Integer', iptRW);
   cl.RegisterProperty('NQ', 'Integer', iptRW);
+  cl.RegisterProperty('NI', 'Integer Integer', iptRW);
   cl.RegisterProperty('E', 'TCaHandEv', iptRW);
   cl.RegisterProperty('EI', 'TCaHandEv Integer', iptRW);
+  cl.RegisterProperty('EN', 'Cardinal', iptRW);
+  cl.RegisterProperty('ES', 'string', iptRW);
   cl.RegisterProperty('Missing', 'Integer', iptRW);
   cl.RegisterProperty('NoSuchType', 'TCaNoSuchType', iptRW);  { dropped, as importers rely on }
   { what is published, through RTTI }
@@ -830,6 +984,7 @@ begin
   cl.RegisterProperty('PSm8', 'Byte', iptRW);
   cl.RegisterProperty('PStrP', 'PChar', iptRW);
   cl.RegisterProperty('PStrA', 'PAnsiChar', iptRW);
+  cl.RegisterProperty('PStrT', 'tbtString', iptRW);
   cl.RegisterProperty('PNum', 'Cardinal', iptRW);
   S.AddClassN(S.FindClass('TCaHand'), 'TCaHandDer');
   S.AddClassN(S.FindClass('TObject'), 'TCaHandBare').RegisterProperty('B', 'Integer', iptRW);
@@ -887,11 +1042,42 @@ begin
   it.RegisterMethod('function Twice(a: Integer): Integer', cdStdCall);
   S.AddClassN(S.FindClass('TObject'), 'TCaHandIC');
   S.AddDelphiFunction('function CaMakeIC: TCaHandIC');
+  { the convention in the declaration overrules the one passed along }
+  it := S.AddInterface(S.FindInterface('IUnknown'), CaGuidH0, 'ICaDir');
+  it.RegisterMethod('function FReg(a: Integer): Integer; register;', cdStdCall);
+  it.RegisterMethod('function FPas(a: Integer): Integer; pascal;', cdRegister);
+  it.RegisterMethod('function FCde(a: Integer): Integer; cdecl;', cdRegister);
+  it.RegisterMethod('function FStd(a: Integer): Integer; stdcall;', cdRegister);
+  it.RegisterMethod('function FSaf(a: Integer): Integer; safecall;', cdRegister);
+  S.AddDelphiFunction('function CaMakeDir: ICaDir');
+  { a type with no export name: System.Rtti cannot find it }
+  S.AddTypeS('TCaHandNoExp', 'record a, b, c: Integer; end');
+  S.AddDelphiFunction('function CaRecNoExp: TCaHandNoExp');
+  S.AddTypeS('TCaHandRec', 'record a, b, c: Integer; end').ExportName := True;
+  S.AddDelphiFunction('function CaRecNoRtti: TCaHandRec');
+  S.AddTypeS('TCaHandRecs', 'array of TCaHandRec').ExportName := True;
+  S.AddDelphiFunction('function CaRecsNoRtti: TCaHandRecs');
+  it := S.AddInterface(S.FindInterface('IUnknown'), CaGuidH0, 'ICaNoExp');
+  it.RegisterMethod('function R: TCaHandNoExp', cdRegister);
+  S.AddDelphiFunction('function CaMakeNoExp: ICaNoExp');
+  S.AddDelphiFunction('procedure CaFalseProc');
+  S.AddDelphiFunction('procedure CaErrProc');
+  S.AddDelphiFunction('procedure CaStopIt');
+  S.AddDelphiFunction('procedure AnyT(a: const)');
+  S.AddTypeS('TCaHandEv2', 'procedure(var a: TCaHandEv; var b: TCaHandEv)');
+  S.AddDelphiFunction('procedure CaFireSame(ev: TCaHandEv2)');
+  S.AddTypeS('TCaHandEvV', 'procedure(const a: Variant)');
+  S.AddDelphiFunction('procedure CaFireBadVar(ev: TCaHandEvV)');
 end;
 
 function CaMakeBare: TCaHandBare;
 begin
   Result := nil;
+end;
+
+function CaMakeNoExp: IUnknown;
+begin
+  Result := ICaDir(TCaDir.Create); { its first method is never reached: the call layer refuses }
 end;
 
 var
@@ -935,6 +1121,17 @@ begin
   E.RegisterDelphiFunction(@CaMakeI1, 'CaMakeI1', cdRegister);
   E.RegisterDelphiFunction(@CaMakeJ, 'CaMakeJ', cdRegister);
   E.RegisterDelphiFunction(@CaMakeIC, 'CaMakeIC', cdRegister);
+  E.RegisterDelphiFunction(@CaMakeDir, 'CaMakeDir', cdRegister);
+  E.RegisterDelphiFunction(@CaRecR, 'CaRecNoExp', cdRegister);
+  E.RegisterDelphiFunction(@CaRecR, 'CaRecNoRtti', cdRegister);
+  E.RegisterDelphiFunction(@CaRecsR, 'CaRecsNoRtti', cdRegister);
+  E.RegisterDelphiFunction(@CaMakeNoExp, 'CaMakeNoExp', cdRegister);
+  E.RegisterFunctionName('CAFALSEPROC', CaHFalse, nil, nil);
+  E.RegisterFunctionName('CAERRPROC', CaHErr, nil, nil);
+  E.RegisterFunctionName('ANYT', CaHAny, nil, nil);
+  E.RegisterDelphiFunction(@CaStopIt, 'CaStopIt', cdRegister);
+  E.RegisterDelphiFunction(@CaFireSame, 'CaFireSame', cdRegister);
+  E.RegisterDelphiFunction(@CaFireBadVar, 'CaFireBadVar', cdRegister);
   E.RegisterDelphiFunction(@CaMakeV, 'CaMakeV', cdRegister);
   E.RegisterDelphiFunction(@CaMakeH, 'CaMakeAlias', cdRegister);
   E.RegisterDelphiFunction(@CaScribble, 'CaScribble', cdRegister);
@@ -994,6 +1191,9 @@ begin
     rc.RegisterPropertyHelperName(@CaHNR, nil, 'N')
   else
     rc.RegisterPropertyHelperName(@CaHNR, @CaHNW, 'N');
+  rc.RegisterPropertyHelperName(@CaHNIR, @CaHNIW, 'NI');
+  rc.RegisterEventPropertyHelper(@CaHER, @CaHEW, 'EN');
+  rc.RegisterEventPropertyHelper(@CaHER, @CaHEW, 'ES');
   rc.RegisterPropertyNameHelper('NP', CaHPropGet, Pointer(43), nil, Pointer(44), nil);
   rc.RegisterPropertyNameHelper('NQ', CaHPropGet, CaHPropSet, Pointer(45), nil, Pointer(46), nil);
   if GCaMiss = cmNilEvR then
@@ -1005,6 +1205,14 @@ begin
   rc.RegisterEventPropertyHelper(@CaHEIR, @CaHEIW, 'EI');
   imp.Add2(TCaHand, 'TCaHandAlias').RegisterMethod(@TCaHand.SAdd, 'SAdd');
   imp.Add(TCaHandV).RegisterVirtualMethod(@TCaHandV.NotV, 'NotV');
+end;
+
+{ a test with hooks of its own }
+procedure H0(const Name: string; const Src: TbtString; const Want: string);
+begin
+  if CaHandKnown(Name) or not CaRun then
+    Exit;
+  T(Name, Src, Want);
 end;
 
 { compiled, loaded and run with the type hooks of the matrix: for RunProc with each type }
@@ -1084,6 +1292,9 @@ const
     'function RecArg(a: TCaRcrr8): Integer; begin Result := a.f0; end; ' +
     'function RecRes: TCaRcrr8; begin Result.f0 := 1; end; ' +
     'procedure Ev(a: Integer); begin RI(a + 500); end; ' +
+    'function VarR(var a: Integer): Integer; begin a := a + 1; Result := a * 2; end; ' +
+    'procedure StopIt; begin RN(''stopping''); CaStopIt; RN(''not here''); end; ' +
+    'procedure UseHosts; begin CaFalseProc; CaErrProc; end; ' +
     'var g: Integer; begin g := 5; end.';
 
 procedure CaCompR8(S: TPSPascalCompiler);
@@ -1309,10 +1520,74 @@ begin
   end;
 end;
 
+{ what a var run answers with a result, and with one no Variant holds }
+procedure CaP_pvarres;
+var
+  E: TPSExec;
+  a: array[0..0] of Variant;
+  none: array of Variant;
+begin
+  E := CaLoadR;
+  try
+    a[0] := 3;
+    RI(E.RunProcPVar(a, E.GetProc('VARR')));
+    RI(a[0]);
+    SetLength(none, 0);
+    RB(VarIsNull(E.RunProcPVar(none, E.GetProc('RECRES'))));
+  finally
+    E.Free;
+  end;
+end;
+
+{ a routine that stops the run }
+procedure CaP_stop;
+var
+  E: TPSExec;
+begin
+  E := CaLoadR;
+  try
+    RB(E.RunProc(nil, E.GetProc('STOPIT')));
+    RI(Ord(E.ExceptionCode));
+  finally
+    E.Free;
+  end;
+end;
+
+{ RunProc on a host routine that answers False, or reports its error }
+procedure CaRunHost(const Name: tbtString);
+var
+  E: TPSExec;
+  i, no: Cardinal;
+begin
+  E := CaLoadR;
+  try
+    no := InvalidVal;
+    for i := 0 to E.GetProcCount - 1 do
+      if E.GetProcNo(i) is TPSExternalProcRec then
+        if TPSExternalProcRec(E.GetProcNo(i)).Name = Name then
+          no := i;
+    RB(E.RunProc(nil, no));
+    RN(ErrName(E.ExceptionCode));
+  finally
+    E.Free;
+  end;
+end;
+
+procedure CaP_hostfalse;
+begin
+  CaRunHost('CAFALSEPROC');
+end;
+
+procedure CaP_hostreports;
+begin
+  CaRunHost('CAERRPROC');
+end;
+
 procedure CaP_listbad;
 var
   E: TPSExec;
   L: TPSList;
+  a: PIFVariant;
 begin
   E := CaLoadR;
   try
@@ -1320,6 +1595,13 @@ begin
     try
       L.Add(nil);
       RB(E.RunProc(L, E.GetProc('PROC')));
+      { what was pushed before the bad one goes again }
+      L.Clear;
+      a := CreateHeapVariant(E.FindType2(btS32));
+      L.Add(a);
+      L.Add(nil);
+      RB(E.RunProc(L, E.GetProc('PROC')));
+      DestroyHeapVariant(a);
     finally
       L.Free;
     end;
@@ -1489,6 +1771,9 @@ begin
   end;
 end;
 
+var
+  GCaAdded: TCaHandAdded;
+
 function CaOnUses2(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
 var
   cl, cl2: TPSCompileTimeClass;
@@ -1502,6 +1787,22 @@ var
     except
       on E: Exception do
         RN(Tag + ':' + E.ClassName);
+    end;
+  end;
+
+  { the same declarations through a parser of the caller's: the errors go to the compiler's messages }
+  procedure Try3(const Tag: string; const Decl: TbtString);
+  var
+    pr: TPSPascalParser;
+  begin
+    pr := TPSPascalParser.Create;
+    try
+      pr.SetText(Decl);
+      RN(Tag);
+      RB(it.RegisterMethodEx(Decl, cdStdCall, pr));
+      RI(Sender.MsgCount);
+    finally
+      pr.Free;
     end;
   end;
 
@@ -1520,6 +1821,11 @@ begin
   Result := True;
   if Name <> 'SYSTEM' then
     Exit;
+  GCaAdded := TCaHandAdded.Create;
+  Sender.OnAddFunction := GCaAdded.Added;
+  Sender.AddDelphiFunction('procedure Told(a: Integer)');
+  Sender.OnAddFunction := nil;
+  GCaAdded.Free;
   Sender.AllowDuplicateRegister := False;
   Sender.AddTypeS('TCaRegEn', '(cr1, cr2)');
   Sender.AddTypeS('TCaRegSet', 'set of TCaRegEn');
@@ -1577,6 +1883,62 @@ begin
   try
     it := Sender.AddInterface(Sender.FindInterface('IUnknown'), CaGuidH2, 'ICaReg');
     RB(it.Guid.D1 = CaGuidH2.D1);
+    Try3('p1', 'procedure GoodP(a: Integer)');
+    Try3('p2', 'function GoodF(a: Integer): Integer; stdcall;');
+    Try3('p3', 'function GoodG: Integer; stdcall; other');
+    Try3('p4', 'procedure GoodH; other');
+    Try3('p5', 'procedure GoodI(a: const)');
+    Try3('p6', 'procedure GoodJ(a, b: Integer)');
+    Try3('e1', 'function');
+    Try3('e2', 'procedure X(1)');
+    Try3('e3', 'procedure X(a: Integer; a: Integer)');
+    Try3('e4', 'procedure X(a,1: Integer)');
+    Try3('e5', 'procedure X(a, a: Integer)');
+    Try3('e6', 'procedure X(a)');
+    Try3('e7', 'procedure X(a: array)');
+    Try3('e8', 'procedure X(a: array of TCaNoSuch)');
+    Try3('e9', 'procedure X(a: TCaNoSuch)');
+    Try3('e10', 'procedure X(a: Integer b)');
+    Try3('e11', 'function X');
+    Try3('e12', 'function X: TCaNoSuch');
+    Try3('e13', 'nonsense');
+    try
+      Sender.FindInterface('ICaNoSuch');
+      RN('find:ok');
+    except
+      on E: Exception do
+        RN('find:' + E.ClassName);
+    end;
+    { a class named before its parent is known, the way importers order them }
+    cl := Sender.AddClassN(nil, 'TCaForward');
+    RB(Sender.AddClassN(Sender.FindClass('TObject'), 'TCaForward') = cl);
+    Sender.AllowDuplicateRegister := False;
+    try
+      Sender.AddClassN(Sender.FindClass('TObject'), 'TCaForward');
+      RN('dup class:ok');
+    except
+      on E: Exception do
+        RN('dup class:' + E.ClassName);
+    end;
+    try
+      Sender.AddClass(Sender.FindClass('TObject'), TCaHand);
+      RN('dup class2:ok');
+    except
+      on E: Exception do
+        RN('dup class2:' + E.ClassName);
+    end;
+    Sender.AllowDuplicateRegister := True;
+    RB(Sender.AddClass(Sender.FindClass('TObject'), TCaHand) = cl2);
+    RB(Sender.AddClass(nil, TCaHand) = cl2);
+    Sender.StrictPropertyRegistration := True;
+    try
+      cl.RegisterProperty('Strict', 'TCaNoSuch', iptRW);
+      RN('strict:ok');
+    except
+      on E: Exception do
+        RN('strict:' + E.ClassName);
+    end;
+    Sender.StrictPropertyRegistration := False;
   except
     on E: Exception do
       RN('dup interface:' + E.ClassName);
@@ -1764,25 +2126,26 @@ end;
 procedure Sec_calls;
 begin
   Section('calls');
+  GCaQuiet := DirtyHeapOn or FindCmdLineSwitch('leaks', ['-'], False);
   GCompHook := CaVarConstC;
   GExecHook := CaVarConstE;
-  T('varconst.ctor', 'var i: Integer; begin i := 1; H([i]); RI(i); end.', '#C:ecVariableExpected@1:36');
-  T('varconst.var', 'var a: array of ___Pointer; begin H(a); RN(''x''); end.', '-1,x');
-  T('varconst.set', 'var a: array of ___Pointer; i: Integer; begin i := 1; SetLength(a, 1); a[0] := i; RN(''x''); H(a); RI(i); end.', '#R:erNullPointerException');
-  T('varconst.empty', 'var a: array of ___Pointer; i: Integer; begin i := 1; SetLength(a, 1); H(a); RI(i); end.', '0,P:nil,1');
-  T('varconst.twice', 'var a: array of ___Pointer; begin SetLength(a, 1); H2(a, a); RN(''y''); end.', 'T,0,P:nil,0,P:nil,y');
-  T('varconst.assign', 'var a: array of ___Pointer; i: Integer; begin i := 1; a := [i]; RN(''x''); H(a); RI(i); end.', 'x,0,i:1,1');
-  T('varconst.twice2', 'var a: array of ___Pointer; i: Integer; begin i := 1; a := [i, 5]; H2(a, a); RI(i); end.', 'T,1,i:1,i:5,1,i:2,i:6,1');
+  H0('varconst.two', 'var a, b: array of ___Pointer; i: Integer; begin i := 1; a := [i]; b := [i, i]; H2(a, b); end.', 'F,0,i:1,1,i:1,i:1');
+  H0('varconst.ctor', 'var i: Integer; begin i := 1; H([i]); RI(i); end.', '#C:ecVariableExpected@1:36');
+  H0('varconst.var', 'var a: array of ___Pointer; begin H(a); RN(''x''); end.', '-1,x');
+  H0('varconst.set', 'var a: array of ___Pointer; i: Integer; begin i := 1; SetLength(a, 1); a[0] := i; RN(''x''); H(a); RI(i); end.', '#R:erNullPointerException');
+  H0('varconst.empty', 'var a: array of ___Pointer; i: Integer; begin i := 1; SetLength(a, 1); H(a); RI(i); end.', '0,P:nil,1');
+  H0('varconst.twice', 'var a: array of ___Pointer; begin SetLength(a, 1); H2(a, a); RN(''y''); end.', 'T,0,P:nil,0,P:nil,y');
+  H0('varconst.assign', 'var a: array of ___Pointer; i: Integer; begin i := 1; a := [i]; RN(''x''); H(a); RI(i); end.', 'x,0,i:1,1');
+  H0('varconst.twice2', 'var a: array of ___Pointer; i: Integer; begin i := 1; a := [i, 5]; H2(a, a); RI(i); end.', 'T,1,i:1,i:5,1,i:2,i:6,1');
   {$IFDEF FPC}
   GCompHook := CaFpcC;
   GExecHook := CaFpcE;
-  T('fpc.cdecl.open', 'begin O1([5, 6]); end.', '5,6');
-  T('fpc.cdecl.open3', 'begin O3(1, [5, 6], 2); end.', '1,5,6,2');
-  T('fpc.cdecl.const', 'begin C1([5]); end.', '#R:erCouldNotCallProc');
+  H0('fpc.cdecl.open', 'begin O1([5, 6]); end.', '5,6');
+  H0('fpc.cdecl.open3', 'begin O3(1, [5, 6], 2); end.', '1,5,6,2');
+  H0('fpc.cdecl.const', 'begin C1([5]); end.', '#R:erCouldNotCallProc');
   {$ENDIF}
   GCaHandObj := TCaHand.Create;
   GCaHandObj.FI := 40;
-  GCaQuiet := DirtyHeapOn or FindCmdLineSwitch('leaks', ['-'], False);
 
   { --- cannot import: what the script names and the host left out }
   H1('import.function', 'begin CaMissing(1); end.', '#L:erCannotImport', cmNoFunc);
@@ -1857,6 +2220,19 @@ begin
   H1('form.rtti.pansi.write', 'var o: TCaHand; p: PAnsiChar; begin o := CaMakeH; p := ''viaq''; o.PStrA := p; RS(o.PStr); end.', 'viaq');
   H1('form.rtti.number.ok', 'procedure Ev(a: Integer); begin RI(a + 9); end; var o: TCaHand; begin o := CaMakeH; o.PNum := 0; o.Fire(1); RI(o.PNum); end.', 'noev,0');
   H1('form.rtti.number.range', 'var o: TCaHand; begin o := CaMakeH; o.PNum := 100000; RN(''x''); end.', '#R:erOutOfProcRange');
+  H1('form.namehelper.index', 'var o: TCaHand; begin o := CaMakeH; o.NI[4] := 5; RI(o.NI[6]); end.', 'NI,4,5,NI,6,19');
+  H1('form.rtti.tbtstring', 'var o: TCaHand; t: tbtString; begin o := CaMakeH; t := ''viat''; o.PStrT := t; t := ''''; t := o.PStrT; RS(t); end.', 'viat');
+  H1('form.ctor.twice', 'var o: TCaHand; begin o := TCaHand.Make(1); o.Free; o := TCaHand.Make(2); RI(o.PI); o.Free; end.', '2');
+  H1('form.iface.directive', 'var d: ICaDir; begin d := CaMakeDir; RI(d.FReg(10)); RI(d.FPas(10)); RI(d.FCde(10)); RI(d.FStd(10)); RI(d.FSaf(10)); end.', '11,12,13,14,15');
+  H1('form.named.false', 'begin CaFalseProc; RN(''x''); end.', '#R:erCouldNotCallProc');
+  H1('form.named.false.catch', 'begin try CaFalseProc; except RN(''caught''); end; RN(''y''); end.', 'caught,y');
+  H1('form.named.reports', 'begin CaErrProc; RN(''x''); end.', '#R:erCustomError:named');
+  H1('form.named.reports.catch', 'begin try CaErrProc; except RS(ExceptionParam); end; RN(''y''); end.', 'named,y');
+  H1('form.anytype', 'var i: Integer; d: Double; begin i := 1; d := 1; AnyT(i); AnyT(d); end.', '6,8');
+  H1('rtti.result.noexport', 'var r: TCaHandNoExp; begin r := CaRecNoExp; RI(r.b); end.', '2');
+  H1('rtti.result.notinunit', 'var r: TCaHandRec; begin r := CaRecNoRtti; RI(r.b); end.', '2');
+  H1('rtti.result.dynarray.notinunit', 'var r: TCaHandRecs; begin r := CaRecsNoRtti; RI(r[0].b); end.', '22');
+  H1('rtti.result.interface', 'var i: ICaNoExp; r: TCaHandNoExp; begin i := CaMakeNoExp; r := i.R; RN(''called''); end.', {$IFDEF CA_RTTI}'#R:erCouldNotCallProc'{$ELSE}'called'{$ENDIF});
   H1('form.alias', 'var o: TCaHandAlias; begin o := CaMakeAlias; RI(o.SAdd(2)); end.', '42');
   H1('form.virtual.notvirtual', 'var o: TCaHandV; begin o := CaMakeV; RI(o.NotV(1)); end.', '#L:erCannotImport');
 
@@ -1941,6 +2317,11 @@ begin
   H1('event.raise.twice', 'var n: Integer; procedure Ev(a: Integer); begin n := n + 1; if a = 1 then RaiseException(erCustomError, ''first''); RI(n); end; begin CaFireTwice(@Ev); RI(n); end.', 'first:first,2,2');
   H1('event.nested', 'procedure Inner(a: Integer); begin RI(a); end; procedure Ev(a: Integer); begin RI(a); CaFireFree(@Inner, a + 1); end; begin CaFireFree(@Ev, 1); end.', '1,2,nothing raised,finally,nothing raised,finally');
   H1('event.recursive', 'procedure Ev(a: Integer); begin RI(a); if a < 3 then CaFireFree(@Ev, a + 1); end; begin CaFireFree(@Ev, 1); end.', '1,2,3,nothing raised,finally,nothing raised,finally,nothing raised,finally');
+  H1('event.runproc.raises', 'function Nested(a: Integer): string; begin RaiseException(erCustomError, ''inner''); end; begin try CaRunNested(5); except RS(ExceptionParam); end; RN(''after''); end.', 'inner,after');
+  H1('event.runproc.raises.through', 'function Nested(a: Integer): string; begin RaiseException(erCustomError, ''inner''); end; begin CaRunNested(5); RN(''not here''); end.', '#R:erCustomError:inner');
+  H1('event.runproc.native', 'function Nested(a: Integer): string; begin CaBoomReg(6); end; begin try CaRunNested(5); except RS(ExceptionParam); end; RN(''after''); end.', 'mine,after');
+  H1('event.method.shared', 'procedure Inner(a: Integer); begin RI(a + 100); end; procedure Ev(var a: TCaHandEv; var b: TCaHandEv); begin a := @Inner; b(5); end; begin CaFireSame(@Ev); end.', '105,109');
+  H1('event.variant.badcopy', 'procedure Ev(const a: Variant); begin RN(''not here''); end; begin CaFireBadVar(@Ev); RN(''on''); end.', 'Invalid parameter,on');
   H1('event.kept', 'procedure Ev(a: Integer); begin RI(a); end; begin CaKeep(@Ev); end.', '');
   H1('event.byname', 'procedure Ev(a: Integer); begin RI(a + 100); end; begin CaCallNamed(''EV'', 1); CaCallNamed(''NOSUCH'', 1); end.', '101,no such routine');
   H1('event.bynumber', 'procedure Ev(a: Integer); begin RI(a + 100); end; begin CaCallNo(0, 1); CaCallNo(4294967295, 1); end.', 'no routine,no routine');
@@ -1955,7 +2336,18 @@ begin
 
   {$ENDIF}
 
+  {$IFDEF CA_HANDLER}
+  H1('eventprop.number.read', 'procedure Ev(a: Integer); begin RI(a); end; var o: TCaHand; begin o := CaMakeH; RI(o.EN); o.E := @Ev; RB(o.EN <> 0); o.E := nil; end.', '0,T');
+  {$ENDIF}
+  H1('eventprop.number.write', 'var o: TCaHand; begin o := CaMakeH; o.EN := 1; RN(''x''); end.', '#R:ErTypeMismatch');
+  H1('eventprop.string.read', 'var o: TCaHand; s: string; begin o := CaMakeH; s := o.ES; RN(''x''); end.', '#R:erNullPointerException');
+  H1('eventprop.string.write', 'var o: TCaHand; begin o := CaMakeH; o.ES := ''x''; RN(''x''); end.', '#R:erNullPointerException');
+
   { --- casts and what they check }
+  H1('cast.class.unknownclass', 'var p: TPersistent; d: TCaHandDer; begin p := CaMakeH; d := TCaHandDer(p); RN(''x''); end.', '#R:erCouldNotCallProc');
+  H1('cast.class.twice', 'var o: TCaHand; p: TPersistent; begin o := CaMakeH; p := o; RB(TCaHand(p) = o); RB(TCaHand(p) = o); RB(TPersistent(o) = p); end.', 'T,T,T');
+  H1('cast.intf.twice', 'var u: ICaHand; i: ICaHand2; begin u := CaMakeI1; i := ICaHand2(u); i := ICaHand2(u); RI(i.Thrice(1)); end.', '3');
+  H1('assign.intf.fromint', 'var i: ICaHand; begin i := 5; end.', '#C:ecTypeMismatch@1:29');
   H1('cast.class.ok', 'var o: TCaHand; p: TPersistent; begin o := CaMakeH; p := o; RB(TCaHand(p) = o); end.', 'T');
   H1('cast.class.bad', 'var o: TCaHand; p: TPersistent; b: TCaHandBare; begin o := CaMakeH; p := o; b := TCaHandBare(p); RN(''x''); end.', '#R:erCustomError:Cannot cast an object');
   H1('cast.class.tointeger', 'var o: TCaHand; i: NativeInt; begin o := CaMakeH; i := NativeInt(o); RB(i <> 0); end.', 'T');
@@ -1990,7 +2382,11 @@ begin
   PK('runproc.pvar', CaP_pvar, '3,old,4,T,11,new,4');
   PK('runproc.pvar.errors', CaP_pvarerr, 'EPSException:inside,Unknown procedure,Not enough parameters,Too many parameters');
   PK('runproc.list', CaP_list, 'T,9');
-  PK('runproc.list.bad', CaP_listbad, 'F,F,erOutOfProcRange');
+  PK('runproc.list.bad', CaP_listbad, 'F,F,F,erOutOfProcRange');
+  PK('runproc.pvar.result', CaP_pvarres, '8,4,T');
+  PK('runproc.stop', CaP_stop, 'stopping,T,0');
+  PK('runproc.host.false', CaP_hostfalse, 'F,erCouldNotCallProc');
+  PK('runproc.host.reports', CaP_hostreports, 'F,erCustomError');
   PK('runproc.notloaded', CaP_notloaded, 'F,T');
   PK('runproc.host.exception', CaP_host0, 'F,erException');
   PK('runproc.host.divbyzero', CaP_host1, 'F,ErDivideByZero');
@@ -2009,11 +2405,12 @@ begin
   PK('register.dup', CaP_dup, 'dup:EPSCompilerException');
   PK('register.tooearly', CaP_regerrors, 'early:EPSCompilerException');
   PK('register.errors', CaP_uses2,
-    'bad:EPSCompilerException,good:ok,unknown type:EPSCompilerException,no colon:EPSCompilerException,no ident:EPSCompilerException,array no of:EPSCompilerException,array of unknown:EPS' +
-    'CompilerException,array of currency:EPSCompilerException,dup param:EPSCompilerException,open array of a set:EPSCompilerException,open array of an interface:EPSCompilerException,ope' +
-    'n array of a dynamic array:EPSCompilerException,no comma:EPSCompilerException,no name after comma:EPSCompilerException,same name after comma:EPSCompilerException,T,F,1,GoodM,defaul' +
-    't on plain:EPSCompilerException,default on method:EPSCompilerException,default unknown:EPSCompilerException,default on indexed:ok,T,F,F,T,T,F,T,F,dup interface:EPSCompilerException' +
-    ',dup allowed:ok,T,T');
+    'added:procedure Told(a: Integer),bad:EPSCompilerException,good:ok,unknown type:EPSCompilerException,no colon:EPSCompilerException,no ident:EPSCompilerException,array no of:EPSCompi' +
+    'lerException,array of unknown:EPSCompilerException,array of currency:EPSCompilerException,dup param:EPSCompilerException,open array of a set:EPSCompilerException,open array of an i' +
+    'nterface:EPSCompilerException,open array of a dynamic array:EPSCompilerException,no comma:EPSCompilerException,no name after comma:EPSCompilerException,same name after comma:EPSCom' +
+    'pilerException,T,F,1,GoodM,default on plain:EPSCompilerException,default on method:EPSCompilerException,default unknown:EPSCompilerException,default on indexed:ok,T,F,F,T,T,F,T,F,d' +
+    'up interface:EPSCompilerException,dup allowed:ok,T,p1,T,0,p2,T,0,p3,T,0,p4,T,0,p5,T,0,p6,T,0,e1,F,1,e2,F,2,e3,F,3,e4,F,4,e5,F,5,e6,F,6,e7,F,7,e8,F,8,e9,F,9,e10,F,10,e11,F,11,e12,F,' +
+    '12,e13,F,12,find:EPSCompilerException,T,dup class:EPSCompilerException,dup class2:EPSCompilerException,T,T,strict:EPSCompilerException,T');
 
   GCaHandObj.Free;
   GCaHandObj := nil;

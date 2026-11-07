@@ -252,6 +252,7 @@ FIELD = {
     'a': ('AnsiString', 'RA({x})', None, lambda j, w: f"'{'ta' if w else 'tb'}{j}'", lambda j, w: f"a:{'ta' if w else 'tb'}{j}"),
     'W': ('WideString', 'RW({x})', None, lambda j, w: f"'{'ua' if w else 'ub'}{j}'", lambda j, w: f"w:{'ua' if w else 'ub'}{j}"),
     'v': ('Variant', 'RS({x})', 'RS(VarToStr({x}))', lambda j, w: f"'{'va' if w else 'vb'}{j}'", lambda j, w: f"{'va' if w else 'vb'}{j}"),
+    't': ('tbtString', 'RS({x})', 'RS(string({x}))', lambda j, w: f"'{'ka' if w else 'kb'}{j}'", lambda j, w: f"{'ka' if w else 'kb'}{j}"),
     'p': ('PChar', 'RS({x})', 'RS(string({x}))', lambda j, w: f"'{'pa' if w else 'pb'}{j}'", lambda j, w: f"{'pa' if w else 'pb'}{j}", 'CaPC'),
     'q': ('PAnsiChar', 'RA({x})', 'RA(AnsiString({x}))', lambda j, w: f"'{'qa' if w else 'qb'}{j}'", lambda j, w: f"a:{'qa' if w else 'qb'}{j}", 'CaPA'),
     'r': ('PWideChar', 'RW({x})', 'RW(WideString({x}))', lambda j, w: f"'{'ra' if w else 'rb'}{j}'", lambda j, w: f"w:{'ra' if w else 'rb'}{j}", 'CaPW'),
@@ -312,7 +313,7 @@ def define_composites():
     d2 = 'packed record b: Byte; a: TCaAra3; p: TCaArap2; end'
     t.append(composite('rarr', 'TCaRarr', d, d2, [('.b', 'b'), ('.a[0]', 'b'), ('.a[1]', 'b'), ('.a[2]', 'b'), ('.p[0]', 'p'), ('.p[1]', 'p')], deps=adeps))
     # dynamic arrays
-    dyn = [('di', 'i'), ('db', 'b'), ('dw', 'w'), ('dd', 'd'), ('df', 'f'), ('ds', 's'), ('da', 'a'), ('dv', 'v'), ('dwd', 'W')]
+    dyn = [('di', 'i'), ('db', 'b'), ('dw', 'w'), ('dd', 'd'), ('df', 'f'), ('ds', 's'), ('da', 'a'), ('dv', 'v'), ('dwd', 'W'), ('dt', 't')]
     for key, k in dyn:
         name = 'TCaDy' + key
         ddecl = f'array of {FIELD[k][0]}'
@@ -347,6 +348,10 @@ def define_composites():
          "  CaImp(E);\n  E.RegisterDelphiFunction(@CaMakeI, 'CaMakeI', cdRegister);\n  E.RegisterDelphiFunction(@CaVOf, 'CaVOf', cdRegister);")
     t.append(Ty('intf', 'ICaTiny', show='RI(CaVOf({x}))', vals=[lit('CaMakeI(2001)', '2001'), lit('CaMakeI(2002)', '2002'), V('{x} := nil', '-1')],
                 hooks=['ICaTiny']))
+    deps = add_type('TCaDyI', 'array of ICaTiny', 'array of ICaTiny', deps=['ICaTiny'])
+    t.append(Ty('dint', 'TCaDyI', show='RI(Length({x})); RI(CaVOf({x}[0])); RI(CaVOf({x}[1]))',
+                vals=[V('SetLength({x}, 2); {x}[0] := CaMakeI(3001); {x}[1] := CaMakeI(3002)', '2,3001,3002'), V('SetLength({x}, 2); {x}[0] := CaMakeI(3003); {x}[1] := CaMakeI(3004)', '2,3003,3004'),
+                    V('SetLength({x}, 0)', '0', show='RI(Length({x}))')], hooks=deps))
     # a method held by native code, and one made from a script routine
     tiny = ['TObject', 'TCaEvN', 'TCaTiny']
     t.append(Ty('metn', 'TCaEvN', show='{x}(7)', vals=[V('{x} := CaTinyA().OnA', '1007', dset='{x} := CaEvA()'), V('{x} := CaTinyB().OnB', '2007', dset='{x} := CaEvB()')], hooks=tiny))
@@ -597,12 +602,19 @@ W_PUBU64 = 'LIMIT: Free Pascal names a UInt64 property QWord, a type the script 
 W_D7I = 'LIMIT: on Delphi 7 and 2009 the interface stub of a cdecl or stdcall method with a managed result of 4 bytes adjusts the wrong slot: a native call crashes as well'
 W_DUP = 'BUG: AddDelphiFunction under AllowDuplicateRegister False refuses no duplicate: FindProc with AllowReg False answers InvalidVal for a registered routine'
 W_WITHI = 'LIMIT: the compiler refuses an interface in a with statement, Delphi takes it'
+W_TSTR = 'BUG: an open array parameter of tbtString is declared as array of string, and a variable array of tbtString, which the compiler lets through, stops at run time with erTypeMismatch'
+W_RTTIRES = 'LIMIT: InvokeCall.inc finds a record or static array result type by name through System.Rtti: a type without export name, or not in a unit, refuses the call with erCouldNotCallProc'
+W_P64 = 'LIMIT: on Win64 x64.inc and System.Rtti.Invoke take at most 64 parameters: an exception, no call'
 W_NOTV = 'BUG: RegisterVirtualMethod of a routine not in the VMT stores nil, the index of the first virtual method: the wrong method is called, no error'
 
 WHY = [  # (regex on the test name, the configurations it speaks of, reason): the first that matches
     (r'^form\.virtual\.notvirtual$', ANY, W_NOTV),
     (r'^register\.dup$', ANY, W_DUP),
     (r'^access\.with\.intf$', ANY, W_WITHI),
+    (r'^open\.\w+\.tstr\.', UNICODE_D, W_TSTR),
+    (r'^rtti\.result\.interface$', RTTI, W_INTF),
+    (r'^rtti\.result\.', RTTI, W_RTTIRES),
+    (r'^many\.', CL64D | FPC64 | RTTI64, W_P64),
     (r'^iface\.(rms|rma|ams1)\.ret\.(cde|std)$', {'D7', 'D2009'}, W_D7I),
     (r'^form\.rtti\.pansi\.write$|^published\.(astr|curr)$', ANY, W_PUB),
     (r'^published\.u64$', FPC32 | FPC64, W_PUBU64),
@@ -657,10 +669,25 @@ def reason_of(name, tag):
     return 'UNEXPLAINED'
 
 
+# Known failures that write through a wrong pointer or leave the stack wrong: measured to bring the program down on some
+# compilers, by chance not on others. They are left out wherever they fail, or a plain run could end in them.
+HAZARD = [(r'\.(r3|a3)\.(val|const)(\.|$)|^prop\.\w+\.(r3|a3)$', RTTI32),
+          (r'^(free|dm|cm)\.(std|saf|cde)\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.val|^iface\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.val\.(std|saf|cde)$', RTTI32),
+          (r'\.(rmsb|rmbs|rmsi|rmsss|rmsiii|rmv)\.val(\.|$)', RTTI32 | CL32D | FPC32),
+          (r'\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.const(\.|$)', CL32D | FPC32),
+          (r'\.(r3|rms|rma|rmw|a1|a2|a4|af1|ai1|aw2|ama1|ams1)\.ret\.p\d', CL32D | FPC32),
+          (r'^(event|named)\.(rma|ama1)\.ret', ANY)]
+
+
 def known_of(name):
     """What goes in front of a test: [(symbol, number of its reason)], and the symbol of where it is left out."""
     EMITTED.add(name)
     fails, skips, quiet = MEASURED.get(name, ((), (), ()))
+    for rx, where in HAZARD:
+        hit = set(fails) & where
+        if hit and re.search(rx, name):
+            fails = set(fails) - hit
+            skips = set(skips) | hit
     by = {}
     for tag in fails:
         by.setdefault(reason_of(name, tag), set()).add(tag)
@@ -694,11 +721,13 @@ def collect(d):
                     print('kein Lauf:', tag)
                 continue
             for line in open(path, encoding='latin1', errors='replace'):
-                m = re.match(r'(FAIL|LEAK): calls\.(\S+)\s*(.*)', line)
+                m = re.match(r'(FAIL|LEAK|XFAIL): calls\.(\S+)\s*(.*)', line)
                 if m:
                     verdict = m.group(1)
-                    if 'no verdict' in m.group(3):
+                    if 'no verdict' in m.group(3) or 'the program ended' in m.group(3):
                         verdict = 'CRASH'
+                    elif verdict == 'XFAIL':
+                        continue
                     res.setdefault(m.group(2), {}).setdefault(tag, set()).add((fn, verdict))
     out = []
     for name in sorted(res):
@@ -836,7 +865,7 @@ def free_matrix(out):
 # ---------------------------------------------------------------------------------------- open arrays, array of const
 
 OPEN_ELEMS = ['byte', 'sint', 'word', 'smal', 'card', 'int', 'i64', 'u64', 'sing', 'doub', 'exte', 'bool', 'char', 'achr', 'wchr',
-              'str', 'astr', 'wstr', 'ustr', 'pchr', 'pach', 'pwch', 'vari', 'en1', 'r5', 'r8', 'rms', 'rmsi', 'obj']
+              'str', 'astr', 'wstr', 'ustr', 'tstr', 'pchr', 'pach', 'pwch', 'vari', 'en1', 'r5', 'r8', 'rms', 'rmsi', 'obj']
 
 
 def open_ty(e):
@@ -885,6 +914,31 @@ def open_matrix(out):
             emit_free(out, f'open.cde.{key}.none', Sig([Param(o, 'val', vin=none, literal=True)]), 'cde')
 
 
+def open_many(out):
+    """Two open arrays of a type and one of another in one call: each has a buffer of its own."""
+    i, st = open_ty(TY['int']), open_ty(TY['str'])
+    a = TY['aoc'] if 'aoc' in TY else None
+    for conv, _, _ in CONVS:
+        emit_free(out, f'open.{conv}.many', Sig([Param(i, 'val'), Param(i, 'const'), Param(st, 'val')]), conv)
+        emit_free(out, f'open.{conv}.many.var', Sig([Param(i, 'var'), Param(st, 'var')]), conv)
+        nil_el = aoc_ty()
+        two = Sig([Param(nil_el, 'val', vin=V('', '0,i:1', lit='[1]'), literal=True), Param(nil_el, 'const', vin=V('', '1,i:2,i:3', lit='[2, 3]'), literal=True)])
+        emit_free(out, f'aoc.{conv}.two', two, conv, ['!FPC'] if conv == 'cde' else [])
+
+
+def many_params(out):
+    """More parameters than any layer keeps room for by chance: 70, and 60, which all have room for."""
+    sig = Sig([int_param(i) for i in range(70)])
+    for conv, _, _ in CONVS:
+        emit_free(out, f'many.{conv}.p70', sig, conv)
+    sig = Sig([int_param(i) for i in range(60)])
+    for conv, _, _ in CONVS:
+        emit_free(out, f'many.{conv}.p60', sig, conv)
+    sig = Sig([int_param(i) for i in range(70)], TY['str'])
+    for conv in ('reg', 'std'):
+        emit_free(out, f'many.{conv}.p70.rets', sig, conv)
+
+
 def open_static(out):
     """An open array parameter fed from a static array variable: the elements lie in place, the count comes from the type."""
     ai = TY['ai2']
@@ -902,7 +956,7 @@ CONST_ELEMS = [('byte', 'i:200'), ('sint', 'i:-100'), ('word', 'i:60000'), ('sma
                ('curr', 'y:12345.6789'), ('bool', 'b:T'), ('achr', 'c:66'), ('wchr', 'C:67'), ('astr', 'a:gamma'), ('wstr', 'w:eps'),
                ('pach', 'p:qone'), ('pwch', 'q:rone'), ('vari', 'v:123'), ('obj', 'o:TCaTiny'), ('intf', 'n:set')]
 # what differs with the width of a script string: (Unicode Delphi, the others)
-CONST_ELEMS_WIDE = [('char', 'C:65', 'c:65'), ('str', 'u:alpha', 'a:alpha'), ('pchr', 'q:pone', 'p:pone')]
+CONST_ELEMS_WIDE = [('char', 'C:65', 'c:65'), ('str', 'u:alpha', 'a:alpha'), ('tstr', 'u:iota', 'a:iota'), ('pchr', 'q:pone', 'p:pone')]
 
 AOC = None
 
@@ -983,7 +1037,7 @@ CONST_VAR = [('byte', 'i:200', 'i:201'), ('sint', 'i:-100', 'i:-99'), ('word', '
              ('doub', 'e:3.14159265358979', 'e:4.14159265358979'), ('exte', 'e:3.14159265358979', 'e:4.14159265358979'), ('curr', 'y:12345.6789', 'y:12346.6789'),
              ('achr', 'c:66', 'c:113'), ('wchr', 'C:67', 'C:113'), ('astr', 'a:gamma', 'a:new'), ('wstr', 'w:eps', 'w:new'), ('pach', 'p:qone', 'p:new'), ('pwch', 'q:rone', 'q:new'),
              ('vari', 'v:123', 'v:123'), ('obj', 'o:TCaTiny', 'o:nil'), ('intf', 'n:set', 'n:set')]
-CONST_VAR_WIDE = [('char', 'C:65', 'C:113', 'c:65', 'c:113'), ('str', 'u:alpha', 'u:new', 'a:alpha', 'a:new'), ('pchr', 'q:pone', 'q:new', 'p:pone', 'p:new')]
+CONST_VAR_WIDE = [('char', 'C:65', 'C:113', 'c:65', 'c:113'), ('str', 'u:alpha', 'u:new', 'a:alpha', 'a:new'), ('tstr', 'u:iota', 'u:new', 'a:iota', 'a:new'), ('pchr', 'q:pone', 'q:new', 'p:pone', 'p:new')]
 
 
 def aoc_var_matrix(out):
@@ -1245,6 +1299,8 @@ def emit_event(out, name, sig, how='param', extra_guard=('CA_HANDLER',)):
     a = '(' + ', '.join(args) + ')' if args else ''
     if sig.ret:
         lv.append(f'  r: {sig.ret.dtype};')
+        if sig.ret.key in ('pchr', 'pach', 'pwch', 'rp', 'rq', 'rr', 'rpi', 'rarr', 'ap2', 'aq2', 'ar2'):
+            set_in.append('  FillChar(r, SizeOf(r), 0);')
         call = f'  r := ev{a};' if a else '  r := ev();'
         post.append('  ' + sig.ret.d_show('r', sig.retval) + ';')
     else:
@@ -1293,6 +1349,10 @@ def events_matrix(out):
                 emit_event(out, f'event.{ty.key}.val.p{k}', sig_of(ty, 'val', k))
             if 'ret' in ty.modes and k in (2, 3, 4):
                 emit_event(out, f'event.{ty.key}.ret.p{k}', sig_of(ty, 'ret', k))
+        if ty.key == 'metn':
+            for k in (1, 2, 3):
+                emit_event(out, f'event.{ty.key}.var.p{k}', sig_of(ty, 'var', k))
+                emit_event(out, f'event.{ty.key}.out.p{k}', sig_of(ty, 'out', k))
         if 'val' in ty.modes:
             emit_event(out, f'named.{ty.key}.val', sig_of(ty, 'val'), how='named')
         if 'ret' in ty.modes:
@@ -1375,11 +1435,12 @@ def write_unit():
     out = ['unit MegaCallTypes;', '{ GENERATED by TestCases/tools/gen_mega_calls.py, do not edit.',
            '  The types of the call matrix. In a unit and referenced by TypeInfo, as System.Rtti finds a result type by name',
            '  and only among those. }', '{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}', '', 'interface', '', 'uses', '  uPSUtils, SysUtils, Classes;', '', 'type']
+    out.extend(['  ICaTiny = interface(IUnknown)', "    ['{B7C43F10-29C1-4C7E-9E61-53C1D7A0E102}']", '    function GetV: Integer; stdcall;', '  end;'])
     # types in dependency order: as they were added
     out.extend(UNIT_TYPES)
     out.extend(['  TCaEvN = procedure(a: Integer) of object;', '  TCaTiny = class(TPersistent)', '  private', '    function GetOnA: TCaEvN;', '    function GetOnB: TCaEvN;', '  public', '    Tag: Integer;', '    constructor CreateT(aTag: Integer);',
-                '    procedure EvA(a: Integer);', '    procedure EvB(a: Integer);', '  published', '    property OnA: TCaEvN read GetOnA;', '    property OnB: TCaEvN read GetOnB;', '  end;', '  ICaTiny = interface(IUnknown)', "    ['{B7C43F10-29C1-4C7E-9E61-53C1D7A0E102}']",
-                '    function GetV: Integer; stdcall;', '  end;', '  TCaTinyI = class(TInterfacedObject, ICaTiny)', '  public', '    V: Integer;', '    constructor CreateV(aV: Integer);',
+                '    procedure EvA(a: Integer);', '    procedure EvB(a: Integer);', '  published', '    property OnA: TCaEvN read GetOnA;', '    property OnB: TCaEvN read GetOnB;', '  end;',
+                '  TCaTinyI = class(TInterfacedObject, ICaTiny)', '  public', '    V: Integer;', '    constructor CreateV(aV: Integer);',
                 '    destructor Destroy; override;', '    function GetV: Integer; stdcall;', '  end;', '', 'var', '  GCaLive: Integer = 0;', '',
                 'function CaTinyA: TCaTiny;', 'function CaTinyB: TCaTiny;', 'function CaTagOf(o: TCaTiny): Integer;', 'function CaEvA: TCaEvN;', 'function CaEvB: TCaEvN;',
                 'function CaMakeI(v: Integer): ICaTiny;', 'function CaVOf(i: ICaTiny): Integer;',
@@ -1460,6 +1521,8 @@ def main():
     free_matrix(free)
     open_matrix(free)
     open_static(free)
+    open_many(free)
+    many_params(free)
     aoc_matrix(free)
     aoc_var_matrix(free)
     forms = Out('gen2')

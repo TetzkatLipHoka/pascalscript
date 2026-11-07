@@ -69,6 +69,8 @@ All take `guard=` (a define the compiler must have, `'!X'` for lacking it, or a 
 
 A test a table cannot express goes into a hand-written `sec_<name>.inc`: its `procedure Sec_<name>;` is found and called automatically. It calls `Section`, `T`, `M`, `K` and `P` from `MegaCore.pas`, and can hold host routines for its scripts. `gen_all.inc` lists all sections and is generated.
 
+The matrix of calls between script and native code (`sec_calls_gen*.inc`, `MegaCallTypes.pas`, `calls_known.inc`) has its own generator, `TestCases/tools/gen_mega_calls.py`. It states each expected value itself, needs Delphi only for the host routines, and keeps in `gen_mega_calls_known.txt` what fails on which compiler; its head says how to measure again.
+
 A pinned value only guards against change, so prefer `N` wherever Delphi can be the judge. Values must not depend on the platform beyond Win32 against Win64, which the generator keeps apart: no addresses, no dates, no paths, floats exactly representable where possible.
 
 The suite has to build on Delphi 7, Delphi 2009 and FPC too: no generics, no `Exit(x)`, no inline variables in the hosts. What only some compilers can do goes behind a `guard`.

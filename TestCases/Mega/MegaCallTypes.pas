@@ -10,6 +10,10 @@ uses
   uPSUtils, SysUtils, Classes;
 
 type
+  ICaTiny = interface(IUnknown)
+    ['{B7C43F10-29C1-4C7E-9E61-53C1D7A0E102}']
+    function GetV: Integer; stdcall;
+  end;
   TCaEn3 = (ca3a, ca3b, ca3c);
   TCaEn300 = (ca300_0, ca300_1, ca300_2, ca300_3, ca300_4, ca300_5, ca300_6, ca300_7, ca300_8, ca300_9, ca300_10, ca300_11, ca300_12, ca300_13,
     ca300_14, ca300_15, ca300_16, ca300_17, ca300_18, ca300_19, ca300_20, ca300_21, ca300_22, ca300_23, ca300_24, ca300_25, ca300_26, ca300_27,
@@ -156,7 +160,9 @@ type
   TCaDyda = array of AnsiString;
   TCaDydv = array of Variant;
   TCaDydwd = array of WideString;
+  TCaDydt = array of tbtString;
   TCaDyr = array of TCaRcr5;
+  TCaDyI = array of ICaTiny;
   TCaEvN = procedure(a: Integer) of object;
   TCaTiny = class(TPersistent)
   private
@@ -170,10 +176,6 @@ type
   published
     property OnA: TCaEvN read GetOnA;
     property OnB: TCaEvN read GetOnB;
-  end;
-  ICaTiny = interface(IUnknown)
-    ['{B7C43F10-29C1-4C7E-9E61-53C1D7A0E102}']
-    function GetV: Integer; stdcall;
   end;
   TCaTinyI = class(TInterfacedObject, ICaTiny)
   public
@@ -445,7 +447,9 @@ begin
   CaKeep := TypeInfo(TCaDyda);
   CaKeep := TypeInfo(TCaDydv);
   CaKeep := TypeInfo(TCaDydwd);
+  CaKeep := TypeInfo(TCaDydt);
   CaKeep := TypeInfo(TCaDyr);
+  CaKeep := TypeInfo(TCaDyI);
 end;
 {$IFEND}
 {$ENDIF}

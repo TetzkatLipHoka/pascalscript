@@ -8,80 +8,50 @@
 {$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S6}{$IFEND}
 {$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S6}{$IFEND}
 {$IF Defined(CA_C_fpc64)}{$DEFINE CA_S7}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32)}{$DEFINE CA_S8}{$IFEND}
-{$IF Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S9}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S10}{$IFEND}
-{$IF Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32)}{$DEFINE CA_S11}{$IFEND}
-{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S12}{$IFEND}
-{$IF Defined(CA_C_10_64) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_64)}{$DEFINE CA_S13}{$IFEND}
-{$IF Defined(CA_C_10_64) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_64) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_64)}{$DEFINE CA_S14}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_64) or Defined(CA_C_10_4_64)}{$DEFINE CA_S15}{$IFEND}
-{$IF Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S15}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32)}{$DEFINE CA_S16}{$IFEND}
-{$IF Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S17}{$IFEND}
-{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_D7)}{$DEFINE CA_S18}{$IFEND}
-{$IF Defined(CA_C_D2009)}{$DEFINE CA_S19}{$IFEND}
-{$IF Defined(CA_C_12_3c_32)}{$DEFINE CA_S20}{$IFEND}
-{$IF Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S21}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S22}{$IFEND}
-{$IF Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32)}{$DEFINE CA_S23}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S24}{$IFEND}
-{$IF Defined(CA_C_11_3_32)}{$DEFINE CA_S25}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32)}{$DEFINE CA_S26}{$IFEND}
-{$IF Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S26}{$IFEND}
-{$IF Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_12_3c_32) or Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S27}{$IFEND}
-{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_D2009)}{$DEFINE CA_S28}{$IFEND}
-{$IF Defined(CA_C_D7)}{$DEFINE CA_S29}{$IFEND}
-{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64) or Defined(CA_C_D2009)}{$DEFINE CA_S30}{$IFEND}
-{$IF Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S31}{$IFEND}
-{$IF Defined(CA_C_12_3c_64)}{$DEFINE CA_S32}{$IFEND}
-{$IF Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S33}{$IFEND}
+{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S8}{$IFEND}
+{$IF Defined(CA_C_10_64) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_64)}{$DEFINE CA_S9}{$IFEND}
+{$IF Defined(CA_C_10_64) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_64) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_64)}{$DEFINE CA_S10}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32)}{$DEFINE CA_S11}{$IFEND}
+{$IF Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S11}{$IFEND}
+{$IF Defined(CA_C_D2009)}{$DEFINE CA_S12}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S13}{$IFEND}
+{$IF Defined(CA_C_13_2_32) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S13}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S14}{$IFEND}
+{$IF Defined(CA_C_13_2_32) or Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S14}{$IFEND}
+{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64) or Defined(CA_C_D2009)}{$DEFINE CA_S15}{$IFEND}
+{$IF Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S16}{$IFEND}
+{$IF Defined(CA_C_12_3c_64)}{$DEFINE CA_S17}{$IFEND}
+{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_D2009)}{$DEFINE CA_S18}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S19}{$IFEND}
+{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S19}{$IFEND}
+{$IF Defined(CA_C_D7)}{$DEFINE CA_S19}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S20}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S21}{$IFEND}
+{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S21}{$IFEND}
+{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S21}{$IFEND}
+{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S22}{$IFEND}
+{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S23}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S24}{$IFEND}
+{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S24}{$IFEND}
+{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S24}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S25}{$IFEND}
+{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S25}{$IFEND}
+{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009)}{$DEFINE CA_S25}{$IFEND}
+{$IF Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009) or Defined(CA_C_fpc32)}{$DEFINE CA_S26}{$IFEND}
+{$IF Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009)}{$DEFINE CA_S27}{$IFEND}
+{$IF Defined(CA_C_D7)}{$DEFINE CA_S28}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S29}{$IFEND}
+{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S29}{$IFEND}
+{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S29}{$IFEND}
+{$IF Defined(CA_C_10_64) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_64) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_64)}{$DEFINE CA_S30}{$IFEND}
+{$IF Defined(CA_C_13_2_64)}{$DEFINE CA_S30}{$IFEND}
+{$IF Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S31}{$IFEND}
+{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64)}{$DEFINE CA_S32}{$IFEND}
+{$IF Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S33}{$IFEND}
 {$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S34}{$IFEND}
-{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S34}{$IFEND}
-{$IF Defined(CA_C_D7)}{$DEFINE CA_S34}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S35}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S36}{$IFEND}
-{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S36}{$IFEND}
-{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S36}{$IFEND}
-{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S37}{$IFEND}
-{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S38}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S39}{$IFEND}
-{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S39}{$IFEND}
-{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009) or Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S39}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S40}{$IFEND}
-{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S40}{$IFEND}
-{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009)}{$DEFINE CA_S40}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S41}{$IFEND}
-{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S41}{$IFEND}
-{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64) or Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S41}{$IFEND}
-{$IF Defined(CA_C_10_2_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S42}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32)}{$DEFINE CA_S43}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_3_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S44}{$IFEND}
-{$IF Defined(CA_C_10_4_32)}{$DEFINE CA_S45}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S46}{$IFEND}
-{$IF Defined(CA_C_10_3_32)}{$DEFINE CA_S47}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S48}{$IFEND}
-{$IF Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S48}{$IFEND}
-{$IF Defined(CA_C_10_4_32) or Defined(CA_C_12_3c_32) or Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S49}{$IFEND}
-{$IF Defined(CA_C_12_3c_32) or Defined(CA_C_12_3c_64)}{$DEFINE CA_S50}{$IFEND}
-{$IF Defined(CA_C_10_3_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32)}{$DEFINE CA_S51}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_4_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S52}{$IFEND}
-{$IF Defined(CA_C_10_3_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S53}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_4_32)}{$DEFINE CA_S54}{$IFEND}
-{$IF Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S55}{$IFEND}
-{$IF Defined(CA_C_10_64) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_64) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_64)}{$DEFINE CA_S56}{$IFEND}
-{$IF Defined(CA_C_13_2_64)}{$DEFINE CA_S56}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_1_32) or Defined(CA_C_10_2_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3c_32)}{$DEFINE CA_S57}{$IFEND}
-{$IF Defined(CA_C_13_2_32) or Defined(CA_C_D2009)}{$DEFINE CA_S57}{$IFEND}
-{$IF Defined(CA_C_11_3_64) or Defined(CA_C_13_2_32)}{$DEFINE CA_S58}{$IFEND}
-{$IF Defined(CA_C_13_2_32)}{$DEFINE CA_S59}{$IFEND}
-{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_fpc32)}{$DEFINE CA_S60}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32)}{$DEFINE CA_S61}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32) or Defined(CA_C_D7)}{$DEFINE CA_S62}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_3_32) or Defined(CA_C_10_4_32) or Defined(CA_C_11_3_32) or Defined(CA_C_12_3_32) or Defined(CA_C_13_2_32) or Defined(CA_C_D2009)}{$DEFINE CA_S63}{$IFEND}
-{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_D2009) or Defined(CA_C_fpc32)}{$DEFINE CA_S64}{$IFEND}
-{$IF Defined(CA_C_12_3c_64) or Defined(CA_C_D7) or Defined(CA_C_fpc32)}{$DEFINE CA_S65}{$IFEND}
-{$IF Defined(CA_C_D7) or Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S66}{$IFEND}
+{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_12_3c_64)}{$DEFINE CA_S34}{$IFEND}
+{$IF Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S34}{$IFEND}
+{$IF Defined(CA_C_D7) or Defined(CA_C_fpc32) or Defined(CA_C_fpc64)}{$DEFINE CA_S35}{$IFEND}
 const
   CaW1 = 'LIMIT: System.Rtti.Invoke of Delphi 10 to 10.4 for Win32 loses a real result under safecall: erMathError';
   CaW2 = 'LIMIT: the compiler keeps no const flag: under cdecl, stdcall, safecall a Variant by value is pushed whole, a const one goes by reference, each layer serves one of them';
@@ -89,19 +59,19 @@ const
     'eads the pointer as its data';
   CaW4 = 'LIMIT: x64.inc passes every record and static array by reference on Free Pascal, where a value one of 1, 2, 4 or 8 bytes goes in a register, the stated gap there';
   CaW5 = 'BUG: x86.inc, cdRegister: a record result is judged by size alone, but one of 3 bytes and a managed one of 4 go through a result pointer';
-  CaW6 = 'LIMIT: the compiler keeps no const flag: x86.inc pushes an unmanaged record above 4 bytes by value under cdecl, stdcall, safecall, where a const one goes by reference';
-  CaW7 = 'LIMIT: x86.inc, Free Pascal: a const record or Variant goes by value under cdecl and stdcall, where the routine has it differently';
-  CaW8 = 'LIMIT: x86.inc passes a managed record above 4 bytes as a pointer, also under cdecl, stdcall, safecall, where only a const parameter takes one';
-  CaW9 = 'BUG: IsManagedType does not know btAnsiString: a record or static array with an AnsiString of pointer size is expected in a register';
-  CaW10 = 'BUG: a P-Char in a record or static array result stays the routine pointer in a slot that owns its text, or is read as a managed string';
-  CaW11 = 'BUG: x86.inc, cdRegister: a static array result of 1, 2 or 4 bytes comes in a register, the call passes a result pointer';
-  CaW12 = 'LIMIT: System.Rtti.Invoke of Delphi 10 to 10.3 expects a managed static array of pointer size in a register';
-  CaW13 = 'BUG: no call layer takes a var or out parameter of a method type: refused with erCouldNotCallProc';
-  CaW14 = 'BUG: x86.inc and x64.inc return no method pointer: refused with erCouldNotCallProc, only InvokeCall.inc does';
-  CaW15 = 'BUG: a var parameter array of Char or PChar is declared as array of WideChar or PWideChar, and refuses a variable array of Char or PChar';
-  CaW16 = 'BUG: InvokeCall.inc has no arm for an open array of AnsiString: refused with erCouldNotCallProc';
-  CaW17 = 'BUG: a var open array of P-Chars skips PSBorrowPCharOwnership: what the routine writes stays its pointer in a slot that owns its text';
-  CaW18 = 'LIMIT: the compiler refuses a static array for a var open array parameter, Delphi takes it';
+  CaW6 = 'LIMIT: x86.inc, Free Pascal: a const record or Variant goes by value under cdecl and stdcall, where the routine has it differently';
+  CaW7 = 'BUG: IsManagedType does not know btAnsiString: a record or static array with an AnsiString of pointer size is expected in a register';
+  CaW8 = 'BUG: a P-Char in a record or static array result stays the routine pointer in a slot that owns its text, or is read as a managed string';
+  CaW9 = 'BUG: x86.inc, cdRegister: a static array result of 1, 2 or 4 bytes comes in a register, the call passes a result pointer';
+  CaW10 = 'LIMIT: System.Rtti.Invoke of Delphi 10 to 10.3 expects a managed static array of pointer size in a register';
+  CaW11 = 'BUG: no call layer takes a var or out parameter of a method type: refused with erCouldNotCallProc';
+  CaW12 = 'BUG: x86.inc and x64.inc return no method pointer: refused with erCouldNotCallProc, only InvokeCall.inc does';
+  CaW13 = 'BUG: a var parameter array of Char or PChar is declared as array of WideChar or PWideChar, and refuses a variable array of Char or PChar';
+  CaW14 = 'BUG: InvokeCall.inc has no arm for an open array of AnsiString: refused with erCouldNotCallProc';
+  CaW15 = 'BUG: an open array parameter of tbtString is declared as array of string, and a variable array of tbtString, which the compiler lets through, stops at run time with erTypeMismatch';
+  CaW16 = 'BUG: a var open array of P-Chars skips PSBorrowPCharOwnership: what the routine writes stays its pointer in a slot that owns its text';
+  CaW17 = 'LIMIT: the compiler refuses a static array for a var open array parameter, Delphi takes it';
+  CaW18 = 'LIMIT: on Win64 x64.inc and System.Rtti.Invoke take at most 64 parameters: an exception, no call';
   CaW19 = 'LIMIT: a Boolean is a byte at run time: an array of const gets it as an integer, Delphi as vtBoolean';
   CaW20 = 'LIMIT: the compiler refuses nil as an element of an array of const, Delphi takes it';
   CaW21 = 'LIMIT: on Delphi 7 and 2009 the interface stub of a cdecl or stdcall method with a managed result of 4 bytes adjusts the wrong slot: a native call crashes as well';
@@ -112,6 +82,7 @@ const
   CaW26 = 'LIMIT: the compiler refuses an interface in a with statement, Delphi takes it';
   CaW27 = 'BUG: RegisterVirtualMethod of a routine not in the VMT stores nil, the index of the first virtual method: the wrong method is called, no error';
   CaW28 = 'BUG: AddDelphiFunction under AllowDuplicateRegister False refuses no duplicate: FindProc with AllowReg False answers InvalidVal for a registered routine';
+  CaW29 = 'LIMIT: InvokeCall.inc finds a record or static array result type by name through System.Rtti: a type without export name, or not in a unit, refuses the call with erCouldNotCallProc';
 
 var
   GCaKnown: string = '';
@@ -132,28 +103,43 @@ end;
 function CaHandKnown(const Name: string): Boolean;
 begin
   Result := False;
-{$IFDEF CA_S36}
+{$IFDEF CA_S21}
   if Name = 'access.with.intf' then CaK(CaW26);
 {$ENDIF}
-{$IFDEF CA_S40}
+{$IFDEF CA_S25}
   if Name = 'form.rtti.pansi.write' then CaK(CaW24);
 {$ENDIF}
-{$IFDEF CA_S36}
+{$IFDEF CA_S21}
   if Name = 'form.virtual.notvirtual' then CaK(CaW27);
 {$ENDIF}
 {$IFDEF CA_S6}
-  if Name = 'keep.array.result' then CaK(CaW10);
+  if Name = 'keep.array.result' then CaK(CaW8);
 {$ENDIF}
-{$IFDEF CA_S66}
-  if Name = 'keep.open.var' then CaK(CaW17);
+{$IFDEF CA_S35}
+  if Name = 'keep.open.var' then CaK(CaW16);
 {$ENDIF}
-{$IFDEF CA_S40}
-  if Name = 'keep.open.var' then CaK(CaW15);
+{$IFDEF CA_S25}
+  if Name = 'keep.open.var' then CaK(CaW13);
 {$ENDIF}
-{$IFDEF CA_S36}
-  if Name = 'keep.record.result' then CaK(CaW10);
+{$IFDEF CA_S21}
+  if Name = 'keep.record.result' then CaK(CaW8);
 {$ENDIF}
-{$IFDEF CA_S36}
+{$IFDEF CA_S21}
   if Name = 'register.dup' then CaK(CaW28);
+{$ENDIF}
+{$IFDEF CA_S6}
+  if Name = 'rtti.result.dynarray.notinunit' then CaK(CaW29);
+{$ENDIF}
+{$IFDEF CA_S6}
+  if Name = 'rtti.result.interface' then CaK(CaW22);
+{$ENDIF}
+{$IFDEF CA_S6}
+  if Name = 'rtti.result.noexport' then CaK(CaW29);
+{$ENDIF}
+{$IFDEF CA_S6}
+  if Name = 'rtti.result.notinunit' then CaK(CaW29);
+{$ENDIF}
+{$IFDEF CA_S12}
+  if Name = 'varconst.var' then CaQ;
 {$ENDIF}
 end;
