@@ -55,7 +55,7 @@ s('ExceptionParam inside a try, no error', 'try RI(Length(ExceptionParam)); exce
 s('ExceptionProc inside a try, no error', 'try RU(ExceptionProc); except end;', want='4294967295')
 s('ExceptionPos inside a try, no error', 'try RU(ExceptionPos); except end;', want='4294967295')
 s('ExceptionType after a handler', "try RaiseException(erCustomError, 'x'); except end; RI(Ord(ExceptionType));", want='0')
-AFTER = 'BUG: after a handler ExceptionType is erNoError, the text and place of the handled error stay (TPSExec.ExceptionProc clears only ExEx, uPSRuntime.pas:3392)'
+AFTER = None
 s('ExceptionParam after a handler', "try RaiseException(erCustomError, 'x'); except end; RI(Length(ExceptionParam));", want='0', known=AFTER)
 s('ExceptionProc after a handler', "try RaiseException(erCustomError, 'x'); except end; RU(ExceptionProc);", want='4294967295', known=AFTER)
 s('ExceptionPos after a handler', "try RaiseException(erCustomError, 'x'); except end; RU(ExceptionPos);", want='4294967295', known=AFTER)
@@ -104,13 +104,13 @@ s('div by zero, the assigning form', 'a := 7; b := 0; a := a div b; RI(a);', 'va
 s('div by zero in a routine', 'RI(F(0));', 'function F(x: Integer): Integer;\nbegin\n  Result := 1 div x;\nend;\n', want='#R:ErDivideByZero')
 
 # erOutofRecordRange: a value past the set in "in". Delphi answers False, a script stops
-INK = 'BUG: x in [..] of an Integer past the set is False in Delphi, DoBooleanCalc raises erOutofRecordRange (uPSRuntime.pas:7616)'
+INK = None
 n('in, past a constant set', 'i := 300; RB(i in [1, 2]);', 'var i: Integer;')
 n('in, negative', 'i := -1; RB(i in [1, 2]);', 'var i: Integer;')
 n('in, negative, of a set variable', 'i := -1; x := [1]; RB(i in x);', 'var i: Integer; x: set of Byte;', known=INK)
 n('in, past a set variable', 'i := 256; x := [1]; RB(i in x);', 'var i: Integer; x: set of Byte;', known=INK)
-s('in, past an enum set', 'b := 200; x := []; RB(TE(b) in x);', 'type TE = (e0, e1);\nvar x: set of TE; b: Byte;', want='#R:erOutofRecordRange')
-s('in, caught', 'b := 200; x := []; try RB(TE(b) in x); except RI(Ord(ExceptionType)); end;', 'type TE = (e0, e1);\nvar x: set of TE; b: Byte;', want='18')
+s('in, past an enum set', 'b := 200; x := []; RB(TE(b) in x);', 'type TE = (e0, e1);\nvar x: set of TE; b: Byte;', want='F')
+s('in, caught', 'b := 200; x := []; try RB(TE(b) in x); except RI(Ord(ExceptionType)); end;', 'type TE = (e0, e1);\nvar x: set of TE; b: Byte;', want='F')
 
 # erNullPointerException
 PROC = 'type TP = procedure(x: Integer);\nvar p: TP;'

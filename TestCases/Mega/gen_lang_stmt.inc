@@ -786,13 +786,13 @@ begin
   T('goto goto a label of the main', 'label L;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P; L: RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@4:8');
   T('goto goto nothing', 'label L;' + #10 + 'begin' + #10 + 'goto ;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:6');
 {$IFDEF UNICODE}
-  T('goto unset label', 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
+  T('goto unset label', 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
 {$ENDIF}
 {$IFDEF UNICODE}
-  T('goto unset label, used', 'label L;' + #10 + 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#R:ErOutOfRange');
+  T('goto unset label, used', 'label L;' + #10 + 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
 {$ENDIF}
 {$IFDEF UNICODE}
-  T('goto label like a variable', 'label L;' + #10 + 'var L: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
+  T('goto label like a variable', 'label L;' + #10 + 'var L: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@5:5');
 {$ENDIF}
 {$IFNDEF UNICODE}
   T('goto unset label, 8 bits', 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@4:5');

@@ -172,7 +172,7 @@ for name, body, decl, *k in [
     ('dynamic to static assigned', 'b := a;', 'var a: array of Integer;\n  b: array[0..1] of Integer;'),
     ('static to dynamic assigned', 'b := a;', 'var a: array[0..1] of Integer;\n  b: array of Integer;'),
     ('compare dynamic with nil', 'RB(a = nil);', 'var a: array of Integer;'),
-    ('compare two dynamic', 'RB(a = b);', 'type TA = array of Integer;\nvar a, b: TA;', 'BUG: comparing two dynamic arrays compiles and stops the script with a type mismatch'),
+    ('compare two dynamic', 'RB(a = b);', 'type TA = array of Integer;\nvar a, b: TA;', None),
     ('setlength of a static', 'SetLength(a, 1);', 'var a: array[0..1] of Integer;'),
     ('setlength with a float', 'SetLength(a, 1.5);', 'var a: array of Integer;'),
     ('setlength of a constant', "SetLength('a', 1);", ''),
@@ -231,8 +231,8 @@ for name, body, decl, *k in [
     ('in with a variable', 's := [1]; i := 1; RB(i in s); i := 2; RB(i in s);', SETB + 'var i: Integer;'),
     ('in with a literal set', 'i := 2; RB(i in [1, 2]); RB(i in [3..5]); RB(i in []);', 'var i: Integer;'),
     ('not in', 's := [1]; RB(not (2 in s));', SETB),
-    ('include', 's := []; Include(s, 1); RB(1 in s);', SETB, 'BUG: Include with an Integer stops the script, only a Byte or ShortInt is taken'),
-    ('exclude', 's := [1, 2]; Exclude(s, 1); RB(1 in s); RB(2 in s);', SETB, 'BUG: Exclude with an Integer stops the script, only a Byte or ShortInt is taken'),
+    ('include', 's := []; Include(s, 1); RB(1 in s);', SETB, None),
+    ('exclude', 's := [1, 2]; Exclude(s, 1); RB(1 in s); RB(2 in s);', SETB, None),
     ('of enum', 's := [e1, e3]; RB(e1 in s); RB(e2 in s);', SETE),
     ('of enum, range', 's := [e1..e2]; RB(e0 in s); RB(e1 in s); RB(e2 in s); RB(e3 in s);', SETE),
     ('of enum, variable', 's := [e1]; x := e1; RB(x in s); x := e2; RB(x in s);', SETE),
@@ -290,8 +290,8 @@ for name, body, decl, *k in [
     ('other enum in', 's := [e0]; RB(f0 in s);', 'type TE = (e0, e1);\n  TF = (f0, f1);\n  TS = set of TE;\nvar s: TS;'),
     ('set to integer', 'i := s;', 'type TS = set of Byte;\nvar s: TS; i: Integer;'),
     ('integer to set', 's := 1;', 'type TS = set of Byte;\nvar s: TS;'),
-    ('other set', 's := t; RI(1);', 'type TS = set of Byte;\n  TT = set of Byte;\nvar s: TS; t: TT;', 'BUG: assigning between two set types of one base type compiles and stops the script'),
-    ('other set of enum', 's := t; RI(1);', 'type TE = (e0, e1);\n  TS = set of TE;\n  TT = set of TE;\nvar s: TS; t: TT;', 'BUG: assigning between two set types of one base type compiles and stops the script'),
+    ('other set', 's := t; RI(1);', 'type TS = set of Byte;\n  TT = set of Byte;\nvar s: TS; t: TT;', None),
+    ('other set of enum', 's := t; RI(1);', 'type TE = (e0, e1);\n  TS = set of TE;\n  TT = set of TE;\nvar s: TS; t: TT;', None),
     ('include a char in a set of byte', "Include(s, 'a');", 'type TS = set of Byte;\nvar s: TS;'),
     ('include a char in a set of enum', "Include(s, 'a');", 'type TE = (e0, e1);\n  TS = set of TE;\nvar s: TS;'),
     ('include wrong element', 'Include(s, e0);', 'type TE = (e0, e1);\n  TS = set of Byte;\nvar s: TS;'),
@@ -562,12 +562,12 @@ for name, body, decl, want in [
 ]:
     add(S('interface ' + name, body, decl, want=want))
 
-PLAIN = 'BUG: a method of a script\'s interface without a calling convention does not compile: ParseMethodExCC restores the parser to its semicolon, the token after it stays current'
+PLAIN = None
 add(S('interface method without a calling convention', 'i := nil; RB(i = nil);', f'type IFoo = interface(IUnknown) [{G}] procedure Bar; end;\nvar i: IFoo;', want='T', known=PLAIN))
 add(S('interface two methods without a calling convention', 'i := nil; RB(i = nil);', f'type IFoo = interface(IUnknown) [{G}] procedure A; function B: Integer; end;\nvar i: IFoo;', want='T', known=PLAIN))
 add(S('interface other token behind', 'i := nil; RB(i = nil);', f'type IFoo = interface(IUnknown) [{G}] procedure A(x: Integer); end;\nvar i: IFoo;', want='T', known=PLAIN))
 # compiled only: run, it never ends
 add(H('interface a keyword as a member', 'var i: IUnknown;\nbegin\n  i.begin;\nend.', want='ecUnknownIdentifier@3:5',
-      known='BUG: a keyword after the period of an interface finds IUnknown\'s nameless dummy method, the call compiles and at run time never ends'))
+      known=None))
 add(S('interface safecall on its own line', 'i := nil; RB(i = nil);', f'type IFoo = interface(IUnknown) [{G}] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;\nvar i: IFoo;', want='T'))
 add(A('array past an int64', 'RI(1);', 'var a: array[0..18446744073709551615] of Integer;', guard=['!VER150', '!VER200']))

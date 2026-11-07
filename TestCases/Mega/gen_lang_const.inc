@@ -453,7 +453,7 @@ begin
   T('cast Int64 to UInt64', 'begin' + #10 + 'RU(UInt64(Int64(-1)));' + #10 + 'end.', '18446744073709551615');
 {$ENDIF}
 {$ENDIF}
-  K('BUG: not of a cast constant keeps the narrow type, Delphi computes it as an Integer: -2 became 254'); T('not of Byte', 'begin' + #10 + 'RI(not Byte(1));' + #10 + 'end.', '-2');
+  T('not of Byte', 'begin' + #10 + 'RI(not Byte(1));' + #10 + 'end.', '-2');
   T('minus of Byte', 'begin' + #10 + 'RI(-Byte(1));' + #10 + 'end.', '-1');
   T('not of a Byte variable', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 1; RI(not x);' + #10 + 'end.', '254');
   T('minus of a Byte variable', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 1; RI(-x);' + #10 + 'end.', '-1');
@@ -463,7 +463,7 @@ begin
   T('not of a ShortInt variable', 'var x: ShortInt;' + #10 + 'begin' + #10 + 'x := 1; RI(not x);' + #10 + 'end.', '-2');
   T('minus of a ShortInt variable', 'var x: ShortInt;' + #10 + 'begin' + #10 + 'x := 1; RI(-x);' + #10 + 'end.', '-1');
   T('plus of a ShortInt variable', 'var x: ShortInt;' + #10 + 'begin' + #10 + 'x := 1; RI(+x);' + #10 + 'end.', '1');
-  K('BUG: not of a cast constant keeps the narrow type, Delphi computes it as an Integer: -2 became 254'); T('not of Word', 'begin' + #10 + 'RI(not Word(1));' + #10 + 'end.', '-2');
+  T('not of Word', 'begin' + #10 + 'RI(not Word(1));' + #10 + 'end.', '-2');
   T('minus of Word', 'begin' + #10 + 'RI(-Word(1));' + #10 + 'end.', '-1');
   T('not of a Word variable', 'var x: Word;' + #10 + 'begin' + #10 + 'x := 1; RI(not x);' + #10 + 'end.', '65534');
   T('minus of a Word variable', 'var x: Word;' + #10 + 'begin' + #10 + 'x := 1; RI(-x);' + #10 + 'end.', '-1');

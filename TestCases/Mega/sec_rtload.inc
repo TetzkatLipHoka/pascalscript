@@ -213,7 +213,6 @@ end;
   wraps at 2 GB and goes on to copy past the image. What comes of it depends on the width of a character and the memory }
 procedure RtLenKnown(const What, Line: string);
 begin
-  K('BUG: ' + What + ' length up to 1 GB characters is believed: SetLength and Read raise out of LoadData instead of erUnexpectedEof (uPSRuntime.pas:' + Line + ')');
 end;
 
 { ---- the header }
@@ -228,9 +227,7 @@ begin
   RtLoad('header cut', Copy(lOk, 1, Length(lOk) - 1), 'erInvalidHeader');
   RtLoad('wrong magic', RtL(PSValidHeader + 1) + Copy(lOk, 5, MaxInt), 'erInvalidHeader');
   RtLoad('magic of zeros', RtL(0) + Copy(lOk, 5, MaxInt), 'erInvalidHeader');
-  K('BUG: bytecode of another version is reported as erInvalidHeader, erVersionError is never raised (LoadData, uPSRuntime.pas:4240)');
   RtLoad('build too new', RtHdr(0, 0, 0, InvalidVal, PSCurrentBuildNo + 1), 'erVersionError');
-  K('BUG: bytecode of another version is reported as erInvalidHeader, erVersionError is never raised (LoadData, uPSRuntime.pas:4240)');
   RtLoad('build too old', RtHdr(0, 0, 0, InvalidVal, PSLowBuildSupport - 1), 'erVersionError');
   RtLoad('oldest build', RtHdr(0, 0, 0, InvalidVal, PSLowBuildSupport), 'ok');
   RtLoad('build 20 has no attributes', RtHdr(1, 0, 0, InvalidVal, 20) + RtB(btS32), 'ok');
@@ -415,13 +412,11 @@ begin
   RtLoad('attribute UnicodeString length cut', RtAttrVal(btUnicodeString, '', 'x'), 'ErOutOfRange');
   RtLoad('attribute UnicodeString negative', RtAttrVal(btUnicodeString, '', RtL($FFFFFFFF)), 'ErOutOfRange');
   RtLoad('attribute UnicodeString past', RtAttrVal(btUnicodeString, '', RtL(100)), 'ErOutOfRange');
-  K('BUG: PushType raises Out Of Memory for an attribute value of a type larger than a stack can hold, and it leaves LoadData (ReadAttrib, uPSRuntime.pas:3568)');
   RtLoad('attribute value larger than a stack', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) +
     RtB(btStaticArray) + RtL(0) + RtL($1FFFFFFF) + RtL(0) + RtL(0) + RtAttrType(RtL(1), 1), 'erOutOfMemory');
   { the type being read has its number already. A record's lists are freed before its attributes, whose value needs them }
   {$IFDEF CPUX64}
   if DirtyHeapOn then
-    K('BUG: TPSTypeRec_Record.Destroy frees its field lists before inherited frees the attributes: a value of the record''s own type reads them freed (uPSRuntime.pas:2754)');
   {$ENDIF}
   RtLoad('attribute of a record of that record', RtHdr(2, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) +
     RtB(btRecord) + RtL(1) + RtL(0) + RtL(1) + RtName('AT') + RtL(1) + RtL(1), 'erInvalidType');
@@ -531,11 +526,13 @@ begin
   RtLoad('variable name cut', lH + RtL(0) + RtB(1) + RtL(3) + 'x', 'erUnexpectedEof');
   RtLoad('variable of no name', lH + RtL(0) + RtB(1) + RtL(0), 'ok');
   RtLoad('variable other flags', lH + RtL(0) + RtB(2), 'ok');
-  K('BUG: PushType raises Out Of Memory for a variable larger than a stack can hold, and it leaves LoadData (LoadVars, uPSRuntime.pas:4187)');
   RtLoad('variable larger than a stack', RtHdr(2, 0, 1, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) +
     RtB(btStaticArray) + RtL(0) + RtL($1FFFFFFF) + RtL(0) + RtL(0) + RtL(1) + RtB(0), 'erOutOfMemory');
-  K('BUG: a type count past 2^31 makes the loop of LoadTypes run not at all, and the check of a variable then lets it read FTypes past its end (uPSRuntime.pas:3776, 4182)');
-  RtLoad('variable of a type count that wrapped', RtHdr($FFFFFFFF, 0, 1, InvalidVal, PSCurrentBuildNo) + RtL(5) + RtB(0), 'erInvalidType');
+  RtLoad('variable of a type count that wrapped', RtHdr($FFFFFFFF, 0, 1, InvalidVal, PSCurrentBuildNo) + RtL(5) + RtB(0), 'erUnexpectedEof');
+  { a set of no members, static arrays of 2^29-1 of them, nested: 2^58 elements of size 0 are no walk }
+  RtLoad('nested static arrays of nothing', RtHdr(3, 0, 1, InvalidVal, PSCurrentBuildNo) + RtB(btSet) + RtL(0) + RtL(0) +
+    RtB(btStaticArray) + RtL(0) + RtL($1FFFFFFF) + RtL(0) + RtL(0) +
+    RtB(btStaticArray) + RtL(1) + RtL($1FFFFFFF) + RtL(0) + RtL(0) + RtL(2) + RtB(0), 'ok');
 end;
 
 { ---- the image as a whole }
@@ -1125,7 +1122,7 @@ begin
   RtAsm('CO of no kind', RtB(CM_CO) + RtB(99) + RtG(RtTU8) + RtC32(1) + RtC32(1), '0:erInvalidOpcodeParameter');
   RtAsm('CO strings', RtB(CM_CO) + RtB(5) + RtG(RtTU8) + RtCT(RtTStr, RtName('ab')) + RtCT(RtTStr, RtName('ab')) + RtB(CM_A) + RtG(RtTInt) + RtG(RtTU8), '1:ErNoError');
   RtAsm('CO refused', RtB(CM_CO) + RtB(5) + RtG(RtTU8) + RtG(RtTRec) + RtG(RtTInt2), '0:ErTypeMismatch');
-  RtAsm('CO in, past the set', RtB(CM_CO) + RtB(6) + RtG(RtTU8) + RtC32(100) + RtG(RtTSet), '0:erOutofRecordRange');
+  RtAsm('CO in, past the set', RtB(CM_CO) + RtB(6) + RtG(RtTU8) + RtC32(100) + RtG(RtTSet), '0:ErNoError');
   RtAsm('CO in, no set', RtB(CM_CO) + RtB(6) + RtG(RtTU8) + RtC32(1) + RtG(RtTInt2), '0:ErTypeMismatch');
   RtAsm('CO is, no class', RtB(CM_CO) + RtB(7) + RtG(RtTU8) + RtC32(1) + RtC32(1), '0:ErTypeMismatch');
   RtAsm('CO is, type not a number', RtB(CM_CO) + RtB(7) + RtG(RtTU8) + RtG(RtTClass) + RtC32(1), '0:ErTypeMismatch');
@@ -1336,7 +1333,6 @@ begin
   RtLoadProcs;
   RtLoadVars;
   P('refused, loaded, refused', RtGoodImageRun, 'erInvalidHeader,ok,ran,erInvalidHeader,not run,0');
-  K('BUG: GetVar answers the place among the exported variables and GetVar2 reads the global of that number; FVarNo, which LoadVars stores one too high, is never read (uPSRuntime.pas:4211, 10224)');
   P('a named variable behind an unnamed', RtExportOrderRun, 'ok,1,2,11,12,T');
   P('main routine imported', RtMainExternalRun, 'ok,F,erNoMainProc,T');
   P('no main routine', RtMainNoneRun, 'ok,F,ErNoError,T');

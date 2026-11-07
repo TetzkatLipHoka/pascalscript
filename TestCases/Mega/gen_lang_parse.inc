@@ -304,8 +304,8 @@ begin
   T('succ of a boolean', 'begin' + #10 + 'RB(Succ(False));' + #10 + 'end.', 'T');
   T('succ of an enum literal', 'type TE = (e0, e1);' + #10 + 'begin' + #10 + 'RI(Ord(Succ(e0)));' + #10 + 'end.', '1');
   T('pred of an enum literal', 'type TE = (e0, e1);' + #10 + 'begin' + #10 + 'RI(Ord(Pred(e1)));' + #10 + 'end.', '0');
-  K('BUG: Succ of a variable is computed in the variable''s type, Delphi widens: 256 became 0'); T('succ of a byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 255; RI(Succ(b));' + #10 + 'end.', '256');
-  K('BUG: Pred of a variable is computed in the variable''s type, Delphi widens: -1 became 255'); T('pred of a byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 0; RI(Pred(b));' + #10 + 'end.', '-1');
+  T('succ of a byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 255; RI(Succ(b));' + #10 + 'end.', '256');
+  T('pred of a byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 0; RI(Pred(b));' + #10 + 'end.', '-1');
   T('assigned of a string', 'var s: string;' + #10 + 'begin' + #10 + 's := ''a''; RB(Assigned(s));' + #10 + 'end.', 'T');
   T('assigned of a variant', 'var v: Variant;' + #10 + 'begin' + #10 + 'RB(Assigned(v));' + #10 + 'end.', 'F');
   T('assigned of an array', 'var a: array of Integer;' + #10 + 'begin' + #10 + 'RB(Assigned(a));' + #10 + 'end.', 'F');

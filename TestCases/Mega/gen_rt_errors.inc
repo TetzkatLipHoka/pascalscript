@@ -122,6 +122,9 @@ begin
   T('erException uncaught', 'begin' + #10 + 'RI(1); RaiseException(erException, ''p''); RI(2);' + #10 + 'end.', '1#R:erException');
   T('erException caught', 'begin' + #10 + 'try RaiseException(erException, ''p''); RN(''no''); except RI(Ord(ExceptionType)); RS(ExceptionParam); RS(ExceptionToString(ExceptionType, ExceptionParam)); end; RN(''after'');' + #10 +
     'end.', '20,p,Exception: p,after');
+end;
+procedure GenSec_rt_errors_100;
+begin
   T('erException ExceptionToString', 'begin' + #10 + 'RS(ExceptionToString(erException, ''p''));' + #10 + 'end.', 'Exception: p');
   T('erException ExceptionToString no parameter', 'begin' + #10 + 'RS(ExceptionToString(erException, ''''));' + #10 + 'end.', 'Exception: ');
   T('erException caught no parameter', 'begin' + #10 + 'try RaiseException(erException, ''''); except RS(ExceptionParam); end;' + #10 + 'end.', 'Exception: ');
@@ -165,9 +168,9 @@ begin
   T('ExceptionProc inside a try, no error', 'begin' + #10 + 'try RU(ExceptionProc); except end;' + #10 + 'end.', '4294967295');
   T('ExceptionPos inside a try, no error', 'begin' + #10 + 'try RU(ExceptionPos); except end;' + #10 + 'end.', '4294967295');
   T('ExceptionType after a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except end; RI(Ord(ExceptionType));' + #10 + 'end.', '0');
-  K('BUG: after a handler ExceptionType is erNoError, the text and place of the handled error stay (TPSExec.ExceptionProc clears only ExEx, uPSRuntime.pas:3392)'); T('ExceptionParam after a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except end; RI(Length(ExceptionParam));' + #10 + 'end.', '0');
-  K('BUG: after a handler ExceptionType is erNoError, the text and place of the handled error stay (TPSExec.ExceptionProc clears only ExEx, uPSRuntime.pas:3392)'); T('ExceptionProc after a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except end; RU(ExceptionProc);' + #10 + 'end.', '4294967295');
-  K('BUG: after a handler ExceptionType is erNoError, the text and place of the handled error stay (TPSExec.ExceptionProc clears only ExEx, uPSRuntime.pas:3392)'); T('ExceptionPos after a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except end; RU(ExceptionPos);' + #10 + 'end.', '4294967295');
+  T('ExceptionParam after a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except end; RI(Length(ExceptionParam));' + #10 + 'end.', '0');
+  T('ExceptionProc after a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except end; RU(ExceptionProc);' + #10 + 'end.', '4294967295');
+  T('ExceptionPos after a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except end; RU(ExceptionPos);' + #10 + 'end.', '4294967295');
   T('ExceptionProc in a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except RB(ExceptionProc <> 4294967295); end;' + #10 + 'end.', 'T');
   T('ExceptionPos in a handler', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); except RB(ExceptionPos <> 4294967295); RB(ExceptionPos > 0); end;' + #10 + 'end.', 'T,T');
   T('ExceptionProc names the raising routine', 'var a: Cardinal;' + #10 + 'procedure Boom;' + #10 + 'begin' + #10 + '  RaiseException(erCustomError, ''x'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
@@ -178,9 +181,6 @@ begin
   T('ExceptionType in a finally with error', 'begin' + #10 + 'try try RaiseException(erCustomError, ''a''); finally RI(Ord(ExceptionType)); RI(Length(ExceptionParam)); end; except RS(ExceptionParam); end;' + #10 + 'end.', '0,0,a');
   T('RaiseLastException outside', 'begin' + #10 + 'RaiseLastException; RI(1);' + #10 + 'end.', '1');
   T('RaiseLastException in a try without error', 'begin' + #10 + 'try RaiseLastException; RI(1); except RI(2); end;' + #10 + 'end.', '1');
-end;
-procedure GenSec_rt_errors_150;
-begin
   T('RaiseLastException in a handler', 'begin' + #10 + 'try try RaiseException(erCustomError, ''a''); except RaiseLastException; RN(''no''); end; except RS(ExceptionParam); end;' + #10 + 'end.', 'a');
   T('RaiseLastException uncaught', 'begin' + #10 + 'try RaiseException(erCustomError, ''a''); except RI(1); RaiseLastException; RI(2); end; RI(3);' + #10 + 'end.', '1#R:erCustomError:a');
   T('RaiseLastException keeps the type', 'begin' + #10 + 'try try RaiseException(ErMathError, ''a''); except RaiseLastException; end; except RI(Ord(ExceptionType)); end;' + #10 + 'end.', '16');
@@ -229,10 +229,13 @@ begin
   T('div by zero in a routine', 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := 1 div x;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RI(F(0));' + #10 + 'end.', '#R:ErDivideByZero');
   T('in, past a constant set', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 300; RB(i in [1, 2]);' + #10 + 'end.', 'F');
   T('in, negative', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := -1; RB(i in [1, 2]);' + #10 + 'end.', 'F');
-  K('BUG: x in [..] of an Integer past the set is False in Delphi, DoBooleanCalc raises erOutofRecordRange (uPSRuntime.pas:7616)'); T('in, negative, of a set variable', 'var i: Integer; x: set of Byte;' + #10 + 'begin' + #10 + 'i := -1; x := [1]; RB(i in x);' + #10 + 'end.', 'F');
-  K('BUG: x in [..] of an Integer past the set is False in Delphi, DoBooleanCalc raises erOutofRecordRange (uPSRuntime.pas:7616)'); T('in, past a set variable', 'var i: Integer; x: set of Byte;' + #10 + 'begin' + #10 + 'i := 256; x := [1]; RB(i in x);' + #10 + 'end.', 'F');
-  T('in, past an enum set', 'type TE = (e0, e1);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'b := 200; x := []; RB(TE(b) in x);' + #10 + 'end.', '#R:erOutofRecordRange');
-  T('in, caught', 'type TE = (e0, e1);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'b := 200; x := []; try RB(TE(b) in x); except RI(Ord(ExceptionType)); end;' + #10 + 'end.', '18');
+  T('in, negative, of a set variable', 'var i: Integer; x: set of Byte;' + #10 + 'begin' + #10 + 'i := -1; x := [1]; RB(i in x);' + #10 + 'end.', 'F');
+  T('in, past a set variable', 'var i: Integer; x: set of Byte;' + #10 + 'begin' + #10 + 'i := 256; x := [1]; RB(i in x);' + #10 + 'end.', 'F');
+  T('in, past an enum set', 'type TE = (e0, e1);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'b := 200; x := []; RB(TE(b) in x);' + #10 + 'end.', 'F');
+  T('in, caught', 'type TE = (e0, e1);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'b := 200; x := []; try RB(TE(b) in x); except RI(Ord(ExceptionType)); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_rt_errors_200;
+begin
   T('call of a nil procedural', 'type TP = procedure(x: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + 'p := nil; RI(1); p(2); RI(3);' + #10 + 'end.', '1#R:erNullPointerException');
   T('call of a fresh procedural', 'type TP = procedure(x: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + 'RI(1); p(2); RI(3);' + #10 + 'end.', '1#R:erNullPointerException');
   T('call of a nil procedural caught', 'type TP = procedure(x: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + 'p := nil; try p(2); except RI(Ord(ExceptionType)); end;' + #10 + 'end.', '21');
@@ -264,5 +267,6 @@ end;
 procedure GenSec_rt_errors;
 begin
   GenSec_rt_errors_0;
-  GenSec_rt_errors_150;
+  GenSec_rt_errors_100;
+  GenSec_rt_errors_200;
 end;

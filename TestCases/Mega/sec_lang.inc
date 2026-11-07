@@ -822,9 +822,6 @@ begin
   GLangKind := 10;
   T('AddType from run-time types', 'var a: T1; b: T5; c: T17; e: TLangSub; begin a := 200; b := 7; c := 8; e := lsB; RI(a); RI(b); RI(c); RI(Ord(e)); end.', '200,7,8,1');
   GLangKind := 13;
-  {$IFDEF FPC}
-  K('BUG: on FPC AddType does not know an AnsiString: its kind is tkAString there');
-  {$ENDIF}
   T('AddType of an AnsiString', 'var x: X; begin x := ''a''; RA(x); end.', 'a:a');
   GLangKind := 11;
   { in Free Pascal for Win64 a Comp is of the kind of an Int64 }
@@ -1430,7 +1427,7 @@ begin
   T('nothing in it', '[] procedure P; begin end; begin end.', '#C:ecIdentifierExpected@1:2');
   T('unknown', '[ANothing(1)] procedure P; begin end; begin end.', '#C:ecUnknownIdentifier@1:2');
   T('wrong value', '[AInt(''xy'')] procedure P; begin end; begin end.', '#C:ecTypeMismatch@1:11');
-  T('a char for an integer', '[AInt(''x'')] procedure P; begin RI(1); end; begin P; end.', '1');
+  T('a char for an integer', '[AInt(''x'')] procedure P; begin RI(1); end; begin P; end.', '#C:ecTypeMismatch@1:10');
   T('value of no constant', '[AInt(x)] procedure P; begin end; begin end.', '#C:ecUnknownIdentifier@1:7');
   T('no value', '[AInt()] procedure P; begin end; begin end.', '#C:ecSyntaxError@1:7');
   T('too few', '[ATwo(1)] procedure P; begin end; begin end.', '#C:ecCommaExpected@1:8');
@@ -1600,7 +1597,6 @@ begin
     P('an event raises in a unit', LangObserve, '#C:ecCustomError@1:35');
     GLangSrc := 'var VA: Integer; begin end.';
     P('an event raises in the text', LangObserve, '#X:Exception');
-    K('BUG: a global variable being declared leaks when the host''s OnAddGlobalVar raises');
     P('an event raises in the text, nothing left', LangLeakProbe, '0');
     T('and the next is new', 'var VB: Integer; begin VB := 1; RI(VB); end.', '1');
   finally
@@ -1918,7 +1914,6 @@ begin
   P('tokens', LangParserTokens,
     '3:a@1:1 1:{c}@1:3 3:b@1:7 ,3:a@1:1 3:b@1:7 ,3:a@1:1 2:1@1:2 3:b@1:3 ,3:a@1:1 2:4@1:2 3:b@2:1 ,3:a@1:1 2:1@1:2 1:(*c*)@1:3 2:1@1:8 1:// d@1:9 2:1@1:13 3:b@2:1 ,,2:1@1:1 ,' +
     '23:1@1:1 24:1.5@1:3 24:1e5@1:7 24:1E+5@1:11 24:1e-5@1:16 24:1.5e5@1:21 27:$1F@1:27 26:#65@1:31 26:#$41@1:35 25:''x''@1:40 ,33:begin@1:1 40:End@1:7 33:BEGIN@1:11 ');
-  K('BUG: StateRestore gives back no FTokenRow and FTokenLineStart: Row stays on the later token, Col wraps below 0');
   P('saved states', LangParserStates, 'one,three,2,one,1,1,two,three,three');
   P('no text', LangParserNoText, 'T,0,T,T,T');
   P('errors with nobody listening', LangParserErrorsSilent, 'T,T,T,T,T');

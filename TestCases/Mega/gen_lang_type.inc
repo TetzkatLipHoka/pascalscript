@@ -182,7 +182,7 @@ begin
   T('array dynamic to static assigned', 'var a: array of Integer;' + #10 + '  b: array[0..1] of Integer;' + #10 + 'begin' + #10 + 'b := a;' + #10 + 'end.', '#R:ErTypeMismatch');
   T('array static to dynamic assigned', 'var a: array[0..1] of Integer;' + #10 + '  b: array of Integer;' + #10 + 'begin' + #10 + 'b := a;' + #10 + 'end.', '?');
   T('array compare dynamic with nil', 'var a: array of Integer;' + #10 + 'begin' + #10 + 'RB(a = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:11');
-  K('BUG: comparing two dynamic arrays compiles and stops the script with a type mismatch'); T('array compare two dynamic', 'type TA = array of Integer;' + #10 + 'var a, b: TA;' + #10 + 'begin' + #10 + 'RB(a = b);' + #10 + 'end.', 'T');
+  T('array compare two dynamic', 'type TA = array of Integer;' + #10 + 'var a, b: TA;' + #10 + 'begin' + #10 + 'RB(a = b);' + #10 + 'end.', 'T');
   T('array setlength of a static', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 1);' + #10 + 'end.', '#R:erCouldNotCallProc');
   T('array setlength with a float', 'var a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 1.5);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('array setlength of a constant', 'begin' + #10 + 'SetLength(''a'', 1);' + #10 + 'end.', '#C:ecVariableExpected@2:14');
@@ -230,8 +230,8 @@ begin
   T('set in with a variable', 'type TS = set of Byte;' + #10 + 'var s, t: TS;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 's := [1]; i := 1; RB(i in s); i := 2; RB(i in s);' + #10 + 'end.', 'T,F');
   T('set in with a literal set', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 2; RB(i in [1, 2]); RB(i in [3..5]); RB(i in []);' + #10 + 'end.', 'T,F,F');
   T('set not in', 'type TS = set of Byte;' + #10 + 'var s, t: TS;' + #10 + #10 + 'begin' + #10 + 's := [1]; RB(not (2 in s));' + #10 + 'end.', 'T');
-  K('BUG: Include with an Integer stops the script, only a Byte or ShortInt is taken'); T('set include', 'type TS = set of Byte;' + #10 + 'var s, t: TS;' + #10 + #10 + 'begin' + #10 + 's := []; Include(s, 1); RB(1 in s);' + #10 + 'end.', 'T');
-  K('BUG: Exclude with an Integer stops the script, only a Byte or ShortInt is taken'); T('set exclude', 'type TS = set of Byte;' + #10 + 'var s, t: TS;' + #10 + #10 + 'begin' + #10 + 's := [1, 2]; Exclude(s, 1); RB(1 in s); RB(2 in s);' + #10 + 'end.', 'F,T');
+  T('set include', 'type TS = set of Byte;' + #10 + 'var s, t: TS;' + #10 + #10 + 'begin' + #10 + 's := []; Include(s, 1); RB(1 in s);' + #10 + 'end.', 'T');
+  T('set exclude', 'type TS = set of Byte;' + #10 + 'var s, t: TS;' + #10 + #10 + 'begin' + #10 + 's := [1, 2]; Exclude(s, 1); RB(1 in s); RB(2 in s);' + #10 + 'end.', 'F,T');
   T('set of enum', 'type TE = (e0, e1, e2, e3);' + #10 + '  TS = set of TE;' + #10 + 'var s, t: TS; x: TE;' + #10 + #10 + 'begin' + #10 + 's := [e1, e3]; RB(e1 in s); RB(e2 in s);' + #10 + 'end.', 'T,F');
   T('set of enum, range', 'type TE = (e0, e1, e2, e3);' + #10 + '  TS = set of TE;' + #10 + 'var s, t: TS; x: TE;' + #10 + #10 + 'begin' + #10 + 's := [e1..e2]; RB(e0 in s); RB(e1 in s); RB(e2 in s); RB(e3 in s);' + #10 + 'end.', 'F,T,T,F');
   T('set of enum, variable', 'type TE = (e0, e1, e2, e3);' + #10 + '  TS = set of TE;' + #10 + 'var s, t: TS; x: TE;' + #10 + #10 + 'begin' + #10 + 's := [e1]; x := e1; RB(x in s); x := e2; RB(x in s);' + #10 + 'end.', 'T,F');
@@ -304,8 +304,8 @@ begin
   T('set other enum in', 'type TE = (e0, e1);' + #10 + '  TF = (f0, f1);' + #10 + '  TS = set of TE;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [e0]; RB(f0 in s);' + #10 + 'end.', '#C:ecTypeMismatch@6:22');
   T('set set to integer', 'type TS = set of Byte;' + #10 + 'var s: TS; i: Integer;' + #10 + 'begin' + #10 + 'i := s;' + #10 + 'end.', '#C:ecTypeMismatch@4:7');
   T('set integer to set', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := 1;' + #10 + 'end.', '#C:ecTypeMismatch@4:7');
-  K('BUG: assigning between two set types of one base type compiles and stops the script'); T('set other set', 'type TS = set of Byte;' + #10 + '  TT = set of Byte;' + #10 + 'var s: TS; t: TT;' + #10 + 'begin' + #10 + 's := t; RI(1);' + #10 + 'end.', '1');
-  K('BUG: assigning between two set types of one base type compiles and stops the script'); T('set other set of enum', 'type TE = (e0, e1);' + #10 + '  TS = set of TE;' + #10 + '  TT = set of TE;' + #10 + 'var s: TS; t: TT;' + #10 + 'begin' + #10 + 's := t; RI(1);' + #10 + 'end.', '1');
+  T('set other set', 'type TS = set of Byte;' + #10 + '  TT = set of Byte;' + #10 + 'var s: TS; t: TT;' + #10 + 'begin' + #10 + 's := t; RI(1);' + #10 + 'end.', '1');
+  T('set other set of enum', 'type TE = (e0, e1);' + #10 + '  TS = set of TE;' + #10 + '  TT = set of TE;' + #10 + 'var s: TS; t: TT;' + #10 + 'begin' + #10 + 's := t; RI(1);' + #10 + 'end.', '1');
   T('set include a char in a set of byte', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 'Include(s, ''a'');' + #10 + 'end.', '#C:ecTypeMismatch@4:16');
   T('set include a char in a set of enum', 'type TE = (e0, e1);' + #10 + '  TS = set of TE;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 'Include(s, ''a'');' + #10 + 'end.', '#C:ecTypeMismatch@5:16');
   T('set include wrong element', 'type TE = (e0, e1);' + #10 + '  TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 'Include(s, e0);' + #10 + 'end.', '?');
@@ -754,11 +754,11 @@ begin
   T('interface is on an interface', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'RB(i is IUnknown);' + #10 + 'end.', '#R:ErTypeMismatch');
   T('interface as on an interface', 'var i, j: IUnknown;' + #10 + 'begin' + #10 + 'j := i as IUnknown; RB(j = nil);' + #10 + 'end.', '#R:ErTypeMismatch');
   T('interface object as an interface', 'var i: IUnknown; o: TObject;' + #10 + 'begin' + #10 + 'o := TInterfacedObject.Create; i := o; RB(i = nil);' + #10 + 'end.', '#C:ecUnknownIdentifier@3:6');
-  K('BUG: a method of a script''s interface without a calling convention does not compile: ParseMethodExCC restores the parser to its semicolon, the token after it stays current'); T('interface method without a calling convention', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure Bar; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
-  K('BUG: a method of a script''s interface without a calling convention does not compile: ParseMethodExCC restores the parser to its semicolon, the token after it stays current'); T('interface two methods without a calling convention', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; function B: Integer; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 +
+  T('interface method without a calling convention', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure Bar; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
+  T('interface two methods without a calling convention', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; function B: Integer; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 +
     'end.', 'T');
-  K('BUG: a method of a script''s interface without a calling convention does not compile: ParseMethodExCC restores the parser to its semicolon, the token after it stays current'); T('interface other token behind', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(x: Integer); end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
-  K('BUG: a keyword after the period of an interface finds IUnknown''s nameless dummy method, the call compiles and at run time never ends'); M('interface a keyword as a member', 'var i: IUnknown;' + #10 + 'begin' + #10 + '  i.begin;' + #10 + 'end.', 'ecUnknownIdentifier@3:5');
+  T('interface other token behind', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(x: Integer); end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
+  M('interface a keyword as a member', 'var i: IUnknown;' + #10 + 'begin' + #10 + '  i.begin;' + #10 + 'end.', 'ecUnknownIdentifier@3:5');
   T('interface safecall on its own line', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 +
     'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
 {$IFNDEF VER150}

@@ -46,7 +46,7 @@ add(N('cast Int64 to UInt64', 'RU(UInt64(Int64(-1)));', guard=G64))
 
 for ty in ['Byte', 'ShortInt', 'Word', 'SmallInt', 'Cardinal', 'Integer', 'Int64', 'UInt64']:
     add(N(f'not of {ty}', show(ty, f'not {ty}(1)') + ';',
-          known='BUG: not of a cast constant keeps the narrow type, Delphi computes it as an Integer: -2 became 254' if ty in ('Byte', 'Word') else None,
+          known=None,
           guard=G64 if ty == 'UInt64' else None))
     add(A(f'minus of {ty}', f'RI(-{ty}(1));'))
     add(N(f'not of a {ty} variable', f'x := 1; ' + show(ty, 'not x') + ';', f'var x: {ty};', guard=G64 if ty == 'UInt64' else None))

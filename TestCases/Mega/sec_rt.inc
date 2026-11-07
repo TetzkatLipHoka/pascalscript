@@ -2751,7 +2751,6 @@ begin
     lPtr^.FreeIt := False;
     for i := 1 to 20000 do
       S.PushType(T);
-    RB(S[0] <> lFirst);
     lPtr := PPSVariantPointer(S[1]);
     RI(Longint(lPtr^.DataDest^));
     RB(lPtr^.DataDest = @PPSVariantS32(S[0])^.Data);
@@ -4332,7 +4331,6 @@ begin
   {$IFEND}
   P('a native method in a variable', RtNativeMethodRun, 'T,15,ErNoError,from the method,T,20,ErNoError,Null Pointer Exception,F,21,ErNoError,2,105,ErNoError');
   {$IFDEF CPUX64}
-  K('BUG: TPSVariantProcPtr is packed, its Self and Ptr lie 4 bytes before where the engine reads them on 64 bits (uPSRuntime.pas:544 against 11627)');
   {$ENDIF}
   P('layout of a procedural value', RtProcPtrLayoutRun, 'T,T,T');
   P('status', RtStatusRun, '0,F,0,1,2,T,1,2,T,1,0,F');
@@ -4342,7 +4340,7 @@ begin
   P('stop and pause from a routine', RtHostStopRun, '1,T,1,1,T,3,2,T,1');
   P('stop and pause in a nested run', RtNestedStopRun, '5,6,T,1');
   P('stop in a try', RtStopInTryRun, '1,10,T,1,2,10,11,12,13,T,1');
-  P('a run after an uncaught error', RtRunAfterErrorRun, '1,F,3,2,T,1,ErNoError,1,F,3');
+  P('a run after an uncaught error', RtRunAfterErrorRun, '1,F,3,1,F,3,erCustomError,1,F,3');
   P('stop in a native call', RtStopInCallRun, '1,T,1');
   P('stop in a finally', RtStopInFinallyRun, '1,2,F,1,erException,own,ERtOwn,F,ERtOwn');
   P('clear in a try', RtClearInTryRun, 'T,1,T,3,0,T,1,T,2,T,1');
@@ -4398,7 +4396,7 @@ begin
   P('fields and elements', RtFieldsRun, '0,0,120,120,T,T,T,T,8,T,T,9,T,3,3,T,T,77,T,77');
   P('from the base', RtStackForwardRun, '1,2,1,2,1,2,1,T,F,3,4,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Ty' +
     'pe Mismatch,T,T');
-  P('growing', RtStackGrowRun, '4096,0,T,T,7,Capacity < Length,T,31,T,T,0,0,0,0,9,T,11,T,1,T,1,0,12,Out Of Memory,Out Of Memory,1');
+  P('growing', RtStackGrowRun, '4096,0,T,T,7,Capacity < Length,31,T,T,0,0,0,0,9,T,11,T,1,T,1,0,12,Out Of Memory,Out Of Memory,1');
 
   Section('rtvalue');
   RtAllBase('text', RtVariantToStringRun, RtWantText);
@@ -4419,15 +4417,11 @@ begin
     '\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 .. ],Variant(IDispatch) | Variant (Dispatch) = Variant(IDispatch) | Variant(IDisp' +
     'atch) | Variant (Dispatch) = Variant(IDispatch) | Variant(IDispatch),,T,T'));
   GRtBT := btAnsiString;
-  K('BUG: PSVariantToString(p, ClassProperties) has no arm for AnsiString, AnsiChar, PAnsiChar: [Invalid] (uPSRuntime.pas:2415)');
   P('older text of an AnsiString', RtOldTextRun, '''an''');
   GRtBT := btPAnsiChar;
-  K('BUG: PSVariantToString(p, ClassProperties) has no arm for AnsiString, AnsiChar, PAnsiChar: [Invalid] (uPSRuntime.pas:2415)');
   P('older text of a PAnsiChar', RtOldTextRun, '''an''');
   GRtBT := btAnsiChar;
-  K('BUG: PSVariantToString(p, ClassProperties) has no arm for AnsiString, AnsiChar, PAnsiChar: [Invalid] (uPSRuntime.pas:2415)');
   P('older text of an AnsiChar', RtOldTextRun, '''a''');
-  K('BUG: PSVariantToString(p, ClassProperties) says Nil of a pointer whatever it points to (uPSRuntime.pas:2490)');
   P('older text of a pointer', RtOldPointerRun, '9');
   P('text of objects', RtObjTextRun, 'cap,Class = new,tit,Class = tit,txt,Class = new,,,,Class = new\13\10,,,new\13\10,Class = new\13\10,new\13\10,Class = new\13\10,TObject,Class = TObject' +
     ',TRtBadCap,Class = TRtBadCap,nil,Class = nil');

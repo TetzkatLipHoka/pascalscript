@@ -2590,7 +2590,7 @@ begin
 
   if Parser.CurrTokenId = CSTI_SemiColon then
   begin
-    Parser.StateSave(AParserState, pslMini);
+    Parser.StateSave(AParserState, pslFull);
     AParserRestoreState := True;
     Parser.Next;
     if (Parser.CurrTokenId = CSTI_Identifier) then
@@ -2599,35 +2599,35 @@ begin
         SameText(Parser.OriginalToken, 'safecall') then
       begin
         CC := cdSafecall;
-        Parser.StateSave(AParserState, pslMini);
+        Parser.StateSave(AParserState, pslFull);
         Parser.Next;
       end
       else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
         SameText(Parser.OriginalToken, 'stdcall') then
       begin
         CC := cdStdCall;
-        Parser.StateSave(AParserState, pslMini);
+        Parser.StateSave(AParserState, pslFull);
         Parser.Next;
       end
       else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
         SameText(Parser.OriginalToken, 'pascal') then
       begin
         CC := cdPascal;
-        Parser.StateSave(AParserState, pslMini);
+        Parser.StateSave(AParserState, pslFull);
         Parser.Next;
       end
       else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
         SameText(Parser.OriginalToken, 'cdecl') then
       begin
         CC := cdCdecl;
-        Parser.StateSave(AParserState, pslMini);
+        Parser.StateSave(AParserState, pslFull);
         Parser.Next;
       end
       else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
         SameText(Parser.OriginalToken, 'register') then
       begin
         CC := cdRegister;
-        Parser.StateSave(AParserState, pslMini);
+        Parser.StateSave(AParserState, pslFull);
         Parser.Next;
       end;
       //
@@ -2987,6 +2987,7 @@ begin
         raise EPSCompilerException.CreateFmt(RPS_UnableToRegisterType, [TypeName]);
       end;
     tkString, // ShortString: mapped to AnsiString (no length-limit semantics)
+    {$IFDEF FPC}tkAString,{$ENDIF}
     tkLString: Result := AddTypeCopyN(TypeName, 'AnsiString');
     {$IFNDEF PS_NOWIDESTRING}
     tkWString: Result := AddTypeCopyN(TypeName, 'WideString');
@@ -6856,7 +6857,12 @@ begin
         v.DeclareCol := ECol;
         v.FType := VarType;
         if Assigned(FOnAddGlobalVar) then
+        try
           FOnAddGlobalVar(Self, v);
+        except
+          v.Free;
+          raise;
+        end;
         FVars.Add(v);
       end
       else
@@ -6980,7 +6986,7 @@ begin
     _PSAppendBytes(lEntry, CurrLabel);
     Proc.FLabels.Add(lEntry);
     {$ELSE}
-    Proc.FLabels.Add(#$FF#$FF#$FF#$FF+PS_mi2s(MakeHash(CurrLabel))+CurrLabel);
+    Proc.FLabels.Add(PS_mi2s($FFFFFFFF)+PS_mi2s(MakeHash(CurrLabel))+CurrLabel);
     {$ENDIF}
     if FParser.CurrTokenId = CSTI_Semicolon then
     begin
@@ -10560,7 +10566,8 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           if (FType = nil) or (FType.BaseType <> btInterface) then Exit;
         end else
         begin
-          s := FParser.GetToken;
+          { a keyword's GetToken is empty, the name of IUnknown's dummy methods }
+          s := FastUppercase(FParser.OriginalToken);
           if (FType is TPSInterfaceType) and (TPSInterfaceType(FType).Intf.Func_Find(s, Idx)) then
           begin
             FParser.Next;
@@ -11314,6 +11321,14 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         Result := Temp;
       end;
 
+      { a small integer's successor and predecessor are Integers, as in Delphi: an enumeration's stay what they are }
+      function SuccPredType(aType: TPSType): TPSType;
+      begin
+        Result := aType;
+        if (Result <> nil) and (Result.BaseType in [btU8, btS8, btU16, btS16]) then
+          Result := FindBaseType(btS32);
+      end;
+
       function CallSucc(P: TPSValue): TPSValue;
       var
         temp: TPSBinValueOp;
@@ -11325,7 +11340,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         TPSValueData(Temp.FVal2).Data := NewVariant(FindBaseType(bts32));
         TPSValueData(Temp.FVal2).Data.ts32 := 1;
         temp.FVal1 := p;
-        Temp.FType := GetTypeNo(BlockInfo, P);
+        Temp.FType := SuccPredType(GetTypeNo(BlockInfo, P));
         result := temp;
       end;
 
@@ -11340,7 +11355,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         TPSValueData(Temp.FVal2).Data := NewVariant(FindBaseType(bts32));
         TPSValueData(Temp.FVal2).Data.ts32 := 1;
         temp.FVal1 := p;
-        Temp.FType := GetTypeNo(BlockInfo, P);
+        Temp.FType := SuccPredType(GetTypeNo(BlockInfo, P));
         result := temp;
       end;
 
@@ -12342,8 +12357,17 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
                         exit;
                       end;
                     end;
-                  btU8: TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu8 := not TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu8;
-                  btU16: TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16 := not TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
+                  { computed as an Integer, as Delphi does a constant: not Byte(1) is -2 }
+                  btU8:
+                    begin
+                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32 := not Longint(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu8);
+                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.FType := FindBaseType(btS32);
+                    end;
+                  btU16:
+                    begin
+                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32 := not Longint(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16);
+                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.FType := FindBaseType(btS32);
+                    end;
                   btU32: TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu32 := not TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu32;
                   bts8: TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts8 := not TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts8;
                   bts16: TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts16 := not TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts16;
@@ -17370,7 +17394,7 @@ begin
       if varp.FType.BaseType = btType then
         varp.ttype := at2ut(varp.ttype);
       at.AddValue(varp);
-      if not IsCompatibleType(varp.FType, Att.Fields[i].FieldType, False) then
+      if not IsCompatibleType(Att.Fields[i].FieldType, varp.FType, False) then
       begin
         MakeError('', ecTypeMismatch, '');
         Result := False;

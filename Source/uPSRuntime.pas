@@ -541,7 +541,7 @@ type
   end;
 
   PPSVariantProcPtr = ^TPSVariantProcPtr;
-  TPSVariantProcPtr = packed record
+  TPSVariantProcPtr = record
     VI: TPSVariant;
     ProcNo: Cardinal;
     Self: Pointer;
@@ -1607,38 +1607,47 @@ end;
 //-------------------------------------------------------------------
 
 {$IFNDEF PS_NOWIDESTRING}
+{ the count of a padding: Delphi 7's wide StringOfChar raises on a negative one }
+function PadCount(aCount: Longint): Longint;
+begin
+  if aCount < 0 then
+    Result := 0
+  else
+    Result := aCount;
+end;
+
 function wPadl(s: tbtwidestring; i: longInt): tbtwidestring;
 begin
-  result := StringOfChar(tbtwidechar(' '), i - length(s)) + s;
+  result := StringOfChar(tbtwidechar(' '), PadCount(i - Length(s))) + s;
 end;
 //-------------------------------------------------------------------
 
 function wPadz(s: tbtwidestring; i: longInt): tbtwidestring;
 begin
-  result := StringOfChar(tbtwidechar('0'), i - length(s)) + s;
+  result := StringOfChar(tbtwidechar('0'), PadCount(i - Length(s))) + s;
 end;
 //-------------------------------------------------------------------
 
 function wPadr(s: tbtwidestring; i: longInt): tbtwidestring;
 begin
-  result := s + StringOfChar(tbtwidechar(' '), i - Length(s));
+  result := s + StringOfChar(tbtwidechar(' '), PadCount(i - Length(s)));
 end;
 
 function uPadl(s: tbtunicodestring; i: longInt): tbtunicodestring;
 begin
-  result := StringOfChar(tbtwidechar(' '), i - length(s)) + s;
+  result := StringOfChar(tbtwidechar(' '), PadCount(i - Length(s))) + s;
 end;
 //-------------------------------------------------------------------
 
 function uPadz(s: tbtunicodestring; i: longInt): tbtunicodestring;
 begin
-  result := StringOfChar(tbtwidechar('0'), i - length(s)) + s;
+  result := StringOfChar(tbtwidechar('0'), PadCount(i - Length(s))) + s;
 end;
 //-------------------------------------------------------------------
 
 function uPadr(s: tbtunicodestring; i: longInt): tbtunicodestring;
 begin
-  result := s + StringOfChar(tbtwidechar(' '), i - Length(s));
+  result := s + StringOfChar(tbtwidechar(' '), PadCount(i - Length(s)));
 end;
 
 {$ENDIF}
@@ -2386,6 +2395,7 @@ function PSVariantToString(const p: TPSVariantIFC; const ClassProperties: tbtStr
 var
   i, n: Longint;
   b   : Boolean;
+  lDest: TPSVariantIFC;
 begin
   if p.Dta = nil then
   begin
@@ -2490,7 +2500,25 @@ begin
         end;
         Result := '(' + Result + ')';
       end;
-    btPointer: Result := 'Nil';
+    btAnsiString: Result := MakeString(tbtString(TbtAnsiString(p.dta^)));
+    btAnsiChar: Result := MakeString(tbtString(TbtAnsiChar(p.dta^)));
+    btPAnsiChar:
+      begin
+        if Pointer(p.dta^) = nil then
+          Result := 'nil'
+        else
+          Result := MakeString(tbtString(TbtAnsiString(p.dta^)));
+      end;
+    btPointer:
+      begin
+        lDest.Dta := Pointer(p.Dta^);
+        lDest.aType := TPSTypeRec(Pointer(IPointer(p.Dta) + PointerSize)^);
+        lDest.VarParam := False;
+        if (lDest.Dta = nil) or (lDest.aType = nil) then
+          Result := 'Nil'
+        else
+          Result := PSVariantToString(lDest, ClassProperties);
+      end;
     btClass, btInterface:
       begin
         Result := ClassVariantInfo(p, ClassProperties)
@@ -2756,9 +2784,10 @@ end;
 
 destructor TPSTypeRec_Record.Destroy;
 begin
+  { first: a value of this type among the attributes reads the field lists }
+  inherited;
   FFieldTypes.Free;
   FRealFieldOffsets.Free;
-  inherited;
 end;
 
 
@@ -2808,6 +2837,9 @@ begin
     btStaticArray:
       begin
         t := TPSTypeRec_Array(aType).ArrayType;
+        { elements of no size: nothing to walk, however many }
+        if t.RealSize = 0 then
+          Exit;
         for i := 0 to TPSTypeRec_StaticArray(aType).Size -1 do
         begin
           InitializeVariant(p, t);
@@ -2989,7 +3021,7 @@ begin
     btStaticArray:
       begin
         t := TPSTypeRec_Array(aType).ArrayType;
-        if not (t.BaseType in NeedFinalization) then
+        if (t.RealSize = 0) or not (t.BaseType in NeedFinalization) then
           Exit;
         for i := 0 to TPSTypeRec_StaticArray(aType).Size -1 do
         begin
@@ -3401,6 +3433,9 @@ begin
       pp.ExceptionParam := ExParam;
       ExObject := nil;
       ExEx := ENoError;
+      ExParam := '';
+      ExProc := InvalidVal;
+      ExPos := InvalidVal;
       Exit;
     end else if pp.Finally2Offset <> InvalidVal then
     begin
@@ -3522,11 +3557,25 @@ var
 
   function read(var Data; Len: Cardinal): Boolean;
   begin
-    Result := Longint(Pos + Len) <= Length(s);
+    Result := Int64(Pos) + Len <= Length(s);
     if Result then begin
       Move(s[Pos + 1], Data, Len);
       Pos := Pos + Len;
     end;
+  end;
+
+  { a length of characters the rest of the image can hold, before a string is made of it }
+  function Fits(aChars: Int64): Boolean;
+  begin
+    Result := (aChars >= 0) and (aChars * SizeOf(TbtChar) <= Length(s) - Int64(Pos));
+  end;
+
+  { a value PushType refuses: an error of the load, not an exception out of it }
+  function TooLarge(aType: TPSTypeRec): Boolean;
+  begin
+    Result := Int64(aType.RealSize) + SizeOf(Pointer) > High(Longint);
+    if Result then
+      CMD_Err(erOutOfMemory);
   end;
   function ReadAttributes(Dest: TPSRuntimeAttributes): Boolean;
   var
@@ -3574,6 +3623,11 @@ var
           exit;
         end;
 
+        if TooLarge(FTypes[TypeNo]) then
+        begin
+          Result := False;
+          exit;
+        end;
         varp := att.AddValue(FTypes[TypeNo]);
         case VarP^.FType.BaseType of
           btSet:
@@ -4007,6 +4061,12 @@ var
           LoadTypes := False;
           exit;
         end;
+        if not Fits(d) then
+        begin
+          cmd_err(erUnexpectedEof);
+          LoadTypes := False;
+          exit;
+        end;
         SetLength(Curr.FExportName, d);
         if not read(Curr.fExportName[1], d*SizeOf(TbtChar)) then
         begin
@@ -4123,7 +4183,7 @@ var
             LoadProcs := False;
             exit;
           end;
-          if (L3 < 0) or (L3 > PSAddrNegativeStackStart) then begin
+          if not Fits(L3) then begin
             Curr.Free;
             cmd_err(erUnexpectedEof);
             LoadProcs := False;
@@ -4142,7 +4202,7 @@ var
             LoadProcs := False;
             exit;
           end;
-          if (L3 < 0) or (L3 > PSAddrNegativeStackStart) then begin
+          if not Fits(L3) then begin
             Curr.Free;
             cmd_err(erUnexpectedEof);
             LoadProcs := False;
@@ -4193,6 +4253,10 @@ var
         Result := False;
         exit;
       end;
+      if TooLarge(FTypes.Data^[Rec.TypeNo]) then begin
+        Result := False;
+        exit;
+      end;
       Curr := FGlobalVars.PushType(FTypes.Data^[Rec.TypeNo]);
       if Curr = nil then begin
         cmd_err(erInvalidType);
@@ -4217,7 +4281,7 @@ var
             exit;
           end;
           e^.FNameHash := MakeHash(e^.FName);
-          e^.FVarNo := FGlobalVars.Count;
+          e^.FVarNo := FGlobalVars.Count - 1;
           FExportedVars.Add(E);
         except
           dispose(e);
@@ -4235,6 +4299,7 @@ begin
   Clear;
   Pos := 0;
   LoadData := False;
+  try
   if not read(HDR, SizeOf(HDR)) then
   begin
     CMD_Err(erInvalidHeader);
@@ -4246,7 +4311,13 @@ begin
     exit;
   end;
   if (HDR.PSBuildNo > PSCurrentBuildNo) or (HDR.PSBuildNo < PSLowBuildSupport) then begin
-    CMD_Err(erInvalidHeader);
+    CMD_Err(erVersionError);
+    exit;
+  end;
+  { every entry takes bytes; a count past 2^31 would also wrap the loops }
+  if (HDR.TypeCount > Cardinal(Length(s))) or (HDR.ProcCount > Cardinal(Length(s))) or
+    (HDR.VarCount > Cardinal(Length(s))) then begin
+    CMD_Err(erUnexpectedEof);
     exit;
   end;
   if not LoadTypes then
@@ -4279,6 +4350,14 @@ begin
   FMainProc := HDR.MainProcNo;
   FStatus := isLoaded;
   Result := True;
+  except
+    on EOutOfMemory do
+    begin
+      Clear;
+      CMD_Err(erOutOfMemory);
+      Result := False;
+    end;
+  end;
 end;
 
 
@@ -6191,7 +6270,8 @@ begin
             Src := Pointer(Src^);
             if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
           end;
-          if desttype = srctype then
+          { two set types of a size: the compiler takes the assignment, the bits mean the same }
+          if (srctype.BaseType = btSet) and (TPSTypeRec_Set(srctype).aBitSize = TPSTypeRec_Set(desttype).aBitSize) then
             Move(Src^, Dest^, TPSTypeRec_Set(desttype).aByteSize)
           else
             Result := False;
@@ -7386,6 +7466,13 @@ begin
                 else
                   Result := false;
               end;
+            btArray:
+              begin
+                if var2Type.BaseType = btArray then
+                  b := Pointer(var1^) <> Pointer(var2^)
+                else
+                  Result := false;
+              end;
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) <> PSGetAnsiString(Var2, var2type)
@@ -7509,6 +7596,13 @@ begin
                 else
                   Result := false;
               end;
+            btArray:
+              begin
+                if var2Type.BaseType = btArray then
+                  b := Pointer(var1^) = Pointer(var2^)
+                else
+                  Result := false;
+              end;
             btU8:
             if (var2Type.BaseType = btString) or (Var2Type.BaseType = btPChar) then
               b := tbtchar(tbtu8(var1^)) = PSGetAnsiString(Var2, var2type)
@@ -7622,13 +7716,11 @@ begin
           if var2Type.BaseType = btSet then
           begin
             Cmd := PSGetUInt(var1, var1type);
+            { a value past the set, a negative one too, is not in it }
             if Cmd >= Cardinal(TPSTypeRec_Set(var2Type).aBitSize) then
-            begin
-              cmd_Err(erOutofRecordRange);
-              Result := False;
-              Exit;
-            end;
-            Set_membership(Cmd, var2, b);
+              b := False
+            else
+              Set_membership(Cmd, var2, b);
             SetBoolean(b, Result);
           end else
           begin
@@ -10231,7 +10323,7 @@ begin
     p := FexportedVars.Data^[L];
     if (p^.FNameHash = h) and(p^.FName=s) then
     begin
-      Result := L;
+      Result := p^.FVarNo;
       exit;
     end;
   end;
@@ -12770,6 +12862,44 @@ begin
   end;
 end;
 
+{ the member Include and Exclude are given: an ordinal, as Delphi takes it, and a Char only into a set of 256
+  members -- a Char into an enumeration's set is refused; a member past the set is an error of the routine }
+function SetMemberOf(const TheSet, NewMember: TPSVariantIFC; var Val: Longint): Boolean;
+begin
+  Result := TheSet.aType.BaseType = btSet;
+  if not Result then Exit;
+  case NewMember.aType.BaseType of
+    btU8: Val := Tbtu8(NewMember.dta^);
+    btS8: Val := Tbts8(NewMember.dta^);
+    btU16: Val := Tbtu16(NewMember.dta^);
+    btS16: Val := Tbts16(NewMember.dta^);
+    btS32: Val := Tbts32(NewMember.dta^);
+    btU32:
+      if Tbtu32(NewMember.dta^) > Cardinal(High(Longint)) then
+        Val := -1
+      else
+        Val := Tbtu32(NewMember.dta^);
+    btChar, btAnsiChar{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}:
+      begin
+        Result := TPSTypeRec_Set(TheSet.aType).aBitSize = 256;
+        { a script Char is as wide as TbtChar here }
+        case NewMember.aType.BaseType of
+          btChar: Val := Ord(tbtchar(NewMember.dta^));
+          btAnsiChar: Val := Ord(TbtAnsiChar(NewMember.dta^));
+          {$IFNDEF PS_NOWIDESTRING}
+          else Val := Ord(tbtwidechar(NewMember.dta^));
+          {$ENDIF}
+        end;
+      end;
+  else
+    Result := False;
+  end;
+  if not Result then Exit;
+  { a member past the set's size would change the memory after the set }
+  if (Val < 0) or (Val >= TPSTypeRec_Set(TheSet.aType).aBitSize) then
+    raise Exception.Create(RPS_OutOfRange);
+end;
+
 function Include_(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
 var
   TheSet, NewMember: TPSVariantIFC;
@@ -12778,27 +12908,9 @@ var
 begin
   TheSet:=NewTPSVariantIFC(Stack[Stack.Count-1],true);
   NewMember:=NewTPSVariantIFC(Stack[Stack.Count-2],false);
-  { a Char is one byte, as the set's members are -- of a set of 256 members, a set of Char: a Char into an
-    enumeration's set is refused, as before; enumerations use unsigned integers, byte sets btu8 }
-  Result := (TheSet.aType.BaseType = btSet) and
-    ((NewMember.aType.BaseType = btU8) or (NewMember.aType.BaseType = btS8) or
-    ((NewMember.aType.BaseType in [btChar, btAnsiChar{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}]) and
-    (TPSTypeRec_Set(TheSet.aType).aBitSize = 256)));
+  Result := SetMemberOf(TheSet, NewMember, Val);
   if not Result then Exit;
   SetData := TheSet.Dta;
-  { a script Char is as wide as TbtChar here }
-  case NewMember.aType.BaseType of
-    btS8: Val := Tbts8(NewMember.dta^);
-    btChar: Val := Ord(tbtchar(NewMember.dta^));
-    {$IFNDEF PS_NOWIDESTRING}
-    btWideChar: Val := Ord(tbtwidechar(NewMember.dta^));
-    {$ENDIF}
-  else
-    Val := Tbtu8(NewMember.dta^);
-  end;
-  { a member past the set's size would change the memory after the set }
-  if (Val < 0) or (Val >= TPSTypeRec_Set(TheSet.aType).aBitSize) then
-    raise Exception.Create(RPS_OutOfRange);
   SetData^[Val shr 3] := SetData^[Val shr 3] or (1 shl (Val and 7));
 end;
 
@@ -12810,27 +12922,9 @@ var
 begin
   TheSet:=NewTPSVariantIFC(Stack[Stack.Count-1],true);
   NewMember:=NewTPSVariantIFC(Stack[Stack.Count-2],false);
-  { a Char is one byte, as the set's members are -- of a set of 256 members, a set of Char: a Char into an
-    enumeration's set is refused, as before; enumerations use unsigned integers, byte sets btu8 }
-  Result := (TheSet.aType.BaseType = btSet) and
-    ((NewMember.aType.BaseType = btU8) or (NewMember.aType.BaseType = btS8) or
-    ((NewMember.aType.BaseType in [btChar, btAnsiChar{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}]) and
-    (TPSTypeRec_Set(TheSet.aType).aBitSize = 256)));
+  Result := SetMemberOf(TheSet, NewMember, Val);
   if not Result then Exit;
   SetData := TheSet.Dta;
-  { a script Char is as wide as TbtChar here }
-  case NewMember.aType.BaseType of
-    btS8: Val := Tbts8(NewMember.dta^);
-    btChar: Val := Ord(tbtchar(NewMember.dta^));
-    {$IFNDEF PS_NOWIDESTRING}
-    btWideChar: Val := Ord(tbtwidechar(NewMember.dta^));
-    {$ENDIF}
-  else
-    Val := Tbtu8(NewMember.dta^);
-  end;
-  { a member past the set's size would change the memory after the set }
-  if (Val < 0) or (Val >= TPSTypeRec_Set(TheSet.aType).aBitSize) then
-    raise Exception.Create(RPS_OutOfRange);
   SetData^[Val shr 3] := SetData^[Val shr 3] and not (1 shl (Val and 7));
 end;
 

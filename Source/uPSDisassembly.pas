@@ -37,7 +37,7 @@ function SpecImportProc(Sender: TObject; p: TIFExternalProcRec): Boolean; forwar
 function FloatToStr(Value: Extended): string;
 begin
   try
-    Result := SysUtils.FloatToStr(Value);
+    Result := string(uPSUtils.FloatToStr(Value));
   except
     Result := 'NaNa';
   end;
@@ -137,6 +137,9 @@ var
           d: double;
           s: TbtString;
           c: TbtChar;
+          cu: tbtcurrency;
+          a8: TbtAnsiString;
+          c8: TbtAnsiChar;
           {$IFNDEF PS_NOWIDESTRING}
           wc: WideChar;
           ws: WideString;
@@ -162,15 +165,17 @@ var
             btPChar, btString: begin if not ReadData(l, 4) then exit; SetLength(s, l); if not readData(s[1], l*SizeOf(TbtChar)) then exit; Result := MakeString(s); end;
             btSet:
               begin
-                SetLength(s, TPSTypeRec_Set(f).aByteSize);
-                if not ReadData(s[1], length(s)) then exit;
-                result := MakeString(s);
-
+                SetLength(a8, TPSTypeRec_Set(f).aByteSize);
+                if not ReadData(a8[1], length(a8)) then exit;
+                result := MakeString(tbtString(a8));
               end;
+            btCurrency: begin if not ReadData(cu, SizeOf(tbtcurrency)) then exit; Result := FloatToStr(cu); end;
             btChar: begin if not ReadData(c, SizeOf(TbtChar)) then exit; Result := '#'+IntToStr(ord(c)); end;
+            btAnsiChar: begin if not ReadData(c8, 1) then exit; Result := '#'+IntToStr(ord(c8)); end;
+            btPAnsiChar, btAnsiString: begin if not ReadData(l, 4) then exit; SetLength(a8, l); if not ReadData(a8[1], l) then exit; Result := MakeString(tbtString(a8)); end;
             {$IFNDEF PS_NOWIDESTRING}
             btWideChar: begin if not ReadData(wc, 2) then exit; Result := '#'+IntToStr(ord(wc)); end;
-            btPWideChar,
+            btPWideChar, btUnicodeString,
             btWideString: begin if not ReadData(l, 4) then exit; SetLength(ws, l); if not readData(ws[1], l*2) then exit; Result := MakeWString(ws); end;
             {$ENDIF}
           end;
@@ -322,6 +327,8 @@ var
               3: s := '<';
               4: s := '<>';
               5: s := '=';
+              6: s := 'IN';
+              7: s := 'IS';
               else exit;
             end;
             Writeln(' ['+inttostr(dp)+'] COMPARE into '+ReadWriteVariable+': '+ReadWriteVariable+' '+s+' '+ReadWriteVariable);
@@ -385,6 +392,7 @@ var
              if not ReadByte(b) then exit;
              Writeln(' ['+inttostr(dp)+'] POPEXCEPTION '+inttostr(b));
            end;
+           cm_nop: Writeln(' ['+inttostr(dp)+'] NOP');
         else
           begin
             Writeln(' Disasm Error');
@@ -419,18 +427,19 @@ begin
   Result := False;
   try
     I := TMyPSExec.Create;
-    I.AddSpecialProcImport('', @SpecImportProc, nil);
+    try
+      I.AddSpecialProcImport('', @SpecImportProc, nil);
 
-    if not I.LoadData(Input) then begin
+      if not I.LoadData(Input) then
+        Exit;
+      Output := '';
+      WriteTypes;
+      WriteVars;
+      WriteProcs;
+      result := true;
+    finally
       I.Free;
-      Exit;
     end;
-    Output := '';
-    WriteTypes;
-    WriteVars;
-    WriteProcs;
-    I.Free;
-    result := true;
   except
     { left after the handler: Delphi XE3 to XE5 for Win64 keep the exception object of a handler left by a jump }
     Result := False;

@@ -380,7 +380,7 @@ C('ecColonExpected', 'label L;\nbegin\n  L ~:= 1;\nend.')
 C('ecColonExpected', 'label L;\nbegin\n  L~;\nend.')
 
 # a label is checked at the end of the routine that declares it, at the place the parser has reached
-UNSET = 'BUG: on a wide TbtString a label not set is never noticed: its mark is the characters #$FF, four bytes of which are no -1 (uPSCompiler ProcessLabel and ProcessLabelForwards)'
+UNSET = None
 for src in ['procedure P;\nlabel L;\nbegin\nend;~\nbegin end.', 'procedure P;\nlabel L;\nbegin\n  goto L;\nend;\n~var x: Integer; begin end.', 'label L;\nbegin\nend.~',
             'label L;\nbegin\n  goto L;\nend.~', 'label L, M;\nbegin\n  L:\nend.~']:
     C('ecUnSetLabel', src, guard='!UNICODE')

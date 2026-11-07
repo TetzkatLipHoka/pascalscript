@@ -64,8 +64,7 @@ n('IntToStr of Cardinal', 'b := 4000000000; RS(IntToStr(b));', 'var b: Cardinal;
 D7 = '!VER150'
 # and a literal past Int64 is no script's on 2009 either
 OLD = ['!VER150', '!VER200']
-s('a literal past Int64 on 2009', 'u := 18446744073709551615; RU(u);', 'var u: UInt64;', want='18446744073709551615', guard='VER200',
-  known='BUG: Delphi 2009 takes the literal, the compiler of a script built with it refuses it: presumably by the Val in StrToUInt64 of uPSUtils (uPSUtils.pas:2211), which on 2009 reads an Int64')
+s('a literal past Int64 on 2009', 'u := 18446744073709551615; RU(u);', 'var u: UInt64;', want='18446744073709551615', guard='VER200')
 for v in ['0', '1', '4294967295', '4294967296', '18446744073709551615']:
     n(f'UIntToStr {v}', f'u := {v}; RS(UIntToStr(u));', 'var u: UInt64;', guard=OLD if len(v) > 19 else None)
 for v in ['0', '1', '18446744073709551615']:
@@ -101,7 +100,7 @@ for v, w in [('0', '0'), ('1.5', '1.5'), ('-2.25', '-2.25'), ('1e3', '1000'), ('
     s(f'StrToFloat {v}', f"RF(StrToFloat('{v}'));", want=w)
 for v in ['x', '', '1,5', '1.5x']:
     s(f'StrToFloat refuses {v!r}'.replace("'", ''), f"RI(1); RF(StrToFloat('{v}'));", want='1#R:erException')
-OLDF = 'BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'
+OLDF = None
 for v, w in [('0', '0'), ('1.5', '1.5'), ('-2.25', '-2.25'), ('1000', '1000'), ('1e20', '1E20')]:
     s(f'FloatToStr {v}', f'd := {v}; RS(FloatToStr(d));', 'var d: Double;', want=w, guard=['!VER150', '!VER200'])
     s(f'FloatToStr {v} before XE, 7', f'd := {v}; RS(FloatToStr(d));', 'var d: Double;', want=w, guard='VER150', known=OLDF)
@@ -226,7 +225,7 @@ s('WStrSet unicode 0', "w := 'abc'; WStrSet('Z', 0, w);", 'var w: UnicodeString;
 s('WStrSet of an AnsiString', "a := 'abc'; WStrSet('Z', 1, a);", 'var a: AnsiString;', want='#R:erCouldNotCallProc')
 
 # ---- PadL, PadR, PadZ: padding only, a longer text stays whole
-PADW = 'BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'
+PADW = None
 for tn, t, sink in STRSU:
     gu = 'UNICODE' if tn == 'UnicodeString' else None
     pre = {'RA': 'a:', 'RW': 'w:'}.get(sink, '')
@@ -328,7 +327,7 @@ n('Include enum twice', 'x := []; Include(x, e3); Include(x, e3); RB(e3 in x);',
 n('Exclude enum not in it', 'x := [e0]; Exclude(x, e3); RB(e0 in x);', EN)
 n('Include enum by variable', 'y := e2; x := []; Include(x, y); RB(e2 in x);', EN + ' y: TE;')
 n('Exclude enum by variable', 'y := e2; x := [e2]; Exclude(x, y); RB(e2 in x);', EN + ' y: TE;')
-INCK = 'BUG: an Integer goes into a set of Byte in Delphi, Include_/Exclude_ take btU8 and btS8 only and the call fails'
+INCK = None
 n('Include Byte set', 'x := []; Include(x, 200); RB(200 in x); RB(201 in x);', 'var x: set of Byte;', known=INCK)
 n('Exclude Byte set', 'x := [200, 201]; Exclude(x, 200); RB(200 in x); RB(201 in x);', 'var x: set of Byte;', known=INCK)
 n('Include Byte set by Integer', 'i := 200; x := []; Include(x, i); RB(200 in x);', 'var x: set of Byte; i: Integer;', known=INCK)
@@ -393,7 +392,7 @@ for t in ['string', 'AnsiString', 'WideString']:
     a(f'Assigned filled {t}', "x := 'a'; RB(Assigned(x));", f'var x: {t};')
 for t in ['PChar', 'PAnsiChar']:
     a(f'Assigned empty {t}', "x := ''; RB(Assigned(x));", f'var x: {t};',
-      known='BUG: Delphi asks whether the pointer is nil, an empty constant is not; DefProc 29 asks whether the text is empty')
+      known='LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil')
     a(f'Assigned filled {t}', "x := 'a'; RB(Assigned(x));", f'var x: {t};')
 a('Assigned UnicodeString', "x := 'a'; RB(Assigned(x));", 'var x: UnicodeString;', guard='UNICODE')
 a('Assigned PWideChar', "x := 'a'; RB(Assigned(x));", 'var x: PWideChar;')

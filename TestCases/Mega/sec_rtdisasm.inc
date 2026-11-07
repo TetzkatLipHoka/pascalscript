@@ -204,14 +204,17 @@ var
   lOut: string;
   lImage: TbtAnsiString;
   lBefore: Int64;
+  lResult: Boolean;
 begin
   lImage := RtDisCode(RtB(Cm_Pt) + RtL(RtNoVar));
   IFPS3DataToText(lImage, lOut);
   lOut := '';
   lBefore := HeapBytes;
-  RB(IFPS3DataToText(lImage, lOut));
+  lResult := IFPS3DataToText(lImage, lOut);
   lOut := '';
-  RB(HeapBytes = lBefore);
+  lBefore := HeapBytes - lBefore;
+  RB(lResult);
+  RB(lBefore = 0);
 end;
 
 { the text of one routine, its head lines cut off }
@@ -384,18 +387,12 @@ begin
 
   { what the text falls short of on what a compiler writes }
   GRtDisSrc := 'type TE = (e0, e1); var b: Boolean; s: set of TE; e: TE; begin b := e in s; b := True; end.';
-  K('BUG: the disassembler knows comparisons 0 to 5, the text of a routine ends at IN (uPSDisassembly.pas:325)');
   P('a compiled in', RtDisReachesEndRun, 'T,T');
   GRtDisSrc := 'var c: Currency; begin c := 3.5; c := 4; end.';
-  K('BUG: the disassembler has no arm for a Currency constant: nothing is read and the rest of the routine is read from the wrong place (uPSDisassembly.pas:149)');
   P('a compiled Currency constant', RtDisReachesEndRun, 'T,T');
   GRtDisSrc := 'var b: set of Byte; begin b := [1, 200]; b := []; end.';
-  {$IFDEF UNICODE}
-  K('BUG: a set constant is read as bytes into a string of as many wide characters, whose second half is uninitialized heap in the text (uPSDisassembly.pas:165)');
-  {$ENDIF}
   GRtCodeD := RtB(CM_P) + RtCT(RtTSet, RtB(65) + RtB(66));
   P('a set constant', RtDisOneRun, ' [0] PUSH [''AB''] // 1|');
-  K('BUG: when the text falls over the executor of IFPS3DataToText is not freed (uPSDisassembly.pas:434)');
   P('nothing left behind of a damaged image', RtDisLeakRun, 'F,T');
 
   { what the compiler does not write: each instruction, by hand }
@@ -464,14 +461,10 @@ begin
   RtDisOne('CO <', RtB(CM_CO) + RtB(3) + RtG(1) + RtG(2) + RtG(3), ' [0] COMPARE into GlobalVar[1]: GlobalVar[2] < GlobalVar[3]|');
   RtDisOne('CO <>', RtB(CM_CO) + RtB(4) + RtG(1) + RtG(2) + RtG(3), ' [0] COMPARE into GlobalVar[1]: GlobalVar[2] <> GlobalVar[3]|');
   RtDisOne('CO =', RtB(CM_CO) + RtB(5) + RtG(1) + RtG(2) + RtG(3), ' [0] COMPARE into GlobalVar[1]: GlobalVar[2] = GlobalVar[3]|');
-  K('BUG: the disassembler knows comparisons 0 to 5, the text of a routine ends at IN (uPSDisassembly.pas:325)');
   RtDisOne('CO in', RtB(CM_CO) + RtB(6) + RtG(1) + RtG(2) + RtG(3), ' [0] COMPARE into GlobalVar[1]: GlobalVar[2] IN GlobalVar[3]|');
-  K('BUG: the disassembler knows comparisons 0 to 5, the text of a routine ends at IS (uPSDisassembly.pas:325)');
   RtDisOne('CO is', RtB(CM_CO) + RtB(7) + RtG(1) + RtG(2) + RtG(3), ' [0] COMPARE into GlobalVar[1]: GlobalVar[2] IS GlobalVar[3]|');
   RtDisOne('CO cut', RtB(CM_CO), '');
-  K('BUG: cm_nop, which RunScript runs, is an error to the disassembler (uPSDisassembly.pas:388)');
   RtDisOne('nop', RtB(cm_nop), ' [0] NOP|');
-  K('BUG: cm_nop, which RunScript runs, is an error to the disassembler (uPSDisassembly.pas:388)');
   RtDisOne('nop among others', RtB(cm_nop) + RtB(Cm_R), ' [0] NOP| [1] RET|');
   RtDisOne('no such instruction', RtB(99), ' Disasm Error|');
   RtDisOne('no such instruction stops it', RtB(99) + RtB(Cm_R), ' Disasm Error|');
@@ -493,15 +486,10 @@ begin
   RtDisOne('const WideChar', RtB(CM_P) + RtCT(RtTWCh, RtB(65) + RtB(0)), ' [0] PUSH [#65] // 1|');
   RtDisOne('const WideString', RtB(CM_P) + RtCT(RtTWStr, RtWName('wi')), ' [0] PUSH [''wi''] // 1|');
   RtDisOne('const PWideChar', RtB(CM_P) + RtCT(RtTPWCh, RtWName('pw')), ' [0] PUSH [''pw''] // 1|');
-  K('BUG: the disassembler has no arm for an AnsiString constant: nothing is read and the rest of the routine is read from the wrong place (uPSDisassembly.pas:149)');
-  RtDisOne('const AnsiString', RtB(CM_P) + RtCT(RtTAStr, RtANameL('an')) + RtB(Cm_R), ' [0] PUSH [''an''] // 1| [14] RET|');
-  K('BUG: the disassembler has no arm for a UnicodeString constant: nothing is read and the rest of the routine is read from the wrong place (uPSDisassembly.pas:149)');
-  RtDisOne('const UnicodeString', RtB(CM_P) + RtCT(RtTUStr, RtWName('un')) + RtB(Cm_R), ' [0] PUSH [''un''] // 1| [16] RET|');
-  K('BUG: the disassembler has no arm for a Currency constant: nothing is read and the rest of the routine is read from the wrong place (uPSDisassembly.pas:149)');
+  RtDisOne('const AnsiString', RtB(CM_P) + RtCT(RtTAStr, RtANameL('an')) + RtB(Cm_R), ' [0] PUSH [''an''] // 1| [12] RET|');
+  RtDisOne('const UnicodeString', RtB(CM_P) + RtCT(RtTUStr, RtWName('un')) + RtB(Cm_R), ' [0] PUSH [''un''] // 1| [14] RET|');
   RtDisOne('const Currency', RtB(CM_P) + RtCT(RtTCur, RtL(15000) + RtL(0)) + RtB(Cm_R), ' [0] PUSH [1.5] // 1| [14] RET|');
-  K('BUG: the disassembler has no arm for an AnsiChar constant: nothing is read and the rest of the routine is read from the wrong place (uPSDisassembly.pas:149)');
   RtDisOne('const AnsiChar', RtB(CM_P) + RtCT(RtTACh, 'a') + RtB(Cm_R), ' [0] PUSH [#97] // 1| [7] RET|');
-  K('BUG: the disassembler has no arm for a PAnsiChar constant: nothing is read and the rest of the routine is read from the wrong place (uPSDisassembly.pas:149)');
   RtDisOne('const PAnsiChar', RtB(CM_P) + RtCT(RtTPACh, RtANameL('an')) + RtB(Cm_R), ' [0] PUSH [''an''] // 1| [12] RET|');
   RtDisOne('const of no type', RtB(CM_P) + RtCT(RtNoVar, ''), ' [0] PUSH [] // 1|');
   RtDisOne('const U8 cut', RtB(CM_P) + RtCT(RtTU8, ''), ' [0] PUSH [] // 1|');
@@ -548,7 +536,6 @@ begin
   Section('rtdisasm2', RtDisAttrComp);
   GRtSrc := 'type [Mark(5)] TT = Integer;' + #10 + '[Tag(''x'')] procedure Pr; begin end;' + #10 + 'begin Pr; end.';
   {$IF SizeOf(TbtChar) = 1}
-  K('BUG: a text of one character is refused for an attribute field of type string where a Char is one byte (ReadAttributes, uPSCompiler.pas:17373)');
   {$IFEND}
   T('attribute of a one-character text', GRtSrc, '');
   P('attribute values', RtDisAttrRun, 'T,TAG(xy);,1,T,T,TAG,1');

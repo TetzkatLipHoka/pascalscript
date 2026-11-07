@@ -384,31 +384,31 @@ begin
   T('UnSetLabel: procedure P; label L; begin end; begin end.', 'procedure P;' + #10 + 'label L;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '#C:ecUnSetLabel@5:1');
 {$ENDIF}
 {$IFDEF UNICODE}
-  K('BUG: on a wide TbtString a label not set is never noticed: its mark is the characters #$FF, four bytes of which are no -1 (uPSCompiler ProcessLabel and ProcessLabelForwards)'); T('UnSetLabel: procedure P; label L; begin end;~ begin end. (wide)', 'procedure P;' + #10 + 'label L;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '#C:ecUnSetLabel@5:1');
+  T('UnSetLabel: procedure P; label L; begin end;~ begin end. (wide)', 'procedure P;' + #10 + 'label L;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '#C:ecUnSetLabel@5:1');
 {$ENDIF}
 {$IFNDEF UNICODE}
   T('UnSetLabel: procedure P; label L; begin goto L; end; var x: Integer; begin end.', 'procedure P;' + #10 + 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end;' + #10 + 'var x: Integer; begin end.', '#C:ecUnSetLabel@6:1');
 {$ENDIF}
 {$IFDEF UNICODE}
-  K('BUG: on a wide TbtString a label not set is never noticed: its mark is the characters #$FF, four bytes of which are no -1 (uPSCompiler ProcessLabel and ProcessLabelForwards)'); T('UnSetLabel: procedure P; label L; begin goto L; end; ~var x: Integer; begin end. (wide)', 'procedure P;' + #10 + 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end;' + #10 + 'var x: Integer; begin end.', '#C:ecUnSetLabel@6:1');
+  T('UnSetLabel: procedure P; label L; begin goto L; end; ~var x: Integer; begin end. (wide)', 'procedure P;' + #10 + 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end;' + #10 + 'var x: Integer; begin end.', '#C:ecUnSetLabel@6:1');
 {$ENDIF}
 {$IFNDEF UNICODE}
   T('UnSetLabel: label L; begin end.', 'label L;' + #10 + 'begin' + #10 + 'end.', '#C:ecUnSetLabel@3:5');
 {$ENDIF}
 {$IFDEF UNICODE}
-  K('BUG: on a wide TbtString a label not set is never noticed: its mark is the characters #$FF, four bytes of which are no -1 (uPSCompiler ProcessLabel and ProcessLabelForwards)'); T('UnSetLabel: label L; begin end.~ (wide)', 'label L;' + #10 + 'begin' + #10 + 'end.', '#C:ecUnSetLabel@3:5');
+  T('UnSetLabel: label L; begin end.~ (wide)', 'label L;' + #10 + 'begin' + #10 + 'end.', '#C:ecUnSetLabel@3:5');
 {$ENDIF}
 {$IFNDEF UNICODE}
   T('UnSetLabel: label L; begin goto L; end.', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
 {$ENDIF}
 {$IFDEF UNICODE}
-  K('BUG: on a wide TbtString a label not set is never noticed: its mark is the characters #$FF, four bytes of which are no -1 (uPSCompiler ProcessLabel and ProcessLabelForwards)'); T('UnSetLabel: label L; begin goto L; end.~ (wide)', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
+  T('UnSetLabel: label L; begin goto L; end.~ (wide)', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
 {$ENDIF}
 {$IFNDEF UNICODE}
   T('UnSetLabel: label L, M; begin L: end.', 'label L, M;' + #10 + 'begin' + #10 + '  L:' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
 {$ENDIF}
 {$IFDEF UNICODE}
-  K('BUG: on a wide TbtString a label not set is never noticed: its mark is the characters #$FF, four bytes of which are no -1 (uPSCompiler ProcessLabel and ProcessLabelForwards)'); T('UnSetLabel: label L, M; begin L: end.~ (wide)', 'label L, M;' + #10 + 'begin' + #10 + '  L:' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
+  T('UnSetLabel: label L, M; begin L: end.~ (wide)', 'label L, M;' + #10 + 'begin' + #10 + '  L:' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
 {$ENDIF}
   T('IdentifierExpected: procedure 1;', 'procedure 1;', '#C:ecIdentifierExpected@1:11');
   T('IdentifierExpected: procedure ;', 'procedure ;', '#C:ecIdentifierExpected@1:11');

@@ -1,18 +1,7 @@
 { Bytes of good bytecode flipped, cut and added to: LoadData and IFPS3DataToText have to survive any of it. A crash, a
   hang or an exception out of LoadData is a defect. The random numbers are this file's own, with a fixed seed, so that
   every compiler walks the same cases; a case is named by its number in the walk, and RTFUZZ=<case> in the environment
-  prints one. RunScript promises nothing on damaged code, so nothing here runs a script.
-
-  Known and left out of the verdict of the walk, each with a test of its own in sec_rtload.inc that names the fix:
-  - a type count from 2^31 on makes LoadTypes read no type while LoadVars still believes the count, so it takes a type
-    from FTypes past its end: such cases are not run at all. First in the walk: 21001 on Win32, 4319 on Win64.
-  - a length of up to 1 GB characters is believed, and EOutOfMemory or EIntOverflow leaves LoadData; so does the
-    exception of PushType for a value larger than a stack holds. Counted and not failed. First: 2830 on Win32.
-  - nested static arrays of size 0 hang LoadData, see RT_HANG_CASES below: the walk has not met it.
-  - an attribute of a record whose value has that record's type frees the record's lists before they are read, which
-    the dirty heap shows: no record in the images has an attribute, so that the walk does not make one by a byte (first
-    in the walk when one did: 19989 on Win64). The test is 'attribute of a record of that record' in sec_rtload.inc.
-  When these are fixed the filters go, and any exception is a finding. }
+  prints one. RunScript promises nothing on damaged code, so nothing here runs a script. }
 
 type
   TRtFuzz = record
@@ -229,8 +218,6 @@ var
   lCount: Cardinal;
 begin
   RtFuzzEnsureGood;
-  GRtFuzzKnownExc := 0;
-  GRtFuzzSkipped := 0;
   GRtFuzzAccepted := 0;
   GRtFuzzRefused := 0;
   GRtFuzzText := 0;
@@ -243,16 +230,6 @@ begin
     for i := GRtFuzzFirst to GRtFuzzFirst + GRtFuzzCount - 1 do
     begin
       lMut := RtFuzzCase(i);
-      { the first known class: see the head of this file }
-      if Length(lMut) >= 12 then
-      begin
-        Move(lMut[9], lCount, 4);
-        if lCount >= $80000000 then
-        begin
-          Inc(GRtFuzzSkipped);
-          Continue;
-        end;
-      end;
       try
         if E.LoadData(lMut) then
           Inc(GRtFuzzAccepted)
@@ -261,9 +238,7 @@ begin
       except
         on X: Exception do
         begin
-          if (X is EOutOfMemory) or (X is EIntOverflow) or (X.Message = 'Out Of Memory') then
-            Inc(GRtFuzzKnownExc)
-          else if X is EAccessViolation then
+          if X is EAccessViolation then
             RtFuzzNoteExc(1, X.ClassName, i)
           else if X is ERangeError then
             RtFuzzNoteExc(2, X.ClassName, i)
@@ -320,26 +295,6 @@ begin
   P('cases ' + IntToStr(First) + ' to ' + IntToStr(First + Count - 1), RtFuzzRun, Want);
 end;
 
-{$IFDEF RT_HANG_CASES}
-procedure RtFuzzHangRun;
-var
-  E: TPSExec;
-begin
-  E := TPSExec.Create;
-  try
-    RN(RtLoadVerdict(E, RtHdr(3, 0, 1, InvalidVal, PSCurrentBuildNo) + RtB(btSet) + RtL(0) + RtL(0) +
-      RtB(btStaticArray) + RtL(0) + RtL($1FFFFFFF) + RtL(0) + RtL(0) +
-      RtB(btStaticArray) + RtL(1) + RtL($1FFFFFFF) + RtL(0) + RtL(0) + RtL(2) + RtB(0)));
-  finally
-    E.Free;
-  end;
-end;
-
-procedure RtFuzzHangCase;
-begin
-  P('nested static arrays of nothing', RtFuzzHangRun, 'erInvalidType');
-end;
-{$ENDIF}
 
 { RTFUZZ=<case> in the environment prints that case and what becomes of it, for whoever looks into a finding }
 procedure RtFuzzShow(Nr: Integer);
@@ -394,13 +349,6 @@ var
   i: Integer;
 begin
   Section('rtfuzz', RtFuzzComp, RtFuzzRegister);
-  {$IFDEF RT_HANG_CASES}
-  { 63 bytes that LoadData does not come back from: a set of no members, a static array of 2^29-1 of them, a static
-    array of 2^29-1 of those: InitializeVariant walks 2^58 elements of size 0. Measured with 30000 and 30000: 1.3 s;
-    with 2^29-1 and 1: 0.8 s; with both: not back in 25 s. }
-  K('BUG: LoadData hangs on nested static arrays of elements of size 0 (InitializeVariant, uPSRuntime.pas:2805)');
-  RtFuzzHangCase;
-  {$ENDIF}
   if SysUtils.GetEnvironmentVariable('RTFUZZ') <> '' then
     RtFuzzShow(StrToInt(SysUtils.GetEnvironmentVariable('RTFUZZ')));
   { 25000 cases, a range to each test: what a range finds tells where to look }

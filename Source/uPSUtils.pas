@@ -666,6 +666,7 @@ type
     FTokenId: TPSPasToken;
     FToken: TbtString;
     FOriginalToken: TbtString;
+    FTokenRow, FTokenLineStart: Cardinal;
   end;
 
   TPSPascalParser = class
@@ -865,7 +866,7 @@ begin
 end;
 
 {$IFDEF FPC}{$DEFINE PS_HAVEFORMATSETTINGS}{$ENDIF}
-{$IFDEF DELPHIXEUP}{$DEFINE PS_HAVEFORMATSETTINGS}{$ENDIF}
+{$IFDEF DELPHI7UP}{$DEFINE PS_HAVEFORMATSETTINGS}{$ENDIF}
 
 {$IFDEF PS_HAVEFORMATSETTINGS}
 var
@@ -1465,6 +1466,8 @@ begin
     AState.FTokenId := FTokenId;
     AState.FToken := FToken;
     AState.FOriginalToken := FOriginalToken;
+    AState.FTokenRow := FTokenRow;
+    AState.FTokenLineStart := FTokenLineStart;
   end;
 end;
 
@@ -1483,6 +1486,8 @@ begin
     FTokenId := AState.FTokenId;
     FToken := AState.FToken;
     FOriginalToken := AState.FOriginalToken;
+    FTokenRow := AState.FTokenRow;
+    FTokenLineStart := AState.FTokenLineStart;
   end;
 end;
 procedure TPSPascalParser.Next;
@@ -2202,23 +2207,41 @@ end;
   {$DEFINE RANGECHECK_REENABLE}
   {$RANGECHECKS OFF} // {$R-}
 {$ENDIF}
+{ Val reads an Int64 before XE2, so plain digits are read here; what else it takes, a hex number, it reads as ever }
+function ValUInt64( const s: string; var v: UInt64 ): Integer;
+var
+  i, d: Integer;
+begin
+  if ( s = '' ) or ( s[ 1 ] < '0' ) or ( s[ 1 ] > '9' ) then
+  begin
+    Val( s, v, Result );
+    Exit;
+  end;
+  v := 0;
+  for i := 1 to Length( s ) do
+  begin
+    Result := i;
+    if ( s[ i ] < '0' ) or ( s[ i ] > '9' ) then
+      Exit;
+    d := Ord( s[ i ] ) - Ord( '0' );
+    if v > ( High( UInt64 ) - UInt64( d ) ) div 10 then
+      Exit;
+    v := v * 10 + UInt64( d );
+  end;
+  Result := 0;
+end;
+
 function StrToUInt64( const s: string ): UInt64;
 const
   SInvalidUInt64 = '''%s'' is not a valid UInt64 value';
-var
-  Error: Integer;
 begin
-  Val( S, result, Error );
-  if Error <> 0 then
+  if ValUInt64( S, result ) <> 0 then
     Raise Exception.Create( Format( SInvalidUInt64, [ S ] ) );
 end;
 
 function StrToUInt64Def( const s: string; Default : UInt64 ): UInt64;
-var
-  Error: Integer;
 begin
-  Val( S, result, Error );
-  if Error <> 0 then
+  if ValUInt64( S, result ) <> 0 then
     result := Default;
 end;
 
@@ -2286,7 +2309,14 @@ end;
 
 {$IFDEF PS_HAVEFORMATSETTINGS}
 initialization
-  DotFormatSettings := {$IFDEF FPC}DefaultFormatSettings{$ELSE}FormatSettings{$ENDIF};
+  {$IF defined(FPC)}
+  DotFormatSettings := DefaultFormatSettings;
+  {$ELSEIF defined(DELPHIXEUP)}
+  DotFormatSettings := FormatSettings;
+  {$ELSE}
+  { no FormatSettings yet: what matters is set below, and US English has it anyway }
+  GetLocaleFormatSettings(1033, DotFormatSettings);
+  {$IFEND}
   { Always use a dot, like Str and Val do }
   DotFormatSettings.DecimalSeparator := '.';
   { FPC's FloatToStr and CurrToStr use ThousandSeparator to decide whether to remove
