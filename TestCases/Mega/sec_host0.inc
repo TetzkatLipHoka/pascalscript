@@ -68,6 +68,22 @@ begin
   Result := Application;
 end;
 
+type
+  THV_Form = class(TForm)
+  public
+    function ShowModal: Integer; override;
+  end;
+
+function THV_Form.ShowModal: Integer;
+begin
+  Result := 42;
+end;
+
+function HVModal: TForm;
+begin
+  Result := THV_Form.CreateNew(nil, 0);
+end;
+
 function HVPopups: TPopupList;
 begin
   Result := PopupList;
@@ -887,6 +903,7 @@ begin
   Sender.AddDelphiFunction('function HVApp: TApplication');
   Sender.AddDelphiFunction('function HVPopups: TPopupList');
   Sender.AddDelphiFunction('function HVInst: THandle');
+  Sender.AddDelphiFunction('function HVModal: TForm');
   Sender.AddDelphiFunction('function HVDS: TDataSet');
   Sender.AddDelphiFunction('function HVDSOpen: TDataSet');
   Sender.AddDelphiFunction('procedure HVDSFail(D: TDataSet; Post, Del: Boolean)');
@@ -926,6 +943,7 @@ begin
   Exec.RegisterDelphiFunction(@HVApp, 'HVAPP', cdRegister);
   Exec.RegisterDelphiFunction(@HVPopups, 'HVPOPUPS', cdRegister);
   Exec.RegisterDelphiFunction(@HVInst, 'HVINST', cdRegister);
+  Exec.RegisterDelphiFunction(@HVModal, 'HVMODAL', cdRegister);
   Exec.RegisterDelphiFunction(@HVDS, 'HVDS', cdRegister);
   Exec.RegisterDelphiFunction(@HVDSOpen, 'HVDSOPEN', cdRegister);
   Exec.RegisterDelphiFunction(@HVDSFail, 'HVDSFAIL', cdRegister);

@@ -337,6 +337,7 @@ METHODS = [
     ('TCanvas', 'TextHeight', "RB(o.TextHeight('abc') > 0); RI(o.TextHeight(''));"),
     ('TCanvas', 'TextWidth', "RB(o.TextWidth('abc') > 0); RI(o.TextWidth(''));"),
     ('TCanvas', 'TextOut', "o.Font.Color := clRed; o.TextOut(0, 0, 'WWW'); RB(o.Pixels[0, 0] = o.Pixels[0, 0]);"),
+    ('TCanvas', 'FloodFill', "o.Brush.Color := clRed; o.FloodFill(1, 1, clWhite, {{0~fsSurface}}); RI(o.Pixels[1, 1]); o.FloodFill(1, 1, clBlue, {{1~fsBorder}}); RI(o.Pixels[1, 1]);"),
     ('TCanvas', 'Brush, Font, Pen', "o.Brush.Color := clRed; RI(o.Brush.Color); o.Font.Size := 11; RI(o.Font.Size); o.Pen.Width := 2; RI(o.Pen.Width);"),
     # TGraphic and TBitmap
     ('TBitmap', 'LoadFromFile, SaveToFile', "o.Canvas.Pixels[1, 1] := clRed; o.SaveToFile(HVTemp('m.bmp')); x := TBitmap.Create; x.LoadFromFile(HVTemp('m.bmp')); RI(x.Width); RI(x.Canvas.Pixels[1, 1]); x.Free;|x: TBitmap;"),
@@ -359,6 +360,8 @@ METHODS = [
     ('TControl', 'ClientToScreen, ScreenToClient', "p.X := 5; p.Y := 6; q := o.ScreenToClient(o.ClientToScreen(p)); RI(q.X); RI(q.Y);|p, q: TPoint;"),
     ('TControl', 'GetTextLen', "TPanel(o).Caption := 'abc'; RI(o.GetTextLen);"),
     ('TControl', 'Perform', "RI(o.Perform(0, 0, 0));"),
+    ('TControl', 'GetTextBuf', "TPanel(o).Caption := 'abc'; SetLength(s, 10); RI(o.GetTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));|s: string;"),
+    ('TControl', 'SetTextBuf', "o.SetTextBuf('xyz'); RS(TPanel(o).Caption);"),
     # TWinControl
     ('TWinControl', 'CanFocus, Focused', "RB(o.CanFocus); RB(o.Focused);"),
     ('TWinControl', 'HandleAllocated, HandleNeeded', "o.HandleNeeded; RB(o.HandleAllocated);"),
@@ -391,6 +394,8 @@ METHODS = [
     ('TApplication', 'HelpCommand, HelpContext, HelpJump without a viewer', "RB(o.HelpFile = '');"),
     # TCustomEdit
     ('TCustomEdit', 'Clear', "o.Text := 'abc'; o.Clear; RS(o.Text);"),
+    ('TCustomEdit', 'GetSelTextBuf', "o.Text := 'abcdef'; o.SelStart := 1; o.SelLength := 3; SetLength(s, 10); RI(o.GetSelTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));|s: string;"),
+    ('TCustomEdit', 'SetSelTextBuf', "o.Text := 'abcdef'; o.SelStart := 1; o.SelLength := 3; o.SetSelTextBuf('X'); RS(o.Text);"),
     ('TCustomEdit', 'ClearSelection', "o.Text := 'abc'; o.SelStart := 1; o.SelLength := 1; o.ClearSelection; RS(o.Text);"),
     ('TCustomEdit', 'SelectAll', "o.Text := 'abc'; o.SelectAll; RI(o.SelLength);"),
     ('TCustomComboBox', 'Clear', "o.Items.Add('a'); TComboBox(o).Text := 'abc'; o.Clear; RI(o.Items.Count); RS(TComboBox(o).Text);"),
@@ -404,7 +409,7 @@ METHODS = [
     ('TMenu', 'FindItem', "x := TMenuItem.Create(f); o.Items.Add(x); RB(o.FindItem(x.Command, fkCommand) = x); RB(o.FindItem(30000, fkCommand) = nil);|x: TMenuItem;"),
     ('TMenu', 'GetHelpContext', "x := TMenuItem.Create(f); x.HelpContext := 7; o.Items.Add(x); RI(o.GetHelpContext(x.Command, False));|x: TMenuItem;"),
     ('TMenu', 'IsRightToLeft', "RB(o.IsRightToLeft);"),
-    ('TMenu', 'ParentBiDiModeChanged', "o.ParentBiDiModeChanged(nil); o.ParentBiDiMode := False; RB(o.ParentBiDiMode); o.ParentBiDiMode := True; RB(o.ParentBiDiMode);"),
+    ('TMenu', 'ParentBiDiModeChanged', "o.ParentBiDiModeChanged(f); o.ParentBiDiMode := False; RB(o.ParentBiDiMode); o.ParentBiDiMode := True; RB(o.ParentBiDiMode);"),
     ('TMainMenu', 'Merge, Unmerge', "x := TMainMenu.Create(f); o.Merge(x); o.Unmerge(x); RI(o.Items.Count);|x: TMainMenu;"),
     ('TMainMenu', 'SetOle2MenuHandle', "o.SetOle2MenuHandle(0); RI(o.Items.Count);"),
     ('TMenuItem', 'InitiateAction', "o.InitiateAction; RB(o.Enabled);"),
@@ -495,6 +500,7 @@ class Gen:
     def __init__(self):
         self.tests = []
         self.compile_only = []
+        self.compile_only_known = []
 
     def both(self, name, decl_s, decl_d, setup, stmts, teardown, form, guard=None, known=None):
         fv = 'f: TForm;' if form else ''
@@ -671,7 +677,20 @@ FIRED = [
 ]
 
 
+# what only a script can get wrong: a value Delphi's type would not take
+REFUSED = [
+    ('TCanvas.FloodFill style out of range', "var o: TBitmap; begin o := TBitmap.Create; o.Width := 2; o.Height := 2; try o.Canvas.FloodFill(0, 0, 0, 2); RN('filled'); except RN('!'); end; o.Free; end.", '!', None),
+    ('TMenu.AutoHotkeys := maParent', "var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoHotkeys := maParent; RN('set'); except RN('!'); end; o.Free; end.", '!', None),
+    ('TMenu.AutoLineReduction := maParent', "var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoLineReduction := maParent; RN('set'); except RN('!'); end; o.Free; end.", '!', None),
+    ('TCustomLinkLabel.Alignment out of range', "var o: TCustomLinkLabel; f: TForm; begin f := TForm.CreateNew(nil, 0); o := TLinkLabel.Create(f); try o.Alignment := TAlignment(7); RN('set'); except RN('!'); end; f.Free; end.", '!', 'HOST2010UP'),
+    ('TForm.ShowModal reaches an override', "var o: TForm; begin o := HVModal; RI(o.ShowModal); o.Free; end.", '42', None),
+    ('TCollection.Create refused', "var o: TCollection; begin try o := TCollection.Create; RN('made'); o.Free; except RN('!'); end; end.", '!', None),
+]
+
+
 def add_fired(g):
+    for name, src, want, guard in REFUSED:
+        g.script_only(name, src, want, guard=guard)
     for title, cls, prop, kind, head, body, want in FIRED:
         con, setup, form, teardown, extra = maker(cls)
         src = f"var o: {cls}; {extra} f: TForm;\n{head}\nbegin\n  {body}\nend;\nbegin\n"
@@ -759,7 +778,98 @@ def ini_known(st):
     return None
 
 
+CLASSES = [
+    # TStrings
+    ('TStrings', 'Add, Delete, Clear, Count', "o.Add('a'); o.Add('b'); RI(o.Count); o.Delete(0); RS(o[0]); o.Clear; RI(o.Count);"),
+    ('TStrings', 'Capacity', "o.Capacity := 20; RB(o.Capacity >= 20);"),
+    ('TStrings', 'Delimiter, DelimitedText', "o.Delimiter := ';'; RC(o.Delimiter); o.DelimitedText := 'a;b c;' + '\"d e\"'; RI(o.Count); RS(o[1]); RS(o.DelimitedText);"),
+    ('TStrings', 'StrictDelimiter', "RB(o.StrictDelimiter); o.StrictDelimiter := True; RB(o.StrictDelimiter); o.Delimiter := ';'; o.DelimitedText := 'a;b c'; RI(o.Count); o.StrictDelimiter := False;", 'HOST2009UP'),
+    ('TStrings', 'NameValueSeparator', "o.NameValueSeparator := ':'; RC(o.NameValueSeparator); o.Add('a:1'); RS(o.Values['a']);"),
+    ('TStrings', 'QuoteChar', "o.QuoteChar := ''''; RC(o.QuoteChar); o.Add('a b'); RS(o.DelimitedText);"),
+    ('TStrings', 'Text', "o.Text := 'a'#13#10'b'; RI(o.Count); RS(o.Text);"),
+    ('TStrings', 'CommaText', "o.CommaText := 'a,b c,d'; RI(o.Count); RS(o.CommaText);"),
+    ('TStrings', 'Strings', "o.Add('a'); RS(o.Strings[0]); o.Strings[0] := 'b'; RS(o[0]);"),
+    ('TStrings', 'Objects', "o.Add('a'); RB(o.Objects[0] = nil); o.Objects[0] := o; RB(o.Objects[0] = o); o.Objects[0] := nil; RB(o.Objects[0] = nil);"),
+    ('TStrings', 'Names, Values, ValueFromIndex', "o.Add('a=1'); o.Add('b=2'); RS(o.Names[1]); RS(o.Values['a']); o.Values['a'] := '9'; RS(o[0]); o.Values['c'] := '3'; RI(o.Count); RS(o.ValueFromIndex[1]); o.ValueFromIndex[1] := '7'; RS(o[1]); o.Values['c'] := ''; RI(o.Count);"),
+    ('TStrings', 'AddStrings, Equals', "x := TStringList.Create; x.Add('a'); RB(o.Equals(x)); o.AddStrings(x); RB(o.Equals(x)); x.Free;|x: TStringList;"),
+    ('TStrings', 'BeginUpdate, EndUpdate, Exchange, Move', "o.BeginUpdate; o.Add('a'); o.Add('b'); o.Add('c'); o.EndUpdate; o.Exchange(0, 2); RS(o[0]); o.Move(0, 1); RS(o[0]); RS(o[1]);"),
+    ('TStrings', 'IndexOf, IndexOfName, IndexOfObject', "o.Add('a=1'); RI(o.IndexOf('a=1')); RI(o.IndexOf('x')); RI(o.IndexOfName('a')); RI(o.IndexOfName('x')); o.Objects[0] := o; RI(o.IndexOfObject(o)); RI(o.IndexOfObject(nil));"),
+    ('TStrings', 'InsertObject', "o.Add('a'); o.InsertObject(0, 'b', o); RS(o[0]); RB(o.Objects[0] = o); RI(o.Count);"),
+    ('TStrings', 'LoadFromStream, SaveToStream', "o.Add('a'); m := TMemoryStream.Create; o.SaveToStream(m); RB(m.Size > 0); m.Position := 0; o.Clear; o.LoadFromStream(m); RS(o[0]); m.Free;|m: TMemoryStream;"),
+    ('TStrings', 'SetText', "o.SetText('a'#13#10'b'); RI(o.Count); RS(o[1]);"),
+    ('TStrings', 'GetText', "o.Add('a'); {{s := o.GetText; RS(s);~p := o.GetText; s := p; RS(s); StrDispose(p);}}|s: string; {{~p: PChar;}}"),
+    # TStringList
+    ('TStringList', 'Sort', "o.Add('b'); o.Add('a'); o.Sort; RS(o[0]);"),
+    ('TStringList', 'CaseSensitive', "RB(o.CaseSensitive); o.Add('a'); RI(o.IndexOf('A')); o.CaseSensitive := True; RB(o.CaseSensitive); RI(o.IndexOf('A'));"),
+    ('TStringList', 'Duplicates, Sorted', "RI(Ord(o.Duplicates)); RB(o.Sorted); o.Sorted := True; RB(o.Sorted); o.Duplicates := dupIgnore; RI(Ord(o.Duplicates)); o.Add('a'); o.Add('a'); RI(o.Count); o.Duplicates := dupError; o.Add('a'); RN('added');"),
+    # TBits
+    ('TBits', 'Size, Bits, OpenBit', "RI(o.Size); o.Size := 9; RI(o.Size); o.Bits[3] := True; RB(o.Bits[3]); RB(o.Bits[2]); RI(o.OpenBit); o.Bits[0] := True; RI(o.OpenBit); o.Bits[99] := True; RI(o.Size);"),
+    ('TBits', 'past the size', "RB(o.Bits[50]); RN('read');"),
+    # the streams
+    ('TMemoryStream', 'Position, Size, Seek', "o.Size := 10; RI(o.Size); o.Position := 3; RI(o.Position); RI(o.Seek(1, 1)); RI(o.Seek(0, 2)); RI(o.Seek(-2, 2)); RI(o.Seek(2, 0));"),
+    ('TMemoryStream', 'SetSize, Clear', "o.SetSize(5); RI(o.Size); o.Clear; RI(o.Size); RI(o.Position);"),
+    ('TMemoryStream', 'CopyFrom, SaveToStream, LoadFromStream', "x := TStringStream.Create('abcd'); RI(o.CopyFrom(x, 0)); RI(o.Size); y := TMemoryStream.Create; o.SaveToStream(y); RI(y.Size); y.Size := 2; o.LoadFromStream(y); RI(o.Size); y.Free; x.Free;|x: TStringStream; y: TMemoryStream;"),
+    ('TStringStream', 'Create, Size', "x := TStringStream.Create('abc'); RB(x.Size > 0); x.Free;|x: TStringStream;"),
+    ('TFileStream', 'Create, Handle', "RB(o.Handle <> 0); o.Size := 4; RI(o.Size); o.Position := 1; RI(o.Position);"),
+    ('TResourceStream', 'of no resource', "x := TResourceStream.Create(HVInst, 'NOSUCH', 'X'); RN('made'); x.Free;|x: TResourceStream;"),
+    ('TResourceStream', 'CreateFromID of no resource', "x := TResourceStream.CreateFromID(HVInst, 32000, 'X'); RN('made'); x.Free;|x: TResourceStream;"),
+    # TParser
+    ('TParser', 'tokens', "RC(o.Token); RS(o.TokenString); RI(o.SourceLine); RB(o.SourcePos >= 0); RC(o.NextToken); RS(o.TokenString); RI(o.TokenInt); RC(o.NextToken); RF(o.TokenFloat); RC(o.NextToken); RS(o.TokenString); RC(o.NextToken);"),
+    ('TParser', 'CheckToken', "o.CheckToken(o.Token); RN('fine'); o.CheckToken('x'); RN('passed');"),
+    # TCollection, TCollectionItem over TParams
+    ('TCollection', 'Add, Count, Items, Delete, Clear', "x := o.Add; RI(o.Count); RB(o.Items[0] = x); o.Items[0] := o.Items[0]; y := o.Insert(0); RB(o.Items[0] = y); o.Delete(0); RI(o.Count); o.BeginUpdate; o.Clear; o.EndUpdate; RI(o.Count);|x, y: TCollectionItem;"),
+    ('TCollection', 'FindItemID, Owner, ItemClass', "x := o.Add; RB(o.FindItemID(x.ID) = x); RB(o.FindItemID(999) = nil); RB(o.Owner = nil);|x: TCollectionItem;"),
+    ('TCollectionItem', 'Collection, Index, ID, DisplayName', "RB(o.Collection = c); y := c.Add; RI(o.Index); RI(y.Index); y.Index := 0; RI(y.Index); RI(o.ID); RB(y.ID <> o.ID); RS(o.DisplayName); o.DisplayName := 'd1'; RS(o.DisplayName); o.Collection := nil; RB(o.Collection = nil); RI(c.Count); o.Collection := c; RI(c.Count);|y: TCollectionItem;"),
+    ('TCollectionItem', 'Create of the collection', "y := TParam.Create(c); RI(c.Count); RB(y.Collection = c);|y: TCollectionItem;"),
+    # TObject, TPersistent, TComponent
+    ('TComponent', 'Owner, Components, ComponentCount, ComponentIndex', "x := TComponent.Create(o); x.Name := 'C1'; RB(x.Owner = o); RI(o.ComponentCount); RB(o.Components[0] = x); RB(o.Components[1] = nil); RI(x.ComponentIndex); y := TComponent.Create(o); y.ComponentIndex := 0; RI(y.ComponentIndex); RI(x.ComponentIndex);|x, y: TComponent;"),
+    ('TComponent', 'Name, Tag, DesignInfo', "o.Name := 'N1'; RS(o.Name); o.Name := ''; RS(o.Name); o.Tag := 7; RI(o.Tag); o.DesignInfo := 8; RI(o.DesignInfo);"),
+    ('TComponent', 'a name that is no identifier', "o.Name := '1 2'; RN('named');"),
+    ('TComponent', 'ComponentState', "RB(csLoading in o.ComponentState);"),
+    ('TComponent', 'DestroyComponents', "x := TComponent.Create(o); o.DestroyComponents; RI(o.ComponentCount);|x: TComponent;"),
+    ('TComponent', 'Assign refused', "x := TComponent.Create(nil); try o.Assign(x); RN('assigned'); except RN('!'); end; x.Free;|x: TComponent;"),
+    ('TComponent', 'ClassName', "RS(o.ClassName);"),
+    ('TComponent', 'Destroy', "x := TComponent.Create(nil); x.Destroy; RN('gone');|x: TComponent;"),
+]
+CLASS_MAKE = {
+    'TStrings': ('TStrings', 'o := TStringList.Create;', 'o.Free;', ''),
+    'TStringList': ('TStringList', 'o := TStringList.Create;', 'o.Free;', ''),
+    'TBits': ('TBits', 'o := TBits.Create;', 'o.Free;', ''),
+    'TMemoryStream': ('TMemoryStream', 'o := TMemoryStream.Create;', 'o.Free;', ''),
+    'TStringStream': ('TStream', 'o := nil;', '', ''),
+    'TResourceStream': ('TStream', 'o := nil;', '', ''),
+    'TFileStream': ('TFileStream', "HVDel('f.bin'); o := TFileStream.Create(HVTemp('f.bin'), $FF00);", "o.Free; HVDel('f.bin');", ''),
+    'TParser': ('TParser', "z := TStringStream.Create('abc 12 1.5 ''s'' x'); o := TParser.Create(z);", 'o.Free; z.Free;', 'z: TStringStream;'),
+    'TCollection': ('TCollection', 'o := TParams.Create;', 'o.Free;', ''),
+    'TCollectionItem': ('TCollectionItem', 'c := TParams.Create; o := c.Add;', 'c.Free;', 'c: TCollection;'),
+    'TComponent': ('TComponent', 'o := TComponent.Create(nil);', 'o.Free;', ''),
+}
+FIRED_CLASSES = [
+    ('TStringList.OnChange, OnChanging', "var o: TStringList; e: TNotifyEvent;\nprocedure H(Sender: TObject);\nbegin\n  RI(TStringList(Sender).Count);\nend;\nbegin\n  o := TStringList.Create;\n  o.OnChange := @H;\n  e := o.OnChange;\n  o.OnChange := e;\n  o.OnChanging := @H;\n  e := o.OnChanging;\n  o.OnChanging := e;\n  o.Add('a');\n  o.OnChange := nil;\n  o.OnChanging := nil;\n  o.Free;\nend.", '0,1'),
+]
+
+
+def add_classes(g):
+    g.tests.append(dict(kind='SECTION', name='hostclasses'))
+    for row in CLASSES:
+        cls, title, body = row[0], row[1], row[2]
+        guard = row[3] if len(row) > 3 else None
+        con, setup, down, extra = CLASS_MAKE[cls]
+        st, x = (body.rsplit('|', 1) + [''])[:2]
+        var = con if cls in ('TStringStream', 'TResourceStream') else cls
+        g.both(f'{cls}: {title}', f'o: {var}; {extra} {side(x, 1)}', f'o: {var}; {extra} {side(x, 2)}', setup, st, down, False, guard=guard, known=CLASS_KNOWN.get(f'{cls}: {title}'))
+    for name, src, want in FIRED_CLASSES:
+        g.script_only(name, src, want)
+
+
+CLASS_KNOWN = {
+    'TComponent: ClassName': 'BUG: uPSC_std declares TObject.ClassName and uPSR_std binds it to nothing, so a script calling it does not load: erCannotImport, uPSR_std.pas:21',
+    'TComponent: Destroy': 'BUG: uPSC_std declares TObject.Destroy and uPSR_std binds it to nothing, so a script calling it does not load: erCannotImport, uPSR_std.pas:21',
+}
+
+
 def add_ini(g):
+    add_classes(g)
     g.tests.append(dict(kind='SECTION', name='hostini'))
     for cls in ('TIniFile', 'TMemIniFile', 'TCustomIniFile'):
         con = 'TMemIniFile' if cls == 'TCustomIniFile' else cls
@@ -928,7 +1038,6 @@ DB_OVERRIDE = {
     'TField.AttributeSet': "RS(o.AttributeSet); o.AttributeSet := 'A1'; RS(o.AttributeSet);",
     'TField.Calculated': "RB(o.Calculated); o.Calculated := False; RB(o.Calculated);",
     'TField.CanModify': "RB(o.CanModify);",
-    'TField.CurValue': "RB(True);",
     'TField.Dataset': "RB(o.Dataset = d);",
     'TField.DataSize': "RI(o.DataSize);",
     'TField.DataType': "RI(Ord(o.DataType));",
@@ -1003,7 +1112,7 @@ DB_OVERRIDE = {
     'TBlobField.GraphicHeader': "o.GraphicHeader := False; RB(o.GraphicHeader); o.GraphicHeader := True; RB(o.GraphicHeader);",
     'TObjectField.FieldCount': "RI(o.FieldCount);",
     'TObjectField.Fields': "RB(o.Fields <> nil); RI(o.Fields.Count);",
-    'TObjectField.FieldValues': None,
+    'TObjectField.FieldValues': "v := 7; try o.FieldValues[0] := v; RN('w'); except RN('!w'); end; try v := o.FieldValues[0]; RN('r'); except RN('!r'); end;|v: Variant;",
     'TObjectField.UnNamed': "RB(o.UnNamed);",
     'TObjectField.ObjectType': "o.ObjectType := 'T1'; RS(o.ObjectType);",
     'TDataSetField.NestedDataSet': "RB(o.NestedDataSet <> nil);",
@@ -1016,7 +1125,7 @@ DB_OVERRIDE = {
     'TFieldList.Fields': "RS(o.Fields[1].FieldName);",
     'TFieldDefList.FieldDefs': "RS(o.FieldDefs[1].Name);",
     'TFieldDefs.HiddenFields': "o.HiddenFields := True; RB(o.HiddenFields); o.HiddenFields := False; RB(o.HiddenFields);",
-    'TFieldDefs.Items': "RS(o.Items[1].Name); RI(o.Count);",
+    'TFieldDefs.Items': "RS(o.Items[1].Name); RI(o.Count); o.Items[1] := o.Items[1]; RS(o.Items[1].Name);",
     'TFieldDefs.ParentDef': "RB(o.ParentDef = nil);",
     'TFieldDef.FieldClass': None,
     'TFieldDef.FieldNo': "RI(o.FieldNo); o.FieldNo := 9; RI(o.FieldNo);",
@@ -1092,12 +1201,17 @@ DB_METHODS = [
     ('TDataSet', 'Edit on a closed data set', "o.Close; o.Edit; RN('edited');"),
     ('TDataSet', 'a field on a closed data set', "o.Close; RN(o.FieldByName('ID').FieldName);"),
     ('TField', 'Clear', "o.Clear; RB(o.IsNull);"),
+    ('TField', 'CurValue', "s := o.CurValue; RS(s);|s: string;"),
+    ('TField', 'NewValue write', "v := 'abc'; o.NewValue := v; RS(o.AsString);|v: Variant;"),
+    ('TField', 'ValidChars write', "o.ValidChars := ['a', 'b']; RB('a' in o.ValidChars); RB('c' in o.ValidChars); RB(o.IsValidChar('c'));"),
+    ('TField', 'on its own', "x := TStringField.Create(nil); x.FieldName := 'NN'; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(x.DisplayName); RB(x.CanModify); RS(x.AsString); x.Free;|x: TField;"),
+    ('TField', 'lookup keys', "RS(o.LookupKeyFields); o.LookupKeyFields := 'ID'; RS(o.LookupKeyFields); RS(o.LookupResultField); o.LookupResultField := 'NAME'; RS(o.LookupResultField); RS(o.KeyFields); o.KeyFields := 'ID'; RS(o.KeyFields);"),
+    ('TField', 'lookup cache', "RB(o.LookupCache); o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False;"),
     ('TField', 'FocusControl', "o.FocusControl; RB(o.IsNull);"),
     ('TField', 'IsValidChar', "RB(o.IsValidChar('a')); RB(d.FieldByName('ID').IsValidChar('a')); RB(d.FieldByName('ID').IsValidChar('1'));"),
     ('TField', 'RefreshLookupList', "o.RefreshLookupList; RB(o.IsNull);"),
     ('TField', 'SetFieldType', "o.SetFieldType(ftString); RI(Ord(o.DataType));"),
     ('TField', 'Assign', "o.Assign(d.FieldByName('NAME')); RS(o.AsString);"),
-    ('TField', 'a value out of the list of a lookup', "RB(o.LookupCache); o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False; RS(o.LookupKeyFields); o.LookupKeyFields := 'ID'; RS(o.LookupKeyFields); RS(o.LookupResultField); o.LookupResultField := 'NAME'; RS(o.LookupResultField); RS(o.KeyFields); o.KeyFields := 'ID'; RS(o.KeyFields);"),
     ('TBlobField', 'LoadFromStream, SaveToStream', "x := TStringStream.Create('abc'); o.LoadFromStream(x); x.Free; RI(o.BlobSize); m := TMemoryStream.Create; o.SaveToStream(m); RI(m.Size); m.Free;|x: TStringStream; m: TMemoryStream;"),
     ('TMemoField', 'text', "RS(o.AsString); o.AsString := 'memo'; RS(o.AsString); RS(o.DisplayText); RS(o.Value);"),
     ('TGraphicField', 'the kind', "RI(Ord(o.BlobType)); RI(o.BlobSize);"),
@@ -1237,9 +1351,17 @@ def build_db():
         g.both(key + '()', f'o: {cls}; {extra} {x}'.strip(), f'o: {con}; {extra} {x}'.strip(), setup, st, teardown, False,
                guard=DB_GUARD.get(key) or DB_GUARD.get(cls), known=DB_KNOWN.get(key))
     add_db_events(g, 'TDataSet')
+    for name, src, why in DB_DROPPED:
+        g.compile_only_known.append((name, src, DROPPED + why))
     return g
 
 
+DB_DROPPED = [
+    ('TField.AsBCD', "var o: TField; begin o.AsBCD := o.AsBCD; end.", 'TBCD, uPSC_DB.pas'),
+    ('TFMTBCDField.Value', "var o: TFMTBCDField; x: TBCD; begin x := o.Value; end.", 'TBCD, uPSC_DB.pas:419'),
+    ('TParam.AsFMTBCD', "var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end.", 'TBCD, uPSC_DB.pas'),
+    ('TFieldDef.FieldClass', "var o: TFieldDef; x: TObject; begin if o.FieldClass = nil then x := nil; end.", 'TFieldClass, uPSC_DB.pas'),
+]
 DB_GUARD = {}
 DB_KNOWN = {
     'TDataSet.Designer': DROPPED + 'TDataSetDesigner, uPSC_DB.pas:187',
@@ -1326,6 +1448,8 @@ def write_to(g, head, pre, section, fname):
         calls.append(wrap_guard(t['guard'], '  ' + call))
     for name, src, guard in g.compile_only:
         calls.append(wrap_guard(guard, f"  HV_Declared({pas_str(name)}, {pas_str(src)});"))
+    for name, src, why in g.compile_only_known:
+        calls.append(f"  K({pas_str(why)}); HV_Declared({pas_str(name)}, {pas_str(src)});")
     procs = []
     for k in range(0, len(calls), 200):
         procs.append(f'{pre}B_{k}')

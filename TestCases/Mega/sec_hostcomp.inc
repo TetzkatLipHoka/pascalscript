@@ -1648,6 +1648,69 @@ begin
   end;
 end;
 
+procedure HC_ImportPlugins;
+var
+  S: TPSScript;
+  Pc: TPSImport_Classes;
+  Pv: TPSImport_Controls;
+  Pf: TPSImport_Forms;
+  Pd: TPSImport_Dialogs;
+  Pi: TPSImport_IniFiles;
+  Pr: TPSImport_Registry;
+begin
+  S := HC_New('var d: TOpenDialog; i: TMemIniFile; r: TRegistry; begin d := TOpenDialog.Create(nil); d.Title := ''t''; RS(d.Title); d.Free; r := TRegistry.Create; if r.RootKey <> 0 then RN(''key''); r.Free; end.');
+  Pc := TPSImport_Classes.Create(nil);
+  Pv := TPSImport_Controls.Create(nil);
+  Pf := TPSImport_Forms.Create(nil);
+  Pd := TPSImport_Dialogs.Create(nil);
+  Pi := TPSImport_IniFiles.Create(nil);
+  Pr := TPSImport_Registry.Create(nil);
+  try
+    TPSPluginItem(S.Plugins.Add).Plugin := Pc;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pv;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pf;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pd;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pi;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pr;
+    RB(S.Compile);
+    HC_FirstMsg(S);
+    RB(S.Execute);
+  finally
+    S.Free;
+    Pc.Free;
+    Pv.Free;
+    Pf.Free;
+    Pd.Free;
+    Pi.Free;
+    Pr.Free;
+  end;
+end;
+
+function HC_TypesOnly(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
+begin
+  { a type another import would have declared is declared here }
+  Result := Name = 'SYSTEM';
+  if not Result then
+    Exit;
+  SIRegister_Std(Sender);
+  SIRegister_Classes_TypesAndConsts(Sender);
+  SIRegister_Controls_TypesAndConsts(Sender);
+  SIRegister_Forms_TypesAndConsts(Sender);
+end;
+
+procedure HC_TypesAlone;
+var
+  C: TPSPascalCompiler;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := HC_TypesOnly;
+    RB(C.Compile('var h: HWND; d: HDC; t: THandle; begin end.'));
+  finally
+    C.Free;
+  end;
+end;
+
 procedure HC_Aliases;
 var
   c: TComponent;
@@ -2966,6 +3029,8 @@ begin
   P('plugin: uPSComponent_Controls, _StdCtrls, _Forms', HC_VclPlugins, 'T,T,T,T,T,T,T,T,3,[Hint] (1:25): Variable ''B'' never used,[Hint] (1:37): Variable ''P'' never used,[Hint] (1:48): Variable ''M'' never used,x,2,T,No Error,F,F,F,F,F');
   P('plugin: uPSComponent_DB', HC_DBPlugin, 'F,T,0,0,T');
   P('plugin: uPSComponent_COM', HC_ComPlugin, 'F,T,0,no object,T');
+  P('plugin: uPSI_Dialogs, uPSI_IniFiles, uPSI_Registry', HC_ImportPlugins, 'T,1,[Hint] (1:21): Variable ''I'' never used,t,key,T');
+  P('import: the types of the controls and forms alone', HC_TypesAlone, 'T');
   P('plugin: the old names', HC_Aliases, 'T,T,T,T,T,T,T,T,T,T,T');
   { TPSScriptDebugger }
   P('debugger: the breakpoint list', HC_BreakList, '0,F,3,T,F,F,main,4,T,3,2,F,0');
