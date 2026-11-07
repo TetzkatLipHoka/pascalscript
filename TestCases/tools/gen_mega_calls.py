@@ -238,8 +238,7 @@ def define_types():
         a = V(f'{{x}} := [{p}0, {p}{n - 1}]', 'T,F,F,T')
         b = V(f'{{x}} := [{p}1, {p}{n - 2}]', 'F,T,T,F')
         e = V('{x} := []', 'F,F,F,F')
-        guard = None if size <= 4 else None
-        t.append(Ty(f's{size}', f'TCaS{size}', show=show, vals=[a, b, e], hooks=d1 + d2, guard=guard))
+        t.append(Ty(f's{size}', f'TCaS{size}', show=show, vals=[a, b, e], hooks=d1 + d2))
 
 
 FIELD = {
@@ -290,7 +289,6 @@ def define_composites():
     for key, kinds in records:
         accessors = [(f'.f{i}', k) for i, k in enumerate(kinds)]
         fields_s = ' '.join(f'f{i}: {FIELD[k][0]};' for i, k in enumerate(kinds))
-        name = 'TCaR' + key[1:].upper().replace('M', 'M')
         name = 'TCaRc' + key
         t.append(composite(key, name, f'record {fields_s} end', f'packed record {fields_s} end', accessors))
     arrays = [('a1', 'b', 1), ('a2', 'b', 2), ('a3', 'b', 3), ('a4', 'b', 4), ('a5', 'b', 5), ('a8', 'b', 8), ('a16', 'b', 16), ('aw2', 'w', 2),
@@ -836,8 +834,7 @@ def free_matrix(out):
         convs = ['reg', 'std'] if ty.minor else [c[0] for c in CONVS]
         for conv in convs:
             for mode in ty.modes:
-                out_guard = []
-                emit_free(out, f'free.{conv}.{ty.key}.{mode}', sig_of(ty, mode), conv, out_guard)
+                emit_free(out, f'free.{conv}.{ty.key}.{mode}', sig_of(ty, mode), conv)
             # behind the registers
             if not ty.minor:
                 for k in (1, 2, 3, 4, 6):
@@ -917,7 +914,6 @@ def open_matrix(out):
 def open_many(out):
     """Two open arrays of a type and one of another in one call: each has a buffer of its own."""
     i, st = open_ty(TY['int']), open_ty(TY['str'])
-    a = TY['aoc'] if 'aoc' in TY else None
     for conv, _, _ in CONVS:
         emit_free(out, f'open.{conv}.many', Sig([Param(i, 'val'), Param(i, 'const'), Param(st, 'val')]), conv)
         emit_free(out, f'open.{conv}.many.var', Sig([Param(i, 'var'), Param(st, 'var')]), conv)
@@ -957,9 +953,6 @@ CONST_ELEMS = [('byte', 'i:200'), ('sint', 'i:-100'), ('word', 'i:60000'), ('sma
                ('pach', 'p:qone'), ('pwch', 'q:rone'), ('vari', 'v:123'), ('obj', 'o:TCaTiny'), ('intf', 'n:set')]
 # what differs with the width of a script string: (Unicode Delphi, the others)
 CONST_ELEMS_WIDE = [('char', 'C:65', 'c:65'), ('str', 'u:alpha', 'a:alpha'), ('tstr', 'u:iota', 'a:iota'), ('pchr', 'q:pone', 'p:pone')]
-
-AOC = None
-
 
 def aoc_ty():
     return Ty('aoc', 'array of const', 'array of const', show='', dshow='CaShowVR({x})', vals=[V('', '')], modes=('val',), dparam='array of const')
