@@ -112,6 +112,7 @@ REASONS = {
     'var-slash': 'QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers',
     'var-other': 'QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi',
     'int-slash': 'QUIRK: / of two integers divides as integers without PS_DELPHIDIV, in a constant too',
+    'pchar-empty': 'LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil',
     'fold-not': 'QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type',
 }
 

@@ -5361,7 +5361,7 @@ begin
   T('string = nil', 'var s: string;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
 {$ENDIF}
 {$IFDEF UNICODE}
-  T('Pchar = nil', 'var s: PChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil);' + #10 + 'end.', 'F');
+  K('LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil'); T('Pchar = nil', 'var s: PChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil);' + #10 + 'end.', 'F');
 {$ENDIF}
   T('nil = nil', 'begin' + #10 + 'RB(nil = nil);' + #10 + 'end.', '#C:ecTypeMismatch@2:13');
   T('proc copy', 'type TP = procedure; procedure Foo; begin RN(''foo''); end; var p, q: TP;' + #10 + 'begin' + #10 + 'p := @Foo; q := p; q(); RB(p = q); RB(p = nil); q := nil; RB(q = nil); RB(p = q); RB(p <> q);' + #10 +

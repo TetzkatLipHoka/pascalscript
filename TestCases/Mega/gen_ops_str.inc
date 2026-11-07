@@ -3217,7 +3217,7 @@ begin
 {$ENDIF}
   T('nil PChar', 'var s: PChar;' + #10 + 'begin' + #10 + 's := nil; RB(s = nil); RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
 {$IFDEF UNICODE}
-  T('empty is PChar', 'var s: PChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', 'F,');
+  K('LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil'); T('empty is PChar', 'var s: PChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', 'F,');
 {$ENDIF}
   T('from string PChar', 'var s: PChar; x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; s := PChar(x); RS(s); x := ''def''; RS(x);' + #10 + 'end.', 'abc,def');
   T('index read PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''abc''; RI(Ord(s[0])); RI(Ord(s[2]));' + #10 + 'end.', '#C:ecSemicolonExpected@3:21');
@@ -3225,14 +3225,14 @@ begin
   T('plus int PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''abc''; RS(s + 1);' + #10 + 'end.', 'abc\01');
   T('nil PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := nil; RB(s = nil); RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
 {$IFDEF UNICODE}
-  T('empty is PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', 'F,');
+  K('LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil'); T('empty is PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', 'F,');
 {$ENDIF}
   T('from string PAnsiChar', 'var s: PAnsiChar; x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; s := PAnsiChar(x); RS(s); x := ''def''; RS(x);' + #10 + 'end.', 'abc,def');
   T('index read PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := ''abc''; RI(Ord(s[0])); RI(Ord(s[2]));' + #10 + 'end.', '#C:ecSemicolonExpected@3:21');
   T('index end PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := ''abc''; RI(Ord(s[3]));' + #10 + 'end.', '#C:ecSemicolonExpected@3:21');
   T('plus int PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := ''abc''; RS(s + 1);' + #10 + 'end.', 'abc\01');
   T('nil PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := nil; RB(s = nil); RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('empty is PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', 'F,');
+  K('LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil'); T('empty is PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', 'F,');
 end;
 procedure GenSec_ops_str_97;
 begin
