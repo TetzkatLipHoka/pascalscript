@@ -272,7 +272,7 @@ begin
     Flush(GDumpFile); { a crash in the next test must not cost this one }
   end;
   Same := (Want = '?') or (Obs = Want);
-  if Leak > GLeakAllowed then
+  if (Leak > GLeakAllowed) and (GKnown = '') then { what a broken test leaves says nothing }
   begin
     Inc(GLeaked);
     WriteLn('LEAK: ', Id, ' [', Leak, ' bytes]');

@@ -1,0 +1,192 @@
+"""uPSC_std, uPSR_std, uPSC_classes, uPSR_classes: every method and property of what the libraries import, against Delphi.
+OnChange and OnChanging are in sec_libs.inc.
+
+TList is not imported (no SIRegisterTList anywhere), so there is nothing to test of it.
+Stream.Read and Write take the buffer differently in a script (AnyString) than in Delphi (an untyped var): those
+are S tests with the values worked out by hand.
+"""
+from libsig import finish
+from megagen import A, N, S
+
+SECTION = 'libs_classes'
+COMP = 'CompClassesT'
+EXEC = 'ExecClassesT'
+
+TESTS = []
+SL = 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;'
+
+
+def T(name, body, decl=SL, **kw):
+    """Body between the creation and the freeing of a string list sl."""
+    TESTS.append(N(name, "sl := TStringList.Create;\ntry\n" + body + "\nfinally\n  sl.Free;\nend;", decl, **kw))
+
+
+def X(stmt):
+    """One statement of which a refusal is the expected case, or at least compared."""
+    return f"try {stmt}; RN('no exc'); except RN('exc'); end;"
+
+
+T('TStrings.Add', "RI(sl.Add('a')); RI(sl.Add('')); RI(sl.Add('b')); RI(sl.Count); RS(sl[0]); RS(sl[1]); RS(sl[2]);")
+T('TStrings.Append', "sl.Append('a'); sl.Append('b'); RI(sl.Count); RS(sl[1]);")
+T('TStrings.AddStrings', "sl2 := TStringList.Create; sl2.Add('x'); sl2.Add('y'); sl.Add('a'); sl.AddStrings(sl2); RI(sl.Count); RS(sl[2]); sl2.Free;")
+T('TStrings.Clear', "sl.Add('a'); sl.Clear; RI(sl.Count); sl.Clear; RI(sl.Count);")
+T('TStrings.Delete', "sl.Add('a'); sl.Add('b'); sl.Delete(0); RS(sl[0]); RI(sl.Count);\n" + X('sl.Delete(5)') + X('sl.Delete(-1)'))
+T('TStrings.IndexOf', "sl.Add('a'); sl.Add('B'); RI(sl.IndexOf('b')); RI(sl.IndexOf('x')); RI(sl.IndexOf('')); sl.Add(''); RI(sl.IndexOf(''));")
+T('TStrings.Insert', "sl.Add('a'); sl.Insert(0, 'z'); sl.Insert(2, 'y'); RS(sl.Text);\n" + X("sl.Insert(9, 'q')") + X("sl.Insert(-1, 'q')"))
+T('TStrings.Capacity', "sl.Capacity := 20; RI(sl.Capacity); sl.Add('a'); sl.Capacity := 1; RI(sl.Capacity);")
+# Delphi 7 lets the list shrink under its strings, which ruins the heap in Delphi as well
+T('TStrings.Capacity below Count', "sl.Add('a'); sl.Add('b');\n" + X('sl.Capacity := 1'), guard='!VER150')
+T('TStrings.Delimiter', "RS(sl.Delimiter); sl.Delimiter := ';'; RS(sl.Delimiter); sl.Add('a'); sl.Add('b'); RS(sl.DelimitedText);")
+T('TStrings.StrictDelimiter', "RB(sl.StrictDelimiter); sl.StrictDelimiter := True; RB(sl.StrictDelimiter); sl.Delimiter := ';'; sl.DelimitedText := 'a b;c'; RI(sl.Count); RS(sl[0]);\n"
+  "sl.StrictDelimiter := False; sl.DelimitedText := 'a b;c'; RI(sl.Count); RS(sl[0]);")
+T('TStrings.DelimitedText', "sl.DelimitedText := 'a,b,\"c d\"'; RI(sl.Count); RS(sl[2]); RS(sl.DelimitedText); sl.DelimitedText := ''; RI(sl.Count);")
+T('TStrings.NameValueSeparator', "RS(sl.NameValueSeparator); sl.NameValueSeparator := ':'; sl.Add('k:v'); RS(sl.Names[0]); RS(sl.Values['k']);")
+T('TStrings.QuoteChar', "RS(sl.QuoteChar); sl.QuoteChar := ''''; sl.Add('a b'); RS(sl.DelimitedText);")
+T('TStrings.Count', "RI(sl.Count); sl.Add('a'); RI(sl.Count);")
+T('TStrings.Text', "RS(sl.Text); sl.Text := 'a' + #13#10 + 'b'; RI(sl.Count); RS(sl[1]); RS(sl.Text); sl.Text := ''; RI(sl.Count); sl.Text := 'x'; RS(sl.Text);")
+T('TStrings.CommaText', "sl.CommaText := 'a,b c,\"d e\",'; RI(sl.Count); RS(sl[1]); RS(sl.CommaText); sl.CommaText := ''; RI(sl.Count);")
+T('TStrings.Strings', "sl.Add('a'); RS(sl.Strings[0]); sl.Strings[0] := 'b'; RS(sl[0]); sl[0] := 'c'; RS(sl.Strings[0]);\n" + X('s := sl[5]') + X('s := sl[-1]') + X("sl[5] := 'x'"))
+T('TStrings.Objects', "sl.Add('a'); o := sl; sl.Objects[0] := o; RB(sl.Objects[0] = sl); sl.Objects[0] := nil; RB(sl.Objects[0] = nil);\n" + X('o := sl.Objects[5]') + X('sl.Objects[5] := nil'))
+T('TStrings.BeginUpdate', "sl.BeginUpdate; sl.Add('a'); sl.BeginUpdate; sl.EndUpdate; sl.EndUpdate; RI(sl.Count);")
+T('TStrings.Equals', "sl2 := TStringList.Create; RB(sl.Equals(sl2)); sl.Add('a'); RB(sl.Equals(sl2)); sl2.Add('a'); RB(sl.Equals(sl2)); sl2[0] := 'A'; RB(sl.Equals(sl2)); sl2.Free;")
+T('TStrings.Exchange', "sl.Add('a'); sl.Add('b'); sl.Exchange(0, 1); RS(sl[0]); sl.Exchange(0, 0); RS(sl[0]);\n" + X('sl.Exchange(0, 5)') + X('sl.Exchange(-1, 0)'))
+T('TStrings.IndexOfName', "sl.Add('k=v'); sl.Add('K2=w'); sl.Add('nope'); RI(sl.IndexOfName('k2')); RI(sl.IndexOfName('x')); RI(sl.IndexOfName('')); RI(sl.IndexOfName('nope'));")
+T('TStrings.Move', "sl.Add('a'); sl.Add('b'); sl.Add('c'); sl.Move(0, 2); RS(sl.CommaText); sl.Move(1, 1); RS(sl.CommaText);\n" + X('sl.Move(0, 9)') + X('sl.Move(9, 0)'))
+T('TStrings.SetText', "p := 'x' + #13#10 + 'y'; sl.SetText(p); RI(sl.Count); RS(sl[1]);")
+T('TStrings.Names', "sl.Add('k=v'); sl.Add('nope'); sl.Add('=w'); RS(sl.Names[0]); RS(sl.Names[1]); RS(sl.Names[2]);\n" + X('s := sl.Names[5]'))
+T('TStrings.Values', "sl.Values['k'] := 'v'; RS(sl.Text); RS(sl.Values['k']); RS(sl.Values['x']); sl.Values['k'] := 'w'; RS(sl.Text); sl.Values['k'] := ''; RI(sl.Count); RS(sl.Values['']);")
+T('TStrings.ValueFromIndex', "sl.Add('k=v'); sl.Add('nope'); RS(sl.ValueFromIndex[0]); sl.ValueFromIndex[0] := 'w'; RS(sl[0]); sl.ValueFromIndex[0] := ''; RS(sl[0]);")
+T('TStrings.ValueFromIndex without a name', "sl.Add('nope'); RS(sl.ValueFromIndex[0]);")
+T('TStrings.AddObject', "o := sl; RI(sl.AddObject('a', o)); RB(sl.Objects[0] = sl); RI(sl.AddObject('b', nil)); RB(sl.Objects[1] = nil);")
+T('TStrings.IndexOfObject', "o := sl; sl.AddObject('a', nil); sl.AddObject('b', o); RI(sl.IndexOfObject(o)); RI(sl.IndexOfObject(nil));")
+T('TStrings.InsertObject', "sl.Add('a'); o := sl; sl.InsertObject(0, 'z', o); RS(sl[0]); RB(sl.Objects[0] = sl);\n" + X("sl.InsertObject(9, 'q', nil)"))
+T('TStrings.typed var', "st := sl; st.Add('a'); RI(st.Count); RS(st[0]); RB(st = sl);")
+T('TStrings.SaveToFile', "sl.Add('a'); sl.Add('b'); s := LibTemp('sl.txt'); sl.SaveToFile(s); sl.Clear; sl.LoadFromFile(s); RI(sl.Count); RS(sl[1]); DeleteFile(s);\n" + X("sl.LoadFromFile(LibTemp('none.txt'))") + X("sl.SaveToFile('C:\\nonexistent_megalib\\x.txt')") + "\nLibTempDel;")
+T('TStrings.SaveToStream', "sl.Add('a'); sl.Add('b'); ms := TMemoryStream.Create; sl.SaveToStream(ms); RI(ms.Size); ms.Position := 0; sl.Clear; sl.LoadFromStream(ms); RI(sl.Count); RS(sl[1]); ms.Position := ms.Size; sl.LoadFromStream(ms); RI(sl.Count); ms.Free;")
+T('TStrings.Assign', "sl.Add('a'); sl2 := TStringList.Create; sl2.Assign(sl); RI(sl2.Count); RS(sl2[0]); sl2.Clear; sl.Assign(sl2); RI(sl.Count); sl2.Free;\n" + X('sl.Assign(nil)'))
+
+T('TStringList.Find', "sl.Sorted := True; sl.Add('b'); sl.Add('d'); RB(sl.Find('b', i)); RI(i); RB(sl.Find('c', i)); RI(i); RB(sl.Find('z', i)); RI(i); RB(sl.Find('', i)); RI(i);")
+T('TStringList.Sort', "sl.Add('c'); sl.Add('a'); sl.Add('b'); sl.Sort; RS(sl.CommaText); sl.Clear; sl.Sort; RI(sl.Count);")
+T('TStringList.CaseSensitive', "RB(sl.CaseSensitive); sl.Add('a'); RI(sl.IndexOf('A')); sl.CaseSensitive := True; RB(sl.CaseSensitive); RI(sl.IndexOf('A')); RI(sl.IndexOf('a'));")
+T('TStringList.Duplicates', "RI(Ord(sl.Duplicates)); sl.Sorted := True; sl.Duplicates := dupIgnore; RI(Ord(sl.Duplicates)); RI(sl.Add('a')); RI(sl.Add('a')); RI(sl.Count);\n"
+  "sl.Duplicates := dupAccept; RI(sl.Add('a')); RI(sl.Count); sl.Clear; sl.Duplicates := dupError; sl.Add('a');\n" + X("sl.Add('a')"))
+T('TStringList.Sorted', "RB(sl.Sorted); sl.Add('b'); sl.Add('a'); sl.Sorted := True; RB(sl.Sorted); RS(sl[0]);\n" + X("sl.Insert(0, 'z')") + X("sl[0] := 'x'") + X('sl.Exchange(0, 1)') + "\nsl.Sorted := False; sl.Insert(0, 'z'); RS(sl[0]);")
+TESTS.append(N('TStringList.free nil-safe', "sl := nil; sl.Free; RN('ok');", 'var sl: TStringList;'))
+BIT = 'var b: TBits; i: Integer;'
+TESTS.append(N('TBits.all', "b := TBits.Create; RI(b.Size); b.Size := 10; RI(b.Size); RI(b.OpenBit); b[0] := True; RB(b[0]); RB(b.Bits[1]); RI(b.OpenBit); b.Bits[1] := True; RI(b.OpenBit);\n"
+               "b[20] := True; RI(b.Size); RB(b[20]);\n" + X('i := b.Size; b.Size := -1') + X('b[-1] := True') + X('if b[100] then RN(\'x\')') + "\nb.Free;", BIT))
+
+# streams: everything that does not need a buffer goes against Delphi
+MS = 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;'
+TESTS.append(N('TStream.Size', 'm := TMemoryStream.Create; RI(m.Size); m.Size := 10; RI(m.Size); RI(m.Position); m.Size := 0; RI(m.Size); m.Free;', MS))
+TESTS.append(N('TStream.Position', 'm := TMemoryStream.Create; m.Size := 10; m.Position := 4; RI(m.Position); m.Position := 100; RI(m.Position); m.Position := 0; RI(m.Position); m.Free;', MS))
+TESTS.append(N('TStream.Seek', 'm := TMemoryStream.Create; m.Size := 10; k := 4; RI(m.Seek(k, soFromBeginning)); k := 2; RI(m.Seek(k, soFromCurrent)); k := -1; RI(m.Seek(k, soFromEnd)); k := 100; RI(m.Seek(k, soFromBeginning)); m.Free;', MS))
+TESTS.append(N('TMemoryStream.Clear', 'm := TMemoryStream.Create; m.Size := 10; m.Position := 5; m.Clear; RI(m.Size); RI(m.Position); m.Free;', MS))
+TESTS.append(N('TMemoryStream.SetSize', 'm := TMemoryStream.Create; m.SetSize(5); RI(m.Size); m.SetSize(0); RI(m.Size); m.Free;', MS))
+TESTS.append(N('TMemoryStream.LoadFromStream', 'm := TMemoryStream.Create; m2 := TMemoryStream.Create; m.Size := 7; m2.LoadFromStream(m); RI(m2.Size); RI(m2.Position); m.Free; m2.Free;', MS))
+TESTS.append(N('TMemoryStream.SaveToStream', 'm := TMemoryStream.Create; m2 := TMemoryStream.Create; m.Size := 7; m.SaveToStream(m2); RI(m2.Size); RI(m2.Position); m.Free; m2.Free;', MS))
+TESTS.append(N('TMemoryStream.SaveToFile', "m := TMemoryStream.Create; m.Size := 7; f := LibTemp('m.bin'); m.SaveToFile(f); m.Clear; m.LoadFromFile(f); RI(m.Size); DeleteFile(f);\n" + X("m.LoadFromFile(LibTemp('none.bin'))") + "\nm.Free; LibTempDel;", MS))
+TESTS.append(N('TStream.CopyFrom', 'm := TMemoryStream.Create; m2 := TMemoryStream.Create; m.Size := 7; m.Position := 2; k := 3; RI(m2.CopyFrom(m, k)); RI(m2.Size); RI(m.Position); k := 0; RI(m2.CopyFrom(m, k)); RI(m2.Size); m.Position := 6; k := 9;\n' + X('m2.CopyFrom(m, k)') + '\nm.Free; m2.Free;', MS))
+TESTS.append(N('TStringStream.Create', "ss := TStringStream.Create('abc'); RI(ss.Size); RI(ss.Position); ss.Free; ss := TStringStream.Create(''); RI(ss.Size); ss.Free;", MS))
+TESTS.append(N('TFileStream.Create', "f := LibTemp('f.bin'); fs := TFileStream.Create(f, fmCreate); RI(fs.Size); fs.Size := 5; RI(fs.Size); RI(fs.Position); fs.Position := 3; RI(fs.Position); fs.Free;\n"
+               "fs := TFileStream.Create(f, fmOpenRead or fmShareDenyNone); RI(fs.Size); RB(fs.Handle <> 0); fs.Free; DeleteFile(f);\n" + X("fs := TFileStream.Create(LibTemp('none.bin'), fmOpenRead)") + X("fs := TFileStream.Create('C:\\nonexistent_megalib\\x.bin', fmCreate)") + "\nLibTempDel;", MS))
+TESTS.append(N('THandleStream.Create', "f := LibTemp('h.bin'); fs := TFileStream.Create(f, fmCreate); fs.Size := 4; hs := THandleStream.Create(fs.Handle); RI(hs.Size); RB(hs.Handle = fs.Handle); hs.Position := 2; RI(fs.Position); hs.Free; fs.Free; DeleteFile(f); LibTempDel;", MS))
+TESTS.append(N('TResourceStream.none', "try r := TResourceStream.Create(0, 'NONE_MEGALIB', 'RCDATA'); RN('no exc'); r.Free; except RN('exc'); end;\n"
+               "try r := TResourceStream.CreateFromID(0, 32000, 'RCDATA'); RN('no exc'); r.Free; except RN('exc'); end;", 'var r: TResourceStream;'))
+# the buffers a script writes through AnyString: count bytes of the string
+RW = 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;'
+A1 = "m := TMemoryStream.Create; a := 'abcdef'; "
+TESTS.append(S('TStream.Write', A1 + "RI(m.Write(a, 3)); RI(m.Position); RI(m.Size); RI(m.Write(a, 0)); RI(m.Size); m.Free;", RW, want='3,3,3,0,3'))
+TESTS.append(S('TStream.Read', A1 + "m.Write(a, 6); m.Position := 1; SetLength(a, 2); RI(m.Read(a, 2)); RA(a); RI(m.Position); m.Position := 5; SetLength(a, 4); RI(m.Read(a, 4)); m.Free;", RW, want='2,a:bc,3,1'))
+TESTS.append(S('TStream.WriteBuffer', A1 + "m.WriteBuffer(a, 4); RI(m.Size); m.Free;", RW, want='4'))
+TESTS.append(S('TStream.ReadBuffer', A1 + "m.WriteBuffer(a, 4); m.Position := 0; SetLength(a, 2); m.ReadBuffer(a, 2); RA(a); RI(m.Position); SetLength(a, 8);\n" + X('m.ReadBuffer(a, 8)') + "\nm.Free;", RW, want='a:ab,2,exc'))
+TESTS.append(S('TStringStream.content', "ss := TStringStream.Create('xyz'); SetLength(a, 3); RI(ss.Read(a, 3)); RA(a); ss.Free;", RW, want='3,a:xyz'))
+
+# TParser reads what a stream holds
+PR = "var ss: TStringStream; p: TParser; m2: TMemoryStream;"
+PRS = "LibFmtOn; ss := TStringStream.Create({src}); p := TParser.Create(ss); try\n{b}\nfinally p.Free; ss.Free; LibFmtOff; end;"
+
+
+def P(name, src, b, **kw):
+    TESTS.append(N('TParser.' + name, PRS.format(src=src, b=b), PR, **kw))
+
+
+P('tokens', "'abc 12 1.5 ''str'' + x'", "RI(Ord(p.Token)); RS(p.TokenString); RI(p.SourceLine); RB(p.TokenSymbolIs('ABC')); RB(p.TokenSymbolIs('zz'));\n"
+  "RI(Ord(p.NextToken)); RI(p.TokenInt); RS(p.TokenString);\nRI(Ord(p.NextToken)); RF(p.TokenFloat);\nRI(Ord(p.NextToken)); RS(p.TokenString);\nRI(Ord(p.NextToken)); RI(Ord(p.Token));\nRI(Ord(p.NextToken)); RS(p.TokenComponentIdent);\nRI(Ord(p.NextToken)); RI(p.SourceLine);")
+P('CheckToken', "'abc 12'", "p.CheckToken(toSymbol); RN('ok');\n" + X('p.CheckToken(toString)'))
+P('CheckTokenSymbol', "'abc'", "p.CheckTokenSymbol('abc'); RN('ok');\n" + X("p.CheckTokenSymbol('zzz')"))
+P('Error', "'abc'", X("p.Error('msg')"))
+P('ErrorStr', "'abc'", X("p.ErrorStr('msg')"))
+P('SourcePos', "'abc def'", "RI(p.SourcePos); p.NextToken; RI(p.SourcePos);")
+P('HexToBinary', "'{0A0B}'", "m2 := TMemoryStream.Create; RI(Ord(p.Token)); p.HexToBinary(m2); RI(m2.Size); m2.Free;")
+P('HexToBinary bad', "'{0}'", "m2 := TMemoryStream.Create;\n" + X('p.HexToBinary(m2)') + "\nm2.Free;")
+TESTS.append(N('TParser.lines', "ss := TStringStream.Create('a' + #13#10 + 'b'); p := TParser.Create(ss); p.NextToken; RI(p.SourceLine); RS(p.TokenString); p.Free; ss.Free;", PR))
+
+# a collection is what the host hands out: a script cannot name the item class
+CO = 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;'
+CC = "c := LibCollection;\ntry\n{b}\nfinally\nc.Free;\nend;"
+
+
+def L(name, b, **kw):
+    TESTS.append(N('TCollection.' + name, CC.format(b=b), CO, **kw))
+
+
+L('Add', "it := c.Add; RI(c.Count); RI(it.Index); RI(it.ID); it2 := c.Add; RI(c.Count); RI(it2.Index); RI(it2.ID); RB(c.Items[1] = it2);")
+L('Owner', "RB(c.Owner = nil);", guard='!FPC')
+L('BeginUpdate', "c.BeginUpdate; c.Add; c.EndUpdate; RI(c.Count);")
+L('Clear', "c.Add; c.Clear; RI(c.Count); c.Clear;")
+L('Delete', "c.Add; c.Add; c.Delete(0); RI(c.Count);\n" + X('c.Delete(5)') + X('c.Delete(-1)'))
+L('FindItemID', "it := c.Add; RB(c.FindItemID(it.ID) = it); RB(c.FindItemID(99) = nil);")
+L('Insert', "it := c.Add; it2 := c.Insert(0); RI(it2.Index); RI(it.Index); RI(c.Count);")
+L('Items', "it := c.Add; it2 := c.Add; RB(c.Items[0] = it); it.DisplayName := 'x'; RS(c.Items[0].DisplayName);\n" + X('c.Items[1] := it') + X('it := c.Items[9]') + X('c.Items[9] := it') + X('it := c.Items[-1]'))
+TESTS.append(N('TCollection.Items put', "c := LibCollectionA; it := c.Add; it2 := c.Add; it.DisplayName := 'x'; c.Items[1] := it; RS(c.Items[1].DisplayName); RI(c.Count); c.Free;", CO))
+L('ItemClass', "RB(c.ItemClass <> nil);", known='BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word')
+L('Item.Create', "it := TCollectionItem.Create(c); RI(c.Count); RB(it.Collection = c); it := TCollectionItem.Create(nil); RB(it.Collection = nil); it.Free;")
+L('Item.Collection', "it := c.Add; RB(it.Collection = c); it.Collection := nil; RI(c.Count); RB(it.Collection = nil); it.Collection := c; RI(c.Count);")
+L('Item.Index', "it := c.Add; it2 := c.Add; RI(it.Index); it.Index := 1; RI(it.Index); RI(it2.Index);\n" + X('it.Index := 99') + X('it.Index := -5'))
+L('Item.ID', "it := c.Add; it2 := c.Add; RI(it2.ID - it.ID); c.Delete(0); it := c.Add; RI(it.ID - it2.ID);")
+L('Item.DisplayName', "it := c.Add; RS(it.DisplayName); it.DisplayName := 'n'; RS(it.DisplayName); it.DisplayName := ''; RS(it.DisplayName);")
+TESTS.append(S('TCollection.Create refuses', "try c := TCollection.Create; RN('no exc'); c.Free; except RN('exc'); end;", 'var c: TCollection;', want='exc'))
+TESTS.append(S('TOwnedCollection.Create refuses', "try c := TOwnedCollection.Create; RN('no exc'); c.Free; except RN('exc'); end;", 'var c: TOwnedCollection;', want='exc'))
+
+# abstract classes: Delphi creates them, and only a call of what is abstract fails. A script may refuse earlier, that is conformance.md's
+TESTS.append(A('TStrings.Create', "st := TStrings.Create; RB(st <> nil); st.Free;", 'var st: TStrings;'))
+TESTS.append(A('TStream.Create', "s := TStream.Create; RB(s <> nil); s.Free;", 'var s: TStream;'))
+
+# TObject, TPersistent, TComponent
+TESTS.append(N('TObject.Create', "o := TObject.Create; RB(o <> nil); o.Free;", 'var o: TObject;'))
+TESTS.append(N('TObject.Destroy', "o := TObject.Create; o.Destroy; RN('ok');", 'var o: TObject;', known='BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'))
+TESTS.append(N('TObject.Free nil', "o := nil; o.Free; RN('ok');", 'var o: TObject;'))
+TESTS.append(N('TObject.ClassName', "o := TStringList.Create; RS(o.ClassName); o.Free;", 'var o: TObject;', known='BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'))
+TESTS.append(N('TPersistent.Assign', "a := TStringList.Create; b := TStringList.Create; TStringList(a).Add('x'); b.Assign(a); RI(TStringList(b).Count); a.Free; b.Free;\n"
+               "a := TPersistent.Create;\n" + X('a.Assign(nil)') + "\na.Free;", 'var a, b: TPersistent;'))
+TC = 'var c, d, e: TComponent; o: TObject; i: Integer;'
+TESTS.append(N('TComponent.Create', "c := TComponent.Create(nil); RB(c.Owner = nil); d := TComponent.Create(c); RB(d.Owner = c); RI(c.ComponentCount); c.Free;", TC))
+TESTS.append(N('TComponent.Name', "c := TComponent.Create(nil); RS(c.Name); c.Name := 'abc'; RS(c.Name); c.Name := ''; RS(c.Name);\n" + X("c.Name := '1 x'") + "\nc.Free;", TC))
+TESTS.append(N('TComponent.Tag', "c := TComponent.Create(nil); RI(c.Tag); c.Tag := 7; RI(c.Tag); c.Tag := -1; RI(c.Tag); c.Free;", TC))
+TESTS.append(N('TComponent.FindComponent', "c := TComponent.Create(nil); d := TComponent.Create(c); d.Name := 'kid'; RB(c.FindComponent('kid') = d); RB(c.FindComponent('KID') = d); RB(c.FindComponent('x') = nil); RB(c.FindComponent('') = nil); c.Free;", TC))
+TESTS.append(N('TComponent.Components', "c := TComponent.Create(nil); d := TComponent.Create(c); e := TComponent.Create(c); RB(c.Components[0] = d); RB(c.Components[1] = e);\n" + X('d := c.Components[5]') + "\nc.Free;", TC))
+TESTS.append(N('TComponent.ComponentCount', "c := TComponent.Create(nil); RI(c.ComponentCount); d := TComponent.Create(c); RI(c.ComponentCount); d.Free; RI(c.ComponentCount); c.Free;", TC))
+TESTS.append(N('TComponent.ComponentIndex', "c := TComponent.Create(nil); d := TComponent.Create(c); e := TComponent.Create(c); RI(d.ComponentIndex); RI(e.ComponentIndex); e.ComponentIndex := 0; RI(e.ComponentIndex); RI(d.ComponentIndex); c.Free;", TC))
+TESTS.append(N('TComponent.ComponentState', "c := TComponent.Create(nil); RB(csDestroying in c.ComponentState); RB(csLoading in c.ComponentState); c.Free;", TC))
+TESTS.append(N('TComponent.DesignInfo', "c := TComponent.Create(nil); RI(c.DesignInfo); c.DesignInfo := 5; RI(c.DesignInfo); c.Free;", TC))
+TESTS.append(N('TComponent.DestroyComponents', "c := TComponent.Create(nil); d := TComponent.Create(c); e := TComponent.Create(c); c.DestroyComponents; RI(c.ComponentCount); c.DestroyComponents; c.Free;", TC))
+TESTS.append(N('TComponent.Owner', "c := TComponent.Create(nil); d := TComponent.Create(c); RB(d.Owner = c); RB(c.Owner = nil); c.Free;", TC))
+TESTS.append(N('TComponent.Assign refused', "c := TComponent.Create(nil); d := TComponent.Create(nil);\n" + X('c.Assign(d)') + "\nc.Free; d.Free;", TC))
+
+# constants and types
+for c in ['soFromBeginning', 'soFromCurrent', 'soFromEnd', 'fmCreate', 'fmOpenRead', 'fmOpenWrite', 'fmOpenReadWrite', 'fmShareCompat', 'fmShareExclusive',
+          'fmShareDenyWrite', 'fmShareDenyRead', 'fmShareDenyNone', 'SecsPerDay', 'MSecPerDay', 'DateDelta']:
+    TESTS.append(N('c.' + c, f'RI({c});'))
+for c in ['toEOF', 'toSymbol', 'toString', 'toInteger', 'toFloat']:
+    TESTS.append(N('c.' + c, f'RI(Ord({c}));'))
+for en, vals in {'TAlignment': ['taLeftJustify', 'taRightJustify', 'taCenter'], 'TDuplicates': ['dupIgnore', 'dupAccept', 'dupError'], 'TOperation': ['opInsert', 'opRemove']}.items():
+    TESTS.append(N('t.' + en, ' '.join(f'a := {v}; RI(Ord(a));' for v in vals), f'var a: {en};'))
+TESTS.append(N('t.THandle', 'h := 7; RI(h);', 'var h: THandle;'))
+TESTS.append(N('t.TRect', 'r.Left := 1; r.Top := 2; r.Right := 3; r.Bottom := 4; RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);', 'var r: TRect;'))
+TESTS.append(N('t.TComponentState', "s := [csLoading, csUpdating]; RB(csLoading in s); RB(csReading in s); s := []; RB(csLoading in s);", 'var s: TComponentState;'))
+TESTS.append(S('t.TNotifyEvent', "e := @H; e(nil); e := nil; RB(e = nil);", "var e: TNotifyEvent;\nprocedure H(Sender: TObject);\nbegin\n  RB(Sender = nil);\nend;\n", want='T,T'))
+TESTS.append(S('t.TGetStrProc', "e := @H; e('x');", "var e: TGetStrProc;\nprocedure H(const S: string);\nbegin\n  RS(S);\nend;\n", want='x'))
+TESTS.append(S('t.THelpEvent', "b := True; e := @H; RB(e(1, 2, b)); RB(b);", "var e: THelpEvent; b: Boolean;\nfunction H(Command: Word; Data: NativeInt; var CallHelp: Boolean): Boolean;\nbegin\n  CallHelp := False; Result := Command = 1;\nend;\n", want='T,F', guard='!FPC'))
+
+TESTS = finish(SECTION, TESTS)
