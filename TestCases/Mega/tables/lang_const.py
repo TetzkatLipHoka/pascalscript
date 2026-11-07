@@ -198,6 +198,3 @@ for name, body, decl in [
     ('include into no set', 'Include(i, 1);', 'var i: Integer;'),
 ]:
     add(A(name, body, decl))
-
-add(A('variant, an index then a member', 'v := 1; try v[0].x; except RN(\'x\'); end;', 'var v: Variant;',
-      known='BUG: a member after an index of a Variant: an EAccessViolation leaves the engine'))

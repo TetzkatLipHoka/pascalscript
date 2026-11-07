@@ -38,6 +38,61 @@ begin
   Sender.BooleanShortCircuit := True;
 end;
 
+{ ---- tests the leak round should not count: what a known fault leaves, or what is left on purpose ---------------------- }
+
+var
+  GLangSrc: TbtString = '';
+
+procedure LangObserve;
+begin
+  GOut := Observe(GLangSrc);
+end;
+
+procedure LangLeakProbe;
+var
+  lBytes: Int64;
+  s: string;
+begin
+  s := '';
+  try
+    s := Observe(GLangSrc);
+  except
+    on E: Exception do
+      s := E.ClassName;
+  end;
+  GOut := '';
+  lBytes := HeapBytes;
+  try
+    s := Observe(GLangSrc);
+  except
+    on E: Exception do
+      s := E.ClassName;
+  end;
+  GOut := '';
+  lBytes := HeapBytes - lBytes;
+  GOut := IntToStr(lBytes);
+end;
+
+procedure Sec_lang_probes;
+begin
+  Section('lang_probe', LangComp, LangExec);
+  { an event of a script routine holds a record the run time never frees, on purpose: native code can outlive the
+    script (uPSRuntime PFree), so these would count as leaks; RN instead of RI: the object is reached from native code }
+  GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; o.OnChange := @Changed; o.Add(''a''); o.Free; end.';
+  P('method event from a script routine', LangObserve, '1');
+  GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin end; begin o := TStringList.Create; RB(Assigned(o.OnChange)); o.OnChange := @Changed; RB(Assigned(o.OnChange)); o.OnChange := nil; RB(Assigned(o.OnChange)); o.Free; end.';
+  P('method event read back', LangObserve, 'F,T,F');
+  GLangSrc := 'var o: TStringList; e: TNotifyEvent; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; e := @Changed; o.OnChange := e; o.Add(''a''); e(nil); o.Free; end.';
+  P('method event through a variable', LangObserve, '1,1');
+  { what fails here takes its compile state with it: P does not count that }
+  GLangSrc := 'type TR = record a: Integer; end; function F(x: Integer): TR; begin Result.a := x + 1; end; begin RI(F(F(1).a).a); end.';
+  K('BUG: a field of a function result as the argument of a call whose own result is read by field: EAccessViolation leaves the compiler');
+  P('a field of a result, in a call read by field', LangObserve, '3');
+  GLangSrc := 'var v: Variant; begin v := 1; try v[0].x; except RN(''x''); end; end.';
+  K('BUG: a member after an index of a Variant: an EAccessViolation leaves the engine');
+  P('a member behind an index of a variant', LangObserve, 'x');
+end;
+
 { ---- options of the compiler --------------------------------------------------------------------------------------- }
 
 procedure LangNoBegin(Sender: TPSPascalCompiler);
@@ -1526,8 +1581,12 @@ begin
     T('an export refused', 'procedure P; begin end; begin end.', '#C:?');
     GPreCompile := LangPreRaiseOnVar;
     GUsesHook := LangUses;
-    T('an event raises in a unit', 'uses UA; begin end.', '#C:ecCustomError@1:35');
-    T('an event raises in the text', 'var VA: Integer; begin end.', '#X:Exception');
+    GLangSrc := 'uses UA; begin end.';
+    P('an event raises in a unit', LangObserve, '#C:ecCustomError@1:35');
+    GLangSrc := 'var VA: Integer; begin end.';
+    P('an event raises in the text', LangObserve, '#X:Exception');
+    K('BUG: a global variable being declared leaks when the host''s OnAddGlobalVar raises');
+    P('an event raises in the text, nothing left', LangLeakProbe, '0');
     T('and the next is new', 'var VB: Integer; begin VB := 1; RI(VB); end.', '1');
   finally
     GLangEvents.Free;

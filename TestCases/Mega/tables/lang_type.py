@@ -45,9 +45,6 @@ for name, body, decl, *k in [
 ]:
     add(N('record ' + name, body, decl))
 
-add(N('record function result of an argument', 'RI(F(F(1).a).a);', 'type TR = record a: Integer; end;\nfunction F(x: Integer): TR;\nbegin\n  Result.a := x + 1;\nend;',
-    known='BUG: a field of a function result as the argument of a call whose own result is read by field: EAccessViolation leaves the compiler'))
-
 for name, body, decl, *k in [
     ('function result deep field', 'RI(F.i.a);', 'type TI = record a: Integer; end;\n  TR = record i: TI; end;\nfunction F: TR;\nbegin\n  Result.i.a := 2;\nend;'),
     ('function result static element', 'RI(F.v[1]);', 'type TR = record v: array[0..1] of Integer; end;\nfunction F: TR;\nbegin\n  Result.v[1] := 2;\nend;'),
@@ -460,7 +457,7 @@ for name, body, decl, want in [
     ('as down', "o := TStringList.Create; s := o as TStrings; s.Add('a'); RI(s.Count); o.Free;", 'var o: TObject; s: TStrings;', '1'),
     ('as to itself', "o := TStringList.Create; s := o as TStringList; RI(s.Count); s.Free;", 'var o, s: TStringList;', '0'),
     ('as up', "s := TStringList.Create; o := s as TObject; RB(o = s); s.Free;", 'var o: TObject; s: TStringList;', 'T'),
-    ('as fails', "o := TObject.Create; s := o as TStringList; RI(1);", 'var o: TObject; s: TStringList;', '?'),
+    ('as fails', "o := TObject.Create; try s := o as TStringList; RI(1); finally o.Free; end;", 'var o: TObject; s: TStringList;', '#R:ErTypeMismatch'),
     ('as nil', 'o := nil; s := o as TStringList; RB(s = nil);', 'var o: TObject; s: TStringList;', 'T'),
     ('as then a member', "o := TStringList.Create; (o as TStringList).Add('a'); RI((o as TStringList).Count); o.Free;", 'var o: TObject;', '1'),
     ('cast', "o := TStringList.Create; TStringList(o).Add('a'); RI(TStringList(o).Count); o.Free;", 'var o: TObject;', '1'),

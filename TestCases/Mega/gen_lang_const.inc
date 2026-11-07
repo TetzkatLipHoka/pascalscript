@@ -734,7 +734,6 @@ begin
   T('include a byte variable', 'var s: set of Byte; b: Byte;' + #10 + 'begin' + #10 + 'b := 3; Include(s, b); RB(3 in s); Exclude(s, b); RB(3 in s);' + #10 + 'end.', 'T,F');
   T('include of nothing', 'var s: set of Byte;' + #10 + 'begin' + #10 + 'Include(s);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:11');
   T('include into no set', 'var i: Integer;' + #10 + 'begin' + #10 + 'Include(i, 1);' + #10 + 'end.', '#R:erCouldNotCallProc');
-  K('BUG: a member after an index of a Variant: an EAccessViolation leaves the engine'); T('variant, an index then a member', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; try v[0].x; except RN(''x''); end;' + #10 + 'end.', 'x');
 end;
 procedure GenSec_lang_const;
 begin

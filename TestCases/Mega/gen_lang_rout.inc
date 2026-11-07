@@ -987,25 +987,10 @@ begin
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
     'var f: TF;' + #10 + 'begin' + #10 + 'case f of nil: RI(1); end;' + #10 + 'end.', '1');
-  T('procedural method event from a script routine', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
-    'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
-    'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
-    'var o: TStringList;' + #10 + 'procedure Changed(Sender: TObject);' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'begin' + #10 +
-    'o := TStringList.Create; o.OnChange := @Changed; o.Add(''a''); o.Free;' + #10 + 'end.', '1');
-  T('procedural method event read back', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
-    'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
-    'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
-    'var o: TStringList;' + #10 + 'procedure Changed(Sender: TObject);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 +
-    'o := TStringList.Create; RB(Assigned(o.OnChange)); o.OnChange := @Changed; RB(Assigned(o.OnChange)); o.OnChange := nil; RB(Assigned(o.OnChange)); o.Free;' + #10 + 'end.', 'F,T,F');
   T('procedural method event, other signature', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
     'var o: TStringList;' + #10 + 'begin' + #10 + 'o := TStringList.Create; o.OnChange := @Show; o.Free;' + #10 + 'end.', '#C:ecTypeMismatch@23:45');
-  T('procedural method event through a variable', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
-    'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
-    'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
-    'var o: TStringList; e: TNotifyEvent;' + #10 + 'procedure Changed(Sender: TObject);' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'begin' + #10 +
-    'o := TStringList.Create; e := @Changed; o.OnChange := e; o.Add(''a''); e(nil); o.Free;' + #10 + 'end.', '1,1');
 end;
 procedure GenSec_lang_rout;
 begin

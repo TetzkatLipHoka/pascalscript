@@ -367,12 +367,6 @@ for name, body, decl, want in [
     ('compare two', 'f := @Twice; g := @Twice; RB(f = g);', 'var f, g: TF;', '?'),
     ('compare with a routine', 'f := @Twice; RB(f = @Twice);', 'var f: TF;', '?'),
     ('as a case selector', 'case f of nil: RI(1); end;', 'var f: TF;', '?'),
-    ('method event from a script routine', "o := TStringList.Create; o.OnChange := @Changed; o.Add('a'); o.Free;",
-     'var o: TStringList;\nprocedure Changed(Sender: TObject);\nbegin\n  RI(1);\nend;', '1'),
-    ('method event read back', "o := TStringList.Create; RB(Assigned(o.OnChange)); o.OnChange := @Changed; RB(Assigned(o.OnChange)); o.OnChange := nil; RB(Assigned(o.OnChange)); o.Free;",
-     'var o: TStringList;\nprocedure Changed(Sender: TObject);\nbegin\nend;', 'F,T,F'),
     ('method event, other signature', 'o := TStringList.Create; o.OnChange := @Show; o.Free;', 'var o: TStringList;', '?'),
-    ('method event through a variable', "o := TStringList.Create; e := @Changed; o.OnChange := e; o.Add('a'); e(nil); o.Free;",
-     'var o: TStringList; e: TNotifyEvent;\nprocedure Changed(Sender: TObject);\nbegin\n  RI(1);\nend;', '1,1'),
 ]:
     add(S('procedural ' + name, body, PROCS + decl, want=want if want != '#C:?' else '?'))
