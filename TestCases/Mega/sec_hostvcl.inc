@@ -15511,6 +15511,9 @@ K('BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives
     '      TPanel(o).Caption := ''abc''; RI(o.GetTextLen);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TControl.Perform()', HVP_854, 'var o: TControl; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      RI(o.Perform(0, 0, 0));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  {$IFNDEF HOST2009UP}
+K('BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pa' + 's:6446');
+{$ENDIF}
   B('TControl.GetTextBuf()', HVP_855, 'var o: TControl;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      TPanel(o).Caption := ''abc''; s := ''xxxxxxxxxx'' + TPanel(o).Caption; RI(o.GetTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
@@ -15580,6 +15583,9 @@ begin
     'end.');
   B('TCustomEdit.Clear()', HVP_882, 'var o: TCustomEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.Text := ''abc''; o.Clear; RS(o.Text);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  {$IFNDEF HOST2009UP}
+K('BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pa' + 's:6446');
+{$ENDIF}
   B('TCustomEdit.GetSelTextBuf()', HVP_883, 'var o: TCustomEdit;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.Text := ''abcdef''; o.SelStart := 1; o.SelLength := 3; s := ''xxxxxxxxxx'' + o.Text; RI(o.GetSelTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
@@ -15701,6 +15707,9 @@ begin
   T('TMenu.AutoLineReduction := maParent', 'var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoLineReduction := maParent; RN(''set''); except RN(''!''); end; o.Free; end.', '!');
 {$IFDEF HOST2010UP}
   T('TCustomLinkLabel.Alignment out of range', 'var o: TCustomLinkLabel; f: TForm; begin f := TForm.CreateNew(nil, 0); o := TLinkLabel.Create(f); try o.Alignment := TAlignment(7); RN(''set''); except RN(''!''); end; f.Free; end.', '!');
+{$ENDIF}
+  {$IFNDEF HOST2009UP}
+K('BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pa' + 's:6446');
 {$ENDIF}
   T('PChar(s): a host writes to the script''s string', 'var s, t: string; begin t := ''a''; s := ''xxxxx'' + t; HVPoke(PChar(s), 5); RS(Copy(s, 1, 3)); end.', 'xyz');
   {$IFNDEF HOST2009UP}
@@ -16192,7 +16201,7 @@ procedure HVB_1075;
 begin
 {$IFDEF HOST_MSGDLG}
   {$IFDEF HOST104UP}
-K('BUG: @CreateMessageDialog takes the first overload, with five parameters, while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847');
+K('BUG: @CreateMessageDialog binds an overload of five parameters from Delphi 10.4 on while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847');
 {$ENDIF}
   B('CreateMessageDialog', HVP_1075, 'var o: TForm; ' + #10 + 'begin' + #10 + '    o := nil;' + #10 + '    try' + #10 +
     '      o := CreateMessageDialog(''m'', mtInformation, [mbOK, mbCancel]); RS(o.Caption); RI(o.ComponentCount); RB(o.Visible); o.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
@@ -16200,7 +16209,7 @@ K('BUG: @CreateMessageDialog takes the first overload, with five parameters, whi
 {$ENDIF}
 {$IFDEF HOST_MSGDLG}
   {$IFDEF HOST104UP}
-K('BUG: @CreateMessageDialog takes the first overload, with five parameters, while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847');
+K('BUG: @CreateMessageDialog binds an overload of five parameters from Delphi 10.4 on while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847');
 {$ENDIF}
   B('CreateMessageDialog without buttons', HVP_1076, 'var o: TForm; ' + #10 + 'begin' + #10 + '    o := nil;' + #10 + '    try' + #10 + '      o := CreateMessageDialog(''m'', mtError, []); RB(o.ComponentCount > 0); o.Free;' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');

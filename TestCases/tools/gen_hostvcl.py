@@ -315,6 +315,10 @@ KNOWN = {
     'TMenuItem.GetImageList': DROPPED + 'TCustomImageList, uPSC_menus.pas',
 }
 KNOWN['PChar(s) of a string that begins with #0'] = 'BUG: with an 8 bit script string PChar(s) goes through a C string, so a string that begins with #0 reaches the host as nil (Delphi 7; the Unicode builds pass the string): uPSRuntime.pas:6446'
+PCHAR_COPY = 'BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pas:6446'
+KNOWN["PChar(s): a host writes to the script's string"] = PCHAR_COPY
+KNOWN['TControl.GetTextBuf'] = PCHAR_COPY
+KNOWN['TCustomEdit.GetSelTextBuf'] = PCHAR_COPY
 POINT64 = 'BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134'
 KNOWN['TDragObject.DragPos'] = POINT64
 KNOWN['TDragObject.DragTargetPos'] = POINT64
@@ -908,7 +912,7 @@ def add_ini(g):
     g.both('CreateMessageDialog without buttons', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtError, []); RB(o.ComponentCount > 0); o.Free;", '', False, guard='HOST_MSGDLG', known=MSGDLG)
 
 
-MSGDLG = 'BUG: @CreateMessageDialog takes the first overload, with five parameters, while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847'
+MSGDLG = 'BUG: @CreateMessageDialog binds an overload of five parameters from Delphi 10.4 on while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847'
 REG_KNOWN = {
     'the root key constants': 'BUG: on Delphi 7 the constant HKEY_CURRENT_USER mismatches the type HKEY the import declares for RootKey: ecTypeMismatch, uPSI_Registry.pas:157',
     'values': 'BUG: the script declares TRegDataInfo unaligned, RegData at 0 and DataSize at 1, while Delphi aligns DataSize at 4: the script reads the wrong bytes and Delphi writes past its record, uPSI_Registry.pas:172',
@@ -1428,6 +1432,8 @@ def db_stmts(prop, typ, access, types, known_classes):
 # known only on the compilers that have the fault
 KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',
                  'PChar(s) of a string that begins with #0': '!HOST2009UP',
+                 "PChar(s): a host writes to the script's string": '!HOST2009UP',
+                 'TControl.GetTextBuf()': '!HOST2009UP', 'TCustomEdit.GetSelTextBuf()': '!HOST2009UP',
                  'TRegistry: the root key constants': 'HOST_HKEYCONST',
                  'TDragObject.DragPos': 'HOST_POINT64', 'TDragObject.DragTargetPos': 'HOST_POINT64', 'TFindDialog.Position': 'HOST_POINT64',
                  'TControl.ClientToScreen, ScreenToClient()': 'HOST_POINT64', 'TCustomListBox.ItemAtPos, ItemRect()': 'HOST_POINT64'}
