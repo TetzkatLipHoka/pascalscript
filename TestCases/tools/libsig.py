@@ -188,10 +188,11 @@ def var_type(p):
     return t
 
 
-def test(r, rows, name=None, guard=None, known=None, wrap=True, fmt=False, pre='', post='', after='', sign=False):
+def test(r, rows, name=None, guard=None, known=None, wrap=True, fmt=False, pre='', post='', after='', sign=False, vars_if_true=False):
     """The N test of routine r. rows: tuples of Pascal texts in the order of r.params; a list is an open array,
     the text of an 'array of const' parameter is written into the call. after: statements behind each call.
-    sign: the result counts only by its sign, as the result of a locale's comparison."""
+    sign: the result counts only by its sign, as the result of a locale's comparison.
+    vars_if_true: the var parameters count only where the result is True: the RTL leaves garbage in them otherwise."""
     name = name or r.name
     decl = []
     for i, p in enumerate(r.params):
@@ -223,7 +224,7 @@ def test(r, rows, name=None, guard=None, known=None, wrap=True, fmt=False, pre='
             call = 'res := ' + call
         for i, p in enumerate(r.params):
             if p.mode in ('var', 'out'):
-                rep.append(report(p.typ, f'p{i}'))
+                rep.append(('if res then ' if vars_if_true else '') + report(p.typ, f'p{i}'))
         if after:
             rep.append(after)
         if sets:

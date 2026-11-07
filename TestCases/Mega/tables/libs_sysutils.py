@@ -173,7 +173,7 @@ for name, r in unique_names(ROUTINES):
         # @TryStrToFloat takes Extended first, and writes ten bytes into a Single on the script's stack
         TESTS.append(test(r, values(r), name='f.' + name, fmt=True, guard='LIB_HEAPWRITE', known='overload: @TryStrToFloat is the first overload, it writes ten bytes into a Single'))
     else:
-        TESTS.append(test(r, values(r), name='f.' + name, fmt=True, sign=r.name in SIGNED))
+        TESTS.append(test(r, values(r), name='f.' + name, fmt=True, sign=r.name in SIGNED, vars_if_true=r.name.startswith('TextTo')))
 
 
 def C(name, body, decl='', **kw):
