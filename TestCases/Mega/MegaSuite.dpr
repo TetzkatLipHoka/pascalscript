@@ -61,6 +61,7 @@ uses
   uPSComponentExt,
   {$ENDIF}
   MegaSink,
+  MegaCallTypes,
   MegaCore,
   uPSCompiler,
   uPSRuntime,

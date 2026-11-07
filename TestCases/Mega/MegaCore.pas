@@ -38,6 +38,8 @@ var
   { called on the compiler just before Compile, and on the executor before LoadData }
   GPreCompile: TCompHook = nil;
   GPreLoad: TExecHook = nil;
+  { bytes a run of the next tests may leave on the heap by design: a script routine made a method keeps a record, on purpose }
+  GLeakAllowed: Int64 = 0;
 
 procedure Section(const Name: string; Comp: TCompHook = nil; Exec: TExecHook = nil);
 { the next test is expected to fail, for this reason }
@@ -270,7 +272,7 @@ begin
     Flush(GDumpFile); { a crash in the next test must not cost this one }
   end;
   Same := (Want = '?') or (Obs = Want);
-  if Leak > 0 then
+  if Leak > GLeakAllowed then
   begin
     Inc(GLeaked);
     WriteLn('LEAK: ', Id, ' [', Leak, ' bytes]');
