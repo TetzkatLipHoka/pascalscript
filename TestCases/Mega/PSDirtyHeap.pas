@@ -251,9 +251,17 @@ begin
     FillChar(Buf, SizeOf(Buf), FILL_NEW);
 end;
 
+{$IFDEF MSWINDOWS}
+function GetEnvironmentVariableA(lpName, lpBuffer: PAnsiChar; nSize: Cardinal): Cardinal; stdcall;
+  external 'kernel32.dll' name 'GetEnvironmentVariableA';
+{$ENDIF}
+
 procedure Install;
 var
   i: Integer;
+  {$IFDEF MSWINDOWS}
+  EnvBuf: array[0..7] of AnsiChar;
+  {$ENDIF}
   {$IFDEF FPC}
   M: TMemoryManager;
   {$ELSE}
@@ -285,6 +293,11 @@ begin
   for i := 1 to ParamCount do
     if ParamStr(i) = '-dirty' then
       DirtyHeapOn := True;
+  {$IFDEF MSWINDOWS}
+  { for a program that spawns itself or takes no such switch, TestCases/tools/dirtyrun.py }
+  if GetEnvironmentVariableA('PS_DIRTYHEAP', EnvBuf, SizeOf(EnvBuf)) > 0 then
+    DirtyHeapOn := True;
+  {$ENDIF}
 end;
 
 initialization
