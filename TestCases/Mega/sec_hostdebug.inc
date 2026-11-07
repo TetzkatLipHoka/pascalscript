@@ -46,6 +46,20 @@ begin
   HD_E.RunProcPN([], TbtString(Name));
 end;
 
+procedure HD_HCallV(const Name: string);
+var
+  i: Integer;
+  t: string;
+begin
+  { back from a routine it ran, a host sees its caller's names }
+  HD_E.RunProcPN([], TbtString(Name));
+  t := '';
+  if HD_E.CurrentProcVars <> nil then
+    for i := 0 to HD_E.CurrentProcVars.Count - 1 do
+      t := t + string(HD_E.CurrentProcVars[i]) + ';';
+  RN('vars=' + t);
+end;
+
 procedure HD_HPause;
 begin
   HD_E.Pause;
@@ -66,6 +80,7 @@ begin
   Sender.AddDelphiFunction('procedure RN(const s: string)');
   Sender.AddDelphiFunction('procedure HStack');
   Sender.AddDelphiFunction('procedure HCall(const Name: string)');
+  Sender.AddDelphiFunction('procedure HCallV(const Name: string)');
   Sender.AddDelphiFunction('procedure HPause');
   Sender.AddDelphiFunction('procedure HStop');
 end;
@@ -77,6 +92,7 @@ begin
   E.RegisterDelphiFunction(@RN, 'RN', cdRegister);
   E.RegisterDelphiFunction(@HD_HStack, 'HSTACK', cdRegister);
   E.RegisterDelphiFunction(@HD_HCall, 'HCALL', cdRegister);
+  E.RegisterDelphiFunction(@HD_HCallV, 'HCALLV', cdRegister);
   E.RegisterDelphiFunction(@HD_HPause, 'HPAUSE', cdRegister);
   E.RegisterDelphiFunction(@HD_HStop, 'HSTOP', cdRegister);
 end;
@@ -633,6 +649,43 @@ begin
   end;
 end;
 
+procedure HD_StepNoIdle;
+var
+  E: TPSDebugExec;
+begin
+  { a step with nobody to wait: the executor's own pause, resumed by RunScript }
+  E := HD_New('begin'#13#10'  RI(1);'#13#10'  RI(2);'#13#10'end.');
+  try
+    E.OnSourceLine := HD_Line;
+    E.StepInto;
+    E.RunScript;
+    RN(HD_Status(E));
+    RN(HD_Mode(E));
+    RN('|');
+    E.StepInto;
+    E.RunScript;
+    RN(HD_Status(E));
+    RN('|');
+    E.RunScript;
+    RN(HD_Status(E));
+    RN(HD_Log);
+  finally
+    E.Free;
+  end;
+end;
+
+procedure HD_VarsAfterCall;
+var
+  E: TPSDebugExec;
+begin
+  E := HD_New('procedure CB;'#13#10'var inner: Integer;'#13#10'begin'#13#10'  inner := 1;'#13#10'end;'#13#10'procedure P;'#13#10'var outer: Integer;'#13#10'begin'#13#10'  outer := 1;'#13#10'  HCallV(''CB'');'#13#10'end;'#13#10'begin'#13#10'  P;'#13#10'end.');
+  try
+    E.RunScript;
+  finally
+    E.Free;
+  end;
+end;
+
 procedure HD_PauseThenStop;
 var
   E: TPSDebugExec;
@@ -1027,8 +1080,12 @@ begin
   HDP('step: a stop from the script', 'begin'#13#10'  RI(1);'#13#10'  HStop;'#13#10'  RI(2);'#13#10'end.', 'S', '1, 2i 3,loaded,run');
   HDP('step: a runtime error ends the plan', 'var a: array of Integer;'#13#10'begin'#13#10'  RI(1);'#13#10'  a[1] := 1;'#13#10'  RI(2);'#13#10'end.', 'SSSSS', '1, 3i 4i,paused,into,#R:erCustomError');
   P('host: pause without an idle call, resume', HD_PauseResume, '1,paused,|,2,3,loaded');
+  K('BUG: without an idle call a resumed RunLine reports the position it paused at again, and a step mode pauses there again, so stepping never leaves the line: uPSDebugger.pas:805');
+  P('host: a step without an idle call', HD_StepNoIdle, 'paused,run,|,1,paused,|,2,loaded, 2 3 4');
+  P('host: names back from a routine a host ran', HD_VarsAfterCall, 'vars=outer;');
   P('host: pause, then stop, then run', HD_PauseThenStop, '1,paused,loaded,run,1,paused');
-  P('host: pause in the line hook, no idle call', HD_PauseLineNoIdle, '1,paused,|,2,3,loaded, 2 3 3 4 5');
+  K('BUG: without an idle call a resumed RunLine reports the position it paused at again: uPSDebugger.pas:805');
+  P('host: pause in the line hook, no idle call', HD_PauseLineNoIdle, '1,paused,|,2,3,loaded, 2 3 4 5');
   P('host: pause in the line hook, idle call decides', HD_PauseLineIdle, '1,2,3, 2 3iii 4 5,loaded');
   P('host: stop in the line hook', HD_StopInLine, '1, 2 3,loaded,run,1,2,3, 2 3 4 5');
   K('BUG: an uncaught runtime error leaves the status isPaused, so the next RunScript resumes behind the fault with the stack gone instead of starting over: uPSRuntime.pas:3408');

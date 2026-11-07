@@ -15,9 +15,12 @@ type
     FOnFun: THC_Fun;
     FOnArr: THC_Arr;
     FOnUnt: THC_Unt;
+    FOnKill: TNotifyEvent;
     FBoom: Boolean;
     procedure SetOnBoom(const Value: TNotifyEvent);
+    procedure SetOnKill(const Value: TNotifyEvent);
   published
+    property OnKill: TNotifyEvent read FOnKill write SetOnKill;
     property OnFoo: TNotifyEvent read FOnFoo write FOnFoo;
     property OnBoom: TNotifyEvent read FOnBoom write SetOnBoom;
     property OnBar: THC_Bar read FOnBar write FOnBar;
@@ -43,6 +46,8 @@ type
     procedure Comp(Sender: TPSScript);
     procedure CompAdd(Sender: TPSScript);
     procedure CompBad(Sender: TPSScript);
+    procedure CompMissing(Sender: TPSScript);
+    procedure CompError(Sender: TPSScript);
     procedure CompTypes(Sender: TPSScript);
     procedure CompList(Sender: TPSScript);
     procedure CompLog(Sender: TPSScript);
@@ -94,6 +99,7 @@ var
   HC_Int: Integer = 0;
   HC_Self: TPSScript = nil;
   HC_Target: THC_Target = nil;
+  HC_Killer: TPSScriptExtension = nil;
 
 function HC_Q(const s: string): string;
 var
@@ -117,6 +123,19 @@ begin
       Result := Result + '|'
     else if s[i] <> #10 then
       Result := Result + s[i];
+end;
+
+procedure THC_Target.SetOnKill(const Value: TNotifyEvent);
+var
+  k: TPSScriptExtension;
+begin
+  FOnKill := Value;
+  if not Assigned(Value) and (HC_Killer <> nil) then
+  begin
+    k := HC_Killer;
+    HC_Killer := nil;
+    k.RemoveObjEvents(nil);
+  end;
 end;
 
 procedure THC_Target.SetOnBoom(const Value: TNotifyEvent);
@@ -224,6 +243,18 @@ begin
     on E: Exception do
       RN(E.ClassName);
   end;
+end;
+
+procedure THC_Ev.CompMissing(Sender: TPSScript);
+begin
+  Comp(Sender);
+  Sender.Comp.AddDelphiFunction('procedure NotAtRun');
+end;
+
+procedure THC_Ev.CompError(Sender: TPSScript);
+begin
+  Comp(Sender);
+  Sender.Comp.MakeError('', ecCustomError, 'said no');
 end;
 
 procedure THC_Ev.CompTypes(Sender: TPSScript);
@@ -528,6 +559,77 @@ begin
 end;
 
 { ---- TPSScript ---- }
+
+procedure HC_LoadRefused;
+var
+  S: TPSScript;
+begin
+  { compiled, but the executor has no such routine: the load refuses, with and without the preprocessor }
+  S := HC_New('procedure X; begin end; begin NotAtRun; end.');
+  try
+    S.OnCompile := HC_Ev.CompMissing;
+    RB(S.Compile);
+    RN(ErrName(S.ExecErrorCode));
+    RS(string(S.ExecErrorParam));
+    S.UsePreProcessor := True;
+    S.MainFileName := 'm';
+    RB(S.Compile);
+    RN(ErrName(S.ExecErrorCode));
+    { the load left to the run }
+    S.SuppressLoadData := True;
+    RB(S.Compile);
+    RB(S.Execute);
+    RN(ErrName(S.ExecErrorCode));
+    try
+      S.ExecuteFunction([], 'X');
+      RN('ran');
+    except
+      on E: Exception do
+        RN(E.Message);
+    end;
+  finally
+    S.Free;
+  end;
+end;
+
+procedure HC_CompRefuses;
+var
+  S: TPSScript;
+begin
+  { the host's own error in the event refuses the compilation }
+  S := HC_New('begin end.');
+  try
+    S.OnCompile := HC_Ev.CompError;
+    RB(S.Compile);
+    HC_FirstMsg(S);
+  finally
+    S.Free;
+  end;
+end;
+
+procedure HC_Lists;
+var
+  S: TPSScript;
+  L: TStringList;
+begin
+  S := HC_New('begin end.');
+  L := TStringList.Create;
+  try
+    L.Add('begin RI(3); end.');
+    S.Script := L;
+    L.Clear;
+    RI(S.Script.Count);
+    RB(S.Compile);
+    RB(S.Execute);
+    L.Add('MINE');
+    S.Defines := L;
+    L.Clear;
+    RS(S.Defines.Text);
+  finally
+    L.Free;
+    S.Free;
+  end;
+end;
 
 procedure HC_About;
 var
@@ -2010,6 +2112,9 @@ const
     'begin'#13#10 +
     '  Result := nil;'#13#10 +
     'end;'#13#10 +
+    'procedure PX(pl: TStringList; pr: TRec);'#13#10 +
+    'begin'#13#10 +
+    'end;'#13#10 +
     'procedure PN;'#13#10 +
     'begin'#13#10 +
     'end;'#13#10 +
@@ -2136,20 +2241,61 @@ begin
   HC_Defs('GC.FindComponent', 0, ['Name', 'Owner']);
 end;
 
+procedure HC_DefsChain;
+begin
+  { further along a property, a record's field }
+  HC_Defs('GC.Owner.Owner', 0, ['Name', 'Owner']);
+end;
+
+procedure HC_DefsChainEnd;
+var
+  X: TPSScriptExtension;
+  Items, Ins: TStringList;
+begin
+  { a chain that ends in what has no members }
+  X := HC_NewX(HC_ValSrc);
+  Items := TStringList.Create;
+  Ins := TStringList.Create;
+  try
+    HC_XWire(X);
+    X.GetValueDefs(Items, Ins, 'GR.Inner.F1');
+    RI(Items.Count);
+    X.GetValueDefs(Items, Ins, 'GR.Inner.Nope');
+    RI(Items.Count);
+    X.GetValueDefs(Items, Ins, 'GC.Owner.Nope');
+    RI(Items.Count);
+  finally
+    Ins.Free;
+    Items.Free;
+    X.Free;
+  end;
+end;
+
+procedure HC_DefsParam;
+begin
+  { a routine's parameter of a class }
+  HC_Defs('pl', 1000, ['Add', 'Count']);
+end;
+
+procedure HC_DefsParamRec;
+begin
+  HC_Defs('pr', 1000, ['F1', 'S2']);
+end;
+
 procedure HC_DefsLocal;
 begin
   { a routine's local, its parameter, from a place behind its head }
-  HC_Defs('LOC', 400, ['Add']);
+  HC_Defs('LOC', 1000, ['Add']);
 end;
 
 procedure HC_DefsLocalRec;
 begin
-  HC_Defs('LR', 400, ['F1', 'S2']);
+  HC_Defs('LR', 1000, ['F1', 'S2']);
 end;
 
 procedure HC_DefsAllAtPlace;
 begin
-  HC_Defs('', 400, ['LOC', 'LR', 'a', 's', 'b', 'GI']);
+  HC_Defs('', 1000, ['LOC', 'LR', 'a', 's', 'b', 'GI', 'pl', 'pr']);
 end;
 
 procedure HC_DefsNone;
@@ -2175,7 +2321,7 @@ begin
     RI(Items.Count);
     X.GetValueDefs(Items, Ins, 'GL.Strings');
     RI(Items.Count);
-    X.GetValueDefs(Items, Ins, 'NOSUCH', 400);
+    X.GetValueDefs(Items, Ins, 'NOSUCH', 1000);
     RI(Items.Count);
   finally
     Ins.Free;
@@ -2505,6 +2651,33 @@ begin
   end;
 end;
 
+procedure HC_XNewOverLoaded;
+var
+  X, Y: TPSScriptExtension;
+  T: THC_Target;
+  D: TbtAnsiString;
+begin
+  { a new routine ends the code SetCompiled loaded: the text is compiled first }
+  X := HC_NewX('begin RN(''code''); end.');
+  Y := HC_NewX('begin RN(''text''); end.');
+  T := THC_Target.Create(nil);
+  try
+    HC_XWire(Y);
+    RB(X.Compile);
+    X.GetCompiled(D);
+    Y.SetCompiled(D);
+    RB(Y.Execute);
+    Y.ProcName[T, 'OnFoo'] := 'Brand';
+    RS(HC_Show(Y.Script.Text));
+    RB(Y.Execute);
+    RB(Assigned(T.OnFoo));
+  finally
+    X.Free;
+    Y.Free;
+    T.Free;
+  end;
+end;
+
 procedure HC_XBrokenText;
 var
   X: TPSScriptExtension;
@@ -2583,6 +2756,45 @@ begin
     T.Boom := False;
     RI(X.MethodList.MethodCount);
   finally
+    X.Free;
+    T.Free;
+  end;
+end;
+
+procedure HC_XRetire;
+var
+  X: TPSScriptExtension;
+  T: THC_Target;
+begin
+  { a routine's method retired: a setter that raises does not stop it; one that removes bindings neither }
+  X := HC_NewX(HC_XSrc);
+  T := THC_Target.Create(nil);
+  try
+    HC_XWire(X);
+    RB(X.Compile);
+    X.ProcName[T, 'OnBoom'] := 'Foo';
+    X.FillMethods;
+    T.Boom := True;
+    X.ClearProcList;
+    T.Boom := False;
+    RB(Assigned(T.OnBoom));
+    T.OnBoom := nil;
+    RI(X.MethodList.MethodCount);
+    X.RemoveObjEvents(T);
+    RB(X.Compile);
+    X.ProcName[T, 'OnFoo'] := 'Foo';
+    X.ProcName[T, 'OnKill'] := 'Foo';
+    X.ProcName[T, 'OnBoom'] := 'Foo';
+    X.FillMethods;
+    RI(X.MethodList.MethodCount);
+    HC_Killer := X;
+    X.ClearProcList;
+    RI(X.MethodList.MethodCount);
+    RB(Assigned(T.OnFoo));
+    RB(Assigned(T.OnKill));
+    RB(Assigned(T.OnBoom));
+  finally
+    HC_Killer := nil;
     X.Free;
     T.Free;
   end;
@@ -2677,6 +2889,24 @@ begin
   end;
 end;
 
+procedure HC_InsLead;
+var
+  X: TPSScriptExtension;
+begin
+  { what stands before the routine's head in the text put in }
+  X := HC_NewX('procedure NEWP;|begin|end;|begin|end.');
+  try
+    X.MethodList.InsertMethod('x y procedure NEWP;'#13#10'begin end;');
+    RN(HC_Show(X.Script.Text));
+    X.MethodList.InsertMethod('nothing of the kind');
+    RN(HC_Show(X.Script.Text));
+    X.MethodList.InsertMethod('procedure (a: Integer);');
+    RN(HC_Show(X.Script.Text));
+  finally
+    X.Free;
+  end;
+end;
+
 procedure HCI(const Name, Src, Want: string; OnTop: Boolean = False);
 begin
   HC_InsSrc := Src;
@@ -2692,6 +2922,9 @@ begin
   {$IFNDEF FPC}
   HC_Ev := THC_Ev.Create;
   { TPSScript }
+  P('script: a load the executor refuses', HC_LoadRefused, 'F,erCannotImport,NOTATRUN,F,erCannotImport,T,F,erCannotImport,Cannot Import NOTATRUN');
+  P('script: the host refuses in the event', HC_CompRefuses, 'F,1,[Error] System(1:1): said no');
+  P('script: Script and Defines take copies', HC_Lists, '1,T,3,T,MINE\0D\0A');
   P('script: the defaults', HC_About, 'T,T,T,T,F,F,F,T,T,,T,T');
   P('script: compile and execute, again and again', HC_CompileExecute, 'F,|,T,0,T,1,T,|,2,T,|,T,1,T,|,2,T,|,T,77,T');
   P('script: messages', HC_CompileErrors, 'F,1,[Error] (2:7): Unknown identifier ''nope'',T,F,T,0,1,T');
@@ -2761,9 +2994,13 @@ begin
   P('ext: GetValueDefs, a type', HC_DefsType, 'T,T,T,T,Function \5Ccolumn{}\5Cstyle{+B}Add\5Cstyle{-B} (S:string):LongInt');
   P('ext: GetValueDefs, a property', HC_DefsProp, 'T,T,T,T,T,Property \5Ccolumn{}\5Cstyle{+B}Name\5Cstyle{-B} : string');
   P('ext: GetValueDefs, a method', HC_DefsMethod, 'T,T,T,T,Property \5Ccolumn{}\5Cstyle{+B}Name\5Cstyle{-B} : string');
+  P('ext: GetValueDefs, a chain', HC_DefsChain, 'T,T,T,T,Property \5Ccolumn{}\5Cstyle{+B}Name\5Cstyle{-B} : string');
+  P('ext: GetValueDefs, a chain to nothing', HC_DefsChainEnd, '0,0,0');
+  P('ext: GetValueDefs, a parameter', HC_DefsParam, 'T,T,T,T,Function \5Ccolumn{}\5Cstyle{+B}Add\5Cstyle{-B} (S:string):LongInt');
+  P('ext: GetValueDefs, a record parameter', HC_DefsParamRec, 'T,T,T,T,var \5Ccolumn{}\5Cstyle{+B}F1\5Cstyle{-B} LongInt');
   P('ext: GetValueDefs, a local', HC_DefsLocal, 'T,T,T,Function \5Ccolumn{}\5Cstyle{+B}Add\5Cstyle{-B} (S:string):LongInt');
   P('ext: GetValueDefs, a local record', HC_DefsLocalRec, 'T,T,T,T,var \5Ccolumn{}\5Cstyle{+B}F1\5Cstyle{-B} LongInt');
-  P('ext: GetValueDefs, all at a place', HC_DefsAllAtPlace, 'T,T,T,T,T,T,T,T,var \5Ccolumn{}\5Cstyle{+B}LOC\5Cstyle{-B} : TStringList');
+  P('ext: GetValueDefs, all at a place', HC_DefsAllAtPlace, 'T,T,T,T,T,T,T,T,T,T,var \5Ccolumn{}\5Cstyle{+B}LOC\5Cstyle{-B} : TStringList');
   P('ext: GetValueDefs, nothing there', HC_DefsNone, '0,0,0,0,0,0,0');
   P('ext: GetValueDefs, a host function', HC_DefsOfRegFunc, '0,T');
   P('ext: binding by name', HC_XBind, 'T,2,Foo,1,-1,Foo\0D\0AFoo2\0D\0A,0,,0,1,Foo,0,0,-1,T,OnFoo,F,T,T,Foo,Foo2,Foo2,F,0,2,0,F,F');
@@ -2771,11 +3008,13 @@ begin
   P('ext: SetCompiled', HC_XSetCompiled, 'T,T,T,Foo,T,text,T,F,refused,T,text,T,|,F');
   P('ext: routines only the loaded code has', HC_XCodeProc, 'T,T,T,Foo2');
   P('ext: a routine written into the script', HC_XNew, 'procedure MadeFoo(Sender : TObject);|Begin||End;||begin|end.|,1,T,0,T,procedure MadeFoo(Sender : TObject);|Begin||End;||procedure MadeBar(Sender : TObject; var A : Integer; const S' + ' : string; out O : Integer);|Begin||End;||begin|end.|,procedure MadeFoo(Sender : TObject);|Begin||End;||procedure MadeBar(Sender : TObject; var A : Integer; const S : string; out O' + ' : Integer);|Begin||End;||function MadeFun(X : Integer):Integer;|Begin||End;||begin|end.|,No event type the script declares takes the routine MadeArr,procedure MadeFoo(Sender : TOb' + 'ject);|Begin||End;||procedure MadeBar(Sender : TObject; var A : Integer; const S : string; out O : Integer);|Begin||End;||function MadeFun(X : Integer):Integer;|Begin||End;||proced' + 'ure MadeArr(B : array of Integer);|Begin||End;||begin|end.|,T,T,T');
+  P('ext: a new routine over loaded code', HC_XNewOverLoaded, 'T,code,T,procedure Brand(Sender : TObject);|Begin||End;||begin RN(''text''); end.|,text,T,T');
   P('ext: refused routines', HC_XNewRefused, 'An event with an untyped parameter cannot be given a script routine,Putting the routine Clash in leaves the script not compiling: Duplicate identifier ''CLASH'',var Clash: Integer;' + '|begin|end.|,procedure RI(Sender : TObject);|Begin||End;||begin|end.|,No event type the script declares takes the routine Wrong,procedure Wrong(a\2C b\2C c\2C d: Integer);|begin|en' + 'd;|begin|end.|');
   P('ext: OnInsertMethod', HC_XNewHandler, '[inserted procedure ViaHost(Sender : TObject);|Begin||End;|],procedure ViaHost(Sender : TObject);|Begin||End;||begin|end.|,No event type the script declares takes the routine Kept,' + '[not inserted]');
   P('ext: binding to a text that does not compile', HC_XBrokenText, 'procedure Later(Sender : TObject);|Begin||End;||begin nope;|end.|,1,T');
   P('ext: no routine written under a run', HC_XRunning, 'T,Script engine already running,1,T,begin RI(1); end.|');
   P('ext: a setter that raises', HC_XFillRaises, 'T,boom setter,F,T,Foo,boom setter,0');
+  P('ext: a routine retired', HC_XRetire, 'T,T,1,T,3,0,F,F,F');
   P('ext: a component goes', HC_XComponentGoes, 'T,2,1,0,T,F');
   P('ext: the lists', HC_XList, 'T,2,T,Renamed,0,1,0');
   { InsertMethod }
@@ -2808,6 +3047,7 @@ begin
   HCI('insert: unit, finalization', 'unit U;|interface|implementation|finalization|end.', 'unit U;|interface|implementation||procedure NEWP;|begin end;|finalization|end.|');
   HCI('insert: unit with an interface section type', 'unit U;|interface|type I = interface end;|implementation|end.', 'unit U;|interface|type I = interface end;|implementation||procedure NEWP;|begin end;|end.|');
   HCI('insert: code before end on its line', 'unit U;|interface|implementation|var x: Integer; end.', 'unit U;|interface|implementation|var x: Integer; ||procedure NEWP;|begin end;|end.|');
+  P('insert: the text put in', HC_InsLead, 'procedure NEWP;|begin|end;|begin|end.|,procedure NEWP;|begin|end;||nothing of the kind|begin|end.|,procedure NEWP;|begin|end;||nothing of the kind||procedure (a: Integer);|begin|en' + 'd.|');
   HCI('insert: unterminated block', 'procedure A;|begin|', '#E:Missing some ''End'' statments');
   HCI('insert: unterminated comment', 'procedure A; {', '#E:Missing some ''End'' statments');
   HCI('insert: unterminated string', 'const C = ''abc', '#E:Missing some ''End'' statments');
