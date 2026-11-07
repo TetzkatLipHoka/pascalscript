@@ -67,6 +67,7 @@ uses
   uPSComponent_COM,
   {$ENDIF}
   MegaSink,
+  MegaCallTypes,
   MegaCore,
   uPSCompiler,
   uPSRuntime,

@@ -9,6 +9,7 @@ import sys
 import threading
 
 TIMEOUT = 120  # seconds without any output from a run
+sys.stdout.reconfigure(errors='replace')  # a script's text can hold anything, a console code page cannot
 
 exe = sys.argv[1]
 args = sys.argv[2:]
