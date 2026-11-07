@@ -59,6 +59,12 @@ uses
   uPSI_Registry,
   uPSComponent,
   uPSComponentExt,
+  uPSComponent_Default,
+  uPSComponent_Forms,
+  uPSComponent_Controls,
+  uPSComponent_StdCtrls,
+  uPSComponent_DB,
+  uPSComponent_COM,
   {$ENDIF}
   MegaSink,
   MegaCore,
