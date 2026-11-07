@@ -274,6 +274,12 @@ begin
   T('for except in body with break', 'var i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do try if i = 2 then raise Exception.Create(''x''); RI(i); except RN(''c''); Break; end; RN(''e'');' + #10 + 'end.', '1,c,e');
   T('for try with temporaries, break', 'type TR = record a: Integer; end;' + #10 + 'var i: Integer; r: TR;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do with r do try if i = 2 then Break; a := i; finally RN(''f''); end; RI(r.a);' + #10 +
     'end.', 'f,f,1');
+  T('for try with temporaries, continue', 'type TR = record a: Integer; end;' + #10 + 'var i: Integer; r: TR;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do with r do try if i = 2 then Continue; a := i; finally RN(''f''); end; RI(r.a);' + #10 +
+    'end.', 'f,f,f,3');
+  T('for try in a case in a loop, continue', 'var i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do case i of 2: try Continue; finally RN(''f''); end; else RI(i); end;' + #10 + 'end.', '1,f,3');
+  T('for try in a case in a loop, break', 'var i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do case i of 2: try Break; finally RN(''f''); end; else RI(i); end; RN(''e'');' + #10 + 'end.', '1,f,e');
+  T('for except in a with in a loop, continue', 'type TR = record a: Integer; end;' + #10 + 'var i: Integer; r: TR;' + #10 + 'begin' + #10 + 'for i := 1 to 2 do with r do try raise Exception.Create(''x''); except a := i; Continue; end; RI(r.a);' + #10 +
+    'end.', '2');
   T('for two tries, break', 'var i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 2 do try try Break; finally RN(''a''); end; finally RN(''b''); end; RN(''e'');' + #10 + 'end.', 'a,b,e');
   T('for loop in try, break stays in', 'var i: Integer;' + #10 + 'begin' + #10 + 'try for i := 1 to 3 do begin RI(i); Break; end; RN(''a''); finally RN(''b''); end;' + #10 + 'end.', '1,a,b');
   T('for loop in except', 'var i: Integer;' + #10 + 'begin' + #10 + 'try raise Exception.Create(''x''); except for i := 1 to 2 do begin if i = 2 then Break; RI(i); end; end; RN(''e'');' + #10 + 'end.', '1,e');
@@ -312,13 +318,13 @@ begin
   T('for function counter', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'for F := 1 to 2 do RI(1);' + #10 + 'end.', '#C:ecVariableExpected@6:5');
   T('for type counter', 'begin' + #10 + 'for Integer := 1 to 2 do RI(1);' + #10 + 'end.', '#C:ecVariableExpected@2:5');
   T('for const counter', 'const c = 1;' + #10 + 'begin' + #10 + 'for c := 1 to 2 do RI(1);' + #10 + 'end.', '#C:ecVariableExpected@3:5');
+end;
+procedure GenSec_lang_stmt_300;
+begin
   T('for const start out of range', 'var b: Byte; c: Integer;' + #10 + 'begin' + #10 + 'c := 0; for b := -1 to 1 do c := c + 1; RI(c);' + #10 + 'end.', '0');
   T('for with field counter', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do for a := 1 to 2 do RI(a);' + #10 + 'end.', '#C:ecVariableExpected@4:17');
   T('for global counter in function', 'var i: Integer;' + #10 + 'procedure F;' + #10 + 'begin' + #10 + '  for i := 1 to 2 do' + #10 + '    RI(i);' + #10 + 'end;' + #10 + 'begin' + #10 + 'F; RI(i);' + #10 + 'end.', '1,2,3');
   T('for param counter', 'procedure F(i: Integer);' + #10 + 'begin' + #10 + '  for i := 1 to 2 do' + #10 + '    RI(i);' + #10 + 'end;' + #10 + 'begin' + #10 + 'F(0);' + #10 + 'end.', '1,2');
-end;
-procedure GenSec_lang_stmt_300;
-begin
   T('for var param counter', 'var j: Integer;' + #10 + 'procedure F(var i: Integer);' + #10 + 'begin' + #10 + '  for i := 1 to 2 do' + #10 + '    RI(i);' + #10 + 'end;' + #10 + 'begin' + #10 + 'j := 0; F(j); RI(j);' + #10 + 'end.', '1,2,3');
   T('for result counter', 'function F: Integer;' + #10 + 'begin' + #10 + '  for Result := 1 to 2 do' + #10 + '    RI(Result);' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F);' + #10 + 'end.', '1,2,3');
   T('for const end out of range', 'var b: Byte; c: Integer;' + #10 + 'begin' + #10 + 'c := 0; for b := 0 to 300 do c := c + 1; RI(c);' + #10 + 'end.', '256');
@@ -664,13 +670,13 @@ begin
   T('goto inside a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin goto L; a := 9; L: a := 1; end; RI(r.a);' + #10 + 'end.', '1');
   T('goto numeric label', 'label 1;' + #10 + 'begin' + #10 + 'goto 1; RI(1); 1: RI(2);' + #10 + 'end.', '#C:ecIdentifierExpected@1:7');
   T('goto unset label', 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
+end;
+procedure GenSec_lang_stmt_600;
+begin
   T('goto unset label, used', 'label L;' + #10 + 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#R:ErOutOfRange');
   T('goto unknown label', 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:6');
   T('goto variable as a label', 'var i: Integer;' + #10 + 'begin' + #10 + 'goto i; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@3:6');
   T('goto label twice in a list', 'label L, L;' + #10 + 'begin' + #10 + 'goto L; L: RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:10');
-end;
-procedure GenSec_lang_stmt_600;
-begin
   T('goto label set twice', 'label L;' + #10 + 'begin' + #10 + 'goto L; L: RI(1); L: RI(2);' + #10 + 'end.', '2');
   T('goto label as a variable', 'label L;' + #10 + 'begin' + #10 + 'L := 1;' + #10 + 'end.', '#C:ecColonExpected@3:3');
   T('goto label like a variable', 'label L;' + #10 + 'var L: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');

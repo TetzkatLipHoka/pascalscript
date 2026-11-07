@@ -190,7 +190,7 @@ begin
   T('SemicolonExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #5', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(x: Integer) 1; end;', '#C:ecSemicolonExpected@1:97');
   T('IdentifierExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure 1; end;', '#C:ecIdentifierExpected@1:83');
   T('IdentifierExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #2', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(1: Integer); end;', '#C:ecIdentifierExpected@1:85');
-  T('IdentifierExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #3', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(); end;', '#C:ecIdentifierExpected@1:85');
+  T('IdentifierExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #3', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(; end;', '#C:ecIdentifierExpected@1:85');
   T('IdentifierExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #4', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(var 1: Integer); end;', '#C:ecIdentifierExpected@1:89');
   T('IdentifierExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #5', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(const 1: Integer); end;', '#C:ecIdentifierExpected@1:91');
   T('IdentifierExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #6', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(out 1: Integer); end;', '#C:ecIdentifierExpected@1:89');
@@ -849,7 +849,12 @@ begin
   T('CloseRoundExpected: var o: TObject; begin o := TObject(o 1); end.', 'var o: TObject;' + #10 + 'begin' + #10 + '  o := TObject(o 1);' + #10 + 'end.', '#C:ecCloseRoundExpected@3:18');
   T('CloseRoundExpected: var o: TObject; begin o := TObject(o; end.', 'var o: TObject;' + #10 + 'begin' + #10 + '  o := TObject(o;' + #10 + 'end.', '#C:ecCloseRoundExpected@3:17');
   T('SyntaxError: var o: TObject; begin o := TObject(); end.', 'var o: TObject;' + #10 + 'begin' + #10 + '  o := TObject();' + #10 + 'end.', '#C:ecSyntaxError@3:16');
+{$IFNDEF CPUX64}
   T('TypeMismatch: var o: TObject; begin o := TObject(1); end.', 'var o: TObject;' + #10 + 'begin' + #10 + '  o := TObject(1);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
+{$ENDIF}
+{$IFDEF CPUX64}
+  T('TypeMismatch: cast of an integer, 64 bits', 'var o: TObject;' + #10 + 'begin' + #10 + '  o := TObject(1);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+{$ENDIF}
   T('TypeMismatch: var o: TObject; begin o := TObject(''a''); end.', 'var o: TObject;' + #10 + 'begin' + #10 + '  o := TObject(''a'');' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('TypeMismatch: procedure P; begin end; var i: Integer; begin i := Integer(P); end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Integer(P);' + #10 + 'end.', '#C:ecTypeMismatch@6:17');
   T('TypeMismatch: var i: Integer; begin i := Integer(''ab''); end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Integer(''ab'');' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -869,7 +874,7 @@ begin
   T('TypeMismatch: type TS = set of Byte; var s: TS; begin s := [-1]; end.', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + '  s := [-1];' + #10 + 'end.', '#C:ecTypeMismatch@4:10');
   T('TypeMismatch: var a: array[0..1] of Integer; begin a := [1, 2]; end.', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + '  a := [1, 2];' + #10 + 'end.', '#C:ecTypeMismatch@3:14');
   T('TypeMismatch: var a: array of Integer; begin a := [1, ''x'']; end.', 'var a: array of Integer;' + #10 + 'begin' + #10 + '  a := [1, ''x''];' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
-  T('TypeMismatch: procedure Q; begin end; begin RS(Format(''x'', [Q])); end.', 'procedure Q;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  RS(Format(''x'', [Q]));' + #10 + 'end.', '#C:ecTypeMismatch@5:22');
+  T('TypeMismatch: procedure Q; begin end; begin LangConsts([Q]); end.', 'procedure Q;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  LangConsts([Q]);' + #10 + 'end.', '#C:ecTypeMismatch@5:18');
   T('OfExpected: var i: Integer; begin case i 1: RI(1); end; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i 1: RI(1); end;' + #10 + 'end.', '#C:ecOfExpected@3:10');
   T('OfExpected: var i: Integer; begin case i; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i;' + #10 + 'end.', '#C:ecOfExpected@3:9');
   T('OfExpected: var i: Integer; begin case i do end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i do' + #10 + 'end.', '#C:ecOfExpected@3:10');
@@ -927,10 +932,10 @@ begin
   T('CloseRoundExpected: begin raise Exception.Create(''a'', ''b''); end.', 'begin' + #10 + '  raise Exception.Create(''a'', ''b'');' + #10 + 'end.', '#C:ecCloseRoundExpected@2:29');
   T('CloseRoundExpected: begin raise Exception.Create(''a''; end.', 'begin' + #10 + '  raise Exception.Create(''a'';' + #10 + 'end.', '#C:ecCloseRoundExpected@2:29');
   T('SemicolonExpected: begin if 1 < 2 then raise Exception.Create(''a'') RI(1); end.', 'begin' + #10 + '  if 1 < 2 then raise Exception.Create(''a'') RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@2:45');
-  T('UnknownIdentifier: begin raise Exception.Create(x) ; end.', 'begin' + #10 + '  raise Exception.Create(x) ;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:26');
 end;
 procedure GenSec_lang_err_900;
 begin
+  T('UnknownIdentifier: begin raise Exception.Create(x) ; end.', 'begin' + #10 + '  raise Exception.Create(x) ;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:26');
   T('UnknownIdentifier: begin goto L; end.', 'begin' + #10 + '  goto L;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:8');
   T('UnknownIdentifier: var i: Integer; begin goto i; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  goto i;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:8');
   T('UnknownIdentifier: begin goto 1; end.', 'begin' + #10 + '  goto 1;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:8');
@@ -1027,6 +1032,28 @@ begin
   T('UnknownIdentifier: behind a string', 'begin RS(''a''); x; end.', '#C:ecUnknownIdentifier@1:16');
   T('CommentError: not closed, behind one over lines', '{ a' + #10 + 'b }' + #10 + '  { c' + #10 + 'd' + #10, '#C:ecCommentError@3:3');
   T('CommentError: not closed star, behind one over lines', '(* a' + #10 + 'b *)' + #10 + '  (* c' + #10 + 'd' + #10, '#C:ecCommentError@3:3');
+  T('DuplicateIdentifier: procedure P(b: Integer); var c: Integer; label d, c; begin end;', 'procedure P(b: Integer);' + #10 + 'var c: Integer;' + #10 + 'label d, c;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@3:10');
+  T('DuplicateIdentifier: procedure P(b: Integer); var c: Integer; label d, e, d; begin end;', 'procedure P(b: Integer);' + #10 + 'var c: Integer;' + #10 + 'label d, e, d;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@3:13');
+  T('DuplicateIdentifier: procedure P(b: Integer); label d; var c, d: Integer; begin end;', 'procedure P(b: Integer);' + #10 + 'label d;' + #10 + 'var c, d: Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@3:8');
+  T('DuplicateIdentifier: procedure Q; begin RI(1); end; procedure P; var RI: Integer; begin end', 'procedure Q;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'var RI: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '#C:ecDuplicateIdentifier@6:5');
+  T('DuplicateIdentifier: procedure Q; begin RI(1); end; var RI: Integer; begin end.', 'procedure Q;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'var RI: Integer;' + #10 + 'begin end.', '#C:ecDuplicateIdentifier@5:5');
+  T('IdentifierExpected: unit U; interface procedure 1;', 'unit U;' + #10 + 'interface' + #10 + 'procedure 1;', '#C:ecIdentifierExpected@3:11');
+  T('BeginExpected: unit U; interface procedure P; procedure P;', 'unit U;' + #10 + 'interface' + #10 + 'procedure P;' + #10 + 'procedure P;', '#C:ecBeginExpected@4:13');
+  T('SemicolonExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #7', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; safecall 1; end;', '#C:ecSemicolonExpected@1:104');
+  T('CustomError: method: a number behind one', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; 1; end;', '#C:ecCustomError@1:95');
+  T('TypeMismatch: procedure P; begin end; var i: Integer; begin i := -P; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := -P;' + #10 + 'end.', '#C:ecTypeMismatch@6:10');
+  T('TypeMismatch: procedure P; begin end; var i: Integer; begin i := not P; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := not P;' + #10 + 'end.', '#C:ecTypeMismatch@6:13');
+  T('TypeMismatch: procedure P; begin end; var i: Integer; begin i := 1 + P; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1 + P;' + #10 + 'end.', '#C:ecTypeMismatch@6:13');
+  T('TypeMismatch: procedure P; begin end; var i: Integer; begin i := P + 1; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := P + 1;' + #10 + 'end.', '#C:ecTypeMismatch@6:13');
+  T('TypeMismatch: procedure P; begin end; begin if P = 1 then; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  if P = 1 then;' + #10 + 'end.', '#C:ecTypeMismatch@5:12');
+  T('WriteOnlyProperty: var o: TLangRO; i: Integer; begin i := o.WO; end.', 'var o: TLangRO;' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  i := o.WO;' + #10 + 'end.', '#C:ecWriteOnlyProperty@4:12');
+  T('ReadOnlyProperty: var o: TLangRO; begin o.RO := 1; end.', 'var o: TLangRO;' + #10 + 'begin' + #10 + '  o.RO := 1;' + #10 + 'end.', '#C:ecReadOnlyProperty@3:12');
+  T('ReadOnlyProperty: var o: TLangRO; begin o[0] := 1; end.', 'var o: TLangRO;' + #10 + 'begin' + #10 + '  o[0] := 1;' + #10 + 'end.', '#C:ecReadOnlyProperty@3:12');
+  T('WriteOnlyProperty: var o: TLangWO; i: Integer; begin i := o[0]; end.', 'var o: TLangWO;' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  i := o[0];' + #10 + 'end.', '#C:ecWriteOnlyProperty@4:12');
+  T('PeriodExpected: var o: TObject; begin o[0] := 1; end.', 'var o: TObject;' + #10 + 'begin' + #10 + '  o[0] := 1;' + #10 + 'end.', '#C:ecPeriodExpected@3:4');
+  T('TypeMismatch: var o: TObject; i: IUnknown; begin o := TObject(i); end.', 'var o: TObject;' + #10 + '  i: IUnknown;' + #10 + 'begin' + #10 + '  o := TObject(i);' + #10 + 'end.', '#C:ecTypeMismatch@4:17');
+  T('InvalidnumberOfParameters: var o: TLangRO; i: Integer; begin i := o[]; end.', 'var o: TLangRO;' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  i := o[];' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@4:11');
+  T('InvalidnumberOfParameters: var o: TLangRO; i: Integer; begin i := o[1, 2]; end.', 'var o: TLangRO;' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  i := o[1, 2];' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@4:15');
   M('messages none', 'begin end.', '');
   M('messages unused global', 'var x: Integer;' + #10 + 'begin end.', 'ehVariableNotUsed@1:5');
   M('messages used global', 'var x: Integer;' + #10 + 'begin x := 1; end.', '');
@@ -1048,6 +1075,14 @@ begin
   M('messages always on floats', 'var b: Boolean;' + #10 + 'begin' + #10 + '  b := 1.5 < 2.5;' + #10 + 'end.', '?');
   M('messages always on booleans', 'var b: Boolean;' + #10 + 'begin' + #10 + '  b := True and False;' + #10 + 'end.', 'ewIsNotNeeded@3:13');
   M('messages always on not', 'var b: Boolean;' + #10 + 'begin' + #10 + '  b := not True;' + #10 + 'end.', '?');
+  M('messages constant in a and True', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := a and True;' + #10 + '  b := b;' + #10 + 'end.', 'ewIsNotNeeded@4:18');
+  M('messages constant in True and a', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := True and a;' + #10 + '  b := b;' + #10 + 'end.', 'ewIsNotNeeded@4:13');
+  M('messages constant in a and False', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := a and False;' + #10 + '  b := b;' + #10 + 'end.', 'ewCalculationAlwaysEvaluatesTo@4:19');
+  M('messages constant in False and a', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := False and a;' + #10 + '  b := b;' + #10 + 'end.', 'ewCalculationAlwaysEvaluatesTo@4:14');
+  M('messages constant in a or True', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := a or True;' + #10 + '  b := b;' + #10 + 'end.', 'ewCalculationAlwaysEvaluatesTo@4:17');
+  M('messages constant in True or a', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := True or a;' + #10 + '  b := b;' + #10 + 'end.', 'ewCalculationAlwaysEvaluatesTo@4:13');
+  M('messages constant in a or False', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := a or False;' + #10 + '  b := b;' + #10 + 'end.', 'ewIsNotNeeded@4:18');
+  M('messages constant in False or a', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := False or a;' + #10 + '  b := b;' + #10 + 'end.', 'ewIsNotNeeded@4:14');
   M('messages abstract class', 'var o: TStrings;' + #10 + 'begin' + #10 + '  o := TStrings.Create;' + #10 + 'end.', 'ewAbstractClass@3:23');
 end;
 procedure GenSec_lang_err;

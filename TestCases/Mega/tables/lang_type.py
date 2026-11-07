@@ -134,11 +134,22 @@ for name, body, decl, *k in [
     ('low and high of a type', 'RI(Low(a)); RI(High(a)); RI(Length(a));', 'var a: array[3..7] of Byte;'),
     ('hex bounds', 'RI(High(a));', 'var a: array[$1..$A] of Byte;'),
     ('byte bounds', 'RI(High(a));', 'var a: array[0..3] of Byte;'),
+    ('bounds of an enum of 300 members', 'a[m299] := 1; RI(a[m299]); RI(Length(a));', 'type TB = (' + ',\n'.join(f'm{i}' for i in range(300)) + ');\nvar a: array[m0..m299] of Byte;'),
 ]:
     add(N('array ' + name, body, decl))
 
 for name, body, decl, *k in [
     ('copy of a dynamic array', 'SetLength(a, 2); a[1] := 5; b := Copy(a, 0, 2); b[1] := 6; RI(a[1]); RI(b[1]);', 'type TA = array of Integer;\nvar a, b: TA;'),
+    ('cardinal cast past a longint', 'RI(1);', 'var a: array[0..Cardinal(4000000000)] of Byte;'),
+    ('int64 cast past a longint', 'RI(1);', 'var a: array[0..Int64(5000000000)] of Byte;'),
+    ('uint64 cast past a longint', 'RI(1);', 'var a: array[0..UInt64(5000000000)] of Byte;'),
+    ('byte cast bounds', 'RI(Low(a)); RI(High(a));', 'var a: array[Byte(1)..Byte(3)] of Byte;'),
+    ('shortint cast bounds', 'RI(Low(a)); RI(High(a));', 'var a: array[ShortInt(-1)..ShortInt(3)] of Byte;'),
+    ('word cast bounds', 'RI(Low(a)); RI(High(a));', 'var a: array[Word(1)..Word(3)] of Byte;'),
+    ('smallint cast bounds', 'RI(Low(a)); RI(High(a));', 'var a: array[SmallInt(-1)..SmallInt(3)] of Byte;'),
+    ('cardinal cast bounds', 'RI(Low(a)); RI(High(a));', 'var a: array[Cardinal(1)..Cardinal(3)] of Byte;'),
+    ('int64 cast bounds', 'RI(Low(a)); RI(High(a));', 'var a: array[Int64(1)..Int64(3)] of Byte;'),
+    ('uint64 cast bounds', 'RI(Low(a)); RI(High(a));', 'var a: array[UInt64(1)..UInt64(3)] of Byte;'),
     ('comma dimensions', 'a[1, 2] := 5; RI(a[1, 2]);', 'var a: array[1..2, 1..3] of Integer;'),
     ('integer type index', 'RI(1);', 'var a: array[Byte] of Integer;'),
     ('char type index', 'RI(1);', 'var a: array[Char] of Integer;'),
@@ -311,7 +322,7 @@ for name, body, decl, *k in [
     ('as a parameter', 'P(e1);', E3 + 'procedure P(x: TE);\nbegin\n  RI(Ord(x));\nend;'),
     ('as a constant', 'RI(Ord(C));', E3 + 'const C = e2;'),
     ('of one', 'x := o; RI(Ord(x));', 'type TO = (o);\nvar x: TO;'),
-    ('of 300 members', 'x := m299; RI(Ord(x));', 'type TB = (' + ', '.join(f'm{i}' for i in range(300)) + ');\nvar x: TB;'),
+    ('of 300 members', 'x := m299; RI(Ord(x));', 'type TB = (' + ',\n'.join(f'm{i}' for i in range(300)) + ');\nvar x: TB;'),
     ('boolean as an enumeration', 'b := True; RI(Ord(b)); RB(Succ(False)); RB(Pred(True));', 'var b: Boolean;'),
     ('boolean high and low', 'RB(Low(Boolean)); RB(High(Boolean));', ''),
     ('alias', 'x := 1; RI(x);', 'type TI = Integer;\nvar x: TI;'),
@@ -562,3 +573,4 @@ add(S('interface other token behind', 'i := nil; RB(i = nil);', f'type IFoo = in
 # compiled only: run, it never ends
 add(H('interface a keyword as a member', 'var i: IUnknown;\nbegin\n  i.begin;\nend.', want='ecUnknownIdentifier@3:5',
       known='BUG: a keyword after the period of an interface finds IUnknown\'s nameless dummy method, the call compiles and at run time never ends'))
+add(S('interface safecall on its own line', 'i := nil; RB(i = nil);', f'type IFoo = interface(IUnknown) [{G}] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;\nvar i: IFoo;', want='T'))

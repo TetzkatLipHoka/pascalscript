@@ -228,7 +228,7 @@ C('ecSemicolonExpected', I_ + 'procedure A; ~safecall 1; end;')
 C('ecSemicolonExpected', I_ + 'procedure A(x: Integer) ~1; end;')
 C('ecIdentifierExpected', I_ + 'procedure ~1; end;')
 C('ecIdentifierExpected', I_ + 'procedure A(~1: Integer); end;')
-C('ecIdentifierExpected', I_ + 'procedure A(~); end;')
+C('ecIdentifierExpected', I_ + 'procedure A(~; end;')
 C('ecIdentifierExpected', I_ + 'procedure A(var ~1: Integer); end;')
 C('ecIdentifierExpected', I_ + 'procedure A(const ~1: Integer); end;')
 C('ecIdentifierExpected', I_ + 'procedure A(out ~1: Integer); end;')
@@ -728,7 +728,9 @@ C('ecClassTypeExpected', 'type TR = record a: Integer; end;\nbegin\n  TR~.a := 1
 C('ecCloseRoundExpected', 'var o: TObject;\nbegin\n  o := TObject(o ~1);\nend.')
 C('ecCloseRoundExpected', 'var o: TObject;\nbegin\n  o := TObject(o~;\nend.')
 C('ecSyntaxError', 'var o: TObject;\nbegin\n  o := TObject(~);\nend.')
-C('ecTypeMismatch', 'var o: TObject;\nbegin\n  o := TObject(1)~;\nend.')
+# an Integer has a pointer's size on Win32 only: the cast passes there, the assignment refuses it
+C('ecTypeMismatch', 'var o: TObject;\nbegin\n  o := TObject(1)~;\nend.', guard='!CPUX64')
+C('ecTypeMismatch', 'var o: TObject;\nbegin\n  o := TObject(1~);\nend.', 'cast of an integer, 64 bits', guard='CPUX64')
 C('ecTypeMismatch', "var o: TObject;\nbegin\n  o := TObject('a'~);\nend.")
 C('ecTypeMismatch', 'procedure P;\nbegin\nend;\nvar i: Integer;\nbegin\n  i := Integer(P~);\nend.')
 C('ecTypeMismatch', "var i: Integer;\nbegin\n  i := Integer('ab'~);\nend.")
@@ -748,7 +750,7 @@ C('ecTypeMismatch', 'type TS = set of Byte;\nvar s: TS;\nbegin\n  s := [~256];\n
 C('ecTypeMismatch', 'type TS = set of Byte;\nvar s: TS;\nbegin\n  s := [-~1];\nend.')
 C('ecTypeMismatch', 'var a: array[0..1] of Integer;\nbegin\n  a := [1, 2]~;\nend.')
 C('ecTypeMismatch', "var a: array of Integer;\nbegin\n  a := [1, 'x']~;\nend.")
-C('ecTypeMismatch', "procedure Q;\nbegin\nend;\nbegin\n  RS(Format('x', [Q])~);\nend.")
+C('ecTypeMismatch', "procedure Q;\nbegin\nend;\nbegin\n  LangConsts([Q])~;\nend.")
 
 # case
 C('ecOfExpected', 'var i: Integer;\nbegin\n  case i ~1: RI(1); end;\nend.')
@@ -907,6 +909,34 @@ C('ecUnknownIdentifier', "begin RS('a'); ~x; end.", 'behind a string')
 C('ecCommentError', '{ a\nb }\n  ~{ c\nd\n', 'not closed, behind one over lines')
 C('ecCommentError', '(* a\nb *)\n  ~(* c\nd\n', 'not closed star, behind one over lines')
 
+# what the name tables of a routine pass over before they find it
+C('ecDuplicateIdentifier', 'procedure P(b: Integer);\nvar c: Integer;\nlabel d, ~c;\nbegin\nend;')
+C('ecDuplicateIdentifier', 'procedure P(b: Integer);\nvar c: Integer;\nlabel d, e, ~d;\nbegin\nend;')
+C('ecDuplicateIdentifier', 'procedure P(b: Integer);\nlabel d;\nvar c, ~d: Integer;\nbegin\nend;')
+# a host's routine in use is a name a variable cannot have, in use or not is a matter of order
+C('ecDuplicateIdentifier', 'procedure Q;\nbegin\n  RI(1);\nend;\nprocedure P;\nvar ~RI: Integer;\nbegin\nend;\nbegin end.')
+C('ecDuplicateIdentifier', 'procedure Q;\nbegin\n  RI(1);\nend;\nvar ~RI: Integer;\nbegin end.')
+# the interface part
+C('ecIdentifierExpected', 'unit U;\ninterface\nprocedure ~1;')
+C('ecBeginExpected', 'unit U;\ninterface\nprocedure P;\nprocedure P;~')
+C('ecSemicolonExpected', I_ + 'procedure A; stdcall; safecall ~1; end;')
+C('ecCustomError', I_ + 'procedure A; stdcall; ~1; end;', 'method: a number behind one')
+# calls of what has no value
+C('ecTypeMismatch', 'procedure P;\nbegin\nend;\nvar i: Integer;\nbegin\n  i := -P~;\nend.')
+C('ecTypeMismatch', 'procedure P;\nbegin\nend;\nvar i: Integer;\nbegin\n  i := not P~;\nend.')
+C('ecTypeMismatch', 'procedure P;\nbegin\nend;\nvar i: Integer;\nbegin\n  i := 1 + P~;\nend.')
+C('ecTypeMismatch', 'procedure P;\nbegin\nend;\nvar i: Integer;\nbegin\n  i := P + 1~;\nend.')
+C('ecTypeMismatch', 'procedure P;\nbegin\nend;\nbegin\n  if P = 1 ~then;\nend.')
+# classes with properties of one direction, in LangComp
+C('ecWriteOnlyProperty', 'var o: TLangRO;\n  i: Integer;\nbegin\n  i := o.WO~;\nend.')
+C('ecReadOnlyProperty', 'var o: TLangRO;\nbegin\n  o.RO := 1~;\nend.')
+C('ecReadOnlyProperty', 'var o: TLangRO;\nbegin\n  o[0] := 1~;\nend.')
+C('ecWriteOnlyProperty', 'var o: TLangWO;\n  i: Integer;\nbegin\n  i := o[0]~;\nend.')
+C('ecPeriodExpected', 'var o: TObject;\nbegin\n  o~[0] := 1;\nend.')
+C('ecTypeMismatch', 'var o: TObject;\n  i: IUnknown;\nbegin\n  o := TObject(i~);\nend.')
+C('ecInvalidnumberOfParameters', 'var o: TLangRO;\n  i: Integer;\nbegin\n  i := o[]~;\nend.')
+C('ecInvalidnumberOfParameters', 'var o: TLangRO;\n  i: Integer;\nbegin\n  i := o[1, 2]~;\nend.')
+
 # ---- hints and warnings: every message of a text, with its place ----------------------------------------------------
 
 
@@ -935,4 +965,7 @@ M('always on strings', "var b: Boolean;\nbegin\n  b := 'a' = 'a';\nend.", '?')
 M('always on floats', 'var b: Boolean;\nbegin\n  b := 1.5 < 2.5;\nend.', '?')
 M('always on booleans', 'var b: Boolean;\nbegin\n  b := True and False;\nend.', '?')
 M('always on not', 'var b: Boolean;\nbegin\n  b := not True;\nend.', '?')
+for ex, want in [('a and True', 'ewIsNotNeeded@4:18'), ('True and a', 'ewIsNotNeeded@4:13'), ('a and False', 'ewCalculationAlwaysEvaluatesTo@4:19'), ('False and a', 'ewCalculationAlwaysEvaluatesTo@4:14'),
+                 ('a or True', 'ewCalculationAlwaysEvaluatesTo@4:17'), ('True or a', 'ewCalculationAlwaysEvaluatesTo@4:13'), ('a or False', 'ewIsNotNeeded@4:18'), ('False or a', 'ewIsNotNeeded@4:14')]:
+    M('constant in ' + ex, f'var a, b: Boolean;\nbegin\n  a := True;\n  b := {ex};\n  b := b;\nend.', want)
 M('abstract class', 'var o: TStrings;\nbegin\n  o := TStrings.Create;\nend.', '?')

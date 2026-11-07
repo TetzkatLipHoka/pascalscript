@@ -120,7 +120,41 @@ begin
   T('array low and high of a type', 'var a: array[3..7] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a)); RI(Length(a));' + #10 + 'end.', '3,7,5');
   T('array hex bounds', 'var a: array[$1..$A] of Byte;' + #10 + 'begin' + #10 + 'RI(High(a));' + #10 + 'end.', '10');
   T('array byte bounds', 'var a: array[0..3] of Byte;' + #10 + 'begin' + #10 + 'RI(High(a));' + #10 + 'end.', '3');
+  T('array bounds of an enum of 300 members', 'type TB = (m0,' + #10 + 'm1,' + #10 + 'm2,' + #10 + 'm3,' + #10 + 'm4,' + #10 + 'm5,' + #10 + 'm6,' + #10 + 'm7,' + #10 + 'm8,' + #10 + 'm9,' + #10 + 'm10,' + #10 + 'm11,' + #10 + 'm12,' + #10 + 'm13,' +
+    #10 + 'm14,' + #10 + 'm15,' + #10 + 'm16,' + #10 + 'm17,' + #10 + 'm18,' + #10 + 'm19,' + #10 + 'm20,' + #10 + 'm21,' + #10 + 'm22,' + #10 + 'm23,' + #10 + 'm24,' + #10 + 'm25,' + #10 + 'm26,' + #10 +
+    'm27,' + #10 + 'm28,' + #10 + 'm29,' + #10 + 'm30,' + #10 + 'm31,' + #10 + 'm32,' + #10 + 'm33,' + #10 + 'm34,' + #10 + 'm35,' + #10 + 'm36,' + #10 + 'm37,' + #10 + 'm38,' + #10 + 'm39,' + #10 + 'm40,' +
+    #10 + 'm41,' + #10 + 'm42,' + #10 + 'm43,' + #10 + 'm44,' + #10 + 'm45,' + #10 + 'm46,' + #10 + 'm47,' + #10 + 'm48,' + #10 + 'm49,' + #10 + 'm50,' + #10 + 'm51,' + #10 + 'm52,' + #10 + 'm53,' + #10 +
+    'm54,' + #10 + 'm55,' + #10 + 'm56,' + #10 + 'm57,' + #10 + 'm58,' + #10 + 'm59,' + #10 + 'm60,' + #10 + 'm61,' + #10 + 'm62,' + #10 + 'm63,' + #10 + 'm64,' + #10 + 'm65,' + #10 + 'm66,' + #10 + 'm67,' +
+    #10 + 'm68,' + #10 + 'm69,' + #10 + 'm70,' + #10 + 'm71,' + #10 + 'm72,' + #10 + 'm73,' + #10 + 'm74,' + #10 + 'm75,' + #10 + 'm76,' + #10 + 'm77,' + #10 + 'm78,' + #10 + 'm79,' + #10 + 'm80,' + #10 +
+    'm81,' + #10 + 'm82,' + #10 + 'm83,' + #10 + 'm84,' + #10 + 'm85,' + #10 + 'm86,' + #10 + 'm87,' + #10 + 'm88,' + #10 + 'm89,' + #10 + 'm90,' + #10 + 'm91,' + #10 + 'm92,' + #10 + 'm93,' + #10 + 'm94,' +
+    #10 + 'm95,' + #10 + 'm96,' + #10 + 'm97,' + #10 + 'm98,' + #10 + 'm99,' + #10 + 'm100,' + #10 + 'm101,' + #10 + 'm102,' + #10 + 'm103,' + #10 + 'm104,' + #10 + 'm105,' + #10 + 'm106,' + #10 + 'm107,' +
+    #10 + 'm108,' + #10 + 'm109,' + #10 + 'm110,' + #10 + 'm111,' + #10 + 'm112,' + #10 + 'm113,' + #10 + 'm114,' + #10 + 'm115,' + #10 + 'm116,' + #10 + 'm117,' + #10 + 'm118,' + #10 + 'm119,' + #10 +
+    'm120,' + #10 + 'm121,' + #10 + 'm122,' + #10 + 'm123,' + #10 + 'm124,' + #10 + 'm125,' + #10 + 'm126,' + #10 + 'm127,' + #10 + 'm128,' + #10 + 'm129,' + #10 + 'm130,' + #10 + 'm131,' + #10 + 'm132,' +
+    #10 + 'm133,' + #10 + 'm134,' + #10 + 'm135,' + #10 + 'm136,' + #10 + 'm137,' + #10 + 'm138,' + #10 + 'm139,' + #10 + 'm140,' + #10 + 'm141,' + #10 + 'm142,' + #10 + 'm143,' + #10 + 'm144,' + #10 +
+    'm145,' + #10 + 'm146,' + #10 + 'm147,' + #10 + 'm148,' + #10 + 'm149,' + #10 + 'm150,' + #10 + 'm151,' + #10 + 'm152,' + #10 + 'm153,' + #10 + 'm154,' + #10 + 'm155,' + #10 + 'm156,' + #10 + 'm157,' +
+    #10 + 'm158,' + #10 + 'm159,' + #10 + 'm160,' + #10 + 'm161,' + #10 + 'm162,' + #10 + 'm163,' + #10 + 'm164,' + #10 + 'm165,' + #10 + 'm166,' + #10 + 'm167,' + #10 + 'm168,' + #10 + 'm169,' + #10 +
+    'm170,' + #10 + 'm171,' + #10 + 'm172,' + #10 + 'm173,' + #10 + 'm174,' + #10 + 'm175,' + #10 + 'm176,' + #10 + 'm177,' + #10 + 'm178,' + #10 + 'm179,' + #10 + 'm180,' + #10 + 'm181,' + #10 + 'm182,' +
+    #10 + 'm183,' + #10 + 'm184,' + #10 + 'm185,' + #10 + 'm186,' + #10 + 'm187,' + #10 + 'm188,' + #10 + 'm189,' + #10 + 'm190,' + #10 + 'm191,' + #10 + 'm192,' + #10 + 'm193,' + #10 + 'm194,' + #10 +
+    'm195,' + #10 + 'm196,' + #10 + 'm197,' + #10 + 'm198,' + #10 + 'm199,' + #10 + 'm200,' + #10 + 'm201,' + #10 + 'm202,' + #10 + 'm203,' + #10 + 'm204,' + #10 + 'm205,' + #10 + 'm206,' + #10 + 'm207,' +
+    #10 + 'm208,' + #10 + 'm209,' + #10 + 'm210,' + #10 + 'm211,' + #10 + 'm212,' + #10 + 'm213,' + #10 + 'm214,' + #10 + 'm215,' + #10 + 'm216,' + #10 + 'm217,' + #10 + 'm218,' + #10 + 'm219,' + #10 +
+    'm220,' + #10 + 'm221,' + #10 + 'm222,' + #10 + 'm223,' + #10 + 'm224,' + #10 + 'm225,' + #10 + 'm226,' + #10 + 'm227,' + #10 + 'm228,' + #10 + 'm229,' + #10 + 'm230,' + #10 + 'm231,' + #10 + 'm232,' +
+    #10 + 'm233,' + #10 + 'm234,' + #10 + 'm235,' + #10 + 'm236,' + #10 + 'm237,' + #10 + 'm238,' + #10 + 'm239,' + #10 + 'm240,' + #10 + 'm241,' + #10 + 'm242,' + #10 + 'm243,' + #10 + 'm244,' + #10 +
+    'm245,' + #10 + 'm246,' + #10 + 'm247,' + #10 + 'm248,' + #10 + 'm249,' + #10 + 'm250,' + #10 + 'm251,' + #10 + 'm252,' + #10 + 'm253,' + #10 + 'm254,' + #10 + 'm255,' + #10 + 'm256,' + #10 + 'm257,' +
+    #10 + 'm258,' + #10 + 'm259,' + #10 + 'm260,' + #10 + 'm261,' + #10 + 'm262,' + #10 + 'm263,' + #10 + 'm264,' + #10 + 'm265,' + #10 + 'm266,' + #10 + 'm267,' + #10 + 'm268,' + #10 + 'm269,' + #10 +
+    'm270,' + #10 + 'm271,' + #10 + 'm272,' + #10 + 'm273,' + #10 + 'm274,' + #10 + 'm275,' + #10 + 'm276,' + #10 + 'm277,' + #10 + 'm278,' + #10 + 'm279,' + #10 + 'm280,' + #10 + 'm281,' + #10 + 'm282,' +
+    #10 + 'm283,' + #10 + 'm284,' + #10 + 'm285,' + #10 + 'm286,' + #10 + 'm287,' + #10 + 'm288,' + #10 + 'm289,' + #10 + 'm290,' + #10 + 'm291,' + #10 + 'm292,' + #10 + 'm293,' + #10 + 'm294,' + #10 +
+    'm295,' + #10 + 'm296,' + #10 + 'm297,' + #10 + 'm298,' + #10 + 'm299);' + #10 + 'var a: array[m0..m299] of Byte;' + #10 + 'begin' + #10 + 'a[m299] := 1; RI(a[m299]); RI(Length(a));' + #10 + 'end.', '1,300');
   T('array copy of a dynamic array', 'type TA = array of Integer;' + #10 + 'var a, b: TA;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 5; b := Copy(a, 0, 2); b[1] := 6; RI(a[1]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@4:47');
+  T('array cardinal cast past a longint', 'var a: array[0..Cardinal(4000000000)] of Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@1:17');
+  T('array int64 cast past a longint', 'var a: array[0..Int64(5000000000)] of Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@1:17');
+  T('array uint64 cast past a longint', 'var a: array[0..UInt64(5000000000)] of Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@1:17');
+  T('array byte cast bounds', 'var a: array[Byte(1)..Byte(3)] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a));' + #10 + 'end.', '#C:ecUnknownIdentifier@1:23');
+  T('array shortint cast bounds', 'var a: array[ShortInt(-1)..ShortInt(3)] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a));' + #10 + 'end.', '#C:ecUnknownIdentifier@1:28');
+  T('array word cast bounds', 'var a: array[Word(1)..Word(3)] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a));' + #10 + 'end.', '#C:ecUnknownIdentifier@1:23');
+  T('array smallint cast bounds', 'var a: array[SmallInt(-1)..SmallInt(3)] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a));' + #10 + 'end.', '#C:ecUnknownIdentifier@1:28');
+  T('array cardinal cast bounds', 'var a: array[Cardinal(1)..Cardinal(3)] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a));' + #10 + 'end.', '#C:ecUnknownIdentifier@1:27');
+  T('array int64 cast bounds', 'var a: array[Int64(1)..Int64(3)] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a));' + #10 + 'end.', '#C:ecUnknownIdentifier@1:24');
+  T('array uint64 cast bounds', 'var a: array[UInt64(1)..UInt64(3)] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a));' + #10 + 'end.', '#C:ecUnknownIdentifier@1:25');
   T('array comma dimensions', 'var a: array[1..2, 1..3] of Integer;' + #10 + 'begin' + #10 + 'a[1, 2] := 5; RI(a[1, 2]);' + #10 + 'end.', '#C:ecCloseBlockExpected@1:18');
   T('array integer type index', 'var a: array[Byte] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecSyntaxError@1:18');
   T('array char type index', 'var a: array[Char] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecSyntaxError@1:18');
@@ -287,16 +321,30 @@ begin
   T('names as a parameter', 'type TE = (e0, e1, e2);' + #10 + 'var e, f: TE;' + #10 + 'procedure P(x: TE);' + #10 + 'begin' + #10 + '  RI(Ord(x));' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(e1);' + #10 + 'end.', '1');
   T('names as a constant', 'type TE = (e0, e1, e2);' + #10 + 'var e, f: TE;' + #10 + 'const C = e2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '2');
   T('names of one', 'type TO = (o);' + #10 + 'var x: TO;' + #10 + 'begin' + #10 + 'x := o; RI(Ord(x));' + #10 + 'end.', '#C:ecIdentifierExpected@1:6');
-  T('names of 300 members', 'type TB = (m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31, m32, m33, m34, m35,' +
-    ' m36, m37, m38, m39, m40, m41, m42, m43, m44, m45, m46, m47, m48, m49, m50, m51, m52, m53, m54, m55, m56, m57, m58, m59, m60, m61, m62, m63, m64, m65, m66, m67, m68, m69, m70, m71,' +
-    ' m72, m73, m74, m75, m76, m77, m78, m79, m80, m81, m82, m83, m84, m85, m86, m87, m88, m89, m90, m91, m92, m93, m94, m95, m96, m97, m98, m99, m100, m101, m102, m103, m104, m105, m10' +
-    '6, m107, m108, m109, m110, m111, m112, m113, m114, m115, m116, m117, m118, m119, m120, m121, m122, m123, m124, m125, m126, m127, m128, m129, m130, m131, m132, m133, m134, m135, m13' +
-    '6, m137, m138, m139, m140, m141, m142, m143, m144, m145, m146, m147, m148, m149, m150, m151, m152, m153, m154, m155, m156, m157, m158, m159, m160, m161, m162, m163, m164, m165, m16' +
-    '6, m167, m168, m169, m170, m171, m172, m173, m174, m175, m176, m177, m178, m179, m180, m181, m182, m183, m184, m185, m186, m187, m188, m189, m190, m191, m192, m193, m194, m195, m19' +
-    '6, m197, m198, m199, m200, m201, m202, m203, m204, m205, m206, m207, m208, m209, m210, m211, m212, m213, m214, m215, m216, m217, m218, m219, m220, m221, m222, m223, m224, m225, m22' +
-    '6, m227, m228, m229, m230, m231, m232, m233, m234, m235, m236, m237, m238, m239, m240, m241, m242, m243, m244, m245, m246, m247, m248, m249, m250, m251, m252, m253, m254, m255, m25' +
-    '6, m257, m258, m259, m260, m261, m262, m263, m264, m265, m266, m267, m268, m269, m270, m271, m272, m273, m274, m275, m276, m277, m278, m279, m280, m281, m282, m283, m284, m285, m28' +
-    '6, m287, m288, m289, m290, m291, m292, m293, m294, m295, m296, m297, m298, m299);' + #10 + 'var x: TB;' + #10 + 'begin' + #10 + 'x := m299; RI(Ord(x));' + #10 + 'end.', '299');
+  T('names of 300 members', 'type TB = (m0,' + #10 + 'm1,' + #10 + 'm2,' + #10 + 'm3,' + #10 + 'm4,' + #10 + 'm5,' + #10 + 'm6,' + #10 + 'm7,' + #10 + 'm8,' + #10 + 'm9,' + #10 + 'm10,' + #10 + 'm11,' + #10 + 'm12,' + #10 + 'm13,' +
+    #10 + 'm14,' + #10 + 'm15,' + #10 + 'm16,' + #10 + 'm17,' + #10 + 'm18,' + #10 + 'm19,' + #10 + 'm20,' + #10 + 'm21,' + #10 + 'm22,' + #10 + 'm23,' + #10 + 'm24,' + #10 + 'm25,' + #10 + 'm26,' + #10 +
+    'm27,' + #10 + 'm28,' + #10 + 'm29,' + #10 + 'm30,' + #10 + 'm31,' + #10 + 'm32,' + #10 + 'm33,' + #10 + 'm34,' + #10 + 'm35,' + #10 + 'm36,' + #10 + 'm37,' + #10 + 'm38,' + #10 + 'm39,' + #10 + 'm40,' +
+    #10 + 'm41,' + #10 + 'm42,' + #10 + 'm43,' + #10 + 'm44,' + #10 + 'm45,' + #10 + 'm46,' + #10 + 'm47,' + #10 + 'm48,' + #10 + 'm49,' + #10 + 'm50,' + #10 + 'm51,' + #10 + 'm52,' + #10 + 'm53,' + #10 +
+    'm54,' + #10 + 'm55,' + #10 + 'm56,' + #10 + 'm57,' + #10 + 'm58,' + #10 + 'm59,' + #10 + 'm60,' + #10 + 'm61,' + #10 + 'm62,' + #10 + 'm63,' + #10 + 'm64,' + #10 + 'm65,' + #10 + 'm66,' + #10 + 'm67,' +
+    #10 + 'm68,' + #10 + 'm69,' + #10 + 'm70,' + #10 + 'm71,' + #10 + 'm72,' + #10 + 'm73,' + #10 + 'm74,' + #10 + 'm75,' + #10 + 'm76,' + #10 + 'm77,' + #10 + 'm78,' + #10 + 'm79,' + #10 + 'm80,' + #10 +
+    'm81,' + #10 + 'm82,' + #10 + 'm83,' + #10 + 'm84,' + #10 + 'm85,' + #10 + 'm86,' + #10 + 'm87,' + #10 + 'm88,' + #10 + 'm89,' + #10 + 'm90,' + #10 + 'm91,' + #10 + 'm92,' + #10 + 'm93,' + #10 + 'm94,' +
+    #10 + 'm95,' + #10 + 'm96,' + #10 + 'm97,' + #10 + 'm98,' + #10 + 'm99,' + #10 + 'm100,' + #10 + 'm101,' + #10 + 'm102,' + #10 + 'm103,' + #10 + 'm104,' + #10 + 'm105,' + #10 + 'm106,' + #10 + 'm107,' +
+    #10 + 'm108,' + #10 + 'm109,' + #10 + 'm110,' + #10 + 'm111,' + #10 + 'm112,' + #10 + 'm113,' + #10 + 'm114,' + #10 + 'm115,' + #10 + 'm116,' + #10 + 'm117,' + #10 + 'm118,' + #10 + 'm119,' + #10 +
+    'm120,' + #10 + 'm121,' + #10 + 'm122,' + #10 + 'm123,' + #10 + 'm124,' + #10 + 'm125,' + #10 + 'm126,' + #10 + 'm127,' + #10 + 'm128,' + #10 + 'm129,' + #10 + 'm130,' + #10 + 'm131,' + #10 + 'm132,' +
+    #10 + 'm133,' + #10 + 'm134,' + #10 + 'm135,' + #10 + 'm136,' + #10 + 'm137,' + #10 + 'm138,' + #10 + 'm139,' + #10 + 'm140,' + #10 + 'm141,' + #10 + 'm142,' + #10 + 'm143,' + #10 + 'm144,' + #10 +
+    'm145,' + #10 + 'm146,' + #10 + 'm147,' + #10 + 'm148,' + #10 + 'm149,' + #10 + 'm150,' + #10 + 'm151,' + #10 + 'm152,' + #10 + 'm153,' + #10 + 'm154,' + #10 + 'm155,' + #10 + 'm156,' + #10 + 'm157,' +
+    #10 + 'm158,' + #10 + 'm159,' + #10 + 'm160,' + #10 + 'm161,' + #10 + 'm162,' + #10 + 'm163,' + #10 + 'm164,' + #10 + 'm165,' + #10 + 'm166,' + #10 + 'm167,' + #10 + 'm168,' + #10 + 'm169,' + #10 +
+    'm170,' + #10 + 'm171,' + #10 + 'm172,' + #10 + 'm173,' + #10 + 'm174,' + #10 + 'm175,' + #10 + 'm176,' + #10 + 'm177,' + #10 + 'm178,' + #10 + 'm179,' + #10 + 'm180,' + #10 + 'm181,' + #10 + 'm182,' +
+    #10 + 'm183,' + #10 + 'm184,' + #10 + 'm185,' + #10 + 'm186,' + #10 + 'm187,' + #10 + 'm188,' + #10 + 'm189,' + #10 + 'm190,' + #10 + 'm191,' + #10 + 'm192,' + #10 + 'm193,' + #10 + 'm194,' + #10 +
+    'm195,' + #10 + 'm196,' + #10 + 'm197,' + #10 + 'm198,' + #10 + 'm199,' + #10 + 'm200,' + #10 + 'm201,' + #10 + 'm202,' + #10 + 'm203,' + #10 + 'm204,' + #10 + 'm205,' + #10 + 'm206,' + #10 + 'm207,' +
+    #10 + 'm208,' + #10 + 'm209,' + #10 + 'm210,' + #10 + 'm211,' + #10 + 'm212,' + #10 + 'm213,' + #10 + 'm214,' + #10 + 'm215,' + #10 + 'm216,' + #10 + 'm217,' + #10 + 'm218,' + #10 + 'm219,' + #10 +
+    'm220,' + #10 + 'm221,' + #10 + 'm222,' + #10 + 'm223,' + #10 + 'm224,' + #10 + 'm225,' + #10 + 'm226,' + #10 + 'm227,' + #10 + 'm228,' + #10 + 'm229,' + #10 + 'm230,' + #10 + 'm231,' + #10 + 'm232,' +
+    #10 + 'm233,' + #10 + 'm234,' + #10 + 'm235,' + #10 + 'm236,' + #10 + 'm237,' + #10 + 'm238,' + #10 + 'm239,' + #10 + 'm240,' + #10 + 'm241,' + #10 + 'm242,' + #10 + 'm243,' + #10 + 'm244,' + #10 +
+    'm245,' + #10 + 'm246,' + #10 + 'm247,' + #10 + 'm248,' + #10 + 'm249,' + #10 + 'm250,' + #10 + 'm251,' + #10 + 'm252,' + #10 + 'm253,' + #10 + 'm254,' + #10 + 'm255,' + #10 + 'm256,' + #10 + 'm257,' +
+    #10 + 'm258,' + #10 + 'm259,' + #10 + 'm260,' + #10 + 'm261,' + #10 + 'm262,' + #10 + 'm263,' + #10 + 'm264,' + #10 + 'm265,' + #10 + 'm266,' + #10 + 'm267,' + #10 + 'm268,' + #10 + 'm269,' + #10 +
+    'm270,' + #10 + 'm271,' + #10 + 'm272,' + #10 + 'm273,' + #10 + 'm274,' + #10 + 'm275,' + #10 + 'm276,' + #10 + 'm277,' + #10 + 'm278,' + #10 + 'm279,' + #10 + 'm280,' + #10 + 'm281,' + #10 + 'm282,' +
+    #10 + 'm283,' + #10 + 'm284,' + #10 + 'm285,' + #10 + 'm286,' + #10 + 'm287,' + #10 + 'm288,' + #10 + 'm289,' + #10 + 'm290,' + #10 + 'm291,' + #10 + 'm292,' + #10 + 'm293,' + #10 + 'm294,' + #10 +
+    'm295,' + #10 + 'm296,' + #10 + 'm297,' + #10 + 'm298,' + #10 + 'm299);' + #10 + 'var x: TB;' + #10 + 'begin' + #10 + 'x := m299; RI(Ord(x));' + #10 + 'end.', '299');
   T('names boolean as an enumeration', 'var b: Boolean;' + #10 + 'begin' + #10 + 'b := True; RI(Ord(b)); RB(Succ(False)); RB(Pred(True));' + #10 + 'end.', '1,T,F');
   T('names boolean high and low', 'begin' + #10 + 'RB(Low(Boolean)); RB(High(Boolean));' + #10 + 'end.', '#C:ecTypeMismatch@2:17');
   T('names alias', 'type TI = Integer;' + #10 + 'var x: TI;' + #10 + 'begin' + #10 + 'x := 1; RI(x);' + #10 + 'end.', '1');
@@ -331,6 +379,9 @@ begin
   T('names member as a constant', 'const a = 1;' + #10 + 'type TE = (a, b);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:12');
   T('names member as a routine', 'procedure a;' + #10 + 'begin' + #10 + 'end;' + #10 + 'type TE = (a, b);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@4:12');
   T('names member as another member', 'type TE = (a, b);' + #10 + '  TF = (b, c);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:9');
+end;
+procedure GenSec_lang_type_300;
+begin
   T('names member with a value', 'type TE = (a = 1, b = 5);' + #10 + 'begin' + #10 + 'RI(Ord(b));' + #10 + 'end.', '#C:ecCloseRoundExpected@1:14');
   T('names member as a keyword', 'type TE = (begin, b);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:12');
   T('names empty', 'type TE = ();' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:12');
@@ -342,9 +393,6 @@ begin
   T('names type in another block twice', 'type T = Integer;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:6');
   T('names type as a variable', 'var T: Integer;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:6');
   T('names type as a constant', 'const T = 1;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:6');
-end;
-procedure GenSec_lang_type_300;
-begin
   T('names type as a routine', 'procedure T;' + #10 + 'begin' + #10 + 'end;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@4:6');
   T('names variable as a type', 'type T = Byte;' + #10 + 'var T: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
   T('names constant as a type', 'type T = Byte;' + #10 + 'const T = 1;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:7');
@@ -636,6 +684,9 @@ begin
   T('class a statement of a member value', 'var o: TStringList;' + #10 + 'begin' + #10 + 'o := TStringList.Create; o.Count; o.Free; RI(1);' + #10 + 'end.', '1');
   T('class free twice is not the compiler''s business', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o.Free; RI(1);' + #10 + 'end.', '1');
   T('class string to an object', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := ''a'';' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_lang_type_600;
+begin
   T('class integer to an object', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := 1;' + #10 + 'end.', {$IFDEF CPUX64}'#C:ecTypeMismatch@3:7'{$ELSE}'?'{$ENDIF});
   T('class object to an integer', 'var o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'o := nil; i := o;' + #10 + 'end.', {$IFDEF CPUX64}'#C:ecTypeMismatch@3:17'{$ELSE}'?'{$ENDIF});
   T('class case over objects', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; case o of nil: RI(1); else RI(2); end;' + #10 + 'end.', '1');
@@ -649,9 +700,6 @@ begin
   T('interface nil', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
   T('interface assigned', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'RB(Assigned(i));' + #10 + 'end.', 'F');
   T('interface compare two', 'var i, j: IUnknown;' + #10 + 'begin' + #10 + 'RB(i = j);' + #10 + 'end.', 'T');
-end;
-procedure GenSec_lang_type_600;
-begin
   T('interface declared', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure Bar; stdcall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
   T('interface method types', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; function B: Integer; stdcall; procedure C(x: Integer; var y: string; const z: Dou' +
     'ble; out w: Byte); cdecl; function D(a, b: Integer): string; pascal; procedure E; register; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
@@ -701,6 +749,8 @@ begin
     'end.', 'T');
   K('BUG: a method of a script''s interface without a calling convention does not compile: ParseMethodExCC restores the parser to its semicolon, the token after it stays current'); T('interface other token behind', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(x: Integer); end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
   K('BUG: a keyword after the period of an interface finds IUnknown''s nameless dummy method, the call compiles and at run time never ends'); M('interface a keyword as a member', 'var i: IUnknown;' + #10 + 'begin' + #10 + '  i.begin;' + #10 + 'end.', 'ecUnknownIdentifier@3:5');
+  T('interface safecall on its own line', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 +
+    'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
 end;
 procedure GenSec_lang_type;
 begin
