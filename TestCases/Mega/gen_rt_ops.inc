@@ -1901,8 +1901,28 @@ begin
   T('minus Variant', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 5; v := -v; RS(v);' + #10 + 'end.', '-5');
   T('not Variant', 'var v: Variant; i: Integer;' + #10 + 'begin' + #10 + 'i := 5; v := i; v := not v; RS(v);' + #10 + 'end.', '-6');
   T('not Variant Boolean', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := True; v := not v; RB(v);' + #10 + 'end.', 'F');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER300}
+{$IFNDEF VER310}
+{$IFNDEF VER320}
   T('minus Variant string', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := ''x''; v := -v;' + #10 + 'end.', '#R:ErTypeMismatch');
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER300}
+{$IFNDEF VER310}
+{$IFNDEF VER320}
   T('not Variant string', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := ''x''; v := not v;' + #10 + 'end.', '#R:ErTypeMismatch');
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
   T('try except, none raised', 'begin' + #10 + 'try RN(''a''); except RN(''b''); end; RN(''c'');' + #10 + 'end.', 'a,c');
   T('try except, raised', 'procedure Boom;' + #10 + 'begin' + #10 + '  StrToInt(''x'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'try Boom; RN(''a''); except RN(''b''); end; RN(''c'');' + #10 + 'end.', 'b,c');
   T('try finally, none raised', 'begin' + #10 + 'try RN(''a''); finally RN(''b''); end; RN(''c'');' + #10 + 'end.', 'a,b,c');

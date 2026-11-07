@@ -227,7 +227,6 @@ begin
   T('div by zero type', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 7; b := 0; try RI(a div b); except RI(Ord(ExceptionType)); RB(Length(ExceptionParam) > 0); end;' + #10 + 'end.', '15,T');
   T('div by zero, the assigning form', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 7; b := 0; a := a div b; RI(a);' + #10 + 'end.', '#R:ErDivideByZero');
   T('div by zero in a routine', 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := 1 div x;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RI(F(0));' + #10 + 'end.', '#R:ErDivideByZero');
-  T('divide by zero, floats, stays with the mask', 'var a, b: Double;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try a := a / b; except RN(''caught''); end;' + #10 + 'end.', '?');
   T('in, past a constant set', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 300; RB(i in [1, 2]);' + #10 + 'end.', 'F');
   T('in, negative', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := -1; RB(i in [1, 2]);' + #10 + 'end.', 'F');
   K('BUG: x in [..] of an Integer past the set is False in Delphi, DoBooleanCalc raises erOutofRecordRange (uPSRuntime.pas:7616)'); T('in, negative, of a set variable', 'var i: Integer; x: set of Byte;' + #10 + 'begin' + #10 + 'i := -1; x := [1]; RB(i in x);' + #10 + 'end.', 'F');

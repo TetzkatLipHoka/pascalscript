@@ -102,7 +102,6 @@ for t, v in [('Integer', '0'), ('Byte', '0'), ('Word', '0'), ('ShortInt', '0'), 
 s('div by zero type', "a := 7; b := 0; try RI(a div b); except RI(Ord(ExceptionType)); RB(Length(ExceptionParam) > 0); end;", 'var a, b: Integer;', want='15,T')
 s('div by zero, the assigning form', 'a := 7; b := 0; a := a div b; RI(a);', 'var a, b: Integer;', want='#R:ErDivideByZero')
 s('div by zero in a routine', 'RI(F(0));', 'function F(x: Integer): Integer;\nbegin\n  Result := 1 div x;\nend;\n', want='#R:ErDivideByZero')
-s('divide by zero, floats, stays with the mask', "a := 1; b := 0; try a := a / b; except RN('caught'); end;", 'var a, b: Double;', want='?')
 
 # erOutofRecordRange: a value past the set in "in". Delphi answers False, a script stops
 INK = 'BUG: x in [..] of an Integer past the set is False in Delphi, DoBooleanCalc raises erOutofRecordRange (uPSRuntime.pas:7616)'

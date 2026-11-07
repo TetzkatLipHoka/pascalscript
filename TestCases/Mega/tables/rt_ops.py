@@ -243,8 +243,11 @@ for t, v in [('Single', '1.5'), ('Double', '1.5'), ('Extended', '1.5'), ('Curren
 n('minus Variant', 'v := 5; v := -v; RS(v);', 'var v: Variant;')
 n('not Variant', 'i := 5; v := i; v := not v; RS(v);', 'var v: Variant; i: Integer;')
 n('not Variant Boolean', 'v := True; v := not v; RB(v);', 'var v: Variant;')
-s('minus Variant string', "v := 'x'; v := -v;", 'var v: Variant;', want='#R:ErTypeMismatch')
-s('not Variant string', "v := 'x'; v := not v;", 'var v: Variant;', want='#R:ErTypeMismatch')
+# up to 10.2 Delphi itself loses the string of 'Variant(p^) := -Variant(p^)' when that raises, measured without the engine,
+# and that is the statement of uPSRuntime: the leak check would count it here. See Delphi_Eigenheiten.md
+VLEAK = ['!VER150', '!VER200', '!VER300', '!VER310', '!VER320']
+s('minus Variant string', "v := 'x'; v := -v;", 'var v: Variant;', want='#R:ErTypeMismatch', guard=VLEAK)
+s('not Variant string', "v := 'x'; v := not v;", 'var v: Variant;', want='#R:ErTypeMismatch', guard=VLEAK)
 
 # exception frames: cm_puexh, cm_poexh with each position. Delphi judges, StrToInt('x') is what raises
 BOOM = "procedure Boom;\nbegin\n  StrToInt('x');\nend;\n"

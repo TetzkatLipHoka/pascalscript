@@ -2820,6 +2820,9 @@ begin
     RtKeep(TBig);
     S.PushType(TBig);
     RB(S[0] = lFirst);
+    { one more of them: past a size, the chunks stop doubling }
+    S.PushType(TBig);
+    S.Pop;
     S.Pop;
     { what no memory holds leaves the stack as it was. On 64 bits it fits }
     try
