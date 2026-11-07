@@ -3,7 +3,7 @@ the default differs between the compilers, so every statement here sets it, in D
 the statements is judged by Delphi; an uncaught one has an expected value of its own, since Delphi's output is an exception class
 there and the script's an error code."""
 from megagen import A, S
-from ops_types import INTS, REALS, apply_known
+from ops_types import INTS, REALS, apply_known, huge
 
 SECTION = 'ops_float'
 COMP = 'CompOpsFloat'
@@ -71,8 +71,8 @@ TESTS += [
     A('Single from Int64', 'i := 9223372036854775807; s := i; RF(s);', 'var i: Int64; s: Single;'),
     A('Double from Int64', 'i := 9223372036854775807; s := i; RF(s);', 'var i: Int64; s: Double;'),
     A('Extended from Int64', 'i := 9223372036854775807; s := i; RF(s);', 'var i: Int64; s: Extended;'),
-    A('Double from UInt64', 'i := 18446744073709551615; s := i; RF(s);', 'var i: UInt64; s: Double;', guard='!VER150'),
-    A('Extended from UInt64', 'i := 18446744073709551615; s := i; RF(s);', 'var i: UInt64; s: Extended;', guard='!VER150'),
+    A('Double from UInt64', 'i := 18446744073709551615; s := i; RF(s);', 'var i: UInt64; s: Double;', guard=huge('18446744073709551615')),
+    A('Extended from UInt64', 'i := 18446744073709551615; s := i; RF(s);', 'var i: UInt64; s: Extended;', guard=huge('18446744073709551615')),
     A('Currency from Int64 small', 'i := 5000000000; s := i; RF(s);', 'var i: Int64; s: Currency;'),
     A('Currency exact', 'c := 0.0001; d := 3; RF(c * d); RF(c + c + c); d := 1000; c := c * d; RF(c);', 'var c, d: Currency;'),
     A('Currency round store', 'c := 0.0001; d := 0.5; e := c * d; RF(e); c := 1; d := 3; e := c / d; RF(e);', 'var c, d, e: Currency;'),
@@ -91,7 +91,7 @@ TESTS += [
     A('real compare cur', 'a := 1.5; b := 1.5; RB(a = b); RB(a <> b); RB(a < b); RB(b > a);', 'var a: Currency; b: Extended;'),
     A('int compare real', 'i := 1; d := 1.5; RB(i < d); RB(d > i); RB(i = d); RB(i <> d);', 'var i: Integer; d: Double;'),
     A('int64 compare real', 'i := 5000000000; d := 1.5; RB(i > d); RB(d < i); RB(i = d);', 'var i: Int64; d: Double;'),
-    A('uint64 compare real', 'i := 18446744073709551615; d := 1.5; RB(i > d); RB(d < i); RB(i = d);', 'var i: UInt64; d: Double;', guard='!VER150'),
+    A('uint64 compare real', 'i := 18446744073709551615; d := 1.5; RB(i > d); RB(d < i); RB(i = d);', 'var i: UInt64; d: Double;', guard=huge('18446744073709551615')),
 ]
 # an integer's division: uncaught it stops the script with this error, caught it is Delphi's too
 for t in INTS:

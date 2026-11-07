@@ -52,6 +52,8 @@ for st in ALL:
         vals = fill(st)
         if st == 'Variant' and dt == 'TE':
             vals = ['a := 1;', 'a := 2;']  # past an enumeration's range there is no telling
+        if st in ('Int64', 'UInt64') and dt == 'Currency':
+            vals = vals[2:]  # past Currency's range: it depends on the host's exception mask, see ops_float
         body = ' '.join(f'{f} b := a; {rep(dt, "b")}' for f in vals)
         if 'Variant' in (st, dt) and (st in OTHERS and dt in OTHERS):
             body = f"try {body} except RN('err'); end;"
@@ -64,7 +66,7 @@ for st in SCALARS:
             continue
         decl = RV_DECL + ' ' if dt == 'Variant' else ''
         decl += f'procedure P(var d: {dt}; const s: {st}); begin d := s; end; var a: {st}; b: {dt};'
-        body = ' '.join(f'{f} P(b, a); {rep(dt, "b")}' for f in fill(st))
+        body = ' '.join(f'{f} P(b, a); {rep(dt, "b")}' for f in (fill(st)[2:] if st in ('Int64', 'UInt64') and dt == 'Currency' else fill(st)))
         TESTS.append(A(f'byref {st} to {dt}', body, decl, guard=gflags(st)))
 
 # a by-value parameter and a function's result
@@ -74,7 +76,7 @@ for st in SCALARS:
             continue
         decl = RV_DECL + ' ' if dt == 'Variant' else ''
         decl += f'function F(s: {st}): {dt}; begin Result := s; end; var a: {st};'
-        body = ' '.join(f'{f} {rep(dt, "F(a)")}' for f in fill(st))
+        body = ' '.join(f'{f} {rep(dt, "F(a)")}' for f in (fill(st)[2:] if st in ('Int64', 'UInt64') and dt == 'Currency' else fill(st)))
         TESTS.append(A(f'param {st} to {dt}', body, decl, guard=gflags(st)))
 
 # the places: a record's field, an array's element by a constant and by each integer type, nested, through var

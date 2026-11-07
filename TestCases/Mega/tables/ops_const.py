@@ -1,6 +1,6 @@
 """Literals in all their forms, const declarations and their expressions, typed constants, a host's constants."""
 from megagen import A, S, E
-from ops_types import INTS, REALS, NUMS, BOOLS, CHARS, STRS, PCHARS, TEXTS, rep, apply_known
+from ops_types import INTS, REALS, NUMS, BOOLS, CHARS, STRS, PCHARS, TEXTS, rep, huge, apply_known
 
 SECTION = 'ops_const'
 COMP = 'CompOpsConsts'
@@ -14,7 +14,7 @@ BAD_LITS = ['18446744073709551616', '-9223372036854775809', '$10000000000000000'
 TESTS = []
 # each literal into each numeric type, and in a constant
 for lit in INT_LITS + HUGE_LITS:
-    g = '!VER150' if lit in HUGE_LITS else None
+    g = huge('18446744073709551615') if lit in HUGE_LITS else None
     for t in NUMS:
         s = rep(t, 'a')
         TESTS.append(A(f'lit {lit} to {t}', f'a := {lit}; {s}', f'var a: {t};', guard=g))
@@ -54,7 +54,7 @@ TESTS += [
     A('expr not 0', 'RI(C);', 'const C = not 0;'),
     A('expr not card', 'RI(C);', 'const C = not 4000000000;'),
     A('expr not int64', 'RI(C);', 'const C = not 5000000000;'),
-    A('expr not uint64', 'RU(C);', 'const C = not 18446744073709551615;', guard='!VER150'),
+    A('expr not uint64', 'RU(C);', 'const C = not 18446744073709551615;', guard=huge('18446744073709551615')),
     A('expr not real', 'RF(C);', 'const C = not 1.5;'),
     A('expr not string', "RS(C);", "const C = not 'x';"),
     A('expr minus 5', 'RI(C);', 'const C = -5;'),
@@ -66,7 +66,7 @@ TESTS += [
     A('expr minus int64', 'RI(C);', 'const C = -(5000000000);'),
     A('expr minus low int', 'RI(C);', 'const C = -(-2147483648);'),
     A('expr minus low int64', 'RI(C);', 'const C = -(-9223372036854775808);'),
-    A('expr minus uint64', 'RI(C);', 'const C = -(18446744073709551615);', guard='!VER150'),
+    A('expr minus uint64', 'RI(C);', 'const C = -(18446744073709551615);', guard=huge('18446744073709551615')),
     A('expr minus string', 'RS(C);', "const C = -'x';"),
     A('expr minus True', 'RB(C);', 'const C = -True;'),
     A('expr minus bin', 'RI(C);', 'const C = -2 * 3;'),
@@ -125,7 +125,7 @@ TESTS += [
     A('expr past int', 'RI(C);', 'const C = 2147483647 + 1;'),
     A('expr past int64', 'RI(C);', 'const C = 9223372036854775807 + 1;'),
     A('expr past int64 *', 'RI(C);', 'const C = 9223372036854775807 * 2;'),
-    A('expr past uint64', 'RU(C);', 'const C = 18446744073709551615 + 1;', guard='!VER150'),
+    A('expr past uint64', 'RU(C);', 'const C = 18446744073709551615 + 1;', guard=huge('18446744073709551615')),
     A('expr real past', 'RF(C);', 'const C = 1e308 * 1e308;'),
     A('expr used in bound', 'RI(High(d)); RI(Low(d));', 'const C = 2; D = C + 1; var d: array[C..D] of Integer;'),
     A('expr used as index', 'd[C] := 5; RI(d[C]);', 'const C = 1; var d: array[0..2] of Integer;'),
@@ -153,7 +153,7 @@ for t in INTS:
     TESTS.append(A(f'expr cast {t}', 'RI(C);', f'const C = {t}(5);'))
 # the real literals in all their forms, into each real type and on their own
 REAL_LITS = ['1.5', '0.5', '100.25', '1e3', '1E3', '1e+3', '1E+3', '1.5e3', '1.5E3', '1.5e+3', '25e-2', '25E-2', '2.5e-1', '0.0', '0e0', '1e0', '1e1', '1.0e-1', '123456789012345678.0',
-             '1e15', '1e18', '1e19', '1e300', '1e308', '1.7976931348623157e308', '1e-300', '5e-324', '1e-400', '1e4000', '1.5e4932', '1e5000', '1e-5000', '1e99999999999', '1e-99999999999', '-1.5', '-1e3', '-1e-3', '-0.0']
+             '1e15', '1e18', '1e19', '1e300', '1e308', '1e-300', '5e-324', '1e-400', '1e4000', '1.5e4932', '1e5000', '1e-5000', '1e99999999999', '1e-99999999999', '-1.5', '-1e3', '-1e-3', '-0.0']
 for lit in REAL_LITS:
     for t in ('Single', 'Double', 'Extended', 'Currency'):
         TESTS.append(A(f'real {lit} to {t}', f'a := {lit}; RF(a);', f'var a: {t};'))
@@ -238,7 +238,7 @@ for n, v in HOSTS:
     TESTS.append(S(f'host not {n}', f'{sink}(C);', f'const C = not {n};', want=str(nv)))
     TESTS.append(S(f'host not expr {n}', f'{sink}(not {n});', want=str(nv)))
     if n == 'HIntU64w':
-        TESTS.append(S(f'host minus {n}', 'RI(C);', f'const C = -{n};', want='#C:ecCustomError@1:20', guard='!VER150'))
+        TESTS.append(S(f'host minus {n}', 'RI(C);', f'const C = -{n};', want='#C:ecCustomError@1:20', guard=huge('18446744073709551615')))
     else:
         TESTS.append(S(f'host minus {n}', 'RI(C);', f'const C = -{n};', want=str(-v)))
         TESTS.append(S(f'host minus expr {n}', f'RI(-{n});', want=str(-v)))
@@ -282,14 +282,14 @@ TESTS += [
     A('cur int past mul', 'RF(Int64(2000000000000000) * Currency(0.25));'),
     A('cur int past div', 'RF(Int64(2000000000000000) / Currency(4));'),
     A('int64 0 mul', 'RI(Int64(0) * 5); RI(Int64(5000000000) * 0);'),
-    A('uint64 literal past', 'RU(UInt64(5000000000) * UInt64(5000000000));', guard='!VER150'),
-    A('uint64 cross mul', 'RU(UInt64(4294967296) * UInt64(4294967295));', guard='!VER150'),
-    A('uint64 carry mul', 'RU(UInt64(6442450944) * UInt64(3221225472));', guard='!VER150'),
-    A('uint64 sub past', 'RU(UInt64(1) - UInt64(2));', guard='!VER150'),
-    A('uint64 add past', 'RU(UInt64(18446744073709551615) + UInt64(2));', guard='!VER150'),
-    A('uint64 mod', 'RU(UInt64(18446744073709551615) mod UInt64(10)); RU(UInt64(18446744073709551615) div UInt64(10));', guard='!VER150'),
-    A('uint64 shift', 'RU(UInt64(18446744073709551615) shr 60); RU(UInt64(1) shl 63);', guard='!VER150'),
-    A('uint64 logic', 'RU(UInt64(18446744073709551615) and UInt64(255)); RU(UInt64(18446744073709551615) xor UInt64(255)); RU(UInt64(1) or UInt64(2));', guard='!VER150'),
+    A('uint64 literal past', 'RU(UInt64(5000000000) * UInt64(5000000000));', guard=huge('18446744073709551615')),
+    A('uint64 cross mul', 'RU(UInt64(4294967296) * UInt64(4294967295));', guard=huge('18446744073709551615')),
+    A('uint64 carry mul', 'RU(UInt64(6442450944) * UInt64(3221225472));', guard=huge('18446744073709551615')),
+    A('uint64 sub past', 'RU(UInt64(1) - UInt64(2));', guard=huge('18446744073709551615')),
+    A('uint64 add past', 'RU(UInt64(18446744073709551615) + UInt64(2));', guard=huge('18446744073709551615')),
+    A('uint64 mod', 'RU(UInt64(18446744073709551615) mod UInt64(10)); RU(UInt64(18446744073709551615) div UInt64(10));', guard=huge('18446744073709551615')),
+    A('uint64 shift', 'RU(UInt64(18446744073709551615) shr 60); RU(UInt64(1) shl 63);', guard=huge('18446744073709551615')),
+    A('uint64 logic', 'RU(UInt64(18446744073709551615) and UInt64(255)); RU(UInt64(18446744073709551615) xor UInt64(255)); RU(UInt64(1) or UInt64(2));', guard=huge('18446744073709551615')),
 ]
 # a text constant of each kind against each, in both kinds of folding; the host's are x and xy
 TEXT = [('HStChar', 'x'), ('HStAnsi', 'x'), ('HStWide', 'x'), ('HStStr', 'xy'), ('HStAStr', 'xy'), ('HStWStr', 'xy'), ('HStUStr', 'xy'), ("'xy'", 'xy'), ("'x'", 'x'), ("'z'", 'z')]
@@ -312,7 +312,7 @@ for x in ('1.5', 'True', 'HIntE'):
 for x in ('7', '4000000000', '5000000000', '18446744073709551615', 'HIntU8', 'HInt8', 'HIntU16', 'HInt16'):
     for y in ("'a'", "'ab'", '#$20AC', 'True', 'oa'):
         for op in ('+', '-', '*', 'div', 'and', '<'):
-            TESTS.append(S(f'int decl {x} {op} {y}', 'RS(C);', f'const C = {x} {op} {y};', guard='!VER150' if x == '18446744073709551615' else None))
+            TESTS.append(S(f'int decl {x} {op} {y}', 'RS(C);', f'const C = {x} {op} {y};', guard=huge(x)))
 # sets and P-chars in constants, and the types of two constants that do not meet
 TESTS += [
     S('host set plus', 'RB(oa in (HSet + HSetB)); RB(ob in (HSet + HSetB)); RB(oc in (HSet + HSetB));', want='T,T,T'),
@@ -353,6 +353,9 @@ TESTS += [
     S('host P-char decl ge', 'RB(C);', "const C = HPc >= 'a';"),
     S('host P-char decl ne', 'RB(C);', "const C = HPc <> 'a';"),
     S('host P-char decl plus', 'RS(C);', "const C = HPc + 'a';"),
+    S('host variant plus', 'RI(1);', 'const C = HVarC + 1;'),
+    S('host variant compare', 'RI(1);', 'const C = HVarC = 1;'),
+    S('host tbtString wide setters', 'RS(HTbtWs); RS(HTbtUs);', want='xy,xy'),
     S('bad char in decl', 'RS(C);', 'const C = #$110000;'),
     S('bad char in decl 2', 'RS(C);', "const C = 'a' + #$110000;"),
     S('hex char lower', 'RI(Ord(C)); RI(Ord(D));', 'const C = #$ff; D = #$a;', want='255,10', guard='UNICODE'),

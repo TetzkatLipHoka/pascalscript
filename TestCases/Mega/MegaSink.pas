@@ -63,8 +63,8 @@ end;
 
 procedure RF(v: Extended);
 begin
-  { locale independent, and rounded where the platforms' Extended differ least }
-  Add(StringReplace(FloatToStrF(v, ffGeneral, 15, 0), ',', '.', []));
+  { locale independent, and rounded where the platforms' Extended differ least; Free Pascal writes +Inf and Nan }
+  Add(UpperCase(StringReplace(StringReplace(FloatToStrF(v, ffGeneral, 15, 0), ',', '.', []), '+Inf', 'INF', [])));
 end;
 
 procedure RS(const s: string);

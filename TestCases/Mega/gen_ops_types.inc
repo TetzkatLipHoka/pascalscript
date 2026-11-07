@@ -27,12 +27,19 @@ begin
   T('Integer mid', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -100000; RI(a);' + #10 + 'end.', '-100000');
   T('Integer zero', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 0; RI(a);' + #10 + 'end.', '0');
   T('Int64 lo', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '-9223372036854775808');
+end;
+procedure GenSec_ops_types_25;
+begin
   T('Int64 hi', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a);' + #10 + 'end.', '9223372036854775807');
   T('Int64 mid', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 5000000000; RI(a);' + #10 + 'end.', '5000000000');
   T('Int64 zero', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 0; RI(a);' + #10 + 'end.', '0');
   T('UInt64 lo', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 1; RU(a);' + #10 + 'end.', '1');
 {$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER200}
   T('UInt64 hi', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 18446744073709551615; RU(a);' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$ENDIF}
 {$ENDIF}
   T('UInt64 mid', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 5000000000; RU(a);' + #10 + 'end.', '5000000000');
   T('UInt64 zero', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 0; RU(a);' + #10 + 'end.', '0');
@@ -54,6 +61,9 @@ begin
   T('Extended zero', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 0; RF(a);' + #10 + 'end.', '0');
   T('Currency lo', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
   T('Currency hi', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a);' + #10 + 'end.', '1048576.25');
+end;
+procedure GenSec_ops_types_50;
+begin
   T('Currency mid', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.25; RF(a);' + #10 + 'end.', '0.25');
   T('Currency zero', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0; RF(a);' + #10 + 'end.', '0');
   T('Byte past high', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; a := a + 1; RI(a);' + #10 + 'end.', '0');
@@ -79,6 +89,9 @@ begin
   T('Cardinal past high', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; a := a + 1; RI(a);' + #10 + 'end.', '0');
   T('Cardinal below low', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; a := a - 2; RI(a);' + #10 + 'end.', '4294967295');
   T('Cardinal Inc Dec', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; Inc(a); RI(a); Dec(a); RI(a);' + #10 + 'end.', '100001,100000');
+end;
+procedure GenSec_ops_types_75;
+begin
   T('Cardinal Inc by', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:23');
   T('Cardinal Low High', 'begin' + #10 + 'RI(Low(Cardinal)); RI(High(Cardinal));' + #10 + 'end.', '#C:ecTypeMismatch@2:18');
   T('Integer past high', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; a := a + 1; RI(a);' + #10 + 'end.', '-2147483648');
@@ -92,13 +105,21 @@ begin
   T('Int64 Inc by', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 5000000000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:27');
   T('Int64 Low High', 'begin' + #10 + 'RI(Low(Int64)); RI(High(Int64));' + #10 + 'end.', '#C:ecTypeMismatch@2:15');
 {$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER200}
   T('UInt64 past high', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 18446744073709551615; a := a + 1; RU(a);' + #10 + 'end.', '0');
 {$ENDIF}
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
   T('UInt64 below low', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 1; a := a - 2; RU(a);' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
   T('UInt64 Inc Dec', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 5000000000; Inc(a); RU(a); Dec(a); RU(a);' + #10 + 'end.', '5000000001,5000000000');
   T('UInt64 Inc by', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 5000000000; Inc(a, 2); RU(a); Dec(a, 3); RU(a);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:27');
 {$IFNDEF VER150}
+{$IFNDEF VER200}
   T('UInt64 Low High', 'begin' + #10 + 'RU(Low(UInt64)); RU(High(UInt64));' + #10 + 'end.', '#C:ecTypeMismatch@2:16');
+{$ENDIF}
 {$ENDIF}
   T('NativeInt past high', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483647; a := a + 1; RI(a);' + #10 + 'end.', {$IFDEF CPUX64}'2147483648'{$ELSE}'-2147483648'{$ENDIF});
   T('NativeInt below low', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := -2147483648; a := a - 2; RI(a);' + #10 + 'end.', {$IFDEF CPUX64}'-2147483650'{$ELSE}'2147483646'{$ENDIF});
@@ -108,6 +129,9 @@ begin
   T('Boolean values', 'var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));' + #10 + 'end.', 'T,F,T,1');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('ByteBool values', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));' + #10 + 'end.', 'T,F,T,255');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('WordBool values', 'var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));' + #10 + 'end.', 'T,F,T,65535');
+end;
+procedure GenSec_ops_types_100;
+begin
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('LongBool values', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));' + #10 + 'end.', 'T,F,T,-1');
   T('Char values', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Ord(a)); a := #0; RI(Ord(a)); a := #127; RI(Ord(a));' + #10 + 'end.', '65,0,127');
   T('AnsiChar values', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Ord(a)); a := #0; RI(Ord(a)); a := #127; RI(Ord(a));' + #10 + 'end.', '65,0,127');
@@ -123,4 +147,8 @@ end;
 procedure GenSec_ops_types;
 begin
   GenSec_ops_types_0;
+  GenSec_ops_types_25;
+  GenSec_ops_types_50;
+  GenSec_ops_types_75;
+  GenSec_ops_types_100;
 end;

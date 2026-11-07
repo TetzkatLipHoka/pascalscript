@@ -736,3 +736,1278 @@ var-slash	ops_variant.vv str / big
 var-slash	ops_variant.vv str / empty
 var-slash	ops_variant.vv str / int
 var-slash	ops_variant.vv str / real
+guard:!VER300	ops_arith.cc0 Integer div UInt64
+guard:UNICODE	ops_arith.cc0 Integer div UInt64
+guard:!VER300	ops_arith.cc0 Integer mod UInt64
+guard:UNICODE	ops_arith.cc0 Integer mod UInt64
+guard:!VER300	ops_arith.cc0 ShortInt div UInt64
+guard:UNICODE	ops_arith.cc0 ShortInt div UInt64
+guard:!VER300	ops_arith.cc0 SmallInt div UInt64
+guard:UNICODE	ops_arith.cc0 SmallInt div UInt64
+guard:!VER300	ops_arith.cc0 SmallInt mod UInt64
+guard:UNICODE	ops_arith.cc0 SmallInt mod UInt64
+guard:!VER200	ops_arith.cc0 UInt64 shl Byte
+guard:!VER200	ops_arith.cc0 UInt64 shl Cardinal
+guard:!VER200	ops_arith.cc0 UInt64 shl Currency
+guard:!VER200	ops_arith.cc0 UInt64 shl Double
+guard:!VER200	ops_arith.cc0 UInt64 shl Extended
+guard:!VER200	ops_arith.cc0 UInt64 shl Int64
+guard:!VER200	ops_arith.cc0 UInt64 shl Integer
+guard:!VER200	ops_arith.cc0 UInt64 shl ShortInt
+guard:!VER200	ops_arith.cc0 UInt64 shl Single
+guard:!VER200	ops_arith.cc0 UInt64 shl SmallInt
+guard:!VER200	ops_arith.cc0 UInt64 shl UInt64
+guard:!VER200	ops_arith.cc0 UInt64 shl Word
+guard:!VER200	ops_arith.cc0 UInt64 shr Byte
+guard:!VER200	ops_arith.cc0 UInt64 shr Cardinal
+guard:!VER200	ops_arith.cc0 UInt64 shr Currency
+guard:!VER200	ops_arith.cc0 UInt64 shr Double
+guard:!VER200	ops_arith.cc0 UInt64 shr Extended
+guard:!VER200	ops_arith.cc0 UInt64 shr Int64
+guard:!VER200	ops_arith.cc0 UInt64 shr Integer
+guard:!VER200	ops_arith.cc0 UInt64 shr ShortInt
+guard:!VER200	ops_arith.cc0 UInt64 shr Single
+guard:!VER200	ops_arith.cc0 UInt64 shr SmallInt
+guard:!VER200	ops_arith.cc0 UInt64 shr UInt64
+guard:!VER200	ops_arith.cc0 UInt64 shr Word
+guard:!VER200	ops_arith.cc1 UInt64 * Byte
+guard:!VER200	ops_arith.cc1 UInt64 * Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 * Double
+guard:!VER200	ops_arith.cc1 UInt64 * Extended
+guard:!VER200	ops_arith.cc1 UInt64 * Int64
+guard:!VER200	ops_arith.cc1 UInt64 * Integer
+guard:!VER200	ops_arith.cc1 UInt64 * ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 * SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 * UInt64
+guard:!VER200	ops_arith.cc1 UInt64 * Word
+guard:!VER200	ops_arith.cc1 UInt64 + Byte
+guard:!VER200	ops_arith.cc1 UInt64 + Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 + Double
+guard:!VER200	ops_arith.cc1 UInt64 + Extended
+guard:!VER200	ops_arith.cc1 UInt64 + Int64
+guard:!VER200	ops_arith.cc1 UInt64 + Integer
+guard:!VER200	ops_arith.cc1 UInt64 + ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 + SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 + UInt64
+guard:!VER200	ops_arith.cc1 UInt64 + Word
+guard:!VER200	ops_arith.cc1 UInt64 - Byte
+guard:!VER200	ops_arith.cc1 UInt64 - Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 - Double
+guard:!VER200	ops_arith.cc1 UInt64 - Extended
+guard:!VER200	ops_arith.cc1 UInt64 - Int64
+guard:!VER200	ops_arith.cc1 UInt64 - Integer
+guard:!VER200	ops_arith.cc1 UInt64 - ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 - SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 - UInt64
+guard:!VER200	ops_arith.cc1 UInt64 - Word
+guard:!VER200	ops_arith.cc1 UInt64 / Double
+guard:!VER200	ops_arith.cc1 UInt64 / Extended
+guard:!VER200	ops_arith.cc1 UInt64 < Byte
+guard:!VER200	ops_arith.cc1 UInt64 < Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 < Double
+guard:!VER200	ops_arith.cc1 UInt64 < Extended
+guard:!VER200	ops_arith.cc1 UInt64 < Int64
+guard:!VER200	ops_arith.cc1 UInt64 < Integer
+guard:!VER200	ops_arith.cc1 UInt64 < ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 < SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 < UInt64
+guard:!VER200	ops_arith.cc1 UInt64 < Word
+guard:!VER200	ops_arith.cc1 UInt64 <= Byte
+guard:!VER200	ops_arith.cc1 UInt64 <= Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 <= Double
+guard:!VER200	ops_arith.cc1 UInt64 <= Extended
+guard:!VER200	ops_arith.cc1 UInt64 <= Int64
+guard:!VER200	ops_arith.cc1 UInt64 <= Integer
+guard:!VER200	ops_arith.cc1 UInt64 <= ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 <= SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 <= UInt64
+guard:!VER200	ops_arith.cc1 UInt64 <= Word
+guard:!VER200	ops_arith.cc1 UInt64 <> Byte
+guard:!VER200	ops_arith.cc1 UInt64 <> Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 <> Double
+guard:!VER200	ops_arith.cc1 UInt64 <> Extended
+guard:!VER200	ops_arith.cc1 UInt64 <> Int64
+guard:!VER200	ops_arith.cc1 UInt64 <> Integer
+guard:!VER200	ops_arith.cc1 UInt64 <> ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 <> SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 <> UInt64
+guard:!VER200	ops_arith.cc1 UInt64 <> Word
+guard:!VER200	ops_arith.cc1 UInt64 = Byte
+guard:!VER200	ops_arith.cc1 UInt64 = Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 = Double
+guard:!VER200	ops_arith.cc1 UInt64 = Extended
+guard:!VER200	ops_arith.cc1 UInt64 = Int64
+guard:!VER200	ops_arith.cc1 UInt64 = Integer
+guard:!VER200	ops_arith.cc1 UInt64 = ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 = SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 = UInt64
+guard:!VER200	ops_arith.cc1 UInt64 = Word
+guard:!VER200	ops_arith.cc1 UInt64 > Byte
+guard:!VER200	ops_arith.cc1 UInt64 > Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 > Double
+guard:!VER200	ops_arith.cc1 UInt64 > Extended
+guard:!VER200	ops_arith.cc1 UInt64 > Int64
+guard:!VER200	ops_arith.cc1 UInt64 > Integer
+guard:!VER200	ops_arith.cc1 UInt64 > ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 > SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 > UInt64
+guard:!VER200	ops_arith.cc1 UInt64 > Word
+guard:!VER200	ops_arith.cc1 UInt64 >= Byte
+guard:!VER200	ops_arith.cc1 UInt64 >= Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 >= Double
+guard:!VER200	ops_arith.cc1 UInt64 >= Extended
+guard:!VER200	ops_arith.cc1 UInt64 >= Int64
+guard:!VER200	ops_arith.cc1 UInt64 >= Integer
+guard:!VER200	ops_arith.cc1 UInt64 >= ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 >= SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 >= UInt64
+guard:!VER200	ops_arith.cc1 UInt64 >= Word
+guard:!VER200	ops_arith.cc1 UInt64 and Byte
+guard:!VER200	ops_arith.cc1 UInt64 and Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 and Int64
+guard:!VER200	ops_arith.cc1 UInt64 and Integer
+guard:!VER200	ops_arith.cc1 UInt64 and ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 and SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 and UInt64
+guard:!VER200	ops_arith.cc1 UInt64 and Word
+guard:!VER200	ops_arith.cc1 UInt64 div Byte
+guard:!VER200	ops_arith.cc1 UInt64 div Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 div UInt64
+guard:!VER200	ops_arith.cc1 UInt64 div Word
+guard:!VER200	ops_arith.cc1 UInt64 mod Byte
+guard:!VER200	ops_arith.cc1 UInt64 mod Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 mod UInt64
+guard:!VER200	ops_arith.cc1 UInt64 mod Word
+guard:!VER200	ops_arith.cc1 UInt64 or Byte
+guard:!VER200	ops_arith.cc1 UInt64 or Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 or Int64
+guard:!VER200	ops_arith.cc1 UInt64 or Integer
+guard:!VER200	ops_arith.cc1 UInt64 or ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 or SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 or UInt64
+guard:!VER200	ops_arith.cc1 UInt64 or Word
+guard:!VER200	ops_arith.cc1 UInt64 xor Byte
+guard:!VER200	ops_arith.cc1 UInt64 xor Cardinal
+guard:!VER200	ops_arith.cc1 UInt64 xor Int64
+guard:!VER200	ops_arith.cc1 UInt64 xor Integer
+guard:!VER200	ops_arith.cc1 UInt64 xor ShortInt
+guard:!VER200	ops_arith.cc1 UInt64 xor SmallInt
+guard:!VER200	ops_arith.cc1 UInt64 xor UInt64
+guard:!VER200	ops_arith.cc1 UInt64 xor Word
+guard:!VER200	ops_arith.cur huge int compare
+guard:!VER200	ops_arith.cur var uint compare
+guard:!VER200	ops_arith.cv UInt64 * Byte
+guard:!VER200	ops_arith.cv UInt64 * Cardinal
+guard:!VER200	ops_arith.cv UInt64 * Double
+guard:!VER200	ops_arith.cv UInt64 * Extended
+guard:!VER200	ops_arith.cv UInt64 * Int64
+guard:!VER200	ops_arith.cv UInt64 * Integer
+guard:!VER200	ops_arith.cv UInt64 * ShortInt
+guard:!VER200	ops_arith.cv UInt64 * SmallInt
+guard:!VER200	ops_arith.cv UInt64 * UInt64
+guard:!VER200	ops_arith.cv UInt64 * Word
+guard:!VER200	ops_arith.cv UInt64 + Byte
+guard:!VER200	ops_arith.cv UInt64 + Cardinal
+guard:!VER200	ops_arith.cv UInt64 + Double
+guard:!VER200	ops_arith.cv UInt64 + Extended
+guard:!VER200	ops_arith.cv UInt64 + Int64
+guard:!VER200	ops_arith.cv UInt64 + Integer
+guard:!VER200	ops_arith.cv UInt64 + ShortInt
+guard:!VER200	ops_arith.cv UInt64 + SmallInt
+guard:!VER200	ops_arith.cv UInt64 + UInt64
+guard:!VER200	ops_arith.cv UInt64 + Word
+guard:!VER200	ops_arith.cv UInt64 - Byte
+guard:!VER200	ops_arith.cv UInt64 - Cardinal
+guard:!VER200	ops_arith.cv UInt64 - Double
+guard:!VER200	ops_arith.cv UInt64 - Extended
+guard:!VER200	ops_arith.cv UInt64 - Int64
+guard:!VER200	ops_arith.cv UInt64 - Integer
+guard:!VER200	ops_arith.cv UInt64 - ShortInt
+guard:!VER200	ops_arith.cv UInt64 - SmallInt
+guard:!VER200	ops_arith.cv UInt64 - UInt64
+guard:!VER200	ops_arith.cv UInt64 - Word
+guard:!VER200	ops_arith.cv UInt64 < Byte
+guard:!VER200	ops_arith.cv UInt64 < Cardinal
+guard:!VER200	ops_arith.cv UInt64 < Double
+guard:!VER200	ops_arith.cv UInt64 < Extended
+guard:!VER200	ops_arith.cv UInt64 < Int64
+guard:!VER200	ops_arith.cv UInt64 < Integer
+guard:!VER200	ops_arith.cv UInt64 < ShortInt
+guard:!VER200	ops_arith.cv UInt64 < SmallInt
+guard:!VER200	ops_arith.cv UInt64 < UInt64
+guard:!VER200	ops_arith.cv UInt64 < Word
+guard:!VER200	ops_arith.cv UInt64 = Byte
+guard:!VER200	ops_arith.cv UInt64 = Cardinal
+guard:!VER200	ops_arith.cv UInt64 = Double
+guard:!VER200	ops_arith.cv UInt64 = Extended
+guard:!VER200	ops_arith.cv UInt64 = Int64
+guard:!VER200	ops_arith.cv UInt64 = Integer
+guard:!VER200	ops_arith.cv UInt64 = ShortInt
+guard:!VER200	ops_arith.cv UInt64 = SmallInt
+guard:!VER200	ops_arith.cv UInt64 = UInt64
+guard:!VER200	ops_arith.cv UInt64 = Word
+guard:!VER200	ops_arith.cv UInt64 and Byte
+guard:!VER200	ops_arith.cv UInt64 and Cardinal
+guard:!VER200	ops_arith.cv UInt64 and Int64
+guard:!VER200	ops_arith.cv UInt64 and Integer
+guard:!VER200	ops_arith.cv UInt64 and ShortInt
+guard:!VER200	ops_arith.cv UInt64 and SmallInt
+guard:!VER200	ops_arith.cv UInt64 and UInt64
+guard:!VER200	ops_arith.cv UInt64 and Word
+guard:!VER200	ops_arith.cv UInt64 div Byte
+guard:!VER200	ops_arith.cv UInt64 div Cardinal
+guard:!VER200	ops_arith.cv UInt64 div Int64
+guard:!VER200	ops_arith.cv UInt64 div Integer
+guard:!VER200	ops_arith.cv UInt64 div ShortInt
+guard:!VER200	ops_arith.cv UInt64 div SmallInt
+guard:!VER200	ops_arith.cv UInt64 div UInt64
+guard:!VER200	ops_arith.cv UInt64 div Word
+guard:!VER200	ops_arith.int slash UInt64 Byte
+guard:!VER200	ops_arith.int slash UInt64 Cardinal
+guard:!VER200	ops_arith.int slash UInt64 Int64
+guard:!VER200	ops_arith.int slash UInt64 Integer
+guard:!VER200	ops_arith.int slash UInt64 NativeInt
+guard:!VER200	ops_arith.int slash UInt64 ShortInt
+guard:!VER200	ops_arith.int slash UInt64 SmallInt
+guard:!VER200	ops_arith.int slash UInt64 UInt64
+guard:!VER200	ops_arith.int slash UInt64 Word
+guard:!VER200	ops_arith.lit uint64 + 1
+guard:!VER200	ops_arith.lit uint64 max
+guard:!VER200	ops_arith.minus UInt64 18446744073709551615 into Int64
+guard:!VER200	ops_arith.minus UInt64 18446744073709551615 into Integer
+guard:!VER200	ops_arith.minus const UInt64 18446744073709551615
+guard:!VER200	ops_arith.minus var UInt64 18446744073709551615
+guard:!VER200	ops_arith.not UInt64 18446744073709551615 into Double
+guard:!VER200	ops_arith.not UInt64 18446744073709551615 into Int64
+guard:!VER200	ops_arith.not UInt64 18446744073709551615 into Integer
+guard:!VER200	ops_arith.not const UInt64 18446744073709551615
+guard:!VER200	ops_arith.not var UInt64 18446744073709551615
+guard:!VER200	ops_arith.plus var UInt64 18446744073709551615
+guard:!VER150	ops_arith.shift Int64 64
+guard:!VER200	ops_arith.shift Int64 64
+guard:!VER200	ops_arith.shift UInt64 0
+guard:!VER200	ops_arith.shift UInt64 15
+guard:!VER200	ops_arith.shift UInt64 16
+guard:!VER200	ops_arith.shift UInt64 31
+guard:!VER200	ops_arith.shift UInt64 32
+guard:!VER200	ops_arith.shift UInt64 63
+guard:!VER200	ops_arith.shift UInt64 64
+guard:!VER200	ops_arith.shift UInt64 7
+guard:!VER200	ops_arith.shift UInt64 8
+guard:!VER200	ops_arith.shift cast UInt64
+guard:!VER200	ops_arith.uint compare
+guard:!VER200	ops_arith.uint compare const
+guard:!VER200	ops_arith.uint compare real
+guard:!VER200	ops_arith.vc UInt64 * Byte
+guard:!VER200	ops_arith.vc UInt64 * Cardinal
+guard:!VER200	ops_arith.vc UInt64 * Double
+guard:!VER200	ops_arith.vc UInt64 * Extended
+guard:!VER150	ops_arith.vc UInt64 * Int64
+guard:!VER200	ops_arith.vc UInt64 * Int64
+guard:!VER150	ops_arith.vc UInt64 * Integer
+guard:!VER200	ops_arith.vc UInt64 * Integer
+guard:!VER150	ops_arith.vc UInt64 * ShortInt
+guard:!VER200	ops_arith.vc UInt64 * ShortInt
+guard:!VER150	ops_arith.vc UInt64 * SmallInt
+guard:!VER200	ops_arith.vc UInt64 * SmallInt
+guard:!VER200	ops_arith.vc UInt64 * UInt64
+guard:!VER200	ops_arith.vc UInt64 * Word
+guard:!VER200	ops_arith.vc UInt64 + Byte
+guard:!VER200	ops_arith.vc UInt64 + Cardinal
+guard:!VER200	ops_arith.vc UInt64 + Double
+guard:!VER200	ops_arith.vc UInt64 + Extended
+guard:!VER200	ops_arith.vc UInt64 + Int64
+guard:!VER200	ops_arith.vc UInt64 + Integer
+guard:!VER200	ops_arith.vc UInt64 + ShortInt
+guard:!VER200	ops_arith.vc UInt64 + SmallInt
+guard:!VER200	ops_arith.vc UInt64 + UInt64
+guard:!VER200	ops_arith.vc UInt64 + Word
+guard:!VER200	ops_arith.vc UInt64 - Byte
+guard:!VER200	ops_arith.vc UInt64 - Cardinal
+guard:!VER200	ops_arith.vc UInt64 - Double
+guard:!VER200	ops_arith.vc UInt64 - Extended
+guard:!VER200	ops_arith.vc UInt64 - Int64
+guard:!VER200	ops_arith.vc UInt64 - Integer
+guard:!VER200	ops_arith.vc UInt64 - ShortInt
+guard:!VER200	ops_arith.vc UInt64 - SmallInt
+guard:!VER200	ops_arith.vc UInt64 - UInt64
+guard:!VER200	ops_arith.vc UInt64 - Word
+guard:!VER200	ops_arith.vc UInt64 < Byte
+guard:!VER200	ops_arith.vc UInt64 < Cardinal
+guard:!VER200	ops_arith.vc UInt64 < Double
+guard:!VER200	ops_arith.vc UInt64 < Extended
+guard:!VER200	ops_arith.vc UInt64 < Int64
+guard:!VER200	ops_arith.vc UInt64 < Integer
+guard:!VER200	ops_arith.vc UInt64 < ShortInt
+guard:!VER200	ops_arith.vc UInt64 < SmallInt
+guard:!VER200	ops_arith.vc UInt64 < UInt64
+guard:!VER200	ops_arith.vc UInt64 < Word
+guard:!VER200	ops_arith.vc UInt64 = Byte
+guard:!VER200	ops_arith.vc UInt64 = Cardinal
+guard:!VER200	ops_arith.vc UInt64 = Double
+guard:!VER200	ops_arith.vc UInt64 = Extended
+guard:!VER200	ops_arith.vc UInt64 = Int64
+guard:!VER200	ops_arith.vc UInt64 = Integer
+guard:!VER200	ops_arith.vc UInt64 = ShortInt
+guard:!VER200	ops_arith.vc UInt64 = SmallInt
+guard:!VER200	ops_arith.vc UInt64 = UInt64
+guard:!VER200	ops_arith.vc UInt64 = Word
+guard:!VER200	ops_arith.vc UInt64 and Byte
+guard:!VER200	ops_arith.vc UInt64 and Cardinal
+guard:!VER200	ops_arith.vc UInt64 and Int64
+guard:!VER200	ops_arith.vc UInt64 and Integer
+guard:!VER200	ops_arith.vc UInt64 and ShortInt
+guard:!VER200	ops_arith.vc UInt64 and SmallInt
+guard:!VER200	ops_arith.vc UInt64 and UInt64
+guard:!VER200	ops_arith.vc UInt64 and Word
+guard:!VER200	ops_arith.vc UInt64 div Byte
+guard:!VER200	ops_arith.vc UInt64 div Cardinal
+guard:!VER200	ops_arith.vc UInt64 div Int64
+guard:!VER200	ops_arith.vc UInt64 div Integer
+guard:!VER200	ops_arith.vc UInt64 div ShortInt
+guard:!VER200	ops_arith.vc UInt64 div SmallInt
+guard:!VER200	ops_arith.vc UInt64 div UInt64
+guard:!VER200	ops_arith.vc UInt64 div Word
+guard:!VER200	ops_arith.vv Byte * UInt64
+guard:!VER200	ops_arith.vv Byte + UInt64
+guard:!VER200	ops_arith.vv Byte - UInt64
+guard:!VER200	ops_arith.vv Byte < UInt64
+guard:!VER200	ops_arith.vv Byte <= UInt64
+guard:!VER200	ops_arith.vv Byte <> UInt64
+guard:!VER200	ops_arith.vv Byte = UInt64
+guard:!VER200	ops_arith.vv Byte > UInt64
+guard:!VER200	ops_arith.vv Byte >= UInt64
+guard:!VER200	ops_arith.vv Byte and UInt64
+guard:!VER200	ops_arith.vv Byte div UInt64
+guard:!VER200	ops_arith.vv Byte mod UInt64
+guard:!VER200	ops_arith.vv Byte or UInt64
+guard:!VER200	ops_arith.vv Byte xor UInt64
+guard:!FPC	ops_arith.vv Cardinal * Currency
+guard:!VER200	ops_arith.vv Cardinal * UInt64
+guard:!VER200	ops_arith.vv Cardinal + UInt64
+guard:!VER200	ops_arith.vv Cardinal - UInt64
+guard:!VER200	ops_arith.vv Cardinal < UInt64
+guard:!VER200	ops_arith.vv Cardinal <= UInt64
+guard:!VER200	ops_arith.vv Cardinal <> UInt64
+guard:!VER200	ops_arith.vv Cardinal = UInt64
+guard:!VER200	ops_arith.vv Cardinal > UInt64
+guard:!VER200	ops_arith.vv Cardinal >= UInt64
+guard:!VER200	ops_arith.vv Cardinal and UInt64
+guard:!VER200	ops_arith.vv Cardinal div UInt64
+guard:!VER200	ops_arith.vv Cardinal mod UInt64
+guard:!VER200	ops_arith.vv Cardinal or UInt64
+guard:!VER200	ops_arith.vv Cardinal xor UInt64
+guard:!VER200	ops_arith.vv Double * UInt64
+guard:!VER200	ops_arith.vv Double + UInt64
+guard:!VER200	ops_arith.vv Double - UInt64
+guard:!VER200	ops_arith.vv Double < UInt64
+guard:!VER200	ops_arith.vv Double <= UInt64
+guard:!VER200	ops_arith.vv Double <> UInt64
+guard:!VER200	ops_arith.vv Double = UInt64
+guard:!VER200	ops_arith.vv Double > UInt64
+guard:!VER200	ops_arith.vv Double >= UInt64
+guard:!VER200	ops_arith.vv Extended * UInt64
+guard:!VER200	ops_arith.vv Extended + UInt64
+guard:!FPC	ops_arith.vv Extended - UInt64
+guard:!VER200	ops_arith.vv Extended - UInt64
+guard:!VER200	ops_arith.vv Extended < UInt64
+guard:!VER200	ops_arith.vv Extended <= UInt64
+guard:!VER200	ops_arith.vv Extended <> UInt64
+guard:!VER200	ops_arith.vv Extended = UInt64
+guard:!VER200	ops_arith.vv Extended > UInt64
+guard:!VER200	ops_arith.vv Extended >= UInt64
+guard:!FPC	ops_arith.vv Int64 * Currency
+guard:!VER200	ops_arith.vv Int64 * UInt64
+guard:!VER200	ops_arith.vv Int64 + UInt64
+guard:!VER200	ops_arith.vv Int64 - UInt64
+guard:!VER200	ops_arith.vv Int64 < UInt64
+guard:!VER200	ops_arith.vv Int64 <= UInt64
+guard:!VER200	ops_arith.vv Int64 <> UInt64
+guard:!VER200	ops_arith.vv Int64 = UInt64
+guard:!VER200	ops_arith.vv Int64 > UInt64
+guard:!VER200	ops_arith.vv Int64 >= UInt64
+guard:!VER200	ops_arith.vv Int64 and UInt64
+guard:!VER200	ops_arith.vv Int64 div UInt64
+guard:!VER200	ops_arith.vv Int64 mod UInt64
+guard:!VER200	ops_arith.vv Int64 or UInt64
+guard:!VER200	ops_arith.vv Int64 xor UInt64
+guard:!FPC	ops_arith.vv Integer * Currency
+guard:!VER200	ops_arith.vv Integer * UInt64
+guard:!VER200	ops_arith.vv Integer + UInt64
+guard:!VER200	ops_arith.vv Integer - UInt64
+guard:!VER200	ops_arith.vv Integer < UInt64
+guard:!VER200	ops_arith.vv Integer <= UInt64
+guard:!VER200	ops_arith.vv Integer <> UInt64
+guard:!VER200	ops_arith.vv Integer = UInt64
+guard:!VER200	ops_arith.vv Integer > UInt64
+guard:!VER200	ops_arith.vv Integer >= UInt64
+guard:!VER200	ops_arith.vv Integer and UInt64
+guard:!VER200	ops_arith.vv Integer div UInt64
+guard:!VER200	ops_arith.vv Integer mod UInt64
+guard:!VER200	ops_arith.vv Integer or UInt64
+guard:!VER200	ops_arith.vv Integer xor UInt64
+guard:!FPC	ops_arith.vv NativeInt * Currency
+guard:!VER200	ops_arith.vv NativeInt * UInt64
+guard:!VER200	ops_arith.vv NativeInt + UInt64
+guard:!VER200	ops_arith.vv NativeInt - UInt64
+guard:!VER200	ops_arith.vv NativeInt < UInt64
+guard:!VER200	ops_arith.vv NativeInt <= UInt64
+guard:!VER200	ops_arith.vv NativeInt <> UInt64
+guard:!VER200	ops_arith.vv NativeInt = UInt64
+guard:!VER200	ops_arith.vv NativeInt > UInt64
+guard:!VER200	ops_arith.vv NativeInt >= UInt64
+guard:!VER200	ops_arith.vv NativeInt and UInt64
+guard:!VER200	ops_arith.vv NativeInt div UInt64
+guard:!VER200	ops_arith.vv NativeInt mod UInt64
+guard:!VER200	ops_arith.vv NativeInt or UInt64
+guard:!VER200	ops_arith.vv NativeInt xor UInt64
+guard:!VER200	ops_arith.vv ShortInt * UInt64
+guard:!VER200	ops_arith.vv ShortInt + UInt64
+guard:!VER200	ops_arith.vv ShortInt - UInt64
+guard:!VER200	ops_arith.vv ShortInt < UInt64
+guard:!VER200	ops_arith.vv ShortInt <= UInt64
+guard:!VER200	ops_arith.vv ShortInt <> UInt64
+guard:!VER200	ops_arith.vv ShortInt = UInt64
+guard:!VER200	ops_arith.vv ShortInt > UInt64
+guard:!VER200	ops_arith.vv ShortInt >= UInt64
+guard:!VER200	ops_arith.vv ShortInt and UInt64
+guard:!VER200	ops_arith.vv ShortInt div UInt64
+guard:!VER200	ops_arith.vv ShortInt mod UInt64
+guard:!VER200	ops_arith.vv ShortInt or UInt64
+guard:!VER200	ops_arith.vv ShortInt xor UInt64
+guard:!FPC	ops_arith.vv Single / Currency Win64
+guard:!FPC	ops_arith.vv Single div Currency
+guard:!VER200	ops_arith.vv SmallInt * UInt64
+guard:!VER200	ops_arith.vv SmallInt + UInt64
+guard:!VER200	ops_arith.vv SmallInt - UInt64
+guard:!VER200	ops_arith.vv SmallInt < UInt64
+guard:!VER200	ops_arith.vv SmallInt <= UInt64
+guard:!VER200	ops_arith.vv SmallInt <> UInt64
+guard:!VER200	ops_arith.vv SmallInt = UInt64
+guard:!VER200	ops_arith.vv SmallInt > UInt64
+guard:!VER200	ops_arith.vv SmallInt >= UInt64
+guard:!VER200	ops_arith.vv SmallInt and UInt64
+guard:!VER200	ops_arith.vv SmallInt div UInt64
+guard:!VER200	ops_arith.vv SmallInt mod UInt64
+guard:!VER200	ops_arith.vv SmallInt or UInt64
+guard:!VER200	ops_arith.vv SmallInt xor UInt64
+guard:!VER200	ops_arith.vv UInt64 * Byte
+guard:!VER200	ops_arith.vv UInt64 * Cardinal
+guard:!FPC	ops_arith.vv UInt64 * Currency
+guard:!VER200	ops_arith.vv UInt64 * Double
+guard:!VER200	ops_arith.vv UInt64 * Extended
+guard:!VER200	ops_arith.vv UInt64 * Int64
+guard:!VER200	ops_arith.vv UInt64 * Integer
+guard:!VER200	ops_arith.vv UInt64 * NativeInt
+guard:!VER200	ops_arith.vv UInt64 * ShortInt
+guard:!VER200	ops_arith.vv UInt64 * SmallInt
+guard:!VER200	ops_arith.vv UInt64 * UInt64
+guard:!VER200	ops_arith.vv UInt64 * Word
+guard:!VER200	ops_arith.vv UInt64 + Byte
+guard:!VER200	ops_arith.vv UInt64 + Cardinal
+guard:!VER200	ops_arith.vv UInt64 + Double
+guard:!VER200	ops_arith.vv UInt64 + Extended
+guard:!VER200	ops_arith.vv UInt64 + Int64
+guard:!VER200	ops_arith.vv UInt64 + Integer
+guard:!VER200	ops_arith.vv UInt64 + NativeInt
+guard:!VER200	ops_arith.vv UInt64 + ShortInt
+guard:!VER200	ops_arith.vv UInt64 + SmallInt
+guard:!VER200	ops_arith.vv UInt64 + UInt64
+guard:!VER200	ops_arith.vv UInt64 + Word
+guard:!VER200	ops_arith.vv UInt64 - Byte
+guard:!VER200	ops_arith.vv UInt64 - Cardinal
+guard:!VER200	ops_arith.vv UInt64 - Double
+guard:!VER200	ops_arith.vv UInt64 - Extended
+guard:!VER200	ops_arith.vv UInt64 - Int64
+guard:!VER200	ops_arith.vv UInt64 - Integer
+guard:!VER200	ops_arith.vv UInt64 - NativeInt
+guard:!VER200	ops_arith.vv UInt64 - ShortInt
+guard:!VER200	ops_arith.vv UInt64 - SmallInt
+guard:!VER200	ops_arith.vv UInt64 - UInt64
+guard:!VER200	ops_arith.vv UInt64 - Word
+guard:!VER200	ops_arith.vv UInt64 / Double
+guard:!VER200	ops_arith.vv UInt64 / Extended
+guard:!VER200	ops_arith.vv UInt64 < Byte
+guard:!VER200	ops_arith.vv UInt64 < Cardinal
+guard:!VER200	ops_arith.vv UInt64 < Double
+guard:!VER200	ops_arith.vv UInt64 < Extended
+guard:!VER200	ops_arith.vv UInt64 < Int64
+guard:!VER200	ops_arith.vv UInt64 < Integer
+guard:!VER200	ops_arith.vv UInt64 < NativeInt
+guard:!VER200	ops_arith.vv UInt64 < ShortInt
+guard:!VER200	ops_arith.vv UInt64 < SmallInt
+guard:!VER200	ops_arith.vv UInt64 < UInt64
+guard:!VER200	ops_arith.vv UInt64 < Word
+guard:!VER200	ops_arith.vv UInt64 <= Byte
+guard:!VER200	ops_arith.vv UInt64 <= Cardinal
+guard:!VER200	ops_arith.vv UInt64 <= Double
+guard:!VER200	ops_arith.vv UInt64 <= Extended
+guard:!VER200	ops_arith.vv UInt64 <= Int64
+guard:!VER200	ops_arith.vv UInt64 <= Integer
+guard:!VER200	ops_arith.vv UInt64 <= NativeInt
+guard:!VER200	ops_arith.vv UInt64 <= ShortInt
+guard:!VER200	ops_arith.vv UInt64 <= SmallInt
+guard:!VER200	ops_arith.vv UInt64 <= UInt64
+guard:!VER200	ops_arith.vv UInt64 <= Word
+guard:!VER200	ops_arith.vv UInt64 <> Byte
+guard:!VER200	ops_arith.vv UInt64 <> Cardinal
+guard:!VER200	ops_arith.vv UInt64 <> Double
+guard:!VER200	ops_arith.vv UInt64 <> Extended
+guard:!VER200	ops_arith.vv UInt64 <> Int64
+guard:!VER200	ops_arith.vv UInt64 <> Integer
+guard:!VER200	ops_arith.vv UInt64 <> NativeInt
+guard:!VER200	ops_arith.vv UInt64 <> ShortInt
+guard:!VER200	ops_arith.vv UInt64 <> SmallInt
+guard:!VER200	ops_arith.vv UInt64 <> UInt64
+guard:!VER200	ops_arith.vv UInt64 <> Word
+guard:!VER200	ops_arith.vv UInt64 = Byte
+guard:!VER200	ops_arith.vv UInt64 = Cardinal
+guard:!VER200	ops_arith.vv UInt64 = Double
+guard:!VER200	ops_arith.vv UInt64 = Extended
+guard:!VER200	ops_arith.vv UInt64 = Int64
+guard:!VER200	ops_arith.vv UInt64 = Integer
+guard:!VER200	ops_arith.vv UInt64 = NativeInt
+guard:!VER200	ops_arith.vv UInt64 = ShortInt
+guard:!VER200	ops_arith.vv UInt64 = SmallInt
+guard:!VER200	ops_arith.vv UInt64 = UInt64
+guard:!VER200	ops_arith.vv UInt64 = Word
+guard:!VER200	ops_arith.vv UInt64 > Byte
+guard:!VER200	ops_arith.vv UInt64 > Cardinal
+guard:!VER200	ops_arith.vv UInt64 > Double
+guard:!VER200	ops_arith.vv UInt64 > Extended
+guard:!VER200	ops_arith.vv UInt64 > Int64
+guard:!VER200	ops_arith.vv UInt64 > Integer
+guard:!VER200	ops_arith.vv UInt64 > NativeInt
+guard:!VER200	ops_arith.vv UInt64 > ShortInt
+guard:!VER200	ops_arith.vv UInt64 > SmallInt
+guard:!VER200	ops_arith.vv UInt64 > UInt64
+guard:!VER200	ops_arith.vv UInt64 > Word
+guard:!VER200	ops_arith.vv UInt64 >= Byte
+guard:!VER200	ops_arith.vv UInt64 >= Cardinal
+guard:!VER200	ops_arith.vv UInt64 >= Double
+guard:!VER200	ops_arith.vv UInt64 >= Extended
+guard:!VER200	ops_arith.vv UInt64 >= Int64
+guard:!VER200	ops_arith.vv UInt64 >= Integer
+guard:!VER200	ops_arith.vv UInt64 >= NativeInt
+guard:!VER200	ops_arith.vv UInt64 >= ShortInt
+guard:!VER200	ops_arith.vv UInt64 >= SmallInt
+guard:!VER200	ops_arith.vv UInt64 >= UInt64
+guard:!VER200	ops_arith.vv UInt64 >= Word
+guard:!VER200	ops_arith.vv UInt64 and Byte
+guard:!VER200	ops_arith.vv UInt64 and Cardinal
+guard:!VER200	ops_arith.vv UInt64 and Int64
+guard:!VER200	ops_arith.vv UInt64 and Integer
+guard:!VER200	ops_arith.vv UInt64 and NativeInt
+guard:!VER200	ops_arith.vv UInt64 and ShortInt
+guard:!VER200	ops_arith.vv UInt64 and SmallInt
+guard:!VER200	ops_arith.vv UInt64 and UInt64
+guard:!VER200	ops_arith.vv UInt64 and Word
+guard:!VER200	ops_arith.vv UInt64 div Byte
+guard:!VER200	ops_arith.vv UInt64 div Cardinal
+guard:!VER200	ops_arith.vv UInt64 div Int64
+guard:!VER200	ops_arith.vv UInt64 div Integer
+guard:!VER200	ops_arith.vv UInt64 div NativeInt
+guard:!VER200	ops_arith.vv UInt64 div ShortInt
+guard:!VER200	ops_arith.vv UInt64 div SmallInt
+guard:!VER200	ops_arith.vv UInt64 div UInt64
+guard:!VER200	ops_arith.vv UInt64 div Word
+guard:!VER200	ops_arith.vv UInt64 mod Byte
+guard:!VER200	ops_arith.vv UInt64 mod Cardinal
+guard:!VER200	ops_arith.vv UInt64 mod Int64
+guard:!VER200	ops_arith.vv UInt64 mod Integer
+guard:!VER200	ops_arith.vv UInt64 mod NativeInt
+guard:!VER200	ops_arith.vv UInt64 mod ShortInt
+guard:!VER200	ops_arith.vv UInt64 mod SmallInt
+guard:!VER200	ops_arith.vv UInt64 mod UInt64
+guard:!VER200	ops_arith.vv UInt64 mod Word
+guard:!VER200	ops_arith.vv UInt64 or Byte
+guard:!VER200	ops_arith.vv UInt64 or Cardinal
+guard:!VER200	ops_arith.vv UInt64 or Int64
+guard:!VER200	ops_arith.vv UInt64 or Integer
+guard:!VER200	ops_arith.vv UInt64 or NativeInt
+guard:!VER200	ops_arith.vv UInt64 or ShortInt
+guard:!VER200	ops_arith.vv UInt64 or SmallInt
+guard:!VER200	ops_arith.vv UInt64 or UInt64
+guard:!VER200	ops_arith.vv UInt64 or Word
+guard:!VER200	ops_arith.vv UInt64 shl Byte
+guard:!VER200	ops_arith.vv UInt64 shl Cardinal
+guard:!VER200	ops_arith.vv UInt64 shl Currency
+guard:!VER200	ops_arith.vv UInt64 shl Double
+guard:!VER200	ops_arith.vv UInt64 shl Extended
+guard:!VER200	ops_arith.vv UInt64 shl Int64
+guard:!VER200	ops_arith.vv UInt64 shl Integer
+guard:!VER200	ops_arith.vv UInt64 shl NativeInt
+guard:!VER200	ops_arith.vv UInt64 shl ShortInt
+guard:!VER200	ops_arith.vv UInt64 shl Single
+guard:!VER200	ops_arith.vv UInt64 shl SmallInt
+guard:!VER200	ops_arith.vv UInt64 shl UInt64
+guard:!VER200	ops_arith.vv UInt64 shl Word
+guard:!VER200	ops_arith.vv UInt64 shr Byte
+guard:!VER200	ops_arith.vv UInt64 shr Cardinal
+guard:!VER200	ops_arith.vv UInt64 shr Currency
+guard:!VER200	ops_arith.vv UInt64 shr Double
+guard:!VER200	ops_arith.vv UInt64 shr Extended
+guard:!VER200	ops_arith.vv UInt64 shr Int64
+guard:!VER200	ops_arith.vv UInt64 shr Integer
+guard:!VER200	ops_arith.vv UInt64 shr NativeInt
+guard:!VER200	ops_arith.vv UInt64 shr ShortInt
+guard:!VER200	ops_arith.vv UInt64 shr Single
+guard:!VER200	ops_arith.vv UInt64 shr SmallInt
+guard:!VER200	ops_arith.vv UInt64 shr UInt64
+guard:!VER200	ops_arith.vv UInt64 shr Word
+guard:!VER200	ops_arith.vv UInt64 xor Byte
+guard:!VER200	ops_arith.vv UInt64 xor Cardinal
+guard:!VER200	ops_arith.vv UInt64 xor Int64
+guard:!VER200	ops_arith.vv UInt64 xor Integer
+guard:!VER200	ops_arith.vv UInt64 xor NativeInt
+guard:!VER200	ops_arith.vv UInt64 xor ShortInt
+guard:!VER200	ops_arith.vv UInt64 xor SmallInt
+guard:!VER200	ops_arith.vv UInt64 xor UInt64
+guard:!VER200	ops_arith.vv UInt64 xor Word
+guard:!VER200	ops_arith.vv Word * UInt64
+guard:!VER200	ops_arith.vv Word + UInt64
+guard:!VER200	ops_arith.vv Word - UInt64
+guard:!VER200	ops_arith.vv Word < UInt64
+guard:!VER200	ops_arith.vv Word <= UInt64
+guard:!VER200	ops_arith.vv Word <> UInt64
+guard:!VER200	ops_arith.vv Word = UInt64
+guard:!VER200	ops_arith.vv Word > UInt64
+guard:!VER200	ops_arith.vv Word >= UInt64
+guard:!VER200	ops_arith.vv Word and UInt64
+guard:!VER200	ops_arith.vv Word div UInt64
+guard:!VER200	ops_arith.vv Word mod UInt64
+guard:!VER200	ops_arith.vv Word or UInt64
+guard:!VER200	ops_arith.vv Word xor UInt64
+guard:UNICODE	ops_assign.byref Cardinal to Char
+guard:UNICODE	ops_assign.byref Int64 to Char
+guard:!VER150	ops_assign.byref Int64 to UInt64
+guard:UNICODE	ops_assign.byref Integer to Char
+guard:UNICODE	ops_assign.byref NativeInt to Char
+guard:!VER200	ops_assign.byref UInt64 to Byte
+guard:!FPC	ops_assign.byref UInt64 to Char
+guard:!VER200	ops_assign.byref UInt64 to Char
+guard:!VER200	ops_assign.byref UInt64 to Double
+guard:!VER200	ops_assign.byref UInt64 to Int64
+guard:!VER200	ops_assign.byref UInt64 to Variant
+guard:UNICODE	ops_assign.byref UnicodeString to Char
+guard:!VER150	ops_assign.byref Variant to UInt64
+guard:UNICODE	ops_assign.byref Word to Char
+guard:UNICODE	ops_assign.param Integer to Char
+guard:!VER150	ops_assign.param Integer to UInt64
+guard:!VER200	ops_assign.param UInt64 to Double
+guard:!VER200	ops_assign.param UInt64 to Integer
+guard:!VER200	ops_assign.param UInt64 to Variant
+guard:!VER150	ops_assign.param Variant to UInt64
+guard:UNICODE	ops_assign.var Cardinal to Char
+guard:UNICODE	ops_assign.var Int64 to Char
+guard:!VER150	ops_assign.var Int64 to UInt64
+guard:UNICODE	ops_assign.var Integer to Char
+guard:!VER150	ops_assign.var Integer to UInt64
+guard:UNICODE	ops_assign.var NativeInt to Char
+guard:!VER150	ops_assign.var NativeInt to UInt64
+guard:UNICODE	ops_assign.var PChar to TA
+guard:!VER150	ops_assign.var ShortInt to UInt64
+guard:!VER150	ops_assign.var SmallInt to UInt64
+guard:UNICODE	ops_assign.var TA to AnsiString
+guard:UNICODE	ops_assign.var TA to Char
+guard:UNICODE	ops_assign.var TA to PAnsiChar
+guard:UNICODE	ops_assign.var TA to PChar
+guard:UNICODE	ops_assign.var TA to string
+guard:!VER200	ops_assign.var UInt64 to AnsiChar
+guard:!VER200	ops_assign.var UInt64 to Boolean
+guard:!VER200	ops_assign.var UInt64 to Byte
+guard:!VER200	ops_assign.var UInt64 to ByteBool
+guard:!VER200	ops_assign.var UInt64 to Cardinal
+guard:!FPC	ops_assign.var UInt64 to Char
+guard:!VER200	ops_assign.var UInt64 to Char
+guard:!VER200	ops_assign.var UInt64 to Double
+guard:!VER200	ops_assign.var UInt64 to Extended
+guard:!VER200	ops_assign.var UInt64 to Int64
+guard:!VER200	ops_assign.var UInt64 to Integer
+guard:!VER200	ops_assign.var UInt64 to LongBool
+guard:!VER200	ops_assign.var UInt64 to NativeInt
+guard:!VER200	ops_assign.var UInt64 to ShortInt
+guard:!VER200	ops_assign.var UInt64 to Single
+guard:!VER200	ops_assign.var UInt64 to SmallInt
+guard:!VER200	ops_assign.var UInt64 to TE
+guard:!VER200	ops_assign.var UInt64 to UInt64
+guard:!VER200	ops_assign.var UInt64 to Variant
+guard:!VER200	ops_assign.var UInt64 to WideChar
+guard:!VER200	ops_assign.var UInt64 to Word
+guard:!VER200	ops_assign.var UInt64 to WordBool
+guard:UNICODE	ops_assign.var UnicodeString to AnsiChar
+guard:UNICODE	ops_assign.var UnicodeString to Char
+guard:!VER150	ops_assign.var Variant to UInt64
+guard:UNICODE	ops_assign.var Word to Char
+guard:UNICODE	ops_assign.var string to TA
+guard:!VER150	ops_cast.cast widen
+guard:UNICODE	ops_cast.const0 AnsiChar as AnsiChar
+guard:UNICODE	ops_cast.const0 AnsiChar as Char
+guard:UNICODE	ops_cast.const0 AnsiChar as WideChar
+guard:UNICODE	ops_cast.const0 Byte as AnsiChar
+guard:UNICODE	ops_cast.const0 Cardinal as AnsiChar
+guard:UNICODE	ops_cast.const0 Char as AnsiChar
+guard:UNICODE	ops_cast.const0 Int64 as AnsiChar
+guard:UNICODE	ops_cast.const0 Integer as AnsiChar
+guard:UNICODE	ops_cast.const0 NativeInt as AnsiChar
+guard:UNICODE	ops_cast.const0 ShortInt as AnsiChar
+guard:UNICODE	ops_cast.const0 SmallInt as AnsiChar
+guard:UNICODE	ops_cast.const0 UInt64 as AnsiChar
+guard:UNICODE	ops_cast.const0 WideChar as AnsiChar
+guard:UNICODE	ops_cast.const0 Word as AnsiChar
+guard:UNICODE	ops_cast.const1 Byte as AnsiChar
+guard:UNICODE	ops_cast.const1 Cardinal as AnsiChar
+guard:UNICODE	ops_cast.const1 Cardinal as Char
+guard:UNICODE	ops_cast.const1 Int64 as AnsiChar
+guard:UNICODE	ops_cast.const1 Int64 as Char
+guard:UNICODE	ops_cast.const1 Integer as AnsiChar
+guard:UNICODE	ops_cast.const1 Integer as Char
+guard:UNICODE	ops_cast.const1 NativeInt as AnsiChar
+guard:UNICODE	ops_cast.const1 NativeInt as Char
+guard:UNICODE	ops_cast.const1 ShortInt as AnsiChar
+guard:UNICODE	ops_cast.const1 SmallInt as AnsiChar
+guard:UNICODE	ops_cast.const1 SmallInt as Char
+guard:!FPC	ops_cast.const1 UInt64 as AnsiChar
+guard:!VER200	ops_cast.const1 UInt64 as AnsiChar
+guard:!VER200	ops_cast.const1 UInt64 as AnsiString
+guard:!VER200	ops_cast.const1 UInt64 as Boolean
+guard:!VER200	ops_cast.const1 UInt64 as Byte
+guard:!VER200	ops_cast.const1 UInt64 as ByteBool
+guard:!VER200	ops_cast.const1 UInt64 as Cardinal
+guard:!FPC	ops_cast.const1 UInt64 as Char
+guard:!VER200	ops_cast.const1 UInt64 as Char
+guard:!VER200	ops_cast.const1 UInt64 as Double
+guard:!VER200	ops_cast.const1 UInt64 as Extended
+guard:!VER200	ops_cast.const1 UInt64 as Int64
+guard:!VER200	ops_cast.const1 UInt64 as Integer
+guard:!VER200	ops_cast.const1 UInt64 as LongBool
+guard:!VER200	ops_cast.const1 UInt64 as NativeInt
+guard:!VER200	ops_cast.const1 UInt64 as PAnsiChar
+guard:!VER200	ops_cast.const1 UInt64 as PChar
+guard:!VER200	ops_cast.const1 UInt64 as PWideChar
+guard:!VER200	ops_cast.const1 UInt64 as ShortInt
+guard:!VER200	ops_cast.const1 UInt64 as Single
+guard:!VER200	ops_cast.const1 UInt64 as SmallInt
+guard:!VER200	ops_cast.const1 UInt64 as UInt64
+guard:!VER200	ops_cast.const1 UInt64 as UnicodeString
+guard:!VER200	ops_cast.const1 UInt64 as Variant
+guard:!VER200	ops_cast.const1 UInt64 as WideChar
+guard:!VER200	ops_cast.const1 UInt64 as WideString
+guard:!VER200	ops_cast.const1 UInt64 as Word
+guard:!VER200	ops_cast.const1 UInt64 as WordBool
+guard:!VER200	ops_cast.const1 UInt64 as string
+guard:UNICODE	ops_cast.const1 Word as AnsiChar
+guard:UNICODE	ops_cast.const1 Word as Char
+guard:UNICODE	ops_cast.const2 Byte as AnsiChar
+guard:UNICODE	ops_cast.const2 Cardinal as AnsiChar
+guard:UNICODE	ops_cast.const2 Int64 as AnsiChar
+guard:!VER150	ops_cast.const2 Int64 as UInt64
+guard:UNICODE	ops_cast.const2 Integer as AnsiChar
+guard:!VER150	ops_cast.const2 Integer as UInt64
+guard:UNICODE	ops_cast.const2 NativeInt as AnsiChar
+guard:!VER150	ops_cast.const2 NativeInt as UInt64
+guard:UNICODE	ops_cast.const2 ShortInt as AnsiChar
+guard:UNICODE	ops_cast.const2 ShortInt as Char
+guard:!VER150	ops_cast.const2 ShortInt as UInt64
+guard:UNICODE	ops_cast.const2 SmallInt as AnsiChar
+guard:UNICODE	ops_cast.const2 SmallInt as Char
+guard:!VER150	ops_cast.const2 SmallInt as UInt64
+guard:UNICODE	ops_cast.const2 UInt64 as AnsiChar
+guard:UNICODE	ops_cast.const2 Word as AnsiChar
+guard:UNICODE	ops_cast.lit 'A' as AnsiChar
+guard:UNICODE	ops_cast.lit 65 as AnsiChar
+guard:UNICODE	ops_cast.var Cardinal as Char
+guard:UNICODE	ops_cast.var Int64 as Char
+guard:!VER150	ops_cast.var Int64 as UInt64
+guard:UNICODE	ops_cast.var Integer as Char
+guard:!VER150	ops_cast.var Integer as UInt64
+guard:UNICODE	ops_cast.var NativeInt as Char
+guard:!VER150	ops_cast.var NativeInt as UInt64
+guard:!VER150	ops_cast.var ShortInt as UInt64
+guard:!VER150	ops_cast.var SmallInt as UInt64
+guard:!VER200	ops_cast.var UInt64 as Boolean
+guard:!VER200	ops_cast.var UInt64 as Byte
+guard:!VER200	ops_cast.var UInt64 as ByteBool
+guard:!VER200	ops_cast.var UInt64 as Cardinal
+guard:!FPC	ops_cast.var UInt64 as Char
+guard:!VER200	ops_cast.var UInt64 as Char
+guard:!VER200	ops_cast.var UInt64 as Double
+guard:!VER200	ops_cast.var UInt64 as Extended
+guard:!VER200	ops_cast.var UInt64 as Int64
+guard:!VER200	ops_cast.var UInt64 as Integer
+guard:!VER200	ops_cast.var UInt64 as LongBool
+guard:!VER200	ops_cast.var UInt64 as NativeInt
+guard:!VER200	ops_cast.var UInt64 as ShortInt
+guard:!VER200	ops_cast.var UInt64 as Single
+guard:!VER200	ops_cast.var UInt64 as SmallInt
+guard:!VER200	ops_cast.var UInt64 as UInt64
+guard:!VER200	ops_cast.var UInt64 as Variant
+guard:!VER200	ops_cast.var UInt64 as WideChar
+guard:!VER200	ops_cast.var UInt64 as Word
+guard:!VER200	ops_cast.var UInt64 as WordBool
+guard:UNICODE	ops_cast.var UnicodeString as AnsiChar
+guard:UNICODE	ops_cast.var UnicodeString as Char
+guard:UNICODE	ops_cast.var Word as Char
+guard:!VER200	ops_const.bare 18446744073709551615
+guard:!VER200	ops_const.bare 9223372036854775808
+guard:!FPC	ops_const.cur plus 0.00005
+guard:!FPC	ops_const.cur plus 5000000000e-14
+guard:!FPC	ops_const.cur plus 5e-5
+guard:!VER150	ops_const.decl -$7FFFFFFF
+guard:!VER150	ops_const.decl -$80
+guard:!VER150	ops_const.decl -$FFFFFFFF
+guard:!VER150	ops_const.decl -1
+guard:!VER150	ops_const.decl -128
+guard:!VER150	ops_const.decl -129
+guard:!VER150	ops_const.decl -2147483648
+guard:!VER150	ops_const.decl -2147483649
+guard:!VER150	ops_const.decl -32768
+guard:!VER150	ops_const.decl -32769
+guard:!VER150	ops_const.decl -9223372036854775807
+guard:!VER150	ops_const.decl -9223372036854775808
+guard:!VER200	ops_const.decl 18446744073709551615
+guard:!VER200	ops_const.decl 9223372036854775808
+guard:!VER150	ops_const.expr -5000000000 shl -3
+guard:!VER200	ops_const.expr -5000000000 shl -3
+guard:!VER150	ops_const.expr -5000000000 shr -3
+guard:!VER200	ops_const.expr -5000000000 shr -3
+guard:!VER150	ops_const.expr 5000000000 shl -3
+guard:!VER200	ops_const.expr 5000000000 shl -3
+guard:!VER150	ops_const.expr 5000000000 shr -3
+guard:!VER200	ops_const.expr 5000000000 shr -3
+guard:!VER150	ops_const.expr 9223372036854775807 shl -3
+guard:!VER200	ops_const.expr 9223372036854775807 shl -3
+guard:!VER150	ops_const.expr 9223372036854775807 shr -3
+guard:!VER200	ops_const.expr 9223372036854775807 shr -3
+guard:!VER200	ops_const.expr minus uint64
+guard:!VER200	ops_const.expr not uint64
+guard:!VER200	ops_const.expr past uint64
+guard:!FPC	ops_const.host cur min plus Win64
+guard:!VER150	ops_const.host not HIntU64w
+guard:!VER150	ops_const.host not expr HIntU64w
+guard:!VER200	ops_const.int decl 18446744073709551615 * #$20AC
+guard:!VER200	ops_const.int decl 18446744073709551615 * 'a'
+guard:!VER200	ops_const.int decl 18446744073709551615 * 'ab'
+guard:!VER200	ops_const.int decl 18446744073709551615 * True
+guard:!VER200	ops_const.int decl 18446744073709551615 * oa
+guard:!VER200	ops_const.int decl 18446744073709551615 + #$20AC
+guard:!VER200	ops_const.int decl 18446744073709551615 + 'a'
+guard:!VER200	ops_const.int decl 18446744073709551615 + 'ab'
+guard:!VER200	ops_const.int decl 18446744073709551615 + True
+guard:!VER200	ops_const.int decl 18446744073709551615 + oa
+guard:!VER200	ops_const.int decl 18446744073709551615 - #$20AC
+guard:!VER200	ops_const.int decl 18446744073709551615 - 'a'
+guard:!VER200	ops_const.int decl 18446744073709551615 - 'ab'
+guard:!VER200	ops_const.int decl 18446744073709551615 - True
+guard:!VER200	ops_const.int decl 18446744073709551615 - oa
+guard:!VER200	ops_const.int decl 18446744073709551615 < #$20AC
+guard:!VER200	ops_const.int decl 18446744073709551615 < 'a'
+guard:!VER200	ops_const.int decl 18446744073709551615 < 'ab'
+guard:!VER200	ops_const.int decl 18446744073709551615 < True
+guard:!VER200	ops_const.int decl 18446744073709551615 < oa
+guard:!VER200	ops_const.int decl 18446744073709551615 and #$20AC
+guard:!VER200	ops_const.int decl 18446744073709551615 and 'a'
+guard:!VER200	ops_const.int decl 18446744073709551615 and 'ab'
+guard:!VER200	ops_const.int decl 18446744073709551615 and True
+guard:!VER200	ops_const.int decl 18446744073709551615 and oa
+guard:!VER200	ops_const.int decl 18446744073709551615 div #$20AC
+guard:!VER200	ops_const.int decl 18446744073709551615 div 'a'
+guard:!VER200	ops_const.int decl 18446744073709551615 div 'ab'
+guard:!VER200	ops_const.int decl 18446744073709551615 div True
+guard:!VER200	ops_const.int decl 18446744073709551615 div oa
+guard:!VER150	ops_const.lit -$7FFFFFFF to UInt64
+guard:!VER150	ops_const.lit -$80 to UInt64
+guard:!VER150	ops_const.lit -$FFFFFFFF to UInt64
+guard:!VER150	ops_const.lit -1 to UInt64
+guard:!VER150	ops_const.lit -128 to UInt64
+guard:!VER150	ops_const.lit -129 to UInt64
+guard:!VER150	ops_const.lit -2147483648 to UInt64
+guard:!VER150	ops_const.lit -2147483649 to UInt64
+guard:!VER150	ops_const.lit -32768 to UInt64
+guard:!VER150	ops_const.lit -32769 to UInt64
+guard:!VER150	ops_const.lit -9223372036854775807 to UInt64
+guard:!VER150	ops_const.lit -9223372036854775808 to UInt64
+guard:!VER200	ops_const.lit 18446744073709551615 to Byte
+guard:!VER200	ops_const.lit 18446744073709551615 to Cardinal
+guard:!VER200	ops_const.lit 18446744073709551615 to Currency
+guard:!VER200	ops_const.lit 18446744073709551615 to Double
+guard:!VER200	ops_const.lit 18446744073709551615 to Extended
+guard:!VER200	ops_const.lit 18446744073709551615 to Int64
+guard:!VER200	ops_const.lit 18446744073709551615 to Integer
+guard:!VER200	ops_const.lit 18446744073709551615 to NativeInt
+guard:!VER200	ops_const.lit 18446744073709551615 to ShortInt
+guard:!VER200	ops_const.lit 18446744073709551615 to Single
+guard:!VER200	ops_const.lit 18446744073709551615 to SmallInt
+guard:!VER200	ops_const.lit 18446744073709551615 to UInt64
+guard:!VER200	ops_const.lit 18446744073709551615 to Word
+guard:!VER200	ops_const.lit 9223372036854775808 to Byte
+guard:!VER200	ops_const.lit 9223372036854775808 to Cardinal
+guard:!VER200	ops_const.lit 9223372036854775808 to Currency
+guard:!VER200	ops_const.lit 9223372036854775808 to Double
+guard:!VER200	ops_const.lit 9223372036854775808 to Extended
+guard:!VER200	ops_const.lit 9223372036854775808 to Int64
+guard:!VER200	ops_const.lit 9223372036854775808 to Integer
+guard:!VER200	ops_const.lit 9223372036854775808 to NativeInt
+guard:!VER200	ops_const.lit 9223372036854775808 to ShortInt
+guard:!VER200	ops_const.lit 9223372036854775808 to Single
+guard:!VER200	ops_const.lit 9223372036854775808 to SmallInt
+guard:!VER200	ops_const.lit 9223372036854775808 to UInt64
+guard:!VER200	ops_const.lit 9223372036854775808 to Word
+guard:!VER200	ops_const.uint64 add past
+guard:!VER200	ops_const.uint64 logic
+guard:!VER200	ops_const.uint64 mod
+guard:!VER200	ops_const.uint64 shift
+guard:!FPC	ops_float.Currency / 0 in expression
+guard:!FPC	ops_float.Currency / 0 store masked
+guard:!FPC	ops_float.Currency / 0 uncaught
+guard:!FPC	ops_float.Currency 0 / 0 store masked
+guard:!FPC	ops_float.Currency 0 / 0 uncaught
+guard:!FPC	ops_float.Currency add Int64 past raised
+guard:!VER150	ops_float.Currency from UInt64 past masked
+guard:!VER200	ops_float.Currency from UInt64 past masked
+guard:!VER150	ops_float.Currency from UInt64 past raised
+guard:!VER200	ops_float.Currency from UInt64 past raised
+guard:!FPC	ops_float.Currency mul Int64 past masked
+guard:!FPC	ops_float.Currency mul Int64 past raised
+guard:!FPC	ops_float.Currency mul int past masked
+guard:!FPC	ops_float.Currency mul int past raised
+guard:!FPC	ops_float.Currency mul past masked
+guard:!FPC	ops_float.Currency mul past raised
+guard:!FPC	ops_float.Currency sub past raised
+guard:!FPC	ops_float.Double / 0 in expression
+guard:!FPC	ops_float.Double / 0 uncaught
+guard:!FPC	ops_float.Double big to Single raised
+guard:!FPC	ops_float.Double div tiny raised
+guard:!VER200	ops_float.Double from UInt64
+guard:!FPC	ops_float.Double mul past in Double raised
+guard:!FPC	ops_float.Double mul past negative raised
+guard:!FPC	ops_float.Double mul past raised
+guard:!FPC	ops_float.Extended / 0 in expression
+guard:!FPC	ops_float.Extended / 0 uncaught
+guard:!FPC	ops_float.Extended big to Single raised
+guard:!VER200	ops_float.Extended from UInt64
+guard:!FPC	ops_float.Integer low div -1 caught
+guard:!FPC	ops_float.Integer low mod -1 caught
+guard:!FPC	ops_float.Single / 0 in expression
+guard:!FPC	ops_float.Single / 0 uncaught
+guard:!FPC	ops_float.Single mul past raised
+guard:!VER200	ops_float.uint64 compare real
+guard:UNICODE	ops_mix.Char + Cardinal
+guard:UNICODE	ops_mix.Char + Int64
+guard:UNICODE	ops_mix.Char + Integer
+guard:UNICODE	ops_mix.Char + UInt64
+guard:UNICODE	ops_mix.Char + Word
+guard:UNICODE	ops_mix.PChar + Cardinal
+guard:UNICODE	ops_mix.PChar + Int64
+guard:UNICODE	ops_mix.PChar + Integer
+guard:UNICODE	ops_mix.PChar + UInt64
+guard:UNICODE	ops_mix.PChar + Word
+guard:UNICODE	ops_mix.PWideChar + Cardinal
+guard:UNICODE	ops_mix.PWideChar + Int64
+guard:UNICODE	ops_mix.PWideChar + Integer
+guard:UNICODE	ops_mix.PWideChar + UInt64
+guard:UNICODE	ops_mix.PWideChar + Word
+guard:UNICODE	ops_mix.Pchar = nil
+guard:UNICODE	ops_mix.UnicodeString + Cardinal
+guard:UNICODE	ops_mix.UnicodeString + Int64
+guard:UNICODE	ops_mix.UnicodeString + Integer
+guard:UNICODE	ops_mix.UnicodeString + UInt64
+guard:UNICODE	ops_mix.UnicodeString + Word
+guard:UNICODE	ops_mix.WideChar + Cardinal
+guard:UNICODE	ops_mix.WideChar + Int64
+guard:UNICODE	ops_mix.WideChar + Integer
+guard:UNICODE	ops_mix.WideChar + UInt64
+guard:UNICODE	ops_mix.WideChar + Word
+guard:UNICODE	ops_mix.WideString + Cardinal
+guard:UNICODE	ops_mix.WideString + Int64
+guard:UNICODE	ops_mix.WideString + Integer
+guard:UNICODE	ops_mix.WideString + UInt64
+guard:UNICODE	ops_mix.WideString + Word
+guard:UNICODE	ops_mix.string + Cardinal
+guard:UNICODE	ops_mix.string + Int64
+guard:UNICODE	ops_mix.string + Integer
+guard:UNICODE	ops_mix.string + UInt64
+guard:UNICODE	ops_mix.string + Word
+guard:UNICODE	ops_mix.string = nil
+guard:UNICODE	ops_str.Char + Int64
+guard:UNICODE	ops_str.Char + Integer
+guard:UNICODE	ops_str.PChar + Int64
+guard:UNICODE	ops_str.PChar + Integer
+guard:UNICODE	ops_str.char from int Char
+guard:UNICODE	ops_str.char from lit int Char
+guard:UNICODE	ops_str.empty is PAnsiChar
+guard:UNICODE	ops_str.empty is PChar
+guard:UNICODE	ops_str.index ansi value AnsiString
+guard:UNICODE	ops_str.index ansi value UnicodeString
+guard:UNICODE	ops_str.index ansi value WideString
+guard:UNICODE	ops_str.index ansi value string
+guard:UNICODE	ops_str.plus int PChar
+guard:UNICODE	ops_str.string + Int64
+guard:UNICODE	ops_str.string + Integer
+guard:!VER150	ops_types.UInt64 below low
+guard:!VER200	ops_types.UInt64 hi
+guard:!VER200	ops_types.UInt64 past high
+guard:UNICODE	ops_variant.AnsiChar + var
+guard:UNICODE	ops_variant.AnsiChar + var into
+guard:UNICODE	ops_variant.AnsiChar + var text
+guard:UNICODE	ops_variant.AnsiString + var
+guard:UNICODE	ops_variant.AnsiString + var into
+guard:UNICODE	ops_variant.AnsiString + var text
+guard:UNICODE	ops_variant.PAnsiChar + var
+guard:UNICODE	ops_variant.PAnsiChar + var into
+guard:UNICODE	ops_variant.PAnsiChar + var text
+guard:!FPC	ops_variant.big to Integer
+guard:!FPC	ops_variant.big to NativeInt
+guard:!FPC	ops_variant.big to ShortInt
+guard:!FPC	ops_variant.big to SmallInt
+guard:!VER150	ops_variant.bool to UInt64
+guard:!VER200	ops_variant.limit UInt64 18446744073709551615 to var
+guard:UNICODE	ops_variant.neg to UInt64
+guard:UNICODE	ops_variant.var + AnsiChar
+guard:UNICODE	ops_variant.var + AnsiString
+guard:UNICODE	ops_variant.var + PAnsiChar
+guard:!FPC	ops_variant.var <= Boolean
+guard:!FPC	ops_variant.var <> Boolean
+guard:!FPC	ops_variant.var = Boolean
+guard:!FPC	ops_variant.var > Boolean
+guard:!VER150	ops_variant.var shl Cardinal
+guard:!VER200	ops_variant.var shl Cardinal
+guard:!VER150	ops_variant.var shl Word
+guard:!VER200	ops_variant.var shl Word
+guard:!VER150	ops_variant.var shr Cardinal
+guard:!VER200	ops_variant.var shr Cardinal
+guard:!FPC	ops_variant.vv big * big
+guard:!FPC	ops_variant.vv big + empty
+guard:!FPC	ops_variant.vv big - empty
+guard:!FPC	ops_variant.vv big and real
+guard:!FPC	ops_variant.vv big and str
+guard:!FPC	ops_variant.vv big div empty
+guard:!FPC	ops_variant.vv big div real
+guard:!FPC	ops_variant.vv big div str
+guard:!FPC	ops_variant.vv big mod empty
+guard:!FPC	ops_variant.vv big mod real
+guard:!FPC	ops_variant.vv big mod str
+guard:!FPC	ops_variant.vv big or empty
+guard:!FPC	ops_variant.vv big or real
+guard:!FPC	ops_variant.vv big or str
+guard:!VER150	ops_variant.vv big shl bool
+guard:!VER200	ops_variant.vv big shl bool
+guard:!FPC	ops_variant.vv big shl empty
+guard:!VER150	ops_variant.vv big shl neg
+guard:!VER200	ops_variant.vv big shl neg
+guard:!FPC	ops_variant.vv big shl real
+guard:!FPC	ops_variant.vv big shl str
+guard:!VER150	ops_variant.vv big shr bool
+guard:!VER200	ops_variant.vv big shr bool
+guard:!FPC	ops_variant.vv big shr empty
+guard:!VER150	ops_variant.vv big shr neg
+guard:!VER200	ops_variant.vv big shr neg
+guard:!FPC	ops_variant.vv big shr real
+guard:!FPC	ops_variant.vv big shr str
+guard:!FPC	ops_variant.vv big xor empty
+guard:!FPC	ops_variant.vv big xor real
+guard:!FPC	ops_variant.vv big xor str
+guard:!FPC	ops_variant.vv bool + empty
+guard:!FPC	ops_variant.vv bool - empty
+guard:!FPC	ops_variant.vv bool < text
+guard:!FPC	ops_variant.vv bool <= str
+guard:!FPC	ops_variant.vv bool <= text
+guard:!FPC	ops_variant.vv bool <> str
+guard:!FPC	ops_variant.vv bool <> text
+guard:!FPC	ops_variant.vv bool = str
+guard:!FPC	ops_variant.vv bool = text
+guard:!FPC	ops_variant.vv bool > str
+guard:!FPC	ops_variant.vv bool > text
+guard:!FPC	ops_variant.vv bool >= text
+guard:!FPC	ops_variant.vv bool and empty
+guard:!FPC	ops_variant.vv bool div empty
+guard:!FPC	ops_variant.vv bool mod empty
+guard:!FPC	ops_variant.vv bool or empty
+guard:!FPC	ops_variant.vv bool or text
+guard:!FPC	ops_variant.vv bool shl empty
+guard:!FPC	ops_variant.vv bool shr empty
+guard:!FPC	ops_variant.vv bool shr real
+guard:!FPC	ops_variant.vv bool xor empty
+guard:!FPC	ops_variant.vv empty * null
+guard:!FPC	ops_variant.vv empty * text
+guard:!FPC	ops_variant.vv empty + big
+guard:!FPC	ops_variant.vv empty + bool
+guard:!FPC	ops_variant.vv empty + int
+guard:!FPC	ops_variant.vv empty + neg
+guard:!FPC	ops_variant.vv empty + null
+guard:!FPC	ops_variant.vv empty + real
+guard:!FPC	ops_variant.vv empty + str
+guard:!FPC	ops_variant.vv empty + text
+guard:!FPC	ops_variant.vv empty - big
+guard:!FPC	ops_variant.vv empty - bool
+guard:!FPC	ops_variant.vv empty - int
+guard:!FPC	ops_variant.vv empty - neg
+guard:!FPC	ops_variant.vv empty - null
+guard:!FPC	ops_variant.vv empty - real
+guard:!FPC	ops_variant.vv empty - str
+guard:!FPC	ops_variant.vv empty - text
+guard:!FPC	ops_variant.vv empty / big
+guard:!FPC	ops_variant.vv empty / bool
+guard:!FPC	ops_variant.vv empty / empty
+guard:!FPC	ops_variant.vv empty / int
+guard:!FPC	ops_variant.vv empty / neg
+guard:!FPC	ops_variant.vv empty / null
+guard:!FPC	ops_variant.vv empty / real
+guard:!FPC	ops_variant.vv empty / str
+guard:!FPC	ops_variant.vv empty / text
+guard:!FPC	ops_variant.vv empty < neg
+guard:!FPC	ops_variant.vv empty < null
+guard:!FPC	ops_variant.vv empty <= neg
+guard:!FPC	ops_variant.vv empty <= null
+guard:!FPC	ops_variant.vv empty > neg
+guard:!FPC	ops_variant.vv empty > null
+guard:!FPC	ops_variant.vv empty >= neg
+guard:!FPC	ops_variant.vv empty >= null
+guard:!FPC	ops_variant.vv empty and bool
+guard:!FPC	ops_variant.vv empty and text
+guard:!FPC	ops_variant.vv empty div big
+guard:!FPC	ops_variant.vv empty div bool
+guard:!FPC	ops_variant.vv empty div empty
+guard:!FPC	ops_variant.vv empty div int
+guard:!FPC	ops_variant.vv empty div neg
+guard:!FPC	ops_variant.vv empty div null
+guard:!FPC	ops_variant.vv empty div real
+guard:!FPC	ops_variant.vv empty div str
+guard:!FPC	ops_variant.vv empty div text
+guard:!FPC	ops_variant.vv empty mod big
+guard:!FPC	ops_variant.vv empty mod bool
+guard:!FPC	ops_variant.vv empty mod empty
+guard:!FPC	ops_variant.vv empty mod int
+guard:!FPC	ops_variant.vv empty mod neg
+guard:!FPC	ops_variant.vv empty mod null
+guard:!FPC	ops_variant.vv empty mod real
+guard:!FPC	ops_variant.vv empty mod str
+guard:!FPC	ops_variant.vv empty mod text
+guard:!FPC	ops_variant.vv empty or big
+guard:!FPC	ops_variant.vv empty or bool
+guard:!FPC	ops_variant.vv empty or int
+guard:!FPC	ops_variant.vv empty or neg
+guard:!FPC	ops_variant.vv empty or null
+guard:!FPC	ops_variant.vv empty or real
+guard:!FPC	ops_variant.vv empty or str
+guard:!FPC	ops_variant.vv empty or text
+guard:!FPC	ops_variant.vv empty shl null
+guard:!FPC	ops_variant.vv empty shl text
+guard:!FPC	ops_variant.vv empty shr null
+guard:!FPC	ops_variant.vv empty shr text
+guard:!FPC	ops_variant.vv empty xor big
+guard:!FPC	ops_variant.vv empty xor bool
+guard:!FPC	ops_variant.vv empty xor int
+guard:!FPC	ops_variant.vv empty xor neg
+guard:!FPC	ops_variant.vv empty xor null
+guard:!FPC	ops_variant.vv empty xor real
+guard:!FPC	ops_variant.vv empty xor str
+guard:!FPC	ops_variant.vv empty xor text
+guard:!FPC	ops_variant.vv int + empty
+guard:!FPC	ops_variant.vv int - empty
+guard:!FPC	ops_variant.vv int <= bool
+guard:!FPC	ops_variant.vv int <> bool
+guard:!FPC	ops_variant.vv int = bool
+guard:!FPC	ops_variant.vv int > bool
+guard:!FPC	ops_variant.vv int and bool
+guard:!FPC	ops_variant.vv int div empty
+guard:!FPC	ops_variant.vv int mod empty
+guard:!FPC	ops_variant.vv int or bool
+guard:!FPC	ops_variant.vv int or empty
+guard:!FPC	ops_variant.vv int shl empty
+guard:!FPC	ops_variant.vv int shr empty
+guard:!FPC	ops_variant.vv int xor bool
+guard:!FPC	ops_variant.vv int xor empty
+guard:!FPC	ops_variant.vv neg + empty
+guard:!FPC	ops_variant.vv neg - empty
+guard:!FPC	ops_variant.vv neg < bool
+guard:!FPC	ops_variant.vv neg < empty
+guard:!FPC	ops_variant.vv neg <= empty
+guard:!FPC	ops_variant.vv neg <> bool
+guard:!FPC	ops_variant.vv neg = bool
+guard:!FPC	ops_variant.vv neg > empty
+guard:!FPC	ops_variant.vv neg >= bool
+guard:!FPC	ops_variant.vv neg >= empty
+guard:!FPC	ops_variant.vv neg and bool
+guard:!FPC	ops_variant.vv neg div empty
+guard:!FPC	ops_variant.vv neg mod empty
+guard:!FPC	ops_variant.vv neg or bool
+guard:!FPC	ops_variant.vv neg or empty
+guard:!FPC	ops_variant.vv neg shl empty
+guard:!FPC	ops_variant.vv neg shr empty
+guard:!FPC	ops_variant.vv neg shr real
+guard:!FPC	ops_variant.vv neg shr str
+guard:!FPC	ops_variant.vv neg xor bool
+guard:!FPC	ops_variant.vv neg xor empty
+guard:!FPC	ops_variant.vv null * empty
+guard:!FPC	ops_variant.vv null + empty
+guard:!FPC	ops_variant.vv null - empty
+guard:!FPC	ops_variant.vv null / empty
+guard:!FPC	ops_variant.vv null < empty
+guard:!FPC	ops_variant.vv null <= empty
+guard:!FPC	ops_variant.vv null > empty
+guard:!FPC	ops_variant.vv null >= empty
+guard:!FPC	ops_variant.vv null div empty
+guard:!FPC	ops_variant.vv null mod empty
+guard:!FPC	ops_variant.vv null or empty
+guard:!FPC	ops_variant.vv null shl empty
+guard:!FPC	ops_variant.vv null shr empty
+guard:!FPC	ops_variant.vv null xor empty
+guard:!FPC	ops_variant.vv real + empty
+guard:!FPC	ops_variant.vv real - empty
+guard:!FPC	ops_variant.vv real and big
+guard:!VER150	ops_variant.vv real div empty
+guard:!VER200	ops_variant.vv real div empty
+guard:!VER300	ops_variant.vv real div empty
+guard:!FPC	ops_variant.vv real mod big
+guard:!FPC	ops_variant.vv real mod empty
+guard:!FPC	ops_variant.vv real or big
+guard:!FPC	ops_variant.vv real or empty
+guard:!FPC	ops_variant.vv real shl big
+guard:!FPC	ops_variant.vv real shl empty
+guard:!FPC	ops_variant.vv real shl neg
+guard:!FPC	ops_variant.vv real shr big
+guard:!FPC	ops_variant.vv real shr empty
+guard:!FPC	ops_variant.vv real xor big
+guard:!FPC	ops_variant.vv real xor empty
+guard:!FPC	ops_variant.vv str + empty
+guard:!FPC	ops_variant.vv str - empty
+guard:!FPC	ops_variant.vv str < bool
+guard:!FPC	ops_variant.vv str <> bool
+guard:!FPC	ops_variant.vv str = bool
+guard:!FPC	ops_variant.vv str >= bool
+guard:!FPC	ops_variant.vv str and big
+guard:!FPC	ops_variant.vv str div big
+guard:!FPC	ops_variant.vv str div empty
+guard:!FPC	ops_variant.vv str mod big
+guard:!FPC	ops_variant.vv str mod empty
+guard:!FPC	ops_variant.vv str or big
+guard:!FPC	ops_variant.vv str or empty
+guard:!FPC	ops_variant.vv str shl big
+guard:!FPC	ops_variant.vv str shl empty
+guard:!FPC	ops_variant.vv str shl neg
+guard:!FPC	ops_variant.vv str shr big
+guard:!FPC	ops_variant.vv str shr empty
+guard:!FPC	ops_variant.vv str xor big
+guard:!FPC	ops_variant.vv str xor empty
+guard:!FPC	ops_variant.vv text * empty
+guard:!FPC	ops_variant.vv text + empty
+guard:!FPC	ops_variant.vv text - empty
+guard:!FPC	ops_variant.vv text / empty
+guard:!FPC	ops_variant.vv text < bool
+guard:!FPC	ops_variant.vv text <= bool
+guard:!FPC	ops_variant.vv text <> bool
+guard:!FPC	ops_variant.vv text = bool
+guard:!FPC	ops_variant.vv text > bool
+guard:!FPC	ops_variant.vv text >= bool
+guard:!FPC	ops_variant.vv text and empty
+guard:!FPC	ops_variant.vv text div empty
+guard:!FPC	ops_variant.vv text mod empty
+guard:!FPC	ops_variant.vv text or empty
+guard:!FPC	ops_variant.vv text shl empty
+guard:!FPC	ops_variant.vv text shr empty
+guard:!FPC	ops_variant.vv text xor empty
+guard:!VER200	ops_variant.minus text
+guard:!VER200	ops_variant.not text
+guard:!VER200	ops_variant.uncaught minus text
+guard:!VER200	ops_variant.uncaught not text

@@ -27,6 +27,9 @@ begin
   T('Byte = LongBool', 'var a: Byte; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte < LongBool', 'var a: Byte; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte + Char', 'var a: Byte; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_25;
+begin
   T('Byte - Char', 'var a: Byte; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Byte * Char', 'var a: Byte; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Byte and Char', 'var a: Byte; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -52,6 +55,9 @@ begin
   T('Byte < string', 'var a: Byte; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte + AnsiString', 'var a: Byte; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte - AnsiString', 'var a: Byte; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_50;
+begin
   T('Byte * AnsiString', 'var a: Byte; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte and AnsiString', 'var a: Byte; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Byte = AnsiString', 'var a: Byte; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -77,6 +83,9 @@ begin
   T('Byte + PAnsiChar', 'var a: Byte; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte - PAnsiChar', 'var a: Byte; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte * PAnsiChar', 'var a: Byte; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_75;
+begin
   T('Byte and PAnsiChar', 'var a: Byte; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Byte = PAnsiChar', 'var a: Byte; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Byte < PAnsiChar', 'var a: Byte; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -102,6 +111,9 @@ begin
   T('Byte - Pointer', 'var a: Byte; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := nil; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Byte * Pointer', 'var a: Byte; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := nil; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Byte and Pointer', 'var a: Byte; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := nil; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+end;
+procedure GenSec_ops_mix_100;
+begin
   T('Byte = Pointer', 'var a: Byte; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := nil; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Byte < Pointer', 'var a: Byte; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b := nil; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Byte + TR', 'type TR = record x: Integer; s: string; end; var a: Byte; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 7; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -127,6 +139,9 @@ begin
   T('ShortInt * Boolean', 'var a: ShortInt; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt and Boolean', 'var a: ShortInt; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ShortInt = Boolean', 'var a: ShortInt; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_125;
+begin
   T('ShortInt < Boolean', 'var a: ShortInt; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt + ByteBool', 'var a: ShortInt; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '254');
   T('ShortInt - ByteBool', 'var a: ShortInt; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '252');
@@ -152,6 +167,9 @@ begin
   T('ShortInt and Char', 'var a: ShortInt; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('ShortInt = Char', 'var a: ShortInt; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ShortInt < Char', 'var a: ShortInt; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_150;
+begin
   T('ShortInt + AnsiChar', 'var a: ShortInt; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ShortInt - AnsiChar', 'var a: ShortInt; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ShortInt * AnsiChar', 'var a: ShortInt; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -177,6 +195,9 @@ begin
   T('ShortInt = AnsiString', 'var a: ShortInt; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt < AnsiString', 'var a: ShortInt; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt + WideString', 'var a: ShortInt; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_175;
+begin
   T('ShortInt - WideString', 'var a: ShortInt; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt * WideString', 'var a: ShortInt; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt and WideString', 'var a: ShortInt; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -202,6 +223,9 @@ begin
   T('ShortInt < PAnsiChar', 'var a: ShortInt; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt + PWideChar', 'var a: ShortInt; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt - PWideChar', 'var a: ShortInt; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_200;
+begin
   T('ShortInt * PWideChar', 'var a: ShortInt; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('ShortInt and PWideChar', 'var a: ShortInt; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ShortInt = PWideChar', 'var a: ShortInt; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -227,6 +251,9 @@ begin
   T('ShortInt + TR', 'type TR = record x: Integer; s: string; end; var a: ShortInt; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ShortInt - TR', 'type TR = record x: Integer; s: string; end; var a: ShortInt; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ShortInt * TR', 'type TR = record x: Integer; s: string; end; var a: ShortInt; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b.x := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_225;
+begin
   T('ShortInt and TR', 'type TR = record x: Integer; s: string; end; var a: ShortInt; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b.x := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('ShortInt = TR', 'type TR = record x: Integer; s: string; end; var a: ShortInt; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b.x := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ShortInt < TR', 'type TR = record x: Integer; s: string; end; var a: ShortInt; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := -3; b.x := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -252,6 +279,9 @@ begin
   T('Word - ByteBool', 'var a: Word; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '43');
   T('Word * ByteBool', 'var a: Word; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Word and ByteBool', 'var a: Word; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+end;
+procedure GenSec_ops_mix_250;
+begin
   T('Word = ByteBool', 'var a: Word; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Word < ByteBool', 'var a: Word; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Word + WordBool', 'var a: Word; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '301');
@@ -277,6 +307,9 @@ begin
   T('Word * AnsiChar', 'var a: Word; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Word and AnsiChar', 'var a: Word; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('Word = AnsiChar', 'var a: Word; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_275;
+begin
   T('Word < AnsiChar', 'var a: Word; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Word + WideChar', 'var a: Word; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Word - WideChar', 'var a: Word; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -330,6 +363,9 @@ begin
   T('Word = PWideChar', 'var a: Word; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Word < PWideChar', 'var a: Word; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Word + TE', 'type TE = (e0, e1, e2); var a: Word; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := e1; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '45');
+end;
+procedure GenSec_ops_mix_325;
+begin
   T('Word - TE', 'type TE = (e0, e1, e2); var a: Word; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '43');
   T('Word * TE', 'type TE = (e0, e1, e2); var a: Word; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := e1; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Word and TE', 'type TE = (e0, e1, e2); var a: Word; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -355,6 +391,9 @@ begin
   T('Word < TR', 'type TR = record x: Integer; s: string; end; var a: Word; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; b.x := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Word + TA', 'type TA = array of Integer; var a: Word; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; SetLength(b, 1); b[0] := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('Word - TA', 'type TA = array of Integer; var a: Word; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; SetLength(b, 1); b[0] := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
+end;
+procedure GenSec_ops_mix_350;
+begin
   T('Word * TA', 'type TA = array of Integer; var a: Word; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('Word and TA', 'type TA = array of Integer; var a: Word; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:55');
   T('Word = TA', 'type TA = array of Integer; var a: Word; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 300; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
@@ -380,6 +419,9 @@ begin
   T('SmallInt + WordBool', 'var a: SmallInt; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '65237');
   T('SmallInt - WordBool', 'var a: SmallInt; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '65235');
   T('SmallInt * WordBool', 'var a: SmallInt; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_375;
+begin
   T('SmallInt and WordBool', 'var a: SmallInt; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('SmallInt = WordBool', 'var a: SmallInt; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('SmallInt < WordBool', 'var a: SmallInt; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -405,6 +447,9 @@ begin
   T('SmallInt - WideChar', 'var a: SmallInt; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('SmallInt * WideChar', 'var a: SmallInt; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('SmallInt and WideChar', 'var a: SmallInt; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+end;
+procedure GenSec_ops_mix_400;
+begin
   T('SmallInt = WideChar', 'var a: SmallInt; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('SmallInt < WideChar', 'var a: SmallInt; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('SmallInt + string', 'var a: SmallInt; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -430,6 +475,9 @@ begin
   T('SmallInt * UnicodeString', 'var a: SmallInt; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('SmallInt and UnicodeString', 'var a: SmallInt; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('SmallInt = UnicodeString', 'var a: SmallInt; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_425;
+begin
   T('SmallInt < UnicodeString', 'var a: SmallInt; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('SmallInt + PChar', 'var a: SmallInt; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('SmallInt - PChar', 'var a: SmallInt; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -455,6 +503,9 @@ begin
   T('SmallInt and TE', 'type TE = (e0, e1, e2); var a: SmallInt; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('SmallInt = TE', 'type TE = (e0, e1, e2); var a: SmallInt; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := e1; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('SmallInt < TE', 'type TE = (e0, e1, e2); var a: SmallInt; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := e1; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_450;
+begin
   T('SmallInt + TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: SmallInt; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := [e1]; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('SmallInt - TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: SmallInt; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := [e1]; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('SmallInt * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: SmallInt; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -480,6 +531,9 @@ begin
   T('SmallInt = TA', 'type TA = array of Integer; var a: SmallInt; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('SmallInt < TA', 'type TA = array of Integer; var a: SmallInt; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; SetLength(b, 1); b[0] := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('SmallInt + TSA', 'type TSA = array[0..1] of Integer; var a: SmallInt; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b[0] := 5; b[1] := 6; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
+end;
+procedure GenSec_ops_mix_475;
+begin
   T('SmallInt - TSA', 'type TSA = array[0..1] of Integer; var a: SmallInt; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b[0] := 5; b[1] := 6; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('SmallInt * TSA', 'type TSA = array[0..1] of Integer; var a: SmallInt; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b[0] := 5; b[1] := 6; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('SmallInt and TSA', 'type TSA = array[0..1] of Integer; var a: SmallInt; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := -300; b[0] := 5; b[1] := 6; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:50');
@@ -505,6 +559,9 @@ begin
   T('Cardinal < WordBool', 'var a: Cardinal; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal + LongBool', 'var a: Cardinal; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '100001');
   T('Cardinal - LongBool', 'var a: Cardinal; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '99999');
+end;
+procedure GenSec_ops_mix_500;
+begin
   T('Cardinal * LongBool', 'var a: Cardinal; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal and LongBool', 'var a: Cardinal; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('Cardinal = LongBool', 'var a: Cardinal; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -530,6 +587,9 @@ begin
   T('Cardinal + string', 'var a: Cardinal; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal - string', 'var a: Cardinal; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal * string', 'var a: Cardinal; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_525;
+begin
   T('Cardinal and string', 'var a: Cardinal; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('Cardinal = string', 'var a: Cardinal; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal < string', 'var a: Cardinal; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -555,6 +615,9 @@ begin
   T('Cardinal - PChar', 'var a: Cardinal; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal * PChar', 'var a: Cardinal; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal and PChar', 'var a: Cardinal; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
+end;
+procedure GenSec_ops_mix_550;
+begin
   T('Cardinal = PChar', 'var a: Cardinal; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal < PChar', 'var a: Cardinal; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal + PAnsiChar', 'var a: Cardinal; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -580,6 +643,9 @@ begin
   T('Cardinal * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Cardinal; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal and TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Cardinal; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := [e1]; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('Cardinal = TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Cardinal; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := [e1]; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_575;
+begin
   T('Cardinal < TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Cardinal; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := [e1]; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Cardinal + Pointer', 'var a: Cardinal; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := nil; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('Cardinal - Pointer', 'var a: Cardinal; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 100000; b := nil; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
@@ -633,6 +699,9 @@ begin
   T('Integer = LongBool', 'var a: Integer; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer < LongBool', 'var a: Integer; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer + Char', 'var a: Integer; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_625;
+begin
   T('Integer - Char', 'var a: Integer; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Integer * Char', 'var a: Integer; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Integer and Char', 'var a: Integer; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
@@ -658,6 +727,9 @@ begin
   T('Integer < string', 'var a: Integer; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer + AnsiString', 'var a: Integer; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer - AnsiString', 'var a: Integer; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+end;
+procedure GenSec_ops_mix_650;
+begin
   T('Integer * AnsiString', 'var a: Integer; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer and AnsiString', 'var a: Integer; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Integer = AnsiString', 'var a: Integer; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
@@ -683,6 +755,9 @@ begin
   T('Integer + PAnsiChar', 'var a: Integer; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer - PAnsiChar', 'var a: Integer; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer * PAnsiChar', 'var a: Integer; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+end;
+procedure GenSec_ops_mix_675;
+begin
   T('Integer and PAnsiChar', 'var a: Integer; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Integer = PAnsiChar', 'var a: Integer; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Integer < PAnsiChar', 'var a: Integer; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
@@ -708,6 +783,9 @@ begin
   T('Integer - Pointer', 'var a: Integer; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := nil; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('Integer * Pointer', 'var a: Integer; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := nil; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('Integer and Pointer', 'var a: Integer; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := nil; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
+end;
+procedure GenSec_ops_mix_700;
+begin
   T('Integer = Pointer', 'var a: Integer; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := nil; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('Integer < Pointer', 'var a: Integer; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b := nil; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('Integer + TR', 'type TR = record x: Integer; s: string; end; var a: Integer; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := -100000; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -733,6 +811,9 @@ begin
   T('Int64 * Boolean', 'var a: Int64; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 and Boolean', 'var a: Int64; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('Int64 = Boolean', 'var a: Int64; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+end;
+procedure GenSec_ops_mix_725;
+begin
   T('Int64 < Boolean', 'var a: Int64; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 + ByteBool', 'var a: Int64; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '1');
   T('Int64 - ByteBool', 'var a: Int64; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '255');
@@ -758,6 +839,9 @@ begin
   T('Int64 and Char', 'var a: Int64; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('Int64 = Char', 'var a: Int64; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Int64 < Char', 'var a: Int64; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+end;
+procedure GenSec_ops_mix_750;
+begin
   T('Int64 + AnsiChar', 'var a: Int64; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Int64 - AnsiChar', 'var a: Int64; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Int64 * AnsiChar', 'var a: Int64; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
@@ -783,6 +867,9 @@ begin
   T('Int64 = AnsiString', 'var a: Int64; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 < AnsiString', 'var a: Int64; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 + WideString', 'var a: Int64; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+end;
+procedure GenSec_ops_mix_775;
+begin
   T('Int64 - WideString', 'var a: Int64; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 * WideString', 'var a: Int64; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 and WideString', 'var a: Int64; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -808,6 +895,9 @@ begin
   T('Int64 < PAnsiChar', 'var a: Int64; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 + PWideChar', 'var a: Int64; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 - PWideChar', 'var a: Int64; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+end;
+procedure GenSec_ops_mix_800;
+begin
   T('Int64 * PWideChar', 'var a: Int64; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('Int64 and PWideChar', 'var a: Int64; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('Int64 = PWideChar', 'var a: Int64; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
@@ -833,6 +923,9 @@ begin
   T('Int64 + TR', 'type TR = record x: Integer; s: string; end; var a: Int64; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Int64 - TR', 'type TR = record x: Integer; s: string; end; var a: Int64; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Int64 * TR', 'type TR = record x: Integer; s: string; end; var a: Int64; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b.x := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+end;
+procedure GenSec_ops_mix_825;
+begin
   T('Int64 and TR', 'type TR = record x: Integer; s: string; end; var a: Int64; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b.x := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('Int64 = TR', 'type TR = record x: Integer; s: string; end; var a: Int64; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b.x := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Int64 < TR', 'type TR = record x: Integer; s: string; end; var a: Int64; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b.x := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
@@ -858,6 +951,9 @@ begin
   T('UInt64 - ByteBool', 'var a: UInt64; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '255');
   T('UInt64 * ByteBool', 'var a: UInt64; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UInt64 and ByteBool', 'var a: UInt64; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
+end;
+procedure GenSec_ops_mix_850;
+begin
   T('UInt64 = ByteBool', 'var a: UInt64; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UInt64 < ByteBool', 'var a: UInt64; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UInt64 + WordBool', 'var a: UInt64; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '61953');
@@ -883,6 +979,9 @@ begin
   T('UInt64 * AnsiChar', 'var a: UInt64; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('UInt64 and AnsiChar', 'var a: UInt64; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('UInt64 = AnsiChar', 'var a: UInt64; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+end;
+procedure GenSec_ops_mix_875;
+begin
   T('UInt64 < AnsiChar', 'var a: UInt64; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('UInt64 + WideChar', 'var a: UInt64; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('UInt64 - WideChar', 'var a: UInt64; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
@@ -936,6 +1035,9 @@ begin
   T('UInt64 = PWideChar', 'var a: UInt64; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UInt64 < PWideChar', 'var a: UInt64; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UInt64 + TE', 'type TE = (e0, e1, e2); var a: UInt64; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := e1; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_ops_mix_925;
+begin
   T('UInt64 - TE', 'type TE = (e0, e1, e2); var a: UInt64; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '255');
   T('UInt64 * TE', 'type TE = (e0, e1, e2); var a: UInt64; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := e1; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('UInt64 and TE', 'type TE = (e0, e1, e2); var a: UInt64; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
@@ -961,6 +1063,9 @@ begin
   T('UInt64 < TR', 'type TR = record x: Integer; s: string; end; var a: UInt64; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; b.x := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('UInt64 + TA', 'type TA = array of Integer; var a: UInt64; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; SetLength(b, 1); b[0] := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:60');
   T('UInt64 - TA', 'type TA = array of Integer; var a: UInt64; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; SetLength(b, 1); b[0] := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:60');
+end;
+procedure GenSec_ops_mix_950;
+begin
   T('UInt64 * TA', 'type TA = array of Integer; var a: UInt64; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:60');
   T('UInt64 and TA', 'type TA = array of Integer; var a: UInt64; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:62');
   T('UInt64 = TA', 'type TA = array of Integer; var a: UInt64; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 5000000000; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:60');
@@ -986,6 +1091,9 @@ begin
   T('Single + WordBool', 'var a: Single; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single - WordBool', 'var a: Single; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single * WordBool', 'var a: Single; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_975;
+begin
   T('Single and WordBool', 'var a: Single; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Single = WordBool', 'var a: Single; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single < WordBool', 'var a: Single; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1011,6 +1119,9 @@ begin
   T('Single - WideChar', 'var a: Single; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Single * WideChar', 'var a: Single; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Single and WideChar', 'var a: Single; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_1000;
+begin
   T('Single = WideChar', 'var a: Single; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Single < WideChar', 'var a: Single; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Single + string', 'var a: Single; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1036,6 +1147,9 @@ begin
   T('Single * UnicodeString', 'var a: Single; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single and UnicodeString', 'var a: Single; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Single = UnicodeString', 'var a: Single; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1025;
+begin
   T('Single < UnicodeString', 'var a: Single; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single + PChar', 'var a: Single; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single - PChar', 'var a: Single; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1061,6 +1175,9 @@ begin
   T('Single and TE', 'type TE = (e0, e1, e2); var a: Single; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single = TE', 'type TE = (e0, e1, e2); var a: Single; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := e1; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('Single < TE', 'type TE = (e0, e1, e2); var a: Single; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := e1; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+end;
+procedure GenSec_ops_mix_1050;
+begin
   T('Single + TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Single; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := [e1]; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single - TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Single; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := [e1]; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Single * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Single; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1086,6 +1203,9 @@ begin
   T('Single = TA', 'type TA = array of Integer; var a: Single; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
   T('Single < TA', 'type TA = array of Integer; var a: Single; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; SetLength(b, 1); b[0] := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
   T('Single + TSA', 'type TSA = array[0..1] of Integer; var a: Single; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b[0] := 5; b[1] := 6; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
+end;
+procedure GenSec_ops_mix_1075;
+begin
   T('Single - TSA', 'type TSA = array[0..1] of Integer; var a: Single; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b[0] := 5; b[1] := 6; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('Single * TSA', 'type TSA = array[0..1] of Integer; var a: Single; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b[0] := 5; b[1] := 6; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('Single and TSA', 'type TSA = array[0..1] of Integer; var a: Single; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b[0] := 5; b[1] := 6; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:47');
@@ -1111,6 +1231,9 @@ begin
   T('Double < WordBool', 'var a: Double; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double + LongBool', 'var a: Double; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double - LongBool', 'var a: Double; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1100;
+begin
   T('Double * LongBool', 'var a: Double; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double and LongBool', 'var a: Double; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Double = LongBool', 'var a: Double; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1136,6 +1259,9 @@ begin
   T('Double + string', 'var a: Double; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double - string', 'var a: Double; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double * string', 'var a: Double; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1125;
+begin
   T('Double and string', 'var a: Double; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Double = string', 'var a: Double; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double < string', 'var a: Double; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1161,6 +1287,9 @@ begin
   T('Double - PChar', 'var a: Double; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double * PChar', 'var a: Double; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double and PChar', 'var a: Double; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_1150;
+begin
   T('Double = PChar', 'var a: Double; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double < PChar', 'var a: Double; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double + PAnsiChar', 'var a: Double; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1186,6 +1315,9 @@ begin
   T('Double * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Double; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double and TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Double; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := [e1]; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Double = TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Double; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := [e1]; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1175;
+begin
   T('Double < TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Double; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := [e1]; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Double + Pointer', 'var a: Double; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := nil; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Double - Pointer', 'var a: Double; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := nil; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -1239,6 +1371,9 @@ begin
   T('Extended = LongBool', 'var a: Extended; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended < LongBool', 'var a: Extended; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended + Char', 'var a: Extended; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_1225;
+begin
   T('Extended - Char', 'var a: Extended; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Extended * Char', 'var a: Extended; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Extended and Char', 'var a: Extended; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -1264,6 +1399,9 @@ begin
   T('Extended < string', 'var a: Extended; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended + AnsiString', 'var a: Extended; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended - AnsiString', 'var a: Extended; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1250;
+begin
   T('Extended * AnsiString', 'var a: Extended; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended and AnsiString', 'var a: Extended; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Extended = AnsiString', 'var a: Extended; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1289,6 +1427,9 @@ begin
   T('Extended + PAnsiChar', 'var a: Extended; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended - PAnsiChar', 'var a: Extended; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended * PAnsiChar', 'var a: Extended; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1275;
+begin
   T('Extended and PAnsiChar', 'var a: Extended; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Extended = PAnsiChar', 'var a: Extended; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Extended < PAnsiChar', 'var a: Extended; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1314,6 +1455,9 @@ begin
   T('Extended - Pointer', 'var a: Extended; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := nil; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Extended * Pointer', 'var a: Extended; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := nil; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Extended and Pointer', 'var a: Extended; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := nil; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+end;
+procedure GenSec_ops_mix_1300;
+begin
   T('Extended = Pointer', 'var a: Extended; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := nil; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Extended < Pointer', 'var a: Extended; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := nil; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('Extended + TR', 'type TR = record x: Integer; s: string; end; var a: Extended; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -1339,6 +1483,9 @@ begin
   T('Currency * Boolean', 'var a: Currency; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency and Boolean', 'var a: Currency; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Currency = Boolean', 'var a: Currency; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1325;
+begin
   T('Currency < Boolean', 'var a: Currency; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency + ByteBool', 'var a: Currency; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency - ByteBool', 'var a: Currency; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1364,6 +1511,9 @@ begin
   T('Currency and Char', 'var a: Currency; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Currency = Char', 'var a: Currency; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Currency < Char', 'var a: Currency; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_1350;
+begin
   T('Currency + AnsiChar', 'var a: Currency; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Currency - AnsiChar', 'var a: Currency; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Currency * AnsiChar', 'var a: Currency; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -1389,6 +1539,9 @@ begin
   T('Currency = AnsiString', 'var a: Currency; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency < AnsiString', 'var a: Currency; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency + WideString', 'var a: Currency; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1375;
+begin
   T('Currency - WideString', 'var a: Currency; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency * WideString', 'var a: Currency; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency and WideString', 'var a: Currency; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -1414,6 +1567,9 @@ begin
   T('Currency < PAnsiChar', 'var a: Currency; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency + PWideChar', 'var a: Currency; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency - PWideChar', 'var a: Currency; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1400;
+begin
   T('Currency * PWideChar', 'var a: Currency; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Currency and PWideChar', 'var a: Currency; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Currency = PWideChar', 'var a: Currency; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -1439,6 +1595,9 @@ begin
   T('Currency + TR', 'type TR = record x: Integer; s: string; end; var a: Currency; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Currency - TR', 'type TR = record x: Integer; s: string; end; var a: Currency; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Currency * TR', 'type TR = record x: Integer; s: string; end; var a: Currency; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b.x := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_1425;
+begin
   T('Currency and TR', 'type TR = record x: Integer; s: string; end; var a: Currency; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b.x := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Currency = TR', 'type TR = record x: Integer; s: string; end; var a: Currency; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b.x := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Currency < TR', 'type TR = record x: Integer; s: string; end; var a: Currency; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := 2; b.x := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -1464,6 +1623,9 @@ begin
   T('Boolean - ShortInt', 'var a: Boolean; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'True');
   T('Boolean * ShortInt', 'var a: Boolean; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Boolean and ShortInt', 'var a: Boolean; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_1450;
+begin
   T('Boolean = ShortInt', 'var a: Boolean; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Boolean < ShortInt', 'var a: Boolean; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Boolean + Word', 'var a: Boolean; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'True');
@@ -1489,6 +1651,9 @@ begin
   T('Boolean * Integer', 'var a: Boolean; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Boolean and Integer', 'var a: Boolean; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Boolean = Integer', 'var a: Boolean; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+end;
+procedure GenSec_ops_mix_1475;
+begin
   T('Boolean < Integer', 'var a: Boolean; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Boolean + Int64', 'var a: Boolean; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'True');
   T('Boolean - Int64', 'var a: Boolean; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'True');
@@ -1542,6 +1707,9 @@ begin
   T('Boolean = AnsiChar', 'var a: Boolean; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Boolean < AnsiChar', 'var a: Boolean; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Boolean + WideChar', 'var a: Boolean; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_1525;
+begin
   T('Boolean - WideChar', 'var a: Boolean; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Boolean * WideChar', 'var a: Boolean; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Boolean and WideChar', 'var a: Boolean; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
@@ -1567,6 +1735,9 @@ begin
   T('Boolean < WideString', 'var a: Boolean; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('Boolean + UnicodeString', 'var a: Boolean; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('Boolean - UnicodeString', 'var a: Boolean; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_1550;
+begin
   T('Boolean * UnicodeString', 'var a: Boolean; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('Boolean and UnicodeString', 'var a: Boolean; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Boolean = UnicodeString', 'var a: Boolean; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -1592,6 +1763,9 @@ begin
   T('Boolean + TE', 'type TE = (e0, e1, e2); var a: Boolean; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Boolean - TE', 'type TE = (e0, e1, e2); var a: Boolean; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Boolean * TE', 'type TE = (e0, e1, e2); var a: Boolean; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_1575;
+begin
   T('Boolean and TE', 'type TE = (e0, e1, e2); var a: Boolean; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('Boolean = TE', 'type TE = (e0, e1, e2); var a: Boolean; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Boolean < TE', 'type TE = (e0, e1, e2); var a: Boolean; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -1617,6 +1791,9 @@ begin
   T('Boolean - TA', 'type TA = array of Integer; var a: Boolean; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; SetLength(b, 1); b[0] := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('Boolean * TA', 'type TA = array of Integer; var a: Boolean; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('Boolean and TA', 'type TA = array of Integer; var a: Boolean; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
+end;
+procedure GenSec_ops_mix_1600;
+begin
   T('Boolean = TA', 'type TA = array of Integer; var a: Boolean; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('Boolean < TA', 'type TA = array of Integer; var a: Boolean; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; SetLength(b, 1); b[0] := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('Boolean + TSA', 'type TSA = array[0..1] of Integer; var a: Boolean; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b[0] := 5; b[1] := 6; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
@@ -1642,6 +1819,9 @@ begin
   T('ByteBool * Word', 'var a: ByteBool; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('ByteBool and Word', 'var a: ByteBool; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('ByteBool = Word', 'var a: ByteBool; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_1625;
+begin
   T('ByteBool < Word', 'var a: ByteBool; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('ByteBool + SmallInt', 'var a: ByteBool; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '213');
   T('ByteBool - SmallInt', 'var a: ByteBool; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '45');
@@ -1667,6 +1847,9 @@ begin
   T('ByteBool and Int64', 'var a: ByteBool; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('ByteBool = Int64', 'var a: ByteBool; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('ByteBool < Int64', 'var a: ByteBool; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+end;
+procedure GenSec_ops_mix_1650;
+begin
   T('ByteBool + UInt64', 'var a: ByteBool; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '1');
   T('ByteBool - UInt64', 'var a: ByteBool; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '1');
   T('ByteBool * UInt64', 'var a: ByteBool; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
@@ -1692,6 +1875,9 @@ begin
   T('ByteBool = Extended', 'var a: ByteBool; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ByteBool < Extended', 'var a: ByteBool; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ByteBool + Currency', 'var a: ByteBool; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1675;
+begin
   T('ByteBool - Currency', 'var a: ByteBool; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ByteBool * Currency', 'var a: ByteBool; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('ByteBool and Currency', 'var a: ByteBool; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -1717,6 +1903,9 @@ begin
   T('ByteBool < WideChar', 'var a: ByteBool; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('ByteBool + string', 'var a: ByteBool; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool - string', 'var a: ByteBool; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_1700;
+begin
   T('ByteBool * string', 'var a: ByteBool; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool and string', 'var a: ByteBool; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('ByteBool = string', 'var a: ByteBool; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -1742,6 +1931,9 @@ begin
   T('ByteBool + PChar', 'var a: ByteBool; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool - PChar', 'var a: ByteBool; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool * PChar', 'var a: ByteBool; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_1725;
+begin
   T('ByteBool and PChar', 'var a: ByteBool; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('ByteBool = PChar', 'var a: ByteBool; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool < PChar', 'var a: ByteBool; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -1767,6 +1959,9 @@ begin
   T('ByteBool - TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: ByteBool; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := [e1]; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: ByteBool; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool and TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: ByteBool; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := [e1]; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_1750;
+begin
   T('ByteBool = TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: ByteBool; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := [e1]; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool < TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: ByteBool; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := [e1]; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('ByteBool + Pointer', 'var a: ByteBool; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := nil; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -1792,6 +1987,9 @@ begin
   T('ByteBool * TSA', 'type TSA = array[0..1] of Integer; var a: ByteBool; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b[0] := 5; b[1] := 6; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('ByteBool and TSA', 'type TSA = array[0..1] of Integer; var a: ByteBool; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b[0] := 5; b[1] := 6; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:50');
   T('ByteBool = TSA', 'type TSA = array[0..1] of Integer; var a: ByteBool; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b[0] := 5; b[1] := 6; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
+end;
+procedure GenSec_ops_mix_1775;
+begin
   T('ByteBool < TSA', 'type TSA = array[0..1] of Integer; var a: ByteBool; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b[0] := 5; b[1] := 6; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('WordBool + Byte', 'var a: WordBool; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 7; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '8');
   T('WordBool - Byte', 'var a: WordBool; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 7; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '65530');
@@ -1845,6 +2043,9 @@ begin
   T('WordBool = UInt64', 'var a: WordBool; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('WordBool < UInt64', 'var a: WordBool; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('WordBool + Single', 'var a: WordBool; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1825;
+begin
   T('WordBool - Single', 'var a: WordBool; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WordBool * Single', 'var a: WordBool; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WordBool and Single', 'var a: WordBool; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -1870,6 +2071,9 @@ begin
   T('WordBool < Currency', 'var a: WordBool; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WordBool + Char', 'var a: WordBool; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WordBool - Char', 'var a: WordBool; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_1850;
+begin
   T('WordBool * Char', 'var a: WordBool; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WordBool and Char', 'var a: WordBool; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('WordBool = Char', 'var a: WordBool; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -1895,6 +2099,9 @@ begin
   T('WordBool + AnsiString', 'var a: WordBool; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WordBool - AnsiString', 'var a: WordBool; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WordBool * AnsiString', 'var a: WordBool; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_1875;
+begin
   T('WordBool and AnsiString', 'var a: WordBool; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WordBool = AnsiString', 'var a: WordBool; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WordBool < AnsiString', 'var a: WordBool; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -1920,6 +2127,9 @@ begin
   T('WordBool - PAnsiChar', 'var a: WordBool; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WordBool * PAnsiChar', 'var a: WordBool; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WordBool and PAnsiChar', 'var a: WordBool; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_1900;
+begin
   T('WordBool = PAnsiChar', 'var a: WordBool; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WordBool < PAnsiChar', 'var a: WordBool; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WordBool + PWideChar', 'var a: WordBool; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -1945,6 +2155,9 @@ begin
   T('WordBool * Pointer', 'var a: WordBool; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := nil; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('WordBool and Pointer', 'var a: WordBool; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := nil; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('WordBool = Pointer', 'var a: WordBool; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := nil; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
+end;
+procedure GenSec_ops_mix_1925;
+begin
   T('WordBool < Pointer', 'var a: WordBool; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := nil; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('WordBool + TR', 'type TR = record x: Integer; s: string; end; var a: WordBool; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WordBool - TR', 'type TR = record x: Integer; s: string; end; var a: WordBool; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -1970,6 +2183,9 @@ begin
   T('LongBool and Byte', 'var a: LongBool; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('LongBool = Byte', 'var a: LongBool; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('LongBool < Byte', 'var a: LongBool; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_1950;
+begin
   T('LongBool + ShortInt', 'var a: LongBool; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '4294967294');
   T('LongBool - ShortInt', 'var a: LongBool; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '4');
   T('LongBool * ShortInt', 'var a: LongBool; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -1995,6 +2211,9 @@ begin
   T('LongBool = Cardinal', 'var a: LongBool; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('LongBool < Cardinal', 'var a: LongBool; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('LongBool + Integer', 'var a: LongBool; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '4294867297');
+end;
+procedure GenSec_ops_mix_1975;
+begin
   T('LongBool - Integer', 'var a: LongBool; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '100001');
   T('LongBool * Integer', 'var a: LongBool; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('LongBool and Integer', 'var a: LongBool; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
@@ -2020,6 +2239,9 @@ begin
   T('LongBool < Single', 'var a: LongBool; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('LongBool + Double', 'var a: LongBool; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('LongBool - Double', 'var a: LongBool; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_2000;
+begin
   T('LongBool * Double', 'var a: LongBool; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('LongBool and Double', 'var a: LongBool; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('LongBool = Double', 'var a: LongBool; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -2045,6 +2267,9 @@ begin
   T('LongBool + AnsiChar', 'var a: LongBool; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('LongBool - AnsiChar', 'var a: LongBool; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('LongBool * AnsiChar', 'var a: LongBool; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_2025;
+begin
   T('LongBool and AnsiChar', 'var a: LongBool; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('LongBool = AnsiChar', 'var a: LongBool; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('LongBool < AnsiChar', 'var a: LongBool; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2070,6 +2295,9 @@ begin
   T('LongBool - WideString', 'var a: LongBool; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('LongBool * WideString', 'var a: LongBool; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('LongBool and WideString', 'var a: LongBool; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_2050;
+begin
   T('LongBool = WideString', 'var a: LongBool; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('LongBool < WideString', 'var a: LongBool; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('LongBool + UnicodeString', 'var a: LongBool; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -2095,6 +2323,9 @@ begin
   T('LongBool * PWideChar', 'var a: LongBool; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('LongBool and PWideChar', 'var a: LongBool; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('LongBool = PWideChar', 'var a: LongBool; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_2075;
+begin
   T('LongBool < PWideChar', 'var a: LongBool; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('LongBool + TE', 'type TE = (e0, e1, e2); var a: LongBool; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('LongBool - TE', 'type TE = (e0, e1, e2); var a: LongBool; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := True; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -2147,7 +2378,12 @@ begin
   T('Char and ShortInt', 'var a: Char; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char = ShortInt', 'var a: Char; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Char < ShortInt', 'var a: Char; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('Char + Word', 'var a: Char; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\12C');
+{$ENDIF}
+end;
+procedure GenSec_ops_mix_2125;
+begin
   T('Char - Word', 'var a: Char; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Char * Word', 'var a: Char; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Char and Word', 'var a: Char; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -2159,25 +2395,36 @@ begin
   T('Char and SmallInt', 'var a: Char; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('Char = SmallInt', 'var a: Char; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char < SmallInt', 'var a: Char; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('Char + Cardinal', 'var a: Char; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\86A0');
+{$ENDIF}
   T('Char - Cardinal', 'var a: Char; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('Char * Cardinal', 'var a: Char; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('Char and Cardinal', 'var a: Char; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('Char = Cardinal', 'var a: Char; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('Char < Cardinal', 'var a: Char; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+{$IFDEF UNICODE}
   T('Char + Integer', 'var a: Char; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\7960');
+{$ENDIF}
   T('Char - Integer', 'var a: Char; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Char * Integer', 'var a: Char; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Char and Integer', 'var a: Char; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('Char = Integer', 'var a: Char; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('Char < Integer', 'var a: Char; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('Char + Int64', 'var a: Char; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\F200');
+{$ENDIF}
   T('Char - Int64', 'var a: Char; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+end;
+procedure GenSec_ops_mix_2150;
+begin
   T('Char * Int64', 'var a: Char; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Char and Int64', 'var a: Char; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('Char = Int64', 'var a: Char; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Char < Int64', 'var a: Char; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+{$IFDEF UNICODE}
   T('Char + UInt64', 'var a: Char; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\F200');
+{$ENDIF}
   T('Char - UInt64', 'var a: Char; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Char * UInt64', 'var a: Char; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('Char and UInt64', 'var a: Char; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
@@ -2198,6 +2445,9 @@ begin
   T('Char + Extended', 'var a: Char; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Char - Extended', 'var a: Char; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Char * Extended', 'var a: Char; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_2175;
+begin
   T('Char and Extended', 'var a: Char; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Char = Extended', 'var a: Char; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Char < Extended', 'var a: Char; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -2223,6 +2473,9 @@ begin
   T('Char - WordBool', 'var a: Char; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char * WordBool', 'var a: Char; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char and WordBool', 'var a: Char; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+end;
+procedure GenSec_ops_mix_2200;
+begin
   T('Char = WordBool', 'var a: Char; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char < WordBool', 'var a: Char; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char + LongBool', 'var a: Char; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2248,6 +2501,9 @@ begin
   T('Char * Pointer', 'var a: Char; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := nil; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('Char and Pointer', 'var a: Char; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := nil; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('Char = Pointer', 'var a: Char; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := nil; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
+end;
+procedure GenSec_ops_mix_2225;
+begin
   T('Char < Pointer', 'var a: Char; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := nil; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('Char + TR', 'type TR = record x: Integer; s: string; end; var a: Char; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Char - TR', 'type TR = record x: Integer; s: string; end; var a: Char; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -2273,6 +2529,9 @@ begin
   T('AnsiChar and Byte', 'var a: AnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiChar = Byte', 'var a: AnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('AnsiChar < Byte', 'var a: AnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_2250;
+begin
   T('AnsiChar + ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('AnsiChar - ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('AnsiChar * ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -2298,6 +2557,9 @@ begin
   T('AnsiChar = Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiChar < Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiChar + Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_mix_2275;
+begin
   T('AnsiChar - Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('AnsiChar * Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('AnsiChar and Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
@@ -2323,6 +2585,9 @@ begin
   T('AnsiChar < Single', 'var a: AnsiChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('AnsiChar + Double', 'var a: AnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('AnsiChar - Double', 'var a: AnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_2300;
+begin
   T('AnsiChar * Double', 'var a: AnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('AnsiChar and Double', 'var a: AnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiChar = Double', 'var a: AnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -2348,6 +2613,9 @@ begin
   T('AnsiChar + ByteBool', 'var a: AnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar - ByteBool', 'var a: AnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar * ByteBool', 'var a: AnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_2325;
+begin
   T('AnsiChar and ByteBool', 'var a: AnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiChar = ByteBool', 'var a: AnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar < ByteBool', 'var a: AnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2373,6 +2641,9 @@ begin
   T('AnsiChar - TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: AnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := [e1]; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: AnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar and TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: AnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := [e1]; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+end;
+procedure GenSec_ops_mix_2350;
+begin
   T('AnsiChar = TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: AnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := [e1]; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar < TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: AnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := [e1]; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar + Pointer', 'var a: AnsiChar; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := nil; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
@@ -2398,6 +2669,9 @@ begin
   T('AnsiChar * TSA', 'type TSA = array[0..1] of Integer; var a: AnsiChar; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b[0] := 5; b[1] := 6; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:47');
   T('AnsiChar and TSA', 'type TSA = array[0..1] of Integer; var a: AnsiChar; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b[0] := 5; b[1] := 6; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:49');
   T('AnsiChar = TSA', 'type TSA = array[0..1] of Integer; var a: AnsiChar; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b[0] := 5; b[1] := 6; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:47');
+end;
+procedure GenSec_ops_mix_2375;
+begin
   T('AnsiChar < TSA', 'type TSA = array[0..1] of Integer; var a: AnsiChar; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b[0] := 5; b[1] := 6; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:47');
   T('WideChar + Byte', 'var a: WideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\07');
   T('WideChar - Byte', 'var a: WideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -2411,7 +2685,9 @@ begin
   T('WideChar and ShortInt', 'var a: WideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideChar = ShortInt', 'var a: WideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideChar < ShortInt', 'var a: WideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('WideChar + Word', 'var a: WideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\12C');
+{$ENDIF}
   T('WideChar - Word', 'var a: WideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideChar * Word', 'var a: WideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideChar and Word', 'var a: WideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -2426,31 +2702,42 @@ begin
 end;
 procedure GenSec_ops_mix_2400;
 begin
+{$IFDEF UNICODE}
   T('WideChar + Cardinal', 'var a: WideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\86A0');
+{$ENDIF}
   T('WideChar - Cardinal', 'var a: WideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('WideChar * Cardinal', 'var a: WideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('WideChar and Cardinal', 'var a: WideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('WideChar = Cardinal', 'var a: WideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('WideChar < Cardinal', 'var a: WideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+{$IFDEF UNICODE}
   T('WideChar + Integer', 'var a: WideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\7960');
+{$ENDIF}
   T('WideChar - Integer', 'var a: WideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideChar * Integer', 'var a: WideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideChar and Integer', 'var a: WideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('WideChar = Integer', 'var a: WideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideChar < Integer', 'var a: WideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('WideChar + Int64', 'var a: WideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\F200');
+{$ENDIF}
   T('WideChar - Int64', 'var a: WideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideChar * Int64', 'var a: WideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideChar and Int64', 'var a: WideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('WideChar = Int64', 'var a: WideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideChar < Int64', 'var a: WideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+{$IFDEF UNICODE}
   T('WideChar + UInt64', 'var a: WideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\F200');
+{$ENDIF}
   T('WideChar - UInt64', 'var a: WideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideChar * UInt64', 'var a: WideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideChar and UInt64', 'var a: WideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('WideChar = UInt64', 'var a: WideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideChar < UInt64', 'var a: WideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideChar + Single', 'var a: WideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_2425;
+begin
   T('WideChar - Single', 'var a: WideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('WideChar * Single', 'var a: WideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('WideChar and Single', 'var a: WideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -2476,6 +2763,9 @@ begin
   T('WideChar < Currency', 'var a: WideChar; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('WideChar + Boolean', 'var a: WideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideChar - Boolean', 'var a: WideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_2450;
+begin
   T('WideChar * Boolean', 'var a: WideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideChar and Boolean', 'var a: WideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('WideChar = Boolean', 'var a: WideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2501,6 +2791,9 @@ begin
   T('WideChar + TE', 'type TE = (e0, e1, e2); var a: WideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := e1; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideChar - TE', 'type TE = (e0, e1, e2); var a: WideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideChar * TE', 'type TE = (e0, e1, e2); var a: WideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := e1; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_2475;
+begin
   T('WideChar and TE', 'type TE = (e0, e1, e2); var a: WideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideChar = TE', 'type TE = (e0, e1, e2); var a: WideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := e1; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideChar < TE', 'type TE = (e0, e1, e2); var a: WideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := e1; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -2526,6 +2819,9 @@ begin
   T('WideChar - TA', 'type TA = array of Integer; var a: WideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; SetLength(b, 1); b[0] := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('WideChar * TA', 'type TA = array of Integer; var a: WideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('WideChar and TA', 'type TA = array of Integer; var a: WideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:55');
+end;
+procedure GenSec_ops_mix_2500;
+begin
   T('WideChar = TA', 'type TA = array of Integer; var a: WideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('WideChar < TA', 'type TA = array of Integer; var a: WideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; SetLength(b, 1); b[0] := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('WideChar + TSA', 'type TSA = array[0..1] of Integer; var a: WideChar; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b[0] := 5; b[1] := 6; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:47');
@@ -2546,11 +2842,16 @@ begin
   T('string and ShortInt', 'var a: string; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('string = ShortInt', 'var a: string; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('string < ShortInt', 'var a: string; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('string + Word', 'var a: string; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\12C');
+{$ENDIF}
   T('string - Word', 'var a: string; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('string * Word', 'var a: string; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('string and Word', 'var a: string; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('string = Word', 'var a: string; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_2525;
+begin
   T('string < Word', 'var a: string; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('string + SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('string - SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -2558,25 +2859,36 @@ begin
   T('string and SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('string = SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('string < SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+{$IFDEF UNICODE}
   T('string + Cardinal', 'var a: string; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\86A0');
+{$ENDIF}
   T('string - Cardinal', 'var a: string; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('string * Cardinal', 'var a: string; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('string and Cardinal', 'var a: string; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('string = Cardinal', 'var a: string; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('string < Cardinal', 'var a: string; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('string + Integer', 'var a: string; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\7960');
+{$ENDIF}
   T('string - Integer', 'var a: string; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('string * Integer', 'var a: string; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('string and Integer', 'var a: string; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('string = Integer', 'var a: string; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('string < Integer', 'var a: string; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+{$IFDEF UNICODE}
   T('string + Int64', 'var a: string; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('string - Int64', 'var a: string; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('string * Int64', 'var a: string; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('string and Int64', 'var a: string; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('string = Int64', 'var a: string; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('string < Int64', 'var a: string; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+end;
+procedure GenSec_ops_mix_2550;
+begin
+{$IFDEF UNICODE}
   T('string + UInt64', 'var a: string; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('string - UInt64', 'var a: string; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('string * UInt64', 'var a: string; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('string and UInt64', 'var a: string; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -2601,6 +2913,9 @@ begin
   T('string = Extended', 'var a: string; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('string < Extended', 'var a: string; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('string + Currency', 'var a: string; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_2575;
+begin
   T('string - Currency', 'var a: string; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('string * Currency', 'var a: string; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('string and Currency', 'var a: string; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2626,6 +2941,9 @@ begin
   T('string < WordBool', 'var a: string; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('string + LongBool', 'var a: string; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('string - LongBool', 'var a: string; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_2600;
+begin
   T('string * LongBool', 'var a: string; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('string and LongBool', 'var a: string; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('string = LongBool', 'var a: string; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -2651,6 +2969,9 @@ begin
   T('string + TR', 'type TR = record x: Integer; s: string; end; var a: string; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('string - TR', 'type TR = record x: Integer; s: string; end; var a: string; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('string * TR', 'type TR = record x: Integer; s: string; end; var a: string; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_2625;
+begin
   T('string and TR', 'type TR = record x: Integer; s: string; end; var a: string; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('string = TR', 'type TR = record x: Integer; s: string; end; var a: string; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('string < TR', 'type TR = record x: Integer; s: string; end; var a: string; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2676,6 +2997,9 @@ begin
   T('AnsiString - ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiString * ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiString and ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_2650;
+begin
   T('AnsiString = ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiString < ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiString + Word', 'var a: AnsiString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2701,6 +3025,9 @@ begin
   T('AnsiString * Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('AnsiString and Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('AnsiString = Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+end;
+procedure GenSec_ops_mix_2675;
+begin
   T('AnsiString < Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('AnsiString + Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('AnsiString - Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
@@ -2754,6 +3081,9 @@ begin
   T('AnsiString = ByteBool', 'var a: AnsiString; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString < ByteBool', 'var a: AnsiString; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString + WordBool', 'var a: AnsiString; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_2725;
+begin
   T('AnsiString - WordBool', 'var a: AnsiString; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString * WordBool', 'var a: AnsiString; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString and WordBool', 'var a: AnsiString; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -2779,6 +3109,9 @@ begin
   T('AnsiString < TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: AnsiString; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString + Pointer', 'var a: AnsiString; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('AnsiString - Pointer', 'var a: AnsiString; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
+end;
+procedure GenSec_ops_mix_2750;
+begin
   T('AnsiString * Pointer', 'var a: AnsiString; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('AnsiString and Pointer', 'var a: AnsiString; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('AnsiString = Pointer', 'var a: AnsiString; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -2804,6 +3137,9 @@ begin
   T('WideString + Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\07');
   T('WideString - Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideString * Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_2775;
+begin
   T('WideString and Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideString = Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideString < Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -2813,7 +3149,9 @@ begin
   T('WideString and ShortInt', 'var a: WideString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString = ShortInt', 'var a: WideString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideString < ShortInt', 'var a: WideString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('WideString + Word', 'var a: WideString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\12C');
+{$ENDIF}
   T('WideString - Word', 'var a: WideString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideString * Word', 'var a: WideString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideString and Word', 'var a: WideString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
@@ -2825,25 +3163,36 @@ begin
   T('WideString and SmallInt', 'var a: WideString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideString = SmallInt', 'var a: WideString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString < SmallInt', 'var a: WideString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+{$IFDEF UNICODE}
   T('WideString + Cardinal', 'var a: WideString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\86A0');
+{$ENDIF}
   T('WideString - Cardinal', 'var a: WideString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideString * Cardinal', 'var a: WideString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideString and Cardinal', 'var a: WideString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
+end;
+procedure GenSec_ops_mix_2800;
+begin
   T('WideString = Cardinal', 'var a: WideString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideString < Cardinal', 'var a: WideString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('WideString + Integer', 'var a: WideString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\7960');
+{$ENDIF}
   T('WideString - Integer', 'var a: WideString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('WideString * Integer', 'var a: WideString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('WideString and Integer', 'var a: WideString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('WideString = Integer', 'var a: WideString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('WideString < Integer', 'var a: WideString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+{$IFDEF UNICODE}
   T('WideString + Int64', 'var a: WideString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('WideString - Int64', 'var a: WideString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('WideString * Int64', 'var a: WideString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('WideString and Int64', 'var a: WideString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('WideString = Int64', 'var a: WideString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('WideString < Int64', 'var a: WideString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+{$IFDEF UNICODE}
   T('WideString + UInt64', 'var a: WideString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('WideString - UInt64', 'var a: WideString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('WideString * UInt64', 'var a: WideString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('WideString and UInt64', 'var a: WideString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -2854,6 +3203,9 @@ begin
   T('WideString * Single', 'var a: WideString; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideString and Single', 'var a: WideString; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideString = Single', 'var a: WideString; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_2825;
+begin
   T('WideString < Single', 'var a: WideString; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideString + Double', 'var a: WideString; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideString - Double', 'var a: WideString; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -2879,6 +3231,9 @@ begin
   T('WideString and Boolean', 'var a: WideString; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('WideString = Boolean', 'var a: WideString; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString < Boolean', 'var a: WideString; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_2850;
+begin
   T('WideString + ByteBool', 'var a: WideString; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString - ByteBool', 'var a: WideString; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString * ByteBool', 'var a: WideString; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -2904,6 +3259,9 @@ begin
   T('WideString = TE', 'type TE = (e0, e1, e2); var a: WideString; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := e1; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideString < TE', 'type TE = (e0, e1, e2); var a: WideString; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := e1; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideString + TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: WideString; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_2875;
+begin
   T('WideString - TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: WideString; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: WideString; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString and TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: WideString; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -2929,6 +3287,9 @@ begin
   T('WideString < TA', 'type TA = array of Integer; var a: WideString; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('WideString + TSA', 'type TSA = array[0..1] of Integer; var a: WideString; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b[0] := 5; b[1] := 6; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('WideString - TSA', 'type TSA = array[0..1] of Integer; var a: WideString; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b[0] := 5; b[1] := 6; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
+end;
+procedure GenSec_ops_mix_2900;
+begin
   T('WideString * TSA', 'type TSA = array[0..1] of Integer; var a: WideString; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b[0] := 5; b[1] := 6; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('WideString and TSA', 'type TSA = array[0..1] of Integer; var a: WideString; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b[0] := 5; b[1] := 6; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:50');
   T('WideString = TSA', 'type TSA = array[0..1] of Integer; var a: WideString; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b[0] := 5; b[1] := 6; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
@@ -2945,7 +3306,9 @@ begin
   T('UnicodeString and ShortInt', 'var a: UnicodeString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('UnicodeString = ShortInt', 'var a: UnicodeString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('UnicodeString < ShortInt', 'var a: UnicodeString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('UnicodeString + Word', 'var a: UnicodeString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\12C');
+{$ENDIF}
   T('UnicodeString - Word', 'var a: UnicodeString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('UnicodeString * Word', 'var a: UnicodeString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('UnicodeString and Word', 'var a: UnicodeString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
@@ -2954,31 +3317,45 @@ begin
   T('UnicodeString + SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('UnicodeString - SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('UnicodeString * SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_2925;
+begin
   T('UnicodeString and SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('UnicodeString = SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('UnicodeString < SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+{$IFDEF UNICODE}
   T('UnicodeString + Cardinal', 'var a: UnicodeString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\86A0');
+{$ENDIF}
   T('UnicodeString - Cardinal', 'var a: UnicodeString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('UnicodeString * Cardinal', 'var a: UnicodeString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('UnicodeString and Cardinal', 'var a: UnicodeString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('UnicodeString = Cardinal', 'var a: UnicodeString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('UnicodeString < Cardinal', 'var a: UnicodeString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('UnicodeString + Integer', 'var a: UnicodeString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\7960');
+{$ENDIF}
   T('UnicodeString - Integer', 'var a: UnicodeString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('UnicodeString * Integer', 'var a: UnicodeString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('UnicodeString and Integer', 'var a: UnicodeString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('UnicodeString = Integer', 'var a: UnicodeString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('UnicodeString < Integer', 'var a: UnicodeString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+{$IFDEF UNICODE}
   T('UnicodeString + Int64', 'var a: UnicodeString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('UnicodeString - Int64', 'var a: UnicodeString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UnicodeString * Int64', 'var a: UnicodeString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UnicodeString and Int64', 'var a: UnicodeString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('UnicodeString = Int64', 'var a: UnicodeString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UnicodeString < Int64', 'var a: UnicodeString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+{$IFDEF UNICODE}
   T('UnicodeString + UInt64', 'var a: UnicodeString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('UnicodeString - UInt64', 'var a: UnicodeString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UnicodeString * UInt64', 'var a: UnicodeString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UnicodeString and UInt64', 'var a: UnicodeString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
+end;
+procedure GenSec_ops_mix_2950;
+begin
   T('UnicodeString = UInt64', 'var a: UnicodeString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UnicodeString < UInt64', 'var a: UnicodeString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('UnicodeString + Single', 'var a: UnicodeString; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -3004,6 +3381,9 @@ begin
   T('UnicodeString * Currency', 'var a: UnicodeString; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('UnicodeString and Currency', 'var a: UnicodeString; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('UnicodeString = Currency', 'var a: UnicodeString; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_2975;
+begin
   T('UnicodeString < Currency', 'var a: UnicodeString; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('UnicodeString + Boolean', 'var a: UnicodeString; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('UnicodeString - Boolean', 'var a: UnicodeString; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3057,6 +3437,9 @@ begin
   T('UnicodeString = TR', 'type TR = record x: Integer; s: string; end; var a: UnicodeString; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('UnicodeString < TR', 'type TR = record x: Integer; s: string; end; var a: UnicodeString; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('UnicodeString + TA', 'type TA = array of Integer; var a: UnicodeString; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
+end;
+procedure GenSec_ops_mix_3025;
+begin
   T('UnicodeString - TA', 'type TA = array of Integer; var a: UnicodeString; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('UnicodeString * TA', 'type TA = array of Integer; var a: UnicodeString; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('UnicodeString and TA', 'type TA = array of Integer; var a: UnicodeString; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
@@ -3081,8 +3464,13 @@ begin
   T('PChar and ShortInt', 'var a: PChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PChar = ShortInt', 'var a: PChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PChar < ShortInt', 'var a: PChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('PChar + Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\12C');
+{$ENDIF}
   T('PChar - Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_3050;
+begin
   T('PChar * Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PChar and Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('PChar = Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -3093,25 +3481,36 @@ begin
   T('PChar and SmallInt', 'var a: PChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PChar = SmallInt', 'var a: PChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PChar < SmallInt', 'var a: PChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+{$IFDEF UNICODE}
   T('PChar + Cardinal', 'var a: PChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\86A0');
+{$ENDIF}
   T('PChar - Cardinal', 'var a: PChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PChar * Cardinal', 'var a: PChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PChar and Cardinal', 'var a: PChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('PChar = Cardinal', 'var a: PChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PChar < Cardinal', 'var a: PChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('PChar + Integer', 'var a: PChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\7960');
+{$ENDIF}
   T('PChar - Integer', 'var a: PChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PChar * Integer', 'var a: PChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PChar and Integer', 'var a: PChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('PChar = Integer', 'var a: PChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PChar < Integer', 'var a: PChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+{$IFDEF UNICODE}
   T('PChar + Int64', 'var a: PChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('PChar - Int64', 'var a: PChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PChar * Int64', 'var a: PChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+end;
+procedure GenSec_ops_mix_3075;
+begin
   T('PChar and Int64', 'var a: PChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('PChar = Int64', 'var a: PChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PChar < Int64', 'var a: PChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+{$IFDEF UNICODE}
   T('PChar + UInt64', 'var a: PChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('PChar - UInt64', 'var a: PChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PChar * UInt64', 'var a: PChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PChar and UInt64', 'var a: PChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -3133,6 +3532,9 @@ begin
   T('PChar - Extended', 'var a: PChar; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PChar * Extended', 'var a: PChar; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PChar and Extended', 'var a: PChar; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_3100;
+begin
   T('PChar = Extended', 'var a: PChar; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PChar < Extended', 'var a: PChar; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PChar + Currency', 'var a: PChar; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -3158,6 +3560,9 @@ begin
   T('PChar * WordBool', 'var a: PChar; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PChar and WordBool', 'var a: PChar; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PChar = WordBool', 'var a: PChar; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_3125;
+begin
   T('PChar < WordBool', 'var a: PChar; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PChar + LongBool', 'var a: PChar; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PChar - LongBool', 'var a: PChar; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3183,6 +3588,9 @@ begin
   T('PChar and Pointer', 'var a: PChar; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('PChar = Pointer', 'var a: PChar; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('PChar < Pointer', 'var a: PChar; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
+end;
+procedure GenSec_ops_mix_3150;
+begin
   T('PChar + TR', 'type TR = record x: Integer; s: string; end; var a: PChar; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PChar - TR', 'type TR = record x: Integer; s: string; end; var a: PChar; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PChar * TR', 'type TR = record x: Integer; s: string; end; var a: PChar; b: TR; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b.x := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -3208,6 +3616,9 @@ begin
   T('PAnsiChar = Byte', 'var a: PAnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PAnsiChar < Byte', 'var a: PAnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PAnsiChar + ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_mix_3175;
+begin
   T('PAnsiChar - ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PAnsiChar * ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PAnsiChar and ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3233,6 +3644,9 @@ begin
   T('PAnsiChar < Cardinal', 'var a: PAnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PAnsiChar + Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PAnsiChar - Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+end;
+procedure GenSec_ops_mix_3200;
+begin
   T('PAnsiChar * Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PAnsiChar and Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('PAnsiChar = Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
@@ -3258,6 +3672,9 @@ begin
   T('PAnsiChar + Double', 'var a: PAnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PAnsiChar - Double', 'var a: PAnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PAnsiChar * Double', 'var a: PAnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_3225;
+begin
   T('PAnsiChar and Double', 'var a: PAnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PAnsiChar = Double', 'var a: PAnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PAnsiChar < Double', 'var a: PAnsiChar; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -3283,6 +3700,9 @@ begin
   T('PAnsiChar - ByteBool', 'var a: PAnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar * ByteBool', 'var a: PAnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar and ByteBool', 'var a: PAnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_3250;
+begin
   T('PAnsiChar = ByteBool', 'var a: PAnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar < ByteBool', 'var a: PAnsiChar; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar + WordBool', 'var a: PAnsiChar; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3308,6 +3728,9 @@ begin
   T('PAnsiChar * TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PAnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar and TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PAnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PAnsiChar = TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PAnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_3275;
+begin
   T('PAnsiChar < TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PAnsiChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar + Pointer', 'var a: PAnsiChar; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('PAnsiChar - Pointer', 'var a: PAnsiChar; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := nil; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -3348,7 +3771,9 @@ begin
   T('PWideChar and ShortInt', 'var a: PWideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PWideChar = ShortInt', 'var a: PWideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PWideChar < ShortInt', 'var a: PWideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('PWideChar + Word', 'var a: PWideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\12C');
+{$ENDIF}
   T('PWideChar - Word', 'var a: PWideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PWideChar * Word', 'var a: PWideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PWideChar and Word', 'var a: PWideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
@@ -3360,25 +3785,36 @@ begin
   T('PWideChar and SmallInt', 'var a: PWideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PWideChar = SmallInt', 'var a: PWideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PWideChar < SmallInt', 'var a: PWideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+{$IFDEF UNICODE}
   T('PWideChar + Cardinal', 'var a: PWideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\86A0');
+{$ENDIF}
+end;
+procedure GenSec_ops_mix_3325;
+begin
   T('PWideChar - Cardinal', 'var a: PWideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PWideChar * Cardinal', 'var a: PWideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PWideChar and Cardinal', 'var a: PWideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('PWideChar = Cardinal', 'var a: PWideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PWideChar < Cardinal', 'var a: PWideChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('PWideChar + Integer', 'var a: PWideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\7960');
+{$ENDIF}
   T('PWideChar - Integer', 'var a: PWideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PWideChar * Integer', 'var a: PWideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PWideChar and Integer', 'var a: PWideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('PWideChar = Integer', 'var a: PWideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PWideChar < Integer', 'var a: PWideChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+{$IFDEF UNICODE}
   T('PWideChar + Int64', 'var a: PWideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('PWideChar - Int64', 'var a: PWideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PWideChar * Int64', 'var a: PWideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PWideChar and Int64', 'var a: PWideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('PWideChar = Int64', 'var a: PWideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PWideChar < Int64', 'var a: PWideChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+{$IFDEF UNICODE}
   T('PWideChar + UInt64', 'var a: PWideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\F200');
+{$ENDIF}
   T('PWideChar - UInt64', 'var a: PWideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PWideChar * UInt64', 'var a: PWideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PWideChar and UInt64', 'var a: PWideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -3386,6 +3822,9 @@ begin
   T('PWideChar < UInt64', 'var a: PWideChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PWideChar + Single', 'var a: PWideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PWideChar - Single', 'var a: PWideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_3350;
+begin
   T('PWideChar * Single', 'var a: PWideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PWideChar and Single', 'var a: PWideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PWideChar = Single', 'var a: PWideChar; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -3411,6 +3850,9 @@ begin
   T('PWideChar + Boolean', 'var a: PWideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PWideChar - Boolean', 'var a: PWideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PWideChar * Boolean', 'var a: PWideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_3375;
+begin
   T('PWideChar and Boolean', 'var a: PWideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PWideChar = Boolean', 'var a: PWideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PWideChar < Boolean', 'var a: PWideChar; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3436,6 +3878,9 @@ begin
   T('PWideChar - TE', 'type TE = (e0, e1, e2); var a: PWideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PWideChar * TE', 'type TE = (e0, e1, e2); var a: PWideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := e1; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PWideChar and TE', 'type TE = (e0, e1, e2); var a: PWideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_3400;
+begin
   T('PWideChar = TE', 'type TE = (e0, e1, e2); var a: PWideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := e1; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PWideChar < TE', 'type TE = (e0, e1, e2); var a: PWideChar; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := e1; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PWideChar + TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PWideChar; b: TS; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := [e1]; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3461,6 +3906,9 @@ begin
   T('PWideChar * TA', 'type TA = array of Integer; var a: PWideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('PWideChar and TA', 'type TA = array of Integer; var a: PWideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
   T('PWideChar = TA', 'type TA = array of Integer; var a: PWideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
+end;
+procedure GenSec_ops_mix_3425;
+begin
   T('PWideChar < TA', 'type TA = array of Integer; var a: PWideChar; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; SetLength(b, 1); b[0] := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('PWideChar + TSA', 'type TSA = array[0..1] of Integer; var a: PWideChar; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b[0] := 5; b[1] := 6; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('PWideChar - TSA', 'type TSA = array[0..1] of Integer; var a: PWideChar; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b[0] := 5; b[1] := 6; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
@@ -3486,6 +3934,9 @@ begin
   T('TE and Word', 'type TE = (e0, e1, e2); var a: TE; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TE = Word', 'type TE = (e0, e1, e2); var a: TE; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('TE < Word', 'type TE = (e0, e1, e2); var a: TE; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_3450;
+begin
   T('TE + SmallInt', 'type TE = (e0, e1, e2); var a: TE; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '213');
   T('TE - SmallInt', 'type TE = (e0, e1, e2); var a: TE; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '45');
   T('TE * SmallInt', 'type TE = (e0, e1, e2); var a: TE; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -3511,6 +3962,9 @@ begin
   T('TE = Int64', 'type TE = (e0, e1, e2); var a: TE; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('TE < Int64', 'type TE = (e0, e1, e2); var a: TE; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('TE + UInt64', 'type TE = (e0, e1, e2); var a: TE; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_ops_mix_3475;
+begin
   T('TE - UInt64', 'type TE = (e0, e1, e2); var a: TE; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '1');
   T('TE * UInt64', 'type TE = (e0, e1, e2); var a: TE; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('TE and UInt64', 'type TE = (e0, e1, e2); var a: TE; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
@@ -3536,6 +3990,9 @@ begin
   T('TE < Extended', 'type TE = (e0, e1, e2); var a: TE; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('TE + Currency', 'type TE = (e0, e1, e2); var a: TE; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('TE - Currency', 'type TE = (e0, e1, e2); var a: TE; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+end;
+procedure GenSec_ops_mix_3500;
+begin
   T('TE * Currency', 'type TE = (e0, e1, e2); var a: TE; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('TE and Currency', 'type TE = (e0, e1, e2); var a: TE; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('TE = Currency', 'type TE = (e0, e1, e2); var a: TE; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -3561,6 +4018,9 @@ begin
   T('TE + LongBool', 'type TE = (e0, e1, e2); var a: TE; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE - LongBool', 'type TE = (e0, e1, e2); var a: TE; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE * LongBool', 'type TE = (e0, e1, e2); var a: TE; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_3525;
+begin
   T('TE and LongBool', 'type TE = (e0, e1, e2); var a: TE; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TE = LongBool', 'type TE = (e0, e1, e2); var a: TE; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE < LongBool', 'type TE = (e0, e1, e2); var a: TE; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -3586,6 +4046,9 @@ begin
   T('TE - string', 'type TE = (e0, e1, e2); var a: TE; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE * string', 'type TE = (e0, e1, e2); var a: TE; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE and string', 'type TE = (e0, e1, e2); var a: TE; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_3550;
+begin
   T('TE = string', 'type TE = (e0, e1, e2); var a: TE; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE < string', 'type TE = (e0, e1, e2); var a: TE; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE + AnsiString', 'type TE = (e0, e1, e2); var a: TE; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -3611,6 +4074,9 @@ begin
   T('TE * PChar', 'type TE = (e0, e1, e2); var a: TE; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE and PChar', 'type TE = (e0, e1, e2); var a: TE; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TE = PChar', 'type TE = (e0, e1, e2); var a: TE; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_3575;
+begin
   T('TE < PChar', 'type TE = (e0, e1, e2); var a: TE; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE + PAnsiChar', 'type TE = (e0, e1, e2); var a: TE; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TE - PAnsiChar', 'type TE = (e0, e1, e2); var a: TE; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -3677,6 +4143,9 @@ begin
   T('TE < TSA', 'type TE = (e0, e1, e2); TSA = array[0..1] of Integer; var a: TE; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := e1; b[0] := 5; b[1] := 6; try d := a < b; RS(d); except RN(''err''); end;' + #10 +
     'end.', '#C:ecTypeMismatch@3:46');
   T('TS + Byte', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 7; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_3625;
+begin
   T('TS - Byte', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 7; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('TS * Byte', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 7; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('TS and Byte', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -3702,6 +4171,9 @@ begin
   T('TS < SmallInt', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS + Cardinal', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('TS - Cardinal', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_3650;
+begin
   T('TS * Cardinal', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('TS and Cardinal', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('TS = Cardinal', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -3727,6 +4199,9 @@ begin
   T('TS + Single', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('TS - Single', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('TS * Single', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_mix_3675;
+begin
   T('TS and Single', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TS = Single', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('TS < Single', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -3752,6 +4227,9 @@ begin
   T('TS - Boolean', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS * Boolean', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS and Boolean', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+end;
+procedure GenSec_ops_mix_3700;
+begin
   T('TS = Boolean', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS < Boolean', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS + ByteBool', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3777,6 +4255,9 @@ begin
   T('TS * Char', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TS and Char', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('TS = Char', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_3725;
+begin
   T('TS < Char', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TS + AnsiChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TS - AnsiChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -3802,6 +4283,9 @@ begin
   T('TS and AnsiString', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('TS = AnsiString', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS < AnsiString', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_3750;
+begin
   T('TS + WideString', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS - WideString', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS * WideString', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3827,6 +4311,9 @@ begin
   T('TS = PAnsiChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS < PAnsiChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS + PWideChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+end;
+procedure GenSec_ops_mix_3775;
+begin
   T('TS - PWideChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS * PWideChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TS and PWideChar', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := [e1]; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -3854,6 +4341,9 @@ begin
     'a := [e1]; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TS - TR', 'type TE = (e0, e1, e2); TS = set of TE; TR = record x: Integer; s: string; end; var a: TS; b: TR; d: Variant;' + #10 + 'begin' + #10 +
     'a := [e1]; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_3800;
+begin
   T('TS * TR', 'type TE = (e0, e1, e2); TS = set of TE; TR = record x: Integer; s: string; end; var a: TS; b: TR; d: Variant;' + #10 + 'begin' + #10 +
     'a := [e1]; b.x := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TS and TR', 'type TE = (e0, e1, e2); TS = set of TE; TR = record x: Integer; s: string; end; var a: TS; b: TR; d: Variant;' + #10 + 'begin' + #10 +
@@ -3895,6 +4385,9 @@ begin
   T('Pointer + ShortInt', 'var a: Pointer; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer - ShortInt', 'var a: Pointer; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer * ShortInt', 'var a: Pointer; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_ops_mix_3825;
+begin
   T('Pointer and ShortInt', 'var a: Pointer; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer = ShortInt', 'var a: Pointer; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer < ShortInt', 'var a: Pointer; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -3920,6 +4413,9 @@ begin
   T('Pointer - Integer', 'var a: Pointer; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer * Integer', 'var a: Pointer; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer and Integer', 'var a: Pointer; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_ops_mix_3850;
+begin
   T('Pointer = Integer', 'var a: Pointer; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer < Integer', 'var a: Pointer; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer + Int64', 'var a: Pointer; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -3945,6 +4441,9 @@ begin
   T('Pointer * Double', 'var a: Pointer; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer and Double', 'var a: Pointer; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer = Double', 'var a: Pointer; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_ops_mix_3875;
+begin
   T('Pointer < Double', 'var a: Pointer; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer + Extended', 'var a: Pointer; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer - Extended', 'var a: Pointer; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -3998,6 +4497,9 @@ begin
   T('Pointer = AnsiChar', 'var a: Pointer; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer < AnsiChar', 'var a: Pointer; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer + WideChar', 'var a: Pointer; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_ops_mix_3925;
+begin
   T('Pointer - WideChar', 'var a: Pointer; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer * WideChar', 'var a: Pointer; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer and WideChar', 'var a: Pointer; b: WideChar; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -4023,6 +4525,9 @@ begin
   T('Pointer < WideString', 'var a: Pointer; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer + UnicodeString', 'var a: Pointer; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer - UnicodeString', 'var a: Pointer; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_ops_mix_3950;
+begin
   T('Pointer * UnicodeString', 'var a: Pointer; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer and UnicodeString', 'var a: Pointer; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer = UnicodeString', 'var a: Pointer; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -4048,6 +4553,9 @@ begin
   T('Pointer + TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := e1; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer - TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer * TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := e1; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_ops_mix_3975;
+begin
   T('Pointer and TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer = TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := e1; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer < TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b := e1; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -4073,6 +4581,9 @@ begin
   T('Pointer - TA', 'type TA = array of Integer; var a: Pointer; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; SetLength(b, 1); b[0] := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer * TA', 'type TA = array of Integer; var a: Pointer; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer and TA', 'type TA = array of Integer; var a: Pointer; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+end;
+procedure GenSec_ops_mix_4000;
+begin
   T('Pointer = TA', 'type TA = array of Integer; var a: Pointer; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer < TA', 'type TA = array of Integer; var a: Pointer; b: TA; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; SetLength(b, 1); b[0] := 5; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('Pointer + TSA', 'type TSA = array[0..1] of Integer; var a: Pointer; b: TSA; d: Variant;' + #10 + 'begin' + #10 + 'a := nil; b[0] := 5; b[1] := 6; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -4098,6 +4609,9 @@ begin
   T('TR * Word', 'type TR = record x: Integer; s: string; end; var a: TR; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TR and Word', 'type TR = record x: Integer; s: string; end; var a: TR; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TR = Word', 'type TR = record x: Integer; s: string; end; var a: TR; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_mix_4025;
+begin
   T('TR < Word', 'type TR = record x: Integer; s: string; end; var a: TR; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('TR + SmallInt', 'type TR = record x: Integer; s: string; end; var a: TR; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR - SmallInt', 'type TR = record x: Integer; s: string; end; var a: TR; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -4123,6 +4637,9 @@ begin
   T('TR and Int64', 'type TR = record x: Integer; s: string; end; var a: TR; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('TR = Int64', 'type TR = record x: Integer; s: string; end; var a: TR; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('TR < Int64', 'type TR = record x: Integer; s: string; end; var a: TR; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+end;
+procedure GenSec_ops_mix_4050;
+begin
   T('TR + UInt64', 'type TR = record x: Integer; s: string; end; var a: TR; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('TR - UInt64', 'type TR = record x: Integer; s: string; end; var a: TR; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('TR * UInt64', 'type TR = record x: Integer; s: string; end; var a: TR; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
@@ -4148,6 +4665,9 @@ begin
   T('TR = Extended', 'type TR = record x: Integer; s: string; end; var a: TR; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('TR < Extended', 'type TR = record x: Integer; s: string; end; var a: TR; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('TR + Currency', 'type TR = record x: Integer; s: string; end; var a: TR; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_mix_4075;
+begin
   T('TR - Currency', 'type TR = record x: Integer; s: string; end; var a: TR; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('TR * Currency', 'type TR = record x: Integer; s: string; end; var a: TR; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('TR and Currency', 'type TR = record x: Integer; s: string; end; var a: TR; b: Currency; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -4173,6 +4693,9 @@ begin
   T('TR < WordBool', 'type TR = record x: Integer; s: string; end; var a: TR; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR + LongBool', 'type TR = record x: Integer; s: string; end; var a: TR; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR - LongBool', 'type TR = record x: Integer; s: string; end; var a: TR; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_4100;
+begin
   T('TR * LongBool', 'type TR = record x: Integer; s: string; end; var a: TR; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR and LongBool', 'type TR = record x: Integer; s: string; end; var a: TR; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('TR = LongBool', 'type TR = record x: Integer; s: string; end; var a: TR; b: LongBool; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -4198,6 +4721,9 @@ begin
   T('TR + string', 'type TR = record x: Integer; s: string; end; var a: TR; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR - string', 'type TR = record x: Integer; s: string; end; var a: TR; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR * string', 'type TR = record x: Integer; s: string; end; var a: TR; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_4125;
+begin
   T('TR and string', 'type TR = record x: Integer; s: string; end; var a: TR; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('TR = string', 'type TR = record x: Integer; s: string; end; var a: TR; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR < string', 'type TR = record x: Integer; s: string; end; var a: TR; b: string; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -4223,6 +4749,9 @@ begin
   T('TR - PChar', 'type TR = record x: Integer; s: string; end; var a: TR; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR * PChar', 'type TR = record x: Integer; s: string; end; var a: TR; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR and PChar', 'type TR = record x: Integer; s: string; end; var a: TR; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+end;
+procedure GenSec_ops_mix_4150;
+begin
   T('TR = PChar', 'type TR = record x: Integer; s: string; end; var a: TR; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR < PChar', 'type TR = record x: Integer; s: string; end; var a: TR; b: PChar; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR + PAnsiChar', 'type TR = record x: Integer; s: string; end; var a: TR; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -4254,6 +4783,9 @@ begin
     'a.x := 5; b := [e1]; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('TR = TS', 'type TR = record x: Integer; s: string; end; TE = (e0, e1, e2); TS = set of TE; var a: TR; b: TS; d: Variant;' + #10 + 'begin' + #10 +
     'a.x := 5; b := [e1]; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_mix_4175;
+begin
   T('TR < TS', 'type TR = record x: Integer; s: string; end; TE = (e0, e1, e2); TS = set of TE; var a: TR; b: TS; d: Variant;' + #10 + 'begin' + #10 +
     'a.x := 5; b := [e1]; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('TR + Pointer', 'type TR = record x: Integer; s: string; end; var a: TR; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'a.x := 5; b := nil; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
@@ -4320,6 +4852,9 @@ begin
   T('TA = SmallInt', 'type TA = array of Integer; var a: TA; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA < SmallInt', 'type TA = array of Integer; var a: TA; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA + Cardinal', 'type TA = array of Integer; var a: TA; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
+end;
+procedure GenSec_ops_mix_4225;
+begin
   T('TA - Cardinal', 'type TA = array of Integer; var a: TA; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
   T('TA * Cardinal', 'type TA = array of Integer; var a: TA; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
   T('TA and Cardinal', 'type TA = array of Integer; var a: TA; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:58');
@@ -4345,6 +4880,9 @@ begin
   T('TA < UInt64', 'type TA = array of Integer; var a: TA; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:60');
   T('TA + Single', 'type TA = array of Integer; var a: TA; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
   T('TA - Single', 'type TA = array of Integer; var a: TA; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
+end;
+procedure GenSec_ops_mix_4250;
+begin
   T('TA * Single', 'type TA = array of Integer; var a: TA; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
   T('TA and Single', 'type TA = array of Integer; var a: TA; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('TA = Single', 'type TA = array of Integer; var a: TA; b: Single; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
@@ -4370,6 +4908,9 @@ begin
   T('TA + Boolean', 'type TA = array of Integer; var a: TA; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA - Boolean', 'type TA = array of Integer; var a: TA; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA * Boolean', 'type TA = array of Integer; var a: TA; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
+end;
+procedure GenSec_ops_mix_4275;
+begin
   T('TA and Boolean', 'type TA = array of Integer; var a: TA; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
   T('TA = Boolean', 'type TA = array of Integer; var a: TA; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA < Boolean', 'type TA = array of Integer; var a: TA; b: Boolean; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
@@ -4395,6 +4936,9 @@ begin
   T('TA - Char', 'type TA = array of Integer; var a: TA; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''A''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('TA * Char', 'type TA = array of Integer; var a: TA; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''A''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('TA and Char', 'type TA = array of Integer; var a: TA; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''A''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:55');
+end;
+procedure GenSec_ops_mix_4300;
+begin
   T('TA = Char', 'type TA = array of Integer; var a: TA; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''A''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('TA < Char', 'type TA = array of Integer; var a: TA; b: Char; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''A''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('TA + AnsiChar', 'type TA = array of Integer; var a: TA; b: AnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''A''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
@@ -4420,6 +4964,9 @@ begin
   T('TA * AnsiString', 'type TA = array of Integer; var a: TA; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA and AnsiString', 'type TA = array of Integer; var a: TA; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
   T('TA = AnsiString', 'type TA = array of Integer; var a: TA; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
+end;
+procedure GenSec_ops_mix_4325;
+begin
   T('TA < AnsiString', 'type TA = array of Integer; var a: TA; b: AnsiString; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA + WideString', 'type TA = array of Integer; var a: TA; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA - WideString', 'type TA = array of Integer; var a: TA; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
@@ -4445,6 +4992,9 @@ begin
   T('TA and PAnsiChar', 'type TA = array of Integer; var a: TA; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:56');
   T('TA = PAnsiChar', 'type TA = array of Integer; var a: TA; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA < PAnsiChar', 'type TA = array of Integer; var a: TA; b: PAnsiChar; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
+end;
+procedure GenSec_ops_mix_4350;
+begin
   T('TA + PWideChar', 'type TA = array of Integer; var a: TA; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA - PWideChar', 'type TA = array of Integer; var a: TA; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
   T('TA * PWideChar', 'type TA = array of Integer; var a: TA; b: PWideChar; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:54');
@@ -4483,6 +5033,9 @@ begin
   T('TA < Pointer', 'type TA = array of Integer; var a: TA; b: Pointer; d: Variant;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := nil; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('TA + TR', 'type TA = array of Integer; TR = record x: Integer; s: string; end; var a: TA; b: TR; d: Variant;' + #10 + 'begin' + #10 +
     'SetLength(a, 1); a[0] := 5; b.x := 5; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
+end;
+procedure GenSec_ops_mix_4375;
+begin
   T('TA - TR', 'type TA = array of Integer; TR = record x: Integer; s: string; end; var a: TA; b: TR; d: Variant;' + #10 + 'begin' + #10 +
     'SetLength(a, 1); a[0] := 5; b.x := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('TA * TR', 'type TA = array of Integer; TR = record x: Integer; s: string; end; var a: TA; b: TR; d: Variant;' + #10 + 'begin' + #10 +
@@ -4525,6 +5078,9 @@ begin
   T('TSA < Byte', 'type TSA = array[0..1] of Integer; var a: TSA; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('TSA + ShortInt', 'type TSA = array[0..1] of Integer; var a: TSA; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('TSA - ShortInt', 'type TSA = array[0..1] of Integer; var a: TSA; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
+end;
+procedure GenSec_ops_mix_4400;
+begin
   T('TSA * ShortInt', 'type TSA = array[0..1] of Integer; var a: TSA; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('TSA and ShortInt', 'type TSA = array[0..1] of Integer; var a: TSA; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA = ShortInt', 'type TSA = array[0..1] of Integer; var a: TSA; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
@@ -4550,6 +5106,9 @@ begin
   T('TSA + Integer', 'type TSA = array[0..1] of Integer; var a: TSA; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
   T('TSA - Integer', 'type TSA = array[0..1] of Integer; var a: TSA; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
   T('TSA * Integer', 'type TSA = array[0..1] of Integer; var a: TSA; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
+end;
+procedure GenSec_ops_mix_4425;
+begin
   T('TSA and Integer', 'type TSA = array[0..1] of Integer; var a: TSA; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:53');
   T('TSA = Integer', 'type TSA = array[0..1] of Integer; var a: TSA; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
   T('TSA < Integer', 'type TSA = array[0..1] of Integer; var a: TSA; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:51');
@@ -4575,6 +5134,9 @@ begin
   T('TSA - Double', 'type TSA = array[0..1] of Integer; var a: TSA; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := 2; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('TSA * Double', 'type TSA = array[0..1] of Integer; var a: TSA; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := 2; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('TSA and Double', 'type TSA = array[0..1] of Integer; var a: TSA; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := 2; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:47');
+end;
+procedure GenSec_ops_mix_4450;
+begin
   T('TSA = Double', 'type TSA = array[0..1] of Integer; var a: TSA; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := 2; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('TSA < Double', 'type TSA = array[0..1] of Integer; var a: TSA; b: Double; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := 2; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('TSA + Extended', 'type TSA = array[0..1] of Integer; var a: TSA; b: Extended; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := 2; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -4600,6 +5162,9 @@ begin
   T('TSA * ByteBool', 'type TSA = array[0..1] of Integer; var a: TSA; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := True; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA and ByteBool', 'type TSA = array[0..1] of Integer; var a: TSA; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := True; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:50');
   T('TSA = ByteBool', 'type TSA = array[0..1] of Integer; var a: TSA; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := True; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
+end;
+procedure GenSec_ops_mix_4475;
+begin
   T('TSA < ByteBool', 'type TSA = array[0..1] of Integer; var a: TSA; b: ByteBool; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := True; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA + WordBool', 'type TSA = array[0..1] of Integer; var a: TSA; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := True; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA - WordBool', 'type TSA = array[0..1] of Integer; var a: TSA; b: WordBool; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := True; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
@@ -4653,6 +5218,9 @@ begin
   T('TSA = WideString', 'type TSA = array[0..1] of Integer; var a: TSA; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := ''Ab''; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA < WideString', 'type TSA = array[0..1] of Integer; var a: TSA; b: WideString; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := ''Ab''; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA + UnicodeString', 'type TSA = array[0..1] of Integer; var a: TSA; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := ''Ab''; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
+end;
+procedure GenSec_ops_mix_4525;
+begin
   T('TSA - UnicodeString', 'type TSA = array[0..1] of Integer; var a: TSA; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := ''Ab''; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA * UnicodeString', 'type TSA = array[0..1] of Integer; var a: TSA; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := ''Ab''; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('TSA and UnicodeString', 'type TSA = array[0..1] of Integer; var a: TSA; b: UnicodeString; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := ''Ab''; try d := a and b; RS(d); except RN(''err''); end;' + #10 +
@@ -4681,6 +5249,9 @@ begin
     'end.', '#C:ecTypeMismatch@3:46');
   T('TSA - TE', 'type TSA = array[0..1] of Integer; TE = (e0, e1, e2); var a: TSA; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := e1; try d := a - b; RS(d); except RN(''err''); end;' + #10 +
     'end.', '#C:ecTypeMismatch@3:46');
+end;
+procedure GenSec_ops_mix_4550;
+begin
   T('TSA * TE', 'type TSA = array[0..1] of Integer; TE = (e0, e1, e2); var a: TSA; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := e1; try d := a * b; RS(d); except RN(''err''); end;' + #10 +
     'end.', '#C:ecTypeMismatch@3:46');
   T('TSA and TE', 'type TSA = array[0..1] of Integer; TE = (e0, e1, e2); var a: TSA; b: TE; d: Variant;' + #10 + 'begin' + #10 + 'a[0] := 5; a[1] := 6; b := e1; try d := a and b; RS(d); except RN(''err''); end;' + #10 +
@@ -4725,6 +5296,9 @@ begin
     'a[0] := 5; a[1] := 6; SetLength(b, 1); b[0] := 5; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:65');
   T('TSA * TA', 'type TSA = array[0..1] of Integer; TA = array of Integer; var a: TSA; b: TA; d: Variant;' + #10 + 'begin' + #10 +
     'a[0] := 5; a[1] := 6; SetLength(b, 1); b[0] := 5; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:65');
+end;
+procedure GenSec_ops_mix_4575;
+begin
   T('TSA and TA', 'type TSA = array[0..1] of Integer; TA = array of Integer; var a: TSA; b: TA; d: Variant;' + #10 + 'begin' + #10 +
     'a[0] := 5; a[1] := 6; SetLength(b, 1); b[0] := 5; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:67');
   T('TSA = TA', 'type TSA = array[0..1] of Integer; TA = array of Integer; var a: TSA; b: TA; d: Variant;' + #10 + 'begin' + #10 +
@@ -4763,6 +5337,9 @@ begin
   T('record equal', 'type TR = record x: Integer; end; var a, b: TR;' + #10 + 'begin' + #10 + 'a.x := 1; b.x := 1; RB(a = b);' + #10 + 'end.', 'T');
   K('BUG: the compiler takes = and <> of two dynamic arrays, the run time refuses them: erTypeMismatch'); T('array equal', 'type TA = array of Integer; var a, b: TA;' + #10 + 'begin' + #10 + 'SetLength(a, 1); b := a; RB(a = b); RB(a <> b);' + #10 + 'end.', 'T,F');
   T('array nil', 'type TA = array of Integer; var a: TA;' + #10 + 'begin' + #10 + 'RB(a = nil); SetLength(a, 1); RB(a = nil); a := nil; RI(Length(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:11');
+end;
+procedure GenSec_ops_mix_4600;
+begin
   T('array other', 'type TA = array of Integer; TB = array of Integer; var a: TA; b: TB;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 7; b := a; RI(b[0]);' + #10 + 'end.', '7');
   T('array of other element', 'var a: array of Integer; b: array of Int64;' + #10 + 'begin' + #10 + 'SetLength(a, 1); b := a;' + #10 + 'end.', '#R:ErTypeMismatch');
   T('static to dynamic', 'var s: array[0..1] of Integer; d: array of Integer;' + #10 + 'begin' + #10 + 's[0] := 1; s[1] := 2; d := s; RI(Length(d)); RI(d[1]);' + #10 + 'end.', '2,2');
@@ -4780,8 +5357,12 @@ begin
   T('nil to string', 'var s: string;' + #10 + 'begin' + #10 + 's := nil; RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('nil to int', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := nil; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('nil to record', 'type TR = record x: Integer; end; var r: TR;' + #10 + 'begin' + #10 + 'r := nil;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+{$IFDEF UNICODE}
   T('string = nil', 'var s: string;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
+{$ENDIF}
+{$IFDEF UNICODE}
   T('Pchar = nil', 'var s: PChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
+{$ENDIF}
   T('nil = nil', 'begin' + #10 + 'RB(nil = nil);' + #10 + 'end.', '#C:ecTypeMismatch@2:13');
   T('proc copy', 'type TP = procedure; procedure Foo; begin RN(''foo''); end; var p, q: TP;' + #10 + 'begin' + #10 + 'p := @Foo; q := p; q(); RB(p = q); RB(p = nil); q := nil; RB(q = nil); RB(p = q); RB(p <> q);' + #10 +
     'end.', 'foo,T,F,T,F,T');
@@ -4794,6 +5375,9 @@ begin
 {$ENDIF}
   T('proc as param', 'type TP = procedure; procedure Foo; begin RN(''foo''); end; procedure R(x: TP); begin x(); end;' + #10 + 'begin' + #10 + 'R(@Foo);' + #10 + 'end.', 'foo');
   T('proc var param', 'type TP = procedure; procedure Foo; begin RN(''foo''); end; procedure R(var x: TP); begin x := @Foo; end; var p: TP;' + #10 + 'begin' + #10 + 'p := nil; R(p); p();' + #10 + 'end.', 'foo');
+end;
+procedure GenSec_ops_mix_4625;
+begin
   T('proc compare other', 'type TP = procedure; procedure Foo; begin end; procedure Bar; begin end; var p, q: TP;' + #10 + 'begin' + #10 + 'p := @Foo; q := @Bar; RB(p = q); RB(p <> q);' + #10 + 'end.', 'F,T');
   T('Inc Double', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5; Inc(d); RF(d);' + #10 + 'end.', '#R:erCouldNotCallProc');
   T('Dec Double', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5; Dec(d); RF(d);' + #10 + 'end.', '#R:erCouldNotCallProc');
@@ -4818,19 +5402,189 @@ end;
 procedure GenSec_ops_mix;
 begin
   GenSec_ops_mix_0;
+  GenSec_ops_mix_25;
+  GenSec_ops_mix_50;
+  GenSec_ops_mix_75;
+  GenSec_ops_mix_100;
+  GenSec_ops_mix_125;
+  GenSec_ops_mix_150;
+  GenSec_ops_mix_175;
+  GenSec_ops_mix_200;
+  GenSec_ops_mix_225;
+  GenSec_ops_mix_250;
+  GenSec_ops_mix_275;
   GenSec_ops_mix_300;
+  GenSec_ops_mix_325;
+  GenSec_ops_mix_350;
+  GenSec_ops_mix_375;
+  GenSec_ops_mix_400;
+  GenSec_ops_mix_425;
+  GenSec_ops_mix_450;
+  GenSec_ops_mix_475;
+  GenSec_ops_mix_500;
+  GenSec_ops_mix_525;
+  GenSec_ops_mix_550;
+  GenSec_ops_mix_575;
   GenSec_ops_mix_600;
+  GenSec_ops_mix_625;
+  GenSec_ops_mix_650;
+  GenSec_ops_mix_675;
+  GenSec_ops_mix_700;
+  GenSec_ops_mix_725;
+  GenSec_ops_mix_750;
+  GenSec_ops_mix_775;
+  GenSec_ops_mix_800;
+  GenSec_ops_mix_825;
+  GenSec_ops_mix_850;
+  GenSec_ops_mix_875;
   GenSec_ops_mix_900;
+  GenSec_ops_mix_925;
+  GenSec_ops_mix_950;
+  GenSec_ops_mix_975;
+  GenSec_ops_mix_1000;
+  GenSec_ops_mix_1025;
+  GenSec_ops_mix_1050;
+  GenSec_ops_mix_1075;
+  GenSec_ops_mix_1100;
+  GenSec_ops_mix_1125;
+  GenSec_ops_mix_1150;
+  GenSec_ops_mix_1175;
   GenSec_ops_mix_1200;
+  GenSec_ops_mix_1225;
+  GenSec_ops_mix_1250;
+  GenSec_ops_mix_1275;
+  GenSec_ops_mix_1300;
+  GenSec_ops_mix_1325;
+  GenSec_ops_mix_1350;
+  GenSec_ops_mix_1375;
+  GenSec_ops_mix_1400;
+  GenSec_ops_mix_1425;
+  GenSec_ops_mix_1450;
+  GenSec_ops_mix_1475;
   GenSec_ops_mix_1500;
+  GenSec_ops_mix_1525;
+  GenSec_ops_mix_1550;
+  GenSec_ops_mix_1575;
+  GenSec_ops_mix_1600;
+  GenSec_ops_mix_1625;
+  GenSec_ops_mix_1650;
+  GenSec_ops_mix_1675;
+  GenSec_ops_mix_1700;
+  GenSec_ops_mix_1725;
+  GenSec_ops_mix_1750;
+  GenSec_ops_mix_1775;
   GenSec_ops_mix_1800;
+  GenSec_ops_mix_1825;
+  GenSec_ops_mix_1850;
+  GenSec_ops_mix_1875;
+  GenSec_ops_mix_1900;
+  GenSec_ops_mix_1925;
+  GenSec_ops_mix_1950;
+  GenSec_ops_mix_1975;
+  GenSec_ops_mix_2000;
+  GenSec_ops_mix_2025;
+  GenSec_ops_mix_2050;
+  GenSec_ops_mix_2075;
   GenSec_ops_mix_2100;
+  GenSec_ops_mix_2125;
+  GenSec_ops_mix_2150;
+  GenSec_ops_mix_2175;
+  GenSec_ops_mix_2200;
+  GenSec_ops_mix_2225;
+  GenSec_ops_mix_2250;
+  GenSec_ops_mix_2275;
+  GenSec_ops_mix_2300;
+  GenSec_ops_mix_2325;
+  GenSec_ops_mix_2350;
+  GenSec_ops_mix_2375;
   GenSec_ops_mix_2400;
+  GenSec_ops_mix_2425;
+  GenSec_ops_mix_2450;
+  GenSec_ops_mix_2475;
+  GenSec_ops_mix_2500;
+  GenSec_ops_mix_2525;
+  GenSec_ops_mix_2550;
+  GenSec_ops_mix_2575;
+  GenSec_ops_mix_2600;
+  GenSec_ops_mix_2625;
+  GenSec_ops_mix_2650;
+  GenSec_ops_mix_2675;
   GenSec_ops_mix_2700;
+  GenSec_ops_mix_2725;
+  GenSec_ops_mix_2750;
+  GenSec_ops_mix_2775;
+  GenSec_ops_mix_2800;
+  GenSec_ops_mix_2825;
+  GenSec_ops_mix_2850;
+  GenSec_ops_mix_2875;
+  GenSec_ops_mix_2900;
+  GenSec_ops_mix_2925;
+  GenSec_ops_mix_2950;
+  GenSec_ops_mix_2975;
   GenSec_ops_mix_3000;
+  GenSec_ops_mix_3025;
+  GenSec_ops_mix_3050;
+  GenSec_ops_mix_3075;
+  GenSec_ops_mix_3100;
+  GenSec_ops_mix_3125;
+  GenSec_ops_mix_3150;
+  GenSec_ops_mix_3175;
+  GenSec_ops_mix_3200;
+  GenSec_ops_mix_3225;
+  GenSec_ops_mix_3250;
+  GenSec_ops_mix_3275;
   GenSec_ops_mix_3300;
+  GenSec_ops_mix_3325;
+  GenSec_ops_mix_3350;
+  GenSec_ops_mix_3375;
+  GenSec_ops_mix_3400;
+  GenSec_ops_mix_3425;
+  GenSec_ops_mix_3450;
+  GenSec_ops_mix_3475;
+  GenSec_ops_mix_3500;
+  GenSec_ops_mix_3525;
+  GenSec_ops_mix_3550;
+  GenSec_ops_mix_3575;
   GenSec_ops_mix_3600;
+  GenSec_ops_mix_3625;
+  GenSec_ops_mix_3650;
+  GenSec_ops_mix_3675;
+  GenSec_ops_mix_3700;
+  GenSec_ops_mix_3725;
+  GenSec_ops_mix_3750;
+  GenSec_ops_mix_3775;
+  GenSec_ops_mix_3800;
+  GenSec_ops_mix_3825;
+  GenSec_ops_mix_3850;
+  GenSec_ops_mix_3875;
   GenSec_ops_mix_3900;
+  GenSec_ops_mix_3925;
+  GenSec_ops_mix_3950;
+  GenSec_ops_mix_3975;
+  GenSec_ops_mix_4000;
+  GenSec_ops_mix_4025;
+  GenSec_ops_mix_4050;
+  GenSec_ops_mix_4075;
+  GenSec_ops_mix_4100;
+  GenSec_ops_mix_4125;
+  GenSec_ops_mix_4150;
+  GenSec_ops_mix_4175;
   GenSec_ops_mix_4200;
+  GenSec_ops_mix_4225;
+  GenSec_ops_mix_4250;
+  GenSec_ops_mix_4275;
+  GenSec_ops_mix_4300;
+  GenSec_ops_mix_4325;
+  GenSec_ops_mix_4350;
+  GenSec_ops_mix_4375;
+  GenSec_ops_mix_4400;
+  GenSec_ops_mix_4425;
+  GenSec_ops_mix_4450;
+  GenSec_ops_mix_4475;
   GenSec_ops_mix_4500;
+  GenSec_ops_mix_4525;
+  GenSec_ops_mix_4550;
+  GenSec_ops_mix_4575;
+  GenSec_ops_mix_4600;
+  GenSec_ops_mix_4625;
 end;

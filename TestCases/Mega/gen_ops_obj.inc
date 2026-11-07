@@ -28,6 +28,9 @@ begin
   T('is nil', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; RB(o is TStringList);' + #10 + 'end.', 'F');
   T('as nil', 'var o: TObject; l: TStringList;' + #10 + 'begin' + #10 + 'o := nil; l := o as TStringList; RB(l = nil);' + #10 + 'end.', 'T');
   T('as wrong', 'var o: TObject; l: TStringList;' + #10 + 'begin' + #10 + 'o := TObject.Create; try l := o as TStringList; except RN(''err''); end; o.Free;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_obj_25;
+begin
   T('unrelated', 'var l: TStringList; o: TComponent;' + #10 + 'begin' + #10 + 'o := nil; l := o;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('object byref', 'procedure P(var x: TObject); begin x := TObject.Create; end; var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; P(o); RB(o = nil); o.Free;' + #10 + 'end.', 'F');
   T('object const param', 'procedure P(const x: TObject); begin RB(x = nil); end; var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; P(o);' + #10 + 'end.', 'T');
@@ -48,4 +51,5 @@ end;
 procedure GenSec_ops_obj;
 begin
   GenSec_ops_obj_0;
+  GenSec_ops_obj_25;
 end;

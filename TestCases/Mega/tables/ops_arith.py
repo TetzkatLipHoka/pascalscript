@@ -26,6 +26,9 @@ def pairs(lt, rt, op):
     """The value pairs of a test. The divisors are no 0 and no -1, a shift counts within its width."""
     if op in ('shl', 'shr'):
         return [(HI[lt], '1'), (LO[lt], '3'), (MID[lt], '31')]
+    if op in ('div', 'mod', 'and', 'or', 'xor') and (lt in REALS or rt in REALS):
+        # no such operator for a real, but the script may take it: whole quotients, a small one's text differs between the RTLs
+        return [('-1.5' if lt in REALS else '8', '2' if rt in INTS else '0.5'), ('1024.5' if lt in REALS else '100', '2' if rt in INTS else '0.5')]
     lo, hi, mid = LO[lt], HI[lt], MID[lt]
     rmid, rhi = MID[rt], HI[rt]
     if lt in INTS and rt in ('Single', 'Currency'):
@@ -60,8 +63,8 @@ for lt in NUMS:
                 TESTS.append(S(f'int slash {lt} {rt}', check, decl, want=','.join('T' * len(pairs(lt, rt, op))), guard=g))
                 continue
             if (lt, op, rt) == ('Single', '/', 'Currency'):
-                TESTS.append(A(f'vv {lt} {op} {rt}', vv, decl, guard=['!CPUX64'] + ([g] if g else [])))
-                TESTS.append(A(f'vv {lt} {op} {rt} Win64', vv, decl, guard=['CPUX64'] + ([g] if g else []), known=REASONS['single-cur']))
+                TESTS.append(A(f'vv {lt} {op} {rt}', vv, decl, guard=['!CPUX64'] + (g or [])))
+                TESTS.append(A(f'vv {lt} {op} {rt} Win64', vv, decl, guard=['CPUX64'] + (g or []), known=REASONS['single-cur']))
             else:
                 TESTS.append(A(f'vv {lt} {op} {rt}', vv, decl, guard=g))
             if 'NativeInt' in (lt, rt):
@@ -82,8 +85,19 @@ for lt in NUMS:
         for op in ('+', '*', '-'):
             x, y = MID[lt], '2'
             s = 'RF' if dt in REALS else 'RI'
+            if lt == 'UInt64' and op == '-' and dt == 'Currency':
+                continue  # 2 - a wraps past Currency's range: the host's exception mask decides
             TESTS.append(A(f'into {lt} {op} 2 to {dt}', f'a := {x}; d := a {op} {y}; {s}(d); d := {y} {op} a; {s}(d);', f'var a: {lt}; d: {dt};'))
             TESTS.append(A(f'selfop {lt} {op} {dt}', f'a := 3; d := 2; a := a {op} d; RF(a); d := a {op} d; RF(d);', f'var a: {lt}; d: {dt};'))
+# a comparison's result in each kind of destination: the destination takes it directly
+for dt in BOOLS + ['Byte', 'ShortInt', 'Word', 'SmallInt', 'Cardinal', 'Integer', 'Int64', 'UInt64', 'Single', 'Double', 'Currency', 'Variant', 'string']:
+    r = {'Variant': 'RB(d);', 'string': 'RS(d);', 'Single': 'RF(d);', 'Double': 'RF(d);', 'Currency': 'RF(d);'}.get(dt, 'RB(d);' if dt in BOOLS else 'RI(d);')
+    TESTS.append(A(f'compare into {dt}', f"a := 1; b := 2; d := a < b; {r} d := a > b; {r} d := a = 1; {r} d := a <> 1; {r}", f'var a, b: Integer; d: {dt};'))
+    TESTS.append(A(f'compare text into {dt}', f"s := 'a'; d := s = 'a'; {r} d := s > 'b'; {r}", f'var s: string; d: {dt};'))
+    TESTS.append(A(f'compare const into {dt}', f"d := 1 < 2; {r} d := 1 > 2; {r}", f'var d: {dt};'))
+    TESTS.append(A(f'in into {dt}', f"a := 1; d := a in [1, 2]; {r} d := a in [2, 3]; {r}", f'var a: Integer; d: {dt};'))
+    TESTS.append(A(f'not into {dt}', f"b := True; d := not b; {r} b := False; d := not b; {r}", f'var b: Boolean; d: {dt};'))
+    TESTS.append(A(f'and into {dt}', f"b := True; c := False; d := b and c; {r} d := b or c; {r} d := b xor c; {r}", f'var b, c: Boolean; d: {dt};'))
 # a shift of each type by 0, by its width and past it; a count that is a variable of each type
 for t in INTS:
     for n in ('0', '7', '8', '15', '16', '31', '32', '63', '64'):
@@ -128,8 +142,8 @@ TESTS += [
     A('lit card max', 'RI(4294967295 + 1); RI(4294967295 * 2);'),
     A('lit int * int past', 'RI(2147483647 * 2147483647);'),
     A('lit int64 * past', 'RI(9223372036854775807 * 2);'),
-    A('lit uint64 max', 'RU(18446744073709551615);', guard='!VER150'),
-    A('lit uint64 + 1', 'RU(18446744073709551615 + 1);', guard='!VER150'),
+    A('lit uint64 max', 'RU(18446744073709551615);', guard=huge('18446744073709551615')),
+    A('lit uint64 + 1', 'RU(18446744073709551615 + 1);', guard=huge('18446744073709551615')),
     A('lit div 0', 'RI(1 div 0);'),
     A('lit mod 0', 'RI(1 mod 0);'),
     A('lit real / 0', 'RF(1.5 / 0);'),
@@ -150,11 +164,11 @@ TESTS += [
     A('cur * past', 'RF(Currency(922337203685477) * Currency(922337203685477));'),
     A('cur / 0', 'RF(Currency(1) / Currency(0));'),
     A('cur int compare', 'RB(Currency(5) = 5); RB(5 = Currency(5)); RB(Currency(5.5) > 5); RB(5 > Currency(5.5));'),
-    A('cur huge int compare', 'RB(Currency(5) < UInt64(18446744073709551615)); RB(UInt64(18446744073709551615) > Currency(5));', guard='!VER150'),
+    A('cur huge int compare', 'RB(Currency(5) < UInt64(18446744073709551615)); RB(UInt64(18446744073709551615) > Currency(5));', guard=huge('18446744073709551615')),
     A('cur int64 compare', 'RB(Currency(5) < Int64(9223372036854775807)); RB(Int64(-9223372036854775807) < Currency(5));'),
     # Delphi on Win64 takes the integer into a Currency first and wraps: not to be followed
     S('cur var huge compare', 'c := 5; i := 9223372036854775807; RB(c < i); RB(i > c); i := -9223372036854775807; RB(c > i); RB(i < c);', 'var c: Currency; i: Int64;', want='T,T,T,T'),
-    S('cur var uint compare', 'c := 5; i := 18446744073709551615; RB(c < i); RB(i > c);', 'var c: Currency; i: UInt64;', guard='!VER150', want='T,T'),
+    S('cur var uint compare', 'c := 5; i := 18446744073709551615; RB(c < i); RB(i > c);', 'var c: Currency; i: UInt64;', guard=huge('18446744073709551615'), want='T,T'),
     A('cur var eq int', 'c := 5; i := 5; RB(c = i); RB(i = c); RB(c <> i); RB(c <= i); RB(c >= i); RB(c < i); RB(c > i);', 'var c: Currency; i: Integer;'),
     A('cur var real compare', 'c := 1.5; d := 1.5; RB(c = d); RB(d = c); RB(c < d); RB(c > d); RB(c <= d); RB(c >= d); RB(c <> d);', 'var c: Currency; d: Double;'),
     A('cur + real lit exact', 'c := 1.5; RF(c + 0.25); RF(c - 0.25); RF(0.25 + c);', 'var c: Currency;'),
@@ -162,9 +176,9 @@ TESTS += [
     A('cur const + real lit exact', 'RF(Currency(1.5) + 0.25); RF(Currency(1.5) - 0.25);'),
     A('cur const + real lit inexact', 'RF(Currency(1.5) + 0.00001); RF(Currency(1.5) - 0.00001);'),
     A('nan compare const', 'RB((0.0 / 0.0) = 1.0);'),
-    A('uint compare', 'a := 18446744073709551615; i := -1; RB(a = i); RB(a > i); RB(a < i); RB(i < a); b := 1; RB(a > b); RB(b < a); RB(a = a);', 'var a, b: UInt64; i: Int64;', guard='!VER150'),
-    A('uint compare const', 'RB(UInt64(18446744073709551615) > UInt64(1)); RB(UInt64(1) < UInt64(18446744073709551615)); RB(UInt64(18446744073709551615) > -1); RB(-1 < UInt64(18446744073709551615));', guard='!VER150'),
-    A('uint compare real', 'RB(UInt64(18446744073709551615) > 1.5); RB(UInt64(1) < 1.5); RB(1.5 < UInt64(18446744073709551615));', guard='!VER150'),
+    A('uint compare', 'a := 18446744073709551615; i := -1; RB(a = i); RB(a > i); RB(a < i); RB(i < a); b := 1; RB(a > b); RB(b < a); RB(a = a);', 'var a, b: UInt64; i: Int64;', guard=huge('18446744073709551615')),
+    A('uint compare const', 'RB(UInt64(18446744073709551615) > UInt64(1)); RB(UInt64(1) < UInt64(18446744073709551615)); RB(UInt64(18446744073709551615) > -1); RB(-1 < UInt64(18446744073709551615));', guard=huge('18446744073709551615')),
+    A('uint compare real', 'RB(UInt64(18446744073709551615) > 1.5); RB(UInt64(1) < 1.5); RB(1.5 < UInt64(18446744073709551615));', guard=huge('18446744073709551615')),
 ]
 # the result's type: Delphi computes in Extended, a Double keeps its digits with a Single or a Currency on the left
 for lt in REALS:
@@ -192,5 +206,5 @@ for e in ['1 = 1', '1 <> 1', '1 < 2', '1 > 2', '1 <= 1', '1 >= 2', '1.5 = 1.5', 
     TESTS.append(A(f'chain {e}', f'RB({e});'))
 for t in TESTS:
     if t.name in ('vc UInt64 * ShortInt', 'vc UInt64 * SmallInt', 'vc UInt64 * Integer', 'cv ShortInt * UInt64', 'cv SmallInt * UInt64', 'cv Integer * UInt64', 'vc UInt64 * Int64', 'cv Int64 * UInt64'):
-        t.guard = '!CPUX64'  # Delphi's own Win32 and Win64 differ: -300 against 300, see gen_intops.py
+        t.guard = ['!CPUX64', '!VER150', '!VER200']  # Delphi's own Win32 and Win64 differ: -300 against 300, see gen_intops.py
 apply_known(SECTION, TESTS)

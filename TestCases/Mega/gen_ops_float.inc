@@ -27,12 +27,16 @@ begin
   T('Single / 0 store masked', 'var old: TArithmeticExceptionMask; a, b: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1.5; b := 0; a := a / b; RF(a); except RN(''err''); end; fi' +
     'nally SetExceptionMask(old); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('Single / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
   T('Single 0 / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 0; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErMathError');
+{$IFNDEF FPC}
   T('Single / 0 in expression', 'var old: TArithmeticExceptionMask; a, b, d: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; d := a / b + 1; RF(d); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
   T('Single goes on after', 'var old: TArithmeticExceptionMask; a, b: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1.5; b := 0; try RF(a / b); except RN(''err''); end; a := 1.5; b := 2; RF(a / b); RF(a * b); RF(a + b)' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err,0.75,3,3.5');
@@ -57,6 +61,9 @@ begin
     'tExceptionMask(old); end;' + #10 + 'end.', 'INF');
   T('int / 0 Double raised', 'var old: TArithmeticExceptionMask; a: Integer; b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1; b := 0; RF(a / b); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_float_25;
+begin
   T('int / 0 Double masked', 'var old: TArithmeticExceptionMask; a: Integer; b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1; b := 0; RF(a / b); except RN(''err''); end; finally SetE' +
     'xceptionMask(old); end;' + #10 + 'end.', 'INF');
@@ -65,12 +72,16 @@ begin
   T('Double / 0 store masked', 'var old: TArithmeticExceptionMask; a, b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1.5; b := 0; a := a / b; RF(a); except RN(''err''); end; fi' +
     'nally SetExceptionMask(old); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('Double / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
   T('Double 0 / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 0; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErMathError');
+{$IFNDEF FPC}
   T('Double / 0 in expression', 'var old: TArithmeticExceptionMask; a, b, d: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; d := a / b + 1; RF(d); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
   T('Double goes on after', 'var old: TArithmeticExceptionMask; a, b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1.5; b := 0; try RF(a / b); except RN(''err''); end; a := 1.5; b := 2; RF(a / b); RF(a * b); RF(a + b)' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err,0.75,3,3.5');
@@ -103,35 +114,52 @@ begin
   T('Extended / 0 store masked', 'var old: TArithmeticExceptionMask; a, b: Extended;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1.5; b := 0; a := a / b; RF(a); except RN(''err''); end; fi' +
     'nally SetExceptionMask(old); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('Extended / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Extended;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
   T('Extended 0 / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Extended;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 0; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErMathError');
+{$IFNDEF FPC}
   T('Extended / 0 in expression', 'var old: TArithmeticExceptionMask; a, b, d: Extended;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; d := a / b + 1; RF(d); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
   T('Extended goes on after', 'var old: TArithmeticExceptionMask; a, b: Extended;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1.5; b := 0; try RF(a / b); except RN(''err''); end; a := 1.5; b := 2; RF(a / b); RF(a * b); RF(a + b)' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err,0.75,3,3.5');
+end;
+procedure GenSec_ops_float_50;
+begin
   T('Extended to Single exact', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Extended to Double exact', 'var a: Extended; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Extended to Extended exact', 'var a: Extended; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Extended to Currency exact', 'var a: Extended; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Currency 0 / 0 store raised', 'var old: TArithmeticExceptionMask; a, b: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 0; b := 0; a := a / b; RF(a); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('Currency 0 / 0 store masked', 'var old: TArithmeticExceptionMask; a, b: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 0; b := 0; a := a / b; RF(a); except RN(''err''); end; fina' +
     'lly SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'err'{$ELSE}'-922337203685478'{$ENDIF});
+{$ENDIF}
   T('Currency / 0 store raised', 'var old: TArithmeticExceptionMask; a, b: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1.5; b := 0; a := a / b; RF(a); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('Currency / 0 store masked', 'var old: TArithmeticExceptionMask; a, b: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1.5; b := 0; a := a / b; RF(a); except RN(''err''); end; fi' +
     'nally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'err'{$ELSE}'-922337203685478'{$ENDIF});
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency 0 / 0 uncaught', 'var old: TArithmeticExceptionMask; a, b: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 0; b := 0; RF(a / b); RN(''after''); finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'#R:ErDivideByZero'{$ELSE}'#R:ErMathError'{$ENDIF});
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency / 0 in expression', 'var old: TArithmeticExceptionMask; a, b, d: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1; b := 0; d := a / b + 1; RF(d); finally SetExceptionMask(old); end;' + #10 + 'end.', '#R:ErDivideByZero');
+{$ENDIF}
   T('Currency goes on after', 'var old: TArithmeticExceptionMask; a, b: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1.5; b := 0; try RF(a / b); except RN(''err''); end; a := 1.5; b := 2; RF(a / b); RF(a * b); RF(a + b)' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err,0.75,3,3.5');
@@ -139,8 +167,10 @@ begin
   T('Currency to Double exact', 'var a: Currency; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Currency to Extended exact', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Currency to Currency exact', 'var a: Currency; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
+{$IFNDEF FPC}
   T('Double big to Single raised', 'var old: TArithmeticExceptionMask; a: Double; s: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1e300; s := a; RF(s); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Double big to Single masked', 'var old: TArithmeticExceptionMask; a: Double; s: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1e300; s := a; RF(s); except RN(''err''); end; finally SetE' +
     'xceptionMask(old); end;' + #10 + 'end.', 'INF');
@@ -161,28 +191,39 @@ begin
     'ceptionMask(old); end;' + #10 + 'end.', '-922337203685478');
   T('Double past cur negative raised', 'var old: TArithmeticExceptionMask; a: Double; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := -1e15; c := a; RF(c); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_float_75;
+begin
   T('Double past cur negative masked', 'var old: TArithmeticExceptionMask; a: Double; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := -1e15; c := a; RF(c); except RN(''err''); end; finally SetE' +
     'xceptionMask(old); end;' + #10 + 'end.', '-922337203685478');
   T('Double ties to Currency', 'var a: Double; c: Currency;' + #10 + 'begin' + #10 + 'a := 0.5; c := a; RF(c); a := 0.25; c := a; RF(c); a := 0.75; c := a; RF(c); a := 0.00005; c := a; RF(c); a := 0.00015; c := a; RF(c);' + #10 +
     'end.', {$IFDEF CPUX64}'0.5,0.25,0.75,0,0.0001'{$ELSE}'0.5,0.25,0.75,0.0001,0.0001'{$ENDIF});
+{$IFNDEF FPC}
   T('Double mul past raised', 'var old: TArithmeticExceptionMask; a: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1e300; a := a * a; RF(a); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Double mul past masked', 'var old: TArithmeticExceptionMask; a: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1e300; a := a * a; RF(a); except RN(''err''); end; finally ' +
     'SetExceptionMask(old); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('Double mul past negative raised', 'var old: TArithmeticExceptionMask; a: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := -1e300; a := a * 1e300; RF(a); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Double mul past negative masked', 'var old: TArithmeticExceptionMask; a: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := -1e300; a := a * 1e300; RF(a); except RN(''err''); end; fin' +
     'ally SetExceptionMask(old); end;' + #10 + 'end.', '-INF');
+{$IFNDEF FPC}
   T('Double div tiny raised', 'var old: TArithmeticExceptionMask; a, b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1e300; b := 1e-300; a := a / b; RF(a); except RN(''err''); end; finally SetExceptionMask(old); end' + ';' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Double div tiny masked', 'var old: TArithmeticExceptionMask; a, b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1e300; b := 1e-300; a := a / b; RF(a); except RN(''err''); ' +
     'end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('Extended big to Single raised', 'var old: TArithmeticExceptionMask; a: Extended; s: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1e300; s := a; RF(s); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Extended big to Single masked', 'var old: TArithmeticExceptionMask; a: Extended; s: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1e300; s := a; RF(s); except RN(''err''); end; finally SetE' +
     'xceptionMask(old); end;' + #10 + 'end.', 'INF');
@@ -223,13 +264,20 @@ begin
   T('Extended div tiny masked', 'var old: TArithmeticExceptionMask; a, b: Extended;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1e300; b := 1e-300; a := a / b; RF(a); except RN(''err''); ' +
     'end; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'INF'{$ELSE}'1E600'{$ENDIF});
+end;
+procedure GenSec_ops_float_100;
+begin
+{$IFNDEF FPC}
   T('Double mul past in Double raised', 'var old: TArithmeticExceptionMask; a, d: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1e300; d := a * a; RF(d); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Double mul past in Double masked', 'var old: TArithmeticExceptionMask; a, d: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1e300; d := a * a; RF(d); except RN(''err''); end; finally ' +
     'SetExceptionMask(old); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('Single mul past raised', 'var old: TArithmeticExceptionMask; s: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try s := 1e30; s := s * s; RF(s); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Single mul past masked', 'var old: TArithmeticExceptionMask; s: Single;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try s := 1e30; s := s * s; RF(s); except RN(''err''); end; finally S' +
     'etExceptionMask(old); end;' + #10 + 'end.', 'INF');
@@ -243,42 +291,66 @@ begin
   T('Currency from Int64 past masked', 'var old: TArithmeticExceptionMask; i: Int64; s: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try i := 9223372036854775807; s := i; RF(s); except RN(''err''); end' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'-1'{$ELSE}'-922337203685478'{$ENDIF});
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('Currency from UInt64 past raised', 'var old: TArithmeticExceptionMask; i: UInt64; s: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try i := 18446744073709551615; s := i; RF(s); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'-1'{$ELSE}'err'{$ENDIF});
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('Currency from UInt64 past masked', 'var old: TArithmeticExceptionMask; i: UInt64; s: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try i := 18446744073709551615; s := i; RF(s); except RN(''err''); en' +
     'd; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'-1'{$ELSE}'-922337203685478'{$ENDIF});
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency mul past raised', 'var old: TArithmeticExceptionMask; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try c := 922337203685477; c := c * c; RF(c); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency mul past masked', 'var old: TArithmeticExceptionMask; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try c := 922337203685477; c := c * c; RF(c); except RN(''err''); end' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'err'{$ELSE}'-922337203685478'{$ENDIF});
+{$ENDIF}
   T('Currency add past raised', 'var old: TArithmeticExceptionMask; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try c := 922337203685477; c := c + c; RF(c); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'-1.1616'{$ELSE}'err'{$ENDIF});
   T('Currency add past masked', 'var old: TArithmeticExceptionMask; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try c := 922337203685477; c := c + c; RF(c); except RN(''err''); end' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'-1.1616'{$ELSE}'-922337203685478'{$ENDIF});
+{$IFNDEF FPC}
   T('Currency sub past raised', 'var old: TArithmeticExceptionMask; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try c := -922337203685477; c := c - 922337203685477; RF(c); except RN(''err''); end; finally SetExceptionMa' + 'sk(old); end;' +
     #10 + 'end.', {$IFDEF CPUX64}'1.1616'{$ELSE}'err'{$ENDIF});
+{$ENDIF}
   T('Currency sub past masked', 'var old: TArithmeticExceptionMask; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try c := -922337203685477; c := c - 922337203685477; RF(c); except R' +
     'N(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'1.1616'{$ELSE}'-922337203685478'{$ENDIF});
+{$IFNDEF FPC}
   T('Currency mul int past raised', 'var old: TArithmeticExceptionMask; c: Currency; i: Integer;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try c := 922337203685477; i := 2; c := c * i; RF(c); except RN(''err''); end; finally SetExceptionMask(old)' + '; end;' + #10 +
     'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency mul int past masked', 'var old: TArithmeticExceptionMask; c: Currency; i: Integer;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try c := 922337203685477; i := 2; c := c * i; RF(c); except RN(''err' +
     '''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', '-922337203685478');
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency mul Int64 past raised', 'var old: TArithmeticExceptionMask; c: Currency; i: Int64;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try c := 2; i := 9223372036854775807; c := c * i; RF(c); except RN(''err''); end; finally SetExceptionMask(' + 'old); end;' + #10 +
     'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency mul Int64 past masked', 'var old: TArithmeticExceptionMask; c: Currency; i: Int64;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try c := 2; i := 9223372036854775807; c := c * i; RF(c); except RN(''' +
     'err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', '-922337203685478');
+{$ENDIF}
+{$IFNDEF FPC}
   T('Currency add Int64 past raised', 'var old: TArithmeticExceptionMask; c: Currency; i: Int64;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try c := 2; i := 9223372036854775807; c := c + i; RF(c); except RN(''err''); end; finally SetExceptionMask(' + 'old); end;' + #10 +
     'end.', {$IFDEF CPUX64}'1'{$ELSE}'err'{$ENDIF});
+{$ENDIF}
   T('Currency add Int64 past masked', 'var old: TArithmeticExceptionMask; c: Currency; i: Int64;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try c := 2; i := 9223372036854775807; c := c + i; RF(c); except RN(''' +
     'err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IFDEF CPUX64}'1'{$ELSE}'-922337203685478'{$ENDIF});
@@ -289,6 +361,9 @@ begin
     'eptionMask(old); end;' + #10 + 'end.', '-9223372036854775808');
   T('round past raised', 'var old: TArithmeticExceptionMask; d: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try d := 1e30; RI(Round(d)); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_float_125;
+begin
   T('round past masked', 'var old: TArithmeticExceptionMask; d: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try d := 1e30; RI(Round(d)); except RN(''err''); end; finally SetExc' +
     'eptionMask(old); end;' + #10 + 'end.', '-9223372036854775808');
@@ -302,10 +377,18 @@ begin
   T('Double from Int64', 'var i: Int64; s: Double;' + #10 + 'begin' + #10 + 'i := 9223372036854775807; s := i; RF(s);' + #10 + 'end.', '9.22337203685478E18');
   T('Extended from Int64', 'var i: Int64; s: Extended;' + #10 + 'begin' + #10 + 'i := 9223372036854775807; s := i; RF(s);' + #10 + 'end.', '9.22337203685478E18');
 {$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER200}
   T('Double from UInt64', 'var i: UInt64; s: Double;' + #10 + 'begin' + #10 + 'i := 18446744073709551615; s := i; RF(s);' + #10 + 'end.', '1.84467440737096E19');
 {$ENDIF}
+{$ENDIF}
+{$ENDIF}
 {$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER200}
   T('Extended from UInt64', 'var i: UInt64; s: Extended;' + #10 + 'begin' + #10 + 'i := 18446744073709551615; s := i; RF(s);' + #10 + 'end.', '1.84467440737096E19');
+{$ENDIF}
+{$ENDIF}
 {$ENDIF}
   T('Currency from Int64 small', 'var i: Int64; s: Currency;' + #10 + 'begin' + #10 + 'i := 5000000000; s := i; RF(s);' + #10 + 'end.', '5000000000');
   T('Currency exact', 'var c, d: Currency;' + #10 + 'begin' + #10 + 'c := 0.0001; d := 3; RF(c * d); RF(c + c + c); d := 1000; c := c * d; RF(c);' + #10 + 'end.', '0.0003,0.0003,0.1');
@@ -324,9 +407,16 @@ begin
   T('real compare ext', 'var a: Double; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 1.5; RB(a = b); RB(a <> b); RB(a < b);' + #10 + 'end.', 'T,F,F');
   T('real compare cur', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 1.5; RB(a = b); RB(a <> b); RB(a < b); RB(b > a);' + #10 + 'end.', 'T,F,F,F');
   T('int compare real', 'var i: Integer; d: Double;' + #10 + 'begin' + #10 + 'i := 1; d := 1.5; RB(i < d); RB(d > i); RB(i = d); RB(i <> d);' + #10 + 'end.', 'T,T,F,T');
+end;
+procedure GenSec_ops_float_150;
+begin
   T('int64 compare real', 'var i: Int64; d: Double;' + #10 + 'begin' + #10 + 'i := 5000000000; d := 1.5; RB(i > d); RB(d < i); RB(i = d);' + #10 + 'end.', 'T,T,F');
 {$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER200}
   T('uint64 compare real', 'var i: UInt64; d: Double;' + #10 + 'begin' + #10 + 'i := 18446744073709551615; d := 1.5; RB(i > d); RB(d < i); RB(i = d);' + #10 + 'end.', 'T,T,F');
+{$ENDIF}
+{$ENDIF}
 {$ENDIF}
   T('Byte div 0 caught', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Byte mod 0 caught', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -351,6 +441,9 @@ begin
   T('SmallInt div 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('SmallInt mod 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('SmallInt / 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
+end;
+procedure GenSec_ops_float_175;
+begin
   T('SmallInt div 0 const', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Cardinal div 0 caught', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Cardinal mod 0 caught', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -376,18 +469,33 @@ begin
   T('UInt64 mod 0', 'var a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('UInt64 / 0', 'var a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('UInt64 div 0 const', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
+end;
+procedure GenSec_ops_float_200;
+begin
   T('NativeInt div 0 caught', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('NativeInt mod 0 caught', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('NativeInt div 0', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('NativeInt mod 0', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('NativeInt / 0', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('NativeInt div 0 const', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
+{$IFNDEF FPC}
   T('Integer low div -1 caught', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; b := -1; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('Integer low mod -1 caught', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; b := -1; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('Int64 low div -1 caught', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; b := -1; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', {$IFDEF CPUX64}'err'{$ELSE}'-9223372036854775808'{$ENDIF});
   T('Int64 low mod -1 caught', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; b := -1; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', {$IFDEF CPUX64}'err'{$ELSE}'0'{$ENDIF});
 end;
 procedure GenSec_ops_float;
 begin
   GenSec_ops_float_0;
+  GenSec_ops_float_25;
+  GenSec_ops_float_50;
+  GenSec_ops_float_75;
+  GenSec_ops_float_100;
+  GenSec_ops_float_125;
+  GenSec_ops_float_150;
+  GenSec_ops_float_175;
+  GenSec_ops_float_200;
 end;

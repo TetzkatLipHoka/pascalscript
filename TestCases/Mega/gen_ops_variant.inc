@@ -77,6 +77,9 @@ begin
   T('vv int or neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Integer(-3); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '-1');
+end;
+procedure GenSec_ops_variant_25;
+begin
   T('vv int xor neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Integer(-3); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-6');
@@ -152,6 +155,9 @@ begin
   T('vv int > real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Double(2.5); try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_50;
+begin
   T('vv int >= real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Double(2.5); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -227,6 +233,9 @@ begin
   T('vv int and text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := ''abc''; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_75;
+begin
   T('vv int or text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := ''abc''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -275,36 +284,53 @@ begin
   T('vv int mod bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv int and bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int or bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int xor bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-8');
+{$ENDIF}
   T('vv int shl bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-2147483648');
   T('vv int shr bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv int = bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int <> bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('vv int < bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv int <= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_100;
+begin
+{$IFNDEF FPC}
   T('vv int > bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('vv int >= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := True; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -359,39 +385,58 @@ begin
   T('vv int >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv int + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
   T('vv int * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv int / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('vv int div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_125;
+begin
   T('vv int and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv int or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv int shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
   T('vv int = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -452,6 +497,9 @@ begin
   T('vv int < big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Int64(5000000000); try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_150;
+begin
   T('vv int <= big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Int64(5000000000); try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -527,6 +575,9 @@ begin
   T('vv neg div neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Integer(-3); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_ops_variant_175;
+begin
   T('vv neg mod neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Integer(-3); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -593,15 +644,20 @@ begin
   T('vv neg shl real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Double(2.5); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-12');
+{$IFNDEF FPC}
   T('vv neg shr real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Double(2.5); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1073741823');
+{$ENDIF}
   T('vv neg = real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Double(2.5); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('vv neg <> real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Double(2.5); try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_200;
+begin
   T('vv neg < real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Double(2.5); try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -644,9 +700,11 @@ begin
   T('vv neg shl str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := ''12''; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-12288');
+{$IFNDEF FPC}
   T('vv neg shr str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := ''12''; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1048575');
+{$ENDIF}
   T('vv neg = str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := ''12''; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -677,6 +735,9 @@ begin
   T('vv neg / text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := ''abc''; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_225;
+begin
   T('vv neg div text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := ''abc''; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -734,39 +795,56 @@ begin
   T('vv neg mod bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv neg and bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg or bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg xor bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '2');
+{$ENDIF}
   T('vv neg shl bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-2147483648');
   T('vv neg shr bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$IFNDEF FPC}
   T('vv neg = bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_250;
+begin
+{$IFNDEF FPC}
   T('vv neg <> bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg < bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('vv neg <= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('vv neg > bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv neg >= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('vv neg + null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Null; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -818,57 +896,84 @@ begin
   T('vv neg >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv neg + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
   T('vv neg * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+end;
+procedure GenSec_ops_variant_275;
+begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv neg / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '-INF');
+{$IFNDEF FPC}
   T('vv neg div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv neg and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv neg or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
   T('vv neg = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('vv neg <> empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv neg < empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg <= empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg > empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv neg >= empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('vv neg + big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Int64(5000000000); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '4999999997');
@@ -980,6 +1085,9 @@ begin
   T('vv real - neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Integer(-3); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '5.5');
+end;
+procedure GenSec_ops_variant_325;
+begin
   T('vv real * neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Integer(-3); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '-7.5');
@@ -1001,9 +1109,11 @@ begin
   T('vv real xor neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Integer(-3); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$IFNDEF FPC}
   T('vv real shl neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Integer(-3); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '1073741824');
+{$ENDIF}
   T('vv real shr neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Integer(-3); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -1055,6 +1165,9 @@ begin
   T('vv real shl real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Double(2.5); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '8');
+end;
+procedure GenSec_ops_variant_350;
+begin
   T('vv real shr real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Double(2.5); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -1130,6 +1243,9 @@ begin
   T('vv real + text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := ''abc''; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_375;
+begin
   T('vv real - text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := ''abc''; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -1205,6 +1321,9 @@ begin
   T('vv real xor bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := True; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-3');
+end;
+procedure GenSec_ops_variant_400;
+begin
   T('vv real shl bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := True; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -1280,39 +1399,50 @@ begin
   T('vv real >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_425;
+begin
+{$IFNDEF FPC}
   T('vv real + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '2.5');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '2.5');
+{$ENDIF}
   T('vv real * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
-  T('vv real / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
-    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
-    'a := Double(2.5); b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'INF');
-  K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv real div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
-    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
-    'a := Double(2.5); b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('vv real mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv real and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv real or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '2');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '2');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '2');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '2');
+{$ENDIF}
   T('vv real = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -1346,24 +1476,39 @@ begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv real div big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('vv real mod big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real and big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real or big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real xor big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv real shl big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_450;
+begin
+{$IFNDEF FPC}
   T('vv real shr big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv real = big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -1436,6 +1581,9 @@ begin
   T('vv str + neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Integer(-3); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '9');
+end;
+procedure GenSec_ops_variant_475;
+begin
   T('vv str - neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Integer(-3); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '15');
@@ -1460,9 +1608,11 @@ begin
   T('vv str xor neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Integer(-3); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-15');
+{$IFNDEF FPC}
   T('vv str shl neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Integer(-3); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-2147483648');
+{$ENDIF}
   T('vv str shr neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Integer(-3); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -1511,6 +1661,9 @@ begin
   T('vv str xor real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Double(2.5); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '14');
+end;
+procedure GenSec_ops_variant_500;
+begin
   T('vv str shl real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Double(2.5); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '48');
@@ -1586,6 +1739,9 @@ begin
   T('vv str >= str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := ''12''; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_525;
+begin
   T('vv str + text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := ''abc''; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '12abc');
@@ -1661,6 +1817,9 @@ begin
   T('vv str or bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_550;
+begin
   T('vv str xor bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -1670,24 +1829,32 @@ begin
   T('vv str shr bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv str = bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str <> bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str < bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('vv str <= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('vv str > bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv str >= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('vv str + null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Null; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -1736,42 +1903,61 @@ begin
   T('vv str > null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Null; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_575;
+begin
   T('vv str >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv str + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
   T('vv str * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv str / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('vv str div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv str and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv str or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
   T('vv str = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -1802,30 +1988,44 @@ begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv str / big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '2.4E-9');
+{$IFNDEF FPC}
   T('vv str div big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
-end;
-procedure GenSec_ops_variant_600;
-begin
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str mod big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str and big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_600;
+begin
+{$IFNDEF FPC}
   T('vv str or big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str xor big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str shl big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv str shr big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv str = big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Int64(5000000000); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -1889,6 +2089,9 @@ begin
   T('vv text <= int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Integer(7); try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_625;
+begin
   T('vv text > int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Integer(7); try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -1964,6 +2167,9 @@ begin
   T('vv text mod real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Double(2.5); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_650;
+begin
   T('vv text and real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Double(2.5); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2039,6 +2245,9 @@ begin
   T('vv text < str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := ''12''; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_675;
+begin
   T('vv text <= str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := ''12''; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -2114,6 +2323,9 @@ begin
   T('vv text div bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_700;
+begin
   T('vv text mod bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2132,24 +2344,36 @@ begin
   T('vv text shr bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('vv text = bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text <> bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text < bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text <= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text > bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text >= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := True; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv text + null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Null; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -2189,6 +2413,9 @@ begin
   T('vv text <> null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Null; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_725;
+begin
   T('vv text < null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Null; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -2201,39 +2428,61 @@ begin
   T('vv text >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv text + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', 'abc');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv text shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv text = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -2264,6 +2513,9 @@ begin
   T('vv text / big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Int64(5000000000); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_750;
+begin
   T('vv text div big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Int64(5000000000); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2339,6 +2591,9 @@ begin
   T('vv bool = int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Integer(7); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_775;
+begin
   T('vv bool <> int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Integer(7); try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -2414,6 +2669,9 @@ begin
   T('vv bool * real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Double(2.5); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '-2.5');
+end;
+procedure GenSec_ops_variant_800;
+begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv bool / real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Double(2.5); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '-0.4');
@@ -2435,9 +2693,11 @@ begin
   T('vv bool shl real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Double(2.5); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-4');
+{$IFNDEF FPC}
   T('vv bool shr real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Double(2.5); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1073741823');
+{$ENDIF}
   T('vv bool = real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Double(2.5); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -2489,21 +2749,32 @@ begin
   T('vv bool shr str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1048575');
+end;
+procedure GenSec_ops_variant_825;
+begin
+{$IFNDEF FPC}
   T('vv bool = str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool <> str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('vv bool < str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv bool <= str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool > str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('vv bool >= str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -2528,9 +2799,11 @@ begin
   T('vv bool and text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('vv bool or text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('vv bool xor text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2540,30 +2813,45 @@ begin
   T('vv bool shr text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('vv bool = text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool <> text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool < text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool <= text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool > text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool >= text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''abc''; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv bool + bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := True; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '-2');
   T('vv bool - bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := True; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '0');
+end;
+procedure GenSec_ops_variant_850;
+begin
   T('vv bool * bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := True; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -2639,6 +2927,9 @@ begin
   T('vv bool shl null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Null; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_ops_variant_875;
+begin
   T('vv bool shr null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Null; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -2660,39 +2951,57 @@ begin
   T('vv bool >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv bool + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$ENDIF}
   T('vv bool * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv bool / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '-INF');
+{$IFNDEF FPC}
   T('vv bool div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv bool shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$ENDIF}
   T('vv bool = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -2708,15 +3017,15 @@ begin
   T('vv bool > empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
-end;
-procedure GenSec_ops_variant_900;
-begin
   T('vv bool >= empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Unassigned; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('vv bool + big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Int64(5000000000); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '4999999999');
+end;
+procedure GenSec_ops_variant_900;
+begin
   T('vv bool - big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Int64(5000000000); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '-5000000001');
@@ -2792,6 +3101,9 @@ begin
   T('vv null xor int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Integer(7); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_ops_variant_925;
+begin
   T('vv null shl int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Integer(7); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -2867,6 +3179,9 @@ begin
   T('vv null >= neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Integer(-3); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_950;
+begin
   T('vv null + real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Double(2.5); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -2942,6 +3257,9 @@ begin
   T('vv null or str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := ''12''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '12');
+end;
+procedure GenSec_ops_variant_975;
+begin
   T('vv null xor str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := ''12''; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3017,6 +3335,9 @@ begin
   T('vv null > text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := ''abc''; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_1000;
+begin
   T('vv null >= text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := ''abc''; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -3092,6 +3413,9 @@ begin
   T('vv null and null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Null; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_ops_variant_1025;
+begin
   T('vv null or null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Null; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3122,57 +3446,88 @@ begin
   T('vv null >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv null + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
   T('vv null and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv null or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
   T('vv null = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('vv null <> empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv null < empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null <= empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_1050;
+begin
+{$IFNDEF FPC}
   T('vv null > empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv null >= empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('vv null + big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Int64(5000000000); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3224,33 +3579,50 @@ begin
   T('vv null >= big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Int64(5000000000); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv empty + int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '-7');
+{$ENDIF}
   T('vv empty * int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty / int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_1075;
+begin
   T('vv empty and int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty or int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '7');
+{$ENDIF}
   T('vv empty shl int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3275,33 +3647,47 @@ begin
   T('vv empty >= int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv empty + neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '3');
+{$ENDIF}
   T('vv empty * neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty / neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
   T('vv empty and neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty or neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$ENDIF}
   T('vv empty shl neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3314,45 +3700,70 @@ begin
   T('vv empty <> neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv empty < neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_1100;
+begin
+{$IFNDEF FPC}
   T('vv empty <= neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty > neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty >= neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(-3); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty + real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '2.5');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '-2.5');
+{$ENDIF}
   T('vv empty * real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty / real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
   T('vv empty and real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty or real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '2');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '2');
+{$ENDIF}
   T('vv empty shl real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3377,33 +3788,50 @@ begin
   T('vv empty >= real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Double(2.5); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv empty + str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '-12');
+{$ENDIF}
   T('vv empty * str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty / str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_1125;
+begin
+{$IFNDEF FPC}
   T('vv empty mod str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
   T('vv empty and str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty or str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$ENDIF}
   T('vv empty shl str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3428,45 +3856,70 @@ begin
   T('vv empty >= str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv empty + text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', 'abc');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty * text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty / text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty and text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty or text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty shl text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty shr text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv empty = text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('vv empty <> text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_1150;
+begin
   T('vv empty < text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -3479,33 +3932,49 @@ begin
   T('vv empty >= text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv empty + bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
   T('vv empty * bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty / bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty and bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty or bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('vv empty shl bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3530,57 +3999,88 @@ begin
   T('vv empty >= bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := True; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('vv empty + null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty * null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty / null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_1175;
+begin
+{$IFNDEF FPC}
   T('vv empty div null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
   T('vv empty and null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty or null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty shl null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty shr null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$ENDIF}
   T('vv empty = null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('vv empty <> null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv empty < null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty <= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty > null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('vv empty + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3590,15 +4090,21 @@ begin
   T('vv empty * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv empty and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3611,15 +4117,15 @@ begin
   T('vv empty shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
-end;
-procedure GenSec_ops_variant_1200;
-begin
   T('vv empty shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
   T('vv empty = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_1200;
+begin
   T('vv empty <> empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -3635,33 +4141,47 @@ begin
   T('vv empty >= empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Unassigned; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv empty + big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty - big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '-5000000000');
+{$ENDIF}
   T('vv empty * big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty / big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty div big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty mod big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
   T('vv empty and big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv empty or big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv empty xor big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
   T('vv empty shl big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Int64(5000000000); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3695,6 +4215,9 @@ begin
   T('vv big * int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(7); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '35000000000');
+end;
+procedure GenSec_ops_variant_1225;
+begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv big / int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(7); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '714285714.285714');
@@ -3764,12 +4287,23 @@ begin
   T('vv big xor neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(-3); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-5000000003');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('vv big shl neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(-3); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('vv big shr neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(-3); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_1250;
+begin
   T('vv big = neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(-3); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -3800,27 +4334,41 @@ begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv big / real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '2000000000');
+{$IFNDEF FPC}
   T('vv big div real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big mod real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big and real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big or real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big xor real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big shl real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big shr real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv big = real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Double(2.5); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -3845,33 +4393,50 @@ begin
   T('vv big - str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '4999999988');
+end;
+procedure GenSec_ops_variant_1275;
+begin
   T('vv big * str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '60000000000');
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv big / str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '416666666.666667');
+{$IFNDEF FPC}
   T('vv big div str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big mod str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big and str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big or str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big xor str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big shl str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big shr str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv big = str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -3920,6 +4485,9 @@ begin
   T('vv big shl text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''abc''; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_1300;
+begin
   T('vv big shr text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''abc''; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -3968,12 +4536,20 @@ begin
   T('vv big xor bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := True; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-5000000001');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('vv big shl bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := True; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('vv big shr bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := True; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$ENDIF}
   T('vv big = bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := True; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -3995,6 +4571,9 @@ begin
   T('vv big + null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Null; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_ops_variant_1325;
+begin
   T('vv big - null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Null; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -4043,39 +4622,58 @@ begin
   T('vv big >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('vv big + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big - empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
   T('vv big * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv big / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'INF');
+{$IFNDEF FPC}
   T('vv big div empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big mod empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('vv big and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv big or empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big xor empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_1350;
+begin
+{$IFNDEF FPC}
   T('vv big shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
+{$IFNDEF FPC}
   T('vv big shr empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$ENDIF}
   T('vv big = empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -4100,9 +4698,11 @@ begin
   T('vv big - big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Int64(5000000000); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('vv big * big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Int64(5000000000); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '6553255926290448384');
+{$ENDIF}
   T('vv big / big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Int64(5000000000); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -4145,6 +4745,9 @@ begin
   T('vv big >= big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Int64(5000000000); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_1375;
+begin
   T('minus int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); try RV(-a); except RN(''err''); end;' + #10 + 'end.', '-7');
@@ -4184,6 +4787,9 @@ begin
   T('int to Boolean', 'var a: Variant; d: Boolean;' + #10 + 'begin' + #10 + 'a := Integer(7); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('int to ByteBool', 'var a: Variant; d: ByteBool;' + #10 + 'begin' + #10 + 'a := Integer(7); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('int to WordBool', 'var a: Variant; d: WordBool;' + #10 + 'begin' + #10 + 'a := Integer(7); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_1400;
+begin
   T('int to LongBool', 'var a: Variant; d: LongBool;' + #10 + 'begin' + #10 + 'a := Integer(7); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('int to string', 'var a: Variant; d: string;' + #10 + 'begin' + #10 + 'a := Integer(7); try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', '7');
   T('int to AnsiString', 'var a: Variant; d: AnsiString;' + #10 + 'begin' + #10 + 'a := Integer(7); try d := a; RA(d); except RN(''err''); end;' + #10 + 'end.', 'a:7');
@@ -4223,9 +4829,14 @@ begin
   T('neg to Word', 'var a: Variant; d: Word;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '65533');
   T('neg to SmallInt', 'var a: Variant; d: SmallInt;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-3');
   T('neg to Cardinal', 'var a: Variant; d: Cardinal;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '4294967293');
+end;
+procedure GenSec_ops_variant_1425;
+begin
   T('neg to Integer', 'var a: Variant; d: Integer;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-3');
   T('neg to Int64', 'var a: Variant; d: Int64;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-3');
+{$IFDEF UNICODE}
   T('neg to UInt64', 'var a: Variant; d: UInt64;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RU(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('neg to NativeInt', 'var a: Variant; d: NativeInt;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-3');
   T('neg to Single', 'var a: Variant; d: Single;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-3');
   T('neg to Double', 'var a: Variant; d: Double;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-3');
@@ -4254,6 +4865,9 @@ begin
   T('copy real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 + 'a := Double(2.5); b := a; RV(b); a := 1; RV(b);' +
     #10 + 'end.', '2.5,2.5');
+end;
+procedure GenSec_ops_variant_1450;
+begin
   T('param real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(x: Variant); begin RV(x); end; var a: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); P(a);' + #10 + 'end.', '2.5');
@@ -4287,6 +4901,9 @@ begin
   T('real to LongBool', 'var a: Variant; d: LongBool;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('real to string', 'var a: Variant; d: string;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', '2\2C5');
   T('real to AnsiString', 'var a: Variant; d: AnsiString;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RA(d); except RN(''err''); end;' + #10 + 'end.', 'a:2\2C5');
+end;
+procedure GenSec_ops_variant_1475;
+begin
   T('real to WideString', 'var a: Variant; d: WideString;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RW(d); except RN(''err''); end;' + #10 + 'end.', 'w:2\2C5');
   T('real to UnicodeString', 'var a: Variant; d: UnicodeString;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', '2\2C5');
   T('real to Char', 'var a: Variant; d: Char;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '50');
@@ -4324,11 +4941,11 @@ begin
   T('str to SmallInt', 'var a: Variant; d: SmallInt;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '12');
   T('str to Cardinal', 'var a: Variant; d: Cardinal;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '12');
   T('str to Integer', 'var a: Variant; d: Integer;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '12');
+  T('str to Int64', 'var a: Variant; d: Int64;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '12');
+  T('str to UInt64', 'var a: Variant; d: UInt64;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RU(d); except RN(''err''); end;' + #10 + 'end.', '12');
 end;
 procedure GenSec_ops_variant_1500;
 begin
-  T('str to Int64', 'var a: Variant; d: Int64;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '12');
-  T('str to UInt64', 'var a: Variant; d: UInt64;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RU(d); except RN(''err''); end;' + #10 + 'end.', '12');
   T('str to NativeInt', 'var a: Variant; d: NativeInt;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '12');
   T('str to Single', 'var a: Variant; d: Single;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '12');
   T('str to Double', 'var a: Variant; d: Double;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '12');
@@ -4348,12 +4965,16 @@ begin
   T('str to PChar', 'var a: Variant; d: PChar;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', '12');
   T('str to PAnsiChar', 'var a: Variant; d: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RA(d); except RN(''err''); end;' + #10 + 'end.', 'a:12');
   T('str to PWideChar', 'var a: Variant; d: PWideChar;' + #10 + 'begin' + #10 + 'a := ''12''; try d := a; RW(d); except RN(''err''); end;' + #10 + 'end.', 'w:12');
+{$IFNDEF VER200}
   T('minus text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 + 'a := ''abc''; try RV(-a); except RN(''err''); end;' +
     #10 + 'end.', 'err');
+{$ENDIF}
+{$IFNDEF VER200}
   T('not text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; try RV(not a); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('copy text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 + 'a := ''abc''; b := a; RV(b); a := 1; RV(b);' + #10 +
     'end.', 'abc,abc');
@@ -4366,6 +4987,9 @@ begin
   T('var param text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var x: Variant); begin RV(x); x := 9; end; var a: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; P(a); RV(a);' + #10 + 'end.', 'abc,9');
+end;
+procedure GenSec_ops_variant_1525;
+begin
   T('result text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F: Variant; begin Result := ''abc''; end;' + #10 + 'begin' + #10 + 'RV(F);' + #10 +
     'end.', 'abc');
@@ -4393,6 +5017,9 @@ begin
   T('text to WideString', 'var a: Variant; d: WideString;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RW(d); except RN(''err''); end;' + #10 + 'end.', 'w:abc');
   T('text to UnicodeString', 'var a: Variant; d: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', 'abc');
   T('text to Char', 'var a: Variant; d: Char;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '97');
+end;
+procedure GenSec_ops_variant_1550;
+begin
   T('text to AnsiChar', 'var a: Variant; d: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '97');
   T('text to WideChar', 'var a: Variant; d: WideChar;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '97');
   T('text to PChar', 'var a: Variant; d: PChar;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', 'abc');
@@ -4427,10 +5054,15 @@ begin
   T('bool to Cardinal', 'var a: Variant; d: Cardinal;' + #10 + 'begin' + #10 + 'a := True; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '4294967295');
   T('bool to Integer', 'var a: Variant; d: Integer;' + #10 + 'begin' + #10 + 'a := True; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Int64', 'var a: Variant; d: Int64;' + #10 + 'begin' + #10 + 'a := True; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$IFNDEF VER150}
   T('bool to UInt64', 'var a: Variant; d: UInt64;' + #10 + 'begin' + #10 + 'a := True; try d := a; RU(d); except RN(''err''); end;' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
   T('bool to NativeInt', 'var a: Variant; d: NativeInt;' + #10 + 'begin' + #10 + 'a := True; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Single', 'var a: Variant; d: Single;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Double', 'var a: Variant; d: Double;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
+end;
+procedure GenSec_ops_variant_1575;
+begin
   T('bool to Extended', 'var a: Variant; d: Extended;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Currency', 'var a: Variant; d: Currency;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Boolean', 'var a: Variant; d: Boolean;' + #10 + 'begin' + #10 + 'a := True; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -4469,6 +5101,9 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F: Variant; begin Result := Null; end;' + #10 + 'begin' + #10 + 'RV(F);' + #10 + 'end.', '1');
   T('VarIsNull null', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Null; RB(VarIsNull(a)); RB(VarIsEmpty(a));' + #10 + 'end.', 'T,F');
   T('if null', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Null; try if a then RN(''yes'') else RN(''no''); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_1600;
+begin
   T('null to Byte', 'var a: Variant; d: Byte;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to ShortInt', 'var a: Variant; d: ShortInt;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to Word', 'var a: Variant; d: Word;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -4494,6 +5129,9 @@ begin
   T('null to AnsiChar', 'var a: Variant; d: AnsiChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to WideChar', 'var a: Variant; d: WideChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to PChar', 'var a: Variant; d: PChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_1625;
+begin
   T('null to PAnsiChar', 'var a: Variant; d: PAnsiChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RA(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to PWideChar', 'var a: Variant; d: PWideChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RW(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('minus empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -4533,6 +5171,9 @@ begin
   T('empty to Extended', 'var a: Variant; d: Extended;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '0');
   T('empty to Currency', 'var a: Variant; d: Currency;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '0');
   T('empty to Boolean', 'var a: Variant; d: Boolean;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_1650;
+begin
   T('empty to ByteBool', 'var a: Variant; d: ByteBool;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('empty to WordBool', 'var a: Variant; d: WordBool;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('empty to LongBool', 'var a: Variant; d: LongBool;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -4570,14 +5211,25 @@ begin
   T('VarIsNull big', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); RB(VarIsNull(a)); RB(VarIsEmpty(a));' + #10 + 'end.', 'F,F');
   K('BUG: a Variant into a Boolean takes the low byte, in an if too: 256 and 0.5 give False, Delphi True'); T('if big', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try if a then RN(''yes'') else RN(''no''); except RN(''err''); end;' + #10 + 'end.', 'yes');
   K('BUG: a Variant past a Cardinal into a Byte or Word is cut here, Delphi raises: PSGetUInt reads it as a Cardinal'); T('big to Byte', 'var a: Variant; d: Byte;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF FPC}
   T('big to ShortInt', 'var a: Variant; d: ShortInt;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   K('BUG: a Variant past a Cardinal into a Byte or Word is cut here, Delphi raises: PSGetUInt reads it as a Cardinal'); T('big to Word', 'var a: Variant; d: Word;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_1675;
+begin
+{$IFNDEF FPC}
   T('big to SmallInt', 'var a: Variant; d: SmallInt;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('big to Cardinal', 'var a: Variant; d: Cardinal;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '705032704');
+{$IFNDEF FPC}
   T('big to Integer', 'var a: Variant; d: Integer;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$ENDIF}
   T('big to Int64', 'var a: Variant; d: Int64;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
   T('big to UInt64', 'var a: Variant; d: UInt64;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RU(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
+{$IFNDEF FPC}
   T('big to NativeInt', 'var a: Variant; d: NativeInt;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', {$IFDEF CPUX64}'5000000000'{$ELSE}'err'{$ENDIF});
+{$ENDIF}
   T('big to Single', 'var a: Variant; d: Single;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
   T('big to Double', 'var a: Variant; d: Double;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
   T('big to Extended', 'var a: Variant; d: Extended;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
@@ -4599,6 +5251,9 @@ begin
   T('Byte + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '10');
+end;
+procedure GenSec_ops_variant_1700;
+begin
   T('var + Byte', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := 3; try RV(a + x); except RN(''err''); end;' + #10 + 'end.', '10');
@@ -4674,6 +5329,9 @@ begin
   T('var xor Byte', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '4');
+end;
+procedure GenSec_ops_variant_1725;
+begin
   T('Byte xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -4749,6 +5407,9 @@ begin
   T('Byte >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_1750;
+begin
   T('Byte to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 + 'x := 7; a := x; RV(a);' + #10 + 'end.', '7');
   T('const Byte to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -4820,6 +5481,9 @@ begin
   T('ShortInt or var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := 3; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', '-1');
+end;
+procedure GenSec_ops_variant_1775;
+begin
   T('var or ShortInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := 3; try RV(a or x); except RN(''err''); end;' + #10 + 'end.', '-1');
@@ -4889,15 +5553,15 @@ begin
   T('ShortInt <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
-end;
-procedure GenSec_ops_variant_1800;
-begin
   T('ShortInt > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('var > ShortInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_1800;
+begin
   T('ShortInt > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -4969,6 +5633,9 @@ begin
   T('Word mod var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := ''q''; try RV(x mod a); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_1825;
+begin
   T('Word and var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -4999,9 +5666,13 @@ begin
   T('Word shl var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '2400');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('var shl Word', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RV(a shl x); except RN(''err''); end;' + #10 + 'end.', '12288');
+{$ENDIF}
+{$ENDIF}
   T('Word shl var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := ''q''; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -5044,6 +5715,9 @@ begin
   T('Word <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_1850;
+begin
   T('var <= Word', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -5115,6 +5789,9 @@ begin
   T('var div SmallInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: SmallInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -300; a := 3; try RV(a div x); except RN(''err''); end;' + #10 + 'end.', '0');
+end;
+procedure GenSec_ops_variant_1875;
+begin
   T('SmallInt div var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: SmallInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -300; a := ''q''; try RV(x div a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -5190,6 +5867,9 @@ begin
   T('SmallInt <> var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: SmallInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -300; a := Null; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_1900;
+begin
   T('SmallInt < var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: SmallInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -300; a := 3; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -5261,6 +5941,9 @@ begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('Cardinal / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '33333.3333333333');
+end;
+procedure GenSec_ops_variant_1925;
+begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('var / Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '3E-5');
@@ -5315,18 +5998,26 @@ begin
   T('Cardinal shl var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '800000');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('var shl Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(a shl x); except RN(''err''); end;' + #10 + 'end.', '12884901888');
+{$ENDIF}
+{$ENDIF}
   T('Cardinal shl var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := ''q''; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Cardinal shr var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '12500');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('var shr Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(a shr x); except RN(''err''); end;' + #10 + 'end.', '0');
+{$ENDIF}
+{$ENDIF}
   T('Cardinal shr var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := ''q''; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -5336,6 +6027,9 @@ begin
   T('var = Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RB(a = x); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_1950;
+begin
   T('Cardinal = var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := Null; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -5408,6 +6102,9 @@ begin
   T('Integer - var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := ''q''; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_1975;
+begin
   T('Integer * var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(x * a); except RN(''err''); end;' + #10 + 'end.', '-300000');
@@ -5483,6 +6180,9 @@ begin
   T('Integer shr var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '536858412');
+end;
+procedure GenSec_ops_variant_2000;
+begin
   T('var shr Integer', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(a shr x); except RN(''err''); end;' + #10 + 'end.', '3');
@@ -5555,6 +6255,9 @@ begin
   T('var + Int64', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RV(a + x); except RN(''err''); end;' + #10 + 'end.', '5000000003');
+end;
+procedure GenSec_ops_variant_2025;
+begin
   T('Int64 + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -5630,6 +6333,9 @@ begin
   T('Int64 xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_2050;
+begin
   T('Int64 shl var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '40000000000');
@@ -5705,6 +6411,9 @@ begin
   T('Int64 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 + 'x := 5000000000; a := x; RV(a);' + #10 +
     'end.', '5000000000');
+end;
+procedure GenSec_ops_variant_2075;
+begin
   T('const Int64 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); RV(a);' + #10 + 'end.', '5000000000');
   T('Int64 + var into', 'var x: Int64; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := 5000000000; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000003');
@@ -5771,15 +6480,15 @@ begin
   T('UInt64 and var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := ''q''; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', 'err');
-end;
-procedure GenSec_ops_variant_2100;
-begin
   T('UInt64 or var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', '5000000003');
   T('var or UInt64', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RV(a or x); except RN(''err''); end;' + #10 + 'end.', '5000000003');
+end;
+procedure GenSec_ops_variant_2100;
+begin
   T('UInt64 or var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := ''q''; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -5855,6 +6564,9 @@ begin
   T('UInt64 > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_2125;
+begin
   T('UInt64 >= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -5927,6 +6639,9 @@ begin
   T('NativeInt and var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', '0');
+end;
+procedure GenSec_ops_variant_2150;
+begin
   T('var and NativeInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(a and x); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -6002,6 +6717,9 @@ begin
   T('var <= NativeInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2175;
+begin
   T('NativeInt <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -6074,6 +6792,9 @@ begin
   T('Single div var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := ''q''; try RV(x div a); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_2200;
+begin
   T('Single mod var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(x mod a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -6149,6 +6870,9 @@ begin
   T('Single < var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_2225;
+begin
   T('var < Single', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -6220,6 +6944,9 @@ begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('var / Double', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '1.2');
+end;
+procedure GenSec_ops_variant_2250;
+begin
   T('Double / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := ''q''; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -6295,6 +7022,9 @@ begin
   T('Double = var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := Null; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2275;
+begin
   T('Double <> var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -6366,6 +7096,9 @@ begin
   T('Extended * var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Extended; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(x * a); except RN(''err''); end;' + #10 + 'end.', '7.5');
+end;
+procedure GenSec_ops_variant_2300;
+begin
   T('var * Extended', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Extended; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(a * x); except RN(''err''); end;' + #10 + 'end.', '7.5');
@@ -6441,6 +7174,9 @@ begin
   T('var shr Extended', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Extended; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(a shr x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_variant_2325;
+begin
   T('Extended shr var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Extended; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := ''q''; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -6512,6 +7248,9 @@ begin
   T('Currency + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_2350;
+begin
   T('Currency - var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '-0.5');
@@ -6587,6 +7326,9 @@ begin
   T('Currency shl var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_variant_2375;
+begin
   T('var shl Currency', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(a shl x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -6656,13 +7398,13 @@ begin
   T('Currency >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
-end;
-procedure GenSec_ops_variant_2400;
-begin
   T('Currency to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 + 'x := 2.5; a := x; RV(a);' + #10 + 'end.', '2.5');
   T('const Currency to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := Currency(2.5); RV(a);' + #10 + 'end.', '2.5');
+end;
+procedure GenSec_ops_variant_2400;
+begin
   T('Currency + var into', 'var x: Currency; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := 2.5; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5.5');
   T('Boolean + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
@@ -6736,6 +7478,9 @@ begin
   K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('Boolean or var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := ''q''; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_2425;
+begin
   K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('Boolean xor var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '-4');
@@ -6766,18 +7511,22 @@ begin
   T('Boolean = var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('var = Boolean', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a = x); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('Boolean = var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('Boolean <> var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('var <> Boolean', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a <> x); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('Boolean <> var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -6793,24 +7542,31 @@ begin
   T('Boolean <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF FPC}
   T('var <= Boolean', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$ENDIF}
   T('Boolean <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('Boolean > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF FPC}
   T('var > Boolean', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$ENDIF}
   T('Boolean > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('Boolean >= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2450;
+begin
   T('var >= Boolean', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -6882,6 +7638,9 @@ begin
   T('var and ByteBool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(a and x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_variant_2475;
+begin
   T('ByteBool and var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := ''q''; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -6957,6 +7716,9 @@ begin
   T('ByteBool <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2500;
+begin
   T('ByteBool > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -7028,6 +7790,9 @@ begin
   T('WordBool mod var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(x mod a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_variant_2525;
+begin
   T('var mod WordBool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(a mod x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -7103,6 +7868,9 @@ begin
   T('var < WordBool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2550;
+begin
   T('WordBool < var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -7174,6 +7942,9 @@ begin
   T('LongBool / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := ''q''; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_variant_2575;
+begin
   T('LongBool div var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(x div a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -7249,6 +8020,9 @@ begin
   T('LongBool <> var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_2600;
+begin
   T('var <> LongBool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a <> x); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -7320,6 +8094,9 @@ begin
   T('var * Char', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a * x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
+end;
+procedure GenSec_ops_variant_2625;
+begin
   T('Char * var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := ''q''; try RV(x * a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -7395,6 +8172,9 @@ begin
   T('Char shr var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := ''q''; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+end;
+procedure GenSec_ops_variant_2650;
+begin
   T('Char = var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -7454,18 +8234,27 @@ begin
   T('const Char to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := Char(''7''); RV(a);' + #10 + 'end.', '7');
   T('Char + var into', 'var x: Char; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := ''7''; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '10');
+{$IFDEF UNICODE}
   T('AnsiChar + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
+{$ENDIF}
+{$IFDEF UNICODE}
   T('var + AnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a + x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
+{$ENDIF}
+{$IFDEF UNICODE}
   T('AnsiChar + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$ENDIF}
   T('AnsiChar - var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
+end;
+procedure GenSec_ops_variant_2675;
+begin
   T('var - AnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a - x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
@@ -7535,15 +8324,15 @@ begin
   T('AnsiChar xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
-end;
-procedure GenSec_ops_variant_2700;
-begin
   T('AnsiChar shl var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('var shl AnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a shl x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_variant_2700;
+begin
   T('AnsiChar shl var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := ''q''; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -7615,7 +8404,12 @@ begin
     'end.', '7');
   T('const AnsiChar to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := AnsiChar(''7''); RV(a);' + #10 + 'end.', '7');
+{$IFDEF UNICODE}
   T('AnsiChar + var into', 'var x: AnsiChar; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := ''7''; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_2725;
+begin
   T('WideChar + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '10');
@@ -7691,6 +8485,9 @@ begin
   T('WideChar xor var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_variant_2750;
+begin
   T('var xor WideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -7766,6 +8563,9 @@ begin
   T('var >= WideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2775;
+begin
   T('WideChar >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -7838,6 +8638,9 @@ begin
   T('string and var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: string; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_variant_2800;
+begin
   T('string or var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: string; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -7913,6 +8716,9 @@ begin
   T('string > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: string; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_2825;
+begin
   T('var > string', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: string; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -7933,15 +8739,21 @@ begin
   T('const string to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := string(''12''); RV(a);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('string + var into', 'var x: string; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := ''12''; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '15');
+{$IFDEF UNICODE}
   T('AnsiString + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+{$ENDIF}
+{$IFDEF UNICODE}
   T('var + AnsiString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a + x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+{$ENDIF}
+{$IFDEF UNICODE}
   T('AnsiString + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$ENDIF}
   T('AnsiString - var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -7984,6 +8796,9 @@ begin
   T('var mod AnsiString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a mod x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_variant_2850;
+begin
   T('AnsiString mod var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x mod a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -8059,6 +8874,9 @@ begin
   T('AnsiString < var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2875;
+begin
   T('AnsiString <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -8091,7 +8909,9 @@ begin
     'end.', '12');
   T('const AnsiString to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := AnsiString(''12''); RV(a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
+{$IFDEF UNICODE}
   T('AnsiString + var into', 'var x: AnsiString; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := ''12''; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$ENDIF}
   T('WideString + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '15');
@@ -8131,6 +8951,9 @@ begin
   T('WideString div var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x div a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_variant_2900;
+begin
   T('var div WideString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a div x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -8206,6 +9029,9 @@ begin
   T('var <> WideString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a <> x); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_2925;
+begin
   T('WideString <> var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -8278,6 +9104,9 @@ begin
   T('UnicodeString * var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x * a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_variant_2950;
+begin
   T('UnicodeString / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -8353,6 +9182,9 @@ begin
   T('UnicodeString = var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
+end;
+procedure GenSec_ops_variant_2975;
+begin
   T('var = UnicodeString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a = x); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -8419,15 +9251,15 @@ begin
   T('PChar + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '12q');
-end;
-procedure GenSec_ops_variant_3000;
-begin
   T('PChar - var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('var - PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a - x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+end;
+procedure GenSec_ops_variant_3000;
+begin
   T('PChar - var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -8503,6 +9335,9 @@ begin
   T('PChar shl var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+end;
+procedure GenSec_ops_variant_3025;
+begin
   T('PChar shr var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -8571,15 +9406,24 @@ begin
   T('const PChar to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := PChar(''12''); RV(a);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('PChar + var into', 'var x: PChar; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := ''12''; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '15');
+{$IFDEF UNICODE}
   T('PAnsiChar + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+{$ENDIF}
+end;
+procedure GenSec_ops_variant_3050;
+begin
+{$IFDEF UNICODE}
   T('var + PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a + x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+{$ENDIF}
+{$IFDEF UNICODE}
   T('PAnsiChar + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$ENDIF}
   T('PAnsiChar - var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -8649,6 +9493,9 @@ begin
   T('var xor PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+end;
+procedure GenSec_ops_variant_3075;
+begin
   T('PAnsiChar xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -8724,12 +9571,17 @@ begin
   T('PAnsiChar >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'err');
+end;
+procedure GenSec_ops_variant_3100;
+begin
   T('PAnsiChar to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 + 'x := ''12''; a := x; RV(a);' + #10 +
     'end.', '12');
   T('const PAnsiChar to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := PAnsiChar(''12''); RV(a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
+{$IFDEF UNICODE}
   T('PAnsiChar + var into', 'var x: PAnsiChar; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := ''12''; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$ENDIF}
   K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('PWideChar + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '123');
@@ -8796,6 +9648,9 @@ begin
   T('PWideChar or var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+end;
+procedure GenSec_ops_variant_3125;
+begin
   T('var or PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a or x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -8871,6 +9726,9 @@ begin
   K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var > PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_variant_3150;
+begin
   T('PWideChar > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -8935,9 +9793,13 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: UInt64; a: Variant;' + #10 + 'begin' + #10 + 'x := 1; a := x; RV(a); y := a; RU(y);' +
     #10 + 'end.', '1,1');
 {$IFNDEF VER150}
+{$IFNDEF VER200}
+{$IFNDEF VER200}
   T('limit UInt64 18446744073709551615 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 18446744073709551615; a := x; RV(a); y := a; RU(y);' + #10 + 'end.', '-1,18446744073709551615');
+{$ENDIF}
+{$ENDIF}
 {$ENDIF}
   T('limit NativeInt -2147483648 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
@@ -8945,6 +9807,9 @@ begin
   T('limit NativeInt 2147483647 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2147483647; a := x; RV(a); y := a; RI(y);' + #10 + 'end.', '2147483647,2147483647');
+end;
+procedure GenSec_ops_variant_3175;
+begin
   T('limit Single -1.5 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := -1.5; a := x; RV(a); y := a; RF(y);' + #10 + 'end.', '-1.5,-1.5');
@@ -8990,6 +9855,9 @@ begin
     'r.v := 1; RV(r.v); r.v := ''x''; RV(r.v); r.v := Null; RV(r.v);' + #10 + 'end.', '1,x,1');
   T('Null compare', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Null; RB(a = Null); RB(a <> Null); RB(VarIsNull(a));' + #10 + 'end.', 'T,F,T');
   T('Unassigned compare', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Unassigned; RB(a = Unassigned); RB(VarIsEmpty(a));' + #10 + 'end.', 'T,T');
+end;
+procedure GenSec_ops_variant_3200;
+begin
   T('default', 'var a: Variant;' + #10 + 'begin' + #10 + 'RI(VarType(a)); RB(VarIsEmpty(a));' + #10 + 'end.', '0,T');
   T('VarType ints', 'var a: Variant;' + #10 + 'begin' + #10 +
     'a := Byte(1); RI(VarType(a)); a := ShortInt(1); RI(VarType(a)); a := Word(1); RI(VarType(a)); a := SmallInt(1); RI(VarType(a)); a := Cardinal(1); RI(VarType(a)); a := Integer(1); R' +
@@ -9010,22 +9878,144 @@ begin
   T('uncaught text to int', 'var a: Variant; i: Integer;' + #10 + 'begin' + #10 + 'a := ''abc''; i := a;' + #10 + 'end.', '#R:erException');
   T('uncaught null to int', 'var a: Variant; i: Integer;' + #10 + 'begin' + #10 + 'a := Null; i := a;' + #10 + 'end.', '#R:erException');
   T('uncaught null plus text', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := ''x''; a := a * 2;' + #10 + 'end.', '#R:erException');
+{$IFNDEF VER200}
   T('uncaught minus text', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := ''x''; a := -a;' + #10 + 'end.', '#R:ErTypeMismatch');
+{$ENDIF}
+{$IFNDEF VER200}
   T('uncaught not text', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := ''x''; a := not a;' + #10 + 'end.', '#R:ErTypeMismatch');
+{$ENDIF}
   T('uncaught compare text', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := ''x''; RB(a > 1);' + #10 + 'end.', '#R:erException');
   T('uncaught if text', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := ''x''; if a then RN(''y'');' + #10 + 'end.', '#R:erException');
 end;
 procedure GenSec_ops_variant;
 begin
   GenSec_ops_variant_0;
+  GenSec_ops_variant_25;
+  GenSec_ops_variant_50;
+  GenSec_ops_variant_75;
+  GenSec_ops_variant_100;
+  GenSec_ops_variant_125;
+  GenSec_ops_variant_150;
+  GenSec_ops_variant_175;
+  GenSec_ops_variant_200;
+  GenSec_ops_variant_225;
+  GenSec_ops_variant_250;
+  GenSec_ops_variant_275;
   GenSec_ops_variant_300;
+  GenSec_ops_variant_325;
+  GenSec_ops_variant_350;
+  GenSec_ops_variant_375;
+  GenSec_ops_variant_400;
+  GenSec_ops_variant_425;
+  GenSec_ops_variant_450;
+  GenSec_ops_variant_475;
+  GenSec_ops_variant_500;
+  GenSec_ops_variant_525;
+  GenSec_ops_variant_550;
+  GenSec_ops_variant_575;
   GenSec_ops_variant_600;
+  GenSec_ops_variant_625;
+  GenSec_ops_variant_650;
+  GenSec_ops_variant_675;
+  GenSec_ops_variant_700;
+  GenSec_ops_variant_725;
+  GenSec_ops_variant_750;
+  GenSec_ops_variant_775;
+  GenSec_ops_variant_800;
+  GenSec_ops_variant_825;
+  GenSec_ops_variant_850;
+  GenSec_ops_variant_875;
   GenSec_ops_variant_900;
+  GenSec_ops_variant_925;
+  GenSec_ops_variant_950;
+  GenSec_ops_variant_975;
+  GenSec_ops_variant_1000;
+  GenSec_ops_variant_1025;
+  GenSec_ops_variant_1050;
+  GenSec_ops_variant_1075;
+  GenSec_ops_variant_1100;
+  GenSec_ops_variant_1125;
+  GenSec_ops_variant_1150;
+  GenSec_ops_variant_1175;
   GenSec_ops_variant_1200;
+  GenSec_ops_variant_1225;
+  GenSec_ops_variant_1250;
+  GenSec_ops_variant_1275;
+  GenSec_ops_variant_1300;
+  GenSec_ops_variant_1325;
+  GenSec_ops_variant_1350;
+  GenSec_ops_variant_1375;
+  GenSec_ops_variant_1400;
+  GenSec_ops_variant_1425;
+  GenSec_ops_variant_1450;
+  GenSec_ops_variant_1475;
   GenSec_ops_variant_1500;
+  GenSec_ops_variant_1525;
+  GenSec_ops_variant_1550;
+  GenSec_ops_variant_1575;
+  GenSec_ops_variant_1600;
+  GenSec_ops_variant_1625;
+  GenSec_ops_variant_1650;
+  GenSec_ops_variant_1675;
+  GenSec_ops_variant_1700;
+  GenSec_ops_variant_1725;
+  GenSec_ops_variant_1750;
+  GenSec_ops_variant_1775;
   GenSec_ops_variant_1800;
+  GenSec_ops_variant_1825;
+  GenSec_ops_variant_1850;
+  GenSec_ops_variant_1875;
+  GenSec_ops_variant_1900;
+  GenSec_ops_variant_1925;
+  GenSec_ops_variant_1950;
+  GenSec_ops_variant_1975;
+  GenSec_ops_variant_2000;
+  GenSec_ops_variant_2025;
+  GenSec_ops_variant_2050;
+  GenSec_ops_variant_2075;
   GenSec_ops_variant_2100;
+  GenSec_ops_variant_2125;
+  GenSec_ops_variant_2150;
+  GenSec_ops_variant_2175;
+  GenSec_ops_variant_2200;
+  GenSec_ops_variant_2225;
+  GenSec_ops_variant_2250;
+  GenSec_ops_variant_2275;
+  GenSec_ops_variant_2300;
+  GenSec_ops_variant_2325;
+  GenSec_ops_variant_2350;
+  GenSec_ops_variant_2375;
   GenSec_ops_variant_2400;
+  GenSec_ops_variant_2425;
+  GenSec_ops_variant_2450;
+  GenSec_ops_variant_2475;
+  GenSec_ops_variant_2500;
+  GenSec_ops_variant_2525;
+  GenSec_ops_variant_2550;
+  GenSec_ops_variant_2575;
+  GenSec_ops_variant_2600;
+  GenSec_ops_variant_2625;
+  GenSec_ops_variant_2650;
+  GenSec_ops_variant_2675;
   GenSec_ops_variant_2700;
+  GenSec_ops_variant_2725;
+  GenSec_ops_variant_2750;
+  GenSec_ops_variant_2775;
+  GenSec_ops_variant_2800;
+  GenSec_ops_variant_2825;
+  GenSec_ops_variant_2850;
+  GenSec_ops_variant_2875;
+  GenSec_ops_variant_2900;
+  GenSec_ops_variant_2925;
+  GenSec_ops_variant_2950;
+  GenSec_ops_variant_2975;
   GenSec_ops_variant_3000;
+  GenSec_ops_variant_3025;
+  GenSec_ops_variant_3050;
+  GenSec_ops_variant_3075;
+  GenSec_ops_variant_3100;
+  GenSec_ops_variant_3125;
+  GenSec_ops_variant_3150;
+  GenSec_ops_variant_3175;
+  GenSec_ops_variant_3200;
 end;

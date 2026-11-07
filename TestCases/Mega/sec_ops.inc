@@ -119,6 +119,9 @@ begin
   C('HTbtChar', 'tbtString').SetChar('x');
   C('HTbtStr', 'tbtString').SetString('xy');
   C('HTbtWide', 'tbtString').SetWideChar('x');
+  C('HTbtWs', 'tbtString').SetWideString('xy');
+  C('HTbtUs', 'tbtString').SetUnicodeString('xy');
+  C('HVarC', 'Variant');
   C('HPc', 'PChar');
   PInt64(@C('HCurMin', 'Currency').Value^.tcurrency)^ := Low(Int64);
 end;

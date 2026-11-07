@@ -80,14 +80,15 @@ def rep(t, x):
 
 
 def huge(*vals):
-    """A UInt64 past High(Int64) is a negative Int64 on Delphi 7: its UInt64 is signed."""
+    """A UInt64 past High(Int64): a negative Int64 on Delphi 7, whose UInt64 is signed; a literal Val cannot read on Delphi 2009."""
     for v in vals:
         if v.lstrip('(').startswith('18446744073709551615') or v == '9223372036854775808':
-            return '!VER150'
+            return ['!VER150', '!VER200']
     return None
 
 
 # Known differences: tables/ops_known.txt names each test, with its reason here. A fix deletes the reason's lines.
+# Its guard: lines are the tests a compiler has a view of its own on: a RTL's Variants, Char without Unicode.
 REASONS = {
     'fold-left': "BUG: DoPreCalc folds in the left operand's type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6",
     'hex-huge': 'BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1',
@@ -115,19 +116,26 @@ REASONS = {
 
 
 def apply_known(section, tests):
-    """Sets the reason of each test named in ops_known.txt."""
+    """Sets the reason of each test named in ops_known.txt, and the guard of those a compiler has its own view of."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ops_known.txt')
     if not os.path.exists(path):
         return tests
     names = {}
+    guards = {}
     for line in open(path, encoding='ascii'):
         parts = line.rstrip('\r\n').split('\t')
         if len(parts) == 2:
-            names[parts[1]] = parts[0]
+            if parts[0].startswith('guard:'):
+                guards.setdefault(parts[1], []).append(parts[0][6:])
+            else:
+                names[parts[1]] = parts[0]
     for t in tests:
-        code = names.get(section + '.' + t.name)
-        if code:
-            t.known = REASONS[code]
+        key = section + '.' + t.name
+        if key in names:
+            t.known = REASONS[names[key]]
+        if key in guards:
+            g = [t.guard] if isinstance(t.guard, str) else list(t.guard or [])
+            t.guard = g + guards[key]
     return tests
 
 

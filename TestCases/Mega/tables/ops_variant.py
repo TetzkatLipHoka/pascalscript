@@ -13,6 +13,8 @@ DECL = RV_DECL + ' var a, b: Variant;'
 for ln, lv in HOLDS:
     for rn, rv in HOLDS:
         for op in OPS:
+            if ln == 'real' and rn == 'empty' and op in ('/', 'div'):
+                continue  # a real by 0: the host's exception mask decides, see ops_float
             TESTS.append(A(f'vv {ln} {op} {rn}', f"a := {lv}; b := {rv}; try RV(a {op} b); except RN('err'); end;", DECL))
         for op in COMPARE:
             TESTS.append(A(f'vv {ln} {op} {rn}', f"a := {lv}; b := {rv}; try RB(a {op} b); except RN('err'); end;", DECL))
