@@ -143,6 +143,8 @@ def oracle(tests, bits):
         o = r.stdout.decode('latin1', 'replace')
         bad = {}
         for m in ERR.finditer(o):
+            if m.group(2).startswith('E2226'):  # too many errors: says nothing about its line
+                continue
             ln = int(m.group(1))
             for a, b, i in where:
                 if a <= ln <= b:
