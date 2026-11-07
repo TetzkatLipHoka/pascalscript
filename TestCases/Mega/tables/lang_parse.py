@@ -11,7 +11,7 @@ for lit in ['0', '1', '007', '2147483647', '2147483648', '4294967295', '42949672
             '$0', '$F', '$f', '$FF', '$7FFFFFFF', '$80000000', '$FFFFFFFF', '$100000000', '$7FFFFFFFFFFFFFFF', '-$F', '-$7FFFFFFF', '- 1', '+1', '+ 1', '- - 1', '-(-1)', '1 - -1', '1 + +1', '1--1', '1++1']:
     add(N('integer ' + lit, f'RI({lit});'))
 for lit in ['18446744073709551615', '9223372036854775808', '$8000000000000000', '$FFFFFFFFFFFFFFFF']:
-    add(N('unsigned ' + lit, f'RU({lit});'))
+    add(N('unsigned ' + lit, f'RU({lit});', guard=['!VER150', '!VER200']))
 for lit, sink in [('18446744073709551616', 'RU'), ('99999999999999999999', 'RU'), ('$10000000000000000', 'RU'), ('-9223372036854775809', 'RI'), ('$', 'RI'), ('-$', 'RI')]:
     add(A('integer out of range ' + lit, f'{sink}({lit});'))
 
@@ -61,8 +61,6 @@ for name, body, decl in [
 ]:
     add(N('string ' + name, body, decl))
 for name, body, decl in [
-    ('char code too big', 'RS(#70000);', ''),
-    ('char code hex too big', 'RS(#$10000);', ''),
     ('char code 256', 'RI(Ord(#256));', ''),
     ('two strings side by side', "RS('a' 'b');", ''),
     ('a space between code and string', "RS(#65 'b');", ''),
@@ -73,6 +71,10 @@ for name, body, decl in [
     ('string with a line break', "RS('a\nb');", ''),
 ]:
     add(A('string ' + name, body, decl))
+
+# past a character of 16 bits: a surrogate pair where characters have 16, two question marks in a string of 8
+add(A('string char code too big', 'RS(#70000);', guard='UNICODE'))
+add(A('string char code hex too big', 'RS(#$10000);', guard='UNICODE'))
 
 # ---- comments -------------------------------------------------------------------------------------------------------
 

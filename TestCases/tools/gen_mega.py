@@ -35,7 +35,7 @@ TABLES = os.path.join(MEGA, 'tables')
 sys.path.insert(0, TABLES)
 WORK = os.environ.get('MEGA_WORK') or os.path.join(os.environ.get('TEMP', '/tmp'), 'mega_gen_' + str(abs(hash(ROOT)) % 100000))
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
-BATCH = 300
+BATCH = 100  # Delphi 2009 refuses more string constants in one procedure
 
 args = sys.argv[1:]
 ver = '13.2'

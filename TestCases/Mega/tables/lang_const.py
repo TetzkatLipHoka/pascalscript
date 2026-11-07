@@ -3,12 +3,16 @@ of another size does, the string routines on characters."""
 from megagen import N, A, S
 
 SECTION = 'lang_const'
+COMP = 'CompLibs'
+EXEC = 'ExecLibs'
 TESTS = []
 add = TESTS.append
 
 INT = ['Byte', 'ShortInt', 'Word', 'SmallInt', 'Cardinal', 'Integer', 'Int64', 'UInt64']
 REAL = ['Single', 'Double', 'Extended', 'Currency']
 CH = ['Char', 'AnsiChar', 'WideChar']
+# Delphi 7 and 2009: no 64-bit unsigned type, no literal past Int64
+G64 = ['!VER150', '!VER200']
 
 
 def show(ty, x):
@@ -25,7 +29,11 @@ for to in INT + CH + REAL + ['Boolean']:
     for fr in INT + CH + REAL:
         v = "'A'" if fr in CH else ('1.5' if fr in REAL else '65')
         name = f'cast {to} of {fr}'
-        add(A(name, 'RB(%s(%s(%s)));' % (to, fr, v) if to == 'Boolean' else show(to, f'{to}({fr}({v}))') + ';'))
+        # the narrow character is a type of its own only where Char is wide
+        g = ['UNICODE'] if 'AnsiChar' in (to, fr) else []
+        if 'UInt64' in (to, fr):
+            g.extend(G64)
+        add(A(name, 'RB(%s(%s(%s)));' % (to, fr, v) if to == 'Boolean' else show(to, f'{to}({fr}({v}))') + ';', guard=g or None))
 
 for to, big in [('Byte', 300), ('ShortInt', 200), ('Word', 70000), ('SmallInt', 40000), ('Cardinal', 5000000000), ('Integer', 3000000000)]:
     add(N(f'cast {to} truncates', show(to, f'{to}({big})') + ';'))
@@ -33,21 +41,26 @@ for to, big in [('Byte', 300), ('ShortInt', 200), ('Word', 70000), ('SmallInt', 
 add(N('cast Integer of negative to Cardinal', 'RI(Cardinal(-1));'))
 add(N('cast Cardinal to Integer', 'RI(Integer(Cardinal(4294967295)));'))
 add(N('cast negative to Byte', 'RI(Byte(-1));'))
-add(N('cast negative to UInt64', 'RU(UInt64(-1));'))
-add(N('cast Int64 to UInt64', 'RU(UInt64(Int64(-1)));'))
+add(N('cast negative to UInt64', 'RU(UInt64(-1));', guard=G64))
+add(N('cast Int64 to UInt64', 'RU(UInt64(Int64(-1)));', guard=G64))
 
 for ty in ['Byte', 'ShortInt', 'Word', 'SmallInt', 'Cardinal', 'Integer', 'Int64', 'UInt64']:
     add(N(f'not of {ty}', show(ty, f'not {ty}(1)') + ';',
-          known='BUG: not of a cast constant keeps the narrow type, Delphi computes it as an Integer: -2 became 254' if ty in ('Byte', 'Word') else None))
+          known='BUG: not of a cast constant keeps the narrow type, Delphi computes it as an Integer: -2 became 254' if ty in ('Byte', 'Word') else None,
+          guard=G64 if ty == 'UInt64' else None))
     add(A(f'minus of {ty}', f'RI(-{ty}(1));'))
-    add(N(f'not of a {ty} variable', f'x := 1; ' + show(ty, 'not x') + ';', f'var x: {ty};'))
+    add(N(f'not of a {ty} variable', f'x := 1; ' + show(ty, 'not x') + ';', f'var x: {ty};', guard=G64 if ty == 'UInt64' else None))
     add(A(f'minus of a {ty} variable', f'x := 1; RI(-x);', f'var x: {ty};'))
     add(N(f'plus of a {ty} variable', f'x := 1; RI(+x);', f'var x: {ty};'))
 for ty in REAL:
     add(N(f'minus of {ty}', f'RF(-{ty}(1.5));'))
     add(N(f'minus of a {ty} variable', 'x := 1.5; RF(-x);', f'var x: {ty};'))
-for name, body, decl in [
+for name, body, decl, *g in [
     ('minus of the lowest int64', 'RI(-(-9223372036854775807 - 1));', ''),
+    ('a real divided by zero', 'd := 1.5 / 0; RB(d > 1e300);', 'var d: Double;'),
+    ('zero divided by zero', 'd := 0.0 / 0; RB(d = d);', 'var d: Double;'),
+    ('a constant divided by zero', 'RB(c > 1e300);', 'const c = 1.5 / 0;'),
+    ('a real past its range', 'd := 1e300 * 1e300; RB(d > 1e300);', 'var d: Double;'),
     ('minus of the lowest integer', 'RI(-(-2147483647 - 1));', ''),
     ('minus of the lowest int64, cast', 'RI(-Int64(-9223372036854775808));', ''),
     ('minus of an unsigned zero', 'RU(-UInt64(0));', ''),
@@ -62,7 +75,7 @@ for name, body, decl in [
     ('a cast past currency', 'RF(Currency(1e300));', ''),
     ('a past currency into a currency', 'c := 1e300; RF(c);', 'var c: Currency;'),
     ('an int64 past currency into a currency', 'c := 9223372036854775807; RF(c);', 'var c: Currency;'),
-    ('an uint64 past currency into a currency', 'c := 18446744073709551615; RF(c);', 'var c: Currency;'),
+    ('an uint64 past currency into a currency', 'c := 18446744073709551615; RF(c);', 'var c: Currency;', G64),
     ('an int64 into a currency', 'c := 5000000000; RF(c);', 'var c: Currency;'),
     ('an uint64 into a currency', 'c := UInt64(5000000000); RF(c);', 'var c: Currency;'),
     ('a single into a currency', 'c := Single(1.5); RF(c);', 'var c: Currency;'),
@@ -100,10 +113,10 @@ for name, body, decl in [
     ('nil into a pchar', 'p := nil; RB(p = nil);', 'var p: PChar;'),
     ('nil into a variant', 'v := nil; RB(True);', 'var v: Variant;'),
     ('nil into a record', 'r := nil;', 'var r: record a: Integer; end;'),
-    ('a string compared with nil', "s := ''; RB(s = nil); RB(nil = s);", 'var s: string;'),
+    ('a string compared with nil', "s := ''; RB(s = nil); RB(nil = s);", 'var s: string;', 'UNICODE'),
     ('a widestring compared with nil', "s := ''; RB(s = nil); RB(nil <> s);", 'var s: WideString;'),
     ('a unicodestring compared with nil', "s := ''; RB(s <> nil);", 'var s: UnicodeString;'),
-    ('an ansistring compared with nil', "s := ''; RB(s = nil);", 'var s: AnsiString;'),
+    ('an ansistring compared with nil', "s := ''; RB(s = nil);", 'var s: AnsiString;', 'UNICODE'),
     ('an integer compared with nil', 'i := 0; RB(i = nil);', 'var i: Integer;'),
     ('nil compared with nil', 'RB(nil = nil);', ''),
     ('nil as a statement', 'nil;', ''),
@@ -116,7 +129,7 @@ for name, body, decl in [
     ('char from an ansistring', "s := 'ab'; RC(Char(s[2]));", 'var s: AnsiString;'),
     ('char from a widestring', "s := 'ab'; RC(Char(s[2]));", 'var s: WideString;'),
     ('char from a unicodestring', "s := 'ab'; RC(Char(s[2]));", 'var s: UnicodeString;'),
-    ('char into an ansistring', "s := 'ab'; c := 'x'; s[2] := c; RA(s);", 'var s: AnsiString; c: AnsiChar;'),
+    ('char into an ansistring', "s := 'ab'; c := 'x'; s[2] := c; RA(s);", 'var s: AnsiString; c: AnsiChar;', 'UNICODE'),
     ('char from a function result', "RC(F[2]);", "function F: AnsiString;\nbegin\n  Result := 'ab';\nend;"),
     ('field of a call, wrong argument', "RI(F('a').x);", 'type TR = record x: Integer; end;\nfunction F(i: Integer): TR;\nbegin\nend;'),
     ('index fails in a string', 's := \'a\'; RC(s[x]);', 'var s: string;'),
@@ -131,7 +144,7 @@ for name, body, decl in [
     ('a property fails in its value', "o := TStringList.Create; o.Text := x;", 'var o: TStringList;'),
     ('a class as a counter property', 'o := TStringList.Create; for o.Count := 1 to 2 do;', 'var o: TStringList;'),
 ]:
-    add(A(name, body, decl))
+    add(A(name, body, decl, guard=g[0] if g else None))
 
 # Boolean types
 BOOLS = ['Boolean', 'ByteBool', 'WordBool', 'LongBool']
@@ -166,12 +179,12 @@ for ty, lit in [('Char', "'a'"), ('AnsiChar', "'a'"), ('WideChar', "'a'")]:
     d = f'var c: {ty};'
     add(A(f'copy of a {ty}', f'c := {lit}; RS(Copy(c, 1, 1));', d))
     add(A(f'pos of a {ty}', f"c := {lit}; RI(Pos(c, 'bab'));", d))
-    add(A(f'delete of a {ty}', f"c := {lit}; Delete(c, 1, 1);", d))
+    add(A(f'delete of a {ty}', f"c := {lit}; Delete(c, 1, 1);", d, guard='UNICODE'))
     add(A(f'uppercase of a {ty}', f'c := {lit}; RS(UpperCase(c));', d))
     add(A(f'trim of a {ty}', f'c := {lit}; RS(Trim(c));', d))
     add(A(f'length of a {ty}', f'c := {lit}; RI(Length(c));', d))
     add(A(f'string of {ty}', f'c := {lit}; RS(StringOfChar(c, 2));', d))
-for name, body, decl in [
+for name, body, decl, *g in [
     ('copy of a pchar', "s := 'abc'; p := PChar(s); RS(Copy(p, 1, 1));", 'var s: string; p: PChar;'),
     ('stringofchar of a string', "RS(StringOfChar('ab', 2));", ''),
     ('stringofchar of an empty string', "RS(StringOfChar('', 2));", ''),
@@ -186,7 +199,7 @@ for name, body, decl in [
     ('high of an integer', 'RI(High(i));', 'var i: Integer;'),
     ('high of a byte', 'RI(High(b)); RI(Low(b));', 'var b: Byte;'),
     ('high of a type name', 'RI(High(Byte)); RI(Low(ShortInt));', ''),
-    ('high of an uint64', 'RU(High(u)); RU(Low(u));', 'var u: UInt64;'),
+    ('high of an uint64', 'RU(High(u)); RU(Low(u));', 'var u: UInt64;', G64),
     ('high of a word bool', 'RB(High(w));', 'var w: WordBool;'),
     ('high of an enum variable', 'RI(Ord(High(e)));', 'type TE = (e0, e1, e2);\nvar e: TE;'),
     ('high of an enum, into an integer', 'i := High(e); RI(i);', 'type TE = (e0, e1, e2);\nvar e: TE; i: Integer;'),
@@ -197,4 +210,4 @@ for name, body, decl in [
     ('include of nothing', 'Include(s);', 'var s: set of Byte;'),
     ('include into no set', 'Include(i, 1);', 'var i: Integer;'),
 ]:
-    add(A(name, body, decl))
+    add(A(name, body, decl, guard=g[0] if g else None))

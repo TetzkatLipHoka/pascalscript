@@ -18,6 +18,11 @@ def sink(ty):
     return 'RU' if ty == 'UInt64' else 'RI'
 
 
+# Delphi 7 and 2009: no 64-bit unsigned type, no literal past Int64
+def g64(ty):
+    return ['!VER150', '!VER200'] if ty == 'UInt64' else None
+
+
 # ---- if ------------------------------------------------------------------------------------------------------------
 
 for name, body, decl in [
@@ -129,21 +134,21 @@ for ty, lo, hi in INTS:
     v = f'var i: {ty};'
     v2 = f'var i, a, b: {ty};'
     r = sink(ty)
-    add(N(f'for {ty} up', f'for i := {lo} to {lo + 2} do {r}(i);', v))
-    add(N(f'for {ty} down', f'for i := {lo + 2} downto {lo} do {r}(i);', v))
-    add(N(f'for {ty} up to high', f"for i := {hi - 2} to {hi} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} down from high', f"for i := {hi} downto {hi - 2} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} down to low', f"for i := {lo + 2} downto {lo} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} up from low', f"for i := {lo} to {lo + 1} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} high only', f"for i := {hi} to {hi} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} low only', f"for i := {lo} downto {lo} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} empty up', f"for i := {lo + 1} to {lo} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} empty down', f"for i := {lo} downto {lo + 1} do {r}(i); RN('e');", v))
-    add(N(f'for {ty} variables', f"a := {hi - 1}; b := {hi}; for i := a to b do {r}(i); for i := b downto a do {r}(i);", v2))
-    add(N(f'for {ty} high variable', f"a := {hi}; b := {hi}; for i := a to b do {r}(i); RN('e');", v2))
-    add(N(f'for {ty} low variable', f"a := {lo}; b := {lo}; for i := b downto a do {r}(i); RN('e');", v2))
-    add(N(f'for {ty} break', f"for i := {lo} to {lo + 5} do begin if i = {lo + 2} then Break; {r}(i); end;", v))
-    add(N(f'for {ty} continue', f"for i := {lo} to {lo + 3} do begin if i = {lo + 1} then Continue; {r}(i); end;", v))
+    add(N(f'for {ty} up', f'for i := {lo} to {lo + 2} do {r}(i);', v, guard=g64(ty)))
+    add(N(f'for {ty} down', f'for i := {lo + 2} downto {lo} do {r}(i);', v, guard=g64(ty)))
+    add(N(f'for {ty} up to high', f"for i := {hi - 2} to {hi} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} down from high', f"for i := {hi} downto {hi - 2} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} down to low', f"for i := {lo + 2} downto {lo} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} up from low', f"for i := {lo} to {lo + 1} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} high only', f"for i := {hi} to {hi} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} low only', f"for i := {lo} downto {lo} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} empty up', f"for i := {lo + 1} to {lo} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} empty down', f"for i := {lo} downto {lo + 1} do {r}(i); RN('e');", v, guard=g64(ty)))
+    add(N(f'for {ty} variables', f"a := {hi - 1}; b := {hi}; for i := a to b do {r}(i); for i := b downto a do {r}(i);", v2, guard=g64(ty)))
+    add(N(f'for {ty} high variable', f"a := {hi}; b := {hi}; for i := a to b do {r}(i); RN('e');", v2, guard=g64(ty)))
+    add(N(f'for {ty} low variable', f"a := {lo}; b := {lo}; for i := b downto a do {r}(i); RN('e');", v2, guard=g64(ty)))
+    add(N(f'for {ty} break', f"for i := {lo} to {lo + 5} do begin if i = {lo + 2} then Break; {r}(i); end;", v, guard=g64(ty)))
+    add(N(f'for {ty} continue', f"for i := {lo} to {lo + 3} do begin if i = {lo + 1} then Continue; {r}(i); end;", v, guard=g64(ty)))
 
 for name, body, decl in [
     ('end computed once', 'n := 3; for i := 1 to n do begin n := 1; RI(i); end; RI(n);', 'var i, n: Integer;'),
@@ -251,8 +256,8 @@ for ty, lo, hi in INTS:
     r = sink(ty)
     labels = f'{lo}: RI(1); {lo + 1}, {lo + 2}: RI(2); {lo + 3}..{lo + 5}: RI(3); {hi}: RI(4); else RI(5); end;'
     for val in [lo, lo + 1, lo + 2, lo + 3, lo + 5, lo + 6, hi]:
-        add(N(f'case {ty} {val}', f'x := {val}; case x of {labels}', f'var x: {ty};'))
-    add(N(f'case {ty} no match no else', f"x := {lo + 9}; case x of {lo}: RI(1); end; RN('e');", f'var x: {ty};'))
+        add(N(f'case {ty} {val}', f'x := {val}; case x of {labels}', f'var x: {ty};', guard=g64(ty)))
+    add(N(f'case {ty} no match no else', f"x := {lo + 9}; case x of {lo}: RI(1); end; RN('e');", f'var x: {ty};', guard=g64(ty)))
 
 CASE_CHAR = "'a': RI(1); 'b', 'c': RI(2); 'd'..'f': RI(3); else RI(4); end;"
 for ty in ['Char', 'AnsiChar', 'WideChar']:
@@ -490,20 +495,25 @@ for name, body, decl in [
     ('inside a repeat', 'i := 0; repeat i := i + 1; goto L; RI(9); L: RI(i); until i = 2;', 'label L;\nvar i: Integer;'),
     ('inside a with', 'with r do begin goto L; a := 9; L: a := 1; end; RI(r.a);', 'label L;\ntype TR = record a: Integer; end;\nvar r: TR;'),
     ('numeric label', 'goto 1; RI(1); 1: RI(2);', 'label 1;'),
-    ('unset label', 'RI(1);', 'label L;'),
-    ('unset label, used', 'goto L; RI(1);', 'label L;'),
     ('unknown label', 'goto L; RI(1);', ''),
     ('variable as a label', 'goto i; RI(1);', 'var i: Integer;'),
     ('label twice in a list', 'goto L; L: RI(1);', 'label L, L;'),
     ('label set twice', 'goto L; L: RI(1); L: RI(2);', 'label L;'),
     ('label as a variable', 'L := 1;', 'label L;'),
-    ('label like a variable', 'RI(1);', 'label L;\nvar L: Integer;'),
     ('variable like a label', 'RI(1);', 'var L: Integer;\nlabel L;'),
     ('label without a colon', 'goto L; L RI(1);', 'label L;'),
     ('goto a label of the main', 'P; L: RI(1);', 'label L;\nprocedure P;\nbegin\n  goto L;\nend;'),
     ('goto nothing', 'goto ;', 'label L;'),
 ]:
     add(A('goto ' + name, body, decl))
+
+# not set: noticed where TbtString has 8 bits only, see lang_err
+add(A('goto unset label', 'RI(1);', 'label L;', guard='UNICODE'))
+add(A('goto unset label, used', 'goto L; RI(1);', 'label L;', guard='UNICODE'))
+add(A('goto label like a variable', 'RI(1);', 'label L;\nvar L: Integer;', guard='UNICODE'))
+add(S('goto unset label, 8 bits', 'RI(1);', 'label L;', want='#C:ecUnSetLabel@4:5', guard='!UNICODE'))
+add(S('goto unset label, used, 8 bits', 'goto L; RI(1);', 'label L;', want='#C:ecUnSetLabel@4:5', guard='!UNICODE'))
+add(S('goto label like a variable, 8 bits', 'RI(1);', 'label L;\nvar L: Integer;', want='#C:ecUnSetLabel@5:5', guard='!UNICODE'))
 
 # Delphi takes these and its program then runs on an uninitialized loop: no judge
 add(S('goto into an if', 'goto L; if 1 > 2 then begin L: RI(1); end;', 'label L;'))

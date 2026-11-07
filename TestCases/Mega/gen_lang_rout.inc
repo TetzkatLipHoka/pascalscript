@@ -99,18 +99,50 @@ begin
   T('two of Int64', 'procedure P(x, y: Int64);' + #10 + 'begin' + #10 + '  RI(y);' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(7, -9000000000000000000);' + #10 + 'end.', '-9000000000000000000,7');
   T('var through var Int64', 'var x: Int64;' + #10 + 'procedure Q(var z: Int64);' + #10 + 'begin' + #10 + '  z := -9000000000000000000;' + #10 + 'end;' + #10 + 'procedure P(var y: Int64);' + #10 + 'begin' + #10 + '  Q(y);' + #10 +
     'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RI(x);' + #10 + 'end.', '-9000000000000000000');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('value UInt64', 'var x: UInt64;' + #10 + 'procedure P(y: UInt64);' + #10 + 'begin' + #10 + '  RU(y);' + #10 + '  y := 18000000000000000000;' + #10 + '  RU(y);' + #10 + 'end;' + #10 + 'begin' + #10 +
     'x := 7; P(x); RU(x);' + #10 + 'end.', '7,18000000000000000000,7');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('var UInt64', 'var x: UInt64;' + #10 + 'procedure P(var y: UInt64);' + #10 + 'begin' + #10 + '  RU(y);' + #10 + '  y := 18000000000000000000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RU(x);' + #10 +
     'end.', '7,18000000000000000000');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('out UInt64', 'var x: UInt64;' + #10 + 'procedure P(out y: UInt64);' + #10 + 'begin' + #10 + '  y := 18000000000000000000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(x); RU(x);' + #10 + 'end.', '18000000000000000000');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('const UInt64', 'var x: UInt64;' + #10 + 'procedure P(const y: UInt64);' + #10 + 'begin' + #10 + '  RU(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); P(18000000000000000000);' + #10 + 'end.', '7,18000000000000000000');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('result UInt64', 'var x: UInt64;' + #10 + 'function F: UInt64;' + #10 + 'begin' + #10 + '  Result := 18000000000000000000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := F; RU(x); RU(F);' + #10 + 'end.', '18000000000000000000,18000000000000000000');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('local UInt64', 'procedure P;' + #10 + 'var' + #10 + '  x, y: UInt64;' + #10 + 'begin' + #10 + '  x := 7;' + #10 + '  y := x;' + #10 + '  x := 18000000000000000000;' + #10 + '  RU(x);' + #10 + '  RU(y);' + #10 + 'end;' +
     #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '18000000000000000000,7');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('two of UInt64', 'procedure P(x, y: UInt64);' + #10 + 'begin' + #10 + '  RU(y);' + #10 + '  RU(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(7, 18000000000000000000);' + #10 + 'end.', '18000000000000000000,7');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('var through var UInt64', 'var x: UInt64;' + #10 + 'procedure Q(var z: UInt64);' + #10 + 'begin' + #10 + '  z := 18000000000000000000;' + #10 + 'end;' + #10 + 'procedure P(var y: UInt64);' + #10 + 'begin' + #10 + '  Q(y);' + #10 +
     'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RU(x);' + #10 + 'end.', '18000000000000000000');
+{$ENDIF}
+{$ENDIF}
   T('value Single', 'var x: Single;' + #10 + 'procedure P(y: Single);' + #10 + 'begin' + #10 + '  RF(y);' + #10 + '  y := -0.25;' + #10 + '  RF(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1.5; P(x); RF(x);' + #10 +
     'end.', '1.5,-0.25,1.5');
   T('var Single', 'var x: Single;' + #10 + 'procedure P(var y: Single);' + #10 + 'begin' + #10 + '  RF(y);' + #10 + '  y := -0.25;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1.5; P(x); RF(x);' + #10 + 'end.', '1.5,-0.25');
@@ -138,6 +170,9 @@ begin
   T('var Extended', 'var x: Extended;' + #10 + 'procedure P(var y: Extended);' + #10 + 'begin' + #10 + '  RF(y);' + #10 + '  y := -0.25;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1.5; P(x); RF(x);' + #10 + 'end.', '1.5,-0.25');
   T('out Extended', 'var x: Extended;' + #10 + 'procedure P(out y: Extended);' + #10 + 'begin' + #10 + '  y := -0.25;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(x); RF(x);' + #10 + 'end.', '-0.25');
   T('const Extended', 'var x: Extended;' + #10 + 'procedure P(const y: Extended);' + #10 + 'begin' + #10 + '  RF(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1.5; P(x); P(-0.25);' + #10 + 'end.', '1.5,-0.25');
+end;
+procedure GenSec_lang_rout_100;
+begin
   T('result Extended', 'var x: Extended;' + #10 + 'function F: Extended;' + #10 + 'begin' + #10 + '  Result := -0.25;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := F; RF(x); RF(F);' + #10 + 'end.', '-0.25,-0.25');
   T('local Extended', 'procedure P;' + #10 + 'var' + #10 + '  x, y: Extended;' + #10 + 'begin' + #10 + '  x := 1.5;' + #10 + '  y := x;' + #10 + '  x := -0.25;' + #10 + '  RF(x);' + #10 + '  RF(y);' + #10 + 'end;' + #10 +
     'begin' + #10 + 'P;' + #10 + 'end.', '-0.25,1.5');
@@ -285,6 +320,9 @@ begin
   T('two of TS', 'type TS = set of Byte;' + #10 + 'procedure P(x, y: TS);' + #10 + 'begin' + #10 + '  RB(3 in y);' + #10 + '  RB(3 in x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([1], [2, 3]);' + #10 + 'end.', 'T,F');
   T('var through var TS', 'type TS = set of Byte;' + #10 + 'var x: TS;' + #10 + 'procedure Q(var z: TS);' + #10 + 'begin' + #10 + '  z := [2, 3];' + #10 + 'end;' + #10 + 'procedure P(var y: TS);' + #10 + 'begin' + #10 + '  Q(y);' +
     #10 + 'end;' + #10 + 'begin' + #10 + 'x := [1]; P(x); RB(3 in x);' + #10 + 'end.', 'T');
+end;
+procedure GenSec_lang_rout_200;
+begin
 {$IFNDEF UNICODE}
   T('value TC', 'type TC = set of Char;' + #10 + 'var x: TC;' + #10 + 'procedure P(y: TC);' + #10 + 'begin' + #10 + '  RB(''a'' in y);' + #10 + '  y := [''b''];' + #10 + '  RB(''a'' in y);' + #10 + 'end;' + #10 +
     'begin' + #10 + 'x := [''a'']; P(x); RB(''a'' in x);' + #10 + 'end.', 'T,F,T');
@@ -538,8 +576,12 @@ begin
   T('other element array to var', 'type TR = array of Integer;' + #10 + '  TQ = array of Byte;' + #10 + 'var q: TQ;' + #10 + 'procedure P(var x: TR);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(q);' + #10 + 'end.', '#C:ecTypeMismatch@8:5');
   T('string to var char', 'var s: string;' + #10 + 'procedure P(var x: Char);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 's := ''a''; P(s);' + #10 + 'end.', '#C:ecTypeMismatch@6:15');
   T('char to var string', 'var c: Char;' + #10 + 'procedure P(var x: string);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'c := ''a''; P(c);' + #10 + 'end.', '#C:ecTypeMismatch@6:15');
+{$IFDEF UNICODE}
   T('ansistring to var string', 'var s: AnsiString;' + #10 + 'procedure P(var x: string);' + #10 + 'begin' + #10 + '  x := x + ''b'';' + #10 + 'end;' + #10 + 'begin' + #10 + 's := ''a''; P(s); RA(s);' + #10 + 'end.', '#C:ecTypeMismatch@7:15');
+{$ENDIF}
+{$IFDEF UNICODE}
   T('widestring to var string', 'var s: WideString;' + #10 + 'procedure P(var x: string);' + #10 + 'begin' + #10 + '  x := x + ''b'';' + #10 + 'end;' + #10 + 'begin' + #10 + 's := ''a''; P(s); RW(s);' + #10 + 'end.', '#C:ecTypeMismatch@7:15');
+{$ENDIF}
   T('string to value integer', 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(''a''));' + #10 + 'end.', '#C:ecTypeMismatch@6:11');
   T('integer to value string', 'function F(x: string): string;' + #10 + 'begin' + #10 + '  Result := x;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RS(F(1));' + #10 + 'end.', '#C:ecTypeMismatch@6:9');
   T('record to value integer', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'procedure F(x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'F(r);' + #10 + 'end.', '#C:ecTypeMismatch@7:5');
@@ -631,6 +673,9 @@ begin
     '  RI(High(a));' + #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RI(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([]);' + #10 + 'end.', '0,-1,0');
   T('open array of SmallInt, by value', 'var d: array of SmallInt; s: array[0..1] of SmallInt;' + #10 + 'procedure P(a: array of SmallInt);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 +
     '  RI(High(a));' + #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RI(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([1, 2]);' + #10 + 'end.', '2,1,0,1,2');
+end;
+procedure GenSec_lang_rout_400;
+begin
   T('open array of SmallInt, var', 'var d: array of SmallInt; s: array[0..1] of SmallInt;' + #10 + 'procedure P(var a: array of SmallInt);' + #10 + 'begin' + #10 + '  a[1] := 5;' + #10 + 'end;' + #10 + 'begin' + #10 +
     'SetLength(d, 2); P(d); RI(d[1]);' + #10 + 'end.', '5');
   T('open array of Cardinal, literal', 'var d: array of Cardinal; s: array[0..1] of Cardinal;' + #10 + 'procedure P(const a: array of Cardinal);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 +
@@ -848,6 +893,9 @@ begin
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
     'var f: TF;' + #10 + 'function Later(x: Integer): Integer; forward;' + #10 + 'function Later(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 9;' + #10 + 'end;' + #10 + 'begin' + #10 +
     'f := @Later; RI(f(1));' + #10 + 'end.', '10');
+end;
+procedure GenSec_lang_rout_500;
+begin
   T('procedural recursive through a variable', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
@@ -995,5 +1043,9 @@ end;
 procedure GenSec_lang_rout;
 begin
   GenSec_lang_rout_0;
+  GenSec_lang_rout_100;
+  GenSec_lang_rout_200;
   GenSec_lang_rout_300;
+  GenSec_lang_rout_400;
+  GenSec_lang_rout_500;
 end;

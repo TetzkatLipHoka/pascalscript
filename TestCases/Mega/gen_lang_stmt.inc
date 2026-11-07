@@ -108,6 +108,9 @@ begin
   T('for ShortInt low only', 'var i: ShortInt;' + #10 + 'begin' + #10 + 'for i := -128 downto -128 do RI(i); RN(''e'');' + #10 + 'end.', '-128,e');
   T('for ShortInt empty up', 'var i: ShortInt;' + #10 + 'begin' + #10 + 'for i := -127 to -128 do RI(i); RN(''e'');' + #10 + 'end.', 'e');
   T('for ShortInt empty down', 'var i: ShortInt;' + #10 + 'begin' + #10 + 'for i := -128 downto -127 do RI(i); RN(''e'');' + #10 + 'end.', 'e');
+end;
+procedure GenSec_lang_stmt_100;
+begin
   T('for ShortInt variables', 'var i, a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 126; b := 127; for i := a to b do RI(i); for i := b downto a do RI(i);' + #10 + 'end.', '126,127,127,126');
   T('for ShortInt high variable', 'var i, a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; b := 127; for i := a to b do RI(i); RN(''e'');' + #10 + 'end.', '127,e');
   T('for ShortInt low variable', 'var i, a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -128; for i := b downto a do RI(i); RN(''e'');' + #10 + 'end.', '-128,e');
@@ -208,6 +211,9 @@ begin
   T('for Int64 up to high', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := 9223372036854775805 to 9223372036854775807 do RI(i); RN(''e'');' + #10 + 'end.', '9223372036854775805,9223372036854775806,9223372036854775807,e');
   T('for Int64 down from high', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := 9223372036854775807 downto 9223372036854775805 do RI(i); RN(''e'');' + #10 + 'end.', '9223372036854775807,9223372036854775806,9223372036854775805,e');
   T('for Int64 down to low', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := -9223372036854775806 downto -9223372036854775808 do RI(i); RN(''e'');' + #10 + 'end.', '-9223372036854775806,-9223372036854775807,-9223372036854775808,e');
+end;
+procedure GenSec_lang_stmt_200;
+begin
   T('for Int64 up from low', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := -9223372036854775808 to -9223372036854775807 do RI(i); RN(''e'');' + #10 + 'end.', '-9223372036854775808,-9223372036854775807,e');
   T('for Int64 high only', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := 9223372036854775807 to 9223372036854775807 do RI(i); RN(''e'');' + #10 + 'end.', '9223372036854775807,e');
   T('for Int64 low only', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := -9223372036854775808 downto -9223372036854775808 do RI(i); RN(''e'');' + #10 + 'end.', '-9223372036854775808,e');
@@ -218,21 +224,81 @@ begin
   T('for Int64 low variable', 'var i, a, b: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; b := -9223372036854775808; for i := b downto a do RI(i); RN(''e'');' + #10 + 'end.', '-9223372036854775808,e');
   T('for Int64 break', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := -9223372036854775808 to -9223372036854775803 do begin if i = -9223372036854775806 then Break; RI(i); end;' + #10 + 'end.', '-9223372036854775808,-9223372036854775807');
   T('for Int64 continue', 'var i: Int64;' + #10 + 'begin' + #10 + 'for i := -9223372036854775808 to -9223372036854775805 do begin if i = -9223372036854775807 then Continue; RI(i); end;' + #10 + 'end.', '-9223372036854775808,-9223372036854775806,-9223372036854775805');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 up', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 0 to 2 do RU(i);' + #10 + 'end.', '0,1,2');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 down', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 2 downto 0 do RU(i);' + #10 + 'end.', '2,1,0');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 up to high', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 18446744073709551613 to 18446744073709551615 do RU(i); RN(''e'');' + #10 + 'end.', '18446744073709551613,18446744073709551614,18446744073709551615,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 down from high', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 18446744073709551615 downto 18446744073709551613 do RU(i); RN(''e'');' + #10 + 'end.', '18446744073709551615,18446744073709551614,18446744073709551613,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 down to low', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 2 downto 0 do RU(i); RN(''e'');' + #10 + 'end.', '2,1,0,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 up from low', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 0 to 1 do RU(i); RN(''e'');' + #10 + 'end.', '0,1,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 high only', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 18446744073709551615 to 18446744073709551615 do RU(i); RN(''e'');' + #10 + 'end.', '18446744073709551615,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 low only', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 0 downto 0 do RU(i); RN(''e'');' + #10 + 'end.', '0,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 empty up', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 1 to 0 do RU(i); RN(''e'');' + #10 + 'end.', 'e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 empty down', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 0 downto 1 do RU(i); RN(''e'');' + #10 + 'end.', 'e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 variables', 'var i, a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 18446744073709551614; b := 18446744073709551615; for i := a to b do RU(i); for i := b downto a do RU(i);' + #10 + 'end.', '18446744073709551614,18446744073709551615,18446744073709551615,18446744073709551614');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 high variable', 'var i, a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 18446744073709551615; b := 18446744073709551615; for i := a to b do RU(i); RN(''e'');' + #10 + 'end.', '18446744073709551615,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 low variable', 'var i, a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 0; b := 0; for i := b downto a do RU(i); RN(''e'');' + #10 + 'end.', '0,e');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 break', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 0 to 5 do begin if i = 2 then Break; RU(i); end;' + #10 + 'end.', '0,1');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('for UInt64 continue', 'var i: UInt64;' + #10 + 'begin' + #10 + 'for i := 0 to 3 do begin if i = 1 then Continue; RU(i); end;' + #10 + 'end.', '0,2,3');
+{$ENDIF}
+{$ENDIF}
   T('for end computed once', 'var i, n: Integer;' + #10 + 'begin' + #10 + 'n := 3; for i := 1 to n do begin n := 1; RI(i); end; RI(n);' + #10 + 'end.', '1,2,3,1');
   T('for start before end', 'var i: Integer;' + #10 + 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  RI(x * 100);' + #10 + '  Result := x;' + #10 + 'end;' + #10 + 'begin' + #10 + 'for i := F(1) to F(3) do RI(i);' +
     #10 + 'end.', '100,300,1,2,3');
@@ -431,14 +497,46 @@ begin
     'x := 9223372036854775807; case x of -9223372036854775808: RI(1); -9223372036854775807, -9223372036854775806: RI(2); -9223372036854775805..-9223372036854775803: RI(3); 9223372036854' +
     '775807: RI(4); else RI(5); end;' + #10 + 'end.', '4');
   T('case Int64 no match no else', 'var x: Int64;' + #10 + 'begin' + #10 + 'x := -9223372036854775799; case x of -9223372036854775808: RI(1); end; RN(''e'');' + #10 + 'end.', 'e');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 0', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 0; case x of 0: RI(1); 1, 2: RI(2); 3..5: RI(3); 18446744073709551615: RI(4); else RI(5); end;' + #10 + 'end.', '1');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 1', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 1; case x of 0: RI(1); 1, 2: RI(2); 3..5: RI(3); 18446744073709551615: RI(4); else RI(5); end;' + #10 + 'end.', '2');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 2', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 2; case x of 0: RI(1); 1, 2: RI(2); 3..5: RI(3); 18446744073709551615: RI(4); else RI(5); end;' + #10 + 'end.', '2');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 3', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 3; case x of 0: RI(1); 1, 2: RI(2); 3..5: RI(3); 18446744073709551615: RI(4); else RI(5); end;' + #10 + 'end.', '3');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 5', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 5; case x of 0: RI(1); 1, 2: RI(2); 3..5: RI(3); 18446744073709551615: RI(4); else RI(5); end;' + #10 + 'end.', '3');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 6', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 6; case x of 0: RI(1); 1, 2: RI(2); 3..5: RI(3); 18446744073709551615: RI(4); else RI(5); end;' + #10 + 'end.', '5');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 18446744073709551615', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 18446744073709551615; case x of 0: RI(1); 1, 2: RI(2); 3..5: RI(3); 18446744073709551615: RI(4); else RI(5); end;' + #10 + 'end.', '4');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('case UInt64 no match no else', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 9; case x of 0: RI(1); end; RN(''e'');' + #10 + 'end.', 'e');
+{$ENDIF}
+{$ENDIF}
   T('case Char a', 'var x: Char;' + #10 + 'begin' + #10 + 'x := ''a''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '1');
   T('case Char b', 'var x: Char;' + #10 + 'begin' + #10 + 'x := ''b''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '2');
   T('case Char d', 'var x: Char;' + #10 + 'begin' + #10 + 'x := ''d''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '3');
@@ -449,6 +547,9 @@ begin
   T('case AnsiChar d', 'var x: AnsiChar;' + #10 + 'begin' + #10 + 'x := ''d''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '3');
   T('case AnsiChar f', 'var x: AnsiChar;' + #10 + 'begin' + #10 + 'x := ''f''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '3');
   T('case AnsiChar z', 'var x: AnsiChar;' + #10 + 'begin' + #10 + 'x := ''z''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '4');
+end;
+procedure GenSec_lang_stmt_400;
+begin
   T('case WideChar a', 'var x: WideChar;' + #10 + 'begin' + #10 + 'x := ''a''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '1');
   T('case WideChar b', 'var x: WideChar;' + #10 + 'begin' + #10 + 'x := ''b''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '2');
   T('case WideChar d', 'var x: WideChar;' + #10 + 'begin' + #10 + 'x := ''d''; case x of ''a'': RI(1); ''b'', ''c'': RI(2); ''d''..''f'': RI(3); else RI(4); end;' + #10 + 'end.', '3');
@@ -561,6 +662,9 @@ begin
   T('try exit in a loop in try', 'procedure P;' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  try' + #10 + '    for i := 1 to 3 do' + #10 + '      Exit;' + #10 + '    RI(8);' + #10 + '  finally' + #10 + '    RI(1);' +
     #10 + '  end;' + #10 + '  RI(9);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P; RI(2);' + #10 + 'end.', '1,2');
   T('try exit in main in try', 'begin' + #10 + 'try RI(1); Exit; finally RI(2); end; RI(3);' + #10 + 'end.', '1,2');
+end;
+procedure GenSec_lang_stmt_500;
+begin
   T('try while with raise', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; while i < 3 do begin i := i + 1; try if i = 2 then raise Exception.Create(''x''); RI(i); except RN(''c''); end; end;' + #10 + 'end.', '1,c,3');
   T('try divide by zero', 'var i, j: Integer;' + #10 + 'begin' + #10 + 'i := 0; try j := 1 div i; RI(j); except RI(1); end; RI(2);' + #10 + 'end.', '1,2');
   T('try mod by zero', 'var i, j: Integer;' + #10 + 'begin' + #10 + 'i := 0; try j := 1 mod i; RI(j); except RI(1); end; RI(2);' + #10 + 'end.', '1,2');
@@ -669,21 +773,36 @@ begin
   T('goto inside a repeat', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; repeat i := i + 1; goto L; RI(9); L: RI(i); until i = 2;' + #10 + 'end.', '1,2');
   T('goto inside a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin goto L; a := 9; L: a := 1; end; RI(r.a);' + #10 + 'end.', '1');
   T('goto numeric label', 'label 1;' + #10 + 'begin' + #10 + 'goto 1; RI(1); 1: RI(2);' + #10 + 'end.', '#C:ecIdentifierExpected@1:7');
-  T('goto unset label', 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
+  T('goto unknown label', 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:6');
 end;
 procedure GenSec_lang_stmt_600;
 begin
-  T('goto unset label, used', 'label L;' + #10 + 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#R:ErOutOfRange');
-  T('goto unknown label', 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:6');
   T('goto variable as a label', 'var i: Integer;' + #10 + 'begin' + #10 + 'goto i; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@3:6');
   T('goto label twice in a list', 'label L, L;' + #10 + 'begin' + #10 + 'goto L; L: RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:10');
   T('goto label set twice', 'label L;' + #10 + 'begin' + #10 + 'goto L; L: RI(1); L: RI(2);' + #10 + 'end.', '2');
   T('goto label as a variable', 'label L;' + #10 + 'begin' + #10 + 'L := 1;' + #10 + 'end.', '#C:ecColonExpected@3:3');
-  T('goto label like a variable', 'label L;' + #10 + 'var L: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
   T('goto variable like a label', 'var L: Integer;' + #10 + 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:7');
   T('goto label without a colon', 'label L;' + #10 + 'begin' + #10 + 'goto L; L RI(1);' + #10 + 'end.', '#C:ecColonExpected@3:11');
   T('goto goto a label of the main', 'label L;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + '  goto L;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P; L: RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@4:8');
   T('goto goto nothing', 'label L;' + #10 + 'begin' + #10 + 'goto ;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:6');
+{$IFDEF UNICODE}
+  T('goto unset label', 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFDEF UNICODE}
+  T('goto unset label, used', 'label L;' + #10 + 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#R:ErOutOfRange');
+{$ENDIF}
+{$IFDEF UNICODE}
+  T('goto label like a variable', 'label L;' + #10 + 'var L: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
+{$ENDIF}
+{$IFNDEF UNICODE}
+  T('goto unset label, 8 bits', 'label L;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
+{$ENDIF}
+{$IFNDEF UNICODE}
+  T('goto unset label, used, 8 bits', 'label L;' + #10 + 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@4:5');
+{$ENDIF}
+{$IFNDEF UNICODE}
+  T('goto label like a variable, 8 bits', 'label L;' + #10 + 'var L: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@5:5');
+{$ENDIF}
   T('goto into an if', 'label L;' + #10 + 'begin' + #10 + 'goto L; if 1 > 2 then begin L: RI(1); end;' + #10 + 'end.', '1');
   T('goto into a for', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'goto L; for i := 1 to 2 do begin L: RI(i); end;' + #10 + 'end.', '#C:ecInvalidJump@4:47');
   T('goto into a while', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; goto L; while i < 2 do begin L: i := i + 1; end; RI(i);' + #10 + 'end.', '#C:ecInvalidJump@4:56');
@@ -838,6 +957,9 @@ begin
   T('assign widestring char', 'var s: WideString;' + #10 + 'begin' + #10 + 's := ''abc''; s[2] := ''x''; RW(s);' + #10 + 'end.', 'w:axc');
   T('assign string elements', 'var a: array of string;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := ''ab''; a[1][2] := ''x''; RS(a[1]);' + #10 + 'end.', 'ax');
   T('assign static string elements', 'var a: array[0..1] of string;' + #10 + 'begin' + #10 + 'a[1] := ''ab''; a[1][2] := ''x''; RS(a[1]);' + #10 + 'end.', 'ax');
+end;
+procedure GenSec_lang_stmt_700;
+begin
   T('assign record to record', 'type TR = record a, b: Integer; end;' + #10 + 'var r, s: TR;' + #10 + 'begin' + #10 + 'r.a := 1; s := r; s.a := 2; RI(r.a); RI(s.a);' + #10 + 'end.', '1,2');
   T('assign record from function', 'type TR = record a, b: Integer; end;' + #10 + 'var s: TR;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.a := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 's := F; RI(s.a);' + #10 + 'end.', '1');
   T('assign field of function result', 'type TR = record a, b: Integer; end;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.a := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F.a);' + #10 + 'end.', '1');
@@ -913,6 +1035,11 @@ end;
 procedure GenSec_lang_stmt;
 begin
   GenSec_lang_stmt_0;
+  GenSec_lang_stmt_100;
+  GenSec_lang_stmt_200;
   GenSec_lang_stmt_300;
+  GenSec_lang_stmt_400;
+  GenSec_lang_stmt_500;
   GenSec_lang_stmt_600;
+  GenSec_lang_stmt_700;
 end;

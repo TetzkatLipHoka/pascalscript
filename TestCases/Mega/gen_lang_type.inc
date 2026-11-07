@@ -116,6 +116,9 @@ begin
   T('array packed in a type', 'type TA = packed array[0..1] of Byte;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a[1] := 1; RI(a[1]);' + #10 + 'end.', '1');
   T('array array alias', 'type TA = array[0..1] of Byte;' + #10 + '  TB = TA;' + #10 + 'var a: TB;' + #10 + 'begin' + #10 + 'a[1] := 1; RI(a[1]);' + #10 + 'end.', '1');
   T('array array of an alias', 'type TI = Integer;' + #10 + '  TA = array[0..1] of TI;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a[1] := 1; RI(a[1]);' + #10 + 'end.', '1');
+end;
+procedure GenSec_lang_type_100;
+begin
   T('array low and high of a type', 'var a: array[3..7] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a)); RI(Length(a));' + #10 + 'end.', '3,7,5');
   T('array hex bounds', 'var a: array[$1..$A] of Byte;' + #10 + 'begin' + #10 + 'RI(High(a));' + #10 + 'end.', '10');
   T('array byte bounds', 'var a: array[0..3] of Byte;' + #10 + 'begin' + #10 + 'RI(High(a));' + #10 + 'end.', '3');
@@ -168,7 +171,6 @@ begin
   T('array past a longint', 'var a: array[0..2147483648] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:27');
   T('array past a cardinal', 'var a: array[0..4294967296] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:27');
   T('array negative past a longint', 'var a: array[-2147483649..0] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:25');
-  T('array past an int64', 'var a: array[0..18446744073709551615] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:37');
   T('array a variable as a bound', 'var i: Integer;' + #10 + '  a: array[0..i] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:15');
   T('array other enum as an index', 'type TE = (e0, e1);' + #10 + '  TF = (f0, f1);' + #10 + 'var a: array[TE] of Integer;' + #10 + 'begin' + #10 + 'a[f1] := 1;' + #10 + 'end.', '?');
   T('array integer index on an enum array', 'type TE = (e0, e1);' + #10 + 'var a: array[TE] of Integer;' + #10 + 'begin' + #10 + 'a[1] := 1; RI(a[e1]);' + #10 + 'end.', '1');
@@ -248,6 +250,9 @@ begin
 {$IFNDEF UNICODE}
   T('set of char, range', 'type TS = set of Char;' + #10 + 'var s, t: TS; c: Char;' + #10 + #10 + 'begin' + #10 + 's := [''a''..''c'']; RB(''b'' in s); RB(''d'' in s);' + #10 + 'end.', 'T,F');
 {$ENDIF}
+end;
+procedure GenSec_lang_type_200;
+begin
 {$IFDEF UNICODE}
   T('set of char, variable, wide', 'type TS = set of Char;' + #10 + 'var s, t: TS; c: Char;' + #10 + #10 + 'begin' + #10 + 's := [''a'']; c := ''a''; RB(c in s);' + #10 + 'end.', '#C:ecTypeMismatch@1:18');
 {$ENDIF}
@@ -379,10 +384,10 @@ begin
   T('names member as a routine', 'procedure a;' + #10 + 'begin' + #10 + 'end;' + #10 + 'type TE = (a, b);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@4:12');
   T('names member as another member', 'type TE = (a, b);' + #10 + '  TF = (b, c);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:9');
   T('names member with a value', 'type TE = (a = 1, b = 5);' + #10 + 'begin' + #10 + 'RI(Ord(b));' + #10 + 'end.', '#C:ecCloseRoundExpected@1:14');
+  T('names member as a keyword', 'type TE = (begin, b);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:12');
 end;
 procedure GenSec_lang_type_300;
 begin
-  T('names member as a keyword', 'type TE = (begin, b);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:12');
   T('names empty', 'type TE = ();' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:12');
   T('names unclosed', 'type TE = (a, b;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecCloseRoundExpected@1:16');
   T('names trailing comma', 'type TE = (a, b,);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:17');
@@ -484,6 +489,9 @@ begin
   T('reserved exit as a field', 'type TR = record exit: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved export as a variable', 'var export: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved export as a field', 'type TR = record export: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
+end;
+procedure GenSec_lang_type_400;
+begin
   T('reserved external as a variable', 'var external: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved external as a field', 'type TR = record external: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved finalization as a variable', 'var finalization: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
@@ -584,6 +592,9 @@ begin
   T('word helper as a variable', 'var helper: Integer;' + #10 + 'begin' + #10 + 'helper := 1; RI(helper);' + #10 + 'end.', '1');
   T('word implements as a variable', 'var implements: Integer;' + #10 + 'begin' + #10 + 'implements := 1; RI(implements);' + #10 + 'end.', '1');
   T('word index as a variable', 'var index: Integer;' + #10 + 'begin' + #10 + 'index := 1; RI(index);' + #10 + 'end.', '1');
+end;
+procedure GenSec_lang_type_500;
+begin
   T('word inherited as a variable', 'var inherited: Integer;' + #10 + 'begin' + #10 + 'inherited := 1; RI(inherited);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('word inline as a variable', 'var inline: Integer;' + #10 + 'begin' + #10 + 'inline := 1; RI(inline);' + #10 + 'end.', '1');
   T('word library as a variable', 'var library: Integer;' + #10 + 'begin' + #10 + 'library := 1; RI(library);' + #10 + 'end.', '1');
@@ -684,10 +695,10 @@ begin
   T('class free twice is not the compiler''s business', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o.Free; RI(1);' + #10 + 'end.', '1');
   T('class string to an object', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := ''a'';' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('class integer to an object', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := 1;' + #10 + 'end.', {$IFDEF CPUX64}'#C:ecTypeMismatch@3:7'{$ELSE}'?'{$ENDIF});
+  T('class object to an integer', 'var o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'o := nil; i := o;' + #10 + 'end.', {$IFDEF CPUX64}'#C:ecTypeMismatch@3:17'{$ELSE}'?'{$ENDIF});
 end;
 procedure GenSec_lang_type_600;
 begin
-  T('class object to an integer', 'var o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'o := nil; i := o;' + #10 + 'end.', {$IFDEF CPUX64}'#C:ecTypeMismatch@3:17'{$ELSE}'?'{$ENDIF});
   T('class case over objects', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; case o of nil: RI(1); else RI(2); end;' + #10 + 'end.', '1');
   T('class a local object', 'procedure P;' + #10 + 'var' + #10 + '  o: TStringList;' + #10 + 'begin' + #10 + '  o := TStringList.Create;' + #10 + '  try' + #10 + '    o.Add(''a'');' + #10 + '    RI(o.Count);' + #10 + '  finally' +
     #10 + '    o.Free;' + #10 + '  end;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '1');
@@ -750,10 +761,19 @@ begin
   K('BUG: a keyword after the period of an interface finds IUnknown''s nameless dummy method, the call compiles and at run time never ends'); M('interface a keyword as a member', 'var i: IUnknown;' + #10 + 'begin' + #10 + '  i.begin;' + #10 + 'end.', 'ecUnknownIdentifier@3:5');
   T('interface safecall on its own line', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 +
     'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
+  T('array past an int64', 'var a: array[0..18446744073709551615] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:37');
+{$ENDIF}
+{$ENDIF}
 end;
 procedure GenSec_lang_type;
 begin
   GenSec_lang_type_0;
+  GenSec_lang_type_100;
+  GenSec_lang_type_200;
   GenSec_lang_type_300;
+  GenSec_lang_type_400;
+  GenSec_lang_type_500;
   GenSec_lang_type_600;
 end;

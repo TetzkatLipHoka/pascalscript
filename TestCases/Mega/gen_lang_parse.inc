@@ -34,10 +34,26 @@ begin
   T('integer 1 + +1', 'begin' + #10 + 'RI(1 + +1);' + #10 + 'end.', '2');
   T('integer 1--1', 'begin' + #10 + 'RI(1--1);' + #10 + 'end.', '2');
   T('integer 1++1', 'begin' + #10 + 'RI(1++1);' + #10 + 'end.', '2');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('unsigned 18446744073709551615', 'begin' + #10 + 'RU(18446744073709551615);' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('unsigned 9223372036854775808', 'begin' + #10 + 'RU(9223372036854775808);' + #10 + 'end.', '9223372036854775808');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('unsigned $8000000000000000', 'begin' + #10 + 'RU($8000000000000000);' + #10 + 'end.', '9223372036854775808');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('unsigned $FFFFFFFFFFFFFFFF', 'begin' + #10 + 'RU($FFFFFFFFFFFFFFFF);' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$ENDIF}
   T('integer out of range 18446744073709551616', 'begin' + #10 + 'RU(18446744073709551616);' + #10 + 'end.', '#C:ecCustomError@2:4');
   T('integer out of range 99999999999999999999', 'begin' + #10 + 'RU(99999999999999999999);' + #10 + 'end.', '#C:ecCustomError@2:4');
   T('integer out of range $10000000000000000', 'begin' + #10 + 'RU($10000000000000000);' + #10 + 'end.', '#C:ecCustomError@2:4');
@@ -102,6 +118,9 @@ begin
   T('string a line comment sign in a string', 'begin' + #10 + 'RS(''// a'');' + #10 + 'end.', '// a');
   T('string a directive in a string', 'begin' + #10 + 'RS(''{$I x}'');' + #10 + 'end.', '{$I x}');
   T('string spaces kept', 'begin' + #10 + 'RS(''  a  '');' + #10 + 'end.', '  a  ');
+end;
+procedure GenSec_lang_parse_100;
+begin
   T('string a tab in a string', 'begin' + #10 + 'RS(''a' + #9 + 'b'');' + #10 + 'end.', 'a\09b');
   T('string upper and lower kept', 'begin' + #10 + 'RS(''aBc'');' + #10 + 'end.', 'aBc');
   T('string code above ascii', 'begin' + #10 + 'RS(#200);' + #10 + 'end.', '\C8');
@@ -117,8 +136,6 @@ begin
   T('string char from a variable', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 65; RS(Chr(i));' + #10 + 'end.', 'A');
   T('string empty string length', 'begin' + #10 + 'RI(Length(''''));' + #10 + 'end.', '0');
   T('string length of a char', 'begin' + #10 + 'RI(Length(''a''));' + #10 + 'end.', '1');
-  T('string char code too big', 'begin' + #10 + 'RS(#70000);' + #10 + 'end.', '\D804\DD70');
-  T('string char code hex too big', 'begin' + #10 + 'RS(#$10000);' + #10 + 'end.', '\D800\DC00');
   T('string char code 256', 'begin' + #10 + 'RI(Ord(#256));' + #10 + 'end.', '256');
   T('string two strings side by side', 'begin' + #10 + 'RS(''a'' ''b'');' + #10 + 'end.', '#C:ecSyntaxError@2:8');
   T('string a space between code and string', 'begin' + #10 + 'RS(#65 ''b'');' + #10 + 'end.', 'Ab');
@@ -127,6 +144,12 @@ begin
   T('string char from two chars', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''ab'';' + #10 + 'end.', '#C:ecTypeMismatch@3:10');
   T('string char from an empty string', 'var c: Char;' + #10 + 'begin' + #10 + 'c := '''';' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('string string with a line break', 'begin' + #10 + 'RS(''a' + #10 + 'b'');' + #10 + 'end.', '#C:ecStringError@2:4');
+{$IFDEF UNICODE}
+  T('string char code too big', 'begin' + #10 + 'RS(#70000);' + #10 + 'end.', '\D804\DD70');
+{$ENDIF}
+{$IFDEF UNICODE}
+  T('string char code hex too big', 'begin' + #10 + 'RS(#$10000);' + #10 + 'end.', '\D800\DC00');
+{$ENDIF}
   T('comment brace', 'begin' + #10 + 'RI(1); { a } RI(2);' + #10 + 'end.', '1,2');
   T('comment star', 'begin' + #10 + 'RI(1); (* a *) RI(2);' + #10 + 'end.', '1,2');
   T('comment line', 'begin' + #10 + 'RI(1); // a' + #10 + 'RI(2);' + #10 + 'end.', '1,2');
@@ -203,6 +226,9 @@ begin
   T('operators without spaces', 'var i:Integer;' + #10 + 'begin' + #10 + 'i:=1+2*3;RI(i);if i>6then RI(1);' + #10 + 'end.', '7,1');
   T('a comparison glued', 'var i:Integer;' + #10 + 'begin' + #10 + 'i:=1;if i<>2then RI(1);if i<=2then RI(2);if i>=1then RI(3);' + #10 + 'end.', '1,2,3');
   T('a period after a field', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; RI(r . a);' + #10 + 'end.', '1');
+end;
+procedure GenSec_lang_parse_200;
+begin
   T('a range with spaces', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [1 .. 3]; RB(2 in s);' + #10 + 'end.', 'T');
   T('an assignment apart is refused elsewhere', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; RI(i);' + #10 + 'end.', '1');
   T('a block after then', 'begin' + #10 + 'if True then begin end; RI(1);' + #10 + 'end.', '1');
@@ -288,4 +314,6 @@ end;
 procedure GenSec_lang_parse;
 begin
   GenSec_lang_parse_0;
+  GenSec_lang_parse_100;
+  GenSec_lang_parse_200;
 end;

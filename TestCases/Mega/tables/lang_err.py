@@ -44,16 +44,14 @@ def C(err, src, tag='', guard=None, known=None):
     TESTS.append(E(name, text, want=f'#C:{err}@{row}:{col}', guard=guard, known=known))
 
 
-B = 'begin end.'
-P_ = 'procedure P;\nbegin\n'
+# Delphi 7 and 2009: no 64-bit unsigned type, no literal past Int64
+G64 = ['!VER150', '!VER200']
 
 # ---- the program's frame --------------------------------------------------------------------------------------------
 
 for s in ['~', '  ~', '// nothing\n~', 'program x;\n~', 'var i: Integer;\n~', 'begin~', 'begin\n  RI(1);\n~', 'begin RI(1);~', 'begin if 1 < 2 then~',
-          'begin while 1 < 2 do~', 'begin for', 'begin repeat~', 'begin try~', 'begin try except~', 'begin try finally~', 'begin case 1 of 1:~',
+          'begin while 1 < 2 do~', 'begin repeat~', 'begin try~', 'begin try except~', 'begin try finally~', 'begin case 1 of 1:~',
           'procedure P; begin~', 'procedure P; begin end;~']:
-    if '~' not in s:
-        continue
     C('ecUnexpectedEndOfFile', s)
 C('ecSemicolonExpected', 'program x~ begin end.')
 C('ecSemicolonExpected', 'program x~')
@@ -108,8 +106,6 @@ C('ecCloseRoundExpected', 'type T = (a~;')
 C('ecCloseRoundExpected', 'type T = (a, b~;')
 C('ecCloseRoundExpected', 'var x: (a ~1);')
 
-for s, tag in [('array[0..~1.5]', 'float end'), ("array[0..~'x']", 'string end'), ("array[~'x'..1]", 'string start'), ('array[~1.5..2]', 'float start')]:
-    pass
 # the place of a bound is the token behind it: the constant was read when it is refused
 C('ecTypeMismatch', 'var a: array[1.5~..2] of Integer;')
 C('ecTypeMismatch', "var a: array['x'~..1] of Integer;")
@@ -118,10 +114,10 @@ C('ecTypeMismatch', "var a: array[0..'x'~] of Integer;")
 C('ecTypeMismatch', 'var a: array[0..2147483648~] of Integer;')
 C('ecTypeMismatch', 'var a: array[0..4294967295~] of Integer;')
 C('ecTypeMismatch', 'var a: array[0..4294967296~] of Integer;')
-C('ecTypeMismatch', 'var a: array[0..18446744073709551615~] of Integer;')
+C('ecTypeMismatch', 'var a: array[0..18446744073709551615~] of Integer;', guard=G64)
 C('ecTypeMismatch', 'var a: array[-2147483649~..0] of Integer;')
 C('ecTypeMismatch', 'var a: array[2147483648~..2147483649] of Integer;')
-C('ecTypeMismatch', 'var a: array[9223372036854775808~..0] of Integer;')
+C('ecTypeMismatch', 'var a: array[9223372036854775808~..0] of Integer;', guard=G64)
 C('ecTypeMismatch', 'var a: array[5..3~] of Integer;')
 C('ecTypeMismatch', 'var a: array[0..2147483647~] of Integer;')
 C('ecTypeMismatch', 'var a: array[-2147483648..2147483647~] of Integer;')
@@ -880,8 +876,6 @@ C('ecCharError', 'begin\n  RC(~#);\nend.')
 C('ecCharError', 'begin\n  RC(~#$);\nend.')
 C('ecCharError', 'begin\n  RC(~#65a);\nend.')
 C('ecCharError', 'begin\n  RC(~#x);\nend.')
-for ch in ['!', '"', '%', '&', '?', '\\', '`', '|', '}', '~X']:
-    pass
 for ch in ['!', '"', '%', '&', '?', '\\', '`', '|', '}']:
     C('ecSyntaxError', f'begin\n  ~{ch}\nend.', f'character {ord(ch)}')
     C('ecSyntaxError', f'~{ch}', f'character {ord(ch)} first')
@@ -908,6 +902,14 @@ C('ecUnknownIdentifier', 'begin (* c *) ~x; end.', 'behind a star comment')
 C('ecUnknownIdentifier', "begin RS('a'); ~x; end.", 'behind a string')
 C('ecCommentError', '{ a\nb }\n  ~{ c\nd\n', 'not closed, behind one over lines')
 C('ecCommentError', '(* a\nb *)\n  ~(* c\nd\n', 'not closed star, behind one over lines')
+
+# constant arithmetic
+C('ecDivideByZero', 'begin\n  RI(1 div 0~);\nend.')
+C('ecDivideByZero', 'begin\n  RI(1 mod 0~);\nend.')
+C('ecDivideByZero', 'begin\n  RF(1 / 0~);\nend.')
+C('ecDivideByZero', 'var i: Integer;\nbegin\n  i := 5 div (2 - 2)~;\nend.')
+C('ecDivideByZero', 'const c = 1 div 0~;\nbegin end.')
+C('ecDivideByZero', 'const c = 1 mod 0~;\nbegin end.')
 
 # what the name tables of a routine pass over before they find it
 C('ecDuplicateIdentifier', 'procedure P(b: Integer);\nvar c: Integer;\nlabel d, ~c;\nbegin\nend;')

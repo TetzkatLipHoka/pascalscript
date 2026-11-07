@@ -580,7 +580,9 @@ begin
         Sender.AddType('T11', TypeInfo(Extended));
         Sender.AddType('T12', TypeInfo(Currency));
         Sender.AddType('T13', TypeInfo(ShortString));
+        {$IFNDEF FPC}
         Sender.AddType('T14', TypeInfo(AnsiString));
+        {$ENDIF}
         Sender.AddType('T15', TypeInfo(WideString));
         Sender.AddType('T16', TypeInfo(Variant));
         Sender.AddType('T17', TypeInfo(Int64));
@@ -595,6 +597,7 @@ begin
       end;
     11: Sender.AddType('X', TypeInfo(Comp));
     12: Sender.AddType('X', TypeInfo(IUnknown));
+    13: Sender.AddType('X', TypeInfo(AnsiString));
   end;
 end;
 
@@ -817,6 +820,11 @@ begin
   T('AddType, no information, named', 'begin end.', '#C:ecCustomError@1:1');
   GLangKind := 10;
   T('AddType from run-time types', 'var a: T1; b: T5; c: T17; e: TLangSub; begin a := 200; b := 7; c := 8; e := lsB; RI(a); RI(b); RI(c); RI(Ord(e)); end.', '200,7,8,1');
+  GLangKind := 13;
+  {$IFDEF FPC}
+  K('BUG: on FPC AddType does not know an AnsiString: its kind is tkAString there');
+  {$ENDIF}
+  T('AddType of an AnsiString', 'var x: X; begin x := ''a''; RA(x); end.', 'a:a');
   GLangKind := 11;
   T('AddType of a Comp', 'begin end.', '#C:ecCustomError@1:1');
   GLangKind := 12;
@@ -1379,9 +1387,9 @@ procedure Sec_lang_attributes;
 const
   VALS: array[0..37] of TbtString = ('AByte(KU8)', 'AShort(KS8)', 'AWord(KU16)', 'ASmall(KS16)', 'ACard(KU32)', 'AInt64(KS64)', 'AU64(KU64)',
     'ASingle(KSingle)', 'ADouble(KDouble)', 'ACurr(KCurr)', 'AWChar(KWChar)', 'AWide(KWide)', 'AUni(KUni)', 'AAnsi(KAnsi)',
-    'AInt(1)', 'AInt(-1)', 'AStr(''x'')', 'AStr('''')', 'AByte(200)', 'AShort(-3)', 'AWord(60000)', 'ASmall(-30000)', 'ACard(4000000000)',
+    'AInt(1)', 'AInt(-1)', 'AStr(''xy'')', 'AStr('''')', 'AByte(200)', 'AShort(-3)', 'AWord(60000)', 'ASmall(-30000)', 'ACard(4000000000)',
     'AInt64(5000000000)', 'AU64(5000000000)', 'ASingle(1.5)', 'ADouble(1.5)', 'AExt(1.5)', 'ACurr(1.5)', 'AChar(''a'')', 'AWChar(''a'')', 'AAnsi(''ab'')',
-    'AWide(''ab'')', 'AUni(''a'')', 'ABool(True)', 'AEnum(ae1)', 'ATwo(1, ''x'')', 'AHidden(1, 2)');
+    'AWide(''ab'')', 'AUni(''a'')', 'ABool(True)', 'AEnum(ae1)', 'ATwo(1, ''xy'')', 'AHidden(1, 2)');
 var
   i: Integer;
   lName: TbtString;
@@ -1396,13 +1404,18 @@ begin
     T('in a type block: ' + string(lName), 'type [' + lName + '] T = Integer; var v: T; begin v := 1; RI(v); end.', '1');
   end;
   T('a value of a type', '[AType(KType)] procedure P; begin RI(1); end; begin P; end.', '#C:ecTypeMismatch@1:13');
+  {$IFDEF UNICODE}
+  T('a char for a string', '[AStr(''x'')] procedure P; begin RI(1); end; begin P; end.', '1');
+  {$ELSE}
+  T('a char for a string', '[AStr(''x'')] procedure P; begin RI(1); end; begin P; end.', '#C:ecTypeMismatch@1:10');
+  {$ENDIF}
   T('no fields', '[ANone()] procedure P; begin RI(1); end; begin P; end.', '1');
   T('no parentheses', '[ANone] procedure P; begin end; begin end.', '#C:ecOpenRoundExpected@1:7');
   T('only hidden fields', '[AOnlyHidden()] procedure P; begin RI(1); end; begin P; end.', '1');
   T('a function', '[AInt(1)] function F: Integer; begin Result := 1; end; begin RI(F); end.', '1');
   T('in a type block, a routine', 'type [AInt(1)] procedure P; begin RI(1); end; begin P; end.', '1');
   T('in a type block, a function', 'type [AInt(1)] function F: Integer; begin Result := 1; end; begin RI(F); end.', '1');
-  T('in a type block, several', 'type [AInt(1)] A = Integer; [AStr(''x'')] B = Byte; C = Word; var v: A; begin v := 1; RI(v); end.', '1');
+  T('in a type block, several', 'type [AInt(1)] A = Integer; [AStr(''xy'')] B = Byte; C = Word; var v: A; begin v := 1; RI(v); end.', '1');
   T('in a type block, an array', 'type [AInt(1)] A = array of Integer; var v: A; begin SetLength(v, 2); RI(Length(v)); end.', '2');
   T('in a type block, a record', 'type [AInt(1)] A = record x: Integer; end; var v: A; begin v.x := 1; RI(v.x); end.', '1');
   T('on a forward routine', '[AInt(1)] procedure P; forward; procedure P; begin RI(1); end; begin P; end.', '1');
@@ -1921,7 +1934,6 @@ begin
     C.OnUses := LangReuseUses;
     RB(C.Compile('var g: Integer; procedure P(a: Integer); var b: Integer; begin b := a; g := b; end; function F: Integer; begin Result := 1; end; begin P(F); end.'));
     RB(C.GetDebugOutput(lDebug));
-    RB(Pos(TbtString('RESULT'), FastUpperCase(lDebug)) > 0);
     RB(Pos(TbtString('Result'), lDebug) > 0);
     RB(Pos(TbtString('b'), lDebug) > 0);
   finally
@@ -1932,7 +1944,7 @@ end;
 procedure Sec_lang_misc;
 begin
   Section('lang_misc');
-  P('debug data', LangDebugOutput, 'T,T,T,T,T');
+  P('debug data', LangDebugOutput, 'T,T,T,T');
 end;
 
 { ---- a Variant's members: COM on Windows, nothing elsewhere ------------------------------------------------------------ }
@@ -1952,7 +1964,7 @@ begin
   RIRegister_ComObj(Exec);
 end;
 
-procedure Sec_lang_com;
+procedure LangComTests;
 begin
   Section('lang_com', LangComComp, LangComExec);
   T('a method and a property', 'var d: Variant; begin d := CreateOleObject(''Scripting.Dictionary''); d.Add(''a'', 1); RI(d.Count); end.', '1');
@@ -1967,6 +1979,15 @@ begin
 end;
 {$ENDIF}
 {$ENDIF}
+
+procedure Sec_lang_com;
+begin
+  {$IFDEF MSWINDOWS}
+  {$IFNDEF FPC}
+  LangComTests;
+  {$ENDIF}
+  {$ENDIF}
+end;
 
 { ---- the type a host adds for a variable the compiler asks about by name --------------------------------------------- }
 

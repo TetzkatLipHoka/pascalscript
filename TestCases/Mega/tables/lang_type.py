@@ -161,7 +161,6 @@ for name, body, decl, *k in [
     ('past a longint', 'RI(1);', 'var a: array[0..2147483648] of Integer;'),
     ('past a cardinal', 'RI(1);', 'var a: array[0..4294967296] of Integer;'),
     ('negative past a longint', 'RI(1);', 'var a: array[-2147483649..0] of Integer;'),
-    ('past an int64', 'RI(1);', 'var a: array[0..18446744073709551615] of Integer;'),
     ('a variable as a bound', 'RI(1);', 'var i: Integer;\n  a: array[0..i] of Integer;'),
     ('other enum as an index', 'a[f1] := 1;', 'type TE = (e0, e1);\n  TF = (f0, f1);\nvar a: array[TE] of Integer;'),
     ('integer index on an enum array', 'a[1] := 1; RI(a[e1]);', 'type TE = (e0, e1);\nvar a: array[TE] of Integer;'),
@@ -571,3 +570,4 @@ add(S('interface other token behind', 'i := nil; RB(i = nil);', f'type IFoo = in
 add(H('interface a keyword as a member', 'var i: IUnknown;\nbegin\n  i.begin;\nend.', want='ecUnknownIdentifier@3:5',
       known='BUG: a keyword after the period of an interface finds IUnknown\'s nameless dummy method, the call compiles and at run time never ends'))
 add(S('interface safecall on its own line', 'i := nil; RB(i = nil);', f'type IFoo = interface(IUnknown) [{G}] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;\nvar i: IFoo;', want='T'))
+add(A('array past an int64', 'RI(1);', 'var a: array[0..18446744073709551615] of Integer;', guard=['!VER150', '!VER200']))

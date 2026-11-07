@@ -43,7 +43,7 @@ for ty, a, b, rep, tdecl in TYPES:
     if ty == 'TS':
         show = lambda x: 'RB(3 in ' + x + ')'
     # a set of the wide Char is a set of its low bytes in Delphi, and refused by the script
-    g = '!UNICODE' if ty == 'TC' else None
+    g = '!UNICODE' if ty == 'TC' else (['!VER150', '!VER200'] if ty == 'UInt64' else None)
     add(N(f'value {ty}', f'x := {a}; P(x); {show("x")};',
           tdecl + f'var x: {ty};\nprocedure P(y: {ty});\nbegin\n  {show("y")};\n  y := {b};\n  {show("y")};\nend;', guard=g))
     add(N(f'var {ty}', f'x := {a}; P(x); {show("x")};',
@@ -160,7 +160,7 @@ for name, body, decl in [
 ]:
     add(N(name, body, decl))
 
-for name, body, decl in [
+for name, body, decl, *g in [
     ('result element', 'RI(F[1]);', 'type TF = array[0..1] of Integer;\nfunction F: TF;\nbegin\n  Result[1] := 3;\nend;'),
     ('local shadows a function', 'P;', 'function G: Integer;\nbegin\n  Result := 1;\nend;\nprocedure P;\nvar\n  G: Integer;\nbegin\n  G := 3;\n  RI(G);\nend;'),
     ('local shadows a constant', 'P; RI(C);', 'const C = 1;\nprocedure P;\nvar\n  C: Integer;\nbegin\n  C := 3;\n  RI(C);\nend;'),
@@ -199,8 +199,8 @@ for name, body, decl in [
     ('other element array to var', 'P(q);', 'type TR = array of Integer;\n  TQ = array of Byte;\nvar q: TQ;\nprocedure P(var x: TR);\nbegin\nend;'),
     ('string to var char', "s := 'a'; P(s);", 'var s: string;\nprocedure P(var x: Char);\nbegin\nend;'),
     ('char to var string', "c := 'a'; P(c);", 'var c: Char;\nprocedure P(var x: string);\nbegin\nend;'),
-    ('ansistring to var string', "s := 'a'; P(s); RA(s);", "var s: AnsiString;\nprocedure P(var x: string);\nbegin\n  x := x + 'b';\nend;"),
-    ('widestring to var string', "s := 'a'; P(s); RW(s);", "var s: WideString;\nprocedure P(var x: string);\nbegin\n  x := x + 'b';\nend;"),
+    ('ansistring to var string', "s := 'a'; P(s); RA(s);", "var s: AnsiString;\nprocedure P(var x: string);\nbegin\n  x := x + 'b';\nend;", 'UNICODE'),
+    ('widestring to var string', "s := 'a'; P(s); RW(s);", "var s: WideString;\nprocedure P(var x: string);\nbegin\n  x := x + 'b';\nend;", 'UNICODE'),
     ('string to value integer', "RI(F('a'));", 'function F(x: Integer): Integer;\nbegin\n  Result := x;\nend;'),
     ('integer to value string', 'RS(F(1));', 'function F(x: string): string;\nbegin\n  Result := x;\nend;'),
     ('record to value integer', 'F(r);', 'type TR = record a: Integer; end;\nvar r: TR;\nprocedure F(x: Integer);\nbegin\nend;'),
@@ -243,7 +243,7 @@ for name, body, decl in [
     ('a routine named as a host constant', 'RI(1);', 'procedure erCustomError;\nbegin\nend;'),
     ('a routine named as a builtin', 'RI(Length);', 'function Length: Integer;\nbegin\n  Result := 7;\nend;'),
 ]:
-    add(A(name, body, decl))
+    add(A(name, body, decl, guard=g[0] if g else None))
 
 # in Delphi this recurses without an end, reading the name calls the function
 add(S('name as result, then read', 'RI(F);', 'function F: Integer;\nbegin\n  F := 5;\n  F := F + 1;\nend;'))
