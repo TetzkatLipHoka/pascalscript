@@ -122,9 +122,11 @@ begin
   T('erException uncaught', 'begin' + #10 + 'RI(1); RaiseException(erException, ''p''); RI(2);' + #10 + 'end.', '1#R:erException');
   T('erException caught', 'begin' + #10 + 'try RaiseException(erException, ''p''); RN(''no''); except RI(Ord(ExceptionType)); RS(ExceptionParam); RS(ExceptionToString(ExceptionType, ExceptionParam)); end; RN(''after'');' + #10 +
     'end.', '20,p,Exception: p,after');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_100;
 begin
+{$ENDIF}
   T('erException ExceptionToString', 'begin' + #10 + 'RS(ExceptionToString(erException, ''p''));' + #10 + 'end.', 'Exception: p');
   T('erException ExceptionToString no parameter', 'begin' + #10 + 'RS(ExceptionToString(erException, ''''));' + #10 + 'end.', 'Exception: ');
   T('erException caught no parameter', 'begin' + #10 + 'try RaiseException(erException, ''''); except RS(ExceptionParam); end;' + #10 + 'end.', 'Exception: ');
@@ -233,9 +235,11 @@ begin
   T('in, past a set variable', 'var i: Integer; x: set of Byte;' + #10 + 'begin' + #10 + 'i := 256; x := [1]; RB(i in x);' + #10 + 'end.', 'F');
   T('in, past an enum set', 'type TE = (e0, e1);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'b := 200; x := []; RB(TE(b) in x);' + #10 + 'end.', 'F');
   T('in, caught', 'type TE = (e0, e1);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'b := 200; x := []; try RB(TE(b) in x); except RI(Ord(ExceptionType)); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_200;
 begin
+{$ENDIF}
   T('call of a nil procedural', 'type TP = procedure(x: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + 'p := nil; RI(1); p(2); RI(3);' + #10 + 'end.', '1#R:erNullPointerException');
   T('call of a fresh procedural', 'type TP = procedure(x: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + 'RI(1); p(2); RI(3);' + #10 + 'end.', '1#R:erNullPointerException');
   T('call of a nil procedural caught', 'type TP = procedure(x: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + 'p := nil; try p(2); except RI(Ord(ExceptionType)); end;' + #10 + 'end.', '21');
@@ -267,6 +271,6 @@ end;
 procedure GenSec_rt_errors;
 begin
   GenSec_rt_errors_0;
-  GenSec_rt_errors_100;
-  GenSec_rt_errors_200;
+  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_100;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_200;{$ENDIF}
 end;

@@ -170,9 +170,11 @@ begin
   T('var Extended', 'var x: Extended;' + #10 + 'procedure P(var y: Extended);' + #10 + 'begin' + #10 + '  RF(y);' + #10 + '  y := -0.25;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1.5; P(x); RF(x);' + #10 + 'end.', '1.5,-0.25');
   T('out Extended', 'var x: Extended;' + #10 + 'procedure P(out y: Extended);' + #10 + 'begin' + #10 + '  y := -0.25;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(x); RF(x);' + #10 + 'end.', '-0.25');
   T('const Extended', 'var x: Extended;' + #10 + 'procedure P(const y: Extended);' + #10 + 'begin' + #10 + '  RF(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1.5; P(x); P(-0.25);' + #10 + 'end.', '1.5,-0.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_100;
 begin
+{$ENDIF}
   T('result Extended', 'var x: Extended;' + #10 + 'function F: Extended;' + #10 + 'begin' + #10 + '  Result := -0.25;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := F; RF(x); RF(F);' + #10 + 'end.', '-0.25,-0.25');
   T('local Extended', 'procedure P;' + #10 + 'var' + #10 + '  x, y: Extended;' + #10 + 'begin' + #10 + '  x := 1.5;' + #10 + '  y := x;' + #10 + '  x := -0.25;' + #10 + '  RF(x);' + #10 + '  RF(y);' + #10 + 'end;' + #10 +
     'begin' + #10 + 'P;' + #10 + 'end.', '-0.25,1.5');
@@ -320,9 +322,11 @@ begin
   T('two of TS', 'type TS = set of Byte;' + #10 + 'procedure P(x, y: TS);' + #10 + 'begin' + #10 + '  RB(3 in y);' + #10 + '  RB(3 in x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([1], [2, 3]);' + #10 + 'end.', 'T,F');
   T('var through var TS', 'type TS = set of Byte;' + #10 + 'var x: TS;' + #10 + 'procedure Q(var z: TS);' + #10 + 'begin' + #10 + '  z := [2, 3];' + #10 + 'end;' + #10 + 'procedure P(var y: TS);' + #10 + 'begin' + #10 + '  Q(y);' +
     #10 + 'end;' + #10 + 'begin' + #10 + 'x := [1]; P(x); RB(3 in x);' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_200;
 begin
+{$ENDIF}
 {$IFNDEF UNICODE}
   T('value TC', 'type TC = set of Char;' + #10 + 'var x: TC;' + #10 + 'procedure P(y: TC);' + #10 + 'begin' + #10 + '  RB(''a'' in y);' + #10 + '  y := [''b''];' + #10 + '  RB(''a'' in y);' + #10 + 'end;' + #10 +
     'begin' + #10 + 'x := [''a'']; P(x); RB(''a'' in x);' + #10 + 'end.', 'T,F,T');
@@ -540,9 +544,11 @@ begin
   T('host function as a statement', 'begin' + #10 + 'Length(''a''); RI(1);' + #10 + 'end.', '1');
   T('name as result', 'function F: Integer;' + #10 + 'begin' + #10 + '  F := 5;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F);' + #10 + 'end.', '#C:ecIdentifierExpected@3:5');
   T('name as result of a parameterless call', 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  F := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(0));' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_300;
 begin
+{$ENDIF}
   T('result in a procedure', 'procedure P;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:3');
   T('result in main', 'begin' + #10 + 'Result := 1;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:1');
   T('a variable named result', 'var Result: Integer;' + #10 + 'begin' + #10 + 'Result := 1; RI(Result);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:5');
@@ -893,9 +899,11 @@ begin
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
     'var f: TF;' + #10 + 'function Later(x: Integer): Integer; forward;' + #10 + 'function Later(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 9;' + #10 + 'end;' + #10 + 'begin' + #10 +
     'f := @Later; RI(f(1));' + #10 + 'end.', '10');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_500;
 begin
+{$ENDIF}
   T('procedural recursive through a variable', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
@@ -1043,9 +1051,9 @@ end;
 procedure GenSec_lang_rout;
 begin
   GenSec_lang_rout_0;
-  GenSec_lang_rout_100;
-  GenSec_lang_rout_200;
-  GenSec_lang_rout_300;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_100;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_200;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_300;{$ENDIF}
   GenSec_lang_rout_400;
-  GenSec_lang_rout_500;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_500;{$ENDIF}
 end;

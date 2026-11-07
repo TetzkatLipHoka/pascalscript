@@ -27,9 +27,11 @@ begin
   T('cc0 Byte mod Byte', 'begin' + #10 + 'RI(Byte(1) mod Byte(7));' + #10 + 'end.', '1');
   T('cc1 Byte mod Byte', 'begin' + #10 + 'RI(Byte(255) mod Byte(7));' + #10 + 'end.', '3');
   T('vv Byte and Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a and b); a := 255; b := 7; RI(a and b); a := 7; b := 255; RI(a and b); a := 1; b := 255; RI(a and b);' + #10 + 'end.', '1,7,7,1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_1;
 begin
+{$ENDIF}
   T('cc0 Byte and Byte', 'begin' + #10 + 'RI(Byte(1) and Byte(7));' + #10 + 'end.', '1');
   T('cc1 Byte and Byte', 'begin' + #10 + 'RI(Byte(255) and Byte(7));' + #10 + 'end.', '7');
   T('vc Byte and Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a and Byte(7));' + #10 + 'end.', '7');
@@ -55,9 +57,11 @@ begin
   T('cv Byte = Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RB(Byte(255) = b);' + #10 + 'end.', 'F');
   T('vv Byte <> Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RB(a <> b); a := 255; b := 7; RB(a <> b); a := 7; b := 255; RB(a <> b); a := 1; b := 255; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Byte <> Byte', 'begin' + #10 + 'RB(Byte(1) <> Byte(7));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_2;
 begin
+{$ENDIF}
   T('cc1 Byte <> Byte', 'begin' + #10 + 'RB(Byte(255) <> Byte(7));' + #10 + 'end.', 'T');
   T('vv Byte < Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RB(a < b); a := 255; b := 7; RB(a < b); a := 7; b := 255; RB(a < b); a := 1; b := 255; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 Byte < Byte', 'begin' + #10 + 'RB(Byte(1) < Byte(7));' + #10 + 'end.', 'T');
@@ -83,9 +87,11 @@ begin
   T('cc1 Byte - ShortInt', 'begin' + #10 + 'RI(Byte(255) - ShortInt(-3));' + #10 + 'end.', '258');
   T('vc Byte - ShortInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - ShortInt(-3));' + #10 + 'end.', '258');
   T('cv Byte - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Byte(255) - b);' + #10 + 'end.', '258');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_3;
 begin
+{$ENDIF}
   T('vv Byte * ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a * b); a := 255; b := -3; RI(a * b); a := 7; b := 127; RI(a * b); a := 1; b := 127; RI(a * b);' + #10 + 'end.', '-3,-765,889,127');
   T('cc0 Byte * ShortInt', 'begin' + #10 + 'RI(Byte(1) * ShortInt(-3));' + #10 + 'end.', '-3');
   T('cc1 Byte * ShortInt', 'begin' + #10 + 'RI(Byte(255) * ShortInt(-3));' + #10 + 'end.', '-765');
@@ -139,9 +145,11 @@ begin
   T('cc0 Byte <= ShortInt', 'begin' + #10 + 'RB(Byte(1) <= ShortInt(-3));' + #10 + 'end.', 'F');
   T('cc1 Byte <= ShortInt', 'begin' + #10 + 'RB(Byte(255) <= ShortInt(-3));' + #10 + 'end.', 'F');
   T('vv Byte > ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB(a > b); a := 255; b := -3; RB(a > b); a := 7; b := 127; RB(a > b); a := 1; b := 127; RB(a > b);' + #10 + 'end.', 'T,T,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_5;
 begin
+{$ENDIF}
   T('cc0 Byte > ShortInt', 'begin' + #10 + 'RB(Byte(1) > ShortInt(-3));' + #10 + 'end.', 'T');
   T('cc1 Byte > ShortInt', 'begin' + #10 + 'RB(Byte(255) > ShortInt(-3));' + #10 + 'end.', 'T');
   T('vv Byte >= ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB(a >= b); a := 255; b := -3; RB(a >= b); a := 7; b := 127; RB(a >= b); a := 1; b := 127; RB(a >= b);' + #10 + 'end.', 'T,T,F,F');
@@ -167,9 +175,11 @@ begin
   T('cc0 Byte div Word', 'begin' + #10 + 'RI(Byte(1) div Word(300));' + #10 + 'end.', '0');
   T('cc1 Byte div Word', 'begin' + #10 + 'RI(Byte(255) div Word(300));' + #10 + 'end.', '0');
   T('vc Byte div Word', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a div Word(300));' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_6;
 begin
+{$ENDIF}
   T('cv Byte div Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Byte(255) div b);' + #10 + 'end.', '0');
   T('vv Byte mod Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a mod b); a := 255; b := 300; RI(a mod b); a := 7; b := 65535; RI(a mod b); a := 1; b := 65535; RI(a mod b);' + #10 + 'end.', '1,255,7,1');
   T('cc0 Byte mod Word', 'begin' + #10 + 'RI(Byte(1) mod Word(300));' + #10 + 'end.', '1');
@@ -195,9 +205,11 @@ begin
   T('cc1 Byte shr Word', 'begin' + #10 + 'RI(Byte(1) shr Word(3));' + #10 + 'end.', '0');
   T('vv Byte = Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RB(a = b); a := 255; b := 300; RB(a = b); a := 7; b := 65535; RB(a = b); a := 1; b := 65535; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Byte = Word', 'begin' + #10 + 'RB(Byte(1) = Word(300));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_7;
 begin
+{$ENDIF}
   T('cc1 Byte = Word', 'begin' + #10 + 'RB(Byte(255) = Word(300));' + #10 + 'end.', 'F');
   T('vc Byte = Word', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RB(a = Word(300));' + #10 + 'end.', 'F');
   T('cv Byte = Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RB(Byte(255) = b);' + #10 + 'end.', 'F');
@@ -251,9 +263,11 @@ begin
   T('vc Byte and SmallInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a and SmallInt(-300));' + #10 + 'end.', '212');
   T('cv Byte and SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Byte(255) and b);' + #10 + 'end.', '212');
   T('vv Byte or SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a or b); a := 255; b := -300; RI(a or b); a := 7; b := 32767; RI(a or b); a := 1; b := 32767; RI(a or b);' + #10 + 'end.', '-299,-257,32767,32767');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_9;
 begin
+{$ENDIF}
   T('cc0 Byte or SmallInt', 'begin' + #10 + 'RI(Byte(1) or SmallInt(-300));' + #10 + 'end.', '-299');
   T('cc1 Byte or SmallInt', 'begin' + #10 + 'RI(Byte(255) or SmallInt(-300));' + #10 + 'end.', '-257');
   T('vv Byte xor SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a xor b); a := 255; b := -300; RI(a xor b); a := 7; b := 32767; RI(a xor b); a := 1; b := 32767; RI(a xor b);' + #10 + 'end.', '-299,-469,32760,32766');
@@ -279,9 +293,11 @@ begin
   T('cc0 Byte < SmallInt', 'begin' + #10 + 'RB(Byte(1) < SmallInt(-300));' + #10 + 'end.', 'F');
   T('cc1 Byte < SmallInt', 'begin' + #10 + 'RB(Byte(255) < SmallInt(-300));' + #10 + 'end.', 'F');
   T('vc Byte < SmallInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RB(a < SmallInt(-300));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_10;
 begin
+{$ENDIF}
   T('cv Byte < SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RB(Byte(255) < b);' + #10 + 'end.', 'F');
   T('vv Byte <= SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RB(a <= b); a := 255; b := -300; RB(a <= b); a := 7; b := 32767; RB(a <= b); a := 1; b := 32767; RB(a <= b);' + #10 + 'end.', 'F,F,T,T');
   T('cc0 Byte <= SmallInt', 'begin' + #10 + 'RB(Byte(1) <= SmallInt(-300));' + #10 + 'end.', 'F');
@@ -310,9 +326,11 @@ begin
   T('cc1 Byte * Cardinal', 'begin' + #10 + 'RI(Byte(255) * Cardinal(100000));' + #10 + 'end.', '25500000');
   T('vc Byte * Cardinal', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * Cardinal(100000));' + #10 + 'end.', '25500000');
   T('cv Byte * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Byte(255) * b);' + #10 + 'end.', '25500000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_11;
 begin
+{$ENDIF}
   T('int slash Byte Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RB((a / b) = (a div b)); a := 255; b := 100000; RB((a / b) = (a div b)); a := 7; b := 100000; RB((a / b) = (a div b));' + #10 +
     'end.', 'T,T,T');
   T('vv Byte div Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a div b); a := 255; b := 100000; RI(a div b); a := 7; b := 4294967295; RI(a div b); a := 1; b := 4294967295; RI(a div b);' +
@@ -378,9 +396,11 @@ begin
     'end.', 'F,F,F,F');
   T('cc0 Byte >= Cardinal', 'begin' + #10 + 'RB(Byte(1) >= Cardinal(100000));' + #10 + 'end.', 'F');
   T('cc1 Byte >= Cardinal', 'begin' + #10 + 'RB(Byte(255) >= Cardinal(100000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_13;
 begin
+{$ENDIF}
   T('vv Byte + Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a + b); a := 255; b := -100000; RI(a + b); a := 7; b := 2147483647; RI(a + b); a := 1; b := 2147483647; RI(a + b);' + #10 +
     'end.', '-99999,-99745,-2147483642,-2147483648');
   T('cc0 Byte + Integer', 'begin' + #10 + 'RI(Byte(1) + Integer(-100000));' + #10 + 'end.', '-99999');
@@ -413,9 +433,11 @@ begin
   T('cc1 Byte mod Integer', 'begin' + #10 + 'RI(Byte(255) mod Integer(-100000));' + #10 + 'end.', '255');
   T('vv Byte and Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a and b); a := 255; b := -100000; RI(a and b); a := 7; b := 2147483647; RI(a and b); a := 1; b := 2147483647; RI(a and b);' +
     #10 + 'end.', '0,96,7,1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_14;
 begin
+{$ENDIF}
   T('cc0 Byte and Integer', 'begin' + #10 + 'RI(Byte(1) and Integer(-100000));' + #10 + 'end.', '0');
   T('cc1 Byte and Integer', 'begin' + #10 + 'RI(Byte(255) and Integer(-100000));' + #10 + 'end.', '96');
   T('vc Byte and Integer', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a and Integer(-100000));' + #10 + 'end.', '96');
@@ -445,9 +467,11 @@ begin
   T('vv Byte <> Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RB(a <> b); a := 255; b := -100000; RB(a <> b); a := 7; b := 2147483647; RB(a <> b); a := 1; b := 2147483647; RB(a <> b);' + #10 +
     'end.', 'T,T,T,T');
   T('cc0 Byte <> Integer', 'begin' + #10 + 'RB(Byte(1) <> Integer(-100000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_15;
 begin
+{$ENDIF}
   T('cc1 Byte <> Integer', 'begin' + #10 + 'RB(Byte(255) <> Integer(-100000));' + #10 + 'end.', 'T');
   T('vv Byte < Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RB(a < b); a := 255; b := -100000; RB(a < b); a := 7; b := 2147483647; RB(a < b); a := 1; b := 2147483647; RB(a < b);' + #10 +
     'end.', 'F,F,T,T');
@@ -514,9 +538,11 @@ begin
     'a := 1; b := 5000000000; RI(a xor b); a := 255; b := 5000000000; RI(a xor b); a := 7; b := 9223372036854775807; RI(a xor b); a := 1; b := 9223372036854775807; RI(a xor b);' + #10 + 'end.', '5000000001,5000000255,9223372036854775800,9223372036854775806');
   T('cc0 Byte xor Int64', 'begin' + #10 + 'RI(Byte(1) xor Int64(5000000000));' + #10 + 'end.', '5000000001');
   T('cc1 Byte xor Int64', 'begin' + #10 + 'RI(Byte(255) xor Int64(5000000000));' + #10 + 'end.', '5000000255');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_17;
 begin
+{$ENDIF}
   T('vv Byte shl Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
   T('cc0 Byte shl Int64', 'begin' + #10 + 'RI(Byte(255) shl Int64(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl Int64', 'begin' + #10 + 'RI(Byte(1) shl Int64(3));' + #10 + 'end.', '8');
@@ -547,9 +573,11 @@ begin
   T('cc1 Byte <= Int64', 'begin' + #10 + 'RB(Byte(255) <= Int64(5000000000));' + #10 + 'end.', 'T');
   T('vv Byte > Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RB(a > b); a := 255; b := 5000000000; RB(a > b); a := 7; b := 9223372036854775807; RB(a > b); a := 1; b := 9223372036854775807; RB(a > b);' + #10 + 'end.', 'F,F,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_18;
 begin
+{$ENDIF}
   T('cc0 Byte > Int64', 'begin' + #10 + 'RB(Byte(1) > Int64(5000000000));' + #10 + 'end.', 'F');
   T('cc1 Byte > Int64', 'begin' + #10 + 'RB(Byte(255) > Int64(5000000000));' + #10 + 'end.', 'F');
   T('vv Byte >= Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 +
@@ -609,9 +637,11 @@ begin
   T('cc0 Byte div UInt64', 'begin' + #10 + 'RI(Byte(1) div UInt64(5000000000));' + #10 + 'end.', '0');
   T('cc1 Byte div UInt64', 'begin' + #10 + 'RI(Byte(255) div UInt64(5000000000));' + #10 + 'end.', '0');
   T('vc Byte div UInt64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a div UInt64(5000000000));' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_19;
 begin
+{$ENDIF}
   T('cv Byte div UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) div b);' + #10 + 'end.', '0');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -748,9 +778,11 @@ begin
     'end.', 'T,T,T');
   T('vv Byte div NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a div b); a := 255; b := -100000; RI(a div b); a := 7; b := 2147483647; RI(a div b); a := 1; b := 2147483647; RI(a div b);' +
     #10 + 'end.', '0,0,0,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_21;
 begin
+{$ENDIF}
   T('vv Byte mod NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a mod b); a := 255; b := -100000; RI(a mod b); a := 7; b := 2147483647; RI(a mod b); a := 1; b := 2147483647; RI(a mod b);' +
     #10 + 'end.', '1,255,7,1');
   T('vv Byte and NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a and b); a := 255; b := -100000; RI(a and b); a := 7; b := 2147483647; RI(a and b); a := 1; b := 2147483647; RI(a and b);' +
@@ -786,9 +818,11 @@ begin
   T('vv Byte * Single', 'var a: Byte; b: Single;' + #10 + 'begin' + #10 + 'a := 200; b := 0.5; RF(a * b); a := 200; b := 0.5; RF(a * b); a := 200; b := 1024.5; RF(a * b); a := 200; b := 1024.5; RF(a * b);' + #10 + 'end.', '100,100,204900,204900');
   T('cc0 Byte * Single', 'begin' + #10 + 'RF(Byte(200) * Single(0.5));' + #10 + 'end.', '100');
   T('cc1 Byte * Single', 'begin' + #10 + 'RF(Byte(200) * Single(0.5));' + #10 + 'end.', '100');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_22;
 begin
+{$ENDIF}
   T('vc Byte * Single', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 200; RF(a * Single(0.5));' + #10 + 'end.', '100');
   T('cv Byte * Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RF(Byte(200) * b);' + #10 + 'end.', '100');
   T('vv Byte / Single', 'var a: Byte; b: Single;' + #10 + 'begin' + #10 + 'a := 200; b := 0.5; RF(a / b); a := 200; b := 0.5; RF(a / b); a := 200; b := 0.5; RF(a / b);' + #10 + 'end.', '400,400,400');
@@ -814,9 +848,11 @@ begin
   T('vc Byte = Single', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 200; RB(a = Single(0.5));' + #10 + 'end.', 'F');
   T('cv Byte = Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RB(Byte(200) = b);' + #10 + 'end.', 'F');
   T('vv Byte <> Single', 'var a: Byte; b: Single;' + #10 + 'begin' + #10 + 'a := 200; b := 0.5; RB(a <> b); a := 200; b := 0.5; RB(a <> b); a := 200; b := 1024.5; RB(a <> b); a := 200; b := 1024.5; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_23;
 begin
+{$ENDIF}
   T('cc0 Byte <> Single', 'begin' + #10 + 'RB(Byte(200) <> Single(0.5));' + #10 + 'end.', 'T');
   T('cc1 Byte <> Single', 'begin' + #10 + 'RB(Byte(200) <> Single(0.5));' + #10 + 'end.', 'T');
   T('vv Byte < Single', 'var a: Byte; b: Single;' + #10 + 'begin' + #10 + 'a := 200; b := 0.5; RB(a < b); a := 200; b := 0.5; RB(a < b); a := 200; b := 1024.5; RB(a < b); a := 200; b := 1024.5; RB(a < b);' + #10 + 'end.', 'F,F,T,T');
@@ -870,9 +906,11 @@ begin
   T('cc0 Byte shr Double', 'begin' + #10 + 'RF(Byte(255) shr Double(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
   T('vv Byte = Double', 'var a: Byte; b: Double;' + #10 + 'begin' + #10 + 'a := 1; b := 0.25; RB(a = b); a := 255; b := 0.25; RB(a = b); a := 7; b := 1048576.25; RB(a = b); a := 1; b := 1048576.25; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Byte = Double', 'begin' + #10 + 'RB(Byte(1) = Double(0.25));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_25;
 begin
+{$ENDIF}
   T('cc1 Byte = Double', 'begin' + #10 + 'RB(Byte(255) = Double(0.25));' + #10 + 'end.', 'F');
   T('vc Byte = Double', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RB(a = Double(0.25));' + #10 + 'end.', 'F');
   T('cv Byte = Double', 'var b: Double;' + #10 + 'begin' + #10 + 'b := 0.25; RB(Byte(255) = b);' + #10 + 'end.', 'F');
@@ -901,9 +939,11 @@ begin
   T('cc1 Byte + Extended', 'begin' + #10 + 'RF(Byte(255) + Extended(0.25));' + #10 + 'end.', '255.25');
   T('vc Byte + Extended', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RF(a + Extended(0.25));' + #10 + 'end.', '255.25');
   T('cv Byte + Extended', 'var b: Extended;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Byte(255) + b);' + #10 + 'end.', '255.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_26;
 begin
+{$ENDIF}
   T('vv Byte - Extended', 'var a: Byte; b: Extended;' + #10 + 'begin' + #10 + 'a := 1; b := 0.25; RF(a - b); a := 255; b := 0.25; RF(a - b); a := 7; b := 1048576.25; RF(a - b); a := 1; b := 1048576.25; RF(a - b);' + #10 + 'end.', '0.75,254.75,-1048569.25,-1048575.25');
   T('cc0 Byte - Extended', 'begin' + #10 + 'RF(Byte(1) - Extended(0.25));' + #10 + 'end.', '0.75');
   T('cc1 Byte - Extended', 'begin' + #10 + 'RF(Byte(255) - Extended(0.25));' + #10 + 'end.', '254.75');
@@ -929,9 +969,11 @@ begin
   T('cc0 Byte xor Extended', 'begin' + #10 + 'RF(Byte(8) xor Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Byte shl Extended', 'var a: Byte; b: Extended;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RF(a shl b); a := 1; b := 3; RF(a shl b); a := 7; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Byte shl Extended', 'begin' + #10 + 'RF(Byte(255) shl Extended(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_27;
 begin
+{$ENDIF}
   T('vv Byte shr Extended', 'var a: Byte; b: Extended;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RF(a shr b); a := 1; b := 3; RF(a shr b); a := 7; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Byte shr Extended', 'begin' + #10 + 'RF(Byte(255) shr Extended(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Byte = Extended', 'var a: Byte; b: Extended;' + #10 + 'begin' + #10 + 'a := 1; b := 0.25; RB(a = b); a := 255; b := 0.25; RB(a = b); a := 7; b := 1048576.25; RB(a = b); a := 1; b := 1048576.25; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
@@ -991,9 +1033,11 @@ begin
   T('cc0 Byte and Currency', 'begin' + #10 + 'RF(Byte(8) and Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Byte or Currency', 'var a: Byte; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('cc0 Byte or Currency', 'begin' + #10 + 'RF(Byte(8) or Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_29;
 begin
+{$ENDIF}
   T('vv Byte xor Currency', 'var a: Byte; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a xor b); a := 100; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Byte xor Currency', 'begin' + #10 + 'RF(Byte(8) xor Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Byte shl Currency', 'var a: Byte; b: Currency;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RF(a shl b); a := 1; b := 3; RF(a shl b); a := 7; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -1024,9 +1068,11 @@ begin
     'end.', 'T,T,F,F');
   T('cc0 Byte > Currency', 'begin' + #10 + 'RB(Byte(200) > Currency(0.25));' + #10 + 'end.', 'T');
   T('cc1 Byte > Currency', 'begin' + #10 + 'RB(Byte(200) > Currency(0.25));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_30;
 begin
+{$ENDIF}
   T('vv Byte >= Currency', 'var a: Byte; b: Currency;' + #10 + 'begin' + #10 + 'a := 200; b := 0.25; RB(a >= b); a := 200; b := 0.25; RB(a >= b); a := 200; b := 1048576.25; RB(a >= b); a := 200; b := 1048576.25; RB(a >= b);' + #10 +
     'end.', 'T,T,F,F');
   T('cc0 Byte >= Currency', 'begin' + #10 + 'RB(Byte(200) >= Currency(0.25));' + #10 + 'end.', 'T');
@@ -1053,9 +1099,11 @@ begin
   T('vc ShortInt div Byte', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a div Byte(7));' + #10 + 'end.', '18');
   T('cv ShortInt div Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(ShortInt(127) div b);' + #10 + 'end.', '18');
   T('vv ShortInt mod Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -128; b := 7; RI(a mod b); a := 127; b := 7; RI(a mod b); a := -3; b := 255; RI(a mod b); a := -128; b := 255; RI(a mod b);' + #10 + 'end.', '-2,1,-3,-128');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_31;
 begin
+{$ENDIF}
   T('cc0 ShortInt mod Byte', 'begin' + #10 + 'RI(ShortInt(-128) mod Byte(7));' + #10 + 'end.', '-2');
   T('cc1 ShortInt mod Byte', 'begin' + #10 + 'RI(ShortInt(127) mod Byte(7));' + #10 + 'end.', '1');
   T('vv ShortInt and Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -128; b := 7; RI(a and b); a := 127; b := 7; RI(a and b); a := -3; b := 255; RI(a and b); a := -128; b := 255; RI(a and b);' + #10 + 'end.', '0,7,253,128');
@@ -1109,9 +1157,11 @@ begin
   T('cv ShortInt + ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(ShortInt(127) + b);' + #10 + 'end.', '124');
   T('vv ShortInt - ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RI(a - b); a := 127; b := -3; RI(a - b); a := -3; b := 127; RI(a - b); a := -128; b := 127; RI(a - b);' + #10 + 'end.', '-125,130,-130,-255');
   T('cc0 ShortInt - ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) - ShortInt(-3));' + #10 + 'end.', '-125');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_33;
 begin
+{$ENDIF}
   T('cc1 ShortInt - ShortInt', 'begin' + #10 + 'RI(ShortInt(127) - ShortInt(-3));' + #10 + 'end.', '130');
   T('vc ShortInt - ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - ShortInt(-3));' + #10 + 'end.', '130');
   T('cv ShortInt - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(ShortInt(127) - b);' + #10 + 'end.', '130');
@@ -1138,9 +1188,11 @@ begin
   T('vv ShortInt or ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RI(a or b); a := 127; b := -3; RI(a or b); a := -3; b := 127; RI(a or b); a := -128; b := 127; RI(a or b);' + #10 + 'end.', '-3,-1,-1,-1');
   T('cc0 ShortInt or ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) or ShortInt(-3));' + #10 + 'end.', '-3');
   T('cc1 ShortInt or ShortInt', 'begin' + #10 + 'RI(ShortInt(127) or ShortInt(-3));' + #10 + 'end.', '-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_34;
 begin
+{$ENDIF}
   T('vv ShortInt xor ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RI(a xor b); a := 127; b := -3; RI(a xor b); a := -3; b := 127; RI(a xor b); a := -128; b := 127; RI(a xor b);' + #10 + 'end.', '125,-126,-126,-1');
   T('cc0 ShortInt xor ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) xor ShortInt(-3));' + #10 + 'end.', '125');
   T('cc1 ShortInt xor ShortInt', 'begin' + #10 + 'RI(ShortInt(127) xor ShortInt(-3));' + #10 + 'end.', '-126');
@@ -1166,9 +1218,11 @@ begin
   T('vc ShortInt < ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RB(a < ShortInt(-3));' + #10 + 'end.', 'F');
   T('cv ShortInt < ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RB(ShortInt(127) < b);' + #10 + 'end.', 'F');
   T('vv ShortInt <= ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RB(a <= b); a := 127; b := -3; RB(a <= b); a := -3; b := 127; RB(a <= b); a := -128; b := 127; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_35;
 begin
+{$ENDIF}
   T('cc0 ShortInt <= ShortInt', 'begin' + #10 + 'RB(ShortInt(-128) <= ShortInt(-3));' + #10 + 'end.', 'T');
   T('cc1 ShortInt <= ShortInt', 'begin' + #10 + 'RB(ShortInt(127) <= ShortInt(-3));' + #10 + 'end.', 'F');
   T('vv ShortInt > ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RB(a > b); a := 127; b := -3; RB(a > b); a := -3; b := 127; RB(a > b); a := -128; b := 127; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
@@ -1226,9 +1280,11 @@ begin
   T('cv ShortInt shl Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
   T('cc0 ShortInt shr Word', 'begin' + #10 + 'RI(ShortInt(127) shr Word(1));' + #10 + 'end.', '63');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_37;
 begin
+{$ENDIF}
   T('cc1 ShortInt shr Word', 'begin' + #10 + 'RI(ShortInt(-128) shr Word(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RB(a = b); a := 127; b := 300; RB(a = b); a := -3; b := 65535; RB(a = b); a := -128; b := 65535; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = Word', 'begin' + #10 + 'RB(ShortInt(-128) = Word(300));' + #10 + 'end.', 'F');
@@ -1254,9 +1310,11 @@ begin
   T('cc1 ShortInt >= Word', 'begin' + #10 + 'RB(ShortInt(127) >= Word(300));' + #10 + 'end.', 'F');
   T('vv ShortInt + SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a + b); a := 127; b := -300; RI(a + b); a := -3; b := 32767; RI(a + b); a := -128; b := 32767; RI(a + b);' + #10 + 'end.', '-428,-173,32764,32639');
   T('cc0 ShortInt + SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) + SmallInt(-300));' + #10 + 'end.', '-428');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_38;
 begin
+{$ENDIF}
   T('cc1 ShortInt + SmallInt', 'begin' + #10 + 'RI(ShortInt(127) + SmallInt(-300));' + #10 + 'end.', '-173');
   T('vc ShortInt + SmallInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + SmallInt(-300));' + #10 + 'end.', '-173');
   T('cv ShortInt + SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(ShortInt(127) + b);' + #10 + 'end.', '-173');
@@ -1286,9 +1344,11 @@ begin
     'end.', '-384,84,32765,32640');
   T('cc0 ShortInt and SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) and SmallInt(-300));' + #10 + 'end.', '-384');
   T('cc1 ShortInt and SmallInt', 'begin' + #10 + 'RI(ShortInt(127) and SmallInt(-300));' + #10 + 'end.', '84');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_39;
 begin
+{$ENDIF}
   T('vc ShortInt and SmallInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a and SmallInt(-300));' + #10 + 'end.', '84');
   T('cv ShortInt and SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(ShortInt(127) and b);' + #10 + 'end.', '84');
   T('vv ShortInt or SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a or b); a := 127; b := -300; RI(a or b); a := -3; b := 32767; RI(a or b); a := -128; b := 32767; RI(a or b);' + #10 +
@@ -1350,9 +1410,11 @@ begin
   T('vv ShortInt * Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -128; b := 100000; RI(a * b); a := 127; b := 100000; RI(a * b); a := -3; b := 4294967295; RI(a * b); a := -128; b := 4294967295; RI(a * b);' +
     #10 + 'end.', '-12800000,12700000,-12884901885,-549755813760');
   T('cc0 ShortInt * Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) * Cardinal(100000));' + #10 + 'end.', '-12800000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_41;
 begin
+{$ENDIF}
   T('cc1 ShortInt * Cardinal', 'begin' + #10 + 'RI(ShortInt(127) * Cardinal(100000));' + #10 + 'end.', '12700000');
   T('vc ShortInt * Cardinal', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * Cardinal(100000));' + #10 + 'end.', '12700000');
   T('cv ShortInt * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(ShortInt(127) * b);' + #10 + 'end.', '12700000');
@@ -1384,9 +1446,11 @@ begin
   T('cc1 ShortInt xor Cardinal', 'begin' + #10 + 'RI(ShortInt(127) xor Cardinal(100000));' + #10 + 'end.', '100063');
   T('vv ShortInt shl Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
   T('cc0 ShortInt shl Cardinal', 'begin' + #10 + 'RI(ShortInt(127) shl Cardinal(1));' + #10 + 'end.', '254');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_42;
 begin
+{$ENDIF}
   T('cc1 ShortInt shl Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) shl Cardinal(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl Cardinal', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl Cardinal(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
@@ -1417,9 +1481,11 @@ begin
     #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt > Cardinal', 'begin' + #10 + 'RB(ShortInt(-128) > Cardinal(100000));' + #10 + 'end.', 'F');
   T('cc1 ShortInt > Cardinal', 'begin' + #10 + 'RB(ShortInt(127) > Cardinal(100000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_43;
 begin
+{$ENDIF}
   T('vv ShortInt >= Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -128; b := 100000; RB(a >= b); a := 127; b := 100000; RB(a >= b); a := -3; b := 4294967295; RB(a >= b); a := -128; b := 4294967295; RB(a >= b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt >= Cardinal', 'begin' + #10 + 'RB(ShortInt(-128) >= Cardinal(100000));' + #10 + 'end.', 'F');
@@ -1484,9 +1550,11 @@ begin
   T('cc0 ShortInt = Integer', 'begin' + #10 + 'RB(ShortInt(-128) = Integer(-100000));' + #10 + 'end.', 'F');
   T('cc1 ShortInt = Integer', 'begin' + #10 + 'RB(ShortInt(127) = Integer(-100000));' + #10 + 'end.', 'F');
   T('vc ShortInt = Integer', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RB(a = Integer(-100000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_45;
 begin
+{$ENDIF}
   T('cv ShortInt = Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RB(ShortInt(127) = b);' + #10 + 'end.', 'F');
   T('vv ShortInt <> Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -128; b := -100000; RB(a <> b); a := 127; b := -100000; RB(a <> b); a := -3; b := 2147483647; RB(a <> b); a := -128; b := 2147483647; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
@@ -1519,9 +1587,11 @@ begin
   T('vv ShortInt - Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a - b); a := 127; b := 5000000000; RI(a - b); a := -3; b := 9223372036854775807; RI(a - b); a := -128; b := 9223372036854775807; RI(a - b);' + #10 + 'end.', '-5000000128,-4999999873,9223372036854775806,9223372036854775681');
   T('cc0 ShortInt - Int64', 'begin' + #10 + 'RI(ShortInt(-128) - Int64(5000000000));' + #10 + 'end.', '-5000000128');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_46;
 begin
+{$ENDIF}
   T('cc1 ShortInt - Int64', 'begin' + #10 + 'RI(ShortInt(127) - Int64(5000000000));' + #10 + 'end.', '-4999999873');
   T('vc ShortInt - Int64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - Int64(5000000000));' + #10 + 'end.', '-4999999873');
   T('cv ShortInt - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) - b);' + #10 + 'end.', '-4999999873');
@@ -1553,9 +1623,11 @@ begin
     'a := -128; b := 5000000000; RI(a or b); a := 127; b := 5000000000; RI(a or b); a := -3; b := 9223372036854775807; RI(a or b); a := -128; b := 9223372036854775807; RI(a or b);' + #10 + 'end.', '-128,5000000127,-1,-1');
   T('cc0 ShortInt or Int64', 'begin' + #10 + 'RI(ShortInt(-128) or Int64(5000000000));' + #10 + 'end.', '-128');
   T('cc1 ShortInt or Int64', 'begin' + #10 + 'RI(ShortInt(127) or Int64(5000000000));' + #10 + 'end.', '5000000127');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_47;
 begin
+{$ENDIF}
   T('vv ShortInt xor Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a xor b); a := 127; b := 5000000000; RI(a xor b); a := -3; b := 9223372036854775807; RI(a xor b); a := -128; b := 9223372036854775807; RI(a xor b);' + #10 + 'end.', '-5000000128,5000000127,-9223372036854775806,-9223372036854775681');
   T('cc0 ShortInt xor Int64', 'begin' + #10 + 'RI(ShortInt(-128) xor Int64(5000000000));' + #10 + 'end.', '-5000000128');
@@ -1655,9 +1727,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_49;
 begin
+{$ENDIF}
 {$IFNDEF VER300}
 {$IFDEF UNICODE}
   T('cc0 ShortInt div UInt64', 'begin' + #10 + 'RI(ShortInt(-128) div UInt64(5000000000));' + #10 + 'end.', '0');
@@ -1723,9 +1797,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 ShortInt shr UInt64', 'begin' + #10 + 'RI(ShortInt(127) shr UInt64(1));' + #10 + 'end.', '63');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_50;
 begin
+{$ENDIF}
   T('cc1 ShortInt shr UInt64', 'begin' + #10 + 'RI(ShortInt(-128) shr UInt64(3));' + #10 + 'end.', '536870896');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -1795,9 +1871,11 @@ begin
     'a := -128; b := -100000; RI(a + b); a := 127; b := -100000; RI(a + b); a := -3; b := 2147483647; RI(a + b); a := -128; b := 2147483647; RI(a + b);' + #10 + 'end.', '-100128,-99873,2147483644,2147483519');
   T('vv ShortInt - NativeInt', 'var a: ShortInt; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -128; b := -100000; RI(a - b); a := 127; b := -100000; RI(a - b); a := -3; b := 2147483647; RI(a - b); a := -128; b := 2147483647; RI(a - b);' + #10 + 'end.', {$IFDEF CPUX64}'99872,100127,-2147483650,-2147483775'{$ELSE}'99872,100127,2147483646,2147483521'{$ENDIF});
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_51;
 begin
+{$ENDIF}
   T('vv ShortInt * NativeInt', 'var a: ShortInt; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -128; b := -100000; RI(a * b); a := 127; b := -100000; RI(a * b); a := -3; b := 2147483647; RI(a * b); a := -128; b := 2147483647; RI(a * b);' + #10 + 'end.', {$IFDEF CPUX64}'12800000,-12700000,-6442450941,-274877906816'{$ELSE}'12800000,-12700000,-2147483645,128'{$ENDIF});
   T('int slash ShortInt NativeInt', 'var a: ShortInt; b: NativeInt;' + #10 + 'begin' + #10 +
@@ -1868,9 +1946,11 @@ begin
     'end.', 'F,F,F,F');
   T('cc0 ShortInt = Single', 'begin' + #10 + 'RB(ShortInt(-100) = Single(0.5));' + #10 + 'end.', 'F');
   T('cc1 ShortInt = Single', 'begin' + #10 + 'RB(ShortInt(-100) = Single(0.5));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_53;
 begin
+{$ENDIF}
   T('vc ShortInt = Single', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -100; RB(a = Single(0.5));' + #10 + 'end.', 'F');
   T('cv ShortInt = Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RB(ShortInt(-100) = b);' + #10 + 'end.', 'F');
   T('vv ShortInt <> Single', 'var a: ShortInt; b: Single;' + #10 + 'begin' + #10 + 'a := -100; b := 0.5; RB(a <> b); a := -100; b := 0.5; RB(a <> b); a := -100; b := 1024.5; RB(a <> b); a := -100; b := 1024.5; RB(a <> b);' + #10 +
@@ -1903,9 +1983,11 @@ begin
   T('cv ShortInt + Double', 'var b: Double;' + #10 + 'begin' + #10 + 'b := 0.25; RF(ShortInt(127) + b);' + #10 + 'end.', '127.25');
   T('vv ShortInt - Double', 'var a: ShortInt; b: Double;' + #10 + 'begin' + #10 + 'a := -128; b := 0.25; RF(a - b); a := 127; b := 0.25; RF(a - b); a := -3; b := 1048576.25; RF(a - b); a := -128; b := 1048576.25; RF(a - b);' + #10 +
     'end.', '-128.25,126.75,-1048579.25,-1048704.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_54;
 begin
+{$ENDIF}
   T('cc0 ShortInt - Double', 'begin' + #10 + 'RF(ShortInt(-128) - Double(0.25));' + #10 + 'end.', '-128.25');
   T('cc1 ShortInt - Double', 'begin' + #10 + 'RF(ShortInt(127) - Double(0.25));' + #10 + 'end.', '126.75');
   T('vc ShortInt - Double', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RF(a - Double(0.25));' + #10 + 'end.', '126.75');
@@ -1932,9 +2014,11 @@ begin
   T('vv ShortInt shl Double', 'var a: ShortInt; b: Double;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RF(a shl b); a := -128; b := 3; RF(a shl b); a := -3; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 ShortInt shl Double', 'begin' + #10 + 'RF(ShortInt(127) shl Double(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv ShortInt shr Double', 'var a: ShortInt; b: Double;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RF(a shr b); a := -128; b := 3; RF(a shr b); a := -3; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_55;
 begin
+{$ENDIF}
   T('cc0 ShortInt shr Double', 'begin' + #10 + 'RF(ShortInt(127) shr Double(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv ShortInt = Double', 'var a: ShortInt; b: Double;' + #10 + 'begin' + #10 + 'a := -128; b := 0.25; RB(a = b); a := 127; b := 0.25; RB(a = b); a := -3; b := 1048576.25; RB(a = b); a := -128; b := 1048576.25; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
@@ -1997,9 +2081,11 @@ begin
   T('vv ShortInt or Extended', 'var a: ShortInt; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('cc0 ShortInt or Extended', 'begin' + #10 + 'RF(ShortInt(8) or Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('vv ShortInt xor Extended', 'var a: ShortInt; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a xor b); a := 100; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_57;
 begin
+{$ENDIF}
   T('cc0 ShortInt xor Extended', 'begin' + #10 + 'RF(ShortInt(8) xor Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
   T('vv ShortInt shl Extended', 'var a: ShortInt; b: Extended;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RF(a shl b); a := -128; b := 3; RF(a shl b); a := -3; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 ShortInt shl Extended', 'begin' + #10 + 'RF(ShortInt(127) shl Extended(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
@@ -2031,9 +2117,11 @@ begin
   T('cc1 ShortInt > Extended', 'begin' + #10 + 'RB(ShortInt(127) > Extended(0.25));' + #10 + 'end.', 'T');
   T('vv ShortInt >= Extended', 'var a: ShortInt; b: Extended;' + #10 + 'begin' + #10 + 'a := -128; b := 0.25; RB(a >= b); a := 127; b := 0.25; RB(a >= b); a := -3; b := 1048576.25; RB(a >= b); a := -128; b := 1048576.25; RB(a >= b);' +
     #10 + 'end.', 'F,T,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_58;
 begin
+{$ENDIF}
   T('cc0 ShortInt >= Extended', 'begin' + #10 + 'RB(ShortInt(-128) >= Extended(0.25));' + #10 + 'end.', 'F');
   T('cc1 ShortInt >= Extended', 'begin' + #10 + 'RB(ShortInt(127) >= Extended(0.25));' + #10 + 'end.', 'T');
   T('vv ShortInt + Currency', 'var a: ShortInt; b: Currency;' + #10 + 'begin' + #10 + 'a := -100; b := 0.25; RF(a + b); a := -100; b := 0.25; RF(a + b); a := -100; b := 1048576.25; RF(a + b); a := -100; b := 1048576.25; RF(a + b);' +
@@ -2062,9 +2150,11 @@ begin
   T('vv ShortInt mod Currency', 'var a: ShortInt; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 ShortInt mod Currency', 'begin' + #10 + 'RF(ShortInt(8) mod Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
   T('vv ShortInt and Currency', 'var a: ShortInt; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_59;
 begin
+{$ENDIF}
   T('cc0 ShortInt and Currency', 'begin' + #10 + 'RF(ShortInt(8) and Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
   T('vv ShortInt or Currency', 'var a: ShortInt; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('cc0 ShortInt or Currency', 'begin' + #10 + 'RF(ShortInt(8) or Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
@@ -2124,9 +2214,11 @@ begin
   T('vv Word div Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a div b); a := 65535; b := 7; RI(a div b); a := 300; b := 255; RI(a div b); a := 1; b := 255; RI(a div b);' + #10 + 'end.', '0,9362,1,0');
   T('cc0 Word div Byte', 'begin' + #10 + 'RI(Word(1) div Byte(7));' + #10 + 'end.', '0');
   T('cc1 Word div Byte', 'begin' + #10 + 'RI(Word(65535) div Byte(7));' + #10 + 'end.', '9362');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_61;
 begin
+{$ENDIF}
   T('vc Word div Byte', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a div Byte(7));' + #10 + 'end.', '9362');
   T('cv Word div Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Word(65535) div b);' + #10 + 'end.', '9362');
   T('vv Word mod Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a mod b); a := 65535; b := 7; RI(a mod b); a := 300; b := 255; RI(a mod b); a := 1; b := 255; RI(a mod b);' + #10 + 'end.', '1,1,45,1');
@@ -2152,9 +2244,11 @@ begin
   T('cc0 Word shr Byte', 'begin' + #10 + 'RI(Word(65535) shr Byte(1));' + #10 + 'end.', '32767');
   T('cc1 Word shr Byte', 'begin' + #10 + 'RI(Word(1) shr Byte(3));' + #10 + 'end.', '0');
   T('vv Word = Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RB(a = b); a := 65535; b := 7; RB(a = b); a := 300; b := 255; RB(a = b); a := 1; b := 255; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_62;
 begin
+{$ENDIF}
   T('cc0 Word = Byte', 'begin' + #10 + 'RB(Word(1) = Byte(7));' + #10 + 'end.', 'F');
   T('cc1 Word = Byte', 'begin' + #10 + 'RB(Word(65535) = Byte(7));' + #10 + 'end.', 'F');
   T('vc Word = Byte', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RB(a = Byte(7));' + #10 + 'end.', 'F');
@@ -2180,9 +2274,11 @@ begin
   T('cc0 Word + ShortInt', 'begin' + #10 + 'RI(Word(1) + ShortInt(-3));' + #10 + 'end.', '-2');
   T('cc1 Word + ShortInt', 'begin' + #10 + 'RI(Word(65535) + ShortInt(-3));' + #10 + 'end.', '65532');
   T('vc Word + ShortInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + ShortInt(-3));' + #10 + 'end.', '65532');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_63;
 begin
+{$ENDIF}
   T('cv Word + ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Word(65535) + b);' + #10 + 'end.', '65532');
   T('vv Word - ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a - b); a := 65535; b := -3; RI(a - b); a := 300; b := 127; RI(a - b); a := 1; b := 127; RI(a - b);' + #10 + 'end.', '4,65538,173,-126');
   T('cc0 Word - ShortInt', 'begin' + #10 + 'RI(Word(1) - ShortInt(-3));' + #10 + 'end.', '4');
@@ -2236,9 +2332,11 @@ begin
   T('vv Word < ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB(a < b); a := 65535; b := -3; RB(a < b); a := 300; b := 127; RB(a < b); a := 1; b := 127; RB(a < b);' + #10 + 'end.', 'F,F,F,T');
   T('cc0 Word < ShortInt', 'begin' + #10 + 'RB(Word(1) < ShortInt(-3));' + #10 + 'end.', 'F');
   T('cc1 Word < ShortInt', 'begin' + #10 + 'RB(Word(65535) < ShortInt(-3));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_65;
 begin
+{$ENDIF}
   T('vc Word < ShortInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RB(a < ShortInt(-3));' + #10 + 'end.', 'F');
   T('cv Word < ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RB(Word(65535) < b);' + #10 + 'end.', 'F');
   T('vv Word <= ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB(a <= b); a := 65535; b := -3; RB(a <= b); a := 300; b := 127; RB(a <= b); a := 1; b := 127; RB(a <= b);' + #10 + 'end.', 'F,F,F,T');
@@ -2264,9 +2362,11 @@ begin
   T('cc0 Word * Word', 'begin' + #10 + 'RI(Word(1) * Word(300));' + #10 + 'end.', '300');
   T('cc1 Word * Word', 'begin' + #10 + 'RI(Word(65535) * Word(300));' + #10 + 'end.', '19660500');
   T('vc Word * Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * Word(300));' + #10 + 'end.', '19660500');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_66;
 begin
+{$ENDIF}
   T('cv Word * Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Word(65535) * b);' + #10 + 'end.', '19660500');
   T('int slash Word Word', 'var a: Word; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RB((a / b) = (a div b)); a := 65535; b := 300; RB((a / b) = (a div b)); a := 300; b := 300; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
   T('vv Word div Word', 'var a: Word; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a div b); a := 65535; b := 300; RI(a div b); a := 300; b := 65535; RI(a div b); a := 1; b := 65535; RI(a div b);' + #10 + 'end.', '0,218,0,0');
@@ -2292,9 +2392,11 @@ begin
   T('cc0 Word shl Word', 'begin' + #10 + 'RI(Word(65535) shl Word(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl Word', 'begin' + #10 + 'RI(Word(1) shl Word(3));' + #10 + 'end.', '8');
   T('vc Word shl Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Word(3));' + #10 + 'end.', '8');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_67;
 begin
+{$ENDIF}
   T('cv Word shl Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 3; RI(Word(1) shl b);' + #10 + 'end.', '8');
   T('vv Word shr Word', 'var a: Word; b: Word;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shr b); a := 1; b := 3; RI(a shr b); a := 300; b := 31; RI(a shr b);' + #10 + 'end.', '32767,0,0');
   T('cc0 Word shr Word', 'begin' + #10 + 'RI(Word(65535) shr Word(1));' + #10 + 'end.', '32767');
@@ -2351,9 +2453,11 @@ begin
     'end.', '1,135,300,1');
   T('cc0 Word mod SmallInt', 'begin' + #10 + 'RI(Word(1) mod SmallInt(-300));' + #10 + 'end.', '1');
   T('cc1 Word mod SmallInt', 'begin' + #10 + 'RI(Word(65535) mod SmallInt(-300));' + #10 + 'end.', '135');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_69;
 begin
+{$ENDIF}
   T('vv Word and SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a and b); a := 65535; b := -300; RI(a and b); a := 300; b := 32767; RI(a and b); a := 1; b := 32767; RI(a and b);' + #10 +
     'end.', '0,65236,300,1');
   T('cc0 Word and SmallInt', 'begin' + #10 + 'RI(Word(1) and SmallInt(-300));' + #10 + 'end.', '0');
@@ -2381,9 +2485,11 @@ begin
   T('vc Word = SmallInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RB(a = SmallInt(-300));' + #10 + 'end.', 'F');
   T('cv Word = SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RB(Word(65535) = b);' + #10 + 'end.', 'F');
   T('vv Word <> SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RB(a <> b); a := 65535; b := -300; RB(a <> b); a := 300; b := 32767; RB(a <> b); a := 1; b := 32767; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_70;
 begin
+{$ENDIF}
   T('cc0 Word <> SmallInt', 'begin' + #10 + 'RB(Word(1) <> SmallInt(-300));' + #10 + 'end.', 'T');
   T('cc1 Word <> SmallInt', 'begin' + #10 + 'RB(Word(65535) <> SmallInt(-300));' + #10 + 'end.', 'T');
   T('vv Word < SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RB(a < b); a := 65535; b := -300; RB(a < b); a := 300; b := 32767; RB(a < b); a := 1; b := 32767; RB(a < b);' + #10 + 'end.', 'F,F,T,T');
@@ -2411,9 +2517,11 @@ begin
   T('cc0 Word - Cardinal', 'begin' + #10 + 'RI(Word(1) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:30');
   T('cc1 Word - Cardinal', 'begin' + #10 + 'RI(Word(65535) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:34');
   T('vc Word - Cardinal', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - Cardinal(100000));' + #10 + 'end.', '4294932831');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_71;
 begin
+{$ENDIF}
   T('cv Word - Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Word(65535) - b);' + #10 + 'end.', '4294932831');
   T('vv Word * Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a * b); a := 65535; b := 100000; RI(a * b); a := 300; b := 4294967295; RI(a * b); a := 1; b := 4294967295; RI(a * b);' + #10 +
     'end.', '100000,2258532704,4294966996,4294967295');
@@ -2478,9 +2586,11 @@ begin
     #10 + 'end.', 'T,T,T,T');
   T('cc0 Word <= Cardinal', 'begin' + #10 + 'RB(Word(1) <= Cardinal(100000));' + #10 + 'end.', 'T');
   T('cc1 Word <= Cardinal', 'begin' + #10 + 'RB(Word(65535) <= Cardinal(100000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_73;
 begin
+{$ENDIF}
   T('vv Word > Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RB(a > b); a := 65535; b := 100000; RB(a > b); a := 300; b := 4294967295; RB(a > b); a := 1; b := 4294967295; RB(a > b);' + #10 +
     'end.', 'F,F,F,F');
   T('cc0 Word > Cardinal', 'begin' + #10 + 'RB(Word(1) > Cardinal(100000));' + #10 + 'end.', 'F');
@@ -2513,9 +2623,11 @@ begin
     'a := 1; b := -100000; RI(a div b); a := 65535; b := -100000; RI(a div b); a := 300; b := 2147483647; RI(a div b); a := 1; b := 2147483647; RI(a div b);' + #10 + 'end.', '0,0,0,0');
   T('cc0 Word div Integer', 'begin' + #10 + 'RI(Word(1) div Integer(-100000));' + #10 + 'end.', '0');
   T('cc1 Word div Integer', 'begin' + #10 + 'RI(Word(65535) div Integer(-100000));' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_74;
 begin
+{$ENDIF}
   T('vc Word div Integer', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a div Integer(-100000));' + #10 + 'end.', '0');
   T('cv Word div Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Word(65535) div b);' + #10 + 'end.', '0');
   T('vv Word mod Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 +
@@ -2546,9 +2658,11 @@ begin
   T('cc1 Word shr Integer', 'begin' + #10 + 'RI(Word(1) shr Integer(3));' + #10 + 'end.', '0');
   T('vv Word = Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RB(a = b); a := 65535; b := -100000; RB(a = b); a := 300; b := 2147483647; RB(a = b); a := 1; b := 2147483647; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_75;
 begin
+{$ENDIF}
   T('cc0 Word = Integer', 'begin' + #10 + 'RB(Word(1) = Integer(-100000));' + #10 + 'end.', 'F');
   T('cc1 Word = Integer', 'begin' + #10 + 'RB(Word(65535) = Integer(-100000));' + #10 + 'end.', 'F');
   T('vc Word = Integer', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RB(a = Integer(-100000));' + #10 + 'end.', 'F');
@@ -2614,9 +2728,11 @@ begin
   T('cc1 Word and Int64', 'begin' + #10 + 'RI(Word(65535) and Int64(5000000000));' + #10 + 'end.', '61952');
   T('vc Word and Int64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a and Int64(5000000000));' + #10 + 'end.', '61952');
   T('cv Word and Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Word(65535) and b);' + #10 + 'end.', '61952');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_77;
 begin
+{$ENDIF}
   T('vv Word or Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a or b); a := 65535; b := 5000000000; RI(a or b); a := 300; b := 9223372036854775807; RI(a or b); a := 1; b := 9223372036854775807; RI(a or b);' + #10 + 'end.', '5000000001,5000003583,9223372036854775807,9223372036854775807');
   T('cc0 Word or Int64', 'begin' + #10 + 'RI(Word(1) or Int64(5000000000));' + #10 + 'end.', '5000000001');
@@ -2647,9 +2763,11 @@ begin
     'a := 1; b := 5000000000; RB(a < b); a := 65535; b := 5000000000; RB(a < b); a := 300; b := 9223372036854775807; RB(a < b); a := 1; b := 9223372036854775807; RB(a < b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Word < Int64', 'begin' + #10 + 'RB(Word(1) < Int64(5000000000));' + #10 + 'end.', 'T');
   T('cc1 Word < Int64', 'begin' + #10 + 'RB(Word(65535) < Int64(5000000000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_78;
 begin
+{$ENDIF}
   T('vc Word < Int64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RB(a < Int64(5000000000));' + #10 + 'end.', 'T');
   T('cv Word < Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RB(Word(65535) < b);' + #10 + 'end.', 'T');
   T('vv Word <= Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
@@ -2699,9 +2817,11 @@ begin
   T('cc0 Word * UInt64', 'begin' + #10 + 'RI(Word(1) * UInt64(5000000000));' + #10 + 'end.', '5000000000');
   T('cc1 Word * UInt64', 'begin' + #10 + 'RI(Word(65535) * UInt64(5000000000));' + #10 + 'end.', '327675000000000');
   T('vc Word * UInt64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * UInt64(5000000000));' + #10 + 'end.', '327675000000000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_79;
 begin
+{$ENDIF}
   T('cv Word * UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Word(65535) * b);' + #10 + 'end.', '327675000000000');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -2845,9 +2965,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 Word >= UInt64', 'begin' + #10 + 'RB(Word(1) >= UInt64(5000000000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_81;
 begin
+{$ENDIF}
   T('cc1 Word >= UInt64', 'begin' + #10 + 'RB(Word(65535) >= UInt64(5000000000));' + #10 + 'end.', 'F');
   T('vv Word + NativeInt', 'var a: Word; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a + b); a := 65535; b := -100000; RI(a + b); a := 300; b := 2147483647; RI(a + b); a := 1; b := 2147483647; RI(a + b);' +
     #10 + 'end.', {$IFDEF CPUX64}'-99999,-34465,2147483947,2147483648'{$ELSE}'-99999,-34465,-2147483349,-2147483648'{$ENDIF});
@@ -2888,9 +3010,11 @@ begin
   T('cv Word + Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RF(Word(1000) + b);' + #10 + 'end.', '1000.5');
   T('vv Word - Single', 'var a: Word; b: Single;' + #10 + 'begin' + #10 + 'a := 1000; b := 0.5; RF(a - b); a := 1000; b := 0.5; RF(a - b); a := 1000; b := 1024.5; RF(a - b); a := 1000; b := 1024.5; RF(a - b);' + #10 + 'end.', '999.5,999.5,-24.5,-24.5');
   T('cc0 Word - Single', 'begin' + #10 + 'RF(Word(1000) - Single(0.5));' + #10 + 'end.', '999.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_82;
 begin
+{$ENDIF}
   T('cc1 Word - Single', 'begin' + #10 + 'RF(Word(1000) - Single(0.5));' + #10 + 'end.', '999.5');
   T('vc Word - Single', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1000; RF(a - Single(0.5));' + #10 + 'end.', '999.5');
   T('cv Word - Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RF(Word(1000) - b);' + #10 + 'end.', '999.5');
@@ -2916,9 +3040,11 @@ begin
   T('cc0 Word shl Single', 'begin' + #10 + 'RF(Word(65535) shl Single(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Word shr Single', 'var a: Word; b: Single;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RF(a shr b); a := 1; b := 3; RF(a shr b); a := 300; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('cc0 Word shr Single', 'begin' + #10 + 'RF(Word(65535) shr Single(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_83;
 begin
+{$ENDIF}
   T('vv Word = Single', 'var a: Word; b: Single;' + #10 + 'begin' + #10 + 'a := 1000; b := 0.5; RB(a = b); a := 1000; b := 0.5; RB(a = b); a := 1000; b := 1024.5; RB(a = b); a := 1000; b := 1024.5; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Word = Single', 'begin' + #10 + 'RB(Word(1000) = Single(0.5));' + #10 + 'end.', 'F');
   T('cc1 Word = Single', 'begin' + #10 + 'RB(Word(1000) = Single(0.5));' + #10 + 'end.', 'F');
@@ -2978,9 +3104,11 @@ begin
   T('cc0 Word or Double', 'begin' + #10 + 'RF(Word(8) or Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('vv Word xor Double', 'var a: Word; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a xor b); a := 100; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Word xor Double', 'begin' + #10 + 'RF(Word(8) xor Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_85;
 begin
+{$ENDIF}
   T('vv Word shl Double', 'var a: Word; b: Double;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RF(a shl b); a := 1; b := 3; RF(a shl b); a := 300; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('cc0 Word shl Double', 'begin' + #10 + 'RF(Word(65535) shl Double(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Word shr Double', 'var a: Word; b: Double;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RF(a shr b); a := 1; b := 3; RF(a shr b); a := 300; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
@@ -3012,9 +3140,11 @@ begin
   T('vv Word >= Double', 'var a: Word; b: Double;' + #10 + 'begin' + #10 + 'a := 1; b := 0.25; RB(a >= b); a := 65535; b := 0.25; RB(a >= b); a := 300; b := 1048576.25; RB(a >= b); a := 1; b := 1048576.25; RB(a >= b);' + #10 +
     'end.', 'T,T,F,F');
   T('cc0 Word >= Double', 'begin' + #10 + 'RB(Word(1) >= Double(0.25));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_86;
 begin
+{$ENDIF}
   T('cc1 Word >= Double', 'begin' + #10 + 'RB(Word(65535) >= Double(0.25));' + #10 + 'end.', 'T');
   T('vv Word + Extended', 'var a: Word; b: Extended;' + #10 + 'begin' + #10 + 'a := 1; b := 0.25; RF(a + b); a := 65535; b := 0.25; RF(a + b); a := 300; b := 1048576.25; RF(a + b); a := 1; b := 1048576.25; RF(a + b);' + #10 +
     'end.', '1.25,65535.25,1048876.25,1048577.25');
@@ -3043,9 +3173,11 @@ begin
   T('cc0 Word mod Extended', 'begin' + #10 + 'RF(Word(8) mod Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Word and Extended', 'var a: Word; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Word and Extended', 'begin' + #10 + 'RF(Word(8) and Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_87;
 begin
+{$ENDIF}
   T('vv Word or Extended', 'var a: Word; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('cc0 Word or Extended', 'begin' + #10 + 'RF(Word(8) or Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('vv Word xor Extended', 'var a: Word; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a xor b); a := 100; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -3108,9 +3240,11 @@ begin
   T('cc1 Word / Currency', 'begin' + #10 + 'RF(Word(1000) / Currency(0.5));' + #10 + 'end.', '2000');
   T('vv Word div Currency', 'var a: Word; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);' + #10 + 'end.', '16,200');
   T('cc0 Word div Currency', 'begin' + #10 + 'RF(Word(8) div Currency(0.5));' + #10 + 'end.', '16');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_89;
 begin
+{$ENDIF}
   T('vv Word mod Currency', 'var a: Word; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Word mod Currency', 'begin' + #10 + 'RF(Word(8) mod Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Word and Currency', 'var a: Word; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -3139,9 +3273,11 @@ begin
   T('cc1 Word < Currency', 'begin' + #10 + 'RB(Word(1000) < Currency(0.25));' + #10 + 'end.', 'F');
   T('vc Word < Currency', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1000; RB(a < Currency(0.25));' + #10 + 'end.', 'F');
   T('cv Word < Currency', 'var b: Currency;' + #10 + 'begin' + #10 + 'b := 0.25; RB(Word(1000) < b);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_90;
 begin
+{$ENDIF}
   T('vv Word <= Currency', 'var a: Word; b: Currency;' + #10 + 'begin' + #10 + 'a := 1000; b := 0.25; RB(a <= b); a := 1000; b := 0.25; RB(a <= b); a := 1000; b := 1048576.25; RB(a <= b); a := 1000; b := 1048576.25; RB(a <= b);' +
     #10 + 'end.', 'F,F,T,T');
   T('cc0 Word <= Currency', 'begin' + #10 + 'RB(Word(1000) <= Currency(0.25));' + #10 + 'end.', 'F');
@@ -3170,9 +3306,11 @@ begin
   T('vc SmallInt * Byte', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * Byte(7));' + #10 + 'end.', '229369');
   T('cv SmallInt * Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(SmallInt(32767) * b);' + #10 + 'end.', '229369');
   T('int slash SmallInt Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -32768; b := 7; RB((a / b) = (a div b)); a := 32767; b := 7; RB((a / b) = (a div b)); a := -300; b := 7; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_91;
 begin
+{$ENDIF}
   T('vv SmallInt div Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -32768; b := 7; RI(a div b); a := 32767; b := 7; RI(a div b); a := -300; b := 255; RI(a div b); a := -32768; b := 255; RI(a div b);' + #10 +
     'end.', '-4681,4681,-1,-128');
   T('cc0 SmallInt div Byte', 'begin' + #10 + 'RI(SmallInt(-32768) div Byte(7));' + #10 + 'end.', '-4681');
@@ -3230,9 +3368,11 @@ begin
   T('cc0 SmallInt >= Byte', 'begin' + #10 + 'RB(SmallInt(-32768) >= Byte(7));' + #10 + 'end.', 'F');
   T('cc1 SmallInt >= Byte', 'begin' + #10 + 'RB(SmallInt(32767) >= Byte(7));' + #10 + 'end.', 'T');
   T('vv SmallInt + ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -3; RI(a + b); a := 32767; b := -3; RI(a + b); a := -300; b := 127; RI(a + b); a := -32768; b := 127; RI(a + b);' + #10 + 'end.', '-32771,32764,-173,-32641');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_93;
 begin
+{$ENDIF}
   T('cc0 SmallInt + ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) + ShortInt(-3));' + #10 + 'end.', '-32771');
   T('cc1 SmallInt + ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) + ShortInt(-3));' + #10 + 'end.', '32764');
   T('vc SmallInt + ShortInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + ShortInt(-3));' + #10 + 'end.', '32764');
@@ -3262,9 +3402,11 @@ begin
   T('vv SmallInt and ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -3; RI(a and b); a := 32767; b := -3; RI(a and b); a := -300; b := 127; RI(a and b); a := -32768; b := 127; RI(a and b);' + #10 +
     'end.', '-32768,32765,84,0');
   T('cc0 SmallInt and ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) and ShortInt(-3));' + #10 + 'end.', '-32768');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_94;
 begin
+{$ENDIF}
   T('cc1 SmallInt and ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) and ShortInt(-3));' + #10 + 'end.', '32765');
   T('vc SmallInt and ShortInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a and ShortInt(-3));' + #10 + 'end.', '32765');
   T('cv SmallInt and ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(SmallInt(32767) and b);' + #10 + 'end.', '32765');
@@ -3293,9 +3435,11 @@ begin
     'end.', 'T,T,T,T');
   T('cc0 SmallInt <> ShortInt', 'begin' + #10 + 'RB(SmallInt(-32768) <> ShortInt(-3));' + #10 + 'end.', 'T');
   T('cc1 SmallInt <> ShortInt', 'begin' + #10 + 'RB(SmallInt(32767) <> ShortInt(-3));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_95;
 begin
+{$ENDIF}
   T('vv SmallInt < ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -3; RB(a < b); a := 32767; b := -3; RB(a < b); a := -300; b := 127; RB(a < b); a := -32768; b := 127; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 SmallInt < ShortInt', 'begin' + #10 + 'RB(SmallInt(-32768) < ShortInt(-3));' + #10 + 'end.', 'T');
   T('cc1 SmallInt < ShortInt', 'begin' + #10 + 'RB(SmallInt(32767) < ShortInt(-3));' + #10 + 'end.', 'F');
@@ -3360,9 +3504,11 @@ begin
   T('cc0 SmallInt xor Word', 'begin' + #10 + 'RI(SmallInt(-32768) xor Word(300));' + #10 + 'end.', '-32468');
   T('cc1 SmallInt xor Word', 'begin' + #10 + 'RI(SmallInt(32767) xor Word(300));' + #10 + 'end.', '32467');
   T('vv SmallInt shl Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_97;
 begin
+{$ENDIF}
   T('cc0 SmallInt shl Word', 'begin' + #10 + 'RI(SmallInt(32767) shl Word(1));' + #10 + 'end.', '65534');
   T('cc1 SmallInt shl Word', 'begin' + #10 + 'RI(SmallInt(-32768) shl Word(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl Word', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl Word(3));' + #10 + 'end.', '-262144');
@@ -3393,9 +3539,11 @@ begin
   T('vv SmallInt > Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := -32768; b := 300; RB(a > b); a := 32767; b := 300; RB(a > b); a := -300; b := 65535; RB(a > b); a := -32768; b := 65535; RB(a > b);' + #10 +
     'end.', 'F,T,F,F');
   T('cc0 SmallInt > Word', 'begin' + #10 + 'RB(SmallInt(-32768) > Word(300));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_98;
 begin
+{$ENDIF}
   T('cc1 SmallInt > Word', 'begin' + #10 + 'RB(SmallInt(32767) > Word(300));' + #10 + 'end.', 'T');
   T('vv SmallInt >= Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := -32768; b := 300; RB(a >= b); a := 32767; b := 300; RB(a >= b); a := -300; b := 65535; RB(a >= b); a := -32768; b := 65535; RB(a >= b);' + #10 +
     'end.', 'F,T,F,F');
@@ -3427,9 +3575,11 @@ begin
   T('cc1 SmallInt div SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) div SmallInt(-300));' + #10 + 'end.', '-109');
   T('vc SmallInt div SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a div SmallInt(-300));' + #10 + 'end.', '-109');
   T('cv SmallInt div SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(SmallInt(32767) div b);' + #10 + 'end.', '-109');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_99;
 begin
+{$ENDIF}
   T('vv SmallInt mod SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 +
     'a := -32768; b := -300; RI(a mod b); a := 32767; b := -300; RI(a mod b); a := -300; b := 32767; RI(a mod b); a := -32768; b := 32767; RI(a mod b);' + #10 + 'end.', '-68,67,-300,-1');
   T('cc0 SmallInt mod SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) mod SmallInt(-300));' + #10 + 'end.', '-68');
@@ -3495,9 +3645,11 @@ begin
   T('cv SmallInt + Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(SmallInt(32767) + b);' + #10 + 'end.', '132767');
   T('vv SmallInt - Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RI(a - b); a := 32767; b := 100000; RI(a - b); a := -300; b := 4294967295; RI(a - b); a := -32768; b := 4294967295; RI(a - b);' + #10 + 'end.', '-132768,-67233,-4294967595,-4295000063');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_101;
 begin
+{$ENDIF}
   T('cc0 SmallInt - Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) - Cardinal(100000));' + #10 + 'end.', '-132768');
   T('cc1 SmallInt - Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:38');
   T('vc SmallInt - Cardinal', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - Cardinal(100000));' + #10 + 'end.', '-67233');
@@ -3529,9 +3681,11 @@ begin
   T('vv SmallInt or Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RI(a or b); a := 32767; b := 100000; RI(a or b); a := -300; b := 4294967295; RI(a or b); a := -32768; b := 4294967295; RI(a or b);' + #10 + 'end.', '-31072,131071,-1,-1');
   T('cc0 SmallInt or Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) or Cardinal(100000));' + #10 + 'end.', '-31072');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_102;
 begin
+{$ENDIF}
   T('cc1 SmallInt or Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) or Cardinal(100000));' + #10 + 'end.', '131071');
   T('vv SmallInt xor Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RI(a xor b); a := 32767; b := 100000; RI(a xor b); a := -300; b := 4294967295; RI(a xor b); a := -32768; b := 4294967295; RI(a xor b);' + #10 + 'end.', '-129376,129375,-4294966997,-4294934529');
@@ -3561,9 +3715,11 @@ begin
   T('cc1 SmallInt < Cardinal', 'begin' + #10 + 'RB(SmallInt(32767) < Cardinal(100000));' + #10 + 'end.', 'T');
   T('vc SmallInt < Cardinal', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RB(a < Cardinal(100000));' + #10 + 'end.', 'T');
   T('cv SmallInt < Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RB(SmallInt(32767) < b);' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_103;
 begin
+{$ENDIF}
   T('vv SmallInt <= Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RB(a <= b); a := 32767; b := 100000; RB(a <= b); a := -300; b := 4294967295; RB(a <= b); a := -32768; b := 4294967295; RB(a <= b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 SmallInt <= Cardinal', 'begin' + #10 + 'RB(SmallInt(-32768) <= Cardinal(100000));' + #10 + 'end.', 'T');
@@ -3629,9 +3785,11 @@ begin
   T('vc SmallInt shl Integer', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl Integer(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_105;
 begin
+{$ENDIF}
   T('cc0 SmallInt shr Integer', 'begin' + #10 + 'RI(SmallInt(32767) shr Integer(1));' + #10 + 'end.', '16383');
   T('cc1 SmallInt shr Integer', 'begin' + #10 + 'RI(SmallInt(-32768) shr Integer(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
@@ -3664,9 +3822,11 @@ begin
   T('cc1 SmallInt >= Integer', 'begin' + #10 + 'RB(SmallInt(32767) >= Integer(-100000));' + #10 + 'end.', 'T');
   T('vv SmallInt + Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -32768; b := 5000000000; RI(a + b); a := 32767; b := 5000000000; RI(a + b); a := -300; b := 9223372036854775807; RI(a + b); a := -32768; b := 9223372036854775807; RI(a + b);' + #10 + 'end.', '4999967232,5000032767,9223372036854775507,9223372036854743039');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_106;
 begin
+{$ENDIF}
   T('cc0 SmallInt + Int64', 'begin' + #10 + 'RI(SmallInt(-32768) + Int64(5000000000));' + #10 + 'end.', '4999967232');
   T('cc1 SmallInt + Int64', 'begin' + #10 + 'RI(SmallInt(32767) + Int64(5000000000));' + #10 + 'end.', '5000032767');
   T('vc SmallInt + Int64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + Int64(5000000000));' + #10 + 'end.', '5000032767');
@@ -3701,9 +3861,11 @@ begin
     'a := -32768; b := 5000000000; RI(a and b); a := 32767; b := 5000000000; RI(a and b); a := -300; b := 9223372036854775807; RI(a and b); a := -32768; b := 9223372036854775807; RI(a a' + 'nd b);' + #10 +
     'end.', '4999970816,29184,9223372036854775508,9223372036854743040');
   T('cc0 SmallInt and Int64', 'begin' + #10 + 'RI(SmallInt(-32768) and Int64(5000000000));' + #10 + 'end.', '4999970816');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_107;
 begin
+{$ENDIF}
   T('cc1 SmallInt and Int64', 'begin' + #10 + 'RI(SmallInt(32767) and Int64(5000000000));' + #10 + 'end.', '29184');
   T('vc SmallInt and Int64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a and Int64(5000000000));' + #10 + 'end.', '29184');
   T('cv SmallInt and Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(SmallInt(32767) and b);' + #10 + 'end.', '29184');
@@ -3791,9 +3953,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_109;
 begin
+{$ENDIF}
   T('cc0 SmallInt * UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) * UInt64(5000000000));' + #10 + 'end.', '-163840000000000');
   T('cc1 SmallInt * UInt64', 'begin' + #10 + 'RI(SmallInt(32767) * UInt64(5000000000));' + #10 + 'end.', '163835000000000');
   T('vc SmallInt * UInt64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * UInt64(5000000000));' + #10 + 'end.', '163835000000000');
@@ -3882,9 +4046,11 @@ begin
   T('vv SmallInt shl UInt64', 'var a: SmallInt; b: UInt64;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_110;
 begin
+{$ENDIF}
   T('cc0 SmallInt shl UInt64', 'begin' + #10 + 'RI(SmallInt(32767) shl UInt64(1));' + #10 + 'end.', '65534');
   T('cc1 SmallInt shl UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) shl UInt64(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl UInt64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl UInt64(3));' + #10 + 'end.', '-262144');
@@ -3951,9 +4117,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 SmallInt > UInt64', 'begin' + #10 + 'RB(SmallInt(-32768) > UInt64(5000000000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_111;
 begin
+{$ENDIF}
   T('cc1 SmallInt > UInt64', 'begin' + #10 + 'RB(SmallInt(32767) > UInt64(5000000000));' + #10 + 'end.', 'F');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -4033,9 +4201,11 @@ begin
   T('vv SmallInt xor Single', 'var a: SmallInt; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a xor b); a := 100; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 SmallInt xor Single', 'begin' + #10 + 'RF(SmallInt(8) xor Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv SmallInt shl Single', 'var a: SmallInt; b: Single;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RF(a shl b); a := -32768; b := 3; RF(a shl b); a := -300; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_113;
 begin
+{$ENDIF}
   T('cc0 SmallInt shl Single', 'begin' + #10 + 'RF(SmallInt(32767) shl Single(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
   T('vv SmallInt shr Single', 'var a: SmallInt; b: Single;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RF(a shr b); a := -32768; b := 3; RF(a shr b); a := -300; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('cc0 SmallInt shr Single', 'begin' + #10 + 'RF(SmallInt(32767) shr Single(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
@@ -4067,9 +4237,11 @@ begin
     'end.', 'F,F,F,F');
   T('cc0 SmallInt >= Single', 'begin' + #10 + 'RB(SmallInt(-1000) >= Single(0.5));' + #10 + 'end.', 'F');
   T('cc1 SmallInt >= Single', 'begin' + #10 + 'RB(SmallInt(-1000) >= Single(0.5));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_114;
 begin
+{$ENDIF}
   T('vv SmallInt + Double', 'var a: SmallInt; b: Double;' + #10 + 'begin' + #10 +
     'a := -32768; b := 0.25; RF(a + b); a := 32767; b := 0.25; RF(a + b); a := -300; b := 1048576.25; RF(a + b); a := -32768; b := 1048576.25; RF(a + b);' + #10 + 'end.', '-32767.75,32767.25,1048276.25,1015808.25');
   T('cc0 SmallInt + Double', 'begin' + #10 + 'RF(SmallInt(-32768) + Double(0.25));' + #10 + 'end.', '-32767.75');
@@ -4098,9 +4270,11 @@ begin
   T('vv SmallInt and Double', 'var a: SmallInt; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 SmallInt and Double', 'begin' + #10 + 'RF(SmallInt(8) and Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv SmallInt or Double', 'var a: SmallInt; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_115;
 begin
+{$ENDIF}
   T('cc0 SmallInt or Double', 'begin' + #10 + 'RF(SmallInt(8) or Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('vv SmallInt xor Double', 'var a: SmallInt; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a xor b); a := 100; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 SmallInt xor Double', 'begin' + #10 + 'RF(SmallInt(8) xor Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
@@ -4163,9 +4337,11 @@ begin
   T('vv SmallInt div Extended', 'var a: SmallInt; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);' + #10 + 'end.', '16,200');
   T('cc0 SmallInt div Extended', 'begin' + #10 + 'RF(SmallInt(8) div Extended(0.5));' + #10 + 'end.', '16');
   T('vv SmallInt mod Extended', 'var a: SmallInt; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_117;
 begin
+{$ENDIF}
   T('cc0 SmallInt mod Extended', 'begin' + #10 + 'RF(SmallInt(8) mod Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
   T('vv SmallInt and Extended', 'var a: SmallInt; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 SmallInt and Extended', 'begin' + #10 + 'RF(SmallInt(8) and Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
@@ -4195,9 +4371,11 @@ begin
   T('cv SmallInt < Extended', 'var b: Extended;' + #10 + 'begin' + #10 + 'b := 0.25; RB(SmallInt(32767) < b);' + #10 + 'end.', 'F');
   T('vv SmallInt <= Extended', 'var a: SmallInt; b: Extended;' + #10 + 'begin' + #10 +
     'a := -32768; b := 0.25; RB(a <= b); a := 32767; b := 0.25; RB(a <= b); a := -300; b := 1048576.25; RB(a <= b); a := -32768; b := 1048576.25; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_118;
 begin
+{$ENDIF}
   T('cc0 SmallInt <= Extended', 'begin' + #10 + 'RB(SmallInt(-32768) <= Extended(0.25));' + #10 + 'end.', 'T');
   T('cc1 SmallInt <= Extended', 'begin' + #10 + 'RB(SmallInt(32767) <= Extended(0.25));' + #10 + 'end.', 'F');
   T('vv SmallInt > Extended', 'var a: SmallInt; b: Extended;' + #10 + 'begin' + #10 +
@@ -4228,9 +4406,11 @@ begin
   T('cv SmallInt * Currency', 'var b: Currency;' + #10 + 'begin' + #10 + 'b := 0.25; RF(SmallInt(-1000) * b);' + #10 + 'end.', '-250');
   T('vv SmallInt / Currency', 'var a: SmallInt; b: Currency;' + #10 + 'begin' + #10 + 'a := -1000; b := 0.5; RF(a / b); a := -1000; b := 0.5; RF(a / b); a := -1000; b := 0.5; RF(a / b);' + #10 + 'end.', '-2000,-2000,-2000');
   T('cc0 SmallInt / Currency', 'begin' + #10 + 'RF(SmallInt(-1000) / Currency(0.5));' + #10 + 'end.', '-2000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_119;
 begin
+{$ENDIF}
   T('cc1 SmallInt / Currency', 'begin' + #10 + 'RF(SmallInt(-1000) / Currency(0.5));' + #10 + 'end.', '-2000');
   T('vv SmallInt div Currency', 'var a: SmallInt; b: Currency;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);' + #10 + 'end.', '16,200');
   T('cc0 SmallInt div Currency', 'begin' + #10 + 'RF(SmallInt(8) div Currency(0.5));' + #10 + 'end.', '16');
@@ -4290,9 +4470,11 @@ begin
   T('vv Cardinal * Byte', 'var a: Cardinal; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a * b); a := 4294967295; b := 7; RI(a * b); a := 100000; b := 255; RI(a * b); a := 1; b := 255; RI(a * b);' + #10 + 'end.', '7,4294967289,25500000,255');
   T('cc0 Cardinal * Byte', 'begin' + #10 + 'RI(Cardinal(1) * Byte(7));' + #10 + 'end.', '7');
   T('cc1 Cardinal * Byte', 'begin' + #10 + 'RI(Cardinal(4294967295) * Byte(7));' + #10 + 'end.', '#C:ecCustomError@2:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_121;
 begin
+{$ENDIF}
   T('vc Cardinal * Byte', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a * Byte(7));' + #10 + 'end.', '4294967289');
   T('cv Cardinal * Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Cardinal(4294967295) * b);' + #10 + 'end.', '4294967289');
   T('int slash Cardinal Byte', 'var a: Cardinal; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RB((a / b) = (a div b)); a := 4294967295; b := 7; RB((a / b) = (a div b)); a := 100000; b := 7; RB((a / b) = (a div b));' + #10 +
@@ -4319,9 +4501,11 @@ begin
   T('vv Cardinal shl Byte', 'var a: Cardinal; b: Byte;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
   T('cc0 Cardinal shl Byte', 'begin' + #10 + 'RI(Cardinal(4294967295) shl Byte(1));' + #10 + 'end.', '4294967294');
   T('cc1 Cardinal shl Byte', 'begin' + #10 + 'RI(Cardinal(1) shl Byte(3));' + #10 + 'end.', '8');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_122;
 begin
+{$ENDIF}
   T('vc Cardinal shl Byte', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Byte(3));' + #10 + 'end.', '8');
   T('cv Cardinal shl Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 3; RI(Cardinal(1) shl b);' + #10 + 'end.', '8');
   T('vv Cardinal shr Byte', 'var a: Cardinal; b: Byte;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shr b); a := 1; b := 3; RI(a shr b); a := 100000; b := 31; RI(a shr b);' + #10 + 'end.', '2147483647,0,0');
@@ -4347,9 +4531,11 @@ begin
   T('cc0 Cardinal > Byte', 'begin' + #10 + 'RB(Cardinal(1) > Byte(7));' + #10 + 'end.', 'F');
   T('cc1 Cardinal > Byte', 'begin' + #10 + 'RB(Cardinal(4294967295) > Byte(7));' + #10 + 'end.', 'T');
   T('vv Cardinal >= Byte', 'var a: Cardinal; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RB(a >= b); a := 4294967295; b := 7; RB(a >= b); a := 100000; b := 255; RB(a >= b); a := 1; b := 255; RB(a >= b);' + #10 + 'end.', 'F,T,T,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_123;
 begin
+{$ENDIF}
   T('cc0 Cardinal >= Byte', 'begin' + #10 + 'RB(Cardinal(1) >= Byte(7));' + #10 + 'end.', 'F');
   T('cc1 Cardinal >= Byte', 'begin' + #10 + 'RB(Cardinal(4294967295) >= Byte(7));' + #10 + 'end.', 'T');
   T('vv Cardinal + ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a + b); a := 4294967295; b := -3; RI(a + b); a := 100000; b := 127; RI(a + b); a := 1; b := 127; RI(a + b);' + #10 + 'end.', '-2,4294967292,100127,128');
@@ -4409,9 +4595,11 @@ begin
   T('cc1 Cardinal = ShortInt', 'begin' + #10 + 'RB(Cardinal(4294967295) = ShortInt(-3));' + #10 + 'end.', 'F');
   T('vc Cardinal = ShortInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RB(a = ShortInt(-3));' + #10 + 'end.', 'F');
   T('cv Cardinal = ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RB(Cardinal(4294967295) = b);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_125;
 begin
+{$ENDIF}
   T('vv Cardinal <> ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB(a <> b); a := 4294967295; b := -3; RB(a <> b); a := 100000; b := 127; RB(a <> b); a := 1; b := 127; RB(a <> b);' + #10 +
     'end.', 'T,T,T,T');
   T('cc0 Cardinal <> ShortInt', 'begin' + #10 + 'RB(Cardinal(1) <> ShortInt(-3));' + #10 + 'end.', 'T');
@@ -4440,9 +4628,11 @@ begin
   T('vv Cardinal - Word', 'var a: Cardinal; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a - b); a := 4294967295; b := 300; RI(a - b); a := 100000; b := 65535; RI(a - b); a := 1; b := 65535; RI(a - b);' + #10 + 'end.', '4294966997,4294966995,34465,4294901762');
   T('cc0 Cardinal - Word', 'begin' + #10 + 'RI(Cardinal(1) - Word(300));' + #10 + 'end.', '#C:ecCustomError@2:27');
   T('cc1 Cardinal - Word', 'begin' + #10 + 'RI(Cardinal(4294967295) - Word(300));' + #10 + 'end.', '4294966995');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_126;
 begin
+{$ENDIF}
   T('vc Cardinal - Word', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a - Word(300));' + #10 + 'end.', '4294966995');
   T('cv Cardinal - Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Cardinal(4294967295) - b);' + #10 + 'end.', '4294966995');
   T('vv Cardinal * Word', 'var a: Cardinal; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a * b); a := 4294967295; b := 300; RI(a * b); a := 100000; b := 65535; RI(a * b); a := 1; b := 65535; RI(a * b);' + #10 + 'end.', '300,4294966996,2258532704,65535');
@@ -4474,9 +4664,11 @@ begin
   T('cc1 Cardinal or Word', 'begin' + #10 + 'RI(Cardinal(4294967295) or Word(300));' + #10 + 'end.', '4294967295');
   T('vv Cardinal xor Word', 'var a: Cardinal; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a xor b); a := 4294967295; b := 300; RI(a xor b); a := 100000; b := 65535; RI(a xor b); a := 1; b := 65535; RI(a xor b);' + #10 +
     'end.', '301,4294966995,96607,65534');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_127;
 begin
+{$ENDIF}
   T('cc0 Cardinal xor Word', 'begin' + #10 + 'RI(Cardinal(1) xor Word(300));' + #10 + 'end.', '301');
   T('cc1 Cardinal xor Word', 'begin' + #10 + 'RI(Cardinal(4294967295) xor Word(300));' + #10 + 'end.', '4294966995');
   T('vv Cardinal shl Word', 'var a: Cardinal; b: Word;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
@@ -4538,9 +4730,11 @@ begin
   T('vv Cardinal div SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a div b); a := 4294967295; b := -300; RI(a div b); a := 100000; b := 32767; RI(a div b); a := 1; b := 32767; RI(a div b);' +
     #10 + 'end.', '0,-14316557,3,0');
   T('cc0 Cardinal div SmallInt', 'begin' + #10 + 'RI(Cardinal(1) div SmallInt(-300));' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_129;
 begin
+{$ENDIF}
   T('cc1 Cardinal div SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) div SmallInt(-300));' + #10 + 'end.', '-14316557');
   T('vc Cardinal div SmallInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a div SmallInt(-300));' + #10 + 'end.', '-14316557');
   T('cv Cardinal div SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Cardinal(4294967295) div b);' + #10 + 'end.', '-14316557');
@@ -4570,9 +4764,11 @@ begin
   T('vv Cardinal shr SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shr b); a := 1; b := 3; RI(a shr b); a := 100000; b := 31; RI(a shr b);' + #10 + 'end.', '2147483647,0,0');
   T('cc0 Cardinal shr SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) shr SmallInt(1));' + #10 + 'end.', '2147483647');
   T('cc1 Cardinal shr SmallInt', 'begin' + #10 + 'RI(Cardinal(1) shr SmallInt(3));' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_130;
 begin
+{$ENDIF}
   T('vv Cardinal = SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RB(a = b); a := 4294967295; b := -300; RB(a = b); a := 100000; b := 32767; RB(a = b); a := 1; b := 32767; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
   T('cc0 Cardinal = SmallInt', 'begin' + #10 + 'RB(Cardinal(1) = SmallInt(-300));' + #10 + 'end.', 'F');
@@ -4605,9 +4801,11 @@ begin
     'a := 1; b := 100000; RI(a + b); a := 4294967295; b := 100000; RI(a + b); a := 100000; b := 4294967295; RI(a + b); a := 1; b := 4294967295; RI(a + b);' + #10 + 'end.', '100001,99999,99999,0');
   T('cc0 Cardinal + Cardinal', 'begin' + #10 + 'RI(Cardinal(1) + Cardinal(100000));' + #10 + 'end.', '100001');
   T('cc1 Cardinal + Cardinal', 'begin' + #10 + 'RI(Cardinal(4294967295) + Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:43');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_131;
 begin
+{$ENDIF}
   T('vc Cardinal + Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a + Cardinal(100000));' + #10 + 'end.', '99999');
   T('cv Cardinal + Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Cardinal(4294967295) + b);' + #10 + 'end.', '99999');
   T('vv Cardinal - Cardinal', 'var a: Cardinal; b: Cardinal;' + #10 + 'begin' + #10 +
@@ -4672,9 +4870,11 @@ begin
   T('vv Cardinal < Cardinal', 'var a: Cardinal; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := 1; b := 100000; RB(a < b); a := 4294967295; b := 100000; RB(a < b); a := 100000; b := 4294967295; RB(a < b); a := 1; b := 4294967295; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 Cardinal < Cardinal', 'begin' + #10 + 'RB(Cardinal(1) < Cardinal(100000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_133;
 begin
+{$ENDIF}
   T('cc1 Cardinal < Cardinal', 'begin' + #10 + 'RB(Cardinal(4294967295) < Cardinal(100000));' + #10 + 'end.', 'F');
   T('vc Cardinal < Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RB(a < Cardinal(100000));' + #10 + 'end.', 'F');
   T('cv Cardinal < Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RB(Cardinal(4294967295) < b);' + #10 + 'end.', 'F');
@@ -4706,9 +4906,11 @@ begin
     'a := 1; b := -100000; RI(a * b); a := 4294967295; b := -100000; RI(a * b); a := 100000; b := 2147483647; RI(a * b); a := 1; b := 2147483647; RI(a * b);' + #10 + 'end.', '-100000,-429496729500000,214748364700000,2147483647');
   T('cc0 Cardinal * Integer', 'begin' + #10 + 'RI(Cardinal(1) * Integer(-100000));' + #10 + 'end.', '-100000');
   T('cc1 Cardinal * Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) * Integer(-100000));' + #10 + 'end.', '-429496729500000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_134;
 begin
+{$ENDIF}
   T('vc Cardinal * Integer', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a * Integer(-100000));' + #10 + 'end.', '-429496729500000');
   T('cv Cardinal * Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Cardinal(4294967295) * b);' + #10 + 'end.', '-429496729500000');
   T('int slash Cardinal Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
@@ -4740,9 +4942,11 @@ begin
   T('vv Cardinal shl Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
   T('cc0 Cardinal shl Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) shl Integer(1));' + #10 + 'end.', '4294967294');
   T('cc1 Cardinal shl Integer', 'begin' + #10 + 'RI(Cardinal(1) shl Integer(3));' + #10 + 'end.', '8');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_135;
 begin
+{$ENDIF}
   T('vc Cardinal shl Integer', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Integer(3));' + #10 + 'end.', '8');
   T('cv Cardinal shl Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := 3; RI(Cardinal(1) shl b);' + #10 + 'end.', '8');
   T('vv Cardinal shr Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shr b); a := 1; b := 3; RI(a shr b); a := 100000; b := 31; RI(a shr b);' + #10 + 'end.', '2147483647,0,0');
@@ -4810,9 +5014,11 @@ begin
     'a := 1; b := 5000000000; RI(a mod b); a := 4294967295; b := 5000000000; RI(a mod b); a := 100000; b := 9223372036854775807; RI(a mod b); a := 1; b := 9223372036854775807; RI(a mod ' + 'b);' + #10 +
     'end.', '1,4294967295,100000,1');
   T('cc0 Cardinal mod Int64', 'begin' + #10 + 'RI(Cardinal(1) mod Int64(5000000000));' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_137;
 begin
+{$ENDIF}
   T('cc1 Cardinal mod Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) mod Int64(5000000000));' + #10 + 'end.', '4294967295');
   T('vv Cardinal and Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a and b); a := 4294967295; b := 5000000000; RI(a and b); a := 100000; b := 9223372036854775807; RI(a and b); a := 1; b := 9223372036854775807; RI(a and ' + 'b);' + #10 +
@@ -4844,9 +5050,11 @@ begin
   T('cc1 Cardinal = Int64', 'begin' + #10 + 'RB(Cardinal(4294967295) = Int64(5000000000));' + #10 + 'end.', 'F');
   T('vc Cardinal = Int64', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RB(a = Int64(5000000000));' + #10 + 'end.', 'F');
   T('cv Cardinal = Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RB(Cardinal(4294967295) = b);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_138;
 begin
+{$ENDIF}
   T('vv Cardinal <> Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RB(a <> b); a := 4294967295; b := 5000000000; RB(a <> b); a := 100000; b := 9223372036854775807; RB(a <> b); a := 1; b := 9223372036854775807; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Cardinal <> Int64', 'begin' + #10 + 'RB(Cardinal(1) <> Int64(5000000000));' + #10 + 'end.', 'T');
@@ -4891,9 +5099,11 @@ begin
 {$ENDIF}
   T('cc0 Cardinal - UInt64', 'begin' + #10 + 'RI(Cardinal(1) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:36');
   T('cc1 Cardinal - UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:45');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_139;
 begin
+{$ENDIF}
   T('vc Cardinal - UInt64', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a - UInt64(5000000000));' + #10 + 'end.', '-705032705');
   T('cv Cardinal - UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Cardinal(4294967295) - b);' + #10 + 'end.', '-705032705');
 {$IFNDEF VER150}
@@ -5034,9 +5244,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 Cardinal <= UInt64', 'begin' + #10 + 'RB(Cardinal(1) <= UInt64(5000000000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_141;
 begin
+{$ENDIF}
   T('cc1 Cardinal <= UInt64', 'begin' + #10 + 'RB(Cardinal(4294967295) <= UInt64(5000000000));' + #10 + 'end.', 'T');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -5092,9 +5304,11 @@ begin
     'a := 1; b := -100000; RB(a >= b); a := 4294967295; b := -100000; RB(a >= b); a := 100000; b := 2147483647; RB(a >= b); a := 1; b := 2147483647; RB(a >= b);' + #10 + 'end.', 'T,T,F,F');
   T('vv Cardinal + Single', 'var a: Cardinal; b: Single;' + #10 + 'begin' + #10 + 'a := 100000; b := 0.5; RF(a + b); a := 100000; b := 0.5; RF(a + b); a := 100000; b := 1024.5; RF(a + b); a := 100000; b := 1024.5; RF(a + b);' + #10 +
     'end.', '100000.5,100000.5,101024.5,101024.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_142;
 begin
+{$ENDIF}
   T('cc0 Cardinal + Single', 'begin' + #10 + 'RF(Cardinal(100000) + Single(0.5));' + #10 + 'end.', '100000.5');
   T('cc1 Cardinal + Single', 'begin' + #10 + 'RF(Cardinal(100000) + Single(0.5));' + #10 + 'end.', '100000.5');
   T('vc Cardinal + Single', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; RF(a + Single(0.5));' + #10 + 'end.', '100000.5');
@@ -5122,9 +5336,11 @@ begin
   T('cc0 Cardinal and Single', 'begin' + #10 + 'RF(Cardinal(8) and Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv Cardinal or Single', 'var a: Cardinal; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('cc0 Cardinal or Single', 'begin' + #10 + 'RF(Cardinal(8) or Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_143;
 begin
+{$ENDIF}
   T('vv Cardinal xor Single', 'var a: Cardinal; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a xor b); a := 100; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Cardinal xor Single', 'begin' + #10 + 'RF(Cardinal(8) xor Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv Cardinal shl Single', 'var a: Cardinal; b: Single;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RF(a shl b); a := 1; b := 3; RF(a shl b); a := 100000; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -5187,9 +5403,11 @@ begin
   T('cc0 Cardinal div Double', 'begin' + #10 + 'RF(Cardinal(8) div Double(0.5));' + #10 + 'end.', '16');
   T('vv Cardinal mod Double', 'var a: Cardinal; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Cardinal mod Double', 'begin' + #10 + 'RF(Cardinal(8) mod Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_145;
 begin
+{$ENDIF}
   T('vv Cardinal and Double', 'var a: Cardinal; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Cardinal and Double', 'begin' + #10 + 'RF(Cardinal(8) and Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv Cardinal or Double', 'var a: Cardinal; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
@@ -5219,9 +5437,11 @@ begin
   T('vv Cardinal <= Double', 'var a: Cardinal; b: Double;' + #10 + 'begin' + #10 +
     'a := 1; b := 0.25; RB(a <= b); a := 4294967295; b := 0.25; RB(a <= b); a := 100000; b := 1048576.25; RB(a <= b); a := 1; b := 1048576.25; RB(a <= b);' + #10 + 'end.', 'F,F,T,T');
   T('cc0 Cardinal <= Double', 'begin' + #10 + 'RB(Cardinal(1) <= Double(0.25));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_146;
 begin
+{$ENDIF}
   T('cc1 Cardinal <= Double', 'begin' + #10 + 'RB(Cardinal(4294967295) <= Double(0.25));' + #10 + 'end.', 'F');
   T('vv Cardinal > Double', 'var a: Cardinal; b: Double;' + #10 + 'begin' + #10 + 'a := 1; b := 0.25; RB(a > b); a := 4294967295; b := 0.25; RB(a > b); a := 100000; b := 1048576.25; RB(a > b); a := 1; b := 1048576.25; RB(a > b);' +
     #10 + 'end.', 'T,T,F,F');
@@ -5252,9 +5472,11 @@ begin
   T('vv Cardinal / Extended', 'var a: Cardinal; b: Extended;' + #10 + 'begin' + #10 + 'a := 1; b := 0.5; RF(a / b); a := 4294967295; b := 0.5; RF(a / b); a := 100000; b := 0.5; RF(a / b);' + #10 + 'end.', '2,8589934590,200000');
   T('cc0 Cardinal / Extended', 'begin' + #10 + 'RF(Cardinal(1) / Extended(0.5));' + #10 + 'end.', '2');
   T('cc1 Cardinal / Extended', 'begin' + #10 + 'RF(Cardinal(4294967295) / Extended(0.5));' + #10 + 'end.', '8589934590');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_147;
 begin
+{$ENDIF}
   T('vv Cardinal div Extended', 'var a: Cardinal; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);' + #10 + 'end.', '16,200');
   T('cc0 Cardinal div Extended', 'begin' + #10 + 'RF(Cardinal(8) div Extended(0.5));' + #10 + 'end.', '16');
   T('vv Cardinal mod Extended', 'var a: Cardinal; b: Extended;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -5319,9 +5541,11 @@ begin
   T('cc0 Cardinal * Currency', 'begin' + #10 + 'RF(Cardinal(100000) * Currency(0.25));' + #10 + 'end.', '25000');
   T('cc1 Cardinal * Currency', 'begin' + #10 + 'RF(Cardinal(100000) * Currency(0.25));' + #10 + 'end.', '25000');
   T('vc Cardinal * Currency', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; RF(a * Currency(0.25));' + #10 + 'end.', '25000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_149;
 begin
+{$ENDIF}
   T('cv Cardinal * Currency', 'var b: Currency;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Cardinal(100000) * b);' + #10 + 'end.', '25000');
   T('vv Cardinal / Currency', 'var a: Cardinal; b: Currency;' + #10 + 'begin' + #10 + 'a := 100000; b := 0.5; RF(a / b); a := 100000; b := 0.5; RF(a / b); a := 100000; b := 0.5; RF(a / b);' + #10 + 'end.', '200000,200000,200000');
   T('cc0 Cardinal / Currency', 'begin' + #10 + 'RF(Cardinal(100000) / Currency(0.5));' + #10 + 'end.', '200000');
@@ -5349,9 +5573,11 @@ begin
   T('vv Cardinal <> Currency', 'var a: Cardinal; b: Currency;' + #10 + 'begin' + #10 +
     'a := 100000; b := 0.25; RB(a <> b); a := 100000; b := 0.25; RB(a <> b); a := 100000; b := 1048576.25; RB(a <> b); a := 100000; b := 1048576.25; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Cardinal <> Currency', 'begin' + #10 + 'RB(Cardinal(100000) <> Currency(0.25));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_150;
 begin
+{$ENDIF}
   T('cc1 Cardinal <> Currency', 'begin' + #10 + 'RB(Cardinal(100000) <> Currency(0.25));' + #10 + 'end.', 'T');
   T('vv Cardinal < Currency', 'var a: Cardinal; b: Currency;' + #10 + 'begin' + #10 +
     'a := 100000; b := 0.25; RB(a < b); a := 100000; b := 0.25; RB(a < b); a := 100000; b := 1048576.25; RB(a < b); a := 100000; b := 1048576.25; RB(a < b);' + #10 + 'end.', 'F,F,T,T');
@@ -5383,9 +5609,11 @@ begin
   T('cc1 Integer - Byte', 'begin' + #10 + 'RI(Integer(2147483647) - Byte(7));' + #10 + 'end.', '2147483640');
   T('vc Integer - Byte', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a - Byte(7));' + #10 + 'end.', '2147483640');
   T('cv Integer - Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Integer(2147483647) - b);' + #10 + 'end.', '2147483640');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_151;
 begin
+{$ENDIF}
   T('vv Integer * Byte', 'var a: Integer; b: Byte;' + #10 + 'begin' + #10 + 'a := -2147483648; b := 7; RI(a * b); a := 2147483647; b := 7; RI(a * b); a := -100000; b := 255; RI(a * b); a := -2147483648; b := 255; RI(a * b);' +
     #10 + 'end.', '-2147483648,2147483641,-25500000,-2147483648');
   T('cc0 Integer * Byte', 'begin' + #10 + 'RI(Integer(-2147483648) * Byte(7));' + #10 + 'end.', '#C:ecCustomError@2:34');
@@ -5451,9 +5679,11 @@ begin
   T('cc1 Integer <= Byte', 'begin' + #10 + 'RB(Integer(2147483647) <= Byte(7));' + #10 + 'end.', 'F');
   T('vv Integer > Byte', 'var a: Integer; b: Byte;' + #10 + 'begin' + #10 + 'a := -2147483648; b := 7; RB(a > b); a := 2147483647; b := 7; RB(a > b); a := -100000; b := 255; RB(a > b); a := -2147483648; b := 255; RB(a > b);' +
     #10 + 'end.', 'F,T,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_153;
 begin
+{$ENDIF}
   T('cc0 Integer > Byte', 'begin' + #10 + 'RB(Integer(-2147483648) > Byte(7));' + #10 + 'end.', 'F');
   T('cc1 Integer > Byte', 'begin' + #10 + 'RB(Integer(2147483647) > Byte(7));' + #10 + 'end.', 'T');
   T('vv Integer >= Byte', 'var a: Integer; b: Byte;' + #10 + 'begin' + #10 + 'a := -2147483648; b := 7; RB(a >= b); a := 2147483647; b := 7; RB(a >= b); a := -100000; b := 255; RB(a >= b); a := -2147483648; b := 255; RB(a >= b);' +
@@ -5485,9 +5715,11 @@ begin
   T('cc0 Integer div ShortInt', 'begin' + #10 + 'RI(Integer(-2147483648) div ShortInt(-3));' + #10 + 'end.', '715827882');
   T('cc1 Integer div ShortInt', 'begin' + #10 + 'RI(Integer(2147483647) div ShortInt(-3));' + #10 + 'end.', '-715827882');
   T('vc Integer div ShortInt', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a div ShortInt(-3));' + #10 + 'end.', '-715827882');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_154;
 begin
+{$ENDIF}
   T('cv Integer div ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Integer(2147483647) div b);' + #10 + 'end.', '-715827882');
   T('vv Integer mod ShortInt', 'var a: Integer; b: ShortInt;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -3; RI(a mod b); a := 2147483647; b := -3; RI(a mod b); a := -100000; b := 127; RI(a mod b); a := -2147483648; b := 127; RI(a mod b);' + #10 + 'end.', '-2,1,-51,-8');
@@ -5518,9 +5750,11 @@ begin
   T('vv Integer = ShortInt', 'var a: Integer; b: ShortInt;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -3; RB(a = b); a := 2147483647; b := -3; RB(a = b); a := -100000; b := 127; RB(a = b); a := -2147483648; b := 127; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Integer = ShortInt', 'begin' + #10 + 'RB(Integer(-2147483648) = ShortInt(-3));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_155;
 begin
+{$ENDIF}
   T('cc1 Integer = ShortInt', 'begin' + #10 + 'RB(Integer(2147483647) = ShortInt(-3));' + #10 + 'end.', 'F');
   T('vc Integer = ShortInt', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RB(a = ShortInt(-3));' + #10 + 'end.', 'F');
   T('cv Integer = ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RB(Integer(2147483647) = b);' + #10 + 'end.', 'F');
@@ -5587,9 +5821,11 @@ begin
   T('cv Integer and Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Integer(2147483647) and b);' + #10 + 'end.', '300');
   T('vv Integer or Word', 'var a: Integer; b: Word;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 300; RI(a or b); a := 2147483647; b := 300; RI(a or b); a := -100000; b := 65535; RI(a or b); a := -2147483648; b := 65535; RI(a or b);' + #10 + 'end.', '-2147483348,2147483647,-65537,-2147418113');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_157;
 begin
+{$ENDIF}
   T('cc0 Integer or Word', 'begin' + #10 + 'RI(Integer(-2147483648) or Word(300));' + #10 + 'end.', '-2147483348');
   T('cc1 Integer or Word', 'begin' + #10 + 'RI(Integer(2147483647) or Word(300));' + #10 + 'end.', '2147483647');
   T('vv Integer xor Word', 'var a: Integer; b: Word;' + #10 + 'begin' + #10 +
@@ -5619,9 +5855,11 @@ begin
   T('cc0 Integer < Word', 'begin' + #10 + 'RB(Integer(-2147483648) < Word(300));' + #10 + 'end.', 'T');
   T('cc1 Integer < Word', 'begin' + #10 + 'RB(Integer(2147483647) < Word(300));' + #10 + 'end.', 'F');
   T('vc Integer < Word', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RB(a < Word(300));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_158;
 begin
+{$ENDIF}
   T('cv Integer < Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RB(Integer(2147483647) < b);' + #10 + 'end.', 'F');
   T('vv Integer <= Word', 'var a: Integer; b: Word;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 300; RB(a <= b); a := 2147483647; b := 300; RB(a <= b); a := -100000; b := 65535; RB(a <= b); a := -2147483648; b := 65535; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
@@ -5653,9 +5891,11 @@ begin
   T('cc1 Integer * SmallInt', 'begin' + #10 + 'RI(Integer(2147483647) * SmallInt(-300));' + #10 + 'end.', '#C:ecCustomError@2:40');
   T('vc Integer * SmallInt', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a * SmallInt(-300));' + #10 + 'end.', '300');
   T('cv Integer * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Integer(2147483647) * b);' + #10 + 'end.', '300');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_159;
 begin
+{$ENDIF}
   T('int slash Integer SmallInt', 'var a: Integer; b: SmallInt;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -300; RB((a / b) = (a div b)); a := 2147483647; b := -300; RB((a / b) = (a div b)); a := -100000; b := -300; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
   T('vv Integer div SmallInt', 'var a: Integer; b: SmallInt;' + #10 + 'begin' + #10 +
@@ -5721,9 +5961,11 @@ begin
     'a := -2147483648; b := -300; RB(a >= b); a := 2147483647; b := -300; RB(a >= b); a := -100000; b := 32767; RB(a >= b); a := -2147483648; b := 32767; RB(a >= b);' + #10 + 'end.', 'F,T,F,F');
   T('cc0 Integer >= SmallInt', 'begin' + #10 + 'RB(Integer(-2147483648) >= SmallInt(-300));' + #10 + 'end.', 'F');
   T('cc1 Integer >= SmallInt', 'begin' + #10 + 'RB(Integer(2147483647) >= SmallInt(-300));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_161;
 begin
+{$ENDIF}
   T('vv Integer + Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 100000; RI(a + b); a := 2147483647; b := 100000; RI(a + b); a := -100000; b := 4294967295; RI(a + b); a := -2147483648; b := 4294967295; RI(a + b);' + #10 + 'end.', '-2147383648,2147583647,4294867295,2147483647');
   T('cc0 Integer + Cardinal', 'begin' + #10 + 'RI(Integer(-2147483648) + Cardinal(100000));' + #10 + 'end.', '-2147383648');
@@ -5756,9 +5998,11 @@ begin
   T('cc1 Integer mod Cardinal', 'begin' + #10 + 'RI(Integer(2147483647) mod Cardinal(100000));' + #10 + 'end.', '83647');
   T('vv Integer and Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 100000; RI(a and b); a := 2147483647; b := 100000; RI(a and b); a := -100000; b := 4294967295; RI(a and b); a := -2147483648; b := 4294967295; RI(a and b);' + #10 + 'end.', '0,100000,4294867296,2147483648');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_162;
 begin
+{$ENDIF}
   T('cc0 Integer and Cardinal', 'begin' + #10 + 'RI(Integer(-2147483648) and Cardinal(100000));' + #10 + 'end.', '0');
   T('cc1 Integer and Cardinal', 'begin' + #10 + 'RI(Integer(2147483647) and Cardinal(100000));' + #10 + 'end.', '100000');
   T('vc Integer and Cardinal', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a and Cardinal(100000));' + #10 + 'end.', '100000');
@@ -5788,9 +6032,11 @@ begin
   T('vv Integer <> Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 100000; RB(a <> b); a := 2147483647; b := 100000; RB(a <> b); a := -100000; b := 4294967295; RB(a <> b); a := -2147483648; b := 4294967295; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Integer <> Cardinal', 'begin' + #10 + 'RB(Integer(-2147483648) <> Cardinal(100000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_163;
 begin
+{$ENDIF}
   T('cc1 Integer <> Cardinal', 'begin' + #10 + 'RB(Integer(2147483647) <> Cardinal(100000));' + #10 + 'end.', 'T');
   T('vv Integer < Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 100000; RB(a < b); a := 2147483647; b := 100000; RB(a < b); a := -100000; b := 4294967295; RB(a < b); a := -2147483648; b := 4294967295; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
@@ -5857,9 +6103,11 @@ begin
     'a := -2147483648; b := -100000; RI(a xor b); a := 2147483647; b := -100000; RI(a xor b); a := -100000; b := 2147483647; RI(a xor b); a := -2147483648; b := 2147483647; RI(a xor b);' + #10 + 'end.', '2147383648,-2147383649,-2147383649,-1');
   T('cc0 Integer xor Integer', 'begin' + #10 + 'RI(Integer(-2147483648) xor Integer(-100000));' + #10 + 'end.', '2147383648');
   T('cc1 Integer xor Integer', 'begin' + #10 + 'RI(Integer(2147483647) xor Integer(-100000));' + #10 + 'end.', '-2147383649');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_165;
 begin
+{$ENDIF}
   T('vv Integer shl Integer', 'var a: Integer; b: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; b := 1; RI(a shl b); a := -2147483648; b := 3; RI(a shl b); a := -100000; b := 31; RI(a shl b);' + #10 + 'end.', '-2,0,0');
   T('cc0 Integer shl Integer', 'begin' + #10 + 'RI(Integer(2147483647) shl Integer(1));' + #10 + 'end.', '-2');
   T('cc1 Integer shl Integer', 'begin' + #10 + 'RI(Integer(-2147483648) shl Integer(3));' + #10 + 'end.', '0');
@@ -5890,9 +6138,11 @@ begin
   T('cc1 Integer <= Integer', 'begin' + #10 + 'RB(Integer(2147483647) <= Integer(-100000));' + #10 + 'end.', 'F');
   T('vv Integer > Integer', 'var a: Integer; b: Integer;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -100000; RB(a > b); a := 2147483647; b := -100000; RB(a > b); a := -100000; b := 2147483647; RB(a > b); a := -2147483648; b := 2147483647; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_166;
 begin
+{$ENDIF}
   T('cc0 Integer > Integer', 'begin' + #10 + 'RB(Integer(-2147483648) > Integer(-100000));' + #10 + 'end.', 'F');
   T('cc1 Integer > Integer', 'begin' + #10 + 'RB(Integer(2147483647) > Integer(-100000));' + #10 + 'end.', 'T');
   T('vv Integer >= Integer', 'var a: Integer; b: Integer;' + #10 + 'begin' + #10 +
@@ -5928,9 +6178,11 @@ begin
   T('cc0 Integer div Int64', 'begin' + #10 + 'RI(Integer(-2147483648) div Int64(5000000000));' + #10 + 'end.', '0');
   T('cc1 Integer div Int64', 'begin' + #10 + 'RI(Integer(2147483647) div Int64(5000000000));' + #10 + 'end.', '0');
   T('vc Integer div Int64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a div Int64(5000000000));' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_167;
 begin
+{$ENDIF}
   T('cv Integer div Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) div b);' + #10 + 'end.', '0');
   T('vv Integer mod Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 5000000000; RI(a mod b); a := 2147483647; b := 5000000000; RI(a mod b); a := -100000; b := 9223372036854775807; RI(a mod b); a := -2147483648; b := 922337203' +
@@ -6012,9 +6264,11 @@ begin
   T('cc1 Integer + UInt64', 'begin' + #10 + 'RI(Integer(2147483647) + UInt64(5000000000));' + #10 + 'end.', '7147483647');
   T('vc Integer + UInt64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a + UInt64(5000000000));' + #10 + 'end.', '7147483647');
   T('cv Integer + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) + b);' + #10 + 'end.', '7147483647');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_169;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -6107,9 +6361,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_170;
 begin
+{$ENDIF}
   T('cc0 Integer or UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) or UInt64(5000000000));' + #10 + 'end.', '-1442450944');
   T('cc1 Integer or UInt64', 'begin' + #10 + 'RI(Integer(2147483647) or UInt64(5000000000));' + #10 + 'end.', '6442450943');
 {$IFNDEF VER150}
@@ -6175,9 +6431,11 @@ begin
   T('cc0 Integer < UInt64', 'begin' + #10 + 'RB(Integer(-2147483648) < UInt64(5000000000));' + #10 + 'end.', 'T');
   T('cc1 Integer < UInt64', 'begin' + #10 + 'RB(Integer(2147483647) < UInt64(5000000000));' + #10 + 'end.', 'T');
   T('vc Integer < UInt64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RB(a < UInt64(5000000000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_171;
 begin
+{$ENDIF}
   T('cv Integer < UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RB(Integer(2147483647) < b);' + #10 + 'end.', 'T');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -6273,9 +6531,11 @@ begin
   T('vv Integer mod Single', 'var a: Integer; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Integer mod Single', 'begin' + #10 + 'RF(Integer(8) mod Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('vv Integer and Single', 'var a: Integer; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_173;
 begin
+{$ENDIF}
   T('cc0 Integer and Single', 'begin' + #10 + 'RF(Integer(8) and Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('vv Integer or Single', 'var a: Integer; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a or b); a := 100; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('cc0 Integer or Single', 'begin' + #10 + 'RF(Integer(8) or Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
@@ -6305,9 +6565,11 @@ begin
     'a := -100000; b := 0.5; RB(a <= b); a := -100000; b := 0.5; RB(a <= b); a := -100000; b := 1024.5; RB(a <= b); a := -100000; b := 1024.5; RB(a <= b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Integer <= Single', 'begin' + #10 + 'RB(Integer(-100000) <= Single(0.5));' + #10 + 'end.', 'T');
   T('cc1 Integer <= Single', 'begin' + #10 + 'RB(Integer(-100000) <= Single(0.5));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_174;
 begin
+{$ENDIF}
   T('vv Integer > Single', 'var a: Integer; b: Single;' + #10 + 'begin' + #10 + 'a := -100000; b := 0.5; RB(a > b); a := -100000; b := 0.5; RB(a > b); a := -100000; b := 1024.5; RB(a > b); a := -100000; b := 1024.5; RB(a > b);' +
     #10 + 'end.', 'F,F,F,F');
   T('cc0 Integer > Single', 'begin' + #10 + 'RB(Integer(-100000) > Single(0.5));' + #10 + 'end.', 'F');
@@ -6338,9 +6600,11 @@ begin
   T('cc0 Integer / Double', 'begin' + #10 + 'RF(Integer(-2147483648) / Double(0.5));' + #10 + 'end.', '-4294967296');
   T('cc1 Integer / Double', 'begin' + #10 + 'RF(Integer(2147483647) / Double(0.5));' + #10 + 'end.', '4294967294');
   T('vv Integer div Double', 'var a: Integer; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);' + #10 + 'end.', '16,200');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_175;
 begin
+{$ENDIF}
   T('cc0 Integer div Double', 'begin' + #10 + 'RF(Integer(8) div Double(0.5));' + #10 + 'end.', '16');
   T('vv Integer mod Double', 'var a: Integer; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Integer mod Double', 'begin' + #10 + 'RF(Integer(8) mod Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
@@ -6403,9 +6667,11 @@ begin
   T('cc1 Integer * Extended', 'begin' + #10 + 'RF(Integer(2147483647) * Extended(0.25));' + #10 + 'end.', '536870911.75');
   T('vc Integer * Extended', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RF(a * Extended(0.25));' + #10 + 'end.', '536870911.75');
   T('cv Integer * Extended', 'var b: Extended;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Integer(2147483647) * b);' + #10 + 'end.', '536870911.75');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_177;
 begin
+{$ENDIF}
   T('vv Integer / Extended', 'var a: Integer; b: Extended;' + #10 + 'begin' + #10 + 'a := -2147483648; b := 0.5; RF(a / b); a := 2147483647; b := 0.5; RF(a / b); a := -100000; b := 0.5; RF(a / b);' + #10 + 'end.', '-4294967296,4294967294,-200000');
   T('cc0 Integer / Extended', 'begin' + #10 + 'RF(Integer(-2147483648) / Extended(0.5));' + #10 + 'end.', '-4294967296');
   T('cc1 Integer / Extended', 'begin' + #10 + 'RF(Integer(2147483647) / Extended(0.5));' + #10 + 'end.', '4294967294');
@@ -6433,9 +6699,11 @@ begin
     'a := -2147483648; b := 0.25; RB(a <> b); a := 2147483647; b := 0.25; RB(a <> b); a := -100000; b := 1048576.25; RB(a <> b); a := -2147483648; b := 1048576.25; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Integer <> Extended', 'begin' + #10 + 'RB(Integer(-2147483648) <> Extended(0.25));' + #10 + 'end.', 'T');
   T('cc1 Integer <> Extended', 'begin' + #10 + 'RB(Integer(2147483647) <> Extended(0.25));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_178;
 begin
+{$ENDIF}
   T('vv Integer < Extended', 'var a: Integer; b: Extended;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 0.25; RB(a < b); a := 2147483647; b := 0.25; RB(a < b); a := -100000; b := 1048576.25; RB(a < b); a := -2147483648; b := 1048576.25; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 Integer < Extended', 'begin' + #10 + 'RB(Integer(-2147483648) < Extended(0.25));' + #10 + 'end.', 'T');
@@ -6470,9 +6738,11 @@ begin
   T('vv Integer * Currency', 'var a: Integer; b: Currency;' + #10 + 'begin' + #10 +
     'a := -100000; b := 0.25; RF(a * b); a := -100000; b := 0.25; RF(a * b); a := -100000; b := 1048576.25; RF(a * b); a := -100000; b := 1048576.25; RF(a * b);' + #10 + 'end.', '-25000,-25000,-104857625000,-104857625000');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_179;
 begin
+{$ENDIF}
   T('cc0 Integer * Currency', 'begin' + #10 + 'RF(Integer(-100000) * Currency(0.25));' + #10 + 'end.', '-25000');
   T('cc1 Integer * Currency', 'begin' + #10 + 'RF(Integer(-100000) * Currency(0.25));' + #10 + 'end.', '-25000');
   T('vc Integer * Currency', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -100000; RF(a * Currency(0.25));' + #10 + 'end.', '-25000');
@@ -6534,9 +6804,11 @@ begin
   T('vv Int64 - Byte', 'var a: Int64; b: Byte;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := 7; RI(a - b); a := 9223372036854775807; b := 7; RI(a - b); a := 5000000000; b := 255; RI(a - b); a := -9223372036854775808; b := 255; RI(a - b);' + #10 + 'end.', '9223372036854775801,9223372036854775800,4999999745,9223372036854775553');
   T('cc0 Int64 - Byte', 'begin' + #10 + 'RI(Int64(-9223372036854775808) - Byte(7));' + #10 + 'end.', '#C:ecCustomError@2:41');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_181;
 begin
+{$ENDIF}
   T('cc1 Int64 - Byte', 'begin' + #10 + 'RI(Int64(9223372036854775807) - Byte(7));' + #10 + 'end.', '9223372036854775800');
   T('vc Int64 - Byte', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a - Byte(7));' + #10 + 'end.', '9223372036854775800');
   T('cv Int64 - Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Int64(9223372036854775807) - b);' + #10 + 'end.', '9223372036854775800');
@@ -6571,9 +6843,11 @@ begin
     'a := -9223372036854775808; b := 7; RI(a or b); a := 9223372036854775807; b := 7; RI(a or b); a := 5000000000; b := 255; RI(a or b); a := -9223372036854775808; b := 255; RI(a or b);' + #10 + 'end.', '-9223372036854775801,9223372036854775807,5000000255,-9223372036854775553');
   T('cc0 Int64 or Byte', 'begin' + #10 + 'RI(Int64(-9223372036854775808) or Byte(7));' + #10 + 'end.', '-9223372036854775801');
   T('cc1 Int64 or Byte', 'begin' + #10 + 'RI(Int64(9223372036854775807) or Byte(7));' + #10 + 'end.', '9223372036854775807');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_182;
 begin
+{$ENDIF}
   T('vv Int64 xor Byte', 'var a: Int64; b: Byte;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := 7; RI(a xor b); a := 9223372036854775807; b := 7; RI(a xor b); a := 5000000000; b := 255; RI(a xor b); a := -9223372036854775808; b := 255; RI(a xor' + ' b);' + #10 +
     'end.', '-9223372036854775801,9223372036854775800,5000000255,-9223372036854775553');
@@ -6605,9 +6879,11 @@ begin
   T('cv Int64 < Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RB(Int64(9223372036854775807) < b);' + #10 + 'end.', 'F');
   T('vv Int64 <= Byte', 'var a: Int64; b: Byte;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := 7; RB(a <= b); a := 9223372036854775807; b := 7; RB(a <= b); a := 5000000000; b := 255; RB(a <= b); a := -9223372036854775808; b := 255; RB(a <= b);' + #10 + 'end.', 'T,F,F,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_183;
 begin
+{$ENDIF}
   T('cc0 Int64 <= Byte', 'begin' + #10 + 'RB(Int64(-9223372036854775808) <= Byte(7));' + #10 + 'end.', 'T');
   T('cc1 Int64 <= Byte', 'begin' + #10 + 'RB(Int64(9223372036854775807) <= Byte(7));' + #10 + 'end.', 'F');
   T('vv Int64 > Byte', 'var a: Int64; b: Byte;' + #10 + 'begin' + #10 +
@@ -6677,9 +6953,11 @@ begin
   T('cv Int64 shl ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := 3; RI(Int64(-9223372036854775808) shl b);' + #10 + 'end.', '0');
   T('vv Int64 shr ShortInt', 'var a: Int64; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; b := 1; RI(a shr b); a := -9223372036854775808; b := 3; RI(a shr b); a := 5000000000; b := 31; RI(a shr b);' + #10 + 'end.', '4611686018427387903,1152921504606846976,2');
   T('cc0 Int64 shr ShortInt', 'begin' + #10 + 'RI(Int64(9223372036854775807) shr ShortInt(1));' + #10 + 'end.', '4611686018427387903');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_185;
 begin
+{$ENDIF}
   T('cc1 Int64 shr ShortInt', 'begin' + #10 + 'RI(Int64(-9223372036854775808) shr ShortInt(3));' + #10 + 'end.', '1152921504606846976');
   T('vv Int64 = ShortInt', 'var a: Int64; b: ShortInt;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := -3; RB(a = b); a := 9223372036854775807; b := -3; RB(a = b); a := 5000000000; b := 127; RB(a = b); a := -9223372036854775808; b := 127; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
@@ -6716,9 +6994,11 @@ begin
     'a := -9223372036854775808; b := 300; RI(a + b); a := 9223372036854775807; b := 300; RI(a + b); a := 5000000000; b := 65535; RI(a + b); a := -9223372036854775808; b := 65535; RI(a +' + ' b);' + #10 +
     'end.', '-9223372036854775508,-9223372036854775509,5000065535,-9223372036854710273');
   T('cc0 Int64 + Word', 'begin' + #10 + 'RI(Int64(-9223372036854775808) + Word(300));' + #10 + 'end.', '-9223372036854775508');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_186;
 begin
+{$ENDIF}
   T('cc1 Int64 + Word', 'begin' + #10 + 'RI(Int64(9223372036854775807) + Word(300));' + #10 + 'end.', '#C:ecCustomError@2:42');
   T('vc Int64 + Word', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a + Word(300));' + #10 + 'end.', '-9223372036854775509');
   T('cv Int64 + Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Int64(9223372036854775807) + b);' + #10 + 'end.', '-9223372036854775509');
@@ -6755,9 +7035,11 @@ begin
     #10 + 'end.', '0,300,61952,0');
   T('cc0 Int64 and Word', 'begin' + #10 + 'RI(Int64(-9223372036854775808) and Word(300));' + #10 + 'end.', '0');
   T('cc1 Int64 and Word', 'begin' + #10 + 'RI(Int64(9223372036854775807) and Word(300));' + #10 + 'end.', '300');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_187;
 begin
+{$ENDIF}
   T('vc Int64 and Word', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a and Word(300));' + #10 + 'end.', '300');
   T('cv Int64 and Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Int64(9223372036854775807) and b);' + #10 + 'end.', '300');
   T('vv Int64 or Word', 'var a: Int64; b: Word;' + #10 + 'begin' + #10 +
@@ -6833,9 +7115,11 @@ begin
     'a := -9223372036854775808; b := -300; RI(a * b); a := 9223372036854775807; b := -300; RI(a * b); a := 5000000000; b := 32767; RI(a * b); a := -9223372036854775808; b := 32767; RI(a' + ' * b);' + #10 +
     'end.', '0,300,163835000000000,-9223372036854775808');
   T('cc0 Int64 * SmallInt', 'begin' + #10 + 'RI(Int64(-9223372036854775808) * SmallInt(-300));' + #10 + 'end.', '#C:ecCustomError@2:48');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_189;
 begin
+{$ENDIF}
   T('cc1 Int64 * SmallInt', 'begin' + #10 + 'RI(Int64(9223372036854775807) * SmallInt(-300));' + #10 + 'end.', '#C:ecCustomError@2:47');
   T('vc Int64 * SmallInt', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a * SmallInt(-300));' + #10 + 'end.', '300');
   T('cv Int64 * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Int64(9223372036854775807) * b);' + #10 + 'end.', '300');
@@ -6872,9 +7156,11 @@ begin
   T('cc1 Int64 xor SmallInt', 'begin' + #10 + 'RI(Int64(9223372036854775807) xor SmallInt(-300));' + #10 + 'end.', '-9223372036854775509');
   T('vv Int64 shl SmallInt', 'var a: Int64; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; b := 1; RI(a shl b); a := -9223372036854775808; b := 3; RI(a shl b); a := 5000000000; b := 31; RI(a shl b);' + #10 + 'end.', '-2,0,-7709325833709551616');
   T('cc0 Int64 shl SmallInt', 'begin' + #10 + 'RI(Int64(9223372036854775807) shl SmallInt(1));' + #10 + 'end.', '-2');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_190;
 begin
+{$ENDIF}
   T('cc1 Int64 shl SmallInt', 'begin' + #10 + 'RI(Int64(-9223372036854775808) shl SmallInt(3));' + #10 + 'end.', '0');
   T('vc Int64 shl SmallInt', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a shl SmallInt(3));' + #10 + 'end.', '0');
   T('cv Int64 shl SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := 3; RI(Int64(-9223372036854775808) shl b);' + #10 + 'end.', '0');
@@ -6910,9 +7196,11 @@ begin
     'end.', 'F,T,T,F');
   T('cc0 Int64 > SmallInt', 'begin' + #10 + 'RB(Int64(-9223372036854775808) > SmallInt(-300));' + #10 + 'end.', 'F');
   T('cc1 Int64 > SmallInt', 'begin' + #10 + 'RB(Int64(9223372036854775807) > SmallInt(-300));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_191;
 begin
+{$ENDIF}
   T('vv Int64 >= SmallInt', 'var a: Int64; b: SmallInt;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := -300; RB(a >= b); a := 9223372036854775807; b := -300; RB(a >= b); a := 5000000000; b := 32767; RB(a >= b); a := -9223372036854775808; b := 32767; R' + 'B(a >= b);' + #10 +
     'end.', 'F,T,T,F');
@@ -6988,9 +7276,11 @@ begin
   T('cc0 Int64 = Cardinal', 'begin' + #10 + 'RB(Int64(-9223372036854775808) = Cardinal(100000));' + #10 + 'end.', 'F');
   T('cc1 Int64 = Cardinal', 'begin' + #10 + 'RB(Int64(9223372036854775807) = Cardinal(100000));' + #10 + 'end.', 'F');
   T('vc Int64 = Cardinal', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RB(a = Cardinal(100000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_193;
 begin
+{$ENDIF}
   T('cv Int64 = Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RB(Int64(9223372036854775807) = b);' + #10 + 'end.', 'F');
   T('vv Int64 <> Cardinal', 'var a: Int64; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := 100000; RB(a <> b); a := 9223372036854775807; b := 100000; RB(a <> b); a := 5000000000; b := 4294967295; RB(a <> b); a := -9223372036854775808; b :=' +
@@ -7030,9 +7320,11 @@ begin
     'a := -9223372036854775808; b := -100000; RI(a - b); a := 9223372036854775807; b := -100000; RI(a - b); a := 5000000000; b := 2147483647; RI(a - b); a := -9223372036854775808; b := ' +
     '2147483647; RI(a - b);' + #10 + 'end.', '-9223372036854675808,-9223372036854675809,2852516353,9223372034707292161');
   T('cc0 Int64 - Integer', 'begin' + #10 + 'RI(Int64(-9223372036854775808) - Integer(-100000));' + #10 + 'end.', '-9223372036854675808');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_194;
 begin
+{$ENDIF}
   T('cc1 Int64 - Integer', 'begin' + #10 + 'RI(Int64(9223372036854775807) - Integer(-100000));' + #10 + 'end.', '#C:ecCustomError@2:49');
   T('vc Int64 - Integer', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a - Integer(-100000));' + #10 + 'end.', '-9223372036854675809');
   T('cv Int64 - Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Int64(9223372036854775807) - b);' + #10 + 'end.', '-9223372036854675809');
@@ -7070,9 +7362,11 @@ begin
     ':= 2147483647; RI(a or b);' + #10 + 'end.', '-100000,-1,6442450943,-9223372034707292161');
   T('cc0 Int64 or Integer', 'begin' + #10 + 'RI(Int64(-9223372036854775808) or Integer(-100000));' + #10 + 'end.', '-100000');
   T('cc1 Int64 or Integer', 'begin' + #10 + 'RI(Int64(9223372036854775807) or Integer(-100000));' + #10 + 'end.', '-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_195;
 begin
+{$ENDIF}
   T('vv Int64 xor Integer', 'var a: Int64; b: Integer;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := -100000; RI(a xor b); a := 9223372036854775807; b := -100000; RI(a xor b); a := 5000000000; b := 2147483647; RI(a xor b); a := -9223372036854775808;' +
     ' b := 2147483647; RI(a xor b);' + #10 + 'end.', '9223372036854675808,-9223372036854675809,5737418239,-9223372034707292161');
@@ -7150,9 +7444,11 @@ begin
   T('vv Int64 div Int64', 'var a: Int64; b: Int64;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := 5000000000; RI(a div b); a := 9223372036854775807; b := 5000000000; RI(a div b); a := 5000000000; b := 9223372036854775807; RI(a div b); a := -92233' +
     '72036854775808; b := 9223372036854775807; RI(a div b);' + #10 + 'end.', '-1844674407,1844674407,0,-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_197;
 begin
+{$ENDIF}
   T('cc0 Int64 div Int64', 'begin' + #10 + 'RI(Int64(-9223372036854775808) div Int64(5000000000));' + #10 + 'end.', '-1844674407');
   T('cc1 Int64 div Int64', 'begin' + #10 + 'RI(Int64(9223372036854775807) div Int64(5000000000));' + #10 + 'end.', '1844674407');
   T('vc Int64 div Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a div Int64(5000000000));' + #10 + 'end.', '1844674407');
@@ -7186,9 +7482,11 @@ begin
   T('cv Int64 shl Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 3; RI(Int64(-9223372036854775808) shl b);' + #10 + 'end.', '0');
   T('vv Int64 shr Int64', 'var a: Int64; b: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; b := 1; RI(a shr b); a := -9223372036854775808; b := 3; RI(a shr b); a := 5000000000; b := 31; RI(a shr b);' + #10 + 'end.', '4611686018427387903,1152921504606846976,2');
   T('cc0 Int64 shr Int64', 'begin' + #10 + 'RI(Int64(9223372036854775807) shr Int64(1));' + #10 + 'end.', '4611686018427387903');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_198;
 begin
+{$ENDIF}
   T('cc1 Int64 shr Int64', 'begin' + #10 + 'RI(Int64(-9223372036854775808) shr Int64(3));' + #10 + 'end.', '1152921504606846976');
   T('vv Int64 = Int64', 'var a: Int64; b: Int64;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := 5000000000; RB(a = b); a := 9223372036854775807; b := 5000000000; RB(a = b); a := 5000000000; b := 9223372036854775807; RB(a = b); a := -92233720368' +
@@ -7234,9 +7532,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 Int64 + UInt64', 'begin' + #10 + 'RI(Int64(-9223372036854775808) + UInt64(5000000000));' + #10 + 'end.', '-9223372031854775808');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_199;
 begin
+{$ENDIF}
   T('cc1 Int64 + UInt64', 'begin' + #10 + 'RI(Int64(9223372036854775807) + UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:51');
   T('vc Int64 + UInt64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a + UInt64(5000000000));' + #10 + 'end.', '-9223372031854775809');
   T('cv Int64 + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Int64(9223372036854775807) + b);' + #10 + 'end.', '-9223372031854775809');
@@ -7390,9 +7690,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_201;
 begin
+{$ENDIF}
   T('cc0 Int64 < UInt64', 'begin' + #10 + 'RB(Int64(-9223372036854775808) < UInt64(5000000000));' + #10 + 'end.', 'T');
   T('cc1 Int64 < UInt64', 'begin' + #10 + 'RB(Int64(9223372036854775807) < UInt64(5000000000));' + #10 + 'end.', 'F');
   T('vc Int64 < UInt64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RB(a < UInt64(5000000000));' + #10 + 'end.', 'F');
@@ -7464,9 +7766,11 @@ begin
   T('vv Int64 = NativeInt', 'var a: Int64; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := -100000; RB(a = b); a := 9223372036854775807; b := -100000; RB(a = b); a := 5000000000; b := 2147483647; RB(a = b); a := -9223372036854775808; b := ' +
     '2147483647; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_202;
 begin
+{$ENDIF}
   T('vv Int64 <> NativeInt', 'var a: Int64; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := -100000; RB(a <> b); a := 9223372036854775807; b := -100000; RB(a <> b); a := 5000000000; b := 2147483647; RB(a <> b); a := -9223372036854775808; b ' +
     ':= 2147483647; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
@@ -7505,9 +7809,11 @@ begin
   T('cc1 Int64 / Single', 'begin' + #10 + 'RF(Int64(-100000) / Single(0.5));' + #10 + 'end.', '-200000');
   T('vv Int64 div Single', 'var a: Int64; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);' + #10 + 'end.', '16,200');
   T('cc0 Int64 div Single', 'begin' + #10 + 'RF(Int64(8) div Single(0.5));' + #10 + 'end.', '16');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_203;
 begin
+{$ENDIF}
   T('vv Int64 mod Single', 'var a: Int64; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a mod b); a := 100; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Int64 mod Single', 'begin' + #10 + 'RF(Int64(8) mod Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('vv Int64 and Single', 'var a: Int64; b: Single;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a and b); a := 100; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -7573,9 +7879,11 @@ begin
   T('vc Int64 * Double', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RF(a * Double(0.25));' + #10 + 'end.', '2.30584300921369E18');
   T('cv Int64 * Double', 'var b: Double;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Int64(9223372036854775807) * b);' + #10 + 'end.', '2.30584300921369E18');
   T('vv Int64 / Double', 'var a: Int64; b: Double;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; b := 0.5; RF(a / b); a := 9223372036854775807; b := 0.5; RF(a / b); a := 5000000000; b := 0.5; RF(a / b);' + #10 + 'end.', '-1.84467440737096E19,1.84467440737096E19,10000000000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_205;
 begin
+{$ENDIF}
   T('cc0 Int64 / Double', 'begin' + #10 + 'RF(Int64(-9223372036854775808) / Double(0.5));' + #10 + 'end.', '-1.84467440737096E19');
   T('cc1 Int64 / Double', 'begin' + #10 + 'RF(Int64(9223372036854775807) / Double(0.5));' + #10 + 'end.', '1.84467440737096E19');
   T('vv Int64 div Double', 'var a: Int64; b: Double;' + #10 + 'begin' + #10 + 'a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);' + #10 + 'end.', '16,200');
@@ -7607,9 +7915,11 @@ begin
   T('vv Int64 < Double', 'var a: Int64; b: Double;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := 0.25; RB(a < b); a := 9223372036854775807; b := 0.25; RB(a < b); a := 5000000000; b := 1048576.25; RB(a < b); a := -9223372036854775808; b := 104857' + '6.25; RB(a < b);' +
     #10 + 'end.', 'T,F,F,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_206;
 begin
+{$ENDIF}
   T('cc0 Int64 < Double', 'begin' + #10 + 'RB(Int64(-9223372036854775808) < Double(0.25));' + #10 + 'end.', 'T');
   T('cc1 Int64 < Double', 'begin' + #10 + 'RB(Int64(9223372036854775807) < Double(0.25));' + #10 + 'end.', 'F');
   T('vc Int64 < Double', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RB(a < Double(0.25));' + #10 + 'end.', 'F');
@@ -7647,9 +7957,11 @@ begin
     'a := -9223372036854775808; b := 0.25; RF(a * b); a := 9223372036854775807; b := 0.25; RF(a * b); a := 5000000000; b := 1048576.25; RF(a * b); a := -9223372036854775808; b := 104857' + '6.25; RF(a * b);' +
     #10 + 'end.', '-2.30584300921369E18,2.30584300921369E18,5.24288125E15,-9.67140886276004E24');
   T('cc0 Int64 * Extended', 'begin' + #10 + 'RF(Int64(-9223372036854775808) * Extended(0.25));' + #10 + 'end.', '-2.30584300921369E18');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_207;
 begin
+{$ENDIF}
   T('cc1 Int64 * Extended', 'begin' + #10 + 'RF(Int64(9223372036854775807) * Extended(0.25));' + #10 + 'end.', '2.30584300921369E18');
   T('vc Int64 * Extended', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RF(a * Extended(0.25));' + #10 + 'end.', '2.30584300921369E18');
   T('cv Int64 * Extended', 'var b: Extended;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Int64(9223372036854775807) * b);' + #10 + 'end.', '2.30584300921369E18');
@@ -7717,9 +8029,11 @@ begin
     'a := -100000; b := 0.25; RF(a - b); a := -100000; b := 0.25; RF(a - b); a := -100000; b := 1048576.25; RF(a - b); a := -100000; b := 1048576.25; RF(a - b);' + #10 + 'end.', '-100000.25,-100000.25,-1148576.25,-1148576.25');
   T('cc0 Int64 - Currency', 'begin' + #10 + 'RF(Int64(-100000) - Currency(0.25));' + #10 + 'end.', '-100000.25');
   T('cc1 Int64 - Currency', 'begin' + #10 + 'RF(Int64(-100000) - Currency(0.25));' + #10 + 'end.', '-100000.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_209;
 begin
+{$ENDIF}
   T('vc Int64 - Currency', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -100000; RF(a - Currency(0.25));' + #10 + 'end.', '-100000.25');
   T('cv Int64 - Currency', 'var b: Currency;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Int64(-100000) - b);' + #10 + 'end.', '-100000.25');
 {$IFNDEF FPC}
@@ -7749,9 +8063,11 @@ begin
   T('cc0 Int64 shr Currency', 'begin' + #10 + 'RF(Int64(9223372036854775807) shr Currency(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:46');
   T('vv Int64 = Currency', 'var a: Int64; b: Currency;' + #10 + 'begin' + #10 +
     'a := -100000; b := 0.25; RB(a = b); a := -100000; b := 0.25; RB(a = b); a := -100000; b := 1048576.25; RB(a = b); a := -100000; b := 1048576.25; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_210;
 begin
+{$ENDIF}
   T('cc0 Int64 = Currency', 'begin' + #10 + 'RB(Int64(-100000) = Currency(0.25));' + #10 + 'end.', 'F');
   T('cc1 Int64 = Currency', 'begin' + #10 + 'RB(Int64(-100000) = Currency(0.25));' + #10 + 'end.', 'F');
   T('vc Int64 = Currency', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -100000; RB(a = Currency(0.25));' + #10 + 'end.', 'F');
@@ -7801,9 +8117,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_211;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -8084,9 +8402,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_213;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -8236,9 +8556,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_214;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -8374,9 +8696,11 @@ begin
 {$ENDIF}
   T('cc1 UInt64 shl ShortInt', 'begin' + #10 + 'RI(UInt64(1) shl ShortInt(3));' + #10 + 'end.', '8');
   T('vc UInt64 shl ShortInt', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl ShortInt(3));' + #10 + 'end.', '8');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_215;
 begin
+{$ENDIF}
   T('cv UInt64 shl ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := 3; RI(UInt64(1) shl b);' + #10 + 'end.', '8');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -8664,9 +8988,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_217;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -8799,9 +9125,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_218;
 begin
+{$ENDIF}
   T('cc0 UInt64 <> Word', 'begin' + #10 + 'RB(UInt64(1) <> Word(300));' + #10 + 'end.', 'T');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -8941,9 +9269,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_219;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -9224,9 +9554,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_221;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -9373,9 +9705,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_222;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -9508,9 +9842,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_223;
 begin
+{$ENDIF}
   T('cc0 UInt64 = Cardinal', 'begin' + #10 + 'RB(UInt64(1) = Cardinal(100000));' + #10 + 'end.', 'F');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -9804,9 +10140,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_225;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -9933,9 +10271,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_226;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -10088,9 +10428,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_227;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -10373,9 +10715,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 UInt64 >= Int64', 'begin' + #10 + 'RB(UInt64(1) >= Int64(5000000000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_229;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -10532,9 +10876,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_230;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -10672,9 +11018,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_231;
 begin
+{$ENDIF}
   T('cc0 UInt64 <> UInt64', 'begin' + #10 + 'RB(UInt64(1) <> UInt64(5000000000));' + #10 + 'end.', 'T');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -10938,9 +11286,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 UInt64 / Single', 'begin' + #10 + 'RF(UInt64(100000) / Single(0.5));' + #10 + 'end.', '200000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_233;
 begin
+{$ENDIF}
   T('cc1 UInt64 / Single', 'begin' + #10 + 'RF(UInt64(100000) / Single(0.5));' + #10 + 'end.', '200000');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -11025,9 +11375,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 UInt64 < Single', 'begin' + #10 + 'RB(UInt64(100000) < Single(0.5));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_234;
 begin
+{$ENDIF}
   T('cc1 UInt64 < Single', 'begin' + #10 + 'RB(UInt64(100000) < Single(0.5));' + #10 + 'end.', 'F');
   T('vc UInt64 < Single', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 100000; RB(a < Single(0.5));' + #10 + 'end.', 'F');
   T('cv UInt64 < Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RB(UInt64(100000) < b);' + #10 + 'end.', 'F');
@@ -11131,9 +11483,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_235;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -11401,9 +11755,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_237;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -11523,9 +11879,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 UInt64 = Extended', 'begin' + #10 + 'RB(UInt64(1) = Extended(0.25));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_238;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -11651,9 +12009,11 @@ begin
   T('cc1 UInt64 + Currency', 'begin' + #10 + 'RF(UInt64(100000) + Currency(0.25));' + #10 + 'end.', '100000.25');
   T('vc UInt64 + Currency', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 100000; RF(a + Currency(0.25));' + #10 + 'end.', '100000.25');
   T('cv UInt64 + Currency', 'var b: Currency;' + #10 + 'begin' + #10 + 'b := 0.25; RF(UInt64(100000) + b);' + #10 + 'end.', '100000.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_239;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv UInt64 - Currency', 'var a: UInt64; b: Currency;' + #10 + 'begin' + #10 +
@@ -11798,9 +12158,11 @@ begin
   T('cc1 UInt64 >= Currency', 'begin' + #10 + 'RB(UInt64(100000) >= Currency(0.25));' + #10 + 'end.', 'T');
   T('vv NativeInt + Byte', 'var a: NativeInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -2147483648; b := 7; RI(a + b); a := 2147483647; b := 7; RI(a + b); a := -100000; b := 255; RI(a + b); a := -2147483648; b := 255; RI(a + b);' +
     #10 + 'end.', {$IFDEF CPUX64}'-2147483641,2147483654,-99745,-2147483393'{$ELSE}'-2147483641,-2147483642,-99745,-2147483393'{$ENDIF});
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_241;
 begin
+{$ENDIF}
   T('vv NativeInt - Byte', 'var a: NativeInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -2147483648; b := 7; RI(a - b); a := 2147483647; b := 7; RI(a - b); a := -100000; b := 255; RI(a - b); a := -2147483648; b := 255; RI(a - b);' +
     #10 + 'end.', {$IFDEF CPUX64}'-2147483655,2147483640,-100255,-2147483903'{$ELSE}'2147483641,2147483640,-100255,2147483393'{$ENDIF});
   T('vv NativeInt * Byte', 'var a: NativeInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -2147483648; b := 7; RI(a * b); a := 2147483647; b := 7; RI(a * b); a := -100000; b := 255; RI(a * b); a := -2147483648; b := 255; RI(a * b);' +
@@ -11849,9 +12211,11 @@ begin
     'a := -2147483648; b := -3; RI(a or b); a := 2147483647; b := -3; RI(a or b); a := -100000; b := 127; RI(a or b); a := -2147483648; b := 127; RI(a or b);' + #10 + 'end.', '-3,-1,-99969,-2147483521');
   T('vv NativeInt xor ShortInt', 'var a: NativeInt; b: ShortInt;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -3; RI(a xor b); a := 2147483647; b := -3; RI(a xor b); a := -100000; b := 127; RI(a xor b); a := -2147483648; b := 127; RI(a xor b);' + #10 + 'end.', '2147483645,-2147483646,-100065,-2147483521');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_242;
 begin
+{$ENDIF}
   T('vv NativeInt shl ShortInt', 'var a: NativeInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 2147483647; b := 1; RI(a shl b); a := -2147483648; b := 3; RI(a shl b); a := -100000; b := 31; RI(a shl b);' + #10 + 'end.', {$IFDEF CPUX64}'4294967294,-17179869184,-214748364800000'{$ELSE}'-2,0,0'{$ENDIF});
   T('vv NativeInt shr ShortInt', 'var a: NativeInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 2147483647; b := 1; RI(a shr b); a := -2147483648; b := 3; RI(a shr b); a := -100000; b := 31; RI(a shr b);' + #10 + 'end.', {$IFDEF CPUX64}'1073741823,2305843008945258496,8589934591'{$ELSE}'1073741823,268435456,1'{$ENDIF});
   T('vv NativeInt = ShortInt', 'var a: NativeInt; b: ShortInt;' + #10 + 'begin' + #10 +
@@ -11898,9 +12262,11 @@ begin
     'a := -2147483648; b := 300; RB(a > b); a := 2147483647; b := 300; RB(a > b); a := -100000; b := 65535; RB(a > b); a := -2147483648; b := 65535; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
   T('vv NativeInt >= Word', 'var a: NativeInt; b: Word;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 300; RB(a >= b); a := 2147483647; b := 300; RB(a >= b); a := -100000; b := 65535; RB(a >= b); a := -2147483648; b := 65535; RB(a >= b);' + #10 + 'end.', 'F,T,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_243;
 begin
+{$ENDIF}
   T('vv NativeInt + SmallInt', 'var a: NativeInt; b: SmallInt;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -300; RI(a + b); a := 2147483647; b := -300; RI(a + b); a := -100000; b := 32767; RI(a + b); a := -2147483648; b := 32767; RI(a + b);' + #10 + 'end.', {$IFDEF CPUX64}'-2147483948,2147483347,-67233,-2147450881'{$ELSE}'2147483348,2147483347,-67233,-2147450881'{$ENDIF});
   T('vv NativeInt - SmallInt', 'var a: NativeInt; b: SmallInt;' + #10 + 'begin' + #10 +
@@ -11998,9 +12364,11 @@ begin
     'a := -2147483648; b := -100000; RB(a <= b); a := 2147483647; b := -100000; RB(a <= b); a := -100000; b := 2147483647; RB(a <= b); a := -2147483648; b := 2147483647; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
   T('vv NativeInt > Integer', 'var a: NativeInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -100000; RB(a > b); a := 2147483647; b := -100000; RB(a > b); a := -100000; b := 2147483647; RB(a > b); a := -2147483648; b := 2147483647; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_245;
 begin
+{$ENDIF}
   T('vv NativeInt >= Integer', 'var a: NativeInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -100000; RB(a >= b); a := 2147483647; b := -100000; RB(a >= b); a := -100000; b := 2147483647; RB(a >= b); a := -2147483648; b := 2147483647; RB(a >= b);' + #10 + 'end.', 'F,T,F,F');
   T('vv NativeInt + Int64', 'var a: NativeInt; b: Int64;' + #10 + 'begin' + #10 +
@@ -12109,9 +12477,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_246;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -12222,9 +12592,11 @@ begin
     'a := -2147483648; b := -100000; RB(a < b); a := 2147483647; b := -100000; RB(a < b); a := -100000; b := 2147483647; RB(a < b); a := -2147483648; b := 2147483647; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
   T('vv NativeInt <= NativeInt', 'var a: NativeInt; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -100000; RB(a <= b); a := 2147483647; b := -100000; RB(a <= b); a := -100000; b := 2147483647; RB(a <= b); a := -2147483648; b := 2147483647; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_247;
 begin
+{$ENDIF}
   T('vv NativeInt > NativeInt', 'var a: NativeInt; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := -100000; RB(a > b); a := 2147483647; b := -100000; RB(a > b); a := -100000; b := 2147483647; RB(a > b); a := -2147483648; b := 2147483647; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
   T('vv NativeInt >= NativeInt', 'var a: NativeInt; b: NativeInt;' + #10 + 'begin' + #10 +
@@ -12304,9 +12676,11 @@ begin
     'a := -2147483648; b := 0.25; RB(a <> b); a := 2147483647; b := 0.25; RB(a <> b); a := -100000; b := 1048576.25; RB(a <> b); a := -2147483648; b := 1048576.25; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('vv NativeInt < Extended', 'var a: NativeInt; b: Extended;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 0.25; RB(a < b); a := 2147483647; b := 0.25; RB(a < b); a := -100000; b := 1048576.25; RB(a < b); a := -2147483648; b := 1048576.25; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_249;
 begin
+{$ENDIF}
   T('vv NativeInt <= Extended', 'var a: NativeInt; b: Extended;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 0.25; RB(a <= b); a := 2147483647; b := 0.25; RB(a <= b); a := -100000; b := 1048576.25; RB(a <= b); a := -2147483648; b := 1048576.25; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
   T('vv NativeInt > Extended', 'var a: NativeInt; b: Extended;' + #10 + 'begin' + #10 +
@@ -12346,9 +12720,11 @@ begin
   T('cc1 Single + Byte', 'begin' + #10 + 'RF(Single(1024.5) + Byte(200));' + #10 + 'end.', '1224.5');
   T('vc Single + Byte', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a + Byte(200));' + #10 + 'end.', '1224.5');
   T('cv Single + Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 200; RF(Single(1024.5) + b);' + #10 + 'end.', '1224.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_250;
 begin
+{$ENDIF}
   T('vv Single - Byte', 'var a: Single; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 200; RF(a - b); a := 1024.5; b := 200; RF(a - b); a := 0.5; b := 200; RF(a - b); a := -1.5; b := 200; RF(a - b);' + #10 + 'end.', '-201.5,824.5,-199.5,-201.5');
   T('cc0 Single - Byte', 'begin' + #10 + 'RF(Single(-1.5) - Byte(200));' + #10 + 'end.', '-201.5');
   T('cc1 Single - Byte', 'begin' + #10 + 'RF(Single(1024.5) - Byte(200));' + #10 + 'end.', '824.5');
@@ -12374,9 +12750,11 @@ begin
   T('cc0 Single xor Byte', 'begin' + #10 + 'RF(Single(-1.5) xor Byte(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('vv Single shl Byte', 'var a: Single; b: Byte;' + #10 + 'begin' + #10 + 'a := 1024.5; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.5; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Single shl Byte', 'begin' + #10 + 'RF(Single(1024.5) shl Byte(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_251;
 begin
+{$ENDIF}
   T('vv Single shr Byte', 'var a: Single; b: Byte;' + #10 + 'begin' + #10 + 'a := 1024.5; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.5; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Single shr Byte', 'begin' + #10 + 'RF(Single(1024.5) shr Byte(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('vv Single = Byte', 'var a: Single; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 200; RB(a = b); a := 1024.5; b := 200; RB(a = b); a := 0.5; b := 200; RB(a = b); a := -1.5; b := 200; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
@@ -12430,9 +12808,11 @@ begin
   T('cc0 Single and ShortInt', 'begin' + #10 + 'RF(Single(-1.5) and ShortInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('vv Single or ShortInt', 'var a: Single; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a or b); a := 1024.5; b := 2; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Single or ShortInt', 'begin' + #10 + 'RF(Single(-1.5) or ShortInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_253;
 begin
+{$ENDIF}
   T('vv Single xor ShortInt', 'var a: Single; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a xor b); a := 1024.5; b := 2; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Single xor ShortInt', 'begin' + #10 + 'RF(Single(-1.5) xor ShortInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('vv Single shl ShortInt', 'var a: Single; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1024.5; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.5; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -12460,9 +12840,11 @@ begin
   T('vv Single > ShortInt', 'var a: Single; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -100; RB(a > b); a := 1024.5; b := -100; RB(a > b); a := 0.5; b := -100; RB(a > b); a := -1.5; b := -100; RB(a > b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Single > ShortInt', 'begin' + #10 + 'RB(Single(-1.5) > ShortInt(-100));' + #10 + 'end.', 'T');
   T('cc1 Single > ShortInt', 'begin' + #10 + 'RB(Single(1024.5) > ShortInt(-100));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_254;
 begin
+{$ENDIF}
   T('vv Single >= ShortInt', 'var a: Single; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -100; RB(a >= b); a := 1024.5; b := -100; RB(a >= b); a := 0.5; b := -100; RB(a >= b); a := -1.5; b := -100; RB(a >= b);' + #10 +
     'end.', 'T,T,T,T');
   T('cc0 Single >= ShortInt', 'begin' + #10 + 'RB(Single(-1.5) >= ShortInt(-100));' + #10 + 'end.', 'T');
@@ -12489,9 +12871,11 @@ begin
   T('cc0 Single div Word', 'begin' + #10 + 'RF(Single(-1.5) div Word(2));' + #10 + 'end.', '-0.75');
   T('vv Single mod Word', 'var a: Single; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a mod b); a := 1024.5; b := 2; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Single mod Word', 'begin' + #10 + 'RF(Single(-1.5) mod Word(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_255;
 begin
+{$ENDIF}
   T('vv Single and Word', 'var a: Single; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a and b); a := 1024.5; b := 2; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Single and Word', 'begin' + #10 + 'RF(Single(-1.5) and Word(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('vv Single or Word', 'var a: Single; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a or b); a := 1024.5; b := 2; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -12548,9 +12932,11 @@ begin
   T('vv Single / SmallInt', 'var a: Single; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a / b); a := 1024.5; b := 2; RF(a / b); a := 0.5; b := 2; RF(a / b);' + #10 + 'end.', '-0.75,512.25,0.25');
   T('cc0 Single / SmallInt', 'begin' + #10 + 'RF(Single(-1.5) / SmallInt(2));' + #10 + 'end.', '-0.75');
   T('cc1 Single / SmallInt', 'begin' + #10 + 'RF(Single(1024.5) / SmallInt(2));' + #10 + 'end.', '512.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_257;
 begin
+{$ENDIF}
   T('vv Single div SmallInt', 'var a: Single; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);' + #10 + 'end.', '-0.75,512.25');
   T('cc0 Single div SmallInt', 'begin' + #10 + 'RF(Single(-1.5) div SmallInt(2));' + #10 + 'end.', '-0.75');
   T('vv Single mod SmallInt', 'var a: Single; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a mod b); a := 1024.5; b := 2; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -12579,9 +12965,11 @@ begin
     'end.', 'F,F,F,F');
   T('cc0 Single < SmallInt', 'begin' + #10 + 'RB(Single(-1.5) < SmallInt(-1000));' + #10 + 'end.', 'F');
   T('cc1 Single < SmallInt', 'begin' + #10 + 'RB(Single(1024.5) < SmallInt(-1000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_258;
 begin
+{$ENDIF}
   T('vc Single < SmallInt', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RB(a < SmallInt(-1000));' + #10 + 'end.', 'F');
   T('cv Single < SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -1000; RB(Single(1024.5) < b);' + #10 + 'end.', 'F');
   T('vv Single <= SmallInt', 'var a: Single; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -1000; RB(a <= b); a := 1024.5; b := -1000; RB(a <= b); a := 0.5; b := -1000; RB(a <= b); a := -1.5; b := -1000; RB(a <= b);' + #10 +
@@ -12613,9 +13001,11 @@ begin
   T('cc0 Single * Cardinal', 'begin' + #10 + 'RF(Single(-1.5) * Cardinal(100000));' + #10 + 'end.', '-150000');
   T('cc1 Single * Cardinal', 'begin' + #10 + 'RF(Single(1024.5) * Cardinal(100000));' + #10 + 'end.', '102450000');
   T('vc Single * Cardinal', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a * Cardinal(100000));' + #10 + 'end.', '102450000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_259;
 begin
+{$ENDIF}
   T('cv Single * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RF(Single(1024.5) * b);' + #10 + 'end.', '102450000');
   T('vv Single / Cardinal', 'var a: Single; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a / b); a := 1024.5; b := 2; RF(a / b); a := 0.5; b := 2; RF(a / b);' + #10 + 'end.', '-0.75,512.25,0.25');
   T('cc0 Single / Cardinal', 'begin' + #10 + 'RF(Single(-1.5) / Cardinal(2));' + #10 + 'end.', '-0.75');
@@ -12677,9 +13067,11 @@ begin
   T('cc1 Single - Integer', 'begin' + #10 + 'RF(Single(1024.5) - Integer(-100000));' + #10 + 'end.', '101024.5');
   T('vc Single - Integer', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a - Integer(-100000));' + #10 + 'end.', '101024.5');
   T('cv Single - Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RF(Single(1024.5) - b);' + #10 + 'end.', '101024.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_261;
 begin
+{$ENDIF}
   T('vv Single * Integer', 'var a: Single; b: Integer;' + #10 + 'begin' + #10 + 'a := -1.5; b := -100000; RF(a * b); a := 1024.5; b := -100000; RF(a * b); a := 0.5; b := -100000; RF(a * b); a := -1.5; b := -100000; RF(a * b);' +
     #10 + 'end.', '150000,-102450000,-50000,150000');
   T('cc0 Single * Integer', 'begin' + #10 + 'RF(Single(-1.5) * Integer(-100000));' + #10 + 'end.', '150000');
@@ -12707,9 +13099,11 @@ begin
     #10 + 'end.', 'F,F,F,F');
   T('cc0 Single = Integer', 'begin' + #10 + 'RB(Single(-1.5) = Integer(-100000));' + #10 + 'end.', 'F');
   T('cc1 Single = Integer', 'begin' + #10 + 'RB(Single(1024.5) = Integer(-100000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_262;
 begin
+{$ENDIF}
   T('vc Single = Integer', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RB(a = Integer(-100000));' + #10 + 'end.', 'F');
   T('cv Single = Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RB(Single(1024.5) = b);' + #10 + 'end.', 'F');
   T('vv Single <> Integer', 'var a: Single; b: Integer;' + #10 + 'begin' + #10 + 'a := -1.5; b := -100000; RB(a <> b); a := 1024.5; b := -100000; RB(a <> b); a := 0.5; b := -100000; RB(a <> b); a := -1.5; b := -100000; RB(a <> b);' +
@@ -12742,9 +13136,11 @@ begin
   T('cv Single + Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := -100000; RF(Single(1024.5) + b);' + #10 + 'end.', '-98975.5');
   T('vv Single - Int64', 'var a: Single; b: Int64;' + #10 + 'begin' + #10 + 'a := -1.5; b := -100000; RF(a - b); a := 1024.5; b := -100000; RF(a - b); a := 0.5; b := -100000; RF(a - b); a := -1.5; b := -100000; RF(a - b);' + #10 +
     'end.', '99998.5,101024.5,100000.5,99998.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_263;
 begin
+{$ENDIF}
   T('cc0 Single - Int64', 'begin' + #10 + 'RF(Single(-1.5) - Int64(-100000));' + #10 + 'end.', '99998.5');
   T('cc1 Single - Int64', 'begin' + #10 + 'RF(Single(1024.5) - Int64(-100000));' + #10 + 'end.', '101024.5');
   T('vc Single - Int64', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a - Int64(-100000));' + #10 + 'end.', '101024.5');
@@ -12810,9 +13206,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 Single + UInt64', 'begin' + #10 + 'RF(Single(-1.5) + UInt64(100000));' + #10 + 'end.', '99998.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_265;
 begin
+{$ENDIF}
   T('cc1 Single + UInt64', 'begin' + #10 + 'RF(Single(1024.5) + UInt64(100000));' + #10 + 'end.', '101024.5');
   T('vc Single + UInt64', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a + UInt64(100000));' + #10 + 'end.', '101024.5');
   T('cv Single + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 100000; RF(Single(1024.5) + b);' + #10 + 'end.', '101024.5');
@@ -12872,9 +13270,11 @@ begin
   T('vv Single xor UInt64', 'var a: Single; b: UInt64;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a xor b); a := 1024.5; b := 2; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_266;
 begin
+{$ENDIF}
   T('cc0 Single xor UInt64', 'begin' + #10 + 'RF(Single(-1.5) xor UInt64(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -12938,9 +13338,11 @@ begin
     #10 + 'end.', 'F,F,F,F');
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_267;
 begin
+{$ENDIF}
   T('cc0 Single >= UInt64', 'begin' + #10 + 'RB(Single(-1.5) >= UInt64(100000));' + #10 + 'end.', 'F');
   T('cc1 Single >= UInt64', 'begin' + #10 + 'RB(Single(1024.5) >= UInt64(100000));' + #10 + 'end.', 'F');
   T('vv Single + NativeInt', 'var a: Single; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -100000; RF(a + b); a := 1024.5; b := -100000; RF(a + b); a := 0.5; b := -100000; RF(a + b); a := -1.5; b := -100000; RF(a + b);' +
@@ -13003,9 +13405,11 @@ begin
   T('vv Single shl Single', 'var a: Single; b: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.5; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Single shl Single', 'begin' + #10 + 'RF(Single(1024.5) shl Single(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('vv Single shr Single', 'var a: Single; b: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.5; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_269;
 begin
+{$ENDIF}
   T('cc0 Single shr Single', 'begin' + #10 + 'RF(Single(1024.5) shr Single(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('vv Single = Single', 'var a: Single; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RB(a = b); a := 1024.5; b := 0.5; RB(a = b); a := 0.5; b := 0.5; RB(a = b); a := -1.5; b := 0.5; RB(a = b);' + #10 + 'end.', 'F,F,T,F');
   T('cc0 Single = Single', 'begin' + #10 + 'RB(Single(-1.5) = Single(0.5));' + #10 + 'end.', 'F');
@@ -13031,9 +13435,11 @@ begin
   T('cc1 Single >= Single', 'begin' + #10 + 'RB(Single(1024.5) >= Single(0.5));' + #10 + 'end.', 'T');
   T('vv Single + Double', 'var a: Single; b: Double;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a + b); a := 1024.5; b := 0.5; RF(a + b); a := 0.5; b := 0.5; RF(a + b); a := -1.5; b := 0.5; RF(a + b);' + #10 + 'end.', '-1,1025,1,-1');
   T('cc0 Single + Double', 'begin' + #10 + 'RF(Single(-1.5) + Double(0.5));' + #10 + 'end.', '-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_270;
 begin
+{$ENDIF}
   T('cc1 Single + Double', 'begin' + #10 + 'RF(Single(1024.5) + Double(0.5));' + #10 + 'end.', '1025');
   T('vc Single + Double', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a + Double(0.5));' + #10 + 'end.', '1025');
   T('cv Single + Double', 'var b: Double;' + #10 + 'begin' + #10 + 'b := 0.5; RF(Single(1024.5) + b);' + #10 + 'end.', '1025');
@@ -13059,9 +13465,11 @@ begin
   T('vv Single or Double', 'var a: Single; b: Double;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a or b); a := 1024.5; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('cc0 Single or Double', 'begin' + #10 + 'RF(Single(-1.5) or Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv Single xor Double', 'var a: Single; b: Double;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a xor b); a := 1024.5; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_271;
 begin
+{$ENDIF}
   T('cc0 Single xor Double', 'begin' + #10 + 'RF(Single(-1.5) xor Double(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('vv Single shl Double', 'var a: Single; b: Double;' + #10 + 'begin' + #10 + 'a := 1024.5; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.5; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Single shl Double', 'begin' + #10 + 'RF(Single(1024.5) shl Double(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
@@ -13115,9 +13523,11 @@ begin
   T('vv Single mod Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a mod b); a := 1024.5; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Single mod Extended', 'begin' + #10 + 'RF(Single(-1.5) mod Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Single and Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a and b); a := 1024.5; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_273;
 begin
+{$ENDIF}
   T('cc0 Single and Extended', 'begin' + #10 + 'RF(Single(-1.5) and Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Single or Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a or b); a := 1024.5; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('cc0 Single or Extended', 'begin' + #10 + 'RF(Single(-1.5) or Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
@@ -13143,9 +13553,11 @@ begin
   T('vv Single <= Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RB(a <= b); a := 1024.5; b := 0.5; RB(a <= b); a := 0.5; b := 0.5; RB(a <= b); a := -1.5; b := 0.5; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 Single <= Extended', 'begin' + #10 + 'RB(Single(-1.5) <= Extended(0.5));' + #10 + 'end.', 'T');
   T('cc1 Single <= Extended', 'begin' + #10 + 'RB(Single(1024.5) <= Extended(0.5));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_274;
 begin
+{$ENDIF}
   T('vv Single > Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RB(a > b); a := 1024.5; b := 0.5; RB(a > b); a := 0.5; b := 0.5; RB(a > b); a := -1.5; b := 0.5; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
   T('cc0 Single > Extended', 'begin' + #10 + 'RB(Single(-1.5) > Extended(0.5));' + #10 + 'end.', 'F');
   T('cc1 Single > Extended', 'begin' + #10 + 'RB(Single(1024.5) > Extended(0.5));' + #10 + 'end.', 'T');
@@ -13173,9 +13585,11 @@ begin
 {$IFNDEF FPC}
   T('vv Single div Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);' + #10 + 'end.', '-3,2049');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_275;
 begin
+{$ENDIF}
   T('cc0 Single div Currency', 'begin' + #10 + 'RF(Single(-1.5) div Currency(0.5));' + #10 + 'end.', '-3');
   T('vv Single mod Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a mod b); a := 1024.5; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Single mod Currency', 'begin' + #10 + 'RF(Single(-1.5) mod Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
@@ -13229,9 +13643,11 @@ begin
   T('cc1 Double * Byte', 'begin' + #10 + 'RF(Double(1048576.25) * Byte(7));' + #10 + 'end.', '7340033.75');
   T('vc Double * Byte', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a * Byte(7));' + #10 + 'end.', '7340033.75');
   T('cv Double * Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RF(Double(1048576.25) * b);' + #10 + 'end.', '7340033.75');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_277;
 begin
+{$ENDIF}
   T('vv Double / Byte', 'var a: Double; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a / b); a := 1048576.25; b := 2; RF(a / b); a := 0.25; b := 2; RF(a / b);' + #10 + 'end.', '-0.75,524288.125,0.125');
   T('cc0 Double / Byte', 'begin' + #10 + 'RF(Double(-1.5) / Byte(2));' + #10 + 'end.', '-0.75');
   T('cc1 Double / Byte', 'begin' + #10 + 'RF(Double(1048576.25) / Byte(2));' + #10 + 'end.', '524288.125');
@@ -13257,9 +13673,11 @@ begin
   T('vv Double <> Byte', 'var a: Double; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 7; RB(a <> b); a := 1048576.25; b := 7; RB(a <> b); a := 0.25; b := 255; RB(a <> b); a := -1.5; b := 255; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Double <> Byte', 'begin' + #10 + 'RB(Double(-1.5) <> Byte(7));' + #10 + 'end.', 'T');
   T('cc1 Double <> Byte', 'begin' + #10 + 'RB(Double(1048576.25) <> Byte(7));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_278;
 begin
+{$ENDIF}
   T('vv Double < Byte', 'var a: Double; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 7; RB(a < b); a := 1048576.25; b := 7; RB(a < b); a := 0.25; b := 255; RB(a < b); a := -1.5; b := 255; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 Double < Byte', 'begin' + #10 + 'RB(Double(-1.5) < Byte(7));' + #10 + 'end.', 'T');
   T('cc1 Double < Byte', 'begin' + #10 + 'RB(Double(1048576.25) < Byte(7));' + #10 + 'end.', 'F');
@@ -13285,9 +13703,11 @@ begin
   T('vc Double - ShortInt', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a - ShortInt(-3));' + #10 + 'end.', '1048579.25');
   T('cv Double - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RF(Double(1048576.25) - b);' + #10 + 'end.', '1048579.25');
   T('vv Double * ShortInt', 'var a: Double; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -3; RF(a * b); a := 1048576.25; b := -3; RF(a * b); a := 0.25; b := 127; RF(a * b); a := -1.5; b := 127; RF(a * b);' + #10 + 'end.', '4.5,-3145728.75,31.75,-190.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_279;
 begin
+{$ENDIF}
   T('cc0 Double * ShortInt', 'begin' + #10 + 'RF(Double(-1.5) * ShortInt(-3));' + #10 + 'end.', '4.5');
   T('cc1 Double * ShortInt', 'begin' + #10 + 'RF(Double(1048576.25) * ShortInt(-3));' + #10 + 'end.', '-3145728.75');
   T('vc Double * ShortInt', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a * ShortInt(-3));' + #10 + 'end.', '-3145728.75');
@@ -13346,9 +13766,11 @@ begin
   T('vv Double - Word', 'var a: Double; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 300; RF(a - b); a := 1048576.25; b := 300; RF(a - b); a := 0.25; b := 65535; RF(a - b); a := -1.5; b := 65535; RF(a - b);' + #10 +
     'end.', '-301.5,1048276.25,-65534.75,-65536.5');
   T('cc0 Double - Word', 'begin' + #10 + 'RF(Double(-1.5) - Word(300));' + #10 + 'end.', '-301.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_281;
 begin
+{$ENDIF}
   T('cc1 Double - Word', 'begin' + #10 + 'RF(Double(1048576.25) - Word(300));' + #10 + 'end.', '1048276.25');
   T('vc Double - Word', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a - Word(300));' + #10 + 'end.', '1048276.25');
   T('cv Double - Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RF(Double(1048576.25) - b);' + #10 + 'end.', '1048276.25');
@@ -13375,9 +13797,11 @@ begin
   T('cc0 Double shl Word', 'begin' + #10 + 'RF(Double(1048576.25) shl Word(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Double shr Word', 'var a: Double; b: Word;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.25; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Double shr Word', 'begin' + #10 + 'RF(Double(1048576.25) shr Word(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_282;
 begin
+{$ENDIF}
   T('vv Double = Word', 'var a: Double; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 300; RB(a = b); a := 1048576.25; b := 300; RB(a = b); a := 0.25; b := 65535; RB(a = b); a := -1.5; b := 65535; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
   T('cc0 Double = Word', 'begin' + #10 + 'RB(Double(-1.5) = Word(300));' + #10 + 'end.', 'F');
@@ -13410,9 +13834,11 @@ begin
     'end.', '-301.5,1048276.25,32767.25,32765.5');
   T('cc0 Double + SmallInt', 'begin' + #10 + 'RF(Double(-1.5) + SmallInt(-300));' + #10 + 'end.', '-301.5');
   T('cc1 Double + SmallInt', 'begin' + #10 + 'RF(Double(1048576.25) + SmallInt(-300));' + #10 + 'end.', '1048276.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_283;
 begin
+{$ENDIF}
   T('vc Double + SmallInt', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a + SmallInt(-300));' + #10 + 'end.', '1048276.25');
   T('cv Double + SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RF(Double(1048576.25) + b);' + #10 + 'end.', '1048276.25');
   T('vv Double - SmallInt', 'var a: Double; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -300; RF(a - b); a := 1048576.25; b := -300; RF(a - b); a := 0.25; b := 32767; RF(a - b); a := -1.5; b := 32767; RF(a - b);' + #10 +
@@ -13474,9 +13900,11 @@ begin
   T('vv Double >= SmallInt', 'var a: Double; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -300; RB(a >= b); a := 1048576.25; b := -300; RB(a >= b); a := 0.25; b := 32767; RB(a >= b); a := -1.5; b := 32767; RB(a >= b);' +
     #10 + 'end.', 'T,T,F,F');
   T('cc0 Double >= SmallInt', 'begin' + #10 + 'RB(Double(-1.5) >= SmallInt(-300));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_285;
 begin
+{$ENDIF}
   T('cc1 Double >= SmallInt', 'begin' + #10 + 'RB(Double(1048576.25) >= SmallInt(-300));' + #10 + 'end.', 'T');
   T('vv Double + Cardinal', 'var a: Double; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 100000; RF(a + b); a := 1048576.25; b := 100000; RF(a + b); a := 0.25; b := 4294967295; RF(a + b); a := -1.5; b := 4294967295; RF(a + b);' + #10 + 'end.', '99998.5,1148576.25,4294967295.25,4294967293.5');
@@ -13505,9 +13933,11 @@ begin
   T('cc0 Double mod Cardinal', 'begin' + #10 + 'RF(Double(-1.5) mod Cardinal(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('vv Double and Cardinal', 'var a: Double; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a and b); a := 1024.5; b := 2; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Double and Cardinal', 'begin' + #10 + 'RF(Double(-1.5) and Cardinal(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_286;
 begin
+{$ENDIF}
   T('vv Double or Cardinal', 'var a: Double; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a or b); a := 1024.5; b := 2; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Double or Cardinal', 'begin' + #10 + 'RF(Double(-1.5) or Cardinal(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv Double xor Cardinal', 'var a: Double; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a xor b); a := 1024.5; b := 2; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -13538,9 +13968,11 @@ begin
   T('cc1 Double <= Cardinal', 'begin' + #10 + 'RB(Double(1048576.25) <= Cardinal(100000));' + #10 + 'end.', 'F');
   T('vv Double > Cardinal', 'var a: Double; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 100000; RB(a > b); a := 1048576.25; b := 100000; RB(a > b); a := 0.25; b := 4294967295; RB(a > b); a := -1.5; b := 4294967295; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_287;
 begin
+{$ENDIF}
   T('cc0 Double > Cardinal', 'begin' + #10 + 'RB(Double(-1.5) > Cardinal(100000));' + #10 + 'end.', 'F');
   T('cc1 Double > Cardinal', 'begin' + #10 + 'RB(Double(1048576.25) > Cardinal(100000));' + #10 + 'end.', 'T');
   T('vv Double >= Cardinal', 'var a: Double; b: Cardinal;' + #10 + 'begin' + #10 +
@@ -13601,9 +14033,11 @@ begin
   T('cc1 Double < Integer', 'begin' + #10 + 'RB(Double(1048576.25) < Integer(-100000));' + #10 + 'end.', 'F');
   T('vc Double < Integer', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a < Integer(-100000));' + #10 + 'end.', 'F');
   T('cv Double < Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RB(Double(1048576.25) < b);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_289;
 begin
+{$ENDIF}
   T('vv Double <= Integer', 'var a: Double; b: Integer;' + #10 + 'begin' + #10 +
     'a := -1.5; b := -100000; RB(a <= b); a := 1048576.25; b := -100000; RB(a <= b); a := 0.25; b := 2147483647; RB(a <= b); a := -1.5; b := 2147483647; RB(a <= b);' + #10 + 'end.', 'F,F,T,T');
   T('cc0 Double <= Integer', 'begin' + #10 + 'RB(Double(-1.5) <= Integer(-100000));' + #10 + 'end.', 'F');
@@ -13635,9 +14069,11 @@ begin
   T('vc Double * Int64', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a * Int64(5000000000));' + #10 + 'end.', '5.24288125E15');
   T('cv Double * Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RF(Double(1048576.25) * b);' + #10 + 'end.', '5.24288125E15');
   T('vv Double / Int64', 'var a: Double; b: Int64;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a / b); a := 1048576.25; b := 2; RF(a / b); a := 0.25; b := 2; RF(a / b);' + #10 + 'end.', '-0.75,524288.125,0.125');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_290;
 begin
+{$ENDIF}
   T('cc0 Double / Int64', 'begin' + #10 + 'RF(Double(-1.5) / Int64(2));' + #10 + 'end.', '-0.75');
   T('cc1 Double / Int64', 'begin' + #10 + 'RF(Double(1048576.25) / Int64(2));' + #10 + 'end.', '524288.125');
   T('vv Double div Int64', 'var a: Double; b: Int64;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);' + #10 + 'end.', '-0.75,512.25');
@@ -13667,9 +14103,11 @@ begin
   T('cc1 Double <> Int64', 'begin' + #10 + 'RB(Double(1048576.25) <> Int64(5000000000));' + #10 + 'end.', 'T');
   T('vv Double < Int64', 'var a: Double; b: Int64;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 5000000000; RB(a < b); a := 1048576.25; b := 5000000000; RB(a < b); a := 0.25; b := 9223372036854775807; RB(a < b); a := -1.5; b := 9223372036854775807; RB(a < b);' + #10 + 'end.', 'T,T,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_291;
 begin
+{$ENDIF}
   T('cc0 Double < Int64', 'begin' + #10 + 'RB(Double(-1.5) < Int64(5000000000));' + #10 + 'end.', 'T');
   T('cc1 Double < Int64', 'begin' + #10 + 'RB(Double(1048576.25) < Int64(5000000000));' + #10 + 'end.', 'T');
   T('vc Double < Int64', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a < Int64(5000000000));' + #10 + 'end.', 'T');
@@ -13788,9 +14226,11 @@ begin
   T('cc1 Double = UInt64', 'begin' + #10 + 'RB(Double(1048576.25) = UInt64(5000000000));' + #10 + 'end.', 'F');
   T('vc Double = UInt64', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a = UInt64(5000000000));' + #10 + 'end.', 'F');
   T('cv Double = UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RB(Double(1048576.25) = b);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_293;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -13857,9 +14297,11 @@ begin
   T('vv Double mod NativeInt', 'var a: Double; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a mod b); a := 1024.5; b := 2; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('vv Double and NativeInt', 'var a: Double; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a and b); a := 1024.5; b := 2; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('vv Double or NativeInt', 'var a: Double; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a or b); a := 1024.5; b := 2; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_294;
 begin
+{$ENDIF}
   T('vv Double xor NativeInt', 'var a: Double; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a xor b); a := 1024.5; b := 2; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('vv Double shl NativeInt', 'var a: Double; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('vv Double shr NativeInt', 'var a: Double; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.25; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -13891,9 +14333,11 @@ begin
   T('vc Double * Single', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a * Single(0.5));' + #10 + 'end.', '512.25');
   T('cv Double * Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RF(Double(1024.5) * b);' + #10 + 'end.', '512.25');
   T('vv Double / Single', 'var a: Double; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a / b); a := 1024.5; b := 0.5; RF(a / b); a := 0.5; b := 0.5; RF(a / b);' + #10 + 'end.', '-3,2049,1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_295;
 begin
+{$ENDIF}
   T('cc0 Double / Single', 'begin' + #10 + 'RF(Double(-1.5) / Single(0.5));' + #10 + 'end.', '-3');
   T('cc1 Double / Single', 'begin' + #10 + 'RF(Double(1024.5) / Single(0.5));' + #10 + 'end.', '2049');
   T('vv Double div Single', 'var a: Double; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);' + #10 + 'end.', '-3,2049');
@@ -13950,9 +14394,11 @@ begin
   T('vv Double * Double', 'var a: Double; b: Double;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.25; RF(a * b); a := 1048576.25; b := 0.25; RF(a * b); a := 0.25; b := 1048576.25; RF(a * b); a := -1.5; b := 1048576.25; RF(a * b);' +
     #10 + 'end.', '-0.375,262144.0625,262144.0625,-1572864.375');
   T('cc0 Double * Double', 'begin' + #10 + 'RF(Double(-1.5) * Double(0.25));' + #10 + 'end.', '-0.375');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_297;
 begin
+{$ENDIF}
   T('cc1 Double * Double', 'begin' + #10 + 'RF(Double(1048576.25) * Double(0.25));' + #10 + 'end.', '262144.0625');
   T('vc Double * Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a * Double(0.25));' + #10 + 'end.', '262144.0625');
   T('cv Double * Double', 'var b: Double;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Double(1048576.25) * b);' + #10 + 'end.', '262144.0625');
@@ -13979,9 +14425,11 @@ begin
   T('cc1 Double = Double', 'begin' + #10 + 'RB(Double(1048576.25) = Double(0.25));' + #10 + 'end.', 'F');
   T('vc Double = Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a = Double(0.25));' + #10 + 'end.', 'F');
   T('cv Double = Double', 'var b: Double;' + #10 + 'begin' + #10 + 'b := 0.25; RB(Double(1048576.25) = b);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_298;
 begin
+{$ENDIF}
   T('vv Double <> Double', 'var a: Double; b: Double;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RB(a <> b); a := 1048576.25; b := 0.25; RB(a <> b); a := 0.25; b := 1048576.25; RB(a <> b); a := -1.5; b := 1048576.25; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Double <> Double', 'begin' + #10 + 'RB(Double(-1.5) <> Double(0.25));' + #10 + 'end.', 'T');
@@ -14014,9 +14462,11 @@ begin
     'a := -1.5; b := 0.25; RF(a - b); a := 1048576.25; b := 0.25; RF(a - b); a := 0.25; b := 1048576.25; RF(a - b); a := -1.5; b := 1048576.25; RF(a - b);' + #10 + 'end.', '-1.75,1048576,-1048576,-1048577.75');
   T('cc0 Double - Extended', 'begin' + #10 + 'RF(Double(-1.5) - Extended(0.25));' + #10 + 'end.', '-1.75');
   T('cc1 Double - Extended', 'begin' + #10 + 'RF(Double(1048576.25) - Extended(0.25));' + #10 + 'end.', '1048576');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_299;
 begin
+{$ENDIF}
   T('vc Double - Extended', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a - Extended(0.25));' + #10 + 'end.', '1048576');
   T('cv Double - Extended', 'var b: Extended;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Double(1048576.25) - b);' + #10 + 'end.', '1048576');
   T('vv Double * Extended', 'var a: Double; b: Extended;' + #10 + 'begin' + #10 +
@@ -14078,9 +14528,11 @@ begin
   T('cc0 Double + Currency', 'begin' + #10 + 'RF(Double(-1.5) + Currency(0.25));' + #10 + 'end.', '-1.25');
   T('cc1 Double + Currency', 'begin' + #10 + 'RF(Double(1048576.25) + Currency(0.25));' + #10 + 'end.', '1048576.5');
   T('vc Double + Currency', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a + Currency(0.25));' + #10 + 'end.', '1048576.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_301;
 begin
+{$ENDIF}
   T('cv Double + Currency', 'var b: Currency;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Double(1048576.25) + b);' + #10 + 'end.', '1048576.5');
   T('vv Double - Currency', 'var a: Double; b: Currency;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RF(a - b); a := 1048576.25; b := 0.25; RF(a - b); a := 0.25; b := 1048576.25; RF(a - b); a := -1.5; b := 1048576.25; RF(a - b);' + #10 + 'end.', '-1.75,1048576,-1048576,-1048577.75');
@@ -14108,9 +14560,11 @@ begin
   T('vv Double xor Currency', 'var a: Double; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a xor b); a := 1024.5; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Double xor Currency', 'begin' + #10 + 'RF(Double(-1.5) xor Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Double shl Currency', 'var a: Double; b: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_302;
 begin
+{$ENDIF}
   T('cc0 Double shl Currency', 'begin' + #10 + 'RF(Double(1048576.25) shl Currency(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:38');
   T('vv Double shr Currency', 'var a: Double; b: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.25; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Double shr Currency', 'begin' + #10 + 'RF(Double(1048576.25) shr Currency(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:38');
@@ -14142,9 +14596,11 @@ begin
     'a := -1.5; b := 0.25; RB(a >= b); a := 1048576.25; b := 0.25; RB(a >= b); a := 0.25; b := 1048576.25; RB(a >= b); a := -1.5; b := 1048576.25; RB(a >= b);' + #10 + 'end.', 'F,T,F,F');
   T('cc0 Double >= Currency', 'begin' + #10 + 'RB(Double(-1.5) >= Currency(0.25));' + #10 + 'end.', 'F');
   T('cc1 Double >= Currency', 'begin' + #10 + 'RB(Double(1048576.25) >= Currency(0.25));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_303;
 begin
+{$ENDIF}
   T('vv Extended + Byte', 'var a: Extended; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 7; RF(a + b); a := 1048576.25; b := 7; RF(a + b); a := 0.25; b := 255; RF(a + b); a := -1.5; b := 255; RF(a + b);' + #10 + 'end.', '5.5,1048583.25,255.25,253.5');
   T('cc0 Extended + Byte', 'begin' + #10 + 'RF(Extended(-1.5) + Byte(7));' + #10 + 'end.', '5.5');
   T('cc1 Extended + Byte', 'begin' + #10 + 'RF(Extended(1048576.25) + Byte(7));' + #10 + 'end.', '1048583.25');
@@ -14198,9 +14654,11 @@ begin
   T('cc1 Extended <= Byte', 'begin' + #10 + 'RB(Extended(1048576.25) <= Byte(7));' + #10 + 'end.', 'F');
   T('vv Extended > Byte', 'var a: Extended; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 7; RB(a > b); a := 1048576.25; b := 7; RB(a > b); a := 0.25; b := 255; RB(a > b); a := -1.5; b := 255; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
   T('cc0 Extended > Byte', 'begin' + #10 + 'RB(Extended(-1.5) > Byte(7));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_305;
 begin
+{$ENDIF}
   T('cc1 Extended > Byte', 'begin' + #10 + 'RB(Extended(1048576.25) > Byte(7));' + #10 + 'end.', 'T');
   T('vv Extended >= Byte', 'var a: Extended; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 7; RB(a >= b); a := 1048576.25; b := 7; RB(a >= b); a := 0.25; b := 255; RB(a >= b); a := -1.5; b := 255; RB(a >= b);' + #10 + 'end.', 'F,T,F,F');
   T('cc0 Extended >= Byte', 'begin' + #10 + 'RB(Extended(-1.5) >= Byte(7));' + #10 + 'end.', 'F');
@@ -14229,9 +14687,11 @@ begin
   T('vv Extended div ShortInt', 'var a: Extended; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);' + #10 + 'end.', '-0.75,512.25');
   T('cc0 Extended div ShortInt', 'begin' + #10 + 'RF(Extended(-1.5) div ShortInt(2));' + #10 + 'end.', '-0.75');
   T('vv Extended mod ShortInt', 'var a: Extended; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a mod b); a := 1024.5; b := 2; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_306;
 begin
+{$ENDIF}
   T('cc0 Extended mod ShortInt', 'begin' + #10 + 'RF(Extended(-1.5) mod ShortInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Extended and ShortInt', 'var a: Extended; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a and b); a := 1024.5; b := 2; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Extended and ShortInt', 'begin' + #10 + 'RF(Extended(-1.5) and ShortInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
@@ -14261,9 +14721,11 @@ begin
   T('cv Extended < ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RB(Extended(1048576.25) < b);' + #10 + 'end.', 'F');
   T('vv Extended <= ShortInt', 'var a: Extended; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -3; RB(a <= b); a := 1048576.25; b := -3; RB(a <= b); a := 0.25; b := 127; RB(a <= b); a := -1.5; b := 127; RB(a <= b);' + #10 +
     'end.', 'F,F,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_307;
 begin
+{$ENDIF}
   T('cc0 Extended <= ShortInt', 'begin' + #10 + 'RB(Extended(-1.5) <= ShortInt(-3));' + #10 + 'end.', 'F');
   T('cc1 Extended <= ShortInt', 'begin' + #10 + 'RB(Extended(1048576.25) <= ShortInt(-3));' + #10 + 'end.', 'F');
   T('vv Extended > ShortInt', 'var a: Extended; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -3; RB(a > b); a := 1048576.25; b := -3; RB(a > b); a := 0.25; b := 127; RB(a > b); a := -1.5; b := 127; RB(a > b);' + #10 +
@@ -14325,9 +14787,11 @@ begin
   T('vv Extended < Word', 'var a: Extended; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 300; RB(a < b); a := 1048576.25; b := 300; RB(a < b); a := 0.25; b := 65535; RB(a < b); a := -1.5; b := 65535; RB(a < b);' + #10 +
     'end.', 'T,F,T,T');
   T('cc0 Extended < Word', 'begin' + #10 + 'RB(Extended(-1.5) < Word(300));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_309;
 begin
+{$ENDIF}
   T('cc1 Extended < Word', 'begin' + #10 + 'RB(Extended(1048576.25) < Word(300));' + #10 + 'end.', 'F');
   T('vc Extended < Word', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a < Word(300));' + #10 + 'end.', 'F');
   T('cv Extended < Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RB(Extended(1048576.25) < b);' + #10 + 'end.', 'F');
@@ -14359,9 +14823,11 @@ begin
     'end.', '450,-314572875,8191.75,-49150.5');
   T('cc0 Extended * SmallInt', 'begin' + #10 + 'RF(Extended(-1.5) * SmallInt(-300));' + #10 + 'end.', '450');
   T('cc1 Extended * SmallInt', 'begin' + #10 + 'RF(Extended(1048576.25) * SmallInt(-300));' + #10 + 'end.', '-314572875');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_310;
 begin
+{$ENDIF}
   T('vc Extended * SmallInt', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a * SmallInt(-300));' + #10 + 'end.', '-314572875');
   T('cv Extended * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RF(Extended(1048576.25) * b);' + #10 + 'end.', '-314572875');
   T('vv Extended / SmallInt', 'var a: Extended; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a / b); a := 1048576.25; b := 2; RF(a / b); a := 0.25; b := 2; RF(a / b);' + #10 + 'end.', '-0.75,524288.125,0.125');
@@ -14389,9 +14855,11 @@ begin
   T('cv Extended = SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RB(Extended(1048576.25) = b);' + #10 + 'end.', 'F');
   T('vv Extended <> SmallInt', 'var a: Extended; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -300; RB(a <> b); a := 1048576.25; b := -300; RB(a <> b); a := 0.25; b := 32767; RB(a <> b); a := -1.5; b := 32767; RB(a <> b);' +
     #10 + 'end.', 'T,T,T,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_311;
 begin
+{$ENDIF}
   T('cc0 Extended <> SmallInt', 'begin' + #10 + 'RB(Extended(-1.5) <> SmallInt(-300));' + #10 + 'end.', 'T');
   T('cc1 Extended <> SmallInt', 'begin' + #10 + 'RB(Extended(1048576.25) <> SmallInt(-300));' + #10 + 'end.', 'T');
   T('vv Extended < SmallInt', 'var a: Extended; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -300; RB(a < b); a := 1048576.25; b := -300; RB(a < b); a := 0.25; b := 32767; RB(a < b); a := -1.5; b := 32767; RB(a < b);' + #10 +
@@ -14453,9 +14921,11 @@ begin
   T('vv Extended = Cardinal', 'var a: Extended; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 100000; RB(a = b); a := 1048576.25; b := 100000; RB(a = b); a := 0.25; b := 4294967295; RB(a = b); a := -1.5; b := 4294967295; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Extended = Cardinal', 'begin' + #10 + 'RB(Extended(-1.5) = Cardinal(100000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_313;
 begin
+{$ENDIF}
   T('cc1 Extended = Cardinal', 'begin' + #10 + 'RB(Extended(1048576.25) = Cardinal(100000));' + #10 + 'end.', 'F');
   T('vc Extended = Cardinal', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a = Cardinal(100000));' + #10 + 'end.', 'F');
   T('cv Extended = Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RB(Extended(1048576.25) = b);' + #10 + 'end.', 'F');
@@ -14487,9 +14957,11 @@ begin
   T('cc1 Extended + Integer', 'begin' + #10 + 'RF(Extended(1048576.25) + Integer(-100000));' + #10 + 'end.', '948576.25');
   T('vc Extended + Integer', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a + Integer(-100000));' + #10 + 'end.', '948576.25');
   T('cv Extended + Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RF(Extended(1048576.25) + b);' + #10 + 'end.', '948576.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_314;
 begin
+{$ENDIF}
   T('vv Extended - Integer', 'var a: Extended; b: Integer;' + #10 + 'begin' + #10 +
     'a := -1.5; b := -100000; RF(a - b); a := 1048576.25; b := -100000; RF(a - b); a := 0.25; b := 2147483647; RF(a - b); a := -1.5; b := 2147483647; RF(a - b);' + #10 + 'end.', '99998.5,1148576.25,-2147483646.75,-2147483648.5');
   T('cc0 Extended - Integer', 'begin' + #10 + 'RF(Extended(-1.5) - Integer(-100000));' + #10 + 'end.', '99998.5');
@@ -14517,9 +14989,11 @@ begin
   T('cc0 Extended xor Integer', 'begin' + #10 + 'RF(Extended(-1.5) xor Integer(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
   T('vv Extended shl Integer', 'var a: Extended; b: Integer;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Extended shl Integer', 'begin' + #10 + 'RF(Extended(1048576.25) shl Integer(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:39');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_315;
 begin
+{$ENDIF}
   T('vv Extended shr Integer', 'var a: Extended; b: Integer;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.25; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Extended shr Integer', 'begin' + #10 + 'RF(Extended(1048576.25) shr Integer(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:39');
   T('vv Extended = Integer', 'var a: Extended; b: Integer;' + #10 + 'begin' + #10 +
@@ -14582,9 +15056,11 @@ begin
   T('cc0 Extended and Int64', 'begin' + #10 + 'RF(Extended(-1.5) and Int64(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv Extended or Int64', 'var a: Extended; b: Int64;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a or b); a := 1024.5; b := 2; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Extended or Int64', 'begin' + #10 + 'RF(Extended(-1.5) or Int64(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_317;
 begin
+{$ENDIF}
   T('vv Extended xor Int64', 'var a: Extended; b: Int64;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a xor b); a := 1024.5; b := 2; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Extended xor Int64', 'begin' + #10 + 'RF(Extended(-1.5) xor Int64(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('vv Extended shl Int64', 'var a: Extended; b: Int64;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -14617,9 +15093,11 @@ begin
     'a := -1.5; b := 5000000000; RB(a > b); a := 1048576.25; b := 5000000000; RB(a > b); a := 0.25; b := 9223372036854775807; RB(a > b); a := -1.5; b := 9223372036854775807; RB(a > b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Extended > Int64', 'begin' + #10 + 'RB(Extended(-1.5) > Int64(5000000000));' + #10 + 'end.', 'F');
   T('cc1 Extended > Int64', 'begin' + #10 + 'RB(Extended(1048576.25) > Int64(5000000000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_318;
 begin
+{$ENDIF}
   T('vv Extended >= Int64', 'var a: Extended; b: Int64;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 5000000000; RB(a >= b); a := 1048576.25; b := 5000000000; RB(a >= b); a := 0.25; b := 9223372036854775807; RB(a >= b); a := -1.5; b := 9223372036854775807; RB(a >= ' + 'b);' + #10 +
     'end.', 'F,F,F,F');
@@ -14682,9 +15160,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 Extended mod UInt64', 'begin' + #10 + 'RF(Extended(-1.5) mod UInt64(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_319;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv Extended and UInt64', 'var a: Extended; b: UInt64;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a and b); a := 1024.5; b := 2; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -14812,9 +15292,11 @@ begin
   T('vv Extended >= NativeInt', 'var a: Extended; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -1.5; b := -100000; RB(a >= b); a := 1048576.25; b := -100000; RB(a >= b); a := 0.25; b := 2147483647; RB(a >= b); a := -1.5; b := 2147483647; RB(a >= b);' + #10 + 'end.', 'T,T,F,F');
   T('vv Extended + Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a + b); a := 1024.5; b := 0.5; RF(a + b); a := 0.5; b := 0.5; RF(a + b); a := -1.5; b := 0.5; RF(a + b);' + #10 + 'end.', '-1,1025,1,-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_321;
 begin
+{$ENDIF}
   T('cc0 Extended + Single', 'begin' + #10 + 'RF(Extended(-1.5) + Single(0.5));' + #10 + 'end.', '-1');
   T('cc1 Extended + Single', 'begin' + #10 + 'RF(Extended(1024.5) + Single(0.5));' + #10 + 'end.', '1025');
   T('vc Extended + Single', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1024.5; RF(a + Single(0.5));' + #10 + 'end.', '1025');
@@ -14840,9 +15322,11 @@ begin
   T('cc0 Extended and Single', 'begin' + #10 + 'RF(Extended(-1.5) and Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Extended or Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a or b); a := 1024.5; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('cc0 Extended or Single', 'begin' + #10 + 'RF(Extended(-1.5) or Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_322;
 begin
+{$ENDIF}
   T('vv Extended xor Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a xor b); a := 1024.5; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Extended xor Single', 'begin' + #10 + 'RF(Extended(-1.5) xor Single(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Extended shl Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -14868,9 +15352,11 @@ begin
   T('vv Extended > Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RB(a > b); a := 1024.5; b := 0.5; RB(a > b); a := 0.5; b := 0.5; RB(a > b); a := -1.5; b := 0.5; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
   T('cc0 Extended > Single', 'begin' + #10 + 'RB(Extended(-1.5) > Single(0.5));' + #10 + 'end.', 'F');
   T('cc1 Extended > Single', 'begin' + #10 + 'RB(Extended(1024.5) > Single(0.5));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_323;
 begin
+{$ENDIF}
   T('vv Extended >= Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RB(a >= b); a := 1024.5; b := 0.5; RB(a >= b); a := 0.5; b := 0.5; RB(a >= b); a := -1.5; b := 0.5; RB(a >= b);' + #10 + 'end.', 'F,T,T,F');
   T('cc0 Extended >= Single', 'begin' + #10 + 'RB(Extended(-1.5) >= Single(0.5));' + #10 + 'end.', 'F');
   T('cc1 Extended >= Single', 'begin' + #10 + 'RB(Extended(1024.5) >= Single(0.5));' + #10 + 'end.', 'T');
@@ -14931,9 +15417,11 @@ begin
   T('vv Extended <= Double', 'var a: Extended; b: Double;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RB(a <= b); a := 1048576.25; b := 0.25; RB(a <= b); a := 0.25; b := 1048576.25; RB(a <= b); a := -1.5; b := 1048576.25; RB(a <= b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 Extended <= Double', 'begin' + #10 + 'RB(Extended(-1.5) <= Double(0.25));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_325;
 begin
+{$ENDIF}
   T('cc1 Extended <= Double', 'begin' + #10 + 'RB(Extended(1048576.25) <= Double(0.25));' + #10 + 'end.', 'F');
   T('vv Extended > Double', 'var a: Extended; b: Double;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RB(a > b); a := 1048576.25; b := 0.25; RB(a > b); a := 0.25; b := 1048576.25; RB(a > b); a := -1.5; b := 1048576.25; RB(a > b);' + #10 + 'end.', 'F,T,F,F');
@@ -14964,9 +15452,11 @@ begin
   T('vv Extended / Extended', 'var a: Extended; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.25; RF(a / b); a := 1048576.25; b := 0.25; RF(a / b); a := 0.25; b := 0.25; RF(a / b);' + #10 + 'end.', '-6,4194305,1');
   T('cc0 Extended / Extended', 'begin' + #10 + 'RF(Extended(-1.5) / Extended(0.25));' + #10 + 'end.', '-6');
   T('cc1 Extended / Extended', 'begin' + #10 + 'RF(Extended(1048576.25) / Extended(0.25));' + #10 + 'end.', '4194305');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_326;
 begin
+{$ENDIF}
   T('vv Extended div Extended', 'var a: Extended; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);' + #10 + 'end.', '-3,2049');
   T('cc0 Extended div Extended', 'begin' + #10 + 'RF(Extended(-1.5) div Extended(0.5));' + #10 + 'end.', '-3');
   T('vv Extended mod Extended', 'var a: Extended; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a mod b); a := 1024.5; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -14995,9 +15485,11 @@ begin
     'a := -1.5; b := 0.25; RB(a < b); a := 1048576.25; b := 0.25; RB(a < b); a := 0.25; b := 1048576.25; RB(a < b); a := -1.5; b := 1048576.25; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
   T('cc0 Extended < Extended', 'begin' + #10 + 'RB(Extended(-1.5) < Extended(0.25));' + #10 + 'end.', 'T');
   T('cc1 Extended < Extended', 'begin' + #10 + 'RB(Extended(1048576.25) < Extended(0.25));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_327;
 begin
+{$ENDIF}
   T('vc Extended < Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a < Extended(0.25));' + #10 + 'end.', 'F');
   T('cv Extended < Extended', 'var b: Extended;' + #10 + 'begin' + #10 + 'b := 0.25; RB(Extended(1048576.25) < b);' + #10 + 'end.', 'F');
   T('vv Extended <= Extended', 'var a: Extended; b: Extended;' + #10 + 'begin' + #10 +
@@ -15059,9 +15551,11 @@ begin
   T('vv Extended <> Currency', 'var a: Extended; b: Currency;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RB(a <> b); a := 1048576.25; b := 0.25; RB(a <> b); a := 0.25; b := 1048576.25; RB(a <> b); a := -1.5; b := 1048576.25; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Extended <> Currency', 'begin' + #10 + 'RB(Extended(-1.5) <> Currency(0.25));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_329;
 begin
+{$ENDIF}
   T('cc1 Extended <> Currency', 'begin' + #10 + 'RB(Extended(1048576.25) <> Currency(0.25));' + #10 + 'end.', 'T');
   T('vv Extended < Currency', 'var a: Extended; b: Currency;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RB(a < b); a := 1048576.25; b := 0.25; RB(a < b); a := 0.25; b := 1048576.25; RB(a < b); a := -1.5; b := 1048576.25; RB(a < b);' + #10 + 'end.', 'T,F,T,T');
@@ -15091,9 +15585,11 @@ begin
   T('cc1 Currency - Byte', 'begin' + #10 + 'RF(Currency(1048576.25) - Byte(200));' + #10 + 'end.', '1048376.25');
   T('vc Currency - Byte', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a - Byte(200));' + #10 + 'end.', '1048376.25');
   T('cv Currency - Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 200; RF(Currency(1048576.25) - b);' + #10 + 'end.', '1048376.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_330;
 begin
+{$ENDIF}
   T('vv Currency * Byte', 'var a: Currency; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 200; RF(a * b); a := 1048576.25; b := 200; RF(a * b); a := 0.25; b := 200; RF(a * b); a := -1.5; b := 200; RF(a * b);' + #10 + 'end.', '-300,209715250,50,-300');
   T('cc0 Currency * Byte', 'begin' + #10 + 'RF(Currency(-1.5) * Byte(200));' + #10 + 'end.', '-300');
   T('cc1 Currency * Byte', 'begin' + #10 + 'RF(Currency(1048576.25) * Byte(200));' + #10 + 'end.', '209715250');
@@ -15119,9 +15615,11 @@ begin
   T('vv Currency = Byte', 'var a: Currency; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 200; RB(a = b); a := 1048576.25; b := 200; RB(a = b); a := 0.25; b := 200; RB(a = b); a := -1.5; b := 200; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Currency = Byte', 'begin' + #10 + 'RB(Currency(-1.5) = Byte(200));' + #10 + 'end.', 'F');
   T('cc1 Currency = Byte', 'begin' + #10 + 'RB(Currency(1048576.25) = Byte(200));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_331;
 begin
+{$ENDIF}
   T('vc Currency = Byte', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RB(a = Byte(200));' + #10 + 'end.', 'F');
   T('cv Currency = Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 200; RB(Currency(1048576.25) = b);' + #10 + 'end.', 'F');
   T('vv Currency <> Byte', 'var a: Currency; b: Byte;' + #10 + 'begin' + #10 + 'a := -1.5; b := 200; RB(a <> b); a := 1048576.25; b := 200; RB(a <> b); a := 0.25; b := 200; RB(a <> b); a := -1.5; b := 200; RB(a <> b);' + #10 +
@@ -15181,9 +15679,11 @@ begin
   T('vv Currency shl ShortInt', 'var a: Currency; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Currency shl ShortInt', 'begin' + #10 + 'RF(Currency(1048576.25) shl ShortInt(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:40');
   T('vv Currency shr ShortInt', 'var a: Currency; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.25; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_333;
 begin
+{$ENDIF}
   T('cc0 Currency shr ShortInt', 'begin' + #10 + 'RF(Currency(1048576.25) shr ShortInt(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:40');
   T('vv Currency = ShortInt', 'var a: Currency; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -100; RB(a = b); a := 1048576.25; b := -100; RB(a = b); a := 0.25; b := -100; RB(a = b); a := -1.5; b := -100; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
@@ -15216,9 +15716,11 @@ begin
   T('vv Currency + Word', 'var a: Currency; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 1000; RF(a + b); a := 1048576.25; b := 1000; RF(a + b); a := 0.25; b := 1000; RF(a + b); a := -1.5; b := 1000; RF(a + b);' + #10 +
     'end.', '998.5,1049576.25,1000.25,998.5');
   T('cc0 Currency + Word', 'begin' + #10 + 'RF(Currency(-1.5) + Word(1000));' + #10 + 'end.', '998.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_334;
 begin
+{$ENDIF}
   T('cc1 Currency + Word', 'begin' + #10 + 'RF(Currency(1048576.25) + Word(1000));' + #10 + 'end.', '1049576.25');
   T('vc Currency + Word', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a + Word(1000));' + #10 + 'end.', '1049576.25');
   T('cv Currency + Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 1000; RF(Currency(1048576.25) + b);' + #10 + 'end.', '1049576.25');
@@ -15246,9 +15748,11 @@ begin
   T('vv Currency or Word', 'var a: Currency; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a or b); a := 1024.5; b := 2; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Currency or Word', 'begin' + #10 + 'RF(Currency(-1.5) or Word(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('vv Currency xor Word', 'var a: Currency; b: Word;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a xor b); a := 1024.5; b := 2; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_335;
 begin
+{$ENDIF}
   T('cc0 Currency xor Word', 'begin' + #10 + 'RF(Currency(-1.5) xor Word(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('vv Currency shl Word', 'var a: Currency; b: Word;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Currency shl Word', 'begin' + #10 + 'RF(Currency(1048576.25) shl Word(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
@@ -15311,9 +15815,11 @@ begin
   T('vv Currency mod SmallInt', 'var a: Currency; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a mod b); a := 1024.5; b := 2; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Currency mod SmallInt', 'begin' + #10 + 'RF(Currency(-1.5) mod SmallInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Currency and SmallInt', 'var a: Currency; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a and b); a := 1024.5; b := 2; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_337;
 begin
+{$ENDIF}
   T('cc0 Currency and SmallInt', 'begin' + #10 + 'RF(Currency(-1.5) and SmallInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('vv Currency or SmallInt', 'var a: Currency; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a or b); a := 1024.5; b := 2; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('cc0 Currency or SmallInt', 'begin' + #10 + 'RF(Currency(-1.5) or SmallInt(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
@@ -15343,9 +15849,11 @@ begin
     #10 + 'end.', 'F,F,F,F');
   T('cc0 Currency <= SmallInt', 'begin' + #10 + 'RB(Currency(-1.5) <= SmallInt(-1000));' + #10 + 'end.', 'F');
   T('cc1 Currency <= SmallInt', 'begin' + #10 + 'RB(Currency(1048576.25) <= SmallInt(-1000));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_338;
 begin
+{$ENDIF}
   T('vv Currency > SmallInt', 'var a: Currency; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := -1000; RB(a > b); a := 1048576.25; b := -1000; RB(a > b); a := 0.25; b := -1000; RB(a > b); a := -1.5; b := -1000; RB(a > b);' +
     #10 + 'end.', 'T,T,T,T');
   T('cc0 Currency > SmallInt', 'begin' + #10 + 'RB(Currency(-1.5) > SmallInt(-1000));' + #10 + 'end.', 'T');
@@ -15376,9 +15884,11 @@ begin
   T('cc0 Currency / Cardinal', 'begin' + #10 + 'RF(Currency(-1.5) / Cardinal(2));' + #10 + 'end.', '-0.75');
   T('cc1 Currency / Cardinal', 'begin' + #10 + 'RF(Currency(1048576.25) / Cardinal(2));' + #10 + 'end.', '524288.125');
   T('vv Currency div Cardinal', 'var a: Currency; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);' + #10 + 'end.', '-0.75,512.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_339;
 begin
+{$ENDIF}
   T('cc0 Currency div Cardinal', 'begin' + #10 + 'RF(Currency(-1.5) div Cardinal(2));' + #10 + 'end.', '-0.75');
   T('vv Currency mod Cardinal', 'var a: Currency; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a mod b); a := 1024.5; b := 2; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('cc0 Currency mod Cardinal', 'begin' + #10 + 'RF(Currency(-1.5) mod Cardinal(2));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
@@ -15441,9 +15951,11 @@ begin
   T('cc1 Currency * Integer', 'begin' + #10 + 'RF(Currency(1048576.25) * Integer(-100000));' + #10 + 'end.', '-104857625000');
   T('vc Currency * Integer', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a * Integer(-100000));' + #10 + 'end.', '-104857625000');
   T('cv Currency * Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RF(Currency(1048576.25) * b);' + #10 + 'end.', '-104857625000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_341;
 begin
+{$ENDIF}
   T('vv Currency / Integer', 'var a: Currency; b: Integer;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a / b); a := 1048576.25; b := 2; RF(a / b); a := 0.25; b := 2; RF(a / b);' + #10 + 'end.', '-0.75,524288.125,0.125');
   T('cc0 Currency / Integer', 'begin' + #10 + 'RF(Currency(-1.5) / Integer(2));' + #10 + 'end.', '-0.75');
   T('cc1 Currency / Integer', 'begin' + #10 + 'RF(Currency(1048576.25) / Integer(2));' + #10 + 'end.', '524288.125');
@@ -15471,9 +15983,11 @@ begin
     'a := -1.5; b := -100000; RB(a <> b); a := 1048576.25; b := -100000; RB(a <> b); a := 0.25; b := -100000; RB(a <> b); a := -1.5; b := -100000; RB(a <> b);' + #10 + 'end.', 'T,T,T,T');
   T('cc0 Currency <> Integer', 'begin' + #10 + 'RB(Currency(-1.5) <> Integer(-100000));' + #10 + 'end.', 'T');
   T('cc1 Currency <> Integer', 'begin' + #10 + 'RB(Currency(1048576.25) <> Integer(-100000));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_342;
 begin
+{$ENDIF}
   T('vv Currency < Integer', 'var a: Currency; b: Integer;' + #10 + 'begin' + #10 +
     'a := -1.5; b := -100000; RB(a < b); a := 1048576.25; b := -100000; RB(a < b); a := 0.25; b := -100000; RB(a < b); a := -1.5; b := -100000; RB(a < b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Currency < Integer', 'begin' + #10 + 'RB(Currency(-1.5) < Integer(-100000));' + #10 + 'end.', 'F');
@@ -15506,9 +16020,11 @@ begin
   T('cv Currency - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := -100000; RF(Currency(1048576.25) - b);' + #10 + 'end.', '1148576.25');
   T('vv Currency * Int64', 'var a: Currency; b: Int64;' + #10 + 'begin' + #10 +
     'a := -1.5; b := -100000; RF(a * b); a := 1048576.25; b := -100000; RF(a * b); a := 0.25; b := -100000; RF(a * b); a := -1.5; b := -100000; RF(a * b);' + #10 + 'end.', '150000,-104857625000,-25000,150000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_343;
 begin
+{$ENDIF}
   T('cc0 Currency * Int64', 'begin' + #10 + 'RF(Currency(-1.5) * Int64(-100000));' + #10 + 'end.', '150000');
   T('cc1 Currency * Int64', 'begin' + #10 + 'RF(Currency(1048576.25) * Int64(-100000));' + #10 + 'end.', '-104857625000');
   T('vc Currency * Int64', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a * Int64(-100000));' + #10 + 'end.', '-104857625000');
@@ -15578,9 +16094,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 Currency - UInt64', 'begin' + #10 + 'RF(Currency(-1.5) - UInt64(100000));' + #10 + 'end.', '-100001.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_345;
 begin
+{$ENDIF}
   T('cc1 Currency - UInt64', 'begin' + #10 + 'RF(Currency(1048576.25) - UInt64(100000));' + #10 + 'end.', '948576.25');
   T('vc Currency - UInt64', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a - UInt64(100000));' + #10 + 'end.', '948576.25');
   T('cv Currency - UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 100000; RF(Currency(1048576.25) - b);' + #10 + 'end.', '948576.25');
@@ -15643,9 +16161,11 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 Currency shr UInt64', 'begin' + #10 + 'RF(Currency(1048576.25) shr UInt64(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:38');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_346;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv Currency = UInt64', 'var a: Currency; b: UInt64;' + #10 + 'begin' + #10 + 'a := -1.5; b := 100000; RB(a = b); a := 1048576.25; b := 100000; RB(a = b); a := 0.25; b := 100000; RB(a = b); a := -1.5; b := 100000; RB(a = b);' +
@@ -15704,9 +16224,11 @@ begin
     'a := -1.5; b := -100000; RF(a - b); a := 1048576.25; b := -100000; RF(a - b); a := 0.25; b := -100000; RF(a - b); a := -1.5; b := -100000; RF(a - b);' + #10 + 'end.', '99998.5,1148576.25,100000.25,99998.5');
   T('vv Currency * NativeInt', 'var a: Currency; b: NativeInt;' + #10 + 'begin' + #10 +
     'a := -1.5; b := -100000; RF(a * b); a := 1048576.25; b := -100000; RF(a * b); a := 0.25; b := -100000; RF(a * b); a := -1.5; b := -100000; RF(a * b);' + #10 + 'end.', '150000,-104857625000,-25000,150000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_347;
 begin
+{$ENDIF}
   T('vv Currency / NativeInt', 'var a: Currency; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a / b); a := 1048576.25; b := 2; RF(a / b); a := 0.25; b := 2; RF(a / b);' + #10 + 'end.', '-0.75,524288.125,0.125');
   T('vv Currency div NativeInt', 'var a: Currency; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);' + #10 + 'end.', '-0.75,512.25');
   T('vv Currency mod NativeInt', 'var a: Currency; b: NativeInt;' + #10 + 'begin' + #10 + 'a := -1.5; b := 2; RF(a mod b); a := 1024.5; b := 2; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -15766,9 +16288,11 @@ begin
   T('cc0 Currency = Single', 'begin' + #10 + 'RB(Currency(-1.5) = Single(0.5));' + #10 + 'end.', 'F');
   T('cc1 Currency = Single', 'begin' + #10 + 'RB(Currency(1024.5) = Single(0.5));' + #10 + 'end.', 'F');
   T('vc Currency = Single', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1024.5; RB(a = Single(0.5));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_349;
 begin
+{$ENDIF}
   T('cv Currency = Single', 'var b: Single;' + #10 + 'begin' + #10 + 'b := 0.5; RB(Currency(1024.5) = b);' + #10 + 'end.', 'F');
   T('vv Currency <> Single', 'var a: Currency; b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RB(a <> b); a := 1024.5; b := 0.5; RB(a <> b); a := 0.5; b := 0.5; RB(a <> b); a := -1.5; b := 0.5; RB(a <> b);' + #10 + 'end.', 'T,T,F,T');
   T('cc0 Currency <> Single', 'begin' + #10 + 'RB(Currency(-1.5) <> Single(0.5));' + #10 + 'end.', 'T');
@@ -15796,9 +16320,11 @@ begin
   T('vv Currency - Double', 'var a: Currency; b: Double;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RF(a - b); a := 1048576.25; b := 0.25; RF(a - b); a := 0.25; b := 1048576.25; RF(a - b); a := -1.5; b := 1048576.25; RF(a - b);' + #10 + 'end.', '-1.75,1048576,-1048576,-1048577.75');
   T('cc0 Currency - Double', 'begin' + #10 + 'RF(Currency(-1.5) - Double(0.25));' + #10 + 'end.', '-1.75');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_350;
 begin
+{$ENDIF}
   T('cc1 Currency - Double', 'begin' + #10 + 'RF(Currency(1048576.25) - Double(0.25));' + #10 + 'end.', '1048576');
   T('vc Currency - Double', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a - Double(0.25));' + #10 + 'end.', '1048576');
   T('cv Currency - Double', 'var b: Double;' + #10 + 'begin' + #10 + 'b := 0.25; RF(Currency(1048576.25) - b);' + #10 + 'end.', '1048576');
@@ -15825,9 +16351,11 @@ begin
   T('cc0 Currency shl Double', 'begin' + #10 + 'RF(Currency(1048576.25) shl Double(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:38');
   T('vv Currency shr Double', 'var a: Currency; b: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.25; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Currency shr Double', 'begin' + #10 + 'RF(Currency(1048576.25) shr Double(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:38');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_351;
 begin
+{$ENDIF}
   T('vv Currency = Double', 'var a: Currency; b: Double;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RB(a = b); a := 1048576.25; b := 0.25; RB(a = b); a := 0.25; b := 1048576.25; RB(a = b); a := -1.5; b := 1048576.25; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 Currency = Double', 'begin' + #10 + 'RB(Currency(-1.5) = Double(0.25));' + #10 + 'end.', 'F');
@@ -15890,9 +16418,11 @@ begin
   T('cc0 Currency or Extended', 'begin' + #10 + 'RF(Currency(-1.5) or Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:35');
   T('vv Currency xor Extended', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a xor b); a := 1024.5; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Currency xor Extended', 'begin' + #10 + 'RF(Currency(-1.5) xor Extended(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_353;
 begin
+{$ENDIF}
   T('vv Currency shl Extended', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shl b); a := -1.5; b := 3; RF(a shl b); a := 0.25; b := 31; RF(a shl b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('cc0 Currency shl Extended', 'begin' + #10 + 'RF(Currency(1048576.25) shl Extended(1));' + #10 + 'end.', '#C:ecTypeMismatch@2:40');
   T('vv Currency shr Extended', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 + 'a := 1048576.25; b := 1; RF(a shr b); a := -1.5; b := 3; RF(a shr b); a := 0.25; b := 31; RF(a shr b);' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -15924,9 +16454,11 @@ begin
   T('vv Currency >= Extended', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RB(a >= b); a := 1048576.25; b := 0.25; RB(a >= b); a := 0.25; b := 1048576.25; RB(a >= b); a := -1.5; b := 1048576.25; RB(a >= b);' + #10 + 'end.', 'F,T,F,F');
   T('cc0 Currency >= Extended', 'begin' + #10 + 'RB(Currency(-1.5) >= Extended(0.25));' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_354;
 begin
+{$ENDIF}
   T('cc1 Currency >= Extended', 'begin' + #10 + 'RB(Currency(1048576.25) >= Extended(0.25));' + #10 + 'end.', 'T');
   T('vv Currency + Currency', 'var a: Currency; b: Currency;' + #10 + 'begin' + #10 +
     'a := -1.5; b := 0.25; RF(a + b); a := 1048576.25; b := 0.25; RF(a + b); a := 0.25; b := 1048576.25; RF(a + b); a := -1.5; b := 1048576.25; RF(a + b);' + #10 + 'end.', '-1.25,1048576.5,1048576.5,1048574.75');
@@ -15955,9 +16487,11 @@ begin
   T('cc0 Currency mod Currency', 'begin' + #10 + 'RF(Currency(-1.5) mod Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
   T('vv Currency and Currency', 'var a: Currency; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a and b); a := 1024.5; b := 0.5; RF(a and b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('cc0 Currency and Currency', 'begin' + #10 + 'RF(Currency(-1.5) and Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_355;
 begin
+{$ENDIF}
   T('vv Currency or Currency', 'var a: Currency; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a or b); a := 1024.5; b := 0.5; RF(a or b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('cc0 Currency or Currency', 'begin' + #10 + 'RF(Currency(-1.5) or Currency(0.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:35');
   T('vv Currency xor Currency', 'var a: Currency; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a xor b); a := 1024.5; b := 0.5; RF(a xor b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -16017,9 +16551,11 @@ begin
   T('selfop Byte - Word', 'var a: Byte; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,65535');
   T('into Byte + 2 to SmallInt', 'var a: Byte; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 7; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '9,9');
   T('selfop Byte + SmallInt', 'var a: Byte; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_357;
 begin
+{$ENDIF}
   T('into Byte * 2 to SmallInt', 'var a: Byte; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 7; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '14,14');
   T('selfop Byte * SmallInt', 'var a: Byte; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into Byte - 2 to SmallInt', 'var a: Byte; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 7; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '5,-5');
@@ -16045,9 +16581,11 @@ begin
   T('into Byte + 2 to UInt64', 'var a: Byte; d: UInt64;' + #10 + 'begin' + #10 + 'a := 7; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '9,9');
   T('selfop Byte + UInt64', 'var a: Byte; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into Byte * 2 to UInt64', 'var a: Byte; d: UInt64;' + #10 + 'begin' + #10 + 'a := 7; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '14,14');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_358;
 begin
+{$ENDIF}
   T('selfop Byte * UInt64', 'var a: Byte; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into Byte - 2 to UInt64', 'var a: Byte; d: UInt64;' + #10 + 'begin' + #10 + 'a := 7; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '5,-5');
   T('selfop Byte - UInt64', 'var a: Byte; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,1.84467440737096E19');
@@ -16073,9 +16611,11 @@ begin
   T('selfop Byte + Extended', 'var a: Byte; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Byte * 2 to Extended', 'var a: Byte; d: Extended;' + #10 + 'begin' + #10 + 'a := 7; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '14,14');
   T('selfop Byte * Extended', 'var a: Byte; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_359;
 begin
+{$ENDIF}
   T('into Byte - 2 to Extended', 'var a: Byte; d: Extended;' + #10 + 'begin' + #10 + 'a := 7; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '5,-5');
   T('selfop Byte - Extended', 'var a: Byte; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Byte + 2 to Currency', 'var a: Byte; d: Currency;' + #10 + 'begin' + #10 + 'a := 7; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '9,9');
@@ -16129,9 +16669,11 @@ begin
   T('selfop ShortInt * Int64', 'var a: ShortInt; d: Int64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into ShortInt - 2 to Int64', 'var a: ShortInt; d: Int64;' + #10 + 'begin' + #10 + 'a := -3; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '-5,5');
   T('selfop ShortInt - Int64', 'var a: ShortInt; d: Int64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_361;
 begin
+{$ENDIF}
   T('into ShortInt + 2 to UInt64', 'var a: ShortInt; d: UInt64;' + #10 + 'begin' + #10 + 'a := -3; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '-1,-1');
   T('selfop ShortInt + UInt64', 'var a: ShortInt; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into ShortInt * 2 to UInt64', 'var a: ShortInt; d: UInt64;' + #10 + 'begin' + #10 + 'a := -3; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '-6,-6');
@@ -16157,9 +16699,11 @@ begin
   T('into ShortInt - 2 to Double', 'var a: ShortInt; d: Double;' + #10 + 'begin' + #10 + 'a := -3; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '-5,5');
   T('selfop ShortInt - Double', 'var a: ShortInt; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into ShortInt + 2 to Extended', 'var a: ShortInt; d: Extended;' + #10 + 'begin' + #10 + 'a := -3; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '-1,-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_362;
 begin
+{$ENDIF}
   T('selfop ShortInt + Extended', 'var a: ShortInt; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into ShortInt * 2 to Extended', 'var a: ShortInt; d: Extended;' + #10 + 'begin' + #10 + 'a := -3; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '-6,-6');
   T('selfop ShortInt * Extended', 'var a: ShortInt; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
@@ -16185,9 +16729,11 @@ begin
   T('selfop Word - ShortInt', 'var a: Word; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into Word + 2 to Word', 'var a: Word; d: Word;' + #10 + 'begin' + #10 + 'a := 300; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '302,302');
   T('selfop Word + Word', 'var a: Word; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_363;
 begin
+{$ENDIF}
   T('into Word * 2 to Word', 'var a: Word; d: Word;' + #10 + 'begin' + #10 + 'a := 300; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '600,600');
   T('selfop Word * Word', 'var a: Word; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into Word - 2 to Word', 'var a: Word; d: Word;' + #10 + 'begin' + #10 + 'a := 300; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '298,65238');
@@ -16241,9 +16787,11 @@ begin
   T('selfop Word + Double', 'var a: Word; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Word * 2 to Double', 'var a: Word; d: Double;' + #10 + 'begin' + #10 + 'a := 300; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '600,600');
   T('selfop Word * Double', 'var a: Word; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_365;
 begin
+{$ENDIF}
   T('into Word - 2 to Double', 'var a: Word; d: Double;' + #10 + 'begin' + #10 + 'a := 300; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '298,-298');
   T('selfop Word - Double', 'var a: Word; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Word + 2 to Extended', 'var a: Word; d: Extended;' + #10 + 'begin' + #10 + 'a := 300; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '302,302');
@@ -16269,9 +16817,11 @@ begin
   T('into SmallInt * 2 to ShortInt', 'var a: SmallInt; d: ShortInt;' + #10 + 'begin' + #10 + 'a := -300; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '-88,-88');
   T('selfop SmallInt * ShortInt', 'var a: SmallInt; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into SmallInt - 2 to ShortInt', 'var a: SmallInt; d: ShortInt;' + #10 + 'begin' + #10 + 'a := -300; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '-46,46');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_366;
 begin
+{$ENDIF}
   T('selfop SmallInt - ShortInt', 'var a: SmallInt; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into SmallInt + 2 to Word', 'var a: SmallInt; d: Word;' + #10 + 'begin' + #10 + 'a := -300; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '65238,65238');
   T('selfop SmallInt + Word', 'var a: SmallInt; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
@@ -16297,9 +16847,11 @@ begin
   T('selfop SmallInt * Integer', 'var a: SmallInt; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into SmallInt - 2 to Integer', 'var a: SmallInt; d: Integer;' + #10 + 'begin' + #10 + 'a := -300; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '-302,302');
   T('selfop SmallInt - Integer', 'var a: SmallInt; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_367;
 begin
+{$ENDIF}
   T('into SmallInt + 2 to Int64', 'var a: SmallInt; d: Int64;' + #10 + 'begin' + #10 + 'a := -300; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '-298,-298');
   T('selfop SmallInt + Int64', 'var a: SmallInt; d: Int64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into SmallInt * 2 to Int64', 'var a: SmallInt; d: Int64;' + #10 + 'begin' + #10 + 'a := -300; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '-600,-600');
@@ -16353,9 +16905,11 @@ begin
   T('selfop Cardinal - Byte', 'var a: Cardinal; d: Byte;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,255');
   T('into Cardinal + 2 to ShortInt', 'var a: Cardinal; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 100000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '-94,-94');
   T('selfop Cardinal + ShortInt', 'var a: Cardinal; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_369;
 begin
+{$ENDIF}
   T('into Cardinal * 2 to ShortInt', 'var a: Cardinal; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 100000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '64,64');
   T('selfop Cardinal * ShortInt', 'var a: Cardinal; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into Cardinal - 2 to ShortInt', 'var a: Cardinal; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 100000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '-98,98');
@@ -16381,9 +16935,11 @@ begin
   T('into Cardinal + 2 to Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 100000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '100002,100002');
   T('selfop Cardinal + Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into Cardinal * 2 to Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 100000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '200000,200000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_370;
 begin
+{$ENDIF}
   T('selfop Cardinal * Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into Cardinal - 2 to Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 100000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '99998,-99998');
   T('selfop Cardinal - Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
@@ -16409,9 +16965,11 @@ begin
   T('selfop Cardinal + Single', 'var a: Cardinal; d: Single;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Cardinal * 2 to Single', 'var a: Cardinal; d: Single;' + #10 + 'begin' + #10 + 'a := 100000; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '200000,200000');
   T('selfop Cardinal * Single', 'var a: Cardinal; d: Single;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_371;
 begin
+{$ENDIF}
   T('into Cardinal - 2 to Single', 'var a: Cardinal; d: Single;' + #10 + 'begin' + #10 + 'a := 100000; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '99998,4294867200');
   T('selfop Cardinal - Single', 'var a: Cardinal; d: Single;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Cardinal + 2 to Double', 'var a: Cardinal; d: Double;' + #10 + 'begin' + #10 + 'a := 100000; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '100002,100002');
@@ -16465,9 +17023,11 @@ begin
   T('selfop Integer * Cardinal', 'var a: Integer; d: Cardinal;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into Integer - 2 to Cardinal', 'var a: Integer; d: Cardinal;' + #10 + 'begin' + #10 + 'a := -100000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '4294867294,100002');
   T('selfop Integer - Cardinal', 'var a: Integer; d: Cardinal;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,4294967295');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_373;
 begin
+{$ENDIF}
   T('into Integer + 2 to Integer', 'var a: Integer; d: Integer;' + #10 + 'begin' + #10 + 'a := -100000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '-99998,-99998');
   T('selfop Integer + Integer', 'var a: Integer; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into Integer * 2 to Integer', 'var a: Integer; d: Integer;' + #10 + 'begin' + #10 + 'a := -100000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '-200000,-200000');
@@ -16493,9 +17053,11 @@ begin
   T('into Integer - 2 to NativeInt', 'var a: Integer; d: NativeInt;' + #10 + 'begin' + #10 + 'a := -100000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '-100002,100002');
   T('selfop Integer - NativeInt', 'var a: Integer; d: NativeInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into Integer + 2 to Single', 'var a: Integer; d: Single;' + #10 + 'begin' + #10 + 'a := -100000; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '-99998,-99998');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_374;
 begin
+{$ENDIF}
   T('selfop Integer + Single', 'var a: Integer; d: Single;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Integer * 2 to Single', 'var a: Integer; d: Single;' + #10 + 'begin' + #10 + 'a := -100000; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '-200000,-200000');
   T('selfop Integer * Single', 'var a: Integer; d: Single;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
@@ -16521,9 +17083,11 @@ begin
   T('selfop Integer - Currency', 'var a: Integer; d: Currency;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Int64 + 2 to Byte', 'var a: Int64; d: Byte;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '2,2');
   T('selfop Int64 + Byte', 'var a: Int64; d: Byte;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_375;
 begin
+{$ENDIF}
   T('into Int64 * 2 to Byte', 'var a: Int64; d: Byte;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '0,0');
   T('selfop Int64 * Byte', 'var a: Int64; d: Byte;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into Int64 - 2 to Byte', 'var a: Int64; d: Byte;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '254,2');
@@ -16577,9 +17141,11 @@ begin
   T('selfop Int64 + NativeInt', 'var a: Int64; d: NativeInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into Int64 * 2 to NativeInt', 'var a: Int64; d: NativeInt;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', {$IFDEF CPUX64}'10000000000,10000000000'{$ELSE}'1410065408,1410065408'{$ENDIF});
   T('selfop Int64 * NativeInt', 'var a: Int64; d: NativeInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_377;
 begin
+{$ENDIF}
   T('into Int64 - 2 to NativeInt', 'var a: Int64; d: NativeInt;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', {$IFDEF CPUX64}'4999999998,-4999999998'{$ELSE}'705032702,-705032702'{$ENDIF});
   T('selfop Int64 - NativeInt', 'var a: Int64; d: NativeInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into Int64 + 2 to Single', 'var a: Int64; d: Single;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '5000000000,5000000000');
@@ -16605,9 +17171,11 @@ begin
   T('into Int64 * 2 to Currency', 'var a: Int64; d: Currency;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '10000000000,10000000000');
   T('selfop Int64 * Currency', 'var a: Int64; d: Currency;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into Int64 - 2 to Currency', 'var a: Int64; d: Currency;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '4999999998,-4999999998');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_378;
 begin
+{$ENDIF}
   T('selfop Int64 - Currency', 'var a: Int64; d: Currency;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into UInt64 + 2 to Byte', 'var a: UInt64; d: Byte;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '2,2');
   T('selfop UInt64 + Byte', 'var a: UInt64; d: Byte;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
@@ -16633,9 +17201,11 @@ begin
   T('selfop UInt64 * SmallInt', 'var a: UInt64; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into UInt64 - 2 to SmallInt', 'var a: UInt64; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '-3586,3586');
   T('selfop UInt64 - SmallInt', 'var a: UInt64; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_379;
 begin
+{$ENDIF}
   T('into UInt64 + 2 to Cardinal', 'var a: UInt64; d: Cardinal;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '705032706,705032706');
   T('selfop UInt64 + Cardinal', 'var a: UInt64; d: Cardinal;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into UInt64 * 2 to Cardinal', 'var a: UInt64; d: Cardinal;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '1410065408,1410065408');
@@ -16689,9 +17259,11 @@ begin
   T('selfop UInt64 - Extended', 'var a: UInt64; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into UInt64 + 2 to Currency', 'var a: UInt64; d: Currency;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '5000000002,5000000002');
   T('selfop UInt64 + Currency', 'var a: UInt64; d: Currency;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_381;
 begin
+{$ENDIF}
   T('into UInt64 * 2 to Currency', 'var a: UInt64; d: Currency;' + #10 + 'begin' + #10 + 'a := 5000000000; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '10000000000,10000000000');
   T('selfop UInt64 * Currency', 'var a: UInt64; d: Currency;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('into NativeInt + 2 to Byte', 'var a: NativeInt; d: Byte;' + #10 + 'begin' + #10 + 'a := -100000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '98,98');
@@ -16717,9 +17289,11 @@ begin
   T('into NativeInt * 2 to SmallInt', 'var a: NativeInt; d: SmallInt;' + #10 + 'begin' + #10 + 'a := -100000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '-3392,-3392');
   T('selfop NativeInt * SmallInt', 'var a: NativeInt; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into NativeInt - 2 to SmallInt', 'var a: NativeInt; d: SmallInt;' + #10 + 'begin' + #10 + 'a := -100000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '31070,-31070');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_382;
 begin
+{$ENDIF}
   T('selfop NativeInt - SmallInt', 'var a: NativeInt; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into NativeInt + 2 to Cardinal', 'var a: NativeInt; d: Cardinal;' + #10 + 'begin' + #10 + 'a := -100000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '4294867298,4294867298');
   T('selfop NativeInt + Cardinal', 'var a: NativeInt; d: Cardinal;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
@@ -16745,9 +17319,11 @@ begin
   T('selfop NativeInt * UInt64', 'var a: NativeInt; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
   T('into NativeInt - 2 to UInt64', 'var a: NativeInt; d: UInt64;' + #10 + 'begin' + #10 + 'a := -100000; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '-100002,100002');
   T('selfop NativeInt - UInt64', 'var a: NativeInt; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,1.84467440737096E19');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_383;
 begin
+{$ENDIF}
   T('into NativeInt + 2 to NativeInt', 'var a: NativeInt; d: NativeInt;' + #10 + 'begin' + #10 + 'a := -100000; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '-99998,-99998');
   T('selfop NativeInt + NativeInt', 'var a: NativeInt; d: NativeInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into NativeInt * 2 to NativeInt', 'var a: NativeInt; d: NativeInt;' + #10 + 'begin' + #10 + 'a := -100000; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '-200000,-200000');
@@ -16801,9 +17377,11 @@ begin
   T('selfop Single - Word', 'var a: Single; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Single + 2 to SmallInt', 'var a: Single; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 0.5; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('selfop Single + SmallInt', 'var a: Single; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_385;
 begin
+{$ENDIF}
   T('into Single * 2 to SmallInt', 'var a: Single; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 0.5; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('selfop Single * SmallInt', 'var a: Single; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Single - 2 to SmallInt', 'var a: Single; d: SmallInt;' + #10 + 'begin' + #10 + 'a := 0.5; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
@@ -16829,9 +17407,11 @@ begin
   T('into Single + 2 to UInt64', 'var a: Single; d: UInt64;' + #10 + 'begin' + #10 + 'a := 0.5; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('selfop Single + UInt64', 'var a: Single; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Single * 2 to UInt64', 'var a: Single; d: UInt64;' + #10 + 'begin' + #10 + 'a := 0.5; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_386;
 begin
+{$ENDIF}
   T('selfop Single * UInt64', 'var a: Single; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Single - 2 to UInt64', 'var a: Single; d: UInt64;' + #10 + 'begin' + #10 + 'a := 0.5; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('selfop Single - UInt64', 'var a: Single; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
@@ -16857,9 +17437,11 @@ begin
   T('selfop Single + Extended', 'var a: Single; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into Single * 2 to Extended', 'var a: Single; d: Extended;' + #10 + 'begin' + #10 + 'a := 0.5; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '1,1');
   T('selfop Single * Extended', 'var a: Single; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_387;
 begin
+{$ENDIF}
   T('into Single - 2 to Extended', 'var a: Single; d: Extended;' + #10 + 'begin' + #10 + 'a := 0.5; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '-1.5,1.5');
   T('selfop Single - Extended', 'var a: Single; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into Single + 2 to Currency', 'var a: Single; d: Currency;' + #10 + 'begin' + #10 + 'a := 0.5; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '2.5,2.5');
@@ -16913,9 +17495,11 @@ begin
   T('selfop Double * Int64', 'var a: Double; d: Int64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Double - 2 to Int64', 'var a: Double; d: Int64;' + #10 + 'begin' + #10 + 'a := 0.25; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Double - Int64', 'var a: Double; d: Int64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_389;
 begin
+{$ENDIF}
   T('into Double + 2 to UInt64', 'var a: Double; d: UInt64;' + #10 + 'begin' + #10 + 'a := 0.25; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Double + UInt64', 'var a: Double; d: UInt64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Double * 2 to UInt64', 'var a: Double; d: UInt64;' + #10 + 'begin' + #10 + 'a := 0.25; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
@@ -16941,9 +17525,11 @@ begin
   T('into Double - 2 to Double', 'var a: Double; d: Double;' + #10 + 'begin' + #10 + 'a := 0.25; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '-1.75,1.75');
   T('selfop Double - Double', 'var a: Double; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into Double + 2 to Extended', 'var a: Double; d: Extended;' + #10 + 'begin' + #10 + 'a := 0.25; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '2.25,2.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_390;
 begin
+{$ENDIF}
   T('selfop Double + Extended', 'var a: Double; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into Double * 2 to Extended', 'var a: Double; d: Extended;' + #10 + 'begin' + #10 + 'a := 0.25; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '0.5,0.5');
   T('selfop Double * Extended', 'var a: Double; d: Extended;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
@@ -16969,9 +17555,11 @@ begin
   T('selfop Extended - ShortInt', 'var a: Extended; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Extended + 2 to Word', 'var a: Extended; d: Word;' + #10 + 'begin' + #10 + 'a := 0.25; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Extended + Word', 'var a: Extended; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_391;
 begin
+{$ENDIF}
   T('into Extended * 2 to Word', 'var a: Extended; d: Word;' + #10 + 'begin' + #10 + 'a := 0.25; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Extended * Word', 'var a: Extended; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Extended - 2 to Word', 'var a: Extended; d: Word;' + #10 + 'begin' + #10 + 'a := 0.25; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
@@ -17025,9 +17613,11 @@ begin
   T('selfop Extended + Double', 'var a: Extended; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '5,7');
   T('into Extended * 2 to Double', 'var a: Extended; d: Double;' + #10 + 'begin' + #10 + 'a := 0.25; d := a * 2; RF(d); d := 2 * a; RF(d);' + #10 + 'end.', '0.5,0.5');
   T('selfop Extended * Double', 'var a: Extended; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '6,12');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_393;
 begin
+{$ENDIF}
   T('into Extended - 2 to Double', 'var a: Extended; d: Double;' + #10 + 'begin' + #10 + 'a := 0.25; d := a - 2; RF(d); d := 2 - a; RF(d);' + #10 + 'end.', '-1.75,1.75');
   T('selfop Extended - Double', 'var a: Extended; d: Double;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '1,-1');
   T('into Extended + 2 to Extended', 'var a: Extended; d: Extended;' + #10 + 'begin' + #10 + 'a := 0.25; d := a + 2; RF(d); d := 2 + a; RF(d);' + #10 + 'end.', '2.25,2.25');
@@ -17053,9 +17643,11 @@ begin
   T('into Currency * 2 to ShortInt', 'var a: Currency; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 0.25; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Currency * ShortInt', 'var a: Currency; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Currency - 2 to ShortInt', 'var a: Currency; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 0.25; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_394;
 begin
+{$ENDIF}
   T('selfop Currency - ShortInt', 'var a: Currency; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Currency + 2 to Word', 'var a: Currency; d: Word;' + #10 + 'begin' + #10 + 'a := 0.25; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Currency + Word', 'var a: Currency; d: Word;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
@@ -17081,9 +17673,11 @@ begin
   T('selfop Currency * Integer', 'var a: Currency; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a * d; RF(a); d := a * d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Currency - 2 to Integer', 'var a: Currency; d: Integer;' + #10 + 'begin' + #10 + 'a := 0.25; d := a - 2; RI(d); d := 2 - a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Currency - Integer', 'var a: Currency; d: Integer;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a - d; RF(a); d := a - d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_395;
 begin
+{$ENDIF}
   T('into Currency + 2 to Int64', 'var a: Currency; d: Int64;' + #10 + 'begin' + #10 + 'a := 0.25; d := a + 2; RI(d); d := 2 + a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('selfop Currency + Int64', 'var a: Currency; d: Int64;' + #10 + 'begin' + #10 + 'a := 3; d := 2; a := a + d; RF(a); d := a + d; RF(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
   T('into Currency * 2 to Int64', 'var a: Currency; d: Int64;' + #10 + 'begin' + #10 + 'a := 0.25; d := a * 2; RI(d); d := 2 * a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
@@ -17137,9 +17731,11 @@ begin
   T('and into Boolean', 'var b, c: Boolean; d: Boolean;' + #10 + 'begin' + #10 + 'b := True; c := False; d := b and c; RB(d); d := b or c; RB(d); d := b xor c; RB(d);' + #10 + 'end.', 'F,T,T');
   T('compare into ByteBool', 'var a, b: Integer; d: ByteBool;' + #10 + 'begin' + #10 + 'a := 1; b := 2; d := a < b; RB(d); d := a > b; RB(d); d := a = 1; RB(d); d := a <> 1; RB(d);' + #10 + 'end.', 'T,F,T,F');
   T('compare text into ByteBool', 'var s: string; d: ByteBool;' + #10 + 'begin' + #10 + 's := ''a''; d := s = ''a''; RB(d); d := s > ''b''; RB(d);' + #10 + 'end.', 'T,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_397;
 begin
+{$ENDIF}
   T('compare const into ByteBool', 'var d: ByteBool;' + #10 + 'begin' + #10 + 'd := 1 < 2; RB(d); d := 1 > 2; RB(d);' + #10 + 'end.', 'T,F');
   T('in into ByteBool', 'var a: Integer; d: ByteBool;' + #10 + 'begin' + #10 + 'a := 1; d := a in [1, 2]; RB(d); d := a in [2, 3]; RB(d);' + #10 + 'end.', 'T,F');
   T('not into ByteBool', 'var b: Boolean; d: ByteBool;' + #10 + 'begin' + #10 + 'b := True; d := not b; RB(d); b := False; d := not b; RB(d);' + #10 + 'end.', 'F,T');
@@ -17165,9 +17761,11 @@ begin
   T('compare into ShortInt', 'var a, b: Integer; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d);' + #10 + 'end.', '1,0,1,0');
   T('compare text into ShortInt', 'var s: string; d: ShortInt;' + #10 + 'begin' + #10 + 's := ''a''; d := s = ''a''; RI(d); d := s > ''b''; RI(d);' + #10 + 'end.', '1,0');
   T('compare const into ShortInt', 'var d: ShortInt;' + #10 + 'begin' + #10 + 'd := 1 < 2; RI(d); d := 1 > 2; RI(d);' + #10 + 'end.', '1,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_398;
 begin
+{$ENDIF}
   T('in into ShortInt', 'var a: Integer; d: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);' + #10 + 'end.', '1,0');
   T('not into ShortInt', 'var b: Boolean; d: ShortInt;' + #10 + 'begin' + #10 + 'b := True; d := not b; RI(d); b := False; d := not b; RI(d);' + #10 + 'end.', '0,1');
   T('and into ShortInt', 'var b, c: Boolean; d: ShortInt;' + #10 + 'begin' + #10 + 'b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);' + #10 + 'end.', '0,1,1');
@@ -17193,9 +17791,11 @@ begin
   T('compare text into Integer', 'var s: string; d: Integer;' + #10 + 'begin' + #10 + 's := ''a''; d := s = ''a''; RI(d); d := s > ''b''; RI(d);' + #10 + 'end.', '1,0');
   T('compare const into Integer', 'var d: Integer;' + #10 + 'begin' + #10 + 'd := 1 < 2; RI(d); d := 1 > 2; RI(d);' + #10 + 'end.', '1,0');
   T('in into Integer', 'var a: Integer; d: Integer;' + #10 + 'begin' + #10 + 'a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);' + #10 + 'end.', '1,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_399;
 begin
+{$ENDIF}
   T('not into Integer', 'var b: Boolean; d: Integer;' + #10 + 'begin' + #10 + 'b := True; d := not b; RI(d); b := False; d := not b; RI(d);' + #10 + 'end.', '0,1');
   T('and into Integer', 'var b, c: Boolean; d: Integer;' + #10 + 'begin' + #10 + 'b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);' + #10 + 'end.', '0,1,1');
   T('compare into Int64', 'var a, b: Integer; d: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d);' + #10 + 'end.', '1,0,1,0');
@@ -17249,9 +17849,11 @@ begin
   T('shift Byte 15', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 15); RI(a shr 15); a := 1; RI(a shl 15); RI(a shr 15);' + #10 + 'end.', '8355840,0,32768,0');
   T('shift Byte 16', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 16); RI(a shr 16); a := 1; RI(a shl 16); RI(a shr 16);' + #10 + 'end.', '16711680,0,65536,0');
   T('shift Byte 31', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 31); RI(a shr 31); a := 1; RI(a shl 31); RI(a shr 31);' + #10 + 'end.', '2147483648,0,2147483648,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_401;
 begin
+{$ENDIF}
   T('shift Byte 32', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 32); RI(a shr 32); a := 1; RI(a shl 32); RI(a shr 32);' + #10 + 'end.', '255,255,1,1');
   T('shift Byte 63', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);' + #10 + 'end.', '2147483648,0,2147483648,0');
   T('shift Byte 64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 64); RI(a shr 64); a := 1; RI(a shl 64); RI(a shr 64);' + #10 + 'end.', '255,255,1,1');
@@ -17277,9 +17879,11 @@ begin
   T('shift cast ShortInt', 'begin' + #10 + 'RI(ShortInt(7) shl 31); RI(ShortInt(7) shr 1); RI(ShortInt(127) shr 1);' + #10 + 'end.', '-2147483648,3,63');
   T('shift ShortInt by var Byte', 'var a: ShortInt; n: Byte;' + #10 + 'begin' + #10 + 'a := -3; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-24,536870911');
   T('shift ShortInt by var ShortInt', 'var a: ShortInt; n: ShortInt;' + #10 + 'begin' + #10 + 'a := -3; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-24,536870911');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_402;
 begin
+{$ENDIF}
   T('shift ShortInt by var Word', 'var a: ShortInt; n: Word;' + #10 + 'begin' + #10 + 'a := -3; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-24,536870911');
   T('shift ShortInt by var SmallInt', 'var a: ShortInt; n: SmallInt;' + #10 + 'begin' + #10 + 'a := -3; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-24,536870911');
   T('shift ShortInt by var Cardinal', 'var a: ShortInt; n: Cardinal;' + #10 + 'begin' + #10 + 'a := -3; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-24,536870911');
@@ -17305,9 +17909,11 @@ begin
   T('shift Word by var Integer', 'var a: Word; n: Integer;' + #10 + 'begin' + #10 + 'a := 300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '2400,37');
   T('shift Word by var Int64', 'var a: Word; n: Int64;' + #10 + 'begin' + #10 + 'a := 300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '2400,37');
   T('shift Word by var UInt64', 'var a: Word; n: UInt64;' + #10 + 'begin' + #10 + 'a := 300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '2400,37');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_403;
 begin
+{$ENDIF}
   T('shift Word by var NativeInt', 'var a: Word; n: NativeInt;' + #10 + 'begin' + #10 + 'a := 300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '2400,37');
   T('shift SmallInt 0', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a shl 0); RI(a shr 0); a := -32768; RI(a shl 0); RI(a shr 0);' + #10 + 'end.', '32767,32767,-32768,-32768');
   T('shift SmallInt 7', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a shl 7); RI(a shr 7); a := -32768; RI(a shl 7); RI(a shr 7);' + #10 + 'end.', '4194176,255,-4194304,33554176');
@@ -17361,9 +17967,11 @@ begin
   T('shift Integer 64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a shl 64); RI(a shr 64); a := -2147483648; RI(a shl 64); RI(a shr 64);' + #10 + 'end.', '2147483647,2147483647,-2147483648,-2147483648');
   T('shift cast Integer', 'begin' + #10 + 'RI(Integer(7) shl 31); RI(Integer(7) shr 1); RI(Integer(2147483647) shr 1);' + #10 + 'end.', '-2147483648,3,1073741823');
   T('shift Integer by var Byte', 'var a: Integer; n: Byte;' + #10 + 'begin' + #10 + 'a := -100000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-800000,536858412');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_405;
 begin
+{$ENDIF}
   T('shift Integer by var ShortInt', 'var a: Integer; n: ShortInt;' + #10 + 'begin' + #10 + 'a := -100000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-800000,536858412');
   T('shift Integer by var Word', 'var a: Integer; n: Word;' + #10 + 'begin' + #10 + 'a := -100000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-800000,536858412');
   T('shift Integer by var SmallInt', 'var a: Integer; n: SmallInt;' + #10 + 'begin' + #10 + 'a := -100000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-800000,536858412');
@@ -17393,9 +18001,11 @@ begin
   T('shift Int64 by var Cardinal', 'var a: Int64; n: Cardinal;' + #10 + 'begin' + #10 + 'a := 5000000000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '40000000000,625000000');
   T('shift Int64 by var Integer', 'var a: Int64; n: Integer;' + #10 + 'begin' + #10 + 'a := 5000000000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '40000000000,625000000');
   T('shift Int64 by var Int64', 'var a: Int64; n: Int64;' + #10 + 'begin' + #10 + 'a := 5000000000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '40000000000,625000000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_406;
 begin
+{$ENDIF}
   T('shift Int64 by var UInt64', 'var a: Int64; n: UInt64;' + #10 + 'begin' + #10 + 'a := 5000000000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '40000000000,625000000');
   T('shift Int64 by var NativeInt', 'var a: Int64; n: NativeInt;' + #10 + 'begin' + #10 + 'a := 5000000000; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '40000000000,625000000');
 {$IFNDEF VER150}
@@ -17481,9 +18091,11 @@ begin
   T('shift NativeInt 7', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a shl 7); RI(a shr 7); a := -2147483648; RI(a shl 7); RI(a shr 7);' + #10 + 'end.', {$IFDEF CPUX64}'274877906816,16777215,-274877906944,144115188059078656'{$ELSE}'-128,16777215,0,16777216'{$ENDIF});
   T('shift NativeInt 8', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a shl 8); RI(a shr 8); a := -2147483648; RI(a shl 8); RI(a shr 8);' + #10 + 'end.', {$IFDEF CPUX64}'549755813632,8388607,-549755813888,72057594029539328'{$ELSE}'-256,8388607,0,8388608'{$ENDIF});
   T('shift NativeInt 15', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a shl 15); RI(a shr 15); a := -2147483648; RI(a shl 15); RI(a shr 15);' + #10 + 'end.', {$IFDEF CPUX64}'70368744144896,65535,-70368744177664,562949953355776'{$ELSE}'-32768,65535,0,65536'{$ENDIF});
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_407;
 begin
+{$ENDIF}
   T('shift NativeInt 16', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a shl 16); RI(a shr 16); a := -2147483648; RI(a shl 16); RI(a shr 16);' + #10 + 'end.', {$IFDEF CPUX64}'140737488289792,32767,-140737488355328,281474976677888'{$ELSE}'-65536,32767,0,32768'{$ENDIF});
   T('shift NativeInt 31', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a shl 31); RI(a shr 31); a := -2147483648; RI(a shl 31); RI(a shr 31);' + #10 + 'end.', {$IFDEF CPUX64}'4611686016279904256,0,-4611686018427387904,8589934591'{$ELSE}'-2147483648,0,0,1'{$ENDIF});
   T('shift NativeInt 32', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a shl 32); RI(a shr 32); a := -2147483648; RI(a shl 32); RI(a shr 32);' + #10 + 'end.', {$IFDEF CPUX64}'9223372032559808512,0,-9223372036854775808,4294967295'{$ELSE}'2147483647,2147483647,-2147483648,-2147483648'{$ENDIF});
@@ -17537,9 +18149,11 @@ begin
   T('not Byte 7 into Double', 'var a: Byte; d: Double;' + #10 + 'begin' + #10 + 'a := 7; d := not a; RF(d);' + #10 + 'end.', '248');
   T('minus var ShortInt -128', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '128,-128,-128');
   T('minus const ShortInt -128', 'begin' + #10 + 'RI(-ShortInt(-128));' + #10 + 'end.', '128');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_409;
 begin
+{$ENDIF}
   T('not var ShortInt -128', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '127,127,127');
   T('not const ShortInt -128', 'begin' + #10 + 'RI(not ShortInt(-128));' + #10 + 'end.', '127');
   T('plus var ShortInt -128', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(+a);' + #10 + 'end.', '-128');
@@ -17565,9 +18179,11 @@ begin
   T('not var ShortInt -3', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := -3; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '2,2,2');
   T('not const ShortInt -3', 'begin' + #10 + 'RI(not ShortInt(-3));' + #10 + 'end.', '2');
   T('plus var ShortInt -3', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -3; RI(+a);' + #10 + 'end.', '-3');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_410;
 begin
+{$ENDIF}
   T('minus ShortInt -3 into Integer', 'var a: ShortInt; d: Integer;' + #10 + 'begin' + #10 + 'a := -3; d := -a; RI(d);' + #10 + 'end.', '3');
   T('not ShortInt -3 into Integer', 'var a: ShortInt; d: Integer;' + #10 + 'begin' + #10 + 'a := -3; d := not a; RI(d);' + #10 + 'end.', '2');
   T('minus ShortInt -3 into Int64', 'var a: ShortInt; d: Int64;' + #10 + 'begin' + #10 + 'a := -3; d := -a; RI(d);' + #10 + 'end.', '3');
@@ -17593,9 +18209,11 @@ begin
   T('minus Word 65535 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 65535; d := -a; RI(d);' + #10 + 'end.', '-65535');
   T('not Word 65535 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 65535; d := not a; RI(d);' + #10 + 'end.', '0');
   T('minus Word 65535 into Int64', 'var a: Word; d: Int64;' + #10 + 'begin' + #10 + 'a := 65535; d := -a; RI(d);' + #10 + 'end.', '-65535');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_411;
 begin
+{$ENDIF}
   T('not Word 65535 into Int64', 'var a: Word; d: Int64;' + #10 + 'begin' + #10 + 'a := 65535; d := not a; RI(d);' + #10 + 'end.', '0');
   T('minus Word 65535 into Double', 'var a: Word; d: Double;' + #10 + 'begin' + #10 + 'a := 65535; d := -a; RF(d);' + #10 + 'end.', '-65535');
   T('not Word 65535 into Double', 'var a: Word; d: Double;' + #10 + 'begin' + #10 + 'a := 65535; d := not a; RF(d);' + #10 + 'end.', '0');
@@ -17649,9 +18267,11 @@ begin
   T('minus var Cardinal 1', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-1,4294967295,4294967295');
   T('minus const Cardinal 1', 'begin' + #10 + 'RI(-Cardinal(1));' + #10 + 'end.', '-1');
   T('not var Cardinal 1', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '4294967294,4294967294,4294967294');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_413;
 begin
+{$ENDIF}
   T('not const Cardinal 1', 'begin' + #10 + 'RI(not Cardinal(1));' + #10 + 'end.', '4294967294');
   T('plus var Cardinal 1', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RI(+a);' + #10 + 'end.', '1');
   T('minus Cardinal 1 into Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 1; d := -a; RI(d);' + #10 + 'end.', '-1');
@@ -17677,9 +18297,11 @@ begin
   T('not const Cardinal 100000', 'begin' + #10 + 'RI(not Cardinal(100000));' + #10 + 'end.', '4294867295');
   T('plus var Cardinal 100000', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; RI(+a);' + #10 + 'end.', '100000');
   T('minus Cardinal 100000 into Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 100000; d := -a; RI(d);' + #10 + 'end.', '-100000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_414;
 begin
+{$ENDIF}
   T('not Cardinal 100000 into Integer', 'var a: Cardinal; d: Integer;' + #10 + 'begin' + #10 + 'a := 100000; d := not a; RI(d);' + #10 + 'end.', '-100001');
   T('minus Cardinal 100000 into Int64', 'var a: Cardinal; d: Int64;' + #10 + 'begin' + #10 + 'a := 100000; d := -a; RI(d);' + #10 + 'end.', '-100000');
   T('not Cardinal 100000 into Int64', 'var a: Cardinal; d: Int64;' + #10 + 'begin' + #10 + 'a := 100000; d := not a; RI(d);' + #10 + 'end.', '4294867295');
@@ -17705,9 +18327,11 @@ begin
   T('not Integer 2147483647 into Double', 'var a: Integer; d: Double;' + #10 + 'begin' + #10 + 'a := 2147483647; d := not a; RF(d);' + #10 + 'end.', '-2147483648');
   T('minus var Integer -100000', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -100000; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '100000,100000,100000');
   T('minus const Integer -100000', 'begin' + #10 + 'RI(-Integer(-100000));' + #10 + 'end.', '100000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_415;
 begin
+{$ENDIF}
   T('not var Integer -100000', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -100000; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '99999,99999,99999');
   T('not const Integer -100000', 'begin' + #10 + 'RI(not Integer(-100000));' + #10 + 'end.', '99999');
   T('plus var Integer -100000', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -100000; RI(+a);' + #10 + 'end.', '-100000');
@@ -17791,9 +18415,11 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_417;
 begin
+{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -17853,9 +18479,11 @@ begin
   T('minus Single -1.5 into Integer', 'var a: Single; d: Integer;' + #10 + 'begin' + #10 + 'a := -1.5; d := -a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('not Single -1.5 into Integer', 'var a: Single; d: Integer;' + #10 + 'begin' + #10 + 'a := -1.5; d := not a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('minus Single -1.5 into Int64', 'var a: Single; d: Int64;' + #10 + 'begin' + #10 + 'a := -1.5; d := -a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_418;
 begin
+{$ENDIF}
   T('not Single -1.5 into Int64', 'var a: Single; d: Int64;' + #10 + 'begin' + #10 + 'a := -1.5; d := not a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('minus Single -1.5 into Double', 'var a: Single; d: Double;' + #10 + 'begin' + #10 + 'a := -1.5; d := -a; RF(d);' + #10 + 'end.', '1.5');
   T('not Single -1.5 into Double', 'var a: Single; d: Double;' + #10 + 'begin' + #10 + 'a := -1.5; d := not a; RF(d);' + #10 + 'end.', '#R:ErTypeMismatch');
@@ -17881,9 +18509,11 @@ begin
   T('not Single 0.5 into Int64', 'var a: Single; d: Int64;' + #10 + 'begin' + #10 + 'a := 0.5; d := not a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('minus Single 0.5 into Double', 'var a: Single; d: Double;' + #10 + 'begin' + #10 + 'a := 0.5; d := -a; RF(d);' + #10 + 'end.', '-0.5');
   T('not Single 0.5 into Double', 'var a: Single; d: Double;' + #10 + 'begin' + #10 + 'a := 0.5; d := not a; RF(d);' + #10 + 'end.', '#R:ErTypeMismatch');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_419;
 begin
+{$ENDIF}
   T('minus var Double -1.5', 'var a, b: Double;' + #10 + 'begin' + #10 + 'a := -1.5; RF(-a); b := -a; RF(b); a := -a; RF(a);' + #10 + 'end.', '1.5,1.5,1.5');
   T('minus const Double -1.5', 'begin' + #10 + 'RF(-Double(-1.5));' + #10 + 'end.', '1.5');
   T('not var Double -1.5', 'var a, b: Double;' + #10 + 'begin' + #10 + 'a := -1.5; RF(not a); b := not a; RF(b); a := not a; RF(a);' + #10 + 'end.', '#R:ErTypeMismatch');
@@ -17937,9 +18567,11 @@ begin
   T('minus Extended 1048576.25 into Double', 'var a: Extended; d: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; d := -a; RF(d);' + #10 + 'end.', '-1048576.25');
   T('not Extended 1048576.25 into Double', 'var a: Extended; d: Double;' + #10 + 'begin' + #10 + 'a := 1048576.25; d := not a; RF(d);' + #10 + 'end.', '#R:ErTypeMismatch');
   T('minus var Extended 0.25', 'var a, b: Extended;' + #10 + 'begin' + #10 + 'a := 0.25; RF(-a); b := -a; RF(b); a := -a; RF(a);' + #10 + 'end.', '-0.25,-0.25,-0.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_421;
 begin
+{$ENDIF}
   T('minus const Extended 0.25', 'begin' + #10 + 'RF(-Extended(0.25));' + #10 + 'end.', '-0.25');
   T('not var Extended 0.25', 'var a, b: Extended;' + #10 + 'begin' + #10 + 'a := 0.25; RF(not a); b := not a; RF(b); a := not a; RF(a);' + #10 + 'end.', '#R:ErTypeMismatch');
   T('not const Extended 0.25', 'begin' + #10 + 'RF(not Extended(0.25));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
@@ -17965,9 +18597,11 @@ begin
   T('minus const Currency 1048576.25', 'begin' + #10 + 'RF(-Currency(1048576.25));' + #10 + 'end.', '-1048576.25');
   T('not var Currency 1048576.25', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(not a); b := not a; RF(b); a := not a; RF(a);' + #10 + 'end.', '#R:ErTypeMismatch');
   T('not const Currency 1048576.25', 'begin' + #10 + 'RF(not Currency(1048576.25));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_422;
 begin
+{$ENDIF}
   T('plus var Currency 1048576.25', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(+a);' + #10 + 'end.', '1048576.25');
   T('minus Currency 1048576.25 into Integer', 'var a: Currency; d: Integer;' + #10 + 'begin' + #10 + 'a := 1048576.25; d := -a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('not Currency 1048576.25 into Integer', 'var a: Currency; d: Integer;' + #10 + 'begin' + #10 + 'a := 1048576.25; d := not a; RI(d);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
@@ -17993,9 +18627,11 @@ begin
   T('bool const Boolean and Boolean', 'begin' + #10 + 'RB(Boolean(True) and Boolean(False)); RB(Boolean(False) and Boolean(True)); RB(Boolean(True) and Boolean(True));' + #10 + 'end.', 'F,F,T');
   T('bool const Boolean or Boolean', 'begin' + #10 + 'RB(Boolean(True) or Boolean(False)); RB(Boolean(False) or Boolean(True)); RB(Boolean(True) or Boolean(True));' + #10 + 'end.', 'T,T,T');
   T('bool const Boolean xor Boolean', 'begin' + #10 + 'RB(Boolean(True) xor Boolean(False)); RB(Boolean(False) xor Boolean(True)); RB(Boolean(True) xor Boolean(True));' + #10 + 'end.', 'T,T,F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_423;
 begin
+{$ENDIF}
   T('bool const Boolean = Boolean', 'begin' + #10 + 'RB(Boolean(True) = Boolean(False)); RB(Boolean(False) = Boolean(True)); RB(Boolean(True) = Boolean(True));' + #10 + 'end.', 'F,F,T');
   T('bool const Boolean <> Boolean', 'begin' + #10 + 'RB(Boolean(True) <> Boolean(False)); RB(Boolean(False) <> Boolean(True)); RB(Boolean(True) <> Boolean(True));' + #10 + 'end.', 'T,T,F');
   T('bool const Boolean < Boolean', 'begin' + #10 + 'RB(Boolean(True) < Boolean(False)); RB(Boolean(False) < Boolean(True)); RB(Boolean(True) < Boolean(True));' + #10 + 'end.', 'F,T,F');
@@ -18049,9 +18685,11 @@ begin
   T('bool const ByteBool < Boolean', 'begin' + #10 + 'RB(ByteBool(True) < Boolean(False)); RB(ByteBool(False) < Boolean(True)); RB(ByteBool(True) < Boolean(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:35');
   T('bool const ByteBool > Boolean', 'begin' + #10 + 'RB(ByteBool(True) > Boolean(False)); RB(ByteBool(False) > Boolean(True)); RB(ByteBool(True) > Boolean(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:35');
   T('bool const ByteBool <= Boolean', 'begin' + #10 + 'RB(ByteBool(True) <= Boolean(False)); RB(ByteBool(False) <= Boolean(True)); RB(ByteBool(True) <= Boolean(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_425;
 begin
+{$ENDIF}
   T('bool const ByteBool >= Boolean', 'begin' + #10 + 'RB(ByteBool(True) >= Boolean(False)); RB(ByteBool(False) >= Boolean(True)); RB(ByteBool(True) >= Boolean(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
   T('bool const ByteBool and ByteBool', 'begin' + #10 + 'RB(ByteBool(True) and ByteBool(False)); RB(ByteBool(False) and ByteBool(True)); RB(ByteBool(True) and ByteBool(True));' + #10 + 'end.', 'F,F,T');
   T('bool const ByteBool or ByteBool', 'begin' + #10 + 'RB(ByteBool(True) or ByteBool(False)); RB(ByteBool(False) or ByteBool(True)); RB(ByteBool(True) or ByteBool(True));' + #10 + 'end.', 'T,T,T');
@@ -18077,9 +18715,11 @@ begin
   T('bool const ByteBool = LongBool', 'begin' + #10 + 'RB(ByteBool(True) = LongBool(False)); RB(ByteBool(False) = LongBool(True)); RB(ByteBool(True) = LongBool(True));' + #10 + 'end.', 'F,F,T');
   T('bool const ByteBool <> LongBool', 'begin' + #10 + 'RB(ByteBool(True) <> LongBool(False)); RB(ByteBool(False) <> LongBool(True)); RB(ByteBool(True) <> LongBool(True));' + #10 + 'end.', 'T,T,F');
   T('bool const ByteBool < LongBool', 'begin' + #10 + 'RB(ByteBool(True) < LongBool(False)); RB(ByteBool(False) < LongBool(True)); RB(ByteBool(True) < LongBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_426;
 begin
+{$ENDIF}
   T('bool const ByteBool > LongBool', 'begin' + #10 + 'RB(ByteBool(True) > LongBool(False)); RB(ByteBool(False) > LongBool(True)); RB(ByteBool(True) > LongBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
   T('bool const ByteBool <= LongBool', 'begin' + #10 + 'RB(ByteBool(True) <= LongBool(False)); RB(ByteBool(False) <= LongBool(True)); RB(ByteBool(True) <= LongBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:37');
   T('bool const ByteBool >= LongBool', 'begin' + #10 + 'RB(ByteBool(True) >= LongBool(False)); RB(ByteBool(False) >= LongBool(True)); RB(ByteBool(True) >= LongBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:37');
@@ -18105,9 +18745,11 @@ begin
   T('bool const WordBool or ByteBool', 'begin' + #10 + 'RB(WordBool(True) or ByteBool(False)); RB(WordBool(False) or ByteBool(True)); RB(WordBool(True) or ByteBool(True));' + #10 + 'end.', 'T,T,T');
   T('bool const WordBool xor ByteBool', 'begin' + #10 + 'RB(WordBool(True) xor ByteBool(False)); RB(WordBool(False) xor ByteBool(True)); RB(WordBool(True) xor ByteBool(True));' + #10 + 'end.', 'T,T,F');
   T('bool const WordBool = ByteBool', 'begin' + #10 + 'RB(WordBool(True) = ByteBool(False)); RB(WordBool(False) = ByteBool(True)); RB(WordBool(True) = ByteBool(True));' + #10 + 'end.', 'F,F,T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_427;
 begin
+{$ENDIF}
   T('bool const WordBool <> ByteBool', 'begin' + #10 + 'RB(WordBool(True) <> ByteBool(False)); RB(WordBool(False) <> ByteBool(True)); RB(WordBool(True) <> ByteBool(True));' + #10 + 'end.', 'T,T,F');
   T('bool const WordBool < ByteBool', 'begin' + #10 + 'RB(WordBool(True) < ByteBool(False)); RB(WordBool(False) < ByteBool(True)); RB(WordBool(True) < ByteBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
   T('bool const WordBool > ByteBool', 'begin' + #10 + 'RB(WordBool(True) > ByteBool(False)); RB(WordBool(False) > ByteBool(True)); RB(WordBool(True) > ByteBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
@@ -18161,9 +18803,11 @@ begin
   T('bool const LongBool > ByteBool', 'begin' + #10 + 'RB(LongBool(True) > ByteBool(False)); RB(LongBool(False) > ByteBool(True)); RB(LongBool(True) > ByteBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
   T('bool const LongBool <= ByteBool', 'begin' + #10 + 'RB(LongBool(True) <= ByteBool(False)); RB(LongBool(False) <= ByteBool(True)); RB(LongBool(True) <= ByteBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:37');
   T('bool const LongBool >= ByteBool', 'begin' + #10 + 'RB(LongBool(True) >= ByteBool(False)); RB(LongBool(False) >= ByteBool(True)); RB(LongBool(True) >= ByteBool(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:37');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_429;
 begin
+{$ENDIF}
   T('bool const LongBool and WordBool', 'begin' + #10 + 'RB(LongBool(True) and WordBool(False)); RB(LongBool(False) and WordBool(True)); RB(LongBool(True) and WordBool(True));' + #10 + 'end.', 'F,F,T');
   T('bool const LongBool or WordBool', 'begin' + #10 + 'RB(LongBool(True) or WordBool(False)); RB(LongBool(False) or WordBool(True)); RB(LongBool(True) or WordBool(True));' + #10 + 'end.', 'T,T,T');
   T('bool const LongBool xor WordBool', 'begin' + #10 + 'RB(LongBool(True) xor WordBool(False)); RB(LongBool(False) xor WordBool(True)); RB(LongBool(True) xor WordBool(True));' + #10 + 'end.', 'T,T,F');
@@ -18189,9 +18833,11 @@ begin
   T('bool LongBool + int', 'var a: LongBool; i: Integer;' + #10 + 'begin' + #10 + 'a := True; i := 1; RB(a + i);' + #10 + 'end.', 'T');
   T('lit huge minus', 'begin' + #10 + 'RI(-9223372036854775807 - 1);' + #10 + 'end.', '-9223372036854775808');
   T('lit int64 plus 1', 'begin' + #10 + 'RI(9223372036854775807 - 1 + 1);' + #10 + 'end.', '9223372036854775807');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_430;
 begin
+{$ENDIF}
   T('lit max int + 1', 'begin' + #10 + 'RI(2147483647 + 1);' + #10 + 'end.', '#C:ecCustomError@2:18');
   T('lit min int - 1', 'begin' + #10 + 'RI(-2147483648 - 1);' + #10 + 'end.', '#C:ecCustomError@2:19');
   T('lit card max', 'begin' + #10 + 'RI(4294967295 + 1); RI(4294967295 * 2);' + #10 + 'end.', '#C:ecCustomError@2:18');
@@ -18229,9 +18875,11 @@ begin
   T('cur * cur', 'begin' + #10 + 'RF(Currency(1.5) * Currency(2.25)); RF(Currency(1.5) / Currency(0.25));' + #10 + 'end.', '3.375,6');
   T('cur past', 'begin' + #10 + 'RF(Currency(922337203685477) + Currency(922337203685477));' + #10 + 'end.', '#C:ecCustomError@2:57');
   T('cur * past', 'begin' + #10 + 'RF(Currency(922337203685477) * Currency(922337203685477));' + #10 + 'end.', '#C:ecCustomError@2:57');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_431;
 begin
+{$ENDIF}
   T('cur / 0', 'begin' + #10 + 'RF(Currency(1) / Currency(0));' + #10 + 'end.', '#C:ecCustomError@2:29');
   T('cur int compare', 'begin' + #10 + 'RB(Currency(5) = 5); RB(5 = Currency(5)); RB(Currency(5.5) > 5); RB(5 > Currency(5.5));' + #10 + 'end.', 'T,T,T,F');
 {$IFNDEF VER150}
@@ -18315,9 +18963,11 @@ begin
   T('chain var 1 + 2 * 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (1 + 2 * 3));' + #10 + 'end.', '7');
   T('chain (1 + 2) * 3', 'begin' + #10 + 'RI((1 + 2) * 3);' + #10 + 'end.', '9');
   T('chain var (1 + 2) * 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * ((1 + 2) * 3));' + #10 + 'end.', '9');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_433;
 begin
+{$ENDIF}
   T('chain 10 - 2 - 3', 'begin' + #10 + 'RI(10 - 2 - 3);' + #10 + 'end.', '5');
   T('chain var 10 - 2 - 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (10 - 2 - 3));' + #10 + 'end.', '5');
   T('chain 100 div 7 mod 5', 'begin' + #10 + 'RI(100 div 7 mod 5);' + #10 + 'end.', '4');
@@ -18343,9 +18993,11 @@ begin
   T('chain - - 2', 'begin' + #10 + 'RI(- - 2);' + #10 + 'end.', '2');
   T('chain var - - 2', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (- - 2));' + #10 + 'end.', '2');
   T('chain not 0', 'begin' + #10 + 'RI(not 0);' + #10 + 'end.', '-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_434;
 begin
+{$ENDIF}
   T('chain var not 0', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (not 0));' + #10 + 'end.', '-1');
   T('chain not not 5', 'begin' + #10 + 'RI(not not 5);' + #10 + 'end.', '5');
   T('chain var not not 5', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (not not 5));' + #10 + 'end.', '5');
@@ -18371,9 +19023,11 @@ begin
   T('chain -(1.5)', 'begin' + #10 + 'RF(-(1.5));' + #10 + 'end.', '-1.5');
   T('chain - - 1.5', 'begin' + #10 + 'RF(- - 1.5);' + #10 + 'end.', '1.5');
   T('chain 3 / 1.5', 'begin' + #10 + 'RF(3 / 1.5);' + #10 + 'end.', '2');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_435;
 begin
+{$ENDIF}
   T('chain 3.0 / 2', 'begin' + #10 + 'RF(3.0 / 2);' + #10 + 'end.', '1.5');
   T('chain 1 = 1', 'begin' + #10 + 'RB(1 = 1);' + #10 + 'end.', 'T');
   T('chain 1 <> 1', 'begin' + #10 + 'RB(1 <> 1);' + #10 + 'end.', 'F');
@@ -18409,440 +19063,440 @@ end;
 procedure GenSec_ops_arith;
 begin
   GenSec_ops_arith_0;
-  GenSec_ops_arith_1;
-  GenSec_ops_arith_2;
-  GenSec_ops_arith_3;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_1;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_2;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_3;{$ENDIF}
   GenSec_ops_arith_4;
-  GenSec_ops_arith_5;
-  GenSec_ops_arith_6;
-  GenSec_ops_arith_7;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_5;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_6;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_7;{$ENDIF}
   GenSec_ops_arith_8;
-  GenSec_ops_arith_9;
-  GenSec_ops_arith_10;
-  GenSec_ops_arith_11;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_9;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_10;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_11;{$ENDIF}
   GenSec_ops_arith_12;
-  GenSec_ops_arith_13;
-  GenSec_ops_arith_14;
-  GenSec_ops_arith_15;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_13;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_14;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_15;{$ENDIF}
   GenSec_ops_arith_16;
-  GenSec_ops_arith_17;
-  GenSec_ops_arith_18;
-  GenSec_ops_arith_19;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_17;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_18;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_19;{$ENDIF}
   GenSec_ops_arith_20;
-  GenSec_ops_arith_21;
-  GenSec_ops_arith_22;
-  GenSec_ops_arith_23;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_21;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_22;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_23;{$ENDIF}
   GenSec_ops_arith_24;
-  GenSec_ops_arith_25;
-  GenSec_ops_arith_26;
-  GenSec_ops_arith_27;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_25;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_26;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_27;{$ENDIF}
   GenSec_ops_arith_28;
-  GenSec_ops_arith_29;
-  GenSec_ops_arith_30;
-  GenSec_ops_arith_31;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_29;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_30;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_31;{$ENDIF}
   GenSec_ops_arith_32;
-  GenSec_ops_arith_33;
-  GenSec_ops_arith_34;
-  GenSec_ops_arith_35;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_33;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_34;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_35;{$ENDIF}
   GenSec_ops_arith_36;
-  GenSec_ops_arith_37;
-  GenSec_ops_arith_38;
-  GenSec_ops_arith_39;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_37;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_38;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_39;{$ENDIF}
   GenSec_ops_arith_40;
-  GenSec_ops_arith_41;
-  GenSec_ops_arith_42;
-  GenSec_ops_arith_43;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_41;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_42;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_43;{$ENDIF}
   GenSec_ops_arith_44;
-  GenSec_ops_arith_45;
-  GenSec_ops_arith_46;
-  GenSec_ops_arith_47;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_45;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_46;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_47;{$ENDIF}
   GenSec_ops_arith_48;
-  GenSec_ops_arith_49;
-  GenSec_ops_arith_50;
-  GenSec_ops_arith_51;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_49;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_50;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_51;{$ENDIF}
   GenSec_ops_arith_52;
-  GenSec_ops_arith_53;
-  GenSec_ops_arith_54;
-  GenSec_ops_arith_55;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_53;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_54;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_55;{$ENDIF}
   GenSec_ops_arith_56;
-  GenSec_ops_arith_57;
-  GenSec_ops_arith_58;
-  GenSec_ops_arith_59;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_57;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_58;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_59;{$ENDIF}
   GenSec_ops_arith_60;
-  GenSec_ops_arith_61;
-  GenSec_ops_arith_62;
-  GenSec_ops_arith_63;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_61;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_62;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_63;{$ENDIF}
   GenSec_ops_arith_64;
-  GenSec_ops_arith_65;
-  GenSec_ops_arith_66;
-  GenSec_ops_arith_67;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_65;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_66;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_67;{$ENDIF}
   GenSec_ops_arith_68;
-  GenSec_ops_arith_69;
-  GenSec_ops_arith_70;
-  GenSec_ops_arith_71;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_69;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_70;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_71;{$ENDIF}
   GenSec_ops_arith_72;
-  GenSec_ops_arith_73;
-  GenSec_ops_arith_74;
-  GenSec_ops_arith_75;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_73;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_74;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_75;{$ENDIF}
   GenSec_ops_arith_76;
-  GenSec_ops_arith_77;
-  GenSec_ops_arith_78;
-  GenSec_ops_arith_79;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_77;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_78;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_79;{$ENDIF}
   GenSec_ops_arith_80;
-  GenSec_ops_arith_81;
-  GenSec_ops_arith_82;
-  GenSec_ops_arith_83;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_81;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_82;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_83;{$ENDIF}
   GenSec_ops_arith_84;
-  GenSec_ops_arith_85;
-  GenSec_ops_arith_86;
-  GenSec_ops_arith_87;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_85;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_86;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_87;{$ENDIF}
   GenSec_ops_arith_88;
-  GenSec_ops_arith_89;
-  GenSec_ops_arith_90;
-  GenSec_ops_arith_91;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_89;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_90;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_91;{$ENDIF}
   GenSec_ops_arith_92;
-  GenSec_ops_arith_93;
-  GenSec_ops_arith_94;
-  GenSec_ops_arith_95;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_93;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_94;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_95;{$ENDIF}
   GenSec_ops_arith_96;
-  GenSec_ops_arith_97;
-  GenSec_ops_arith_98;
-  GenSec_ops_arith_99;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_97;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_98;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_99;{$ENDIF}
   GenSec_ops_arith_100;
-  GenSec_ops_arith_101;
-  GenSec_ops_arith_102;
-  GenSec_ops_arith_103;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_101;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_102;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_103;{$ENDIF}
   GenSec_ops_arith_104;
-  GenSec_ops_arith_105;
-  GenSec_ops_arith_106;
-  GenSec_ops_arith_107;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_105;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_106;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_107;{$ENDIF}
   GenSec_ops_arith_108;
-  GenSec_ops_arith_109;
-  GenSec_ops_arith_110;
-  GenSec_ops_arith_111;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_109;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_110;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_111;{$ENDIF}
   GenSec_ops_arith_112;
-  GenSec_ops_arith_113;
-  GenSec_ops_arith_114;
-  GenSec_ops_arith_115;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_113;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_114;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_115;{$ENDIF}
   GenSec_ops_arith_116;
-  GenSec_ops_arith_117;
-  GenSec_ops_arith_118;
-  GenSec_ops_arith_119;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_117;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_118;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_119;{$ENDIF}
   GenSec_ops_arith_120;
-  GenSec_ops_arith_121;
-  GenSec_ops_arith_122;
-  GenSec_ops_arith_123;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_121;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_122;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_123;{$ENDIF}
   GenSec_ops_arith_124;
-  GenSec_ops_arith_125;
-  GenSec_ops_arith_126;
-  GenSec_ops_arith_127;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_125;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_126;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_127;{$ENDIF}
   GenSec_ops_arith_128;
-  GenSec_ops_arith_129;
-  GenSec_ops_arith_130;
-  GenSec_ops_arith_131;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_129;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_130;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_131;{$ENDIF}
   GenSec_ops_arith_132;
-  GenSec_ops_arith_133;
-  GenSec_ops_arith_134;
-  GenSec_ops_arith_135;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_133;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_134;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_135;{$ENDIF}
   GenSec_ops_arith_136;
-  GenSec_ops_arith_137;
-  GenSec_ops_arith_138;
-  GenSec_ops_arith_139;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_137;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_138;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_139;{$ENDIF}
   GenSec_ops_arith_140;
-  GenSec_ops_arith_141;
-  GenSec_ops_arith_142;
-  GenSec_ops_arith_143;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_141;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_142;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_143;{$ENDIF}
   GenSec_ops_arith_144;
-  GenSec_ops_arith_145;
-  GenSec_ops_arith_146;
-  GenSec_ops_arith_147;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_145;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_146;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_147;{$ENDIF}
   GenSec_ops_arith_148;
-  GenSec_ops_arith_149;
-  GenSec_ops_arith_150;
-  GenSec_ops_arith_151;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_149;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_150;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_151;{$ENDIF}
   GenSec_ops_arith_152;
-  GenSec_ops_arith_153;
-  GenSec_ops_arith_154;
-  GenSec_ops_arith_155;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_153;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_154;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_155;{$ENDIF}
   GenSec_ops_arith_156;
-  GenSec_ops_arith_157;
-  GenSec_ops_arith_158;
-  GenSec_ops_arith_159;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_157;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_158;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_159;{$ENDIF}
   GenSec_ops_arith_160;
-  GenSec_ops_arith_161;
-  GenSec_ops_arith_162;
-  GenSec_ops_arith_163;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_161;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_162;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_163;{$ENDIF}
   GenSec_ops_arith_164;
-  GenSec_ops_arith_165;
-  GenSec_ops_arith_166;
-  GenSec_ops_arith_167;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_165;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_166;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_167;{$ENDIF}
   GenSec_ops_arith_168;
-  GenSec_ops_arith_169;
-  GenSec_ops_arith_170;
-  GenSec_ops_arith_171;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_169;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_170;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_171;{$ENDIF}
   GenSec_ops_arith_172;
-  GenSec_ops_arith_173;
-  GenSec_ops_arith_174;
-  GenSec_ops_arith_175;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_173;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_174;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_175;{$ENDIF}
   GenSec_ops_arith_176;
-  GenSec_ops_arith_177;
-  GenSec_ops_arith_178;
-  GenSec_ops_arith_179;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_177;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_178;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_179;{$ENDIF}
   GenSec_ops_arith_180;
-  GenSec_ops_arith_181;
-  GenSec_ops_arith_182;
-  GenSec_ops_arith_183;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_181;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_182;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_183;{$ENDIF}
   GenSec_ops_arith_184;
-  GenSec_ops_arith_185;
-  GenSec_ops_arith_186;
-  GenSec_ops_arith_187;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_185;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_186;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_187;{$ENDIF}
   GenSec_ops_arith_188;
-  GenSec_ops_arith_189;
-  GenSec_ops_arith_190;
-  GenSec_ops_arith_191;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_189;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_190;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_191;{$ENDIF}
   GenSec_ops_arith_192;
-  GenSec_ops_arith_193;
-  GenSec_ops_arith_194;
-  GenSec_ops_arith_195;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_193;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_194;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_195;{$ENDIF}
   GenSec_ops_arith_196;
-  GenSec_ops_arith_197;
-  GenSec_ops_arith_198;
-  GenSec_ops_arith_199;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_197;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_198;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_199;{$ENDIF}
   GenSec_ops_arith_200;
-  GenSec_ops_arith_201;
-  GenSec_ops_arith_202;
-  GenSec_ops_arith_203;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_201;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_202;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_203;{$ENDIF}
   GenSec_ops_arith_204;
-  GenSec_ops_arith_205;
-  GenSec_ops_arith_206;
-  GenSec_ops_arith_207;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_205;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_206;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_207;{$ENDIF}
   GenSec_ops_arith_208;
-  GenSec_ops_arith_209;
-  GenSec_ops_arith_210;
-  GenSec_ops_arith_211;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_209;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_210;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_211;{$ENDIF}
   GenSec_ops_arith_212;
-  GenSec_ops_arith_213;
-  GenSec_ops_arith_214;
-  GenSec_ops_arith_215;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_213;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_214;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_215;{$ENDIF}
   GenSec_ops_arith_216;
-  GenSec_ops_arith_217;
-  GenSec_ops_arith_218;
-  GenSec_ops_arith_219;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_217;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_218;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_219;{$ENDIF}
   GenSec_ops_arith_220;
-  GenSec_ops_arith_221;
-  GenSec_ops_arith_222;
-  GenSec_ops_arith_223;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_221;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_222;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_223;{$ENDIF}
   GenSec_ops_arith_224;
-  GenSec_ops_arith_225;
-  GenSec_ops_arith_226;
-  GenSec_ops_arith_227;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_225;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_226;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_227;{$ENDIF}
   GenSec_ops_arith_228;
-  GenSec_ops_arith_229;
-  GenSec_ops_arith_230;
-  GenSec_ops_arith_231;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_229;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_230;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_231;{$ENDIF}
   GenSec_ops_arith_232;
-  GenSec_ops_arith_233;
-  GenSec_ops_arith_234;
-  GenSec_ops_arith_235;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_233;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_234;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_235;{$ENDIF}
   GenSec_ops_arith_236;
-  GenSec_ops_arith_237;
-  GenSec_ops_arith_238;
-  GenSec_ops_arith_239;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_237;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_238;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_239;{$ENDIF}
   GenSec_ops_arith_240;
-  GenSec_ops_arith_241;
-  GenSec_ops_arith_242;
-  GenSec_ops_arith_243;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_241;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_242;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_243;{$ENDIF}
   GenSec_ops_arith_244;
-  GenSec_ops_arith_245;
-  GenSec_ops_arith_246;
-  GenSec_ops_arith_247;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_245;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_246;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_247;{$ENDIF}
   GenSec_ops_arith_248;
-  GenSec_ops_arith_249;
-  GenSec_ops_arith_250;
-  GenSec_ops_arith_251;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_249;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_250;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_251;{$ENDIF}
   GenSec_ops_arith_252;
-  GenSec_ops_arith_253;
-  GenSec_ops_arith_254;
-  GenSec_ops_arith_255;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_253;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_254;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_255;{$ENDIF}
   GenSec_ops_arith_256;
-  GenSec_ops_arith_257;
-  GenSec_ops_arith_258;
-  GenSec_ops_arith_259;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_257;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_258;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_259;{$ENDIF}
   GenSec_ops_arith_260;
-  GenSec_ops_arith_261;
-  GenSec_ops_arith_262;
-  GenSec_ops_arith_263;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_261;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_262;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_263;{$ENDIF}
   GenSec_ops_arith_264;
-  GenSec_ops_arith_265;
-  GenSec_ops_arith_266;
-  GenSec_ops_arith_267;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_265;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_266;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_267;{$ENDIF}
   GenSec_ops_arith_268;
-  GenSec_ops_arith_269;
-  GenSec_ops_arith_270;
-  GenSec_ops_arith_271;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_269;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_270;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_271;{$ENDIF}
   GenSec_ops_arith_272;
-  GenSec_ops_arith_273;
-  GenSec_ops_arith_274;
-  GenSec_ops_arith_275;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_273;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_274;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_275;{$ENDIF}
   GenSec_ops_arith_276;
-  GenSec_ops_arith_277;
-  GenSec_ops_arith_278;
-  GenSec_ops_arith_279;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_277;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_278;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_279;{$ENDIF}
   GenSec_ops_arith_280;
-  GenSec_ops_arith_281;
-  GenSec_ops_arith_282;
-  GenSec_ops_arith_283;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_281;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_282;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_283;{$ENDIF}
   GenSec_ops_arith_284;
-  GenSec_ops_arith_285;
-  GenSec_ops_arith_286;
-  GenSec_ops_arith_287;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_285;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_286;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_287;{$ENDIF}
   GenSec_ops_arith_288;
-  GenSec_ops_arith_289;
-  GenSec_ops_arith_290;
-  GenSec_ops_arith_291;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_289;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_290;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_291;{$ENDIF}
   GenSec_ops_arith_292;
-  GenSec_ops_arith_293;
-  GenSec_ops_arith_294;
-  GenSec_ops_arith_295;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_293;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_294;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_295;{$ENDIF}
   GenSec_ops_arith_296;
-  GenSec_ops_arith_297;
-  GenSec_ops_arith_298;
-  GenSec_ops_arith_299;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_297;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_298;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_299;{$ENDIF}
   GenSec_ops_arith_300;
-  GenSec_ops_arith_301;
-  GenSec_ops_arith_302;
-  GenSec_ops_arith_303;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_301;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_302;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_303;{$ENDIF}
   GenSec_ops_arith_304;
-  GenSec_ops_arith_305;
-  GenSec_ops_arith_306;
-  GenSec_ops_arith_307;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_305;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_306;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_307;{$ENDIF}
   GenSec_ops_arith_308;
-  GenSec_ops_arith_309;
-  GenSec_ops_arith_310;
-  GenSec_ops_arith_311;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_309;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_310;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_311;{$ENDIF}
   GenSec_ops_arith_312;
-  GenSec_ops_arith_313;
-  GenSec_ops_arith_314;
-  GenSec_ops_arith_315;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_313;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_314;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_315;{$ENDIF}
   GenSec_ops_arith_316;
-  GenSec_ops_arith_317;
-  GenSec_ops_arith_318;
-  GenSec_ops_arith_319;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_317;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_318;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_319;{$ENDIF}
   GenSec_ops_arith_320;
-  GenSec_ops_arith_321;
-  GenSec_ops_arith_322;
-  GenSec_ops_arith_323;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_321;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_322;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_323;{$ENDIF}
   GenSec_ops_arith_324;
-  GenSec_ops_arith_325;
-  GenSec_ops_arith_326;
-  GenSec_ops_arith_327;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_325;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_326;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_327;{$ENDIF}
   GenSec_ops_arith_328;
-  GenSec_ops_arith_329;
-  GenSec_ops_arith_330;
-  GenSec_ops_arith_331;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_329;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_330;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_331;{$ENDIF}
   GenSec_ops_arith_332;
-  GenSec_ops_arith_333;
-  GenSec_ops_arith_334;
-  GenSec_ops_arith_335;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_333;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_334;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_335;{$ENDIF}
   GenSec_ops_arith_336;
-  GenSec_ops_arith_337;
-  GenSec_ops_arith_338;
-  GenSec_ops_arith_339;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_337;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_338;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_339;{$ENDIF}
   GenSec_ops_arith_340;
-  GenSec_ops_arith_341;
-  GenSec_ops_arith_342;
-  GenSec_ops_arith_343;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_341;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_342;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_343;{$ENDIF}
   GenSec_ops_arith_344;
-  GenSec_ops_arith_345;
-  GenSec_ops_arith_346;
-  GenSec_ops_arith_347;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_345;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_346;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_347;{$ENDIF}
   GenSec_ops_arith_348;
-  GenSec_ops_arith_349;
-  GenSec_ops_arith_350;
-  GenSec_ops_arith_351;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_349;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_350;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_351;{$ENDIF}
   GenSec_ops_arith_352;
-  GenSec_ops_arith_353;
-  GenSec_ops_arith_354;
-  GenSec_ops_arith_355;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_353;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_354;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_355;{$ENDIF}
   GenSec_ops_arith_356;
-  GenSec_ops_arith_357;
-  GenSec_ops_arith_358;
-  GenSec_ops_arith_359;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_357;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_358;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_359;{$ENDIF}
   GenSec_ops_arith_360;
-  GenSec_ops_arith_361;
-  GenSec_ops_arith_362;
-  GenSec_ops_arith_363;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_361;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_362;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_363;{$ENDIF}
   GenSec_ops_arith_364;
-  GenSec_ops_arith_365;
-  GenSec_ops_arith_366;
-  GenSec_ops_arith_367;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_365;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_366;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_367;{$ENDIF}
   GenSec_ops_arith_368;
-  GenSec_ops_arith_369;
-  GenSec_ops_arith_370;
-  GenSec_ops_arith_371;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_369;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_370;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_371;{$ENDIF}
   GenSec_ops_arith_372;
-  GenSec_ops_arith_373;
-  GenSec_ops_arith_374;
-  GenSec_ops_arith_375;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_373;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_374;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_375;{$ENDIF}
   GenSec_ops_arith_376;
-  GenSec_ops_arith_377;
-  GenSec_ops_arith_378;
-  GenSec_ops_arith_379;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_377;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_378;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_379;{$ENDIF}
   GenSec_ops_arith_380;
-  GenSec_ops_arith_381;
-  GenSec_ops_arith_382;
-  GenSec_ops_arith_383;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_381;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_382;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_383;{$ENDIF}
   GenSec_ops_arith_384;
-  GenSec_ops_arith_385;
-  GenSec_ops_arith_386;
-  GenSec_ops_arith_387;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_385;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_386;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_387;{$ENDIF}
   GenSec_ops_arith_388;
-  GenSec_ops_arith_389;
-  GenSec_ops_arith_390;
-  GenSec_ops_arith_391;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_389;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_390;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_391;{$ENDIF}
   GenSec_ops_arith_392;
-  GenSec_ops_arith_393;
-  GenSec_ops_arith_394;
-  GenSec_ops_arith_395;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_393;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_394;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_395;{$ENDIF}
   GenSec_ops_arith_396;
-  GenSec_ops_arith_397;
-  GenSec_ops_arith_398;
-  GenSec_ops_arith_399;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_397;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_398;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_399;{$ENDIF}
   GenSec_ops_arith_400;
-  GenSec_ops_arith_401;
-  GenSec_ops_arith_402;
-  GenSec_ops_arith_403;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_401;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_402;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_403;{$ENDIF}
   GenSec_ops_arith_404;
-  GenSec_ops_arith_405;
-  GenSec_ops_arith_406;
-  GenSec_ops_arith_407;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_405;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_406;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_407;{$ENDIF}
   GenSec_ops_arith_408;
-  GenSec_ops_arith_409;
-  GenSec_ops_arith_410;
-  GenSec_ops_arith_411;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_409;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_410;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_411;{$ENDIF}
   GenSec_ops_arith_412;
-  GenSec_ops_arith_413;
-  GenSec_ops_arith_414;
-  GenSec_ops_arith_415;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_413;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_414;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_415;{$ENDIF}
   GenSec_ops_arith_416;
-  GenSec_ops_arith_417;
-  GenSec_ops_arith_418;
-  GenSec_ops_arith_419;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_417;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_418;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_419;{$ENDIF}
   GenSec_ops_arith_420;
-  GenSec_ops_arith_421;
-  GenSec_ops_arith_422;
-  GenSec_ops_arith_423;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_421;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_422;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_423;{$ENDIF}
   GenSec_ops_arith_424;
-  GenSec_ops_arith_425;
-  GenSec_ops_arith_426;
-  GenSec_ops_arith_427;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_425;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_426;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_427;{$ENDIF}
   GenSec_ops_arith_428;
-  GenSec_ops_arith_429;
-  GenSec_ops_arith_430;
-  GenSec_ops_arith_431;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_429;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_430;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_431;{$ENDIF}
   GenSec_ops_arith_432;
-  GenSec_ops_arith_433;
-  GenSec_ops_arith_434;
-  GenSec_ops_arith_435;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_433;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_434;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_arith_435;{$ENDIF}
   GenSec_ops_arith_436;
 end;

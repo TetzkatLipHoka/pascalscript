@@ -132,9 +132,11 @@ begin
   T('no such function, delayload called', 'function Nope(a: Integer): Integer; external ''NoSuchFunction_megalib@kernel32.dll stdcall delayload'';' + #10 + #10 + 'begin' + #10 + 'try RI(Nope(1)); except RN(''exc''); end; RI(DllGetLastError);' +
     #10 + 'end.', 'exc,127');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dll_1;
 begin
+{$ENDIF}
 {$IFDEF MSWINDOWS}
   T('empty library name', 'function Nope: Integer; external ''Nope@ stdcall delayload'';' + #10 + #10 + 'begin' + #10 + 'try RI(Nope); except RN(''exc''); end; RI(DllGetLastError);' + #10 + 'end.', 'exc,126');
 {$ENDIF}
@@ -190,5 +192,5 @@ end;
 procedure GenSec_libs_dll;
 begin
   GenSec_libs_dll_0;
-  GenSec_libs_dll_1;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_dll_1;{$ENDIF}
 end;

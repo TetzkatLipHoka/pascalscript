@@ -164,9 +164,11 @@ begin
   T('FloatToStr 1e20', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e20; RS(FloatToStr(d));' + #10 + 'end.', '1E20');
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_100;
 begin
+{$ENDIF}
 {$IFDEF VER150}
   T('FloatToStr 1e20 before XE, 7', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e20; RS(FloatToStr(d));' + #10 + 'end.', '1E20');
 {$ENDIF}
@@ -327,9 +329,11 @@ begin
   T('Insert string X at -1', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; Insert(''X'', x, -1); RS(x);' + #10 + 'end.', 'Xabc');
   T('Insert string  at 2', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; Insert('''', x, 2); RS(x);' + #10 + 'end.', 'abc');
   T('Insert string XY at 2', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; Insert(''XY'', x, 2); RS(x);' + #10 + 'end.', 'aXYbc');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_200;
 begin
+{$ENDIF}
   T('Insert string into empty', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''''; Insert(''Q'', x, 1); RS(x);' + #10 + 'end.', 'Q');
   T('Insert string from a variable', 'var x, y: string;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''Z''; Insert(y, x, 2); RS(x);' + #10 + 'end.', 'aZbc');
   T('UpperCase string ', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''''; RS(UpperCase(x));' + #10 + 'end.', '');
@@ -430,9 +434,11 @@ begin
   T('index store unique tbtString', 'var x, y: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := x; y[1] := ''Q''; RS(x); RS(y);' + #10 + 'end.', 'abc,Qbc');
   T('index 0 tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Ord(x[0]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index past tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Ord(x[4]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_300;
 begin
+{$ENDIF}
   T('index of empty tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RI(Ord(x[1]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index store 0 tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; x[0] := ''Q'';' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index store past tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; x[4] := ''Q'';' + #10 + 'end.', '#R:erCustomError:Out of string range');
@@ -744,9 +750,11 @@ begin
 {$IFDEF UNICODE}
   T('Length UnicodeString ', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''''; RI(Length(x));' + #10 + 'end.', '0');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_500;
 begin
+{$ENDIF}
 {$IFDEF UNICODE}
   T('Length UnicodeString a', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''a''; RI(Length(x));' + #10 + 'end.', '1');
 {$ENDIF}
@@ -889,9 +897,11 @@ begin
   T('PadL tbtString ab -1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadL(x, -1));' + #10 + 'end.', 'ab');
   T('PadL tbtString  2', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(PadL(x, 2));' + #10 + 'end.', '  ');
   T('PadL tbtString  0', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(PadL(x, 0));' + #10 + 'end.', '');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_600;
 begin
+{$ENDIF}
   T('PadR tbtString ab 4', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 4));' + #10 + 'end.', 'ab  ');
   T('PadR tbtString ab 2', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 2));' + #10 + 'end.', 'ab');
   T('PadR tbtString ab 1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 1));' + #10 + 'end.', 'ab');
@@ -1074,9 +1084,11 @@ begin
   T('Replicate 0', 'begin' + #10 + 'RS(Replicate(''x'', 0));' + #10 + 'end.', '');
   T('Replicate negative', 'begin' + #10 + 'RS(Replicate(''x'', -1));' + #10 + 'end.', '');
   T('Replicate of a WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''w''; RS(Replicate(c, 2));' + #10 + 'end.', 'ww');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_700;
 begin
+{$ENDIF}
   T('Replicate of an empty constant', 'var x: string;' + #10 + 'begin' + #10 + 'x := Replicate('''', 2);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('Replicate of a string variable', 'var x, y: string;' + #10 + 'begin' + #10 + 'y := ''''; x := Replicate(y, 2);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('StringOfChar of a string variable', 'var x, y: string;' + #10 + 'begin' + #10 + 'y := ''ab''; x := StringOfChar(y, 2);' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -1296,9 +1308,11 @@ begin
   T('Assigned filled PChar', 'var x: PChar;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
   K('LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil'); T('Assigned empty PAnsiChar', 'var x: PAnsiChar;' + #10 + 'begin' + #10 + 'x := ''''; RB(Assigned(x));' + #10 + 'end.', 'T');
   T('Assigned filled PAnsiChar', 'var x: PAnsiChar;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_900;
 begin
+{$ENDIF}
 {$IFDEF UNICODE}
   T('Assigned UnicodeString', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
 {$ENDIF}
@@ -1409,13 +1423,13 @@ end;
 procedure GenSec_rt_builtin;
 begin
   GenSec_rt_builtin_0;
-  GenSec_rt_builtin_100;
-  GenSec_rt_builtin_200;
-  GenSec_rt_builtin_300;
+  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_100;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_200;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_300;{$ENDIF}
   GenSec_rt_builtin_400;
-  GenSec_rt_builtin_500;
-  GenSec_rt_builtin_600;
-  GenSec_rt_builtin_700;
+  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_500;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_600;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_700;{$ENDIF}
   GenSec_rt_builtin_800;
-  GenSec_rt_builtin_900;
+  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_900;{$ENDIF}
 end;

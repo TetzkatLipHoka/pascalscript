@@ -56,9 +56,11 @@ begin
     'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.85719590162729,1000.00016666669,-1.18839510577812'{$ELSE}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.8571959016273,1000.00016666669,-1.18839510577812'{$ENDIF});
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_1;
 begin
+{$ENDIF}
   {$IFDEF LIBG_2db7dc8b}K('overload: @Hypot is the first overload, not the one Hypot declares'); {$ENDIF} T('f.Hypot', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' +
@@ -101,9 +103,11 @@ begin
     'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.555555555555556,0,1.11111111111111,-1.66666666666667,2.77777777777778,1111111.11111111,0.00111111111111111,-1.11111111111111');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_2;
 begin
+{$ENDIF}
 {$IFNDEF LIBG_14344584}
   {$IFDEF LIBG_2db7dc8b}K('overload: @DegToCycle is the first overload, not the one DegToCycle declares'); {$ENDIF} T('f.DegToCycle', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -158,9 +162,11 @@ begin
     'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '200,0,400,-600,1000,400000000,0.4,-400');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_3;
 begin
+{$ENDIF}
 {$IFNDEF LIBG_14344584}
   {$IFDEF LIBG_2db7dc8b}K('overload: @Cot is the first overload, not the one Cot declares'); {$ENDIF} T('f.Cot', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -279,9 +285,11 @@ begin
     'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.31695789692482,INF,0,NAN,NAN,NAN,7.60090220954199,NAN');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_5;
 begin
+{$ENDIF}
 {$IFNDEF LIBG_0413907c}
   K('overload: @ArcCscH is the first overload, not the one ArcCscH declares'); T('f.ArcCscH', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -337,9 +345,11 @@ begin
     'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := -1;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
     'p0 := -1; p1 := 0.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 2;' + #10 +
     'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,0,0,0.5,1,-0.75,1,0.625,2,0.95367431640625,20,0.512,-9,-0.5,1,0.5,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_6;
 begin
+{$ENDIF}
   {$IFDEF LIBG_2db7dc8b}K('overload: @Ldexp is the first overload, not the one Ldexp declares'); {$ENDIF} T('f.Ldexp', 'var p0: Extended; p1: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -387,9 +397,11 @@ begin
     'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
     'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' +
     #10 + 'LibFmtOff;' + #10 + 'end.', '17.5,0,2,56.25,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_7;
 begin
+{$ENDIF}
 {$IFNDEF LIBG_50c38b25}
   K('overload: @SumsAndSquares is the first overload, not the one SumsAndSquares declares'); T('f.SumsAndSquares', 'var p0: TLibFloats; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
     'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
@@ -490,9 +502,11 @@ begin
     'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' +
     #10 + 'LibFmtOff;' + #10 + 'end.', '1.16666666666667,exc,2,7.5,0');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_9;
 begin
+{$ENDIF}
   {$IFDEF LIBG_0145e9f3}K('overload: @Norm is the first overload, not the one Norm declares'); {$ENDIF} T('f.Norm', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
     'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
     #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 +
@@ -536,9 +550,11 @@ begin
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,1,-1,1,1,1,-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_10;
 begin
+{$ENDIF}
   {$IFDEF LIBG_14344584}K('overload: @CompareValue is the first overload, not the one CompareValueF declares'); {$ENDIF} T('f.CompareValueF', 'var p0: Extended; p1: Extended; p2: Extended; res: ShortInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 0;' + #10 +
     'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0.01;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 1; p1 := -1.5; p2 := 0;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 0.01;' + #10 +
@@ -579,9 +595,11 @@ begin
     'p0 := False; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := 0.001; p2 := -1;' + #10 +
     'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := -1; p2 := 0.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := True; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,2.5,0.001,0.001,0.5,0.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_11;
 begin
+{$ENDIF}
 {$IFDEF LIB_CV23}
   {$IFDEF LIBG_0145e9f3}K('overload: @FMod is the first overload, not the one FMod declares'); {$ENDIF} T('f.FMod', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -690,9 +708,11 @@ begin
     #10 + 'try res := PresentValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0; p3 := 1000; p4 := ptStartOfPeriod;' + #10 +
     'try res := PresentValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -0.1; p1 := 0; p2 := -50; p3 := 0; p4 := ptEndOfPeriod;' + #10 +
     'try res := PresentValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-772.173492918481,-1000,0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_13;
 begin
+{$ENDIF}
 {$IFNDEF LIBG_14344584}
   T('f.SLNDepreciation', 'var p0: Extended; p1: Extended; p2: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1000; p1 := 100; p2 := 5;' + #10 +
     'try res := SLNDepreciation(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 1;' + #10 + 'try res := SLNDepreciation(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
@@ -775,17 +795,17 @@ end;
 procedure GenSec_libs_math;
 begin
   GenSec_libs_math_0;
-  GenSec_libs_math_1;
-  GenSec_libs_math_2;
-  GenSec_libs_math_3;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_1;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_2;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_3;{$ENDIF}
   GenSec_libs_math_4;
-  GenSec_libs_math_5;
-  GenSec_libs_math_6;
-  GenSec_libs_math_7;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_5;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_6;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_7;{$ENDIF}
   GenSec_libs_math_8;
-  GenSec_libs_math_9;
-  GenSec_libs_math_10;
-  GenSec_libs_math_11;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_9;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_10;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_11;{$ENDIF}
   GenSec_libs_math_12;
-  GenSec_libs_math_13;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_13;{$ENDIF}
 end;

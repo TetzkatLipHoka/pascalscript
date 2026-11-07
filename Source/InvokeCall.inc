@@ -91,8 +91,6 @@ begin
 end;
 {$IFEND}
 
-{$IFDEF DELPHI_ATHENS_UP}{$DEFINE DELPHI_SMALL_MANAGED_BORROW}{$ENDIF} //as in x86.inc
-
 {$IF defined(MSWINDOWS) and not defined(FPC)}
 //A zeroed buffer that lives as long as the call
 function NewCallBuffer(aOpenArrayData: POpenArrayData; aLen: Integer): Pointer;
@@ -136,7 +134,6 @@ procedure AddAggregate(aValue: PPSVariantIFC; var aValues: TArray<TValue>; aOpen
 var
   lSize: Integer;
   lByValue, lIsArray, lManaged: Boolean;
-  lSrc: Pointer;
   lValue: TValue;
 begin
   lSize := aValue^.aType.RealSize;
@@ -155,16 +152,7 @@ begin
     aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
     Exit;
   end;
-  lSrc := aValue^.dta;
-  {$IF defined(CPUX86) and not defined(DELPHI_SMALL_MANAGED_BORROW)}
-  //a reference counted copy, which the callee finalizes
-  if lManaged and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]) then
-  begin
-    lSrc := NewCallBuffer(aOpenArrayData, lSize);
-    CopyArrayContents(lSrc, aValue^.dta, 1, aValue^.aType);
-  end;
-  {$IFEND}
-  TValue.Make(lSrc, AggregateInfo(aOpenArrayData, lSize, lIsArray), lValue);
+  TValue.Make(aValue^.dta, AggregateInfo(aOpenArrayData, lSize, lIsArray), lValue);
   aValues := aValues + [lValue];
 end;
 {$ELSE}

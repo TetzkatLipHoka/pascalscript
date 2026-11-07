@@ -116,9 +116,11 @@ begin
   T('array packed in a type', 'type TA = packed array[0..1] of Byte;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a[1] := 1; RI(a[1]);' + #10 + 'end.', '1');
   T('array array alias', 'type TA = array[0..1] of Byte;' + #10 + '  TB = TA;' + #10 + 'var a: TB;' + #10 + 'begin' + #10 + 'a[1] := 1; RI(a[1]);' + #10 + 'end.', '1');
   T('array array of an alias', 'type TI = Integer;' + #10 + '  TA = array[0..1] of TI;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a[1] := 1; RI(a[1]);' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_type_100;
 begin
+{$ENDIF}
   T('array low and high of a type', 'var a: array[3..7] of Byte;' + #10 + 'begin' + #10 + 'RI(Low(a)); RI(High(a)); RI(Length(a));' + #10 + 'end.', '3,7,5');
   T('array hex bounds', 'var a: array[$1..$A] of Byte;' + #10 + 'begin' + #10 + 'RI(High(a));' + #10 + 'end.', '10');
   T('array byte bounds', 'var a: array[0..3] of Byte;' + #10 + 'begin' + #10 + 'RI(High(a));' + #10 + 'end.', '3');
@@ -250,9 +252,11 @@ begin
 {$IFNDEF UNICODE}
   T('set of char, range', 'type TS = set of Char;' + #10 + 'var s, t: TS; c: Char;' + #10 + #10 + 'begin' + #10 + 's := [''a''..''c'']; RB(''b'' in s); RB(''d'' in s);' + #10 + 'end.', 'T,F');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_type_200;
 begin
+{$ENDIF}
 {$IFDEF UNICODE}
   T('set of char, variable, wide', 'type TS = set of Char;' + #10 + 'var s, t: TS; c: Char;' + #10 + #10 + 'begin' + #10 + 's := [''a'']; c := ''a''; RB(c in s);' + #10 + 'end.', '#C:ecTypeMismatch@1:18');
 {$ENDIF}
@@ -385,9 +389,11 @@ begin
   T('names member as another member', 'type TE = (a, b);' + #10 + '  TF = (b, c);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:9');
   T('names member with a value', 'type TE = (a = 1, b = 5);' + #10 + 'begin' + #10 + 'RI(Ord(b));' + #10 + 'end.', '#C:ecCloseRoundExpected@1:14');
   T('names member as a keyword', 'type TE = (begin, b);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:12');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_type_300;
 begin
+{$ENDIF}
   T('names empty', 'type TE = ();' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:12');
   T('names unclosed', 'type TE = (a, b;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecCloseRoundExpected@1:16');
   T('names trailing comma', 'type TE = (a, b,);' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:17');
@@ -592,9 +598,11 @@ begin
   T('word helper as a variable', 'var helper: Integer;' + #10 + 'begin' + #10 + 'helper := 1; RI(helper);' + #10 + 'end.', '1');
   T('word implements as a variable', 'var implements: Integer;' + #10 + 'begin' + #10 + 'implements := 1; RI(implements);' + #10 + 'end.', '1');
   T('word index as a variable', 'var index: Integer;' + #10 + 'begin' + #10 + 'index := 1; RI(index);' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_type_500;
 begin
+{$ENDIF}
   T('word inherited as a variable', 'var inherited: Integer;' + #10 + 'begin' + #10 + 'inherited := 1; RI(inherited);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('word inline as a variable', 'var inline: Integer;' + #10 + 'begin' + #10 + 'inline := 1; RI(inline);' + #10 + 'end.', '1');
   T('word library as a variable', 'var library: Integer;' + #10 + 'begin' + #10 + 'library := 1; RI(library);' + #10 + 'end.', '1');
@@ -696,9 +704,11 @@ begin
   T('class string to an object', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := ''a'';' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('class integer to an object', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := 1;' + #10 + 'end.', {$IFDEF CPUX64}'#C:ecTypeMismatch@3:7'{$ELSE}'?'{$ENDIF});
   T('class object to an integer', 'var o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'o := nil; i := o;' + #10 + 'end.', {$IFDEF CPUX64}'#C:ecTypeMismatch@3:17'{$ELSE}'?'{$ENDIF});
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_type_600;
 begin
+{$ENDIF}
   T('class case over objects', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; case o of nil: RI(1); else RI(2); end;' + #10 + 'end.', '1');
   T('class a local object', 'procedure P;' + #10 + 'var' + #10 + '  o: TStringList;' + #10 + 'begin' + #10 + '  o := TStringList.Create;' + #10 + '  try' + #10 + '    o.Add(''a'');' + #10 + '    RI(o.Count);' + #10 + '  finally' +
     #10 + '    o.Free;' + #10 + '  end;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '1');
@@ -770,10 +780,10 @@ end;
 procedure GenSec_lang_type;
 begin
   GenSec_lang_type_0;
-  GenSec_lang_type_100;
-  GenSec_lang_type_200;
-  GenSec_lang_type_300;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_type_100;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_type_200;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_type_300;{$ENDIF}
   GenSec_lang_type_400;
-  GenSec_lang_type_500;
-  GenSec_lang_type_600;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_type_500;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_type_600;{$ENDIF}
 end;

@@ -118,9 +118,11 @@ begin
   T('string a line comment sign in a string', 'begin' + #10 + 'RS(''// a'');' + #10 + 'end.', '// a');
   T('string a directive in a string', 'begin' + #10 + 'RS(''{$I x}'');' + #10 + 'end.', '{$I x}');
   T('string spaces kept', 'begin' + #10 + 'RS(''  a  '');' + #10 + 'end.', '  a  ');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_100;
 begin
+{$ENDIF}
   T('string a tab in a string', 'begin' + #10 + 'RS(''a' + #9 + 'b'');' + #10 + 'end.', 'a\09b');
   T('string upper and lower kept', 'begin' + #10 + 'RS(''aBc'');' + #10 + 'end.', 'aBc');
   T('string code above ascii', 'begin' + #10 + 'RS(#200);' + #10 + 'end.', '\C8');
@@ -226,9 +228,11 @@ begin
   T('operators without spaces', 'var i:Integer;' + #10 + 'begin' + #10 + 'i:=1+2*3;RI(i);if i>6then RI(1);' + #10 + 'end.', '7,1');
   T('a comparison glued', 'var i:Integer;' + #10 + 'begin' + #10 + 'i:=1;if i<>2then RI(1);if i<=2then RI(2);if i>=1then RI(3);' + #10 + 'end.', '1,2,3');
   T('a period after a field', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; RI(r . a);' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_200;
 begin
+{$ENDIF}
   T('a range with spaces', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [1 .. 3]; RB(2 in s);' + #10 + 'end.', 'T');
   T('an assignment apart is refused elsewhere', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; RI(i);' + #10 + 'end.', '1');
   T('a block after then', 'begin' + #10 + 'if True then begin end; RI(1);' + #10 + 'end.', '1');
@@ -314,6 +318,6 @@ end;
 procedure GenSec_lang_parse;
 begin
   GenSec_lang_parse_0;
-  GenSec_lang_parse_100;
-  GenSec_lang_parse_200;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_100;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_200;{$ENDIF}
 end;

@@ -2738,6 +2738,16 @@ begin
     aRegProc := lFarReg;
 end;
 
+{ a routine of that name in the script, or registered and not used yet }
+function _IsRegisteredName(aComp: TPSPascalCompiler; const aName: tbtString): Boolean;
+var
+  lNo: Cardinal;
+  lReg: TPSRegProc;
+begin
+  _LocateProc(aComp, FastUpperCase(aName), lNo, lReg);
+  Result := (lNo <> InvalidVal) or (lReg <> nil);
+end;
+
 function TPSPascalCompiler.FindProc(const aName: tbtString; AllowReg: Boolean = True): Cardinal;
 var
   lRegProc : TPSRegProc;
@@ -18227,6 +18237,10 @@ begin
   if (t.Name = 'STRING') or (t.Name = 'NATIVESTRING') or (t.Name = 'ANSISTRING') or (t.Name = 'TBTSTRING') or
     (t.Name = 'UNICODESTRING') or (t.Name = 'WIDESTRING') then
     Result := 1
+  else if (t.Name = 'CHAR') or (t.Name = 'WIDECHAR') then
+    Result := 4
+  else if (t.Name = 'PCHAR') or (t.Name = 'PWIDECHAR') then
+    Result := 5
   else if (t.Name = 'NATIVEINT') or (t.Name = 'LONGINT') or (t.Name = 'INT64') then
     Result := 2
   else if (t.Name = 'NATIVEUINT') or (t.Name = 'LONGWORD') or (t.Name = 'UINT64') then
@@ -18266,7 +18280,7 @@ begin
       Result := (t1.BaseType = t2.BaseType){$IFDEF WIDESTRING_EQUAL_UNICODESTRING}{$IFNDEF PS_NOWIDESTRING} or
         ((t1.BaseType in [btWideString, btUnicodeString]) and (t2.BaseType in [btWideString, btUnicodeString])){$ENDIF}{$ENDIF}
         { a wide script string is btString here, one type with UnicodeString }
-        {$IF SizeOf(TbtChar) = 2} or ((t1.BaseType in [btString, btUnicodeString]) and (t2.BaseType in [btString, btUnicodeString])){$IFEND};
+        {$IF SizeOf(TbtChar) = 2} or ((t1.BaseType in [btString, btUnicodeString]) and (t2.BaseType in [btString, btUnicodeString])) or ((t1.BaseType in [btChar, btWideChar]) and (t2.BaseType in [btChar, btWideChar])) or ((t1.BaseType in [btPChar, btPWideChar]) and (t2.BaseType in [btPChar, btPWideChar])){$IFEND};
   end
   else if (t1.ClassType = TPSArrayType) and (t2.ClassType = TPSArrayType) and (Copy(t1.Name, 1, 1) <> '!') and
     (Copy(t2.Name, 1, 1) <> '!') and (TPSArrayType(t1).ArrayTypeNo <> nil) and (TPSArrayType(t2).ArrayTypeNo <> nil) then
@@ -18964,7 +18978,7 @@ begin
     if not ParseMethod(Self, '', Decl, DOrgName, pDecl, FT) then
       Raise EPSCompilerException.CreateFmt(RPS_UnableToRegisterFunction, [Decl]);
 
-    if not(FAllowDuplicateRegister) AND (FindProc(DOrgName, {AllowReg:}False)<>InvalidVal) then
+    if not(FAllowDuplicateRegister) AND _IsRegisteredName(Self, DOrgName) then
       Raise EPSCompilerException.CreateFmt(RPS_DuplicateIdent, [Decl]);
 
     p := TPSRegProc.Create;

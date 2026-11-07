@@ -110,9 +110,11 @@ begin
   T('CloseBlockExpected: var a: array[0..1, 2..3] of Integer;', 'var a: array[0..1, 2..3] of Integer;', '#C:ecCloseBlockExpected@1:18');
   T('CloseBlockExpected: type E = (e0, e1); var a: array[E of Integer;', 'type E = (e0, e1);' + #10 + 'var a: array[E of Integer;', '#C:ecCloseBlockExpected@2:16');
   T('OfExpected: var a: array[0..1] Integer;', 'var a: array[0..1] Integer;', '#C:ecOfExpected@1:20');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_100;
 begin
+{$ENDIF}
   T('OfExpected: var a: array Integer;', 'var a: array Integer;', '#C:ecOfExpected@1:14');
   T('OfExpected: var a: array;', 'var a: array;', '#C:ecOfExpected@1:13');
   T('OfExpected: var a: array[0..1];', 'var a: array[0..1];', '#C:ecOfExpected@1:19');
@@ -213,9 +215,11 @@ begin
   T('ColonExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #2', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(a b: Integer); end;', '#C:ecColonExpected@1:87');
   T('ColonExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #3', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] function A; end;', '#C:ecColonExpected@1:83');
   T('ColonExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #4', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] function A(x: Integer); end;', '#C:ecColonExpected@1:95');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_200;
 begin
+{$ENDIF}
   T('OfExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(a: array 1); end;', '#C:ecOfExpected@1:94');
   T('OfExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #2', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(a: array); end;', '#C:ecOfExpected@1:93');
   T('UnknownType: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A(a: array of TNothing); end;', '#C:ecUnknownType@1:97');
@@ -316,9 +320,11 @@ begin
   T('SemicolonExpected: procedure P; var a: array of Integer 1; begin end;', 'procedure P;' + #10 + 'var a: array of Integer 1;' + #10 + 'begin' + #10 + 'end;', '#C:ecSemicolonExpected@2:25');
   T('DuplicateIdentifier: procedure a; begin end; var a: Integer;', 'procedure a;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var a: Integer;', '#C:ecDuplicateIdentifier@4:5');
   T('DuplicateIdentifier: const a = 1; var a: Integer;', 'const a = 1;' + #10 + 'var a: Integer;', '#C:ecDuplicateIdentifier@2:5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_300;
 begin
+{$ENDIF}
   T('DuplicateIdentifier: procedure P(a: Integer); var a: Integer; begin end;', 'procedure P(a: Integer);' + #10 + 'var a: Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@2:5');
   T('DuplicateIdentifier: procedure P(a: Integer); var b, a: Integer; begin end;', 'procedure P(a: Integer);' + #10 + 'var b, a: Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@2:8');
   T('DuplicateIdentifier: procedure P; var P: Integer; begin end;', 'procedure P;' + #10 + 'var P: Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@2:5');
@@ -542,9 +548,11 @@ begin
   T('SemicolonExpected: function P: Integer; begin end.', 'function P: Integer; begin end.', '#C:ecSemicolonExpected@1:31');
   T('SemicolonExpected: function P: Integer; begin end begin end.', 'function P: Integer; begin end begin end.', '#C:ecSemicolonExpected@1:32');
   T('UnsatisfiedForward: function P: Integer; forward; begin end.', 'function P: Integer; forward;' + #10 + 'begin end.', '#C:ecUnsatisfiedForward@1:10');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_500;
 begin
+{$ENDIF}
   T('UnsatisfiedForward: var x: Integer; function P: Integer; forward; begin end.', 'var x: Integer;' + #10 + 'function P: Integer; forward;' + #10 + 'begin end.', '#C:ecUnsatisfiedForward@2:10');
   T('ColonExpected: function F; begin end;', 'function F;' + #10 + 'begin' + #10 + 'end;', '#C:ecColonExpected@1:11');
   T('ColonExpected: function F(); begin end;', 'function F();' + #10 + 'begin' + #10 + 'end;', '#C:ecColonExpected@1:13');
@@ -645,9 +653,11 @@ begin
   T('SemicolonExpected: begin Exit(1); end.', 'begin' + #10 + '  Exit(1);' + #10 + 'end.', '#C:ecSemicolonExpected@2:7');
   T('SemicolonExpected: begin Exit(); end.', 'begin' + #10 + '  Exit();' + #10 + 'end.', '#C:ecSemicolonExpected@2:7');
   T('SemicolonExpected: function F: Integer; begin Exit(1); end; begin end.', 'function F: Integer;' + #10 + 'begin' + #10 + '  Exit(1);' + #10 + 'end;' + #10 + 'begin end.', '#C:ecSemicolonExpected@3:7');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_600;
 begin
+{$ENDIF}
   T('ThenExpected: begin if 1 < 2 RI(1); end.', 'begin' + #10 + '  if 1 < 2 RI(1);' + #10 + 'end.', '#C:ecThenExpected@2:12');
   T('ThenExpected: begin if 1 < 2; end.', 'begin' + #10 + '  if 1 < 2;' + #10 + 'end.', '#C:ecThenExpected@2:11');
   T('ThenExpected: begin if 1 < 2 do RI(1); end.', 'begin' + #10 + '  if 1 < 2 do RI(1);' + #10 + 'end.', '#C:ecThenExpected@2:12');
@@ -748,9 +758,11 @@ begin
   T('InvalidnumberOfParameters: procedure Q(a, b: Integer); begin end; begin Q(1); end.', 'procedure Q(a, b: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  Q(1);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@5:7');
   T('InvalidnumberOfParameters: procedure Q(a, b: Integer); begin end; begin Q; end.', 'procedure Q(a, b: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  Q;' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@5:4');
   T('InvalidnumberOfParameters: procedure Q(a, b: Integer); begin end; begin Q(); end.', 'procedure Q(a, b: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  Q();' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@5:6');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_700;
 begin
+{$ENDIF}
   T('InvalidnumberOfParameters: procedure Q(a: Integer); begin end; begin Q(1, 2); end.', 'procedure Q(a: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  Q(1, 2);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@5:10');
   T('InvalidnumberOfParameters: procedure Q; begin end; begin Q(1); end.', 'procedure Q;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  Q(1);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@5:7');
   T('InvalidnumberOfParameters: begin RI; end.', 'begin' + #10 + '  RI;' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@2:5');
@@ -958,9 +970,11 @@ begin
   T('CloseRoundExpected: begin raise Exception.Create(''a'', ''b''); end.', 'begin' + #10 + '  raise Exception.Create(''a'', ''b'');' + #10 + 'end.', '#C:ecCloseRoundExpected@2:29');
   T('CloseRoundExpected: begin raise Exception.Create(''a''; end.', 'begin' + #10 + '  raise Exception.Create(''a'';' + #10 + 'end.', '#C:ecCloseRoundExpected@2:29');
   T('SemicolonExpected: begin if 1 < 2 then raise Exception.Create(''a'') RI(1); end.', 'begin' + #10 + '  if 1 < 2 then raise Exception.Create(''a'') RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@2:45');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_900;
 begin
+{$ENDIF}
   T('UnknownIdentifier: begin raise Exception.Create(x) ; end.', 'begin' + #10 + '  raise Exception.Create(x) ;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:26');
   T('UnknownIdentifier: begin goto L; end.', 'begin' + #10 + '  goto L;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:8');
   T('UnknownIdentifier: var i: Integer; begin goto i; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  goto i;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:8');
@@ -1061,9 +1075,11 @@ begin
   T('DivideByZero: begin RI(1 div 0); end.', 'begin' + #10 + '  RI(1 div 0);' + #10 + 'end.', '#C:ecDivideByZero@2:13');
   T('DivideByZero: begin RI(1 mod 0); end.', 'begin' + #10 + '  RI(1 mod 0);' + #10 + 'end.', '#C:ecDivideByZero@2:13');
   T('DivideByZero: begin RF(1 / 0); end.', 'begin' + #10 + '  RF(1 / 0);' + #10 + 'end.', '#C:ecDivideByZero@2:11');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_1000;
 begin
+{$ENDIF}
   T('DivideByZero: var i: Integer; begin i := 5 div (2 - 2); end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 5 div (2 - 2);' + #10 + 'end.', '#C:ecDivideByZero@3:21');
   T('DivideByZero: const c = 1 div 0; begin end.', 'const c = 1 div 0;' + #10 + 'begin end.', '#C:ecDivideByZero@1:18');
   T('DivideByZero: const c = 1 mod 0; begin end.', 'const c = 1 mod 0;' + #10 + 'begin end.', '#C:ecDivideByZero@1:18');
@@ -1123,14 +1139,14 @@ end;
 procedure GenSec_lang_err;
 begin
   GenSec_lang_err_0;
-  GenSec_lang_err_100;
-  GenSec_lang_err_200;
-  GenSec_lang_err_300;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_100;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_200;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_300;{$ENDIF}
   GenSec_lang_err_400;
-  GenSec_lang_err_500;
-  GenSec_lang_err_600;
-  GenSec_lang_err_700;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_500;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_600;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_700;{$ENDIF}
   GenSec_lang_err_800;
-  GenSec_lang_err_900;
-  GenSec_lang_err_1000;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_900;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_err_1000;{$ENDIF}
 end;

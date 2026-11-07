@@ -2216,7 +2216,7 @@ begin
   H1('form.rtti.card.ok', 'var o: TCaHand; begin o := CaMakeH; o.PCardE := 1; RI(o.PCardE); end.', '1');
   H1('form.rtti.byte.range', 'var o: TCaHand; begin o := CaMakeH; o.PSm8 := 3; RN(''x''); end.', '#R:ErOutOfRange');
   H1('form.rtti.pchar.write', 'var o: TCaHand; p: PChar; begin o := CaMakeH; p := ''viap''; o.PStrP := p; RS(o.PStr); end.', 'viap');
-  H1('form.rtti.pchar.read', 'var o: TCaHand; p: PChar; begin o := CaMakeH; p := o.PStrP; RN(''x''); end.', '#R:erCouldNotCallProc');
+  H1('form.rtti.pchar.read', 'var o: TCaHand; p: PChar; begin o := CaMakeH; p := o.PStrP; RN(''x''); end.', 'x');
   H1('form.rtti.pansi.write', 'var o: TCaHand; p: PAnsiChar; begin o := CaMakeH; p := ''viaq''; o.PStrA := p; RS(o.PStr); end.', 'viaq');
   H1('form.rtti.number.ok', 'procedure Ev(a: Integer); begin RI(a + 9); end; var o: TCaHand; begin o := CaMakeH; o.PNum := 0; o.Fire(1); RI(o.PNum); end.', 'noev,0');
   H1('form.rtti.number.range', 'var o: TCaHand; begin o := CaMakeH; o.PNum := 100000; RN(''x''); end.', '#R:erOutOfProcRange');
@@ -2232,7 +2232,7 @@ begin
   H1('rtti.result.noexport', 'var r: TCaHandNoExp; begin r := CaRecNoExp; RI(r.b); end.', '2');
   H1('rtti.result.notinunit', 'var r: TCaHandRec; begin r := CaRecNoRtti; RI(r.b); end.', '2');
   H1('rtti.result.dynarray.notinunit', 'var r: TCaHandRecs; begin r := CaRecsNoRtti; RI(r[0].b); end.', '22');
-  H1('rtti.result.interface', 'var i: ICaNoExp; r: TCaHandNoExp; begin i := CaMakeNoExp; r := i.R; RN(''called''); end.', {$IFDEF CA_RTTI}'#R:erCouldNotCallProc'{$ELSE}'called'{$ENDIF});
+  H1('rtti.result.interface', 'var i: ICaNoExp; r: TCaHandNoExp; begin i := CaMakeNoExp; r := i.R; RN(''called''); end.', 'called');
   H1('form.alias', 'var o: TCaHandAlias; begin o := CaMakeAlias; RI(o.SAdd(2)); end.', '42');
   H1('form.virtual.notvirtual', 'var o: TCaHandV; begin o := CaMakeV; RI(o.NotV(1)); end.', '#L:erCannotImport');
 

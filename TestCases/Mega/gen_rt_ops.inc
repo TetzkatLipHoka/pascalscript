@@ -207,9 +207,11 @@ begin
   T('A SmallInt static array onto itself', 'type TS = array[0..1] of SmallInt;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := -30000; a := a; RI(a[1]);' + #10 + 'end.', '-30000');
   T('A SmallInt record onto itself', 'type TR = record f: SmallInt; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := -30000; r := r; RI(r.f);' + #10 + 'end.', '-30000');
   T('A SmallInt record over a filled one', 'type TR = record f: SmallInt; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := -30000; q.f := 7; q := r; RI(q.f);' + #10 + 'end.', '-30000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_150;
 begin
+{$ENDIF}
   T('A SmallInt array of record made unique', 'type TR = record f: SmallInt; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0].f := -30000; b := a; SetLength(b, 2); b[0].f := 7; RI(a[0].f); RI(b[0].f);' + #10 +
     'end.', '-30000,7');
   T('A SmallInt array of static made unique', 'type TS = array[0..1] of SmallInt;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := -30000; b := a; SetLength(b, 2); b[0][1] := 7; RI(a[0][1]); RI(b[0][1]);' + #10 +
@@ -420,9 +422,11 @@ begin
   T('A UInt64 static array whole', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 6000000000; b := a; a[1] := 7; RU(a[1]); RU(b[1]);' + #10 + 'end.', '7,6000000000');
   T('A UInt64 static array over a filled one', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 6000000000; b[1] := 7; b := a; RU(b[1]);' + #10 + 'end.', '6000000000');
   T('A UInt64 static array onto itself', 'type TS = array[0..1] of UInt64;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := 6000000000; a := a; RU(a[1]);' + #10 + 'end.', '6000000000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_300;
 begin
+{$ENDIF}
   T('A UInt64 record onto itself', 'type TR = record f: UInt64; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := 6000000000; r := r; RU(r.f);' + #10 + 'end.', '6000000000');
   T('A UInt64 record over a filled one', 'type TR = record f: UInt64; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := 6000000000; q.f := 7; q := r; RU(q.f);' + #10 + 'end.', '6000000000');
   T('A UInt64 array of record made unique', 'type TR = record f: UInt64; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0].f := 6000000000; b := a; SetLength(b, 2); b[0].f := 7; RU(a[0].f); RU(b[0].f);' + #10 +
@@ -633,9 +637,11 @@ begin
     #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 1.5; P(a);' + #10 + 'end.', '1.5,1.5');
   T('A Currency array made unique', 'var a, b: array of Currency;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 1.5; b := a; SetLength(b, 3); b[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '1.5,2.5');
   T('A Currency static array whole', 'type TS = array[0..1] of Currency;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b := a; a[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '2.5,1.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_450;
 begin
+{$ENDIF}
   T('A Currency static array over a filled one', 'type TS = array[0..1] of Currency;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b[1] := 2.5; b := a; RF(b[1]);' + #10 + 'end.', '1.5');
   T('A Currency static array onto itself', 'type TS = array[0..1] of Currency;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; a := a; RF(a[1]);' + #10 + 'end.', '1.5');
   T('A Currency record onto itself', 'type TR = record f: Currency; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := 1.5; r := r; RF(r.f);' + #10 + 'end.', '1.5');
@@ -1133,9 +1139,11 @@ begin
   T('A WideChar record of static array', 'type TR = record a: array[0..1] of WideChar; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := ''a''; i := 1; RS(r.a[i]);' + #10 + 'end.', 'a');
   T('A WideChar array of array', 'var a: array of array of WideChar; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := ''a''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'a');
   T('A WideChar static of static', 'var a: array[0..1] of array[0..1] of WideChar; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := ''a''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'a');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_750;
 begin
+{$ENDIF}
   T('A WideChar element of var parameter array', 'type TA = array of WideChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := ''a'';' + #10 + '  x[0] := ''b'';' +
     #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); P(a); RS(a[1]);' + #10 + 'end.', 'a');
   T('A WideChar element of value parameter array', 'type TA = array of WideChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  RS(x[i]);' + #10 + '  RS(x[1]);' + #10 + 'end;' +
@@ -1346,9 +1354,11 @@ begin
   T('A RtbPChar array of record', 'type TR = record f: RtbPChar; end;' + #10 + 'var a: array of TR; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].f := ''abc''; i := 1; RS(a[i].f);' + #10 + 'end.', 'abc');
   T('A RtbPChar record of array', 'var r: record a: array of RtbPChar; end; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(r.a, 2); r.a[1] := ''abc''; i := 1; RS(r.a[i]);' + #10 + 'end.', 'abc');
   T('A RtbPChar record of static array', 'type TR = record a: array[0..1] of RtbPChar; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := ''abc''; i := 1; RS(r.a[i]);' + #10 + 'end.', 'abc');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_900;
 begin
+{$ENDIF}
   T('A RtbPChar array of array', 'var a: array of array of RtbPChar; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := ''abc''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'abc');
   T('A RtbPChar static of static', 'var a: array[0..1] of array[0..1] of RtbPChar; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := ''abc''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'abc');
   T('A RtbPChar element of var parameter array', 'type TA = array of RtbPChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := ''abc'';' + #10 +
@@ -1561,9 +1571,11 @@ begin
   T('index Integer into a record', 'type TR = record f: Integer; end;' + #10 + 'var a: array of TR; j: Integer;' + #10 + 'procedure P(var i: Integer);' + #10 + 'begin' + #10 + '  RI(a[i].f);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'SetLength(a, 2); a[1].f := 42; j := 1; P(j);' + #10 + 'end.', '42');
   T('index Int64 global, dynamic', 'var a: array of Integer; i: Int64;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 42; i := 1; RI(a[i]); a[i] := 43; RI(a[1]);' + #10 + 'end.', '42,43');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_1050;
 begin
+{$ENDIF}
   T('index Int64 global, static', 'var a: array[0..1] of Integer; i: Int64;' + #10 + 'begin' + #10 + 'a[1] := 42; i := 1; RI(a[i]); a[i] := 43; RI(a[1]);' + #10 + 'end.', '42,43');
   T('index Int64 local', 'var a: array of Integer;' + #10 + 'procedure P;' + #10 + 'var i: Int64;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  a[1] := 42;' + #10 + '  i := 1;' + #10 + '  RI(a[i]);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '42');
@@ -1958,9 +1970,11 @@ begin
   T('raise through two levels with finally', 'procedure Boom;' + #10 + 'begin' + #10 + '  StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure Q;' + #10 + 'begin' + #10 + '  try' + #10 + '    Boom;' + #10 + '  finally' + #10 + '    RN(''q'');' + #10 +
     '  end;' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + '  try' + #10 + '    Q;' + #10 + '  finally' + #10 + '    RN(''p'');' + #10 + '  end;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'try P; except RN(''c''); end;' + #10 + 'end.', 'q,p,c');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_1350;
 begin
+{$ENDIF}
   T('raise leaves locals behind', 'procedure Boom;' + #10 + 'begin' + #10 + '  StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'var s: string; a: array of string;' + #10 + 'begin' + #10 + '  s := ''x'';' + #10 +
     '  SetLength(a, 2);' + #10 + '  a[1] := s;' + #10 + '  Boom;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'try P; except RN(''c''); end; RN(''d'');' + #10 + 'end.', 'c,d');
   T('raise with parameters on the stack', 'function G: Integer;' + #10 + 'begin' + #10 + '  Result := StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure F(s: string; i: Integer);' + #10 + 'begin' + #10 + '  RN(''no'');' + #10 + 'end;' + #10 +
@@ -2013,13 +2027,13 @@ end;
 procedure GenSec_rt_ops;
 begin
   GenSec_rt_ops_0;
-  GenSec_rt_ops_150;
-  GenSec_rt_ops_300;
-  GenSec_rt_ops_450;
+  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_150;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_300;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_450;{$ENDIF}
   GenSec_rt_ops_600;
-  GenSec_rt_ops_750;
-  GenSec_rt_ops_900;
-  GenSec_rt_ops_1050;
+  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_750;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_900;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_1050;{$ENDIF}
   GenSec_rt_ops_1200;
-  GenSec_rt_ops_1350;
+  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_1350;{$ENDIF}
 end;

@@ -3068,6 +3068,10 @@ begin
     btPChar, btPAnsiChar{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}:
       begin
         n := Length(List);
+        { a result is lent here and again where it is passed as the hidden parameter }
+        for i := 0 to n - 1 do
+          if List[i].Slot = Dta then
+            Exit;
         SetLength(List, n + 1);
         List[n].Slot := Dta;
         List[n].BaseType := aType.BaseType;
@@ -6780,7 +6784,12 @@ begin
           end else if (desttype <> srctype) and not ((desttype.BaseType = btarray) and (srctype.BaseType = btArray)
             and (((TPSTypeRec_Array(desttype).ArrayType.BaseType = TPSTypeRec_Array(srctype).ArrayType.BaseType){$IFDEF WIDESTRING_EQUAL_UNICODESTRING}{$IFNDEF PS_NOWIDESTRING} or
                   ((TPSTypeRec_Array(desttype).ArrayType.BaseType in [btWideString, btUnicodeString]) and
-                   (TPSTypeRec_Array(srctype).ArrayType.BaseType in [btWideString, btUnicodeString])){$ENDIF}{$ENDIF}) and
+                   (TPSTypeRec_Array(srctype).ArrayType.BaseType in [btWideString, btUnicodeString])){$ENDIF}{$ENDIF}
+                  {$IF SizeOf(TbtChar) = 2}
+                  { string and UnicodeString elements are one type here }
+                  or ((TPSTypeRec_Array(desttype).ArrayType.BaseType in [btString, btUnicodeString]) and
+                   (TPSTypeRec_Array(srctype).ArrayType.BaseType in [btString, btUnicodeString]))
+                  {$IFEND}) and
                  (not (TPSTypeRec_Array(desttype).ArrayType.BaseType in [btRecord, btSet, btStaticArray, btArray]) or
                   (TPSTypeRec_Array(desttype).ArrayType = TPSTypeRec_Array(srctype).ArrayType)))) then
             { ^ Comparing BaseType is needed because the compiler doesn't merge open array types
@@ -14046,7 +14055,7 @@ begin
     if Ret.FEndOfVMT = MaxInt then
     begin
       Ret.FEndOfVMT := 0; // cound not find EndOfVMT
-      Result := nil;
+      Result := Pointer(-1); { not in the table: the import refuses it, 0 is the first entry }
       exit;
     end;
   end;
@@ -14060,7 +14069,7 @@ begin
     end;
     I := I + 1;
   end;
-  Result := nil;
+  Result := Pointer(-1); { not in the table: the import refuses it, 0 is the first entry }
 end;
 
 {$ELSE}
@@ -14090,7 +14099,7 @@ begin
     end;
     I := I + 1;
   end;
-  Result := nil;
+  Result := Pointer(-1); { not in the table: the import refuses it, 0 is the first entry }
 end;
 
 {$ENDIF}
@@ -14889,6 +14898,9 @@ begin
         btExtended: tbtextended(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
         btString, btPChar: tbtString(n.Dta^) := tbtString(GetStrProp(TObject(FSelf), p.Ext1));
         btAnsiString, btPAnsiChar: TbtAnsiString(n.Dta^) := TbtAnsiString(GetStrProp(TObject(FSelf), p.Ext1));
+        {$IFNDEF PS_NOWIDESTRING}
+        btPWideChar: tbtUnicodeString(n.Dta^) := tbtUnicodeString(GetStrProp(TObject(FSelf), p.Ext1));
+        {$ENDIF}
         btCurrency: tbtcurrency(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
         btClass: IPointer(n.dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
     {$IFDEF DELPHI6UP}

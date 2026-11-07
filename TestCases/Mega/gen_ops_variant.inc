@@ -77,9 +77,11 @@ begin
   T('vv int or neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Integer(-3); try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_25;
 begin
+{$ENDIF}
   T('vv int xor neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Integer(-3); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '-6');
@@ -155,9 +157,11 @@ begin
   T('vv int > real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Double(2.5); try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_50;
 begin
+{$ENDIF}
   T('vv int >= real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Double(2.5); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -233,9 +237,11 @@ begin
   T('vv int and text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := ''abc''; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_75;
 begin
+{$ENDIF}
   T('vv int or text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := ''abc''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -411,9 +417,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_125;
 begin
+{$ENDIF}
   T('vv int and empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Unassigned; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -497,9 +505,11 @@ begin
   T('vv int < big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Int64(5000000000); try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_150;
 begin
+{$ENDIF}
   T('vv int <= big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); b := Int64(5000000000); try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -575,9 +585,11 @@ begin
   T('vv neg div neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Integer(-3); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_175;
 begin
+{$ENDIF}
   T('vv neg mod neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Integer(-3); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -735,9 +747,11 @@ begin
   T('vv neg / text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := ''abc''; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_225;
 begin
+{$ENDIF}
   T('vv neg div text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := ''abc''; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -821,9 +835,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := True; try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_250;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv neg <> bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -909,9 +925,11 @@ begin
   T('vv neg * empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_275;
 begin
+{$ENDIF}
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv neg / empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(-3); b := Unassigned; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '-INF');
@@ -1085,9 +1103,11 @@ begin
   T('vv real - neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Integer(-3); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '5.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_325;
 begin
+{$ENDIF}
   T('vv real * neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Integer(-3); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '-7.5');
@@ -1165,9 +1185,11 @@ begin
   T('vv real shl real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Double(2.5); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '8');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_350;
 begin
+{$ENDIF}
   T('vv real shr real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Double(2.5); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -1243,9 +1265,11 @@ begin
   T('vv real + text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := ''abc''; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_375;
 begin
+{$ENDIF}
   T('vv real - text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := ''abc''; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -1399,9 +1423,11 @@ begin
   T('vv real >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_425;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv real + empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -1501,9 +1527,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); b := Int64(5000000000); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', 'err');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_450;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv real shr big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -1581,9 +1609,11 @@ begin
   T('vv str + neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Integer(-3); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '9');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_475;
 begin
+{$ENDIF}
   T('vv str - neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Integer(-3); try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '15');
@@ -1739,9 +1769,11 @@ begin
   T('vv str >= str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := ''12''; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_525;
 begin
+{$ENDIF}
   T('vv str + text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := ''abc''; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '12abc');
@@ -1817,9 +1849,11 @@ begin
   T('vv str or bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_550;
 begin
+{$ENDIF}
   T('vv str xor bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := True; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -1903,9 +1937,11 @@ begin
   T('vv str > null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Null; try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_575;
 begin
+{$ENDIF}
   T('vv str >= null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''12''; b := Null; try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -2089,9 +2125,11 @@ begin
   T('vv text <= int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Integer(7); try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_625;
 begin
+{$ENDIF}
   T('vv text > int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Integer(7); try RB(a > b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2167,9 +2205,11 @@ begin
   T('vv text mod real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Double(2.5); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_650;
 begin
+{$ENDIF}
   T('vv text and real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Double(2.5); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2245,9 +2285,11 @@ begin
   T('vv text < str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := ''12''; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_675;
 begin
+{$ENDIF}
   T('vv text <= str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := ''12''; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -2413,9 +2455,11 @@ begin
   T('vv text <> null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Null; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_725;
 begin
+{$ENDIF}
   T('vv text < null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Null; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -2513,9 +2557,11 @@ begin
   T('vv text / big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Int64(5000000000); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_750;
 begin
+{$ENDIF}
   T('vv text div big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; b := Int64(5000000000); try RV(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -2591,9 +2637,11 @@ begin
   T('vv bool = int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Integer(7); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_775;
 begin
+{$ENDIF}
   T('vv bool <> int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Integer(7); try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -2749,9 +2797,11 @@ begin
   T('vv bool shr str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := ''12''; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1048575');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_825;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv bool = str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -2849,9 +2899,11 @@ begin
   T('vv bool - bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := True; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_850;
 begin
+{$ENDIF}
   T('vv bool * bool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := True; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -2927,9 +2979,11 @@ begin
   T('vv bool shl null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Null; try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_875;
 begin
+{$ENDIF}
   T('vv bool shr null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := Null; try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3101,9 +3155,11 @@ begin
   T('vv null xor int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Integer(7); try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_925;
 begin
+{$ENDIF}
   T('vv null shl int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Integer(7); try RV(a shl b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3179,9 +3235,11 @@ begin
   T('vv null >= neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Integer(-3); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_950;
 begin
+{$ENDIF}
   T('vv null + real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Double(2.5); try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3257,9 +3315,11 @@ begin
   T('vv null or str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := ''12''; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '12');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_975;
 begin
+{$ENDIF}
   T('vv null xor str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := ''12''; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3413,9 +3473,11 @@ begin
   T('vv null and null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Null; try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1025;
 begin
+{$ENDIF}
   T('vv null or null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Null; try RV(a or b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -3515,9 +3577,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Null; b := Unassigned; try RB(a <= b); except RN(''err''); end;' + #10 + 'end.', 'T');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1050;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv null > empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -3607,9 +3671,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a mod b); except RN(''err''); end;' + #10 + 'end.', '0');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1075;
 begin
+{$ENDIF}
   T('vv empty and int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Integer(7); try RV(a and b); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -3811,9 +3877,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''12''; try RV(a div b); except RN(''err''); end;' + #10 + 'end.', '0');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1125;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv empty mod str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -3917,9 +3985,11 @@ begin
   T('vv empty <> text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RB(a <> b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1150;
 begin
+{$ENDIF}
   T('vv empty < text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := ''abc''; try RB(a < b); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -4019,9 +4089,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Unassigned; b := Null; try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '1');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1175;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv empty div null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -4215,9 +4287,11 @@ begin
   T('vv big * int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(7); try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '35000000000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1225;
 begin
+{$ENDIF}
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('vv big / int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(7); try RV(a / b); except RN(''err''); end;' + #10 + 'end.', '714285714.285714');
@@ -4301,9 +4375,11 @@ begin
     'a := Int64(5000000000); b := Integer(-3); try RV(a shr b); except RN(''err''); end;' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1250;
 begin
+{$ENDIF}
   T('vv big = neg', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Integer(-3); try RB(a = b); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -4393,9 +4469,11 @@ begin
   T('vv big - str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '4999999988');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1275;
 begin
+{$ENDIF}
   T('vv big * str', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := ''12''; try RV(a * b); except RN(''err''); end;' + #10 + 'end.', '60000000000');
@@ -4571,9 +4649,11 @@ begin
   T('vv big + null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Null; try RV(a + b); except RN(''err''); end;' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1325;
 begin
+{$ENDIF}
   T('vv big - null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Null; try RV(a - b); except RN(''err''); end;' + #10 + 'end.', '1');
@@ -4661,9 +4741,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Unassigned; try RV(a xor b); except RN(''err''); end;' + #10 + 'end.', '5000000000');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1350;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('vv big shl empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
@@ -4745,9 +4827,11 @@ begin
   T('vv big >= big', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Int64(5000000000); b := Int64(5000000000); try RB(a >= b); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1375;
 begin
+{$ENDIF}
   T('minus int', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 +
     'a := Integer(7); try RV(-a); except RN(''err''); end;' + #10 + 'end.', '-7');
@@ -4829,9 +4913,11 @@ begin
   T('neg to Word', 'var a: Variant; d: Word;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '65533');
   T('neg to SmallInt', 'var a: Variant; d: SmallInt;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-3');
   T('neg to Cardinal', 'var a: Variant; d: Cardinal;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '4294967293');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1425;
 begin
+{$ENDIF}
   T('neg to Integer', 'var a: Variant; d: Integer;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-3');
   T('neg to Int64', 'var a: Variant; d: Int64;' + #10 + 'begin' + #10 + 'a := Integer(-3); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-3');
 {$IFDEF UNICODE}
@@ -4865,9 +4951,11 @@ begin
   T('copy real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a, b: Variant;' + #10 + 'begin' + #10 + 'a := Double(2.5); b := a; RV(b); a := 1; RV(b);' +
     #10 + 'end.', '2.5,2.5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1450;
 begin
+{$ENDIF}
   T('param real', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(x: Variant); begin RV(x); end; var a: Variant;' + #10 + 'begin' + #10 +
     'a := Double(2.5); P(a);' + #10 + 'end.', '2.5');
@@ -4901,9 +4989,11 @@ begin
   T('real to LongBool', 'var a: Variant; d: LongBool;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('real to string', 'var a: Variant; d: string;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', '2\2C5');
   T('real to AnsiString', 'var a: Variant; d: AnsiString;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RA(d); except RN(''err''); end;' + #10 + 'end.', 'a:2\2C5');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1475;
 begin
+{$ENDIF}
   T('real to WideString', 'var a: Variant; d: WideString;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RW(d); except RN(''err''); end;' + #10 + 'end.', 'w:2\2C5');
   T('real to UnicodeString', 'var a: Variant; d: UnicodeString;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', '2\2C5');
   T('real to Char', 'var a: Variant; d: Char;' + #10 + 'begin' + #10 + 'a := Double(2.5); try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '50');
@@ -4987,9 +5077,11 @@ begin
   T('var param text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var x: Variant); begin RV(x); x := 9; end; var a: Variant;' + #10 + 'begin' + #10 +
     'a := ''abc''; P(a); RV(a);' + #10 + 'end.', 'abc,9');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1525;
 begin
+{$ENDIF}
   T('result text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F: Variant; begin Result := ''abc''; end;' + #10 + 'begin' + #10 + 'RV(F);' + #10 +
     'end.', 'abc');
@@ -5017,9 +5109,11 @@ begin
   T('text to WideString', 'var a: Variant; d: WideString;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RW(d); except RN(''err''); end;' + #10 + 'end.', 'w:abc');
   T('text to UnicodeString', 'var a: Variant; d: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', 'abc');
   T('text to Char', 'var a: Variant; d: Char;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '97');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1550;
 begin
+{$ENDIF}
   T('text to AnsiChar', 'var a: Variant; d: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '97');
   T('text to WideChar', 'var a: Variant; d: WideChar;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', '97');
   T('text to PChar', 'var a: Variant; d: PChar;' + #10 + 'begin' + #10 + 'a := ''abc''; try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', 'abc');
@@ -5060,9 +5154,11 @@ begin
   T('bool to NativeInt', 'var a: Variant; d: NativeInt;' + #10 + 'begin' + #10 + 'a := True; try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Single', 'var a: Variant; d: Single;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Double', 'var a: Variant; d: Double;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1575;
 begin
+{$ENDIF}
   T('bool to Extended', 'var a: Variant; d: Extended;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Currency', 'var a: Variant; d: Currency;' + #10 + 'begin' + #10 + 'a := True; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '-1');
   T('bool to Boolean', 'var a: Variant; d: Boolean;' + #10 + 'begin' + #10 + 'a := True; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -5129,9 +5225,11 @@ begin
   T('null to AnsiChar', 'var a: Variant; d: AnsiChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to WideChar', 'var a: Variant; d: WideChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RI(Ord(d)); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to PChar', 'var a: Variant; d: PChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1625;
 begin
+{$ENDIF}
   T('null to PAnsiChar', 'var a: Variant; d: PAnsiChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RA(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('null to PWideChar', 'var a: Variant; d: PWideChar;' + #10 + 'begin' + #10 + 'a := Null; try d := a; RW(d); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('minus empty', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -5171,9 +5269,11 @@ begin
   T('empty to Extended', 'var a: Variant; d: Extended;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '0');
   T('empty to Currency', 'var a: Variant; d: Currency;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '0');
   T('empty to Boolean', 'var a: Variant; d: Boolean;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1650;
 begin
+{$ENDIF}
   T('empty to ByteBool', 'var a: Variant; d: ByteBool;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('empty to WordBool', 'var a: Variant; d: WordBool;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('empty to LongBool', 'var a: Variant; d: LongBool;' + #10 + 'begin' + #10 + 'a := Unassigned; try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -5215,9 +5315,11 @@ begin
   T('big to ShortInt', 'var a: Variant; d: ShortInt;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
 {$ENDIF}
   T('big to Word', 'var a: Variant; d: Word;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1675;
 begin
+{$ENDIF}
 {$IFNDEF FPC}
   T('big to SmallInt', 'var a: Variant; d: SmallInt;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
 {$ENDIF}
@@ -5329,9 +5431,11 @@ begin
   T('var xor Byte', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '4');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1725;
 begin
+{$ENDIF}
   T('Byte xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -5407,9 +5511,11 @@ begin
   T('Byte >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 +
     'x := 7; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1750;
 begin
+{$ENDIF}
   T('Byte to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Byte; a: Variant;' + #10 + 'begin' + #10 + 'x := 7; a := x; RV(a);' + #10 + 'end.', '7');
   T('const Byte to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -5481,9 +5587,11 @@ begin
   T('ShortInt or var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := 3; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', '-1');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1775;
 begin
+{$ENDIF}
   T('var or ShortInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -3; a := 3; try RV(a or x); except RN(''err''); end;' + #10 + 'end.', '-1');
@@ -5633,9 +5741,11 @@ begin
   T('Word mod var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := ''q''; try RV(x mod a); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1825;
 begin
+{$ENDIF}
   T('Word and var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -5715,9 +5825,11 @@ begin
   T('Word <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1850;
 begin
+{$ENDIF}
   T('var <= Word', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Word; a: Variant;' + #10 + 'begin' + #10 +
     'x := 300; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -5789,9 +5901,11 @@ begin
   T('var div SmallInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: SmallInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -300; a := 3; try RV(a div x); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1875;
 begin
+{$ENDIF}
   T('SmallInt div var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: SmallInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -300; a := ''q''; try RV(x div a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -5941,9 +6055,11 @@ begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('Cardinal / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '33333.3333333333');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1925;
 begin
+{$ENDIF}
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('var / Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '3E-5');
@@ -6027,9 +6143,11 @@ begin
   T('var = Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RB(a = x); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1950;
 begin
+{$ENDIF}
   T('Cardinal = var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := Null; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -6102,9 +6220,11 @@ begin
   T('Integer - var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := ''q''; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_1975;
 begin
+{$ENDIF}
   T('Integer * var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(x * a); except RN(''err''); end;' + #10 + 'end.', '-300000');
@@ -6255,9 +6375,11 @@ begin
   T('var + Int64', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RV(a + x); except RN(''err''); end;' + #10 + 'end.', '5000000003');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2025;
 begin
+{$ENDIF}
   T('Int64 + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -6333,9 +6455,11 @@ begin
   T('Int64 xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2050;
 begin
+{$ENDIF}
   T('Int64 shl var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '40000000000');
@@ -6411,9 +6535,11 @@ begin
   T('Int64 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Int64; a: Variant;' + #10 + 'begin' + #10 + 'x := 5000000000; a := x; RV(a);' + #10 +
     'end.', '5000000000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2075;
 begin
+{$ENDIF}
   T('const Int64 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); RV(a);' + #10 + 'end.', '5000000000');
   T('Int64 + var into', 'var x: Int64; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := 5000000000; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000003');
@@ -6564,9 +6690,11 @@ begin
   T('UInt64 > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2125;
 begin
+{$ENDIF}
   T('UInt64 >= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UInt64; a: Variant;' + #10 + 'begin' + #10 +
     'x := 5000000000; a := 3; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -6639,9 +6767,11 @@ begin
   T('NativeInt and var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2150;
 begin
+{$ENDIF}
   T('var and NativeInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(a and x); except RN(''err''); end;' + #10 + 'end.', '0');
@@ -6717,9 +6847,11 @@ begin
   T('var <= NativeInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2175;
 begin
+{$ENDIF}
   T('NativeInt <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -6870,9 +7002,11 @@ begin
   T('Single < var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2225;
 begin
+{$ENDIF}
   T('var < Single', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -6944,9 +7078,11 @@ begin
   K('QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers'); T('var / Double', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '1.2');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2250;
 begin
+{$ENDIF}
   T('Double / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := ''q''; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -7022,9 +7158,11 @@ begin
   T('Double = var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := Null; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2275;
 begin
+{$ENDIF}
   T('Double <> var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Double; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -7174,9 +7312,11 @@ begin
   T('var shr Extended', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Extended; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(a shr x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2325;
 begin
+{$ENDIF}
   T('Extended shr var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Extended; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := ''q''; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
@@ -7248,9 +7388,11 @@ begin
   T('Currency + var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := ''q''; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', 'err');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2350;
 begin
+{$ENDIF}
   T('Currency - var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '-0.5');
@@ -7326,9 +7468,11 @@ begin
   T('Currency shl var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2375;
 begin
+{$ENDIF}
   T('var shl Currency', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Currency; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2.5; a := 3; try RV(a shl x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -7478,9 +7622,11 @@ begin
   K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('Boolean or var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := ''q''; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2425;
 begin
+{$ENDIF}
   K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('Boolean xor var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '-4');
@@ -7564,9 +7710,11 @@ begin
   T('Boolean >= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2450;
 begin
+{$ENDIF}
   T('var >= Boolean', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Boolean; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -7638,9 +7786,11 @@ begin
   T('var and ByteBool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(a and x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2475;
 begin
+{$ENDIF}
   T('ByteBool and var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := ''q''; try RV(x and a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -7790,9 +7940,11 @@ begin
   T('WordBool mod var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(x mod a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2525;
 begin
+{$ENDIF}
   T('var mod WordBool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(a mod x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -7868,9 +8020,11 @@ begin
   T('var < WordBool', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2550;
 begin
+{$ENDIF}
   T('WordBool < var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -7942,9 +8096,11 @@ begin
   T('LongBool / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := ''q''; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2575;
 begin
+{$ENDIF}
   T('LongBool div var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := 3; try RV(x div a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -8094,9 +8250,11 @@ begin
   T('var * Char', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a * x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2625;
 begin
+{$ENDIF}
   T('Char * var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := ''q''; try RV(x * a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -8172,9 +8330,11 @@ begin
   T('Char shr var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := ''q''; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2650;
 begin
+{$ENDIF}
   T('Char = var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Char; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -8252,9 +8412,11 @@ begin
   T('AnsiChar - var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x - a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2675;
 begin
+{$ENDIF}
   T('var - AnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a - x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
@@ -8407,9 +8569,11 @@ begin
 {$IFDEF UNICODE}
   T('AnsiChar + var into', 'var x: AnsiChar; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := ''7''; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2725;
 begin
+{$ENDIF}
   T('WideChar + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '10');
@@ -8485,9 +8649,11 @@ begin
   T('WideChar xor var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2750;
 begin
+{$ENDIF}
   T('var xor WideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -8563,9 +8729,11 @@ begin
   T('var >= WideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2775;
 begin
+{$ENDIF}
   T('WideChar >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''7''; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -8716,9 +8884,11 @@ begin
   T('string > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: string; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2825;
 begin
+{$ENDIF}
   T('var > string', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: string; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -8796,9 +8966,11 @@ begin
   T('var mod AnsiString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a mod x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2850;
 begin
+{$ENDIF}
   T('AnsiString mod var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x mod a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -8874,9 +9046,11 @@ begin
   T('AnsiString < var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2875;
 begin
+{$ENDIF}
   T('AnsiString <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: AnsiString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -9029,9 +9203,11 @@ begin
   T('var <> WideString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a <> x); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2925;
 begin
+{$ENDIF}
   T('WideString <> var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WideString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x <> a); except RN(''err''); end;' + #10 + 'end.', 'T');
@@ -9104,9 +9280,11 @@ begin
   T('UnicodeString * var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x * a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2950;
 begin
+{$ENDIF}
   T('UnicodeString / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -9182,9 +9360,11 @@ begin
   T('UnicodeString = var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x = a); except RN(''err''); end;' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_2975;
 begin
+{$ENDIF}
   T('var = UnicodeString', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: UnicodeString; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a = x); except RN(''err''); end;' + #10 + 'end.', 'F');
@@ -9335,9 +9515,11 @@ begin
   T('PChar shl var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x shl a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_3025;
 begin
+{$ENDIF}
   T('PChar shr var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x shr a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -9411,9 +9593,11 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x + a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_3050;
 begin
+{$ENDIF}
 {$IFDEF UNICODE}
   T('var + PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
@@ -9493,9 +9677,11 @@ begin
   T('var xor PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_3075;
 begin
+{$ENDIF}
   T('PAnsiChar xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -9648,9 +9834,11 @@ begin
   T('PWideChar or var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x or a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_3125;
 begin
+{$ENDIF}
   T('var or PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(a or x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
@@ -9726,9 +9914,11 @@ begin
   K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var > PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_3150;
 begin
+{$ENDIF}
   T('PWideChar > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -9807,9 +9997,11 @@ begin
   T('limit NativeInt 2147483647 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2147483647; a := x; RV(a); y := a; RI(y);' + #10 + 'end.', '2147483647,2147483647');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_3175;
 begin
+{$ENDIF}
   T('limit Single -1.5 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := -1.5; a := x; RV(a); y := a; RF(y);' + #10 + 'end.', '-1.5,-1.5');
@@ -9890,132 +10082,132 @@ end;
 procedure GenSec_ops_variant;
 begin
   GenSec_ops_variant_0;
-  GenSec_ops_variant_25;
-  GenSec_ops_variant_50;
-  GenSec_ops_variant_75;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_25;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_50;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_75;{$ENDIF}
   GenSec_ops_variant_100;
-  GenSec_ops_variant_125;
-  GenSec_ops_variant_150;
-  GenSec_ops_variant_175;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_125;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_150;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_175;{$ENDIF}
   GenSec_ops_variant_200;
-  GenSec_ops_variant_225;
-  GenSec_ops_variant_250;
-  GenSec_ops_variant_275;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_225;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_250;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_275;{$ENDIF}
   GenSec_ops_variant_300;
-  GenSec_ops_variant_325;
-  GenSec_ops_variant_350;
-  GenSec_ops_variant_375;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_325;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_350;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_375;{$ENDIF}
   GenSec_ops_variant_400;
-  GenSec_ops_variant_425;
-  GenSec_ops_variant_450;
-  GenSec_ops_variant_475;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_425;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_450;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_475;{$ENDIF}
   GenSec_ops_variant_500;
-  GenSec_ops_variant_525;
-  GenSec_ops_variant_550;
-  GenSec_ops_variant_575;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_525;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_550;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_575;{$ENDIF}
   GenSec_ops_variant_600;
-  GenSec_ops_variant_625;
-  GenSec_ops_variant_650;
-  GenSec_ops_variant_675;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_625;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_650;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_675;{$ENDIF}
   GenSec_ops_variant_700;
-  GenSec_ops_variant_725;
-  GenSec_ops_variant_750;
-  GenSec_ops_variant_775;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_725;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_750;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_775;{$ENDIF}
   GenSec_ops_variant_800;
-  GenSec_ops_variant_825;
-  GenSec_ops_variant_850;
-  GenSec_ops_variant_875;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_825;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_850;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_875;{$ENDIF}
   GenSec_ops_variant_900;
-  GenSec_ops_variant_925;
-  GenSec_ops_variant_950;
-  GenSec_ops_variant_975;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_925;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_950;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_975;{$ENDIF}
   GenSec_ops_variant_1000;
-  GenSec_ops_variant_1025;
-  GenSec_ops_variant_1050;
-  GenSec_ops_variant_1075;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1025;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1050;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1075;{$ENDIF}
   GenSec_ops_variant_1100;
-  GenSec_ops_variant_1125;
-  GenSec_ops_variant_1150;
-  GenSec_ops_variant_1175;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1125;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1150;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1175;{$ENDIF}
   GenSec_ops_variant_1200;
-  GenSec_ops_variant_1225;
-  GenSec_ops_variant_1250;
-  GenSec_ops_variant_1275;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1225;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1250;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1275;{$ENDIF}
   GenSec_ops_variant_1300;
-  GenSec_ops_variant_1325;
-  GenSec_ops_variant_1350;
-  GenSec_ops_variant_1375;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1325;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1350;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1375;{$ENDIF}
   GenSec_ops_variant_1400;
-  GenSec_ops_variant_1425;
-  GenSec_ops_variant_1450;
-  GenSec_ops_variant_1475;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1425;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1450;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1475;{$ENDIF}
   GenSec_ops_variant_1500;
-  GenSec_ops_variant_1525;
-  GenSec_ops_variant_1550;
-  GenSec_ops_variant_1575;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1525;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1550;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1575;{$ENDIF}
   GenSec_ops_variant_1600;
-  GenSec_ops_variant_1625;
-  GenSec_ops_variant_1650;
-  GenSec_ops_variant_1675;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1625;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1650;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1675;{$ENDIF}
   GenSec_ops_variant_1700;
-  GenSec_ops_variant_1725;
-  GenSec_ops_variant_1750;
-  GenSec_ops_variant_1775;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1725;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1750;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1775;{$ENDIF}
   GenSec_ops_variant_1800;
-  GenSec_ops_variant_1825;
-  GenSec_ops_variant_1850;
-  GenSec_ops_variant_1875;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1825;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1850;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1875;{$ENDIF}
   GenSec_ops_variant_1900;
-  GenSec_ops_variant_1925;
-  GenSec_ops_variant_1950;
-  GenSec_ops_variant_1975;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1925;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1950;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_1975;{$ENDIF}
   GenSec_ops_variant_2000;
-  GenSec_ops_variant_2025;
-  GenSec_ops_variant_2050;
-  GenSec_ops_variant_2075;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2025;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2050;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2075;{$ENDIF}
   GenSec_ops_variant_2100;
-  GenSec_ops_variant_2125;
-  GenSec_ops_variant_2150;
-  GenSec_ops_variant_2175;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2125;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2150;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2175;{$ENDIF}
   GenSec_ops_variant_2200;
-  GenSec_ops_variant_2225;
-  GenSec_ops_variant_2250;
-  GenSec_ops_variant_2275;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2225;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2250;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2275;{$ENDIF}
   GenSec_ops_variant_2300;
-  GenSec_ops_variant_2325;
-  GenSec_ops_variant_2350;
-  GenSec_ops_variant_2375;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2325;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2350;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2375;{$ENDIF}
   GenSec_ops_variant_2400;
-  GenSec_ops_variant_2425;
-  GenSec_ops_variant_2450;
-  GenSec_ops_variant_2475;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2425;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2450;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2475;{$ENDIF}
   GenSec_ops_variant_2500;
-  GenSec_ops_variant_2525;
-  GenSec_ops_variant_2550;
-  GenSec_ops_variant_2575;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2525;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2550;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2575;{$ENDIF}
   GenSec_ops_variant_2600;
-  GenSec_ops_variant_2625;
-  GenSec_ops_variant_2650;
-  GenSec_ops_variant_2675;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2625;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2650;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2675;{$ENDIF}
   GenSec_ops_variant_2700;
-  GenSec_ops_variant_2725;
-  GenSec_ops_variant_2750;
-  GenSec_ops_variant_2775;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2725;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2750;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2775;{$ENDIF}
   GenSec_ops_variant_2800;
-  GenSec_ops_variant_2825;
-  GenSec_ops_variant_2850;
-  GenSec_ops_variant_2875;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2825;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2850;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2875;{$ENDIF}
   GenSec_ops_variant_2900;
-  GenSec_ops_variant_2925;
-  GenSec_ops_variant_2950;
-  GenSec_ops_variant_2975;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2925;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2950;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_2975;{$ENDIF}
   GenSec_ops_variant_3000;
-  GenSec_ops_variant_3025;
-  GenSec_ops_variant_3050;
-  GenSec_ops_variant_3075;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_3025;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_3050;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_3075;{$ENDIF}
   GenSec_ops_variant_3100;
-  GenSec_ops_variant_3125;
-  GenSec_ops_variant_3150;
-  GenSec_ops_variant_3175;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_3125;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_3150;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_variant_3175;{$ENDIF}
   GenSec_ops_variant_3200;
 end;

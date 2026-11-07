@@ -27,9 +27,11 @@ begin
   T('Integer mid', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -100000; RI(a);' + #10 + 'end.', '-100000');
   T('Integer zero', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 0; RI(a);' + #10 + 'end.', '0');
   T('Int64 lo', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '-9223372036854775808');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_types_25;
 begin
+{$ENDIF}
   T('Int64 hi', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a);' + #10 + 'end.', '9223372036854775807');
   T('Int64 mid', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 5000000000; RI(a);' + #10 + 'end.', '5000000000');
   T('Int64 zero', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 0; RI(a);' + #10 + 'end.', '0');
@@ -61,9 +63,11 @@ begin
   T('Extended zero', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 0; RF(a);' + #10 + 'end.', '0');
   T('Currency lo', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
   T('Currency hi', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a);' + #10 + 'end.', '1048576.25');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_types_50;
 begin
+{$ENDIF}
   T('Currency mid', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.25; RF(a);' + #10 + 'end.', '0.25');
   T('Currency zero', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0; RF(a);' + #10 + 'end.', '0');
   T('Byte past high', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; a := a + 1; RI(a);' + #10 + 'end.', '0');
@@ -89,9 +93,11 @@ begin
   T('Cardinal past high', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; a := a + 1; RI(a);' + #10 + 'end.', '0');
   T('Cardinal below low', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; a := a - 2; RI(a);' + #10 + 'end.', '4294967295');
   T('Cardinal Inc Dec', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; Inc(a); RI(a); Dec(a); RI(a);' + #10 + 'end.', '100001,100000');
+{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_types_75;
 begin
+{$ENDIF}
   T('Cardinal Inc by', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:23');
   T('Cardinal Low High', 'begin' + #10 + 'RI(Low(Cardinal)); RI(High(Cardinal));' + #10 + 'end.', '#C:ecTypeMismatch@2:18');
   T('Integer past high', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; a := a + 1; RI(a);' + #10 + 'end.', '-2147483648');
@@ -147,8 +153,8 @@ end;
 procedure GenSec_ops_types;
 begin
   GenSec_ops_types_0;
-  GenSec_ops_types_25;
-  GenSec_ops_types_50;
-  GenSec_ops_types_75;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_types_25;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_types_50;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_types_75;{$ENDIF}
   GenSec_ops_types_100;
 end;
