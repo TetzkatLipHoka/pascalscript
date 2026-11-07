@@ -1,7 +1,8 @@
 """Acceptance matrix: builds and runs the test programs on every installed Windows compiler.
 
-usage: python TestCases/tools/matrix.py <workdir> <out> [filter]
-filter: only configurations whose name contains it, e.g. 12.3, dcc64, classic, fpc, D7.
+usage: python TestCases/tools/matrix.py <workdir> <out> [filter] [program]
+filter: only configurations whose name contains it, e.g. 12.3, dcc64, classic, fpc, D7; '' for all.
+program: only programs whose name contains it, e.g. MegaSuite.
 Builds outside the repository. Delphi 7 and 2009 build in a local copy (long paths can hang D7).
 On a timeout only its own process tree is killed, parallel builds stay alive.
 Mobile, macOS and Linux compilers do not count here; the programs are plain console programs,
@@ -16,9 +17,12 @@ import sys
 wd = os.path.abspath(sys.argv[1])
 out = os.path.abspath(sys.argv[2])
 flt = sys.argv[3] if len(sys.argv) > 3 else ''
+only = sys.argv[4] if len(sys.argv) > 4 else ''
 os.makedirs(out, exist_ok=True)
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
-PROGS = [('TestCases', 'PascalScriptTestSuite', ['-strict']),
+MEGA = 'MegaSuite'
+PROGS = [('TestCases/Mega', MEGA, ['-strict']),
+         ('TestCases', 'PascalScriptTestSuite', ['-strict']),
          ('TestCases/NexusDB', 'NexusChecks', ['-strict']),
          ('TestCases/Probe', 'ProbeIntOps', []),
          ('TestCases/Probe', 'ProbeBooleans', []),
@@ -31,7 +35,9 @@ PROGS = [('TestCases', 'PascalScriptTestSuite', ['-strict']),
 OLD_SKIP = {'NexusChecks', 'ProbeInvokeSets'}
 # the non-core units need the LCL on FPC
 FPC_SKIP = OLD_SKIP | {'ProbeNexusNonCore'}
-NATIVE = {'PascalScriptTestSuite', 'NexusChecks'}
+NATIVE = {'PascalScriptTestSuite', 'NexusChecks', MEGA}
+# a second round of the suite on a heap full of garbage, watching for leaks, on one compiler of each kind
+DIRTY = {'13.2/dcc32', '13.2/dcc64', 'D2009', 'fpc-w32'}
 
 
 def run(cmd, cwd=None, timeout=300):
@@ -55,7 +61,11 @@ def report(tag, prog, exe, args, build_out, cwd=None):
         print(f'{tag:24}{prog:24} KEIN BUILD {e}'[:220], flush=True)
         bad += 1
         return
-    rc, t = run([exe] + args, cwd=cwd or os.path.dirname(exe))
+    if prog.startswith(MEGA):
+        exe_cmd = [sys.executable, os.path.join(wd, 'TestCases', 'tools', 'megarun.py'), exe]
+    else:
+        exe_cmd = [exe]
+    rc, t = run(exe_cmd + args, cwd=cwd or os.path.dirname(exe), timeout=3600)
     fails = [x for x in t.splitlines() if x.startswith('FAIL')]
     last = [x for x in t.splitlines() if re.search(r'Total|Fails:|Passed:|Checks:', x)]
     s = (last[-1].strip() if last else t.strip()[-70:])[:70]
@@ -63,6 +73,8 @@ def report(tag, prog, exe, args, build_out, cwd=None):
     bad += 1 if rc else 0
     for x in fails[:8]:
         print('    ' + x[:125], flush=True)
+    if prog == MEGA and tag in DIRTY:
+        report(tag, prog + ' -dirty', exe, args + ['-dirty', '-leaks'], build_out, cwd)
 
 
 def delphi(ver, dc, defs=()):
@@ -87,9 +99,10 @@ def classic_compiler(ver):
         return
     d0 = os.path.join(out, 'local_' + ver)
     os.makedirs(d0, exist_ok=True)
-    for f in os.listdir(wd):
-        if f.endswith(('.pas', '.inc')):
-            shutil.copy(os.path.join(wd, f), d0)
+    for src in (wd, os.path.join(wd, 'TestCases', 'Mega')):
+        for f in os.listdir(src):
+            if f.endswith(('.pas', '.inc')):
+                shutil.copy(os.path.join(src, f), d0)
     for d, prog, args in PROGS:
         if prog in OLD_SKIP:
             continue
@@ -113,6 +126,7 @@ def fpc(name, drv):
         report(name, prog, os.path.join(o, prog + '.exe') if rc == 0 else '', args, t)
 
 
+PROGS = [x for x in PROGS if only in x[1]]
 classic_compiler('7')
 classic_compiler('2009')
 for v in ['10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2']:
