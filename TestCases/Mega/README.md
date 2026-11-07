@@ -27,6 +27,19 @@ python ../tools/megarun.py ./MegaSuite -strict
 
 Lines: `FAIL: section.name [got "...", want "..."]`, `XFAIL: id [reason]` for a test known to fail, `XPASS: id` when such a test now passes, `LEAK: id [n bytes]`.
 
+## What it holds
+
+About 63000 tests on Delphi 13.2 Win64, fewer where a compiler lacks a feature. By area, as `-list` names them:
+
+| Area | Tests | What |
+|---|---|---|
+| `lang_*` | 4529 | the language: constants, types, statements, routines, parsing, compile errors, with Delphi as the judge |
+| `ops_*` | 31711 | every operator on every pair of base types, casts, assignment, constant folding, Variants, against Delphi |
+| `rt*` | 4146 | the interpreter: builtins, runtime errors, the stack, disassembly, and bytecode made by hand for the loader, each opcode's guards, and calculation, comparison and assignment on every pair of types (`rtcalc`) |
+| `calls` | 20046 | calls between script and native code: each calling convention, each layer (Rtti and classic), parameters and results of every kind, events, interfaces |
+| `libs_*` | 1014 | the import units: SysUtils, StrUtils, Math, DateUtils, Classes, ComObj, the DLL import, against the native routines |
+| `host*` | 1816 | what a host does: components, the VCL and DB imports, ini files and registry, the debugger, the preprocessor |
+
 ## What a test observes
 
 A test compares one string. The values a script reports through `RI`, `RU`, `RF`, `RS`, `RA`, `RW`, `RB`, `RC`, `RN`, comma separated (`MegaSink.pas`), and then, if it came to that:
@@ -74,3 +87,33 @@ The matrix of calls between script and native code (`sec_calls_gen*.inc`, `MegaC
 A pinned value only guards against change, so prefer `N` wherever Delphi can be the judge. Values must not depend on the platform beyond Win32 against Win64, which the generator keeps apart: no addresses, no dates, no paths, floats exactly representable where possible.
 
 The suite has to build on Delphi 7, Delphi 2009 and FPC too: no generics, no `Exit(x)`, no inline variables in the hosts. What only some compilers can do goes behind a `guard`.
+
+## Measuring again
+
+The expected values are measured; these tools measure them again after a change of the engine. All take their paths from the command line and say more in their head.
+
+| Tool | Writes | Time here |
+|---|---|---|
+| `tools/gen_mega.py <table>` | `gen_<table>.inc`, wants from Delphi 13.2; `conformance.md` | 2 min and up |
+| `tools/remeasure_calls.py <workdir> <out> [jobs]` | what the call matrix knows on which compiler: `gen_mega_calls_known.txt`, `calls_known.inc`, `sec_calls_gen*.inc`. A failure with no rule in `WHY` is printed, and has to be looked at | 5 min |
+| `tools/libs_survey.py <matrix out>` | what the library tables know per compiler: `libs_known.py`, `libs_groups.inc`; then `gen_mega.py` on `libs_*` | 36 min |
+| `tools/gen_hostvcl.py` | `sec_hostvcl.inc`, `sec_hostdb.inc`, with the native oracle in the same process | 1 min |
+| `tools/matrix.py <workdir> <out> [filter] [program]` | every program on every installed compiler; one filter (`D7`, `13.2/dcc64`, ...) per call, several calls can run at once | 12 min for all, 8 at once |
+| `tools/coverage.py <workdir> <out> [--config classic] [--bits 64]` | `summary.txt`, `uncovered.txt`: line coverage over all programs, needs DelphiCodeCoverage | 1 h and more |
+| `tools/regress.py <base> <current> <testcases> <out>` | the older programs, base tree against current, in the ANSI mode too | |
+
+`gen_mega.py` leaves an executable built while wants were still open: after regenerating a table, build again with `gen_mega.py smoke` before judging a run.
+
+## What it leaves out, and why
+
+- **FPC Win64 links about 8192 routines with unwind data** and then loses a symbol. `MEGA_MERGE` in `gen_all.inc` makes four generated procedures one there, and the call matrix is smaller on that target.
+- **`const` records above 4 bytes and `const` Variants under cdecl, stdcall and safecall:** the compiler keeps no const flag, so natively they go by reference and here by value, which leaves the stack wrong under stdcall. `HAZARD` in `gen_mega_calls.py` keeps those calls out on Rtti Win32, classic Win32 and FPC Win32; they would disturb the tests after them.
+- **Non-Windows:** nothing here runs on Linux or ARM. The suite builds with FPC and explains itself; run it there with `megarun.py`, and the known lists will show what differs.
+
+## Coverage
+
+Lines of the library over all programs, on Delphi 12.3:
+
+COVERAGE_TABLE
+
+What stays uncovered is mostly cleanup behind a failure that an earlier check already catches, in `TPSPascalCompiler.ProcessSub` and `DoPreCalc`, and guards of the class call helpers in `uPSRuntime.pas` against a stack no compiled code leaves. Members of `uPSR_DB.pas` and `uPSR_menus.pas` that show as uncovered are the ones the compiler side does not register; see the known list.

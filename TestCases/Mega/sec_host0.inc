@@ -907,7 +907,7 @@ end;
 
 function HVRegKey: string;
 begin
-  Result := 'Software\PascalScriptMegaTest';
+  Result := 'Software\PascalScriptMegaTest' + IntToStr(GetCurrentProcessId); { suites that run at once keep apart }
 end;
 
 { the suite's own registry key gone, whatever a test left }

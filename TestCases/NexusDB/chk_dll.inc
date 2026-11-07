@@ -37,10 +37,28 @@ begin
 end;
 
 procedure ChkRefusedCallStops;
+{$IFDEF CPUX64}
+var
+  i: Integer;
+  lDecl, lArgs: string;
+{$ENDIF}
 begin
   { dae50a7 "DllProc discarded the call layer's answer, so a routine the call layer refuses before calling it -- a procedural result or var parameter -- was not called and the script went on" }
+  {$IFDEF CPUX64}
+  { the procedural var parameter of that commit works by now; what every Win64 layer still refuses is a call of
+    more than 64 parameters }
   GHosts := [hDll];
-  ExpectRun('type TP = procedure; procedure T(var x: TP); external ''GetLastError@kernel32.dll stdcall''; var p: TP; begin try T(p); RI(1); except RI(2); end; end.', '2');
+  lDecl := 'a1: Integer';
+  lArgs := '0';
+  for i := 2 to 70 do
+  begin
+    lDecl := lDecl + '; a' + IntToStr(i) + ': Integer';
+    lArgs := lArgs + ', 0';
+  end;
+  ExpectRun('procedure T(' + lDecl + '); external ''GetLastError@kernel32.dll stdcall''; begin try T(' + lArgs + '); RI(1); except RI(2); end; end.', '2');
+  {$ELSE}
+  NotHere('on Win32 every call shape is taken since procedural var parameters work: nothing is left to refuse');
+  {$ENDIF}
 end;
 
 function TmpDll: string;

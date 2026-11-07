@@ -7967,6 +7967,12 @@ begin
 end;
 {$ENDIF}
 
+{ as a value: Double(c) of the same size is the bits on Delphi before 10.2 and on FPC }
+function _CurrAsDouble(const c: Currency): Double;
+begin
+  Result := c;
+end;
+
 function TPSExec.DoCalc(var1, Var2: Pointer; var1Type, var2type: TPSTypeRec; CalcType: Cardinal): Boolean;
     { var1=dest, var2=src }
 var
@@ -8567,7 +8573,7 @@ begin
               if _DivisorBaseType(Var2, var2type) = btS64 then
                 tbts8(var1^) := tbts8(var1^) div PSGetInt64(Var2, var2type)
               else if _DivisorBaseType(Var2, var2type) = btU64 then
-                tbts8(var1^) := tbts8(var1^) div PSGetUInt64(Var2, var2type)
+                tbts8(var1^) := Int64(tbtu64(Int64(tbts8(var1^))) div PSGetUInt64(Var2, var2type))
               { a Cardinal divisor makes the division 64-bit, as in Delphi }
               else if _DivisorBaseType(Var2, var2type) = btU32 then
                 tbts8(var1^) := Int64(tbts8(var1^)) div PSGetUInt(Var2, var2type)
@@ -8591,7 +8597,7 @@ begin
               if _DivisorBaseType(Var2, var2type) = btS64 then
                 tbts16(var1^) := tbts16(var1^) div PSGetInt64(Var2, var2type)
               else if _DivisorBaseType(Var2, var2type) = btU64 then
-                tbts16(var1^) := tbts16(var1^) div PSGetUInt64(Var2, var2type)
+                tbts16(var1^) := Int64(tbtu64(Int64(tbts16(var1^))) div PSGetUInt64(Var2, var2type))
               { a Cardinal divisor makes the division 64-bit, as in Delphi }
               else if _DivisorBaseType(Var2, var2type) = btU32 then
                 tbts16(var1^) := Int64(tbts16(var1^)) div PSGetUInt(Var2, var2type)
@@ -8637,7 +8643,7 @@ begin
                   btU32: tbts32(var1^) := Int64(tbts32(var1^)) div tbtu32(var2^);
                   btS32: tbts32(var1^) := tbts32(var1^) div tbts32(var2^);
               {$IFNDEF PS_NOINT64} btS64: tbts32(var1^) := tbts32(var1^) div tbts64(var2^);{$ENDIF}
-              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := tbts32(var1^) div tbtu64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := Int64(tbtu64(Int64(tbts32(var1^))) div tbtu64(var2^));{$ENDIF}
                   btChar: tbts32(var1^) := tbts32(var1^) div  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbts32(var1^) := tbts32(var1^) div Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbts32(var1^) := tbts32(var1^) div Variant(var2^);
@@ -8678,7 +8684,7 @@ begin
                   btDouble: tbtsingle(var1^) := tbtsingle(var1^) / tbtdouble(var2^);
                   btExtended: tbtsingle(var1^) := tbtsingle(var1^) / tbtextended(var2^);
                   { in Double: Delphi for Win64 scales the Currency by the Single nearest 0.0001 here }
-                  btCurrency: tbtsingle(var1^) := tbtsingle(var1^) / Double(tbtcurrency(var2^));
+                  btCurrency: tbtsingle(var1^) := tbtsingle(var1^) / _CurrAsDouble(tbtcurrency(var2^));
                   btVariant:  tbtsingle(var1^) := tbtsingle(var1^) /  Variant(var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
@@ -8803,7 +8809,7 @@ begin
               if _DivisorBaseType(Var2, var2type) = btS64 then
                 tbts8(var1^) := tbts8(var1^) mod PSGetInt64(Var2, var2type)
               else if _DivisorBaseType(Var2, var2type) = btU64 then
-                tbts8(var1^) := tbts8(var1^) mod PSGetUInt64(Var2, var2type)
+                tbts8(var1^) := Int64(tbtu64(Int64(tbts8(var1^))) mod PSGetUInt64(Var2, var2type))
               { a Cardinal divisor makes the division 64-bit, as in Delphi }
               else if _DivisorBaseType(Var2, var2type) = btU32 then
                 tbts8(var1^) := Int64(tbts8(var1^)) mod PSGetUInt(Var2, var2type)
@@ -8827,7 +8833,7 @@ begin
               if _DivisorBaseType(Var2, var2type) = btS64 then
                 tbts16(var1^) := tbts16(var1^) mod PSGetInt64(Var2, var2type)
               else if _DivisorBaseType(Var2, var2type) = btU64 then
-                tbts16(var1^) := tbts16(var1^) mod PSGetUInt64(Var2, var2type)
+                tbts16(var1^) := Int64(tbtu64(Int64(tbts16(var1^))) mod PSGetUInt64(Var2, var2type))
               { a Cardinal divisor makes the division 64-bit, as in Delphi }
               else if _DivisorBaseType(Var2, var2type) = btU32 then
                 tbts16(var1^) := Int64(tbts16(var1^)) mod PSGetUInt(Var2, var2type)
@@ -8873,7 +8879,7 @@ begin
                   btU32: tbts32(var1^) := Int64(tbts32(var1^)) mod tbtu32(var2^);
                   btS32: tbts32(var1^) := tbts32(var1^) mod tbts32(var2^);
               {$IFNDEF PS_NOINT64} btS64: tbts32(var1^) := tbts32(var1^) mod tbts64(var2^);{$ENDIF}
-              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := tbts32(var1^) mod tbtu64(var2^);{$ENDIF}
+              {$IFNDEF PS_NOUINT64} btU64: tbts32(var1^) := Int64(tbtu64(Int64(tbts32(var1^))) mod tbtu64(var2^));{$ENDIF}
                   btChar: tbts32(var1^) := tbts32(var1^) mod  Ord(tbtchar(var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbts32(var1^) := tbts32(var1^) mod Ord(tbtwidechar(var2^));{$ENDIF}
                   btVariant: tbts32(var1^) := tbts32(var1^) mod Variant(var2^);
@@ -9458,7 +9464,6 @@ begin
               end;
             end;
           {$IFNDEF PS_NOWIDESTRING}
-          btPWideChar,
           btWidestring:
             begin
               if FCurrentPosition + 3 >= FDataLength then
@@ -9482,6 +9487,7 @@ begin
                 exit;
               end;
             end;
+          btPWideChar, // slot owns a tbtunicodestring
           btUnicodeString:
             begin
               if FCurrentPosition + 3 >= FDataLength then
