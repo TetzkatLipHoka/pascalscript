@@ -3,6 +3,350 @@
 Generiert von `TestCases/tools/gen_mega.py`: Ausdrücke, die Script und Delphi verschieden behandeln.
 Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
+## ops_arith
+
+### Delphi nimmt an, Script lehnt ab (59)
+
+- `cc1 ShortInt - Cardinal`: `RI(ShortInt(127) - Cardinal(100000));`: #C:ecCustomError@2:36
+- `cc1 ShortInt - UInt64`: `RI(ShortInt(127) - UInt64(5000000000));`: #C:ecCustomError@2:38
+- `cc1 SmallInt - Cardinal`: `RI(SmallInt(32767) - Cardinal(100000));`: #C:ecCustomError@2:38
+- `cc1 SmallInt - UInt64`: `RI(SmallInt(32767) - UInt64(5000000000));`: #C:ecCustomError@2:40
+- `cc1 Integer * Cardinal`: `RI(Integer(2147483647) * Cardinal(100000));`: #C:ecCustomError@2:42
+- `cc1 Integer - UInt64`: `RI(Integer(2147483647) - UInt64(5000000000));`: #C:ecCustomError@2:44
+- `bool const Boolean < ByteBool`: `RB(Boolean(True) < ByteBool(False)); RB(Boolean(False) < ByteBool(True)); RB(Boolean(True)`: #C:ecTypeMismatch@2:35
+- `bool const Boolean > ByteBool`: `RB(Boolean(True) > ByteBool(False)); RB(Boolean(False) > ByteBool(True)); RB(Boolean(True)`: #C:ecTypeMismatch@2:35
+- `bool const Boolean <= ByteBool`: `RB(Boolean(True) <= ByteBool(False)); RB(Boolean(False) <= ByteBool(True)); RB(Boolean(Tru`: #C:ecTypeMismatch@2:36
+- `bool const Boolean >= ByteBool`: `RB(Boolean(True) >= ByteBool(False)); RB(Boolean(False) >= ByteBool(True)); RB(Boolean(Tru`: #C:ecTypeMismatch@2:36
+- `bool const Boolean < WordBool`: `RB(Boolean(True) < WordBool(False)); RB(Boolean(False) < WordBool(True)); RB(Boolean(True)`: #C:ecTypeMismatch@2:35
+- `bool const Boolean > WordBool`: `RB(Boolean(True) > WordBool(False)); RB(Boolean(False) > WordBool(True)); RB(Boolean(True)`: #C:ecTypeMismatch@2:35
+- `bool const Boolean <= WordBool`: `RB(Boolean(True) <= WordBool(False)); RB(Boolean(False) <= WordBool(True)); RB(Boolean(Tru`: #C:ecTypeMismatch@2:36
+- `bool const Boolean >= WordBool`: `RB(Boolean(True) >= WordBool(False)); RB(Boolean(False) >= WordBool(True)); RB(Boolean(Tru`: #C:ecTypeMismatch@2:36
+- `bool const Boolean < LongBool`: `RB(Boolean(True) < LongBool(False)); RB(Boolean(False) < LongBool(True)); RB(Boolean(True)`: #C:ecTypeMismatch@2:35
+- `bool const Boolean > LongBool`: `RB(Boolean(True) > LongBool(False)); RB(Boolean(False) > LongBool(True)); RB(Boolean(True)`: #C:ecTypeMismatch@2:35
+- `bool const Boolean <= LongBool`: `RB(Boolean(True) <= LongBool(False)); RB(Boolean(False) <= LongBool(True)); RB(Boolean(Tru`: #C:ecTypeMismatch@2:36
+- `bool const Boolean >= LongBool`: `RB(Boolean(True) >= LongBool(False)); RB(Boolean(False) >= LongBool(True)); RB(Boolean(Tru`: #C:ecTypeMismatch@2:36
+- `bool const ByteBool < Boolean`: `RB(ByteBool(True) < Boolean(False)); RB(ByteBool(False) < Boolean(True)); RB(ByteBool(True`: #C:ecTypeMismatch@2:35
+- `bool const ByteBool > Boolean`: `RB(ByteBool(True) > Boolean(False)); RB(ByteBool(False) > Boolean(True)); RB(ByteBool(True`: #C:ecTypeMismatch@2:35
+- `bool const ByteBool <= Boolean`: `RB(ByteBool(True) <= Boolean(False)); RB(ByteBool(False) <= Boolean(True)); RB(ByteBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const ByteBool >= Boolean`: `RB(ByteBool(True) >= Boolean(False)); RB(ByteBool(False) >= Boolean(True)); RB(ByteBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const ByteBool < WordBool`: `RB(ByteBool(True) < WordBool(False)); RB(ByteBool(False) < WordBool(True)); RB(ByteBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const ByteBool > WordBool`: `RB(ByteBool(True) > WordBool(False)); RB(ByteBool(False) > WordBool(True)); RB(ByteBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const ByteBool <= WordBool`: `RB(ByteBool(True) <= WordBool(False)); RB(ByteBool(False) <= WordBool(True)); RB(ByteBool(`: #C:ecTypeMismatch@2:37
+- `bool const ByteBool >= WordBool`: `RB(ByteBool(True) >= WordBool(False)); RB(ByteBool(False) >= WordBool(True)); RB(ByteBool(`: #C:ecTypeMismatch@2:37
+- `bool const ByteBool < LongBool`: `RB(ByteBool(True) < LongBool(False)); RB(ByteBool(False) < LongBool(True)); RB(ByteBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const ByteBool > LongBool`: `RB(ByteBool(True) > LongBool(False)); RB(ByteBool(False) > LongBool(True)); RB(ByteBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const ByteBool <= LongBool`: `RB(ByteBool(True) <= LongBool(False)); RB(ByteBool(False) <= LongBool(True)); RB(ByteBool(`: #C:ecTypeMismatch@2:37
+- `bool const ByteBool >= LongBool`: `RB(ByteBool(True) >= LongBool(False)); RB(ByteBool(False) >= LongBool(True)); RB(ByteBool(`: #C:ecTypeMismatch@2:37
+- `bool const WordBool < Boolean`: `RB(WordBool(True) < Boolean(False)); RB(WordBool(False) < Boolean(True)); RB(WordBool(True`: #C:ecTypeMismatch@2:35
+- `bool const WordBool > Boolean`: `RB(WordBool(True) > Boolean(False)); RB(WordBool(False) > Boolean(True)); RB(WordBool(True`: #C:ecTypeMismatch@2:35
+- `bool const WordBool <= Boolean`: `RB(WordBool(True) <= Boolean(False)); RB(WordBool(False) <= Boolean(True)); RB(WordBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const WordBool >= Boolean`: `RB(WordBool(True) >= Boolean(False)); RB(WordBool(False) >= Boolean(True)); RB(WordBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const WordBool < ByteBool`: `RB(WordBool(True) < ByteBool(False)); RB(WordBool(False) < ByteBool(True)); RB(WordBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const WordBool > ByteBool`: `RB(WordBool(True) > ByteBool(False)); RB(WordBool(False) > ByteBool(True)); RB(WordBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const WordBool <= ByteBool`: `RB(WordBool(True) <= ByteBool(False)); RB(WordBool(False) <= ByteBool(True)); RB(WordBool(`: #C:ecTypeMismatch@2:37
+- `bool const WordBool >= ByteBool`: `RB(WordBool(True) >= ByteBool(False)); RB(WordBool(False) >= ByteBool(True)); RB(WordBool(`: #C:ecTypeMismatch@2:37
+- `bool const WordBool < LongBool`: `RB(WordBool(True) < LongBool(False)); RB(WordBool(False) < LongBool(True)); RB(WordBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const WordBool > LongBool`: `RB(WordBool(True) > LongBool(False)); RB(WordBool(False) > LongBool(True)); RB(WordBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const WordBool <= LongBool`: `RB(WordBool(True) <= LongBool(False)); RB(WordBool(False) <= LongBool(True)); RB(WordBool(`: #C:ecTypeMismatch@2:37
+- `bool const WordBool >= LongBool`: `RB(WordBool(True) >= LongBool(False)); RB(WordBool(False) >= LongBool(True)); RB(WordBool(`: #C:ecTypeMismatch@2:37
+- `bool const LongBool < Boolean`: `RB(LongBool(True) < Boolean(False)); RB(LongBool(False) < Boolean(True)); RB(LongBool(True`: #C:ecTypeMismatch@2:35
+- `bool const LongBool > Boolean`: `RB(LongBool(True) > Boolean(False)); RB(LongBool(False) > Boolean(True)); RB(LongBool(True`: #C:ecTypeMismatch@2:35
+- `bool const LongBool <= Boolean`: `RB(LongBool(True) <= Boolean(False)); RB(LongBool(False) <= Boolean(True)); RB(LongBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const LongBool >= Boolean`: `RB(LongBool(True) >= Boolean(False)); RB(LongBool(False) >= Boolean(True)); RB(LongBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const LongBool < ByteBool`: `RB(LongBool(True) < ByteBool(False)); RB(LongBool(False) < ByteBool(True)); RB(LongBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const LongBool > ByteBool`: `RB(LongBool(True) > ByteBool(False)); RB(LongBool(False) > ByteBool(True)); RB(LongBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const LongBool <= ByteBool`: `RB(LongBool(True) <= ByteBool(False)); RB(LongBool(False) <= ByteBool(True)); RB(LongBool(`: #C:ecTypeMismatch@2:37
+- `bool const LongBool >= ByteBool`: `RB(LongBool(True) >= ByteBool(False)); RB(LongBool(False) >= ByteBool(True)); RB(LongBool(`: #C:ecTypeMismatch@2:37
+- `bool const LongBool < WordBool`: `RB(LongBool(True) < WordBool(False)); RB(LongBool(False) < WordBool(True)); RB(LongBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const LongBool > WordBool`: `RB(LongBool(True) > WordBool(False)); RB(LongBool(False) > WordBool(True)); RB(LongBool(Tr`: #C:ecTypeMismatch@2:36
+- `bool const LongBool <= WordBool`: `RB(LongBool(True) <= WordBool(False)); RB(LongBool(False) <= WordBool(True)); RB(LongBool(`: #C:ecTypeMismatch@2:37
+- `bool const LongBool >= WordBool`: `RB(LongBool(True) >= WordBool(False)); RB(LongBool(False) >= WordBool(True)); RB(LongBool(`: #C:ecTypeMismatch@2:37
+- `lit min int - 1`: `RI(-2147483648 - 1);`: #C:ecCustomError@2:19
+- `lit int / 0`: `RF(1 / 0);`: #C:ecDivideByZero@2:9
+- `cur past`: `RF(Currency(922337203685477) + Currency(922337203685477));`: #C:ecCustomError@2:57
+- `cur * past`: `RF(Currency(922337203685477) * Currency(922337203685477));`: #C:ecCustomError@2:57
+- `cur / 0`: `RF(Currency(1) / Currency(0));`: #C:ecCustomError@2:29
+
+### Script nimmt an, Delphi lehnt ab (260)
+
+- `vv Byte div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Byte div Single`: `RF(Byte(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Byte div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Byte div Double`: `RF(Byte(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Byte div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Byte div Extended`: `RF(Byte(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Byte div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Byte div Currency`: `RF(Byte(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv ShortInt div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 ShortInt div Single`: `RF(ShortInt(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv ShortInt div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 ShortInt div Double`: `RF(ShortInt(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv ShortInt div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 ShortInt div Extended`: `RF(ShortInt(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv ShortInt div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 ShortInt div Currency`: `RF(ShortInt(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Word div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Word div Single`: `RF(Word(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Word div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Word div Double`: `RF(Word(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Word div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Word div Extended`: `RF(Word(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Word div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Word div Currency`: `RF(Word(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv SmallInt div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 SmallInt div Single`: `RF(SmallInt(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv SmallInt div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 SmallInt div Double`: `RF(SmallInt(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv SmallInt div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 SmallInt div Extended`: `RF(SmallInt(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv SmallInt div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 SmallInt div Currency`: `RF(SmallInt(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Cardinal div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Cardinal div Single`: `RF(Cardinal(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Cardinal div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Cardinal div Double`: `RF(Cardinal(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Cardinal div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Cardinal div Extended`: `RF(Cardinal(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Cardinal div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Cardinal div Currency`: `RF(Cardinal(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `cc1 Integer * UInt64`: `RI(Integer(2147483647) * UInt64(5000000000));`: E2099 Overflow in conversion or arithmetic operation
+- `vv Integer div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Integer div Single`: `RF(Integer(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Integer div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Integer div Double`: `RF(Integer(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Integer div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Integer div Extended`: `RF(Integer(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Integer div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Integer div Currency`: `RF(Integer(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Int64 div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Int64 div Single`: `RF(Int64(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Int64 div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Int64 div Double`: `RF(Int64(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Int64 div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Int64 div Extended`: `RF(Int64(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Int64 div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Int64 div Currency`: `RF(Int64(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv UInt64 div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 UInt64 div Single`: `RF(UInt64(8) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv UInt64 div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 UInt64 div Double`: `RF(UInt64(8) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv UInt64 div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 UInt64 div Extended`: `RF(UInt64(8) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv UInt64 div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 UInt64 div Currency`: `RF(UInt64(8) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv NativeInt div Single`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv NativeInt div Double`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv NativeInt div Extended`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv NativeInt div Currency`: `a := 8; b := 0.5; RF(a div b); a := 100; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv Single div Byte`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Byte`: `RF(Single(-1.5) div Byte(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div ShortInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div ShortInt`: `RF(Single(-1.5) div ShortInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div Word`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Word`: `RF(Single(-1.5) div Word(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div SmallInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div SmallInt`: `RF(Single(-1.5) div SmallInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div Cardinal`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Cardinal`: `RF(Single(-1.5) div Cardinal(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div Integer`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Integer`: `RF(Single(-1.5) div Integer(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div Int64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Int64`: `RF(Single(-1.5) div Int64(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div UInt64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div UInt64`: `RF(Single(-1.5) div UInt64(2));`: E2015 Operator not applicable to this operand type
+- `vv Single div NativeInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv Single div Single`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Single`: `RF(Single(-1.5) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Single div Double`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Double`: `RF(Single(-1.5) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Single div Extended`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Extended`: `RF(Single(-1.5) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Single div Currency`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Single div Currency`: `RF(Single(-1.5) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Double div Byte`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Byte`: `RF(Double(-1.5) div Byte(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div ShortInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div ShortInt`: `RF(Double(-1.5) div ShortInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div Word`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Word`: `RF(Double(-1.5) div Word(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div SmallInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div SmallInt`: `RF(Double(-1.5) div SmallInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div Cardinal`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Cardinal`: `RF(Double(-1.5) div Cardinal(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div Integer`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Integer`: `RF(Double(-1.5) div Integer(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div Int64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Int64`: `RF(Double(-1.5) div Int64(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div UInt64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div UInt64`: `RF(Double(-1.5) div UInt64(2));`: E2015 Operator not applicable to this operand type
+- `vv Double div NativeInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv Double div Single`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Single`: `RF(Double(-1.5) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Double div Double`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Double`: `RF(Double(-1.5) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Double div Extended`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Extended`: `RF(Double(-1.5) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Double div Currency`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Double div Currency`: `RF(Double(-1.5) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Byte`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Byte`: `RF(Extended(-1.5) div Byte(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div ShortInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div ShortInt`: `RF(Extended(-1.5) div ShortInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Word`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Word`: `RF(Extended(-1.5) div Word(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div SmallInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div SmallInt`: `RF(Extended(-1.5) div SmallInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Cardinal`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Cardinal`: `RF(Extended(-1.5) div Cardinal(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Integer`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Integer`: `RF(Extended(-1.5) div Integer(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Int64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Int64`: `RF(Extended(-1.5) div Int64(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div UInt64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div UInt64`: `RF(Extended(-1.5) div UInt64(2));`: E2015 Operator not applicable to this operand type
+- `vv Extended div NativeInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv Extended div Single`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Single`: `RF(Extended(-1.5) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Double`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Double`: `RF(Extended(-1.5) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Extended`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Extended`: `RF(Extended(-1.5) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Extended div Currency`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Extended div Currency`: `RF(Extended(-1.5) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Byte`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Byte`: `RF(Currency(-1.5) div Byte(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div ShortInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div ShortInt`: `RF(Currency(-1.5) div ShortInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Word`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Word`: `RF(Currency(-1.5) div Word(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div SmallInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div SmallInt`: `RF(Currency(-1.5) div SmallInt(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Cardinal`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Cardinal`: `RF(Currency(-1.5) div Cardinal(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Integer`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Integer`: `RF(Currency(-1.5) div Integer(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Int64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Int64`: `RF(Currency(-1.5) div Int64(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div UInt64`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div UInt64`: `RF(Currency(-1.5) div UInt64(2));`: E2015 Operator not applicable to this operand type
+- `vv Currency div NativeInt`: `a := -1.5; b := 2; RF(a div b); a := 1024.5; b := 2; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `vv Currency div Single`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Single`: `RF(Currency(-1.5) div Single(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Double`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Double`: `RF(Currency(-1.5) div Double(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Extended`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Extended`: `RF(Currency(-1.5) div Extended(0.5));`: E2015 Operator not applicable to this operand type
+- `vv Currency div Currency`: `a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);`: E2015 Operator not applicable to this operand type
+- `cc0 Currency div Currency`: `RF(Currency(-1.5) div Currency(0.5));`: E2015 Operator not applicable to this operand type
+- `compare into Byte`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `compare text into Byte`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `compare const into Byte`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `in into Byte`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `not into Byte`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `and into Byte`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `compare into ShortInt`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'ShortInt' and 'Boolean'
+- `compare text into ShortInt`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'ShortInt' and 'Boolean'
+- `compare const into ShortInt`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'ShortInt' and 'Boolean'
+- `in into ShortInt`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'ShortInt' and 'Boolean'
+- `not into ShortInt`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'ShortInt' and 'Boolean'
+- `and into ShortInt`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'ShortInt' and 'Boolean'
+- `compare into Word`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'Word' and 'Boolean'
+- `compare text into Word`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'Word' and 'Boolean'
+- `compare const into Word`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'Word' and 'Boolean'
+- `in into Word`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'Word' and 'Boolean'
+- `not into Word`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'Word' and 'Boolean'
+- `and into Word`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'Word' and 'Boolean'
+- `compare into SmallInt`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'SmallInt' and 'Boolean'
+- `compare text into SmallInt`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'SmallInt' and 'Boolean'
+- `compare const into SmallInt`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'SmallInt' and 'Boolean'
+- `in into SmallInt`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'SmallInt' and 'Boolean'
+- `not into SmallInt`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'SmallInt' and 'Boolean'
+- `and into SmallInt`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'SmallInt' and 'Boolean'
+- `compare into Cardinal`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'Cardinal' and 'Boolean'
+- `compare text into Cardinal`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'Cardinal' and 'Boolean'
+- `compare const into Cardinal`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'Cardinal' and 'Boolean'
+- `in into Cardinal`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'Cardinal' and 'Boolean'
+- `not into Cardinal`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'Cardinal' and 'Boolean'
+- `and into Cardinal`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'Cardinal' and 'Boolean'
+- `compare into Integer`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `compare text into Integer`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `compare const into Integer`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `in into Integer`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `not into Integer`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `and into Integer`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `compare into Int64`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `compare text into Int64`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `compare const into Int64`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `in into Int64`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `not into Int64`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `and into Int64`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `compare into UInt64`: `a := 1; b := 2; d := a < b; RI(d); d := a > b; RI(d); d := a = 1; RI(d); d := a <> 1; RI(d`: E2010 Incompatible types: 'UInt64' and 'Boolean'
+- `compare text into UInt64`: `s := 'a'; d := s = 'a'; RI(d); d := s > 'b'; RI(d);`: E2010 Incompatible types: 'UInt64' and 'Boolean'
+- `compare const into UInt64`: `d := 1 < 2; RI(d); d := 1 > 2; RI(d);`: E2010 Incompatible types: 'UInt64' and 'Boolean'
+- `in into UInt64`: `a := 1; d := a in [1, 2]; RI(d); d := a in [2, 3]; RI(d);`: E2010 Incompatible types: 'UInt64' and 'Boolean'
+- `not into UInt64`: `b := True; d := not b; RI(d); b := False; d := not b; RI(d);`: E2010 Incompatible types: 'UInt64' and 'Boolean'
+- `and into UInt64`: `b := True; c := False; d := b and c; RI(d); d := b or c; RI(d); d := b xor c; RI(d);`: E2010 Incompatible types: 'UInt64' and 'Boolean'
+- `shift Byte 63`: `a := 255; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);`: E1012 Constant expression violates subrange bounds
+- `shift Byte 64`: `a := 255; RI(a shl 64); RI(a shr 64); a := 1; RI(a shl 64); RI(a shr 64);`: E1012 Constant expression violates subrange bounds
+- `shift ShortInt 63`: `a := 127; RI(a shl 63); RI(a shr 63); a := -128; RI(a shl 63); RI(a shr 63);`: E1012 Constant expression violates subrange bounds
+- `shift ShortInt 64`: `a := 127; RI(a shl 64); RI(a shr 64); a := -128; RI(a shl 64); RI(a shr 64);`: E1012 Constant expression violates subrange bounds
+- `shift Word 63`: `a := 65535; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);`: E1012 Constant expression violates subrange bounds
+- `shift Word 64`: `a := 65535; RI(a shl 64); RI(a shr 64); a := 1; RI(a shl 64); RI(a shr 64);`: E1012 Constant expression violates subrange bounds
+- `shift SmallInt 63`: `a := 32767; RI(a shl 63); RI(a shr 63); a := -32768; RI(a shl 63); RI(a shr 63);`: E1012 Constant expression violates subrange bounds
+- `shift SmallInt 64`: `a := 32767; RI(a shl 64); RI(a shr 64); a := -32768; RI(a shl 64); RI(a shr 64);`: E1012 Constant expression violates subrange bounds
+- `shift Cardinal 63`: `a := 4294967295; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);`: E1012 Constant expression violates subrange bounds
+- `shift Cardinal 64`: `a := 4294967295; RI(a shl 64); RI(a shr 64); a := 1; RI(a shl 64); RI(a shr 64);`: E1012 Constant expression violates subrange bounds
+- `shift Integer 63`: `a := 2147483647; RI(a shl 63); RI(a shr 63); a := -2147483648; RI(a shl 63); RI(a shr 63);`: E1012 Constant expression violates subrange bounds
+- `shift Integer 64`: `a := 2147483647; RI(a shl 64); RI(a shr 64); a := -2147483648; RI(a shl 64); RI(a shr 64);`: E1012 Constant expression violates subrange bounds
+- `shift NativeInt 63`: `a := 2147483647; RI(a shl 63); RI(a shr 63); a := -2147483648; RI(a shl 63); RI(a shr 63);`: E1012 Constant expression violates subrange bounds
+- `shift NativeInt 64`: `a := 2147483647; RI(a shl 64); RI(a shr 64); a := -2147483648; RI(a shl 64); RI(a shr 64);`: E1012 Constant expression violates subrange bounds
+- `not var Single -1.5`: `a := -1.5; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Single -1.5 into Double`: `a := -1.5; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Single 1024.5`: `a := 1024.5; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Single 1024.5 into Double`: `a := 1024.5; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Single 0.5`: `a := 0.5; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Single 0.5 into Double`: `a := 0.5; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Double -1.5`: `a := -1.5; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not var Double 1048576.25`: `a := 1048576.25; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not var Double 0.25`: `a := 0.25; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not var Extended -1.5`: `a := -1.5; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Extended -1.5 into Double`: `a := -1.5; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Extended 1048576.25`: `a := 1048576.25; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Extended 1048576.25 into Double`: `a := 1048576.25; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Extended 0.25`: `a := 0.25; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Extended 0.25 into Double`: `a := 0.25; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Currency -1.5`: `a := -1.5; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Currency -1.5 into Double`: `a := -1.5; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Currency 1048576.25`: `a := 1048576.25; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Currency 1048576.25 into Double`: `a := 1048576.25; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `not var Currency 0.25`: `a := 0.25; RF(not a); b := not a; RF(b); a := not a; RF(a);`: E2015 Operator not applicable to this operand type
+- `not Currency 0.25 into Double`: `a := 0.25; d := not a; RF(d);`: E2015 Operator not applicable to this operand type
+- `minus Boolean`: `a := True; RB(-a);`: E2015 Operator not applicable to this operand type
+- `bool Boolean + int`: `a := True; i := 1; RB(a + i);`: E2008 Incompatible types
+- `minus ByteBool`: `a := True; RB(-a);`: E2015 Operator not applicable to this operand type
+- `bool ByteBool + int`: `a := True; i := 1; RB(a + i);`: E2008 Incompatible types
+- `minus WordBool`: `a := True; RB(-a);`: E2015 Operator not applicable to this operand type
+- `bool WordBool + int`: `a := True; i := 1; RB(a + i);`: E2008 Incompatible types
+- `minus LongBool`: `a := True; RB(-a);`: E2015 Operator not applicable to this operand type
+- `bool LongBool + int`: `a := True; i := 1; RB(a + i);`: E2008 Incompatible types
+
+### Wert weicht ab (14)
+
+- `cv ShortInt * UInt64`: `b := 5000000000; RI(ShortInt(127) * b);`: Script 635000000000 / None, Delphi 635000000000 / 635000000000
+- `cv SmallInt * UInt64`: `b := 5000000000; RI(SmallInt(32767) * b);`: Script 163835000000000 / None, Delphi 163835000000000 / 163835000000000
+- `cv Integer * UInt64`: `b := 5000000000; RI(Integer(2147483647) * b);`: Script -7709325838709551616 / None, Delphi -7709325838709551616 / -7709325838709551616
+- `cv Int64 * UInt64`: `b := 5000000000; RI(Int64(9223372036854775807) * b);`: Script -5000000000 / None, Delphi -5000000000 / -5000000000
+- `vc UInt64 * ShortInt`: `a := 18446744073709551615; RI(a * ShortInt(-3));`: Script 3 / None, Delphi 3 / -3
+- `vc UInt64 * SmallInt`: `a := 18446744073709551615; RI(a * SmallInt(-300));`: Script 300 / None, Delphi 300 / 300
+- `vc UInt64 * Integer`: `a := 18446744073709551615; RI(a * Integer(-100000));`: Script 100000 / None, Delphi 100000 / 100000
+- `vc UInt64 * Int64`: `a := 18446744073709551615; RI(a * Int64(5000000000));`: Script -5000000000 / None, Delphi -5000000000 / -5000000000
+- `cur + real lit inexact`: `c := 1.5; RF(c + 0.00001); RF(c - 0.00001);`: Script 1.5,1.5 / 1.5,1.5, Delphi 1.50001,1.49999 / 1.50001,1.49999
+- `cur const + real lit inexact`: `RF(Currency(1.5) + 0.00001); RF(Currency(1.5) - 0.00001);`: Script 1.5,1.5 / 1.5,1.5, Delphi 1.50001,1.49999 / 1.50001,1.49999
+- `prec const Currency + Single`: `RF(Currency(1.5) + Single(0.1));`: Script 1.6 / 1.6, Delphi 1.60000000149012 / 1.60000000149012
+- `prec Single Int`: `a := 0.5; i := 16777217; RF(a + i); RF(i + a); RF(a * i);`: Script 16777218,16777216,8388608 / 16777218,16777216,8388608, Delphi 16777217.5,16777217.5,8388608.5 / 16777217.5,167772
+- `prec Single div`: `a := 1; b := 3; RF(a / b);`: Script 0.333333343267441 / 0.333333343267441, Delphi 0.333333333333333 / 0.333333333333333
+- `prec Currency div`: `a := 1; b := 3; RF(a / b); a := a / b; RF(a);`: Script 0.3333,0.3333 / 0.3333,0.3333, Delphi 0.333333333333333,0.3333 / 0.333333333333333,0.3333
+
 ## ops_assign
 
 ### Delphi nimmt an, Script lehnt ab (8)

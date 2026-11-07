@@ -18907,6 +18907,22 @@ begin
   T('nan compare const', 'begin' + #10 + 'RB((0.0 / 0.0) = 1.0);' + #10 + 'end.', 'F');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
+  T('int64 and uint64: unsigned', 'var a: Int64; b: UInt64;' + #10 + 'begin' + #10 + 'a := -100; b := 8; RI(a div b); RI(a mod b); RI(b div 2);' + #10 + 'end.', '2305843009213693939,4,4');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
+  T('integer and uint64: unsigned', 'var a: Integer; b: UInt64; r: Int64;' + #10 + 'begin' + #10 + 'a := -100; b := 8; r := a div b; RI(r); r := a mod b; RI(r); a := a div b; RI(a);' + #10 + 'end.', '2305843009213693939,4,-13');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
+  T('smallint and uint64: unsigned', 'var a: SmallInt; b: UInt64;' + #10 + 'begin' + #10 + 'a := -100; b := 8; a := a div b; RI(a); a := -100; a := a mod b; RI(a);' + #10 + 'end.', '-13,4');
+{$ENDIF}
+{$ENDIF}
+  T('int64 and cardinal: signed', 'var a: Int64; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -100; b := 8; RI(a div b); RI(a mod b);' + #10 + 'end.', '-12,-4');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
 {$IFNDEF VER200}
   T('uint compare', 'var a, b: UInt64; i: Int64;' + #10 + 'begin' + #10 + 'a := 18446744073709551615; i := -1; RB(a = i); RB(a > i); RB(a < i); RB(i < a); b := 1; RB(a > b); RB(b < a); RB(a = a);' + #10 + 'end.', 'F,T,F,T,T,T,T');
 {$ENDIF}
@@ -18931,13 +18947,13 @@ begin
   T('prec Single + Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
   T('prec const Single + Extended', 'begin' + #10 + 'RF(Single(1.5) + Extended(0.1));' + #10 + 'end.', '1.6');
   T('prec Single + Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
+end;
+procedure GenSec_ops_arith_432;
+begin
   T('prec const Single + Currency', 'begin' + #10 + 'RF(Single(1.5) + Currency(0.1));' + #10 + 'end.', '1.6');
   T('prec Double + Single', 'var a: Double; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.60000000149012,0.150000002235174,1.60000000149012,0.150000002235174');
   T('prec const Double + Single', 'begin' + #10 + 'RF(Double(1.5) + Single(0.1));' + #10 + 'end.', '1.60000000149012');
   T('prec Double + Extended', 'var a: Double; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
-end;
-procedure GenSec_ops_arith_432;
-begin
   T('prec const Double + Extended', 'begin' + #10 + 'RF(Double(1.5) + Extended(0.1));' + #10 + 'end.', '1.6');
   T('prec Double + Currency', 'var a: Double; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
   T('prec const Double + Currency', 'begin' + #10 + 'RF(Double(1.5) + Currency(0.1));' + #10 + 'end.', '1.6');
@@ -18959,15 +18975,15 @@ begin
   K('QUIRK: Currency operations stay in Currency here, Delphi hands on the real: RF(c / 3) has 4 decimals'); T('prec Currency div', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := 3; RF(a / b); a := a / b; RF(a);' + #10 + 'end.', '0.333333333333333,0.3333');
   T('prec Currency mul', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 0.0001; b := 0.5; a := a * b; RF(a);' + #10 + 'end.', '0');
   T('prec Double store', 'var a, b: Double;' + #10 + 'begin' + #10 + 'a := 1; b := 3; a := a / b; RF(a);' + #10 + 'end.', '0.333333333333333');
-  T('chain 1 + 2 * 3', 'begin' + #10 + 'RI(1 + 2 * 3);' + #10 + 'end.', '7');
-  T('chain var 1 + 2 * 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (1 + 2 * 3));' + #10 + 'end.', '7');
-  T('chain (1 + 2) * 3', 'begin' + #10 + 'RI((1 + 2) * 3);' + #10 + 'end.', '9');
-  T('chain var (1 + 2) * 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * ((1 + 2) * 3));' + #10 + 'end.', '9');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_433;
 begin
 {$ENDIF}
+  T('chain 1 + 2 * 3', 'begin' + #10 + 'RI(1 + 2 * 3);' + #10 + 'end.', '7');
+  T('chain var 1 + 2 * 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (1 + 2 * 3));' + #10 + 'end.', '7');
+  T('chain (1 + 2) * 3', 'begin' + #10 + 'RI((1 + 2) * 3);' + #10 + 'end.', '9');
+  T('chain var (1 + 2) * 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * ((1 + 2) * 3));' + #10 + 'end.', '9');
   T('chain 10 - 2 - 3', 'begin' + #10 + 'RI(10 - 2 - 3);' + #10 + 'end.', '5');
   T('chain var 10 - 2 - 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (10 - 2 - 3));' + #10 + 'end.', '5');
   T('chain 100 div 7 mod 5', 'begin' + #10 + 'RI(100 div 7 mod 5);' + #10 + 'end.', '4');
@@ -18989,15 +19005,15 @@ begin
   T('chain - 2 + 3', 'begin' + #10 + 'RI(- 2 + 3);' + #10 + 'end.', '1');
   T('chain var - 2 + 3', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (- 2 + 3));' + #10 + 'end.', '1');
   T('chain -(2 + 3)', 'begin' + #10 + 'RI(-(2 + 3));' + #10 + 'end.', '-5');
-  T('chain var -(2 + 3)', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (-(2 + 3)));' + #10 + 'end.', '-5');
-  T('chain - - 2', 'begin' + #10 + 'RI(- - 2);' + #10 + 'end.', '2');
-  T('chain var - - 2', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (- - 2));' + #10 + 'end.', '2');
-  T('chain not 0', 'begin' + #10 + 'RI(not 0);' + #10 + 'end.', '-1');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_434;
 begin
 {$ENDIF}
+  T('chain var -(2 + 3)', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (-(2 + 3)));' + #10 + 'end.', '-5');
+  T('chain - - 2', 'begin' + #10 + 'RI(- - 2);' + #10 + 'end.', '2');
+  T('chain var - - 2', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (- - 2));' + #10 + 'end.', '2');
+  T('chain not 0', 'begin' + #10 + 'RI(not 0);' + #10 + 'end.', '-1');
   T('chain var not 0', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (not 0));' + #10 + 'end.', '-1');
   T('chain not not 5', 'begin' + #10 + 'RI(not not 5);' + #10 + 'end.', '5');
   T('chain var not not 5', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a * (not not 5));' + #10 + 'end.', '5');
@@ -19019,15 +19035,15 @@ begin
   T('chain 2 + 1.5', 'begin' + #10 + 'RF(2 + 1.5);' + #10 + 'end.', '3.5');
   T('chain 1.5 * 2 - 0.5', 'begin' + #10 + 'RF(1.5 * 2 - 0.5);' + #10 + 'end.', '2.5');
   T('chain (1.5 + 2.5) * 2', 'begin' + #10 + 'RF((1.5 + 2.5) * 2);' + #10 + 'end.', '8');
-  T('chain -1.5 + 2', 'begin' + #10 + 'RF(-1.5 + 2);' + #10 + 'end.', '0.5');
-  T('chain -(1.5)', 'begin' + #10 + 'RF(-(1.5));' + #10 + 'end.', '-1.5');
-  T('chain - - 1.5', 'begin' + #10 + 'RF(- - 1.5);' + #10 + 'end.', '1.5');
-  T('chain 3 / 1.5', 'begin' + #10 + 'RF(3 / 1.5);' + #10 + 'end.', '2');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_arith_435;
 begin
 {$ENDIF}
+  T('chain -1.5 + 2', 'begin' + #10 + 'RF(-1.5 + 2);' + #10 + 'end.', '0.5');
+  T('chain -(1.5)', 'begin' + #10 + 'RF(-(1.5));' + #10 + 'end.', '-1.5');
+  T('chain - - 1.5', 'begin' + #10 + 'RF(- - 1.5);' + #10 + 'end.', '1.5');
+  T('chain 3 / 1.5', 'begin' + #10 + 'RF(3 / 1.5);' + #10 + 'end.', '2');
   T('chain 3.0 / 2', 'begin' + #10 + 'RF(3.0 / 2);' + #10 + 'end.', '1.5');
   T('chain 1 = 1', 'begin' + #10 + 'RB(1 = 1);' + #10 + 'end.', 'T');
   T('chain 1 <> 1', 'begin' + #10 + 'RB(1 <> 1);' + #10 + 'end.', 'F');
@@ -19049,13 +19065,13 @@ begin
   T('chain False', 'begin' + #10 + 'RB(False);' + #10 + 'end.', 'F');
   T('chain not True', 'begin' + #10 + 'RB(not True);' + #10 + 'end.', 'F');
   T('chain not False', 'begin' + #10 + 'RB(not False);' + #10 + 'end.', 'T');
+end;
+procedure GenSec_ops_arith_436;
+begin
   T('chain True and False', 'begin' + #10 + 'RB(True and False);' + #10 + 'end.', 'F');
   T('chain True or False', 'begin' + #10 + 'RB(True or False);' + #10 + 'end.', 'T');
   T('chain True xor True', 'begin' + #10 + 'RB(True xor True);' + #10 + 'end.', 'F');
   T('chain True = True', 'begin' + #10 + 'RB(True = True);' + #10 + 'end.', 'T');
-end;
-procedure GenSec_ops_arith_436;
-begin
   T('chain True <> False', 'begin' + #10 + 'RB(True <> False);' + #10 + 'end.', 'T');
   T('chain False < True', 'begin' + #10 + 'RB(False < True);' + #10 + 'end.', 'T');
   T('chain True >= False', 'begin' + #10 + 'RB(True >= False);' + #10 + 'end.', 'T');

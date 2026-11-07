@@ -6821,7 +6821,15 @@ begin
             Result := False;
         end;
       btVariant:
-        Result := SetVariantFromValue(Self, Dest, Src, srctype);
+        begin
+          if srctype.BaseType = btPointer then
+          begin
+            srctype := PIFTypeRec(Pointer(IPointer(Src)+PointerSize)^);
+            Src := Pointer(Src^);
+            if (src = nil) or (srctype = nil) then raise Exception.Create(RPS_TypeMismatch);
+          end;
+          Result := SetVariantFromValue(Self, Dest, Src, srctype);
+        end;
       btClass:
         begin
           if srctype.BaseType = btPointer then
@@ -7255,7 +7263,7 @@ begin
             {$IFNDEF PS_NOWIDESTRING}
             else if (var2Type.BaseType = btWideString) 
                     or (Var2Type.BaseType = btPWideChar) then
-              b := TbtWideChar(tbtu16(var1^)) >= PSGetWideString(Var2, var2type)
+              b := TbtWideChar(tbtu8(var1^)) >= PSGetWideString(Var2, var2type)
             {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) >= PSGetUInt(Var2, var2type);
@@ -7343,7 +7351,7 @@ begin
               b := tbtchar(tbtu8(var1^)) <= PSGetAnsiString(Var2, var2type)
             {$IFNDEF PS_NOWIDESTRING}
             else if (var2Type.BaseType = btWideString) or (Var2Type.BaseType = btPWideChar) then
-              b := TbtWideChar(tbtu16(var1^)) <= PSGetWideString(Var2, var2type)
+              b := TbtWideChar(tbtu8(var1^)) <= PSGetWideString(Var2, var2type)
             {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) <= PSGetUInt(Var2, var2type);
@@ -7430,7 +7438,7 @@ begin
               b := tbtchar(tbtu8(var1^)) > PSGetAnsiString(Var2, var2type)
             {$IFNDEF PS_NOWIDESTRING}
             else if (var2Type.BaseType = btWideString) or (Var2Type.BaseType = btPWideChar) then
-              b := TbtWideChar(tbtu16(var1^)) > PSGetWideString(Var2, var2type)
+              b := TbtWideChar(tbtu8(var1^)) > PSGetWideString(Var2, var2type)
             {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) > PSGetUInt(Var2, var2type);
@@ -7510,7 +7518,7 @@ begin
               b := tbtchar(tbtu8(var1^)) < PSGetAnsiString(Var2, var2type)
             {$IFNDEF PS_NOWIDESTRING}
             else if (var2Type.BaseType = btWideString) or (Var2Type.BaseType = btPWideChar) then
-              b := TbtWideChar(tbtu16(var1^)) < PSGetWideString(Var2, var2type)
+              b := TbtWideChar(tbtu8(var1^)) < PSGetWideString(Var2, var2type)
             {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) < PSGetUInt(Var2, var2type);
@@ -7612,7 +7620,7 @@ begin
             {$IFNDEF PS_NOWIDESTRING}
             else if (var2Type.BaseType = btWideString)
               or (Var2Type.BaseType = btPWideChar) then
-              b := TbtWideChar(tbtu16(var1^)) <> PSGetWideString(Var2, var2type)
+              b := TbtWideChar(tbtu8(var1^)) <> PSGetWideString(Var2, var2type)
             {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) <> PSGetUInt(Var2, var2type);
@@ -7742,7 +7750,7 @@ begin
             {$IFNDEF PS_NOWIDESTRING}
             else if (var2Type.BaseType = btWideString)
               or (Var2Type.BaseType = btPWideChar) then
-              b := TbtWideChar(tbtu16(var1^)) = PSGetWideString(Var2, var2type)
+              b := TbtWideChar(tbtu8(var1^)) = PSGetWideString(Var2, var2type)
             {$ENDIF !PS_NOWIDESTRING}
             else
               b := tbtu8(var1^) = PSGetUInt(Var2, var2type);
@@ -8637,7 +8645,14 @@ begin
                 end;
               end;
            {$IFNDEF PS_NOINT64}
-            btS64: tbts64(var1^) := tbts64(var1^) div PSGetInt64(var2, var2type);
+            btS64:
+              {$IFNDEF PS_NOUINT64}
+              if _DivisorBaseType(Var2, var2type) = btU64 then
+                { as in Delphi: a UInt64 makes the division unsigned }
+                tbts64(var1^) := Int64(tbtu64(tbts64(var1^)) div PSGetUInt64(Var2, var2type))
+              else
+              {$ENDIF}
+                tbts64(var1^) := tbts64(var1^) div PSGetInt64(var2, var2type);
            {$ENDIF}
            {$IFNDEF PS_NOUINT64}
             btU64: tbts64(var1^) := tbtu64(var1^) div PSGetUInt64(var2, var2type);
@@ -8866,7 +8881,13 @@ begin
                 end;
               end;
            {$IFNDEF PS_NOINT64}
-            btS64: tbts64(var1^) := tbts64(var1^) mod PSGetInt64(var2, var2type);
+            btS64:
+              {$IFNDEF PS_NOUINT64}
+              if _DivisorBaseType(Var2, var2type) = btU64 then
+                tbts64(var1^) := Int64(tbtu64(tbts64(var1^)) mod PSGetUInt64(Var2, var2type))
+              else
+              {$ENDIF}
+                tbts64(var1^) := tbts64(var1^) mod PSGetInt64(var2, var2type);
            {$ENDIF}
            {$IFNDEF PS_NOUINT64}
             btU64: tbtu64(var1^) := tbtu64(var1^) mod PSGetUInt64(var2, var2type);

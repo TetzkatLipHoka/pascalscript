@@ -1099,6 +1099,10 @@ end;
 
 procedure RtOpsCalc;
 begin
+  RtAsm('end of a try block with no frame', RtB(cm_poexh) + RtB(0), '0:ErOutOfRange');
+  RtAsm('end of a first finally with no frame', RtB(cm_poexh) + RtB(1), '0:ErOutOfRange');
+  RtAsm('end of an except with no frame', RtB(cm_poexh) + RtB(2), '0:ErOutOfRange');
+  RtAsm('end of a second finally with no frame', RtB(cm_poexh) + RtB(3), '0:ErOutOfRange');
   RtAsm('CA add', RtB(CM_A) + RtG(RtTInt) + RtC32(5) + RtB(CM_CA) + RtB(0) + RtG(RtTInt) + RtC32(2), '7:ErNoError');
   RtAsmRaw('CA cut', RtB(CM_CA), '0:ErOutOfRange');
   RtAsmRaw('CA cut after the kind', RtB(CM_CA) + RtB(0), '0:ErOutOfRange');

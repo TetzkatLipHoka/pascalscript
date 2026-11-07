@@ -16,6 +16,7 @@
 {$I sec_libs.inc}
 {$I sec_ops.inc}
 {$I sec_rt.inc}
+{$I sec_rtcalc.inc}
 {$I sec_rtdisasm.inc}
 {$I sec_rtfuzz.inc}
 {$I sec_rtload.inc}
@@ -109,6 +110,7 @@ begin
   Sec_libs;
   Sec_ops;
   Sec_rt;
+  Sec_rtcalc;
   Sec_rtdisasm;
   Sec_rtfuzz;
   Sec_rtload;
