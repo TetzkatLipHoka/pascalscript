@@ -68,9 +68,9 @@ end;
 procedure GenSec_ops_assign_50;
 begin
   T('var ShortInt to LongBool', 'var a: ShortInt; b: LongBool;' + #10 + 'begin' + #10 + 'a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);' + #10 + 'end.', 'T,T,T');
-  T('var ShortInt to Char', 'var a: ShortInt; b: Char;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
-  T('var ShortInt to AnsiChar', 'var a: ShortInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
-  T('var ShortInt to WideChar', 'var a: ShortInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
+  T('var ShortInt to Char', 'var a: ShortInt; b: Char;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
+  T('var ShortInt to AnsiChar', 'var a: ShortInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
+  T('var ShortInt to WideChar', 'var a: ShortInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
   T('var ShortInt to string', 'var a: ShortInt; b: string;' + #10 + 'begin' + #10 + 'a := -128; b := a; RS(b); a := 127; b := a; RS(b); a := -3; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ShortInt to AnsiString', 'var a: ShortInt; b: AnsiString;' + #10 + 'begin' + #10 + 'a := -128; b := a; RA(b); a := 127; b := a; RA(b); a := -3; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ShortInt to WideString', 'var a: ShortInt; b: WideString;' + #10 + 'begin' + #10 + 'a := -128; b := a; RW(b); a := 127; b := a; RW(b); a := -3; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -114,7 +114,7 @@ begin
 {$IFDEF UNICODE}
   T('var Word to Char', 'var a: Word; b: Char;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '1,65535,300,65');
 {$ENDIF}
-  T('var Word to AnsiChar', 'var a: Word; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
+  T('var Word to AnsiChar', 'var a: Word; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '1,255,44,65');
   T('var Word to WideChar', 'var a: Word; b: WideChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '1,65535,300,65');
   T('var Word to string', 'var a: Word; b: string;' + #10 + 'begin' + #10 + 'a := 1; b := a; RS(b); a := 65535; b := a; RS(b); a := 300; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Word to AnsiString', 'var a: Word; b: AnsiString;' + #10 + 'begin' + #10 + 'a := 1; b := a; RA(b); a := 65535; b := a; RA(b); a := 300; b := a; RA(b); a := 65; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
@@ -160,9 +160,9 @@ begin
   T('var SmallInt to ByteBool', 'var a: SmallInt; b: ByteBool;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'F,T,T,T');
   T('var SmallInt to WordBool', 'var a: SmallInt; b: WordBool;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'T,T,T,T');
   T('var SmallInt to LongBool', 'var a: SmallInt; b: LongBool;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'T,T,T,T');
-  T('var SmallInt to Char', 'var a: SmallInt; b: Char;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
-  T('var SmallInt to AnsiChar', 'var a: SmallInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
-  T('var SmallInt to WideChar', 'var a: SmallInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
+  T('var SmallInt to Char', 'var a: SmallInt; b: Char;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '32768,32767,65236,65');
+  T('var SmallInt to AnsiChar', 'var a: SmallInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '0,255,212,65');
+  T('var SmallInt to WideChar', 'var a: SmallInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '32768,32767,65236,65');
   T('var SmallInt to string', 'var a: SmallInt; b: string;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RS(b); a := 32767; b := a; RS(b); a := -300; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('var SmallInt to AnsiString', 'var a: SmallInt; b: AnsiString;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RA(b); a := 32767; b := a; RA(b); a := -300; b := a; RA(b); a := 65; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('var SmallInt to WideString', 'var a: SmallInt; b: WideString;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RW(b); a := 32767; b := a; RW(b); a := -300; b := a; RW(b); a := 65; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -211,7 +211,7 @@ begin
 {$IFDEF UNICODE}
   T('var Cardinal to Char', 'var a: Cardinal; b: Char;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '1,65535,34464,65');
 {$ENDIF}
-  T('var Cardinal to AnsiChar', 'var a: Cardinal; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
+  T('var Cardinal to AnsiChar', 'var a: Cardinal; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '1,255,160,65');
   T('var Cardinal to WideChar', 'var a: Cardinal; b: WideChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '1,65535,34464,65');
   T('var Cardinal to string', 'var a: Cardinal; b: string;' + #10 + 'begin' + #10 + 'a := 1; b := a; RS(b); a := 4294967295; b := a; RS(b); a := 100000; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Cardinal to AnsiString', 'var a: Cardinal; b: AnsiString;' + #10 + 'begin' + #10 + 'a := 1; b := a; RA(b); a := 4294967295; b := a; RA(b); a := 100000; b := a; RA(b); a := 65; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
@@ -262,7 +262,7 @@ begin
     'end.', '0,65535,31072,65');
 {$ENDIF}
   T('var Integer to AnsiChar', 'var a: Integer; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 +
-    'end.', '#R:erException');
+    'end.', '0,255,96,65');
   T('var Integer to WideChar', 'var a: Integer; b: WideChar;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 +
     'end.', '0,65535,31072,65');
   T('var Integer to string', 'var a: Integer; b: string;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RS(b); a := 2147483647; b := a; RS(b); a := -100000; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
@@ -332,7 +332,7 @@ begin
     'a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)); a := 5000000000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '0,65535,61952,65');
 {$ENDIF}
   T('var Int64 to AnsiChar', 'var a: Int64; b: AnsiChar;' + #10 + 'begin' + #10 +
-    'a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)); a := 5000000000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '#R:erException');
+    'a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)); a := 5000000000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '0,255,0,65');
   T('var Int64 to WideChar', 'var a: Int64; b: WideChar;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)); a := 5000000000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '0,65535,61952,65');
   T('var Int64 to string', 'var a: Int64; b: string;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; b := a; RS(b); a := 9223372036854775807; b := a; RS(b); a := 5000000000; b := a; RS(b); a := 65; b := a; RS(b);' + #10 +
@@ -505,7 +505,7 @@ begin
 {$IFNDEF VER200}
 {$IFNDEF VER200}
   T('var UInt64 to AnsiChar', 'var a: UInt64; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(Ord(b)); a := 18446744073709551615; b := a; RI(Ord(b)); a := 5000000000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 +
-    'end.', '#R:erException');
+    'end.', '1,255,0,65');
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
@@ -628,7 +628,7 @@ begin
     'end.', '0,65535,31072,65');
 {$ENDIF}
   T('var NativeInt to AnsiChar', 'var a: NativeInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 +
-    'end.', '#R:erException');
+    'end.', '0,255,96,65');
   T('var NativeInt to WideChar', 'var a: NativeInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 +
     'end.', '0,65535,31072,65');
   T('var NativeInt to string', 'var a: NativeInt; b: string;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RS(b); a := 2147483647; b := a; RS(b); a := -100000; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
@@ -914,7 +914,7 @@ begin
   T('var ByteBool to PChar', 'var a: ByteBool; b: PChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RS(b); a := False; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to PAnsiChar', 'var a: ByteBool; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RA(b); a := False; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to PWideChar', 'var a: ByteBool; b: PWideChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RW(b); a := False; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('var ByteBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var ByteBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: ByteBool; b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := a; RV(b); a := False; b := a; RV(b);' + #10 + 'end.', 'T,F');
   T('var ByteBool to TE', 'type TE = (e0, e1, e2); var a: ByteBool; b: TE;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Ord(b)); a := False; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -954,7 +954,7 @@ begin
   T('var WordBool to PChar', 'var a: WordBool; b: PChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RS(b); a := False; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WordBool to PAnsiChar', 'var a: WordBool; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RA(b); a := False; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WordBool to PWideChar', 'var a: WordBool; b: PWideChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RW(b); a := False; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('var WordBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var WordBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: WordBool; b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := a; RV(b); a := False; b := a; RV(b);' + #10 + 'end.', 'T,F');
   T('var WordBool to TE', 'type TE = (e0, e1, e2); var a: WordBool; b: TE;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Ord(b)); a := False; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -994,7 +994,7 @@ begin
   T('var LongBool to PChar', 'var a: LongBool; b: PChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RS(b); a := False; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var LongBool to PAnsiChar', 'var a: LongBool; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RA(b); a := False; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var LongBool to PWideChar', 'var a: LongBool; b: PWideChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RW(b); a := False; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('var LongBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var LongBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: LongBool; b: Variant;' + #10 + 'begin' + #10 +
     'a := True; b := a; RV(b); a := False; b := a; RV(b);' + #10 + 'end.', 'T,F');
   T('var LongBool to TE', 'type TE = (e0, e1, e2); var a: LongBool; b: TE;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Ord(b)); a := False; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1821,7 +1821,7 @@ begin
   T('byref ShortInt to Double', 'procedure P(var d: Double; const s: ShortInt); begin d := s; end; var a: ShortInt; b: Double;' + #10 + 'begin' + #10 + 'a := -128; P(b, a); RF(b); a := 127; P(b, a); RF(b); a := -3; P(b, a); RF(b);' +
     #10 + 'end.', '-128,127,-3');
   T('byref ShortInt to Char', 'procedure P(var d: Char; const s: ShortInt); begin d := s; end; var a: ShortInt; b: Char;' + #10 + 'begin' + #10 +
-    'a := -128; P(b, a); RI(Ord(b)); a := 127; P(b, a); RI(Ord(b)); a := -3; P(b, a); RI(Ord(b));' + #10 + 'end.', '#R:erException');
+    'a := -128; P(b, a); RI(Ord(b)); a := 127; P(b, a); RI(Ord(b)); a := -3; P(b, a); RI(Ord(b));' + #10 + 'end.', '128,127,253');
   T('byref ShortInt to string', 'procedure P(var d: string; const s: ShortInt); begin d := s; end; var a: ShortInt; b: string;' + #10 + 'begin' + #10 + 'a := -128; P(b, a); RS(b); a := 127; P(b, a); RS(b); a := -3; P(b, a); RS(b);' +
     #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref ShortInt to WideString', 'procedure P(var d: WideString; const s: ShortInt); begin d := s; end; var a: ShortInt; b: WideString;' + #10 + 'begin' + #10 +
@@ -1856,7 +1856,7 @@ begin
   T('byref SmallInt to Double', 'procedure P(var d: Double; const s: SmallInt); begin d := s; end; var a: SmallInt; b: Double;' + #10 + 'begin' + #10 +
     'a := -32768; P(b, a); RF(b); a := 32767; P(b, a); RF(b); a := -300; P(b, a); RF(b); a := 65; P(b, a); RF(b);' + #10 + 'end.', '-32768,32767,-300,65');
   T('byref SmallInt to Char', 'procedure P(var d: Char; const s: SmallInt); begin d := s; end; var a: SmallInt; b: Char;' + #10 + 'begin' + #10 +
-    'a := -32768; P(b, a); RI(Ord(b)); a := 32767; P(b, a); RI(Ord(b)); a := -300; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '#R:erException');
+    'a := -32768; P(b, a); RI(Ord(b)); a := 32767; P(b, a); RI(Ord(b)); a := -300; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '32768,32767,65236,65');
   T('byref SmallInt to string', 'procedure P(var d: string; const s: SmallInt); begin d := s; end; var a: SmallInt; b: string;' + #10 + 'begin' + #10 +
     'a := -32768; P(b, a); RS(b); a := 32767; P(b, a); RS(b); a := -300; P(b, a); RS(b); a := 65; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref SmallInt to WideString', 'procedure P(var d: WideString; const s: SmallInt); begin d := s; end; var a: SmallInt; b: WideString;' + #10 + 'begin' + #10 +
@@ -1941,7 +1941,7 @@ begin
     'a := -9223372036854775808; P(b, a); RI(Ord(b)); a := 9223372036854775807; P(b, a); RI(Ord(b)); a := 5000000000; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '0,65535,61952,65');
 {$ENDIF}
   T('byref Int64 to AnsiChar', 'procedure P(var d: AnsiChar; const s: Int64); begin d := s; end; var a: Int64; b: AnsiChar;' + #10 + 'begin' + #10 +
-    'a := -9223372036854775808; P(b, a); RI(Ord(b)); a := 9223372036854775807; P(b, a); RI(Ord(b)); a := 5000000000; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '#R:erException');
+    'a := -9223372036854775808; P(b, a); RI(Ord(b)); a := 9223372036854775807; P(b, a); RI(Ord(b)); a := 5000000000; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '0,255,0,65');
   T('byref Int64 to WideChar', 'procedure P(var d: WideChar; const s: Int64); begin d := s; end; var a: Int64; b: WideChar;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; P(b, a); RI(Ord(b)); a := 9223372036854775807; P(b, a); RI(Ord(b)); a := 5000000000; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '0,65535,61952,65');
   T('byref Int64 to string', 'procedure P(var d: string; const s: Int64); begin d := s; end; var a: Int64; b: string;' + #10 + 'begin' + #10 +
@@ -2159,7 +2159,7 @@ begin
   T('byref ByteBool to Char', 'procedure P(var d: Char; const s: ByteBool); begin d := s; end; var a: ByteBool; b: Char;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(Ord(b)); a := False; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref ByteBool to string', 'procedure P(var d: string; const s: ByteBool); begin d := s; end; var a: ByteBool; b: string;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RS(b); a := False; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref ByteBool to WideString', 'procedure P(var d: WideString; const s: ByteBool); begin d := s; end; var a: ByteBool; b: WideString;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RW(b); a := False; P(b, a); RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:64');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('byref ByteBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('byref ByteBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: ByteBool); begin d := s; end; var a: ' +
     'ByteBool; b: Variant;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RV(b); a := False; P(b, a); RV(b);' + #10 + 'end.', 'T,F');
   T('byref WordBool to Byte', 'procedure P(var d: Byte; const s: WordBool); begin d := s; end; var a: WordBool; b: Byte;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);' + #10 + 'end.', '1,0');
@@ -2171,7 +2171,7 @@ begin
   T('byref WordBool to Char', 'procedure P(var d: Char; const s: WordBool); begin d := s; end; var a: WordBool; b: Char;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(Ord(b)); a := False; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref WordBool to string', 'procedure P(var d: string; const s: WordBool); begin d := s; end; var a: WordBool; b: string;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RS(b); a := False; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref WordBool to WideString', 'procedure P(var d: WideString; const s: WordBool); begin d := s; end; var a: WordBool; b: WideString;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RW(b); a := False; P(b, a); RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:64');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('byref WordBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('byref WordBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: WordBool); begin d := s; end; var a: ' +
     'WordBool; b: Variant;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RV(b); a := False; P(b, a); RV(b);' + #10 + 'end.', 'T,F');
   T('byref LongBool to Byte', 'procedure P(var d: Byte; const s: LongBool); begin d := s; end; var a: LongBool; b: Byte;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);' + #10 + 'end.', '1,0');
@@ -2180,7 +2180,7 @@ begin
   T('byref LongBool to Char', 'procedure P(var d: Char; const s: LongBool); begin d := s; end; var a: LongBool; b: Char;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(Ord(b)); a := False; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref LongBool to string', 'procedure P(var d: string; const s: LongBool); begin d := s; end; var a: LongBool; b: string;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RS(b); a := False; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref LongBool to WideString', 'procedure P(var d: WideString; const s: LongBool); begin d := s; end; var a: LongBool; b: WideString;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RW(b); a := False; P(b, a); RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:64');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('byref LongBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('byref LongBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: LongBool); begin d := s; end; var a: ' +
     'LongBool; b: Variant;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RV(b); a := False; P(b, a); RV(b);' + #10 + 'end.', 'T,F');
   T('byref Char to Byte', 'procedure P(var d: Byte; const s: Char); begin d := s; end; var a: Char; b: Byte;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:54');
@@ -2577,7 +2577,7 @@ begin
     'a := -2147483648; RI(Ord(F(a))); a := 2147483647; RI(Ord(F(a))); a := -100000; RI(Ord(F(a))); a := 65; RI(Ord(F(a)));' + #10 + 'end.', '0,65535,31072,65');
 {$ENDIF}
   T('param Integer to AnsiChar', 'function F(s: Integer): AnsiChar; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 +
-    'a := -2147483648; RI(Ord(F(a))); a := 2147483647; RI(Ord(F(a))); a := -100000; RI(Ord(F(a))); a := 65; RI(Ord(F(a)));' + #10 + 'end.', '#R:erException');
+    'a := -2147483648; RI(Ord(F(a))); a := 2147483647; RI(Ord(F(a))); a := -100000; RI(Ord(F(a))); a := 65; RI(Ord(F(a)));' + #10 + 'end.', '0,255,96,65');
   T('param Integer to WideChar', 'function F(s: Integer): WideChar; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 +
     'a := -2147483648; RI(Ord(F(a))); a := 2147483647; RI(Ord(F(a))); a := -100000; RI(Ord(F(a))); a := 65; RI(Ord(F(a)));' + #10 + 'end.', '0,65535,31072,65');
   T('param Integer to string', 'function F(s: Integer): string; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RS(F(a)); a := 2147483647; RS(F(a)); a := -100000; RS(F(a)); a := 65; RS(F(a));' + #10 +
@@ -2715,19 +2715,19 @@ begin
   T('param ByteBool to Integer', 'function F(s: ByteBool): Integer; begin Result := s; end; var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RI(F(a)); a := False; RI(F(a));' + #10 + 'end.', '1,0');
   T('param ByteBool to Double', 'function F(s: ByteBool): Double; begin Result := s; end; var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RF(F(a)); a := False; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param ByteBool to string', 'function F(s: ByteBool): string; begin Result := s; end; var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RS(F(a)); a := False; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('param ByteBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('param ByteBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: ByteBool): Variant; begin Result := s; end; var a: ByteBool;' + #10 + 'begin' +
     #10 + 'a := True; RV(F(a)); a := False; RV(F(a));' + #10 + 'end.', 'T,F');
   T('param WordBool to Integer', 'function F(s: WordBool): Integer; begin Result := s; end; var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RI(F(a)); a := False; RI(F(a));' + #10 + 'end.', '1,0');
   T('param WordBool to Double', 'function F(s: WordBool): Double; begin Result := s; end; var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RF(F(a)); a := False; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param WordBool to string', 'function F(s: WordBool): string; begin Result := s; end; var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RS(F(a)); a := False; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('param WordBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('param WordBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: WordBool): Variant; begin Result := s; end; var a: WordBool;' + #10 + 'begin' +
     #10 + 'a := True; RV(F(a)); a := False; RV(F(a));' + #10 + 'end.', 'T,F');
   T('param LongBool to Integer', 'function F(s: LongBool): Integer; begin Result := s; end; var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RI(F(a)); a := False; RI(F(a));' + #10 + 'end.', '1,0');
   T('param LongBool to Double', 'function F(s: LongBool): Double; begin Result := s; end; var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RF(F(a)); a := False; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param LongBool to string', 'function F(s: LongBool): string; begin Result := s; end; var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RS(F(a)); a := False; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('param LongBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('param LongBool to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: LongBool): Variant; begin Result := s; end; var a: LongBool;' + #10 + 'begin' +
     #10 + 'a := True; RV(F(a)); a := False; RV(F(a));' + #10 + 'end.', 'T,F');
   T('param Char to Integer', 'function F(s: Char): Integer; begin Result := s; end; var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RI(F(a)); a := #122; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:48');

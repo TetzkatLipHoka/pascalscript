@@ -62,11 +62,7 @@ for lt in NUMS:
                 check = ' '.join(f'a := {x}; b := {y}; RB((a / b) = (a div b));' for x, y in pairs(lt, rt, op))
                 TESTS.append(S(f'int slash {lt} {rt}', check, decl, want=','.join('T' * len(pairs(lt, rt, op))), guard=g))
                 continue
-            if (lt, op, rt) == ('Single', '/', 'Currency'):
-                TESTS.append(A(f'vv {lt} {op} {rt}', vv, decl, guard=['!CPUX64'] + (g or [])))
-                TESTS.append(A(f'vv {lt} {op} {rt} Win64', vv, decl, guard=['CPUX64'] + (g or []), known=REASONS['single-cur']))
-            else:
-                TESTS.append(A(f'vv {lt} {op} {rt}', vv, decl, guard=g))
+            TESTS.append(A(f'vv {lt} {op} {rt}', vv, decl, guard=g))
             if 'NativeInt' in (lt, rt):
                 continue  # at a variable it is the Integer or the Int64 of the platform, folded the same as they
             # no such operator for a real: one folded case says enough

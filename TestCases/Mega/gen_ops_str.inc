@@ -391,10 +391,10 @@ begin
   T('AnsiChar xor self', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a xor a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('AnsiChar shl self', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a shl a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('AnsiChar shr self', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a shr a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
-  T('AnsiChar + Integer', 'var a: AnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(a + b);' + #10 + 'end.', '#R:erException');
+  T('AnsiChar + Integer', 'var a: AnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(a + b);' + #10 + 'end.', 'aA');
   T('Integer + AnsiChar', 'var a: AnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('AnsiChar = Integer', 'var a: AnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
-  T('AnsiChar + Int64', 'var a: AnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(a + b);' + #10 + 'end.', '#R:erException');
+  T('AnsiChar + Int64', 'var a: AnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(a + b);' + #10 + 'end.', 'aA');
 end;
 procedure GenSec_ops_str_350;
 begin
@@ -1001,10 +1001,10 @@ begin
   T('AnsiString xor self', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a xor a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('AnsiString shl self', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a shl a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('AnsiString shr self', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a shr a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
-  T('AnsiString + Integer', 'var a: AnsiString; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', '#R:erException');
+  T('AnsiString + Integer', 'var a: AnsiString; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', 'abA');
   T('Integer + AnsiString', 'var a: AnsiString; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('AnsiString = Integer', 'var a: AnsiString; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
-  T('AnsiString + Int64', 'var a: AnsiString; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', '#R:erException');
+  T('AnsiString + Int64', 'var a: AnsiString; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', 'abA');
   T('Int64 + AnsiString', 'var a: AnsiString; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('AnsiString = Int64', 'var a: AnsiString; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('AnsiString + Double', 'var a: AnsiString; b: Double;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 1.5; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -1812,10 +1812,10 @@ begin
   T('PAnsiChar xor self', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a xor a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('PAnsiChar shl self', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a shl a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('PAnsiChar shr self', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a shr a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
-  T('PAnsiChar + Integer', 'var a: PAnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', '#R:erException');
+  T('PAnsiChar + Integer', 'var a: PAnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', 'abA');
   T('Integer + PAnsiChar', 'var a: PAnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('PAnsiChar = Integer', 'var a: PAnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
-  T('PAnsiChar + Int64', 'var a: PAnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', '#R:erException');
+  T('PAnsiChar + Int64', 'var a: PAnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', 'abA');
   T('Int64 + PAnsiChar', 'var a: PAnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('PAnsiChar = Int64', 'var a: PAnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('PAnsiChar + Double', 'var a: PAnsiChar; b: Double;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 1.5; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -3222,7 +3222,7 @@ begin
   T('from string PChar', 'var s: PChar; x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; s := PChar(x); RS(s); x := ''def''; RS(x);' + #10 + 'end.', 'abc,def');
   T('index read PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''abc''; RI(Ord(s[0])); RI(Ord(s[2]));' + #10 + 'end.', '#C:ecSemicolonExpected@3:21');
   T('index end PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''abc''; RI(Ord(s[3]));' + #10 + 'end.', '#C:ecSemicolonExpected@3:21');
-  T('plus int PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''abc''; RS(s + 1);' + #10 + 'end.', '#R:erException');
+  T('plus int PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''abc''; RS(s + 1);' + #10 + 'end.', 'abc\01');
   T('nil PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := nil; RB(s = nil); RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
 {$IFDEF UNICODE}
   T('empty is PAnsiChar', 'var s: PAnsiChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -3254,9 +3254,9 @@ begin
   T('char param Char', 'function F(x: Char): Integer; begin Result := Ord(x); end; var c: Char;' + #10 + 'begin' + #10 + 'RI(F(''A'')); c := ''B''; RI(F(c));' + #10 + 'end.', '65,66');
   T('char arith AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := ''A''; RI(Ord(c) + 1); c := Chr(Ord(c) + 1); RI(Ord(c));' + #10 + 'end.', '66,66');
   T('char succ AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := ''A''; c := Succ(c); RI(Ord(c)); c := Pred(c); RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
-  K('BUG: the compiler takes Inc and Dec of an AnsiChar, Inc_ refuses it: erCouldNotCallProc'); T('char inc AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := ''A''; Inc(c); RI(Ord(c)); Dec(c); RI(Ord(c));' + #10 + 'end.', '66,65');
-  T('char from int AnsiChar', 'var c: AnsiChar; i: Integer;' + #10 + 'begin' + #10 + 'i := 65; c := i; RI(Ord(c));' + #10 + 'end.', '#R:erException');
-  T('char from lit int AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := 65; RI(Ord(c));' + #10 + 'end.', '#R:erException');
+  T('char inc AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := ''A''; Inc(c); RI(Ord(c)); Dec(c); RI(Ord(c));' + #10 + 'end.', '66,65');
+  T('char from int AnsiChar', 'var c: AnsiChar; i: Integer;' + #10 + 'begin' + #10 + 'i := 65; c := i; RI(Ord(c));' + #10 + 'end.', '65');
+  T('char from lit int AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := 65; RI(Ord(c));' + #10 + 'end.', '65');
   T('char from long AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := ''xy''; RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:10');
   T('char from empty AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := ''''; RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('char case AnsiChar', 'var c: AnsiChar;' + #10 + 'begin' + #10 + 'c := ''b''; case c of ''a'': RN(''a''); ''b'': RN(''b''); else RN(''z''); end;' + #10 + 'end.', 'b');

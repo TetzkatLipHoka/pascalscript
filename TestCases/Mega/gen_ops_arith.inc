@@ -4,17 +4,17 @@ begin
   Section('ops_arith', nil, nil);
   T('vv Byte + Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a + b); a := 255; b := 7; RI(a + b); a := 7; b := 255; RI(a + b); a := 1; b := 255; RI(a + b);' + #10 + 'end.', '8,262,262,256');
   T('cc0 Byte + Byte', 'begin' + #10 + 'RI(Byte(1) + Byte(7));' + #10 + 'end.', '8');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte + Byte', 'begin' + #10 + 'RI(Byte(255) + Byte(7));' + #10 + 'end.', '262');
+  T('cc1 Byte + Byte', 'begin' + #10 + 'RI(Byte(255) + Byte(7));' + #10 + 'end.', '262');
   T('vc Byte + Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + Byte(7));' + #10 + 'end.', '262');
   T('cv Byte + Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Byte(255) + b);' + #10 + 'end.', '262');
   T('vv Byte - Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a - b); a := 255; b := 7; RI(a - b); a := 7; b := 255; RI(a - b); a := 1; b := 255; RI(a - b);' + #10 + 'end.', '-6,248,-248,-254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte - Byte', 'begin' + #10 + 'RI(Byte(1) - Byte(7));' + #10 + 'end.', '-6');
+  T('cc0 Byte - Byte', 'begin' + #10 + 'RI(Byte(1) - Byte(7));' + #10 + 'end.', '-6');
   T('cc1 Byte - Byte', 'begin' + #10 + 'RI(Byte(255) - Byte(7));' + #10 + 'end.', '248');
   T('vc Byte - Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - Byte(7));' + #10 + 'end.', '248');
   T('cv Byte - Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Byte(255) - b);' + #10 + 'end.', '248');
   T('vv Byte * Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a * b); a := 255; b := 7; RI(a * b); a := 7; b := 255; RI(a * b); a := 1; b := 255; RI(a * b);' + #10 + 'end.', '7,1785,1785,255');
   T('cc0 Byte * Byte', 'begin' + #10 + 'RI(Byte(1) * Byte(7));' + #10 + 'end.', '7');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * Byte', 'begin' + #10 + 'RI(Byte(255) * Byte(7));' + #10 + 'end.', '1785');
+  T('cc1 Byte * Byte', 'begin' + #10 + 'RI(Byte(255) * Byte(7));' + #10 + 'end.', '1785');
   T('vc Byte * Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * Byte(7));' + #10 + 'end.', '1785');
   T('cv Byte * Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Byte(255) * b);' + #10 + 'end.', '1785');
   T('int slash Byte Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RB((a / b) = (a div b)); a := 255; b := 7; RB((a / b) = (a div b)); a := 7; b := 7; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
@@ -40,8 +40,8 @@ begin
   T('vv Byte xor Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a xor b); a := 255; b := 7; RI(a xor b); a := 7; b := 255; RI(a xor b); a := 1; b := 255; RI(a xor b);' + #10 + 'end.', '6,248,248,254');
   T('cc0 Byte xor Byte', 'begin' + #10 + 'RI(Byte(1) xor Byte(7));' + #10 + 'end.', '6');
   T('cc1 Byte xor Byte', 'begin' + #10 + 'RI(Byte(255) xor Byte(7));' + #10 + 'end.', '248');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl Byte', 'begin' + #10 + 'RI(Byte(255) shl Byte(1));' + #10 + 'end.', '510');
+  T('vv Byte shl Byte', 'var a: Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('cc0 Byte shl Byte', 'begin' + #10 + 'RI(Byte(255) shl Byte(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl Byte', 'begin' + #10 + 'RI(Byte(1) shl Byte(3));' + #10 + 'end.', '8');
   T('vc Byte shl Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Byte(3));' + #10 + 'end.', '8');
   T('cv Byte shl Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -74,27 +74,27 @@ begin
   T('cc0 Byte >= Byte', 'begin' + #10 + 'RB(Byte(1) >= Byte(7));' + #10 + 'end.', 'F');
   T('cc1 Byte >= Byte', 'begin' + #10 + 'RB(Byte(255) >= Byte(7));' + #10 + 'end.', 'T');
   T('vv Byte + ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a + b); a := 255; b := -3; RI(a + b); a := 7; b := 127; RI(a + b); a := 1; b := 127; RI(a + b);' + #10 + 'end.', '-2,252,134,128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte + ShortInt', 'begin' + #10 + 'RI(Byte(1) + ShortInt(-3));' + #10 + 'end.', '-2');
+  T('cc0 Byte + ShortInt', 'begin' + #10 + 'RI(Byte(1) + ShortInt(-3));' + #10 + 'end.', '-2');
   T('cc1 Byte + ShortInt', 'begin' + #10 + 'RI(Byte(255) + ShortInt(-3));' + #10 + 'end.', '252');
   T('vc Byte + ShortInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + ShortInt(-3));' + #10 + 'end.', '252');
   T('cv Byte + ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Byte(255) + b);' + #10 + 'end.', '252');
   T('vv Byte - ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a - b); a := 255; b := -3; RI(a - b); a := 7; b := 127; RI(a - b); a := 1; b := 127; RI(a - b);' + #10 + 'end.', '4,258,-120,-126');
   T('cc0 Byte - ShortInt', 'begin' + #10 + 'RI(Byte(1) - ShortInt(-3));' + #10 + 'end.', '4');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte - ShortInt', 'begin' + #10 + 'RI(Byte(255) - ShortInt(-3));' + #10 + 'end.', '258');
+  T('cc1 Byte - ShortInt', 'begin' + #10 + 'RI(Byte(255) - ShortInt(-3));' + #10 + 'end.', '258');
   T('vc Byte - ShortInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - ShortInt(-3));' + #10 + 'end.', '258');
   T('cv Byte - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Byte(255) - b);' + #10 + 'end.', '258');
 end;
 procedure GenSec_ops_arith_75;
 begin
   T('vv Byte * ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a * b); a := 255; b := -3; RI(a * b); a := 7; b := 127; RI(a * b); a := 1; b := 127; RI(a * b);' + #10 + 'end.', '-3,-765,889,127');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte * ShortInt', 'begin' + #10 + 'RI(Byte(1) * ShortInt(-3));' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * ShortInt', 'begin' + #10 + 'RI(Byte(255) * ShortInt(-3));' + #10 + 'end.', '-765');
+  T('cc0 Byte * ShortInt', 'begin' + #10 + 'RI(Byte(1) * ShortInt(-3));' + #10 + 'end.', '-3');
+  T('cc1 Byte * ShortInt', 'begin' + #10 + 'RI(Byte(255) * ShortInt(-3));' + #10 + 'end.', '-765');
   T('vc Byte * ShortInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * ShortInt(-3));' + #10 + 'end.', '-765');
   T('cv Byte * ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Byte(255) * b);' + #10 + 'end.', '-765');
   T('int slash Byte ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB((a / b) = (a div b)); a := 255; b := -3; RB((a / b) = (a div b)); a := 7; b := -3; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
   T('vv Byte div ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a div b); a := 255; b := -3; RI(a div b); a := 7; b := 127; RI(a div b); a := 1; b := 127; RI(a div b);' + #10 + 'end.', '0,-85,0,0');
   T('cc0 Byte div ShortInt', 'begin' + #10 + 'RI(Byte(1) div ShortInt(-3));' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte div ShortInt', 'begin' + #10 + 'RI(Byte(255) div ShortInt(-3));' + #10 + 'end.', '-85');
+  T('cc1 Byte div ShortInt', 'begin' + #10 + 'RI(Byte(255) div ShortInt(-3));' + #10 + 'end.', '-85');
   T('vc Byte div ShortInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a div ShortInt(-3));' + #10 + 'end.', '-85');
   T('cv Byte div ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Byte(255) div b);' + #10 + 'end.', '-85');
   T('vv Byte mod ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a mod b); a := 255; b := -3; RI(a mod b); a := 7; b := 127; RI(a mod b); a := 1; b := 127; RI(a mod b);' + #10 + 'end.', '1,0,7,1');
@@ -106,16 +106,16 @@ begin
   T('vc Byte and ShortInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a and ShortInt(-3));' + #10 + 'end.', '253');
   T('cv Byte and ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Byte(255) and b);' + #10 + 'end.', '253');
   T('vv Byte or ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a or b); a := 255; b := -3; RI(a or b); a := 7; b := 127; RI(a or b); a := 1; b := 127; RI(a or b);' + #10 + 'end.', '-3,-1,127,127');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte or ShortInt', 'begin' + #10 + 'RI(Byte(1) or ShortInt(-3));' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte or ShortInt', 'begin' + #10 + 'RI(Byte(255) or ShortInt(-3));' + #10 + 'end.', '-1');
+  T('cc0 Byte or ShortInt', 'begin' + #10 + 'RI(Byte(1) or ShortInt(-3));' + #10 + 'end.', '-3');
+  T('cc1 Byte or ShortInt', 'begin' + #10 + 'RI(Byte(255) or ShortInt(-3));' + #10 + 'end.', '-1');
   T('vv Byte xor ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a xor b); a := 255; b := -3; RI(a xor b); a := 7; b := 127; RI(a xor b); a := 1; b := 127; RI(a xor b);' + #10 + 'end.', '-4,-254,120,126');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte xor ShortInt', 'begin' + #10 + 'RI(Byte(1) xor ShortInt(-3));' + #10 + 'end.', '-4');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte xor ShortInt', 'begin' + #10 + 'RI(Byte(255) xor ShortInt(-3));' + #10 + 'end.', '-254');
+  T('cc0 Byte xor ShortInt', 'begin' + #10 + 'RI(Byte(1) xor ShortInt(-3));' + #10 + 'end.', '-4');
+  T('cc1 Byte xor ShortInt', 'begin' + #10 + 'RI(Byte(255) xor ShortInt(-3));' + #10 + 'end.', '-254');
 end;
 procedure GenSec_ops_arith_100;
 begin
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl ShortInt', 'begin' + #10 + 'RI(Byte(255) shl ShortInt(1));' + #10 + 'end.', '510');
+  T('vv Byte shl ShortInt', 'var a: Byte; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('cc0 Byte shl ShortInt', 'begin' + #10 + 'RI(Byte(255) shl ShortInt(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl ShortInt', 'begin' + #10 + 'RI(Byte(1) shl ShortInt(3));' + #10 + 'end.', '8');
   T('vc Byte shl ShortInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl ShortInt(3));' + #10 + 'end.', '8');
   T('cv Byte shl ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -148,18 +148,18 @@ begin
   T('cc0 Byte >= ShortInt', 'begin' + #10 + 'RB(Byte(1) >= ShortInt(-3));' + #10 + 'end.', 'T');
   T('cc1 Byte >= ShortInt', 'begin' + #10 + 'RB(Byte(255) >= ShortInt(-3));' + #10 + 'end.', 'T');
   T('vv Byte + Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a + b); a := 255; b := 300; RI(a + b); a := 7; b := 65535; RI(a + b); a := 1; b := 65535; RI(a + b);' + #10 + 'end.', '301,555,65542,65536');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte + Word', 'begin' + #10 + 'RI(Byte(1) + Word(300));' + #10 + 'end.', '301');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte + Word', 'begin' + #10 + 'RI(Byte(255) + Word(300));' + #10 + 'end.', '555');
+  T('cc0 Byte + Word', 'begin' + #10 + 'RI(Byte(1) + Word(300));' + #10 + 'end.', '301');
+  T('cc1 Byte + Word', 'begin' + #10 + 'RI(Byte(255) + Word(300));' + #10 + 'end.', '555');
   T('vc Byte + Word', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + Word(300));' + #10 + 'end.', '555');
   T('cv Byte + Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Byte(255) + b);' + #10 + 'end.', '555');
   T('vv Byte - Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a - b); a := 255; b := 300; RI(a - b); a := 7; b := 65535; RI(a - b); a := 1; b := 65535; RI(a - b);' + #10 + 'end.', '-299,-45,-65528,-65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte - Word', 'begin' + #10 + 'RI(Byte(1) - Word(300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte - Word', 'begin' + #10 + 'RI(Byte(255) - Word(300));' + #10 + 'end.', '-45');
+  T('cc0 Byte - Word', 'begin' + #10 + 'RI(Byte(1) - Word(300));' + #10 + 'end.', '-299');
+  T('cc1 Byte - Word', 'begin' + #10 + 'RI(Byte(255) - Word(300));' + #10 + 'end.', '-45');
   T('vc Byte - Word', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - Word(300));' + #10 + 'end.', '-45');
   T('cv Byte - Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Byte(255) - b);' + #10 + 'end.', '-45');
   T('vv Byte * Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a * b); a := 255; b := 300; RI(a * b); a := 7; b := 65535; RI(a * b); a := 1; b := 65535; RI(a * b);' + #10 + 'end.', '300,76500,458745,65535');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte * Word', 'begin' + #10 + 'RI(Byte(1) * Word(300));' + #10 + 'end.', '300');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * Word', 'begin' + #10 + 'RI(Byte(255) * Word(300));' + #10 + 'end.', '76500');
+  T('cc0 Byte * Word', 'begin' + #10 + 'RI(Byte(1) * Word(300));' + #10 + 'end.', '300');
+  T('cc1 Byte * Word', 'begin' + #10 + 'RI(Byte(255) * Word(300));' + #10 + 'end.', '76500');
   T('vc Byte * Word', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * Word(300));' + #10 + 'end.', '76500');
   T('cv Byte * Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Byte(255) * b);' + #10 + 'end.', '76500');
   T('int slash Byte Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RB((a / b) = (a div b)); a := 255; b := 300; RB((a / b) = (a div b)); a := 7; b := 300; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
@@ -180,13 +180,13 @@ begin
   T('vc Byte and Word', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a and Word(300));' + #10 + 'end.', '44');
   T('cv Byte and Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Byte(255) and b);' + #10 + 'end.', '44');
   T('vv Byte or Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a or b); a := 255; b := 300; RI(a or b); a := 7; b := 65535; RI(a or b); a := 1; b := 65535; RI(a or b);' + #10 + 'end.', '301,511,65535,65535');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte or Word', 'begin' + #10 + 'RI(Byte(1) or Word(300));' + #10 + 'end.', '301');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte or Word', 'begin' + #10 + 'RI(Byte(255) or Word(300));' + #10 + 'end.', '511');
+  T('cc0 Byte or Word', 'begin' + #10 + 'RI(Byte(1) or Word(300));' + #10 + 'end.', '301');
+  T('cc1 Byte or Word', 'begin' + #10 + 'RI(Byte(255) or Word(300));' + #10 + 'end.', '511');
   T('vv Byte xor Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a xor b); a := 255; b := 300; RI(a xor b); a := 7; b := 65535; RI(a xor b); a := 1; b := 65535; RI(a xor b);' + #10 + 'end.', '301,467,65528,65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte xor Word', 'begin' + #10 + 'RI(Byte(1) xor Word(300));' + #10 + 'end.', '301');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte xor Word', 'begin' + #10 + 'RI(Byte(255) xor Word(300));' + #10 + 'end.', '467');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl Word', 'begin' + #10 + 'RI(Byte(255) shl Word(1));' + #10 + 'end.', '510');
+  T('cc0 Byte xor Word', 'begin' + #10 + 'RI(Byte(1) xor Word(300));' + #10 + 'end.', '301');
+  T('cc1 Byte xor Word', 'begin' + #10 + 'RI(Byte(255) xor Word(300));' + #10 + 'end.', '467');
+  T('vv Byte shl Word', 'var a: Byte; b: Word;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('cc0 Byte shl Word', 'begin' + #10 + 'RI(Byte(255) shl Word(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl Word', 'begin' + #10 + 'RI(Byte(1) shl Word(3));' + #10 + 'end.', '8');
   T('vc Byte shl Word', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Word(3));' + #10 + 'end.', '8');
   T('cv Byte shl Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -219,21 +219,21 @@ begin
   T('cc0 Byte >= Word', 'begin' + #10 + 'RB(Byte(1) >= Word(300));' + #10 + 'end.', 'F');
   T('cc1 Byte >= Word', 'begin' + #10 + 'RB(Byte(255) >= Word(300));' + #10 + 'end.', 'F');
   T('vv Byte + SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a + b); a := 255; b := -300; RI(a + b); a := 7; b := 32767; RI(a + b); a := 1; b := 32767; RI(a + b);' + #10 + 'end.', '-299,-45,32774,32768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte + SmallInt', 'begin' + #10 + 'RI(Byte(1) + SmallInt(-300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte + SmallInt', 'begin' + #10 + 'RI(Byte(255) + SmallInt(-300));' + #10 + 'end.', '-45');
+  T('cc0 Byte + SmallInt', 'begin' + #10 + 'RI(Byte(1) + SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc1 Byte + SmallInt', 'begin' + #10 + 'RI(Byte(255) + SmallInt(-300));' + #10 + 'end.', '-45');
   T('vc Byte + SmallInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + SmallInt(-300));' + #10 + 'end.', '-45');
   T('cv Byte + SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Byte(255) + b);' + #10 + 'end.', '-45');
 end;
 procedure GenSec_ops_arith_200;
 begin
   T('vv Byte - SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a - b); a := 255; b := -300; RI(a - b); a := 7; b := 32767; RI(a - b); a := 1; b := 32767; RI(a - b);' + #10 + 'end.', '301,555,-32760,-32766');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte - SmallInt', 'begin' + #10 + 'RI(Byte(1) - SmallInt(-300));' + #10 + 'end.', '301');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte - SmallInt', 'begin' + #10 + 'RI(Byte(255) - SmallInt(-300));' + #10 + 'end.', '555');
+  T('cc0 Byte - SmallInt', 'begin' + #10 + 'RI(Byte(1) - SmallInt(-300));' + #10 + 'end.', '301');
+  T('cc1 Byte - SmallInt', 'begin' + #10 + 'RI(Byte(255) - SmallInt(-300));' + #10 + 'end.', '555');
   T('vc Byte - SmallInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - SmallInt(-300));' + #10 + 'end.', '555');
   T('cv Byte - SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Byte(255) - b);' + #10 + 'end.', '555');
   T('vv Byte * SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a * b); a := 255; b := -300; RI(a * b); a := 7; b := 32767; RI(a * b); a := 1; b := 32767; RI(a * b);' + #10 + 'end.', '-300,-76500,229369,32767');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte * SmallInt', 'begin' + #10 + 'RI(Byte(1) * SmallInt(-300));' + #10 + 'end.', '-300');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * SmallInt', 'begin' + #10 + 'RI(Byte(255) * SmallInt(-300));' + #10 + 'end.', '-76500');
+  T('cc0 Byte * SmallInt', 'begin' + #10 + 'RI(Byte(1) * SmallInt(-300));' + #10 + 'end.', '-300');
+  T('cc1 Byte * SmallInt', 'begin' + #10 + 'RI(Byte(255) * SmallInt(-300));' + #10 + 'end.', '-76500');
   T('vc Byte * SmallInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * SmallInt(-300));' + #10 + 'end.', '-76500');
   T('cv Byte * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Byte(255) * b);' + #10 + 'end.', '-76500');
   T('int slash Byte SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RB((a / b) = (a div b)); a := 255; b := -300; RB((a / b) = (a div b)); a := 7; b := -300; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
@@ -254,13 +254,13 @@ begin
 end;
 procedure GenSec_ops_arith_225;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte or SmallInt', 'begin' + #10 + 'RI(Byte(1) or SmallInt(-300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte or SmallInt', 'begin' + #10 + 'RI(Byte(255) or SmallInt(-300));' + #10 + 'end.', '-257');
+  T('cc0 Byte or SmallInt', 'begin' + #10 + 'RI(Byte(1) or SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc1 Byte or SmallInt', 'begin' + #10 + 'RI(Byte(255) or SmallInt(-300));' + #10 + 'end.', '-257');
   T('vv Byte xor SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a xor b); a := 255; b := -300; RI(a xor b); a := 7; b := 32767; RI(a xor b); a := 1; b := 32767; RI(a xor b);' + #10 + 'end.', '-299,-469,32760,32766');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte xor SmallInt', 'begin' + #10 + 'RI(Byte(1) xor SmallInt(-300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte xor SmallInt', 'begin' + #10 + 'RI(Byte(255) xor SmallInt(-300));' + #10 + 'end.', '-469');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl SmallInt', 'begin' + #10 + 'RI(Byte(255) shl SmallInt(1));' + #10 + 'end.', '510');
+  T('cc0 Byte xor SmallInt', 'begin' + #10 + 'RI(Byte(1) xor SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc1 Byte xor SmallInt', 'begin' + #10 + 'RI(Byte(255) xor SmallInt(-300));' + #10 + 'end.', '-469');
+  T('vv Byte shl SmallInt', 'var a: Byte; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('cc0 Byte shl SmallInt', 'begin' + #10 + 'RI(Byte(255) shl SmallInt(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl SmallInt', 'begin' + #10 + 'RI(Byte(1) shl SmallInt(3));' + #10 + 'end.', '8');
   T('vc Byte shl SmallInt', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl SmallInt(3));' + #10 + 'end.', '8');
   T('cv Byte shl SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -294,20 +294,20 @@ begin
   T('cc1 Byte >= SmallInt', 'begin' + #10 + 'RB(Byte(255) >= SmallInt(-300));' + #10 + 'end.', 'T');
   T('vv Byte + Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a + b); a := 255; b := 100000; RI(a + b); a := 7; b := 4294967295; RI(a + b); a := 1; b := 4294967295; RI(a + b);' + #10 +
     'end.', '100001,100255,6,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte + Cardinal', 'begin' + #10 + 'RI(Byte(1) + Cardinal(100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte + Cardinal', 'begin' + #10 + 'RI(Byte(255) + Cardinal(100000));' + #10 + 'end.', '100255');
+  T('cc0 Byte + Cardinal', 'begin' + #10 + 'RI(Byte(1) + Cardinal(100000));' + #10 + 'end.', '100001');
+  T('cc1 Byte + Cardinal', 'begin' + #10 + 'RI(Byte(255) + Cardinal(100000));' + #10 + 'end.', '100255');
   T('vc Byte + Cardinal', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + Cardinal(100000));' + #10 + 'end.', '100255');
   T('cv Byte + Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Byte(255) + b);' + #10 + 'end.', '100255');
   T('vv Byte - Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a - b); a := 255; b := 100000; RI(a - b); a := 7; b := 4294967295; RI(a - b); a := 1; b := 4294967295; RI(a - b);' + #10 +
     'end.', '4294867297,4294867551,8,2');
-  T('cc0 Byte - Cardinal', 'begin' + #10 + 'RI(Byte(1) - Cardinal(100000));' + #10 + 'end.', '97');
-  T('cc1 Byte - Cardinal', 'begin' + #10 + 'RI(Byte(255) - Cardinal(100000));' + #10 + 'end.', '95');
+  T('cc0 Byte - Cardinal', 'begin' + #10 + 'RI(Byte(1) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:30');
+  T('cc1 Byte - Cardinal', 'begin' + #10 + 'RI(Byte(255) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:32');
   T('vc Byte - Cardinal', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - Cardinal(100000));' + #10 + 'end.', '4294867551');
   T('cv Byte - Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Byte(255) - b);' + #10 + 'end.', '4294867551');
   T('vv Byte * Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a * b); a := 255; b := 100000; RI(a * b); a := 7; b := 4294967295; RI(a * b); a := 1; b := 4294967295; RI(a * b);' + #10 +
     'end.', '100000,25500000,4294967289,4294967295');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte * Cardinal', 'begin' + #10 + 'RI(Byte(1) * Cardinal(100000));' + #10 + 'end.', '100000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * Cardinal', 'begin' + #10 + 'RI(Byte(255) * Cardinal(100000));' + #10 + 'end.', '25500000');
+  T('cc0 Byte * Cardinal', 'begin' + #10 + 'RI(Byte(1) * Cardinal(100000));' + #10 + 'end.', '100000');
+  T('cc1 Byte * Cardinal', 'begin' + #10 + 'RI(Byte(255) * Cardinal(100000));' + #10 + 'end.', '25500000');
   T('vc Byte * Cardinal', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * Cardinal(100000));' + #10 + 'end.', '25500000');
   T('cv Byte * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Byte(255) * b);' + #10 + 'end.', '25500000');
 end;
@@ -333,14 +333,14 @@ begin
   T('cv Byte and Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Byte(255) and b);' + #10 + 'end.', '160');
   T('vv Byte or Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a or b); a := 255; b := 100000; RI(a or b); a := 7; b := 4294967295; RI(a or b); a := 1; b := 4294967295; RI(a or b);' + #10 +
     'end.', '100001,100095,4294967295,4294967295');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte or Cardinal', 'begin' + #10 + 'RI(Byte(1) or Cardinal(100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte or Cardinal', 'begin' + #10 + 'RI(Byte(255) or Cardinal(100000));' + #10 + 'end.', '100095');
+  T('cc0 Byte or Cardinal', 'begin' + #10 + 'RI(Byte(1) or Cardinal(100000));' + #10 + 'end.', '100001');
+  T('cc1 Byte or Cardinal', 'begin' + #10 + 'RI(Byte(255) or Cardinal(100000));' + #10 + 'end.', '100095');
   T('vv Byte xor Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a xor b); a := 255; b := 100000; RI(a xor b); a := 7; b := 4294967295; RI(a xor b); a := 1; b := 4294967295; RI(a xor b);' +
     #10 + 'end.', '100001,99935,4294967288,4294967294');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte xor Cardinal', 'begin' + #10 + 'RI(Byte(1) xor Cardinal(100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte xor Cardinal', 'begin' + #10 + 'RI(Byte(255) xor Cardinal(100000));' + #10 + 'end.', '99935');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl Cardinal', 'begin' + #10 + 'RI(Byte(255) shl Cardinal(1));' + #10 + 'end.', '510');
+  T('cc0 Byte xor Cardinal', 'begin' + #10 + 'RI(Byte(1) xor Cardinal(100000));' + #10 + 'end.', '100001');
+  T('cc1 Byte xor Cardinal', 'begin' + #10 + 'RI(Byte(255) xor Cardinal(100000));' + #10 + 'end.', '99935');
+  T('vv Byte shl Cardinal', 'var a: Byte; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('cc0 Byte shl Cardinal', 'begin' + #10 + 'RI(Byte(255) shl Cardinal(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl Cardinal', 'begin' + #10 + 'RI(Byte(1) shl Cardinal(3));' + #10 + 'end.', '8');
   T('vc Byte shl Cardinal', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Cardinal(3));' + #10 + 'end.', '8');
   T('cv Byte shl Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -383,20 +383,20 @@ procedure GenSec_ops_arith_325;
 begin
   T('vv Byte + Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a + b); a := 255; b := -100000; RI(a + b); a := 7; b := 2147483647; RI(a + b); a := 1; b := 2147483647; RI(a + b);' + #10 +
     'end.', '-99999,-99745,-2147483642,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte + Integer', 'begin' + #10 + 'RI(Byte(1) + Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte + Integer', 'begin' + #10 + 'RI(Byte(255) + Integer(-100000));' + #10 + 'end.', '-99745');
+  T('cc0 Byte + Integer', 'begin' + #10 + 'RI(Byte(1) + Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Byte + Integer', 'begin' + #10 + 'RI(Byte(255) + Integer(-100000));' + #10 + 'end.', '-99745');
   T('vc Byte + Integer', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + Integer(-100000));' + #10 + 'end.', '-99745');
   T('cv Byte + Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Byte(255) + b);' + #10 + 'end.', '-99745');
   T('vv Byte - Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a - b); a := 255; b := -100000; RI(a - b); a := 7; b := 2147483647; RI(a - b); a := 1; b := 2147483647; RI(a - b);' + #10 +
     'end.', '100001,100255,-2147483640,-2147483646');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte - Integer', 'begin' + #10 + 'RI(Byte(1) - Integer(-100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte - Integer', 'begin' + #10 + 'RI(Byte(255) - Integer(-100000));' + #10 + 'end.', '100255');
+  T('cc0 Byte - Integer', 'begin' + #10 + 'RI(Byte(1) - Integer(-100000));' + #10 + 'end.', '100001');
+  T('cc1 Byte - Integer', 'begin' + #10 + 'RI(Byte(255) - Integer(-100000));' + #10 + 'end.', '100255');
   T('vc Byte - Integer', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - Integer(-100000));' + #10 + 'end.', '100255');
   T('cv Byte - Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Byte(255) - b);' + #10 + 'end.', '100255');
   T('vv Byte * Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a * b); a := 255; b := -100000; RI(a * b); a := 7; b := 2147483647; RI(a * b); a := 1; b := 2147483647; RI(a * b);' + #10 +
     'end.', '-100000,-25500000,2147483641,2147483647');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte * Integer', 'begin' + #10 + 'RI(Byte(1) * Integer(-100000));' + #10 + 'end.', '-100000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * Integer', 'begin' + #10 + 'RI(Byte(255) * Integer(-100000));' + #10 + 'end.', '-25500000');
+  T('cc0 Byte * Integer', 'begin' + #10 + 'RI(Byte(1) * Integer(-100000));' + #10 + 'end.', '-100000');
+  T('cc1 Byte * Integer', 'begin' + #10 + 'RI(Byte(255) * Integer(-100000));' + #10 + 'end.', '-25500000');
   T('vc Byte * Integer', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * Integer(-100000));' + #10 + 'end.', '-25500000');
   T('cv Byte * Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Byte(255) * b);' + #10 + 'end.', '-25500000');
   T('int slash Byte Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RB((a / b) = (a div b)); a := 255; b := -100000; RB((a / b) = (a div b)); a := 7; b := -100000; RB((a / b) = (a div b));' + #10 +
@@ -422,14 +422,14 @@ begin
   T('cv Byte and Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Byte(255) and b);' + #10 + 'end.', '96');
   T('vv Byte or Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a or b); a := 255; b := -100000; RI(a or b); a := 7; b := 2147483647; RI(a or b); a := 1; b := 2147483647; RI(a or b);' + #10 +
     'end.', '-99999,-99841,2147483647,2147483647');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte or Integer', 'begin' + #10 + 'RI(Byte(1) or Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte or Integer', 'begin' + #10 + 'RI(Byte(255) or Integer(-100000));' + #10 + 'end.', '-99841');
+  T('cc0 Byte or Integer', 'begin' + #10 + 'RI(Byte(1) or Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Byte or Integer', 'begin' + #10 + 'RI(Byte(255) or Integer(-100000));' + #10 + 'end.', '-99841');
   T('vv Byte xor Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a xor b); a := 255; b := -100000; RI(a xor b); a := 7; b := 2147483647; RI(a xor b); a := 1; b := 2147483647; RI(a xor b);' +
     #10 + 'end.', '-99999,-99937,2147483640,2147483646');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte xor Integer', 'begin' + #10 + 'RI(Byte(1) xor Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte xor Integer', 'begin' + #10 + 'RI(Byte(255) xor Integer(-100000));' + #10 + 'end.', '-99937');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl Integer', 'begin' + #10 + 'RI(Byte(255) shl Integer(1));' + #10 + 'end.', '510');
+  T('cc0 Byte xor Integer', 'begin' + #10 + 'RI(Byte(1) xor Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Byte xor Integer', 'begin' + #10 + 'RI(Byte(255) xor Integer(-100000));' + #10 + 'end.', '-99937');
+  T('vv Byte shl Integer', 'var a: Byte; b: Integer;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('cc0 Byte shl Integer', 'begin' + #10 + 'RI(Byte(255) shl Integer(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl Integer', 'begin' + #10 + 'RI(Byte(1) shl Integer(3));' + #10 + 'end.', '8');
   T('vc Byte shl Integer', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Integer(3));' + #10 + 'end.', '8');
   T('cv Byte shl Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -469,14 +469,14 @@ begin
   T('cc1 Byte >= Integer', 'begin' + #10 + 'RB(Byte(255) >= Integer(-100000));' + #10 + 'end.', 'T');
   T('vv Byte + Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a + b); a := 255; b := 5000000000; RI(a + b); a := 7; b := 9223372036854775807; RI(a + b); a := 1; b := 9223372036854775807; RI(a + b);' + #10 + 'end.', '5000000001,5000000255,-9223372036854775802,-9223372036854775808');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte + Int64', 'begin' + #10 + 'RI(Byte(1) + Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte + Int64', 'begin' + #10 + 'RI(Byte(255) + Int64(5000000000));' + #10 + 'end.', '5000000255');
+  T('cc0 Byte + Int64', 'begin' + #10 + 'RI(Byte(1) + Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Byte + Int64', 'begin' + #10 + 'RI(Byte(255) + Int64(5000000000));' + #10 + 'end.', '5000000255');
   T('vc Byte + Int64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + Int64(5000000000));' + #10 + 'end.', '5000000255');
   T('cv Byte + Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) + b);' + #10 + 'end.', '5000000255');
   T('vv Byte - Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a - b); a := 255; b := 5000000000; RI(a - b); a := 7; b := 9223372036854775807; RI(a - b); a := 1; b := 9223372036854775807; RI(a - b);' + #10 + 'end.', '-4999999999,-4999999745,-9223372036854775800,-9223372036854775806');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte - Int64', 'begin' + #10 + 'RI(Byte(1) - Int64(5000000000));' + #10 + 'end.', '-4999999999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte - Int64', 'begin' + #10 + 'RI(Byte(255) - Int64(5000000000));' + #10 + 'end.', '-4999999745');
+  T('cc0 Byte - Int64', 'begin' + #10 + 'RI(Byte(1) - Int64(5000000000));' + #10 + 'end.', '-4999999999');
+  T('cc1 Byte - Int64', 'begin' + #10 + 'RI(Byte(255) - Int64(5000000000));' + #10 + 'end.', '-4999999745');
   T('vc Byte - Int64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - Int64(5000000000));' + #10 + 'end.', '-4999999745');
   T('cv Byte - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) - b);' + #10 + 'end.', '-4999999745');
 end;
@@ -484,8 +484,8 @@ procedure GenSec_ops_arith_400;
 begin
   T('vv Byte * Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a * b); a := 255; b := 5000000000; RI(a * b); a := 7; b := 9223372036854775807; RI(a * b); a := 1; b := 9223372036854775807; RI(a * b);' + #10 + 'end.', '5000000000,1275000000000,9223372036854775801,9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte * Int64', 'begin' + #10 + 'RI(Byte(1) * Int64(5000000000));' + #10 + 'end.', '5000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * Int64', 'begin' + #10 + 'RI(Byte(255) * Int64(5000000000));' + #10 + 'end.', '1275000000000');
+  T('cc0 Byte * Int64', 'begin' + #10 + 'RI(Byte(1) * Int64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc1 Byte * Int64', 'begin' + #10 + 'RI(Byte(255) * Int64(5000000000));' + #10 + 'end.', '1275000000000');
   T('vc Byte * Int64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * Int64(5000000000));' + #10 + 'end.', '1275000000000');
   T('cv Byte * Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) * b);' + #10 + 'end.', '1275000000000');
   T('int slash Byte Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := 5000000000; RB((a / b) = (a div b)); a := 255; b := 5000000000; RB((a / b) = (a div b)); a := 7; b := 5000000000; RB((a / b) = (a div b));' +
@@ -508,17 +508,17 @@ begin
   T('cv Byte and Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) and b);' + #10 + 'end.', '0');
   T('vv Byte or Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a or b); a := 255; b := 5000000000; RI(a or b); a := 7; b := 9223372036854775807; RI(a or b); a := 1; b := 9223372036854775807; RI(a or b);' + #10 + 'end.', '5000000001,5000000255,9223372036854775807,9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte or Int64', 'begin' + #10 + 'RI(Byte(1) or Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte or Int64', 'begin' + #10 + 'RI(Byte(255) or Int64(5000000000));' + #10 + 'end.', '5000000255');
+  T('cc0 Byte or Int64', 'begin' + #10 + 'RI(Byte(1) or Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Byte or Int64', 'begin' + #10 + 'RI(Byte(255) or Int64(5000000000));' + #10 + 'end.', '5000000255');
   T('vv Byte xor Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a xor b); a := 255; b := 5000000000; RI(a xor b); a := 7; b := 9223372036854775807; RI(a xor b); a := 1; b := 9223372036854775807; RI(a xor b);' + #10 + 'end.', '5000000001,5000000255,9223372036854775800,9223372036854775806');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte xor Int64', 'begin' + #10 + 'RI(Byte(1) xor Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte xor Int64', 'begin' + #10 + 'RI(Byte(255) xor Int64(5000000000));' + #10 + 'end.', '5000000255');
+  T('cc0 Byte xor Int64', 'begin' + #10 + 'RI(Byte(1) xor Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Byte xor Int64', 'begin' + #10 + 'RI(Byte(255) xor Int64(5000000000));' + #10 + 'end.', '5000000255');
 end;
 procedure GenSec_ops_arith_425;
 begin
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl Int64', 'begin' + #10 + 'RI(Byte(255) shl Int64(1));' + #10 + 'end.', '510');
+  T('vv Byte shl Int64', 'var a: Byte; b: Int64;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('cc0 Byte shl Int64', 'begin' + #10 + 'RI(Byte(255) shl Int64(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl Int64', 'begin' + #10 + 'RI(Byte(1) shl Int64(3));' + #10 + 'end.', '8');
   T('vc Byte shl Int64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Int64(3));' + #10 + 'end.', '8');
   T('cv Byte shl Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -564,8 +564,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte + UInt64', 'begin' + #10 + 'RI(Byte(1) + UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte + UInt64', 'begin' + #10 + 'RI(Byte(255) + UInt64(5000000000));' + #10 + 'end.', '5000000255');
+  T('cc0 Byte + UInt64', 'begin' + #10 + 'RI(Byte(1) + UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Byte + UInt64', 'begin' + #10 + 'RI(Byte(255) + UInt64(5000000000));' + #10 + 'end.', '5000000255');
   T('vc Byte + UInt64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a + UInt64(5000000000));' + #10 + 'end.', '5000000255');
   T('cv Byte + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) + b);' + #10 + 'end.', '5000000255');
 {$IFNDEF VER150}
@@ -576,8 +576,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  T('cc0 Byte - UInt64', 'begin' + #10 + 'RI(Byte(1) - UInt64(5000000000));' + #10 + 'end.', '1');
-  T('cc1 Byte - UInt64', 'begin' + #10 + 'RI(Byte(255) - UInt64(5000000000));' + #10 + 'end.', '255');
+  T('cc0 Byte - UInt64', 'begin' + #10 + 'RI(Byte(1) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:32');
+  T('cc1 Byte - UInt64', 'begin' + #10 + 'RI(Byte(255) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:34');
   T('vc Byte - UInt64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a - UInt64(5000000000));' + #10 + 'end.', '-4999999745');
   T('cv Byte - UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) - b);' + #10 + 'end.', '-4999999745');
 {$IFNDEF VER150}
@@ -588,8 +588,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte * UInt64', 'begin' + #10 + 'RI(Byte(1) * UInt64(5000000000));' + #10 + 'end.', '5000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte * UInt64', 'begin' + #10 + 'RI(Byte(255) * UInt64(5000000000));' + #10 + 'end.', '1275000000000');
+  T('cc0 Byte * UInt64', 'begin' + #10 + 'RI(Byte(1) * UInt64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc1 Byte * UInt64', 'begin' + #10 + 'RI(Byte(255) * UInt64(5000000000));' + #10 + 'end.', '1275000000000');
   T('vc Byte * UInt64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a * UInt64(5000000000));' + #10 + 'end.', '1275000000000');
   T('cv Byte * UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Byte(255) * b);' + #10 + 'end.', '1275000000000');
 {$IFNDEF VER150}
@@ -643,8 +643,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte or UInt64', 'begin' + #10 + 'RI(Byte(1) or UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte or UInt64', 'begin' + #10 + 'RI(Byte(255) or UInt64(5000000000));' + #10 + 'end.', '5000000255');
+  T('cc0 Byte or UInt64', 'begin' + #10 + 'RI(Byte(1) or UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Byte or UInt64', 'begin' + #10 + 'RI(Byte(255) or UInt64(5000000000));' + #10 + 'end.', '5000000255');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -653,14 +653,14 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte xor UInt64', 'begin' + #10 + 'RI(Byte(1) xor UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Byte xor UInt64', 'begin' + #10 + 'RI(Byte(255) xor UInt64(5000000000));' + #10 + 'end.', '5000000255');
+  T('cc0 Byte xor UInt64', 'begin' + #10 + 'RI(Byte(1) xor UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Byte xor UInt64', 'begin' + #10 + 'RI(Byte(255) xor UInt64(5000000000));' + #10 + 'end.', '5000000255');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl UInt64', 'var a: Byte; b: UInt64;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('vv Byte shl UInt64', 'var a: Byte; b: UInt64;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Byte shl UInt64', 'begin' + #10 + 'RI(Byte(255) shl UInt64(1));' + #10 + 'end.', '510');
+  T('cc0 Byte shl UInt64', 'begin' + #10 + 'RI(Byte(255) shl UInt64(1));' + #10 + 'end.', '510');
   T('cc1 Byte shl UInt64', 'begin' + #10 + 'RI(Byte(1) shl UInt64(3));' + #10 + 'end.', '8');
   T('vc Byte shl UInt64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl UInt64(3));' + #10 + 'end.', '8');
   T('cv Byte shl UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 3; RI(Byte(1) shl b);' + #10 + 'end.', '8');
@@ -759,7 +759,7 @@ begin
     #10 + 'end.', '-99999,-99841,2147483647,2147483647');
   T('vv Byte xor NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a xor b); a := 255; b := -100000; RI(a xor b); a := 7; b := 2147483647; RI(a xor b); a := 1; b := 2147483647; RI(a xor b);' +
     #10 + 'end.', '-99999,-99937,2147483640,2147483646');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('vv Byte shl NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
+  T('vv Byte shl NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 7; b := 31; RI(a shl b);' + #10 + 'end.', '510,8,2147483648');
   T('vv Byte shr NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 255; b := 1; RI(a shr b); a := 1; b := 3; RI(a shr b); a := 7; b := 31; RI(a shr b);' + #10 + 'end.', '127,0,0');
   T('vv Byte = NativeInt', 'var a: Byte; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RB(a = b); a := 255; b := -100000; RB(a = b); a := 7; b := 2147483647; RB(a = b); a := 1; b := 2147483647; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
@@ -1033,17 +1033,17 @@ begin
   T('cc1 Byte >= Currency', 'begin' + #10 + 'RB(Byte(200) >= Currency(0.25));' + #10 + 'end.', 'T');
   T('vv ShortInt + Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -128; b := 7; RI(a + b); a := 127; b := 7; RI(a + b); a := -3; b := 255; RI(a + b); a := -128; b := 255; RI(a + b);' + #10 + 'end.', '-121,134,252,127');
   T('cc0 ShortInt + Byte', 'begin' + #10 + 'RI(ShortInt(-128) + Byte(7));' + #10 + 'end.', '-121');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt + Byte', 'begin' + #10 + 'RI(ShortInt(127) + Byte(7));' + #10 + 'end.', '134');
+  T('cc1 ShortInt + Byte', 'begin' + #10 + 'RI(ShortInt(127) + Byte(7));' + #10 + 'end.', '134');
   T('vc ShortInt + Byte', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + Byte(7));' + #10 + 'end.', '134');
   T('cv ShortInt + Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(ShortInt(127) + b);' + #10 + 'end.', '134');
   T('vv ShortInt - Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -128; b := 7; RI(a - b); a := 127; b := 7; RI(a - b); a := -3; b := 255; RI(a - b); a := -128; b := 255; RI(a - b);' + #10 + 'end.', '-135,120,-258,-383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt - Byte', 'begin' + #10 + 'RI(ShortInt(-128) - Byte(7));' + #10 + 'end.', '-135');
+  T('cc0 ShortInt - Byte', 'begin' + #10 + 'RI(ShortInt(-128) - Byte(7));' + #10 + 'end.', '-135');
   T('cc1 ShortInt - Byte', 'begin' + #10 + 'RI(ShortInt(127) - Byte(7));' + #10 + 'end.', '120');
   T('vc ShortInt - Byte', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - Byte(7));' + #10 + 'end.', '120');
   T('cv ShortInt - Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(ShortInt(127) - b);' + #10 + 'end.', '120');
   T('vv ShortInt * Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -128; b := 7; RI(a * b); a := 127; b := 7; RI(a * b); a := -3; b := 255; RI(a * b); a := -128; b := 255; RI(a * b);' + #10 + 'end.', '-896,889,-765,-32640');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * Byte', 'begin' + #10 + 'RI(ShortInt(-128) * Byte(7));' + #10 + 'end.', '-896');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * Byte', 'begin' + #10 + 'RI(ShortInt(127) * Byte(7));' + #10 + 'end.', '889');
+  T('cc0 ShortInt * Byte', 'begin' + #10 + 'RI(ShortInt(-128) * Byte(7));' + #10 + 'end.', '-896');
+  T('cc1 ShortInt * Byte', 'begin' + #10 + 'RI(ShortInt(127) * Byte(7));' + #10 + 'end.', '889');
   T('vc ShortInt * Byte', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * Byte(7));' + #10 + 'end.', '889');
   T('cv ShortInt * Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(ShortInt(127) * b);' + #10 + 'end.', '889');
   T('int slash ShortInt Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -128; b := 7; RB((a / b) = (a div b)); a := 127; b := 7; RB((a / b) = (a div b)); a := -3; b := 7; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
@@ -1070,13 +1070,13 @@ begin
   T('cc0 ShortInt xor Byte', 'begin' + #10 + 'RI(ShortInt(-128) xor Byte(7));' + #10 + 'end.', '-121');
   T('cc1 ShortInt xor Byte', 'begin' + #10 + 'RI(ShortInt(127) xor Byte(7));' + #10 + 'end.', '120');
   T('vv ShortInt shl Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl Byte', 'begin' + #10 + 'RI(ShortInt(127) shl Byte(1));' + #10 + 'end.', '254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl Byte', 'begin' + #10 + 'RI(ShortInt(-128) shl Byte(3));' + #10 + 'end.', '-1024');
+  T('cc0 ShortInt shl Byte', 'begin' + #10 + 'RI(ShortInt(127) shl Byte(1));' + #10 + 'end.', '254');
+  T('cc1 ShortInt shl Byte', 'begin' + #10 + 'RI(ShortInt(-128) shl Byte(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl Byte', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl Byte(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
   T('cc0 ShortInt shr Byte', 'begin' + #10 + 'RI(ShortInt(127) shr Byte(1));' + #10 + 'end.', '63');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr Byte', 'begin' + #10 + 'RI(ShortInt(-128) shr Byte(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr Byte', 'begin' + #10 + 'RI(ShortInt(-128) shr Byte(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = Byte', 'var a: ShortInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -128; b := 7; RB(a = b); a := 127; b := 7; RB(a = b); a := -3; b := 255; RB(a = b); a := -128; b := 255; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = Byte', 'begin' + #10 + 'RB(ShortInt(-128) = Byte(7));' + #10 + 'end.', 'F');
   T('cc1 ShortInt = Byte', 'begin' + #10 + 'RB(ShortInt(127) = Byte(7));' + #10 + 'end.', 'F');
@@ -1103,7 +1103,7 @@ begin
   T('cc0 ShortInt >= Byte', 'begin' + #10 + 'RB(ShortInt(-128) >= Byte(7));' + #10 + 'end.', 'F');
   T('cc1 ShortInt >= Byte', 'begin' + #10 + 'RB(ShortInt(127) >= Byte(7));' + #10 + 'end.', 'T');
   T('vv ShortInt + ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RI(a + b); a := 127; b := -3; RI(a + b); a := -3; b := 127; RI(a + b); a := -128; b := 127; RI(a + b);' + #10 + 'end.', '-131,124,124,-1');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt + ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) + ShortInt(-3));' + #10 + 'end.', '-131');
+  T('cc0 ShortInt + ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) + ShortInt(-3));' + #10 + 'end.', '-131');
   T('cc1 ShortInt + ShortInt', 'begin' + #10 + 'RI(ShortInt(127) + ShortInt(-3));' + #10 + 'end.', '124');
   T('vc ShortInt + ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + ShortInt(-3));' + #10 + 'end.', '124');
   T('cv ShortInt + ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(ShortInt(127) + b);' + #10 + 'end.', '124');
@@ -1112,12 +1112,12 @@ begin
 end;
 procedure GenSec_ops_arith_825;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt - ShortInt', 'begin' + #10 + 'RI(ShortInt(127) - ShortInt(-3));' + #10 + 'end.', '130');
+  T('cc1 ShortInt - ShortInt', 'begin' + #10 + 'RI(ShortInt(127) - ShortInt(-3));' + #10 + 'end.', '130');
   T('vc ShortInt - ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - ShortInt(-3));' + #10 + 'end.', '130');
   T('cv ShortInt - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(ShortInt(127) - b);' + #10 + 'end.', '130');
   T('vv ShortInt * ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RI(a * b); a := 127; b := -3; RI(a * b); a := -3; b := 127; RI(a * b); a := -128; b := 127; RI(a * b);' + #10 + 'end.', '384,-381,-381,-16256');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) * ShortInt(-3));' + #10 + 'end.', '384');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * ShortInt', 'begin' + #10 + 'RI(ShortInt(127) * ShortInt(-3));' + #10 + 'end.', '-381');
+  T('cc0 ShortInt * ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) * ShortInt(-3));' + #10 + 'end.', '384');
+  T('cc1 ShortInt * ShortInt', 'begin' + #10 + 'RI(ShortInt(127) * ShortInt(-3));' + #10 + 'end.', '-381');
   T('vc ShortInt * ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * ShortInt(-3));' + #10 + 'end.', '-381');
   T('cv ShortInt * ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(ShortInt(127) * b);' + #10 + 'end.', '-381');
   T('int slash ShortInt ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RB((a / b) = (a div b)); a := 127; b := -3; RB((a / b) = (a div b)); a := -3; b := -3; RB((a / b) = (a div b));' + #10 +
@@ -1145,13 +1145,13 @@ begin
   T('cc0 ShortInt xor ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) xor ShortInt(-3));' + #10 + 'end.', '125');
   T('cc1 ShortInt xor ShortInt', 'begin' + #10 + 'RI(ShortInt(127) xor ShortInt(-3));' + #10 + 'end.', '-126');
   T('vv ShortInt shl ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl ShortInt', 'begin' + #10 + 'RI(ShortInt(127) shl ShortInt(1));' + #10 + 'end.', '254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) shl ShortInt(3));' + #10 + 'end.', '-1024');
+  T('cc0 ShortInt shl ShortInt', 'begin' + #10 + 'RI(ShortInt(127) shl ShortInt(1));' + #10 + 'end.', '254');
+  T('cc1 ShortInt shl ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) shl ShortInt(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl ShortInt(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
   T('cc0 ShortInt shr ShortInt', 'begin' + #10 + 'RI(ShortInt(127) shr ShortInt(1));' + #10 + 'end.', '63');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) shr ShortInt(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr ShortInt', 'begin' + #10 + 'RI(ShortInt(-128) shr ShortInt(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = ShortInt', 'var a: ShortInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; b := -3; RB(a = b); a := 127; b := -3; RB(a = b); a := -3; b := 127; RB(a = b); a := -128; b := 127; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = ShortInt', 'begin' + #10 + 'RB(ShortInt(-128) = ShortInt(-3));' + #10 + 'end.', 'F');
   T('cc1 ShortInt = ShortInt', 'begin' + #10 + 'RB(ShortInt(127) = ShortInt(-3));' + #10 + 'end.', 'F');
@@ -1178,18 +1178,18 @@ begin
   T('cc0 ShortInt >= ShortInt', 'begin' + #10 + 'RB(ShortInt(-128) >= ShortInt(-3));' + #10 + 'end.', 'F');
   T('cc1 ShortInt >= ShortInt', 'begin' + #10 + 'RB(ShortInt(127) >= ShortInt(-3));' + #10 + 'end.', 'T');
   T('vv ShortInt + Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RI(a + b); a := 127; b := 300; RI(a + b); a := -3; b := 65535; RI(a + b); a := -128; b := 65535; RI(a + b);' + #10 + 'end.', '172,427,65532,65407');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt + Word', 'begin' + #10 + 'RI(ShortInt(-128) + Word(300));' + #10 + 'end.', '172');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt + Word', 'begin' + #10 + 'RI(ShortInt(127) + Word(300));' + #10 + 'end.', '427');
+  T('cc0 ShortInt + Word', 'begin' + #10 + 'RI(ShortInt(-128) + Word(300));' + #10 + 'end.', '172');
+  T('cc1 ShortInt + Word', 'begin' + #10 + 'RI(ShortInt(127) + Word(300));' + #10 + 'end.', '427');
   T('vc ShortInt + Word', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + Word(300));' + #10 + 'end.', '427');
   T('cv ShortInt + Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(ShortInt(127) + b);' + #10 + 'end.', '427');
   T('vv ShortInt - Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RI(a - b); a := 127; b := 300; RI(a - b); a := -3; b := 65535; RI(a - b); a := -128; b := 65535; RI(a - b);' + #10 + 'end.', '-428,-173,-65538,-65663');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt - Word', 'begin' + #10 + 'RI(ShortInt(-128) - Word(300));' + #10 + 'end.', '-428');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt - Word', 'begin' + #10 + 'RI(ShortInt(127) - Word(300));' + #10 + 'end.', '-173');
+  T('cc0 ShortInt - Word', 'begin' + #10 + 'RI(ShortInt(-128) - Word(300));' + #10 + 'end.', '-428');
+  T('cc1 ShortInt - Word', 'begin' + #10 + 'RI(ShortInt(127) - Word(300));' + #10 + 'end.', '-173');
   T('vc ShortInt - Word', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - Word(300));' + #10 + 'end.', '-173');
   T('cv ShortInt - Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(ShortInt(127) - b);' + #10 + 'end.', '-173');
   T('vv ShortInt * Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RI(a * b); a := 127; b := 300; RI(a * b); a := -3; b := 65535; RI(a * b); a := -128; b := 65535; RI(a * b);' + #10 + 'end.', '-38400,38100,-196605,-8388480');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * Word', 'begin' + #10 + 'RI(ShortInt(-128) * Word(300));' + #10 + 'end.', '-38400');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * Word', 'begin' + #10 + 'RI(ShortInt(127) * Word(300));' + #10 + 'end.', '38100');
+  T('cc0 ShortInt * Word', 'begin' + #10 + 'RI(ShortInt(-128) * Word(300));' + #10 + 'end.', '-38400');
+  T('cc1 ShortInt * Word', 'begin' + #10 + 'RI(ShortInt(127) * Word(300));' + #10 + 'end.', '38100');
   T('vc ShortInt * Word', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * Word(300));' + #10 + 'end.', '38100');
   T('cv ShortInt * Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(ShortInt(127) * b);' + #10 + 'end.', '38100');
   T('int slash ShortInt Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RB((a / b) = (a div b)); a := 127; b := 300; RB((a / b) = (a div b)); a := -3; b := 300; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
@@ -1208,20 +1208,20 @@ begin
   T('cc1 ShortInt mod Word', 'begin' + #10 + 'RI(ShortInt(127) mod Word(300));' + #10 + 'end.', '127');
   T('vv ShortInt and Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RI(a and b); a := 127; b := 300; RI(a and b); a := -3; b := 65535; RI(a and b); a := -128; b := 65535; RI(a and b);' + #10 +
     'end.', '256,44,65533,65408');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt and Word', 'begin' + #10 + 'RI(ShortInt(-128) and Word(300));' + #10 + 'end.', '256');
+  T('cc0 ShortInt and Word', 'begin' + #10 + 'RI(ShortInt(-128) and Word(300));' + #10 + 'end.', '256');
   T('cc1 ShortInt and Word', 'begin' + #10 + 'RI(ShortInt(127) and Word(300));' + #10 + 'end.', '44');
   T('vc ShortInt and Word', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a and Word(300));' + #10 + 'end.', '44');
   T('cv ShortInt and Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(ShortInt(127) and b);' + #10 + 'end.', '44');
   T('vv ShortInt or Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RI(a or b); a := 127; b := 300; RI(a or b); a := -3; b := 65535; RI(a or b); a := -128; b := 65535; RI(a or b);' + #10 + 'end.', '-84,383,-1,-1');
   T('cc0 ShortInt or Word', 'begin' + #10 + 'RI(ShortInt(-128) or Word(300));' + #10 + 'end.', '-84');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt or Word', 'begin' + #10 + 'RI(ShortInt(127) or Word(300));' + #10 + 'end.', '383');
+  T('cc1 ShortInt or Word', 'begin' + #10 + 'RI(ShortInt(127) or Word(300));' + #10 + 'end.', '383');
   T('vv ShortInt xor Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RI(a xor b); a := 127; b := 300; RI(a xor b); a := -3; b := 65535; RI(a xor b); a := -128; b := 65535; RI(a xor b);' + #10 +
     'end.', '-340,339,-65534,-65409');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt xor Word', 'begin' + #10 + 'RI(ShortInt(-128) xor Word(300));' + #10 + 'end.', '-340');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt xor Word', 'begin' + #10 + 'RI(ShortInt(127) xor Word(300));' + #10 + 'end.', '339');
+  T('cc0 ShortInt xor Word', 'begin' + #10 + 'RI(ShortInt(-128) xor Word(300));' + #10 + 'end.', '-340');
+  T('cc1 ShortInt xor Word', 'begin' + #10 + 'RI(ShortInt(127) xor Word(300));' + #10 + 'end.', '339');
   T('vv ShortInt shl Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl Word', 'begin' + #10 + 'RI(ShortInt(127) shl Word(1));' + #10 + 'end.', '254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl Word', 'begin' + #10 + 'RI(ShortInt(-128) shl Word(3));' + #10 + 'end.', '-1024');
+  T('cc0 ShortInt shl Word', 'begin' + #10 + 'RI(ShortInt(127) shl Word(1));' + #10 + 'end.', '254');
+  T('cc1 ShortInt shl Word', 'begin' + #10 + 'RI(ShortInt(-128) shl Word(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl Word', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl Word(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
@@ -1229,7 +1229,7 @@ begin
 end;
 procedure GenSec_ops_arith_925;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr Word', 'begin' + #10 + 'RI(ShortInt(-128) shr Word(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr Word', 'begin' + #10 + 'RI(ShortInt(-128) shr Word(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = Word', 'var a: ShortInt; b: Word;' + #10 + 'begin' + #10 + 'a := -128; b := 300; RB(a = b); a := 127; b := 300; RB(a = b); a := -3; b := 65535; RB(a = b); a := -128; b := 65535; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = Word', 'begin' + #10 + 'RB(ShortInt(-128) = Word(300));' + #10 + 'end.', 'F');
   T('cc1 ShortInt = Word', 'begin' + #10 + 'RB(ShortInt(127) = Word(300));' + #10 + 'end.', 'F');
@@ -1253,21 +1253,21 @@ begin
   T('cc0 ShortInt >= Word', 'begin' + #10 + 'RB(ShortInt(-128) >= Word(300));' + #10 + 'end.', 'F');
   T('cc1 ShortInt >= Word', 'begin' + #10 + 'RB(ShortInt(127) >= Word(300));' + #10 + 'end.', 'F');
   T('vv ShortInt + SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a + b); a := 127; b := -300; RI(a + b); a := -3; b := 32767; RI(a + b); a := -128; b := 32767; RI(a + b);' + #10 + 'end.', '-428,-173,32764,32639');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt + SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) + SmallInt(-300));' + #10 + 'end.', '-428');
+  T('cc0 ShortInt + SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) + SmallInt(-300));' + #10 + 'end.', '-428');
 end;
 procedure GenSec_ops_arith_950;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt + SmallInt', 'begin' + #10 + 'RI(ShortInt(127) + SmallInt(-300));' + #10 + 'end.', '-173');
+  T('cc1 ShortInt + SmallInt', 'begin' + #10 + 'RI(ShortInt(127) + SmallInt(-300));' + #10 + 'end.', '-173');
   T('vc ShortInt + SmallInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + SmallInt(-300));' + #10 + 'end.', '-173');
   T('cv ShortInt + SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(ShortInt(127) + b);' + #10 + 'end.', '-173');
   T('vv ShortInt - SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a - b); a := 127; b := -300; RI(a - b); a := -3; b := 32767; RI(a - b); a := -128; b := 32767; RI(a - b);' + #10 + 'end.', '172,427,-32770,-32895');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt - SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) - SmallInt(-300));' + #10 + 'end.', '172');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt - SmallInt', 'begin' + #10 + 'RI(ShortInt(127) - SmallInt(-300));' + #10 + 'end.', '427');
+  T('cc0 ShortInt - SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) - SmallInt(-300));' + #10 + 'end.', '172');
+  T('cc1 ShortInt - SmallInt', 'begin' + #10 + 'RI(ShortInt(127) - SmallInt(-300));' + #10 + 'end.', '427');
   T('vc ShortInt - SmallInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - SmallInt(-300));' + #10 + 'end.', '427');
   T('cv ShortInt - SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(ShortInt(127) - b);' + #10 + 'end.', '427');
   T('vv ShortInt * SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a * b); a := 127; b := -300; RI(a * b); a := -3; b := 32767; RI(a * b); a := -128; b := 32767; RI(a * b);' + #10 + 'end.', '38400,-38100,-98301,-4194176');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) * SmallInt(-300));' + #10 + 'end.', '38400');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * SmallInt', 'begin' + #10 + 'RI(ShortInt(127) * SmallInt(-300));' + #10 + 'end.', '-38100');
+  T('cc0 ShortInt * SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) * SmallInt(-300));' + #10 + 'end.', '38400');
+  T('cc1 ShortInt * SmallInt', 'begin' + #10 + 'RI(ShortInt(127) * SmallInt(-300));' + #10 + 'end.', '-38100');
   T('vc ShortInt * SmallInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * SmallInt(-300));' + #10 + 'end.', '-38100');
   T('cv ShortInt * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(ShortInt(127) * b);' + #10 + 'end.', '-38100');
   T('int slash ShortInt SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RB((a / b) = (a div b)); a := 127; b := -300; RB((a / b) = (a div b)); a := -3; b := -300; RB((a / b) = (a div b));' + #10 +
@@ -1284,7 +1284,7 @@ begin
   T('cc1 ShortInt mod SmallInt', 'begin' + #10 + 'RI(ShortInt(127) mod SmallInt(-300));' + #10 + 'end.', '127');
   T('vv ShortInt and SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a and b); a := 127; b := -300; RI(a and b); a := -3; b := 32767; RI(a and b); a := -128; b := 32767; RI(a and b);' + #10 +
     'end.', '-384,84,32765,32640');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt and SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) and SmallInt(-300));' + #10 + 'end.', '-384');
+  T('cc0 ShortInt and SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) and SmallInt(-300));' + #10 + 'end.', '-384');
   T('cc1 ShortInt and SmallInt', 'begin' + #10 + 'RI(ShortInt(127) and SmallInt(-300));' + #10 + 'end.', '84');
 end;
 procedure GenSec_ops_arith_975;
@@ -1294,19 +1294,19 @@ begin
   T('vv ShortInt or SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a or b); a := 127; b := -300; RI(a or b); a := -3; b := 32767; RI(a or b); a := -128; b := 32767; RI(a or b);' + #10 +
     'end.', '-44,-257,-1,-1');
   T('cc0 ShortInt or SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) or SmallInt(-300));' + #10 + 'end.', '-44');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt or SmallInt', 'begin' + #10 + 'RI(ShortInt(127) or SmallInt(-300));' + #10 + 'end.', '-257');
+  T('cc1 ShortInt or SmallInt', 'begin' + #10 + 'RI(ShortInt(127) or SmallInt(-300));' + #10 + 'end.', '-257');
   T('vv ShortInt xor SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RI(a xor b); a := 127; b := -300; RI(a xor b); a := -3; b := 32767; RI(a xor b); a := -128; b := 32767; RI(a xor b);' + #10 +
     'end.', '340,-341,-32766,-32641');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt xor SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) xor SmallInt(-300));' + #10 + 'end.', '340');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt xor SmallInt', 'begin' + #10 + 'RI(ShortInt(127) xor SmallInt(-300));' + #10 + 'end.', '-341');
+  T('cc0 ShortInt xor SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) xor SmallInt(-300));' + #10 + 'end.', '340');
+  T('cc1 ShortInt xor SmallInt', 'begin' + #10 + 'RI(ShortInt(127) xor SmallInt(-300));' + #10 + 'end.', '-341');
   T('vv ShortInt shl SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl SmallInt', 'begin' + #10 + 'RI(ShortInt(127) shl SmallInt(1));' + #10 + 'end.', '254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) shl SmallInt(3));' + #10 + 'end.', '-1024');
+  T('cc0 ShortInt shl SmallInt', 'begin' + #10 + 'RI(ShortInt(127) shl SmallInt(1));' + #10 + 'end.', '254');
+  T('cc1 ShortInt shl SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) shl SmallInt(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl SmallInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl SmallInt(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
   T('cc0 ShortInt shr SmallInt', 'begin' + #10 + 'RI(ShortInt(127) shr SmallInt(1));' + #10 + 'end.', '63');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) shr SmallInt(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr SmallInt', 'begin' + #10 + 'RI(ShortInt(-128) shr SmallInt(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = SmallInt', 'var a: ShortInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -128; b := -300; RB(a = b); a := 127; b := -300; RB(a = b); a := -3; b := 32767; RB(a = b); a := -128; b := 32767; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = SmallInt', 'begin' + #10 + 'RB(ShortInt(-128) = SmallInt(-300));' + #10 + 'end.', 'F');
   T('cc1 ShortInt = SmallInt', 'begin' + #10 + 'RB(ShortInt(127) = SmallInt(-300));' + #10 + 'end.', 'F');
@@ -1337,23 +1337,23 @@ begin
   T('cc1 ShortInt >= SmallInt', 'begin' + #10 + 'RB(ShortInt(127) >= SmallInt(-300));' + #10 + 'end.', 'T');
   T('vv ShortInt + Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -128; b := 100000; RI(a + b); a := 127; b := 100000; RI(a + b); a := -3; b := 4294967295; RI(a + b); a := -128; b := 4294967295; RI(a + b);' +
     #10 + 'end.', '99872,100127,4294967292,4294967167');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt + Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) + Cardinal(100000));' + #10 + 'end.', '99872');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt + Cardinal', 'begin' + #10 + 'RI(ShortInt(127) + Cardinal(100000));' + #10 + 'end.', '100127');
+  T('cc0 ShortInt + Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) + Cardinal(100000));' + #10 + 'end.', '99872');
+  T('cc1 ShortInt + Cardinal', 'begin' + #10 + 'RI(ShortInt(127) + Cardinal(100000));' + #10 + 'end.', '100127');
   T('vc ShortInt + Cardinal', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + Cardinal(100000));' + #10 + 'end.', '100127');
   T('cv ShortInt + Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(ShortInt(127) + b);' + #10 + 'end.', '100127');
   T('vv ShortInt - Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -128; b := 100000; RI(a - b); a := 127; b := 100000; RI(a - b); a := -3; b := 4294967295; RI(a - b); a := -128; b := 4294967295; RI(a - b);' +
     #10 + 'end.', '-100128,-99873,-4294967298,-4294967423');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt - Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) - Cardinal(100000));' + #10 + 'end.', '-100128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt - Cardinal', 'begin' + #10 + 'RI(ShortInt(127) - Cardinal(100000));' + #10 + 'end.', '-99873');
+  T('cc0 ShortInt - Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) - Cardinal(100000));' + #10 + 'end.', '-100128');
+  T('cc1 ShortInt - Cardinal', 'begin' + #10 + 'RI(ShortInt(127) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:36');
   T('vc ShortInt - Cardinal', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - Cardinal(100000));' + #10 + 'end.', '-99873');
   T('cv ShortInt - Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(ShortInt(127) - b);' + #10 + 'end.', '-99873');
   T('vv ShortInt * Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -128; b := 100000; RI(a * b); a := 127; b := 100000; RI(a * b); a := -3; b := 4294967295; RI(a * b); a := -128; b := 4294967295; RI(a * b);' +
     #10 + 'end.', '-12800000,12700000,-12884901885,-549755813760');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) * Cardinal(100000));' + #10 + 'end.', '-12800000');
+  T('cc0 ShortInt * Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) * Cardinal(100000));' + #10 + 'end.', '-12800000');
 end;
 procedure GenSec_ops_arith_1025;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * Cardinal', 'begin' + #10 + 'RI(ShortInt(127) * Cardinal(100000));' + #10 + 'end.', '12700000');
+  T('cc1 ShortInt * Cardinal', 'begin' + #10 + 'RI(ShortInt(127) * Cardinal(100000));' + #10 + 'end.', '12700000');
   T('vc ShortInt * Cardinal', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * Cardinal(100000));' + #10 + 'end.', '12700000');
   T('cv ShortInt * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(ShortInt(127) * b);' + #10 + 'end.', '12700000');
   T('int slash ShortInt Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -128; b := 100000; RB((a / b) = (a div b)); a := 127; b := 100000; RB((a / b) = (a div b)); a := -3; b := 100000; RB((a / b) = (a div b));' +
@@ -1370,29 +1370,29 @@ begin
   T('cc1 ShortInt mod Cardinal', 'begin' + #10 + 'RI(ShortInt(127) mod Cardinal(100000));' + #10 + 'end.', '127');
   T('vv ShortInt and Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -128; b := 100000; RI(a and b); a := 127; b := 100000; RI(a and b); a := -3; b := 4294967295; RI(a and b); a := -128; b := 4294967295; RI(a and b);' + #10 + 'end.', '99968,32,4294967293,4294967168');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt and Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) and Cardinal(100000));' + #10 + 'end.', '99968');
+  T('cc0 ShortInt and Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) and Cardinal(100000));' + #10 + 'end.', '99968');
   T('cc1 ShortInt and Cardinal', 'begin' + #10 + 'RI(ShortInt(127) and Cardinal(100000));' + #10 + 'end.', '32');
   T('vc ShortInt and Cardinal', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a and Cardinal(100000));' + #10 + 'end.', '32');
   T('cv ShortInt and Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(ShortInt(127) and b);' + #10 + 'end.', '32');
   T('vv ShortInt or Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -128; b := 100000; RI(a or b); a := 127; b := 100000; RI(a or b); a := -3; b := 4294967295; RI(a or b); a := -128; b := 4294967295; RI(a or b);' + #10 + 'end.', '-96,100095,-1,-1');
   T('cc0 ShortInt or Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) or Cardinal(100000));' + #10 + 'end.', '-96');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt or Cardinal', 'begin' + #10 + 'RI(ShortInt(127) or Cardinal(100000));' + #10 + 'end.', '100095');
+  T('cc1 ShortInt or Cardinal', 'begin' + #10 + 'RI(ShortInt(127) or Cardinal(100000));' + #10 + 'end.', '100095');
   T('vv ShortInt xor Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -128; b := 100000; RI(a xor b); a := 127; b := 100000; RI(a xor b); a := -3; b := 4294967295; RI(a xor b); a := -128; b := 4294967295; RI(a xor b);' + #10 + 'end.', '-100064,100063,-4294967294,-4294967169');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt xor Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) xor Cardinal(100000));' + #10 + 'end.', '-100064');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt xor Cardinal', 'begin' + #10 + 'RI(ShortInt(127) xor Cardinal(100000));' + #10 + 'end.', '100063');
+  T('cc0 ShortInt xor Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) xor Cardinal(100000));' + #10 + 'end.', '-100064');
+  T('cc1 ShortInt xor Cardinal', 'begin' + #10 + 'RI(ShortInt(127) xor Cardinal(100000));' + #10 + 'end.', '100063');
   T('vv ShortInt shl Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl Cardinal', 'begin' + #10 + 'RI(ShortInt(127) shl Cardinal(1));' + #10 + 'end.', '254');
+  T('cc0 ShortInt shl Cardinal', 'begin' + #10 + 'RI(ShortInt(127) shl Cardinal(1));' + #10 + 'end.', '254');
 end;
 procedure GenSec_ops_arith_1050;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) shl Cardinal(3));' + #10 + 'end.', '-1024');
+  T('cc1 ShortInt shl Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) shl Cardinal(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl Cardinal', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl Cardinal(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
   T('cc0 ShortInt shr Cardinal', 'begin' + #10 + 'RI(ShortInt(127) shr Cardinal(1));' + #10 + 'end.', '63');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) shr Cardinal(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr Cardinal', 'begin' + #10 + 'RI(ShortInt(-128) shr Cardinal(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = Cardinal', 'var a: ShortInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -128; b := 100000; RB(a = b); a := 127; b := 100000; RB(a = b); a := -3; b := 4294967295; RB(a = b); a := -128; b := 4294967295; RB(a = b);' +
     #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = Cardinal', 'begin' + #10 + 'RB(ShortInt(-128) = Cardinal(100000));' + #10 + 'end.', 'F');
@@ -1426,20 +1426,20 @@ begin
   T('cc1 ShortInt >= Cardinal', 'begin' + #10 + 'RB(ShortInt(127) >= Cardinal(100000));' + #10 + 'end.', 'F');
   T('vv ShortInt + Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 + 'a := -128; b := -100000; RI(a + b); a := 127; b := -100000; RI(a + b); a := -3; b := 2147483647; RI(a + b); a := -128; b := 2147483647; RI(a + b);' +
     #10 + 'end.', '-100128,-99873,2147483644,2147483519');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt + Integer', 'begin' + #10 + 'RI(ShortInt(-128) + Integer(-100000));' + #10 + 'end.', '-100128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt + Integer', 'begin' + #10 + 'RI(ShortInt(127) + Integer(-100000));' + #10 + 'end.', '-99873');
+  T('cc0 ShortInt + Integer', 'begin' + #10 + 'RI(ShortInt(-128) + Integer(-100000));' + #10 + 'end.', '-100128');
+  T('cc1 ShortInt + Integer', 'begin' + #10 + 'RI(ShortInt(127) + Integer(-100000));' + #10 + 'end.', '-99873');
   T('vc ShortInt + Integer', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + Integer(-100000));' + #10 + 'end.', '-99873');
   T('cv ShortInt + Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(ShortInt(127) + b);' + #10 + 'end.', '-99873');
   T('vv ShortInt - Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 + 'a := -128; b := -100000; RI(a - b); a := 127; b := -100000; RI(a - b); a := -3; b := 2147483647; RI(a - b); a := -128; b := 2147483647; RI(a - b);' +
     #10 + 'end.', '99872,100127,2147483646,2147483521');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt - Integer', 'begin' + #10 + 'RI(ShortInt(-128) - Integer(-100000));' + #10 + 'end.', '99872');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt - Integer', 'begin' + #10 + 'RI(ShortInt(127) - Integer(-100000));' + #10 + 'end.', '100127');
+  T('cc0 ShortInt - Integer', 'begin' + #10 + 'RI(ShortInt(-128) - Integer(-100000));' + #10 + 'end.', '99872');
+  T('cc1 ShortInt - Integer', 'begin' + #10 + 'RI(ShortInt(127) - Integer(-100000));' + #10 + 'end.', '100127');
   T('vc ShortInt - Integer', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - Integer(-100000));' + #10 + 'end.', '100127');
   T('cv ShortInt - Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(ShortInt(127) - b);' + #10 + 'end.', '100127');
   T('vv ShortInt * Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 + 'a := -128; b := -100000; RI(a * b); a := 127; b := -100000; RI(a * b); a := -3; b := 2147483647; RI(a * b); a := -128; b := 2147483647; RI(a * b);' +
     #10 + 'end.', '12800000,-12700000,-2147483645,128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * Integer', 'begin' + #10 + 'RI(ShortInt(-128) * Integer(-100000));' + #10 + 'end.', '12800000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * Integer', 'begin' + #10 + 'RI(ShortInt(127) * Integer(-100000));' + #10 + 'end.', '-12700000');
+  T('cc0 ShortInt * Integer', 'begin' + #10 + 'RI(ShortInt(-128) * Integer(-100000));' + #10 + 'end.', '12800000');
+  T('cc1 ShortInt * Integer', 'begin' + #10 + 'RI(ShortInt(127) * Integer(-100000));' + #10 + 'end.', '-12700000');
   T('vc ShortInt * Integer', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * Integer(-100000));' + #10 + 'end.', '-12700000');
   T('cv ShortInt * Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(ShortInt(127) * b);' + #10 + 'end.', '-12700000');
   T('int slash ShortInt Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 + 'a := -128; b := -100000; RB((a / b) = (a div b)); a := 127; b := -100000; RB((a / b) = (a div b)); a := -3; b := -100000; RB((a / b) = (a div b));' +
@@ -1459,26 +1459,26 @@ begin
   T('cc1 ShortInt mod Integer', 'begin' + #10 + 'RI(ShortInt(127) mod Integer(-100000));' + #10 + 'end.', '127');
   T('vv ShortInt and Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -128; b := -100000; RI(a and b); a := 127; b := -100000; RI(a and b); a := -3; b := 2147483647; RI(a and b); a := -128; b := 2147483647; RI(a and b);' + #10 + 'end.', '-100096,96,2147483645,2147483520');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt and Integer', 'begin' + #10 + 'RI(ShortInt(-128) and Integer(-100000));' + #10 + 'end.', '-100096');
+  T('cc0 ShortInt and Integer', 'begin' + #10 + 'RI(ShortInt(-128) and Integer(-100000));' + #10 + 'end.', '-100096');
   T('cc1 ShortInt and Integer', 'begin' + #10 + 'RI(ShortInt(127) and Integer(-100000));' + #10 + 'end.', '96');
   T('vc ShortInt and Integer', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a and Integer(-100000));' + #10 + 'end.', '96');
   T('cv ShortInt and Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(ShortInt(127) and b);' + #10 + 'end.', '96');
   T('vv ShortInt or Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -128; b := -100000; RI(a or b); a := 127; b := -100000; RI(a or b); a := -3; b := 2147483647; RI(a or b); a := -128; b := 2147483647; RI(a or b);' + #10 + 'end.', '-32,-99969,-1,-1');
   T('cc0 ShortInt or Integer', 'begin' + #10 + 'RI(ShortInt(-128) or Integer(-100000));' + #10 + 'end.', '-32');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt or Integer', 'begin' + #10 + 'RI(ShortInt(127) or Integer(-100000));' + #10 + 'end.', '-99969');
+  T('cc1 ShortInt or Integer', 'begin' + #10 + 'RI(ShortInt(127) or Integer(-100000));' + #10 + 'end.', '-99969');
   T('vv ShortInt xor Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -128; b := -100000; RI(a xor b); a := 127; b := -100000; RI(a xor b); a := -3; b := 2147483647; RI(a xor b); a := -128; b := 2147483647; RI(a xor b);' + #10 + 'end.', '100064,-100065,-2147483646,-2147483521');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt xor Integer', 'begin' + #10 + 'RI(ShortInt(-128) xor Integer(-100000));' + #10 + 'end.', '100064');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt xor Integer', 'begin' + #10 + 'RI(ShortInt(127) xor Integer(-100000));' + #10 + 'end.', '-100065');
+  T('cc0 ShortInt xor Integer', 'begin' + #10 + 'RI(ShortInt(-128) xor Integer(-100000));' + #10 + 'end.', '100064');
+  T('cc1 ShortInt xor Integer', 'begin' + #10 + 'RI(ShortInt(127) xor Integer(-100000));' + #10 + 'end.', '-100065');
   T('vv ShortInt shl Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl Integer', 'begin' + #10 + 'RI(ShortInt(127) shl Integer(1));' + #10 + 'end.', '254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl Integer', 'begin' + #10 + 'RI(ShortInt(-128) shl Integer(3));' + #10 + 'end.', '-1024');
+  T('cc0 ShortInt shl Integer', 'begin' + #10 + 'RI(ShortInt(127) shl Integer(1));' + #10 + 'end.', '254');
+  T('cc1 ShortInt shl Integer', 'begin' + #10 + 'RI(ShortInt(-128) shl Integer(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl Integer', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl Integer(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
   T('cc0 ShortInt shr Integer', 'begin' + #10 + 'RI(ShortInt(127) shr Integer(1));' + #10 + 'end.', '63');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr Integer', 'begin' + #10 + 'RI(ShortInt(-128) shr Integer(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr Integer', 'begin' + #10 + 'RI(ShortInt(-128) shr Integer(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = Integer', 'var a: ShortInt; b: Integer;' + #10 + 'begin' + #10 + 'a := -128; b := -100000; RB(a = b); a := 127; b := -100000; RB(a = b); a := -3; b := 2147483647; RB(a = b); a := -128; b := 2147483647; RB(a = b);' +
     #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = Integer', 'begin' + #10 + 'RB(ShortInt(-128) = Integer(-100000));' + #10 + 'end.', 'F');
@@ -1512,23 +1512,23 @@ begin
   T('cc1 ShortInt >= Integer', 'begin' + #10 + 'RB(ShortInt(127) >= Integer(-100000));' + #10 + 'end.', 'T');
   T('vv ShortInt + Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a + b); a := 127; b := 5000000000; RI(a + b); a := -3; b := 9223372036854775807; RI(a + b); a := -128; b := 9223372036854775807; RI(a + b);' + #10 + 'end.', '4999999872,5000000127,9223372036854775804,9223372036854775679');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt + Int64', 'begin' + #10 + 'RI(ShortInt(-128) + Int64(5000000000));' + #10 + 'end.', '4999999872');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt + Int64', 'begin' + #10 + 'RI(ShortInt(127) + Int64(5000000000));' + #10 + 'end.', '5000000127');
+  T('cc0 ShortInt + Int64', 'begin' + #10 + 'RI(ShortInt(-128) + Int64(5000000000));' + #10 + 'end.', '4999999872');
+  T('cc1 ShortInt + Int64', 'begin' + #10 + 'RI(ShortInt(127) + Int64(5000000000));' + #10 + 'end.', '5000000127');
   T('vc ShortInt + Int64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + Int64(5000000000));' + #10 + 'end.', '5000000127');
   T('cv ShortInt + Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) + b);' + #10 + 'end.', '5000000127');
   T('vv ShortInt - Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a - b); a := 127; b := 5000000000; RI(a - b); a := -3; b := 9223372036854775807; RI(a - b); a := -128; b := 9223372036854775807; RI(a - b);' + #10 + 'end.', '-5000000128,-4999999873,9223372036854775806,9223372036854775681');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt - Int64', 'begin' + #10 + 'RI(ShortInt(-128) - Int64(5000000000));' + #10 + 'end.', '-5000000128');
+  T('cc0 ShortInt - Int64', 'begin' + #10 + 'RI(ShortInt(-128) - Int64(5000000000));' + #10 + 'end.', '-5000000128');
 end;
 procedure GenSec_ops_arith_1150;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt - Int64', 'begin' + #10 + 'RI(ShortInt(127) - Int64(5000000000));' + #10 + 'end.', '-4999999873');
+  T('cc1 ShortInt - Int64', 'begin' + #10 + 'RI(ShortInt(127) - Int64(5000000000));' + #10 + 'end.', '-4999999873');
   T('vc ShortInt - Int64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - Int64(5000000000));' + #10 + 'end.', '-4999999873');
   T('cv ShortInt - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) - b);' + #10 + 'end.', '-4999999873');
   T('vv ShortInt * Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a * b); a := 127; b := 5000000000; RI(a * b); a := -3; b := 9223372036854775807; RI(a * b); a := -128; b := 9223372036854775807; RI(a * b);' + #10 + 'end.', '-640000000000,635000000000,-9223372036854775805,128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * Int64', 'begin' + #10 + 'RI(ShortInt(-128) * Int64(5000000000));' + #10 + 'end.', '-640000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * Int64', 'begin' + #10 + 'RI(ShortInt(127) * Int64(5000000000));' + #10 + 'end.', '635000000000');
+  T('cc0 ShortInt * Int64', 'begin' + #10 + 'RI(ShortInt(-128) * Int64(5000000000));' + #10 + 'end.', '-640000000000');
+  T('cc1 ShortInt * Int64', 'begin' + #10 + 'RI(ShortInt(127) * Int64(5000000000));' + #10 + 'end.', '635000000000');
   T('vc ShortInt * Int64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * Int64(5000000000));' + #10 + 'end.', '635000000000');
   T('cv ShortInt * Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) * b);' + #10 + 'end.', '635000000000');
   T('int slash ShortInt Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
@@ -1545,29 +1545,29 @@ begin
   T('cc1 ShortInt mod Int64', 'begin' + #10 + 'RI(ShortInt(127) mod Int64(5000000000));' + #10 + 'end.', '127');
   T('vv ShortInt and Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a and b); a := 127; b := 5000000000; RI(a and b); a := -3; b := 9223372036854775807; RI(a and b); a := -128; b := 9223372036854775807; RI(a and b);' + #10 + 'end.', '5000000000,0,9223372036854775805,9223372036854775680');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt and Int64', 'begin' + #10 + 'RI(ShortInt(-128) and Int64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc0 ShortInt and Int64', 'begin' + #10 + 'RI(ShortInt(-128) and Int64(5000000000));' + #10 + 'end.', '5000000000');
   T('cc1 ShortInt and Int64', 'begin' + #10 + 'RI(ShortInt(127) and Int64(5000000000));' + #10 + 'end.', '0');
   T('vc ShortInt and Int64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a and Int64(5000000000));' + #10 + 'end.', '0');
   T('cv ShortInt and Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) and b);' + #10 + 'end.', '0');
   T('vv ShortInt or Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a or b); a := 127; b := 5000000000; RI(a or b); a := -3; b := 9223372036854775807; RI(a or b); a := -128; b := 9223372036854775807; RI(a or b);' + #10 + 'end.', '-128,5000000127,-1,-1');
   T('cc0 ShortInt or Int64', 'begin' + #10 + 'RI(ShortInt(-128) or Int64(5000000000));' + #10 + 'end.', '-128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt or Int64', 'begin' + #10 + 'RI(ShortInt(127) or Int64(5000000000));' + #10 + 'end.', '5000000127');
+  T('cc1 ShortInt or Int64', 'begin' + #10 + 'RI(ShortInt(127) or Int64(5000000000));' + #10 + 'end.', '5000000127');
 end;
 procedure GenSec_ops_arith_1175;
 begin
   T('vv ShortInt xor Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RI(a xor b); a := 127; b := 5000000000; RI(a xor b); a := -3; b := 9223372036854775807; RI(a xor b); a := -128; b := 9223372036854775807; RI(a xor b);' + #10 + 'end.', '-5000000128,5000000127,-9223372036854775806,-9223372036854775681');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt xor Int64', 'begin' + #10 + 'RI(ShortInt(-128) xor Int64(5000000000));' + #10 + 'end.', '-5000000128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt xor Int64', 'begin' + #10 + 'RI(ShortInt(127) xor Int64(5000000000));' + #10 + 'end.', '5000000127');
+  T('cc0 ShortInt xor Int64', 'begin' + #10 + 'RI(ShortInt(-128) xor Int64(5000000000));' + #10 + 'end.', '-5000000128');
+  T('cc1 ShortInt xor Int64', 'begin' + #10 + 'RI(ShortInt(127) xor Int64(5000000000));' + #10 + 'end.', '5000000127');
   T('vv ShortInt shl Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl Int64', 'begin' + #10 + 'RI(ShortInt(127) shl Int64(1));' + #10 + 'end.', '254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl Int64', 'begin' + #10 + 'RI(ShortInt(-128) shl Int64(3));' + #10 + 'end.', '-1024');
+  T('cc0 ShortInt shl Int64', 'begin' + #10 + 'RI(ShortInt(127) shl Int64(1));' + #10 + 'end.', '254');
+  T('cc1 ShortInt shl Int64', 'begin' + #10 + 'RI(ShortInt(-128) shl Int64(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl Int64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl Int64(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
   T('vv ShortInt shr Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shr b); a := -128; b := 3; RI(a shr b); a := -3; b := 31; RI(a shr b);' + #10 + 'end.', '63,536870896,1');
   T('cc0 ShortInt shr Int64', 'begin' + #10 + 'RI(ShortInt(127) shr Int64(1));' + #10 + 'end.', '63');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr Int64', 'begin' + #10 + 'RI(ShortInt(-128) shr Int64(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr Int64', 'begin' + #10 + 'RI(ShortInt(-128) shr Int64(3));' + #10 + 'end.', '536870896');
   T('vv ShortInt = Int64', 'var a: ShortInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -128; b := 5000000000; RB(a = b); a := 127; b := 5000000000; RB(a = b); a := -3; b := 9223372036854775807; RB(a = b); a := -128; b := 9223372036854775807; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 ShortInt = Int64', 'begin' + #10 + 'RB(ShortInt(-128) = Int64(5000000000));' + #10 + 'end.', 'F');
@@ -1607,8 +1607,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt + UInt64', 'begin' + #10 + 'RI(ShortInt(-128) + UInt64(5000000000));' + #10 + 'end.', '4999999872');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt + UInt64', 'begin' + #10 + 'RI(ShortInt(127) + UInt64(5000000000));' + #10 + 'end.', '5000000127');
+  T('cc0 ShortInt + UInt64', 'begin' + #10 + 'RI(ShortInt(-128) + UInt64(5000000000));' + #10 + 'end.', '4999999872');
+  T('cc1 ShortInt + UInt64', 'begin' + #10 + 'RI(ShortInt(127) + UInt64(5000000000));' + #10 + 'end.', '5000000127');
   T('vc ShortInt + UInt64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a + UInt64(5000000000));' + #10 + 'end.', '5000000127');
   T('cv ShortInt + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) + b);' + #10 + 'end.', '5000000127');
 {$IFNDEF VER150}
@@ -1619,8 +1619,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt - UInt64', 'begin' + #10 + 'RI(ShortInt(-128) - UInt64(5000000000));' + #10 + 'end.', '-5000000128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt - UInt64', 'begin' + #10 + 'RI(ShortInt(127) - UInt64(5000000000));' + #10 + 'end.', '-4999999873');
+  T('cc0 ShortInt - UInt64', 'begin' + #10 + 'RI(ShortInt(-128) - UInt64(5000000000));' + #10 + 'end.', '-5000000128');
+  T('cc1 ShortInt - UInt64', 'begin' + #10 + 'RI(ShortInt(127) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:38');
   T('vc ShortInt - UInt64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a - UInt64(5000000000));' + #10 + 'end.', '-4999999873');
   T('cv ShortInt - UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) - b);' + #10 + 'end.', '-4999999873');
 {$IFNDEF VER150}
@@ -1631,8 +1631,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt * UInt64', 'begin' + #10 + 'RI(ShortInt(-128) * UInt64(5000000000));' + #10 + 'end.', '-640000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt * UInt64', 'begin' + #10 + 'RI(ShortInt(127) * UInt64(5000000000));' + #10 + 'end.', '635000000000');
+  T('cc0 ShortInt * UInt64', 'begin' + #10 + 'RI(ShortInt(-128) * UInt64(5000000000));' + #10 + 'end.', '-640000000000');
+  T('cc1 ShortInt * UInt64', 'begin' + #10 + 'RI(ShortInt(127) * UInt64(5000000000));' + #10 + 'end.', '635000000000');
   T('vc ShortInt * UInt64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a * UInt64(5000000000));' + #10 + 'end.', '635000000000');
 {$IFNDEF CPUX64}
 {$IFNDEF VER150}
@@ -1660,7 +1660,7 @@ procedure GenSec_ops_arith_1225;
 begin
 {$IFNDEF VER300}
 {$IFDEF UNICODE}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt div UInt64', 'begin' + #10 + 'RI(ShortInt(-128) div UInt64(5000000000));' + #10 + 'end.', '0');
+  T('cc0 ShortInt div UInt64', 'begin' + #10 + 'RI(ShortInt(-128) div UInt64(5000000000));' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
   T('cc1 ShortInt div UInt64', 'begin' + #10 + 'RI(ShortInt(127) div UInt64(5000000000));' + #10 + 'end.', '0');
@@ -1684,7 +1684,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt and UInt64', 'begin' + #10 + 'RI(ShortInt(-128) and UInt64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc0 ShortInt and UInt64', 'begin' + #10 + 'RI(ShortInt(-128) and UInt64(5000000000));' + #10 + 'end.', '5000000000');
   T('cc1 ShortInt and UInt64', 'begin' + #10 + 'RI(ShortInt(127) and UInt64(5000000000));' + #10 + 'end.', '0');
   T('vc ShortInt and UInt64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a and UInt64(5000000000));' + #10 + 'end.', '0');
   T('cv ShortInt and UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(ShortInt(127) and b);' + #10 + 'end.', '0');
@@ -1697,7 +1697,7 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 ShortInt or UInt64', 'begin' + #10 + 'RI(ShortInt(-128) or UInt64(5000000000));' + #10 + 'end.', '-128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt or UInt64', 'begin' + #10 + 'RI(ShortInt(127) or UInt64(5000000000));' + #10 + 'end.', '5000000127');
+  T('cc1 ShortInt or UInt64', 'begin' + #10 + 'RI(ShortInt(127) or UInt64(5000000000));' + #10 + 'end.', '5000000127');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -1706,15 +1706,15 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt xor UInt64', 'begin' + #10 + 'RI(ShortInt(-128) xor UInt64(5000000000));' + #10 + 'end.', '-5000000128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt xor UInt64', 'begin' + #10 + 'RI(ShortInt(127) xor UInt64(5000000000));' + #10 + 'end.', '5000000127');
+  T('cc0 ShortInt xor UInt64', 'begin' + #10 + 'RI(ShortInt(-128) xor UInt64(5000000000));' + #10 + 'end.', '-5000000128');
+  T('cc1 ShortInt xor UInt64', 'begin' + #10 + 'RI(ShortInt(127) xor UInt64(5000000000));' + #10 + 'end.', '5000000127');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv ShortInt shl UInt64', 'var a: ShortInt; b: UInt64;' + #10 + 'begin' + #10 + 'a := 127; b := 1; RI(a shl b); a := -128; b := 3; RI(a shl b); a := -3; b := 31; RI(a shl b);' + #10 + 'end.', '254,-1024,-2147483648');
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 ShortInt shl UInt64', 'begin' + #10 + 'RI(ShortInt(127) shl UInt64(1));' + #10 + 'end.', '254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shl UInt64', 'begin' + #10 + 'RI(ShortInt(-128) shl UInt64(3));' + #10 + 'end.', '-1024');
+  T('cc0 ShortInt shl UInt64', 'begin' + #10 + 'RI(ShortInt(127) shl UInt64(1));' + #10 + 'end.', '254');
+  T('cc1 ShortInt shl UInt64', 'begin' + #10 + 'RI(ShortInt(-128) shl UInt64(3));' + #10 + 'end.', '-1024');
   T('vc ShortInt shl UInt64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a shl UInt64(3));' + #10 + 'end.', '-1024');
   T('cv ShortInt shl UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 3; RI(ShortInt(-128) shl b);' + #10 + 'end.', '-1024');
 {$IFNDEF VER150}
@@ -1726,7 +1726,7 @@ begin
 end;
 procedure GenSec_ops_arith_1250;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 ShortInt shr UInt64', 'begin' + #10 + 'RI(ShortInt(-128) shr UInt64(3));' + #10 + 'end.', '536870896');
+  T('cc1 ShortInt shr UInt64', 'begin' + #10 + 'RI(ShortInt(-128) shr UInt64(3));' + #10 + 'end.', '536870896');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -2107,17 +2107,17 @@ begin
   T('cc1 ShortInt >= Currency', 'begin' + #10 + 'RB(ShortInt(-100) >= Currency(0.25));' + #10 + 'end.', 'F');
   T('vv Word + Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a + b); a := 65535; b := 7; RI(a + b); a := 300; b := 255; RI(a + b); a := 1; b := 255; RI(a + b);' + #10 + 'end.', '8,65542,555,256');
   T('cc0 Word + Byte', 'begin' + #10 + 'RI(Word(1) + Byte(7));' + #10 + 'end.', '8');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word + Byte', 'begin' + #10 + 'RI(Word(65535) + Byte(7));' + #10 + 'end.', '65542');
+  T('cc1 Word + Byte', 'begin' + #10 + 'RI(Word(65535) + Byte(7));' + #10 + 'end.', '65542');
   T('vc Word + Byte', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + Byte(7));' + #10 + 'end.', '65542');
   T('cv Word + Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Word(65535) + b);' + #10 + 'end.', '65542');
   T('vv Word - Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a - b); a := 65535; b := 7; RI(a - b); a := 300; b := 255; RI(a - b); a := 1; b := 255; RI(a - b);' + #10 + 'end.', '-6,65528,45,-254');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word - Byte', 'begin' + #10 + 'RI(Word(1) - Byte(7));' + #10 + 'end.', '-6');
+  T('cc0 Word - Byte', 'begin' + #10 + 'RI(Word(1) - Byte(7));' + #10 + 'end.', '-6');
   T('cc1 Word - Byte', 'begin' + #10 + 'RI(Word(65535) - Byte(7));' + #10 + 'end.', '65528');
   T('vc Word - Byte', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - Byte(7));' + #10 + 'end.', '65528');
   T('cv Word - Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Word(65535) - b);' + #10 + 'end.', '65528');
   T('vv Word * Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RI(a * b); a := 65535; b := 7; RI(a * b); a := 300; b := 255; RI(a * b); a := 1; b := 255; RI(a * b);' + #10 + 'end.', '7,458745,76500,255');
   T('cc0 Word * Byte', 'begin' + #10 + 'RI(Word(1) * Byte(7));' + #10 + 'end.', '7');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word * Byte', 'begin' + #10 + 'RI(Word(65535) * Byte(7));' + #10 + 'end.', '458745');
+  T('cc1 Word * Byte', 'begin' + #10 + 'RI(Word(65535) * Byte(7));' + #10 + 'end.', '458745');
   T('vc Word * Byte', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * Byte(7));' + #10 + 'end.', '458745');
   T('cv Word * Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(Word(65535) * b);' + #10 + 'end.', '458745');
   T('int slash Word Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 7; RB((a / b) = (a div b)); a := 65535; b := 7; RB((a / b) = (a div b)); a := 300; b := 7; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
@@ -2144,7 +2144,7 @@ begin
   T('cc0 Word xor Byte', 'begin' + #10 + 'RI(Word(1) xor Byte(7));' + #10 + 'end.', '6');
   T('cc1 Word xor Byte', 'begin' + #10 + 'RI(Word(65535) xor Byte(7));' + #10 + 'end.', '65528');
   T('vv Word shl Byte', 'var a: Word; b: Byte;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl Byte', 'begin' + #10 + 'RI(Word(65535) shl Byte(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl Byte', 'begin' + #10 + 'RI(Word(65535) shl Byte(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl Byte', 'begin' + #10 + 'RI(Word(1) shl Byte(3));' + #10 + 'end.', '8');
   T('vc Word shl Byte', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Byte(3));' + #10 + 'end.', '8');
   T('cv Word shl Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 3; RI(Word(1) shl b);' + #10 + 'end.', '8');
@@ -2177,7 +2177,7 @@ begin
   T('cc0 Word >= Byte', 'begin' + #10 + 'RB(Word(1) >= Byte(7));' + #10 + 'end.', 'F');
   T('cc1 Word >= Byte', 'begin' + #10 + 'RB(Word(65535) >= Byte(7));' + #10 + 'end.', 'T');
   T('vv Word + ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a + b); a := 65535; b := -3; RI(a + b); a := 300; b := 127; RI(a + b); a := 1; b := 127; RI(a + b);' + #10 + 'end.', '-2,65532,427,128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word + ShortInt', 'begin' + #10 + 'RI(Word(1) + ShortInt(-3));' + #10 + 'end.', '-2');
+  T('cc0 Word + ShortInt', 'begin' + #10 + 'RI(Word(1) + ShortInt(-3));' + #10 + 'end.', '-2');
   T('cc1 Word + ShortInt', 'begin' + #10 + 'RI(Word(65535) + ShortInt(-3));' + #10 + 'end.', '65532');
   T('vc Word + ShortInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + ShortInt(-3));' + #10 + 'end.', '65532');
 end;
@@ -2186,18 +2186,18 @@ begin
   T('cv Word + ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Word(65535) + b);' + #10 + 'end.', '65532');
   T('vv Word - ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a - b); a := 65535; b := -3; RI(a - b); a := 300; b := 127; RI(a - b); a := 1; b := 127; RI(a - b);' + #10 + 'end.', '4,65538,173,-126');
   T('cc0 Word - ShortInt', 'begin' + #10 + 'RI(Word(1) - ShortInt(-3));' + #10 + 'end.', '4');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word - ShortInt', 'begin' + #10 + 'RI(Word(65535) - ShortInt(-3));' + #10 + 'end.', '65538');
+  T('cc1 Word - ShortInt', 'begin' + #10 + 'RI(Word(65535) - ShortInt(-3));' + #10 + 'end.', '65538');
   T('vc Word - ShortInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - ShortInt(-3));' + #10 + 'end.', '65538');
   T('cv Word - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Word(65535) - b);' + #10 + 'end.', '65538');
   T('vv Word * ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a * b); a := 65535; b := -3; RI(a * b); a := 300; b := 127; RI(a * b); a := 1; b := 127; RI(a * b);' + #10 + 'end.', '-3,-196605,38100,127');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word * ShortInt', 'begin' + #10 + 'RI(Word(1) * ShortInt(-3));' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word * ShortInt', 'begin' + #10 + 'RI(Word(65535) * ShortInt(-3));' + #10 + 'end.', '-196605');
+  T('cc0 Word * ShortInt', 'begin' + #10 + 'RI(Word(1) * ShortInt(-3));' + #10 + 'end.', '-3');
+  T('cc1 Word * ShortInt', 'begin' + #10 + 'RI(Word(65535) * ShortInt(-3));' + #10 + 'end.', '-196605');
   T('vc Word * ShortInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * ShortInt(-3));' + #10 + 'end.', '-196605');
   T('cv Word * ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Word(65535) * b);' + #10 + 'end.', '-196605');
   T('int slash Word ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB((a / b) = (a div b)); a := 65535; b := -3; RB((a / b) = (a div b)); a := 300; b := -3; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
   T('vv Word div ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a div b); a := 65535; b := -3; RI(a div b); a := 300; b := 127; RI(a div b); a := 1; b := 127; RI(a div b);' + #10 + 'end.', '0,-21845,2,0');
   T('cc0 Word div ShortInt', 'begin' + #10 + 'RI(Word(1) div ShortInt(-3));' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word div ShortInt', 'begin' + #10 + 'RI(Word(65535) div ShortInt(-3));' + #10 + 'end.', '-21845');
+  T('cc1 Word div ShortInt', 'begin' + #10 + 'RI(Word(65535) div ShortInt(-3));' + #10 + 'end.', '-21845');
   T('vc Word div ShortInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a div ShortInt(-3));' + #10 + 'end.', '-21845');
   T('cv Word div ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Word(65535) div b);' + #10 + 'end.', '-21845');
   T('vv Word mod ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a mod b); a := 65535; b := -3; RI(a mod b); a := 300; b := 127; RI(a mod b); a := 1; b := 127; RI(a mod b);' + #10 + 'end.', '1,0,46,1');
@@ -2212,13 +2212,13 @@ end;
 procedure GenSec_ops_arith_1600;
 begin
   T('vv Word or ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a or b); a := 65535; b := -3; RI(a or b); a := 300; b := 127; RI(a or b); a := 1; b := 127; RI(a or b);' + #10 + 'end.', '-3,-1,383,127');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word or ShortInt', 'begin' + #10 + 'RI(Word(1) or ShortInt(-3));' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word or ShortInt', 'begin' + #10 + 'RI(Word(65535) or ShortInt(-3));' + #10 + 'end.', '-1');
+  T('cc0 Word or ShortInt', 'begin' + #10 + 'RI(Word(1) or ShortInt(-3));' + #10 + 'end.', '-3');
+  T('cc1 Word or ShortInt', 'begin' + #10 + 'RI(Word(65535) or ShortInt(-3));' + #10 + 'end.', '-1');
   T('vv Word xor ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a xor b); a := 65535; b := -3; RI(a xor b); a := 300; b := 127; RI(a xor b); a := 1; b := 127; RI(a xor b);' + #10 + 'end.', '-4,-65534,339,126');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word xor ShortInt', 'begin' + #10 + 'RI(Word(1) xor ShortInt(-3));' + #10 + 'end.', '-4');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word xor ShortInt', 'begin' + #10 + 'RI(Word(65535) xor ShortInt(-3));' + #10 + 'end.', '-65534');
+  T('cc0 Word xor ShortInt', 'begin' + #10 + 'RI(Word(1) xor ShortInt(-3));' + #10 + 'end.', '-4');
+  T('cc1 Word xor ShortInt', 'begin' + #10 + 'RI(Word(65535) xor ShortInt(-3));' + #10 + 'end.', '-65534');
   T('vv Word shl ShortInt', 'var a: Word; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl ShortInt', 'begin' + #10 + 'RI(Word(65535) shl ShortInt(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl ShortInt', 'begin' + #10 + 'RI(Word(65535) shl ShortInt(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl ShortInt', 'begin' + #10 + 'RI(Word(1) shl ShortInt(3));' + #10 + 'end.', '8');
   T('vc Word shl ShortInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl ShortInt(3));' + #10 + 'end.', '8');
   T('cv Word shl ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := 3; RI(Word(1) shl b);' + #10 + 'end.', '8');
@@ -2252,17 +2252,17 @@ begin
   T('cc1 Word >= ShortInt', 'begin' + #10 + 'RB(Word(65535) >= ShortInt(-3));' + #10 + 'end.', 'T');
   T('vv Word + Word', 'var a: Word; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a + b); a := 65535; b := 300; RI(a + b); a := 300; b := 65535; RI(a + b); a := 1; b := 65535; RI(a + b);' + #10 + 'end.', '301,65835,65835,65536');
   T('cc0 Word + Word', 'begin' + #10 + 'RI(Word(1) + Word(300));' + #10 + 'end.', '301');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word + Word', 'begin' + #10 + 'RI(Word(65535) + Word(300));' + #10 + 'end.', '65835');
+  T('cc1 Word + Word', 'begin' + #10 + 'RI(Word(65535) + Word(300));' + #10 + 'end.', '65835');
   T('vc Word + Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + Word(300));' + #10 + 'end.', '65835');
   T('cv Word + Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Word(65535) + b);' + #10 + 'end.', '65835');
   T('vv Word - Word', 'var a: Word; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a - b); a := 65535; b := 300; RI(a - b); a := 300; b := 65535; RI(a - b); a := 1; b := 65535; RI(a - b);' + #10 + 'end.', '-299,65235,-65235,-65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word - Word', 'begin' + #10 + 'RI(Word(1) - Word(300));' + #10 + 'end.', '-299');
+  T('cc0 Word - Word', 'begin' + #10 + 'RI(Word(1) - Word(300));' + #10 + 'end.', '-299');
   T('cc1 Word - Word', 'begin' + #10 + 'RI(Word(65535) - Word(300));' + #10 + 'end.', '65235');
   T('vc Word - Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - Word(300));' + #10 + 'end.', '65235');
   T('cv Word - Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(Word(65535) - b);' + #10 + 'end.', '65235');
   T('vv Word * Word', 'var a: Word; b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 300; RI(a * b); a := 65535; b := 300; RI(a * b); a := 300; b := 65535; RI(a * b); a := 1; b := 65535; RI(a * b);' + #10 + 'end.', '300,19660500,19660500,65535');
   T('cc0 Word * Word', 'begin' + #10 + 'RI(Word(1) * Word(300));' + #10 + 'end.', '300');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word * Word', 'begin' + #10 + 'RI(Word(65535) * Word(300));' + #10 + 'end.', '19660500');
+  T('cc1 Word * Word', 'begin' + #10 + 'RI(Word(65535) * Word(300));' + #10 + 'end.', '19660500');
   T('vc Word * Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * Word(300));' + #10 + 'end.', '19660500');
 end;
 procedure GenSec_ops_arith_1650;
@@ -2289,7 +2289,7 @@ begin
   T('cc0 Word xor Word', 'begin' + #10 + 'RI(Word(1) xor Word(300));' + #10 + 'end.', '301');
   T('cc1 Word xor Word', 'begin' + #10 + 'RI(Word(65535) xor Word(300));' + #10 + 'end.', '65235');
   T('vv Word shl Word', 'var a: Word; b: Word;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl Word', 'begin' + #10 + 'RI(Word(65535) shl Word(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl Word', 'begin' + #10 + 'RI(Word(65535) shl Word(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl Word', 'begin' + #10 + 'RI(Word(1) shl Word(3));' + #10 + 'end.', '8');
   T('vc Word shl Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Word(3));' + #10 + 'end.', '8');
 end;
@@ -2325,18 +2325,18 @@ procedure GenSec_ops_arith_1700;
 begin
   T('cc1 Word >= Word', 'begin' + #10 + 'RB(Word(65535) >= Word(300));' + #10 + 'end.', 'T');
   T('vv Word + SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a + b); a := 65535; b := -300; RI(a + b); a := 300; b := 32767; RI(a + b); a := 1; b := 32767; RI(a + b);' + #10 + 'end.', '-299,65235,33067,32768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word + SmallInt', 'begin' + #10 + 'RI(Word(1) + SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc0 Word + SmallInt', 'begin' + #10 + 'RI(Word(1) + SmallInt(-300));' + #10 + 'end.', '-299');
   T('cc1 Word + SmallInt', 'begin' + #10 + 'RI(Word(65535) + SmallInt(-300));' + #10 + 'end.', '65235');
   T('vc Word + SmallInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + SmallInt(-300));' + #10 + 'end.', '65235');
   T('cv Word + SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Word(65535) + b);' + #10 + 'end.', '65235');
   T('vv Word - SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a - b); a := 65535; b := -300; RI(a - b); a := 300; b := 32767; RI(a - b); a := 1; b := 32767; RI(a - b);' + #10 + 'end.', '301,65835,-32467,-32766');
   T('cc0 Word - SmallInt', 'begin' + #10 + 'RI(Word(1) - SmallInt(-300));' + #10 + 'end.', '301');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word - SmallInt', 'begin' + #10 + 'RI(Word(65535) - SmallInt(-300));' + #10 + 'end.', '65835');
+  T('cc1 Word - SmallInt', 'begin' + #10 + 'RI(Word(65535) - SmallInt(-300));' + #10 + 'end.', '65835');
   T('vc Word - SmallInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - SmallInt(-300));' + #10 + 'end.', '65835');
   T('cv Word - SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Word(65535) - b);' + #10 + 'end.', '65835');
   T('vv Word * SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a * b); a := 65535; b := -300; RI(a * b); a := 300; b := 32767; RI(a * b); a := 1; b := 32767; RI(a * b);' + #10 + 'end.', '-300,-19660500,9830100,32767');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word * SmallInt', 'begin' + #10 + 'RI(Word(1) * SmallInt(-300));' + #10 + 'end.', '-300');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word * SmallInt', 'begin' + #10 + 'RI(Word(65535) * SmallInt(-300));' + #10 + 'end.', '-19660500');
+  T('cc0 Word * SmallInt', 'begin' + #10 + 'RI(Word(1) * SmallInt(-300));' + #10 + 'end.', '-300');
+  T('cc1 Word * SmallInt', 'begin' + #10 + 'RI(Word(65535) * SmallInt(-300));' + #10 + 'end.', '-19660500');
   T('vc Word * SmallInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * SmallInt(-300));' + #10 + 'end.', '-19660500');
   T('cv Word * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Word(65535) * b);' + #10 + 'end.', '-19660500');
   T('int slash Word SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RB((a / b) = (a div b)); a := 65535; b := -300; RB((a / b) = (a div b)); a := 300; b := -300; RB((a / b) = (a div b));' + #10 +
@@ -2344,7 +2344,7 @@ begin
   T('vv Word div SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a div b); a := 65535; b := -300; RI(a div b); a := 300; b := 32767; RI(a div b); a := 1; b := 32767; RI(a div b);' + #10 +
     'end.', '0,-218,0,0');
   T('cc0 Word div SmallInt', 'begin' + #10 + 'RI(Word(1) div SmallInt(-300));' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word div SmallInt', 'begin' + #10 + 'RI(Word(65535) div SmallInt(-300));' + #10 + 'end.', '-218');
+  T('cc1 Word div SmallInt', 'begin' + #10 + 'RI(Word(65535) div SmallInt(-300));' + #10 + 'end.', '-218');
   T('vc Word div SmallInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a div SmallInt(-300));' + #10 + 'end.', '-218');
   T('cv Word div SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Word(65535) div b);' + #10 + 'end.', '-218');
   T('vv Word mod SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a mod b); a := 65535; b := -300; RI(a mod b); a := 300; b := 32767; RI(a mod b); a := 1; b := 32767; RI(a mod b);' + #10 +
@@ -2361,14 +2361,14 @@ begin
   T('vc Word and SmallInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a and SmallInt(-300));' + #10 + 'end.', '65236');
   T('cv Word and SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Word(65535) and b);' + #10 + 'end.', '65236');
   T('vv Word or SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a or b); a := 65535; b := -300; RI(a or b); a := 300; b := 32767; RI(a or b); a := 1; b := 32767; RI(a or b);' + #10 + 'end.', '-299,-1,32767,32767');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word or SmallInt', 'begin' + #10 + 'RI(Word(1) or SmallInt(-300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word or SmallInt', 'begin' + #10 + 'RI(Word(65535) or SmallInt(-300));' + #10 + 'end.', '-1');
+  T('cc0 Word or SmallInt', 'begin' + #10 + 'RI(Word(1) or SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc1 Word or SmallInt', 'begin' + #10 + 'RI(Word(65535) or SmallInt(-300));' + #10 + 'end.', '-1');
   T('vv Word xor SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a xor b); a := 65535; b := -300; RI(a xor b); a := 300; b := 32767; RI(a xor b); a := 1; b := 32767; RI(a xor b);' + #10 +
     'end.', '-299,-65237,32467,32766');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word xor SmallInt', 'begin' + #10 + 'RI(Word(1) xor SmallInt(-300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word xor SmallInt', 'begin' + #10 + 'RI(Word(65535) xor SmallInt(-300));' + #10 + 'end.', '-65237');
+  T('cc0 Word xor SmallInt', 'begin' + #10 + 'RI(Word(1) xor SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc1 Word xor SmallInt', 'begin' + #10 + 'RI(Word(65535) xor SmallInt(-300));' + #10 + 'end.', '-65237');
   T('vv Word shl SmallInt', 'var a: Word; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl SmallInt', 'begin' + #10 + 'RI(Word(65535) shl SmallInt(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl SmallInt', 'begin' + #10 + 'RI(Word(65535) shl SmallInt(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl SmallInt', 'begin' + #10 + 'RI(Word(1) shl SmallInt(3));' + #10 + 'end.', '8');
   T('vc Word shl SmallInt', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl SmallInt(3));' + #10 + 'end.', '8');
   T('cv Word shl SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := 3; RI(Word(1) shl b);' + #10 + 'end.', '8');
@@ -2402,14 +2402,14 @@ begin
   T('cc1 Word >= SmallInt', 'begin' + #10 + 'RB(Word(65535) >= SmallInt(-300));' + #10 + 'end.', 'T');
   T('vv Word + Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a + b); a := 65535; b := 100000; RI(a + b); a := 300; b := 4294967295; RI(a + b); a := 1; b := 4294967295; RI(a + b);' + #10 +
     'end.', '100001,165535,299,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word + Cardinal', 'begin' + #10 + 'RI(Word(1) + Cardinal(100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word + Cardinal', 'begin' + #10 + 'RI(Word(65535) + Cardinal(100000));' + #10 + 'end.', '165535');
+  T('cc0 Word + Cardinal', 'begin' + #10 + 'RI(Word(1) + Cardinal(100000));' + #10 + 'end.', '100001');
+  T('cc1 Word + Cardinal', 'begin' + #10 + 'RI(Word(65535) + Cardinal(100000));' + #10 + 'end.', '165535');
   T('vc Word + Cardinal', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + Cardinal(100000));' + #10 + 'end.', '165535');
   T('cv Word + Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Word(65535) + b);' + #10 + 'end.', '165535');
   T('vv Word - Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a - b); a := 65535; b := 100000; RI(a - b); a := 300; b := 4294967295; RI(a - b); a := 1; b := 4294967295; RI(a - b);' + #10 +
     'end.', '4294867297,4294932831,301,2');
-  T('cc0 Word - Cardinal', 'begin' + #10 + 'RI(Word(1) - Cardinal(100000));' + #10 + 'end.', '31073');
-  T('cc1 Word - Cardinal', 'begin' + #10 + 'RI(Word(65535) - Cardinal(100000));' + #10 + 'end.', '31071');
+  T('cc0 Word - Cardinal', 'begin' + #10 + 'RI(Word(1) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:30');
+  T('cc1 Word - Cardinal', 'begin' + #10 + 'RI(Word(65535) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:34');
   T('vc Word - Cardinal', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - Cardinal(100000));' + #10 + 'end.', '4294932831');
 end;
 procedure GenSec_ops_arith_1775;
@@ -2417,8 +2417,8 @@ begin
   T('cv Word - Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Word(65535) - b);' + #10 + 'end.', '4294932831');
   T('vv Word * Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a * b); a := 65535; b := 100000; RI(a * b); a := 300; b := 4294967295; RI(a * b); a := 1; b := 4294967295; RI(a * b);' + #10 +
     'end.', '100000,2258532704,4294966996,4294967295');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word * Cardinal', 'begin' + #10 + 'RI(Word(1) * Cardinal(100000));' + #10 + 'end.', '100000');
-  T('cc1 Word * Cardinal', 'begin' + #10 + 'RI(Word(65535) * Cardinal(100000));' + #10 + 'end.', '31072');
+  T('cc0 Word * Cardinal', 'begin' + #10 + 'RI(Word(1) * Cardinal(100000));' + #10 + 'end.', '100000');
+  T('cc1 Word * Cardinal', 'begin' + #10 + 'RI(Word(65535) * Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:34');
   T('vc Word * Cardinal', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * Cardinal(100000));' + #10 + 'end.', '2258532704');
   T('cv Word * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Word(65535) * b);' + #10 + 'end.', '2258532704');
   T('int slash Word Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RB((a / b) = (a div b)); a := 65535; b := 100000; RB((a / b) = (a div b)); a := 300; b := 100000; RB((a / b) = (a div b));' + #10 +
@@ -2441,17 +2441,17 @@ begin
   T('cv Word and Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Word(65535) and b);' + #10 + 'end.', '34464');
   T('vv Word or Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a or b); a := 65535; b := 100000; RI(a or b); a := 300; b := 4294967295; RI(a or b); a := 1; b := 4294967295; RI(a or b);' +
     #10 + 'end.', '100001,131071,4294967295,4294967295');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word or Cardinal', 'begin' + #10 + 'RI(Word(1) or Cardinal(100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word or Cardinal', 'begin' + #10 + 'RI(Word(65535) or Cardinal(100000));' + #10 + 'end.', '131071');
+  T('cc0 Word or Cardinal', 'begin' + #10 + 'RI(Word(1) or Cardinal(100000));' + #10 + 'end.', '100001');
+  T('cc1 Word or Cardinal', 'begin' + #10 + 'RI(Word(65535) or Cardinal(100000));' + #10 + 'end.', '131071');
   T('vv Word xor Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 100000; RI(a xor b); a := 65535; b := 100000; RI(a xor b); a := 300; b := 4294967295; RI(a xor b); a := 1; b := 4294967295; RI(a xor b);' +
     #10 + 'end.', '100001,96607,4294966995,4294967294');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word xor Cardinal', 'begin' + #10 + 'RI(Word(1) xor Cardinal(100000));' + #10 + 'end.', '100001');
+  T('cc0 Word xor Cardinal', 'begin' + #10 + 'RI(Word(1) xor Cardinal(100000));' + #10 + 'end.', '100001');
 end;
 procedure GenSec_ops_arith_1800;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word xor Cardinal', 'begin' + #10 + 'RI(Word(65535) xor Cardinal(100000));' + #10 + 'end.', '96607');
+  T('cc1 Word xor Cardinal', 'begin' + #10 + 'RI(Word(65535) xor Cardinal(100000));' + #10 + 'end.', '96607');
   T('vv Word shl Cardinal', 'var a: Word; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl Cardinal', 'begin' + #10 + 'RI(Word(65535) shl Cardinal(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl Cardinal', 'begin' + #10 + 'RI(Word(65535) shl Cardinal(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl Cardinal', 'begin' + #10 + 'RI(Word(1) shl Cardinal(3));' + #10 + 'end.', '8');
   T('vc Word shl Cardinal', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Cardinal(3));' + #10 + 'end.', '8');
   T('cv Word shl Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 3; RI(Word(1) shl b);' + #10 + 'end.', '8');
@@ -2491,20 +2491,20 @@ begin
   T('cc1 Word >= Cardinal', 'begin' + #10 + 'RB(Word(65535) >= Cardinal(100000));' + #10 + 'end.', 'F');
   T('vv Word + Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a + b); a := 65535; b := -100000; RI(a + b); a := 300; b := 2147483647; RI(a + b); a := 1; b := 2147483647; RI(a + b);' + #10 +
     'end.', '-99999,-34465,-2147483349,-2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word + Integer', 'begin' + #10 + 'RI(Word(1) + Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word + Integer', 'begin' + #10 + 'RI(Word(65535) + Integer(-100000));' + #10 + 'end.', '-34465');
+  T('cc0 Word + Integer', 'begin' + #10 + 'RI(Word(1) + Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Word + Integer', 'begin' + #10 + 'RI(Word(65535) + Integer(-100000));' + #10 + 'end.', '-34465');
   T('vc Word + Integer', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + Integer(-100000));' + #10 + 'end.', '-34465');
   T('cv Word + Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Word(65535) + b);' + #10 + 'end.', '-34465');
   T('vv Word - Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a - b); a := 65535; b := -100000; RI(a - b); a := 300; b := 2147483647; RI(a - b); a := 1; b := 2147483647; RI(a - b);' + #10 +
     'end.', '100001,165535,-2147483347,-2147483646');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word - Integer', 'begin' + #10 + 'RI(Word(1) - Integer(-100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word - Integer', 'begin' + #10 + 'RI(Word(65535) - Integer(-100000));' + #10 + 'end.', '165535');
+  T('cc0 Word - Integer', 'begin' + #10 + 'RI(Word(1) - Integer(-100000));' + #10 + 'end.', '100001');
+  T('cc1 Word - Integer', 'begin' + #10 + 'RI(Word(65535) - Integer(-100000));' + #10 + 'end.', '165535');
   T('vc Word - Integer', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - Integer(-100000));' + #10 + 'end.', '165535');
   T('cv Word - Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Word(65535) - b);' + #10 + 'end.', '165535');
   T('vv Word * Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a * b); a := 65535; b := -100000; RI(a * b); a := 300; b := 2147483647; RI(a * b); a := 1; b := 2147483647; RI(a * b);' + #10 +
     'end.', '-100000,2036434592,-300,2147483647');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word * Integer', 'begin' + #10 + 'RI(Word(1) * Integer(-100000));' + #10 + 'end.', '-100000');
-  T('cc1 Word * Integer', 'begin' + #10 + 'RI(Word(65535) * Integer(-100000));' + #10 + 'end.', '34464');
+  T('cc0 Word * Integer', 'begin' + #10 + 'RI(Word(1) * Integer(-100000));' + #10 + 'end.', '-100000');
+  T('cc1 Word * Integer', 'begin' + #10 + 'RI(Word(65535) * Integer(-100000));' + #10 + 'end.', '#C:ecCustomError@2:34');
   T('vc Word * Integer', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * Integer(-100000));' + #10 + 'end.', '2036434592');
   T('cv Word * Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Word(65535) * b);' + #10 + 'end.', '2036434592');
   T('int slash Word Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RB((a / b) = (a div b)); a := 65535; b := -100000; RB((a / b) = (a div b)); a := 300; b := -100000; RB((a / b) = (a div b));' +
@@ -2530,14 +2530,14 @@ begin
   T('cv Word and Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Word(65535) and b);' + #10 + 'end.', '31072');
   T('vv Word or Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := -100000; RI(a or b); a := 65535; b := -100000; RI(a or b); a := 300; b := 2147483647; RI(a or b); a := 1; b := 2147483647; RI(a or b);' +
     #10 + 'end.', '-99999,-65537,2147483647,2147483647');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word or Integer', 'begin' + #10 + 'RI(Word(1) or Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word or Integer', 'begin' + #10 + 'RI(Word(65535) or Integer(-100000));' + #10 + 'end.', '-65537');
+  T('cc0 Word or Integer', 'begin' + #10 + 'RI(Word(1) or Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Word or Integer', 'begin' + #10 + 'RI(Word(65535) or Integer(-100000));' + #10 + 'end.', '-65537');
   T('vv Word xor Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 +
     'a := 1; b := -100000; RI(a xor b); a := 65535; b := -100000; RI(a xor b); a := 300; b := 2147483647; RI(a xor b); a := 1; b := 2147483647; RI(a xor b);' + #10 + 'end.', '-99999,-96609,2147483347,2147483646');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word xor Integer', 'begin' + #10 + 'RI(Word(1) xor Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word xor Integer', 'begin' + #10 + 'RI(Word(65535) xor Integer(-100000));' + #10 + 'end.', '-96609');
+  T('cc0 Word xor Integer', 'begin' + #10 + 'RI(Word(1) xor Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Word xor Integer', 'begin' + #10 + 'RI(Word(65535) xor Integer(-100000));' + #10 + 'end.', '-96609');
   T('vv Word shl Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl Integer', 'begin' + #10 + 'RI(Word(65535) shl Integer(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl Integer', 'begin' + #10 + 'RI(Word(65535) shl Integer(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl Integer', 'begin' + #10 + 'RI(Word(1) shl Integer(3));' + #10 + 'end.', '8');
   T('vc Word shl Integer', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Integer(3));' + #10 + 'end.', '8');
   T('cv Word shl Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := 3; RI(Word(1) shl b);' + #10 + 'end.', '8');
@@ -2577,8 +2577,8 @@ begin
   T('cc1 Word >= Integer', 'begin' + #10 + 'RB(Word(65535) >= Integer(-100000));' + #10 + 'end.', 'T');
   T('vv Word + Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a + b); a := 65535; b := 5000000000; RI(a + b); a := 300; b := 9223372036854775807; RI(a + b); a := 1; b := 9223372036854775807; RI(a + b);' + #10 + 'end.', '5000000001,5000065535,-9223372036854775509,-9223372036854775808');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word + Int64', 'begin' + #10 + 'RI(Word(1) + Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word + Int64', 'begin' + #10 + 'RI(Word(65535) + Int64(5000000000));' + #10 + 'end.', '5000065535');
+  T('cc0 Word + Int64', 'begin' + #10 + 'RI(Word(1) + Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Word + Int64', 'begin' + #10 + 'RI(Word(65535) + Int64(5000000000));' + #10 + 'end.', '5000065535');
   T('vc Word + Int64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + Int64(5000000000));' + #10 + 'end.', '5000065535');
 end;
 procedure GenSec_ops_arith_1900;
@@ -2586,14 +2586,14 @@ begin
   T('cv Word + Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Word(65535) + b);' + #10 + 'end.', '5000065535');
   T('vv Word - Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a - b); a := 65535; b := 5000000000; RI(a - b); a := 300; b := 9223372036854775807; RI(a - b); a := 1; b := 9223372036854775807; RI(a - b);' + #10 + 'end.', '-4999999999,-4999934465,-9223372036854775507,-9223372036854775806');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word - Int64', 'begin' + #10 + 'RI(Word(1) - Int64(5000000000));' + #10 + 'end.', '-4999999999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word - Int64', 'begin' + #10 + 'RI(Word(65535) - Int64(5000000000));' + #10 + 'end.', '-4999934465');
+  T('cc0 Word - Int64', 'begin' + #10 + 'RI(Word(1) - Int64(5000000000));' + #10 + 'end.', '-4999999999');
+  T('cc1 Word - Int64', 'begin' + #10 + 'RI(Word(65535) - Int64(5000000000));' + #10 + 'end.', '-4999934465');
   T('vc Word - Int64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - Int64(5000000000));' + #10 + 'end.', '-4999934465');
   T('cv Word - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Word(65535) - b);' + #10 + 'end.', '-4999934465');
   T('vv Word * Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a * b); a := 65535; b := 5000000000; RI(a * b); a := 300; b := 9223372036854775807; RI(a * b); a := 1; b := 9223372036854775807; RI(a * b);' + #10 + 'end.', '5000000000,327675000000000,-300,9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word * Int64', 'begin' + #10 + 'RI(Word(1) * Int64(5000000000));' + #10 + 'end.', '5000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word * Int64', 'begin' + #10 + 'RI(Word(65535) * Int64(5000000000));' + #10 + 'end.', '327675000000000');
+  T('cc0 Word * Int64', 'begin' + #10 + 'RI(Word(1) * Int64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc1 Word * Int64', 'begin' + #10 + 'RI(Word(65535) * Int64(5000000000));' + #10 + 'end.', '327675000000000');
   T('vc Word * Int64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * Int64(5000000000));' + #10 + 'end.', '327675000000000');
   T('cv Word * Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Word(65535) * b);' + #10 + 'end.', '327675000000000');
   T('int slash Word Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
@@ -2619,14 +2619,14 @@ procedure GenSec_ops_arith_1925;
 begin
   T('vv Word or Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a or b); a := 65535; b := 5000000000; RI(a or b); a := 300; b := 9223372036854775807; RI(a or b); a := 1; b := 9223372036854775807; RI(a or b);' + #10 + 'end.', '5000000001,5000003583,9223372036854775807,9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word or Int64', 'begin' + #10 + 'RI(Word(1) or Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word or Int64', 'begin' + #10 + 'RI(Word(65535) or Int64(5000000000));' + #10 + 'end.', '5000003583');
+  T('cc0 Word or Int64', 'begin' + #10 + 'RI(Word(1) or Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Word or Int64', 'begin' + #10 + 'RI(Word(65535) or Int64(5000000000));' + #10 + 'end.', '5000003583');
   T('vv Word xor Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a xor b); a := 65535; b := 5000000000; RI(a xor b); a := 300; b := 9223372036854775807; RI(a xor b); a := 1; b := 9223372036854775807; RI(a xor b);' + #10 + 'end.', '5000000001,4999941631,9223372036854775507,9223372036854775806');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word xor Int64', 'begin' + #10 + 'RI(Word(1) xor Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word xor Int64', 'begin' + #10 + 'RI(Word(65535) xor Int64(5000000000));' + #10 + 'end.', '4999941631');
+  T('cc0 Word xor Int64', 'begin' + #10 + 'RI(Word(1) xor Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Word xor Int64', 'begin' + #10 + 'RI(Word(65535) xor Int64(5000000000));' + #10 + 'end.', '4999941631');
   T('vv Word shl Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl Int64', 'begin' + #10 + 'RI(Word(65535) shl Int64(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl Int64', 'begin' + #10 + 'RI(Word(65535) shl Int64(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl Int64', 'begin' + #10 + 'RI(Word(1) shl Int64(3));' + #10 + 'end.', '8');
   T('vc Word shl Int64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl Int64(3));' + #10 + 'end.', '8');
   T('cv Word shl Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 3; RI(Word(1) shl b);' + #10 + 'end.', '8');
@@ -2672,8 +2672,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word + UInt64', 'begin' + #10 + 'RI(Word(1) + UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word + UInt64', 'begin' + #10 + 'RI(Word(65535) + UInt64(5000000000));' + #10 + 'end.', '5000065535');
+  T('cc0 Word + UInt64', 'begin' + #10 + 'RI(Word(1) + UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Word + UInt64', 'begin' + #10 + 'RI(Word(65535) + UInt64(5000000000));' + #10 + 'end.', '5000065535');
   T('vc Word + UInt64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a + UInt64(5000000000));' + #10 + 'end.', '5000065535');
   T('cv Word + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Word(65535) + b);' + #10 + 'end.', '5000065535');
 {$IFNDEF VER150}
@@ -2684,8 +2684,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  T('cc0 Word - UInt64', 'begin' + #10 + 'RI(Word(1) - UInt64(5000000000));' + #10 + 'end.', '3585');
-  T('cc1 Word - UInt64', 'begin' + #10 + 'RI(Word(65535) - UInt64(5000000000));' + #10 + 'end.', '3583');
+  T('cc0 Word - UInt64', 'begin' + #10 + 'RI(Word(1) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:32');
+  T('cc1 Word - UInt64', 'begin' + #10 + 'RI(Word(65535) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:36');
   T('vc Word - UInt64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a - UInt64(5000000000));' + #10 + 'end.', '-4999934465');
   T('cv Word - UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Word(65535) - b);' + #10 + 'end.', '-4999934465');
 {$IFNDEF VER150}
@@ -2696,8 +2696,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word * UInt64', 'begin' + #10 + 'RI(Word(1) * UInt64(5000000000));' + #10 + 'end.', '5000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word * UInt64', 'begin' + #10 + 'RI(Word(65535) * UInt64(5000000000));' + #10 + 'end.', '327675000000000');
+  T('cc0 Word * UInt64', 'begin' + #10 + 'RI(Word(1) * UInt64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc1 Word * UInt64', 'begin' + #10 + 'RI(Word(65535) * UInt64(5000000000));' + #10 + 'end.', '327675000000000');
   T('vc Word * UInt64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a * UInt64(5000000000));' + #10 + 'end.', '327675000000000');
 end;
 procedure GenSec_ops_arith_1975;
@@ -2751,8 +2751,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word or UInt64', 'begin' + #10 + 'RI(Word(1) or UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word or UInt64', 'begin' + #10 + 'RI(Word(65535) or UInt64(5000000000));' + #10 + 'end.', '5000003583');
+  T('cc0 Word or UInt64', 'begin' + #10 + 'RI(Word(1) or UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Word or UInt64', 'begin' + #10 + 'RI(Word(65535) or UInt64(5000000000));' + #10 + 'end.', '5000003583');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -2761,14 +2761,14 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word xor UInt64', 'begin' + #10 + 'RI(Word(1) xor UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Word xor UInt64', 'begin' + #10 + 'RI(Word(65535) xor UInt64(5000000000));' + #10 + 'end.', '4999941631');
+  T('cc0 Word xor UInt64', 'begin' + #10 + 'RI(Word(1) xor UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Word xor UInt64', 'begin' + #10 + 'RI(Word(65535) xor UInt64(5000000000));' + #10 + 'end.', '4999941631');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv Word shl UInt64', 'var a: Word; b: UInt64;' + #10 + 'begin' + #10 + 'a := 65535; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 300; b := 31; RI(a shl b);' + #10 + 'end.', '131070,8,0');
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Word shl UInt64', 'begin' + #10 + 'RI(Word(65535) shl UInt64(1));' + #10 + 'end.', '131070');
+  T('cc0 Word shl UInt64', 'begin' + #10 + 'RI(Word(65535) shl UInt64(1));' + #10 + 'end.', '131070');
   T('cc1 Word shl UInt64', 'begin' + #10 + 'RI(Word(1) shl UInt64(3));' + #10 + 'end.', '8');
   T('vc Word shl UInt64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a shl UInt64(3));' + #10 + 'end.', '8');
 end;
@@ -3156,17 +3156,17 @@ begin
   T('cc1 Word >= Currency', 'begin' + #10 + 'RB(Word(1000) >= Currency(0.25));' + #10 + 'end.', 'T');
   T('vv SmallInt + Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -32768; b := 7; RI(a + b); a := 32767; b := 7; RI(a + b); a := -300; b := 255; RI(a + b); a := -32768; b := 255; RI(a + b);' + #10 + 'end.', '-32761,32774,-45,-32513');
   T('cc0 SmallInt + Byte', 'begin' + #10 + 'RI(SmallInt(-32768) + Byte(7));' + #10 + 'end.', '-32761');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt + Byte', 'begin' + #10 + 'RI(SmallInt(32767) + Byte(7));' + #10 + 'end.', '32774');
+  T('cc1 SmallInt + Byte', 'begin' + #10 + 'RI(SmallInt(32767) + Byte(7));' + #10 + 'end.', '32774');
   T('vc SmallInt + Byte', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + Byte(7));' + #10 + 'end.', '32774');
   T('cv SmallInt + Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(SmallInt(32767) + b);' + #10 + 'end.', '32774');
   T('vv SmallInt - Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -32768; b := 7; RI(a - b); a := 32767; b := 7; RI(a - b); a := -300; b := 255; RI(a - b); a := -32768; b := 255; RI(a - b);' + #10 + 'end.', '-32775,32760,-555,-33023');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt - Byte', 'begin' + #10 + 'RI(SmallInt(-32768) - Byte(7));' + #10 + 'end.', '-32775');
+  T('cc0 SmallInt - Byte', 'begin' + #10 + 'RI(SmallInt(-32768) - Byte(7));' + #10 + 'end.', '-32775');
   T('cc1 SmallInt - Byte', 'begin' + #10 + 'RI(SmallInt(32767) - Byte(7));' + #10 + 'end.', '32760');
   T('vc SmallInt - Byte', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - Byte(7));' + #10 + 'end.', '32760');
   T('cv SmallInt - Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(SmallInt(32767) - b);' + #10 + 'end.', '32760');
   T('vv SmallInt * Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -32768; b := 7; RI(a * b); a := 32767; b := 7; RI(a * b); a := -300; b := 255; RI(a * b); a := -32768; b := 255; RI(a * b);' + #10 + 'end.', '-229376,229369,-76500,-8355840');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt * Byte', 'begin' + #10 + 'RI(SmallInt(-32768) * Byte(7));' + #10 + 'end.', '-229376');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt * Byte', 'begin' + #10 + 'RI(SmallInt(32767) * Byte(7));' + #10 + 'end.', '229369');
+  T('cc0 SmallInt * Byte', 'begin' + #10 + 'RI(SmallInt(-32768) * Byte(7));' + #10 + 'end.', '-229376');
+  T('cc1 SmallInt * Byte', 'begin' + #10 + 'RI(SmallInt(32767) * Byte(7));' + #10 + 'end.', '229369');
   T('vc SmallInt * Byte', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * Byte(7));' + #10 + 'end.', '229369');
   T('cv SmallInt * Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 7; RI(SmallInt(32767) * b);' + #10 + 'end.', '229369');
   T('int slash SmallInt Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -32768; b := 7; RB((a / b) = (a div b)); a := 32767; b := 7; RB((a / b) = (a div b)); a := -300; b := 7; RB((a / b) = (a div b));' + #10 + 'end.', 'T,T,T');
@@ -3197,8 +3197,8 @@ begin
   T('cc0 SmallInt xor Byte', 'begin' + #10 + 'RI(SmallInt(-32768) xor Byte(7));' + #10 + 'end.', '-32761');
   T('cc1 SmallInt xor Byte', 'begin' + #10 + 'RI(SmallInt(32767) xor Byte(7));' + #10 + 'end.', '32760');
   T('vv SmallInt shl Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl Byte', 'begin' + #10 + 'RI(SmallInt(32767) shl Byte(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl Byte', 'begin' + #10 + 'RI(SmallInt(-32768) shl Byte(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl Byte', 'begin' + #10 + 'RI(SmallInt(32767) shl Byte(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl Byte', 'begin' + #10 + 'RI(SmallInt(-32768) shl Byte(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl Byte', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl Byte(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
@@ -3206,7 +3206,7 @@ end;
 procedure GenSec_ops_arith_2300;
 begin
   T('cc0 SmallInt shr Byte', 'begin' + #10 + 'RI(SmallInt(32767) shr Byte(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr Byte', 'begin' + #10 + 'RI(SmallInt(-32768) shr Byte(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr Byte', 'begin' + #10 + 'RI(SmallInt(-32768) shr Byte(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = Byte', 'var a: SmallInt; b: Byte;' + #10 + 'begin' + #10 + 'a := -32768; b := 7; RB(a = b); a := 32767; b := 7; RB(a = b); a := -300; b := 255; RB(a = b); a := -32768; b := 255; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 SmallInt = Byte', 'begin' + #10 + 'RB(SmallInt(-32768) = Byte(7));' + #10 + 'end.', 'F');
   T('cc1 SmallInt = Byte', 'begin' + #10 + 'RB(SmallInt(32767) = Byte(7));' + #10 + 'end.', 'F');
@@ -3233,18 +3233,18 @@ begin
 end;
 procedure GenSec_ops_arith_2325;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt + ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) + ShortInt(-3));' + #10 + 'end.', '-32771');
+  T('cc0 SmallInt + ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) + ShortInt(-3));' + #10 + 'end.', '-32771');
   T('cc1 SmallInt + ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) + ShortInt(-3));' + #10 + 'end.', '32764');
   T('vc SmallInt + ShortInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + ShortInt(-3));' + #10 + 'end.', '32764');
   T('cv SmallInt + ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(SmallInt(32767) + b);' + #10 + 'end.', '32764');
   T('vv SmallInt - ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -3; RI(a - b); a := 32767; b := -3; RI(a - b); a := -300; b := 127; RI(a - b); a := -32768; b := 127; RI(a - b);' + #10 + 'end.', '-32765,32770,-427,-32895');
   T('cc0 SmallInt - ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) - ShortInt(-3));' + #10 + 'end.', '-32765');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt - ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) - ShortInt(-3));' + #10 + 'end.', '32770');
+  T('cc1 SmallInt - ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) - ShortInt(-3));' + #10 + 'end.', '32770');
   T('vc SmallInt - ShortInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - ShortInt(-3));' + #10 + 'end.', '32770');
   T('cv SmallInt - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(SmallInt(32767) - b);' + #10 + 'end.', '32770');
   T('vv SmallInt * ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -3; RI(a * b); a := 32767; b := -3; RI(a * b); a := -300; b := 127; RI(a * b); a := -32768; b := 127; RI(a * b);' + #10 + 'end.', '98304,-98301,-38100,-4161536');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt * ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) * ShortInt(-3));' + #10 + 'end.', '98304');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt * ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) * ShortInt(-3));' + #10 + 'end.', '-98301');
+  T('cc0 SmallInt * ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) * ShortInt(-3));' + #10 + 'end.', '98304');
+  T('cc1 SmallInt * ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) * ShortInt(-3));' + #10 + 'end.', '-98301');
   T('vc SmallInt * ShortInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * ShortInt(-3));' + #10 + 'end.', '-98301');
   T('cv SmallInt * ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(SmallInt(32767) * b);' + #10 + 'end.', '-98301');
   T('int slash SmallInt ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -3; RB((a / b) = (a div b)); a := 32767; b := -3; RB((a / b) = (a div b)); a := -300; b := -3; RB((a / b) = (a div b));' + #10 +
@@ -3277,13 +3277,13 @@ begin
   T('cc0 SmallInt xor ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) xor ShortInt(-3));' + #10 + 'end.', '32765');
   T('cc1 SmallInt xor ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) xor ShortInt(-3));' + #10 + 'end.', '-32766');
   T('vv SmallInt shl ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) shl ShortInt(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) shl ShortInt(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) shl ShortInt(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) shl ShortInt(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl ShortInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl ShortInt(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
   T('cc0 SmallInt shr ShortInt', 'begin' + #10 + 'RI(SmallInt(32767) shr ShortInt(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) shr ShortInt(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr ShortInt', 'begin' + #10 + 'RI(SmallInt(-32768) shr ShortInt(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = ShortInt', 'var a: SmallInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -3; RB(a = b); a := 32767; b := -3; RB(a = b); a := -300; b := 127; RB(a = b); a := -32768; b := 127; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 SmallInt = ShortInt', 'begin' + #10 + 'RB(SmallInt(-32768) = ShortInt(-3));' + #10 + 'end.', 'F');
   T('cc1 SmallInt = ShortInt', 'begin' + #10 + 'RB(SmallInt(32767) = ShortInt(-3));' + #10 + 'end.', 'F');
@@ -3315,12 +3315,12 @@ begin
   T('vv SmallInt + Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := -32768; b := 300; RI(a + b); a := 32767; b := 300; RI(a + b); a := -300; b := 65535; RI(a + b); a := -32768; b := 65535; RI(a + b);' + #10 +
     'end.', '-32468,33067,65235,32767');
   T('cc0 SmallInt + Word', 'begin' + #10 + 'RI(SmallInt(-32768) + Word(300));' + #10 + 'end.', '-32468');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt + Word', 'begin' + #10 + 'RI(SmallInt(32767) + Word(300));' + #10 + 'end.', '33067');
+  T('cc1 SmallInt + Word', 'begin' + #10 + 'RI(SmallInt(32767) + Word(300));' + #10 + 'end.', '33067');
   T('vc SmallInt + Word', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + Word(300));' + #10 + 'end.', '33067');
   T('cv SmallInt + Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(SmallInt(32767) + b);' + #10 + 'end.', '33067');
   T('vv SmallInt - Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := -32768; b := 300; RI(a - b); a := 32767; b := 300; RI(a - b); a := -300; b := 65535; RI(a - b); a := -32768; b := 65535; RI(a - b);' + #10 +
     'end.', '-33068,32467,-65835,-98303');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt - Word', 'begin' + #10 + 'RI(SmallInt(-32768) - Word(300));' + #10 + 'end.', '-33068');
+  T('cc0 SmallInt - Word', 'begin' + #10 + 'RI(SmallInt(-32768) - Word(300));' + #10 + 'end.', '-33068');
   T('cc1 SmallInt - Word', 'begin' + #10 + 'RI(SmallInt(32767) - Word(300));' + #10 + 'end.', '32467');
   T('vc SmallInt - Word', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - Word(300));' + #10 + 'end.', '32467');
   T('cv SmallInt - Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(SmallInt(32767) - b);' + #10 + 'end.', '32467');
@@ -3329,8 +3329,8 @@ begin
 end;
 procedure GenSec_ops_arith_2400;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt * Word', 'begin' + #10 + 'RI(SmallInt(-32768) * Word(300));' + #10 + 'end.', '-9830400');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt * Word', 'begin' + #10 + 'RI(SmallInt(32767) * Word(300));' + #10 + 'end.', '9830100');
+  T('cc0 SmallInt * Word', 'begin' + #10 + 'RI(SmallInt(-32768) * Word(300));' + #10 + 'end.', '-9830400');
+  T('cc1 SmallInt * Word', 'begin' + #10 + 'RI(SmallInt(32767) * Word(300));' + #10 + 'end.', '9830100');
   T('vc SmallInt * Word', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * Word(300));' + #10 + 'end.', '9830100');
   T('cv SmallInt * Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 300; RI(SmallInt(32767) * b);' + #10 + 'end.', '9830100');
   T('int slash SmallInt Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := -32768; b := 300; RB((a / b) = (a div b)); a := 32767; b := 300; RB((a / b) = (a div b)); a := -300; b := 300; RB((a / b) = (a div b));' + #10 +
@@ -3363,13 +3363,13 @@ begin
 end;
 procedure GenSec_ops_arith_2425;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl Word', 'begin' + #10 + 'RI(SmallInt(32767) shl Word(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl Word', 'begin' + #10 + 'RI(SmallInt(-32768) shl Word(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl Word', 'begin' + #10 + 'RI(SmallInt(32767) shl Word(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl Word', 'begin' + #10 + 'RI(SmallInt(-32768) shl Word(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl Word', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl Word(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl Word', 'var b: Word;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
   T('cc0 SmallInt shr Word', 'begin' + #10 + 'RI(SmallInt(32767) shr Word(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr Word', 'begin' + #10 + 'RI(SmallInt(-32768) shr Word(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr Word', 'begin' + #10 + 'RI(SmallInt(-32768) shr Word(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = Word', 'var a: SmallInt; b: Word;' + #10 + 'begin' + #10 + 'a := -32768; b := 300; RB(a = b); a := 32767; b := 300; RB(a = b); a := -300; b := 65535; RB(a = b); a := -32768; b := 65535; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
   T('cc0 SmallInt = Word', 'begin' + #10 + 'RB(SmallInt(-32768) = Word(300));' + #10 + 'end.', 'F');
@@ -3403,20 +3403,20 @@ begin
   T('cc1 SmallInt >= Word', 'begin' + #10 + 'RB(SmallInt(32767) >= Word(300));' + #10 + 'end.', 'T');
   T('vv SmallInt + SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -300; RI(a + b); a := 32767; b := -300; RI(a + b); a := -300; b := 32767; RI(a + b); a := -32768; b := 32767; RI(a + b);' + #10 +
     'end.', '-33068,32467,32467,-1');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt + SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) + SmallInt(-300));' + #10 + 'end.', '-33068');
+  T('cc0 SmallInt + SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) + SmallInt(-300));' + #10 + 'end.', '-33068');
   T('cc1 SmallInt + SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) + SmallInt(-300));' + #10 + 'end.', '32467');
   T('vc SmallInt + SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + SmallInt(-300));' + #10 + 'end.', '32467');
   T('cv SmallInt + SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(SmallInt(32767) + b);' + #10 + 'end.', '32467');
   T('vv SmallInt - SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -300; RI(a - b); a := 32767; b := -300; RI(a - b); a := -300; b := 32767; RI(a - b); a := -32768; b := 32767; RI(a - b);' + #10 +
     'end.', '-32468,33067,-33067,-65535');
   T('cc0 SmallInt - SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) - SmallInt(-300));' + #10 + 'end.', '-32468');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt - SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) - SmallInt(-300));' + #10 + 'end.', '33067');
+  T('cc1 SmallInt - SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) - SmallInt(-300));' + #10 + 'end.', '33067');
   T('vc SmallInt - SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - SmallInt(-300));' + #10 + 'end.', '33067');
   T('cv SmallInt - SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(SmallInt(32767) - b);' + #10 + 'end.', '33067');
   T('vv SmallInt * SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -300; RI(a * b); a := 32767; b := -300; RI(a * b); a := -300; b := 32767; RI(a * b); a := -32768; b := 32767; RI(a * b);' + #10 +
     'end.', '9830400,-9830100,-9830100,-1073709056');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt * SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) * SmallInt(-300));' + #10 + 'end.', '9830400');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt * SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) * SmallInt(-300));' + #10 + 'end.', '-9830100');
+  T('cc0 SmallInt * SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) * SmallInt(-300));' + #10 + 'end.', '9830400');
+  T('cc1 SmallInt * SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) * SmallInt(-300));' + #10 + 'end.', '-9830100');
   T('vc SmallInt * SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * SmallInt(-300));' + #10 + 'end.', '-9830100');
   T('cv SmallInt * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(SmallInt(32767) * b);' + #10 + 'end.', '-9830100');
   T('int slash SmallInt SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -300; RB((a / b) = (a div b)); a := 32767; b := -300; RB((a / b) = (a div b)); a := -300; b := -300; RB((a / b) = (a div b));' +
@@ -3449,13 +3449,13 @@ begin
   T('cc0 SmallInt xor SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) xor SmallInt(-300));' + #10 + 'end.', '32468');
   T('cc1 SmallInt xor SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) xor SmallInt(-300));' + #10 + 'end.', '-32469');
   T('vv SmallInt shl SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) shl SmallInt(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) shl SmallInt(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) shl SmallInt(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) shl SmallInt(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl SmallInt(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
   T('cc0 SmallInt shr SmallInt', 'begin' + #10 + 'RI(SmallInt(32767) shr SmallInt(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) shr SmallInt(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr SmallInt', 'begin' + #10 + 'RI(SmallInt(-32768) shr SmallInt(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = SmallInt', 'var a: SmallInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; b := -300; RB(a = b); a := 32767; b := -300; RB(a = b); a := -300; b := 32767; RB(a = b); a := -32768; b := 32767; RB(a = b);' + #10 +
     'end.', 'F,F,F,F');
   T('cc0 SmallInt = SmallInt', 'begin' + #10 + 'RB(SmallInt(-32768) = SmallInt(-300));' + #10 + 'end.', 'F');
@@ -3489,8 +3489,8 @@ begin
   T('cc1 SmallInt >= SmallInt', 'begin' + #10 + 'RB(SmallInt(32767) >= SmallInt(-300));' + #10 + 'end.', 'T');
   T('vv SmallInt + Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RI(a + b); a := 32767; b := 100000; RI(a + b); a := -300; b := 4294967295; RI(a + b); a := -32768; b := 4294967295; RI(a + b);' + #10 + 'end.', '67232,132767,4294966995,4294934527');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt + Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) + Cardinal(100000));' + #10 + 'end.', '67232');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt + Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) + Cardinal(100000));' + #10 + 'end.', '132767');
+  T('cc0 SmallInt + Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) + Cardinal(100000));' + #10 + 'end.', '67232');
+  T('cc1 SmallInt + Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) + Cardinal(100000));' + #10 + 'end.', '132767');
   T('vc SmallInt + Cardinal', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + Cardinal(100000));' + #10 + 'end.', '132767');
   T('cv SmallInt + Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(SmallInt(32767) + b);' + #10 + 'end.', '132767');
   T('vv SmallInt - Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
@@ -3498,14 +3498,14 @@ begin
 end;
 procedure GenSec_ops_arith_2525;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt - Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) - Cardinal(100000));' + #10 + 'end.', '-132768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt - Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) - Cardinal(100000));' + #10 + 'end.', '-67233');
+  T('cc0 SmallInt - Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) - Cardinal(100000));' + #10 + 'end.', '-132768');
+  T('cc1 SmallInt - Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:38');
   T('vc SmallInt - Cardinal', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - Cardinal(100000));' + #10 + 'end.', '-67233');
   T('cv SmallInt - Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(SmallInt(32767) - b);' + #10 + 'end.', '-67233');
   T('vv SmallInt * Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RI(a * b); a := 32767; b := 100000; RI(a * b); a := -300; b := 4294967295; RI(a * b); a := -32768; b := 4294967295; RI(a * b);' + #10 + 'end.', '-3276800000,3276700000,-1288490188500,-140737488322560');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt * Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) * Cardinal(100000));' + #10 + 'end.', '-3276800000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt * Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) * Cardinal(100000));' + #10 + 'end.', '3276700000');
+  T('cc0 SmallInt * Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) * Cardinal(100000));' + #10 + 'end.', '-3276800000');
+  T('cc1 SmallInt * Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) * Cardinal(100000));' + #10 + 'end.', '3276700000');
   T('vc SmallInt * Cardinal', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * Cardinal(100000));' + #10 + 'end.', '3276700000');
   T('cv SmallInt * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(SmallInt(32767) * b);' + #10 + 'end.', '3276700000');
   T('int slash SmallInt Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
@@ -3522,7 +3522,7 @@ begin
   T('cc1 SmallInt mod Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) mod Cardinal(100000));' + #10 + 'end.', '32767');
   T('vv SmallInt and Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RI(a and b); a := 32767; b := 100000; RI(a and b); a := -300; b := 4294967295; RI(a and b); a := -32768; b := 4294967295; RI(a and b);' + #10 + 'end.', '98304,1696,4294966996,4294934528');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt and Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) and Cardinal(100000));' + #10 + 'end.', '98304');
+  T('cc0 SmallInt and Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) and Cardinal(100000));' + #10 + 'end.', '98304');
   T('cc1 SmallInt and Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) and Cardinal(100000));' + #10 + 'end.', '1696');
   T('vc SmallInt and Cardinal', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a and Cardinal(100000));' + #10 + 'end.', '1696');
   T('cv SmallInt and Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(SmallInt(32767) and b);' + #10 + 'end.', '1696');
@@ -3532,19 +3532,19 @@ begin
 end;
 procedure GenSec_ops_arith_2550;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt or Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) or Cardinal(100000));' + #10 + 'end.', '131071');
+  T('cc1 SmallInt or Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) or Cardinal(100000));' + #10 + 'end.', '131071');
   T('vv SmallInt xor Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RI(a xor b); a := 32767; b := 100000; RI(a xor b); a := -300; b := 4294967295; RI(a xor b); a := -32768; b := 4294967295; RI(a xor b);' + #10 + 'end.', '-129376,129375,-4294966997,-4294934529');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt xor Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) xor Cardinal(100000));' + #10 + 'end.', '-129376');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt xor Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) xor Cardinal(100000));' + #10 + 'end.', '129375');
+  T('cc0 SmallInt xor Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) xor Cardinal(100000));' + #10 + 'end.', '-129376');
+  T('cc1 SmallInt xor Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) xor Cardinal(100000));' + #10 + 'end.', '129375');
   T('vv SmallInt shl Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) shl Cardinal(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) shl Cardinal(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) shl Cardinal(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) shl Cardinal(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl Cardinal', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl Cardinal(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
   T('cc0 SmallInt shr Cardinal', 'begin' + #10 + 'RI(SmallInt(32767) shr Cardinal(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) shr Cardinal(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr Cardinal', 'begin' + #10 + 'RI(SmallInt(-32768) shr Cardinal(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = Cardinal', 'var a: SmallInt; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -32768; b := 100000; RB(a = b); a := 32767; b := 100000; RB(a = b); a := -300; b := 4294967295; RB(a = b); a := -32768; b := 4294967295; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 SmallInt = Cardinal', 'begin' + #10 + 'RB(SmallInt(-32768) = Cardinal(100000));' + #10 + 'end.', 'F');
@@ -3578,20 +3578,20 @@ begin
   T('cc1 SmallInt >= Cardinal', 'begin' + #10 + 'RB(SmallInt(32767) >= Cardinal(100000));' + #10 + 'end.', 'F');
   T('vv SmallInt + Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -32768; b := -100000; RI(a + b); a := 32767; b := -100000; RI(a + b); a := -300; b := 2147483647; RI(a + b); a := -32768; b := 2147483647; RI(a + b);' + #10 + 'end.', '-132768,-67233,2147483347,2147450879');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt + Integer', 'begin' + #10 + 'RI(SmallInt(-32768) + Integer(-100000));' + #10 + 'end.', '-132768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt + Integer', 'begin' + #10 + 'RI(SmallInt(32767) + Integer(-100000));' + #10 + 'end.', '-67233');
+  T('cc0 SmallInt + Integer', 'begin' + #10 + 'RI(SmallInt(-32768) + Integer(-100000));' + #10 + 'end.', '-132768');
+  T('cc1 SmallInt + Integer', 'begin' + #10 + 'RI(SmallInt(32767) + Integer(-100000));' + #10 + 'end.', '-67233');
   T('vc SmallInt + Integer', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + Integer(-100000));' + #10 + 'end.', '-67233');
   T('cv SmallInt + Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(SmallInt(32767) + b);' + #10 + 'end.', '-67233');
   T('vv SmallInt - Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -32768; b := -100000; RI(a - b); a := 32767; b := -100000; RI(a - b); a := -300; b := 2147483647; RI(a - b); a := -32768; b := 2147483647; RI(a - b);' + #10 + 'end.', '67232,132767,2147483349,2147450881');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt - Integer', 'begin' + #10 + 'RI(SmallInt(-32768) - Integer(-100000));' + #10 + 'end.', '67232');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt - Integer', 'begin' + #10 + 'RI(SmallInt(32767) - Integer(-100000));' + #10 + 'end.', '132767');
+  T('cc0 SmallInt - Integer', 'begin' + #10 + 'RI(SmallInt(-32768) - Integer(-100000));' + #10 + 'end.', '67232');
+  T('cc1 SmallInt - Integer', 'begin' + #10 + 'RI(SmallInt(32767) - Integer(-100000));' + #10 + 'end.', '132767');
   T('vc SmallInt - Integer', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - Integer(-100000));' + #10 + 'end.', '132767');
   T('cv SmallInt - Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(SmallInt(32767) - b);' + #10 + 'end.', '132767');
   T('vv SmallInt * Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -32768; b := -100000; RI(a * b); a := 32767; b := -100000; RI(a * b); a := -300; b := 2147483647; RI(a * b); a := -32768; b := 2147483647; RI(a * b);' + #10 + 'end.', '-1018167296,1018267296,300,32768');
-  T('cc0 SmallInt * Integer', 'begin' + #10 + 'RI(SmallInt(-32768) * Integer(-100000));' + #10 + 'end.', '0');
-  T('cc1 SmallInt * Integer', 'begin' + #10 + 'RI(SmallInt(32767) * Integer(-100000));' + #10 + 'end.', '-31072');
+  T('cc0 SmallInt * Integer', 'begin' + #10 + 'RI(SmallInt(-32768) * Integer(-100000));' + #10 + 'end.', '#C:ecCustomError@2:39');
+  T('cc1 SmallInt * Integer', 'begin' + #10 + 'RI(SmallInt(32767) * Integer(-100000));' + #10 + 'end.', '#C:ecCustomError@2:38');
   T('vc SmallInt * Integer', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * Integer(-100000));' + #10 + 'end.', '1018267296');
   T('cv SmallInt * Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(SmallInt(32767) * b);' + #10 + 'end.', '1018267296');
   T('int slash SmallInt Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
@@ -3611,21 +3611,21 @@ begin
   T('cc1 SmallInt mod Integer', 'begin' + #10 + 'RI(SmallInt(32767) mod Integer(-100000));' + #10 + 'end.', '32767');
   T('vv SmallInt and Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -32768; b := -100000; RI(a and b); a := 32767; b := -100000; RI(a and b); a := -300; b := 2147483647; RI(a and b); a := -32768; b := 2147483647; RI(a and b);' + #10 + 'end.', '-131072,31072,2147483348,2147450880');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt and Integer', 'begin' + #10 + 'RI(SmallInt(-32768) and Integer(-100000));' + #10 + 'end.', '-131072');
+  T('cc0 SmallInt and Integer', 'begin' + #10 + 'RI(SmallInt(-32768) and Integer(-100000));' + #10 + 'end.', '-131072');
   T('cc1 SmallInt and Integer', 'begin' + #10 + 'RI(SmallInt(32767) and Integer(-100000));' + #10 + 'end.', '31072');
   T('vc SmallInt and Integer', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a and Integer(-100000));' + #10 + 'end.', '31072');
   T('cv SmallInt and Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(SmallInt(32767) and b);' + #10 + 'end.', '31072');
   T('vv SmallInt or Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -32768; b := -100000; RI(a or b); a := 32767; b := -100000; RI(a or b); a := -300; b := 2147483647; RI(a or b); a := -32768; b := 2147483647; RI(a or b);' + #10 + 'end.', '-1696,-98305,-1,-1');
   T('cc0 SmallInt or Integer', 'begin' + #10 + 'RI(SmallInt(-32768) or Integer(-100000));' + #10 + 'end.', '-1696');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt or Integer', 'begin' + #10 + 'RI(SmallInt(32767) or Integer(-100000));' + #10 + 'end.', '-98305');
+  T('cc1 SmallInt or Integer', 'begin' + #10 + 'RI(SmallInt(32767) or Integer(-100000));' + #10 + 'end.', '-98305');
   T('vv SmallInt xor Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -32768; b := -100000; RI(a xor b); a := 32767; b := -100000; RI(a xor b); a := -300; b := 2147483647; RI(a xor b); a := -32768; b := 2147483647; RI(a xor b);' + #10 + 'end.', '129376,-129377,-2147483349,-2147450881');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt xor Integer', 'begin' + #10 + 'RI(SmallInt(-32768) xor Integer(-100000));' + #10 + 'end.', '129376');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt xor Integer', 'begin' + #10 + 'RI(SmallInt(32767) xor Integer(-100000));' + #10 + 'end.', '-129377');
+  T('cc0 SmallInt xor Integer', 'begin' + #10 + 'RI(SmallInt(-32768) xor Integer(-100000));' + #10 + 'end.', '129376');
+  T('cc1 SmallInt xor Integer', 'begin' + #10 + 'RI(SmallInt(32767) xor Integer(-100000));' + #10 + 'end.', '-129377');
   T('vv SmallInt shl Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl Integer', 'begin' + #10 + 'RI(SmallInt(32767) shl Integer(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl Integer', 'begin' + #10 + 'RI(SmallInt(-32768) shl Integer(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl Integer', 'begin' + #10 + 'RI(SmallInt(32767) shl Integer(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl Integer', 'begin' + #10 + 'RI(SmallInt(-32768) shl Integer(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl Integer', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl Integer(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
@@ -3633,7 +3633,7 @@ end;
 procedure GenSec_ops_arith_2625;
 begin
   T('cc0 SmallInt shr Integer', 'begin' + #10 + 'RI(SmallInt(32767) shr Integer(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr Integer', 'begin' + #10 + 'RI(SmallInt(-32768) shr Integer(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr Integer', 'begin' + #10 + 'RI(SmallInt(-32768) shr Integer(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = Integer', 'var a: SmallInt; b: Integer;' + #10 + 'begin' + #10 +
     'a := -32768; b := -100000; RB(a = b); a := 32767; b := -100000; RB(a = b); a := -300; b := 2147483647; RB(a = b); a := -32768; b := 2147483647; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 SmallInt = Integer', 'begin' + #10 + 'RB(SmallInt(-32768) = Integer(-100000));' + #10 + 'end.', 'F');
@@ -3667,20 +3667,20 @@ begin
 end;
 procedure GenSec_ops_arith_2650;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt + Int64', 'begin' + #10 + 'RI(SmallInt(-32768) + Int64(5000000000));' + #10 + 'end.', '4999967232');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt + Int64', 'begin' + #10 + 'RI(SmallInt(32767) + Int64(5000000000));' + #10 + 'end.', '5000032767');
+  T('cc0 SmallInt + Int64', 'begin' + #10 + 'RI(SmallInt(-32768) + Int64(5000000000));' + #10 + 'end.', '4999967232');
+  T('cc1 SmallInt + Int64', 'begin' + #10 + 'RI(SmallInt(32767) + Int64(5000000000));' + #10 + 'end.', '5000032767');
   T('vc SmallInt + Int64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + Int64(5000000000));' + #10 + 'end.', '5000032767');
   T('cv SmallInt + Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(SmallInt(32767) + b);' + #10 + 'end.', '5000032767');
   T('vv SmallInt - Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -32768; b := 5000000000; RI(a - b); a := 32767; b := 5000000000; RI(a - b); a := -300; b := 9223372036854775807; RI(a - b); a := -32768; b := 9223372036854775807; RI(a - b);' + #10 + 'end.', '-5000032768,-4999967233,9223372036854775509,9223372036854743041');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt - Int64', 'begin' + #10 + 'RI(SmallInt(-32768) - Int64(5000000000));' + #10 + 'end.', '-5000032768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt - Int64', 'begin' + #10 + 'RI(SmallInt(32767) - Int64(5000000000));' + #10 + 'end.', '-4999967233');
+  T('cc0 SmallInt - Int64', 'begin' + #10 + 'RI(SmallInt(-32768) - Int64(5000000000));' + #10 + 'end.', '-5000032768');
+  T('cc1 SmallInt - Int64', 'begin' + #10 + 'RI(SmallInt(32767) - Int64(5000000000));' + #10 + 'end.', '-4999967233');
   T('vc SmallInt - Int64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - Int64(5000000000));' + #10 + 'end.', '-4999967233');
   T('cv SmallInt - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(SmallInt(32767) - b);' + #10 + 'end.', '-4999967233');
   T('vv SmallInt * Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -32768; b := 5000000000; RI(a * b); a := 32767; b := 5000000000; RI(a * b); a := -300; b := 9223372036854775807; RI(a * b); a := -32768; b := 9223372036854775807; RI(a * b);' + #10 + 'end.', '-163840000000000,163835000000000,300,32768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt * Int64', 'begin' + #10 + 'RI(SmallInt(-32768) * Int64(5000000000));' + #10 + 'end.', '-163840000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt * Int64', 'begin' + #10 + 'RI(SmallInt(32767) * Int64(5000000000));' + #10 + 'end.', '163835000000000');
+  T('cc0 SmallInt * Int64', 'begin' + #10 + 'RI(SmallInt(-32768) * Int64(5000000000));' + #10 + 'end.', '-163840000000000');
+  T('cc1 SmallInt * Int64', 'begin' + #10 + 'RI(SmallInt(32767) * Int64(5000000000));' + #10 + 'end.', '163835000000000');
   T('vc SmallInt * Int64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * Int64(5000000000));' + #10 + 'end.', '163835000000000');
   T('cv SmallInt * Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(SmallInt(32767) * b);' + #10 + 'end.', '163835000000000');
   T('int slash SmallInt Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
@@ -3700,7 +3700,7 @@ begin
   T('vv SmallInt and Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -32768; b := 5000000000; RI(a and b); a := 32767; b := 5000000000; RI(a and b); a := -300; b := 9223372036854775807; RI(a and b); a := -32768; b := 9223372036854775807; RI(a a' + 'nd b);' + #10 +
     'end.', '4999970816,29184,9223372036854775508,9223372036854743040');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt and Int64', 'begin' + #10 + 'RI(SmallInt(-32768) and Int64(5000000000));' + #10 + 'end.', '4999970816');
+  T('cc0 SmallInt and Int64', 'begin' + #10 + 'RI(SmallInt(-32768) and Int64(5000000000));' + #10 + 'end.', '4999970816');
 end;
 procedure GenSec_ops_arith_2675;
 begin
@@ -3711,20 +3711,20 @@ begin
     'a := -32768; b := 5000000000; RI(a or b); a := 32767; b := 5000000000; RI(a or b); a := -300; b := 9223372036854775807; RI(a or b); a := -32768; b := 9223372036854775807; RI(a or b' + ');' + #10 +
     'end.', '-3584,5000003583,-1,-1');
   T('cc0 SmallInt or Int64', 'begin' + #10 + 'RI(SmallInt(-32768) or Int64(5000000000));' + #10 + 'end.', '-3584');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt or Int64', 'begin' + #10 + 'RI(SmallInt(32767) or Int64(5000000000));' + #10 + 'end.', '5000003583');
+  T('cc1 SmallInt or Int64', 'begin' + #10 + 'RI(SmallInt(32767) or Int64(5000000000));' + #10 + 'end.', '5000003583');
   T('vv SmallInt xor Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -32768; b := 5000000000; RI(a xor b); a := 32767; b := 5000000000; RI(a xor b); a := -300; b := 9223372036854775807; RI(a xor b); a := -32768; b := 9223372036854775807; RI(a x' + 'or b);' + #10 +
     'end.', '-4999974400,4999974399,-9223372036854775509,-9223372036854743041');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt xor Int64', 'begin' + #10 + 'RI(SmallInt(-32768) xor Int64(5000000000));' + #10 + 'end.', '-4999974400');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt xor Int64', 'begin' + #10 + 'RI(SmallInt(32767) xor Int64(5000000000));' + #10 + 'end.', '4999974399');
+  T('cc0 SmallInt xor Int64', 'begin' + #10 + 'RI(SmallInt(-32768) xor Int64(5000000000));' + #10 + 'end.', '-4999974400');
+  T('cc1 SmallInt xor Int64', 'begin' + #10 + 'RI(SmallInt(32767) xor Int64(5000000000));' + #10 + 'end.', '4999974399');
   T('vv SmallInt shl Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl Int64', 'begin' + #10 + 'RI(SmallInt(32767) shl Int64(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl Int64', 'begin' + #10 + 'RI(SmallInt(-32768) shl Int64(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl Int64', 'begin' + #10 + 'RI(SmallInt(32767) shl Int64(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl Int64', 'begin' + #10 + 'RI(SmallInt(-32768) shl Int64(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl Int64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl Int64(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
   T('vv SmallInt shr Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shr b); a := -32768; b := 3; RI(a shr b); a := -300; b := 31; RI(a shr b);' + #10 + 'end.', '16383,536866816,1');
   T('cc0 SmallInt shr Int64', 'begin' + #10 + 'RI(SmallInt(32767) shr Int64(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr Int64', 'begin' + #10 + 'RI(SmallInt(-32768) shr Int64(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr Int64', 'begin' + #10 + 'RI(SmallInt(-32768) shr Int64(3));' + #10 + 'end.', '536866816');
   T('vv SmallInt = Int64', 'var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -32768; b := 5000000000; RB(a = b); a := 32767; b := 5000000000; RB(a = b); a := -300; b := 9223372036854775807; RB(a = b); a := -32768; b := 9223372036854775807; RB(a = b);' + #10 + 'end.', 'F,F,F,F');
   T('cc0 SmallInt = Int64', 'begin' + #10 + 'RB(SmallInt(-32768) = Int64(5000000000));' + #10 + 'end.', 'F');
@@ -3767,8 +3767,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt + UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) + UInt64(5000000000));' + #10 + 'end.', '4999967232');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt + UInt64', 'begin' + #10 + 'RI(SmallInt(32767) + UInt64(5000000000));' + #10 + 'end.', '5000032767');
+  T('cc0 SmallInt + UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) + UInt64(5000000000));' + #10 + 'end.', '4999967232');
+  T('cc1 SmallInt + UInt64', 'begin' + #10 + 'RI(SmallInt(32767) + UInt64(5000000000));' + #10 + 'end.', '5000032767');
   T('vc SmallInt + UInt64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a + UInt64(5000000000));' + #10 + 'end.', '5000032767');
   T('cv SmallInt + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(SmallInt(32767) + b);' + #10 + 'end.', '5000032767');
 {$IFNDEF VER150}
@@ -3779,8 +3779,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt - UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) - UInt64(5000000000));' + #10 + 'end.', '-5000032768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt - UInt64', 'begin' + #10 + 'RI(SmallInt(32767) - UInt64(5000000000));' + #10 + 'end.', '-4999967233');
+  T('cc0 SmallInt - UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) - UInt64(5000000000));' + #10 + 'end.', '-5000032768');
+  T('cc1 SmallInt - UInt64', 'begin' + #10 + 'RI(SmallInt(32767) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:40');
   T('vc SmallInt - UInt64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a - UInt64(5000000000));' + #10 + 'end.', '-4999967233');
   T('cv SmallInt - UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(SmallInt(32767) - b);' + #10 + 'end.', '-4999967233');
 {$IFNDEF VER150}
@@ -3794,8 +3794,8 @@ begin
 end;
 procedure GenSec_ops_arith_2725;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt * UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) * UInt64(5000000000));' + #10 + 'end.', '-163840000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt * UInt64', 'begin' + #10 + 'RI(SmallInt(32767) * UInt64(5000000000));' + #10 + 'end.', '163835000000000');
+  T('cc0 SmallInt * UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) * UInt64(5000000000));' + #10 + 'end.', '-163840000000000');
+  T('cc1 SmallInt * UInt64', 'begin' + #10 + 'RI(SmallInt(32767) * UInt64(5000000000));' + #10 + 'end.', '163835000000000');
   T('vc SmallInt * UInt64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a * UInt64(5000000000));' + #10 + 'end.', '163835000000000');
 {$IFNDEF CPUX64}
 {$IFNDEF VER150}
@@ -3821,7 +3821,7 @@ begin
 {$ENDIF}
 {$IFNDEF VER300}
 {$IFDEF UNICODE}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt div UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) div UInt64(5000000000));' + #10 + 'end.', '0');
+  T('cc0 SmallInt div UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) div UInt64(5000000000));' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
   T('cc1 SmallInt div UInt64', 'begin' + #10 + 'RI(SmallInt(32767) div UInt64(5000000000));' + #10 + 'end.', '0');
@@ -3838,7 +3838,7 @@ begin
 {$ENDIF}
 {$IFNDEF VER300}
 {$IFDEF UNICODE}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt mod UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) mod UInt64(5000000000));' + #10 + 'end.', '-32768');
+  T('cc0 SmallInt mod UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) mod UInt64(5000000000));' + #10 + 'end.', '-32768');
 {$ENDIF}
 {$ENDIF}
   T('cc1 SmallInt mod UInt64', 'begin' + #10 + 'RI(SmallInt(32767) mod UInt64(5000000000));' + #10 + 'end.', '32767');
@@ -3851,7 +3851,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt and UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) and UInt64(5000000000));' + #10 + 'end.', '4999970816');
+  T('cc0 SmallInt and UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) and UInt64(5000000000));' + #10 + 'end.', '4999970816');
   T('cc1 SmallInt and UInt64', 'begin' + #10 + 'RI(SmallInt(32767) and UInt64(5000000000));' + #10 + 'end.', '29184');
   T('vc SmallInt and UInt64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a and UInt64(5000000000));' + #10 + 'end.', '29184');
   T('cv SmallInt and UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(SmallInt(32767) and b);' + #10 + 'end.', '29184');
@@ -3865,7 +3865,7 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 SmallInt or UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) or UInt64(5000000000));' + #10 + 'end.', '-3584');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt or UInt64', 'begin' + #10 + 'RI(SmallInt(32767) or UInt64(5000000000));' + #10 + 'end.', '5000003583');
+  T('cc1 SmallInt or UInt64', 'begin' + #10 + 'RI(SmallInt(32767) or UInt64(5000000000));' + #10 + 'end.', '5000003583');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -3875,8 +3875,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt xor UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) xor UInt64(5000000000));' + #10 + 'end.', '-4999974400');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt xor UInt64', 'begin' + #10 + 'RI(SmallInt(32767) xor UInt64(5000000000));' + #10 + 'end.', '4999974399');
+  T('cc0 SmallInt xor UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) xor UInt64(5000000000));' + #10 + 'end.', '-4999974400');
+  T('cc1 SmallInt xor UInt64', 'begin' + #10 + 'RI(SmallInt(32767) xor UInt64(5000000000));' + #10 + 'end.', '4999974399');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv SmallInt shl UInt64', 'var a: SmallInt; b: UInt64;' + #10 + 'begin' + #10 + 'a := 32767; b := 1; RI(a shl b); a := -32768; b := 3; RI(a shl b); a := -300; b := 31; RI(a shl b);' + #10 + 'end.', '65534,-262144,0');
@@ -3885,8 +3885,8 @@ begin
 end;
 procedure GenSec_ops_arith_2750;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 SmallInt shl UInt64', 'begin' + #10 + 'RI(SmallInt(32767) shl UInt64(1));' + #10 + 'end.', '65534');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shl UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) shl UInt64(3));' + #10 + 'end.', '-262144');
+  T('cc0 SmallInt shl UInt64', 'begin' + #10 + 'RI(SmallInt(32767) shl UInt64(1));' + #10 + 'end.', '65534');
+  T('cc1 SmallInt shl UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) shl UInt64(3));' + #10 + 'end.', '-262144');
   T('vc SmallInt shl UInt64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a shl UInt64(3));' + #10 + 'end.', '-262144');
   T('cv SmallInt shl UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 3; RI(SmallInt(-32768) shl b);' + #10 + 'end.', '-262144');
 {$IFNDEF VER150}
@@ -3895,7 +3895,7 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('cc0 SmallInt shr UInt64', 'begin' + #10 + 'RI(SmallInt(32767) shr UInt64(1));' + #10 + 'end.', '16383');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 SmallInt shr UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) shr UInt64(3));' + #10 + 'end.', '536866816');
+  T('cc1 SmallInt shr UInt64', 'begin' + #10 + 'RI(SmallInt(-32768) shr UInt64(3));' + #10 + 'end.', '536866816');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -4353,18 +4353,18 @@ begin
   T('cc0 Cardinal >= Byte', 'begin' + #10 + 'RB(Cardinal(1) >= Byte(7));' + #10 + 'end.', 'F');
   T('cc1 Cardinal >= Byte', 'begin' + #10 + 'RB(Cardinal(4294967295) >= Byte(7));' + #10 + 'end.', 'T');
   T('vv Cardinal + ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a + b); a := 4294967295; b := -3; RI(a + b); a := 100000; b := 127; RI(a + b); a := 1; b := 127; RI(a + b);' + #10 + 'end.', '-2,4294967292,100127,128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal + ShortInt', 'begin' + #10 + 'RI(Cardinal(1) + ShortInt(-3));' + #10 + 'end.', '-2');
+  T('cc0 Cardinal + ShortInt', 'begin' + #10 + 'RI(Cardinal(1) + ShortInt(-3));' + #10 + 'end.', '-2');
   T('cc1 Cardinal + ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) + ShortInt(-3));' + #10 + 'end.', '4294967292');
   T('vc Cardinal + ShortInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a + ShortInt(-3));' + #10 + 'end.', '4294967292');
   T('cv Cardinal + ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Cardinal(4294967295) + b);' + #10 + 'end.', '4294967292');
   T('vv Cardinal - ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a - b); a := 4294967295; b := -3; RI(a - b); a := 100000; b := 127; RI(a - b); a := 1; b := 127; RI(a - b);' + #10 + 'end.', '4,4294967298,99873,-126');
   T('cc0 Cardinal - ShortInt', 'begin' + #10 + 'RI(Cardinal(1) - ShortInt(-3));' + #10 + 'end.', '4');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal - ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) - ShortInt(-3));' + #10 + 'end.', '4294967298');
+  T('cc1 Cardinal - ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) - ShortInt(-3));' + #10 + 'end.', '4294967298');
   T('vc Cardinal - ShortInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a - ShortInt(-3));' + #10 + 'end.', '4294967298');
   T('cv Cardinal - ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Cardinal(4294967295) - b);' + #10 + 'end.', '4294967298');
   T('vv Cardinal * ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a * b); a := 4294967295; b := -3; RI(a * b); a := 100000; b := 127; RI(a * b); a := 1; b := 127; RI(a * b);' + #10 + 'end.', '-3,-12884901885,12700000,127');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal * ShortInt', 'begin' + #10 + 'RI(Cardinal(1) * ShortInt(-3));' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal * ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) * ShortInt(-3));' + #10 + 'end.', '-12884901885');
+  T('cc0 Cardinal * ShortInt', 'begin' + #10 + 'RI(Cardinal(1) * ShortInt(-3));' + #10 + 'end.', '-3');
+  T('cc1 Cardinal * ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) * ShortInt(-3));' + #10 + 'end.', '-12884901885');
   T('vc Cardinal * ShortInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a * ShortInt(-3));' + #10 + 'end.', '-12884901885');
   T('cv Cardinal * ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Cardinal(4294967295) * b);' + #10 + 'end.', '-12884901885');
   T('int slash Cardinal ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RB((a / b) = (a div b)); a := 4294967295; b := -3; RB((a / b) = (a div b)); a := 100000; b := -3; RB((a / b) = (a div b));' + #10 +
@@ -4372,7 +4372,7 @@ begin
   T('vv Cardinal div ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a div b); a := 4294967295; b := -3; RI(a div b); a := 100000; b := 127; RI(a div b); a := 1; b := 127; RI(a div b);' + #10 +
     'end.', '0,-1431655765,787,0');
   T('cc0 Cardinal div ShortInt', 'begin' + #10 + 'RI(Cardinal(1) div ShortInt(-3));' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal div ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) div ShortInt(-3));' + #10 + 'end.', '-1431655765');
+  T('cc1 Cardinal div ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) div ShortInt(-3));' + #10 + 'end.', '-1431655765');
   T('vc Cardinal div ShortInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a div ShortInt(-3));' + #10 + 'end.', '-1431655765');
   T('cv Cardinal div ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Cardinal(4294967295) div b);' + #10 + 'end.', '-1431655765');
   T('vv Cardinal mod ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a mod b); a := 4294967295; b := -3; RI(a mod b); a := 100000; b := 127; RI(a mod b); a := 1; b := 127; RI(a mod b);' + #10 +
@@ -4390,12 +4390,12 @@ begin
   T('cv Cardinal and ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -3; RI(Cardinal(4294967295) and b);' + #10 + 'end.', '4294967293');
   T('vv Cardinal or ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a or b); a := 4294967295; b := -3; RI(a or b); a := 100000; b := 127; RI(a or b); a := 1; b := 127; RI(a or b);' + #10 +
     'end.', '-3,-1,100095,127');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal or ShortInt', 'begin' + #10 + 'RI(Cardinal(1) or ShortInt(-3));' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal or ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) or ShortInt(-3));' + #10 + 'end.', '-1');
+  T('cc0 Cardinal or ShortInt', 'begin' + #10 + 'RI(Cardinal(1) or ShortInt(-3));' + #10 + 'end.', '-3');
+  T('cc1 Cardinal or ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) or ShortInt(-3));' + #10 + 'end.', '-1');
   T('vv Cardinal xor ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := -3; RI(a xor b); a := 4294967295; b := -3; RI(a xor b); a := 100000; b := 127; RI(a xor b); a := 1; b := 127; RI(a xor b);' + #10 +
     'end.', '-4,-4294967294,100063,126');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal xor ShortInt', 'begin' + #10 + 'RI(Cardinal(1) xor ShortInt(-3));' + #10 + 'end.', '-4');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal xor ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) xor ShortInt(-3));' + #10 + 'end.', '-4294967294');
+  T('cc0 Cardinal xor ShortInt', 'begin' + #10 + 'RI(Cardinal(1) xor ShortInt(-3));' + #10 + 'end.', '-4');
+  T('cc1 Cardinal xor ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) xor ShortInt(-3));' + #10 + 'end.', '-4294967294');
   T('vv Cardinal shl ShortInt', 'var a: Cardinal; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
   T('cc0 Cardinal shl ShortInt', 'begin' + #10 + 'RI(Cardinal(4294967295) shl ShortInt(1));' + #10 + 'end.', '4294967294');
   T('cc1 Cardinal shl ShortInt', 'begin' + #10 + 'RI(Cardinal(1) shl ShortInt(3));' + #10 + 'end.', '8');
@@ -4517,20 +4517,20 @@ begin
   T('cc1 Cardinal >= Word', 'begin' + #10 + 'RB(Cardinal(4294967295) >= Word(300));' + #10 + 'end.', 'T');
   T('vv Cardinal + SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a + b); a := 4294967295; b := -300; RI(a + b); a := 100000; b := 32767; RI(a + b); a := 1; b := 32767; RI(a + b);' + #10 +
     'end.', '-299,4294966995,132767,32768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal + SmallInt', 'begin' + #10 + 'RI(Cardinal(1) + SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc0 Cardinal + SmallInt', 'begin' + #10 + 'RI(Cardinal(1) + SmallInt(-300));' + #10 + 'end.', '-299');
   T('cc1 Cardinal + SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) + SmallInt(-300));' + #10 + 'end.', '4294966995');
   T('vc Cardinal + SmallInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a + SmallInt(-300));' + #10 + 'end.', '4294966995');
   T('cv Cardinal + SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Cardinal(4294967295) + b);' + #10 + 'end.', '4294966995');
   T('vv Cardinal - SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a - b); a := 4294967295; b := -300; RI(a - b); a := 100000; b := 32767; RI(a - b); a := 1; b := 32767; RI(a - b);' + #10 +
     'end.', '301,4294967595,67233,-32766');
   T('cc0 Cardinal - SmallInt', 'begin' + #10 + 'RI(Cardinal(1) - SmallInt(-300));' + #10 + 'end.', '301');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal - SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) - SmallInt(-300));' + #10 + 'end.', '4294967595');
+  T('cc1 Cardinal - SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) - SmallInt(-300));' + #10 + 'end.', '4294967595');
   T('vc Cardinal - SmallInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a - SmallInt(-300));' + #10 + 'end.', '4294967595');
   T('cv Cardinal - SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Cardinal(4294967295) - b);' + #10 + 'end.', '4294967595');
   T('vv Cardinal * SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a * b); a := 4294967295; b := -300; RI(a * b); a := 100000; b := 32767; RI(a * b); a := 1; b := 32767; RI(a * b);' + #10 +
     'end.', '-300,-1288490188500,3276700000,32767');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal * SmallInt', 'begin' + #10 + 'RI(Cardinal(1) * SmallInt(-300));' + #10 + 'end.', '-300');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal * SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) * SmallInt(-300));' + #10 + 'end.', '-1288490188500');
+  T('cc0 Cardinal * SmallInt', 'begin' + #10 + 'RI(Cardinal(1) * SmallInt(-300));' + #10 + 'end.', '-300');
+  T('cc1 Cardinal * SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) * SmallInt(-300));' + #10 + 'end.', '-1288490188500');
   T('vc Cardinal * SmallInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a * SmallInt(-300));' + #10 + 'end.', '-1288490188500');
   T('cv Cardinal * SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Cardinal(4294967295) * b);' + #10 + 'end.', '-1288490188500');
   T('int slash Cardinal SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RB((a / b) = (a div b)); a := 4294967295; b := -300; RB((a / b) = (a div b)); a := 100000; b := -300; RB((a / b) = (a div b));' +
@@ -4541,7 +4541,7 @@ begin
 end;
 procedure GenSec_ops_arith_3225;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal div SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) div SmallInt(-300));' + #10 + 'end.', '-14316557');
+  T('cc1 Cardinal div SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) div SmallInt(-300));' + #10 + 'end.', '-14316557');
   T('vc Cardinal div SmallInt', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a div SmallInt(-300));' + #10 + 'end.', '-14316557');
   T('cv Cardinal div SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Cardinal(4294967295) div b);' + #10 + 'end.', '-14316557');
   T('vv Cardinal mod SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a mod b); a := 4294967295; b := -300; RI(a mod b); a := 100000; b := 32767; RI(a mod b); a := 1; b := 32767; RI(a mod b);' +
@@ -4556,12 +4556,12 @@ begin
   T('cv Cardinal and SmallInt', 'var b: SmallInt;' + #10 + 'begin' + #10 + 'b := -300; RI(Cardinal(4294967295) and b);' + #10 + 'end.', '4294966996');
   T('vv Cardinal or SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a or b); a := 4294967295; b := -300; RI(a or b); a := 100000; b := 32767; RI(a or b); a := 1; b := 32767; RI(a or b);' + #10 +
     'end.', '-299,-1,131071,32767');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal or SmallInt', 'begin' + #10 + 'RI(Cardinal(1) or SmallInt(-300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal or SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) or SmallInt(-300));' + #10 + 'end.', '-1');
+  T('cc0 Cardinal or SmallInt', 'begin' + #10 + 'RI(Cardinal(1) or SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc1 Cardinal or SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) or SmallInt(-300));' + #10 + 'end.', '-1');
   T('vv Cardinal xor SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := -300; RI(a xor b); a := 4294967295; b := -300; RI(a xor b); a := 100000; b := 32767; RI(a xor b); a := 1; b := 32767; RI(a xor b);' +
     #10 + 'end.', '-299,-4294966997,129375,32766');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal xor SmallInt', 'begin' + #10 + 'RI(Cardinal(1) xor SmallInt(-300));' + #10 + 'end.', '-299');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal xor SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) xor SmallInt(-300));' + #10 + 'end.', '-4294966997');
+  T('cc0 Cardinal xor SmallInt', 'begin' + #10 + 'RI(Cardinal(1) xor SmallInt(-300));' + #10 + 'end.', '-299');
+  T('cc1 Cardinal xor SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) xor SmallInt(-300));' + #10 + 'end.', '-4294966997');
   T('vv Cardinal shl SmallInt', 'var a: Cardinal; b: SmallInt;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
   T('cc0 Cardinal shl SmallInt', 'begin' + #10 + 'RI(Cardinal(4294967295) shl SmallInt(1));' + #10 + 'end.', '4294967294');
   T('cc1 Cardinal shl SmallInt', 'begin' + #10 + 'RI(Cardinal(1) shl SmallInt(3));' + #10 + 'end.', '8');
@@ -4692,20 +4692,20 @@ begin
   T('cc1 Cardinal >= Cardinal', 'begin' + #10 + 'RB(Cardinal(4294967295) >= Cardinal(100000));' + #10 + 'end.', 'T');
   T('vv Cardinal + Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
     'a := 1; b := -100000; RI(a + b); a := 4294967295; b := -100000; RI(a + b); a := 100000; b := 2147483647; RI(a + b); a := 1; b := 2147483647; RI(a + b);' + #10 + 'end.', '-99999,4294867295,2147583647,2147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal + Integer', 'begin' + #10 + 'RI(Cardinal(1) + Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc0 Cardinal + Integer', 'begin' + #10 + 'RI(Cardinal(1) + Integer(-100000));' + #10 + 'end.', '-99999');
   T('cc1 Cardinal + Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) + Integer(-100000));' + #10 + 'end.', '4294867295');
   T('vc Cardinal + Integer', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a + Integer(-100000));' + #10 + 'end.', '4294867295');
   T('cv Cardinal + Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Cardinal(4294967295) + b);' + #10 + 'end.', '4294867295');
   T('vv Cardinal - Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
     'a := 1; b := -100000; RI(a - b); a := 4294967295; b := -100000; RI(a - b); a := 100000; b := 2147483647; RI(a - b); a := 1; b := 2147483647; RI(a - b);' + #10 + 'end.', '100001,4295067295,-2147383647,-2147483646');
   T('cc0 Cardinal - Integer', 'begin' + #10 + 'RI(Cardinal(1) - Integer(-100000));' + #10 + 'end.', '100001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal - Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) - Integer(-100000));' + #10 + 'end.', '4295067295');
+  T('cc1 Cardinal - Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) - Integer(-100000));' + #10 + 'end.', '4295067295');
   T('vc Cardinal - Integer', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a - Integer(-100000));' + #10 + 'end.', '4295067295');
   T('cv Cardinal - Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Cardinal(4294967295) - b);' + #10 + 'end.', '4295067295');
   T('vv Cardinal * Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
     'a := 1; b := -100000; RI(a * b); a := 4294967295; b := -100000; RI(a * b); a := 100000; b := 2147483647; RI(a * b); a := 1; b := 2147483647; RI(a * b);' + #10 + 'end.', '-100000,-429496729500000,214748364700000,2147483647');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal * Integer', 'begin' + #10 + 'RI(Cardinal(1) * Integer(-100000));' + #10 + 'end.', '-100000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal * Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) * Integer(-100000));' + #10 + 'end.', '-429496729500000');
+  T('cc0 Cardinal * Integer', 'begin' + #10 + 'RI(Cardinal(1) * Integer(-100000));' + #10 + 'end.', '-100000');
+  T('cc1 Cardinal * Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) * Integer(-100000));' + #10 + 'end.', '-429496729500000');
 end;
 procedure GenSec_ops_arith_3350;
 begin
@@ -4716,7 +4716,7 @@ begin
   T('vv Cardinal div Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
     'a := 1; b := -100000; RI(a div b); a := 4294967295; b := -100000; RI(a div b); a := 100000; b := 2147483647; RI(a div b); a := 1; b := 2147483647; RI(a div b);' + #10 + 'end.', '0,-42949,0,0');
   T('cc0 Cardinal div Integer', 'begin' + #10 + 'RI(Cardinal(1) div Integer(-100000));' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal div Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) div Integer(-100000));' + #10 + 'end.', '-42949');
+  T('cc1 Cardinal div Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) div Integer(-100000));' + #10 + 'end.', '-42949');
   T('vc Cardinal div Integer', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a div Integer(-100000));' + #10 + 'end.', '-42949');
   T('cv Cardinal div Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Cardinal(4294967295) div b);' + #10 + 'end.', '-42949');
   T('vv Cardinal mod Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
@@ -4731,12 +4731,12 @@ begin
   T('cv Cardinal and Integer', 'var b: Integer;' + #10 + 'begin' + #10 + 'b := -100000; RI(Cardinal(4294967295) and b);' + #10 + 'end.', '4294867296');
   T('vv Cardinal or Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
     'a := 1; b := -100000; RI(a or b); a := 4294967295; b := -100000; RI(a or b); a := 100000; b := 2147483647; RI(a or b); a := 1; b := 2147483647; RI(a or b);' + #10 + 'end.', '-99999,-1,2147483647,2147483647');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal or Integer', 'begin' + #10 + 'RI(Cardinal(1) or Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal or Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) or Integer(-100000));' + #10 + 'end.', '-1');
+  T('cc0 Cardinal or Integer', 'begin' + #10 + 'RI(Cardinal(1) or Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Cardinal or Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) or Integer(-100000));' + #10 + 'end.', '-1');
   T('vv Cardinal xor Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 +
     'a := 1; b := -100000; RI(a xor b); a := 4294967295; b := -100000; RI(a xor b); a := 100000; b := 2147483647; RI(a xor b); a := 1; b := 2147483647; RI(a xor b);' + #10 + 'end.', '-99999,-4294867297,2147383647,2147483646');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal xor Integer', 'begin' + #10 + 'RI(Cardinal(1) xor Integer(-100000));' + #10 + 'end.', '-99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal xor Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) xor Integer(-100000));' + #10 + 'end.', '-4294867297');
+  T('cc0 Cardinal xor Integer', 'begin' + #10 + 'RI(Cardinal(1) xor Integer(-100000));' + #10 + 'end.', '-99999');
+  T('cc1 Cardinal xor Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) xor Integer(-100000));' + #10 + 'end.', '-4294867297');
   T('vv Cardinal shl Integer', 'var a: Cardinal; b: Integer;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
   T('cc0 Cardinal shl Integer', 'begin' + #10 + 'RI(Cardinal(4294967295) shl Integer(1));' + #10 + 'end.', '4294967294');
   T('cc1 Cardinal shl Integer', 'begin' + #10 + 'RI(Cardinal(1) shl Integer(3));' + #10 + 'end.', '8');
@@ -4781,20 +4781,20 @@ begin
   T('cc1 Cardinal >= Integer', 'begin' + #10 + 'RB(Cardinal(4294967295) >= Integer(-100000));' + #10 + 'end.', 'T');
   T('vv Cardinal + Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a + b); a := 4294967295; b := 5000000000; RI(a + b); a := 100000; b := 9223372036854775807; RI(a + b); a := 1; b := 9223372036854775807; RI(a + b);' + #10 + 'end.', '5000000001,9294967295,-9223372036854675809,-9223372036854775808');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal + Int64', 'begin' + #10 + 'RI(Cardinal(1) + Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal + Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) + Int64(5000000000));' + #10 + 'end.', '9294967295');
+  T('cc0 Cardinal + Int64', 'begin' + #10 + 'RI(Cardinal(1) + Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Cardinal + Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) + Int64(5000000000));' + #10 + 'end.', '9294967295');
   T('vc Cardinal + Int64', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a + Int64(5000000000));' + #10 + 'end.', '9294967295');
   T('cv Cardinal + Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Cardinal(4294967295) + b);' + #10 + 'end.', '9294967295');
   T('vv Cardinal - Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a - b); a := 4294967295; b := 5000000000; RI(a - b); a := 100000; b := 9223372036854775807; RI(a - b); a := 1; b := 9223372036854775807; RI(a - b);' + #10 + 'end.', '-4999999999,-705032705,-9223372036854675807,-9223372036854775806');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal - Int64', 'begin' + #10 + 'RI(Cardinal(1) - Int64(5000000000));' + #10 + 'end.', '-4999999999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal - Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) - Int64(5000000000));' + #10 + 'end.', '-705032705');
+  T('cc0 Cardinal - Int64', 'begin' + #10 + 'RI(Cardinal(1) - Int64(5000000000));' + #10 + 'end.', '-4999999999');
+  T('cc1 Cardinal - Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) - Int64(5000000000));' + #10 + 'end.', '-705032705');
   T('vc Cardinal - Int64', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a - Int64(5000000000));' + #10 + 'end.', '-705032705');
   T('cv Cardinal - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Cardinal(4294967295) - b);' + #10 + 'end.', '-705032705');
   T('vv Cardinal * Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a * b); a := 4294967295; b := 5000000000; RI(a * b); a := 100000; b := 9223372036854775807; RI(a * b); a := 1; b := 9223372036854775807; RI(a * b);' + #10 + 'end.', '5000000000,3028092401290448384,-100000,9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal * Int64', 'begin' + #10 + 'RI(Cardinal(1) * Int64(5000000000));' + #10 + 'end.', '5000000000');
-  T('cc1 Cardinal * Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) * Int64(5000000000));' + #10 + 'end.', '3589934592');
+  T('cc0 Cardinal * Int64', 'begin' + #10 + 'RI(Cardinal(1) * Int64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc1 Cardinal * Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) * Int64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:44');
   T('vc Cardinal * Int64', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a * Int64(5000000000));' + #10 + 'end.', '3028092401290448384');
   T('cv Cardinal * Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Cardinal(4294967295) * b);' + #10 + 'end.', '3028092401290448384');
   T('int slash Cardinal Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
@@ -4823,13 +4823,13 @@ begin
   T('cv Cardinal and Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Cardinal(4294967295) and b);' + #10 + 'end.', '705032704');
   T('vv Cardinal or Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a or b); a := 4294967295; b := 5000000000; RI(a or b); a := 100000; b := 9223372036854775807; RI(a or b); a := 1; b := 9223372036854775807; RI(a or b);' + #10 + 'end.', '5000000001,8589934591,9223372036854775807,9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal or Int64', 'begin' + #10 + 'RI(Cardinal(1) or Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal or Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) or Int64(5000000000));' + #10 + 'end.', '8589934591');
+  T('cc0 Cardinal or Int64', 'begin' + #10 + 'RI(Cardinal(1) or Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Cardinal or Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) or Int64(5000000000));' + #10 + 'end.', '8589934591');
   T('vv Cardinal xor Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1; b := 5000000000; RI(a xor b); a := 4294967295; b := 5000000000; RI(a xor b); a := 100000; b := 9223372036854775807; RI(a xor b); a := 1; b := 9223372036854775807; RI(a xor ' + 'b);' + #10 +
     'end.', '5000000001,7884901887,9223372036854675807,9223372036854775806');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal xor Int64', 'begin' + #10 + 'RI(Cardinal(1) xor Int64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal xor Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) xor Int64(5000000000));' + #10 + 'end.', '7884901887');
+  T('cc0 Cardinal xor Int64', 'begin' + #10 + 'RI(Cardinal(1) xor Int64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Cardinal xor Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) xor Int64(5000000000));' + #10 + 'end.', '7884901887');
   T('vv Cardinal shl Int64', 'var a: Cardinal; b: Int64;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
   T('cc0 Cardinal shl Int64', 'begin' + #10 + 'RI(Cardinal(4294967295) shl Int64(1));' + #10 + 'end.', '4294967294');
   T('cc1 Cardinal shl Int64', 'begin' + #10 + 'RI(Cardinal(1) shl Int64(3));' + #10 + 'end.', '8');
@@ -4877,8 +4877,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal + UInt64', 'begin' + #10 + 'RI(Cardinal(1) + UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal + UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) + UInt64(5000000000));' + #10 + 'end.', '9294967295');
+  T('cc0 Cardinal + UInt64', 'begin' + #10 + 'RI(Cardinal(1) + UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Cardinal + UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) + UInt64(5000000000));' + #10 + 'end.', '9294967295');
   T('vc Cardinal + UInt64', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a + UInt64(5000000000));' + #10 + 'end.', '9294967295');
   T('cv Cardinal + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Cardinal(4294967295) + b);' + #10 + 'end.', '9294967295');
 {$IFNDEF VER150}
@@ -4889,8 +4889,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  T('cc0 Cardinal - UInt64', 'begin' + #10 + 'RI(Cardinal(1) - UInt64(5000000000));' + #10 + 'end.', '3589934593');
-  T('cc1 Cardinal - UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) - UInt64(5000000000));' + #10 + 'end.', '3589934591');
+  T('cc0 Cardinal - UInt64', 'begin' + #10 + 'RI(Cardinal(1) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:36');
+  T('cc1 Cardinal - UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:45');
 end;
 procedure GenSec_ops_arith_3475;
 begin
@@ -4904,8 +4904,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal * UInt64', 'begin' + #10 + 'RI(Cardinal(1) * UInt64(5000000000));' + #10 + 'end.', '5000000000');
-  T('cc1 Cardinal * UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) * UInt64(5000000000));' + #10 + 'end.', '3589934592');
+  T('cc0 Cardinal * UInt64', 'begin' + #10 + 'RI(Cardinal(1) * UInt64(5000000000));' + #10 + 'end.', '5000000000');
+  T('cc1 Cardinal * UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) * UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:45');
   T('vc Cardinal * UInt64', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967295; RI(a * UInt64(5000000000));' + #10 + 'end.', '3028092401290448384');
   T('cv Cardinal * UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Cardinal(4294967295) * b);' + #10 + 'end.', '3028092401290448384');
 {$IFNDEF VER150}
@@ -4959,8 +4959,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal or UInt64', 'begin' + #10 + 'RI(Cardinal(1) or UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal or UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) or UInt64(5000000000));' + #10 + 'end.', '8589934591');
+  T('cc0 Cardinal or UInt64', 'begin' + #10 + 'RI(Cardinal(1) or UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Cardinal or UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) or UInt64(5000000000));' + #10 + 'end.', '8589934591');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -4973,8 +4973,8 @@ begin
 end;
 procedure GenSec_ops_arith_3500;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Cardinal xor UInt64', 'begin' + #10 + 'RI(Cardinal(1) xor UInt64(5000000000));' + #10 + 'end.', '5000000001');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Cardinal xor UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) xor UInt64(5000000000));' + #10 + 'end.', '7884901887');
+  T('cc0 Cardinal xor UInt64', 'begin' + #10 + 'RI(Cardinal(1) xor UInt64(5000000000));' + #10 + 'end.', '5000000001');
+  T('cc1 Cardinal xor UInt64', 'begin' + #10 + 'RI(Cardinal(4294967295) xor UInt64(5000000000));' + #10 + 'end.', '7884901887');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv Cardinal shl UInt64', 'var a: Cardinal; b: UInt64;' + #10 + 'begin' + #10 + 'a := 4294967295; b := 1; RI(a shl b); a := 1; b := 3; RI(a shl b); a := 100000; b := 31; RI(a shl b);' + #10 + 'end.', '4294967294,8,0');
@@ -5727,18 +5727,18 @@ begin
   T('vv Integer + Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 100000; RI(a + b); a := 2147483647; b := 100000; RI(a + b); a := -100000; b := 4294967295; RI(a + b); a := -2147483648; b := 4294967295; RI(a + b);' + #10 + 'end.', '-2147383648,2147583647,4294867295,2147483647');
   T('cc0 Integer + Cardinal', 'begin' + #10 + 'RI(Integer(-2147483648) + Cardinal(100000));' + #10 + 'end.', '-2147383648');
-  T('cc1 Integer + Cardinal', 'begin' + #10 + 'RI(Integer(2147483647) + Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:42');
+  T('cc1 Integer + Cardinal', 'begin' + #10 + 'RI(Integer(2147483647) + Cardinal(100000));' + #10 + 'end.', '2147583647');
   T('vc Integer + Cardinal', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a + Cardinal(100000));' + #10 + 'end.', '2147583647');
   T('cv Integer + Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Integer(2147483647) + b);' + #10 + 'end.', '2147583647');
   T('vv Integer - Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 100000; RI(a - b); a := 2147483647; b := 100000; RI(a - b); a := -100000; b := 4294967295; RI(a - b); a := -2147483648; b := 4294967295; RI(a - b);' + #10 + 'end.', '-2147583648,2147383647,-4295067295,-6442450943');
-  T('cc0 Integer - Cardinal', 'begin' + #10 + 'RI(Integer(-2147483648) - Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:43');
+  T('cc0 Integer - Cardinal', 'begin' + #10 + 'RI(Integer(-2147483648) - Cardinal(100000));' + #10 + 'end.', '-2147583648');
   T('cc1 Integer - Cardinal', 'begin' + #10 + 'RI(Integer(2147483647) - Cardinal(100000));' + #10 + 'end.', '2147383647');
   T('vc Integer - Cardinal', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a - Cardinal(100000));' + #10 + 'end.', '2147383647');
   T('cv Integer - Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Integer(2147483647) - b);' + #10 + 'end.', '2147383647');
   T('vv Integer * Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 100000; RI(a * b); a := 2147483647; b := 100000; RI(a * b); a := -100000; b := 4294967295; RI(a * b); a := -2147483648; b := 4294967295; RI(a * b);' + #10 + 'end.', '-214748364800000,214748364700000,-429496729500000,-9223372034707292160');
-  T('cc0 Integer * Cardinal', 'begin' + #10 + 'RI(Integer(-2147483648) * Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:43');
+  T('cc0 Integer * Cardinal', 'begin' + #10 + 'RI(Integer(-2147483648) * Cardinal(100000));' + #10 + 'end.', '-214748364800000');
   T('cc1 Integer * Cardinal', 'begin' + #10 + 'RI(Integer(2147483647) * Cardinal(100000));' + #10 + 'end.', '#C:ecCustomError@2:42');
   T('vc Integer * Cardinal', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a * Cardinal(100000));' + #10 + 'end.', '214748364700000');
   T('cv Integer * Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 100000; RI(Integer(2147483647) * b);' + #10 + 'end.', '214748364700000');
@@ -5902,22 +5902,22 @@ begin
   T('vv Integer + Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 5000000000; RI(a + b); a := 2147483647; b := 5000000000; RI(a + b); a := -100000; b := 9223372036854775807; RI(a + b); a := -2147483648; b := 922337203685477' + '5807; RI(a + b);' +
     #10 + 'end.', '2852516352,7147483647,9223372036854675807,9223372034707292159');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer + Int64', 'begin' + #10 + 'RI(Integer(-2147483648) + Int64(5000000000));' + #10 + 'end.', '2852516352');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer + Int64', 'begin' + #10 + 'RI(Integer(2147483647) + Int64(5000000000));' + #10 + 'end.', '7147483647');
+  T('cc0 Integer + Int64', 'begin' + #10 + 'RI(Integer(-2147483648) + Int64(5000000000));' + #10 + 'end.', '2852516352');
+  T('cc1 Integer + Int64', 'begin' + #10 + 'RI(Integer(2147483647) + Int64(5000000000));' + #10 + 'end.', '7147483647');
   T('vc Integer + Int64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a + Int64(5000000000));' + #10 + 'end.', '7147483647');
   T('cv Integer + Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) + b);' + #10 + 'end.', '7147483647');
   T('vv Integer - Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 5000000000; RI(a - b); a := 2147483647; b := 5000000000; RI(a - b); a := -100000; b := 9223372036854775807; RI(a - b); a := -2147483648; b := 922337203685477' + '5807; RI(a - b);' +
     #10 + 'end.', '-7147483648,-2852516353,9223372036854675809,9223372034707292161');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer - Int64', 'begin' + #10 + 'RI(Integer(-2147483648) - Int64(5000000000));' + #10 + 'end.', '-7147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer - Int64', 'begin' + #10 + 'RI(Integer(2147483647) - Int64(5000000000));' + #10 + 'end.', '-2852516353');
+  T('cc0 Integer - Int64', 'begin' + #10 + 'RI(Integer(-2147483648) - Int64(5000000000));' + #10 + 'end.', '-7147483648');
+  T('cc1 Integer - Int64', 'begin' + #10 + 'RI(Integer(2147483647) - Int64(5000000000));' + #10 + 'end.', '-2852516353');
   T('vc Integer - Int64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a - Int64(5000000000));' + #10 + 'end.', '-2852516353');
   T('cv Integer - Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) - b);' + #10 + 'end.', '-2852516353');
   T('vv Integer * Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 5000000000; RI(a * b); a := 2147483647; b := 5000000000; RI(a * b); a := -100000; b := 9223372036854775807; RI(a * b); a := -2147483648; b := 922337203685477' + '5807; RI(a * b);' +
     #10 + 'end.', '7709325833709551616,-7709325838709551616,100000,2147483648');
-  T('cc0 Integer * Int64', 'begin' + #10 + 'RI(Integer(-2147483648) * Int64(5000000000));' + #10 + 'end.', '0');
-  T('cc1 Integer * Int64', 'begin' + #10 + 'RI(Integer(2147483647) * Int64(5000000000));' + #10 + 'end.', '-705032704');
+  T('cc0 Integer * Int64', 'begin' + #10 + 'RI(Integer(-2147483648) * Int64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:44');
+  T('cc1 Integer * Int64', 'begin' + #10 + 'RI(Integer(2147483647) * Int64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:43');
   T('vc Integer * Int64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a * Int64(5000000000));' + #10 + 'end.', '-7709325838709551616');
   T('cv Integer * Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) * b);' + #10 + 'end.', '-7709325838709551616');
   T('int slash Integer Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 +
@@ -5940,7 +5940,7 @@ begin
   T('vv Integer and Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 5000000000; RI(a and b); a := 2147483647; b := 5000000000; RI(a and b); a := -100000; b := 9223372036854775807; RI(a and b); a := -2147483648; b := 922337203' +
     '6854775807; RI(a and b);' + #10 + 'end.', '4294967296,705032704,9223372036854675808,9223372034707292160');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer and Int64', 'begin' + #10 + 'RI(Integer(-2147483648) and Int64(5000000000));' + #10 + 'end.', '4294967296');
+  T('cc0 Integer and Int64', 'begin' + #10 + 'RI(Integer(-2147483648) and Int64(5000000000));' + #10 + 'end.', '4294967296');
   T('cc1 Integer and Int64', 'begin' + #10 + 'RI(Integer(2147483647) and Int64(5000000000));' + #10 + 'end.', '705032704');
   T('vc Integer and Int64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a and Int64(5000000000));' + #10 + 'end.', '705032704');
   T('cv Integer and Int64', 'var b: Int64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) and b);' + #10 + 'end.', '705032704');
@@ -5948,12 +5948,12 @@ begin
     'a := -2147483648; b := 5000000000; RI(a or b); a := 2147483647; b := 5000000000; RI(a or b); a := -100000; b := 9223372036854775807; RI(a or b); a := -2147483648; b := 922337203685' +
     '4775807; RI(a or b);' + #10 + 'end.', '-1442450944,6442450943,-1,-1');
   T('cc0 Integer or Int64', 'begin' + #10 + 'RI(Integer(-2147483648) or Int64(5000000000));' + #10 + 'end.', '-1442450944');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer or Int64', 'begin' + #10 + 'RI(Integer(2147483647) or Int64(5000000000));' + #10 + 'end.', '6442450943');
+  T('cc1 Integer or Int64', 'begin' + #10 + 'RI(Integer(2147483647) or Int64(5000000000));' + #10 + 'end.', '6442450943');
   T('vv Integer xor Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := 5000000000; RI(a xor b); a := 2147483647; b := 5000000000; RI(a xor b); a := -100000; b := 9223372036854775807; RI(a xor b); a := -2147483648; b := 922337203' +
     '6854775807; RI(a xor b);' + #10 + 'end.', '-5737418240,5737418239,-9223372036854675809,-9223372034707292161');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer xor Int64', 'begin' + #10 + 'RI(Integer(-2147483648) xor Int64(5000000000));' + #10 + 'end.', '-5737418240');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer xor Int64', 'begin' + #10 + 'RI(Integer(2147483647) xor Int64(5000000000));' + #10 + 'end.', '5737418239');
+  T('cc0 Integer xor Int64', 'begin' + #10 + 'RI(Integer(-2147483648) xor Int64(5000000000));' + #10 + 'end.', '-5737418240');
+  T('cc1 Integer xor Int64', 'begin' + #10 + 'RI(Integer(2147483647) xor Int64(5000000000));' + #10 + 'end.', '5737418239');
   T('vv Integer shl Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 + 'a := 2147483647; b := 1; RI(a shl b); a := -2147483648; b := 3; RI(a shl b); a := -100000; b := 31; RI(a shl b);' + #10 + 'end.', '-2,0,0');
   T('cc0 Integer shl Int64', 'begin' + #10 + 'RI(Integer(2147483647) shl Int64(1));' + #10 + 'end.', '-2');
   T('cc1 Integer shl Int64', 'begin' + #10 + 'RI(Integer(-2147483648) shl Int64(3));' + #10 + 'end.', '0');
@@ -6008,8 +6008,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer + UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) + UInt64(5000000000));' + #10 + 'end.', '2852516352');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer + UInt64', 'begin' + #10 + 'RI(Integer(2147483647) + UInt64(5000000000));' + #10 + 'end.', '7147483647');
+  T('cc0 Integer + UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) + UInt64(5000000000));' + #10 + 'end.', '2852516352');
+  T('cc1 Integer + UInt64', 'begin' + #10 + 'RI(Integer(2147483647) + UInt64(5000000000));' + #10 + 'end.', '7147483647');
   T('vc Integer + UInt64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a + UInt64(5000000000));' + #10 + 'end.', '7147483647');
   T('cv Integer + UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) + b);' + #10 + 'end.', '7147483647');
 end;
@@ -6024,8 +6024,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer - UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) - UInt64(5000000000));' + #10 + 'end.', '-7147483648');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer - UInt64', 'begin' + #10 + 'RI(Integer(2147483647) - UInt64(5000000000));' + #10 + 'end.', '-2852516353');
+  T('cc0 Integer - UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) - UInt64(5000000000));' + #10 + 'end.', '-7147483648');
+  T('cc1 Integer - UInt64', 'begin' + #10 + 'RI(Integer(2147483647) - UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:44');
   T('vc Integer - UInt64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a - UInt64(5000000000));' + #10 + 'end.', '-2852516353');
   T('cv Integer - UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) - b);' + #10 + 'end.', '-2852516353');
 {$IFNDEF VER150}
@@ -6037,8 +6037,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  T('cc0 Integer * UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) * UInt64(5000000000));' + #10 + 'end.', '0');
-  T('cc1 Integer * UInt64', 'begin' + #10 + 'RI(Integer(2147483647) * UInt64(5000000000));' + #10 + 'end.', '-705032704');
+  T('cc0 Integer * UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) * UInt64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:45');
+  T('cc1 Integer * UInt64', 'begin' + #10 + 'RI(Integer(2147483647) * UInt64(5000000000));' + #10 + 'end.', '-7709325838709551616');
   T('vc Integer * UInt64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a * UInt64(5000000000));' + #10 + 'end.', '-7709325838709551616');
 {$IFNDEF CPUX64}
 {$IFNDEF VER150}
@@ -6064,7 +6064,7 @@ begin
 {$ENDIF}
 {$IFNDEF VER300}
 {$IFDEF UNICODE}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer div UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) div UInt64(5000000000));' + #10 + 'end.', '0');
+  T('cc0 Integer div UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) div UInt64(5000000000));' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
   T('cc1 Integer div UInt64', 'begin' + #10 + 'RI(Integer(2147483647) div UInt64(5000000000));' + #10 + 'end.', '0');
@@ -6081,7 +6081,7 @@ begin
 {$ENDIF}
 {$IFNDEF VER300}
 {$IFDEF UNICODE}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer mod UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) mod UInt64(5000000000));' + #10 + 'end.', '-2147483648');
+  T('cc0 Integer mod UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) mod UInt64(5000000000));' + #10 + 'end.', '-2147483648');
 {$ENDIF}
 {$ENDIF}
   T('cc1 Integer mod UInt64', 'begin' + #10 + 'RI(Integer(2147483647) mod UInt64(5000000000));' + #10 + 'end.', '2147483647');
@@ -6094,7 +6094,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer and UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) and UInt64(5000000000));' + #10 + 'end.', '4294967296');
+  T('cc0 Integer and UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) and UInt64(5000000000));' + #10 + 'end.', '4294967296');
   T('cc1 Integer and UInt64', 'begin' + #10 + 'RI(Integer(2147483647) and UInt64(5000000000));' + #10 + 'end.', '705032704');
   T('vc Integer and UInt64', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a and UInt64(5000000000));' + #10 + 'end.', '705032704');
   T('cv Integer and UInt64', 'var b: UInt64;' + #10 + 'begin' + #10 + 'b := 5000000000; RI(Integer(2147483647) and b);' + #10 + 'end.', '705032704');
@@ -6111,7 +6111,7 @@ end;
 procedure GenSec_ops_arith_4250;
 begin
   T('cc0 Integer or UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) or UInt64(5000000000));' + #10 + 'end.', '-1442450944');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer or UInt64', 'begin' + #10 + 'RI(Integer(2147483647) or UInt64(5000000000));' + #10 + 'end.', '6442450943');
+  T('cc1 Integer or UInt64', 'begin' + #10 + 'RI(Integer(2147483647) or UInt64(5000000000));' + #10 + 'end.', '6442450943');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -6121,8 +6121,8 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc0 Integer xor UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) xor UInt64(5000000000));' + #10 + 'end.', '-5737418240');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 Integer xor UInt64', 'begin' + #10 + 'RI(Integer(2147483647) xor UInt64(5000000000));' + #10 + 'end.', '5737418239');
+  T('cc0 Integer xor UInt64', 'begin' + #10 + 'RI(Integer(-2147483648) xor UInt64(5000000000));' + #10 + 'end.', '-5737418240');
+  T('cc1 Integer xor UInt64', 'begin' + #10 + 'RI(Integer(2147483647) xor UInt64(5000000000));' + #10 + 'end.', '5737418239');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('vv Integer shl UInt64', 'var a: Integer; b: UInt64;' + #10 + 'begin' + #10 + 'a := 2147483647; b := 1; RI(a shl b); a := -2147483648; b := 3; RI(a shl b); a := -100000; b := 31; RI(a shl b);' + #10 + 'end.', '-2,0,0');
@@ -8265,7 +8265,7 @@ begin
   T('cc0 UInt64 div ShortInt', 'begin' + #10 + 'RI(UInt64(1) div ShortInt(-3));' + #10 + 'end.', '0');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 div ShortInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div ShortInt(-3));' + #10 + 'end.', '0');
+  T('cc1 UInt64 div ShortInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div ShortInt(-3));' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -8293,7 +8293,7 @@ begin
   T('cc0 UInt64 mod ShortInt', 'begin' + #10 + 'RI(UInt64(1) mod ShortInt(-3));' + #10 + 'end.', '1');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 mod ShortInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod ShortInt(-3));' + #10 + 'end.', '-1');
+  T('cc1 UInt64 mod ShortInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod ShortInt(-3));' + #10 + 'end.', '-1');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -9004,7 +9004,7 @@ begin
   T('cc0 UInt64 div SmallInt', 'begin' + #10 + 'RI(UInt64(1) div SmallInt(-300));' + #10 + 'end.', '0');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 div SmallInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div SmallInt(-300));' + #10 + 'end.', '0');
+  T('cc1 UInt64 div SmallInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div SmallInt(-300));' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -9032,7 +9032,7 @@ begin
   T('cc0 UInt64 mod SmallInt', 'begin' + #10 + 'RI(UInt64(1) mod SmallInt(-300));' + #10 + 'end.', '1');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 mod SmallInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod SmallInt(-300));' + #10 + 'end.', '-1');
+  T('cc1 UInt64 mod SmallInt', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod SmallInt(-300));' + #10 + 'end.', '-1');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -9743,7 +9743,7 @@ begin
   T('cc0 UInt64 div Integer', 'begin' + #10 + 'RI(UInt64(1) div Integer(-100000));' + #10 + 'end.', '0');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 div Integer', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div Integer(-100000));' + #10 + 'end.', '0');
+  T('cc1 UInt64 div Integer', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div Integer(-100000));' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -9771,7 +9771,7 @@ begin
   T('cc0 UInt64 mod Integer', 'begin' + #10 + 'RI(UInt64(1) mod Integer(-100000));' + #10 + 'end.', '1');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 mod Integer', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod Integer(-100000));' + #10 + 'end.', '-1');
+  T('cc1 UInt64 mod Integer', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod Integer(-100000));' + #10 + 'end.', '-1');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -10011,7 +10011,7 @@ begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
-  T('cc1 UInt64 + Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) + Int64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:52');
+  T('cc1 UInt64 + Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) + Int64(5000000000));' + #10 + 'end.', '4999999999');
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
@@ -10038,7 +10038,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  T('cc0 UInt64 - Int64', 'begin' + #10 + 'RI(UInt64(1) - Int64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:33');
+  T('cc0 UInt64 - Int64', 'begin' + #10 + 'RI(UInt64(1) - Int64(5000000000));' + #10 + 'end.', '-4999999999');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -10073,7 +10073,7 @@ begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
-  T('cc1 UInt64 * Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) * Int64(5000000000));' + #10 + 'end.', '#C:ecCustomError@2:52');
+  T('cc1 UInt64 * Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) * Int64(5000000000));' + #10 + 'end.', '-5000000000');
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
@@ -10118,7 +10118,7 @@ begin
   T('cc0 UInt64 div Int64', 'begin' + #10 + 'RI(UInt64(1) div Int64(5000000000));' + #10 + 'end.', '0');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 div Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div Int64(5000000000));' + #10 + 'end.', '0');
+  T('cc1 UInt64 div Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) div Int64(5000000000));' + #10 + 'end.', '0');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -10147,7 +10147,7 @@ begin
   T('cc0 UInt64 mod Int64', 'begin' + #10 + 'RI(UInt64(1) mod Int64(5000000000));' + #10 + 'end.', '1');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('cc1 UInt64 mod Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod Int64(5000000000));' + #10 + 'end.', '-1');
+  T('cc1 UInt64 mod Int64', 'begin' + #10 + 'RI(UInt64(18446744073709551615) mod Int64(5000000000));' + #10 + 'end.', '-1');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -13181,7 +13181,7 @@ end;
 procedure GenSec_ops_arith_6875;
 begin
 {$IFNDEF FPC}
-  T('vv Single div Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);' + #10 + 'end.', {$IFDEF CPUX64}'-3.00000023841858,2049'{$ELSE}'-3,2049'{$ENDIF});
+  T('vv Single div Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a div b); a := 1024.5; b := 0.5; RF(a div b);' + #10 + 'end.', '-3,2049');
 {$ENDIF}
   T('cc0 Single div Currency', 'begin' + #10 + 'RF(Single(-1.5) div Currency(0.5));' + #10 + 'end.', '-3');
   T('vv Single mod Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; b := 0.5; RF(a mod b); a := 1024.5; b := 0.5; RF(a mod b);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
@@ -17258,11 +17258,11 @@ begin
 end;
 procedure GenSec_ops_arith_10025;
 begin
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('shift Byte 31', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 31); RI(a shr 31); a := 1; RI(a shl 31); RI(a shr 31);' + #10 + 'end.', '2147483648,0,2147483648,0');
+  T('shift Byte 31', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 31); RI(a shr 31); a := 1; RI(a shl 31); RI(a shr 31);' + #10 + 'end.', '2147483648,0,2147483648,0');
   T('shift Byte 32', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 32); RI(a shr 32); a := 1; RI(a shl 32); RI(a shr 32);' + #10 + 'end.', '255,255,1,1');
-  T('shift Byte 63', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);' + #10 + 'end.', '-2147483648,0,-2147483648,0');
+  T('shift Byte 63', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);' + #10 + 'end.', '2147483648,0,2147483648,0');
   T('shift Byte 64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(a shl 64); RI(a shr 64); a := 1; RI(a shl 64); RI(a shr 64);' + #10 + 'end.', '255,255,1,1');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('shift cast Byte', 'begin' + #10 + 'RI(Byte(7) shl 31); RI(Byte(7) shr 1); RI(Byte(255) shr 1);' + #10 + 'end.', '-2147483648,3,127');
+  T('shift cast Byte', 'begin' + #10 + 'RI(Byte(7) shl 31); RI(Byte(7) shr 1); RI(Byte(255) shr 1);' + #10 + 'end.', '-2147483648,3,127');
   T('shift Byte by var Byte', 'var a: Byte; n: Byte;' + #10 + 'begin' + #10 + 'a := 7; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '56,0');
   T('shift Byte by var ShortInt', 'var a: Byte; n: ShortInt;' + #10 + 'begin' + #10 + 'a := 7; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '56,0');
   T('shift Byte by var Word', 'var a: Byte; n: Word;' + #10 + 'begin' + #10 + 'a := 7; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '56,0');
@@ -17281,7 +17281,7 @@ begin
   T('shift ShortInt 32', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a shl 32); RI(a shr 32); a := -128; RI(a shl 32); RI(a shr 32);' + #10 + 'end.', '127,127,-128,-128');
   T('shift ShortInt 63', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a shl 63); RI(a shr 63); a := -128; RI(a shl 63); RI(a shr 63);' + #10 + 'end.', '-2147483648,0,0,1');
   T('shift ShortInt 64', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 127; RI(a shl 64); RI(a shr 64); a := -128; RI(a shl 64); RI(a shr 64);' + #10 + 'end.', '127,127,-128,-128');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('shift cast ShortInt', 'begin' + #10 + 'RI(ShortInt(7) shl 31); RI(ShortInt(7) shr 1); RI(ShortInt(127) shr 1);' + #10 + 'end.', '-2147483648,3,63');
+  T('shift cast ShortInt', 'begin' + #10 + 'RI(ShortInt(7) shl 31); RI(ShortInt(7) shr 1); RI(ShortInt(127) shr 1);' + #10 + 'end.', '-2147483648,3,63');
   T('shift ShortInt by var Byte', 'var a: ShortInt; n: Byte;' + #10 + 'begin' + #10 + 'a := -3; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-24,536870911');
 end;
 procedure GenSec_ops_arith_10050;
@@ -17298,12 +17298,12 @@ begin
   T('shift Word 7', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 7); RI(a shr 7); a := 1; RI(a shl 7); RI(a shr 7);' + #10 + 'end.', '8388480,511,128,0');
   T('shift Word 8', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 8); RI(a shr 8); a := 1; RI(a shl 8); RI(a shr 8);' + #10 + 'end.', '16776960,255,256,0');
   T('shift Word 15', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 15); RI(a shr 15); a := 1; RI(a shl 15); RI(a shr 15);' + #10 + 'end.', '2147450880,1,32768,0');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('shift Word 16', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 16); RI(a shr 16); a := 1; RI(a shl 16); RI(a shr 16);' + #10 + 'end.', '4294901760,0,65536,0');
-  K('BUG: Byte or Word shl is a Cardinal in Delphi, an Integer here: RI(b shl 31) gives -2147483648'); T('shift Word 31', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 31); RI(a shr 31); a := 1; RI(a shl 31); RI(a shr 31);' + #10 + 'end.', '2147483648,0,2147483648,0');
+  T('shift Word 16', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 16); RI(a shr 16); a := 1; RI(a shl 16); RI(a shr 16);' + #10 + 'end.', '4294901760,0,65536,0');
+  T('shift Word 31', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 31); RI(a shr 31); a := 1; RI(a shl 31); RI(a shr 31);' + #10 + 'end.', '2147483648,0,2147483648,0');
   T('shift Word 32', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 32); RI(a shr 32); a := 1; RI(a shl 32); RI(a shr 32);' + #10 + 'end.', '65535,65535,1,1');
-  T('shift Word 63', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);' + #10 + 'end.', '-2147483648,0,-2147483648,0');
+  T('shift Word 63', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 63); RI(a shr 63); a := 1; RI(a shl 63); RI(a shr 63);' + #10 + 'end.', '2147483648,0,2147483648,0');
   T('shift Word 64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a shl 64); RI(a shr 64); a := 1; RI(a shl 64); RI(a shr 64);' + #10 + 'end.', '65535,65535,1,1');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('shift cast Word', 'begin' + #10 + 'RI(Word(7) shl 31); RI(Word(7) shr 1); RI(Word(65535) shr 1);' + #10 + 'end.', '-2147483648,3,32767');
+  T('shift cast Word', 'begin' + #10 + 'RI(Word(7) shl 31); RI(Word(7) shr 1); RI(Word(65535) shr 1);' + #10 + 'end.', '-2147483648,3,32767');
   T('shift Word by var Byte', 'var a: Word; n: Byte;' + #10 + 'begin' + #10 + 'a := 300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '2400,37');
   T('shift Word by var ShortInt', 'var a: Word; n: ShortInt;' + #10 + 'begin' + #10 + 'a := 300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '2400,37');
   T('shift Word by var Word', 'var a: Word; n: Word;' + #10 + 'begin' + #10 + 'a := 300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '2400,37');
@@ -17325,7 +17325,7 @@ begin
   T('shift SmallInt 32', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a shl 32); RI(a shr 32); a := -32768; RI(a shl 32); RI(a shr 32);' + #10 + 'end.', '32767,32767,-32768,-32768');
   T('shift SmallInt 63', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a shl 63); RI(a shr 63); a := -32768; RI(a shl 63); RI(a shr 63);' + #10 + 'end.', '-2147483648,0,0,1');
   T('shift SmallInt 64', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a shl 64); RI(a shr 64); a := -32768; RI(a shl 64); RI(a shr 64);' + #10 + 'end.', '32767,32767,-32768,-32768');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('shift cast SmallInt', 'begin' + #10 + 'RI(SmallInt(7) shl 31); RI(SmallInt(7) shr 1); RI(SmallInt(32767) shr 1);' + #10 + 'end.', '-2147483648,3,16383');
+  T('shift cast SmallInt', 'begin' + #10 + 'RI(SmallInt(7) shl 31); RI(SmallInt(7) shr 1); RI(SmallInt(32767) shr 1);' + #10 + 'end.', '-2147483648,3,16383');
   T('shift SmallInt by var Byte', 'var a: SmallInt; n: Byte;' + #10 + 'begin' + #10 + 'a := -300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-2400,536870874');
   T('shift SmallInt by var ShortInt', 'var a: SmallInt; n: ShortInt;' + #10 + 'begin' + #10 + 'a := -300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-2400,536870874');
   T('shift SmallInt by var Word', 'var a: SmallInt; n: Word;' + #10 + 'begin' + #10 + 'a := -300; n := 3; RI(a shl n); RI(a shr n);' + #10 + 'end.', '-2400,536870874');
@@ -17509,7 +17509,7 @@ begin
   T('minus var Byte 1', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-1,255,255');
   T('minus const Byte 1', 'begin' + #10 + 'RI(-Byte(1));' + #10 + 'end.', '-1');
   T('not var Byte 1', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '254,254,254');
-  K('QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type'); T('not const Byte 1', 'begin' + #10 + 'RI(not Byte(1));' + #10 + 'end.', '-2');
+  T('not const Byte 1', 'begin' + #10 + 'RI(not Byte(1));' + #10 + 'end.', '-2');
   T('plus var Byte 1', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(+a);' + #10 + 'end.', '1');
   T('minus Byte 1 into Integer', 'var a: Byte; d: Integer;' + #10 + 'begin' + #10 + 'a := 1; d := -a; RI(d);' + #10 + 'end.', '-1');
   T('not Byte 1 into Integer', 'var a: Byte; d: Integer;' + #10 + 'begin' + #10 + 'a := 1; d := not a; RI(d);' + #10 + 'end.', '254');
@@ -17523,7 +17523,7 @@ begin
   T('minus var Byte 255', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-255,1,1');
   T('minus const Byte 255', 'begin' + #10 + 'RI(-Byte(255));' + #10 + 'end.', '-255');
   T('not var Byte 255', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '0,0,0');
-  K('QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type'); T('not const Byte 255', 'begin' + #10 + 'RI(not Byte(255));' + #10 + 'end.', '-256');
+  T('not const Byte 255', 'begin' + #10 + 'RI(not Byte(255));' + #10 + 'end.', '-256');
   T('plus var Byte 255', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 255; RI(+a);' + #10 + 'end.', '255');
   T('minus Byte 255 into Integer', 'var a: Byte; d: Integer;' + #10 + 'begin' + #10 + 'a := 255; d := -a; RI(d);' + #10 + 'end.', '-255');
   T('not Byte 255 into Integer', 'var a: Byte; d: Integer;' + #10 + 'begin' + #10 + 'a := 255; d := not a; RI(d);' + #10 + 'end.', '0');
@@ -17534,7 +17534,7 @@ begin
   T('minus var Byte 7', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 7; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-7,249,249');
   T('minus const Byte 7', 'begin' + #10 + 'RI(-Byte(7));' + #10 + 'end.', '-7');
   T('not var Byte 7', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 7; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '248,248,248');
-  K('QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type'); T('not const Byte 7', 'begin' + #10 + 'RI(not Byte(7));' + #10 + 'end.', '-8');
+  T('not const Byte 7', 'begin' + #10 + 'RI(not Byte(7));' + #10 + 'end.', '-8');
   T('plus var Byte 7', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 7; RI(+a);' + #10 + 'end.', '7');
   T('minus Byte 7 into Integer', 'var a: Byte; d: Integer;' + #10 + 'begin' + #10 + 'a := 7; d := -a; RI(d);' + #10 + 'end.', '-7');
   T('not Byte 7 into Integer', 'var a: Byte; d: Integer;' + #10 + 'begin' + #10 + 'a := 7; d := not a; RI(d);' + #10 + 'end.', '248');
@@ -17584,7 +17584,7 @@ begin
   T('minus var Word 1', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-1,65535,65535');
   T('minus const Word 1', 'begin' + #10 + 'RI(-Word(1));' + #10 + 'end.', '-1');
   T('not var Word 1', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '65534,65534,65534');
-  K('QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type'); T('not const Word 1', 'begin' + #10 + 'RI(not Word(1));' + #10 + 'end.', '-2');
+  T('not const Word 1', 'begin' + #10 + 'RI(not Word(1));' + #10 + 'end.', '-2');
   T('plus var Word 1', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(+a);' + #10 + 'end.', '1');
   T('minus Word 1 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 1; d := -a; RI(d);' + #10 + 'end.', '-1');
   T('not Word 1 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 1; d := not a; RI(d);' + #10 + 'end.', '65534');
@@ -17595,7 +17595,7 @@ begin
   T('minus var Word 65535', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-65535,1,1');
   T('minus const Word 65535', 'begin' + #10 + 'RI(-Word(65535));' + #10 + 'end.', '-65535');
   T('not var Word 65535', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '0,0,0');
-  K('QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type'); T('not const Word 65535', 'begin' + #10 + 'RI(not Word(65535));' + #10 + 'end.', '-65536');
+  T('not const Word 65535', 'begin' + #10 + 'RI(not Word(65535));' + #10 + 'end.', '-65536');
   T('plus var Word 65535', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(+a);' + #10 + 'end.', '65535');
   T('minus Word 65535 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 65535; d := -a; RI(d);' + #10 + 'end.', '-65535');
   T('not Word 65535 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 65535; d := not a; RI(d);' + #10 + 'end.', '0');
@@ -17609,7 +17609,7 @@ begin
   T('minus var Word 300', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 300; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-300,65236,65236');
   T('minus const Word 300', 'begin' + #10 + 'RI(-Word(300));' + #10 + 'end.', '-300');
   T('not var Word 300', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 300; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '65235,65235,65235');
-  K('QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type'); T('not const Word 300', 'begin' + #10 + 'RI(not Word(300));' + #10 + 'end.', '-301');
+  T('not const Word 300', 'begin' + #10 + 'RI(not Word(300));' + #10 + 'end.', '-301');
   T('plus var Word 300', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 300; RI(+a);' + #10 + 'end.', '300');
   T('minus Word 300 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 300; d := -a; RI(d);' + #10 + 'end.', '-300');
   T('not Word 300 into Integer', 'var a: Word; d: Integer;' + #10 + 'begin' + #10 + 'a := 300; d := not a; RI(d);' + #10 + 'end.', '65235');
@@ -17692,14 +17692,14 @@ begin
   T('not Cardinal 100000 into Int64', 'var a: Cardinal; d: Int64;' + #10 + 'begin' + #10 + 'a := 100000; d := not a; RI(d);' + #10 + 'end.', '4294867295');
   T('minus Cardinal 100000 into Double', 'var a: Cardinal; d: Double;' + #10 + 'begin' + #10 + 'a := 100000; d := -a; RF(d);' + #10 + 'end.', '-100000');
   T('not Cardinal 100000 into Double', 'var a: Cardinal; d: Double;' + #10 + 'begin' + #10 + 'a := 100000; d := not a; RF(d);' + #10 + 'end.', '4294867295');
-  K('BUG: unary minus is computed in the destination''s type, not the operand''s: RI(-a) of the least Integer gives +2147483648'); T('minus var Integer -2147483648', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-2147483648,-2147483648,-2147483648');
+  T('minus var Integer -2147483648', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-2147483648,-2147483648,-2147483648');
   T('minus const Integer -2147483648', 'begin' + #10 + 'RI(-Integer(-2147483648));' + #10 + 'end.', '#C:ecCustomError@2:25');
   T('not var Integer -2147483648', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(not a); b := not a; RI(b); a := not a; RI(a);' + #10 + 'end.', '2147483647,2147483647,2147483647');
   T('not const Integer -2147483648', 'begin' + #10 + 'RI(not Integer(-2147483648));' + #10 + 'end.', '2147483647');
   T('plus var Integer -2147483648', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(+a);' + #10 + 'end.', '-2147483648');
-  K('BUG: unary minus is computed in the destination''s type, not the operand''s: RI(-a) of the least Integer gives +2147483648'); T('minus Integer -2147483648 into Int64', 'var a: Integer; d: Int64;' + #10 + 'begin' + #10 + 'a := -2147483648; d := -a; RI(d);' + #10 + 'end.', '-2147483648');
+  T('minus Integer -2147483648 into Int64', 'var a: Integer; d: Int64;' + #10 + 'begin' + #10 + 'a := -2147483648; d := -a; RI(d);' + #10 + 'end.', '-2147483648');
   T('not Integer -2147483648 into Int64', 'var a: Integer; d: Int64;' + #10 + 'begin' + #10 + 'a := -2147483648; d := not a; RI(d);' + #10 + 'end.', '2147483647');
-  K('BUG: unary minus is computed in the destination''s type, not the operand''s: RI(-a) of the least Integer gives +2147483648'); T('minus Integer -2147483648 into Double', 'var a: Integer; d: Double;' + #10 + 'begin' + #10 + 'a := -2147483648; d := -a; RF(d);' + #10 + 'end.', '-2147483648');
+  T('minus Integer -2147483648 into Double', 'var a: Integer; d: Double;' + #10 + 'begin' + #10 + 'a := -2147483648; d := -a; RF(d);' + #10 + 'end.', '-2147483648');
   T('not Integer -2147483648 into Double', 'var a: Integer; d: Double;' + #10 + 'begin' + #10 + 'a := -2147483648; d := not a; RF(d);' + #10 + 'end.', '2147483647');
   T('minus var Integer 2147483647', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-2147483647,-2147483647,-2147483647');
   T('minus const Integer 2147483647', 'begin' + #10 + 'RI(-Integer(2147483647));' + #10 + 'end.', '-2147483647');
@@ -17729,7 +17729,7 @@ begin
   T('plus var Int64 -9223372036854775808', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(+a);' + #10 + 'end.', '-9223372036854775808');
   T('minus Int64 -9223372036854775808 into Integer', 'var a: Int64; d: Integer;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; d := -a; RI(d);' + #10 + 'end.', '0');
   T('not Int64 -9223372036854775808 into Integer', 'var a: Int64; d: Integer;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; d := not a; RI(d);' + #10 + 'end.', '-1');
-  K('BUG: unary minus is computed in the destination''s type, not the operand''s: RI(-a) of the least Integer gives +2147483648'); T('minus Int64 -9223372036854775808 into Double', 'var a: Int64; d: Double;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; d := -a; RF(d);' + #10 + 'end.', '-9.22337203685478E18');
+  T('minus Int64 -9223372036854775808 into Double', 'var a: Int64; d: Double;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; d := -a; RF(d);' + #10 + 'end.', '-9.22337203685478E18');
   T('not Int64 -9223372036854775808 into Double', 'var a: Int64; d: Double;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; d := not a; RF(d);' + #10 + 'end.', '9.22337203685478E18');
   T('minus var Int64 9223372036854775807', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(-a); b := -a; RI(b); a := -a; RI(a);' + #10 + 'end.', '-9223372036854775807,-9223372036854775807,-9223372036854775807');
   T('minus const Int64 9223372036854775807', 'begin' + #10 + 'RI(-Int64(9223372036854775807));' + #10 + 'end.', '-9223372036854775807');
@@ -17761,7 +17761,7 @@ begin
   T('not UInt64 1 into Integer', 'var a: UInt64; d: Integer;' + #10 + 'begin' + #10 + 'a := 1; d := not a; RI(d);' + #10 + 'end.', '-2');
   T('minus UInt64 1 into Int64', 'var a: UInt64; d: Int64;' + #10 + 'begin' + #10 + 'a := 1; d := -a; RI(d);' + #10 + 'end.', '-1');
   T('not UInt64 1 into Int64', 'var a: UInt64; d: Int64;' + #10 + 'begin' + #10 + 'a := 1; d := not a; RI(d);' + #10 + 'end.', '-2');
-  K('BUG: unary minus is computed in the destination''s type, not the operand''s: RI(-a) of the least Integer gives +2147483648'); T('minus UInt64 1 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 1; d := -a; RF(d);' + #10 + 'end.', '1.84467440737096E19');
+  T('minus UInt64 1 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 1; d := -a; RF(d);' + #10 + 'end.', '1.84467440737096E19');
   T('not UInt64 1 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 1; d := not a; RF(d);' + #10 + 'end.', '1.84467440737096E19');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -17831,7 +17831,7 @@ begin
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: unary minus is computed in the destination''s type, not the operand''s: RI(-a) of the least Integer gives +2147483648'); T('minus UInt64 18446744073709551615 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 18446744073709551615; d := -a; RF(d);' + #10 + 'end.', '1');
+  T('minus UInt64 18446744073709551615 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 18446744073709551615; d := -a; RF(d);' + #10 + 'end.', '1');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -17850,7 +17850,7 @@ begin
   T('not UInt64 5000000000 into Integer', 'var a: UInt64; d: Integer;' + #10 + 'begin' + #10 + 'a := 5000000000; d := not a; RI(d);' + #10 + 'end.', '-705032705');
   T('minus UInt64 5000000000 into Int64', 'var a: UInt64; d: Int64;' + #10 + 'begin' + #10 + 'a := 5000000000; d := -a; RI(d);' + #10 + 'end.', '-5000000000');
   T('not UInt64 5000000000 into Int64', 'var a: UInt64; d: Int64;' + #10 + 'begin' + #10 + 'a := 5000000000; d := not a; RI(d);' + #10 + 'end.', '-5000000001');
-  K('BUG: unary minus is computed in the destination''s type, not the operand''s: RI(-a) of the least Integer gives +2147483648'); T('minus UInt64 5000000000 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 5000000000; d := -a; RF(d);' + #10 + 'end.', '1.84467440687096E19');
+  T('minus UInt64 5000000000 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 5000000000; d := -a; RF(d);' + #10 + 'end.', '1.84467440687096E19');
   T('not UInt64 5000000000 into Double', 'var a: UInt64; d: Double;' + #10 + 'begin' + #10 + 'a := 5000000000; d := not a; RF(d);' + #10 + 'end.', '1.84467440687096E19');
   T('minus var Single -1.5', 'var a, b: Single;' + #10 + 'begin' + #10 + 'a := -1.5; RF(-a); b := -a; RF(b); a := -a; RF(a);' + #10 + 'end.', '1.5,1.5,1.5');
   T('minus const Single -1.5', 'begin' + #10 + 'RF(-Single(-1.5));' + #10 + 'end.', '1.5');
@@ -18260,7 +18260,7 @@ begin
   T('cur var eq int', 'var c: Currency; i: Integer;' + #10 + 'begin' + #10 + 'c := 5; i := 5; RB(c = i); RB(i = c); RB(c <> i); RB(c <= i); RB(c >= i); RB(c < i); RB(c > i);' + #10 + 'end.', 'T,T,F,T,T,F,F');
   T('cur var real compare', 'var c: Currency; d: Double;' + #10 + 'begin' + #10 + 'c := 1.5; d := 1.5; RB(c = d); RB(d = c); RB(c < d); RB(c > d); RB(c <= d); RB(c >= d); RB(c <> d);' + #10 + 'end.', 'T,T,F,F,T,T,F');
   T('cur + real lit exact', 'var c: Currency;' + #10 + 'begin' + #10 + 'c := 1.5; RF(c + 0.25); RF(c - 0.25); RF(0.25 + c);' + #10 + 'end.', '1.75,1.25,1.75');
-  K('QUIRK: Currency operations stay in Currency here, Delphi hands on the real: RF(c / 3) has 4 decimals'); T('cur + real lit inexact', 'var c: Currency;' + #10 + 'begin' + #10 + 'c := 1.5; RF(c + 0.00001); RF(c - 0.00001);' + #10 + 'end.', '1.50001,1.49999');
+  T('cur + real lit inexact', 'var c: Currency;' + #10 + 'begin' + #10 + 'c := 1.5; RF(c + 0.00001); RF(c - 0.00001);' + #10 + 'end.', '1.50001,1.49999');
   T('cur const + real lit exact', 'begin' + #10 + 'RF(Currency(1.5) + 0.25); RF(Currency(1.5) - 0.25);' + #10 + 'end.', '1.75,1.25');
   K('QUIRK: Currency operations stay in Currency here, Delphi hands on the real: RF(c / 3) has 4 decimals'); T('cur const + real lit inexact', 'begin' + #10 + 'RF(Currency(1.5) + 0.00001); RF(Currency(1.5) - 0.00001);' + #10 + 'end.', '1.50001,1.49999');
   T('nan compare const', 'begin' + #10 + 'RB((0.0 / 0.0) = 1.0);' + #10 + 'end.', 'F');
@@ -18285,13 +18285,13 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec Single + Double', 'var a: Single; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec const Single + Double', 'begin' + #10 + 'RF(Single(1.5) + Double(0.1));' + #10 + 'end.', '1.6');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec Single + Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec const Single + Extended', 'begin' + #10 + 'RF(Single(1.5) + Extended(0.1));' + #10 + 'end.', '1.6');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec Single + Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec const Single + Currency', 'begin' + #10 + 'RF(Single(1.5) + Currency(0.1));' + #10 + 'end.', '1.6');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec Double + Single', 'var a: Double; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.60000000149012,0.150000002235174,1.60000000149012,0.150000002235174');
+  T('prec Single + Double', 'var a: Single; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
+  T('prec const Single + Double', 'begin' + #10 + 'RF(Single(1.5) + Double(0.1));' + #10 + 'end.', '1.6');
+  T('prec Single + Extended', 'var a: Single; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
+  T('prec const Single + Extended', 'begin' + #10 + 'RF(Single(1.5) + Extended(0.1));' + #10 + 'end.', '1.6');
+  T('prec Single + Currency', 'var a: Single; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
+  T('prec const Single + Currency', 'begin' + #10 + 'RF(Single(1.5) + Currency(0.1));' + #10 + 'end.', '1.6');
+  T('prec Double + Single', 'var a: Double; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.60000000149012,0.150000002235174,1.60000000149012,0.150000002235174');
   T('prec const Double + Single', 'begin' + #10 + 'RF(Double(1.5) + Single(0.1));' + #10 + 'end.', '1.60000000149012');
 end;
 procedure GenSec_ops_arith_10800;
@@ -18300,14 +18300,14 @@ begin
   T('prec const Double + Extended', 'begin' + #10 + 'RF(Double(1.5) + Extended(0.1));' + #10 + 'end.', '1.6');
   T('prec Double + Currency', 'var a: Double; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
   T('prec const Double + Currency', 'begin' + #10 + 'RF(Double(1.5) + Currency(0.1));' + #10 + 'end.', '1.6');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec Extended + Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.60000000149012,0.150000002235174,1.60000000149012,0.150000002235174');
+  T('prec Extended + Single', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.60000000149012,0.150000002235174,1.60000000149012,0.150000002235174');
   T('prec const Extended + Single', 'begin' + #10 + 'RF(Extended(1.5) + Single(0.1));' + #10 + 'end.', '1.60000000149012');
   T('prec Extended + Double', 'var a: Extended; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
   T('prec const Extended + Double', 'begin' + #10 + 'RF(Extended(1.5) + Double(0.1));' + #10 + 'end.', '1.6');
   T('prec Extended + Currency', 'var a: Extended; b: Currency;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
   T('prec const Extended + Currency', 'begin' + #10 + 'RF(Extended(1.5) + Currency(0.1));' + #10 + 'end.', '1.6');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec Currency + Single', 'var a: Currency; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.60000000149012,0.150000002235174,1.60000000149012,0.150000002235174');
-  K('BUG: a real operation has the left operand''s type here, Extended in Delphi: Single + Double loses the Double''s digits'); T('prec const Currency + Single', 'begin' + #10 + 'RF(Currency(1.5) + Single(0.1));' + #10 + 'end.', '1.60000000149012');
+  T('prec Currency + Single', 'var a: Currency; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.60000000149012,0.150000002235174,1.60000000149012,0.150000002235174');
+  K('QUIRK: Currency operations stay in Currency here, Delphi hands on the real: RF(c / 3) has 4 decimals'); T('prec const Currency + Single', 'begin' + #10 + 'RF(Currency(1.5) + Single(0.1));' + #10 + 'end.', '1.60000000149012');
   T('prec Currency + Double', 'var a: Currency; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');
   T('prec const Currency + Double', 'begin' + #10 + 'RF(Currency(1.5) + Double(0.1));' + #10 + 'end.', '1.6');
   T('prec Currency + Extended', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 0.1; RF(a + b); RF(a * b); RF(b + a); RF(b * a);' + #10 + 'end.', '1.6,0.15,1.6,0.15');

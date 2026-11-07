@@ -1,444 +1,10 @@
-fold-left	ops_arith.cc0 Byte * Cardinal
-fold-left	ops_arith.cc0 Byte * Int64
-fold-left	ops_arith.cc0 Byte * Integer
-fold-left	ops_arith.cc0 Byte * ShortInt
-fold-left	ops_arith.cc0 Byte * SmallInt
-fold-left	ops_arith.cc0 Byte * UInt64
-fold-left	ops_arith.cc0 Byte * Word
-fold-left	ops_arith.cc0 Byte + Cardinal
-fold-left	ops_arith.cc0 Byte + Int64
-fold-left	ops_arith.cc0 Byte + Integer
-fold-left	ops_arith.cc0 Byte + ShortInt
-fold-left	ops_arith.cc0 Byte + SmallInt
-fold-left	ops_arith.cc0 Byte + UInt64
-fold-left	ops_arith.cc0 Byte + Word
-fold-left	ops_arith.cc0 Byte - Byte
-fold-left	ops_arith.cc0 Byte - Int64
-fold-left	ops_arith.cc0 Byte - Integer
-fold-left	ops_arith.cc0 Byte - SmallInt
-fold-left	ops_arith.cc0 Byte - Word
-fold-left	ops_arith.cc0 Byte or Cardinal
-fold-left	ops_arith.cc0 Byte or Int64
-fold-left	ops_arith.cc0 Byte or Integer
-fold-left	ops_arith.cc0 Byte or ShortInt
-fold-left	ops_arith.cc0 Byte or SmallInt
-fold-left	ops_arith.cc0 Byte or UInt64
-fold-left	ops_arith.cc0 Byte or Word
-fold-left	ops_arith.cc0 Byte shl Byte
-fold-left	ops_arith.cc0 Byte shl Cardinal
-fold-left	ops_arith.cc0 Byte shl Int64
-fold-left	ops_arith.cc0 Byte shl Integer
-fold-left	ops_arith.cc0 Byte shl ShortInt
-fold-left	ops_arith.cc0 Byte shl SmallInt
-fold-left	ops_arith.cc0 Byte shl UInt64
-fold-left	ops_arith.cc0 Byte shl Word
-fold-left	ops_arith.cc0 Byte xor Cardinal
-fold-left	ops_arith.cc0 Byte xor Int64
-fold-left	ops_arith.cc0 Byte xor Integer
-fold-left	ops_arith.cc0 Byte xor ShortInt
-fold-left	ops_arith.cc0 Byte xor SmallInt
-fold-left	ops_arith.cc0 Byte xor UInt64
-fold-left	ops_arith.cc0 Byte xor Word
-fold-left	ops_arith.cc0 Cardinal * Int64
-fold-left	ops_arith.cc0 Cardinal * Integer
-fold-left	ops_arith.cc0 Cardinal * ShortInt
-fold-left	ops_arith.cc0 Cardinal * SmallInt
-fold-left	ops_arith.cc0 Cardinal * UInt64
-fold-left	ops_arith.cc0 Cardinal + Int64
-fold-left	ops_arith.cc0 Cardinal + Integer
-fold-left	ops_arith.cc0 Cardinal + ShortInt
-fold-left	ops_arith.cc0 Cardinal + SmallInt
-fold-left	ops_arith.cc0 Cardinal + UInt64
-fold-left	ops_arith.cc0 Cardinal - Int64
-fold-left	ops_arith.cc0 Cardinal or Int64
-fold-left	ops_arith.cc0 Cardinal or Integer
-fold-left	ops_arith.cc0 Cardinal or ShortInt
-fold-left	ops_arith.cc0 Cardinal or SmallInt
-fold-left	ops_arith.cc0 Cardinal or UInt64
-fold-left	ops_arith.cc0 Cardinal xor Int64
-fold-left	ops_arith.cc0 Cardinal xor Integer
-fold-left	ops_arith.cc0 Cardinal xor ShortInt
-fold-left	ops_arith.cc0 Cardinal xor SmallInt
-fold-left	ops_arith.cc0 Cardinal xor UInt64
-fold-left	ops_arith.cc0 Integer + Int64
-fold-left	ops_arith.cc0 Integer + UInt64
-fold-left	ops_arith.cc0 Integer - Int64
-fold-left	ops_arith.cc0 Integer - UInt64
-fold-left	ops_arith.cc0 Integer and Int64
-fold-left	ops_arith.cc0 Integer and UInt64
-fold-left	ops_arith.cc0 Integer div UInt64
-fold-left	ops_arith.cc0 Integer mod UInt64
-fold-left	ops_arith.cc0 Integer xor Int64
-fold-left	ops_arith.cc0 Integer xor UInt64
-fold-left	ops_arith.cc0 ShortInt * Byte
-fold-left	ops_arith.cc0 ShortInt * Cardinal
-fold-left	ops_arith.cc0 ShortInt * Int64
-fold-left	ops_arith.cc0 ShortInt * Integer
-fold-left	ops_arith.cc0 ShortInt * ShortInt
-fold-left	ops_arith.cc0 ShortInt * SmallInt
-fold-left	ops_arith.cc0 ShortInt * UInt64
-fold-left	ops_arith.cc0 ShortInt * Word
-fold-left	ops_arith.cc0 ShortInt + Cardinal
-fold-left	ops_arith.cc0 ShortInt + Int64
-fold-left	ops_arith.cc0 ShortInt + Integer
-fold-left	ops_arith.cc0 ShortInt + ShortInt
-fold-left	ops_arith.cc0 ShortInt + SmallInt
-fold-left	ops_arith.cc0 ShortInt + UInt64
-fold-left	ops_arith.cc0 ShortInt + Word
-fold-left	ops_arith.cc0 ShortInt - Byte
-fold-left	ops_arith.cc0 ShortInt - Cardinal
-fold-left	ops_arith.cc0 ShortInt - Int64
-fold-left	ops_arith.cc0 ShortInt - Integer
-fold-left	ops_arith.cc0 ShortInt - SmallInt
-fold-left	ops_arith.cc0 ShortInt - UInt64
-fold-left	ops_arith.cc0 ShortInt - Word
-fold-left	ops_arith.cc0 ShortInt and Cardinal
-fold-left	ops_arith.cc0 ShortInt and Int64
-fold-left	ops_arith.cc0 ShortInt and Integer
-fold-left	ops_arith.cc0 ShortInt and SmallInt
-fold-left	ops_arith.cc0 ShortInt and UInt64
-fold-left	ops_arith.cc0 ShortInt and Word
-fold-left	ops_arith.cc0 ShortInt div UInt64
-fold-left	ops_arith.cc0 ShortInt shl Byte
-fold-left	ops_arith.cc0 ShortInt shl Cardinal
-fold-left	ops_arith.cc0 ShortInt shl Int64
-fold-left	ops_arith.cc0 ShortInt shl Integer
-fold-left	ops_arith.cc0 ShortInt shl ShortInt
-fold-left	ops_arith.cc0 ShortInt shl SmallInt
-fold-left	ops_arith.cc0 ShortInt shl UInt64
-fold-left	ops_arith.cc0 ShortInt shl Word
-fold-left	ops_arith.cc0 ShortInt xor Cardinal
-fold-left	ops_arith.cc0 ShortInt xor Int64
-fold-left	ops_arith.cc0 ShortInt xor Integer
-fold-left	ops_arith.cc0 ShortInt xor SmallInt
-fold-left	ops_arith.cc0 ShortInt xor UInt64
-fold-left	ops_arith.cc0 ShortInt xor Word
-fold-left	ops_arith.cc0 SmallInt * Byte
-fold-left	ops_arith.cc0 SmallInt * Cardinal
-fold-left	ops_arith.cc0 SmallInt * Int64
-fold-left	ops_arith.cc0 SmallInt * ShortInt
-fold-left	ops_arith.cc0 SmallInt * SmallInt
-fold-left	ops_arith.cc0 SmallInt * UInt64
-fold-left	ops_arith.cc0 SmallInt * Word
-fold-left	ops_arith.cc0 SmallInt + Cardinal
-fold-left	ops_arith.cc0 SmallInt + Int64
-fold-left	ops_arith.cc0 SmallInt + Integer
-fold-left	ops_arith.cc0 SmallInt + ShortInt
-fold-left	ops_arith.cc0 SmallInt + SmallInt
-fold-left	ops_arith.cc0 SmallInt + UInt64
-fold-left	ops_arith.cc0 SmallInt - Byte
-fold-left	ops_arith.cc0 SmallInt - Cardinal
-fold-left	ops_arith.cc0 SmallInt - Int64
-fold-left	ops_arith.cc0 SmallInt - Integer
-fold-left	ops_arith.cc0 SmallInt - UInt64
-fold-left	ops_arith.cc0 SmallInt - Word
-fold-left	ops_arith.cc0 SmallInt and Cardinal
-fold-left	ops_arith.cc0 SmallInt and Int64
-fold-left	ops_arith.cc0 SmallInt and Integer
-fold-left	ops_arith.cc0 SmallInt and UInt64
-fold-left	ops_arith.cc0 SmallInt div UInt64
-fold-left	ops_arith.cc0 SmallInt mod UInt64
-fold-left	ops_arith.cc0 SmallInt shl Byte
-fold-left	ops_arith.cc0 SmallInt shl Cardinal
-fold-left	ops_arith.cc0 SmallInt shl Int64
-fold-left	ops_arith.cc0 SmallInt shl Integer
-fold-left	ops_arith.cc0 SmallInt shl ShortInt
-fold-left	ops_arith.cc0 SmallInt shl SmallInt
-fold-left	ops_arith.cc0 SmallInt shl UInt64
-fold-left	ops_arith.cc0 SmallInt shl Word
-fold-left	ops_arith.cc0 SmallInt xor Cardinal
-fold-left	ops_arith.cc0 SmallInt xor Int64
-fold-left	ops_arith.cc0 SmallInt xor Integer
-fold-left	ops_arith.cc0 SmallInt xor UInt64
-fold-left	ops_arith.cc0 Word * Cardinal
-fold-left	ops_arith.cc0 Word * Int64
-fold-left	ops_arith.cc0 Word * Integer
-fold-left	ops_arith.cc0 Word * ShortInt
-fold-left	ops_arith.cc0 Word * SmallInt
-fold-left	ops_arith.cc0 Word * UInt64
-fold-left	ops_arith.cc0 Word + Cardinal
-fold-left	ops_arith.cc0 Word + Int64
-fold-left	ops_arith.cc0 Word + Integer
-fold-left	ops_arith.cc0 Word + ShortInt
-fold-left	ops_arith.cc0 Word + SmallInt
-fold-left	ops_arith.cc0 Word + UInt64
-fold-left	ops_arith.cc0 Word - Byte
-fold-left	ops_arith.cc0 Word - Int64
-fold-left	ops_arith.cc0 Word - Integer
-fold-left	ops_arith.cc0 Word - Word
-fold-left	ops_arith.cc0 Word or Cardinal
-fold-left	ops_arith.cc0 Word or Int64
-fold-left	ops_arith.cc0 Word or Integer
-fold-left	ops_arith.cc0 Word or ShortInt
-fold-left	ops_arith.cc0 Word or SmallInt
-fold-left	ops_arith.cc0 Word or UInt64
-fold-left	ops_arith.cc0 Word shl Byte
-fold-left	ops_arith.cc0 Word shl Cardinal
-fold-left	ops_arith.cc0 Word shl Int64
-fold-left	ops_arith.cc0 Word shl Integer
-fold-left	ops_arith.cc0 Word shl ShortInt
-fold-left	ops_arith.cc0 Word shl SmallInt
-fold-left	ops_arith.cc0 Word shl UInt64
-fold-left	ops_arith.cc0 Word shl Word
-fold-left	ops_arith.cc0 Word xor Cardinal
-fold-left	ops_arith.cc0 Word xor Int64
-fold-left	ops_arith.cc0 Word xor Integer
-fold-left	ops_arith.cc0 Word xor ShortInt
-fold-left	ops_arith.cc0 Word xor SmallInt
-fold-left	ops_arith.cc0 Word xor UInt64
-fold-left	ops_arith.cc1 Byte * Byte
-fold-left	ops_arith.cc1 Byte * Cardinal
-fold-left	ops_arith.cc1 Byte * Int64
-fold-left	ops_arith.cc1 Byte * Integer
-fold-left	ops_arith.cc1 Byte * ShortInt
-fold-left	ops_arith.cc1 Byte * SmallInt
-fold-left	ops_arith.cc1 Byte * UInt64
-fold-left	ops_arith.cc1 Byte * Word
-fold-left	ops_arith.cc1 Byte + Byte
-fold-left	ops_arith.cc1 Byte + Cardinal
-fold-left	ops_arith.cc1 Byte + Int64
-fold-left	ops_arith.cc1 Byte + Integer
-fold-left	ops_arith.cc1 Byte + SmallInt
-fold-left	ops_arith.cc1 Byte + UInt64
-fold-left	ops_arith.cc1 Byte + Word
-fold-left	ops_arith.cc1 Byte - Int64
-fold-left	ops_arith.cc1 Byte - Integer
-fold-left	ops_arith.cc1 Byte - ShortInt
-fold-left	ops_arith.cc1 Byte - SmallInt
-fold-left	ops_arith.cc1 Byte - Word
-fold-left	ops_arith.cc1 Byte div ShortInt
-fold-left	ops_arith.cc1 Byte or Cardinal
-fold-left	ops_arith.cc1 Byte or Int64
-fold-left	ops_arith.cc1 Byte or Integer
-fold-left	ops_arith.cc1 Byte or ShortInt
-fold-left	ops_arith.cc1 Byte or SmallInt
-fold-left	ops_arith.cc1 Byte or UInt64
-fold-left	ops_arith.cc1 Byte or Word
-fold-left	ops_arith.cc1 Byte xor Cardinal
-fold-left	ops_arith.cc1 Byte xor Int64
-fold-left	ops_arith.cc1 Byte xor Integer
-fold-left	ops_arith.cc1 Byte xor ShortInt
-fold-left	ops_arith.cc1 Byte xor SmallInt
-fold-left	ops_arith.cc1 Byte xor UInt64
-fold-left	ops_arith.cc1 Byte xor Word
-fold-left	ops_arith.cc1 Cardinal * Integer
-fold-left	ops_arith.cc1 Cardinal * ShortInt
-fold-left	ops_arith.cc1 Cardinal * SmallInt
-fold-left	ops_arith.cc1 Cardinal + Int64
-fold-left	ops_arith.cc1 Cardinal + UInt64
-fold-left	ops_arith.cc1 Cardinal - Int64
-fold-left	ops_arith.cc1 Cardinal - Integer
-fold-left	ops_arith.cc1 Cardinal - ShortInt
-fold-left	ops_arith.cc1 Cardinal - SmallInt
-fold-left	ops_arith.cc1 Cardinal div Integer
-fold-left	ops_arith.cc1 Cardinal div ShortInt
-fold-left	ops_arith.cc1 Cardinal div SmallInt
-fold-left	ops_arith.cc1 Cardinal or Int64
-fold-left	ops_arith.cc1 Cardinal or Integer
-fold-left	ops_arith.cc1 Cardinal or ShortInt
-fold-left	ops_arith.cc1 Cardinal or SmallInt
-fold-left	ops_arith.cc1 Cardinal or UInt64
-fold-left	ops_arith.cc1 Cardinal xor Int64
-fold-left	ops_arith.cc1 Cardinal xor Integer
-fold-left	ops_arith.cc1 Cardinal xor ShortInt
-fold-left	ops_arith.cc1 Cardinal xor SmallInt
-fold-left	ops_arith.cc1 Cardinal xor UInt64
-fold-left	ops_arith.cc1 Integer + Int64
-fold-left	ops_arith.cc1 Integer + UInt64
-fold-left	ops_arith.cc1 Integer - Int64
-fold-left	ops_arith.cc1 Integer - UInt64
-fold-left	ops_arith.cc1 Integer or Int64
-fold-left	ops_arith.cc1 Integer or UInt64
-fold-left	ops_arith.cc1 Integer xor Int64
-fold-left	ops_arith.cc1 Integer xor UInt64
-fold-left	ops_arith.cc1 ShortInt * Byte
-fold-left	ops_arith.cc1 ShortInt * Cardinal
-fold-left	ops_arith.cc1 ShortInt * Int64
-fold-left	ops_arith.cc1 ShortInt * Integer
-fold-left	ops_arith.cc1 ShortInt * ShortInt
-fold-left	ops_arith.cc1 ShortInt * SmallInt
-fold-left	ops_arith.cc1 ShortInt * UInt64
-fold-left	ops_arith.cc1 ShortInt * Word
-fold-left	ops_arith.cc1 ShortInt + Byte
-fold-left	ops_arith.cc1 ShortInt + Cardinal
-fold-left	ops_arith.cc1 ShortInt + Int64
-fold-left	ops_arith.cc1 ShortInt + Integer
-fold-left	ops_arith.cc1 ShortInt + SmallInt
-fold-left	ops_arith.cc1 ShortInt + UInt64
-fold-left	ops_arith.cc1 ShortInt + Word
-fold-left	ops_arith.cc1 ShortInt - Cardinal
-fold-left	ops_arith.cc1 ShortInt - Int64
-fold-left	ops_arith.cc1 ShortInt - Integer
-fold-left	ops_arith.cc1 ShortInt - ShortInt
-fold-left	ops_arith.cc1 ShortInt - SmallInt
-fold-left	ops_arith.cc1 ShortInt - UInt64
-fold-left	ops_arith.cc1 ShortInt - Word
-fold-left	ops_arith.cc1 ShortInt or Cardinal
-fold-left	ops_arith.cc1 ShortInt or Int64
-fold-left	ops_arith.cc1 ShortInt or Integer
-fold-left	ops_arith.cc1 ShortInt or SmallInt
-fold-left	ops_arith.cc1 ShortInt or UInt64
-fold-left	ops_arith.cc1 ShortInt or Word
-fold-left	ops_arith.cc1 ShortInt shl Byte
-fold-left	ops_arith.cc1 ShortInt shl Cardinal
-fold-left	ops_arith.cc1 ShortInt shl Int64
-fold-left	ops_arith.cc1 ShortInt shl Integer
-fold-left	ops_arith.cc1 ShortInt shl ShortInt
-fold-left	ops_arith.cc1 ShortInt shl SmallInt
-fold-left	ops_arith.cc1 ShortInt shl UInt64
-fold-left	ops_arith.cc1 ShortInt shl Word
-fold-left	ops_arith.cc1 ShortInt shr Byte
-fold-left	ops_arith.cc1 ShortInt shr Cardinal
-fold-left	ops_arith.cc1 ShortInt shr Int64
-fold-left	ops_arith.cc1 ShortInt shr Integer
-fold-left	ops_arith.cc1 ShortInt shr ShortInt
-fold-left	ops_arith.cc1 ShortInt shr SmallInt
-fold-left	ops_arith.cc1 ShortInt shr UInt64
-fold-left	ops_arith.cc1 ShortInt shr Word
-fold-left	ops_arith.cc1 ShortInt xor Cardinal
-fold-left	ops_arith.cc1 ShortInt xor Int64
-fold-left	ops_arith.cc1 ShortInt xor Integer
-fold-left	ops_arith.cc1 ShortInt xor SmallInt
-fold-left	ops_arith.cc1 ShortInt xor UInt64
-fold-left	ops_arith.cc1 ShortInt xor Word
-fold-left	ops_arith.cc1 SmallInt * Byte
-fold-left	ops_arith.cc1 SmallInt * Cardinal
-fold-left	ops_arith.cc1 SmallInt * Int64
-fold-left	ops_arith.cc1 SmallInt * ShortInt
-fold-left	ops_arith.cc1 SmallInt * SmallInt
-fold-left	ops_arith.cc1 SmallInt * UInt64
-fold-left	ops_arith.cc1 SmallInt * Word
-fold-left	ops_arith.cc1 SmallInt + Byte
-fold-left	ops_arith.cc1 SmallInt + Cardinal
-fold-left	ops_arith.cc1 SmallInt + Int64
-fold-left	ops_arith.cc1 SmallInt + Integer
-fold-left	ops_arith.cc1 SmallInt + UInt64
-fold-left	ops_arith.cc1 SmallInt + Word
-fold-left	ops_arith.cc1 SmallInt - Cardinal
-fold-left	ops_arith.cc1 SmallInt - Int64
-fold-left	ops_arith.cc1 SmallInt - Integer
-fold-left	ops_arith.cc1 SmallInt - ShortInt
-fold-left	ops_arith.cc1 SmallInt - SmallInt
-fold-left	ops_arith.cc1 SmallInt - UInt64
-fold-left	ops_arith.cc1 SmallInt or Cardinal
-fold-left	ops_arith.cc1 SmallInt or Int64
-fold-left	ops_arith.cc1 SmallInt or Integer
-fold-left	ops_arith.cc1 SmallInt or UInt64
-fold-left	ops_arith.cc1 SmallInt shl Byte
-fold-left	ops_arith.cc1 SmallInt shl Cardinal
-fold-left	ops_arith.cc1 SmallInt shl Int64
-fold-left	ops_arith.cc1 SmallInt shl Integer
-fold-left	ops_arith.cc1 SmallInt shl ShortInt
-fold-left	ops_arith.cc1 SmallInt shl SmallInt
-fold-left	ops_arith.cc1 SmallInt shl UInt64
-fold-left	ops_arith.cc1 SmallInt shl Word
-fold-left	ops_arith.cc1 SmallInt shr Byte
-fold-left	ops_arith.cc1 SmallInt shr Cardinal
-fold-left	ops_arith.cc1 SmallInt shr Int64
-fold-left	ops_arith.cc1 SmallInt shr Integer
-fold-left	ops_arith.cc1 SmallInt shr ShortInt
-fold-left	ops_arith.cc1 SmallInt shr SmallInt
-fold-left	ops_arith.cc1 SmallInt shr UInt64
-fold-left	ops_arith.cc1 SmallInt shr Word
-fold-left	ops_arith.cc1 SmallInt xor Cardinal
-fold-left	ops_arith.cc1 SmallInt xor Int64
-fold-left	ops_arith.cc1 SmallInt xor Integer
-fold-left	ops_arith.cc1 SmallInt xor UInt64
-fold-left	ops_arith.cc1 UInt64 div Int64
-fold-left	ops_arith.cc1 UInt64 div Integer
-fold-left	ops_arith.cc1 UInt64 div ShortInt
-fold-left	ops_arith.cc1 UInt64 div SmallInt
-fold-left	ops_arith.cc1 UInt64 mod Int64
-fold-left	ops_arith.cc1 UInt64 mod Integer
-fold-left	ops_arith.cc1 UInt64 mod ShortInt
-fold-left	ops_arith.cc1 UInt64 mod SmallInt
-fold-left	ops_arith.cc1 Word * Byte
-fold-left	ops_arith.cc1 Word * Int64
-fold-left	ops_arith.cc1 Word * ShortInt
-fold-left	ops_arith.cc1 Word * SmallInt
-fold-left	ops_arith.cc1 Word * UInt64
-fold-left	ops_arith.cc1 Word * Word
-fold-left	ops_arith.cc1 Word + Byte
-fold-left	ops_arith.cc1 Word + Cardinal
-fold-left	ops_arith.cc1 Word + Int64
-fold-left	ops_arith.cc1 Word + Integer
-fold-left	ops_arith.cc1 Word + UInt64
-fold-left	ops_arith.cc1 Word + Word
-fold-left	ops_arith.cc1 Word - Int64
-fold-left	ops_arith.cc1 Word - Integer
-fold-left	ops_arith.cc1 Word - ShortInt
-fold-left	ops_arith.cc1 Word - SmallInt
-fold-left	ops_arith.cc1 Word div ShortInt
-fold-left	ops_arith.cc1 Word div SmallInt
-fold-left	ops_arith.cc1 Word or Cardinal
-fold-left	ops_arith.cc1 Word or Int64
-fold-left	ops_arith.cc1 Word or Integer
-fold-left	ops_arith.cc1 Word or ShortInt
-fold-left	ops_arith.cc1 Word or SmallInt
-fold-left	ops_arith.cc1 Word or UInt64
-fold-left	ops_arith.cc1 Word xor Cardinal
-fold-left	ops_arith.cc1 Word xor Int64
-fold-left	ops_arith.cc1 Word xor Integer
-fold-left	ops_arith.cc1 Word xor ShortInt
-fold-left	ops_arith.cc1 Word xor SmallInt
-fold-left	ops_arith.cc1 Word xor UInt64
-cur-prec	ops_arith.cur + real lit inexact
 cur-prec	ops_arith.cur const + real lit inexact
-minus-dest	ops_arith.minus Int64 -9223372036854775808 into Double
-minus-dest	ops_arith.minus Integer -2147483648 into Double
-minus-dest	ops_arith.minus Integer -2147483648 into Int64
-minus-dest	ops_arith.minus UInt64 1 into Double
-minus-dest	ops_arith.minus UInt64 18446744073709551615 into Double
-minus-dest	ops_arith.minus UInt64 5000000000 into Double
-minus-dest	ops_arith.minus var Integer -2147483648
-fold-not	ops_arith.not const Byte 1
-fold-not	ops_arith.not const Byte 255
-fold-not	ops_arith.not const Byte 7
-fold-not	ops_arith.not const Word 1
-fold-not	ops_arith.not const Word 300
-fold-not	ops_arith.not const Word 65535
-real-left	ops_arith.prec Currency + Single
 cur-prec	ops_arith.prec Currency div
-real-left	ops_arith.prec Double + Single
-real-left	ops_arith.prec Extended + Single
-real-left	ops_arith.prec Single + Currency
-real-left	ops_arith.prec Single + Double
-real-left	ops_arith.prec Single + Extended
 single-prec	ops_arith.prec Single Int
 single-prec	ops_arith.prec Single div
-real-left	ops_arith.prec const Currency + Single
-real-left	ops_arith.prec const Single + Currency
-real-left	ops_arith.prec const Single + Double
-real-left	ops_arith.prec const Single + Extended
-shl-unsigned	ops_arith.shift Byte 31
-shl-unsigned	ops_arith.shift Word 16
-shl-unsigned	ops_arith.shift Word 31
-fold-left	ops_arith.shift cast Byte
-fold-left	ops_arith.shift cast ShortInt
-fold-left	ops_arith.shift cast SmallInt
-fold-left	ops_arith.shift cast Word
-shl-unsigned	ops_arith.vv Byte shl Byte
-shl-unsigned	ops_arith.vv Byte shl Cardinal
-shl-unsigned	ops_arith.vv Byte shl Int64
-shl-unsigned	ops_arith.vv Byte shl Integer
-shl-unsigned	ops_arith.vv Byte shl NativeInt
-shl-unsigned	ops_arith.vv Byte shl ShortInt
-shl-unsigned	ops_arith.vv Byte shl SmallInt
-shl-unsigned	ops_arith.vv Byte shl UInt64
-shl-unsigned	ops_arith.vv Byte shl Word
-var-wide-bool	ops_assign.byref ByteBool to Variant
-var-wide-bool	ops_assign.byref LongBool to Variant
-var-wide-bool	ops_assign.byref WordBool to Variant
-var-wide-bool	ops_assign.param ByteBool to Variant
-var-wide-bool	ops_assign.param LongBool to Variant
-var-wide-bool	ops_assign.param WordBool to Variant
-var-wide-bool	ops_assign.var ByteBool to Variant
-var-wide-bool	ops_assign.var LongBool to Variant
-var-wide-bool	ops_assign.var WordBool to Variant
 bool-ord	ops_cast.ByteBool normalised
 bool-ord	ops_cast.LongBool normalised
 bool-ord	ops_cast.WordBool normalised
-set-cast	ops_cast.cast set
 bool-ord	ops_cast.const0 ByteBool as Byte
 bool-ord	ops_cast.const0 ByteBool as Cardinal
 bool-ord	ops_cast.const0 ByteBool as Int64
@@ -466,19 +32,6 @@ bool-ord	ops_cast.const0 WordBool as ShortInt
 bool-ord	ops_cast.const0 WordBool as SmallInt
 bool-ord	ops_cast.const0 WordBool as UInt64
 bool-ord	ops_cast.const0 WordBool as Word
-fold-bool	ops_cast.const2 Int64 as Boolean
-fold-bool	ops_cast.const2 Int64 as ByteBool
-fold-bool	ops_cast.const2 Int64 as LongBool
-fold-bool	ops_cast.const2 Int64 as WordBool
-fold-bool	ops_cast.const2 Integer as Boolean
-fold-bool	ops_cast.const2 Integer as ByteBool
-fold-bool	ops_cast.const2 Integer as WordBool
-fold-bool	ops_cast.const2 NativeInt as Boolean
-fold-bool	ops_cast.const2 NativeInt as ByteBool
-fold-bool	ops_cast.const2 NativeInt as WordBool
-fold-bool	ops_cast.const2 SmallInt as Boolean
-fold-bool	ops_cast.const2 SmallInt as ByteBool
-include-int	ops_cast.set Include
 bool-ord	ops_cast.var ByteBool as Byte
 bool-ord	ops_cast.var ByteBool as Cardinal
 bool-ord	ops_cast.var ByteBool as Int64
@@ -487,11 +40,7 @@ bool-ord	ops_cast.var ByteBool as NativeInt
 bool-ord	ops_cast.var ByteBool as ShortInt
 bool-ord	ops_cast.var ByteBool as SmallInt
 bool-ord	ops_cast.var ByteBool as UInt64
-var-wide-bool	ops_cast.var ByteBool as Variant
 bool-ord	ops_cast.var ByteBool as Word
-char-cast	ops_cast.var Cardinal as AnsiChar
-char-cast	ops_cast.var Int64 as AnsiChar
-char-cast	ops_cast.var Integer as AnsiChar
 bool-ord	ops_cast.var LongBool as Byte
 bool-ord	ops_cast.var LongBool as Cardinal
 bool-ord	ops_cast.var LongBool as Int64
@@ -500,17 +49,7 @@ bool-ord	ops_cast.var LongBool as NativeInt
 bool-ord	ops_cast.var LongBool as ShortInt
 bool-ord	ops_cast.var LongBool as SmallInt
 bool-ord	ops_cast.var LongBool as UInt64
-var-wide-bool	ops_cast.var LongBool as Variant
 bool-ord	ops_cast.var LongBool as Word
-char-cast	ops_cast.var NativeInt as AnsiChar
-char-cast	ops_cast.var ShortInt as AnsiChar
-char-cast	ops_cast.var ShortInt as Char
-char-cast	ops_cast.var ShortInt as WideChar
-char-cast	ops_cast.var SmallInt as AnsiChar
-char-cast	ops_cast.var SmallInt as Char
-char-cast	ops_cast.var SmallInt as WideChar
-char-cast	ops_cast.var UInt64 as AnsiChar
-char-cast	ops_cast.var Word as AnsiChar
 bool-ord	ops_cast.var WordBool as Byte
 bool-ord	ops_cast.var WordBool as Cardinal
 bool-ord	ops_cast.var WordBool as Int64
@@ -519,126 +58,12 @@ bool-ord	ops_cast.var WordBool as NativeInt
 bool-ord	ops_cast.var WordBool as ShortInt
 bool-ord	ops_cast.var WordBool as SmallInt
 bool-ord	ops_cast.var WordBool as UInt64
-var-wide-bool	ops_cast.var WordBool as Variant
 bool-ord	ops_cast.var WordBool as Word
-hex-huge	ops_const.bare $8000000000000000
-hex-huge	ops_const.bare $FFFFFFFFFFFFFFFF
-hex-huge	ops_const.decl $8000000000000000
-hex-huge	ops_const.decl $FFFFFFFFFFFFFFFF
-fold-left	ops_const.expr -3 * -5000000000
-fold-left	ops_const.expr -3 * 4000000000
-fold-left	ops_const.expr -3 * 5000000000
-fold-left	ops_const.expr -3 + -5000000000
-fold-left	ops_const.expr -3 + 4000000000
-fold-left	ops_const.expr -3 + 5000000000
-fold-left	ops_const.expr -3 + 9223372036854775807
-fold-left	ops_const.expr -3 - -5000000000
-fold-left	ops_const.expr -3 - 4000000000
-fold-left	ops_const.expr -3 - 5000000000
-fold-left	ops_const.expr -3 and -5000000000
-fold-left	ops_const.expr -3 and 4000000000
-fold-left	ops_const.expr -3 and 5000000000
-fold-left	ops_const.expr -3 and 9223372036854775807
-fold-left	ops_const.expr -3 xor -5000000000
-fold-left	ops_const.expr -3 xor 4000000000
-fold-left	ops_const.expr -3 xor 5000000000
-fold-left	ops_const.expr -3 xor 9223372036854775807
-fold-left	ops_const.expr 100000 * -5000000000
-fold-left	ops_const.expr 100000 * 5000000000
-fold-left	ops_const.expr 100000 + -5000000000
-fold-left	ops_const.expr 100000 + 4000000000
-fold-left	ops_const.expr 100000 + 5000000000
-fold-left	ops_const.expr 100000 - -5000000000
-fold-left	ops_const.expr 100000 - 5000000000
-fold-left	ops_const.expr 100000 - 9223372036854775807
-fold-left	ops_const.expr 100000 or -5000000000
-fold-left	ops_const.expr 100000 or 4000000000
-fold-left	ops_const.expr 100000 or 5000000000
-fold-left	ops_const.expr 100000 or 9223372036854775807
-fold-left	ops_const.expr 100000 xor -5000000000
-fold-left	ops_const.expr 100000 xor 4000000000
-fold-left	ops_const.expr 100000 xor 5000000000
-fold-left	ops_const.expr 100000 xor 9223372036854775807
-fold-left	ops_const.expr 200 * -5000000000
-fold-left	ops_const.expr 200 * 5000000000
-fold-left	ops_const.expr 200 + -5000000000
-fold-left	ops_const.expr 200 + 4000000000
-fold-left	ops_const.expr 200 + 5000000000
-fold-left	ops_const.expr 200 - -5000000000
-fold-left	ops_const.expr 200 - 5000000000
-fold-left	ops_const.expr 200 - 9223372036854775807
-fold-left	ops_const.expr 200 or -5000000000
-fold-left	ops_const.expr 200 or 4000000000
-fold-left	ops_const.expr 200 or 5000000000
-fold-left	ops_const.expr 200 or 9223372036854775807
-fold-left	ops_const.expr 200 xor -5000000000
-fold-left	ops_const.expr 200 xor 4000000000
-fold-left	ops_const.expr 200 xor 5000000000
-fold-left	ops_const.expr 200 xor 9223372036854775807
-fold-left	ops_const.expr 4000000000 * -3
-fold-left	ops_const.expr 4000000000 + -5000000000
-fold-left	ops_const.expr 4000000000 + 5000000000
-fold-left	ops_const.expr 4000000000 - -5000000000
-fold-left	ops_const.expr 4000000000 - 5000000000
-fold-left	ops_const.expr 4000000000 - 9223372036854775807
-fold-left	ops_const.expr 4000000000 div -3
-fold-left	ops_const.expr 4000000000 or -3
-fold-left	ops_const.expr 4000000000 or -5000000000
-fold-left	ops_const.expr 4000000000 or 5000000000
-fold-left	ops_const.expr 4000000000 or 9223372036854775807
-fold-left	ops_const.expr 4000000000 xor -3
-fold-left	ops_const.expr 4000000000 xor -5000000000
-fold-left	ops_const.expr 4000000000 xor 5000000000
-fold-left	ops_const.expr 4000000000 xor 9223372036854775807
-fold-left	ops_const.expr 60000 * -5000000000
-fold-left	ops_const.expr 60000 * 5000000000
-fold-left	ops_const.expr 60000 + -5000000000
-fold-left	ops_const.expr 60000 + 4000000000
-fold-left	ops_const.expr 60000 + 5000000000
-fold-left	ops_const.expr 60000 - -5000000000
-fold-left	ops_const.expr 60000 - 5000000000
-fold-left	ops_const.expr 60000 - 9223372036854775807
-fold-left	ops_const.expr 60000 or -5000000000
-fold-left	ops_const.expr 60000 or 4000000000
-fold-left	ops_const.expr 60000 or 5000000000
-fold-left	ops_const.expr 60000 or 9223372036854775807
-fold-left	ops_const.expr 60000 xor -5000000000
-fold-left	ops_const.expr 60000 xor 4000000000
-fold-left	ops_const.expr 60000 xor 5000000000
-fold-left	ops_const.expr 60000 xor 9223372036854775807
-fold-left	ops_const.expr 7 * -5000000000
-fold-left	ops_const.expr 7 * 5000000000
-fold-left	ops_const.expr 7 + -5000000000
-fold-left	ops_const.expr 7 + 4000000000
-fold-left	ops_const.expr 7 + 5000000000
-fold-left	ops_const.expr 7 - -5000000000
-fold-left	ops_const.expr 7 - 5000000000
-fold-left	ops_const.expr 7 - 9223372036854775807
-fold-left	ops_const.expr 7 or -5000000000
-fold-left	ops_const.expr 7 or 4000000000
-fold-left	ops_const.expr 7 or 5000000000
-fold-left	ops_const.expr 7 or 9223372036854775807
-fold-left	ops_const.expr 7 xor -5000000000
-fold-left	ops_const.expr 7 xor 4000000000
-fold-left	ops_const.expr 7 xor 5000000000
-fold-left	ops_const.expr 7 xor 9223372036854775807
-fold-left	ops_const.expr real 7 / 2
-hex-huge	ops_const.lit $8000000000000000 to Double
-hex-huge	ops_const.lit $8000000000000000 to Extended
-hex-huge	ops_const.lit $8000000000000000 to Single
-hex-huge	ops_const.lit $FFFFFFFFFFFFFFFF to Double
-hex-huge	ops_const.lit $FFFFFFFFFFFFFFFF to Extended
-hex-huge	ops_const.lit $FFFFFFFFFFFFFFFF to Single
-include-int	ops_mix.Include Integer
-array-compare	ops_mix.TA = TA
-array-compare	ops_mix.array equal
 intf-as	ops_obj.interface to dispatch nil
-inc-ansi	ops_str.char inc AnsiChar
 bool-ord	ops_types.ByteBool values
 bool-ord	ops_types.LongBool values
 bool-ord	ops_types.WordBool values
 var-other	ops_variant.Boolean and var
-var-bool	ops_variant.Boolean from Variant
 var-other	ops_variant.Boolean or var
 var-other	ops_variant.Boolean or var text
 var-other	ops_variant.Boolean xor var
@@ -646,7 +71,6 @@ var-slash	ops_variant.Byte / var
 var-other	ops_variant.ByteBool and var
 var-other	ops_variant.ByteBool or var
 var-other	ops_variant.ByteBool or var text
-var-wide-bool	ops_variant.ByteBool to var
 var-other	ops_variant.ByteBool xor var
 var-slash	ops_variant.Cardinal / var
 var-slash	ops_variant.Currency div var
@@ -657,7 +81,6 @@ var-slash	ops_variant.Integer / var
 var-other	ops_variant.LongBool and var
 var-other	ops_variant.LongBool or var
 var-other	ops_variant.LongBool or var text
-var-wide-bool	ops_variant.LongBool to var
 var-other	ops_variant.LongBool xor var
 var-slash	ops_variant.NativeInt / var
 var-other	ops_variant.PChar + var
@@ -667,18 +90,7 @@ var-slash	ops_variant.UInt64 / var
 var-other	ops_variant.WordBool and var
 var-other	ops_variant.WordBool or var
 var-other	ops_variant.WordBool or var text
-var-wide-bool	ops_variant.WordBool to var
 var-other	ops_variant.WordBool xor var
-var-bool	ops_variant.big to Boolean
-var-narrow	ops_variant.big to Byte
-var-bool	ops_variant.big to ByteBool
-var-narrow	ops_variant.big to Word
-var-wide-bool	ops_variant.const ByteBool to var
-var-wide-bool	ops_variant.const LongBool to var
-var-wide-bool	ops_variant.const WordBool to var
-var-bool	ops_variant.if Variant 256
-var-bool	ops_variant.if Variant real
-var-bool	ops_variant.if big
 var-other	ops_variant.var + PChar
 var-other	ops_variant.var + PWideChar
 var-slash	ops_variant.var / Byte
@@ -1175,7 +587,6 @@ guard:!VER200	ops_arith.vv ShortInt div UInt64
 guard:!VER200	ops_arith.vv ShortInt mod UInt64
 guard:!VER200	ops_arith.vv ShortInt or UInt64
 guard:!VER200	ops_arith.vv ShortInt xor UInt64
-guard:!FPC	ops_arith.vv Single / Currency Win64
 guard:!FPC	ops_arith.vv Single div Currency
 guard:!VER200	ops_arith.vv SmallInt * UInt64
 guard:!VER200	ops_arith.vv SmallInt + UInt64
@@ -2011,3 +1422,5 @@ guard:!VER200	ops_variant.minus text
 guard:!VER200	ops_variant.not text
 guard:!VER200	ops_variant.uncaught minus text
 guard:!VER200	ops_variant.uncaught not text
+int-slash	ops_const.expr real 7 / 2
+cur-prec	ops_arith.prec const Currency + Single

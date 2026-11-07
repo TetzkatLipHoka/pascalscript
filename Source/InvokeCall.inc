@@ -18,6 +18,7 @@ type
     DataDouble: TArray<TArray<Double>>;
     DataExtended: TArray<TArray<Extended>>;
     DataString: TArray<TArray<tbtString>>;
+    DataAnsiString: TArray<TArray<tbtAnsiString>>;
     DataPointer: TArray<TArray<Pointer>>;
     DataPChar: TArray<TArray<tbtPChar>>;
     DataPAnsiChar: TArray<TArray<PAnsiChar>>;
@@ -90,6 +91,81 @@ begin
 end;
 {$IFEND}
 
+{$IFDEF DELPHI_ATHENS_UP}{$DEFINE DELPHI_SMALL_MANAGED_BORROW}{$ENDIF} //as in x86.inc
+
+{ A record or a static array by value. System.Rtti goes by the kind and the size in a type's information to pass a
+  value, and that is all that is known here: an information of those two will do. The bytes are passed, not owned, so
+  it names no managed field. A place in aOpenArrayData keeps it alive for the call }
+procedure AddAggregate(aValue: PPSVariantIFC; var aValues: TArray<TValue>; aOpenArrayData: POpenArrayData; aCallingConv: TPSCallingConvention);
+{$IF defined(MSWINDOWS) and not defined(FPC)}
+const
+  cByte: PTypeInfo = nil;
+var
+  lSize: Integer;
+  lByValue, lIsArray, lManaged: Boolean;
+  lInfo: PTypeInfo;
+  lData: PTypeData;
+  lSrc: Pointer;
+  lValue: TValue;
+
+  function NewBuffer(aLen: Integer): Pointer;
+  begin
+    aOpenArrayData^.DataU8 := aOpenArrayData^.DataU8 + [nil];
+    SetLength(aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)], aLen);
+    FillChar(aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)][0], aLen, 0);
+    Result := @aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)][0];
+  end;
+
+begin
+  lSize := aValue^.aType.RealSize;
+  lIsArray := aValue^.aType.BaseType = btStaticArray;
+  lManaged := IsManagedType(aValue^.aType);
+  //as x86.inc and x64.inc, which say why
+  {$IFDEF CPUX86}
+  lByValue := (lSize <= 4) or
+    (not lIsArray and not lManaged and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]));
+  {$ELSE}
+  lByValue := (lSize in [1, 2, 4]) or ((lSize = 8) and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]))
+    {$IFNDEF DELPHI_RIO_UP} or (lSize = 8) {$ENDIF};
+  {$ENDIF}
+  if not lByValue then
+  begin
+    aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
+    Exit;
+  end;
+  lSrc := aValue^.dta;
+  {$IF defined(CPUX86) and not defined(DELPHI_SMALL_MANAGED_BORROW)}
+  //a reference counted copy, which the callee finalizes
+  if lManaged and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]) then
+  begin
+    lSrc := NewBuffer(lSize);
+    CopyArrayContents(lSrc, aValue^.dta, 1, aValue^.aType);
+  end;
+  {$IFEND}
+  lInfo := NewBuffer(SizeOf(TTypeInfo) + SizeOf(TTypeData));
+  lData := GetTypeData(lInfo);
+  if lIsArray then
+  begin
+    lInfo^.Kind := tkArray;
+    if cByte = nil then
+      PPointer(@cByte)^ := TypeInfo(Byte);
+    lData^.ArrayData.Size := lSize;
+    lData^.ArrayData.ElCount := lSize;
+    lData^.ArrayData.ElType := @cByte;
+  end else
+  begin
+    lInfo^.Kind := tkRecord;
+    lData^.RecSize := lSize;
+  end;
+  TValue.Make(lSrc, lInfo, lValue);
+  aValues := aValues + [lValue];
+end;
+{$ELSE}
+begin
+  aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
+end;
+{$IFEND}
+
 function PSVariantIFCToTValue(aValue: PPSVariantIFC; var aValues: TArray<TValue>; aOpenArrayData: POpenArrayData; aSelf: TPSExec; aCallingConv: TPSCallingConvention): Boolean;
 //aOpenArrayData is just used to keep references alive when this function exits
 var
@@ -131,7 +207,7 @@ begin
                                         then aValues := aValues + [TValue.From<PAnsiChar>(PAnsiChar(''))]
                                         else aValues := aValues + [TValue.From<PAnsiChar>(PPAnsiChar(aValue^.dta)^)];
       //11
-      btRecord:                          aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
+      btRecord:                          AddAggregate(aValue, aValues, aOpenArrayData, aCallingConv);
       //12
       btArray:
         begin
@@ -212,6 +288,16 @@ begin
                    aOpenArrayData^.DataString[High(aOpenArrayData^.DataString)][i] := ptbtString(elemIFC.Dta)^;
                  end;
                  aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataString[High(aOpenArrayData^.DataString)][0])];
+                 aValues := aValues + [TValue.From<NativeInt>(l_high)];
+               end;
+               btAnsiString: begin
+                 aOpenArrayData^.DataAnsiString := aOpenArrayData^.DataAnsiString + [[]];
+                 SetLength(aOpenArrayData^.DataAnsiString[High(aOpenArrayData^.DataAnsiString)], l_high + 1);
+                 for i := 0 to l_high do begin
+                   elemIFC := PSGetArrayField(aValue^, i);
+                   aOpenArrayData^.DataAnsiString[High(aOpenArrayData^.DataAnsiString)][i] := tbtAnsiString(elemIFC.Dta^);
+                 end;
+                 aValues := aValues + [TValue.From<Pointer>(@aOpenArrayData^.DataAnsiString[High(aOpenArrayData^.DataAnsiString)][0])];
                  aValues := aValues + [TValue.From<NativeInt>(l_high)];
                end;
                btPChar: begin
@@ -446,7 +532,7 @@ begin
           Result := True;
         end;
       //22
-      btStaticArray:                     aValues := aValues + [TValue.From<Pointer>(aValue^.dta)];
+      btStaticArray:                     AddAggregate(aValue, aValues, aOpenArrayData, aCallingConv);
       //23
       btSet:
         begin
@@ -596,6 +682,7 @@ begin
               Arg := TValue.From<Pointer>( @SetBounces[High(SetBounces)].Buf[0] );
             end;
           end;
+        btProcPtr: Arg := TValue.From<Pointer>(PSBorrowMethod(Self, fvar.dta, BorrowList));
         btArray, btVariant, btStaticArray, btRecord, btInterface, btClass, {$IFNDEF PS_NOWIDESTRING} btWideString, btWideChar, btPWideChar, {$ENDIF}
         btAnsiString, btAnsiChar, btPAnsiChar,
         btU8, btS8, btU16, btS16, btU32, btS32, btSingle, btDouble, btExtended, btString, btPChar, btChar, btCurrency,
@@ -612,6 +699,7 @@ begin
                 if not PSVariantIFCToTValue(fvar, Args, @OpenArrayData, Self, CallingConv) then Exit;
               end else
               begin
+                PSBorrowOpenArray(fvar, BorrowList);
                 Args := Args + [TValue.From<Pointer>( Pointer(fvar.dta^) )];
                 Args := Args + [TValue.From<NativeInt>( PSDynArrayGetLength(Pointer(fvar.dta^), fvar.aType) - 1 )];
               end;
@@ -679,7 +767,7 @@ begin
           end;
         if ArrTypeInfo = nil then
           Exit;
-        CopyArrayContents(res.dta, (Invoke(Address,Args,SysCalConv,ArrTypeInfo,IsStatic).GetReferenceToRawData), 1, res.aType);
+        PSCopyFromNative(res.dta, Invoke(Address,Args,SysCalConv,ArrTypeInfo,IsStatic).GetReferenceToRawData, res.aType);
       end;
       {$ENDIF}
       //12
@@ -802,7 +890,7 @@ begin
           end;
         if ArrTypeInfo = nil then
           Exit;
-        CopyArrayContents(res.dta, Invoke(Address,Args,SysCalConv,ArrTypeInfo,IsStatic).GetReferenceToRawData, TPSTypeRec_StaticArray(res.aType).Size, TPSTypeRec_StaticArray(res.aType).ArrayType);
+        PSCopyFromNative(res.dta, Invoke(Address,Args,SysCalConv,ArrTypeInfo,IsStatic).GetReferenceToRawData, res.aType);
       end;
       {$ENDIF}
       //23
@@ -877,6 +965,7 @@ begin
   //OpenArrayData's arrays are cleaned up automatically when the record goes out of scope
   Result := True;
   finally
+    Args := nil; //before what their type information lives in
     PSReownPCharOwnership(BorrowList);
     if OpenArrayData.ConstArrays <> nil then
     begin

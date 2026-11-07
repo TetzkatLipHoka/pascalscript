@@ -219,13 +219,13 @@ begin
   T('const0 ShortInt as LongBool', 'begin' + #10 + 'RB(LongBool(ShortInt(65)));' + #10 + 'end.', 'T');
   T('const1 ShortInt as LongBool', 'begin' + #10 + 'RB(LongBool(ShortInt(127)));' + #10 + 'end.', 'T');
   T('const2 ShortInt as LongBool', 'begin' + #10 + 'RB(LongBool(ShortInt(-128)));' + #10 + 'end.', 'T');
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var ShortInt as Char', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(Char(a))); a := 127; RI(Ord(Char(a))); a := -128; RI(Ord(Char(a)));' + #10 + 'end.', '65,127,65408');
+  T('var ShortInt as Char', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(Char(a))); a := 127; RI(Ord(Char(a))); a := -128; RI(Ord(Char(a)));' + #10 + 'end.', '65,127,65408');
   T('const0 ShortInt as Char', 'begin' + #10 + 'RI(Ord(Char(ShortInt(65))));' + #10 + 'end.', '65');
   T('const1 ShortInt as Char', 'begin' + #10 + 'RI(Ord(Char(ShortInt(127))));' + #10 + 'end.', '127');
 {$IFDEF UNICODE}
   T('const2 ShortInt as Char', 'begin' + #10 + 'RI(Ord(Char(ShortInt(-128))));' + #10 + 'end.', '65408');
 {$ENDIF}
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var ShortInt as AnsiChar', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 127; RI(Ord(AnsiChar(a))); a := -128; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,127,128');
+  T('var ShortInt as AnsiChar', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 127; RI(Ord(AnsiChar(a))); a := -128; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,127,128');
 {$IFDEF UNICODE}
   T('const0 ShortInt as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(ShortInt(65))));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
 {$ENDIF}
@@ -235,7 +235,7 @@ begin
 {$IFDEF UNICODE}
   T('const2 ShortInt as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(ShortInt(-128))));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
 {$ENDIF}
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var ShortInt as WideChar', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(WideChar(a))); a := 127; RI(Ord(WideChar(a))); a := -128; RI(Ord(WideChar(a)));' + #10 + 'end.', '65,127,65408');
+  T('var ShortInt as WideChar', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(WideChar(a))); a := 127; RI(Ord(WideChar(a))); a := -128; RI(Ord(WideChar(a)));' + #10 + 'end.', '65,127,65408');
   T('const0 ShortInt as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(ShortInt(65))));' + #10 + 'end.', '65');
   T('const1 ShortInt as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(ShortInt(127))));' + #10 + 'end.', '127');
   T('const2 ShortInt as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(ShortInt(-128))));' + #10 + 'end.', '65408');
@@ -366,7 +366,7 @@ begin
   T('const1 Word as Char', 'begin' + #10 + 'RI(Ord(Char(Word(65535))));' + #10 + 'end.', '65535');
 {$ENDIF}
   T('const2 Word as Char', 'begin' + #10 + 'RI(Ord(Char(Word(1))));' + #10 + 'end.', '1');
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var Word as AnsiChar', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 65535; RI(Ord(AnsiChar(a))); a := 1; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,1');
+  T('var Word as AnsiChar', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 65535; RI(Ord(AnsiChar(a))); a := 1; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,1');
 end;
 procedure GenSec_ops_cast_300;
 begin
@@ -490,14 +490,14 @@ begin
   T('var SmallInt as Boolean', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RB(Boolean(a)); a := 32767; RB(Boolean(a)); a := -32768; RB(Boolean(a));' + #10 + 'end.', 'T,T,F');
   T('const0 SmallInt as Boolean', 'begin' + #10 + 'RB(Boolean(SmallInt(65)));' + #10 + 'end.', 'T');
   T('const1 SmallInt as Boolean', 'begin' + #10 + 'RB(Boolean(SmallInt(32767)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 SmallInt as Boolean', 'begin' + #10 + 'RB(Boolean(SmallInt(-32768)));' + #10 + 'end.', 'T');
+  T('const2 SmallInt as Boolean', 'begin' + #10 + 'RB(Boolean(SmallInt(-32768)));' + #10 + 'end.', 'T');
   T('var SmallInt as ByteBool', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RB(ByteBool(a)); a := 32767; RB(ByteBool(a)); a := -32768; RB(ByteBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 SmallInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(SmallInt(65)));' + #10 + 'end.', 'T');
   T('const1 SmallInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(SmallInt(32767)));' + #10 + 'end.', 'T');
 end;
 procedure GenSec_ops_cast_400;
 begin
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 SmallInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(SmallInt(-32768)));' + #10 + 'end.', 'T');
+  T('const2 SmallInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(SmallInt(-32768)));' + #10 + 'end.', 'T');
   T('var SmallInt as WordBool', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RB(WordBool(a)); a := 32767; RB(WordBool(a)); a := -32768; RB(WordBool(a));' + #10 + 'end.', 'T,T,T');
   T('const0 SmallInt as WordBool', 'begin' + #10 + 'RB(WordBool(SmallInt(65)));' + #10 + 'end.', 'T');
   T('const1 SmallInt as WordBool', 'begin' + #10 + 'RB(WordBool(SmallInt(32767)));' + #10 + 'end.', 'T');
@@ -506,7 +506,7 @@ begin
   T('const0 SmallInt as LongBool', 'begin' + #10 + 'RB(LongBool(SmallInt(65)));' + #10 + 'end.', 'T');
   T('const1 SmallInt as LongBool', 'begin' + #10 + 'RB(LongBool(SmallInt(32767)));' + #10 + 'end.', 'T');
   T('const2 SmallInt as LongBool', 'begin' + #10 + 'RB(LongBool(SmallInt(-32768)));' + #10 + 'end.', 'T');
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var SmallInt as Char', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(Char(a))); a := 32767; RI(Ord(Char(a))); a := -32768; RI(Ord(Char(a)));' + #10 + 'end.', '65,32767,32768');
+  T('var SmallInt as Char', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(Char(a))); a := 32767; RI(Ord(Char(a))); a := -32768; RI(Ord(Char(a)));' + #10 + 'end.', '65,32767,32768');
   T('const0 SmallInt as Char', 'begin' + #10 + 'RI(Ord(Char(SmallInt(65))));' + #10 + 'end.', '65');
 {$IFDEF UNICODE}
   T('const1 SmallInt as Char', 'begin' + #10 + 'RI(Ord(Char(SmallInt(32767))));' + #10 + 'end.', '32767');
@@ -514,7 +514,7 @@ begin
 {$IFDEF UNICODE}
   T('const2 SmallInt as Char', 'begin' + #10 + 'RI(Ord(Char(SmallInt(-32768))));' + #10 + 'end.', '32768');
 {$ENDIF}
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var SmallInt as AnsiChar', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 32767; RI(Ord(AnsiChar(a))); a := -32768; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
+  T('var SmallInt as AnsiChar', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 32767; RI(Ord(AnsiChar(a))); a := -32768; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
 {$IFDEF UNICODE}
   T('const0 SmallInt as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(SmallInt(65))));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
 {$ENDIF}
@@ -524,7 +524,7 @@ begin
 {$IFDEF UNICODE}
   T('const2 SmallInt as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(SmallInt(-32768))));' + #10 + 'end.', '#C:ecTypeMismatch@2:35');
 {$ENDIF}
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var SmallInt as WideChar', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(WideChar(a))); a := 32767; RI(Ord(WideChar(a))); a := -32768; RI(Ord(WideChar(a)));' + #10 + 'end.', '65,32767,32768');
+  T('var SmallInt as WideChar', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(WideChar(a))); a := 32767; RI(Ord(WideChar(a))); a := -32768; RI(Ord(WideChar(a)));' + #10 + 'end.', '65,32767,32768');
   T('const0 SmallInt as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(SmallInt(65))));' + #10 + 'end.', '65');
   T('const1 SmallInt as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(SmallInt(32767))));' + #10 + 'end.', '32767');
   T('const2 SmallInt as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(SmallInt(-32768))));' + #10 + 'end.', '32768');
@@ -658,7 +658,7 @@ begin
   T('const1 Cardinal as Char', 'begin' + #10 + 'RI(Ord(Char(Cardinal(4294967295))));' + #10 + 'end.', '65535');
 {$ENDIF}
   T('const2 Cardinal as Char', 'begin' + #10 + 'RI(Ord(Char(Cardinal(1))));' + #10 + 'end.', '1');
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var Cardinal as AnsiChar', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 4294967295; RI(Ord(AnsiChar(a))); a := 1; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,1');
+  T('var Cardinal as AnsiChar', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 4294967295; RI(Ord(AnsiChar(a))); a := 1; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,1');
 {$IFDEF UNICODE}
   T('const0 Cardinal as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(Cardinal(65))));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
 {$ENDIF}
@@ -795,17 +795,17 @@ begin
   T('var Integer as Boolean', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RB(Boolean(a)); a := 2147483647; RB(Boolean(a)); a := -2147483648; RB(Boolean(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Integer as Boolean', 'begin' + #10 + 'RB(Boolean(Integer(65)));' + #10 + 'end.', 'T');
   T('const1 Integer as Boolean', 'begin' + #10 + 'RB(Boolean(Integer(2147483647)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 Integer as Boolean', 'begin' + #10 + 'RB(Boolean(Integer(-2147483648)));' + #10 + 'end.', 'T');
+  T('const2 Integer as Boolean', 'begin' + #10 + 'RB(Boolean(Integer(-2147483648)));' + #10 + 'end.', 'T');
   T('lit 65 as Boolean', 'begin' + #10 + 'RB(Boolean(65));' + #10 + 'end.', 'T');
   T('var Integer as ByteBool', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RB(ByteBool(a)); a := 2147483647; RB(ByteBool(a)); a := -2147483648; RB(ByteBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Integer as ByteBool', 'begin' + #10 + 'RB(ByteBool(Integer(65)));' + #10 + 'end.', 'T');
   T('const1 Integer as ByteBool', 'begin' + #10 + 'RB(ByteBool(Integer(2147483647)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 Integer as ByteBool', 'begin' + #10 + 'RB(ByteBool(Integer(-2147483648)));' + #10 + 'end.', 'T');
+  T('const2 Integer as ByteBool', 'begin' + #10 + 'RB(ByteBool(Integer(-2147483648)));' + #10 + 'end.', 'T');
   T('lit 65 as ByteBool', 'begin' + #10 + 'RB(ByteBool(65));' + #10 + 'end.', 'T');
   T('var Integer as WordBool', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RB(WordBool(a)); a := 2147483647; RB(WordBool(a)); a := -2147483648; RB(WordBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Integer as WordBool', 'begin' + #10 + 'RB(WordBool(Integer(65)));' + #10 + 'end.', 'T');
   T('const1 Integer as WordBool', 'begin' + #10 + 'RB(WordBool(Integer(2147483647)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 Integer as WordBool', 'begin' + #10 + 'RB(WordBool(Integer(-2147483648)));' + #10 + 'end.', 'T');
+  T('const2 Integer as WordBool', 'begin' + #10 + 'RB(WordBool(Integer(-2147483648)));' + #10 + 'end.', 'T');
   T('lit 65 as WordBool', 'begin' + #10 + 'RB(WordBool(65));' + #10 + 'end.', 'T');
   T('var Integer as LongBool', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RB(LongBool(a)); a := 2147483647; RB(LongBool(a)); a := -2147483648; RB(LongBool(a));' + #10 + 'end.', 'T,T,T');
 end;
@@ -824,7 +824,7 @@ begin
 {$ENDIF}
   T('const2 Integer as Char', 'begin' + #10 + 'RI(Ord(Char(Integer(-2147483648))));' + #10 + 'end.', '0');
   T('lit 65 as Char', 'begin' + #10 + 'RI(Ord(Char(65)));' + #10 + 'end.', '65');
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var Integer as AnsiChar', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 2147483647; RI(Ord(AnsiChar(a))); a := -2147483648; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
+  T('var Integer as AnsiChar', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 2147483647; RI(Ord(AnsiChar(a))); a := -2147483648; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
 {$IFDEF UNICODE}
   T('const0 Integer as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(Integer(65))));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
 {$ENDIF}
@@ -962,22 +962,22 @@ begin
   T('var Int64 as Boolean', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RB(Boolean(a)); a := 9223372036854775807; RB(Boolean(a)); a := -9223372036854775808; RB(Boolean(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Int64 as Boolean', 'begin' + #10 + 'RB(Boolean(Int64(65)));' + #10 + 'end.', 'T');
   T('const1 Int64 as Boolean', 'begin' + #10 + 'RB(Boolean(Int64(9223372036854775807)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 Int64 as Boolean', 'begin' + #10 + 'RB(Boolean(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
+  T('const2 Int64 as Boolean', 'begin' + #10 + 'RB(Boolean(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
   T('var Int64 as ByteBool', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RB(ByteBool(a)); a := 9223372036854775807; RB(ByteBool(a)); a := -9223372036854775808; RB(ByteBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Int64 as ByteBool', 'begin' + #10 + 'RB(ByteBool(Int64(65)));' + #10 + 'end.', 'T');
   T('const1 Int64 as ByteBool', 'begin' + #10 + 'RB(ByteBool(Int64(9223372036854775807)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 Int64 as ByteBool', 'begin' + #10 + 'RB(ByteBool(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
+  T('const2 Int64 as ByteBool', 'begin' + #10 + 'RB(ByteBool(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
   T('var Int64 as WordBool', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RB(WordBool(a)); a := 9223372036854775807; RB(WordBool(a)); a := -9223372036854775808; RB(WordBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Int64 as WordBool', 'begin' + #10 + 'RB(WordBool(Int64(65)));' + #10 + 'end.', 'T');
   T('const1 Int64 as WordBool', 'begin' + #10 + 'RB(WordBool(Int64(9223372036854775807)));' + #10 + 'end.', 'T');
 end;
 procedure GenSec_ops_cast_775;
 begin
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 Int64 as WordBool', 'begin' + #10 + 'RB(WordBool(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
+  T('const2 Int64 as WordBool', 'begin' + #10 + 'RB(WordBool(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
   T('var Int64 as LongBool', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RB(LongBool(a)); a := 9223372036854775807; RB(LongBool(a)); a := -9223372036854775808; RB(LongBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Int64 as LongBool', 'begin' + #10 + 'RB(LongBool(Int64(65)));' + #10 + 'end.', 'T');
   T('const1 Int64 as LongBool', 'begin' + #10 + 'RB(LongBool(Int64(9223372036854775807)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 Int64 as LongBool', 'begin' + #10 + 'RB(LongBool(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
+  T('const2 Int64 as LongBool', 'begin' + #10 + 'RB(LongBool(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
 {$IFDEF UNICODE}
   T('var Int64 as Char', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(Char(a))); a := 9223372036854775807; RI(Ord(Char(a))); a := -9223372036854775808; RI(Ord(Char(a)));' + #10 + 'end.', '65,65535,0');
 {$ENDIF}
@@ -986,7 +986,7 @@ begin
   T('const1 Int64 as Char', 'begin' + #10 + 'RI(Ord(Char(Int64(9223372036854775807))));' + #10 + 'end.', '65535');
 {$ENDIF}
   T('const2 Int64 as Char', 'begin' + #10 + 'RI(Ord(Char(Int64(-9223372036854775808))));' + #10 + 'end.', '0');
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var Int64 as AnsiChar', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 9223372036854775807; RI(Ord(AnsiChar(a))); a := -9223372036854775808; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
+  T('var Int64 as AnsiChar', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 9223372036854775807; RI(Ord(AnsiChar(a))); a := -9223372036854775808; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
 {$IFDEF UNICODE}
   T('const0 Int64 as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(Int64(65))));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
 {$ENDIF}
@@ -1333,7 +1333,7 @@ begin
   T('const2 UInt64 as Char', 'begin' + #10 + 'RI(Ord(Char(UInt64(1))));' + #10 + 'end.', '1');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var UInt64 as AnsiChar', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 18446744073709551615; RI(Ord(AnsiChar(a))); a := 1; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,1');
+  T('var UInt64 as AnsiChar', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 18446744073709551615; RI(Ord(AnsiChar(a))); a := 1; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,1');
 {$ENDIF}
 {$ENDIF}
 {$IFDEF UNICODE}
@@ -1559,18 +1559,18 @@ begin
   T('var NativeInt as Boolean', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RB(Boolean(a)); a := 2147483647; RB(Boolean(a)); a := -2147483648; RB(Boolean(a));' + #10 + 'end.', 'T,T,F');
   T('const0 NativeInt as Boolean', 'begin' + #10 + 'RB(Boolean(NativeInt(65)));' + #10 + 'end.', 'T');
   T('const1 NativeInt as Boolean', 'begin' + #10 + 'RB(Boolean(NativeInt(2147483647)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 NativeInt as Boolean', 'begin' + #10 + 'RB(Boolean(NativeInt(-2147483648)));' + #10 + 'end.', 'T');
+  T('const2 NativeInt as Boolean', 'begin' + #10 + 'RB(Boolean(NativeInt(-2147483648)));' + #10 + 'end.', 'T');
   T('var NativeInt as ByteBool', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RB(ByteBool(a)); a := 2147483647; RB(ByteBool(a)); a := -2147483648; RB(ByteBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 NativeInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(NativeInt(65)));' + #10 + 'end.', 'T');
   T('const1 NativeInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(NativeInt(2147483647)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 NativeInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(NativeInt(-2147483648)));' + #10 + 'end.', 'T');
+  T('const2 NativeInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(NativeInt(-2147483648)));' + #10 + 'end.', 'T');
 end;
 procedure GenSec_ops_cast_1000;
 begin
   T('var NativeInt as WordBool', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RB(WordBool(a)); a := 2147483647; RB(WordBool(a)); a := -2147483648; RB(WordBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 NativeInt as WordBool', 'begin' + #10 + 'RB(WordBool(NativeInt(65)));' + #10 + 'end.', 'T');
   T('const1 NativeInt as WordBool', 'begin' + #10 + 'RB(WordBool(NativeInt(2147483647)));' + #10 + 'end.', 'T');
-  K('BUG: a constant cast to a Boolean type takes the low bytes, Delphi the truth: Boolean(Integer(-2147483648)) gives False'); T('const2 NativeInt as WordBool', 'begin' + #10 + 'RB(WordBool(NativeInt(-2147483648)));' + #10 + 'end.', 'T');
+  T('const2 NativeInt as WordBool', 'begin' + #10 + 'RB(WordBool(NativeInt(-2147483648)));' + #10 + 'end.', 'T');
   T('var NativeInt as LongBool', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RB(LongBool(a)); a := 2147483647; RB(LongBool(a)); a := -2147483648; RB(LongBool(a));' + #10 + 'end.', 'T,T,T');
   T('const0 NativeInt as LongBool', 'begin' + #10 + 'RB(LongBool(NativeInt(65)));' + #10 + 'end.', 'T');
   T('const1 NativeInt as LongBool', 'begin' + #10 + 'RB(LongBool(NativeInt(2147483647)));' + #10 + 'end.', 'T');
@@ -1583,7 +1583,7 @@ begin
   T('const1 NativeInt as Char', 'begin' + #10 + 'RI(Ord(Char(NativeInt(2147483647))));' + #10 + 'end.', '65535');
 {$ENDIF}
   T('const2 NativeInt as Char', 'begin' + #10 + 'RI(Ord(Char(NativeInt(-2147483648))));' + #10 + 'end.', '0');
-  K('BUG: PSGetAnsiString reads no integer but Byte, PSGetWideString no ShortInt or SmallInt: AnsiChar(i) raises at the run time'); T('var NativeInt as AnsiChar', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 2147483647; RI(Ord(AnsiChar(a))); a := -2147483648; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
+  T('var NativeInt as AnsiChar', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(AnsiChar(a))); a := 2147483647; RI(Ord(AnsiChar(a))); a := -2147483648; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '65,255,0');
 {$IFDEF UNICODE}
   T('const0 NativeInt as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(NativeInt(65))));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
 {$ENDIF}
@@ -2110,7 +2110,7 @@ begin
   T('const0 ByteBool as PAnsiChar', 'begin' + #10 + 'RA(PAnsiChar(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('var ByteBool as PWideChar', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RW(PWideChar(a)); a := False; RW(PWideChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
   T('const0 ByteBool as PWideChar', 'begin' + #10 + 'RW(PWideChar(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('var ByteBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var ByteBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: ByteBool;' + #10 + 'begin' + #10 +
     'a := True; RV(Variant(a)); a := False; RV(Variant(a));' + #10 + 'end.', 'T,F');
   T('const0 ByteBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -2177,7 +2177,7 @@ begin
   T('const0 WordBool as PAnsiChar', 'begin' + #10 + 'RA(PAnsiChar(WordBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('var WordBool as PWideChar', 'var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RW(PWideChar(a)); a := False; RW(PWideChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
   T('const0 WordBool as PWideChar', 'begin' + #10 + 'RW(PWideChar(WordBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('var WordBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var WordBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: WordBool;' + #10 + 'begin' + #10 +
     'a := True; RV(Variant(a)); a := False; RV(Variant(a));' + #10 + 'end.', 'T,F');
   T('const0 WordBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -2244,7 +2244,7 @@ begin
   T('const0 LongBool as PAnsiChar', 'begin' + #10 + 'RA(PAnsiChar(LongBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('var LongBool as PWideChar', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RW(PWideChar(a)); a := False; RW(PWideChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
   T('const0 LongBool as PWideChar', 'begin' + #10 + 'RW(PWideChar(LongBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('var LongBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var LongBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: LongBool;' + #10 + 'begin' + #10 +
     'a := True; RV(Variant(a)); a := False; RV(Variant(a));' + #10 + 'end.', 'T,F');
   T('const0 LongBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -3128,7 +3128,7 @@ begin
   T('cast string lhs', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'string(a) := ''x'';' + #10 + 'end.', '#C:ecVariableExpected@3:11');
   T('cast record', 'type TI = record a: Integer; end; TO = record b: Integer; end; var r: TI; s: TO;' + #10 + 'begin' + #10 + 'r.a := 1; s := TO(r); RI(s.b);' + #10 + 'end.', '#C:ecBeginExpected@1:35');
   T('cast array', 'type TA = array of Integer; TB = array of Integer; var a: TA; b: TB;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; b := TB(a); RI(b[0]);' + #10 + 'end.', '5');
-  K('BUG: IsCompatibleType takes two different set types, the run time refuses them: erTypeMismatch'); T('cast set', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; TT = set of TF; var x: TS; y: TT;' + #10 + 'begin' + #10 + 'x := [e1]; y := TT(x); RB(f1 in y);' + #10 + 'end.', 'T');
+  T('cast set', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; TT = set of TF; var x: TS; y: TT;' + #10 + 'begin' + #10 + 'x := [e1]; y := TT(x); RB(f1 in y);' + #10 + 'end.', 'T');
   T('cast enum int', 'type TE = (e0, e1, e2); var x: TE;' + #10 + 'begin' + #10 + 'x := e1; RI(Integer(x)); x := TE(2); RI(Ord(x)); RI(Ord(TE(1)));' + #10 + 'end.', '1,2,1');
   T('cast enum enum', 'type TE = (e0, e1); TF = (f0, f1); var x: TE; y: TF;' + #10 + 'begin' + #10 + 'x := e1; y := TF(x); RI(Ord(y));' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('cast pointer', 'var p: Pointer;' + #10 + 'begin' + #10 + 'p := nil; RI(Integer(p)); RB(Pointer(0) = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -3367,7 +3367,7 @@ begin
   T('set Char int op', 'type TS = set of AnsiChar; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [''a'', ''z'']; RB(a + 1 = a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('set Char and', 'type TS = set of AnsiChar; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [''a'', ''z'']; b := [''z'', ''m'']; c := a and b;' + #10 + 'end.', '#C:ecTypeMismatch@3:47');
   T('set other type', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; TT = set of TF; var a, c: TS; b: TT;' + #10 + 'begin' + #10 + 'a := [e1]; b := [f1]; c := a + b;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
-  T('set other type assign', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; TT = set of TF; var a: TS; b: TT;' + #10 + 'begin' + #10 + 'a := [e1]; b := a;' + #10 + 'end.', '#R:ErTypeMismatch');
+  T('set other type assign', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; TT = set of TF; var a: TS; b: TT;' + #10 + 'begin' + #10 + 'a := [e1]; b := a;' + #10 + 'end.', '?');
   T('set other type compare', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; TT = set of TF; var a: TS; b: TT;' + #10 + 'begin' + #10 + 'a := [e1]; b := [f1]; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('set wrong elem', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; var a: TS;' + #10 + 'begin' + #10 + 'a := [f1];' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('set int elem to enum', 'type TE = (e0, e1); TS = set of TE; var a: TS;' + #10 + 'begin' + #10 + 'a := [1];' + #10 + 'end.', '#C:ecTypeMismatch@3:7');
@@ -3376,7 +3376,7 @@ begin
   T('set negative', 'var a: set of Byte;' + #10 + 'begin' + #10 + 'a := [-1];' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('set var past Byte', 'var a: set of Byte; i: Integer;' + #10 + 'begin' + #10 + 'i := 300; a := [i]; RB(44 in a);' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('set var range', 'var a: set of Byte; i, j: Integer;' + #10 + 'begin' + #10 + 'i := 1; j := 3; a := [i..j]; RB(1 in a); RB(2 in a); RB(3 in a); RB(4 in a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
-  K('BUG: the compiler takes Include and Exclude with an Integer, Include_ refuses it: erCouldNotCallProc'); T('set Include', 'var a: set of Byte;' + #10 + 'begin' + #10 + 'a := []; Include(a, 3); RB(3 in a); Exclude(a, 3); RB(3 in a);' + #10 + 'end.', 'T,F');
+  T('set Include', 'var a: set of Byte;' + #10 + 'begin' + #10 + 'a := []; Include(a, 3); RB(3 in a); Exclude(a, 3); RB(3 in a);' + #10 + 'end.', 'T,F');
   T('set Include var', 'var a: set of Byte; b: Byte;' + #10 + 'begin' + #10 + 'a := []; b := 3; Include(a, b); RB(3 in a); Exclude(a, b); RB(3 in a);' + #10 + 'end.', 'T,F');
   T('set Include enum', 'type TE = (e0, e1); var a: set of TE;' + #10 + 'begin' + #10 + 'a := []; Include(a, e1); RB(e1 in a); Exclude(a, e1); RB(e1 in a);' + #10 + 'end.', 'T,F');
   T('set to int', 'var a: set of Byte; i: Integer;' + #10 + 'begin' + #10 + 'a := [1]; i := a;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');

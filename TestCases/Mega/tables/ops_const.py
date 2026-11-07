@@ -234,6 +234,9 @@ for n, v in HOSTS:
     bits = {'HIntU8': 8, 'HInt8': 8, 'HIntU16': 16, 'HInt16': 16, 'HIntU32': 32, 'HInt32': 32, 'HInt64w': 64, 'HIntU64w': 64}[n]
     unsigned = 'U' in n
     nv = (~v) & ((1 << bits) - 1) if unsigned else ~v
+    # not of a Byte or Word constant is computed as an Integer, as Delphi folds it
+    if n in ('HIntU8', 'HIntU16'):
+        nv = ~v
     sink = 'RU' if n == 'HIntU64w' else 'RI'
     TESTS.append(S(f'host not {n}', f'{sink}(C);', f'const C = not {n};', want=str(nv)))
     TESTS.append(S(f'host not expr {n}', f'{sink}(not {n});', want=str(nv)))
@@ -366,6 +369,6 @@ TESTS += [
     S('host set compare', 'RB(HSet = [oa, oc]); RB(HSet <> [oa]);', want='T,T'),
     S('host mismatch', 'RS(HMismatch);', want='fine'),
     # the narrow folded constants only a host's constant is without a cast
-    S('host folding', 'RI(HIntU8 + HIntU8); RI(HInt8 - HIntU8); RI(HIntU16 * HIntU16); RI(HInt16 + HInt16);', want='400,-205,3600000000,-60000', known="BUG: DoPreCalc folds in the left operand's type instead of IntResultType: Byte(255) + Byte(7) gives 6"),
+    S('host folding', 'RI(HIntU8 + HIntU8); RI(HInt8 - HIntU8); RI(HIntU16 * HIntU16); RI(HInt16 + HInt16);', want='400,-205,3600000000,-60000'),
 ]
 apply_known(SECTION, TESTS)

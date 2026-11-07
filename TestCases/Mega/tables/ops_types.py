@@ -111,6 +111,7 @@ REASONS = {
     'bool-ord': 'QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi',
     'var-slash': 'QUIRK: / and div of Variants holding integers both divide as integers here, as without PS_DELPHIDIV for integers',
     'var-other': 'QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi',
+    'int-slash': 'QUIRK: / of two integers divides as integers without PS_DELPHIDIV, in a constant too',
     'fold-not': 'QUIRK: Delphi folds not of a Byte or Word constant as an Integer, here it stays in its type',
 }
 

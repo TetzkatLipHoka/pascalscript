@@ -799,6 +799,7 @@ _XMM0: Double;
           begin
             if Copy(fvar.aType.ExportName, 1, 10) = '!OPENARRAY' then
             begin
+              PSBorrowOpenArray(fvar, BorrowList);
               p := CreateOpenArray(True, Self, FVar, CallData);
               if p = nil then exit;
               if CallData = nil then
@@ -825,6 +826,7 @@ _XMM0: Double;
 //              Exit;
             end;
           end;
+        btProcPtr: varptr := PSBorrowMethod(Self, fvar.Dta, BorrowList);
         btVariant,
         btSet,
         btStaticArray,
@@ -1079,6 +1081,9 @@ begin
   if res <> nil then
     res.VarParam := true;
   try
+    { a record or static array result: native code writes its P-Chars as plain pointers }
+    if assigned(res) and (res^.aType.BaseType in [btRecord, btStaticArray]) then
+      PSBorrowPCharOwnership(res^.aType, res^.Dta, BorrowList);
 {$IFNDEF WINDOWS}
     (*_RSI := 0;
     _RDI := 0;
@@ -1111,7 +1116,7 @@ begin
       {$IFDEF x64_string_result_as_varparameter}
       btstring, btWideString, btUnicodeString, btAnsiString,
       {$ENDIF}
-      btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
+      btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}{$IFNDEF FPC}, btProcPtr{$ENDIF}:
         GetPtr(res);
       btRecord,
       btSet{$IFDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
@@ -1140,7 +1145,7 @@ begin
         {$IFDEF x64_string_result_as_varparameter}
         btstring, btWideString, btUnicodeString, btAnsiString,
         {$ENDIF}
-        btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
+        btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}{$IFNDEF FPC}, btProcPtr{$ENDIF}:
           GetPtr(res);
         btRecord,
         btSet{$IFDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
@@ -1212,7 +1217,7 @@ begin
         {$IFDEF x64_string_result_as_varparameter}
         btWidestring,btUnicodestring, btstring, btAnsiString,
         {$ENDIF}
-        {$IFNDEF DELPHI_and_WINDOWS}btStaticArray, {$ENDIF}btArray:;
+        {$IFNDEF DELPHI_and_WINDOWS}btStaticArray, {$ENDIF}{$IFNDEF FPC}btProcPtr, {$ENDIF}btArray:;
         {$IFNDEF x64_string_result_as_varparameter}
         btUnicodeString, btWideString, btstring, btAnsiString:  Int64(res.dta^) := _RAX;
         {$ENDIF}

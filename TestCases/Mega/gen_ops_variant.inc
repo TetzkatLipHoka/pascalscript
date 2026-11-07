@@ -5209,12 +5209,12 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F: Variant; begin Result := Int64(5000000000); end;' + #10 + 'begin' + #10 + 'RV(F);' +
     #10 + 'end.', '5000000000');
   T('VarIsNull big', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); RB(VarIsNull(a)); RB(VarIsEmpty(a));' + #10 + 'end.', 'F,F');
-  K('BUG: a Variant into a Boolean takes the low byte, in an if too: 256 and 0.5 give False, Delphi True'); T('if big', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try if a then RN(''yes'') else RN(''no''); except RN(''err''); end;' + #10 + 'end.', 'yes');
-  K('BUG: a Variant past a Cardinal into a Byte or Word is cut here, Delphi raises: PSGetUInt reads it as a Cardinal'); T('big to Byte', 'var a: Variant; d: Byte;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+  T('if big', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try if a then RN(''yes'') else RN(''no''); except RN(''err''); end;' + #10 + 'end.', 'yes');
+  T('big to Byte', 'var a: Variant; d: Byte;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
 {$IFNDEF FPC}
   T('big to ShortInt', 'var a: Variant; d: ShortInt;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
 {$ENDIF}
-  K('BUG: a Variant past a Cardinal into a Byte or Word is cut here, Delphi raises: PSGetUInt reads it as a Cardinal'); T('big to Word', 'var a: Variant; d: Word;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
+  T('big to Word', 'var a: Variant; d: Word;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RI(d); except RN(''err''); end;' + #10 + 'end.', 'err');
 end;
 procedure GenSec_ops_variant_1675;
 begin
@@ -5234,8 +5234,8 @@ begin
   T('big to Double', 'var a: Variant; d: Double;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
   T('big to Extended', 'var a: Variant; d: Extended;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
   T('big to Currency', 'var a: Variant; d: Currency;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RF(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
-  K('BUG: a Variant into a Boolean takes the low byte, in an if too: 256 and 0.5 give False, Delphi True'); T('big to Boolean', 'var a: Variant; d: Boolean;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('BUG: a Variant into a Boolean takes the low byte, in an if too: 256 and 0.5 give False, Delphi True'); T('big to ByteBool', 'var a: Variant; d: ByteBool;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
+  T('big to Boolean', 'var a: Variant; d: Boolean;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
+  T('big to ByteBool', 'var a: Variant; d: ByteBool;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('big to WordBool', 'var a: Variant; d: WordBool;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('big to LongBool', 'var a: Variant; d: LongBool;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RB(d); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('big to string', 'var a: Variant; d: string;' + #10 + 'begin' + #10 + 'a := Int64(5000000000); try d := a; RS(d); except RN(''err''); end;' + #10 + 'end.', '5000000000');
@@ -7737,9 +7737,9 @@ begin
   T('ByteBool >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('ByteBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('ByteBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: ByteBool; a: Variant;' + #10 + 'begin' + #10 + 'x := True; a := x; RV(a);' + #10 + 'end.', 'T');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('const ByteBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('const ByteBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := ByteBool(True); RV(a);' + #10 + 'end.', 'T');
   T('ByteBool + var into', 'var x: ByteBool; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := True; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WordBool + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -7901,9 +7901,9 @@ begin
   T('WordBool >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('WordBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('WordBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: WordBool; a: Variant;' + #10 + 'begin' + #10 + 'x := True; a := x; RV(a);' + #10 + 'end.', 'T');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('const WordBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('const WordBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := WordBool(True); RV(a);' + #10 + 'end.', 'T');
   T('WordBool + var into', 'var x: WordBool; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := True; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('LongBool + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -8065,9 +8065,9 @@ begin
   T('LongBool >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 +
     'x := True; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('LongBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('LongBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: LongBool; a: Variant;' + #10 + 'begin' + #10 + 'x := True; a := x; RV(a);' + #10 + 'end.', 'T');
-  K('BUG: a ByteBool, WordBool or LongBool into a Variant becomes a Byte, Word or Cardinal, a Boolean in Delphi'); T('const LongBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('const LongBool to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Variant;' + #10 + 'begin' + #10 + 'a := LongBool(True); RV(a);' + #10 + 'end.', 'T');
   T('LongBool + var into', 'var x: LongBool; a: Variant; d: Double;' + #10 + 'begin' + #10 + 'x := True; a := 3; try d := x + a; RF(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Char + var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -9841,9 +9841,9 @@ begin
   T('concat', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := ''ab''; a := a + ''c''; RS(a); a := ''x1''; try a := a + 1; RS(a); except RN(''err''); end;' + #10 + 'end.', 'abc,err');
   T('concat left', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := ''ab''; a := ''c'' + a; RS(a);' + #10 + 'end.', 'cab');
   T('sum grows', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Integer(2147483647); a := a + 1; RI(a);' + #10 + 'end.', '2147483648');
-  K('BUG: a Variant into a Boolean takes the low byte, in an if too: 256 and 0.5 give False, Delphi True'); T('Boolean from Variant', 'var a: Variant; b: Boolean;' + #10 + 'begin' + #10 + 'a := 256; b := a; RB(b); a := 1; b := a; RB(b); a := True; b := a; RB(b); RB(not b); a := 0; b := a; RB(b);' + #10 + 'end.', 'T,T,T,F,F');
-  K('BUG: a Variant into a Boolean takes the low byte, in an if too: 256 and 0.5 give False, Delphi True'); T('if Variant 256', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 256; if a then RN(''y'') else RN(''n'');' + #10 + 'end.', 'y');
-  K('BUG: a Variant into a Boolean takes the low byte, in an if too: 256 and 0.5 give False, Delphi True'); T('if Variant real', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Double(0.5); if a then RN(''y'') else RN(''n'');' + #10 + 'end.', 'y');
+  T('Boolean from Variant', 'var a: Variant; b: Boolean;' + #10 + 'begin' + #10 + 'a := 256; b := a; RB(b); a := 1; b := a; RB(b); a := True; b := a; RB(b); RB(not b); a := 0; b := a; RB(b);' + #10 + 'end.', 'T,T,T,F,F');
+  T('if Variant 256', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 256; if a then RN(''y'') else RN(''n'');' + #10 + 'end.', 'y');
+  T('if Variant real', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Double(0.5); if a then RN(''y'') else RN(''n'');' + #10 + 'end.', 'y');
   T('if Variant true', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := True; if a then RN(''y'') else RN(''n''); a := False; if a then RN(''y'') else RN(''n'');' + #10 + 'end.', 'y,n');
   T('while Variant', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Integer(2); while a > 0 do begin RI(a); a := a - 1; end;' + #10 + 'end.', '2,1');
   T('not Variant Boolean', 'var a: Variant; b: Boolean;' + #10 + 'begin' + #10 + 'a := True; b := not a; RB(b); a := False; b := not a; RB(b);' + #10 + 'end.', 'F,T');

@@ -4080,6 +4080,23 @@ function _NarrowToCurrency(out aDest: Currency; const aValue: Extended): Boolean
 
 { PreCalc's folding, which PreCalc runs with the floating-point exceptions
   masked }
+{ whether an integer or Boolean constant is 0 in all its bytes }
+function _ConstIsZero(aV: PIfRVariant): Boolean;
+begin
+  case aV.FType.BaseType of
+    btU8, btS8: Result := aV^.tu8 = 0;
+    btU16, btS16: Result := aV^.tu16 = 0;
+    {$IFNDEF PS_NOINT64}
+    btS64: Result := aV^.ts64 = 0;
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btU64: Result := aV^.tu64 = 0;
+    {$ENDIF}
+  else
+    Result := aV^.tu32 = 0;
+  end;
+end;
+
 function TPSPascalCompiler.DoPreCalc(FUseUsedTypes: Boolean; Var1Mod: Byte; var1: PIFRVariant; Var2Mod: Byte; Var2: PIfRVariant; Cmd: TPSBinOperatorType; Pos, Row, Col: Cardinal): Boolean;
   { var1=dest, var2=src }
 const
@@ -4702,6 +4719,102 @@ var
     end;
   end;
 
+  { two integer constants are computed in the type two integers are at the run time (IntResultType), as Delphi folds
+    them: in the left operand's type Byte(255) + Byte(7) was 6 and 7 + 4000000000 past an Integer }
+  procedure WidenIntegers;
+  var
+    lB1, lB2, lBase: TPSBaseType;
+    lValue: Int64;
+    lInt: Boolean;
+    lType: TPSType;
+
+    function Unsigned(aV: PIfRVariant): TPSBaseType;
+    var
+      lRaw: Int64;
+      lIsInt: Boolean;
+    begin
+      Result := aV.FType.BaseType;
+      if Result in [btS8, btS16, btS32] then
+      begin
+        RawOrInt(aV, lRaw, lIsInt);
+        if lRaw >= 0 then
+          Result := btU8;
+      end;
+    end;
+
+  begin
+    if not (Cmd in [otAdd, otSub, otMul, otIntDiv, otMod, otAnd, otOr, otXor, otShl, otShr{$IFNDEF PS_DELPHIDIV}, otDiv{$ENDIF}]) or
+      not IsIntType(var1.FType.BaseType) or not IsIntType(var2.FType.BaseType) or
+      IsBoolean(GetTypeCopyLink(var1.FType)) then
+      exit;
+    lB1 := Unsigned(var1);
+    if Cmd in [otShl, otShr] then
+      lB2 := lB1 { a shift is computed in the left operand's type, the count does not widen it }
+    else
+      lB2 := Unsigned(var2);
+    {$IFNDEF PS_NOUINT64}
+    { a negative operand makes a UInt64 a signed one, as in Delphi }
+    if (lB1 = btU64) or (lB2 = btU64) then
+    begin
+      if (lB1 in [btS8, btS16, btS32, btS64]) or (lB2 in [btS8, btS16, btS32, btS64]) then
+        lBase := btS64
+      else
+        lBase := btU64;
+    end else
+    {$ENDIF}
+    {$IFNDEF PS_NOINT64}
+    if (lB1 = btS64) or (lB2 = btS64) or
+      ((lB1 = btU32) and (lB2 in [btS8, btS16, btS32])) or
+      ((lB2 = btU32) and (lB1 in [btS8, btS16, btS32])) then
+      lBase := btS64
+    else
+    {$ENDIF}
+    if (lB1 = btU32) or (lB2 = btU32) or
+      ((Cmd = otMul) and (lB1 in [btU8, btU16]) and (lB2 in [btU8, btU16])) then
+      lBase := btU32
+    else
+      lBase := btS32;
+    if lBase = var1.FType.BaseType then
+      exit;
+    {$IFNDEF PS_NOUINT64}
+    if var1.FType.BaseType = btU64 then
+      lValue := PInt64(@var1^.tu64)^ { its bits: RawOrInt stops at High(Int64) }
+    else
+    {$ENDIF}
+    RawOrInt(var1, lValue, lInt);
+    lType := FindBaseType(lBase);
+    if FUseUsedTypes then
+      lType := at2ut(lType);
+    InitializeVariant(var1, lType);
+    case lBase of
+      btS32: var1^.ts32 := lValue;
+      btU32: var1^.tu32 := lValue;
+      {$IFNDEF PS_NOINT64}
+      btS64: var1^.ts64 := lValue;
+      {$ENDIF}
+      {$IFNDEF PS_NOUINT64}
+      btU64: var1^.tu64 := lValue;
+      {$ENDIF}
+    end;
+  end;
+
+  { var1, a real, into a wider real type }
+  procedure WidenReal(aType: TPSType);
+  var
+    lValue: Extended;
+    lOk: Boolean;
+  begin
+    lOk := True;
+    lValue := GetReal(var1, lOk);
+    if FUseUsedTypes then
+      aType := at2ut(aType);
+    InitializeVariant(var1, aType);
+    if aType.BaseType = btDouble then
+      var1^.tdouble := lValue
+    else
+      var1^.textended := lValue;
+  end;
+
 begin
   Result := True;
   lRefused := False;
@@ -4725,6 +4838,7 @@ begin
       exit;
     if CurrencyCalc then
       exit;
+    WidenIntegers;
     if IntegerPastTheRange then
     begin
       MakeError('', ecCustomError, tbtstring(RPS_ConstantOverflow));
@@ -4732,7 +4846,12 @@ begin
       exit;
     end;
     if (IsRealType(var2.FType.BaseType) and IsIntType(var1.FType.BaseType)) then
-      ConvertToFloat(Self, FUseUsedTypes, var1, var2^.FType);
+      ConvertToFloat(Self, FUseUsedTypes, var1, var2^.FType)
+    else if (var1.FType.BaseType = btSingle) and (var2.FType.BaseType in [btDouble, btExtended]) or
+      (var1.FType.BaseType = btDouble) and (var2.FType.BaseType = btExtended) then
+      WidenReal(var2^.FType)
+    else if (var1.FType.BaseType in [btSingle, btDouble]) and (var2.FType.BaseType = btCurrency) then
+      WidenReal(FindBaseType(btExtended));
     case Cmd of
       otAdd:
         begin { + }
@@ -8460,9 +8579,17 @@ begin
     r := 0;
     Code := 0;
   end;
+  {$IFNDEF PS_NOUINT64}
+  if (Code = 0) and (r < 0) and (s[1] = '$') then
+  begin
+    { a hex literal past High(Int64) is a UInt64, as in Delphi }
+    InitializeVariant(Result, at2ut(FindBaseType(btu64)));
+    Result^.tu64 := UInt64(r);
+  end else
+  {$ENDIF}
   if Code = 0 then
   begin
-    { r will be negative when 's' starts with '-' or when hex values like '$8000000000000000' are used }
+    { r will be negative when 's' starts with '-' }
     if (r >= Low(TbtS32)) and (r <= High(TbtS32)) then
     begin
       InitializeVariant(Result, at2ut(FindBaseType(bts32)));
@@ -9132,6 +9259,21 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     lWide: TPSType;
     lTruth: TPSBinValueOp;
   begin
+    { the minus of an Integer, Int64 or UInt64 stays one, as in Delphi, whatever it goes into: computed in a wider
+      destination the least Integer's was 2147483648 }
+    if (Val.Operator = otMinus) and (GetTypeNo(BlockInfo, Val.FVal1) <> nil) and
+      (GetTypeNo(BlockInfo, Val.FVal1).BaseType in [btS32{$IFNDEF PS_NOINT64}, btS64{$ENDIF}{$IFNDEF PS_NOUINT64}, btU64{$ENDIF}]) and
+      (GetTypeNo(BlockInfo, Output) <> nil) and
+      (GetTypeNo(BlockInfo, Output).BaseType <> GetTypeNo(BlockInfo, Val.FVal1).BaseType) then
+    begin
+      Tmp := AllocStackReg(GetTypeNo(BlockInfo, Val.FVal1));
+      try
+        Result := _DoUnCalcPrepared(Val, Tmp) and WriteCalculation(Tmp, Output);
+      finally
+        Tmp.Free;
+      end;
+      exit;
+    end;
     { a Variant's minus or not is the Variant's own, converted afterwards, as in
       Delphi: computed in a destination of another type it converted the
       Variant first, and `s := -v` negated the text }
@@ -11747,7 +11889,8 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       else
       {$ENDIF}
       if (b1 = btU32) or (b2 = btU32) or
-        ((aCmd = otMul) and (b1 in [btU8, btU16]) and (b2 in [btU8, btU16])) then
+        ((aCmd = otMul) and (b1 in [btU8, btU16]) and (b2 in [btU8, btU16])) or
+        ((aCmd in [otShl, otShr]) and (t1.BaseType in [btU8, btU16])) then
         lBase := btU32
       else
         lBase := btS32;
@@ -11757,6 +11900,28 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         Result := t2
       else
         Result := at2ut(FindBaseType(lBase));
+    end;
+
+    { the type of an operation with a real: a real operand's, the wider of two (Delphi computes in Extended where it
+      can), Extended for a Currency with another real }
+    function RealResultType(t1, t2: TPSType; p1, p2: TPSValue): TPSType;
+    begin
+      if not IsRealType(t1.BaseType) then
+        Result := t2
+      { a real constant beside a Currency is made a Currency }
+      else if (t1.BaseType = btCurrency) and (p2 is TPSValueData) then
+        Result := t1
+      else if (t2.BaseType = btCurrency) and (p1 is TPSValueData) then
+        Result := t2
+      else if ((t1.BaseType = btCurrency) and (t2.BaseType in [btSingle, btDouble, btExtended])) or
+        ((t2.BaseType = btCurrency) and (t1.BaseType in [btSingle, btDouble, btExtended])) then
+        Result := at2ut(FindBaseType(btExtended))
+      else if (t2.BaseType = btDouble) and (t1.BaseType = btSingle) then
+        Result := t2
+      else if (t2.BaseType = btExtended) and (t1.BaseType in [btSingle, btDouble]) then
+        Result := t2
+      else
+        Result := t1;
     end;
 
     function GetResultType(p1, P2: TPSValue; Cmd: TPSBinOperatorType): TPSType;
@@ -11822,10 +11987,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
             else if IsIntRealType(t1.BaseType) and
               IsIntRealType(t2.BaseType) then
             begin
-              if IsRealType(t1.BaseType) then
-                Result := t1
-              else
-                Result := t2;
+              Result := RealResultType(t1, t2, p1, p2);
             end
             else if (t1.basetype = btSet) and (t2.Name = 'TVARIANTARRAY') then
               Result := t1
@@ -11882,10 +12044,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
             end else if IsIntRealType(t1.BaseType) and
               IsIntRealType(t2.BaseType) then
             begin
-              if IsRealType(t1.BaseType) then
-                Result := t1
-              else
-                Result := t2;
+              Result := RealResultType(t1, t2, p1, p2);
 {$IFDEF PS_DELPHIDIV}
               if Cmd = otIntDiv then //intdiv only works
                 result := nil;
@@ -12361,12 +12520,12 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
                   btU8:
                     begin
                       TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32 := not Longint(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu8);
-                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.FType := FindBaseType(btS32);
+                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.FType := at2ut(FindBaseType(btS32));
                     end;
                   btU16:
                     begin
                       TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32 := not Longint(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16);
-                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.FType := FindBaseType(btS32);
+                      TPSValueData(TPSUnValueOp(p).FVal1).Data^.FType := at2ut(FindBaseType(btS32));
                     end;
                   btU32: TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu32 := not TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu32;
                   bts8: TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts8 := not TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts8;
@@ -12921,6 +13080,12 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
                   else if TPSEnumType(GetTypeCopyLink(TPSUnValueOp(p).FType)).HighValue <= 65535 then
                     TPSValueData(preplace).Data.tu32 := TPSValueData(preplace).Data.tu32 and $FFFF;
                 end;
+                { a cast to a Boolean type is the truth, as in Delphi, not the low bytes: Boolean(256) is True }
+                if IsBoolean(GetTypeCopyLink(TPSUnValueOp(p).FType)) and
+                  IsIntType(TPSValueData(TPSUnValueOp(p).FVal1).Data.FType.BaseType) and
+                  not _ConstIsZero(TPSValueData(TPSUnValueOp(p).FVal1).Data) and
+                  _ConstIsZero(TPSValueData(preplace).Data) then
+                  TPSValueData(preplace).Data.tu8 := 1;
                 p.Free;
                 p := preplace;
               end;
@@ -17135,14 +17300,17 @@ begin
   with TPSEnumType(AddType('LongBool', btEnum)) do
   begin
     HighValue := 2147483647; // make sure it's gonna be a 4 byte var
+    ExportName := True;
   end;
   with TPSEnumType(AddType('WordBool', btEnum)) do
   begin
     HighValue := 65535; // make sure it's gonna be a 2 byte var
+    ExportName := True;
   end;
   with TPSEnumType(AddType('ByteBool', btEnum)) do
   begin
     HighValue := 255; // make sure it's gonna be a 1 byte var
+    ExportName := True;
   end;
 
   // PS_NATIVESTRINGS: Char/PChar/string match the host compiler's native types
@@ -17813,8 +17981,17 @@ function TPSPascalCompiler.ReadConstant(FParser: TPSPascalParser; StopOn: TPSPas
                     exit;
                   end;
                 end;
-              btU8: p1.tu8 := not p1.tu8;
-              btU16: p1.tu16 := not p1.tu16;
+              { computed as an Integer, as Delphi does a constant: not Byte(1) is -2 }
+              btU8:
+                begin
+                  p1.ts32 := not Longint(p1.tu8);
+                  p1.FType := at2ut(FindBaseType(btS32));
+                end;
+              btU16:
+                begin
+                  p1.ts32 := not Longint(p1.tu16);
+                  p1.FType := at2ut(FindBaseType(btS32));
+                end;
               btU32: p1.tu32 := not p1.tu32;
               bts8: p1.ts8 := not p1.ts8;
               bts16: p1.ts16 := not p1.ts16;

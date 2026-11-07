@@ -1,0 +1,107 @@
+"""Measures the call matrix again on every configuration, in parallel, as gen_mega_calls.py asks in its head.
+
+usage: python TestCases/tools/remeasure_calls.py <workdir> <out> [jobs]
+Generates with --bare, builds and runs section calls everywhere, twice, then generates marked, runs the -dirty -leaks
+round, and writes gen_mega_calls_known.txt with --collect. Only its own process trees are killed.
+"""
+import concurrent.futures
+import os
+import shutil
+import subprocess
+import sys
+
+wd = os.path.abspath(sys.argv[1])
+out = os.path.abspath(sys.argv[2])
+jobs = int(sys.argv[3]) if len(sys.argv) > 3 else 8
+TOOLS = os.path.join(wd, 'TestCases', 'tools')
+MEGA = os.path.join(wd, 'TestCases', 'Mega')
+NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
+TAGS = ['D7', 'D2009'] + [f'{v}-{b}' for v in ('10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2') for b in ('32', '64')] + ['12.3c-32', '12.3c-64', 'fpc32', 'fpc64']
+
+
+def run(cmd, cwd=None, timeout=3600):
+    p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+    try:
+        o, _ = p.communicate(timeout=timeout)
+        return p.returncode, o.decode('latin1', 'replace')
+    except subprocess.TimeoutExpired:
+        subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], capture_output=True)
+        return -1, 'TIMEOUT'
+
+
+def build(tag, round_):
+    """Returns the executable, or None with the log written."""
+    o = os.path.join(out, tag, 'b' + round_)
+    shutil.rmtree(o, ignore_errors=True)
+    os.makedirs(o)
+    if tag in ('D7', 'D2009'):
+        ver = tag[1:]
+        for src in (wd, MEGA):
+            for f in os.listdir(src):
+                if f.endswith(('.pas', '.inc')):
+                    shutil.copy(os.path.join(src, f), o)
+        shutil.copy(os.path.join(MEGA, 'MegaSuite.dpr'), o)
+        lib = f'C:/Delphi/{ver}/lib'
+        extra = ['-DPS_NATIVESTRINGS'] if ver != '7' else []
+        rc, t = run([f'C:/Delphi/{ver}/bin/dcc32.exe', '-B', '-U' + lib, '-I' + lib] + extra + ['MegaSuite.dpr'], o)
+    elif tag.startswith('fpc'):
+        drv = ['-Twin64', '-Px86_64'] if tag == 'fpc64' else []
+        rc, t = run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv +
+                    ['-dPS_NATIVESTRINGS', 'MegaSuite.dpr'], MEGA)
+    else:
+        ver, bits = tag.split('-')
+        defs = []
+        if ver.endswith('c'):
+            ver = ver[:-1]
+            defs = ['-DPS_USECLASSICINVOKE']
+        lib = f'C:/Delphi/{ver}/lib/win{bits}/release'
+        rc, t = run([f'C:/Delphi/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}',
+                     '-DPS_NATIVESTRINGS'] + defs + ['MegaSuite.dpr'], MEGA)
+    exe = os.path.join(o, 'MegaSuite.exe')
+    if rc or not os.path.exists(exe):
+        open(os.path.join(out, tag, f'build{round_}.log'), 'w', encoding='latin1', errors='replace').write(t)
+        print(tag, 'KEIN BUILD', round_, flush=True)
+        return None
+    return exe
+
+
+def supervised(exe, args, dest):
+    rc, t = run([sys.executable, os.path.join(TOOLS, 'megarun.py'), exe, '-only', 'calls.'] + args, os.path.dirname(exe))
+    open(dest, 'w', encoding='latin1', errors='replace').write(t)
+    last = [x for x in t.splitlines() if 'Total' in x]
+    return last[-1] if last else t[-80:]
+
+
+def bare_round(tag):
+    os.makedirs(os.path.join(out, tag), exist_ok=True)
+    exe = build(tag, 'bare')
+    if exe is None:
+        return
+    a = supervised(exe, [], os.path.join(out, tag, 'out.txt'))
+    b = supervised(exe, [], os.path.join(out, tag, 'out2.txt'))
+    print(tag, 'bare', a, '|', b, flush=True)
+
+
+def dirty_round(tag):
+    exe = build(tag, 'marked')
+    if exe is None:
+        return
+    a = supervised(exe, ['-dirty', '-leaks'], os.path.join(out, tag, 'dirty.txt'))
+    print(tag, 'dirty', a, flush=True)
+
+
+def generate(*args):
+    rc, t = run([sys.executable, os.path.join(TOOLS, 'gen_mega_calls.py')] + list(args))
+    print(t[-400:], flush=True)
+    assert rc == 0
+
+
+os.makedirs(out, exist_ok=True)
+generate('--bare')
+with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+    list(pool.map(bare_round, TAGS))
+generate('--collect', out)
+with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+    list(pool.map(dirty_round, TAGS))
+generate('--collect', out)
+print('fertig', flush=True)

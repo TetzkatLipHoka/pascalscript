@@ -4136,13 +4136,13 @@ end;
 const
   RtWantGet: array[0..24] of string = (
     ' 65 65 65 65 650 650 T ! A  A A',
-    ' 65 65 65 65 650 650 T ! !  ! !',
-    ' 65 65 65 65 650 650 T ! !  A A',
-    ' 65 65 65 65 650 650 T ! !  ! !',
-    ' 65 65 65 65 650 650 T ! !  A A',
-    ' 65 65 65 65 650 650 T ! !  A A',
-    ' 65 65 65 65 650 650 T ! !  A A',
-    ' 65 65 65 65 650 650 T ! !  A A',
+    ' 65 65 65 65 650 650 T ! A  A !',
+    ' 65 65 65 65 650 650 T ! A  A A',
+    ' 65 65 65 65 650 650 T ! A  A !',
+    ' 65 65 65 65 650 650 T ! A  A A',
+    ' 65 65 65 65 650 650 T ! A  A A',
+    ' 65 65 65 65 650 650 T ! A  A A',
+    ' 65 65 65 65 650 650 T ! A  A A',
     ' ! ! ! ! 15 15 ! ! !  ! !',
     ' ! ! ! ! 15 15 ! ! !  ! !',
     ' ! ! ! ! 15 15 ! ! !  ! !',
@@ -4390,11 +4390,11 @@ begin
   RtAllBase('set', RtStackSetRun, RtWantSet);
   P('a set as a number', RtStackSetRead, '5,T');
   P('pointer variables', RtSetPointerRun, '8,9,x,3,Invalid variable,Invalid variable');
-  P('through a pointer', RtStackPointerRun, ' 65 65 65 65 650 650 T ! !  A A, 65 66 67 68 ! ! 1 ! ! ! ! !, ! ! ! ! ! ! ! ! !  ! !, ! ! ! ! ! ! ! ! ! ! ! !, ! ! ! ! ! ! ! ! !  ! !, ! ! ! ! ! ! ! !' +
+  P('through a pointer', RtStackPointerRun, ' 65 65 65 65 650 650 T ! A  A A, 65 66 67 68 ! ! 1 ! ! ! ! !, ! ! ! ! ! ! ! ! !  ! !, ! ! ! ! ! ! ! ! ! ! ! !, ! ! ! ! ! ! ! ! !  ! !, ! ! ! ! ! ! ! !' +
     ' ! ! ! !');
   P('arrays as text', RtStackArrayRun, 'AB,AB,,,AC,AC,A,A,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch');
   P('fields and elements', RtFieldsRun, '0,0,120,120,T,T,T,T,8,T,T,9,T,3,3,T,T,77,T,77');
-  P('from the base', RtStackForwardRun, '1,2,1,2,1,2,1,T,F,3,4,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Ty' +
+  P('from the base', RtStackForwardRun, '1,2,1,2,1,2,1,T,F,3,4,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,\05,Type Mismatch,Ty' +
     'pe Mismatch,T,T');
   P('growing', RtStackGrowRun, '4096,0,T,T,7,Capacity < Length,31,T,T,0,0,0,0,9,T,11,T,1,T,1,0,12,Out Of Memory,Out Of Memory,1');
 

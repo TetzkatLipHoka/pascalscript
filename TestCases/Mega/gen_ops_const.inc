@@ -964,7 +964,7 @@ begin
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('lit $8000000000000000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
+  T('lit $8000000000000000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
 {$ENDIF}
 {$ENDIF}
 end;
@@ -972,12 +972,12 @@ procedure GenSec_ops_const_625;
 begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('lit $8000000000000000 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
+  T('lit $8000000000000000 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('lit $8000000000000000 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
+  T('lit $8000000000000000 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -987,12 +987,12 @@ begin
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('decl $8000000000000000', 'const C = $8000000000000000;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '-9223372036854775808,9.22337203685478E18,9223372036854775808');
+  T('decl $8000000000000000', 'const C = $8000000000000000;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '-9223372036854775808,9.22337203685478E18,9223372036854775808');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('bare $8000000000000000', 'begin' + #10 + 'RI($8000000000000000); RF($8000000000000000);' + #10 + 'end.', '-9223372036854775808,9.22337203685478E18');
+  T('bare $8000000000000000', 'begin' + #10 + 'RI($8000000000000000); RF($8000000000000000);' + #10 + 'end.', '-9223372036854775808,9.22337203685478E18');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -1042,32 +1042,32 @@ begin
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('lit $FFFFFFFFFFFFFFFF to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '1.84467440737096E19');
+  T('lit $FFFFFFFFFFFFFFFF to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '1.84467440737096E19');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('lit $FFFFFFFFFFFFFFFF to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '1.84467440737096E19');
+  T('lit $FFFFFFFFFFFFFFFF to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '1.84467440737096E19');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('lit $FFFFFFFFFFFFFFFF to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '1.84467440737096E19');
+  T('lit $FFFFFFFFFFFFFFFF to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '1.84467440737096E19');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  T('lit $FFFFFFFFFFFFFFFF to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '-1');
+  T('lit $FFFFFFFFFFFFFFFF to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := $FFFFFFFFFFFFFFFF; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:23');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('decl $FFFFFFFFFFFFFFFF', 'const C = $FFFFFFFFFFFFFFFF;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '-1,1.84467440737096E19,18446744073709551615');
+  T('decl $FFFFFFFFFFFFFFFF', 'const C = $FFFFFFFFFFFFFFFF;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '-1,1.84467440737096E19,18446744073709551615');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
-  K('BUG: ReadInteger reads a hex literal past High(Int64) as a negative Int64, not as a UInt64: RF($FFFFFFFFFFFFFFFF) gives -1'); T('bare $FFFFFFFFFFFFFFFF', 'begin' + #10 + 'RI($FFFFFFFFFFFFFFFF); RF($FFFFFFFFFFFFFFFF);' + #10 + 'end.', '-1,1.84467440737096E19');
+  T('bare $FFFFFFFFFFFFFFFF', 'begin' + #10 + 'RI($FFFFFFFFFFFFFFFF); RF($FFFFFFFFFFFFFFFF);' + #10 + 'end.', '-1,1.84467440737096E19');
 {$ENDIF}
 {$ENDIF}
   T('bad 18446744073709551616', 'begin' + #10 + 'RI(18446744073709551616);' + #10 + 'end.', '#C:ecCustomError@2:4');
@@ -1168,62 +1168,62 @@ begin
   T('expr 7 <= 100000', 'const C = 7 <= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 > 100000', 'const C = 7 > 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 >= 100000', 'const C = 7 >= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 + 4000000000', 'const C = 7 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000007');
-  T('expr 7 - 4000000000', 'const C = 7 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '294967303');
-  T('expr 7 * 4000000000', 'const C = 7 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-2064771072');
+  T('expr 7 + 4000000000', 'const C = 7 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000007');
+  T('expr 7 - 4000000000', 'const C = 7 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:25');
+  T('expr 7 * 4000000000', 'const C = 7 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:25');
   T('expr 7 div 4000000000', 'const C = 7 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 mod 4000000000', 'const C = 7 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
   T('expr 7 and 4000000000', 'const C = 7 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 or 4000000000', 'const C = 7 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000007');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 xor 4000000000', 'const C = 7 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000007');
+  T('expr 7 or 4000000000', 'const C = 7 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000007');
+  T('expr 7 xor 4000000000', 'const C = 7 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000007');
   T('expr 7 = 4000000000', 'const C = 7 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 <> 4000000000', 'const C = 7 <> 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 < 4000000000', 'const C = 7 < 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 <= 4000000000', 'const C = 7 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 > 4000000000', 'const C = 7 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 >= 4000000000', 'const C = 7 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 + 5000000000', 'const C = 7 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 - 5000000000', 'const C = 7 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 * 5000000000', 'const C = 7 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '35000000000');
+  T('expr 7 + 5000000000', 'const C = 7 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
+  T('expr 7 - 5000000000', 'const C = 7 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
+  T('expr 7 * 5000000000', 'const C = 7 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '35000000000');
   T('expr 7 div 5000000000', 'const C = 7 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 mod 5000000000', 'const C = 7 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
 end;
 procedure GenSec_ops_const_750;
 begin
   T('expr 7 and 5000000000', 'const C = 7 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 or 5000000000', 'const C = 7 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 xor 5000000000', 'const C = 7 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
+  T('expr 7 or 5000000000', 'const C = 7 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
+  T('expr 7 xor 5000000000', 'const C = 7 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
   T('expr 7 = 5000000000', 'const C = 7 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 <> 5000000000', 'const C = 7 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 < 5000000000', 'const C = 7 < 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 <= 5000000000', 'const C = 7 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 > 5000000000', 'const C = 7 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 >= 5000000000', 'const C = 7 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 + -5000000000', 'const C = 7 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 - -5000000000', 'const C = 7 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 * -5000000000', 'const C = 7 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-35000000000');
+  T('expr 7 + -5000000000', 'const C = 7 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
+  T('expr 7 - -5000000000', 'const C = 7 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
+  T('expr 7 * -5000000000', 'const C = 7 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-35000000000');
   T('expr 7 div -5000000000', 'const C = 7 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 mod -5000000000', 'const C = 7 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
   T('expr 7 and -5000000000', 'const C = 7 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 or -5000000000', 'const C = 7 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 xor -5000000000', 'const C = 7 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
+  T('expr 7 or -5000000000', 'const C = 7 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
+  T('expr 7 xor -5000000000', 'const C = 7 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
   T('expr 7 = -5000000000', 'const C = 7 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 <> -5000000000', 'const C = 7 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 < -5000000000', 'const C = 7 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 <= -5000000000', 'const C = 7 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 > -5000000000', 'const C = 7 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 >= -5000000000', 'const C = 7 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  T('expr 7 + 9223372036854775807', 'const C = 7 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '6');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 - 9223372036854775807', 'const C = 7 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775800');
+  T('expr 7 + 9223372036854775807', 'const C = 7 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
+  T('expr 7 - 9223372036854775807', 'const C = 7 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775800');
 end;
 procedure GenSec_ops_const_775;
 begin
-  T('expr 7 * 9223372036854775807', 'const C = 7 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-7');
+  T('expr 7 * 9223372036854775807', 'const C = 7 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
   T('expr 7 div 9223372036854775807', 'const C = 7 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 mod 9223372036854775807', 'const C = 7 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
   T('expr 7 and 9223372036854775807', 'const C = 7 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 or 9223372036854775807', 'const C = 7 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 7 xor 9223372036854775807', 'const C = 7 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775800');
+  T('expr 7 or 9223372036854775807', 'const C = 7 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
+  T('expr 7 xor 9223372036854775807', 'const C = 7 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775800');
   T('expr 7 = 9223372036854775807', 'const C = 7 = 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 <> 9223372036854775807', 'const C = 7 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 < 9223372036854775807', 'const C = 7 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1313,14 +1313,14 @@ begin
   T('expr -3 <= 100000', 'const C = -3 <= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 > 100000', 'const C = -3 > 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 >= 100000', 'const C = -3 >= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 + 4000000000', 'const C = -3 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999999997');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 - 4000000000', 'const C = -3 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4000000003');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 * 4000000000', 'const C = -3 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-12000000000');
+  T('expr -3 + 4000000000', 'const C = -3 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999999997');
+  T('expr -3 - 4000000000', 'const C = -3 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4000000003');
+  T('expr -3 * 4000000000', 'const C = -3 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-12000000000');
   T('expr -3 div 4000000000', 'const C = -3 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -3 mod 4000000000', 'const C = -3 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 and 4000000000', 'const C = -3 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
+  T('expr -3 and 4000000000', 'const C = -3 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
   T('expr -3 or 4000000000', 'const C = -3 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 xor 4000000000', 'const C = -3 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4000000003');
+  T('expr -3 xor 4000000000', 'const C = -3 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4000000003');
   T('expr -3 = 4000000000', 'const C = -3 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 <> 4000000000', 'const C = -3 <> 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 < 4000000000', 'const C = -3 < 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1330,28 +1330,28 @@ begin
 end;
 procedure GenSec_ops_const_875;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 + 5000000000', 'const C = -3 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 - 5000000000', 'const C = -3 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 * 5000000000', 'const C = -3 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-15000000000');
+  T('expr -3 + 5000000000', 'const C = -3 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
+  T('expr -3 - 5000000000', 'const C = -3 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
+  T('expr -3 * 5000000000', 'const C = -3 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-15000000000');
   T('expr -3 div 5000000000', 'const C = -3 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -3 mod 5000000000', 'const C = -3 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 and 5000000000', 'const C = -3 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000000');
+  T('expr -3 and 5000000000', 'const C = -3 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000000');
   T('expr -3 or 5000000000', 'const C = -3 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 xor 5000000000', 'const C = -3 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
+  T('expr -3 xor 5000000000', 'const C = -3 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
   T('expr -3 = 5000000000', 'const C = -3 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 <> 5000000000', 'const C = -3 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 < 5000000000', 'const C = -3 < 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 <= 5000000000', 'const C = -3 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 > 5000000000', 'const C = -3 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 >= 5000000000', 'const C = -3 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 + -5000000000', 'const C = -3 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 - -5000000000', 'const C = -3 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 * -5000000000', 'const C = -3 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '15000000000');
+  T('expr -3 + -5000000000', 'const C = -3 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
+  T('expr -3 - -5000000000', 'const C = -3 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
+  T('expr -3 * -5000000000', 'const C = -3 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '15000000000');
   T('expr -3 div -5000000000', 'const C = -3 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -3 mod -5000000000', 'const C = -3 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 and -5000000000', 'const C = -3 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000000');
+  T('expr -3 and -5000000000', 'const C = -3 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000000');
   T('expr -3 or -5000000000', 'const C = -3 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 xor -5000000000', 'const C = -3 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
+  T('expr -3 xor -5000000000', 'const C = -3 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
   T('expr -3 = -5000000000', 'const C = -3 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 <> -5000000000', 'const C = -3 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 < -5000000000', 'const C = -3 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1361,14 +1361,14 @@ begin
   T('expr -3 <= -5000000000', 'const C = -3 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 > -5000000000', 'const C = -3 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 >= -5000000000', 'const C = -3 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 + 9223372036854775807', 'const C = -3 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775804');
-  T('expr -3 - 9223372036854775807', 'const C = -3 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-2');
-  T('expr -3 * 9223372036854775807', 'const C = -3 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3');
+  T('expr -3 + 9223372036854775807', 'const C = -3 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775804');
+  T('expr -3 - 9223372036854775807', 'const C = -3 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:35');
+  T('expr -3 * 9223372036854775807', 'const C = -3 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:35');
   T('expr -3 div 9223372036854775807', 'const C = -3 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -3 mod 9223372036854775807', 'const C = -3 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 and 9223372036854775807', 'const C = -3 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775805');
+  T('expr -3 and 9223372036854775807', 'const C = -3 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775805');
   T('expr -3 or 9223372036854775807', 'const C = -3 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr -3 xor 9223372036854775807', 'const C = -3 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775806');
+  T('expr -3 xor 9223372036854775807', 'const C = -3 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775806');
   T('expr -3 = 9223372036854775807', 'const C = -3 = 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 <> 9223372036854775807', 'const C = -3 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 < 9223372036854775807', 'const C = -3 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1458,14 +1458,14 @@ begin
   T('expr 200 <= 100000', 'const C = 200 <= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 > 100000', 'const C = 200 > 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 >= 100000', 'const C = 200 >= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 + 4000000000', 'const C = 200 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000200');
-  T('expr 200 - 4000000000', 'const C = 200 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '294967496');
-  T('expr 200 * 4000000000', 'const C = 200 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1136082944');
+  T('expr 200 + 4000000000', 'const C = 200 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000200');
+  T('expr 200 - 4000000000', 'const C = 200 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:27');
+  T('expr 200 * 4000000000', 'const C = 200 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:27');
   T('expr 200 div 4000000000', 'const C = 200 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 mod 4000000000', 'const C = 200 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
   T('expr 200 and 4000000000', 'const C = 200 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 or 4000000000', 'const C = 200 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 xor 4000000000', 'const C = 200 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000200');
+  T('expr 200 or 4000000000', 'const C = 200 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000200');
+  T('expr 200 xor 4000000000', 'const C = 200 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000200');
   T('expr 200 = 4000000000', 'const C = 200 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
 procedure GenSec_ops_const_1000;
@@ -1475,45 +1475,45 @@ begin
   T('expr 200 <= 4000000000', 'const C = 200 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 > 4000000000', 'const C = 200 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 >= 4000000000', 'const C = 200 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 + 5000000000', 'const C = 200 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 - 5000000000', 'const C = 200 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 * 5000000000', 'const C = 200 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1000000000000');
+  T('expr 200 + 5000000000', 'const C = 200 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
+  T('expr 200 - 5000000000', 'const C = 200 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
+  T('expr 200 * 5000000000', 'const C = 200 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1000000000000');
   T('expr 200 div 5000000000', 'const C = 200 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 mod 5000000000', 'const C = 200 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
   T('expr 200 and 5000000000', 'const C = 200 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 or 5000000000', 'const C = 200 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 xor 5000000000', 'const C = 200 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
+  T('expr 200 or 5000000000', 'const C = 200 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
+  T('expr 200 xor 5000000000', 'const C = 200 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
   T('expr 200 = 5000000000', 'const C = 200 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 <> 5000000000', 'const C = 200 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 < 5000000000', 'const C = 200 < 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 <= 5000000000', 'const C = 200 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 > 5000000000', 'const C = 200 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 >= 5000000000', 'const C = 200 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 + -5000000000', 'const C = 200 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 - -5000000000', 'const C = 200 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 * -5000000000', 'const C = 200 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1000000000000');
+  T('expr 200 + -5000000000', 'const C = 200 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
+  T('expr 200 - -5000000000', 'const C = 200 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
+  T('expr 200 * -5000000000', 'const C = 200 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1000000000000');
   T('expr 200 div -5000000000', 'const C = 200 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 mod -5000000000', 'const C = 200 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
   T('expr 200 and -5000000000', 'const C = 200 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
 end;
 procedure GenSec_ops_const_1025;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 or -5000000000', 'const C = 200 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 xor -5000000000', 'const C = 200 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
+  T('expr 200 or -5000000000', 'const C = 200 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
+  T('expr 200 xor -5000000000', 'const C = 200 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
   T('expr 200 = -5000000000', 'const C = 200 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 <> -5000000000', 'const C = 200 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 < -5000000000', 'const C = 200 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 <= -5000000000', 'const C = 200 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 > -5000000000', 'const C = 200 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 >= -5000000000', 'const C = 200 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  T('expr 200 + 9223372036854775807', 'const C = 200 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '199');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 - 9223372036854775807', 'const C = 200 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775607');
-  T('expr 200 * 9223372036854775807', 'const C = 200 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-200');
+  T('expr 200 + 9223372036854775807', 'const C = 200 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:36');
+  T('expr 200 - 9223372036854775807', 'const C = 200 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775607');
+  T('expr 200 * 9223372036854775807', 'const C = 200 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:36');
   T('expr 200 div 9223372036854775807', 'const C = 200 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 mod 9223372036854775807', 'const C = 200 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
   T('expr 200 and 9223372036854775807', 'const C = 200 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 or 9223372036854775807', 'const C = 200 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 200 xor 9223372036854775807', 'const C = 200 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775607');
+  T('expr 200 or 9223372036854775807', 'const C = 200 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
+  T('expr 200 xor 9223372036854775807', 'const C = 200 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775607');
   T('expr 200 = 9223372036854775807', 'const C = 200 = 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 <> 9223372036854775807', 'const C = 200 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 < 9223372036854775807', 'const C = 200 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1574,7 +1574,7 @@ begin
   T('expr 60000 >= 200', 'const C = 60000 >= 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 + 60000', 'const C = 60000 + 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '120000');
   T('expr 60000 - 60000', 'const C = 60000 - 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-  T('expr 60000 * 60000', 'const C = 60000 * 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:24');
+  T('expr 60000 * 60000', 'const C = 60000 * 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3600000000');
   T('expr 60000 div 60000', 'const C = 60000 div 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
   T('expr 60000 mod 60000', 'const C = 60000 mod 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 60000 and 60000', 'const C = 60000 and 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
@@ -1603,62 +1603,62 @@ begin
   T('expr 60000 <= 100000', 'const C = 60000 <= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 > 100000', 'const C = 60000 > 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 >= 100000', 'const C = 60000 >= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 + 4000000000', 'const C = 60000 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000060000');
-  T('expr 60000 - 4000000000', 'const C = 60000 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '295027296');
-  T('expr 60000 * 4000000000', 'const C = 60000 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1522466816');
+  T('expr 60000 + 4000000000', 'const C = 60000 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000060000');
+  T('expr 60000 - 4000000000', 'const C = 60000 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:29');
+  T('expr 60000 * 4000000000', 'const C = 60000 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:29');
   T('expr 60000 div 4000000000', 'const C = 60000 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
 end;
 procedure GenSec_ops_const_1125;
 begin
   T('expr 60000 mod 4000000000', 'const C = 60000 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 60000 and 4000000000', 'const C = 60000 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '10240');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 or 4000000000', 'const C = 60000 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000049760');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 xor 4000000000', 'const C = 60000 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000039520');
+  T('expr 60000 or 4000000000', 'const C = 60000 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000049760');
+  T('expr 60000 xor 4000000000', 'const C = 60000 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000039520');
   T('expr 60000 = 4000000000', 'const C = 60000 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <> 4000000000', 'const C = 60000 <> 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 < 4000000000', 'const C = 60000 < 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 <= 4000000000', 'const C = 60000 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 > 4000000000', 'const C = 60000 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 >= 4000000000', 'const C = 60000 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 + 5000000000', 'const C = 60000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000060000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 - 5000000000', 'const C = 60000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999940000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 * 5000000000', 'const C = 60000 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '300000000000000');
+  T('expr 60000 + 5000000000', 'const C = 60000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000060000');
+  T('expr 60000 - 5000000000', 'const C = 60000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999940000');
+  T('expr 60000 * 5000000000', 'const C = 60000 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '300000000000000');
   T('expr 60000 div 5000000000', 'const C = 60000 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 60000 mod 5000000000', 'const C = 60000 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 60000 and 5000000000', 'const C = 60000 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '57856');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 or 5000000000', 'const C = 60000 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000002144');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 xor 5000000000', 'const C = 60000 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999944288');
+  T('expr 60000 or 5000000000', 'const C = 60000 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000002144');
+  T('expr 60000 xor 5000000000', 'const C = 60000 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999944288');
   T('expr 60000 = 5000000000', 'const C = 60000 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <> 5000000000', 'const C = 60000 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 < 5000000000', 'const C = 60000 < 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 <= 5000000000', 'const C = 60000 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 > 5000000000', 'const C = 60000 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 >= 5000000000', 'const C = 60000 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 + -5000000000', 'const C = 60000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999940000');
+  T('expr 60000 + -5000000000', 'const C = 60000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999940000');
 end;
 procedure GenSec_ops_const_1150;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 - -5000000000', 'const C = 60000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000060000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 * -5000000000', 'const C = 60000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-300000000000000');
+  T('expr 60000 - -5000000000', 'const C = 60000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000060000');
+  T('expr 60000 * -5000000000', 'const C = 60000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-300000000000000');
   T('expr 60000 div -5000000000', 'const C = 60000 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 60000 mod -5000000000', 'const C = 60000 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 60000 and -5000000000', 'const C = 60000 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '2560');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 or -5000000000', 'const C = 60000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999942560');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 xor -5000000000', 'const C = 60000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999945120');
+  T('expr 60000 or -5000000000', 'const C = 60000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999942560');
+  T('expr 60000 xor -5000000000', 'const C = 60000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999945120');
   T('expr 60000 = -5000000000', 'const C = 60000 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <> -5000000000', 'const C = 60000 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 < -5000000000', 'const C = 60000 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <= -5000000000', 'const C = 60000 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 > -5000000000', 'const C = 60000 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 >= -5000000000', 'const C = 60000 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  T('expr 60000 + 9223372036854775807', 'const C = 60000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '59999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 - 9223372036854775807', 'const C = 60000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854715807');
-  T('expr 60000 * 9223372036854775807', 'const C = 60000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-60000');
+  T('expr 60000 + 9223372036854775807', 'const C = 60000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:38');
+  T('expr 60000 - 9223372036854775807', 'const C = 60000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854715807');
+  T('expr 60000 * 9223372036854775807', 'const C = 60000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:38');
   T('expr 60000 div 9223372036854775807', 'const C = 60000 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 60000 mod 9223372036854775807', 'const C = 60000 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 60000 and 9223372036854775807', 'const C = 60000 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 or 9223372036854775807', 'const C = 60000 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 60000 xor 9223372036854775807', 'const C = 60000 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854715807');
+  T('expr 60000 or 9223372036854775807', 'const C = 60000 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
+  T('expr 60000 xor 9223372036854775807', 'const C = 60000 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854715807');
   T('expr 60000 = 9223372036854775807', 'const C = 60000 = 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <> 9223372036854775807', 'const C = 60000 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 < 9223372036854775807', 'const C = 60000 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1751,28 +1751,28 @@ end;
 procedure GenSec_ops_const_1250;
 begin
   T('expr 100000 >= 100000', 'const C = 100000 >= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 + 4000000000', 'const C = 100000 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000100000');
-  T('expr 100000 - 4000000000', 'const C = 100000 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '295067296');
-  T('expr 100000 * 4000000000', 'const C = 100000 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1105788928');
+  T('expr 100000 + 4000000000', 'const C = 100000 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000100000');
+  T('expr 100000 - 4000000000', 'const C = 100000 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:30');
+  T('expr 100000 * 4000000000', 'const C = 100000 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:30');
   T('expr 100000 div 4000000000', 'const C = 100000 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 100000 mod 4000000000', 'const C = 100000 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
   T('expr 100000 and 4000000000', 'const C = 100000 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '65536');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 or 4000000000', 'const C = 100000 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000034464');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 xor 4000000000', 'const C = 100000 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999968928');
+  T('expr 100000 or 4000000000', 'const C = 100000 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000034464');
+  T('expr 100000 xor 4000000000', 'const C = 100000 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999968928');
   T('expr 100000 = 4000000000', 'const C = 100000 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <> 4000000000', 'const C = 100000 <> 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 < 4000000000', 'const C = 100000 < 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 <= 4000000000', 'const C = 100000 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 > 4000000000', 'const C = 100000 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 >= 4000000000', 'const C = 100000 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 + 5000000000', 'const C = 100000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000100000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 - 5000000000', 'const C = 100000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999900000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 * 5000000000', 'const C = 100000 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '500000000000000');
+  T('expr 100000 + 5000000000', 'const C = 100000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000100000');
+  T('expr 100000 - 5000000000', 'const C = 100000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999900000');
+  T('expr 100000 * 5000000000', 'const C = 100000 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '500000000000000');
   T('expr 100000 div 5000000000', 'const C = 100000 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 100000 mod 5000000000', 'const C = 100000 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
   T('expr 100000 and 5000000000', 'const C = 100000 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '98816');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 or 5000000000', 'const C = 100000 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000001184');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 xor 5000000000', 'const C = 100000 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999902368');
+  T('expr 100000 or 5000000000', 'const C = 100000 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000001184');
+  T('expr 100000 xor 5000000000', 'const C = 100000 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999902368');
   T('expr 100000 = 5000000000', 'const C = 100000 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <> 5000000000', 'const C = 100000 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
@@ -1782,31 +1782,31 @@ begin
   T('expr 100000 <= 5000000000', 'const C = 100000 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 > 5000000000', 'const C = 100000 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 >= 5000000000', 'const C = 100000 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 + -5000000000', 'const C = 100000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999900000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 - -5000000000', 'const C = 100000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000100000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 * -5000000000', 'const C = 100000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-500000000000000');
+  T('expr 100000 + -5000000000', 'const C = 100000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999900000');
+  T('expr 100000 - -5000000000', 'const C = 100000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000100000');
+  T('expr 100000 * -5000000000', 'const C = 100000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-500000000000000');
   T('expr 100000 div -5000000000', 'const C = 100000 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 100000 mod -5000000000', 'const C = 100000 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
   T('expr 100000 and -5000000000', 'const C = 100000 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1536');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 or -5000000000', 'const C = 100000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999901536');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 xor -5000000000', 'const C = 100000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999903072');
+  T('expr 100000 or -5000000000', 'const C = 100000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999901536');
+  T('expr 100000 xor -5000000000', 'const C = 100000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999903072');
   T('expr 100000 = -5000000000', 'const C = 100000 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <> -5000000000', 'const C = 100000 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 < -5000000000', 'const C = 100000 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <= -5000000000', 'const C = 100000 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 > -5000000000', 'const C = 100000 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 >= -5000000000', 'const C = 100000 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  T('expr 100000 + 9223372036854775807', 'const C = 100000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '99999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 - 9223372036854775807', 'const C = 100000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854675807');
-  T('expr 100000 * 9223372036854775807', 'const C = 100000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-100000');
+  T('expr 100000 + 9223372036854775807', 'const C = 100000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:39');
+  T('expr 100000 - 9223372036854775807', 'const C = 100000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854675807');
+  T('expr 100000 * 9223372036854775807', 'const C = 100000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:39');
   T('expr 100000 div 9223372036854775807', 'const C = 100000 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 100000 mod 9223372036854775807', 'const C = 100000 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
   T('expr 100000 and 9223372036854775807', 'const C = 100000 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 or 9223372036854775807', 'const C = 100000 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
+  T('expr 100000 or 9223372036854775807', 'const C = 100000 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
 end;
 procedure GenSec_ops_const_1300;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 100000 xor 9223372036854775807', 'const C = 100000 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854675807');
+  T('expr 100000 xor 9223372036854775807', 'const C = 100000 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854675807');
   T('expr 100000 = 9223372036854775807', 'const C = 100000 = 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <> 9223372036854775807', 'const C = 100000 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 < 9223372036854775807', 'const C = 100000 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1834,12 +1834,12 @@ begin
 end;
 procedure GenSec_ops_const_1325;
 begin
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 * -3', 'const C = 4000000000 * -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-12000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 div -3', 'const C = 4000000000 div -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1333333333');
+  T('expr 4000000000 * -3', 'const C = 4000000000 * -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-12000000000');
+  T('expr 4000000000 div -3', 'const C = 4000000000 div -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1333333333');
   T('expr 4000000000 mod -3', 'const C = 4000000000 mod -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
   T('expr 4000000000 and -3', 'const C = 4000000000 and -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 or -3', 'const C = 4000000000 or -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 xor -3', 'const C = 4000000000 xor -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4000000003');
+  T('expr 4000000000 or -3', 'const C = 4000000000 or -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
+  T('expr 4000000000 xor -3', 'const C = 4000000000 xor -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4000000003');
   T('expr 4000000000 shl -3', 'const C = 4000000000 shl -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 4000000000 shr -3', 'const C = 4000000000 shr -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
   T('expr 4000000000 = -3', 'const C = 4000000000 = -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1910,48 +1910,48 @@ begin
   T('expr 4000000000 <= 4000000000', 'const C = 4000000000 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 > 4000000000', 'const C = 4000000000 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 >= 4000000000', 'const C = 4000000000 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 + 5000000000', 'const C = 4000000000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 - 5000000000', 'const C = 4000000000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1000000000');
-  T('expr 4000000000 * 5000000000', 'const C = 4000000000 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '332398592');
+  T('expr 4000000000 + 5000000000', 'const C = 4000000000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9000000000');
+  T('expr 4000000000 - 5000000000', 'const C = 4000000000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1000000000');
+  T('expr 4000000000 * 5000000000', 'const C = 4000000000 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
   T('expr 4000000000 div 5000000000', 'const C = 4000000000 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 4000000000 mod 5000000000', 'const C = 4000000000 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
 end;
 procedure GenSec_ops_const_1400;
 begin
   T('expr 4000000000 and 5000000000', 'const C = 4000000000 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '704716800');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 or 5000000000', 'const C = 4000000000 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '8295283200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 xor 5000000000', 'const C = 4000000000 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7590566400');
+  T('expr 4000000000 or 5000000000', 'const C = 4000000000 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '8295283200');
+  T('expr 4000000000 xor 5000000000', 'const C = 4000000000 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7590566400');
   T('expr 4000000000 = 5000000000', 'const C = 4000000000 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 <> 5000000000', 'const C = 4000000000 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 < 5000000000', 'const C = 4000000000 < 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 <= 5000000000', 'const C = 4000000000 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 > 5000000000', 'const C = 4000000000 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 >= 5000000000', 'const C = 4000000000 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 + -5000000000', 'const C = 4000000000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 - -5000000000', 'const C = 4000000000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9000000000');
-  T('expr 4000000000 * -5000000000', 'const C = 4000000000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3962568704');
+  T('expr 4000000000 + -5000000000', 'const C = 4000000000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1000000000');
+  T('expr 4000000000 - -5000000000', 'const C = 4000000000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9000000000');
+  T('expr 4000000000 * -5000000000', 'const C = 4000000000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:35');
   T('expr 4000000000 div -5000000000', 'const C = 4000000000 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 4000000000 mod -5000000000', 'const C = 4000000000 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
   T('expr 4000000000 and -5000000000', 'const C = 4000000000 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3295283200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 or -5000000000', 'const C = 4000000000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4295283200');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 xor -5000000000', 'const C = 4000000000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-7590566400');
+  T('expr 4000000000 or -5000000000', 'const C = 4000000000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4295283200');
+  T('expr 4000000000 xor -5000000000', 'const C = 4000000000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-7590566400');
   T('expr 4000000000 = -5000000000', 'const C = 4000000000 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 <> -5000000000', 'const C = 4000000000 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 < -5000000000', 'const C = 4000000000 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 <= -5000000000', 'const C = 4000000000 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 > -5000000000', 'const C = 4000000000 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 >= -5000000000', 'const C = 4000000000 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-  T('expr 4000000000 + 9223372036854775807', 'const C = 4000000000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999999999');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 - 9223372036854775807', 'const C = 4000000000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372032854775807');
+  T('expr 4000000000 + 9223372036854775807', 'const C = 4000000000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
+  T('expr 4000000000 - 9223372036854775807', 'const C = 4000000000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372032854775807');
 end;
 procedure GenSec_ops_const_1425;
 begin
-  T('expr 4000000000 * 9223372036854775807', 'const C = 4000000000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '294967296');
+  T('expr 4000000000 * 9223372036854775807', 'const C = 4000000000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
   T('expr 4000000000 div 9223372036854775807', 'const C = 4000000000 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 4000000000 mod 9223372036854775807', 'const C = 4000000000 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
   T('expr 4000000000 and 9223372036854775807', 'const C = 4000000000 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 or 9223372036854775807', 'const C = 4000000000 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr 4000000000 xor 9223372036854775807', 'const C = 4000000000 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372032854775807');
+  T('expr 4000000000 or 9223372036854775807', 'const C = 4000000000 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
+  T('expr 4000000000 xor 9223372036854775807', 'const C = 4000000000 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372032854775807');
   T('expr 4000000000 = 9223372036854775807', 'const C = 4000000000 = 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 <> 9223372036854775807', 'const C = 4000000000 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 < 9223372036854775807', 'const C = 4000000000 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2423,7 +2423,7 @@ begin
   T('expr real 7 + 2', 'const C = 7 + 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '9');
   T('expr real 7 - 2', 'const C = 7 - 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '5');
   T('expr real 7 * 2', 'const C = 7 * 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '14');
-  K('BUG: DoPreCalc folds in the left operand''s type, the run time as IntResultType says: Byte(255) + Byte(7) gives 6'); T('expr real 7 / 2', 'const C = 7 / 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '3.5');
+  K('QUIRK: / of two integers divides as integers without PS_DELPHIDIV, in a constant too'); T('expr real 7 / 2', 'const C = 7 / 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '3.5');
   T('expr real 7 = 2', 'const C = 7 = 2;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr real 7 <> 2', 'const C = 7 <> 2;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr real 7 < 2', 'const C = 7 < 2;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -3425,8 +3425,8 @@ begin
   T('host UsAStr', 'begin' + #10 + 'RA(HUsAStr);' + #10 + 'end.', 'a:xy');
   T('host UsWStr', 'begin' + #10 + 'RW(HUsWStr);' + #10 + 'end.', 'w:xy');
   T('host UsUStr', 'begin' + #10 + 'RS(HUsUStr);' + #10 + 'end.', 'xy');
-  T('host not HIntU8', 'const C = not HIntU8;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '55');
-  T('host not expr HIntU8', 'begin' + #10 + 'RI(not HIntU8);' + #10 + 'end.', '55');
+  T('host not HIntU8', 'const C = not HIntU8;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-201');
+  T('host not expr HIntU8', 'begin' + #10 + 'RI(not HIntU8);' + #10 + 'end.', '-201');
   T('host minus HIntU8', 'const C = -HIntU8;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-200');
   T('host minus expr HIntU8', 'begin' + #10 + 'RI(-HIntU8);' + #10 + 'end.', '-200');
   T('host HIntU8 >= text', 'const C = HIntU8 >= ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -3553,8 +3553,8 @@ begin
   T('host HInt8 <= HIntU64w', 'begin' + #10 + 'RB(HInt8 <= HIntU64w);' + #10 + 'end.', 'T');
   T('host HInt8 > HIntU64w', 'begin' + #10 + 'RB(HInt8 > HIntU64w);' + #10 + 'end.', 'F');
   T('host HInt8 >= HIntU64w', 'begin' + #10 + 'RB(HInt8 >= HIntU64w);' + #10 + 'end.', 'F');
-  T('host not HIntU16', 'const C = not HIntU16;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5535');
-  T('host not expr HIntU16', 'begin' + #10 + 'RI(not HIntU16);' + #10 + 'end.', '5535');
+  T('host not HIntU16', 'const C = not HIntU16;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-60001');
+  T('host not expr HIntU16', 'begin' + #10 + 'RI(not HIntU16);' + #10 + 'end.', '-60001');
   T('host minus HIntU16', 'const C = -HIntU16;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-60000');
   T('host minus expr HIntU16', 'begin' + #10 + 'RI(-HIntU16);' + #10 + 'end.', '-60000');
   T('host HIntU16 >= text', 'const C = HIntU16 >= ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -6480,7 +6480,7 @@ begin
   T('host set op', 'begin' + #10 + 'RB(ob in (HSet + [ob])); RB(oa in (HSet - [oa])); RB(oc in (HSet * [oc]));' + #10 + 'end.', 'T,F,T');
   T('host set compare', 'begin' + #10 + 'RB(HSet = [oa, oc]); RB(HSet <> [oa]);' + #10 + 'end.', 'T,T');
   T('host mismatch', 'begin' + #10 + 'RS(HMismatch);' + #10 + 'end.', 'fine');
-  K('BUG: DoPreCalc folds in the left operand''s type instead of IntResultType: Byte(255) + Byte(7) gives 6'); T('host folding', 'begin' + #10 + 'RI(HIntU8 + HIntU8); RI(HInt8 - HIntU8); RI(HIntU16 * HIntU16); RI(HInt16 + HInt16);' + #10 + 'end.', '400,-205,3600000000,-60000');
+  T('host folding', 'begin' + #10 + 'RI(HIntU8 + HIntU8); RI(HInt8 - HIntU8); RI(HIntU16 * HIntU16); RI(HInt16 + HInt16);' + #10 + 'end.', '400,-205,3600000000,-60000');
 end;
 procedure GenSec_ops_const;
 begin

@@ -1045,9 +1045,21 @@ type
     Holder: Pointer;        // borrowed string reference (owned while borrowed)
   end;
   TPSPCharBorrowList = array of TPSPCharBorrowEntry;
+  { a var or out parameter of a method type: native code gets a TMethod, the script's slot is a routine number with
+    the method beside it }
+  PPSMethodBounce = ^TPSMethodBounce;
+  TPSMethodBounce = record
+    Current, Lent: TMethod;
+    Se: TPSExec;
+  end;
 
 procedure PSBorrowPCharOwnership(aType: TPSTypeRec; Dta: Pointer; var List: TPSPCharBorrowList);
 procedure PSReownPCharOwnership(var List: TPSPCharBorrowList);
+{ the elements of a var open array: native code gets them in place }
+procedure PSBorrowOpenArray(Arr: PPSVariantIFC; var List: TPSPCharBorrowList);
+{ a value of native layout into a variable of the script's: where native code has a plain pointer a P-Char's slot
+  owns its text; False when the copy failed }
+function PSCopyFromNative(Dest, Src: Pointer; aType: TPSTypeRec): Boolean;
 function NewTPSVariantRecordIFC(avar: PPSVariant; Fieldno: Longint): TPSVariantIFC;
 
 function NewTPSVariantIFC(avar: PPSVariant; varparam: boolean): TPSVariantIFC;
@@ -2794,6 +2806,13 @@ end;
 const
   RTTISize = sizeof(TPSVariant);
 
+{ the Boolean types are integers at the run time, told apart by the name they are exported under }
+function IsBooleanName(aType: TPSTypeRec): Boolean;
+begin
+  Result := (aType.ExportName = 'BOOLEAN') or (aType.ExportName = 'BYTEBOOL') or
+    (aType.ExportName = 'WORDBOOL') or (aType.ExportName = 'LONGBOOL');
+end;
+
 procedure InitializeVariant(p: Pointer; aType: TPSTypeRec);
 var
   t: TPSTypeRec;
@@ -2891,7 +2910,7 @@ var
   i: Longint;
 begin
   case aType.BaseType of
-    btString, {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, {$ENDIF}
+    btString, btAnsiString, {$IFNDEF PS_NOWIDESTRING} btUnicodeString, btWideString, {$ENDIF}
     {$IFNDEF PS_NOINTERFACES} btInterface, {$ENDIF} btArray, btPointer, btVariant:
       Result := True;
     btRecord:
@@ -3065,6 +3084,22 @@ begin
   end;
 end;
 
+procedure PSBorrowOpenArray(Arr: PPSVariantIFC; var List: TPSPCharBorrowList);
+var
+  i: Longint;
+  lType: TPSTypeRec;
+  lData: Pointer;
+begin
+  lType := TPSTypeRec_Array(Arr^.aType).ArrayType;
+  if not (lType.BaseType in [btPChar, btPAnsiChar, btRecord, btStaticArray{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]) then
+    Exit;
+  lData := Pointer(Arr^.Dta^);
+  for i := 0 to PSDynArrayGetLength(lData, Arr^.aType) - 1 do
+    PSBorrowPCharOwnership(lType, Pointer(IPointer(lData) + IPointer(Cardinal(i) * lType.RealSize)), List);
+end;
+
+function getMethodNo(P: TMethod; SE: TPSExec): Cardinal; forward;
+
 procedure PSReownPCharOwnership(var List: TPSPCharBorrowList);
 var
   i: Longint;
@@ -3073,6 +3108,20 @@ begin
   for i := 0 to Length(List) - 1 do
     with List[i] do
     begin
+      if BaseType = btProcPtr then
+      begin
+        { a method lent out: what native code left there, if it is another }
+        with PPSMethodBounce(Holder)^ do
+          if (Current.Code <> Lent.Code) or (Current.Data <> Lent.Data) then
+          begin
+            tbtu32(Slot^) := getMethodNo(Current, Se);
+            Pointer(Pointer(IPointer(Slot) + PointerSize)^) := Current.Data;
+            Pointer(Pointer(IPointer(Slot) + PointerSize2)^) := Current.Code;
+          end;
+        Dispose(PPSMethodBounce(Holder));
+        Holder := nil;
+        Continue;
+      end;
       if Pointer(Slot^) = Holder then
         // untouched by the callee: the slot silently keeps its reference
         Holder := nil
@@ -3344,6 +3393,42 @@ begin
     TPSAttributeType(FAttributeTypes[i]).Free;
   FAttributeTypes.Free;
   inherited;
+end;
+
+function CopyArrayContents(dest, src: Pointer; Len: Longint; aType: TPSTypeRec): Boolean; forward;
+
+function PSCopyFromNative(Dest, Src: Pointer; aType: TPSTypeRec): Boolean;
+var
+  i: Longint;
+begin
+  Result := True;
+  case aType.BaseType of
+    btPChar: tbtstring(Dest^) := tbtstring(TbtPChar(Src^));
+    btPAnsiChar: TbtAnsiString(Dest^) := TbtAnsiString(PAnsiChar(Src^));
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar: tbtunicodestring(Dest^) := tbtunicodestring(PWideChar(Src^));
+    {$ENDIF}
+    btRecord:
+      for i := 0 to TPSTypeRec_Record(aType).FieldTypes.Count - 1 do
+      begin
+        Result := PSCopyFromNative(Pointer(IPointer(Dest) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])),
+          Pointer(IPointer(Src) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])),
+          TPSTypeRec_Record(aType).FieldTypes[i]);
+        if not Result then
+          Exit;
+      end;
+    btStaticArray:
+      for i := 0 to TPSTypeRec_StaticArray(aType).Size - 1 do
+      begin
+        Result := PSCopyFromNative(Pointer(IPointer(Dest) + IPointer(Cardinal(i) * TPSTypeRec_Array(aType).ArrayType.RealSize)),
+          Pointer(IPointer(Src) + IPointer(Cardinal(i) * TPSTypeRec_Array(aType).ArrayType.RealSize)),
+          TPSTypeRec_Array(aType).ArrayType);
+        if not Result then
+          Exit;
+      end;
+  else
+    Result := CopyArrayContents(Dest, Src, 1, aType);
+  end;
 end;
 
 procedure TPSExec.ExceptionProc(proc, Position: Cardinal; Ex: TPSError; const s: tbtString; NewObject: TObject);
@@ -4955,6 +5040,15 @@ begin
   end;
   case aType.BaseType of
     btU8: Result := tbtchar(tbtu8(src^));
+    btS8: Result := tbtchar(Word(tbts8(src^)));
+    btU16, btS16: Result := tbtchar(tbtu16(src^));
+    btU32, btS32: Result := tbtchar(tbtu32(src^));
+    {$IFNDEF PS_NOINT64}
+    btS64: Result := tbtchar(tbtu32(src^));
+    {$ENDIF}
+    {$IFNDEF PS_NOUINT64}
+    btU64: Result := tbtchar(tbtu32(src^));
+    {$ENDIF}
     btChar: Result := tbtchar(Src^);
     btPchar: Result := tbtString(TbtPChar(src^));
     btAnsiChar: Result := tbtString(TbtAnsiChar(Src^));
@@ -4995,7 +5089,8 @@ begin
   end;
   case aType.BaseType of
     btU8: Result := chr(tbtu8(src^));
-    btU16: Result := widechar(src^);
+    btS8: Result := tbtWideString(WideChar(Word(tbts8(src^))));
+    btU16, btS16: Result := widechar(src^);
     btU32, btS32: Result := tbtWideString(WideChar(Word(tbtU32(Src^))));
     {$IFNDEF PS_NOINT64}
     btS64: Result := tbtWideString(WideChar(Word(tbtS64(Src^))));
@@ -5047,7 +5142,8 @@ begin
   end;
   case aType.BaseType of
     btU8: Result := chr(tbtu8(src^));
-    btU16: Result := widechar(src^);
+    btS8: Result := TbtUnicodeString(WideChar(Word(tbts8(src^))));
+    btU16, btS16: Result := widechar(src^);
     btU32, btS32: Result := TbtUnicodeString(WideChar(Word(tbtU32(Src^))));
     {$IFNDEF PS_NOINT64}
     btS64: Result := TbtUnicodeString(WideChar(Word(tbtS64(Src^))));
@@ -5475,7 +5571,6 @@ begin
 end;
 
 
-function CopyArrayContents(dest, src: Pointer; Len: Longint; aType: TPSTypeRec): Boolean; forward;
 
 function IsZeroBlock(p: Pointer; Size: Cardinal): Boolean;
 var
@@ -6276,10 +6371,32 @@ begin
           else
             Result := False;
         end;
-      btU8: tbtu8(Dest^) := PSGetUInt(Src, srctype);
-      btS8: tbts8(Dest^) := PSGetInt(Src, srctype);
-      btU16: tbtu16(Dest^) := PSGetUInt(Src, srctype);
-      btS16: tbts16(Dest^) := PSGetInt(Src, srctype);
+      btU8:
+        if srctype.BaseType <> btVariant then
+          tbtu8(Dest^) := PSGetUInt(Src, srctype)
+        else if IsBooleanName(desttype) then
+          { by its truth: 256 and 0.5 are True }
+          tbtu8(Dest^) := Ord(Boolean(Variant(Src^)))
+        else
+          { past the type it raises }
+          tbtu8(Dest^) := Variant(Src^);
+      btS8:
+        if srctype.BaseType <> btVariant then
+          tbts8(Dest^) := PSGetInt(Src, srctype)
+        else
+          tbts8(Dest^) := Variant(Src^);
+      btU16:
+        if srctype.BaseType <> btVariant then
+          tbtu16(Dest^) := PSGetUInt(Src, srctype)
+        else if IsBooleanName(desttype) then
+          tbtu16(Dest^) := Ord(Boolean(Variant(Src^)))
+        else
+          tbtu16(Dest^) := Variant(Src^);
+      btS16:
+        if srctype.BaseType <> btVariant then
+          tbts16(Dest^) := PSGetInt(Src, srctype)
+        else
+          tbts16(Dest^) := Variant(Src^);
       btProcPtr:
         begin
           if srctype.BaseType = btPointer then
@@ -8529,7 +8646,8 @@ begin
                   btSingle: tbtsingle(var1^) := tbtsingle(var1^) / tbtsingle(var2^);
                   btDouble: tbtsingle(var1^) := tbtsingle(var1^) / tbtdouble(var2^);
                   btExtended: tbtsingle(var1^) := tbtsingle(var1^) / tbtextended(var2^);
-                  btCurrency: tbtsingle(var1^) := tbtsingle(var1^) / tbtcurrency(var2^);
+                  { in Double: Delphi for Win64 scales the Currency by the Single nearest 0.0001 here }
+                  btCurrency: tbtsingle(var1^) := tbtsingle(var1^) / Double(tbtcurrency(var2^));
                   btVariant:  tbtsingle(var1^) := tbtsingle(var1^) /  Variant(var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
@@ -12797,6 +12915,10 @@ begin
     btS16        : Stack.SetInt(-1,Tbts16(arr.dta^)-1);    //SmallInt
     btU32        : Stack.SetInt(-1,Tbtu32(arr.dta^)-1);    //Cardinal/LongWord
     btS32        : Stack.SetInt(-1,Tbts32(arr.dta^)-1);    //Integer/LongInt
+    btAnsiChar   : Tbtu8(arr.dta^) := Byte(Tbtu8(arr.dta^)-1);
+    {$IF SizeOf(TbtChar) = 1}btChar: Tbtu8(arr.dta^) := Byte(Tbtu8(arr.dta^)-1);{$IFEND}
+    {$IF SizeOf(TbtChar) = 2}btChar: Tbtu16(arr.dta^) := Word(Tbtu16(arr.dta^)-1);{$IFEND}
+    {$IFNDEF PS_NOWIDESTRING}btWideChar: Tbtu16(arr.dta^) := Word(Tbtu16(arr.dta^)-1);{$ENDIF}
 {$IFNDEF PS_NOINT64}
     btS64        : Stack.SetInt64(-1,Tbts64(arr.dta^)-1);
 {$ENDIF}
@@ -12836,6 +12958,10 @@ begin
     btS16        : Stack.SetInt(-1,Tbts16(arr.dta^)+1);    //SmallInt
     btU32        : Stack.SetInt(-1,Tbtu32(arr.dta^)+1);    //Cardinal/LongWord
     btS32        : Stack.SetInt(-1,Tbts32(arr.dta^)+1);    //Integer/LongInt
+    btAnsiChar   : Tbtu8(arr.dta^) := Byte(Tbtu8(arr.dta^)+1);
+    {$IF SizeOf(TbtChar) = 1}btChar: Tbtu8(arr.dta^) := Byte(Tbtu8(arr.dta^)+1);{$IFEND}
+    {$IF SizeOf(TbtChar) = 2}btChar: Tbtu16(arr.dta^) := Word(Tbtu16(arr.dta^)+1);{$IFEND}
+    {$IFNDEF PS_NOWIDESTRING}btWideChar: Tbtu16(arr.dta^) := Word(Tbtu16(arr.dta^)+1);{$ENDIF}
 {$IFNDEF PS_NOINT64}
     btS64        : Stack.SetInt64(-1,Tbts64(arr.dta^)+1);
 {$ENDIF}
@@ -13133,14 +13259,22 @@ begin
     btArray: if not BuildArray(Pointer(Src^), TPSTypeRec_Array(aType).ArrayType, PSDynArrayGetLength(Pointer(src^), aType)) then begin result := false; exit; end;
     btStaticArray: if not BuildArray(Pointer(Src), TPSTypeRec_StaticArray(aType).ArrayType, TPSTypeRec_StaticArray(aType).Size) then begin result := false; exit; end;
     btU8:
-      if aType.ExportName = 'BOOLEAN' then
+      if IsBooleanName(aType) then
         Dest := boolean(tbtu8(Src^) <> 0)
       else
         Dest := tbtu8(Src^);
     btS8: Dest := tbts8(Src^);
-    btU16: Dest := tbtu16(Src^);
+    btU16:
+      if IsBooleanName(aType) then
+        Dest := boolean(tbtu16(Src^) <> 0)
+      else
+        Dest := tbtu16(Src^);
     btS16: Dest := tbts16(Src^);
-    btU32: Dest := {$IFDEF DELPHI6UP}tbtu32{$ELSE}tbts32{$ENDIF}(Src^);
+    btU32:
+      if IsBooleanName(aType) then
+        Dest := boolean(tbtu32(Src^) <> 0)
+      else
+        Dest := {$IFDEF DELPHI6UP}tbtu32{$ELSE}tbts32{$ENDIF}(Src^);
     btS32: Dest := tbts32(Src^);
     btSingle: Dest := tbtsingle(Src^);
     btCurrency: Dest:=tbtCurrency(Src^);
@@ -13468,7 +13602,11 @@ begin
   if v.FreeIt then // basetype = btPointer
   begin
     p := v^.Data;
-    if p = nil then Exit;
+    if p = nil then
+    begin
+      Dispose(V);
+      Exit;
+    end;
     if v.OrgVar.aType.BaseType = btStaticArray then
       datap := v.OrgVar.Dta
     else
@@ -13635,6 +13773,24 @@ begin
     Result.Data := Pointer(Pointer(IPointer(ProcPtr)+PointerSize)^);
     Result.Code := Pointer(Pointer(IPointer(ProcPtr)+PointerSize2)^);
   end;
+end;
+
+{ what a call layer passes for a var parameter of a method type; PSReownPCharOwnership gives it back }
+function PSBorrowMethod(Se: TPSExec; Dta: Pointer; var List: TPSPCharBorrowList): Pointer;
+var
+  lBounce: PPSMethodBounce;
+  n: Longint;
+begin
+  New(lBounce);
+  lBounce^.Current := ProcPtrToMethod(Se, Dta);
+  lBounce^.Lent := lBounce^.Current;
+  lBounce^.Se := Se;
+  n := Length(List);
+  SetLength(List, n + 1);
+  List[n].Slot := Dta;
+  List[n].BaseType := btProcPtr;
+  List[n].Holder := lBounce;
+  Result := @lBounce^.Current;
 end;
 
 {$IFNDEF FPC}
@@ -14482,8 +14638,7 @@ begin
     n2 := NewPPSVariantIFC(Stack[CurrStack + 1], True);
   end else n2 := nil;
   try
-    Caller.InnerfuseCall(FSelf, Pointer(Pointer(IPointer(FSelf^) + (Cardinal(p.Ext1) * Sizeof(Pointer)))^), cc, MyList, n2);
-    result := true;
+    result := Caller.InnerfuseCall(FSelf, Pointer(Pointer(IPointer(FSelf^) + (Cardinal(p.Ext1) * Sizeof(Pointer)))^), cc, MyList, n2);
   finally
     DisposePPSVariantIFC(n2);
     DisposePPSVariantIFCList(MyList);
@@ -14644,7 +14799,10 @@ begin
         btDouble: SetFloatProp(TObject(FSelf), p.Ext1, tbtdouble(n.Dta^));
         btExtended: SetFloatProp(TObject(FSelf), p.Ext1, tbtextended(n.Dta^));
         btString: SetStrProp(TObject(FSelf), p.Ext1, string(tbtString(n.Dta^)));
-        btPChar: SetStrProp(TObject(FSelf), p.Ext1, string(pansichar(n.Dta^)));
+        btPChar: SetStrProp(TObject(FSelf), p.Ext1, string(TbtPChar(n.Dta^)));
+        btAnsiString: SetStrProp(TObject(FSelf), p.Ext1, string(TbtAnsiString(n.Dta^)));
+        btPAnsiChar: SetStrProp(TObject(FSelf), p.Ext1, string(PAnsiChar(n.Dta^)));
+        btCurrency: SetFloatProp(TObject(FSelf), p.Ext1, tbtcurrency(n.Dta^));
         btClass: SetOrdProp(TObject(FSelf), P.Ext1, IPointer(n.Dta^));
     {$IFDEF DELPHI6UP}
 {$IFNDEF PS_NOWIDESTRING}
@@ -14729,7 +14887,9 @@ begin
         btSingle: tbtsingle(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
         btDouble: tbtdouble(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
         btExtended: tbtextended(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
-        btString: tbtString(n.Dta^) := tbtString(GetStrProp(TObject(FSelf), p.Ext1));
+        btString, btPChar: tbtString(n.Dta^) := tbtString(GetStrProp(TObject(FSelf), p.Ext1));
+        btAnsiString, btPAnsiChar: TbtAnsiString(n.Dta^) := TbtAnsiString(GetStrProp(TObject(FSelf), p.Ext1));
+        btCurrency: tbtcurrency(n.Dta^) := GetFloatProp(TObject(FSelf), p.Ext1);
         btClass: IPointer(n.dta^) := GetOrdProp(TObject(FSelf), p.Ext1);
     {$IFDEF DELPHI6UP}
 {$IFNDEF PS_NOWIDESTRING}
@@ -15851,7 +16011,7 @@ end;
   exception) }
 procedure CopyNativeParameter(aDest, aSrc: Pointer; aType: TPSTypeRec; var aCopied: Boolean);
 begin
-  if not CopyArrayContents(aDest, aSrc, 1, aType) then
+  if not PSCopyFromNative(aDest, aSrc, aType) then
     aCopied := False;
 end;
 
