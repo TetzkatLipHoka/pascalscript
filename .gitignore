@@ -62,3 +62,4 @@
 __history/
 __recovery/
 *.~*
+__pycache__/
