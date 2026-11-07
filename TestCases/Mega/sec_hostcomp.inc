@@ -1715,16 +1715,20 @@ begin
   end;
 end;
 
+var
+  HC_TypesWhich: Integer = 0;
+
 function HC_TypesOnly(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
 begin
-  { a type another import would have declared is declared here }
+  { a type another import would have declared is declared here, whichever comes alone }
   Result := Name = 'SYSTEM';
   if not Result then
     Exit;
   SIRegister_Std(Sender);
-  SIRegister_Classes_TypesAndConsts(Sender);
-  SIRegister_Controls_TypesAndConsts(Sender);
-  SIRegister_Forms_TypesAndConsts(Sender);
+  case HC_TypesWhich of
+    0: SIRegister_Controls_TypesAndConsts(Sender);
+    1: SIRegister_Forms_TypesAndConsts(Sender);
+  end;
 end;
 
 procedure HC_TypesAlone;
@@ -1734,7 +1738,16 @@ begin
   C := TPSPascalCompiler.Create;
   try
     C.OnUses := HC_TypesOnly;
+    HC_TypesWhich := 0;
     RB(C.Compile('var h: HWND; d: HDC; t: THandle; begin end.'));
+  finally
+    C.Free;
+  end;
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := HC_TypesOnly;
+    HC_TypesWhich := 1;
+    RB(C.Compile('var h: HWND; c: THelpContext; begin end.'));
   finally
     C.Free;
   end;
@@ -3097,7 +3110,7 @@ begin
   P('plugin: uPSComponent_DB', HC_DBPlugin, 'F,T,0,0,T');
   P('plugin: uPSComponent_COM', HC_ComPlugin, 'F,T,0,no object,T');
   P('plugin: uPSI_Dialogs, uPSI_IniFiles, uPSI_Registry', HC_ImportPlugins, 'T,1,[Hint] (1:21): Variable ''I'' never used,t,key,T');
-  P('import: the types of the controls and forms alone', HC_TypesAlone, 'T');
+  P('import: the types of the controls and forms alone', HC_TypesAlone, 'T,T');
   P('plugin: the old names', HC_Aliases, 'T,T,T,T,T,T,T,T,T,T,T');
   { TPSScriptDebugger }
   P('debugger: the breakpoint list', HC_BreakList, '0,F,3,T,F,F,main,4,T,3,2,F,0');

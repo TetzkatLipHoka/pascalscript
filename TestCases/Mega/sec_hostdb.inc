@@ -1164,7 +1164,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TFMTBCDField(d.FieldByName('FB'));
     try
-      o.Precision := 5; RI(o.Precision);
+      RI(o.Precision); o.Precision := 5; RI(o.Precision);
     except
       RN('!');
     end;
@@ -1244,7 +1244,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName('BC'));
     try
-      o.Precision := 5; RI(o.Precision);
+      RI(o.Precision); o.Precision := 5; RI(o.Precision);
     except
       RN('!');
     end;
@@ -1388,7 +1388,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TFloatField(d.FieldByName('QTY'));
     try
-      o.Precision := 5; RI(o.Precision);
+      RI(o.Precision); o.Precision := 5; RI(o.Precision);
     except
       RN('!');
     end;
@@ -2158,7 +2158,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.CustomConstraint := 'abc'; RS(o.CustomConstraint); o.CustomConstraint := ''; RS(o.CustomConstraint);
+      RS(o.CustomConstraint); o.CustomConstraint := 'abc'; RS(o.CustomConstraint); o.CustomConstraint := ''; RS(o.CustomConstraint);
     except
       RN('!');
     end;
@@ -2174,7 +2174,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.ConstraintErrorMessage := 'abc'; RS(o.ConstraintErrorMessage); o.ConstraintErrorMessage := ''; RS(o.ConstraintErrorMessage);
+      RS(o.ConstraintErrorMessage); o.ConstraintErrorMessage := 'abc'; RS(o.ConstraintErrorMessage); o.ConstraintErrorMessage := ''; RS(o.ConstraintErrorMessage);
     except
       RN('!');
     end;
@@ -2190,7 +2190,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.DefaultExpression := 'abc'; RS(o.DefaultExpression); o.DefaultExpression := ''; RS(o.DefaultExpression);
+      RS(o.DefaultExpression); o.DefaultExpression := 'abc'; RS(o.DefaultExpression); o.DefaultExpression := ''; RS(o.DefaultExpression);
     except
       RN('!');
     end;
@@ -2206,7 +2206,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.DisplayLabel := 'abc'; RS(o.DisplayLabel); o.DisplayLabel := ''; RS(o.DisplayLabel);
+      RS(o.DisplayLabel); o.DisplayLabel := 'abc'; RS(o.DisplayLabel); o.DisplayLabel := ''; RS(o.DisplayLabel);
     except
       RN('!');
     end;
@@ -2302,7 +2302,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.ImportedConstraint := 'abc'; RS(o.ImportedConstraint); o.ImportedConstraint := ''; RS(o.ImportedConstraint);
+      RS(o.ImportedConstraint); o.ImportedConstraint := 'abc'; RS(o.ImportedConstraint); o.ImportedConstraint := ''; RS(o.ImportedConstraint);
     except
       RN('!');
     end;
@@ -2334,7 +2334,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.LookupKeyFields := 'abc'; RS(o.LookupKeyFields); o.LookupKeyFields := ''; RS(o.LookupKeyFields);
+      RS(o.LookupKeyFields); o.LookupKeyFields := 'abc'; RS(o.LookupKeyFields); o.LookupKeyFields := ''; RS(o.LookupKeyFields);
     except
       RN('!');
     end;
@@ -2350,7 +2350,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.LookupResultField := 'abc'; RS(o.LookupResultField); o.LookupResultField := ''; RS(o.LookupResultField);
+      RS(o.LookupResultField); o.LookupResultField := 'abc'; RS(o.LookupResultField); o.LookupResultField := ''; RS(o.LookupResultField);
     except
       RN('!');
     end;
@@ -2366,7 +2366,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.KeyFields := 'abc'; RS(o.KeyFields); o.KeyFields := ''; RS(o.KeyFields);
+      RS(o.KeyFields); o.KeyFields := 'abc'; RS(o.KeyFields); o.KeyFields := ''; RS(o.KeyFields);
     except
       RN('!');
     end;
@@ -2382,7 +2382,7 @@ begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False; RB(o.LookupCache);
+      RB(o.LookupCache); o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False; RB(o.LookupCache);
     except
       RN('!');
     end;
@@ -2606,7 +2606,7 @@ begin
     try
       d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;
     try
-      o.CaseInsFields := 'abc'; RS(o.CaseInsFields); o.CaseInsFields := ''; RS(o.CaseInsFields);
+      RS(o.CaseInsFields); o.CaseInsFields := 'abc'; RS(o.CaseInsFields); o.CaseInsFields := ''; RS(o.CaseInsFields);
     except
       RN('!');
     end;
@@ -2622,7 +2622,7 @@ begin
     try
       d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;
     try
-      o.DescFields := 'abc'; RS(o.DescFields); o.DescFields := ''; RS(o.DescFields);
+      RS(o.DescFields); o.DescFields := 'abc'; RS(o.DescFields); o.DescFields := ''; RS(o.DescFields);
     except
       RN('!');
     end;
@@ -2638,7 +2638,7 @@ begin
     try
       d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;
     try
-      o.Expression := 'abc'; RS(o.Expression); o.Expression := ''; RS(o.Expression);
+      RS(o.Expression); o.Expression := 'abc'; RS(o.Expression); o.Expression := ''; RS(o.Expression);
     except
       RN('!');
     end;
@@ -2654,7 +2654,7 @@ begin
     try
       d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;
     try
-      o.Fields := 'abc'; RS(o.Fields); o.Fields := ''; RS(o.Fields);
+      RS(o.Fields); o.Fields := 'abc'; RS(o.Fields); o.Fields := ''; RS(o.Fields);
     except
       RN('!');
     end;
@@ -2686,7 +2686,7 @@ begin
     try
       d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;
     try
-      o.Source := 'abc'; RS(o.Source); o.Source := ''; RS(o.Source);
+      RS(o.Source); o.Source := 'abc'; RS(o.Source); o.Source := ''; RS(o.Source);
     except
       RN('!');
     end;
@@ -2702,7 +2702,7 @@ begin
     try
       d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;
     try
-      o.GroupingLevel := 7; RI(o.GroupingLevel);
+      RI(o.GroupingLevel); o.GroupingLevel := 7; RI(o.GroupingLevel);
     except
       RN('!');
     end;
@@ -3465,12 +3465,12 @@ end;
 
 { T: TField.lookup keys() }
 procedure HBP_216;
-var o: TField; d: TDataSet; 
+var o: TField; d: TDataSet; x: TField; 
 begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      RS(o.LookupKeyFields); o.LookupKeyFields := 'ID'; RS(o.LookupKeyFields); RS(o.LookupResultField); o.LookupResultField := 'NAME'; RS(o.LookupResultField); RS(o.KeyFields); o.KeyFields := 'ID'; RS(o.KeyFields);
+      x := TStringField.Create(nil); RS(x.LookupKeyFields); x.LookupKeyFields := 'ID'; RS(x.LookupKeyFields); RS(x.LookupResultField); x.LookupResultField := 'NAME'; RS(x.LookupResultField); RS(x.KeyFields); x.KeyFields := 'ID'; RS(x.KeyFields); x.Free;
     except
       RN('!');
     end;
@@ -4206,7 +4206,8 @@ begin
   B('TFMTBCDField.MinValue', HBP_71, 'var o: TFMTBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TFMTBCDField(d.FieldByName(''FB''));' + #10 + '    try' + #10 +
     '      o.MinValue := ''1''; RS(o.MinValue);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TFMTBCDField.Precision', HBP_72, 'var o: TFMTBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TFMTBCDField(d.FieldByName(''FB''));' + #10 + '    try' + #10 +
-    '      o.Precision := 5; RI(o.Precision);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RI(o.Precision); o.Precision := 5; RI(o.Precision);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 +
+    'end.');
   B('TBCDField.Value', HBP_73, 'var o: TBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName(''BC''));' + #10 + '    try' + #10 +
     '      RF(o.Value); o.Value := 2.5; RF(o.Value);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TBCDField.Currency', HBP_74, 'var o: TBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName(''BC''));' + #10 + '    try' + #10 +
@@ -4221,7 +4222,8 @@ begin
   B('TBCDField.MinValue', HBP_76, 'var o: TBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName(''BC''));' + #10 + '    try' + #10 +
     '      o.MinValue := 0.5; RF(o.MinValue);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TBCDField.Precision', HBP_77, 'var o: TBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName(''BC''));' + #10 + '    try' + #10 +
-    '      o.Precision := 5; RI(o.Precision);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RI(o.Precision); o.Precision := 5; RI(o.Precision);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 +
+    'end.');
   B('TDateTimeField.Value', HBP_78, 'var o: TDateTimeField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TDateTimeField(d.FieldByName(''WHN''));' + #10 + '    try' + #10 +
     '      RF(o.Value); o.Value := 36526.5; RF(o.Value);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TDateTimeField.DisplayFormat', HBP_79, 'var o: TDateTimeField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TDateTimeField(d.FieldByName(''WHN''));' + #10 + '    try' + #10 +
@@ -4242,7 +4244,8 @@ begin
   B('TFloatField.MinValue', HBP_85, 'var o: TFloatField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TFloatField(d.FieldByName(''QTY''));' + #10 + '    try' + #10 +
     '      o.MinValue := 0.5; RF(o.MinValue);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TFloatField.Precision', HBP_86, 'var o: TFloatField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TFloatField(d.FieldByName(''QTY''));' + #10 + '    try' + #10 +
-    '      o.Precision := 5; RI(o.Precision);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RI(o.Precision); o.Precision := 5; RI(o.Precision);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 +
+    'end.');
   B('TLargeintField.AsLargeInt', HBP_87, 'var o: TLargeintField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TLargeintField(d.FieldByName(''BIG''));' + #10 + '    try' + #10 +
     '      RI(o.AsLargeInt); o.AsLargeInt := 7000000000; RI(o.AsLargeInt);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' +
     #10 + 'end.');
@@ -4368,17 +4371,17 @@ begin
     '      o.AutoGenerateValue := arDefault; RI(Ord(o.AutoGenerateValue));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' +
     #10 + 'end.');
   B('TField.CustomConstraint', HBP_134, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.CustomConstraint := ''abc''; RS(o.CustomConstraint); o.CustomConstraint := ''''; RS(o.CustomConstraint);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
-    #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
-  B('TField.ConstraintErrorMessage', HBP_135, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.ConstraintErrorMessage := ''abc''; RS(o.ConstraintErrorMessage); o.ConstraintErrorMessage := ''''; RS(o.ConstraintErrorMessage);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '      RS(o.CustomConstraint); o.CustomConstraint := ''abc''; RS(o.CustomConstraint); o.CustomConstraint := ''''; RS(o.CustomConstraint);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+  B('TField.ConstraintErrorMessage', HBP_135, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
+    '      RS(o.ConstraintErrorMessage); o.ConstraintErrorMessage := ''abc''; RS(o.ConstraintErrorMessage); o.ConstraintErrorMessage := ''''; RS(o.ConstraintErrorMessage);' + #10 + '    except' + #10 +
+    '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.DefaultExpression', HBP_136, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.DefaultExpression := ''abc''; RS(o.DefaultExpression); o.DefaultExpression := ''''; RS(o.DefaultExpression);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
-    '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RS(o.DefaultExpression); o.DefaultExpression := ''abc''; RS(o.DefaultExpression); o.DefaultExpression := ''''; RS(o.DefaultExpression);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.DisplayLabel', HBP_137, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.DisplayLabel := ''abc''; RS(o.DisplayLabel); o.DisplayLabel := ''''; RS(o.DisplayLabel);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
-    '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RS(o.DisplayLabel); o.DisplayLabel := ''abc''; RS(o.DisplayLabel); o.DisplayLabel := ''''; RS(o.DisplayLabel);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
+    '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.DisplayWidth', HBP_138, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RI(o.DisplayWidth); o.DisplayWidth := 7; RI(o.DisplayWidth);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' +
     #10 + 'end.');
@@ -4391,23 +4394,23 @@ begin
   B('TField.Index', HBP_142, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RI(o.Index); o.Index := 0; RI(o.Index);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.ImportedConstraint', HBP_143, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.ImportedConstraint := ''abc''; RS(o.ImportedConstraint); o.ImportedConstraint := ''''; RS(o.ImportedConstraint);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
-    '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RS(o.ImportedConstraint); o.ImportedConstraint := ''abc''; RS(o.ImportedConstraint); o.ImportedConstraint := ''''; RS(o.ImportedConstraint);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.LookupDataSet', HBP_144, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RB(o.LookupDataSet = nil); o.LookupDataSet := nil; RB(o.LookupDataSet = nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' +
     #10 + '    end;' + #10 + 'end.');
   B('TField.LookupKeyFields', HBP_145, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.LookupKeyFields := ''abc''; RS(o.LookupKeyFields); o.LookupKeyFields := ''''; RS(o.LookupKeyFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
-    #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RS(o.LookupKeyFields); o.LookupKeyFields := ''abc''; RS(o.LookupKeyFields); o.LookupKeyFields := ''''; RS(o.LookupKeyFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
+    #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.LookupResultField', HBP_146, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.LookupResultField := ''abc''; RS(o.LookupResultField); o.LookupResultField := ''''; RS(o.LookupResultField);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
-    '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RS(o.LookupResultField); o.LookupResultField := ''abc''; RS(o.LookupResultField); o.LookupResultField := ''''; RS(o.LookupResultField);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.KeyFields', HBP_147, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.KeyFields := ''abc''; RS(o.KeyFields); o.KeyFields := ''''; RS(o.KeyFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' +
-    #10 + '    end;' + #10 + 'end.');
-  B('TField.LookupCache', HBP_148, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False; RB(o.LookupCache);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      RS(o.KeyFields); o.KeyFields := ''abc''; RS(o.KeyFields); o.KeyFields := ''''; RS(o.KeyFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+  B('TField.LookupCache', HBP_148, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
+    '      RB(o.LookupCache); o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False; RB(o.LookupCache);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
+    #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.Origin', HBP_149, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      o.Origin := ''T1''; RS(o.Origin);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
 end;
@@ -4446,26 +4449,26 @@ begin
     '      o.Fields := ''ID''; RS(o.FieldExpression);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free; d.Free;' + #10 + '    end;' + #10 +
     'end.');
   B('TIndexDef.CaseInsFields', HBP_162, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      o.CaseInsFields := ''abc''; RS(o.CaseInsFields); o.CaseInsFields := ''''; RS(o.CaseInsFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
-    '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      RS(o.CaseInsFields); o.CaseInsFields := ''abc''; RS(o.CaseInsFields); o.CaseInsFields := ''''; RS(o.CaseInsFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
+    '    finally' + #10 + '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.DescFields', HBP_163, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      o.DescFields := ''abc''; RS(o.DescFields); o.DescFields := ''''; RS(o.DescFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      RS(o.DescFields); o.DescFields := ''abc''; RS(o.DescFields); o.DescFields := ''''; RS(o.DescFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.Expression', HBP_164, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      o.Expression := ''abc''; RS(o.Expression); o.Expression := ''''; RS(o.Expression);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      RS(o.Expression); o.Expression := ''abc''; RS(o.Expression); o.Expression := ''''; RS(o.Expression);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.Fields', HBP_165, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      o.Fields := ''abc''; RS(o.Fields); o.Fields := ''''; RS(o.Fields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free; d.Free;' + #10 +
-    '    end;' + #10 + 'end.');
+    '      RS(o.Fields); o.Fields := ''abc''; RS(o.Fields); o.Fields := ''''; RS(o.Fields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.Options', HBP_166, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
     '      o.Options := ixUnique; RB((o.Options and ixUnique) <> 0); RB((o.Options and ixPrimary) <> 0);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.Source', HBP_167, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      o.Source := ''abc''; RS(o.Source); o.Source := ''''; RS(o.Source);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free; d.Free;' + #10 +
-    '    end;' + #10 + 'end.');
+    '      RS(o.Source); o.Source := ''abc''; RS(o.Source); o.Source := ''''; RS(o.Source);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.GroupingLevel', HBP_168, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      o.GroupingLevel := 7; RI(o.GroupingLevel);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free; d.Free;' + #10 + '    end;' + #10 +
-    'end.');
+    '      RI(o.GroupingLevel); o.GroupingLevel := 7; RI(o.GroupingLevel);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free; d.Free;' + #10 +
+    '    end;' + #10 + 'end.');
   B('TFieldDefs.HiddenFields', HBP_169, 'var o: TFieldDefs; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; o := d.FieldDefs;' + #10 + '    try' + #10 +
     '      o.HiddenFields := True; RB(o.HiddenFields); o.HiddenFields := False; RB(o.HiddenFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4591,9 +4594,10 @@ begin
     '      x := TStringField.Create(nil); x.FieldName := ''NN''; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(' +
     'x.DisplayName); RB(x.CanModify); try RS(x.AsString); except RN(''no data set''); end; x.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
-  B('TField.lookup keys()', HBP_216, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      RS(o.LookupKeyFields); o.LookupKeyFields := ''ID''; RS(o.LookupKeyFields); RS(o.LookupResultField); o.LookupResultField := ''NAME''; RS(o.LookupResultField); RS(o.KeyFields);' +
-    ' o.KeyFields := ''ID''; RS(o.KeyFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+  B('TField.lookup keys()', HBP_216, 'var o: TField; d: TDataSet; x: TField; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
+    '      x := TStringField.Create(nil); RS(x.LookupKeyFields); x.LookupKeyFields := ''ID''; RS(x.LookupKeyFields); RS(x.LookupResultField); x.LookupResultField := ''NAME''; RS(x.Looku' +
+    'pResultField); RS(x.KeyFields); x.KeyFields := ''ID''; RS(x.KeyFields); x.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 +
+    '    end;' + #10 + 'end.');
   B('TField.lookup cache()', HBP_217, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RB(o.LookupCache); o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4792,6 +4796,7 @@ begin
   TE('TField.OnSetText', 'var o: TDataSet; f: TField; e: TFieldSetTextEvent;' + #10 + 'procedure H(Sender: TField; const Text: string);' + #10 + 'begin' + #10 + '  Sender.AsString := Text + ''!'';' + #10 + 'end;' + #10 + 'begin' +
     #10 + '  o := HVDSOpen;' + #10 + '  f := o.FieldByName(''NAME'');' + #10 + '  f.OnSetText := @H;' + #10 + '  e := f.OnSetText;' + #10 + '  f.OnSetText := e;' + #10 + '  o.Edit;' + #10 +
     '  f.Text := ''abc'';' + #10 + '  RS(f.AsString);' + #10 + '  o.Cancel;' + #10 + '  f.OnSetText := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'abc!');
+  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TCollectionItemClass, uPSC_classes.pas'); HV_Declared('TCollection.ItemClass', 'var o: TCollection; begin if o.ItemClass = nil then o := nil; end.');
   K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBCD, uPSC_DB.pas'); HV_Declared('TField.AsBCD', 'var o: TField; begin o.AsBCD := o.AsBCD; end.');
   K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBCD, uPSC_DB.pas:419'); HV_Declared('TFMTBCDField.Value', 'var o: TFMTBCDField; x: TBCD; begin x := o.Value; end.');
   K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBCD, uPSC_DB.pas'); HV_Declared('TParam.AsFMTBCD', 'var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end.');

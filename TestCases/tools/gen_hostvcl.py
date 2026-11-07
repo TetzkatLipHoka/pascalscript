@@ -565,16 +565,16 @@ def stmts_for(cls, prop, typ, access, types):
         return None  # indexed: only by override
     if t in BOOL:
         if wr:
-            return f"o.{p} := True; RB(o.{p}); o.{p} := False; RB(o.{p});", ''
+            return f"RB(o.{p}); o.{p} := True; RB(o.{p}); o.{p} := False; RB(o.{p});", ''
         return f"RB(o.{p});", ''
     if t in STR:
         if wr:
-            return f"o.{p} := 'abc'; RS(o.{p}); o.{p} := ''; RS(o.{p});", ''
+            return f"RS(o.{p}); o.{p} := 'abc'; RS(o.{p}); o.{p} := ''; RS(o.{p});", ''
         return f"RS(o.{p});", ''
     if t in INT:
         if wr:
             v = INT_VALUE.get(prop, '7')
-            return f"o.{p} := {v}; RI(o.{p});", ''
+            return f"RI(o.{p}); o.{p} := {v}; RI(o.{p});", ''
         return f"RI(o.{p});", ''
     if t in HANDLE:
         return f"RB(o.{p} <> 0);", ''
@@ -586,7 +586,7 @@ def stmts_for(cls, prop, typ, access, types):
         if ds.startswith('('):
             mem = [x.strip() for x in ds.strip('()').split(',') if x.strip()]
             if wr and len(mem) > 1:
-                return f"o.{p} := {mem[1]}; RI(Ord(o.{p})); o.{p} := {mem[0]}; RI(Ord(o.{p}));", ''
+                return f"RI(Ord(o.{p})); o.{p} := {mem[1]}; RI(Ord(o.{p})); o.{p} := {mem[0]}; RI(Ord(o.{p}));", ''
             return f"RI(Ord(o.{p}));", ''
         low = ds.lower()
         if low.startswith('set of'):
@@ -820,6 +820,9 @@ CLASSES = [
     ('TBits', 'past the size', "RB(o.Bits[50]); RN('read');"),
     # the streams
     ('TMemoryStream', 'Position, Size, Seek', "o.Size := 10; RI(o.Size); o.Position := 3; RI(o.Position); RI(o.Seek(1, 1)); RI(o.Seek(0, 2)); RI(o.Seek(-2, 2)); RI(o.Seek(2, 0));"),
+    ('TMemoryStream', 'WriteBuffer, ReadBuffer', "s := 'abc'; n := Length(s) * HVCharSize; o.WriteBuffer({{s~s[1]}}, n); RI(o.Size div HVCharSize); o.Position := 0; SetLength(t, 3); o.ReadBuffer({{t~t[1]}}, n); RS(t);|s, t: string; n: Integer;"),
+    ('TMemoryStream', 'Write, Read', "s := 'abc'; n := Length(s) * HVCharSize; RI(o.Write({{s~s[1]}}, n) div HVCharSize); o.Position := 0; SetLength(t, 3); RI(o.Read({{t~t[1]}}, n) div HVCharSize); RS(t); RI(o.Read({{t~t[1]}}, n));|s, t: string; n: Integer;"),
+    ('TMemoryStream', 'ReadBuffer past the end', "SetLength(t, 3); o.ReadBuffer({{t~t[1]}}, 1); RN('read');|t: string;"),
     ('TMemoryStream', 'SetSize, Clear', "o.SetSize(5); RI(o.Size); o.Clear; RI(o.Size); RI(o.Position);"),
     ('TMemoryStream', 'CopyFrom, SaveToStream, LoadFromStream', "x := TStringStream.Create('abcd'); RI(o.CopyFrom(x, 0)); RI(o.Size); y := TMemoryStream.Create; o.SaveToStream(y); RI(y.Size); y.Size := 2; o.LoadFromStream(y); RI(o.Size); y.Free; x.Free;|x: TStringStream; y: TMemoryStream;"),
     ('TStringStream', 'Create, Size', "x := TStringStream.Create('abc'); RB(x.Size > 0); x.Free;|x: TStringStream;"),
@@ -835,7 +838,8 @@ CLASSES = [
     ('TCollectionItem', 'Collection, Index, ID, DisplayName', "RB(o.Collection = c); y := c.Add; RI(o.Index); RI(y.Index); y.Index := 0; RI(y.Index); RI(o.ID); RB(y.ID <> o.ID); RS(o.DisplayName); o.DisplayName := 'd1'; RS(o.DisplayName); o.Collection := nil; RB(o.Collection = nil); RI(c.Count); o.Collection := c; RI(c.Count);|y: TCollectionItem;"),
     ('TCollectionItem', 'Create of the collection', "y := TParam.Create(c); RI(c.Count); RB(y.Collection = c);|y: TCollectionItem;"),
     # TObject, TPersistent, TComponent
-    ('TComponent', 'Owner, Components, ComponentCount, ComponentIndex', "x := TComponent.Create(o); x.Name := 'C1'; RB(x.Owner = o); RI(o.ComponentCount); RB(o.Components[0] = x); RB(o.Components[1] = nil); RI(x.ComponentIndex); y := TComponent.Create(o); y.ComponentIndex := 0; RI(y.ComponentIndex); RI(x.ComponentIndex);|x, y: TComponent;"),
+    ('TComponent', 'Owner, Components, ComponentCount, ComponentIndex', "x := TComponent.Create(o); x.Name := 'C1'; RB(x.Owner = o); RI(o.ComponentCount); RB(o.Components[0] = x); RI(x.ComponentIndex); y := TComponent.Create(o); y.ComponentIndex := 0; RI(y.ComponentIndex); RI(x.ComponentIndex);|x, y: TComponent;"),
+    ('TComponent', 'Components past the end', "RB(o.Components[1] = nil); RN('read');"),
     ('TComponent', 'Name, Tag, DesignInfo', "o.Name := 'N1'; RS(o.Name); o.Name := ''; RS(o.Name); o.Tag := 7; RI(o.Tag); o.DesignInfo := 8; RI(o.DesignInfo);"),
     ('TComponent', 'a name that is no identifier', "o.Name := '1 2'; RN('named');"),
     ('TComponent', 'ComponentState', "RB(csLoading in o.ComponentState);"),
@@ -1118,7 +1122,7 @@ DB_OVERRIDE = {
     'TFloatField.Currency': "o.Currency := True; RB(o.Currency); o.Currency := False; RB(o.Currency);",
     'TFloatField.MaxValue': "o.MaxValue := 2.5; RF(o.MaxValue);",
     'TFloatField.MinValue': "o.MinValue := 0.5; RF(o.MinValue);",
-    'TFloatField.Precision': "o.Precision := 5; RI(o.Precision);",
+    'TFloatField.Precision': "RI(o.Precision); o.Precision := 5; RI(o.Precision);",
     'TBooleanField.Value': "RB(o.Value); o.Value := False; RB(o.Value);",
     'TBooleanField.DisplayValues': "o.DisplayValues := 'yes;no'; RS(o.DisplayValues); RS(o.DisplayText);",
     'TDateTimeField.Value': "RF(o.Value); o.Value := 36526.5; RF(o.Value);",
@@ -1127,12 +1131,12 @@ DB_OVERRIDE = {
     'TBCDField.Currency': "o.Currency := True; RB(o.Currency); o.Currency := False; RB(o.Currency);",
     'TBCDField.MaxValue': "o.MaxValue := 2.5; RF(o.MaxValue);",
     'TBCDField.MinValue': "o.MinValue := 0.5; RF(o.MinValue);",
-    'TBCDField.Precision': "o.Precision := 5; RI(o.Precision);",
+    'TBCDField.Precision': "RI(o.Precision); o.Precision := 5; RI(o.Precision);",
     'TFMTBCDField.Value': None,
     'TFMTBCDField.Currency': "o.Currency := True; RB(o.Currency); o.Currency := False; RB(o.Currency);",
     'TFMTBCDField.MaxValue': "o.MaxValue := '9'; RS(o.MaxValue);",
     'TFMTBCDField.MinValue': "o.MinValue := '1'; RS(o.MinValue);",
-    'TFMTBCDField.Precision': "o.Precision := 5; RI(o.Precision);",
+    'TFMTBCDField.Precision': "RI(o.Precision); o.Precision := 5; RI(o.Precision);",
     'TBlobField.BlobSize': "RI(o.BlobSize);",
     'TBlobField.Modified': "RB(o.Modified); o.Modified := True; RB(o.Modified); o.Modified := False; RB(o.Modified);",
     'TBlobField.Value': "{{RS(o.Value); o.Value := 'blobby'; RS(o.Value);~RS(o.AsString); o.AsString := 'blobby'; RS(o.AsString);}} RI(o.BlobSize);",
@@ -1234,7 +1238,7 @@ DB_METHODS = [
     ('TField', 'NewValue write', "v := 'abc'; o.NewValue := v; RS(o.AsString);|v: Variant;"),
     ('TField', 'ValidChars write', "o.ValidChars := ['a', 'b']; RB('a' in o.ValidChars); RB('c' in o.ValidChars); RB(o.IsValidChar('c'));"),
     ('TField', 'on its own', "x := TStringField.Create(nil); x.FieldName := 'NN'; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(x.DisplayName); RB(x.CanModify); try RS(x.AsString); except RN('no data set'); end; x.Free;|x: TField;"),
-    ('TField', 'lookup keys', "RS(o.LookupKeyFields); o.LookupKeyFields := 'ID'; RS(o.LookupKeyFields); RS(o.LookupResultField); o.LookupResultField := 'NAME'; RS(o.LookupResultField); RS(o.KeyFields); o.KeyFields := 'ID'; RS(o.KeyFields);"),
+    ('TField', 'lookup keys', "x := TStringField.Create(nil); RS(x.LookupKeyFields); x.LookupKeyFields := 'ID'; RS(x.LookupKeyFields); RS(x.LookupResultField); x.LookupResultField := 'NAME'; RS(x.LookupResultField); RS(x.KeyFields); x.KeyFields := 'ID'; RS(x.KeyFields); x.Free;|x: TField;"),
     ('TField', 'lookup cache', "RB(o.LookupCache); o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False;"),
     ('TField', 'FocusControl', "o.FocusControl; RB(o.IsNull);"),
     ('TField', 'IsValidChar', "RB(o.IsValidChar('a')); RB(d.FieldByName('ID').IsValidChar('a')); RB(d.FieldByName('ID').IsValidChar('1'));"),
@@ -1386,6 +1390,7 @@ def build_db():
 
 
 DB_DROPPED = [
+    ('TCollection.ItemClass', "var o: TCollection; begin if o.ItemClass = nil then o := nil; end.", 'TCollectionItemClass, uPSC_classes.pas'),
     ('TField.AsBCD', "var o: TField; begin o.AsBCD := o.AsBCD; end.", 'TBCD, uPSC_DB.pas'),
     ('TFMTBCDField.Value', "var o: TFMTBCDField; x: TBCD; begin x := o.Value; end.", 'TBCD, uPSC_DB.pas:419'),
     ('TParam.AsFMTBCD', "var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end.", 'TBCD, uPSC_DB.pas'),
@@ -1407,13 +1412,13 @@ def db_stmts(prop, typ, access, types, known_classes):
     if t.endswith('EVENT'):
         return '', ''
     if t in BOOL:
-        return (f"o.{p} := True; RB(o.{p}); o.{p} := False; RB(o.{p});" if wr else f"RB(o.{p});"), ''
+        return (f"RB(o.{p}); o.{p} := True; RB(o.{p}); o.{p} := False; RB(o.{p});" if wr else f"RB(o.{p});"), ''
     if t in STR:
-        return (f"o.{p} := 'abc'; RS(o.{p}); o.{p} := ''; RS(o.{p});" if wr else f"RS(o.{p});"), ''
+        return (f"RS(o.{p}); o.{p} := 'abc'; RS(o.{p}); o.{p} := ''; RS(o.{p});" if wr else f"RS(o.{p});"), ''
     if t in INT or t in ('LARGEINT', 'INT64'):
-        return (f"o.{p} := 7; RI(o.{p});" if wr else f"RI(o.{p});"), ''
+        return (f"RI(o.{p}); o.{p} := 7; RI(o.{p});" if wr else f"RI(o.{p});"), ''
     if t in ('DOUBLE', 'CURRENCY', 'TDATETIME', 'EXTENDED'):
-        return (f"o.{p} := 2.5; RF(o.{p});" if wr else f"RF(o.{p});"), ''
+        return (f"RF(o.{p}); o.{p} := 2.5; RF(o.{p});" if wr else f"RF(o.{p});"), ''
     if t == 'VARIANT':
         if wr:
             return f"v := 7; o.{p} := v; s := o.{p}; RS(s);", 'v: Variant; s: string;'

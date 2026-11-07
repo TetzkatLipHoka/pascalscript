@@ -115,6 +115,11 @@ begin
   StrPLCopy(P, 'xyz', Size - 1);
 end;
 
+function HVCharSize: Integer;
+begin
+  Result := SizeOf(Char);
+end;
+
 function HVFmCreate: Integer;
 begin
   Result := fmCreate;
@@ -945,6 +950,7 @@ begin
   Sender.AddDelphiFunction('function HVPopups: TPopupList');
   Sender.AddDelphiFunction('function HVInst: THandle');
   Sender.AddDelphiFunction('procedure HVPoke(P: PChar; Size: Integer)');
+  Sender.AddDelphiFunction('function HVCharSize: Integer');
   Sender.AddDelphiFunction('function HVFmCreate: Integer');
   Sender.AddDelphiFunction('function HVHKCU: HKEY');
   Sender.AddDelphiFunction('function HVModal: TForm');
@@ -988,6 +994,7 @@ begin
   Exec.RegisterDelphiFunction(@HVPopups, 'HVPOPUPS', cdRegister);
   Exec.RegisterDelphiFunction(@HVInst, 'HVINST', cdRegister);
   Exec.RegisterDelphiFunction(@HVPoke, 'HVPOKE', cdRegister);
+  Exec.RegisterDelphiFunction(@HVCharSize, 'HVCHARSIZE', cdRegister);
   Exec.RegisterDelphiFunction(@HVFmCreate, 'HVFMCREATE', cdRegister);
   Exec.RegisterDelphiFunction(@HVHKCU, 'HVHKCU', cdRegister);
   Exec.RegisterDelphiFunction(@HVModal, 'HVMODAL', cdRegister);
