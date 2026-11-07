@@ -121,7 +121,7 @@ def native_source(tests, comp_units):
     return '\n'.join(lines) + '\n', where
 
 
-UNITS = 'SysUtils, Classes, Math, StrUtils, DateUtils, Variants, MegaSink'
+UNITS = 'SysUtils, Classes, Math, StrUtils, DateUtils, Variants, MegaSink, MegaLibs'
 ERR = re.compile(r'MegaOracle\.dpr\((\d+)\)\s+(?:Fehler|Error|Schwerwiegend|Fatal)\w*:\s*(.*)')
 
 
@@ -203,6 +203,8 @@ def write_table(name, mod, tests):
             call = ''
             if kn:
                 call += f'K({pas_str(kn)}); '
+                if getattr(t, 'known_if', None):  # known only where the compiler has that define
+                    call = '{$IFDEF ' + t.known_if + '}' + call + '{$ENDIF} '
             fn = 'M' if t.kind == 'H' else 'T'
             call += f'{fn}({pas_str(t.name)}, {pas_str(script_text(t))}, {variant(t.want32, t.want64)});'
             out.append(wrap_guard(t, '  ' + call))
