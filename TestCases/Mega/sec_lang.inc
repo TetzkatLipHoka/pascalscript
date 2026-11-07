@@ -1,0 +1,1657 @@
+{ The language and the compiler: the hooks of the tables lang_*, and what a table cannot express: other options of
+  the compiler, units, hosts' declarations, the compiler's events, one compiler used again after an error. }
+
+procedure LangComp(Sender: TPSPascalCompiler);
+begin
+  SIRegister_Std(Sender);
+  SIRegister_Classes(Sender, True);
+end;
+
+procedure LangExec(Exec: TPSExec);
+begin
+  if GRuntimeClasses = nil then
+  begin
+    GRuntimeClasses := TPSRuntimeClassImporter.Create;
+    RIRegister_Std(GRuntimeClasses);
+    RIRegister_Classes(GRuntimeClasses, True);
+  end;
+  RegisterClassLibraryRuntime(Exec, GRuntimeClasses);
+end;
+
+procedure LangCompSC(Sender: TPSPascalCompiler);
+begin
+  LangComp(Sender);
+  Sender.BooleanShortCircuit := True;
+end;
+
+{ ---- options of the compiler --------------------------------------------------------------------------------------- }
+
+procedure LangNoBegin(Sender: TPSPascalCompiler);
+begin
+  Sender.AllowNoBegin := True;
+end;
+
+procedure LangNoEnd(Sender: TPSPascalCompiler);
+begin
+  Sender.AllowNoEnd := True;
+end;
+
+procedure LangNoUnit(Sender: TPSPascalCompiler);
+begin
+  Sender.AllowUnit := False;
+end;
+
+procedure LangUtf8(Sender: TPSPascalCompiler);
+begin
+  Sender.UTF8Decode := True;
+end;
+
+procedure Sec_lang_options;
+begin
+  Section('lang_opt');
+  T('plain script needs its begin', 'var x: Integer;', '#C:ecUnexpectedEndOfFile@1:16');
+  T('plain script needs its end', 'end.', '#C:ecBeginExpected@1:1');
+  GPreCompile := LangNoEnd;
+  T('no end: nothing', '', '');
+  T('no end: only a space', '  ', '');
+  T('no end: declarations', 'var x: Integer;', '');
+  T('no end: routines, never run', 'procedure P; begin RI(1); end;', '');
+  T('no end: still a whole main', 'begin RI(1); end.', '1');
+  T('no end: main without its end', 'begin RI(1);', '#C:ecUnexpectedEndOfFile@1:13');
+  T('no end: comment not closed', '{', '#C:ecCommentError@1:1');
+  T('no end: string not closed', 'var s: string; ''', '#C:ecStringError@1:16');
+  GPreCompile := LangNoBegin;
+  T('no begin: end', 'end.', '');
+  T('no begin: declarations', 'var x: Integer; end.', '');
+  T('no begin: routine', 'procedure P; begin RI(1); end; end.', '');
+  T('no begin: end without its period', 'end', '#C:ecPeriodExpected@1:4');
+  T('no begin: end, not a period', 'end;', '#C:ecPeriodExpected@1:4');
+  T('no begin: still a main', 'begin RI(1); end.', '1');
+  GPreCompile := LangNoUnit;
+  T('no units: unit', 'unit U; begin end.', '#C:ecBeginExpected@1:1');
+  T('no units: plain', 'begin RI(1); end.', '1');
+  GPreCompile := nil;
+  T('unit as the main text', 'unit U; begin RI(1); end.', '1');
+  T('unit with parts', 'unit U; interface var V: Integer; procedure P; implementation procedure P; begin V := 1; end; initialization P; RI(V); finalization RI(2); end.', '1,2');
+  T('unit with only an end', 'unit U; end.', '');
+  T('unit, parts and an end', 'unit U; interface implementation end.', '');
+  T('unit, end without a period', 'unit U; interface implementation end', '#C:ecPeriodExpected@1:37');
+  T('unit without a name', 'unit 1; begin end.', '#C:ecIdentifierExpected@1:6');
+  T('unit without a semicolon', 'unit U begin end.', '#C:ecSemicolonExpected@1:8');
+  T('unit twice', 'unit U; unit V; begin end.', '#C:ecBeginExpected@1:9');
+  T('implementation without interface', 'unit U; implementation begin end.', '#C:ecBeginExpected@1:9');
+  T('interface twice', 'unit U; interface interface begin end.', '#C:ecBeginExpected@1:19');
+  T('interface in a program', 'interface begin end.', '#C:ecBeginExpected@1:1');
+  T('implementation in a program', 'implementation begin end.', '#C:ecBeginExpected@1:1');
+  T('interface after a declaration', 'unit U; var x: Integer; interface begin end.', '#C:ecBeginExpected@1:25');
+  T('program after unit', 'unit U; program P; begin end.', '#C:ecBeginExpected@1:9');
+  T('body in the interface', 'unit U; interface procedure P; begin end; implementation begin end.', '#C:ecPeriodExpected@1:41');
+  T('routine of the interface, no body', 'unit U; interface procedure P; implementation begin end.', '#C:ecUnsatisfiedForward@1:29');
+  T('routine of the interface, other parameters', 'unit U; interface procedure P(a: Integer); implementation procedure P(a: Byte); begin end; begin end.', '#C:ecForwardParameterMismatch@1:81');
+  T('var, const, type in the interface', 'unit U; interface var V: Integer; const C = 1; type T = Byte; uses_ = Integer; implementation initialization V := C; RI(V); end.', '1');
+  { a label outside of a routine is the main block's, a unit's blocks do not see it }
+  T('a label in the interface', 'unit U; interface label L; implementation initialization L: RI(1); end.', '#C:ecUnknownIdentifier@1:58');
+  T('label in the implementation', 'unit U; interface implementation label L; initialization goto L; RI(1); L: RI(2); end.', '#C:ecUnknownIdentifier@1:63');
+  T('uses in the interface', 'unit U; interface uses System; implementation begin RI(1); end.', '1');
+  T('uses before the interface', 'unit U; uses System; begin RI(1); end.', '1');
+  T('uses in the implementation', 'unit U; interface implementation uses System; begin end.', '#C:ecBeginExpected@1:34');
+  T('initialization of a program', 'initialization end.', '#C:ecBeginExpected@1:1');
+  T('finalization of a program', 'finalization end.', '#C:ecBeginExpected@1:1');
+  T('finalization in a body', 'begin finalization end.', '#C:ecIdentifierExpected@1:7');
+  T('finalization in a routine', 'procedure P; begin finalization end; begin end.', '#C:ecIdentifierExpected@1:20');
+  T('finalization in an if', 'begin if 1 < 2 then finalization end.', '#C:ecIdentifierExpected@1:21');
+  T('finalization alone', 'unit U; finalization RI(1); end.', '1');
+  T('initialization, no finalization', 'unit U; initialization RI(1); end.', '1');
+  T('finalization after initialization', 'unit U; initialization RI(1); finalization RI(2); end.', '1,2');
+  T('finalization after a begin', 'unit U; begin RI(1); finalization RI(2); end.', '1,2');
+  T('finalization twice', 'unit U; initialization finalization finalization end.', '#C:ecIdentifierExpected@1:37');
+  T('initialization twice', 'unit U; initialization initialization end.', '#C:ecIdentifierExpected@1:24');
+  T('initialization, wrong end', 'unit U; initialization end', '#C:ecPeriodExpected@1:27');
+  T('finalization, wrong end', 'unit U; finalization end;', '#C:ecPeriodExpected@1:25');
+  T('finalization, a statement fails', 'unit U; finalization x; end.', '#C:ecUnknownIdentifier@1:22');
+  T('initialization, a statement fails', 'unit U; initialization x; end.', '#C:ecUnknownIdentifier@1:24');
+  T('a unit''s body, a statement fails', 'unit U; begin x; end.', '#C:ecUnknownIdentifier@1:15');
+  T('a unit''s body, no end', 'unit U; begin', '#C:ecUnexpectedEndOfFile@1:14');
+  T('after a unit''s body, nothing', 'unit U; begin RI(1); end.   ', '1');
+  T('program with its own name again', 'program x; var x: Integer; begin x := 1; RI(x); end.', '1');
+  T('program, uses, declarations', 'program x; uses System; var y: Integer; begin y := 1; RI(y); end.', '1');
+  T('text behind the end is not read', 'begin RI(1); end. ) not read { (', '1');
+end;
+
+{ ---- units ---------------------------------------------------------------------------------------------------------- }
+
+function LangUnitText(const Name: TbtString; var Text: TbtString): Boolean;
+begin
+  Result := True;
+  if Name = 'UA' then
+    Text := 'unit UA; interface var VA: Integer; const CA = 11; type TA = Byte; procedure PA; function FA(x: Integer): Integer; ' +
+      'implementation var Hidden: Integer; procedure PA; begin RI(10); end; function FA(x: Integer): Integer; begin Result := x + 1; end; ' +
+      'initialization VA := 5; RI(100); finalization RI(200); end.'
+  else if Name = 'UB' then
+    Text := 'unit UB; interface uses UA; var VB: Integer; implementation begin VB := VA + 1; RI(101); end.'
+  else if Name = 'UC' then
+    Text := 'unit UC; interface var VC: Integer; implementation initialization RI(102); finalization RI(202); end.'
+  else if Name = 'UD' then
+    Text := 'unit UD; interface var VA: Integer; const CA = 22; implementation initialization VA := 6; end.'
+  else if Name = 'HEADERLESS' then
+    Text := 'var VH: Integer; procedure PH; begin RI(7); end; begin VH := 3; RI(103); end.'
+  else if Name = 'ONLYDECL' then
+    Text := 'unit OnlyDecl; interface var VO: Integer; implementation end.'
+  else if Name = 'EMPTY' then
+    Text := ''
+  else if Name = 'PROG' then
+    Text := 'program p; begin end.'
+  else if Name = 'BROKEN' then
+    Text := 'unit Broken; interface'#10'  var x y;'#10'implementation end.'
+  else if Name = 'BROKENBODY' then
+    Text := 'unit BrokenBody; begin x; end.'
+  else if Name = 'BROKENUSES' then
+    Text := 'unit BrokenUses; interface uses Nothing; implementation end.'
+  else if Name = 'NOFORWARD' then
+    Text := 'unit NoForward; interface procedure P; implementation end.'
+  else if Name = 'NOLABEL' then
+    Text := 'unit NoLabel; label L; begin end.'
+  else if Name = 'CROSS1' then
+    Text := 'unit Cross1; interface uses Cross2; implementation end.'
+  else if Name = 'CROSS2' then
+    Text := 'unit Cross2; interface uses Cross1; implementation end.'
+  else if Name = 'SELFUSE' then
+    Text := 'unit SelfUse; interface uses SelfUse; implementation end.'
+  else if Name = 'USESRAISER' then
+    Text := 'unit UsesRaiser; interface uses Raiser; implementation end.'
+  else if Name = 'USESTWO' then
+    Text := 'unit UsesTwo; interface uses UA, UC; var VT: Integer; implementation begin VT := VA + 1; end.'
+  else if Name = 'UCOMMENT' then
+    Text := 'unit UComment; { not closed'
+  else if Name = 'UTYPES' then
+    Text := 'unit UTypes; interface type TR = record a: Integer; end; TE = (ue0, ue1); TS = set of TE; TQ = array of TR; ' +
+      'var VR: TR; function FR: TR; implementation function FR: TR; begin Result.a := 9; end; end.'
+  else if Name = 'UNOPARTS' then
+    Text := 'unit UNoParts; var VN: Integer; procedure PN; begin RI(8); end; begin VN := 1; end.'
+  else
+    Result := False;
+end;
+
+function LangUses(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
+var
+  lText: TbtString;
+begin
+  if Name = 'RAISER' then
+    raise Exception.Create('host refuses');
+  if Name = 'LATERAISER' then
+  begin
+    Sender.Compile('unit LateRaiser; end.');
+    raise Exception.Create('host refuses later');
+  end;
+  if Name = 'REFUSED' then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if Name = 'NOTEXT' then
+  begin
+    Result := True; { what the host declares itself }
+    Sender.AddDelphiFunction('procedure FromHost');
+    Exit;
+  end;
+  Result := LangUnitText(Name, lText) and Sender.Compile(lText);
+end;
+
+procedure LangFromHost;
+begin
+  RN('host');
+end;
+
+procedure LangUnitsExec(Exec: TPSExec);
+begin
+  Exec.RegisterDelphiFunction(@LangFromHost, 'FROMHOST', cdRegister);
+end;
+
+procedure Sec_lang_units;
+begin
+  Section('lang_uses', nil, LangUnitsExec);
+  { without a hook, only System is known }
+  T('no hook: unknown', 'uses UA; begin end.', '#C:ecUnitNotFoundOrContainsErrors@1:6');
+  T('no hook: system', 'uses System; begin RI(1); end.', '1');
+  T('no hook: system twice', 'uses System, System; begin RI(1); end.', '1');
+  T('no hook: system in another case', 'uses sYsTeM; begin RI(1); end.', '1');
+  T('no hook: no name', 'uses 1; begin end.', '#C:ecIdentifierExpected@1:6');
+  T('no hook: nothing', 'uses ; begin end.', '#C:ecIdentifierExpected@1:6');
+  T('no hook: no separator', 'uses System System; begin end.', '#C:ecSemicolonExpected@1:13');
+  T('no hook: no semicolon', 'uses System begin end.', '#C:ecSemicolonExpected@1:13');
+  T('no hook: comma, then nothing', 'uses System, ; begin end.', '#C:ecIdentifierExpected@1:14');
+  T('no hook: comma, then a number', 'uses System, 1; begin end.', '#C:ecIdentifierExpected@1:14');
+  T('no hook: end of the text', 'uses System', '#C:ecSemicolonExpected@1:12');
+  T('no hook: after a declaration', 'var x: Integer; uses System; begin end.', '#C:ecBeginExpected@1:17');
+  T('no hook: twice', 'uses System; uses System; begin end.', '#C:ecBeginExpected@1:14');
+  T('no hook: after program', 'program p; uses System; begin RI(1); end.', '1');
+  T('no hook: in a body', 'begin uses System; end.', '#C:ecIdentifierExpected@1:7');
+  GUsesHook := LangUses;
+  T('order of a unit and the main', 'uses UA; begin RI(1); end.', '100,1,200');
+  T('declarations seen', 'uses UA; var t: TA; begin PA; RI(FA(1)); RI(VA); RI(CA); t := 200; RI(t); end.', '100,10,2,5,11,200,200');
+  T('prefix on nothing', 'uses UA; begin RI(UA.VA); end.', '#C:ecUnknownIdentifier@1:19');
+  T('name in another case', 'uses ua; begin RI(va); end.', '100,5,200');
+  T('used twice', 'uses UA, UA; begin RI(1); end.', '100,1,200');
+  T('units run in order', 'uses UA, UC; begin RI(1); end.', '100,102,1,202,200');
+  T('units run in order, other way', 'uses UC, UA; begin RI(1); end.', '102,100,1,200,202');
+  T('a unit using a unit', 'uses UB; begin RI(VB); end.', '100,101,6,200');
+  T('a unit using a unit, both named', 'uses UA, UB; begin RI(VA + VB); end.', '100,101,11,200');
+  T('a unit using a unit, reversed', 'uses UB, UA; begin RI(VA + VB); end.', '100,101,11,200');
+  T('a unit using two', 'uses UsesTwo; begin RI(VT); end.', '100,102,6,202,200');
+  T('without its text', 'uses NoText; begin FromHost; end.', 'host');
+  T('text without a header', 'uses Headerless; begin PH; RI(VH); end.', '103,7,3');
+  T('text of declarations', 'uses OnlyDecl; begin VO := 2; RI(VO); end.', '2');
+  T('an empty text', 'uses Empty; begin RI(1); end.', '#C:ecUnexpectedEndOfFile@1:1');
+  T('a unit without parts', 'uses UNoParts; begin PN; RI(VN); end.', '8,1');
+  T('types of a unit', 'uses UTypes; var r: TR; e: TE; s: TS; q: TQ; begin r := FR; RI(r.a); e := ue1; RI(Ord(e)); s := [ue0]; RB(ue0 in s); SetLength(q, 1); RI(Length(q)); end.', '9,1,T,1');
+  T('name of the unit''s', 'uses UA; var VA: Integer; begin VA := 1; RI(VA); end.', '#C:ecDuplicateIdentifier@1:14');
+  T('later unit, same names', 'uses UA, UD; begin RI(VA); RI(CA); end.', '#C:ecDuplicateIdentifier@1:24');
+  T('later unit, same names, other way', 'uses UD, UA; begin RI(VA); RI(CA); end.', '#C:ecDuplicateIdentifier@1:24');
+  T('a unit''s constant', 'uses UA; const CA = 33; begin RI(CA); end.', '#C:ecDuplicateIdentifier@1:16');
+  T('a unit''s routine', 'uses UA; procedure PA; begin RI(44); end; begin PA; end.', '#C:ecDuplicateIdentifier@1:20');
+  T('a unit''s type', 'uses UA; type TA = string; var t: TA; begin t := ''x''; RS(t); end.', '#C:ecDuplicateIdentifier@1:15');
+  T('a unit''s var by a type', 'uses UA; type VA = Integer; var t: VA; begin t := 1; RI(t); end.', '#C:ecDuplicateIdentifier@1:15');
+  T('a unit''s routine by a var', 'uses UA; var PA: Integer; begin PA := 1; RI(PA); end.', '#C:ecDuplicateIdentifier@1:14');
+  T('main twice the same name', 'uses UC; var X1: Integer; const X1 = 1; begin end.', '#C:ecDuplicateIdentifier@1:33');
+  T('main twice a type', 'uses UC; type X1 = Byte; X1 = Word; begin end.', '#C:ecDuplicateIdentifier@1:26');
+  T('implementation names seen', 'uses UA; begin Hidden := 1; RI(Hidden); end.', '100,1,200');
+  T('not found', 'uses Nothing; begin end.', '#C:ecUnitNotFoundOrContainsErrors@1:6');
+  T('not found, second', 'uses UA, Nothing; begin end.', '#C:ecUnitNotFoundOrContainsErrors@1:10');
+  T('refused', 'uses Refused; begin end.', '#C:ecUnitNotFoundOrContainsErrors@1:6');
+  T('host raises', 'uses Raiser; begin end.', '#C:ecCustomError@1:6');
+  T('host raises in a unit', 'uses UsesRaiser; begin end.', '#C:ecCustomError@1:33');
+  T('host raises after a unit', 'uses LateRaiser; begin end.', '#C:ecCustomError@1:6');
+  T('a program as a unit', 'uses Prog; begin end.', '#C:ecNotAllowed@1:1');
+  T('a unit with an error', 'uses Broken; begin end.', '#C:ecColonExpected@2:9');
+  T('a unit with an error in its body', 'uses BrokenBody; begin end.', '#C:ecUnknownIdentifier@1:24');
+  T('a unit using a missing one', 'uses BrokenUses; begin end.', '#C:ecUnitNotFoundOrContainsErrors@1:33');
+  T('a unit with a comment not closed', 'uses UComment; begin end.', '#C:ecCommentError@1:16');
+  T('a unit with a forward left', 'uses NoForward; begin end.', '#C:ecUnsatisfiedForward@1:37');
+  T('a unit with a label left', 'uses NoLabel; RI(1); begin end.', '#C:ecBeginExpected@1:15');
+  T('two units, each using the other', 'uses Cross1; begin end.', '#C:ecCrossReference@1:29');
+  T('a unit using itself', 'uses SelfUse; begin end.', '#C:ecCrossReference@1:30');
+  T('good after a uses with an error is its own compile', 'begin RI(1); end.', '1');
+  M('messages of a unit with an error', 'uses Broken; begin end.', 'ecColonExpected@2:9,ecUnitNotFoundOrContainsErrors@1:6');
+  M('messages of a missing unit', 'uses Nothing; begin end.', 'ecUnitNotFoundOrContainsErrors@1:6');
+  M('hints of a unit', 'uses UC; begin end.', 'ehVariableNotUsed@1:24');
+  M('hints of two units', 'uses UC, OnlyDecl; begin end.', 'ehVariableNotUsed@1:24,ehVariableNotUsed@1:30');
+end;
+
+{ ---- external routines ---------------------------------------------------------------------------------------------- }
+
+function LangExtNil(Sender: TPSPascalCompiler; Decl: TPSParametersDecl; const Name, FExternal: TbtString): TPSRegProc;
+begin
+  Result := nil;
+end;
+
+function LangExtOwnError(Sender: TPSPascalCompiler; Decl: TPSParametersDecl; const Name, FExternal: TbtString): TPSRegProc;
+begin
+  Sender.MakeError('', ecCustomError, 'own error');
+  Result := nil;
+end;
+
+function LangExtOwnWarning(Sender: TPSPascalCompiler; Decl: TPSParametersDecl; const Name, FExternal: TbtString): TPSRegProc;
+begin
+  Sender.MakeWarning('', ewCustomWarning, 'own warning');
+  Result := nil;
+end;
+
+function LangExtTake(Sender: TPSPascalCompiler; Decl: TPSParametersDecl; const Name, FExternal: TbtString): TPSRegProc;
+var
+  i: Longint;
+begin
+  Result := TPSRegProc.Create;
+  Result.Name := FastUpperCase(Name);
+  Result.OrgName := Name;
+  Result.ExportName := True;
+  Result.Decl.Assign(Decl);
+  if Decl.Result = nil then
+    Result.ImportDecl := Result.ImportDecl + #0
+  else
+    Result.ImportDecl := Result.ImportDecl + #1;
+  for i := 0 to Decl.ParamCount - 1 do
+    if Decl.Params[i].Mode <> pmIn then
+      Result.ImportDecl := Result.ImportDecl + #1
+    else
+      Result.ImportDecl := Result.ImportDecl + #0;
+end;
+
+procedure LangPreExtNil(Sender: TPSPascalCompiler);
+begin
+  Sender.OnExternalProc := LangExtNil;
+end;
+
+procedure LangPreExtErr(Sender: TPSPascalCompiler);
+begin
+  Sender.OnExternalProc := LangExtOwnError;
+end;
+
+procedure LangPreExtWarn(Sender: TPSPascalCompiler);
+begin
+  Sender.OnExternalProc := LangExtOwnWarning;
+end;
+
+procedure LangPreExtTake(Sender: TPSPascalCompiler);
+begin
+  Sender.OnExternalProc := LangExtTake;
+end;
+
+function LangExtTwice(x: Longint): Longint;
+begin
+  Result := x * 2;
+end;
+
+procedure LangExtSet(var x: Longint);
+begin
+  x := 7;
+end;
+
+procedure LangExtExec(Exec: TPSExec);
+begin
+  Exec.RegisterDelphiFunction(@LangExtTwice, 'TWICE', cdRegister);
+  Exec.RegisterDelphiFunction(@LangExtSet, 'SETIT', cdRegister);
+end;
+
+procedure Sec_lang_external;
+begin
+  Section('lang_ext', nil, LangExtExec);
+  T('no handler', 'procedure P; external ''x''; begin end.', '#C:ecCustomError@1:28');
+  GPreCompile := LangPreExtNil;
+  T('handler refuses, says nothing', 'procedure P; external ''x''; begin end.', '#C:ecCustomError@1:28');
+  M('handler refuses, says nothing: messages', 'procedure P; external ''x''; begin end.', 'ecCustomError@1:28');
+  GPreCompile := LangPreExtErr;
+  T('handler refuses, says why', 'procedure P; external ''x''; begin end.', '#C:ecCustomError@1:28');
+  M('handler refuses, says why: one message', 'procedure P; external ''x''; begin end.', 'ecCustomError@1:28');
+  GPreCompile := LangPreExtWarn;
+  M('handler refuses, warns: an error too', 'procedure P; external ''x''; begin end.', 'ewCustomWarning@1:28,ecCustomError@1:28');
+  GPreCompile := LangPreExtTake;
+  T('taken', 'function Twice(x: Integer): Integer; external ''x''; begin RI(Twice(4)); end.', '8');
+  T('taken, var parameter', 'var i: Integer; procedure SetIt(var x: Integer); external ''x''; begin SetIt(i); RI(i); end.', '7');
+  T('taken, never called', 'function Twice(x: Integer): Integer; external ''x''; begin RI(1); end.', '1');
+  T('taken, then no such routine at run time', 'procedure Nope; external ''x''; begin Nope; end.', '#L:erCannotImport');
+  T('taken, no semicolon', 'procedure P; external ''x'' begin end.', '#C:ecSemicolonExpected@1:27');
+  T('taken, no text', 'procedure P; external x; begin end.', '#C:ecStringExpected@1:23');
+  T('taken, twice', 'procedure Twice; external ''x''; procedure Twice; external ''y''; begin end.', '#C:ecDuplicateIdentifier@1:42');
+  T('after a forward it is the body''s place', 'procedure P; forward; procedure P; external ''x''; begin end.', '#C:ecBeginExpected@1:36');
+end;
+
+{ ---- what a host declares ------------------------------------------------------------------------------------------- }
+
+var
+  GLangDecl: TbtString = '';
+  GLangKind: Integer = 0;
+
+procedure LangAddFunction(Sender: TPSPascalCompiler);
+begin
+  Sender.AddFunction(GLangDecl);
+end;
+
+procedure LangAddDelphi(Sender: TPSPascalCompiler);
+begin
+  Sender.AddTypeS('TSetB', 'set of Byte');
+  Sender.AddTypeS('TArrB', 'array of Byte');
+  Sender.AddTypeS('TRecB', 'record a: Byte; end');
+  Sender.AddTypeS('TEnumB', '(eb0, eb1)');
+  SIRegister_Std(Sender);
+  if GLangKind = 1 then
+  begin
+    Sender.AllowDuplicateRegister := False;
+    Sender.UseExternalProc('RI');
+  end;
+  Sender.AddDelphiFunction(GLangDecl);
+end;
+
+procedure LangAddTypeDecl(Sender: TPSPascalCompiler);
+begin
+  Sender.AddTypeS('THost', GLangDecl);
+end;
+
+procedure LangHostDouble(x: Longint; var y: string; out z: Longint; const w: Double);
+begin
+  y := y + 'x';
+  z := x + 1;
+end;
+
+procedure LangAddFunctionOk(Sender: TPSPascalCompiler);
+begin
+  Sender.AddFunction('procedure HostP(x: Integer; var y: string; out z: Integer; const w: Double)');
+  Sender.AddFunction('function HostF(a, b: Integer): Integer');
+  Sender.AddFunction('procedure HostN');
+  Sender.AddFunction('procedure HostE()');
+end;
+
+function LangHostF(a, b: Longint): Longint;
+begin
+  Result := a * 10 + b;
+end;
+
+procedure LangHostN;
+begin
+  RN('n');
+end;
+
+procedure LangAddFunctionOkExec(Exec: TPSExec);
+begin
+  Exec.RegisterDelphiFunction(@LangHostDouble, 'HOSTP', cdRegister);
+  Exec.RegisterDelphiFunction(@LangHostF, 'HOSTF', cdRegister);
+  Exec.RegisterDelphiFunction(@LangHostN, 'HOSTN', cdRegister);
+  Exec.RegisterDelphiFunction(@LangHostN, 'HOSTE', cdRegister);
+end;
+
+type
+  TLangSub = (lsA, lsB);
+  TLangSubs = set of TLangSub;
+  TLangDyn = array of Longint;
+  TLangEvent = procedure(A: Longint; var S: string) of object;
+  TLangEventF = function(const X: Double): Longint of object;
+
+procedure LangAddTypes(Sender: TPSPascalCompiler);
+var
+  lType: TPSType;
+begin
+  case GLangKind of
+    0:
+      begin
+        Sender.AddType('T1', btU8);
+        Sender.AddType('T2', btS8);
+        Sender.AddType('T3', btU16);
+        Sender.AddType('T4', btS16);
+        Sender.AddType('T5', btU32);
+        Sender.AddType('T6', btS32);
+        Sender.AddType('T7', btSingle);
+        Sender.AddType('T8', btDouble);
+        Sender.AddType('T9', btExtended);
+        Sender.AddType('T10', btCurrency);
+        Sender.AddType('T11', btString);
+        Sender.AddType('T12', btPChar);
+        Sender.AddType('T13', btVariant);
+        Sender.AddType('T14', btNotificationVariant);
+        lType := Sender.AddType('T15', btProcPtr);
+        lType.ExportName := True;
+        Sender.AddType('T17', btRecord);
+        Sender.AddType('T18', btArray);
+        Sender.AddType('T19', btStaticArray);
+        Sender.AddType('T20', btEnum);
+        Sender.AddType('T21', btClass);
+        Sender.AddType('T22', btExtClass);
+        Sender.AddType('T23', btInterface);
+      end;
+    1:
+      begin
+        Sender.AllowDuplicateRegister := False;
+        Sender.AddType('Integer', btS32);
+      end;
+    2:
+      begin
+        Sender.AllowDuplicateRegister := False;
+        Sender.UseExternalProc('RI');
+        Sender.AddType('RI', btS32);
+      end;
+    3:
+      begin
+        Sender.AllowDuplicateRegister := True;
+        Sender.AddType('Integer', btU8);
+        Sender.AddType('Integer', btS32);
+      end;
+    4: Sender.AddType('', TypeInfo(TObject));
+    5: Sender.AddType(nil);
+    6: Sender.AddType('X', nil);
+    10:
+      begin
+        Sender.AddType('T1', TypeInfo(Byte));
+        Sender.AddType('T2', TypeInfo(ShortInt));
+        Sender.AddType('T3', TypeInfo(Word));
+        Sender.AddType('T4', TypeInfo(SmallInt));
+        Sender.AddType('T5', TypeInfo(Cardinal));
+        Sender.AddType('T6', TypeInfo(Longint));
+        Sender.AddType('T7', TypeInfo(AnsiChar));
+        Sender.AddType('T8', TypeInfo(WideChar));
+        Sender.AddType('T9', TypeInfo(Single));
+        Sender.AddType('T10', TypeInfo(Double));
+        Sender.AddType('T11', TypeInfo(Extended));
+        Sender.AddType('T12', TypeInfo(Currency));
+        Sender.AddType('T13', TypeInfo(ShortString));
+        Sender.AddType('T14', TypeInfo(AnsiString));
+        Sender.AddType('T15', TypeInfo(WideString));
+        Sender.AddType('T16', TypeInfo(Variant));
+        Sender.AddType('T17', TypeInfo(Int64));
+        Sender.AddType(TypeInfo(TLangSub));
+        Sender.AddType('T19', TypeInfo(TLangSub));
+        {$IFNDEF FPC}
+        Sender.AddType('T20', TypeInfo(TLangSubs));
+        Sender.AddType('T21', TypeInfo(TLangDyn));
+        Sender.AddType('T22', TypeInfo(TLangEvent));
+        Sender.AddType('T23', TypeInfo(TLangEventF));
+        {$ENDIF}
+      end;
+    11: Sender.AddType('X', TypeInfo(Comp));
+    12: Sender.AddType('X', TypeInfo(IUnknown));
+  end;
+end;
+
+procedure LangHostOutside;
+var
+  C: TPSPascalCompiler;
+
+  procedure Try1(aKind: Integer);
+  begin
+    try
+      case aKind of
+        0: C.AddType('X', btU8);
+        1: C.AddType('X', TypeInfo(Byte));
+        2: C.AddFunction('procedure P');
+        3: C.AddDelphiFunction('procedure P');
+      end;
+      RN('no exception');
+    except
+      on E: EPSCompilerException do
+        RN(E.Message);
+    end;
+  end;
+
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    Try1(0);
+    Try1(1);
+    Try1(2);
+    Try1(3);
+  finally
+    C.Free;
+  end;
+end;
+
+procedure Sec_lang_host;
+const
+  BAD_FN: array[0..17] of TbtString = ('', 'x', 'procedure', 'procedure 1', 'function 1', 'procedure P(', 'procedure P(1: Integer)',
+    'procedure P(a: Integer; a: Integer)', 'procedure P(a, a: Integer)', 'procedure P(a, 1: Integer)', 'procedure P(a)', 'procedure P(a: TNothing)',
+    'procedure P(a: Integer b: Integer)', 'function F', 'function F(a: Integer)', 'function F: TNothing', 'procedure P(var 1: Integer)',
+    'procedure P(out 1: Integer)');
+  BAD_DELPHI: array[0..15] of TbtString = ('', 'x', 'procedure', 'procedure 1', 'procedure P(1: Integer)', 'procedure P(a: Integer; a: Integer)',
+    'procedure P(a, 1: Integer)', 'procedure P(a, a: Integer)', 'procedure P(a)', 'procedure P(a: array 1)', 'procedure P(a: array of TNothing)',
+    'procedure P(a: TNothing)', 'procedure P(a: Integer b: Integer)', 'function F', 'function F: TNothing', 'constructor C');
+  GOOD_DELPHI: array[0..39] of TbtString = ('procedure P(a: array of Byte)', 'procedure P(a: array of ShortInt)', 'procedure P(a: array of Word)',
+    'procedure P(a: array of SmallInt)', 'procedure P(a: array of Cardinal)', 'procedure P(a: array of Integer)', 'procedure P(a: array of Single)',
+    'procedure P(a: array of Double)', 'procedure P(a: array of Extended)', 'procedure P(a: array of string)', 'procedure P(a: array of PChar)',
+    'procedure P(a: array of AnsiChar)', 'procedure P(a: array of AnsiString)', 'procedure P(a: array of PAnsiChar)', 'procedure P(a: array of PWideChar)',
+    'procedure P(a: array of Variant)', 'procedure P(a: array of Int64)', 'procedure P(a: array of UInt64)', 'procedure P(a: array of Char)',
+    'procedure P(a: array of WideString)', 'procedure P(a: array of UnicodeString)', 'procedure P(a: array of WideChar)', 'procedure P(a: array of TObject)',
+    'procedure P(a: array of TRecB)', 'procedure P(a: array of TEnumB)', 'procedure P(a: array of const)', 'procedure P(a: const)', 'procedure P(var a: Integer)',
+    'procedure P(out a: Integer)', 'procedure P(const a: Integer)', 'procedure P(a, b: Integer; c: Byte)', 'procedure P()', 'function F(): Integer',
+    'procedure P; stdcall', 'procedure P; safecall', 'procedure P; pascal', 'procedure P; cdecl', 'procedure P; register', 'procedure P; other',
+    'function F: Integer; stdcall;');
+  NO_OPEN: array[0..1] of TbtString = ('procedure P(a: array of TSetB)', 'procedure P(a: array of TArrB)');
+  BAD_TYPE: array[0..5] of TbtString = ('', 'record', 'record a: Byte end', '1', 'TNothing', 'array of TNothing');
+var
+  i: Integer;
+begin
+  Section('lang_host', LangAddFunction);
+  for i := Low(BAD_FN) to High(BAD_FN) do
+  begin
+    GLangDecl := BAD_FN[i];
+    T('AddFunction refuses ' + string(BAD_FN[i]), 'begin end.', '#C:ecCustomError@1:1');
+  end;
+  Section('lang_host', LangAddDelphi);
+  for i := Low(BAD_DELPHI) to High(BAD_DELPHI) do
+  begin
+    GLangDecl := BAD_DELPHI[i];
+    T('AddDelphiFunction refuses ' + string(BAD_DELPHI[i]), 'begin end.', '#C:ecCustomError@1:1');
+  end;
+  for i := Low(NO_OPEN) to High(NO_OPEN) do
+  begin
+    GLangDecl := NO_OPEN[i];
+    T('AddDelphiFunction has no ' + string(NO_OPEN[i]), 'begin end.', '#C:ecCustomError@1:1');
+  end;
+  for i := Low(GOOD_DELPHI) to High(GOOD_DELPHI) do
+  begin
+    GLangDecl := GOOD_DELPHI[i];
+    T('AddDelphiFunction takes ' + string(GOOD_DELPHI[i]), 'begin end.', '');
+  end;
+  GLangDecl := 'procedure RI(v: Int64)';
+  T('AddDelphiFunction takes a name it knows', 'begin end.', '');
+  GLangKind := 1;
+  T('AddDelphiFunction refuses a name in use', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 0;
+  Section('lang_host', LangAddTypeDecl);
+  for i := Low(BAD_TYPE) to High(BAD_TYPE) do
+  begin
+    GLangDecl := BAD_TYPE[i];
+    T('AddTypeS refuses ' + string(BAD_TYPE[i]), 'begin end.', '#C:ecCustomError@1:1');
+  end;
+  Section('lang_host', LangAddFunctionOk, LangAddFunctionOkExec);
+  T('AddFunction takes', 'var s: string; z: Integer; begin s := ''a''; HostP(1, s, z, 1.5); RS(s); RI(z); RI(HostF(1, 2)); HostN; HostE; end.', 'ax,2,12,n,n');
+  T('AddFunction, too few', 'begin HostF(1); end.', '#C:ecInvalidnumberOfParameters@1:15');
+  T('AddFunction, var from a literal', 'var z: Integer; s: string; begin HostP(1, ''a'', z, 1.5); end.', '#C:ecVariableExpected@1:46');
+  Section('lang_host', LangAddTypes);
+  GLangKind := 0;
+  T('AddType of every base type', 'var a: T1; b: T5; c: T7; begin a := 200; b := 7; c := 1.5; RI(a); RI(b); RF(c); end.', '200,7,1.5');
+  GLangKind := 1;
+  T('AddType, name of a type', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 2;
+  T('AddType, name of a routine', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 3;
+  T('AddType, duplicates allowed', 'begin RI(1); end.', '1');
+  GLangKind := 4;
+  T('AddType, no script equivalent', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 5;
+  T('AddType, no information', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 6;
+  T('AddType, no information, named', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 10;
+  T('AddType from run-time types', 'var a: T1; b: T5; c: T17; e: TLangSub; begin a := 200; b := 7; c := 8; e := lsB; RI(a); RI(b); RI(c); RI(Ord(e)); end.', '200,7,8,1');
+  GLangKind := 11;
+  T('AddType of a Comp', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 12;
+  T('AddType of an interface', 'begin end.', '#C:ecCustomError@1:1');
+  GLangKind := 0;
+  P('declaring outside of a compilation', LangHostOutside,
+    'This function can only be called from within the OnUses event,This function can only be called from within the OnUses event,' +
+    'This function can only be called from within the OnUses event,This function can only be called from within the OnUses event');
+end;
+
+{ ---- messages ------------------------------------------------------------------------------------------------------- }
+
+procedure LangMessages;
+var
+  C: TPSPascalCompiler;
+  e: TPSPascalCompilerErrorType;
+  m: TPSPascalCompilerMessage;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    for e := Low(TPSPascalCompilerErrorType) to High(TPSPascalCompilerErrorType) do
+    begin
+      m := C.MakeError('m', e, 'p');
+      GOut := GOut + string(m.ShortMessageToString) + '|';
+    end;
+    m := C.MakeError('m', ecCustomError, 'p');
+    GOut := GOut + string(m.MessageToString) + '|' + m.ClassName + '|' + string(m.ErrorType) + '|' + string(m.ModuleName) + '|' + string(m.Param) + '|';
+    m := C.MakeHint('m', ehVariableNotUsed, 'p');
+    GOut := GOut + string(m.ShortMessageToString) + '|' + string(m.ErrorType) + '|';
+    m := C.MakeHint('m', ehFunctionNotUsed, 'p');
+    GOut := GOut + string(m.ShortMessageToString) + '|';
+    m := C.MakeHint('m', ehCustomHint, 'p');
+    GOut := GOut + string(m.ShortMessageToString) + '|';
+    m := C.MakeWarning('m', ewCalculationAlwaysEvaluatesTo, 'p');
+    GOut := GOut + string(m.ShortMessageToString) + '|' + string(m.ErrorType) + '|';
+    m := C.MakeWarning('m', ewIsNotNeeded, 'p');
+    GOut := GOut + string(m.ShortMessageToString) + '|';
+    m := C.MakeWarning('m', ewAbstractClass, 'p');
+    GOut := GOut + string(m.ShortMessageToString) + '|';
+    m := C.MakeWarning('m', ewCustomWarning, 'p');
+    GOut := GOut + string(m.ShortMessageToString) + '|';
+    { a value past each enumeration }
+    GOut := GOut + string(C.MakeError('m', TPSPascalCompilerErrorType(200), 'p').ShortMessageToString) + '|';
+    GOut := GOut + string(C.MakeHint('m', TPSPascalCompilerHintType(200), 'p').ShortMessageToString) + '|';
+    GOut := GOut + string(C.MakeWarning('m', TPSPascalCompilerWarningType(200), 'p').ShortMessageToString) + '|';
+  finally
+    C.Free;
+  end;
+end;
+
+{ ---- one compiler, again and again ---------------------------------------------------------------------------------- }
+
+var
+  GLangBad: TbtString = '';
+  GLangGood: TbtString = 'var g: Integer; function F(x: Integer): Integer; begin Result := x + 1; end; begin g := 2; RI(F(g)); end.';
+
+function LangReuseUses(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
+var
+  lText: TbtString;
+begin
+  if Name = 'SYSTEM' then
+  begin
+    Sender.AddDelphiFunction('procedure RI(v: Int64)');
+    Sender.AddDelphiFunction('procedure RS(const s: string)');
+    SIRegister_Std(Sender);
+    SIRegister_Classes(Sender, True);
+    Result := True;
+    Exit;
+  end;
+  if Name = 'RAISER' then
+    raise Exception.Create('host refuses');
+  Result := LangUnitText(Name, lText) and Sender.Compile(lText);
+end;
+
+function LangFirst(C: TPSPascalCompiler): string;
+var
+  i: Integer;
+begin
+  Result := '';
+  for i := 0 to C.MsgCount - 1 do
+    if C.Msg[i] is TPSPascalCompilerError then
+    begin
+      Result := string(C.Msg[i].MessageToString);
+      Exit;
+    end;
+end;
+
+function LangFresh(const Src: TbtString; var Data: TbtAnsiString): string;
+var
+  C: TPSPascalCompiler;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := LangReuseUses;
+    Data := '';
+    if C.Compile(Src) then
+    begin
+      C.GetOutput(Data);
+      Result := '';
+    end
+    else
+      Result := LangFirst(C);
+  finally
+    C.Free;
+  end;
+end;
+
+{ the same text compiled with the used compiler gives the same answer and the same bytes as with a new one }
+procedure LangReuseCheck(C: TPSPascalCompiler; const Src: TbtString);
+var
+  lOk: Boolean;
+  lFirst, lWantFirst: string;
+  lData, lWantData: TbtAnsiString;
+begin
+  lWantFirst := LangFresh(Src, lWantData);
+  lOk := C.Compile(Src);
+  if lOk then
+    lFirst := ''
+  else
+    lFirst := LangFirst(C);
+  if lFirst <> lWantFirst then
+    RN('error differs: ' + lFirst + ' / ' + lWantFirst);
+  if lOk <> (lWantFirst = '') then
+    RN('answer differs');
+  lData := '';
+  if lOk and not C.GetOutput(lData) then
+    RN('no output');
+  if lData <> lWantData then
+    RN('bytes differ');
+  if (not lOk) and C.GetOutput(lData) and (Length(lData) > 0) then
+    RN('output after an error');
+end;
+
+procedure LangReuseOne;
+var
+  C: TPSPascalCompiler;
+  i: Integer;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := LangReuseUses;
+    for i := 1 to 3 do
+    begin
+      LangReuseCheck(C, GLangBad);
+      LangReuseCheck(C, GLangGood);
+    end;
+    { after an error, nothing of its loop or its try is left }
+    LangReuseCheck(C, GLangBad);
+    LangReuseCheck(C, 'begin Break; end.');
+    LangReuseCheck(C, GLangBad);
+    LangReuseCheck(C, 'begin Continue; end.');
+    LangReuseCheck(C, GLangBad);
+    LangReuseCheck(C, 'label L; var i: Integer; begin for i := 1 to 2 do try goto L; finally end; L: end.');
+    LangReuseCheck(C, GLangBad);
+    LangReuseCheck(C, 'begin x; end.');
+    LangReuseCheck(C, GLangGood);
+    LangReuseCheck(C, '');
+    LangReuseCheck(C, GLangBad);
+  finally
+    C.Free;
+  end;
+  RN('done');
+end;
+
+{ messages do not pile up }
+procedure LangReuseMessages;
+var
+  C: TPSPascalCompiler;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := LangReuseUses;
+    C.Compile('var a, b: Integer; begin end.');
+    RI(C.MsgCount);
+    C.Compile('begin x; end.');
+    RI(C.MsgCount);
+    C.Compile('begin end.');
+    RI(C.MsgCount);
+    C.Clear;
+    RI(C.MsgCount);
+    C.Compile('begin end.');
+    RI(C.MsgCount);
+  finally
+    C.Free;
+  end;
+end;
+
+{ raising hosts: nothing of the compilation is left for the next }
+procedure LangRaiseUses2(Sender: TPSPascalCompiler);
+begin
+  raise Exception.Create('host refuses');
+end;
+
+function LangRaiseBefore(Sender: TPSPascalCompiler): Boolean;
+begin
+  raise Exception.Create('before output');
+end;
+
+function LangFalseBefore(Sender: TPSPascalCompiler): Boolean;
+begin
+  Result := False;
+end;
+
+function LangRefuseSystem(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
+begin
+  Result := False;
+end;
+
+function LangRaiseSystem(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
+begin
+  raise Exception.Create('no system');
+end;
+
+procedure LangReuseRaising;
+var
+  C: TPSPascalCompiler;
+  lData: TbtAnsiString;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := LangRefuseSystem;
+    RB(C.Compile('begin end.'));
+    RI(C.MsgCount);
+    C.OnUses := LangRaiseSystem;
+    RB(C.Compile('begin end.'));
+    RN(LangFirst(C));
+    C.OnUses := LangReuseUses;
+    C.OnBeforeOutput := LangFalseBefore;
+    RB(C.Compile('begin end.'));
+    RB(C.GetOutput(lData));
+    C.OnBeforeOutput := LangRaiseBefore;
+    try
+      RB(C.Compile('begin end.'));
+    except
+      on E: Exception do
+        RN(E.Message);
+    end;
+    C.OnBeforeOutput := nil;
+    RB(C.Compile('begin end.'));
+    RB(C.GetOutput(lData));
+    { and no compiler is taken for a unit of the one before }
+    RB(C.Compile('uses UA; begin end.'));
+    RB(C.Compile('unit U; begin end.'));
+    RB(C.IsUnit);
+    RB(C.Compile('begin end.'));
+    RB(C.IsUnit);
+  finally
+    C.Free;
+  end;
+end;
+
+procedure LangReuseRun;
+var
+  C: TPSPascalCompiler;
+  E: TPSExec;
+  lData: TbtAnsiString;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := LangReuseUses;
+    C.Compile('type T = (a, b, a);');
+    C.Compile('type T = (a, b); var v: T; begin v := b; RI(Ord(v)); end.');
+    C.GetOutput(lData);
+  finally
+    C.Free;
+  end;
+  E := TPSExec.Create;
+  try
+    E.RegisterDelphiFunction(@RI, 'RI', cdRegister);
+    E.RegisterDelphiFunction(@RS, 'RS', cdRegister);
+    LangExec(E);
+    if not E.LoadData(lData) then
+      RN('load failed')
+    else
+      E.RunScript;
+  finally
+    E.Free;
+  end;
+end;
+
+procedure Sec_lang_reuse;
+const
+  BAD: array[0..52] of TbtString = (
+    { parser }
+    '{', '(*', '''', 'begin RS(''x); end.', 'begin RS(#); end.', '!',
+    { frame }
+    '', 'begin', 'begin end', 'program', 'program x', 'x',
+    { uses }
+    'uses Nothing; begin end.', 'uses Raiser; begin end.', 'uses Broken; begin end.', 'uses BrokenBody; begin end.', 'uses Cross1; begin end.',
+    'uses UA, Nothing; begin end.', 'uses Prog; begin end.', 'uses 1;',
+    { declarations }
+    'var 1', 'var x: TNothing;', 'var x: array[0..1.5] of Integer;', 'const a = 1; a = 2;', 'const a = ;', 'type T = record a: Integer; a: Byte; end;',
+    'type T = (a, a);', 'type T = array[5..1] of Integer;', 'type I = interface(IUnknown) [''x''];', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; x; end;',
+    'label L; begin end.', 'procedure P; forward; begin end.', 'procedure P; label L; begin end; begin end.',
+    'function F: Integer; begin Result := ''x''; end; begin end.',
+    'procedure P(a: Integer); forward; procedure P(a: Byte); begin end; begin end.',
+    { in a body, deep in what holds a state }
+    'begin x; end.',
+    'var i: Integer; begin for i := 1 to 2 do x; end.',
+    'var i: Integer; begin for i := 1 to 2 do begin for i := 1 to 2 do begin x; end; end; end.',
+    'begin while True do x; end.',
+    'begin repeat x; until True; end.',
+    'begin repeat until x; end.',
+    'begin try x; finally end; end.',
+    'begin try except x; end; end.',
+    'begin try finally x; end; end.',
+    'var i: Integer; begin for i := 1 to 2 do try try x; finally end; except end; end.',
+    'var i: Integer; begin case i of 1: x; end; end.',
+    'var i: Integer; begin case i of x: RI(1); end; end.',
+    'var r: record a: Integer; end; begin with r do x; end.',
+    'var r: record a: Integer; end; begin with r, x do; end.',
+    'function F: string; begin Result := ''a'' + x; end; begin end.',
+    'label L; var i: Integer; begin for i := 1 to 2 do goto L; L: end.',
+    'begin raise Exception.Create(x); end.',
+    'var a: array of Integer; begin SetLength(a, x); end.');
+var
+  i: Integer;
+begin
+  Section('lang_reuse');
+  for i := Low(BAD) to High(BAD) do
+  begin
+    GLangBad := BAD[i];
+    P(string('after ' + BAD[i]), LangReuseOne, 'done');
+  end;
+  P('messages do not pile up', LangReuseMessages, '2,1,0,0,0');
+  P('hosts that refuse or raise', LangReuseRaising,
+    'F,0,F,[Error] System(1:1): no system,F,F,before output,T,T,T,T,T,T,F');
+  P('a good run after an error', LangReuseRun, '1');
+  P('messages name their errors', LangMessages,
+    'Unknown identifier ''p''|Identifier expected|Comment error|String error|Char error|Syntax error|Unexpected end of file|' +
+    'Semicolon ('';'') expected|''BEGIN'' expected|period (''.'') expected|Duplicate identifier ''p''|colon ('':'') expected|Unknown type ''p''|' +
+    'Closing parenthesis expected|Type mismatch|Internal error (p)|Assignment expected|''THEN'' expected|''DO'' expected|No result|' +
+    'opening parenthesis (''('')expected|comma ('','') expected|''TO'' expected|is (''='') expected|''OF'' expected|' +
+    'Closing square bracket ('']'') expected|Variable Expected|String Expected|''END'' expected|Label ''p'' not set|Not in a loop|Invalid jump|' +
+    'Opening square brackets (''['') expected|Write-only property|Read-only property|Class type expected|p|Divide by Zero|Math Error|' +
+    'Unsatisfied Forward p|Forward Parameter Mismatch|Invalid number of parameters|p is not allowed at this position|' +
+    'Unit ''p'' not found or contains errors|Cross-Reference error of ''p''|Attributes not closed|' +
+    '[Error] m(0:0): p|TPSPascalCompilerError|Error|m|p|Variable ''p'' never used|Hint|Function ''p'' never used|p|' +
+    'Calculation always evaluates to p|Warning|Is not needed: p|Abstract class|p|Unknown error|Unknown hint|Unknown warning|');
+end;
+
+{ ---- attributes ----------------------------------------------------------------------------------------------------- }
+
+function LangApplyTypeOk(Sender: TPSPascalCompiler; aType: TPSType; Attr: TPSAttribute): Boolean;
+begin
+  Sender.MakeHint('', ehCustomHint, 'type ' + aType.Name);
+  Result := True;
+end;
+
+function LangApplyTypeNo(Sender: TPSPascalCompiler; aType: TPSType; Attr: TPSAttribute): Boolean;
+begin
+  Sender.MakeError('', ecCustomError, 'no type');
+  Result := False;
+end;
+
+function LangApplyProcOk(Sender: TPSPascalCompiler; aProc: TPSProcedure; Attr: TPSAttribute): Boolean;
+begin
+  Sender.MakeHint('', ehCustomHint, 'proc');
+  Result := True;
+end;
+
+function LangApplyProcNo(Sender: TPSPascalCompiler; aProc: TPSProcedure; Attr: TPSAttribute): Boolean;
+begin
+  Sender.MakeError('', ecCustomError, 'no proc');
+  Result := False;
+end;
+
+procedure LangAddAttr(Sender: TPSPascalCompiler; const aName, aFieldType: TbtString);
+begin
+  with Sender.AddAttributeType do
+  begin
+    OrgName := aName;
+    with AddField do
+    begin
+      FieldOrgName := 'v';
+      FieldType := Sender.FindType(aFieldType);
+    end;
+  end;
+end;
+
+procedure LangAttrs(Sender: TPSPascalCompiler);
+var
+  lEnum: TPSType;
+begin
+  LangComp(Sender);
+  with Sender.AddAttributeType do
+    OrgName := 'ANone';
+  LangAddAttr(Sender, 'AInt', 'Integer');
+  LangAddAttr(Sender, 'AStr', 'string');
+  LangAddAttr(Sender, 'AByte', 'Byte');
+  LangAddAttr(Sender, 'AShort', 'ShortInt');
+  LangAddAttr(Sender, 'AWord', 'Word');
+  LangAddAttr(Sender, 'ASmall', 'SmallInt');
+  LangAddAttr(Sender, 'ACard', 'Cardinal');
+  LangAddAttr(Sender, 'AInt64', 'Int64');
+  LangAddAttr(Sender, 'AU64', 'UInt64');
+  LangAddAttr(Sender, 'ASingle', 'Single');
+  LangAddAttr(Sender, 'ADouble', 'Double');
+  LangAddAttr(Sender, 'AExt', 'Extended');
+  LangAddAttr(Sender, 'ACurr', 'Currency');
+  LangAddAttr(Sender, 'AChar', 'Char');
+  LangAddAttr(Sender, 'AWChar', 'WideChar');
+  LangAddAttr(Sender, 'AAnsi', 'AnsiString');
+  LangAddAttr(Sender, 'AWide', 'WideString');
+  LangAddAttr(Sender, 'AUni', 'UnicodeString');
+  LangAddAttr(Sender, 'ABool', 'Boolean');
+  lEnum := Sender.AddTypeS('TAE', '(ae0, ae1)');
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'AEnum';
+    AddField.FieldOrgName := 'v';
+    Fields[0].FieldType := lEnum;
+  end;
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'ATwo';
+    AddField.FieldOrgName := 'a';
+    Fields[0].FieldType := Sender.FindType('Integer');
+    AddField.FieldOrgName := 'b';
+    Fields[1].FieldType := Sender.FindType('string');
+  end;
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'AHidden';
+    AddField.FieldOrgName := 'h';
+    Fields[0].FieldType := Sender.FindType('Integer');
+    Fields[0].Hidden := True;
+    AddField.FieldOrgName := 'v';
+    Fields[1].FieldType := Sender.FindType('Integer');
+    AddField.FieldOrgName := 'i';
+    Fields[2].FieldType := Sender.FindType('Integer');
+    Fields[2].Hidden := True;
+    AddField.FieldOrgName := 'w';
+    Fields[3].FieldType := Sender.FindType('Integer');
+  end;
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'AOnlyHidden';
+    AddField.FieldOrgName := 'h';
+    Fields[0].FieldType := Sender.FindType('Integer');
+    Fields[0].Hidden := True;
+  end;
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'ATypeOk';
+    OnApplyAttributeToType := LangApplyTypeOk;
+  end;
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'ATypeNo';
+    OnApplyAttributeToType := LangApplyTypeNo;
+  end;
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'AProcOk';
+    OnApplyAttributeToProc := LangApplyProcOk;
+  end;
+  with Sender.AddAttributeType do
+  begin
+    OrgName := 'AProcNo';
+    OnApplyAttributeToProc := LangApplyProcNo;
+  end;
+end;
+
+procedure LangPreLess(Sender: TPSPascalCompiler);
+begin
+  Sender.AttributesOpenTokenID := CSTI_Less;
+  Sender.AttributesCloseTokenID := CSTI_Greater;
+end;
+
+{ what the run time reads from the bytes: the attribute of a routine named P and its first value as an integer }
+function LangAttrRead(const Src: TbtString): string;
+var
+  lData: TbtAnsiString;
+  lObs: string;
+  E: TPSExec;
+  i: Cardinal;
+  lAttr: TPSRuntimeAttributes;
+begin
+  Result := '';
+  if not CompileOnly(Src, lData, lObs) then
+  begin
+    Result := lObs;
+    Exit;
+  end;
+  E := TPSExec.Create;
+  try
+    E.RegisterDelphiFunction(@RI, 'RI', cdRegister);
+    LangExec(E);
+    if not E.LoadData(lData) then
+    begin
+      Result := 'no load';
+      Exit;
+    end;
+    lAttr := nil;
+    i := E.GetProc('P');
+    if i <> InvalidVal then
+      lAttr := TPSProcRec(E.GetProcNo(i)).Attributes;
+    if lAttr = nil then
+      Result := 'no attribute'
+    else
+    begin
+      Result := IntToStr(lAttr.Count);
+      if lAttr.Count > 0 then
+        Result := Result + ':' + string(lAttr[0].AttribType) + ':' + IntToStr(lAttr[0].ValueCount);
+    end;
+  finally
+    E.Free;
+  end;
+end;
+
+var
+  GLangAttrSrc: TbtString = '';
+
+procedure LangAttrP;
+begin
+  GOut := LangAttrRead(GLangAttrSrc);
+end;
+
+procedure Sec_lang_attributes;
+const
+  VALS: array[0..23] of TbtString = ('AInt(1)', 'AInt(-1)', 'AStr(''x'')', 'AStr('''')', 'AByte(200)', 'AShort(-3)', 'AWord(60000)', 'ASmall(-30000)', 'ACard(4000000000)',
+    'AInt64(5000000000)', 'AU64(5000000000)', 'ASingle(1.5)', 'ADouble(1.5)', 'AExt(1.5)', 'ACurr(1.5)', 'AChar(''a'')', 'AWChar(''a'')', 'AAnsi(''ab'')',
+    'AWide(''ab'')', 'AUni(''a'')', 'ABool(True)', 'AEnum(ae1)', 'ATwo(1, ''x'')', 'AHidden(1, 2)');
+var
+  i: Integer;
+  lName: TbtString;
+begin
+  Section('lang_attr', LangAttrs, LangExec);
+  for i := Low(VALS) to High(VALS) do
+  begin
+    lName := VALS[i];
+    GLangAttrSrc := '[' + lName + '] procedure P; begin end; begin P; end.';
+    P('on a routine: ' + string(lName), LangAttrP, '1:' + string(FastUpperCase(Copy(lName, 1, Pos(TbtString('('), lName) - 1))) + ':' +
+      IntToStr(1 + Ord(i >= 22) * (1 + 2 * Ord(i = 23))));
+    T('in a type block: ' + string(lName), 'type [' + lName + '] T = Integer; var v: T; begin v := 1; RI(v); end.', '1');
+  end;
+  T('no fields', '[ANone()] procedure P; begin RI(1); end; begin P; end.', '1');
+  T('no parentheses', '[ANone] procedure P; begin end; begin end.', '#C:ecOpenRoundExpected@1:7');
+  T('only hidden fields', '[AOnlyHidden()] procedure P; begin RI(1); end; begin P; end.', '1');
+  T('a function', '[AInt(1)] function F: Integer; begin Result := 1; end; begin RI(F); end.', '1');
+  T('in a type block, a routine', 'type [AInt(1)] procedure P; begin RI(1); end; begin P; end.', '1');
+  T('in a type block, a function', 'type [AInt(1)] function F: Integer; begin Result := 1; end; begin RI(F); end.', '1');
+  T('in a type block, several', 'type [AInt(1)] A = Integer; [AStr(''x'')] B = Byte; C = Word; var v: A; begin v := 1; RI(v); end.', '1');
+  T('in a type block, an array', 'type [AInt(1)] A = array of Integer; var v: A; begin SetLength(v, 2); RI(Length(v)); end.', '2');
+  T('in a type block, a record', 'type [AInt(1)] A = record x: Integer; end; var v: A; begin v.x := 1; RI(v.x); end.', '1');
+  T('on a forward routine', '[AInt(1)] procedure P; forward; procedure P; begin RI(1); end; begin P; end.', '1');
+  T('two in a row', '[AInt(1)] [AStr(''x'')] procedure P; begin end; begin end.', '#C:ecIdentifierExpected@1:17');
+  { whatever follows an attribute is read as the word function }
+  T('a function assumed behind the attribute', '[AInt(1)] x F: Integer; begin Result := 1; end; begin RI(F); end.', '1');
+  T('a function assumed: a type', '[AInt(1)] type T = Integer; begin end.', '#C:ecColonExpected@1:18');
+  T('a function assumed: a variable', '[AInt(1)] var x: Integer; begin end.', '#C:ecColonExpected@1:16') ;
+  T('not an identifier', '[1] procedure P; begin end; begin end.', '#C:ecIdentifierExpected@1:2');
+  T('nothing in it', '[] procedure P; begin end; begin end.', '#C:ecIdentifierExpected@1:2');
+  T('unknown', '[ANothing(1)] procedure P; begin end; begin end.', '#C:ecUnknownIdentifier@1:2');
+  T('wrong value', '[AInt(''xy'')] procedure P; begin end; begin end.', '#C:ecTypeMismatch@1:11');
+  T('a char for an integer', '[AInt(''x'')] procedure P; begin RI(1); end; begin P; end.', '1');
+  T('value of no constant', '[AInt(x)] procedure P; begin end; begin end.', '#C:ecUnknownIdentifier@1:7');
+  T('no value', '[AInt()] procedure P; begin end; begin end.', '#C:ecSyntaxError@1:7');
+  T('too few', '[ATwo(1)] procedure P; begin end; begin end.', '#C:ecCommaExpected@1:8');
+  T('too many', '[AInt(1, 2)] procedure P; begin end; begin end.', '#C:ecCloseRoundExpected@1:8');
+  T('too many on none', '[ANone(1)] procedure P; begin end; begin end.', '#C:ecCloseRoundExpected@1:8');
+  T('hidden value, too many', '[AOnlyHidden(1)] procedure P; begin end; begin end.', '#C:ecCloseRoundExpected@1:14');
+  T('not closed', '[AInt(1) procedure P; begin end; begin end.', '#C:ecUnClosedAttributes@1:10');
+  T('not closed, end of the text', '[AInt(1)', '#C:ecUnClosedAttributes@1:9');
+  T('wrong closer', '[AInt(1)) procedure P; begin end; begin end.', '#C:ecUnClosedAttributes@1:9');
+  T('in a type block: not closed', 'type [AInt(1) T = Integer; begin end.', '#C:ecUnClosedAttributes@1:15');
+  T('in a type block: nothing behind', 'type [AInt(1)]', '#C:ecIdentifierExpected@1:15');
+  T('in a type block: a number behind', 'type [AInt(1)] 1 = Integer;', '#C:ecIdentifierExpected@1:16');
+  T('a type''s attribute accepted', 'type [ATypeOk()] A = Integer; begin RI(1); end.', '1');
+  T('a type''s attribute refused', 'type [ATypeNo()] A = Integer; begin RI(1); end.', '#C:ecCustomError@1:29');
+  T('a routine''s attribute accepted', '[AProcOk()] procedure P; begin RI(1); end; begin P; end.', '1');
+  T('a routine''s attribute refused', '[AProcNo()] procedure P; begin RI(1); end; begin P; end.', '#C:ecCustomError@1:26');
+  T('a forward''s attribute refused', '[AProcNo()] procedure P; forward; begin end.', '#C:ecCustomError@1:35');
+  T('a routine''s attribute of a type, nothing asked', '[ATypeNo()] procedure P; begin RI(1); end; begin P; end.', '1');
+  T('a type''s attribute of a routine, nothing asked', 'type [AProcNo()] A = Integer; begin RI(1); end.', '1');
+  M('hints from an attribute', 'type [ATypeOk()] A = Integer; begin end.', 'ehCustomHint@1:29');
+  GPreCompile := LangPreLess;
+  T('other brackets', '<AInt(1)> procedure P; begin RI(1); end; begin P; end.', '1');
+  T('other brackets, type block', 'type <AInt(1)> T = Integer; var v: T; begin v := 1; RI(v); end.', '1');
+  T('other brackets, not closed', '<AInt(1)] procedure P; begin end; begin end.', '#C:ecUnClosedAttributes@1:9');
+  T('other brackets, the old ones are something else', '[AInt(1)] procedure P; begin end; begin end.', '#C:ecBeginExpected@1:1');
+end;
+
+{ ---- the compiler's events ------------------------------------------------------------------------------------------- }
+
+type
+  TLangEvents = class
+    procedure FuncStart(Name: TbtString; Pos, Row, Col: Integer);
+    procedure FuncEnd(Name: TbtString; Pos, Row, Col: Integer);
+    procedure AddedFunction(Declaration: TbtString);
+  end;
+
+procedure TLangEvents.FuncStart(Name: TbtString; Pos, Row, Col: Integer);
+begin
+  RN('start ' + string(Name) + '@' + IntToStr(Row) + ':' + IntToStr(Col));
+end;
+
+procedure TLangEvents.FuncEnd(Name: TbtString; Pos, Row, Col: Integer);
+begin
+  RN('end ' + string(Name) + '@' + IntToStr(Row) + ':' + IntToStr(Col));
+end;
+
+procedure TLangEvents.AddedFunction(Declaration: TbtString);
+begin
+  RN('added ' + string(Declaration));
+end;
+
+var
+  GLangEvents: TLangEvents = nil;
+
+procedure LangEvUseVariable(Sender: TPSPascalCompiler; VarType: TPSVariableType; VarNo: Longint; ProcNo, Position: Cardinal; const PropData: TbtString);
+begin
+  RN('use ' + IntToStr(Ord(VarType)) + ' ' + IntToStr(VarNo) + ' ' + string(PropData));
+end;
+
+function LangEvExportYes(Sender: TPSPascalCompiler; Proc: TPSInternalProcedure; const ProcDecl: TbtString): Boolean;
+begin
+  RN('export ' + string(Proc.Name) + ' ' + string(ProcDecl));
+  Result := True;
+end;
+
+function LangEvExportNo(Sender: TPSPascalCompiler; Proc: TPSInternalProcedure; const ProcDecl: TbtString): Boolean;
+begin
+  Result := False;
+end;
+
+procedure LangEvAddType(Sender: TPSPascalCompiler; var aType: TPSType);
+begin
+  if aType.Name <> '' then
+    if Copy(aType.Name, 1, 1) = 'Z' then
+      RN('type ' + string(aType.Name));
+end;
+
+procedure LangEvAddVar(Sender: TPSPascalCompiler; var aGlobalVar: TPSVar);
+begin
+  RN('var ' + string(aGlobalVar.Name));
+end;
+
+function LangEvBefore(Sender: TPSPascalCompiler): Boolean;
+begin
+  RN('before');
+  Result := True;
+end;
+
+function LangEvCleanup(Sender: TPSPascalCompiler): Boolean;
+begin
+  RN('cleanup');
+  Result := True;
+end;
+
+procedure LangPreEvents(Sender: TPSPascalCompiler);
+begin
+  Sender.OnFunctionStart := GLangEvents.FuncStart;
+  Sender.OnFunctionEnd := GLangEvents.FuncEnd;
+  Sender.OnAddFunction := GLangEvents.AddedFunction;
+  Sender.OnUseVariable := LangEvUseVariable;
+  Sender.OnExportCheck := LangEvExportYes;
+  Sender.OnAddType := LangEvAddType;
+  Sender.OnAddGlobalVar := LangEvAddVar;
+  Sender.OnBeforeOutput := LangEvBefore;
+  Sender.OnBeforeCleanup := LangEvCleanup;
+end;
+
+procedure LangPreEventsNo(Sender: TPSPascalCompiler);
+begin
+  Sender.OnExportCheck := LangEvExportNo;
+end;
+
+procedure LangEventHost(Sender: TPSPascalCompiler);
+begin
+  Sender.AddFunction('procedure HostN');
+end;
+
+procedure Sec_lang_events;
+begin
+  GLangEvents := TLangEvents.Create;
+  try
+    Section('lang_events', LangEventHost, LangAddFunctionOkExec);
+    GPreCompile := LangPreEvents;
+    T('variables and routines', 'type ZT = Integer; var a, b: ZT; procedure P(x: Integer; var y: ZT); var c, d: Integer; begin c := x; d := y; y := c + d; end; begin a := 1; P(a, b); end.', '?');
+    T('a function''s result', 'function F: Integer; begin Result := 1; end; begin RI(F); end.', '?');
+    T('in a with', 'var r: record q: Integer; end; begin with r do q := 1; end.', '?');
+    T('a field and an element', 'var r: record q: Integer; end; a: array[0..1] of Integer; begin r.q := a[0]; end.', '?');
+    T('an object''s property path', 'var o: TStrings; begin o := nil; if o <> nil then o.Count; end.', '?');
+    T('a compile error', 'var a: Integer; begin x; end.', '?');
+    GPreCompile := LangPreEventsNo;
+    T('an export refused', 'procedure P; begin end; begin end.', '#C:?');
+  finally
+    GLangEvents.Free;
+    GLangEvents := nil;
+  end;
+end;
+
+{ ---- an external class: the type kind no library of this one uses ------------------------------------------------------ }
+
+type
+  TLangExt = class(TPSExternalClass)
+  public
+    function SelfType: TPSType; override;
+    function ClassFunc_Find(const Name: TbtString; var Index: Cardinal): Boolean; override;
+    function ClassFunc_Call(Index: Cardinal; var ProcNo: Cardinal): Boolean; override;
+    function Func_Find(const Name: TbtString; var Index: Cardinal): Boolean; override;
+    function Func_Call(Index: Cardinal; var ProcNo: Cardinal): Boolean; override;
+    function IsCompatibleWith(Cl: TPSExternalClass): Boolean; override;
+    function SetNil(var ProcNo: Cardinal): Boolean; override;
+    function CastToType(IntoType: TPSType; var ProcNo: Cardinal): Boolean; override;
+    function CompareClass(OtherTypeNo: TPSType; var ProcNo: Cardinal): Boolean; override;
+  end;
+
+  TLangExtNone = class(TPSExternalClass)
+  public
+    function SelfType: TPSType; override;
+  end;
+
+function LangExtMake(aKlass: Longint): Longint;
+begin
+  Result := aKlass + 1000;
+end;
+
+function LangExtMeth(aSelf: Longint; x: Longint): Longint;
+begin
+  Result := aSelf + x;
+end;
+
+procedure LangExtSetNil(var aSelf: Longint);
+begin
+  aSelf := 0;
+end;
+
+function LangExtCompare(a, b: Longint): Boolean;
+begin
+  Result := a = b;
+end;
+
+function LangExtCast(aSelf: Longint; aType: Cardinal): Longint;
+begin
+  Result := aSelf;
+end;
+
+var
+  GLangSender: TPSPascalCompiler = nil;
+
+function LangExtProc(const aName: TbtString): Cardinal;
+begin
+  Result := GLangSender.FindProc(aName);
+end;
+
+function TLangExt.SelfType: TPSType;
+begin
+  Result := SE.FindType('Longint');
+end;
+
+function TLangExt.ClassFunc_Find(const Name: TbtString; var Index: Cardinal): Boolean;
+begin
+  Index := 0;
+  Result := (Name = 'MAKE') or (Name = 'NOCALL');
+  if Name = 'NOCALL' then
+    Index := 1;
+end;
+
+function TLangExt.ClassFunc_Call(Index: Cardinal; var ProcNo: Cardinal): Boolean;
+begin
+  Result := Index = 0;
+  if Result then
+    ProcNo := LangExtProc('LANGEXTMAKE');
+end;
+
+function TLangExt.Func_Find(const Name: TbtString; var Index: Cardinal): Boolean;
+begin
+  Index := 0;
+  Result := (Name = 'METH') or (Name = 'NOCALL');
+  if Name = 'NOCALL' then
+    Index := 1;
+end;
+
+function TLangExt.Func_Call(Index: Cardinal; var ProcNo: Cardinal): Boolean;
+begin
+  Result := Index = 0;
+  if Result then
+    ProcNo := LangExtProc('LANGEXTMETH');
+end;
+
+function TLangExt.IsCompatibleWith(Cl: TPSExternalClass): Boolean;
+begin
+  Result := Cl = Self;
+end;
+
+function TLangExt.SetNil(var ProcNo: Cardinal): Boolean;
+begin
+  Result := True;
+  ProcNo := LangExtProc('LANGEXTSETNIL');
+end;
+
+function TLangExt.CastToType(IntoType: TPSType; var ProcNo: Cardinal): Boolean;
+begin
+  Result := True;
+  ProcNo := LangExtProc('LANGEXTCAST');
+end;
+
+function TLangExt.CompareClass(OtherTypeNo: TPSType; var ProcNo: Cardinal): Boolean;
+begin
+  Result := True;
+  ProcNo := LangExtProc('LANGEXTCOMPARE');
+end;
+
+function TLangExtNone.SelfType: TPSType;
+begin
+  Result := SE.FindType('Longint');
+end;
+
+procedure LangExtComp(Sender: TPSPascalCompiler);
+var
+  lType: TPSUndefinedClassType;
+  lExt: TPSExternalClass;
+begin
+  GLangSender := Sender;
+  Sender.AddDelphiFunction('function LangExtMake(aKlass: Longint): Longint');
+  Sender.AddDelphiFunction('function LangExtMeth(aSelf: Longint; x: Longint): Longint');
+  Sender.AddDelphiFunction('procedure LangExtSetNil(var aSelf: Longint)');
+  Sender.AddDelphiFunction('function LangExtCompare(a, b: Longint): Boolean');
+  Sender.AddDelphiFunction('function LangExtCast(aSelf: Longint; aType: Cardinal): Longint');
+  lType := TPSUndefinedClassType(Sender.AddType('TExt', btExtClass));
+  lExt := TLangExt.Create(Sender, lType);
+  lType.ExtClass := lExt;
+  Sender.AddToFreeList(lExt);
+  lType := TPSUndefinedClassType(Sender.AddType('TExtNone', btExtClass));
+  lExt := TLangExtNone.Create(Sender, lType);
+  lType.ExtClass := lExt;
+  Sender.AddToFreeList(lExt);
+end;
+
+procedure LangExtExecHook(Exec: TPSExec);
+begin
+  Exec.RegisterDelphiFunction(@LangExtMake, 'LANGEXTMAKE', cdRegister);
+  Exec.RegisterDelphiFunction(@LangExtMeth, 'LANGEXTMETH', cdRegister);
+  Exec.RegisterDelphiFunction(@LangExtSetNil, 'LANGEXTSETNIL', cdRegister);
+  Exec.RegisterDelphiFunction(@LangExtCompare, 'LANGEXTCOMPARE', cdRegister);
+  Exec.RegisterDelphiFunction(@LangExtCast, 'LANGEXTCAST', cdRegister);
+end;
+
+procedure Sec_lang_extclass;
+begin
+  Section('lang_extclass', LangExtComp, LangExtExecHook);
+  T('a variable', 'var e: TExt; begin e := nil; end.', '?');
+  T('a method', 'var e: TExt; begin e := nil; RI(e.Meth(1)); end.', '?');
+  T('a method then a method', 'var e: TExt; begin e := nil; RI(e.Meth(1)); RI(e.Meth(2)); end.', '?');
+  T('a class function', 'var e: TExt; begin e := TExt.Make; RI(1); end.', '?');
+  T('compare', 'var e, f: TExt; begin e := nil; f := nil; RB(e = f); RB(e <> f); end.', '?');
+  T('compare with nil', 'var e: TExt; begin e := nil; RB(e = nil); RB(nil = e); end.', '?');
+  T('cast', 'var e: TExt; begin e := TExt(e); RI(1); end.', '?');
+  T('cast from a class', 'var o: TObject; e: TExt; begin e := TExt(o); end.', '?');
+  T('with', 'var e: TExt; begin e := nil; with e do RI(Meth(1)); end.', '?');
+  T('unknown member', 'var e: TExt; begin e.Nothing; end.', '?');
+  T('member not callable', 'var e: TExt; begin e.NoCall; end.', '?');
+  T('no member', 'var e: TExt; begin e.; end.', '?');
+  T('member is a number', 'var e: TExt; begin e.1; end.', '?');
+  T('unknown class function', 'begin TExt.Nothing; end.', '?');
+  T('class function not callable', 'begin TExt.NoCall; end.', '?');
+  T('type alone', 'begin TExt; end.', '?');
+  T('type and something', 'begin TExt 1; end.', '?');
+  T('cast unclosed', 'var e: TExt; begin e := TExt(e; end.', '?');
+  T('cast of nothing', 'var e: TExt; begin e := TExt(); end.', '?');
+  T('cast of a number', 'var e: TExt; begin e := TExt(1); end.', '?');
+  T('method with a wrong argument', 'var e: TExt; begin e.Meth(''a''); end.', '?');
+  T('none: nil', 'var e: TExtNone; begin e := nil; end.', '?');
+  T('none: compare', 'var e, f: TExtNone; begin RB(e = f); end.', '?');
+  T('none: member', 'var e: TExtNone; begin e.Nothing; end.', '?');
+  T('none: class function', 'begin TExtNone.Nothing; end.', '?');
+  T('none: cast', 'var e: TExtNone; f: TExt; begin e := TExtNone(f); end.', '?');
+end;
+
+{ ---- the parser, on its own ---------------------------------------------------------------------------------------- }
+
+function LangTokens(const Src: TbtString; aComments, aSpaces: Boolean): string;
+var
+  lParser: TPSPascalParser;
+  lMini: TPSPascalParserStateData;
+begin
+  Result := '';
+  lParser := TPSPascalParser.Create;
+  try
+    lParser.EnableComments := aComments;
+    lParser.EnableWhitespaces := aSpaces;
+    lParser.SetText(Src);
+    while lParser.CurrTokenID <> CSTI_EOF do
+    begin
+      Result := Result + IntToStr(Ord(lParser.CurrTokenID)) + ':' + string(lParser.OriginalToken) + '@' + IntToStr(lParser.Row) + ':' + IntToStr(lParser.Col) + ' ';
+      lParser.Next;
+    end;
+    lParser.StateSave(lMini, pslMini);
+  finally
+    lParser.Free;
+  end;
+end;
+
+procedure LangParserTokens;
+begin
+  RN(LangTokens('a {c} b', True, False));
+  RN(LangTokens('a {c} b', False, False));
+  RN(LangTokens('a b', False, True));
+  RN(LangTokens('a  '#13#10'b', False, True));
+  RN(LangTokens('a (*c*) // d'#10'b', True, True));
+  RN(LangTokens('', True, True));
+  RN(LangTokens(' ', True, True));
+  RN(LangTokens('1 1.5 1e5 1E+5 1e-5 1.5e5 $1F #65 #$41 ''x''', False, False));
+  RN(LangTokens('begin End BEGIN', False, False));
+end;
+
+procedure LangParserStates;
+var
+  lParser: TPSPascalParser;
+  lFull, lMini: TPSPascalParserStateData;
+begin
+  lParser := TPSPascalParser.Create;
+  try
+    lParser.SetText('one two'#10'three four');
+    RN(string(lParser.OriginalToken));
+    lParser.StateSave(lFull, pslFull);
+    lParser.Next;
+    lParser.Next;
+    RN(string(lParser.OriginalToken));
+    RI(lParser.Row);
+    lParser.StateRestore(lFull);
+    RN(string(lParser.OriginalToken));
+    RI(lParser.Row);
+    RI(lParser.Col);
+    lParser.Next;
+    RN(string(lParser.OriginalToken));
+    lParser.StateSave(lMini, pslMini);
+    lParser.Next;
+    RN(string(lParser.OriginalToken));
+    lParser.StateRestore(lMini);
+    lParser.Next;
+    RN(string(lParser.OriginalToken));
+  finally
+    lParser.Free;
+  end;
+end;
+
+procedure LangParserNoText;
+var
+  lParser: TPSPascalParser;
+begin
+  lParser := TPSPascalParser.Create;
+  try
+    lParser.Next;
+    RB(lParser.CurrTokenID = CSTI_EOF);
+    RI(lParser.CurrTokenPos);
+    lParser.SetText('x');
+    RB(lParser.CurrTokenID = CSTI_Identifier);
+    lParser.Next;
+    RB(lParser.CurrTokenID = CSTI_EOF);
+    lParser.Next;
+    RB(lParser.CurrTokenID = CSTI_EOF);
+  finally
+    lParser.Free;
+  end;
+end;
+
+procedure LangParserErrorsSilent;
+var
+  lParser: TPSPascalParser;
+begin
+  { with nobody listening an error ends the text }
+  lParser := TPSPascalParser.Create;
+  try
+    lParser.SetText('{');
+    RB(lParser.CurrTokenID = CSTI_EOF);
+    lParser.SetText('''a');
+    RB(lParser.CurrTokenID = CSTI_EOF);
+    lParser.SetText('#');
+    RB(lParser.CurrTokenID = CSTI_EOF);
+    lParser.SetText('!');
+    RB(lParser.CurrTokenID = CSTI_EOF);
+    lParser.SetText('(*');
+    RB(lParser.CurrTokenID = CSTI_EOF);
+  finally
+    lParser.Free;
+  end;
+end;
+
+procedure Sec_lang_parser;
+begin
+  Section('lang_parser');
+  P('tokens', LangParserTokens, '?');
+  P('saved states', LangParserStates, '?');
+  P('no text', LangParserNoText, 'T,0,T,T,T');
+  P('errors with nobody listening', LangParserErrorsSilent, 'T,T,T,T,T');
+end;
+
+{ ---- debug information: what the compiler writes when asked ---------------------------------------------------------- }
+
+procedure LangDebugOutput;
+var
+  C: TPSPascalCompiler;
+  lDebug: TbtString;
+begin
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := LangReuseUses;
+    RB(C.Compile('var g: Integer; procedure P(a: Integer); var b: Integer; begin b := a; g := b; end; function F: Integer; begin Result := 1; end; begin P(F); end.'));
+    RB(C.GetDebugOutput(lDebug));
+    RB(Pos(TbtString('RESULT'), FastUpperCase(lDebug)) > 0);
+    RB(Pos(TbtString('Result'), lDebug) > 0);
+    RB(Pos(TbtString('b'), lDebug) > 0);
+  finally
+    C.Free;
+  end;
+end;
+
+procedure Sec_lang_misc;
+begin
+  Section('lang_misc');
+  P('debug data', LangDebugOutput, 'T,T,T,T,T');
+end;
