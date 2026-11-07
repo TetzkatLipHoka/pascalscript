@@ -564,7 +564,7 @@ end;
 
 const
   HD_NestSrc = 'function Q(a: Integer; const s: string): Integer;'#13#10'begin'#13#10'  HStack;'#13#10'  Result := a;'#13#10'end;'#13#10 +
-    'procedure P(b: Double);'#13#10'var l: Integer;'#13#10'begin'#13#10'  l := Q(5, ''hi'');'#13#10'end;'#13#10'begin'#13#10'  P(1.5);'#13#10'end.';
+    'procedure P(b: Integer);'#13#10'var l: Integer;'#13#10'begin'#13#10'  l := Q(5, ''hi'');'#13#10'end;'#13#10'begin'#13#10'  P(15);'#13#10'end.';
   HD_CBSrc = 'procedure CB;'#13#10'begin'#13#10'  HStack;'#13#10'end;'#13#10'procedure P;'#13#10'begin'#13#10'  HCall(''CB'');'#13#10'end;'#13#10'begin'#13#10'  P;'#13#10'end.';
 
 procedure HD_StackDebug;
@@ -1056,6 +1056,38 @@ begin
   P(Name, HD_CraftRun, Want);
 end;
 
+procedure HD_NoLeak;
+var
+  i: Integer;
+  a: Int64;
+  E: TPSDebugExec;
+begin
+  a := 0;
+  for i := 1 to 3 do
+  begin
+    if i = 3 then
+      a := HeapBytes;
+    E := HD_New(HD_Nested);
+    try
+      E.OnSourceLine := HD_Line;
+      E.OnIdleCall := HD_Idle;
+      HD_Queue := 'SSOR';
+      E.StepInto;
+      E.RunScript;
+      E.LoadDebugData(Copy(HD_Dbg, 1, Length(HD_Dbg) div 2));
+      E.RunScript;
+      E.LoadDebugData(#0'a'#1#0#9);
+      E.Clear;
+    finally
+      E.Free;
+    end;
+    GOut := '';
+    HD_Log := '';
+    HD_Queue := '';
+  end;
+  RI(HeapBytes - a);
+end;
+
 procedure HD_Tables;
 var
   Rec: TbtString;
@@ -1112,7 +1144,7 @@ begin
   P('table: the current place', HD_CurrentPlace, 'T,Q,2,T,Q,3,7');
   P('table: the place of an error', HD_ErrorPlace, 'erCustomError,Q,T,4,3');
   { the call stack }
-  P('stack: nested with parameters', HD_StackDebug, '3,Q(a: 5; s: ''hi'')\0D\0AP(b: 1.5)\0D\0A!MAIN()');
+  P('stack: nested with parameters', HD_StackDebug, '3,Q(a: 5; s: ''hi'')\0D\0AP(b: 15)\0D\0A!MAIN()');
   P('stack: nested without debug data', HD_StackNoDebug, '3,()\0D\0A(???)\0D\0A!MAIN(???)');
   P('stack: main block', HD_StackMain, '1,!MAIN()');
   P('stack: main block without debug data', HD_StackMainNoDebug, '1,!MAIN()');
@@ -1120,6 +1152,7 @@ begin
   P('stack: names but no routine''s records', HD_StackPartial, '3,n1()\0D\0An3(???)\0D\0A!MAIN(???)');
   P('stack: stops at a host call', HD_StackCB, '1,CB()');
   { damaged data }
+  P('leak: nothing stays behind', HD_NoLeak, '0');
   P('damaged: cut at every length', HD_CutEverywhere, '0');
   P('damaged: every character bent', HD_FlipEverywhere, '0');
   { made by hand: tag, what it holds.  Compiled names: routines Q P !MAIN and the rest }

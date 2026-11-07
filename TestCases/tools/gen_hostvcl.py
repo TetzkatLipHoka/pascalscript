@@ -271,7 +271,7 @@ OVERRIDE = {
     'TMenuItem.SubMenuImages': "RB(o.SubMenuImages = nil); o.SubMenuImages := nil; RB(o.SubMenuImages = nil);",
     'TCommonDialog.Handle': "RI(o.Handle);",
     'TOpenDialog.Files': "RI(o.Files.Count);",
-    'TOpenDialog.HistoryList': "x := TStringList.Create; x.Add('z'); o.HistoryList := x; RI(o.HistoryList.Count); RS(o.HistoryList[0]); o.HistoryList := nil; x.Free;|x: TStringList;",
+    'TOpenDialog.HistoryList': "x := TStringList.Create; x.Add('z'); o.HistoryList := x; RI(o.HistoryList.Count); RS(o.HistoryList[0]); x.Free;|x: TStringList;",
     'TOpenDialog.FileName': "o.FileName := 'c:\\x.txt'; RS(o.FileName);",
     'TOpenDialog.Options': "o.Options := [ofReadOnly]; RB(ofReadOnly in o.Options); RB(ofHideReadOnly in o.Options);",
     'TOpenDialog.OptionsEx': "o.OptionsEx := [ofExNoPlacesBar]; RB(ofExNoPlacesBar in o.OptionsEx);",
@@ -302,7 +302,7 @@ GUARD = {
     'TControl.StyleElements': 'HOSTXE2UP', 'TControl.StyleName': 'HOST11UP',
 }
 DROPPED = 'BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: '
-EV_DIALOG = 'BUG: uPSI_Dialogs binds event properties with RegisterPropertyHelper where the run time needs RegisterEventPropertyHelper, so a script cannot assign them: erCouldNotCallProc, uPSI_Dialogs.pas:884'
+EV_DIALOG = 'BUG: uPSI_Dialogs binds event properties with RegisterPropertyHelper where the run time needs RegisterEventPropertyHelper: a script assigns them, reading one back stops with erCouldNotCallProc, uPSI_Dialogs.pas:884'
 KNOWN = {
     'TForm.TileMode': DROPPED + 'TTileMode, uPSC_forms.pas:160',
     'TForm.Icon': DROPPED + 'TIcon, uPSC_forms.pas:178',
@@ -314,6 +314,13 @@ KNOWN = {
     'TMenuItem.ImageIndex': DROPPED + 'TImageIndex, uPSC_menus.pas:166',
     'TMenuItem.GetImageList': DROPPED + 'TCustomImageList, uPSC_menus.pas',
 }
+KNOWN['PChar(s) of a string that begins with #0'] = 'BUG: with an 8 bit script string PChar(s) goes through a C string, so a string that begins with #0 reaches the host as nil (Delphi 7; the Unicode builds pass the string): uPSRuntime.pas:6446'
+POINT64 = 'BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134'
+KNOWN['TDragObject.DragPos'] = POINT64
+KNOWN['TDragObject.DragTargetPos'] = POINT64
+KNOWN['TFindDialog.Position'] = POINT64
+KNOWN['TControl.ClientToScreen, ScreenToClient'] = POINT64
+KNOWN['TCustomListBox.ItemAtPos, ItemRect'] = POINT64
 for _k in ('TFindDialog.OnFind', 'TPageSetupDialog.BeforePaint', 'TPageSetupDialog.OnDrawFullPage', 'TPageSetupDialog.OnDrawMinMargin',
            'TPageSetupDialog.OnDrawMargin', 'TPageSetupDialog.OnDrawGreekText', 'TPageSetupDialog.OnDrawEnvStamp', 'TPageSetupDialog.OnDrawRetAddress',
            'TFontDialog.OnApply', 'TOpenDialog.OnCanClose', 'TOpenDialog.OnFolderChange', 'TOpenDialog.OnSelectionChange', 'TOpenDialog.OnTypeChange',
@@ -360,7 +367,7 @@ METHODS = [
     ('TControl', 'ClientToScreen, ScreenToClient', "p.X := 5; p.Y := 6; q := o.ScreenToClient(o.ClientToScreen(p)); RI(q.X); RI(q.Y);|p, q: TPoint;"),
     ('TControl', 'GetTextLen', "TPanel(o).Caption := 'abc'; RI(o.GetTextLen);"),
     ('TControl', 'Perform', "RI(o.Perform(0, 0, 0));"),
-    ('TControl', 'GetTextBuf', "TPanel(o).Caption := 'abc'; SetLength(s, 10); RI(o.GetTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));|s: string;"),
+    ('TControl', 'GetTextBuf', "TPanel(o).Caption := 'abc'; s := 'xxxxxxxxxx' + TPanel(o).Caption; RI(o.GetTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));|s: string;"),
     ('TControl', 'SetTextBuf', "o.SetTextBuf('xyz'); RS(TPanel(o).Caption);"),
     # TWinControl
     ('TWinControl', 'CanFocus, Focused', "RB(o.CanFocus); RB(o.Focused);"),
@@ -394,7 +401,7 @@ METHODS = [
     ('TApplication', 'HelpCommand, HelpContext, HelpJump without a viewer', "RB(o.HelpFile = '');"),
     # TCustomEdit
     ('TCustomEdit', 'Clear', "o.Text := 'abc'; o.Clear; RS(o.Text);"),
-    ('TCustomEdit', 'GetSelTextBuf', "o.Text := 'abcdef'; o.SelStart := 1; o.SelLength := 3; SetLength(s, 10); RI(o.GetSelTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));|s: string;"),
+    ('TCustomEdit', 'GetSelTextBuf', "o.Text := 'abcdef'; o.SelStart := 1; o.SelLength := 3; s := 'xxxxxxxxxx' + o.Text; RI(o.GetSelTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));|s: string;"),
     ('TCustomEdit', 'SetSelTextBuf', "o.Text := 'abcdef'; o.SelStart := 1; o.SelLength := 3; o.SetSelTextBuf('X'); RS(o.Text);"),
     ('TCustomEdit', 'ClearSelection', "o.Text := 'abc'; o.SelStart := 1; o.SelLength := 1; o.ClearSelection; RS(o.Text);"),
     ('TCustomEdit', 'SelectAll', "o.Text := 'abc'; o.SelectAll; RI(o.SelLength);"),
@@ -683,6 +690,8 @@ REFUSED = [
     ('TMenu.AutoHotkeys := maParent', "var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoHotkeys := maParent; RN('set'); except RN('!'); end; o.Free; end.", '!', None),
     ('TMenu.AutoLineReduction := maParent', "var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoLineReduction := maParent; RN('set'); except RN('!'); end; o.Free; end.", '!', None),
     ('TCustomLinkLabel.Alignment out of range', "var o: TCustomLinkLabel; f: TForm; begin f := TForm.CreateNew(nil, 0); o := TLinkLabel.Create(f); try o.Alignment := TAlignment(7); RN('set'); except RN('!'); end; f.Free; end.", '!', 'HOST2010UP'),
+    ('PChar(s): a host writes to the script\'s string', "var s, t: string; begin t := 'a'; s := 'xxxxx' + t; HVPoke(PChar(s), 5); RS(Copy(s, 1, 3)); end.", 'xyz', None),
+    ('PChar(s) of a string that begins with #0', "var s, t: string; begin t := 'a'; s := 'xxxxx' + t; s[1] := #0; HVPoke(PChar(s), 5); RS(Copy(s, 1, 3)); end.", 'xyz', None),
     ('TForm.ShowModal reaches an override', "var o: TForm; begin o := HVModal; RI(o.ShowModal); o.Free; end.", '42', None),
     ('TCollection.Create refused', "var o: TCollection; begin try o := TCollection.Create; RN('made'); o.Free; except RN('!'); end; end.", '!', None),
 ]
@@ -690,7 +699,7 @@ REFUSED = [
 
 def add_fired(g):
     for name, src, want, guard in REFUSED:
-        g.script_only(name, src, want, guard=guard)
+        g.script_only(name, src, want, guard=guard, known=KNOWN.get(name))
     for title, cls, prop, kind, head, body, want in FIRED:
         con, setup, form, teardown, extra = maker(cls)
         src = f"var o: {cls}; {extra} f: TForm;\n{head}\nbegin\n  {body}\nend;\nbegin\n"
@@ -734,7 +743,7 @@ OTHER_INI = [
     ('TStringHash', 'o: TStringHash;', 'o: TStringHash;', 'o := TStringHash.Create(16);', "RI(o.ValueOf('a')); o.Add('a', 7); RI(o.ValueOf('a')); RB(o.Modify('a', 8)); RI(o.ValueOf('a')); RB(o.Modify('b', 8)); o.Remove('a'); RI(o.ValueOf('a')); o.Add('c', 1); o.Clear; RI(o.ValueOf('c'));", 'o.Free;'),
 ]
 # only the suite's own key
-REG_SETUP = "HVRegGone; o := TRegistry.Create; o.RootKey := HKEY_CURRENT_USER;"
+REG_SETUP = "HVRegGone; o := TRegistry.Create; o.RootKey := HVHKCU;"
 REG_DOWN = "o.CloseKey; o.Free; HVRegGone;"
 REG_OPEN = "RB(o.OpenKey(HVRegKey, True)); "
 REG = [
@@ -749,12 +758,13 @@ REG = [
     ('values', REG_OPEN + "RB(o.ValueExists('v')); o.WriteInteger('v', 1); RB(o.ValueExists('v')); RI(o.GetDataSize('v')); RI(o.GetDataSize('none')); RI(Ord(o.GetDataType('v'))); RB(o.GetDataInfo('v', i)); RI(Ord(i.RegData)); RI(i.DataSize); RB(o.GetDataInfo('none', i)); o.RenameValue('v', 'w'); RB(o.ValueExists('v')); RB(o.ValueExists('w')); RB(o.DeleteValue('w')); RB(o.DeleteValue('w'));|i: TRegDataInfo;"),
     ('key info, names', REG_OPEN + "o.WriteInteger('v', 1); o.CreateKey('sub'); RB(o.HasSubKeys); RB(o.GetKeyInfo(k)); RI(k.NumSubKeys); RI(k.NumValues); L := TStringList.Create; o.GetKeyNames(L); RS(L.Text); o.GetValueNames(L); RS(L.Text); L.Free;|k: TRegKeyInfo; L: TStringList;"),
     ('MoveKey', "RB(o.OpenKey(HVRegKey + '\\a', True)); o.WriteInteger('v', 3); o.CloseKey; RB(o.OpenKey(HVRegKey, False)); o.MoveKey('a', 'b', True); RB(o.KeyExists('a')); RB(o.KeyExists('b')); RB(o.OpenKey('b', False)); RI(o.ReadInteger('v'));"),
-    ('LazyWrite, RootKey, Access', "RB(o.LazyWrite); o.LazyWrite := False; RB(o.LazyWrite); o.LazyWrite := True; RB(o.RootKey = HKEY_CURRENT_USER); o.RootKey := HKEY_LOCAL_MACHINE; RB(o.RootKey = HKEY_LOCAL_MACHINE); o.RootKey := HKEY_CURRENT_USER; RI(o.Access); o.Access := 1; RI(o.Access);"),
+    ('LazyWrite, RootKey, Access', "RB(o.LazyWrite); o.LazyWrite := False; RB(o.LazyWrite); o.LazyWrite := True; RB(o.RootKey = HVHKCU); o.RootKey := 1; RB(o.RootKey = HVHKCU); o.RootKey := HVHKCU; RI(o.Access); o.Access := 1; RI(o.Access);"),
+    ('the root key constants', "RI(HKEY_CURRENT_USER); RB(HKEY_CURRENT_USER = HVHKCU); RB(HKEY_LOCAL_MACHINE <> HVHKCU); o.RootKey := HKEY_CURRENT_USER; RB(o.RootKey = HVHKCU);"),
     ('an unknown value raises', REG_OPEN + "o.WriteString('v', 'x'); RI(o.ReadInteger('v'));"),
     ('binary data', REG_OPEN + "b := 7; n := 4; o.WriteBinaryData('v', b, n); c := 0; RI(o.ReadBinaryData('v', c, n)); RI(c);|b, c, n: Integer;"),
 ]
 REG_OTHER = [
-    ('TRegistry.Create with an access', 'o: TRegistry;', 'o: TRegistry;', "HVRegGone; o := TRegistry.{{Create1~Create}}(983103);", "RI(o.Access); RB(o.RootKey = HKEY_CURRENT_USER);", "o.Free; HVRegGone;"),
+    ('TRegistry.Create with an access', 'o: TRegistry;', 'o: TRegistry;', "HVRegGone; o := TRegistry.{{Create1~Create}}(983103);", "RI(o.Access); RB(o.RootKey = HVHKCU);", "o.Free; HVRegGone;"),
     ('TRegIniFile', 'o: TRegIniFile;', 'o: TRegIniFile;', "HVRegGone; o := TRegIniFile.Create(HVRegKey);",
      "o.WriteString('s', 'k', 'v1'); RS(o.ReadString('s', 'k', 'd')); RS(o.ReadString('s', 'none', 'd')); o.WriteInteger('s', 'i', 5); RI(o.ReadInteger('s', 'i', 9)); RI(o.ReadInteger('s', 'none', 9)); o.WriteBool('s', 'b', True); RB(o.ReadBool('s', 'b', False)); RB(o.ReadBool('s', 'none', True)); L := TStringList.Create; o.ReadSection('s', L); RS(L.Text); o.ReadSections(L); RS(L.Text); o.ReadSectionValues('s', L); RS(L.Text); L.Free; o.DeleteKey('s', 'k'); RS(o.ReadString('s', 'k', 'd')); o.EraseSection('s'); RS(o.ReadString('s', 'i', 'gone')); RS(o.FileName);|L: TStringList;", "o.Free; HVRegGone;"),
     ('TRegIniFile with an access', 'o: TRegIniFile;', 'o: TRegIniFile;', "HVRegGone; o := TRegIniFile.{{Create1~Create}}(HVRegKey, 983103);", "RI(o.Access); RS(o.FileName);", "o.Free; HVRegGone;"),
@@ -797,7 +807,6 @@ CLASSES = [
     ('TStrings', 'InsertObject', "o.Add('a'); o.InsertObject(0, 'b', o); RS(o[0]); RB(o.Objects[0] = o); RI(o.Count);"),
     ('TStrings', 'LoadFromStream, SaveToStream', "o.Add('a'); m := TMemoryStream.Create; o.SaveToStream(m); RB(m.Size > 0); m.Position := 0; o.Clear; o.LoadFromStream(m); RS(o[0]); m.Free;|m: TMemoryStream;"),
     ('TStrings', 'SetText', "o.SetText('a'#13#10'b'); RI(o.Count); RS(o[1]);"),
-    ('TStrings', 'GetText', "o.Add('a'); {{s := o.GetText; RS(s);~p := o.GetText; s := p; RS(s); StrDispose(p);}}|s: string; {{~p: PChar;}}"),
     # TStringList
     ('TStringList', 'Sort', "o.Add('b'); o.Add('a'); o.Sort; RS(o[0]);"),
     ('TStringList', 'CaseSensitive', "RB(o.CaseSensitive); o.Add('a'); RI(o.IndexOf('A')); o.CaseSensitive := True; RB(o.CaseSensitive); RI(o.IndexOf('A'));"),
@@ -838,13 +847,15 @@ CLASS_MAKE = {
     'TMemoryStream': ('TMemoryStream', 'o := TMemoryStream.Create;', 'o.Free;', ''),
     'TStringStream': ('TStream', 'o := nil;', '', ''),
     'TResourceStream': ('TStream', 'o := nil;', '', ''),
-    'TFileStream': ('TFileStream', "HVDel('f.bin'); o := TFileStream.Create(HVTemp('f.bin'), $FF00);", "o.Free; HVDel('f.bin');", ''),
+    'TFileStream': ('TFileStream', "HVDel('f.bin'); o := TFileStream.Create(HVTemp('f.bin'), HVFmCreate);", "o.Free; HVDel('f.bin');", ''),
     'TParser': ('TParser', "z := TStringStream.Create('abc 12 1.5 ''s'' x'); o := TParser.Create(z);", 'o.Free; z.Free;', 'z: TStringStream;'),
     'TCollection': ('TCollection', 'o := TParams.Create;', 'o.Free;', ''),
     'TCollectionItem': ('TCollectionItem', 'c := TParams.Create; o := c.Add;', 'c.Free;', 'c: TCollection;'),
     'TComponent': ('TComponent', 'o := TComponent.Create(nil);', 'o.Free;', ''),
 }
 FIRED_CLASSES = [
+    # a script cannot StrDispose what it returns: uPSR_classes binds it directly, so each call leaves its text on the heap
+    ('TStrings: GetText', "var o: TStrings; s: string;\nbegin\n  o := TStringList.Create;\n  o.Add('a');\n  s := o.GetText;\n  RS(s);\n  o.Free;\nend.", 'a\\0D\\0A'),
     ('TStringList.OnChange, OnChanging', "var o: TStringList; e: TNotifyEvent;\nprocedure H(Sender: TObject);\nbegin\n  RI(TStringList(Sender).Count);\nend;\nbegin\n  o := TStringList.Create;\n  o.OnChange := @H;\n  e := o.OnChange;\n  o.OnChange := e;\n  o.OnChanging := @H;\n  e := o.OnChanging;\n  o.OnChanging := e;\n  o.Add('a');\n  o.OnChange := nil;\n  o.OnChanging := nil;\n  o.Free;\nend.", '0,1'),
 ]
 
@@ -893,12 +904,13 @@ def add_ini(g):
     for i, src in enumerate(REG_DECLARED):
         g.compile_only.append((f'hostreg: declared {i}', src, None))
     g.tests.append(dict(kind='SECTION', name='hostdlg'))
-    g.both('CreateMessageDialog', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtInformation, [mbOK, mbCancel]); RS(o.Caption); RI(o.ComponentCount); RB(o.Visible); o.Free;", '', False, known=MSGDLG)
-    g.both('CreateMessageDialog without buttons', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtError, []); RB(o.ComponentCount > 0); o.Free;", '', False, known=MSGDLG)
+    g.both('CreateMessageDialog', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtInformation, [mbOK, mbCancel]); RS(o.Caption); RI(o.ComponentCount); RB(o.Visible); o.Free;", '', False, guard='HOST_MSGDLG', known=MSGDLG)
+    g.both('CreateMessageDialog without buttons', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtError, []); RB(o.ComponentCount > 0); o.Free;", '', False, guard='HOST_MSGDLG', known=MSGDLG)
 
 
 MSGDLG = 'BUG: @CreateMessageDialog takes the first overload, with five parameters, while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847'
 REG_KNOWN = {
+    'the root key constants': 'BUG: on Delphi 7 the constant HKEY_CURRENT_USER mismatches the type HKEY the import declares for RootKey: ecTypeMismatch, uPSI_Registry.pas:157',
     'values': 'BUG: the script declares TRegDataInfo unaligned, RegData at 0 and DataSize at 1, while Delphi aligns DataSize at 4: the script reads the wrong bytes and Delphi writes past its record, uPSI_Registry.pas:172',
     'binary data': 'BUG: ReadBinaryData and WriteBinaryData are declared with var BufSize where Delphi takes it by value, so the routine gets an address as the size: uPSI_Registry.pas:120,136',
 }
@@ -935,6 +947,19 @@ def add_event(g, cls, prop, typ, sig, con, setup, form, teardown, extra, guard):
     if typ.upper() == 'TNOTIFYEVENT' and rtti:
         want += ',fired'
     g.script_only(key, src, want, guard=guard, known=KNOWN.get(key))
+    if KNOWN.get(key) == EV_DIALOG:
+        # what works of it: assigned, held, fired
+        body = f"o.{p} := @H; RB(HVEv(o, '{p}')); o.{p} := nil; RB(HVEv(o, '{p}'));"
+        want = 'T,F'
+        if typ.upper() == 'TNOTIFYEVENT':
+            body += f" o.{p} := @H; HVFire(o, '{p}'); o.{p} := nil;"
+            want += ',fired'
+        inner = setup + '\n' + body + ('\n' + teardown if teardown else '')
+        if form:
+            src = decl + h + "begin\n  f := TForm.CreateNew(nil, 0);\n" + inner + "\n  f.Free;\nend."
+        else:
+            src = decl + h + "begin\n" + inner + "\nend."
+        g.script_only(key + ' assigned', src, want, guard=guard)
 
 
 # ---------- uPSC_DB ----------
@@ -1204,7 +1229,7 @@ DB_METHODS = [
     ('TField', 'CurValue', "s := o.CurValue; RS(s);|s: string;"),
     ('TField', 'NewValue write', "v := 'abc'; o.NewValue := v; RS(o.AsString);|v: Variant;"),
     ('TField', 'ValidChars write', "o.ValidChars := ['a', 'b']; RB('a' in o.ValidChars); RB('c' in o.ValidChars); RB(o.IsValidChar('c'));"),
-    ('TField', 'on its own', "x := TStringField.Create(nil); x.FieldName := 'NN'; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(x.DisplayName); RB(x.CanModify); RS(x.AsString); x.Free;|x: TField;"),
+    ('TField', 'on its own', "x := TStringField.Create(nil); x.FieldName := 'NN'; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(x.DisplayName); RB(x.CanModify); try RS(x.AsString); except RN('no data set'); end; x.Free;|x: TField;"),
     ('TField', 'lookup keys', "RS(o.LookupKeyFields); o.LookupKeyFields := 'ID'; RS(o.LookupKeyFields); RS(o.LookupResultField); o.LookupResultField := 'NAME'; RS(o.LookupResultField); RS(o.KeyFields); o.KeyFields := 'ID'; RS(o.KeyFields);"),
     ('TField', 'lookup cache', "RB(o.LookupCache); o.LookupCache := True; RB(o.LookupCache); o.LookupCache := False;"),
     ('TField', 'FocusControl', "o.FocusControl; RB(o.IsNull);"),
@@ -1362,7 +1387,7 @@ DB_DROPPED = [
     ('TParam.AsFMTBCD', "var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end.", 'TBCD, uPSC_DB.pas'),
     ('TFieldDef.FieldClass', "var o: TFieldDef; x: TObject; begin if o.FieldClass = nil then x := nil; end.", 'TFieldClass, uPSC_DB.pas'),
 ]
-DB_GUARD = {}
+DB_GUARD = {'TWideStringField': 'HOST2009UP'}
 DB_KNOWN = {
     'TDataSet.Designer': DROPPED + 'TDataSetDesigner, uPSC_DB.pas:187',
     'TField.FieldKind': DROPPED + 'TFieldKind, uPSC_DB.pas:656',
@@ -1400,6 +1425,19 @@ def db_stmts(prop, typ, access, types, known_classes):
     return None
 
 
+# known only on the compilers that have the fault
+KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',
+                 'PChar(s) of a string that begins with #0': '!HOST2009UP',
+                 'TRegistry: the root key constants': 'HOST_HKEYCONST',
+                 'TDragObject.DragPos': 'HOST_POINT64', 'TDragObject.DragTargetPos': 'HOST_POINT64', 'TFindDialog.Position': 'HOST_POINT64',
+                 'TControl.ClientToScreen, ScreenToClient()': 'HOST_POINT64', 'TCustomListBox.ItemAtPos, ItemRect()': 'HOST_POINT64'}
+
+# what does not build on an old compiler: Delphi's class lacks the member there, measured
+AUTO_GUARD = {
+# AUTOGUARD
+    'TPanel.BevelKind': 'HOST2009UP',
+}
+
 HEAD = """{ GENERATED by TestCases/tools/gen_hostvcl.py, do not edit.  The VCL import units: every class they declare, every
   property read and written, the methods, against the same statements compiled by the running compiler. }
 
@@ -1432,18 +1470,24 @@ def write_to(g, head, pre, section, fname):
     out = [head, '{$IFNDEF FPC}', '']
     calls = []
     for i, t in enumerate(g.tests):
+        if t.get('name') in AUTO_GUARD:
+            t['guard'] = AUTO_GUARD[t['name']]
         if t['kind'] == 'SECTION':
             calls.append(f"  Section('{t['name']}', HV_Comp, HV_Exec);")
             continue
         if t['kind'] == 'B':
             src = t['decl_s'] + '\nbegin\n' + side(t['body'], 1) + '\nend.'
             proc = f'{pre}P_{i}'
-            text = f"procedure {proc};\n{t['decl_d']}\nbegin\n{side(t['body'], 2)}\nend;\n"
+            text = f"{{ T: {t['name']} }}\nprocedure {proc};\n{t['decl_d']}\nbegin\n{side(t['body'], 2)}\nend;\n"
             out.append(wrap_guard(t['guard'], text))
             call = f"B({pas_str(t['name'])}, {proc}, {pas_str(src)});"
         else:
-            call = f"T({pas_str(t['name'])}, {pas_str(t['src'])}, {pas_str(t['want'])});"
-        if t.get('known'):
+            # a routine bound to a host event keeps its method record for good, by design (uPSRuntime.pas:13619): no leak check
+            fn = 'TE' if ('@H' in t['src'] or 'GetText' in t['name']) else 'T'
+            call = f"{fn}({pas_str(t['name'])}, {pas_str(t['src'])}, {pas_str(t['want'])});"
+        if t.get('name') in KNOWN_ONLY_IF:
+            call = wrap_guard(KNOWN_ONLY_IF[t['name']], f"K({pas_str(t['known'])});") + '\n  ' + call
+        elif t.get('known'):
             call = f"K({pas_str(t['known'])}); " + call
         calls.append(wrap_guard(t['guard'], '  ' + call))
     for name, src, guard in g.compile_only:
@@ -1451,9 +1495,10 @@ def write_to(g, head, pre, section, fname):
     for name, src, why in g.compile_only_known:
         calls.append(f"  K({pas_str(why)}); HV_Declared({pas_str(name)}, {pas_str(src)});")
     procs = []
-    for k in range(0, len(calls), 200):
+    # Delphi 7 takes few string constants per routine
+    for k in range(0, len(calls), 25):
         procs.append(f'{pre}B_{k}')
-        out.append(f'procedure {pre}B_{k};\nbegin\n' + '\n'.join(calls[k:k + 200]) + '\nend;\n')
+        out.append(f'procedure {pre}B_{k};\nbegin\n' + '\n'.join(calls[k:k + 25]) + '\nend;\n')
     out.append('{$ENDIF}\n')
     out.append(f"procedure Sec_{section};\nbegin\n  {{$IFNDEF FPC}}\n  Section('{section}', HV_Comp, HV_Exec);")
     out.extend(f'  {p};' for p in procs)

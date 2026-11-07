@@ -5,6 +5,7 @@
 
 {$IFNDEF FPC}
 
+{ T: TDataSet.AggFields }
 procedure HBP_0;
 var o: TDataSet; 
 begin
@@ -20,6 +21,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.BOF }
 procedure HBP_1;
 var o: TDataSet; 
 begin
@@ -35,6 +37,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.CanModify }
 procedure HBP_2;
 var o: TDataSet; 
 begin
@@ -50,6 +53,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.DataSetField }
 procedure HBP_3;
 var o: TDataSet; 
 begin
@@ -65,6 +69,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.DataSource }
 procedure HBP_4;
 var o: TDataSet; 
 begin
@@ -80,6 +85,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.DefaultFields }
 procedure HBP_5;
 var o: TDataSet; 
 begin
@@ -95,6 +101,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Designer }
 procedure HBP_6;
 var o: TDataSet; 
 begin
@@ -110,6 +117,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.EOF }
 procedure HBP_7;
 var o: TDataSet; 
 begin
@@ -125,6 +133,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.BlockReadSize }
 procedure HBP_8;
 var o: TDataSet; 
 begin
@@ -140,6 +149,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FieldCount }
 procedure HBP_9;
 var o: TDataSet; 
 begin
@@ -155,6 +165,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FieldDefs }
 procedure HBP_10;
 var o: TDataSet; 
 begin
@@ -170,6 +181,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FieldDefList }
 procedure HBP_11;
 var o: TDataSet; 
 begin
@@ -185,6 +197,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Fields }
 procedure HBP_12;
 var o: TDataSet; 
 begin
@@ -200,6 +213,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FieldList }
 procedure HBP_13;
 var o: TDataSet; 
 begin
@@ -215,6 +229,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FieldValues }
 procedure HBP_14;
 var o: TDataSet;  v: Variant; s: string; 
 begin
@@ -230,6 +245,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Found }
 procedure HBP_15;
 var o: TDataSet; 
 begin
@@ -245,6 +261,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.IsUnidirectional }
 procedure HBP_16;
 var o: TDataSet; 
 begin
@@ -260,6 +277,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Modified }
 procedure HBP_17;
 var o: TDataSet; 
 begin
@@ -275,6 +293,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.ObjectView }
 procedure HBP_18;
 var o: TDataSet; 
 begin
@@ -290,6 +309,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.RecordCount }
 procedure HBP_19;
 var o: TDataSet; 
 begin
@@ -305,6 +325,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.RecNo }
 procedure HBP_20;
 var o: TDataSet; 
 begin
@@ -320,6 +341,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.RecordSize }
 procedure HBP_21;
 var o: TDataSet; 
 begin
@@ -335,6 +357,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.SparseArrays }
 procedure HBP_22;
 var o: TDataSet; 
 begin
@@ -350,6 +373,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.State }
 procedure HBP_23;
 var o: TDataSet; 
 begin
@@ -365,6 +389,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Filter }
 procedure HBP_24;
 var o: TDataSet; 
 begin
@@ -380,6 +405,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Filtered }
 procedure HBP_25;
 var o: TDataSet; 
 begin
@@ -395,6 +421,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FilterOptions }
 procedure HBP_26;
 var o: TDataSet; 
 begin
@@ -410,6 +437,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Active }
 procedure HBP_27;
 var o: TDataSet; 
 begin
@@ -425,6 +453,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.AutoCalcFields }
 procedure HBP_28;
 var o: TDataSet; 
 begin
@@ -440,6 +469,7 @@ begin
     end;
 end;
 
+{ T: TParams.Items }
 procedure HBP_29;
 var o: TParams;  x: TParam; 
 begin
@@ -455,6 +485,7 @@ begin
     end;
 end;
 
+{ T: TParams.ParamValues }
 procedure HBP_30;
 var o: TParams;  v: Variant; s: string; 
 begin
@@ -470,6 +501,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsBCD }
 procedure HBP_31;
 var o: TParam; x: TParams; 
 begin
@@ -485,6 +517,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsBlob }
 procedure HBP_32;
 var o: TParam; x: TParams; 
 begin
@@ -500,6 +533,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsBoolean }
 procedure HBP_33;
 var o: TParam; x: TParams; 
 begin
@@ -515,6 +549,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsCurrency }
 procedure HBP_34;
 var o: TParam; x: TParams; 
 begin
@@ -530,6 +565,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsDate }
 procedure HBP_35;
 var o: TParam; x: TParams; 
 begin
@@ -545,6 +581,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsDateTime }
 procedure HBP_36;
 var o: TParam; x: TParams; 
 begin
@@ -560,6 +597,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsFloat }
 procedure HBP_37;
 var o: TParam; x: TParams; 
 begin
@@ -575,6 +613,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsInteger }
 procedure HBP_38;
 var o: TParam; x: TParams; 
 begin
@@ -590,6 +629,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsSmallInt }
 procedure HBP_39;
 var o: TParam; x: TParams; 
 begin
@@ -605,6 +645,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsMemo }
 procedure HBP_40;
 var o: TParam; x: TParams; 
 begin
@@ -620,6 +661,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsString }
 procedure HBP_41;
 var o: TParam; x: TParams; 
 begin
@@ -635,6 +677,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsTime }
 procedure HBP_42;
 var o: TParam; x: TParams; 
 begin
@@ -650,6 +693,7 @@ begin
     end;
 end;
 
+{ T: TParam.AsWord }
 procedure HBP_43;
 var o: TParam; x: TParams; 
 begin
@@ -665,6 +709,7 @@ begin
     end;
 end;
 
+{ T: TParam.Bound }
 procedure HBP_44;
 var o: TParam; x: TParams; 
 begin
@@ -680,6 +725,7 @@ begin
     end;
 end;
 
+{ T: TParam.IsNull }
 procedure HBP_45;
 var o: TParam; x: TParams; 
 begin
@@ -695,6 +741,7 @@ begin
     end;
 end;
 
+{ T: TParam.NativeStr }
 procedure HBP_46;
 var o: TParam; x: TParams; 
 begin
@@ -710,6 +757,7 @@ begin
     end;
 end;
 
+{ T: TParam.Text }
 procedure HBP_47;
 var o: TParam; x: TParams; 
 begin
@@ -725,6 +773,7 @@ begin
     end;
 end;
 
+{ T: TParam.DataType }
 procedure HBP_48;
 var o: TParam; x: TParams; 
 begin
@@ -740,6 +789,7 @@ begin
     end;
 end;
 
+{ T: TParam.Precision }
 procedure HBP_49;
 var o: TParam; x: TParams; 
 begin
@@ -755,6 +805,7 @@ begin
     end;
 end;
 
+{ T: TParam.NumericScale }
 procedure HBP_50;
 var o: TParam; x: TParams; 
 begin
@@ -770,6 +821,7 @@ begin
     end;
 end;
 
+{ T: TParam.Size }
 procedure HBP_51;
 var o: TParam; x: TParams; 
 begin
@@ -785,6 +837,7 @@ begin
     end;
 end;
 
+{ T: TParam.Name }
 procedure HBP_52;
 var o: TParam; x: TParams; 
 begin
@@ -800,6 +853,7 @@ begin
     end;
 end;
 
+{ T: TParam.ParamType }
 procedure HBP_53;
 var o: TParam; x: TParams; 
 begin
@@ -815,6 +869,7 @@ begin
     end;
 end;
 
+{ T: TParam.Value }
 procedure HBP_54;
 var o: TParam; x: TParams; v: Variant; s: string; 
 begin
@@ -830,6 +885,7 @@ begin
     end;
 end;
 
+{ T: TReferenceField.ReferenceTableName }
 procedure HBP_55;
 var o: TReferenceField; 
 begin
@@ -845,6 +901,7 @@ begin
     end;
 end;
 
+{ T: TDataSetField.NestedDataSet }
 procedure HBP_56;
 var o: TDataSetField; 
 begin
@@ -860,6 +917,7 @@ begin
     end;
 end;
 
+{ T: TDataSetField.IncludeObjectField }
 procedure HBP_57;
 var o: TDataSetField; 
 begin
@@ -875,6 +933,7 @@ begin
     end;
 end;
 
+{ T: TObjectField.FieldCount }
 procedure HBP_58;
 var o: TADTField; 
 begin
@@ -890,6 +949,7 @@ begin
     end;
 end;
 
+{ T: TObjectField.Fields }
 procedure HBP_59;
 var o: TADTField; 
 begin
@@ -905,6 +965,7 @@ begin
     end;
 end;
 
+{ T: TObjectField.FieldValues }
 procedure HBP_60;
 var o: TADTField;  v: Variant; 
 begin
@@ -920,6 +981,7 @@ begin
     end;
 end;
 
+{ T: TObjectField.UnNamed }
 procedure HBP_61;
 var o: TADTField; 
 begin
@@ -935,6 +997,7 @@ begin
     end;
 end;
 
+{ T: TObjectField.ObjectType }
 procedure HBP_62;
 var o: TADTField; 
 begin
@@ -950,6 +1013,7 @@ begin
     end;
 end;
 
+{ T: TBlobField.BlobSize }
 procedure HBP_63;
 var o: TBlobField; d: TDataSet; 
 begin
@@ -965,6 +1029,7 @@ begin
     end;
 end;
 
+{ T: TBlobField.Modified }
 procedure HBP_64;
 var o: TBlobField; d: TDataSet; 
 begin
@@ -980,6 +1045,7 @@ begin
     end;
 end;
 
+{ T: TBlobField.Value }
 procedure HBP_65;
 var o: TBlobField; d: TDataSet; 
 begin
@@ -995,6 +1061,7 @@ begin
     end;
 end;
 
+{ T: TBlobField.Transliterate }
 procedure HBP_66;
 var o: TBlobField; d: TDataSet; 
 begin
@@ -1010,6 +1077,7 @@ begin
     end;
 end;
 
+{ T: TBlobField.BlobType }
 procedure HBP_67;
 var o: TBlobField; d: TDataSet; 
 begin
@@ -1025,6 +1093,7 @@ begin
     end;
 end;
 
+{ T: TBlobField.GraphicHeader }
 procedure HBP_68;
 var o: TBlobField; d: TDataSet; 
 begin
@@ -1040,6 +1109,7 @@ begin
     end;
 end;
 
+{ T: TFMTBCDField.Currency }
 procedure HBP_69;
 var o: TFMTBCDField; d: TDataSet; 
 begin
@@ -1055,6 +1125,7 @@ begin
     end;
 end;
 
+{ T: TFMTBCDField.MaxValue }
 procedure HBP_70;
 var o: TFMTBCDField; d: TDataSet; 
 begin
@@ -1070,6 +1141,7 @@ begin
     end;
 end;
 
+{ T: TFMTBCDField.MinValue }
 procedure HBP_71;
 var o: TFMTBCDField; d: TDataSet; 
 begin
@@ -1085,6 +1157,7 @@ begin
     end;
 end;
 
+{ T: TFMTBCDField.Precision }
 procedure HBP_72;
 var o: TFMTBCDField; d: TDataSet; 
 begin
@@ -1100,6 +1173,7 @@ begin
     end;
 end;
 
+{ T: TBCDField.Value }
 procedure HBP_73;
 var o: TBCDField; d: TDataSet; 
 begin
@@ -1115,6 +1189,7 @@ begin
     end;
 end;
 
+{ T: TBCDField.Currency }
 procedure HBP_74;
 var o: TBCDField; d: TDataSet; 
 begin
@@ -1130,6 +1205,7 @@ begin
     end;
 end;
 
+{ T: TBCDField.MaxValue }
 procedure HBP_75;
 var o: TBCDField; d: TDataSet; 
 begin
@@ -1145,6 +1221,7 @@ begin
     end;
 end;
 
+{ T: TBCDField.MinValue }
 procedure HBP_76;
 var o: TBCDField; d: TDataSet; 
 begin
@@ -1160,6 +1237,7 @@ begin
     end;
 end;
 
+{ T: TBCDField.Precision }
 procedure HBP_77;
 var o: TBCDField; d: TDataSet; 
 begin
@@ -1175,6 +1253,7 @@ begin
     end;
 end;
 
+{ T: TDateTimeField.Value }
 procedure HBP_78;
 var o: TDateTimeField; d: TDataSet; 
 begin
@@ -1190,6 +1269,7 @@ begin
     end;
 end;
 
+{ T: TDateTimeField.DisplayFormat }
 procedure HBP_79;
 var o: TDateTimeField; d: TDataSet; 
 begin
@@ -1205,6 +1285,7 @@ begin
     end;
 end;
 
+{ T: TBooleanField.Value }
 procedure HBP_80;
 var o: TBooleanField; d: TDataSet; 
 begin
@@ -1220,6 +1301,7 @@ begin
     end;
 end;
 
+{ T: TBooleanField.DisplayValues }
 procedure HBP_81;
 var o: TBooleanField; d: TDataSet; 
 begin
@@ -1235,6 +1317,7 @@ begin
     end;
 end;
 
+{ T: TFloatField.Value }
 procedure HBP_82;
 var o: TFloatField; d: TDataSet; 
 begin
@@ -1250,6 +1333,7 @@ begin
     end;
 end;
 
+{ T: TFloatField.Currency }
 procedure HBP_83;
 var o: TFloatField; d: TDataSet; 
 begin
@@ -1265,6 +1349,7 @@ begin
     end;
 end;
 
+{ T: TFloatField.MaxValue }
 procedure HBP_84;
 var o: TFloatField; d: TDataSet; 
 begin
@@ -1280,6 +1365,7 @@ begin
     end;
 end;
 
+{ T: TFloatField.MinValue }
 procedure HBP_85;
 var o: TFloatField; d: TDataSet; 
 begin
@@ -1295,6 +1381,7 @@ begin
     end;
 end;
 
+{ T: TFloatField.Precision }
 procedure HBP_86;
 var o: TFloatField; d: TDataSet; 
 begin
@@ -1310,6 +1397,7 @@ begin
     end;
 end;
 
+{ T: TLargeintField.AsLargeInt }
 procedure HBP_87;
 var o: TLargeintField; d: TDataSet; 
 begin
@@ -1325,6 +1413,7 @@ begin
     end;
 end;
 
+{ T: TLargeintField.Value }
 procedure HBP_88;
 var o: TLargeintField; d: TDataSet; 
 begin
@@ -1340,6 +1429,7 @@ begin
     end;
 end;
 
+{ T: TLargeintField.MaxValue }
 procedure HBP_89;
 var o: TLargeintField; d: TDataSet; 
 begin
@@ -1355,6 +1445,7 @@ begin
     end;
 end;
 
+{ T: TLargeintField.MinValue }
 procedure HBP_90;
 var o: TLargeintField; d: TDataSet; 
 begin
@@ -1370,6 +1461,7 @@ begin
     end;
 end;
 
+{ T: TIntegerField.Value }
 procedure HBP_91;
 var o: TIntegerField; d: TDataSet; 
 begin
@@ -1385,6 +1477,7 @@ begin
     end;
 end;
 
+{ T: TIntegerField.MaxValue }
 procedure HBP_92;
 var o: TIntegerField; d: TDataSet; 
 begin
@@ -1400,6 +1493,7 @@ begin
     end;
 end;
 
+{ T: TIntegerField.MinValue }
 procedure HBP_93;
 var o: TIntegerField; d: TDataSet; 
 begin
@@ -1415,6 +1509,7 @@ begin
     end;
 end;
 
+{ T: TNumericField.DisplayFormat }
 procedure HBP_94;
 var o: TNumericField; d: TDataSet; 
 begin
@@ -1430,6 +1525,7 @@ begin
     end;
 end;
 
+{ T: TNumericField.EditFormat }
 procedure HBP_95;
 var o: TNumericField; d: TDataSet; 
 begin
@@ -1445,6 +1541,8 @@ begin
     end;
 end;
 
+{$IFDEF HOST2009UP}
+{ T: TWideStringField.Value }
 procedure HBP_96;
 var o: TWideStringField; d: TDataSet; 
 begin
@@ -1460,6 +1558,8 @@ begin
     end;
 end;
 
+{$ENDIF}
+{ T: TStringField.Value }
 procedure HBP_97;
 var o: TStringField; d: TDataSet; 
 begin
@@ -1475,6 +1575,7 @@ begin
     end;
 end;
 
+{ T: TStringField.FixedChar }
 procedure HBP_98;
 var o: TStringField; d: TDataSet; 
 begin
@@ -1490,6 +1591,7 @@ begin
     end;
 end;
 
+{ T: TStringField.Transliterate }
 procedure HBP_99;
 var o: TStringField; d: TDataSet; 
 begin
@@ -1505,6 +1607,7 @@ begin
     end;
 end;
 
+{ T: TField.AsBoolean }
 procedure HBP_100;
 var o: TField; d: TDataSet; 
 begin
@@ -1520,6 +1623,7 @@ begin
     end;
 end;
 
+{ T: TField.AsCurrency }
 procedure HBP_101;
 var o: TField; d: TDataSet; 
 begin
@@ -1535,6 +1639,7 @@ begin
     end;
 end;
 
+{ T: TField.AsDateTime }
 procedure HBP_102;
 var o: TField; d: TDataSet; 
 begin
@@ -1550,6 +1655,7 @@ begin
     end;
 end;
 
+{ T: TField.AsFloat }
 procedure HBP_103;
 var o: TField; d: TDataSet; 
 begin
@@ -1565,6 +1671,7 @@ begin
     end;
 end;
 
+{ T: TField.AsInteger }
 procedure HBP_104;
 var o: TField; d: TDataSet; 
 begin
@@ -1580,6 +1687,7 @@ begin
     end;
 end;
 
+{ T: TField.AsString }
 procedure HBP_105;
 var o: TField; d: TDataSet; 
 begin
@@ -1595,6 +1703,7 @@ begin
     end;
 end;
 
+{ T: TField.AsVariant }
 procedure HBP_106;
 var o: TField; d: TDataSet; v: Variant; s: string; 
 begin
@@ -1610,6 +1719,7 @@ begin
     end;
 end;
 
+{ T: TField.AttributeSet }
 procedure HBP_107;
 var o: TField; d: TDataSet; 
 begin
@@ -1625,6 +1735,7 @@ begin
     end;
 end;
 
+{ T: TField.Calculated }
 procedure HBP_108;
 var o: TField; d: TDataSet; 
 begin
@@ -1640,6 +1751,7 @@ begin
     end;
 end;
 
+{ T: TField.CanModify }
 procedure HBP_109;
 var o: TField; d: TDataSet; 
 begin
@@ -1655,6 +1767,7 @@ begin
     end;
 end;
 
+{ T: TField.CurValue }
 procedure HBP_110;
 var o: TField; d: TDataSet; s: string; 
 begin
@@ -1670,6 +1783,7 @@ begin
     end;
 end;
 
+{ T: TField.Dataset }
 procedure HBP_111;
 var o: TField; d: TDataSet; 
 begin
@@ -1685,6 +1799,7 @@ begin
     end;
 end;
 
+{ T: TField.DataSize }
 procedure HBP_112;
 var o: TField; d: TDataSet; 
 begin
@@ -1700,6 +1815,7 @@ begin
     end;
 end;
 
+{ T: TField.DataType }
 procedure HBP_113;
 var o: TField; d: TDataSet; 
 begin
@@ -1715,6 +1831,7 @@ begin
     end;
 end;
 
+{ T: TField.DisplayName }
 procedure HBP_114;
 var o: TField; d: TDataSet; 
 begin
@@ -1730,6 +1847,7 @@ begin
     end;
 end;
 
+{ T: TField.DisplayText }
 procedure HBP_115;
 var o: TField; d: TDataSet; 
 begin
@@ -1745,6 +1863,7 @@ begin
     end;
 end;
 
+{ T: TField.EditMask }
 procedure HBP_116;
 var o: TField; d: TDataSet; 
 begin
@@ -1760,6 +1879,7 @@ begin
     end;
 end;
 
+{ T: TField.EditMaskPtr }
 procedure HBP_117;
 var o: TField; d: TDataSet; 
 begin
@@ -1775,6 +1895,7 @@ begin
     end;
 end;
 
+{ T: TField.FieldNo }
 procedure HBP_118;
 var o: TField; d: TDataSet; 
 begin
@@ -1790,6 +1911,7 @@ begin
     end;
 end;
 
+{ T: TField.FullName }
 procedure HBP_119;
 var o: TField; d: TDataSet; 
 begin
@@ -1805,6 +1927,7 @@ begin
     end;
 end;
 
+{ T: TField.IsIndexField }
 procedure HBP_120;
 var o: TField; d: TDataSet; 
 begin
@@ -1820,6 +1943,7 @@ begin
     end;
 end;
 
+{ T: TField.IsNull }
 procedure HBP_121;
 var o: TField; d: TDataSet; 
 begin
@@ -1835,6 +1959,7 @@ begin
     end;
 end;
 
+{ T: TField.Lookup }
 procedure HBP_122;
 var o: TField; d: TDataSet; 
 begin
@@ -1850,6 +1975,7 @@ begin
     end;
 end;
 
+{ T: TField.LookupList }
 procedure HBP_123;
 var o: TField; d: TDataSet; 
 begin
@@ -1865,6 +1991,7 @@ begin
     end;
 end;
 
+{ T: TField.NewValue }
 procedure HBP_124;
 var o: TField; d: TDataSet; s: string; 
 begin
@@ -1880,6 +2007,7 @@ begin
     end;
 end;
 
+{ T: TField.Offset }
 procedure HBP_125;
 var o: TField; d: TDataSet; 
 begin
@@ -1895,6 +2023,7 @@ begin
     end;
 end;
 
+{ T: TField.OldValue }
 procedure HBP_126;
 var o: TField; d: TDataSet; s: string; 
 begin
@@ -1910,6 +2039,7 @@ begin
     end;
 end;
 
+{ T: TField.ParentField }
 procedure HBP_127;
 var o: TField; d: TDataSet; 
 begin
@@ -1925,6 +2055,7 @@ begin
     end;
 end;
 
+{ T: TField.Size }
 procedure HBP_128;
 var o: TField; d: TDataSet; 
 begin
@@ -1940,6 +2071,7 @@ begin
     end;
 end;
 
+{ T: TField.Text }
 procedure HBP_129;
 var o: TField; d: TDataSet; 
 begin
@@ -1955,6 +2087,7 @@ begin
     end;
 end;
 
+{ T: TField.ValidChars }
 procedure HBP_130;
 var o: TField; d: TDataSet; 
 begin
@@ -1970,6 +2103,7 @@ begin
     end;
 end;
 
+{ T: TField.Value }
 procedure HBP_131;
 var o: TField; d: TDataSet; v: Variant; s: string; 
 begin
@@ -1985,6 +2119,7 @@ begin
     end;
 end;
 
+{ T: TField.Alignment }
 procedure HBP_132;
 var o: TField; d: TDataSet; 
 begin
@@ -2000,6 +2135,7 @@ begin
     end;
 end;
 
+{ T: TField.AutoGenerateValue }
 procedure HBP_133;
 var o: TField; d: TDataSet; 
 begin
@@ -2015,6 +2151,7 @@ begin
     end;
 end;
 
+{ T: TField.CustomConstraint }
 procedure HBP_134;
 var o: TField; d: TDataSet; 
 begin
@@ -2030,6 +2167,7 @@ begin
     end;
 end;
 
+{ T: TField.ConstraintErrorMessage }
 procedure HBP_135;
 var o: TField; d: TDataSet; 
 begin
@@ -2045,6 +2183,7 @@ begin
     end;
 end;
 
+{ T: TField.DefaultExpression }
 procedure HBP_136;
 var o: TField; d: TDataSet; 
 begin
@@ -2060,6 +2199,7 @@ begin
     end;
 end;
 
+{ T: TField.DisplayLabel }
 procedure HBP_137;
 var o: TField; d: TDataSet; 
 begin
@@ -2075,6 +2215,7 @@ begin
     end;
 end;
 
+{ T: TField.DisplayWidth }
 procedure HBP_138;
 var o: TField; d: TDataSet; 
 begin
@@ -2090,6 +2231,7 @@ begin
     end;
 end;
 
+{ T: TField.FieldKind }
 procedure HBP_139;
 var o: TField; d: TDataSet; 
 begin
@@ -2105,6 +2247,7 @@ begin
     end;
 end;
 
+{ T: TField.FieldName }
 procedure HBP_140;
 var o: TField; d: TDataSet; 
 begin
@@ -2120,6 +2263,7 @@ begin
     end;
 end;
 
+{ T: TField.HasConstraints }
 procedure HBP_141;
 var o: TField; d: TDataSet; 
 begin
@@ -2135,6 +2279,7 @@ begin
     end;
 end;
 
+{ T: TField.Index }
 procedure HBP_142;
 var o: TField; d: TDataSet; 
 begin
@@ -2150,6 +2295,7 @@ begin
     end;
 end;
 
+{ T: TField.ImportedConstraint }
 procedure HBP_143;
 var o: TField; d: TDataSet; 
 begin
@@ -2165,6 +2311,7 @@ begin
     end;
 end;
 
+{ T: TField.LookupDataSet }
 procedure HBP_144;
 var o: TField; d: TDataSet; 
 begin
@@ -2180,6 +2327,7 @@ begin
     end;
 end;
 
+{ T: TField.LookupKeyFields }
 procedure HBP_145;
 var o: TField; d: TDataSet; 
 begin
@@ -2195,6 +2343,7 @@ begin
     end;
 end;
 
+{ T: TField.LookupResultField }
 procedure HBP_146;
 var o: TField; d: TDataSet; 
 begin
@@ -2210,6 +2359,7 @@ begin
     end;
 end;
 
+{ T: TField.KeyFields }
 procedure HBP_147;
 var o: TField; d: TDataSet; 
 begin
@@ -2225,6 +2375,7 @@ begin
     end;
 end;
 
+{ T: TField.LookupCache }
 procedure HBP_148;
 var o: TField; d: TDataSet; 
 begin
@@ -2240,6 +2391,7 @@ begin
     end;
 end;
 
+{ T: TField.Origin }
 procedure HBP_149;
 var o: TField; d: TDataSet; 
 begin
@@ -2255,6 +2407,7 @@ begin
     end;
 end;
 
+{ T: TField.ProviderFlags }
 procedure HBP_150;
 var o: TField; d: TDataSet; 
 begin
@@ -2270,6 +2423,7 @@ begin
     end;
 end;
 
+{ T: TField.ReadOnly }
 procedure HBP_151;
 var o: TField; d: TDataSet; 
 begin
@@ -2285,6 +2439,7 @@ begin
     end;
 end;
 
+{ T: TField.Required }
 procedure HBP_152;
 var o: TField; d: TDataSet; 
 begin
@@ -2300,6 +2455,7 @@ begin
     end;
 end;
 
+{ T: TField.Visible }
 procedure HBP_153;
 var o: TField; d: TDataSet; 
 begin
@@ -2315,6 +2471,7 @@ begin
     end;
 end;
 
+{ T: TFields.Count }
 procedure HBP_154;
 var o: TFields; d: TDataSet; 
 begin
@@ -2330,6 +2487,7 @@ begin
     end;
 end;
 
+{ T: TFields.Dataset }
 procedure HBP_155;
 var o: TFields; d: TDataSet; 
 begin
@@ -2345,6 +2503,7 @@ begin
     end;
 end;
 
+{ T: TFields.Fields }
 procedure HBP_156;
 var o: TFields; d: TDataSet; 
 begin
@@ -2360,6 +2519,7 @@ begin
     end;
 end;
 
+{ T: TFieldList.Fields }
 procedure HBP_157;
 var o: TFieldList; d: TDataSet; 
 begin
@@ -2375,6 +2535,7 @@ begin
     end;
 end;
 
+{ T: TFieldDefList.FieldDefs }
 procedure HBP_158;
 var o: TFieldDefList; d: TDataSet; 
 begin
@@ -2390,6 +2551,7 @@ begin
     end;
 end;
 
+{ T: TFlatList.Dataset }
 procedure HBP_159;
 var o: TFieldList; d: TDataSet; 
 begin
@@ -2405,6 +2567,7 @@ begin
     end;
 end;
 
+{ T: TIndexDefs.Items }
 procedure HBP_160;
 var o: TIndexDefs; d: TDataSet; x: TIndexDef; 
 begin
@@ -2420,6 +2583,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.FieldExpression }
 procedure HBP_161;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2435,6 +2599,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.CaseInsFields }
 procedure HBP_162;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2450,6 +2615,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.DescFields }
 procedure HBP_163;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2465,6 +2631,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.Expression }
 procedure HBP_164;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2480,6 +2647,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.Fields }
 procedure HBP_165;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2495,6 +2663,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.Options }
 procedure HBP_166;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2510,6 +2679,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.Source }
 procedure HBP_167;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2525,6 +2695,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.GroupingLevel }
 procedure HBP_168;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -2540,6 +2711,7 @@ begin
     end;
 end;
 
+{ T: TFieldDefs.HiddenFields }
 procedure HBP_169;
 var o: TFieldDefs; d: TDataSet; 
 begin
@@ -2555,6 +2727,7 @@ begin
     end;
 end;
 
+{ T: TFieldDefs.Items }
 procedure HBP_170;
 var o: TFieldDefs; d: TDataSet; 
 begin
@@ -2570,6 +2743,7 @@ begin
     end;
 end;
 
+{ T: TFieldDefs.ParentDef }
 procedure HBP_171;
 var o: TFieldDefs; d: TDataSet; 
 begin
@@ -2585,6 +2759,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.InternalCalcField }
 procedure HBP_172;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2600,6 +2775,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.ParentDef }
 procedure HBP_173;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2615,6 +2791,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.Required }
 procedure HBP_174;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2630,6 +2807,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.Attributes }
 procedure HBP_175;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2645,6 +2823,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.ChildDefs }
 procedure HBP_176;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2660,6 +2839,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.DataType }
 procedure HBP_177;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2675,6 +2855,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.Precision }
 procedure HBP_178;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2690,6 +2871,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.Size }
 procedure HBP_179;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2705,6 +2887,7 @@ begin
     end;
 end;
 
+{ T: TDefCollection.Dataset }
 procedure HBP_180;
 var o: TDefCollection; d: TDataSet; 
 begin
@@ -2720,6 +2903,7 @@ begin
     end;
 end;
 
+{ T: TDefCollection.Updated }
 procedure HBP_181;
 var o: TDefCollection; d: TDataSet; 
 begin
@@ -2735,6 +2919,7 @@ begin
     end;
 end;
 
+{ T: TNamedItem.Name }
 procedure HBP_182;
 var o: TFieldDef; d: TDataSet; 
 begin
@@ -2750,6 +2935,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.ActiveBuffer() }
 procedure HBP_183;
 var o: TDataSet;  s: string; 
 begin
@@ -2765,6 +2951,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Append, Post() }
 procedure HBP_184;
 var o: TDataSet; 
 begin
@@ -2780,6 +2967,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.AppendRecord() }
 procedure HBP_185;
 var o: TDataSet; 
 begin
@@ -2795,6 +2983,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.InsertRecord() }
 procedure HBP_186;
 var o: TDataSet; 
 begin
@@ -2810,6 +2999,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.SetFields() }
 procedure HBP_187;
 var o: TDataSet; 
 begin
@@ -2825,6 +3015,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Cancel() }
 procedure HBP_188;
 var o: TDataSet; 
 begin
@@ -2840,6 +3031,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.CheckBrowseMode() }
 procedure HBP_189;
 var o: TDataSet; 
 begin
@@ -2855,6 +3047,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.ClearFields() }
 procedure HBP_190;
 var o: TDataSet; 
 begin
@@ -2870,6 +3063,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Close, Open() }
 procedure HBP_191;
 var o: TDataSet; 
 begin
@@ -2885,6 +3079,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.ControlsDisabled, DisableControls, EnableControls() }
 procedure HBP_192;
 var o: TDataSet; 
 begin
@@ -2900,6 +3095,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.CreateBlobStream() }
 procedure HBP_193;
 var o: TDataSet;  x: TStream; 
 begin
@@ -2915,6 +3111,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.CursorPosChanged, UpdateCursorPos() }
 procedure HBP_194;
 var o: TDataSet; 
 begin
@@ -2930,6 +3127,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Delete() }
 procedure HBP_195;
 var o: TDataSet; 
 begin
@@ -2945,6 +3143,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Edit, Post() }
 procedure HBP_196;
 var o: TDataSet; 
 begin
@@ -2960,6 +3159,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FieldByName() }
 procedure HBP_197;
 var o: TDataSet; 
 begin
@@ -2975,6 +3175,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.FindField() }
 procedure HBP_198;
 var o: TDataSet; 
 begin
@@ -2990,6 +3191,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.First, Last, Next, Prior, MoveBy() }
 procedure HBP_199;
 var o: TDataSet; 
 begin
@@ -3005,6 +3207,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.GetFieldNames() }
 procedure HBP_200;
 var o: TDataSet;  x: TStringList; 
 begin
@@ -3020,6 +3223,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Insert() }
 procedure HBP_201;
 var o: TDataSet; 
 begin
@@ -3035,6 +3239,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.IsEmpty() }
 procedure HBP_202;
 var o: TDataSet; 
 begin
@@ -3050,6 +3255,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.IsLinkedTo() }
 procedure HBP_203;
 var o: TDataSet; 
 begin
@@ -3065,6 +3271,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.IsSequenced() }
 procedure HBP_204;
 var o: TDataSet; 
 begin
@@ -3080,6 +3287,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Refresh() }
 procedure HBP_205;
 var o: TDataSet; 
 begin
@@ -3095,6 +3303,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.UpdateRecord() }
 procedure HBP_206;
 var o: TDataSet; 
 begin
@@ -3110,6 +3319,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.UpdateStatus() }
 procedure HBP_207;
 var o: TDataSet; 
 begin
@@ -3125,6 +3335,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Post out of an edit() }
 procedure HBP_208;
 var o: TDataSet; 
 begin
@@ -3140,6 +3351,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.Edit on a closed data set() }
 procedure HBP_209;
 var o: TDataSet; 
 begin
@@ -3155,6 +3367,7 @@ begin
     end;
 end;
 
+{ T: TDataSet.a field on a closed data set() }
 procedure HBP_210;
 var o: TDataSet; 
 begin
@@ -3170,6 +3383,7 @@ begin
     end;
 end;
 
+{ T: TField.Clear() }
 procedure HBP_211;
 var o: TField; d: TDataSet; 
 begin
@@ -3185,6 +3399,7 @@ begin
     end;
 end;
 
+{ T: TField.CurValue() }
 procedure HBP_212;
 var o: TField; d: TDataSet; s: string; 
 begin
@@ -3200,6 +3415,7 @@ begin
     end;
 end;
 
+{ T: TField.NewValue write() }
 procedure HBP_213;
 var o: TField; d: TDataSet; v: Variant; 
 begin
@@ -3215,6 +3431,7 @@ begin
     end;
 end;
 
+{ T: TField.ValidChars write() }
 procedure HBP_214;
 var o: TField; d: TDataSet; 
 begin
@@ -3230,13 +3447,14 @@ begin
     end;
 end;
 
+{ T: TField.on its own() }
 procedure HBP_215;
 var o: TField; d: TDataSet; x: TField; 
 begin
     try
       d := HVDSOpen; d.Edit; o := TField(d.FieldByName('NAME'));
     try
-      x := TStringField.Create(nil); x.FieldName := 'NN'; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(x.DisplayName); RB(x.CanModify); RS(x.AsString); x.Free;
+      x := TStringField.Create(nil); x.FieldName := 'NN'; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(x.DisplayName); RB(x.CanModify); try RS(x.AsString); except RN('no data set'); end; x.Free;
     except
       RN('!');
     end;
@@ -3245,6 +3463,7 @@ begin
     end;
 end;
 
+{ T: TField.lookup keys() }
 procedure HBP_216;
 var o: TField; d: TDataSet; 
 begin
@@ -3260,6 +3479,7 @@ begin
     end;
 end;
 
+{ T: TField.lookup cache() }
 procedure HBP_217;
 var o: TField; d: TDataSet; 
 begin
@@ -3275,6 +3495,7 @@ begin
     end;
 end;
 
+{ T: TField.FocusControl() }
 procedure HBP_218;
 var o: TField; d: TDataSet; 
 begin
@@ -3290,6 +3511,7 @@ begin
     end;
 end;
 
+{ T: TField.IsValidChar() }
 procedure HBP_219;
 var o: TField; d: TDataSet; 
 begin
@@ -3305,6 +3527,7 @@ begin
     end;
 end;
 
+{ T: TField.RefreshLookupList() }
 procedure HBP_220;
 var o: TField; d: TDataSet; 
 begin
@@ -3320,6 +3543,7 @@ begin
     end;
 end;
 
+{ T: TField.SetFieldType() }
 procedure HBP_221;
 var o: TField; d: TDataSet; 
 begin
@@ -3335,6 +3559,7 @@ begin
     end;
 end;
 
+{ T: TField.Assign() }
 procedure HBP_222;
 var o: TField; d: TDataSet; 
 begin
@@ -3350,6 +3575,7 @@ begin
     end;
 end;
 
+{ T: TBlobField.LoadFromStream, SaveToStream() }
 procedure HBP_223;
 var o: TBlobField; d: TDataSet; x: TStringStream; m: TMemoryStream; 
 begin
@@ -3365,6 +3591,7 @@ begin
     end;
 end;
 
+{ T: TMemoField.text() }
 procedure HBP_224;
 var o: TMemoField; d: TDataSet; 
 begin
@@ -3380,6 +3607,7 @@ begin
     end;
 end;
 
+{ T: TGraphicField.the kind() }
 procedure HBP_225;
 var o: TGraphicField; d: TDataSet; 
 begin
@@ -3395,6 +3623,7 @@ begin
     end;
 end;
 
+{ T: TGuidField.a guid() }
 procedure HBP_226;
 var o: TGuidField; d: TDataSet; 
 begin
@@ -3410,6 +3639,7 @@ begin
     end;
 end;
 
+{ T: TVariantField.unbound() }
 procedure HBP_227;
 var o: TVariantField; 
 begin
@@ -3425,6 +3655,7 @@ begin
     end;
 end;
 
+{ T: TFields.Add, Remove, IndexOf, Clear() }
 procedure HBP_228;
 var o: TFields; d: TDataSet; x: TField; 
 begin
@@ -3440,6 +3671,7 @@ begin
     end;
 end;
 
+{ T: TFields.Create() }
 procedure HBP_229;
 var o: TFields; d: TDataSet; x: TFields; 
 begin
@@ -3455,6 +3687,7 @@ begin
     end;
 end;
 
+{ T: TFields.FieldByNumber() }
 procedure HBP_230;
 var o: TFields; d: TDataSet; 
 begin
@@ -3470,6 +3703,7 @@ begin
     end;
 end;
 
+{ T: TFields.GetFieldNames() }
 procedure HBP_231;
 var o: TFields; d: TDataSet; x: TStringList; 
 begin
@@ -3485,6 +3719,7 @@ begin
     end;
 end;
 
+{ T: TFieldList.FieldByName, Find() }
 procedure HBP_232;
 var o: TFieldList; d: TDataSet; 
 begin
@@ -3500,6 +3735,7 @@ begin
     end;
 end;
 
+{ T: TFieldDefList.FieldByName() }
 procedure HBP_233;
 var o: TFieldDefList; d: TDataSet; 
 begin
@@ -3515,6 +3751,7 @@ begin
     end;
 end;
 
+{ T: TFlatList.Create, Update() }
 procedure HBP_234;
 var o: TFieldList; d: TDataSet; x: TFieldList; 
 begin
@@ -3530,6 +3767,7 @@ begin
     end;
 end;
 
+{ T: TIndexDefs.Create, AddIndexDef, Update() }
 procedure HBP_235;
 var o: TIndexDefs; d: TDataSet; x: TIndexDef; 
 begin
@@ -3545,6 +3783,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.the strings() }
 procedure HBP_236;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; 
 begin
@@ -3560,6 +3799,7 @@ begin
     end;
 end;
 
+{ T: TFieldDefs.Create, AddFieldDef, Add, Update() }
 procedure HBP_237;
 var o: TFieldDefs; d: TDataSet; x: TFieldDefs; y: TFieldDef; 
 begin
@@ -3575,6 +3815,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.Create, AddChild, HasChildDefs() }
 procedure HBP_238;
 var o: TFieldDef; d: TDataSet; x: TFieldDef; 
 begin
@@ -3590,6 +3831,7 @@ begin
     end;
 end;
 
+{ T: TFieldDef.Create of the collection() }
 procedure HBP_239;
 var o: TFieldDef; d: TDataSet; x: TFieldDef; 
 begin
@@ -3605,6 +3847,7 @@ begin
     end;
 end;
 
+{ T: TDefCollection.GetItemNames, Find, IndexOf() }
 procedure HBP_240;
 var o: TDefCollection; d: TDataSet; x: TStringList; 
 begin
@@ -3620,6 +3863,7 @@ begin
     end;
 end;
 
+{ T: TFieldDefs.Find() }
 procedure HBP_241;
 var o: TFieldDefs; d: TDataSet; 
 begin
@@ -3635,6 +3879,7 @@ begin
     end;
 end;
 
+{ T: TIndexDefs.Add, Find, FindIndexForFields, GetIndexForFields() }
 procedure HBP_242;
 var o: TIndexDefs; d: TDataSet; 
 begin
@@ -3650,6 +3895,7 @@ begin
     end;
 end;
 
+{ T: TIndexDef.Create in full() }
 procedure HBP_243;
 var o: TIndexDef; d: TDataSet; x: TIndexDefs; y: TIndexDef; 
 begin
@@ -3665,6 +3911,7 @@ begin
     end;
 end;
 
+{ T: TParams.CreateParam, FindParam, ParamByName() }
 procedure HBP_244;
 var o: TParams;  x: TParam; 
 begin
@@ -3680,6 +3927,7 @@ begin
     end;
 end;
 
+{ T: TParams.ParseSQL() }
 procedure HBP_245;
 var o: TParams; 
 begin
@@ -3695,6 +3943,7 @@ begin
     end;
 end;
 
+{ T: TParams.AssignValues, AddParam, RemoveParam, IsEqual() }
 procedure HBP_246;
 var o: TParams;  x: TParams; y: TParam; 
 begin
@@ -3710,6 +3959,7 @@ begin
     end;
 end;
 
+{ T: TParams.GetParamList() }
 procedure HBP_247;
 var o: TParams; 
 begin
@@ -3725,6 +3975,7 @@ begin
     end;
 end;
 
+{ T: TParam.AssignField, AssignFieldValue() }
 procedure HBP_248;
 var o: TParam; x: TParams; d: TDataSet; v: Variant; 
 begin
@@ -3740,6 +3991,7 @@ begin
     end;
 end;
 
+{ T: TParam.Clear, GetDataSize() }
 procedure HBP_249;
 var o: TParam; x: TParams; 
 begin
@@ -3755,6 +4007,7 @@ begin
     end;
 end;
 
+{ T: TParam.LoadFromStream() }
 procedure HBP_250;
 var o: TParam; x: TParams; m: TStringStream; 
 begin
@@ -3832,6 +4085,10 @@ begin
     '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TDataSet.Filter', HBP_24, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 + '      RS(o.Filter); o.Filter := ''a=1''; RS(o.Filter);' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_25;
+begin
   B('TDataSet.Filtered', HBP_25, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 +
     '      RB(o.Filtered); o.Filtered := True; RB(o.Filtered); o.Filtered := False; RB(o.Filtered);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -3890,6 +4147,10 @@ begin
     '    end;' + #10 + 'end.');
   B('TParam.Precision', HBP_49, 'var o: TParam; x: TParams; ' + #10 + 'begin' + #10 + '    try' + #10 + '      x := TParams.Create; o := x.CreateParam(ftInteger, ''P1'', ptInput);' + #10 + '    try' + #10 +
     '      o.Precision := 3; RI(o.Precision);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free;' + #10 + '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_50;
+begin
   B('TParam.NumericScale', HBP_50, 'var o: TParam; x: TParams; ' + #10 + 'begin' + #10 + '    try' + #10 + '      x := TParams.Create; o := x.CreateParam(ftInteger, ''P1'', ptInput);' + #10 + '    try' + #10 +
     '      o.NumericScale := 3; RI(o.NumericScale);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TParam.Size', HBP_51, 'var o: TParam; x: TParams; ' + #10 + 'begin' + #10 + '    try' + #10 + '      x := TParams.Create; o := x.CreateParam(ftInteger, ''P1'', ptInput);' + #10 + '    try' + #10 +
@@ -3951,6 +4212,10 @@ begin
   B('TBCDField.Currency', HBP_74, 'var o: TBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName(''BC''));' + #10 + '    try' + #10 +
     '      o.Currency := True; RB(o.Currency); o.Currency := False; RB(o.Currency);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 +
     '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_75;
+begin
   B('TBCDField.MaxValue', HBP_75, 'var o: TBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName(''BC''));' + #10 + '    try' + #10 +
     '      o.MaxValue := 2.5; RF(o.MaxValue);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TBCDField.MinValue', HBP_76, 'var o: TBCDField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBCDField(d.FieldByName(''BC''));' + #10 + '    try' + #10 +
@@ -4001,8 +4266,10 @@ begin
   B('TNumericField.EditFormat', HBP_95, 'var o: TNumericField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TNumericField(d.FieldByName(''ID''));' + #10 + '    try' + #10 +
     '      o.EditFormat := ''0.00''; RS(o.EditFormat); RS(o.Text);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 +
     'end.');
+{$IFDEF HOST2009UP}
   B('TWideStringField.Value', HBP_96, 'var o: TWideStringField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TWideStringField(d.FieldByName(''WS''));' + #10 + '    try' + #10 +
     '      RS(o.Value); o.Value := ''xy''; RS(o.Value);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+{$ENDIF}
   B('TStringField.Value', HBP_97, 'var o: TStringField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TStringField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RS(o.Value); o.Value := ''xy''; RS(o.Value);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TStringField.FixedChar', HBP_98, 'var o: TStringField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TStringField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
@@ -4011,6 +4278,10 @@ begin
   B('TStringField.Transliterate', HBP_99, 'var o: TStringField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TStringField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      o.Transliterate := False; RB(o.Transliterate); o.Transliterate := True; RB(o.Transliterate);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_100;
+begin
   B('TField.AsBoolean', HBP_100, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RB(TField(d.FieldByName(''FLAG'')).AsBoolean); TField(d.FieldByName(''FLAG'')).AsBoolean := False; RB(d.FieldByName(''FLAG'').AsBoolean); o.AsBoolean := True; RS(o.AsString);' + #10 + '    except' +
     #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4071,6 +4342,10 @@ begin
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.NewValue', HBP_124, 'var o: TField; d: TDataSet; s: string; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      o.AsString := ''abc''; s := o.NewValue; RS(s);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_125;
+begin
   B('TField.Offset', HBP_125, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 + '      RI(o.Offset);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.OldValue', HBP_126, 'var o: TField; d: TDataSet; s: string; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
@@ -4135,6 +4410,10 @@ begin
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.Origin', HBP_149, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      o.Origin := ''T1''; RS(o.Origin);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_150;
+begin
   B('TField.ProviderFlags', HBP_150, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      o.ProviderFlags := pfInKey; RB((o.ProviderFlags and pfInKey) <> 0); RB((o.ProviderFlags and pfInWhere) <> 0);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4203,6 +4482,10 @@ begin
   B('TFieldDef.Required', HBP_174, 'var o: TFieldDef; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; o := d.FieldDefs.Items[1];' + #10 + '    try' + #10 +
     '      o.Required := True; RB(o.Required); o.Required := False; RB(o.Required);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 +
     '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_175;
+begin
   B('TFieldDef.Attributes', HBP_175, 'var o: TFieldDef; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; o := d.FieldDefs.Items[1];' + #10 + '    try' + #10 +
     '      o.Attributes := [faRequired]; RB(faRequired in o.Attributes); RB(faReadonly in o.Attributes);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4306,8 +4589,8 @@ begin
     '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.on its own()', HBP_215, 'var o: TField; d: TDataSet; x: TField; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      x := TStringField.Create(nil); x.FieldName := ''NN''; RS(x.FieldName); x.Size := 5; RI(x.Size); x.Dataset := nil; RB(x.Dataset = nil); x.ReadOnly := True; RB(x.ReadOnly); RS(' +
-    'x.DisplayName); RB(x.CanModify); RS(x.AsString); x.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 +
-    'end.');
+    'x.DisplayName); RB(x.CanModify); try RS(x.AsString); except RN(''no data set''); end; x.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.lookup keys()', HBP_216, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RS(o.LookupKeyFields); o.LookupKeyFields := ''ID''; RS(o.LookupKeyFields); RS(o.LookupResultField); o.LookupResultField := ''NAME''; RS(o.LookupResultField); RS(o.KeyFields);' +
     ' o.KeyFields := ''ID''; RS(o.KeyFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4332,6 +4615,10 @@ begin
   B('TMemoField.text()', HBP_224, 'var o: TMemoField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TMemoField(d.FieldByName(''NOTE''));' + #10 + '    try' + #10 +
     '      RS(o.AsString); o.AsString := ''memo''; RS(o.AsString); RS(o.DisplayText); RS(o.Value);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+end;
+
+procedure HBB_225;
+begin
   B('TGraphicField.the kind()', HBP_225, 'var o: TGraphicField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TGraphicField(d.FieldByName(''GR''));' + #10 + '    try' + #10 +
     '      RI(Ord(o.BlobType)); RI(o.BlobSize);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TGuidField.a guid()', HBP_226, 'var o: TGuidField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TGuidField(d.FieldByName(''GD''));' + #10 + '    try' + #10 +
@@ -4405,96 +4692,104 @@ begin
   B('TParam.Clear, GetDataSize()', HBP_249, 'var o: TParam; x: TParams; ' + #10 + 'begin' + #10 + '    try' + #10 + '      x := TParams.Create; o := x.CreateParam(ftInteger, ''P1'', ptInput);' + #10 + '    try' + #10 +
     '      o.AsInteger := 7; RI(o.GetDataSize); o.Clear; RB(o.IsNull);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      x.Free;' + #10 + '    end;' +
     #10 + 'end.');
+end;
+
+procedure HBB_250;
+begin
   B('TParam.LoadFromStream()', HBP_250, 'var o: TParam; x: TParams; m: TStringStream; ' + #10 + 'begin' + #10 + '    try' + #10 + '      x := TParams.Create; o := x.CreateParam(ftInteger, ''P1'', ptInput);' + #10 + '    try' + #10 +
     '      m := TStringStream.Create(''abc''); o.LoadFromStream(m, ftBlob); m.Free; RI(o.GetDataSize);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      x.Free;' + #10 + '    end;' + #10 + 'end.');
-  T('TDataSet.BeforeOpen', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeOpen', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeOpen := @H;' + #10 + '  e := o.BeforeOpen;' + #10 + '  o.BeforeOpen := nil;' + #10 + '  o.BeforeOpen := e;' + #10 + '  o.Close; o.Open;' + #10 + '  o.BeforeOpen := nil;' + #10 + '  o.Free;' +
     #10 + 'end.', 'fired');
-  T('TDataSet.AfterOpen', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterOpen', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterOpen := @H;' + #10 + '  e := o.AfterOpen;' + #10 + '  o.AfterOpen := nil;' + #10 + '  o.AfterOpen := e;' + #10 + '  o.Close; o.Open;' + #10 + '  o.AfterOpen := nil;' + #10 + '  o.Free;' + #10 +
     'end.', 'fired');
-  T('TDataSet.BeforeClose', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeClose', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeClose := @H;' + #10 + '  e := o.BeforeClose;' + #10 + '  o.BeforeClose := nil;' + #10 + '  o.BeforeClose := e;' + #10 + '  o.Close;' + #10 + '  o.BeforeClose := nil;' + #10 + '  o.Free;' + #10 +
     'end.', 'fired');
-  T('TDataSet.AfterClose', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterClose', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterClose := @H;' + #10 + '  e := o.AfterClose;' + #10 + '  o.AfterClose := nil;' + #10 + '  o.AfterClose := e;' + #10 + '  o.Close;' + #10 + '  o.AfterClose := nil;' + #10 + '  o.Free;' + #10 +
     'end.', 'fired');
-  T('TDataSet.BeforeInsert', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeInsert', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeInsert := @H;' + #10 + '  e := o.BeforeInsert;' + #10 + '  o.BeforeInsert := nil;' + #10 + '  o.BeforeInsert := e;' + #10 + '  o.Insert; o.Cancel;' + #10 + '  o.BeforeInsert := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', 'fired');
-  T('TDataSet.AfterInsert', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterInsert', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterInsert := @H;' + #10 + '  e := o.AfterInsert;' + #10 + '  o.AfterInsert := nil;' + #10 + '  o.AfterInsert := e;' + #10 + '  o.Insert; o.Cancel;' + #10 + '  o.AfterInsert := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', 'fired');
-  T('TDataSet.BeforeEdit', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeEdit', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeEdit := @H;' + #10 + '  e := o.BeforeEdit;' + #10 + '  o.BeforeEdit := nil;' + #10 + '  o.BeforeEdit := e;' + #10 + '  o.Edit; o.Cancel;' + #10 + '  o.BeforeEdit := nil;' + #10 + '  o.Free;' +
     #10 + 'end.', 'fired');
-  T('TDataSet.AfterEdit', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterEdit', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterEdit := @H;' + #10 + '  e := o.AfterEdit;' + #10 + '  o.AfterEdit := nil;' + #10 + '  o.AfterEdit := e;' + #10 + '  o.Edit; o.Cancel;' + #10 + '  o.AfterEdit := nil;' + #10 + '  o.Free;' + #10 +
     'end.', 'fired');
-  T('TDataSet.BeforePost', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforePost', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforePost := @H;' + #10 + '  e := o.BeforePost;' + #10 + '  o.BeforePost := nil;' + #10 + '  o.BeforePost := e;' + #10 + '  o.Edit; o.Post;' + #10 + '  o.BeforePost := nil;' + #10 + '  o.Free;' +
     #10 + 'end.', 'fired');
-  T('TDataSet.AfterPost', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterPost', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterPost := @H;' + #10 + '  e := o.AfterPost;' + #10 + '  o.AfterPost := nil;' + #10 + '  o.AfterPost := e;' + #10 + '  o.Edit; o.Post;' + #10 + '  o.AfterPost := nil;' + #10 + '  o.Free;' + #10 +
     'end.', 'fired');
-  T('TDataSet.BeforeCancel', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeCancel', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeCancel := @H;' + #10 + '  e := o.BeforeCancel;' + #10 + '  o.BeforeCancel := nil;' + #10 + '  o.BeforeCancel := e;' + #10 + '  o.Edit; o.Cancel;' + #10 + '  o.BeforeCancel := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', 'fired');
-  T('TDataSet.AfterCancel', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterCancel', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterCancel := @H;' + #10 + '  e := o.AfterCancel;' + #10 + '  o.AfterCancel := nil;' + #10 + '  o.AfterCancel := e;' + #10 + '  o.Edit; o.Cancel;' + #10 + '  o.AfterCancel := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', 'fired');
-  T('TDataSet.BeforeDelete', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeDelete', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeDelete := @H;' + #10 + '  e := o.BeforeDelete;' + #10 + '  o.BeforeDelete := nil;' + #10 + '  o.BeforeDelete := e;' + #10 + '  o.Delete;' + #10 + '  o.BeforeDelete := nil;' + #10 + '  o.Free;' +
     #10 + 'end.', 'fired');
-  T('TDataSet.AfterDelete', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterDelete', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterDelete := @H;' + #10 + '  e := o.AfterDelete;' + #10 + '  o.AfterDelete := nil;' + #10 + '  o.AfterDelete := e;' + #10 + '  o.Delete;' + #10 + '  o.AfterDelete := nil;' + #10 + '  o.Free;' +
     #10 + 'end.', 'fired');
-  T('TDataSet.BeforeScroll', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeScroll', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeScroll := @H;' + #10 + '  e := o.BeforeScroll;' + #10 + '  o.BeforeScroll := nil;' + #10 + '  o.BeforeScroll := e;' + #10 + '  o.Next;' + #10 + '  o.BeforeScroll := nil;' + #10 + '  o.Free;' +
     #10 + 'end.', 'fired');
-  T('TDataSet.AfterScroll', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterScroll', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterScroll := @H;' + #10 + '  e := o.AfterScroll;' + #10 + '  o.AfterScroll := nil;' + #10 + '  o.AfterScroll := e;' + #10 + '  o.Next;' + #10 + '  o.AfterScroll := nil;' + #10 + '  o.Free;' + #10 +
     'end.', 'fired');
-  T('TDataSet.BeforeRefresh', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.BeforeRefresh', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.BeforeRefresh := @H;' + #10 + '  e := o.BeforeRefresh;' + #10 + '  o.BeforeRefresh := nil;' + #10 + '  o.BeforeRefresh := e;' + #10 + '  o.Refresh;' + #10 + '  o.BeforeRefresh := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', 'fired');
-  T('TDataSet.AfterRefresh', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.AfterRefresh', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.AfterRefresh := @H;' + #10 + '  e := o.AfterRefresh;' + #10 + '  o.AfterRefresh := nil;' + #10 + '  o.AfterRefresh := e;' + #10 + '  o.Refresh;' + #10 + '  o.AfterRefresh := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', 'fired');
-  T('TDataSet.OnNewRecord', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.OnNewRecord', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.OnNewRecord := @H;' + #10 + '  e := o.OnNewRecord;' + #10 + '  o.OnNewRecord := nil;' + #10 + '  o.OnNewRecord := e;' + #10 + '  o.Insert; o.Cancel;' + #10 + '  o.OnNewRecord := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', 'fired');
-  T('TDataSet.OnCalcFields', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.OnCalcFields', 'var o: TDataSet; e: TDataSetNotifyEvent;' + #10 + 'procedure H(Dataset: TDataSet);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.OnCalcFields := @H;' + #10 + '  e := o.OnCalcFields;' + #10 + '  o.OnCalcFields := nil;' + #10 + '  o.OnCalcFields := e;' + #10 + '  RN(''nothing to calculate'');' + #10 + '  o.OnCalcFields := nil;' +
     #10 + '  o.Free;' + #10 + 'end.', 'nothing to calculate');
-  T('TDataSet.OnFilterRecord', 'var o: TDataSet; e: TFilterRecordEvent;' + #10 + 'procedure H(Dataset: TDataSet; var Accept: Boolean);' + #10 + 'begin' + #10 + '  Accept := Dataset.FieldByName(''ID'').AsInteger <> 2;' + #10 + 'end;' +
+  TE('TDataSet.OnFilterRecord', 'var o: TDataSet; e: TFilterRecordEvent;' + #10 + 'procedure H(Dataset: TDataSet; var Accept: Boolean);' + #10 + 'begin' + #10 + '  Accept := Dataset.FieldByName(''ID'').AsInteger <> 2;' + #10 + 'end;' +
     #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 + '  o.OnFilterRecord := @H;' + #10 + '  e := o.OnFilterRecord;' + #10 + '  o.OnFilterRecord := e;' + #10 + '  o.Filtered := True;' + #10 + '  o.First;' +
     #10 + '  RI(o.FieldByName(''ID'').AsInteger);' + #10 + '  o.Next;' + #10 + '  RI(o.FieldByName(''ID'').AsInteger);' + #10 + '  o.Filtered := False;' + #10 + '  o.OnFilterRecord := nil;' + #10 +
     '  o.Free;' + #10 + 'end.', '1,3');
-  T('TDataSet.OnPostError', 'var o: TDataSet; e: TDataSetErrorEvent;' + #10 + 'procedure H(Dataset: TDataSet; E: TObject; var Action: TDataAction);' + #10 + 'begin' + #10 + '  RB(E <> nil);' + #10 + '  RI(Ord(Action));' + #10 +
+  TE('TDataSet.OnPostError', 'var o: TDataSet; e: TDataSetErrorEvent;' + #10 + 'procedure H(Dataset: TDataSet; E: TObject; var Action: TDataAction);' + #10 + 'begin' + #10 + '  RB(E <> nil);' + #10 + '  RI(Ord(Action));' + #10 +
     '  Action := daAbort;' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 + '  o.OnPostError := @H;' + #10 + '  e := o.OnPostError;' + #10 + '  o.OnPostError := e;' + #10 +
     '  HVDSFail(o, True, False);' + #10 + '  try' + #10 + '    o.Edit; o.Post;' + #10 + '    RN(''no raise'');' + #10 + '  except' + #10 + '    RN(''aborted'');' + #10 + '  end;' + #10 +
     '  HVDSFail(o, False, False);' + #10 + '  o.OnPostError := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'T,0,aborted');
-  T('TDataSet.OnDeleteError', 'var o: TDataSet; e: TDataSetErrorEvent;' + #10 + 'procedure H(Dataset: TDataSet; E: TObject; var Action: TDataAction);' + #10 + 'begin' + #10 + '  RB(E <> nil);' + #10 + '  RI(Ord(Action));' + #10 +
+  TE('TDataSet.OnDeleteError', 'var o: TDataSet; e: TDataSetErrorEvent;' + #10 + 'procedure H(Dataset: TDataSet; E: TObject; var Action: TDataAction);' + #10 + 'begin' + #10 + '  RB(E <> nil);' + #10 + '  RI(Ord(Action));' + #10 +
     '  Action := daAbort;' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 + '  o.OnDeleteError := @H;' + #10 + '  e := o.OnDeleteError;' + #10 + '  o.OnDeleteError := e;' + #10 +
     '  HVDSFail(o, False, True);' + #10 + '  try' + #10 + '    o.Delete;' + #10 + '    RN(''no raise'');' + #10 + '  except' + #10 + '    RN(''aborted'');' + #10 + '  end;' + #10 +
     '  HVDSFail(o, False, False);' + #10 + '  o.OnDeleteError := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'T,0,aborted');
-  T('TDataSet.OnEditError', 'var o: TDataSet; e: TDataSetErrorEvent;' + #10 + 'procedure H(Dataset: TDataSet; E: TObject; var Action: TDataAction);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
+  TE('TDataSet.OnEditError', 'var o: TDataSet; e: TDataSetErrorEvent;' + #10 + 'procedure H(Dataset: TDataSet; E: TObject; var Action: TDataAction);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 +
     '  o.OnEditError := @H;' + #10 + '  e := o.OnEditError;' + #10 + '  o.OnEditError := e;' + #10 + '  RN(''set'');' + #10 + '  o.OnEditError := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'set');
+end;
+
+procedure HBB_275;
+begin
   T('TLookupList.Add, ValueOfKey, Clear', 'var o: TLookupList; v: Variant; s: string;' + #10 + 'begin' + #10 + '  o := TLookupList.Create;' + #10 + '  o.Add(''a'', 1);' + #10 + '  o.Add(''b'', 2);' + #10 + '  v := o.ValueOfKey(''b'');' + #10 +
     '  s := v;' + #10 + '  RS(s);' + #10 + '  o.Clear;' + #10 + '  v := o.ValueOfKey(''a'');' + #10 + '  RB(VarIsNull(v));' + #10 + '  o.Free;' + #10 + 'end.', '2,T');
-  T('TField.OnChange', 'var o: TDataSet; f: TField; e: TFieldNotifyEvent;' + #10 + 'procedure H(Sender: TField);' + #10 + 'begin' + #10 + '  RS(Sender.FieldName);' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' +
+  TE('TField.OnChange', 'var o: TDataSet; f: TField; e: TFieldNotifyEvent;' + #10 + 'procedure H(Sender: TField);' + #10 + 'begin' + #10 + '  RS(Sender.FieldName);' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' +
     #10 + '  f := o.FieldByName(''NAME'');' + #10 + '  f.OnChange := @H;' + #10 + '  e := f.OnChange;' + #10 + '  f.OnChange := e;' + #10 + '  o.Edit;' + #10 + '  f.AsString := ''x'';' + #10 + '  o.Cancel;' +
     #10 + '  f.OnChange := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'NAME');
-  T('TField.OnValidate', 'var o: TDataSet; f: TField; e: TFieldNotifyEvent;' + #10 + 'procedure H(Sender: TField);' + #10 + 'begin' + #10 + '  RS(Sender.AsString);' + #10 + '  RaiseException(erCustomError, ''no'');' + #10 +
+  TE('TField.OnValidate', 'var o: TDataSet; f: TField; e: TFieldNotifyEvent;' + #10 + 'procedure H(Sender: TField);' + #10 + 'begin' + #10 + '  RS(Sender.AsString);' + #10 + '  RaiseException(erCustomError, ''no'');' + #10 +
     'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 + '  f := o.FieldByName(''NAME'');' + #10 + '  f.OnValidate := @H;' + #10 + '  e := f.OnValidate;' + #10 + '  f.OnValidate := e;' + #10 +
     '  o.Edit;' + #10 + '  try' + #10 + '    f.AsString := ''x'';' + #10 + '    RN(''no raise'');' + #10 + '  except' + #10 + '    RN(''refused'');' + #10 + '  end;' + #10 + '  RS(f.AsString);' + #10 +
     '  o.Cancel;' + #10 + '  f.OnValidate := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'x,refused,alpha');
-  T('TField.OnGetText', 'var o: TDataSet; f: TField; e: TFieldGetTextEvent;' + #10 + 'procedure H(Sender: TField; var Text: string; DisplayText: Boolean);' + #10 + 'begin' + #10 + '  RB(DisplayText);' + #10 +
+  TE('TField.OnGetText', 'var o: TDataSet; f: TField; e: TFieldGetTextEvent;' + #10 + 'procedure H(Sender: TField; var Text: string; DisplayText: Boolean);' + #10 + 'begin' + #10 + '  RB(DisplayText);' + #10 +
     '  Text := ''shown'';' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' + #10 + '  f := o.FieldByName(''NAME'');' + #10 + '  f.OnGetText := @H;' + #10 + '  e := f.OnGetText;' + #10 +
     '  f.OnGetText := e;' + #10 + '  RS(f.DisplayText);' + #10 + '  RS(f.Text);' + #10 + '  HVFieldText(f);' + #10 + '  f.OnGetText := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'T,shown,F,shown,T,shown');
-  T('TField.OnSetText', 'var o: TDataSet; f: TField; e: TFieldSetTextEvent;' + #10 + 'procedure H(Sender: TField; const Text: string);' + #10 + 'begin' + #10 + '  Sender.AsString := Text + ''!'';' + #10 + 'end;' + #10 + 'begin' +
+  TE('TField.OnSetText', 'var o: TDataSet; f: TField; e: TFieldSetTextEvent;' + #10 + 'procedure H(Sender: TField; const Text: string);' + #10 + 'begin' + #10 + '  Sender.AsString := Text + ''!'';' + #10 + 'end;' + #10 + 'begin' +
     #10 + '  o := HVDSOpen;' + #10 + '  f := o.FieldByName(''NAME'');' + #10 + '  f.OnSetText := @H;' + #10 + '  e := f.OnSetText;' + #10 + '  f.OnSetText := e;' + #10 + '  o.Edit;' + #10 +
     '  f.Text := ''abc'';' + #10 + '  RS(f.AsString);' + #10 + '  o.Cancel;' + #10 + '  f.OnSetText := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'abc!');
   K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBCD, uPSC_DB.pas'); HV_Declared('TField.AsBCD', 'var o: TField; begin o.AsBCD := o.AsBCD; end.');
@@ -4510,7 +4805,17 @@ begin
   {$IFNDEF FPC}
   Section('hostdb', HV_Comp, HV_Exec);
   HBB_0;
+  HBB_25;
+  HBB_50;
+  HBB_75;
+  HBB_100;
+  HBB_125;
+  HBB_150;
+  HBB_175;
   HBB_200;
+  HBB_225;
+  HBB_250;
+  HBB_275;
   HV_Free;
   {$ENDIF}
 end;

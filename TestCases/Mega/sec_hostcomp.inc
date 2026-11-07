@@ -113,6 +113,12 @@ begin
       Result := Result + s[i];
 end;
 
+{ the type name a compiler gives a string differs: AnsiString on Delphi 7, String in its RTTI }
+function HC_Norm(const s: string): string;
+begin
+  Result := StringReplace(StringReplace(s, 'AnsiString', 'string', [rfReplaceAll]), ': String', ': string', [rfReplaceAll]);
+end;
+
 function HC_Show(const s: string): string;
 var
   i: Integer;
@@ -1155,6 +1161,29 @@ begin
     RI(S.ExecErrorRow);
     RI(S.ExecErrorCol);
     RS(string(S.ExecErrorFileName));
+  finally
+    S.Free;
+  end;
+end;
+
+procedure HC_EventsOnError;
+var
+  S: TPSScript;
+begin
+  { the events around a run that ends on an error, around one that does not compile }
+  S := HC_New('begin RI(1); RaiseException(erCustomError, ''boom''); end.');
+  try
+    S.OnExecute := HC_Ev.OnExec;
+    S.OnAfterExecute := HC_Ev.OnAfter;
+    RB(S.Compile);
+    RB(S.Execute);
+    RN(HC_Log);
+    RS(string(S.ExecErrorToString));
+    HC_Log := '';
+    S.Script.Text := 'begin nope; end.';
+    RB(S.Compile);
+    RB(S.Execute);
+    RN(HC_Log);
   finally
     S.Free;
   end;
@@ -2204,7 +2233,7 @@ begin
     { each item says what it is }
     for i := 0 to Items.Count - 1 do
       if SameText(Ins[i], Names[0]) then
-        RS(Items[i]);
+        RS(HC_Norm(Items[i]));
   finally
     Ins.Free;
     Items.Free;
@@ -2232,7 +2261,7 @@ begin
     X.GetValueDefs(Items, Ins);
     for i := 0 to Ins.Count - 1 do
       if (Ins[i] = 'GI') or (Ins[i] = 'FR') or (Ins[i] = 'PN') or (Ins[i] = 'CC') or (Ins[i] = 'TBox') or (Ins[i] = 'RI') then
-        RS(Items[i]);
+        RS(HC_Norm(Items[i]));
     for i := 0 to Ins.Count - 1 do
       if Copy(Ins[i], 1, 1) = '!' then
         RS(Ins[i]);
@@ -2611,15 +2640,15 @@ begin
     HC_XWire(X);
     X.OnCompile := HC_Ev.CompTypes;
     X.ProcName[T, 'OnFoo'] := 'MadeFoo';
-    RS(HC_Show(X.Script.Text));
+    RS(HC_Norm(HC_Show(X.Script.Text)));
     RI(X.MethodList.MethodCount);
     RB(X.Execute);
     HC_FirstMsg(X);
     RB(Assigned(T.OnFoo));
     X.ProcName[T, 'OnBar'] := 'MadeBar';
-    RS(HC_Show(X.Script.Text));
+    RS(HC_Norm(HC_Show(X.Script.Text)));
     X.ProcName[T, 'OnFun'] := 'MadeFun';
-    RS(HC_Show(X.Script.Text));
+    RS(HC_Norm(HC_Show(X.Script.Text)));
     { an open array is no type a procedural type can name: no event type takes it }
     try
       X.ProcName[T, 'OnArr'] := 'MadeArr';
@@ -2627,7 +2656,7 @@ begin
       on E: Exception do
         RN(E.Message);
     end;
-    RS(HC_Show(X.Script.Text));
+    RS(HC_Norm(HC_Show(X.Script.Text)));
     { the rest stays filled }
     RB(X.Execute);
     RB(Assigned(T.OnBar));
@@ -2929,6 +2958,43 @@ begin
   end;
 end;
 
+procedure HC_NoLeak;
+var
+  i: Integer;
+  a: Int64;
+  X: TPSScriptExtension;
+  T: THC_Target;
+begin
+  a := 0;
+  for i := 1 to 3 do
+  begin
+    if i = 3 then
+      a := HeapBytes;
+    X := HC_NewX(HC_XSrc);
+    T := THC_Target.Create(nil);
+    try
+      { no routine bound to an event here: its method record stays by design, uPSRuntime.pas:13619 }
+      HC_XWire(X);
+      X.Compile;
+      X.Execute;
+      X.SetBreakPoint('main', 3);
+      X.Script.Text := HC_XSrc;
+      X.Execute;
+      X.GetValueDefs(nil, nil);
+      X.UsePreProcessor := True;
+      X.MainFileName := 'main';
+      X.Compile;
+      X.Execute;
+    finally
+      X.Free;
+      T.Free;
+    end;
+    GOut := '';
+    HC_Log := '';
+  end;
+  RI(HeapBytes - a);
+end;
+
 { InsertMethod: where a routine goes }
 var
   HC_InsSrc: string;
@@ -3009,6 +3075,7 @@ begin
   P('script: ExecuteFunction, GetProcMethod', HC_Fn, 'T,n12,n12,m13,m13,Unknown procedure,[OnExecute][OnAfterExecute][OnExecute][OnAfterExecute][OnExecute],T,PR,T');
   P('script: FindBaseType, FindNamedType', HC_Types, 'T,T,T,F,T,F');
   P('script: the error''s details', HC_ExecErrors, 'T,ErNoError,F,erCustomError,boom,boom,T,T,T,3,3,,T,F,0,0,0,,boom');
+  P('script: events around an error', HC_EventsOnError, 'T,1,F,[OnExecute][OnAfterExecute],boom,F,F,[OnExecute][OnAfterExecute]');
   P('script: the error''s place through the preprocessor', HC_ErrorPreproc, 'T,F,2,3,main.pas');
   K('BUG: Execute after a run that ended on an error resumes behind the fault instead of starting over; the status stays isPaused: uPSRuntime.pas:3408');
   P('script: Execute after an error starts over', HC_RunAfterErr, '1,F,|,1,F,|,erCustomError');
@@ -3080,6 +3147,7 @@ begin
   P('ext: no routine written under a run', HC_XRunning, 'T,Script engine already running,1,T,begin RI(1); end.|');
   P('ext: a setter that raises', HC_XFillRaises, 'T,boom setter,F,T,Foo,boom setter,0');
   P('ext: a routine retired', HC_XRetire, 'T,T,1,T,3,0,F,F,F');
+  P('leak: nothing stays behind', HC_NoLeak, '0');
   P('ext: a component goes', HC_XComponentGoes, 'T,2,1,0,T,F');
   P('ext: the lists', HC_XList, 'T,2,T,Renamed,0,1,0');
   { InsertMethod }

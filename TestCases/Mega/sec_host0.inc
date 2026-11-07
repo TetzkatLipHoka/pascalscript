@@ -1,6 +1,24 @@
 { What the generated host sections share (TestCases/tools/gen_hostvcl.py): the same statements run compiled by this
   very compiler and in a script, in one process, so each compiler's own VCL and RTL is the judge. }
 
+var
+  HV_TESrc: TbtString = '';
+
+procedure HV_TERun;
+var
+  s: string;
+begin
+  s := Observe(HV_TESrc);
+  GOut := s;
+end;
+
+{ as T, outside the leak check }
+procedure TE(const Name: string; const Src: TbtString; const Want: string);
+begin
+  HV_TESrc := Src;
+  P(Name, HV_TERun, Want);
+end;
+
 { the Delphi side of a test: its output is what the script has to print }
 procedure B(const Name: string; Fn: TTestProc; const Src: TbtString);
 var
@@ -24,8 +42,16 @@ end;
 {$IF CompilerVersion >= 21}{$DEFINE HOST2010UP}{$IFEND}
 {$IF CompilerVersion >= 23}{$DEFINE HOSTXE2UP}{$IFEND}
 {$IF CompilerVersion >= 30}{$DEFINE HOST10UP}{$IFEND}
+{$IF CompilerVersion >= 31}{$DEFINE HOST101UP}{$IFEND}
+{$IF CompilerVersion >= 32}{$DEFINE HOST102UP}{$IFEND}
+{$IF CompilerVersion >= 33}{$DEFINE HOST103UP}{$IFEND}
 {$IF CompilerVersion >= 34}{$DEFINE HOST104UP}{$IFEND}
 {$IF CompilerVersion >= 35}{$DEFINE HOST11UP}{$IFEND}
+{ uPSI_Dialogs binds the first overload of CreateMessageDialog, of more parameters than the script's: on Delphi 2009
+  the call takes the process with it, measured }
+{$IF (CompilerVersion < 20) or (CompilerVersion >= 30)}{$DEFINE HOST_MSGDLG}{$IFEND}
+{$IF Defined(CPUX64) and (CompilerVersion < 33)}{$DEFINE HOST_POINT64}{$IFEND}
+{$IF Defined(CPUX64) or (CompilerVersion < 20)}{$DEFINE HOST_HKEYCONST}{$IFEND}
 
 var
   HV_RT: TPSRuntimeClassImporter = nil;
@@ -82,6 +108,21 @@ end;
 function HVModal: TForm;
 begin
   Result := THV_Form.CreateNew(nil, 0);
+end;
+
+procedure HVPoke(P: PChar; Size: Integer);
+begin
+  StrPLCopy(P, 'xyz', Size - 1);
+end;
+
+function HVFmCreate: Integer;
+begin
+  Result := fmCreate;
+end;
+
+function HVHKCU: HKEY;
+begin
+  Result := HKEY_CURRENT_USER;
 end;
 
 function HVPopups: TPopupList;
@@ -903,6 +944,9 @@ begin
   Sender.AddDelphiFunction('function HVApp: TApplication');
   Sender.AddDelphiFunction('function HVPopups: TPopupList');
   Sender.AddDelphiFunction('function HVInst: THandle');
+  Sender.AddDelphiFunction('procedure HVPoke(P: PChar; Size: Integer)');
+  Sender.AddDelphiFunction('function HVFmCreate: Integer');
+  Sender.AddDelphiFunction('function HVHKCU: HKEY');
   Sender.AddDelphiFunction('function HVModal: TForm');
   Sender.AddDelphiFunction('function HVDS: TDataSet');
   Sender.AddDelphiFunction('function HVDSOpen: TDataSet');
@@ -943,6 +987,9 @@ begin
   Exec.RegisterDelphiFunction(@HVApp, 'HVAPP', cdRegister);
   Exec.RegisterDelphiFunction(@HVPopups, 'HVPOPUPS', cdRegister);
   Exec.RegisterDelphiFunction(@HVInst, 'HVINST', cdRegister);
+  Exec.RegisterDelphiFunction(@HVPoke, 'HVPOKE', cdRegister);
+  Exec.RegisterDelphiFunction(@HVFmCreate, 'HVFMCREATE', cdRegister);
+  Exec.RegisterDelphiFunction(@HVHKCU, 'HVHKCU', cdRegister);
   Exec.RegisterDelphiFunction(@HVModal, 'HVMODAL', cdRegister);
   Exec.RegisterDelphiFunction(@HVDS, 'HVDS', cdRegister);
   Exec.RegisterDelphiFunction(@HVDSOpen, 'HVDSOPEN', cdRegister);

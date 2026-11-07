@@ -652,6 +652,42 @@ begin
   end;
 end;
 
+procedure HP_NoLeak;
+var
+  i: Integer;
+  a: Int64;
+begin
+  { the hand-written tests pass -leaks by: a run accepted, a run refused, a parser, the third round must leave nothing }
+  HP_Reset;
+  HP_Inc('a.inc', 'x{$I b.inc}');
+  HP_Inc('b.inc', 'y|z');
+  a := 0;
+  for i := 1 to 3 do
+  begin
+    if i = 3 then
+      a := HeapBytes;
+    HP_Main := 'p{$DEFINE X}{$IFDEF X}q{$ENDIF}{$I a.inc}';
+    HP_RunMain;
+    HP_Main := '{$I a.inc}{$IFDEF X}';
+    HP_RunMain;
+    HP_Main := '{$I a.inc}{$ENDIF}';
+    HP_RunMain;
+    HP_Main := '{$I none.inc}';
+    HP_RunMain;
+    HP_Main := 'begin nope; end.';
+    HP_PlaceRun;
+    HP_Main := '''a{b}(*c*)//d';
+    HP_TokensRun;
+    HP_DefineStates;
+    HP_LineInfoList;
+    HP_Main := '';
+    GOut := '';
+    HP_Log := '';
+  end;
+  RI(HeapBytes - a);
+  HP_Reset;
+end;
+
 procedure HP_Tables;
 var
   i: Integer;
@@ -793,9 +829,13 @@ begin
     PPT('dummy: ' + Dummies[i], 'a{$' + Dummies[i] + ' ON}b', 'a b');
   { what the engine defines by itself }
   {$IFDEF MSWINDOWS}
+  {$IFNDEF FPC}
   K('BUG: PreProcess replaces the predefined symbols with the host''s Defines (Assign): uPSPreProcessor.pas:1135, so doAddStdPredefines is lost');
+  {$ENDIF}
   PPT('predefined: MSWINDOWS', '{$IFDEF MSWINDOWS}yes{$ELSE}no{$ENDIF}', 'yes');
+  {$IFNDEF FPC}
   K('BUG: PreProcess replaces the predefined symbols with the host''s Defines (Assign): uPSPreProcessor.pas:1135, so doAddStdPredefines is lost');
+  {$ENDIF}
   PPT('predefined: VER', '{$IFDEF VER' + IntToStr(PSCurrentBuildNo) + '}yes{$ELSE}no{$ENDIF}', 'yes');
   {$ENDIF}
   { the host's defines }
@@ -804,6 +844,9 @@ begin
   PPT('defines: UNDEF of the host''s', '{$UNDEF HOSTA}{$IFDEF HOSTA}a{$ELSE}b{$ENDIF}', 'b');
   HP_Defs := '';
   P('defines: Defines takes a copy, to itself too', HP_DefinesCopy, '1,yes');
+  {$IFDEF FPC}
+  K('BUG: on FPC PreProcess adds the host''s Defines to what the run before left (AddStrings), so a DEFINE of one run holds in the next: uPSPreProcessor.pas:1133');
+  {$ENDIF}
   P('run: the next run starts anew', HP_SecondRun, 'gone');
   P('run: Clear', HP_ClearKeeps, 'a,0,0,,main,b d');
   P('run: properties', HP_Props, '20,3,T,T,T,T,F,T,F,F');
@@ -952,6 +995,7 @@ begin
   P('define states', HP_DefineStates, '0,T,T,F,T,T,F,T,F,T,1,0');
   { the original fault was a read past the end of the buffer: these two matter under -dirty most }
   P('dirty: long text ending in each token', HP_LongLines, 'T');
+  P('leak: nothing stays behind', HP_NoLeak, '0');
   P('dirty: every prefix of a text', HP_EndsAtEveryPlace, '0');
   HP_Reset;
 end;
