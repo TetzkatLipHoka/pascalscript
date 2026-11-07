@@ -93,29 +93,51 @@ end;
 
 {$IFDEF DELPHI_ATHENS_UP}{$DEFINE DELPHI_SMALL_MANAGED_BORROW}{$ENDIF} //as in x86.inc
 
-{ A record or a static array by value. System.Rtti goes by the kind and the size in a type's information to pass a
-  value, and that is all that is known here: an information of those two will do. The bytes are passed, not owned, so
-  it names no managed field. A place in aOpenArrayData keeps it alive for the call }
-procedure AddAggregate(aValue: PPSVariantIFC; var aValues: TArray<TValue>; aOpenArrayData: POpenArrayData; aCallingConv: TPSCallingConvention);
 {$IF defined(MSWINDOWS) and not defined(FPC)}
+//A zeroed buffer that lives as long as the call
+function NewCallBuffer(aOpenArrayData: POpenArrayData; aLen: Integer): Pointer;
+begin
+  aOpenArrayData^.DataU8 := aOpenArrayData^.DataU8 + [nil];
+  SetLength(aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)], aLen);
+  FillChar(aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)][0], aLen, 0);
+  Result := @aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)][0];
+end;
+
+{ System.Rtti goes by the kind and the size in a type's information to pass a record or static array or to take one
+  as a result, and that is all that is known here: an information of those two will do. It names no managed field:
+  the bytes are passed, not owned }
+function AggregateInfo(aOpenArrayData: POpenArrayData; aSize: Integer; aIsArray: Boolean): PTypeInfo;
 const
   cByte: PTypeInfo = nil;
 var
+  lData: PTypeData;
+begin
+  Result := NewCallBuffer(aOpenArrayData, SizeOf(TTypeInfo) + SizeOf(TTypeData));
+  lData := GetTypeData(Result);
+  if aIsArray then
+  begin
+    Result^.Kind := tkArray;
+    if cByte = nil then
+      PPointer(@cByte)^ := TypeInfo(Byte);
+    lData^.ArrayData.Size := aSize;
+    lData^.ArrayData.ElCount := aSize;
+    lData^.ArrayData.ElType := @cByte;
+  end else
+  begin
+    Result^.Kind := tkRecord;
+    lData^.RecSize := aSize;
+  end;
+end;
+{$IFEND}
+
+{ A record or a static array by value }
+procedure AddAggregate(aValue: PPSVariantIFC; var aValues: TArray<TValue>; aOpenArrayData: POpenArrayData; aCallingConv: TPSCallingConvention);
+{$IF defined(MSWINDOWS) and not defined(FPC)}
+var
   lSize: Integer;
   lByValue, lIsArray, lManaged: Boolean;
-  lInfo: PTypeInfo;
-  lData: PTypeData;
   lSrc: Pointer;
   lValue: TValue;
-
-  function NewBuffer(aLen: Integer): Pointer;
-  begin
-    aOpenArrayData^.DataU8 := aOpenArrayData^.DataU8 + [nil];
-    SetLength(aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)], aLen);
-    FillChar(aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)][0], aLen, 0);
-    Result := @aOpenArrayData^.DataU8[High(aOpenArrayData^.DataU8)][0];
-  end;
-
 begin
   lSize := aValue^.aType.RealSize;
   lIsArray := aValue^.aType.BaseType = btStaticArray;
@@ -138,26 +160,11 @@ begin
   //a reference counted copy, which the callee finalizes
   if lManaged and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]) then
   begin
-    lSrc := NewBuffer(lSize);
+    lSrc := NewCallBuffer(aOpenArrayData, lSize);
     CopyArrayContents(lSrc, aValue^.dta, 1, aValue^.aType);
   end;
   {$IFEND}
-  lInfo := NewBuffer(SizeOf(TTypeInfo) + SizeOf(TTypeData));
-  lData := GetTypeData(lInfo);
-  if lIsArray then
-  begin
-    lInfo^.Kind := tkArray;
-    if cByte = nil then
-      PPointer(@cByte)^ := TypeInfo(Byte);
-    lData^.ArrayData.Size := lSize;
-    lData^.ArrayData.ElCount := lSize;
-    lData^.ArrayData.ElType := @cByte;
-  end else
-  begin
-    lInfo^.Kind := tkRecord;
-    lData^.RecSize := lSize;
-  end;
-  TValue.Make(lSrc, lInfo, lValue);
+  TValue.Make(lSrc, AggregateInfo(aOpenArrayData, lSize, lIsArray), lValue);
   aValues := aValues + [lValue];
 end;
 {$ELSE}
@@ -757,8 +764,14 @@ begin
       //11
       btRecord:
       begin
-        { the type gives the result ABI: without it the call fails instead of silently leaving the result empty }
+        { the type gives the result ABI: without it the call fails instead of silently leaving the result empty.
+          Kind and size are that of an unmanaged one }
         ArrTypeInfo := nil;
+        {$IFDEF MSWINDOWS}
+        if not IsManagedType(res.aType) then
+          ArrTypeInfo := AggregateInfo(@OpenArrayData, res.aType.RealSize, False)
+        else
+        {$ENDIF}
         for RttiType in ctx.GetTypes do
           if (RttiType.Name.ToUpper.EndsWith(String(res.aType.FExportName))) and (RttiType.TypeKind = tkRecord) then
           begin
@@ -882,6 +895,11 @@ begin
       begin
         { as for a record }
         ArrTypeInfo := nil;
+        {$IFDEF MSWINDOWS}
+        if not IsManagedType(res.aType) then
+          ArrTypeInfo := AggregateInfo(@OpenArrayData, res.aType.RealSize, True)
+        else
+        {$ENDIF}
         for RttiType in ctx.GetTypes do
           if (RttiType.Name.ToUpper.EndsWith(String(res.aType.FExportName))) and (RttiType.TypeKind = tkArray) then
           begin

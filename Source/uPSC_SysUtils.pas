@@ -14,6 +14,47 @@ implementation
 uses
   SysUtils;
 
+{$IFNDEF FPC}
+{ a script's record has no alignment, native code writes where its compiler laid the fields out: the padding is made
+  from what this compiler says, and some spare room behind it }
+function SearchRecDecl: tbtString;
+type
+  PRec = ^TSearchRec;
+var
+  lPos: IPointer;
+  lPads: Integer;
+
+  procedure Field(const aDecl: tbtString; aOffset, aSize: IPointer);
+  begin
+    if aOffset > lPos then
+    begin
+      Inc(lPads);
+      Result := Result + tbtString('Pad' + IntToStr(lPads) + ': array[0..' + IntToStr(aOffset - lPos - 1) + '] of Byte; ');
+    end;
+    Result := Result + aDecl + '; ';
+    lPos := aOffset + aSize;
+  end;
+
+begin
+  Result := 'record ';
+  lPos := 0;
+  lPads := 0;
+  {$WARN SYMBOL_PLATFORM OFF}{$WARN SYMBOL_DEPRECATED OFF}
+  Field('Time: Integer', IPointer(@PRec(nil)^.Time), SizeOf(PRec(nil)^.Time));
+  if SizeOf(PRec(nil)^.Size) = 8 then
+    Field('Size: Int64', IPointer(@PRec(nil)^.Size), 8)
+  else
+    Field('Size: Integer', IPointer(@PRec(nil)^.Size), 4);
+  Field('Attr: Integer', IPointer(@PRec(nil)^.Attr), SizeOf(PRec(nil)^.Attr));
+  Field('Name: TFileName', IPointer(@PRec(nil)^.Name), SizeOf(PRec(nil)^.Name));
+  Field('ExcludeAttr: Integer', IPointer(@PRec(nil)^.ExcludeAttr), SizeOf(PRec(nil)^.ExcludeAttr));
+  Field('FindHandle: THandle', IPointer(@PRec(nil)^.FindHandle), SizeOf(PRec(nil)^.FindHandle));
+  Field('FindData: TWin32FindData', IPointer(@PRec(nil)^.FindData), SizeOf(PRec(nil)^.FindData));
+  {$WARN SYMBOL_PLATFORM ON}{$WARN SYMBOL_DEPRECATED ON}
+  Result := Result + 'PadEnd: array[0..7] of Byte; end;';
+end;
+{$ENDIF}
+
 procedure RegisterSysUtilsLibrary_C(S: TPSPascalCompiler);
 var
   T : String;
@@ -94,11 +135,15 @@ begin
   t := '{packed }record dwFileAttributes: Integer; ftCreationTime: Int64; ftLastAccessTime: Int64; ftLastWriteTime: Int64; nFileSizeHigh: Integer; nFileSizeLow: Integer; dwReserved0: Integer; dwReserved1: Integer; cFileName: array[0..259] of Char; ' + 'cAlternateFileName: array[0..13] of Char; end;';
   S.AddTypeS( 'TWin32FindData', t );
 
+  {$IFDEF FPC}
   {$IF CompilerVersion >= 28}
   S.AddTypeS( 'TSearchRec', 'record Time: Integer; Size: Int64; Attr: Integer; Name: TFileName; ExcludeAttr: Integer; FindHandle: THandle; FindData: TWin32FindData; end;' );
   {$ELSE}
   S.AddTypeS( 'TSearchRec', 'record Time: Integer; Size: Integer; Attr: Integer; Name: TFileName; ExcludeAttr: Integer; FindHandle: THandle; FindData: TWin32FindData; end;' );
   {$IFEND}
+  {$ELSE}
+  S.AddTypeS( 'TSearchRec', SearchRecDecl );
+  {$ENDIF}
 
   {$IF CompilerVersion >= 28}
   S.AddTypeS( 'TEraInfo', 'record EraName: string; EraOffset: Integer; EraStart: TDate; EraEnd: TDate; end;' );

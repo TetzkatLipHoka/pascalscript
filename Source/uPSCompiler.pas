@@ -1537,7 +1537,11 @@ type
     FNewValue: TPSValue;
     FReplaceTimes: Longint;
     FValuesAllocatedBeforeOutput: Boolean;
+    FKeep: TPSValue;
   public
+
+    { what was computed before these values, with stack registers of its own: registers go in reverse order }
+    property Keep: TPSValue read FKeep write FKeep;
 
     property OldValue: TPSValue read FOldValue write FOldValue;
 
@@ -2822,13 +2826,16 @@ begin
   for l := 0 to FTypes.Count -1 do
   begin
     X := FTypes[l];
-    if (x.BaseType = BaseType) and (x.ClassType = TPSType)  then
+    if (x.BaseType = BaseType) and ((x.ClassType = TPSType) or (x.ClassType = TPSVariantType)) then
     begin
       Result := at2ut(x);
       exit;
     end;
   end;
-  X := TPSType.Create;
+  if BaseType in [btVariant, btNotificationVariant] then
+    X := TPSVariantType.Create
+  else
+    X := TPSType.Create;
   x.Name := '';
   x.BaseType := BaseType;
   {$IFDEF PS_USESSUPPORT}
@@ -8767,7 +8774,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     begin
       Result := True;
     end else
-    if (pf.BaseType = btString) or (pf.BaseType = btPChar) then
+    if (pf.BaseType = btString) or (pf.BaseType = btPChar) or (pf.BaseType = btAnsiString) or (pf.BaseType = btPAnsiChar) then
     begin
       if not PreWriteOutRec(iVar, nil) then
       begin
@@ -10332,7 +10339,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
                 x := nil;
                 exit;
               end;
-              x.Free;
+              TPSValueReplace(tmpn).Keep := x;
               x := tmpn;
             end else
             begin
@@ -11939,7 +11946,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
             pp := t2
           else
             pp := t1;
-          if (pp.BaseType = btPchar) or (pp.BaseType = btString) or (pp.BaseType = btClass) {$IFNDEF PS_NOINTERFACES}or (pp.BaseType =btInterface){$ENDIF} or (pp.BaseType = btProcPtr) then
+          if (pp.BaseType = btPchar) or (pp.BaseType = btPAnsiChar) or {$IFNDEF PS_NOWIDESTRING}(pp.BaseType = btPWideChar) or {$ENDIF}(pp.BaseType = btString) or (pp.BaseType = btClass) {$IFNDEF PS_NOINTERFACES}or (pp.BaseType =btInterface){$ENDIF} or (pp.BaseType = btProcPtr) then
             Result := AT2UT(FDefaultBoolType);
           exit;
         end;
@@ -19921,6 +19928,7 @@ begin
     FOldValue.Free;
   if FFreeNewValue then
     FNewValue.Free;
+  FKeep.Free;
   inherited;
 end;
 

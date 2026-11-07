@@ -87,10 +87,8 @@ begin
   P('method event through a variable', LangObserve, {$IFDEF FPC}{$IFDEF CPUX64}'#R:erException'{$ELSE}'1,1'{$ENDIF}{$ELSE}'1,1'{$ENDIF});
   { what fails here takes its compile state with it: P does not count that }
   GLangSrc := 'type TR = record a: Integer; end; function F(x: Integer): TR; begin Result.a := x + 1; end; begin RI(F(F(1).a).a); end.';
-  K('BUG: a field of a function result as the argument of a call whose own result is read by field: EAccessViolation leaves the compiler');
   P('a field of a result, in a call read by field', LangObserve, '3');
   GLangSrc := 'var v: Variant; begin v := 1; try v[0].x; except RN(''x''); end; end.';
-  K('BUG: a member after an index of a Variant: an EAccessViolation leaves the engine');
   P('a member behind an index of a variant', LangObserve, 'x');
 end;
 

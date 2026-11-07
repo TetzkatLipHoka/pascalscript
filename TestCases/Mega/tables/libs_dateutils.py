@@ -102,8 +102,7 @@ C('MSecsToTimeStamp', 't := MSecsToTimeStamp(86400000); RI(t.Time); RI(t.Date); 
 C('TimeStampToDateTime', 't.Date := 693596; t.Time := 43200000; RF(TimeStampToDateTime(t)); t.Date := 739000; t.Time := 0; RF(TimeStampToDateTime(t)); t.Date := 0; try RF(TimeStampToDateTime(t)); except RN(\'exc\'); end;', 'var t: TTimeStamp;')
 # on Win32 a Comp result stays on the FPU stack behind the script's back, and ruins what follows
 TSM = 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(\'exc\'); end;'
-C('TimeStampToMSecs', TSM, 'var t: TTimeStamp;', guard='LIB_64')
-C('TimeStampToMSecs(Win32)', TSM, 'var t: TTimeStamp;', guard=['!LIB_64', 'LIB_HEAPWRITE'], known='BUG: uPSC_dateutils registers Comp as an Int64, Win32 returns a Comp on the FPU stack: the value is garbage and the stack grows')
+C('TimeStampToMSecs', TSM, 'var t: TTimeStamp;')
 C('SystemTimeToDateTime', 'st.wYear := 2024; st.wMonth := 2; st.wDay := 29; st.wHour := 12; st.wMinute := 30; st.wSecond := 15; st.wMilliseconds := 500; st.wDayOfWeek := 0; RF(SystemTimeToDateTime(st)); st.wMonth := 13; try RF(SystemTimeToDateTime(st)); except RN(\'exc\'); end;', 'var st: TSystemTime;', guard='MSWINDOWS')
 C('TrySystemTimeToDateTime', 'st.wYear := 2024; st.wMonth := 2; st.wDay := 29; st.wHour := 12; st.wMinute := 30; st.wSecond := 15; st.wMilliseconds := 500; st.wDayOfWeek := 0; RB(TrySystemTimeToDateTime(st, d)); RF(d); st.wMonth := 13; RB(TrySystemTimeToDateTime(st, d));', 'var st: TSystemTime; d: TDateTime;', guard=['MSWINDOWS', 'LIB_CV28'])
 

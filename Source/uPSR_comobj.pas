@@ -108,13 +108,26 @@ end;
 {$ENDIF}
 
 
+{$if (defined(DELPHI3UP) or defined(FPC))}
+{ stdcall on the older compilers, not on the later ones }
+function PSCreateGUID(out Guid: TGUID): HResult;
+begin
+  Result := CreateGUID(Guid);
+end;
+
+function PSIsEqualGUID(const Guid1, Guid2: TGUID): Boolean;
+begin
+  Result := IsEqualGUID(Guid1, Guid2);
+end;
+{$ifend}
+
 procedure RIRegister_ComObj(cl: TPSExec);
 begin
 {$if (defined(DELPHI3UP) or defined(FPC))}
-  cl.RegisterDelphiFunction(@CreateGUID, 'CreateGUID', cdRegister);
+  cl.RegisterDelphiFunction(@PSCreateGUID, 'CreateGUID', cdRegister);
   cl.RegisterDelphiFunction({$IFDEF PS_FPC_HAS_COM}@_PsStringToGUID{$ELSE}@StringToGUID{$ENDIF}, 'StringToGUID', cdRegister);
   cl.RegisterDelphiFunction(@GUIDToString, 'GUIDToString', cdRegister);
-  cl.RegisterDelphiFunction(@IsEqualGUID, 'IsEqualGUID', cdRegister);
+  cl.RegisterDelphiFunction(@PSIsEqualGUID, 'IsEqualGUID', cdRegister);
 {$ifend}
 {$IFDEF FPC}
     {$IFNDEF PS_NOINTERFACES}{$IFDEF PS_FPC_HAS_COM}

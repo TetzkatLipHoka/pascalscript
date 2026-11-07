@@ -28,7 +28,7 @@ begin
   T('lit 1 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a);' + #10 + 'end.', '1');
   T('lit 1 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1; RF(a);' + #10 + 'end.', '1');
 end;
-procedure GenSec_ops_const_25;
+procedure GenSec_ops_const_1;
 begin
   T('lit 1 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1; RF(a);' + #10 + 'end.', '1');
   T('lit 1 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1; RF(a);' + #10 + 'end.', '1');
@@ -56,7 +56,7 @@ begin
   T('lit 128 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
   T('lit 128 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
 end;
-procedure GenSec_ops_const_50;
+procedure GenSec_ops_const_2;
 begin
   T('lit 128 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
   T('lit 128 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
@@ -84,7 +84,7 @@ begin
   T('decl 255', 'const C = 255;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '255,255,255');
   T('bare 255', 'begin' + #10 + 'RI(255); RF(255);' + #10 + 'end.', '255,255');
 end;
-procedure GenSec_ops_const_75;
+procedure GenSec_ops_const_3;
 begin
   T('lit 256 to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 256; RI(a);' + #10 + 'end.', '0');
   T('lit 256 to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 256; RI(a);' + #10 + 'end.', '0');
@@ -112,7 +112,7 @@ begin
   T('lit 32767 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 32767; RI(a);' + #10 + 'end.', '32767');
   T('lit 32767 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 32767; RF(a);' + #10 + 'end.', '32767');
 end;
-procedure GenSec_ops_const_100;
+procedure GenSec_ops_const_4;
 begin
   T('lit 32767 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 32767; RF(a);' + #10 + 'end.', '32767');
   T('lit 32767 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 32767; RF(a);' + #10 + 'end.', '32767');
@@ -140,7 +140,7 @@ begin
   T('lit 65535 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '-1');
   T('lit 65535 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '65535');
 end;
-procedure GenSec_ops_const_125;
+procedure GenSec_ops_const_5;
 begin
   T('lit 65535 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '65535');
   T('lit 65535 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '65535');
@@ -168,7 +168,7 @@ begin
   T('decl 65536', 'const C = 65536;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '65536,65536,65536');
   T('bare 65536', 'begin' + #10 + 'RI(65536); RF(65536);' + #10 + 'end.', '65536,65536');
 end;
-procedure GenSec_ops_const_150;
+procedure GenSec_ops_const_6;
 begin
   T('lit 2147483647 to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a);' + #10 + 'end.', '255');
   T('lit 2147483647 to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a);' + #10 + 'end.', '-1');
@@ -196,7 +196,7 @@ begin
   T('lit 2147483648 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483648; RI(a);' + #10 + 'end.', {$IFDEF CPUX64}'2147483648'{$ELSE}'-2147483648'{$ENDIF});
   T('lit 2147483648 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 2147483648; RF(a);' + #10 + 'end.', '2147483648');
 end;
-procedure GenSec_ops_const_175;
+procedure GenSec_ops_const_7;
 begin
   T('lit 2147483648 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2147483648; RF(a);' + #10 + 'end.', '2147483648');
   T('lit 2147483648 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2147483648; RF(a);' + #10 + 'end.', '2147483648');
@@ -224,7 +224,7 @@ begin
   T('lit 4294967296 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 4294967296; RI(a);' + #10 + 'end.', '0');
   T('lit 4294967296 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 4294967296; RI(a);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_200;
+procedure GenSec_ops_const_8;
 begin
   T('lit 4294967296 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 4294967296; RI(a);' + #10 + 'end.', '0');
   T('lit 4294967296 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 4294967296; RI(a);' + #10 + 'end.', '4294967296');
@@ -252,7 +252,7 @@ begin
   T('decl 9223372036854775807', 'const C = 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '9223372036854775807,9.22337203685478E18,9223372036854775807');
   T('bare 9223372036854775807', 'begin' + #10 + 'RI(9223372036854775807); RF(9223372036854775807);' + #10 + 'end.', '9223372036854775807,9.22337203685478E18');
 end;
-procedure GenSec_ops_const_225;
+procedure GenSec_ops_const_9;
 begin
   T('lit -1 to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := -1; RI(a);' + #10 + 'end.', '255');
   T('lit -1 to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -1; RI(a);' + #10 + 'end.', '-1');
@@ -286,7 +286,7 @@ begin
   T('lit -128 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a);' + #10 + 'end.', '-128');
   T('lit -128 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -128; RF(a);' + #10 + 'end.', '-128');
 end;
-procedure GenSec_ops_const_250;
+procedure GenSec_ops_const_10;
 begin
   T('lit -128 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -128; RF(a);' + #10 + 'end.', '-128');
   T('lit -128 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -128; RF(a);' + #10 + 'end.', '-128');
@@ -320,7 +320,7 @@ begin
   T('lit -32768 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '-32768');
   T('lit -32768 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '4294934528');
 end;
-procedure GenSec_ops_const_275;
+procedure GenSec_ops_const_11;
 begin
   T('lit -32768 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '-32768');
   T('lit -32768 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '-32768');
@@ -356,7 +356,7 @@ begin
 {$ENDIF}
   T('bare -32769', 'begin' + #10 + 'RI(-32769); RF(-32769);' + #10 + 'end.', '-32769,-32769');
 end;
-procedure GenSec_ops_const_300;
+procedure GenSec_ops_const_12;
 begin
   T('lit -2147483648 to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(a);' + #10 + 'end.', '0');
   T('lit -2147483648 to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(a);' + #10 + 'end.', '0');
@@ -390,7 +390,7 @@ begin
   T('lit -2147483649 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := -2147483649; RI(a);' + #10 + 'end.', {$IFDEF CPUX64}'-2147483649'{$ELSE}'2147483647'{$ENDIF});
   T('lit -2147483649 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -2147483649; RF(a);' + #10 + 'end.', '-2147483648');
 end;
-procedure GenSec_ops_const_325;
+procedure GenSec_ops_const_13;
 begin
   T('lit -2147483649 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -2147483649; RF(a);' + #10 + 'end.', '-2147483649');
   T('lit -2147483649 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -2147483649; RF(a);' + #10 + 'end.', '-2147483649');
@@ -424,7 +424,7 @@ begin
   T('lit -9223372036854775808 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '0');
   T('lit -9223372036854775808 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_350;
+procedure GenSec_ops_const_14;
 begin
   T('lit -9223372036854775808 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '0');
   T('lit -9223372036854775808 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '-9223372036854775808');
@@ -456,7 +456,7 @@ begin
   T('decl $0', 'const C = $0;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '0,0,0');
   T('bare $0', 'begin' + #10 + 'RI($0); RF($0);' + #10 + 'end.', '0,0');
 end;
-procedure GenSec_ops_const_375;
+procedure GenSec_ops_const_15;
 begin
   T('lit $7F to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := $7F; RI(a);' + #10 + 'end.', '127');
   T('lit $7F to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := $7F; RI(a);' + #10 + 'end.', '127');
@@ -484,7 +484,7 @@ begin
   T('lit $80 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := $80; RI(a);' + #10 + 'end.', '128');
   T('lit $80 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $80; RF(a);' + #10 + 'end.', '128');
 end;
-procedure GenSec_ops_const_400;
+procedure GenSec_ops_const_16;
 begin
   T('lit $80 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $80; RF(a);' + #10 + 'end.', '128');
   T('lit $80 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := $80; RF(a);' + #10 + 'end.', '128');
@@ -512,7 +512,7 @@ begin
   T('lit $ff to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
   T('lit $ff to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
 end;
-procedure GenSec_ops_const_425;
+procedure GenSec_ops_const_17;
 begin
   T('lit $ff to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
   T('lit $ff to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
@@ -540,7 +540,7 @@ begin
   T('decl $100', 'const C = $100;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '256,256,256');
   T('bare $100', 'begin' + #10 + 'RI($100); RF($100);' + #10 + 'end.', '256,256');
 end;
-procedure GenSec_ops_const_450;
+procedure GenSec_ops_const_18;
 begin
   T('lit $FFFF to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := $FFFF; RI(a);' + #10 + 'end.', '255');
   T('lit $FFFF to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := $FFFF; RI(a);' + #10 + 'end.', '-1');
@@ -568,7 +568,7 @@ begin
   T('lit $7FFFFFFF to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RI(a);' + #10 + 'end.', '2147483647');
   T('lit $7FFFFFFF to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RF(a);' + #10 + 'end.', '2147483648');
 end;
-procedure GenSec_ops_const_475;
+procedure GenSec_ops_const_19;
 begin
   T('lit $7FFFFFFF to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RF(a);' + #10 + 'end.', '2147483647');
   T('lit $7FFFFFFF to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RF(a);' + #10 + 'end.', '2147483647');
@@ -596,7 +596,7 @@ begin
   T('lit $FFFFFFFF to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := $FFFFFFFF; RI(a);' + #10 + 'end.', '-1');
   T('lit $FFFFFFFF to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := $FFFFFFFF; RI(a);' + #10 + 'end.', '4294967295');
 end;
-procedure GenSec_ops_const_500;
+procedure GenSec_ops_const_20;
 begin
   T('lit $FFFFFFFF to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := $FFFFFFFF; RI(a);' + #10 + 'end.', '-1');
   T('lit $FFFFFFFF to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := $FFFFFFFF; RI(a);' + #10 + 'end.', '4294967295');
@@ -624,7 +624,7 @@ begin
   T('decl $100000000', 'const C = $100000000;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '4294967296,4294967296,4294967296');
   T('bare $100000000', 'begin' + #10 + 'RI($100000000); RF($100000000);' + #10 + 'end.', '4294967296,4294967296');
 end;
-procedure GenSec_ops_const_525;
+procedure GenSec_ops_const_21;
 begin
   T('lit $7FFFFFFFFFFFFFFF to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := $7FFFFFFFFFFFFFFF; RI(a);' + #10 + 'end.', '255');
   T('lit $7FFFFFFFFFFFFFFF to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := $7FFFFFFFFFFFFFFF; RI(a);' + #10 + 'end.', '-1');
@@ -654,7 +654,7 @@ begin
   T('lit -$80 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := -$80; RI(a);' + #10 + 'end.', '-128');
   T('lit -$80 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -$80; RF(a);' + #10 + 'end.', '-128');
 end;
-procedure GenSec_ops_const_550;
+procedure GenSec_ops_const_22;
 begin
   T('lit -$80 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -$80; RF(a);' + #10 + 'end.', '-128');
   T('lit -$80 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -$80; RF(a);' + #10 + 'end.', '-128');
@@ -688,7 +688,7 @@ begin
   T('lit -$FFFFFFFF to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '1');
   T('lit -$FFFFFFFF to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '1');
 end;
-procedure GenSec_ops_const_575;
+procedure GenSec_ops_const_23;
 begin
   T('lit -$FFFFFFFF to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '1');
   T('lit -$FFFFFFFF to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '-4294967295');
@@ -810,7 +810,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 end;
-procedure GenSec_ops_const_600;
+procedure GenSec_ops_const_24;
 begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -968,7 +968,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 end;
-procedure GenSec_ops_const_625;
+procedure GenSec_ops_const_25;
 begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -1076,7 +1076,7 @@ begin
   T('bad -9223372036854775809', 'begin' + #10 + 'RI(-9223372036854775809);' + #10 + 'end.', '#C:ecCustomError@2:5');
   T('bad decl -9223372036854775809', 'const C = -9223372036854775809;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:12');
 end;
-procedure GenSec_ops_const_650;
+procedure GenSec_ops_const_26;
 begin
   T('bad to real -9223372036854775809', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -9223372036854775809; RF(d);' + #10 + 'end.', '#C:ecCustomError@3:7');
   T('bad $10000000000000000', 'begin' + #10 + 'RI($10000000000000000);' + #10 + 'end.', '#C:ecCustomError@2:4');
@@ -1104,7 +1104,7 @@ begin
   T('expr 7 + -3', 'const C = 7 + -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4');
   T('expr 7 - -3', 'const C = 7 - -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '10');
 end;
-procedure GenSec_ops_const_675;
+procedure GenSec_ops_const_27;
 begin
   T('expr 7 * -3', 'const C = 7 * -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-21');
   T('expr 7 div -3', 'const C = 7 div -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-2');
@@ -1132,7 +1132,7 @@ begin
   T('expr 7 <> 200', 'const C = 7 <> 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 < 200', 'const C = 7 < 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_700;
+procedure GenSec_ops_const_28;
 begin
   T('expr 7 <= 200', 'const C = 7 <= 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 > 200', 'const C = 7 > 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1160,7 +1160,7 @@ begin
   T('expr 7 or 100000', 'const C = 7 or 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100007');
   T('expr 7 xor 100000', 'const C = 7 xor 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100007');
 end;
-procedure GenSec_ops_const_725;
+procedure GenSec_ops_const_29;
 begin
   T('expr 7 = 100000', 'const C = 7 = 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 <> 100000', 'const C = 7 <> 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1188,7 +1188,7 @@ begin
   T('expr 7 div 5000000000', 'const C = 7 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 mod 5000000000', 'const C = 7 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
 end;
-procedure GenSec_ops_const_750;
+procedure GenSec_ops_const_30;
 begin
   T('expr 7 and 5000000000', 'const C = 7 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 or 5000000000', 'const C = 7 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
@@ -1216,7 +1216,7 @@ begin
   T('expr 7 + 9223372036854775807', 'const C = 7 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
   T('expr 7 - 9223372036854775807', 'const C = 7 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775800');
 end;
-procedure GenSec_ops_const_775;
+procedure GenSec_ops_const_31;
 begin
   T('expr 7 * 9223372036854775807', 'const C = 7 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
   T('expr 7 div 9223372036854775807', 'const C = 7 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -1244,7 +1244,7 @@ begin
   T('expr -3 <> 7', 'const C = -3 <> 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 < 7', 'const C = -3 < 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_800;
+procedure GenSec_ops_const_32;
 begin
   T('expr -3 <= 7', 'const C = -3 <= 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 > 7', 'const C = -3 > 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1272,7 +1272,7 @@ begin
   T('expr -3 mod 200', 'const C = -3 mod 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
   T('expr -3 and 200', 'const C = -3 and 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
 end;
-procedure GenSec_ops_const_825;
+procedure GenSec_ops_const_33;
 begin
   T('expr -3 or 200', 'const C = -3 or 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
   T('expr -3 xor 200', 'const C = -3 xor 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-203');
@@ -1300,7 +1300,7 @@ begin
   T('expr -3 - 100000', 'const C = -3 - 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-100003');
   T('expr -3 * 100000', 'const C = -3 * 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-300000');
 end;
-procedure GenSec_ops_const_850;
+procedure GenSec_ops_const_34;
 begin
   T('expr -3 div 100000', 'const C = -3 div 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -3 mod 100000', 'const C = -3 mod 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
@@ -1328,7 +1328,7 @@ begin
   T('expr -3 > 4000000000', 'const C = -3 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 >= 4000000000', 'const C = -3 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_875;
+procedure GenSec_ops_const_35;
 begin
   T('expr -3 + 5000000000', 'const C = -3 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
   T('expr -3 - 5000000000', 'const C = -3 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
@@ -1356,7 +1356,7 @@ begin
   T('expr -3 <> -5000000000', 'const C = -3 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 < -5000000000', 'const C = -3 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_900;
+procedure GenSec_ops_const_36;
 begin
   T('expr -3 <= -5000000000', 'const C = -3 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 > -5000000000', 'const C = -3 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1384,7 +1384,7 @@ begin
   T('expr 200 or 7', 'const C = 200 or 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '207');
   T('expr 200 xor 7', 'const C = 200 xor 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '207');
 end;
-procedure GenSec_ops_const_925;
+procedure GenSec_ops_const_37;
 begin
   T('expr 200 shl 7', 'const C = 200 shl 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '25600');
   T('expr 200 shr 7', 'const C = 200 shr 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
@@ -1412,7 +1412,7 @@ begin
   T('expr 200 >= -3', 'const C = 200 >= -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 + 200', 'const C = 200 + 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '400');
 end;
-procedure GenSec_ops_const_950;
+procedure GenSec_ops_const_38;
 begin
   T('expr 200 - 200', 'const C = 200 - 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 * 200', 'const C = 200 * 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '40000');
@@ -1440,7 +1440,7 @@ begin
   T('expr 200 < 60000', 'const C = 200 < 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 <= 60000', 'const C = 200 <= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_975;
+procedure GenSec_ops_const_39;
 begin
   T('expr 200 > 60000', 'const C = 200 > 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 >= 60000', 'const C = 200 >= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1468,7 +1468,7 @@ begin
   T('expr 200 xor 4000000000', 'const C = 200 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000200');
   T('expr 200 = 4000000000', 'const C = 200 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_1000;
+procedure GenSec_ops_const_40;
 begin
   T('expr 200 <> 4000000000', 'const C = 200 <> 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 < 4000000000', 'const C = 200 < 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1496,7 +1496,7 @@ begin
   T('expr 200 mod -5000000000', 'const C = 200 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
   T('expr 200 and -5000000000', 'const C = 200 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_1025;
+procedure GenSec_ops_const_41;
 begin
   T('expr 200 or -5000000000', 'const C = 200 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
   T('expr 200 xor -5000000000', 'const C = 200 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
@@ -1524,7 +1524,7 @@ begin
   T('expr 60000 - 7', 'const C = 60000 - 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '59993');
   T('expr 60000 * 7', 'const C = 60000 * 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '420000');
 end;
-procedure GenSec_ops_const_1050;
+procedure GenSec_ops_const_42;
 begin
   T('expr 60000 div 7', 'const C = 60000 div 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '8571');
   T('expr 60000 mod 7', 'const C = 60000 mod 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3');
@@ -1552,7 +1552,7 @@ begin
   T('expr 60000 = -3', 'const C = 60000 = -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <> -3', 'const C = 60000 <> -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1075;
+procedure GenSec_ops_const_43;
 begin
   T('expr 60000 < -3', 'const C = 60000 < -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <= -3', 'const C = 60000 <= -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1580,7 +1580,7 @@ begin
   T('expr 60000 and 60000', 'const C = 60000 and 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 60000 or 60000', 'const C = 60000 or 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
 end;
-procedure GenSec_ops_const_1100;
+procedure GenSec_ops_const_44;
 begin
   T('expr 60000 xor 60000', 'const C = 60000 xor 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 60000 = 60000', 'const C = 60000 = 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1608,7 +1608,7 @@ begin
   T('expr 60000 * 4000000000', 'const C = 60000 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:29');
   T('expr 60000 div 4000000000', 'const C = 60000 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_1125;
+procedure GenSec_ops_const_45;
 begin
   T('expr 60000 mod 4000000000', 'const C = 60000 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 60000 and 4000000000', 'const C = 60000 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '10240');
@@ -1636,7 +1636,7 @@ begin
   T('expr 60000 >= 5000000000', 'const C = 60000 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 + -5000000000', 'const C = 60000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999940000');
 end;
-procedure GenSec_ops_const_1150;
+procedure GenSec_ops_const_46;
 begin
   T('expr 60000 - -5000000000', 'const C = 60000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000060000');
   T('expr 60000 * -5000000000', 'const C = 60000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-300000000000000');
@@ -1664,7 +1664,7 @@ begin
   T('expr 60000 < 9223372036854775807', 'const C = 60000 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 <= 9223372036854775807', 'const C = 60000 <= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1175;
+procedure GenSec_ops_const_47;
 begin
   T('expr 60000 > 9223372036854775807', 'const C = 60000 > 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 >= 9223372036854775807', 'const C = 60000 >= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1692,7 +1692,7 @@ begin
   T('expr 100000 and -3', 'const C = 100000 and -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
   T('expr 100000 or -3', 'const C = 100000 or -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
 end;
-procedure GenSec_ops_const_1200;
+procedure GenSec_ops_const_48;
 begin
   T('expr 100000 xor -3', 'const C = 100000 xor -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-100003');
   T('expr 100000 shl -3', 'const C = 100000 shl -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -1720,7 +1720,7 @@ begin
   T('expr 100000 + 60000', 'const C = 100000 + 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '160000');
   T('expr 100000 - 60000', 'const C = 100000 - 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '40000');
 end;
-procedure GenSec_ops_const_1225;
+procedure GenSec_ops_const_49;
 begin
   T('expr 100000 * 60000', 'const C = 100000 * 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:25');
   T('expr 100000 div 60000', 'const C = 100000 div 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
@@ -1748,7 +1748,7 @@ begin
   T('expr 100000 <= 100000', 'const C = 100000 <= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 > 100000', 'const C = 100000 > 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_1250;
+procedure GenSec_ops_const_50;
 begin
   T('expr 100000 >= 100000', 'const C = 100000 >= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 + 4000000000', 'const C = 100000 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000100000');
@@ -1776,7 +1776,7 @@ begin
   T('expr 100000 = 5000000000', 'const C = 100000 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <> 5000000000', 'const C = 100000 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1275;
+procedure GenSec_ops_const_51;
 begin
   T('expr 100000 < 5000000000', 'const C = 100000 < 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 <= 5000000000', 'const C = 100000 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1804,7 +1804,7 @@ begin
   T('expr 100000 and 9223372036854775807', 'const C = 100000 and 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
   T('expr 100000 or 9223372036854775807', 'const C = 100000 or 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
 end;
-procedure GenSec_ops_const_1300;
+procedure GenSec_ops_const_52;
 begin
   T('expr 100000 xor 9223372036854775807', 'const C = 100000 xor 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854675807');
   T('expr 100000 = 9223372036854775807', 'const C = 100000 = 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1832,7 +1832,7 @@ begin
   T('expr 4000000000 + -3', 'const C = 4000000000 + -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999999997');
   T('expr 4000000000 - -3', 'const C = 4000000000 - -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000003');
 end;
-procedure GenSec_ops_const_1325;
+procedure GenSec_ops_const_53;
 begin
   T('expr 4000000000 * -3', 'const C = 4000000000 * -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-12000000000');
   T('expr 4000000000 div -3', 'const C = 4000000000 div -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1333333333');
@@ -1860,7 +1860,7 @@ begin
   T('expr 4000000000 <> 200', 'const C = 4000000000 <> 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 < 200', 'const C = 4000000000 < 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_1350;
+procedure GenSec_ops_const_54;
 begin
   T('expr 4000000000 <= 200', 'const C = 4000000000 <= 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 > 200', 'const C = 4000000000 > 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1888,7 +1888,7 @@ begin
   T('expr 4000000000 or 100000', 'const C = 4000000000 or 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000034464');
   T('expr 4000000000 xor 100000', 'const C = 4000000000 xor 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999968928');
 end;
-procedure GenSec_ops_const_1375;
+procedure GenSec_ops_const_55;
 begin
   T('expr 4000000000 = 100000', 'const C = 4000000000 = 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 <> 100000', 'const C = 4000000000 <> 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1916,7 +1916,7 @@ begin
   T('expr 4000000000 div 5000000000', 'const C = 4000000000 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 4000000000 mod 5000000000', 'const C = 4000000000 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
 end;
-procedure GenSec_ops_const_1400;
+procedure GenSec_ops_const_56;
 begin
   T('expr 4000000000 and 5000000000', 'const C = 4000000000 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '704716800');
   T('expr 4000000000 or 5000000000', 'const C = 4000000000 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '8295283200');
@@ -1944,7 +1944,7 @@ begin
   T('expr 4000000000 + 9223372036854775807', 'const C = 4000000000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
   T('expr 4000000000 - 9223372036854775807', 'const C = 4000000000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372032854775807');
 end;
-procedure GenSec_ops_const_1425;
+procedure GenSec_ops_const_57;
 begin
   T('expr 4000000000 * 9223372036854775807', 'const C = 4000000000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
   T('expr 4000000000 div 9223372036854775807', 'const C = 4000000000 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -1972,7 +1972,7 @@ begin
   T('expr 5000000000 <> 7', 'const C = 5000000000 <> 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 < 7', 'const C = 5000000000 < 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_1450;
+procedure GenSec_ops_const_58;
 begin
   T('expr 5000000000 <= 7', 'const C = 5000000000 <= 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 5000000000 > 7', 'const C = 5000000000 > 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2008,7 +2008,7 @@ begin
   T('expr 5000000000 mod 200', 'const C = 5000000000 mod 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 5000000000 and 200', 'const C = 5000000000 and 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_1475;
+procedure GenSec_ops_const_59;
 begin
   T('expr 5000000000 or 200', 'const C = 5000000000 or 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
   T('expr 5000000000 xor 200', 'const C = 5000000000 xor 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
@@ -2036,7 +2036,7 @@ begin
   T('expr 5000000000 - 100000', 'const C = 5000000000 - 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999900000');
   T('expr 5000000000 * 100000', 'const C = 5000000000 * 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '500000000000000');
 end;
-procedure GenSec_ops_const_1500;
+procedure GenSec_ops_const_60;
 begin
   T('expr 5000000000 div 100000', 'const C = 5000000000 div 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '50000');
   T('expr 5000000000 mod 100000', 'const C = 5000000000 mod 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -2064,7 +2064,7 @@ begin
   T('expr 5000000000 > 4000000000', 'const C = 5000000000 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 >= 4000000000', 'const C = 5000000000 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1525;
+procedure GenSec_ops_const_61;
 begin
   T('expr 5000000000 + 5000000000', 'const C = 5000000000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '10000000000');
   T('expr 5000000000 - 5000000000', 'const C = 5000000000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -2092,7 +2092,7 @@ begin
   T('expr 5000000000 <> -5000000000', 'const C = 5000000000 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 < -5000000000', 'const C = 5000000000 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_1550;
+procedure GenSec_ops_const_62;
 begin
   T('expr 5000000000 <= -5000000000', 'const C = 5000000000 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 5000000000 > -5000000000', 'const C = 5000000000 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2120,7 +2120,7 @@ begin
   T('expr -5000000000 or 7', 'const C = -5000000000 or 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
   T('expr -5000000000 xor 7', 'const C = -5000000000 xor 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
 end;
-procedure GenSec_ops_const_1575;
+procedure GenSec_ops_const_63;
 begin
   T('expr -5000000000 shl 7', 'const C = -5000000000 shl 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-640000000000');
   T('expr -5000000000 shr 7', 'const C = -5000000000 shr 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '144115188036793372');
@@ -2156,7 +2156,7 @@ begin
   T('expr -5000000000 >= -3', 'const C = -5000000000 >= -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -5000000000 + 200', 'const C = -5000000000 + 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
 end;
-procedure GenSec_ops_const_1600;
+procedure GenSec_ops_const_64;
 begin
   T('expr -5000000000 - 200', 'const C = -5000000000 - 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000200');
   T('expr -5000000000 * 200', 'const C = -5000000000 * 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1000000000000');
@@ -2184,7 +2184,7 @@ begin
   T('expr -5000000000 < 60000', 'const C = -5000000000 < 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -5000000000 <= 60000', 'const C = -5000000000 <= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1625;
+procedure GenSec_ops_const_65;
 begin
   T('expr -5000000000 > 60000', 'const C = -5000000000 > 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -5000000000 >= 60000', 'const C = -5000000000 >= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2212,7 +2212,7 @@ begin
   T('expr -5000000000 xor 4000000000', 'const C = -5000000000 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-7590566400');
   T('expr -5000000000 = 4000000000', 'const C = -5000000000 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_1650;
+procedure GenSec_ops_const_66;
 begin
   T('expr -5000000000 <> 4000000000', 'const C = -5000000000 <> 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -5000000000 < 4000000000', 'const C = -5000000000 < 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2240,7 +2240,7 @@ begin
   T('expr -5000000000 mod -5000000000', 'const C = -5000000000 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -5000000000 and -5000000000', 'const C = -5000000000 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000000');
 end;
-procedure GenSec_ops_const_1675;
+procedure GenSec_ops_const_67;
 begin
   T('expr -5000000000 or -5000000000', 'const C = -5000000000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000000');
   T('expr -5000000000 xor -5000000000', 'const C = -5000000000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -2268,7 +2268,7 @@ begin
   T('expr 9223372036854775807 - 7', 'const C = 9223372036854775807 - 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775800');
   T('expr 9223372036854775807 * 7', 'const C = 9223372036854775807 * 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
 end;
-procedure GenSec_ops_const_1700;
+procedure GenSec_ops_const_68;
 begin
   T('expr 9223372036854775807 div 7', 'const C = 9223372036854775807 div 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1317624576693539401');
   T('expr 9223372036854775807 mod 7', 'const C = 9223372036854775807 mod 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -2304,7 +2304,7 @@ begin
   T('expr 9223372036854775807 = -3', 'const C = 9223372036854775807 = -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 <> -3', 'const C = 9223372036854775807 <> -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1725;
+procedure GenSec_ops_const_69;
 begin
   T('expr 9223372036854775807 < -3', 'const C = 9223372036854775807 < -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 <= -3', 'const C = 9223372036854775807 <= -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2332,7 +2332,7 @@ begin
   T('expr 9223372036854775807 and 60000', 'const C = 9223372036854775807 and 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 9223372036854775807 or 60000', 'const C = 9223372036854775807 or 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
 end;
-procedure GenSec_ops_const_1750;
+procedure GenSec_ops_const_70;
 begin
   T('expr 9223372036854775807 xor 60000', 'const C = 9223372036854775807 xor 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854715807');
   T('expr 9223372036854775807 = 60000', 'const C = 9223372036854775807 = 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2360,7 +2360,7 @@ begin
   T('expr 9223372036854775807 * 4000000000', 'const C = 9223372036854775807 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
   T('expr 9223372036854775807 div 4000000000', 'const C = 9223372036854775807 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '2305843009');
 end;
-procedure GenSec_ops_const_1775;
+procedure GenSec_ops_const_71;
 begin
   T('expr 9223372036854775807 mod 4000000000', 'const C = 9223372036854775807 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '854775807');
   T('expr 9223372036854775807 and 4000000000', 'const C = 9223372036854775807 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
@@ -2388,7 +2388,7 @@ begin
   T('expr 9223372036854775807 >= 5000000000', 'const C = 9223372036854775807 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 9223372036854775807 + -5000000000', 'const C = 9223372036854775807 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372031854775807');
 end;
-procedure GenSec_ops_const_1800;
+procedure GenSec_ops_const_72;
 begin
   T('expr 9223372036854775807 - -5000000000', 'const C = 9223372036854775807 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:44');
   T('expr 9223372036854775807 * -5000000000', 'const C = 9223372036854775807 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:44');
@@ -2416,7 +2416,7 @@ begin
   T('expr 9223372036854775807 < 9223372036854775807', 'const C = 9223372036854775807 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 <= 9223372036854775807', 'const C = 9223372036854775807 <= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1825;
+procedure GenSec_ops_const_73;
 begin
   T('expr 9223372036854775807 > 9223372036854775807', 'const C = 9223372036854775807 > 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 >= 9223372036854775807', 'const C = 9223372036854775807 >= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2444,7 +2444,7 @@ begin
   T('expr real 7 - 2.5', 'const C = 7 - 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '4.5');
   T('expr real 7 * 2.5', 'const C = 7 * 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '17.5');
 end;
-procedure GenSec_ops_const_1850;
+procedure GenSec_ops_const_74;
 begin
   T('expr real 7 / 2.5', 'const C = 7 / 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '2.8');
   T('expr real 7 = 2.5', 'const C = 7 = 2.5;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2472,7 +2472,7 @@ begin
   T('expr False or True', 'const C = False or True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr False or False', 'const C = False or False;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_1875;
+procedure GenSec_ops_const_75;
 begin
   T('expr True xor True', 'const C = True xor True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr True xor False', 'const C = True xor False;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2500,7 +2500,7 @@ begin
   T('expr False > False', 'const C = False > False;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr True >= True', 'const C = True >= True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_1900;
+procedure GenSec_ops_const_76;
 begin
   T('expr True >= False', 'const C = True >= False;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr False >= True', 'const C = False >= True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2540,7 +2540,7 @@ begin
   T('expr minus True', 'const C = -True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:16');
   T('expr minus bin', 'const C = -2 * 3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-6');
 end;
-procedure GenSec_ops_const_1925;
+procedure GenSec_ops_const_77;
 begin
   T('expr minus term', 'const C = -2 * 3 + 4;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-2');
   T('expr paren', 'const C = (1 + 2) * (3 + 4);' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '21');
@@ -2568,7 +2568,7 @@ begin
   T('expr empty string', 'const C = '''';' + #10 + 'begin' + #10 + 'RS(C); RI(Length(C));' + #10 + 'end.', '0');
   T('expr concat', 'const C = ''ab'' + ''cd'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'abcd');
 end;
-procedure GenSec_ops_const_1950;
+procedure GenSec_ops_const_78;
 begin
   T('expr concat char', 'const C = ''ab'' + ''c'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'abc');
   T('expr char concat', 'const C = ''a'' + ''bc'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'abc');
@@ -2596,7 +2596,7 @@ begin
   T('expr mod 0', 'const C = 1 mod 0;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecDivideByZero@1:18');
   T('expr / 0', 'const C = 1 / 0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecDivideByZero@1:16');
 end;
-procedure GenSec_ops_const_1975;
+procedure GenSec_ops_const_79;
 begin
   T('expr real / 0', 'const C = 1.5 / 0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', 'INF');
   T('expr 0 / 0', 'const C = 0.0 / 0.0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', 'NAN');
@@ -2630,7 +2630,7 @@ begin
   T('typed string', 'const C: string = ''x'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecIsExpected@1:8');
   T('typed array', 'const C: array[0..1] of Integer = (1, 2);' + #10 + 'begin' + #10 + 'RI(C[1]);' + #10 + 'end.', '#C:ecIsExpected@1:8');
 end;
-procedure GenSec_ops_const_2000;
+procedure GenSec_ops_const_80;
 begin
   T('typed record', 'type T = record a: Integer; end; const C: T = (a: 1);' + #10 + 'begin' + #10 + 'RI(C.a);' + #10 + 'end.', '#C:ecIsExpected@1:41');
   T('expr cast Byte', 'const C = Byte(5);' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecUnknownIdentifier@1:11');
@@ -2658,7 +2658,7 @@ begin
   T('real decl 0.5', 'const C = 0.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.5');
   T('real decl to cur 0.5', 'const C = 0.5; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.5');
 end;
-procedure GenSec_ops_const_2025;
+procedure GenSec_ops_const_81;
 begin
   T('real to int 0.5', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0.5; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('real 100.25 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 100.25; RF(a);' + #10 + 'end.', '100.25');
@@ -2686,7 +2686,7 @@ begin
   T('real decl to cur 1E3', 'const C = 1E3; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '1000');
   T('real to int 1E3', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1E3; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
 end;
-procedure GenSec_ops_const_2050;
+procedure GenSec_ops_const_82;
 begin
   T('real 1e+3 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e+3; RF(a);' + #10 + 'end.', '1000');
   T('real 1e+3 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1e+3; RF(a);' + #10 + 'end.', '1000');
@@ -2714,7 +2714,7 @@ begin
   T('real to int 1.5e3', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1.5e3; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:11');
   T('real 1.5E3 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1.5E3; RF(a);' + #10 + 'end.', '1500');
 end;
-procedure GenSec_ops_const_2075;
+procedure GenSec_ops_const_83;
 begin
   T('real 1.5E3 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5E3; RF(a);' + #10 + 'end.', '1500');
   T('real 1.5E3 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1.5E3; RF(a);' + #10 + 'end.', '1500');
@@ -2742,7 +2742,7 @@ begin
   T('real 25E-2 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 25E-2; RF(a);' + #10 + 'end.', '0.25');
   T('real 25E-2 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 25E-2; RF(a);' + #10 + 'end.', '0.25');
 end;
-procedure GenSec_ops_const_2100;
+procedure GenSec_ops_const_84;
 begin
   T('real 25E-2 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 25E-2; RF(a);' + #10 + 'end.', '0.25');
   T('real 25E-2 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 25E-2; RF(a);' + #10 + 'end.', '0.25');
@@ -2770,7 +2770,7 @@ begin
   T('real 0e0 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 0e0; RF(a);' + #10 + 'end.', '0');
   T('real 0e0 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 0e0; RF(a);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_2125;
+procedure GenSec_ops_const_85;
 begin
   T('real 0e0 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0e0; RF(a);' + #10 + 'end.', '0');
   T('real bare 0e0', 'begin' + #10 + 'RF(0e0);' + #10 + 'end.', '0');
@@ -2798,7 +2798,7 @@ begin
   T('real 1.0e-1 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1.0e-1; RF(a);' + #10 + 'end.', '0.1');
   T('real 1.0e-1 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1.0e-1; RF(a);' + #10 + 'end.', '0.1');
 end;
-procedure GenSec_ops_const_2150;
+procedure GenSec_ops_const_86;
 begin
   T('real bare 1.0e-1', 'begin' + #10 + 'RF(1.0e-1);' + #10 + 'end.', '0.1');
   T('real decl 1.0e-1', 'const C = 1.0e-1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.1');
@@ -2826,7 +2826,7 @@ begin
   T('real 1e18 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1e18; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:10');
   T('real bare 1e18', 'begin' + #10 + 'RF(1e18);' + #10 + 'end.', '1E18');
 end;
-procedure GenSec_ops_const_2175;
+procedure GenSec_ops_const_87;
 begin
   T('real decl 1e18', 'const C = 1e18;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '1E18');
   T('real decl to cur 1e18', 'const C = 1e18; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
@@ -2854,7 +2854,7 @@ begin
   T('real bare 1e308', 'begin' + #10 + 'RF(1e308);' + #10 + 'end.', '1E308');
   T('real decl 1e308', 'const C = 1e308;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '1E308');
 end;
-procedure GenSec_ops_const_2200;
+procedure GenSec_ops_const_88;
 begin
   T('real decl to cur 1e308', 'const C = 1e308; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
   T('real to int 1e308', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e308; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:11');
@@ -2882,7 +2882,7 @@ begin
   T('real decl 1e-400', 'const C = 1e-400;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IFDEF CPUX64}'0'{$ELSE}'1E-400'{$ENDIF});
   T('real decl to cur 1e-400', 'const C = 1e-400; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_2225;
+procedure GenSec_ops_const_89;
 begin
   T('real to int 1e-400', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e-400; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
   T('real 1e4000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', 'INF');
@@ -2910,7 +2910,7 @@ begin
   T('real decl to cur 1e5000', 'const C = 1e5000; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
   T('real to int 1e5000', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e5000; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
 end;
-procedure GenSec_ops_const_2250;
+procedure GenSec_ops_const_90;
 begin
   T('real 1e-5000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e-5000; RF(a);' + #10 + 'end.', '0');
   T('real 1e-5000 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1e-5000; RF(a);' + #10 + 'end.', '0');
@@ -2938,7 +2938,7 @@ begin
   T('real to int 1e-99999999999', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e-99999999999; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('real -1.5 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
 end;
-procedure GenSec_ops_const_2275;
+procedure GenSec_ops_const_91;
 begin
   T('real -1.5 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
   T('real -1.5 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
@@ -2966,7 +2966,7 @@ begin
   T('real -0.0 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -0.0; RF(a);' + #10 + 'end.', '0');
   T('real -0.0 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -0.0; RF(a);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_2300;
+procedure GenSec_ops_const_92;
 begin
   T('real -0.0 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -0.0; RF(a);' + #10 + 'end.', '0');
   T('real -0.0 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -0.0; RF(a);' + #10 + 'end.', '0');
@@ -2994,7 +2994,7 @@ begin
   T('cur lit 0.0001', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.0001; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,1,0.0001');
   T('cur const 0.0001', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(0.0001); RF(a);' + #10 + 'end.', '0.0001');
 end;
-procedure GenSec_ops_const_2325;
+procedure GenSec_ops_const_93;
 begin
   T('cur decl 0.0001', 'const C = 0.0001; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.0001');
   T('cur func 0.0001', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(0.0001));' + #10 + 'end.', '0.0001');
@@ -3024,7 +3024,7 @@ begin
   T('cur const 0.00006', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(0.00006); RF(a);' + #10 + 'end.', '0.0001');
   T('cur decl 0.00006', 'const C = 0.00006; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.0001');
 end;
-procedure GenSec_ops_const_2350;
+procedure GenSec_ops_const_94;
 begin
   T('cur func 0.00006', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(0.00006));' + #10 + 'end.', '0.0001');
   T('cur minus 0.00006', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(0.00006); RF(a);' + #10 + 'end.', '-0.0001');
@@ -3052,7 +3052,7 @@ begin
   T('cur decl 1.00015', 'const C = 1.00015; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '1.0002');
   T('cur func 1.00015', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(1.00015));' + #10 + 'end.', '1.0002');
 end;
-procedure GenSec_ops_const_2375;
+procedure GenSec_ops_const_95;
 begin
   T('cur minus 1.00015', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(1.00015); RF(a);' + #10 + 'end.', '-1.0002');
   T('cur plus 1.00015', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 1.00015; RF(b); b := a - 1.00015; RF(b);' + #10 + 'end.', '2.0002,-0.0002');
@@ -3082,7 +3082,7 @@ begin
   T('cur func 4.9e-5', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(4.9e-5));' + #10 + 'end.', '0');
   T('cur minus 4.9e-5', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(4.9e-5); RF(a);' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_2400;
+procedure GenSec_ops_const_96;
 begin
   T('cur plus 4.9e-5', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 4.9e-5; RF(b); b := a - 4.9e-5; RF(b);' + #10 + 'end.', '1,1');
   T('cur lit 1e-4', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1e-4; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,1,0.0001');
@@ -3110,7 +3110,7 @@ begin
   T('cur minus 1e-400', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(1e-400); RF(a);' + #10 + 'end.', '0');
   T('cur plus 1e-400', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 1e-400; RF(b); b := a - 1e-400; RF(b);' + #10 + 'end.', '1,1');
 end;
-procedure GenSec_ops_const_2425;
+procedure GenSec_ops_const_97;
 begin
   T('cur lit 1e4', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1e4; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '10000,0,10000');
   T('cur const 1e4', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(1e4); RF(a);' + #10 + 'end.', '10000');
@@ -3138,7 +3138,7 @@ begin
   T('cur const 922337203685477.5807', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(922337203685477.5807); RF(a);' + #10 + 'end.', '922337203685478');
   T('cur decl 922337203685477.5807', 'const C = 922337203685477.5807; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '922337203685478');
 end;
-procedure GenSec_ops_const_2450;
+procedure GenSec_ops_const_98;
 begin
   T('cur func 922337203685477.5807', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(922337203685477.5807));' + #10 + 'end.', '922337203685478');
   T('cur minus 922337203685477.5807', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(922337203685477.5807); RF(a);' + #10 + 'end.', '-922337203685478');
@@ -3166,7 +3166,7 @@ begin
   T('cur const 922337203685477.58076', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(922337203685477.58076); RF(a);' + #10 + 'end.', '#C:ecCustomError@3:37');
   T('cur decl 922337203685477.58076', 'const C = 922337203685477.58076; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
 end;
-procedure GenSec_ops_const_2475;
+procedure GenSec_ops_const_99;
 begin
   T('cur func 922337203685477.58076', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(922337203685477.58076));' + #10 + 'end.', '#C:ecCustomError@3:29');
   T('cur minus 922337203685477.58076', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(922337203685477.58076); RF(a);' + #10 + 'end.', '#C:ecCustomError@3:30');
@@ -3194,7 +3194,7 @@ begin
   T('cur const -922337203685477.5807', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(-922337203685477.5807); RF(a);' + #10 + 'end.', '-922337203685478');
   T('cur decl -922337203685477.5807', 'const C = -922337203685477.5807; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '-922337203685478');
 end;
-procedure GenSec_ops_const_2500;
+procedure GenSec_ops_const_100;
 begin
   T('cur func -922337203685477.5807', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(-922337203685477.5807));' + #10 + 'end.', '-922337203685478');
   T('cur minus -922337203685477.5807', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(-922337203685477.5807); RF(a);' + #10 + 'end.', '922337203685478');
@@ -3222,7 +3222,7 @@ begin
   T('cur const 0.10', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(0.10); RF(a);' + #10 + 'end.', '0.1');
   T('cur decl 0.10', 'const C = 0.10; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.1');
 end;
-procedure GenSec_ops_const_2525;
+procedure GenSec_ops_const_101;
 begin
   T('cur func 0.10', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(0.10));' + #10 + 'end.', '0.1');
   T('cur minus 0.10', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(0.10); RF(a);' + #10 + 'end.', '-0.1');
@@ -3250,7 +3250,7 @@ begin
   T('cur decl 100000000000000.0000', 'const C = 100000000000000.0000; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '100000000000000');
   T('cur func 100000000000000.0000', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(100000000000000.0000));' + #10 + 'end.', '100000000000000');
 end;
-procedure GenSec_ops_const_2550;
+procedure GenSec_ops_const_102;
 begin
   T('cur minus 100000000000000.0000', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(100000000000000.0000); RF(a);' + #10 + 'end.', '-100000000000000');
   T('cur plus 100000000000000.0000', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 100000000000000.0000; RF(b); b := a - 100000000000000.0000; RF(b);' + #10 + 'end.', '100000000000001,-99999999999999');
@@ -3278,7 +3278,7 @@ begin
   T('cur func 12345.67885', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(12345.67885));' + #10 + 'end.', '12345.6788');
   T('cur minus 12345.67885', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(12345.67885); RF(a);' + #10 + 'end.', '-12345.6788');
 end;
-procedure GenSec_ops_const_2575;
+procedure GenSec_ops_const_103;
 begin
   T('cur plus 12345.67885', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 12345.67885; RF(b); b := a - 12345.67885; RF(b);' + #10 + 'end.', '12346.6788,-12344.6788');
   T('cur lit 0e400', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0e400; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,0,0');
@@ -3308,7 +3308,7 @@ begin
   T('cur plus 5000000000e-14', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 5000000000e-14; RF(b); b := a - 5000000000e-14; RF(b);' + #10 + 'end.', '1,1');
 {$ENDIF}
 end;
-procedure GenSec_ops_const_2600;
+procedure GenSec_ops_const_104;
 begin
   T('cur lit 5000000000000000000000e-25', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 5000000000000000000000e-25; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,5,0.0005');
   T('cur const 5000000000000000000000e-25', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(5000000000000000000000e-25); RF(a);' + #10 + 'end.', '0.0005');
@@ -3336,7 +3336,7 @@ begin
   T('cur real expr', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.00005 + 0.0001; RF(a);' + #10 + 'end.', '0.0002');
   T('cur array', 'var d: array[0..0] of Currency;' + #10 + 'begin' + #10 + 'd[0] := 0.00015; RF(d[0]);' + #10 + 'end.', '0.0002');
 end;
-procedure GenSec_ops_const_2625;
+procedure GenSec_ops_const_105;
 begin
   T('cur field', 'type T = record c: Currency; end; var r: T;' + #10 + 'begin' + #10 + 'r.c := 0.00015; RF(r.c);' + #10 + 'end.', '0.0002');
   T('host Int8', 'begin' + #10 + 'RI(HInt8);' + #10 + 'end.', '-5');
@@ -3364,7 +3364,7 @@ begin
   T('host I64Cur', 'begin' + #10 + 'RF(HI64Cur);' + #10 + 'end.', '-7');
   T('host I64S64', 'begin' + #10 + 'RI(HI64S64);' + #10 + 'end.', '-7');
 end;
-procedure GenSec_ops_const_2650;
+procedure GenSec_ops_const_106;
 begin
   T('host I64U64', 'begin' + #10 + 'RU(HI64U64);' + #10 + 'end.', '7');
   T('host U64Enum', 'begin' + #10 + 'RI(Ord(HU64Enum));' + #10 + 'end.', '2');
@@ -3392,7 +3392,7 @@ begin
   T('host XExt', 'begin' + #10 + 'RF(HXExt);' + #10 + 'end.', '1.5');
   T('host XCur', 'begin' + #10 + 'RF(HXCur);' + #10 + 'end.', '1.5');
 end;
-procedure GenSec_ops_const_2675;
+procedure GenSec_ops_const_107;
 begin
   T('host ChChar', 'begin' + #10 + 'RS(HChChar);' + #10 + 'end.', 'x');
   T('host ChAnsi', 'begin' + #10 + 'RA(HChAnsi);' + #10 + 'end.', 'a:x');
@@ -3420,7 +3420,7 @@ begin
   T('host WsUStr', 'begin' + #10 + 'RS(HWsUStr);' + #10 + 'end.', 'xy');
   T('host UsStr', 'begin' + #10 + 'RS(HUsStr);' + #10 + 'end.', 'xy');
 end;
-procedure GenSec_ops_const_2700;
+procedure GenSec_ops_const_108;
 begin
   T('host UsAStr', 'begin' + #10 + 'RA(HUsAStr);' + #10 + 'end.', 'a:xy');
   T('host UsWStr', 'begin' + #10 + 'RW(HUsWStr);' + #10 + 'end.', 'w:xy');
@@ -3448,7 +3448,7 @@ begin
   T('host HIntU8 > HInt8', 'begin' + #10 + 'RB(HIntU8 > HInt8);' + #10 + 'end.', 'T');
   T('host HIntU8 >= HInt8', 'begin' + #10 + 'RB(HIntU8 >= HInt8);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_2725;
+procedure GenSec_ops_const_109;
 begin
   T('host HIntU8 = HIntU16', 'begin' + #10 + 'RB(HIntU8 = HIntU16);' + #10 + 'end.', 'F');
   T('host HIntU8 <> HIntU16', 'begin' + #10 + 'RB(HIntU8 <> HIntU16);' + #10 + 'end.', 'T');
@@ -3476,7 +3476,7 @@ begin
   T('host HIntU8 >= HInt32', 'begin' + #10 + 'RB(HIntU8 >= HInt32);' + #10 + 'end.', 'T');
   T('host HIntU8 = HInt64w', 'begin' + #10 + 'RB(HIntU8 = HInt64w);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_2750;
+procedure GenSec_ops_const_110;
 begin
   T('host HIntU8 <> HInt64w', 'begin' + #10 + 'RB(HIntU8 <> HInt64w);' + #10 + 'end.', 'T');
   T('host HIntU8 < HInt64w', 'begin' + #10 + 'RB(HIntU8 < HInt64w);' + #10 + 'end.', 'F');
@@ -3504,7 +3504,7 @@ begin
   T('host HInt8 < HIntU8', 'begin' + #10 + 'RB(HInt8 < HIntU8);' + #10 + 'end.', 'T');
   T('host HInt8 <= HIntU8', 'begin' + #10 + 'RB(HInt8 <= HIntU8);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_2775;
+procedure GenSec_ops_const_111;
 begin
   T('host HInt8 > HIntU8', 'begin' + #10 + 'RB(HInt8 > HIntU8);' + #10 + 'end.', 'F');
   T('host HInt8 >= HIntU8', 'begin' + #10 + 'RB(HInt8 >= HIntU8);' + #10 + 'end.', 'F');
@@ -3532,7 +3532,7 @@ begin
   T('host HInt8 <= HIntU32', 'begin' + #10 + 'RB(HInt8 <= HIntU32);' + #10 + 'end.', 'T');
   T('host HInt8 > HIntU32', 'begin' + #10 + 'RB(HInt8 > HIntU32);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_2800;
+procedure GenSec_ops_const_112;
 begin
   T('host HInt8 >= HIntU32', 'begin' + #10 + 'RB(HInt8 >= HIntU32);' + #10 + 'end.', 'F');
   T('host HInt8 = HInt32', 'begin' + #10 + 'RB(HInt8 = HInt32);' + #10 + 'end.', 'F');
@@ -3560,7 +3560,7 @@ begin
   T('host HIntU16 >= text', 'const C = HIntU16 >= ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('host HIntU16 <= text', 'const C = HIntU16 <= ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_2825;
+procedure GenSec_ops_const_113;
 begin
   T('host HIntU16 > text', 'const C = HIntU16 > ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('host HIntU16 < text', 'const C = HIntU16 < ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -3588,7 +3588,7 @@ begin
   T('host HIntU16 <> HInt16', 'begin' + #10 + 'RB(HIntU16 <> HInt16);' + #10 + 'end.', 'T');
   T('host HIntU16 < HInt16', 'begin' + #10 + 'RB(HIntU16 < HInt16);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_2850;
+procedure GenSec_ops_const_114;
 begin
   T('host HIntU16 <= HInt16', 'begin' + #10 + 'RB(HIntU16 <= HInt16);' + #10 + 'end.', 'F');
   T('host HIntU16 > HInt16', 'begin' + #10 + 'RB(HIntU16 > HInt16);' + #10 + 'end.', 'T');
@@ -3616,7 +3616,7 @@ begin
   T('host HIntU16 < HIntU64w', 'begin' + #10 + 'RB(HIntU16 < HIntU64w);' + #10 + 'end.', 'T');
   T('host HIntU16 <= HIntU64w', 'begin' + #10 + 'RB(HIntU16 <= HIntU64w);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_2875;
+procedure GenSec_ops_const_115;
 begin
   T('host HIntU16 > HIntU64w', 'begin' + #10 + 'RB(HIntU16 > HIntU64w);' + #10 + 'end.', 'F');
   T('host HIntU16 >= HIntU64w', 'begin' + #10 + 'RB(HIntU16 >= HIntU64w);' + #10 + 'end.', 'F');
@@ -3644,7 +3644,7 @@ begin
   T('host HInt16 >= HInt8', 'begin' + #10 + 'RB(HInt16 >= HInt8);' + #10 + 'end.', 'F');
   T('host HInt16 = HIntU16', 'begin' + #10 + 'RB(HInt16 = HIntU16);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_2900;
+procedure GenSec_ops_const_116;
 begin
   T('host HInt16 <> HIntU16', 'begin' + #10 + 'RB(HInt16 <> HIntU16);' + #10 + 'end.', 'T');
   T('host HInt16 < HIntU16', 'begin' + #10 + 'RB(HInt16 < HIntU16);' + #10 + 'end.', 'T');
@@ -3672,7 +3672,7 @@ begin
   T('host HInt16 = HInt64w', 'begin' + #10 + 'RB(HInt16 = HInt64w);' + #10 + 'end.', 'F');
   T('host HInt16 <> HInt64w', 'begin' + #10 + 'RB(HInt16 <> HInt64w);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_2925;
+procedure GenSec_ops_const_117;
 begin
   T('host HInt16 < HInt64w', 'begin' + #10 + 'RB(HInt16 < HInt64w);' + #10 + 'end.', 'F');
   T('host HInt16 <= HInt64w', 'begin' + #10 + 'RB(HInt16 <= HInt64w);' + #10 + 'end.', 'F');
@@ -3700,7 +3700,7 @@ begin
   T('host HIntU32 <= HIntU8', 'begin' + #10 + 'RB(HIntU32 <= HIntU8);' + #10 + 'end.', 'F');
   T('host HIntU32 > HIntU8', 'begin' + #10 + 'RB(HIntU32 > HIntU8);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_2950;
+procedure GenSec_ops_const_118;
 begin
   T('host HIntU32 >= HIntU8', 'begin' + #10 + 'RB(HIntU32 >= HIntU8);' + #10 + 'end.', 'T');
   T('host HIntU32 = HInt8', 'begin' + #10 + 'RB(HIntU32 = HInt8);' + #10 + 'end.', 'F');
@@ -3728,7 +3728,7 @@ begin
   T('host HIntU32 > HIntU32', 'begin' + #10 + 'RB(HIntU32 > HIntU32);' + #10 + 'end.', 'F');
   T('host HIntU32 >= HIntU32', 'begin' + #10 + 'RB(HIntU32 >= HIntU32);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_2975;
+procedure GenSec_ops_const_119;
 begin
   T('host HIntU32 = HInt32', 'begin' + #10 + 'RB(HIntU32 = HInt32);' + #10 + 'end.', 'F');
   T('host HIntU32 <> HInt32', 'begin' + #10 + 'RB(HIntU32 <> HInt32);' + #10 + 'end.', 'T');
@@ -3756,7 +3756,7 @@ begin
   T('host HInt32 <= text', 'const C = HInt32 <= ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('host HInt32 > text', 'const C = HInt32 > ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3000;
+procedure GenSec_ops_const_120;
 begin
   T('host HInt32 < text', 'const C = HInt32 < ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('host HInt32 <> text', 'const C = HInt32 <> ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -3784,7 +3784,7 @@ begin
   T('host HInt32 < HInt16', 'begin' + #10 + 'RB(HInt32 < HInt16);' + #10 + 'end.', 'T');
   T('host HInt32 <= HInt16', 'begin' + #10 + 'RB(HInt32 <= HInt16);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3025;
+procedure GenSec_ops_const_121;
 begin
   T('host HInt32 > HInt16', 'begin' + #10 + 'RB(HInt32 > HInt16);' + #10 + 'end.', 'F');
   T('host HInt32 >= HInt16', 'begin' + #10 + 'RB(HInt32 >= HInt16);' + #10 + 'end.', 'F');
@@ -3812,7 +3812,7 @@ begin
   T('host HInt32 <= HIntU64w', 'begin' + #10 + 'RB(HInt32 <= HIntU64w);' + #10 + 'end.', 'T');
   T('host HInt32 > HIntU64w', 'begin' + #10 + 'RB(HInt32 > HIntU64w);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3050;
+procedure GenSec_ops_const_122;
 begin
   T('host HInt32 >= HIntU64w', 'begin' + #10 + 'RB(HInt32 >= HIntU64w);' + #10 + 'end.', 'F');
   T('host not HInt64w', 'const C = not HInt64w;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999999');
@@ -3840,7 +3840,7 @@ begin
   T('host HInt64w = HIntU16', 'begin' + #10 + 'RB(HInt64w = HIntU16);' + #10 + 'end.', 'F');
   T('host HInt64w <> HIntU16', 'begin' + #10 + 'RB(HInt64w <> HIntU16);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3075;
+procedure GenSec_ops_const_123;
 begin
   T('host HInt64w < HIntU16', 'begin' + #10 + 'RB(HInt64w < HIntU16);' + #10 + 'end.', 'T');
   T('host HInt64w <= HIntU16', 'begin' + #10 + 'RB(HInt64w <= HIntU16);' + #10 + 'end.', 'T');
@@ -3868,7 +3868,7 @@ begin
   T('host HInt64w <> HInt64w', 'begin' + #10 + 'RB(HInt64w <> HInt64w);' + #10 + 'end.', 'F');
   T('host HInt64w < HInt64w', 'begin' + #10 + 'RB(HInt64w < HInt64w);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3100;
+procedure GenSec_ops_const_124;
 begin
   T('host HInt64w <= HInt64w', 'begin' + #10 + 'RB(HInt64w <= HInt64w);' + #10 + 'end.', 'T');
   T('host HInt64w > HInt64w', 'begin' + #10 + 'RB(HInt64w > HInt64w);' + #10 + 'end.', 'F');
@@ -3904,7 +3904,7 @@ begin
   T('host HIntU64w >= HIntU8', 'begin' + #10 + 'RB(HIntU64w >= HIntU8);' + #10 + 'end.', 'T');
   T('host HIntU64w = HInt8', 'begin' + #10 + 'RB(HIntU64w = HInt8);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3125;
+procedure GenSec_ops_const_125;
 begin
   T('host HIntU64w <> HInt8', 'begin' + #10 + 'RB(HIntU64w <> HInt8);' + #10 + 'end.', 'T');
   T('host HIntU64w < HInt8', 'begin' + #10 + 'RB(HIntU64w < HInt8);' + #10 + 'end.', 'F');
@@ -3932,7 +3932,7 @@ begin
   T('host HIntU64w = HInt32', 'begin' + #10 + 'RB(HIntU64w = HInt32);' + #10 + 'end.', 'F');
   T('host HIntU64w <> HInt32', 'begin' + #10 + 'RB(HIntU64w <> HInt32);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3150;
+procedure GenSec_ops_const_126;
 begin
   T('host HIntU64w < HInt32', 'begin' + #10 + 'RB(HIntU64w < HInt32);' + #10 + 'end.', 'F');
   T('host HIntU64w <= HInt32', 'begin' + #10 + 'RB(HIntU64w <= HInt32);' + #10 + 'end.', 'F');
@@ -3960,7 +3960,7 @@ begin
   T('host HXSingle * 1', 'begin' + #10 + 'RF(HXSingle * 1);' + #10 + 'end.', '1.5');
   T('host decl HXSingle * 1', 'const C = HXSingle * 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '1.5');
 end;
-procedure GenSec_ops_const_3175;
+procedure GenSec_ops_const_127;
 begin
   T('host HXSingle = 1', 'begin' + #10 + 'RB(HXSingle = 1);' + #10 + 'end.', 'F');
   T('host decl HXSingle = 1', 'const C = HXSingle = 1;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -3988,7 +3988,7 @@ begin
   T('host HXDouble - 1', 'begin' + #10 + 'RF(HXDouble - 1);' + #10 + 'end.', '0.5');
   T('host decl HXDouble - 1', 'const C = HXDouble - 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.5');
 end;
-procedure GenSec_ops_const_3200;
+procedure GenSec_ops_const_128;
 begin
   T('host HXDouble * 1', 'begin' + #10 + 'RF(HXDouble * 1);' + #10 + 'end.', '1.5');
   T('host decl HXDouble * 1', 'const C = HXDouble * 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '1.5');
@@ -4016,7 +4016,7 @@ begin
   T('host HXExt + 1', 'begin' + #10 + 'RF(HXExt + 1);' + #10 + 'end.', '2.5');
   T('host decl HXExt + 1', 'const C = HXExt + 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '2.5');
 end;
-procedure GenSec_ops_const_3225;
+procedure GenSec_ops_const_129;
 begin
   T('host HXExt - 1', 'begin' + #10 + 'RF(HXExt - 1);' + #10 + 'end.', '0.5');
   T('host decl HXExt - 1', 'const C = HXExt - 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.5');
@@ -4044,7 +4044,7 @@ begin
   T('host minus expr HXCur', 'begin' + #10 + 'RF(-HXCur);' + #10 + 'end.', '-1.5');
   T('host not HXCur', 'const C = not HXCur;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
 end;
-procedure GenSec_ops_const_3250;
+procedure GenSec_ops_const_130;
 begin
   T('host HXCur + 1', 'begin' + #10 + 'RF(HXCur + 1);' + #10 + 'end.', '2.5');
   T('host decl HXCur + 1', 'const C = HXCur + 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '2.5');
@@ -4072,7 +4072,7 @@ begin
   T('host 1 >= HXCur', 'begin' + #10 + 'RB(1 >= HXCur);' + #10 + 'end.', 'F');
   T('host cur min read', 'begin' + #10 + 'RF(HCurMin);' + #10 + 'end.', '-922337203685478');
 end;
-procedure GenSec_ops_const_3275;
+procedure GenSec_ops_const_131;
 begin
   T('host cur min minus', 'begin' + #10 + 'RF(-HCurMin);' + #10 + 'end.', '#C:ecCustomError@2:12');
   T('host cur min decl minus', 'const C = -HCurMin;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecCustomError@1:19');
@@ -4118,7 +4118,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 end;
-procedure GenSec_ops_const_3300;
+procedure GenSec_ops_const_132;
 begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -4174,7 +4174,7 @@ begin
   T('text HStChar < HStAnsi', 'begin' + #10 + 'RB(HStChar < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStChar < HStAnsi', 'const C = HStChar < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3325;
+procedure GenSec_ops_const_133;
 begin
   T('text HStChar <= HStAnsi', 'begin' + #10 + 'RB(HStChar <= HStAnsi);' + #10 + 'end.', 'T');
   T('text decl HStChar <= HStAnsi', 'const C = HStChar <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4202,7 +4202,7 @@ begin
   T('text decl HStChar = HStStr', 'const C = HStChar = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar <> HStStr', 'begin' + #10 + 'RB(HStChar <> HStStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3350;
+procedure GenSec_ops_const_134;
 begin
   T('text decl HStChar <> HStStr', 'const C = HStChar <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStChar < HStStr', 'begin' + #10 + 'RB(HStChar < HStStr);' + #10 + 'end.', 'T');
@@ -4230,7 +4230,7 @@ begin
   T('text HStChar + HStAStr', 'begin' + #10 + 'RS(HStChar + HStAStr);' + #10 + 'end.', 'xxy');
   T('text decl HStChar + HStAStr', 'const C = HStChar + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xxy');
 end;
-procedure GenSec_ops_const_3375;
+procedure GenSec_ops_const_135;
 begin
   T('text HStChar = HStWStr', 'begin' + #10 + 'RB(HStChar = HStWStr);' + #10 + 'end.', 'F');
   T('text decl HStChar = HStWStr', 'const C = HStChar = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4258,7 +4258,7 @@ begin
   T('text decl HStChar > HStUStr', 'const C = HStChar > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar >= HStUStr', 'begin' + #10 + 'RB(HStChar >= HStUStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3400;
+procedure GenSec_ops_const_136;
 begin
   T('text decl HStChar >= HStUStr', 'const C = HStChar >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar + HStUStr', 'begin' + #10 + 'RS(HStChar + HStUStr);' + #10 + 'end.', 'xxy');
@@ -4286,7 +4286,7 @@ begin
   T('text HStChar <= ''x''', 'begin' + #10 + 'RB(HStChar <= ''x'');' + #10 + 'end.', 'T');
   T('text decl HStChar <= ''x''', 'const C = HStChar <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3425;
+procedure GenSec_ops_const_137;
 begin
   T('text HStChar > ''x''', 'begin' + #10 + 'RB(HStChar > ''x'');' + #10 + 'end.', 'F');
   T('text decl HStChar > ''x''', 'const C = HStChar > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4314,7 +4314,7 @@ begin
   T('text decl HStChar div 2', 'const C = HStChar div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStChar mod 2', 'const C = HStChar mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
 end;
-procedure GenSec_ops_const_3450;
+procedure GenSec_ops_const_138;
 begin
   T('text decl HStChar and 2', 'const C = HStChar and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStChar or 2', 'const C = HStChar or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -4342,7 +4342,7 @@ begin
   T('text HStAnsi < HStAnsi', 'begin' + #10 + 'RB(HStAnsi < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStAnsi < HStAnsi', 'const C = HStAnsi < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3475;
+procedure GenSec_ops_const_139;
 begin
   T('text HStAnsi <= HStAnsi', 'begin' + #10 + 'RB(HStAnsi <= HStAnsi);' + #10 + 'end.', 'T');
   T('text decl HStAnsi <= HStAnsi', 'const C = HStAnsi <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4370,7 +4370,7 @@ begin
   T('text decl HStAnsi = HStStr', 'const C = HStAnsi = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi <> HStStr', 'begin' + #10 + 'RB(HStAnsi <> HStStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3500;
+procedure GenSec_ops_const_140;
 begin
   T('text decl HStAnsi <> HStStr', 'const C = HStAnsi <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAnsi < HStStr', 'begin' + #10 + 'RB(HStAnsi < HStStr);' + #10 + 'end.', 'T');
@@ -4398,7 +4398,7 @@ begin
   T('text HStAnsi + HStAStr', 'begin' + #10 + 'RS(HStAnsi + HStAStr);' + #10 + 'end.', 'xxy');
   T('text decl HStAnsi + HStAStr', 'const C = HStAnsi + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xxy');
 end;
-procedure GenSec_ops_const_3525;
+procedure GenSec_ops_const_141;
 begin
   T('text HStAnsi = HStWStr', 'begin' + #10 + 'RB(HStAnsi = HStWStr);' + #10 + 'end.', 'F');
   T('text decl HStAnsi = HStWStr', 'const C = HStAnsi = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4426,7 +4426,7 @@ begin
   T('text decl HStAnsi > HStUStr', 'const C = HStAnsi > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi >= HStUStr', 'begin' + #10 + 'RB(HStAnsi >= HStUStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3550;
+procedure GenSec_ops_const_142;
 begin
   T('text decl HStAnsi >= HStUStr', 'const C = HStAnsi >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi + HStUStr', 'begin' + #10 + 'RS(HStAnsi + HStUStr);' + #10 + 'end.', 'xxy');
@@ -4454,7 +4454,7 @@ begin
   T('text HStAnsi <= ''x''', 'begin' + #10 + 'RB(HStAnsi <= ''x'');' + #10 + 'end.', 'T');
   T('text decl HStAnsi <= ''x''', 'const C = HStAnsi <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3575;
+procedure GenSec_ops_const_143;
 begin
   T('text HStAnsi > ''x''', 'begin' + #10 + 'RB(HStAnsi > ''x'');' + #10 + 'end.', 'F');
   T('text decl HStAnsi > ''x''', 'const C = HStAnsi > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4482,7 +4482,7 @@ begin
   T('text decl HStAnsi div 2', 'const C = HStAnsi div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStAnsi mod 2', 'const C = HStAnsi mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
 end;
-procedure GenSec_ops_const_3600;
+procedure GenSec_ops_const_144;
 begin
   T('text decl HStAnsi and 2', 'const C = HStAnsi and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStAnsi or 2', 'const C = HStAnsi or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -4510,7 +4510,7 @@ begin
   T('text HStWide < HStAnsi', 'begin' + #10 + 'RB(HStWide < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStWide < HStAnsi', 'const C = HStWide < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3625;
+procedure GenSec_ops_const_145;
 begin
   T('text HStWide <= HStAnsi', 'begin' + #10 + 'RB(HStWide <= HStAnsi);' + #10 + 'end.', 'T');
   T('text decl HStWide <= HStAnsi', 'const C = HStWide <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4538,7 +4538,7 @@ begin
   T('text decl HStWide = HStStr', 'const C = HStWide = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide <> HStStr', 'begin' + #10 + 'RB(HStWide <> HStStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3650;
+procedure GenSec_ops_const_146;
 begin
   T('text decl HStWide <> HStStr', 'const C = HStWide <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWide < HStStr', 'begin' + #10 + 'RB(HStWide < HStStr);' + #10 + 'end.', 'T');
@@ -4566,7 +4566,7 @@ begin
   T('text HStWide + HStAStr', 'begin' + #10 + 'RS(HStWide + HStAStr);' + #10 + 'end.', 'xxy');
   T('text decl HStWide + HStAStr', 'const C = HStWide + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xxy');
 end;
-procedure GenSec_ops_const_3675;
+procedure GenSec_ops_const_147;
 begin
   T('text HStWide = HStWStr', 'begin' + #10 + 'RB(HStWide = HStWStr);' + #10 + 'end.', 'F');
   T('text decl HStWide = HStWStr', 'const C = HStWide = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4594,7 +4594,7 @@ begin
   T('text decl HStWide > HStUStr', 'const C = HStWide > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide >= HStUStr', 'begin' + #10 + 'RB(HStWide >= HStUStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3700;
+procedure GenSec_ops_const_148;
 begin
   T('text decl HStWide >= HStUStr', 'const C = HStWide >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide + HStUStr', 'begin' + #10 + 'RS(HStWide + HStUStr);' + #10 + 'end.', 'xxy');
@@ -4622,7 +4622,7 @@ begin
   T('text HStWide <= ''x''', 'begin' + #10 + 'RB(HStWide <= ''x'');' + #10 + 'end.', 'T');
   T('text decl HStWide <= ''x''', 'const C = HStWide <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3725;
+procedure GenSec_ops_const_149;
 begin
   T('text HStWide > ''x''', 'begin' + #10 + 'RB(HStWide > ''x'');' + #10 + 'end.', 'F');
   T('text decl HStWide > ''x''', 'const C = HStWide > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4650,7 +4650,7 @@ begin
   T('text decl HStWide div 2', 'const C = HStWide div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStWide mod 2', 'const C = HStWide mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
 end;
-procedure GenSec_ops_const_3750;
+procedure GenSec_ops_const_150;
 begin
   T('text decl HStWide and 2', 'const C = HStWide and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStWide or 2', 'const C = HStWide or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -4678,7 +4678,7 @@ begin
   T('text HStStr < HStAnsi', 'begin' + #10 + 'RB(HStStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStStr < HStAnsi', 'const C = HStStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3775;
+procedure GenSec_ops_const_151;
 begin
   T('text HStStr <= HStAnsi', 'begin' + #10 + 'RB(HStStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStStr <= HStAnsi', 'const C = HStStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4706,7 +4706,7 @@ begin
   T('text decl HStStr = HStStr', 'const C = HStStr = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStStr <> HStStr', 'begin' + #10 + 'RB(HStStr <> HStStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3800;
+procedure GenSec_ops_const_152;
 begin
   T('text decl HStStr <> HStStr', 'const C = HStStr <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStStr < HStStr', 'begin' + #10 + 'RB(HStStr < HStStr);' + #10 + 'end.', 'F');
@@ -4734,7 +4734,7 @@ begin
   T('text HStStr + HStAStr', 'begin' + #10 + 'RS(HStStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStStr + HStAStr', 'const C = HStStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
 end;
-procedure GenSec_ops_const_3825;
+procedure GenSec_ops_const_153;
 begin
   T('text HStStr = HStWStr', 'begin' + #10 + 'RB(HStStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStStr = HStWStr', 'const C = HStStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4762,7 +4762,7 @@ begin
   T('text decl HStStr > HStUStr', 'const C = HStStr > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStStr >= HStUStr', 'begin' + #10 + 'RB(HStStr >= HStUStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_3850;
+procedure GenSec_ops_const_154;
 begin
   T('text decl HStStr >= HStUStr', 'const C = HStStr >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStStr + HStUStr', 'begin' + #10 + 'RS(HStStr + HStUStr);' + #10 + 'end.', 'xyxy');
@@ -4790,7 +4790,7 @@ begin
   T('text HStStr <= ''x''', 'begin' + #10 + 'RB(HStStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStStr <= ''x''', 'const C = HStStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3875;
+procedure GenSec_ops_const_155;
 begin
   T('text HStStr > ''x''', 'begin' + #10 + 'RB(HStStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStStr > ''x''', 'const C = HStStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4818,7 +4818,7 @@ begin
   T('text decl HStStr div 2', 'const C = HStStr div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('text decl HStStr mod 2', 'const C = HStStr mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
 end;
-procedure GenSec_ops_const_3900;
+procedure GenSec_ops_const_156;
 begin
   T('text decl HStStr and 2', 'const C = HStStr and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('text decl HStStr or 2', 'const C = HStStr or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
@@ -4846,7 +4846,7 @@ begin
   T('text HStAStr < HStAnsi', 'begin' + #10 + 'RB(HStAStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStAStr < HStAnsi', 'const C = HStAStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3925;
+procedure GenSec_ops_const_157;
 begin
   T('text HStAStr <= HStAnsi', 'begin' + #10 + 'RB(HStAStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStAStr <= HStAnsi', 'const C = HStAStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -4874,7 +4874,7 @@ begin
   T('text decl HStAStr = HStStr', 'const C = HStAStr = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAStr <> HStStr', 'begin' + #10 + 'RB(HStAStr <> HStStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_3950;
+procedure GenSec_ops_const_158;
 begin
   T('text decl HStAStr <> HStStr', 'const C = HStAStr <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAStr < HStStr', 'begin' + #10 + 'RB(HStAStr < HStStr);' + #10 + 'end.', 'F');
@@ -4902,7 +4902,7 @@ begin
   T('text HStAStr + HStAStr', 'begin' + #10 + 'RS(HStAStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStAStr + HStAStr', 'const C = HStAStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
 end;
-procedure GenSec_ops_const_3975;
+procedure GenSec_ops_const_159;
 begin
   T('text HStAStr = HStWStr', 'begin' + #10 + 'RB(HStAStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStAStr = HStWStr', 'const C = HStAStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4930,7 +4930,7 @@ begin
   T('text decl HStAStr > HStUStr', 'const C = HStAStr > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAStr >= HStUStr', 'begin' + #10 + 'RB(HStAStr >= HStUStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4000;
+procedure GenSec_ops_const_160;
 begin
   T('text decl HStAStr >= HStUStr', 'const C = HStAStr >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAStr + HStUStr', 'begin' + #10 + 'RS(HStAStr + HStUStr);' + #10 + 'end.', 'xyxy');
@@ -4958,7 +4958,7 @@ begin
   T('text HStAStr <= ''x''', 'begin' + #10 + 'RB(HStAStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStAStr <= ''x''', 'const C = HStAStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4025;
+procedure GenSec_ops_const_161;
 begin
   T('text HStAStr > ''x''', 'begin' + #10 + 'RB(HStAStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStAStr > ''x''', 'const C = HStAStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4986,7 +4986,7 @@ begin
   T('text decl HStAStr div 2', 'const C = HStAStr div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStAStr mod 2', 'const C = HStAStr mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
 end;
-procedure GenSec_ops_const_4050;
+procedure GenSec_ops_const_162;
 begin
   T('text decl HStAStr and 2', 'const C = HStAStr and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStAStr or 2', 'const C = HStAStr or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -5014,7 +5014,7 @@ begin
   T('text HStWStr < HStAnsi', 'begin' + #10 + 'RB(HStWStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStWStr < HStAnsi', 'const C = HStWStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4075;
+procedure GenSec_ops_const_163;
 begin
   T('text HStWStr <= HStAnsi', 'begin' + #10 + 'RB(HStWStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStWStr <= HStAnsi', 'const C = HStWStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -5042,7 +5042,7 @@ begin
   T('text decl HStWStr = HStStr', 'const C = HStWStr = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWStr <> HStStr', 'begin' + #10 + 'RB(HStWStr <> HStStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4100;
+procedure GenSec_ops_const_164;
 begin
   T('text decl HStWStr <> HStStr', 'const C = HStWStr <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWStr < HStStr', 'begin' + #10 + 'RB(HStWStr < HStStr);' + #10 + 'end.', 'F');
@@ -5070,7 +5070,7 @@ begin
   T('text HStWStr + HStAStr', 'begin' + #10 + 'RS(HStWStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStWStr + HStAStr', 'const C = HStWStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
 end;
-procedure GenSec_ops_const_4125;
+procedure GenSec_ops_const_165;
 begin
   T('text HStWStr = HStWStr', 'begin' + #10 + 'RB(HStWStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStWStr = HStWStr', 'const C = HStWStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5098,7 +5098,7 @@ begin
   T('text decl HStWStr > HStUStr', 'const C = HStWStr > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWStr >= HStUStr', 'begin' + #10 + 'RB(HStWStr >= HStUStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4150;
+procedure GenSec_ops_const_166;
 begin
   T('text decl HStWStr >= HStUStr', 'const C = HStWStr >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWStr + HStUStr', 'begin' + #10 + 'RS(HStWStr + HStUStr);' + #10 + 'end.', 'xyxy');
@@ -5126,7 +5126,7 @@ begin
   T('text HStWStr <= ''x''', 'begin' + #10 + 'RB(HStWStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStWStr <= ''x''', 'const C = HStWStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4175;
+procedure GenSec_ops_const_167;
 begin
   T('text HStWStr > ''x''', 'begin' + #10 + 'RB(HStWStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStWStr > ''x''', 'const C = HStWStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5154,7 +5154,7 @@ begin
   T('text decl HStWStr div 2', 'const C = HStWStr div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStWStr mod 2', 'const C = HStWStr mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
 end;
-procedure GenSec_ops_const_4200;
+procedure GenSec_ops_const_168;
 begin
   T('text decl HStWStr and 2', 'const C = HStWStr and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStWStr or 2', 'const C = HStWStr or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -5182,7 +5182,7 @@ begin
   T('text HStUStr < HStAnsi', 'begin' + #10 + 'RB(HStUStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStUStr < HStAnsi', 'const C = HStUStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4225;
+procedure GenSec_ops_const_169;
 begin
   T('text HStUStr <= HStAnsi', 'begin' + #10 + 'RB(HStUStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStUStr <= HStAnsi', 'const C = HStUStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -5210,7 +5210,7 @@ begin
   T('text decl HStUStr = HStStr', 'const C = HStUStr = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStUStr <> HStStr', 'begin' + #10 + 'RB(HStUStr <> HStStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4250;
+procedure GenSec_ops_const_170;
 begin
   T('text decl HStUStr <> HStStr', 'const C = HStUStr <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStUStr < HStStr', 'begin' + #10 + 'RB(HStUStr < HStStr);' + #10 + 'end.', 'F');
@@ -5238,7 +5238,7 @@ begin
   T('text HStUStr + HStAStr', 'begin' + #10 + 'RS(HStUStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStUStr + HStAStr', 'const C = HStUStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
 end;
-procedure GenSec_ops_const_4275;
+procedure GenSec_ops_const_171;
 begin
   T('text HStUStr = HStWStr', 'begin' + #10 + 'RB(HStUStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStUStr = HStWStr', 'const C = HStUStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5266,7 +5266,7 @@ begin
   T('text decl HStUStr > HStUStr', 'const C = HStUStr > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStUStr >= HStUStr', 'begin' + #10 + 'RB(HStUStr >= HStUStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4300;
+procedure GenSec_ops_const_172;
 begin
   T('text decl HStUStr >= HStUStr', 'const C = HStUStr >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStUStr + HStUStr', 'begin' + #10 + 'RS(HStUStr + HStUStr);' + #10 + 'end.', 'xyxy');
@@ -5294,7 +5294,7 @@ begin
   T('text HStUStr <= ''x''', 'begin' + #10 + 'RB(HStUStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStUStr <= ''x''', 'const C = HStUStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4325;
+procedure GenSec_ops_const_173;
 begin
   T('text HStUStr > ''x''', 'begin' + #10 + 'RB(HStUStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStUStr > ''x''', 'const C = HStUStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5322,7 +5322,7 @@ begin
   T('text decl HStUStr div 2', 'const C = HStUStr div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStUStr mod 2', 'const C = HStUStr mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
 end;
-procedure GenSec_ops_const_4350;
+procedure GenSec_ops_const_174;
 begin
   T('text decl HStUStr and 2', 'const C = HStUStr and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStUStr or 2', 'const C = HStUStr or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -5350,7 +5350,7 @@ begin
   T('text ''xy'' < HStAnsi', 'begin' + #10 + 'RB(''xy'' < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl ''xy'' < HStAnsi', 'const C = ''xy'' < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4375;
+procedure GenSec_ops_const_175;
 begin
   T('text ''xy'' <= HStAnsi', 'begin' + #10 + 'RB(''xy'' <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl ''xy'' <= HStAnsi', 'const C = ''xy'' <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -5378,7 +5378,7 @@ begin
   T('text decl ''xy'' = HStStr', 'const C = ''xy'' = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''xy'' <> HStStr', 'begin' + #10 + 'RB(''xy'' <> HStStr);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4400;
+procedure GenSec_ops_const_176;
 begin
   T('text decl ''xy'' <> HStStr', 'const C = ''xy'' <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''xy'' < HStStr', 'begin' + #10 + 'RB(''xy'' < HStStr);' + #10 + 'end.', 'F');
@@ -5406,7 +5406,7 @@ begin
   T('text ''xy'' + HStAStr', 'begin' + #10 + 'RS(''xy'' + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl ''xy'' + HStAStr', 'const C = ''xy'' + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
 end;
-procedure GenSec_ops_const_4425;
+procedure GenSec_ops_const_177;
 begin
   T('text ''xy'' = HStWStr', 'begin' + #10 + 'RB(''xy'' = HStWStr);' + #10 + 'end.', 'T');
   T('text decl ''xy'' = HStWStr', 'const C = ''xy'' = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5434,7 +5434,7 @@ begin
   T('text decl ''xy'' > HStUStr', 'const C = ''xy'' > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''xy'' >= HStUStr', 'begin' + #10 + 'RB(''xy'' >= HStUStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4450;
+procedure GenSec_ops_const_178;
 begin
   T('text decl ''xy'' >= HStUStr', 'const C = ''xy'' >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''xy'' + HStUStr', 'begin' + #10 + 'RS(''xy'' + HStUStr);' + #10 + 'end.', 'xyxy');
@@ -5462,7 +5462,7 @@ begin
   T('text ''x'' >= HStChar', 'begin' + #10 + 'RB(''x'' >= HStChar);' + #10 + 'end.', 'T');
   T('text decl ''x'' >= HStChar', 'const C = ''x'' >= HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4475;
+procedure GenSec_ops_const_179;
 begin
   T('text ''x'' + HStChar', 'begin' + #10 + 'RS(''x'' + HStChar);' + #10 + 'end.', 'xx');
   T('text decl ''x'' + HStChar', 'const C = ''x'' + HStChar;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xx');
@@ -5490,7 +5490,7 @@ begin
   T('text decl ''x'' <= HStWide', 'const C = ''x'' <= HStWide;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''x'' > HStWide', 'begin' + #10 + 'RB(''x'' > HStWide);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4500;
+procedure GenSec_ops_const_180;
 begin
   T('text decl ''x'' > HStWide', 'const C = ''x'' > HStWide;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''x'' >= HStWide', 'begin' + #10 + 'RB(''x'' >= HStWide);' + #10 + 'end.', 'T');
@@ -5518,7 +5518,7 @@ begin
   T('text ''x'' < HStAStr', 'begin' + #10 + 'RB(''x'' < HStAStr);' + #10 + 'end.', 'T');
   T('text decl ''x'' < HStAStr', 'const C = ''x'' < HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4525;
+procedure GenSec_ops_const_181;
 begin
   T('text ''x'' <= HStAStr', 'begin' + #10 + 'RB(''x'' <= HStAStr);' + #10 + 'end.', 'T');
   T('text decl ''x'' <= HStAStr', 'const C = ''x'' <= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5546,7 +5546,7 @@ begin
   T('text decl ''x'' = HStUStr', 'const C = ''x'' = HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''x'' <> HStUStr', 'begin' + #10 + 'RB(''x'' <> HStUStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4550;
+procedure GenSec_ops_const_182;
 begin
   T('text decl ''x'' <> HStUStr', 'const C = ''x'' <> HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''x'' < HStUStr', 'begin' + #10 + 'RB(''x'' < HStUStr);' + #10 + 'end.', 'T');
@@ -5574,7 +5574,7 @@ begin
   T('text ''z'' <> HStChar', 'begin' + #10 + 'RB(''z'' <> HStChar);' + #10 + 'end.', 'T');
   T('text decl ''z'' <> HStChar', 'const C = ''z'' <> HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4575;
+procedure GenSec_ops_const_183;
 begin
   T('text ''z'' < HStChar', 'begin' + #10 + 'RB(''z'' < HStChar);' + #10 + 'end.', 'F');
   T('text decl ''z'' < HStChar', 'const C = ''z'' < HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -5602,7 +5602,7 @@ begin
   T('text decl ''z'' + HStAnsi', 'const C = ''z'' + HStAnsi;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'zx');
   T('text ''z'' = HStWide', 'begin' + #10 + 'RB(''z'' = HStWide);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_ops_const_4600;
+procedure GenSec_ops_const_184;
 begin
   T('text decl ''z'' = HStWide', 'const C = ''z'' = HStWide;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''z'' <> HStWide', 'begin' + #10 + 'RB(''z'' <> HStWide);' + #10 + 'end.', 'T');
@@ -5630,7 +5630,7 @@ begin
   T('text ''z'' >= HStStr', 'begin' + #10 + 'RB(''z'' >= HStStr);' + #10 + 'end.', 'T');
   T('text decl ''z'' >= HStStr', 'const C = ''z'' >= HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4625;
+procedure GenSec_ops_const_185;
 begin
   T('text ''z'' + HStStr', 'begin' + #10 + 'RS(''z'' + HStStr);' + #10 + 'end.', 'zxy');
   T('text decl ''z'' + HStStr', 'const C = ''z'' + HStStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'zxy');
@@ -5658,7 +5658,7 @@ begin
   T('text decl ''z'' <= HStWStr', 'const C = ''z'' <= HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''z'' > HStWStr', 'begin' + #10 + 'RB(''z'' > HStWStr);' + #10 + 'end.', 'T');
 end;
-procedure GenSec_ops_const_4650;
+procedure GenSec_ops_const_186;
 begin
   T('text decl ''z'' > HStWStr', 'const C = ''z'' > HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''z'' >= HStWStr', 'begin' + #10 + 'RB(''z'' >= HStWStr);' + #10 + 'end.', 'T');
@@ -5686,7 +5686,7 @@ begin
   T('text decl ''z'' mod 2', 'const C = ''z'' mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('text decl ''z'' and 2', 'const C = ''z'' and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
 end;
-procedure GenSec_ops_const_4675;
+procedure GenSec_ops_const_187;
 begin
   T('text decl ''z'' or 2', 'const C = ''z'' or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('text decl ''z'' xor 2', 'const C = ''z'' xor 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
@@ -5714,7 +5714,7 @@ begin
   T('kinds decl 1.5 * ''b''', 'const C = 1.5 * ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('kinds decl 1.5 / ''b''', 'const C = 1.5 / ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
 end;
-procedure GenSec_ops_const_4700;
+procedure GenSec_ops_const_188;
 begin
   T('kinds decl 1.5 div ''b''', 'const C = 1.5 div ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('kinds decl 1.5 mod ''b''', 'const C = 1.5 mod ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
@@ -5742,7 +5742,7 @@ begin
   T('kinds decl 1.5 shr 2.5', 'const C = 1.5 shr 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 = 2.5', 'const C = 1.5 = 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
 end;
-procedure GenSec_ops_const_4725;
+procedure GenSec_ops_const_189;
 begin
   T('kinds decl 1.5 <> 2.5', 'const C = 1.5 <> 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl 1.5 < 2.5', 'const C = 1.5 < 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
@@ -5770,7 +5770,7 @@ begin
   T('kinds decl 1.5 - oa', 'const C = 1.5 - oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl 1.5 * oa', 'const C = 1.5 * oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
 end;
-procedure GenSec_ops_const_4750;
+procedure GenSec_ops_const_190;
 begin
   T('kinds decl 1.5 / oa', 'const C = 1.5 / oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl 1.5 div oa', 'const C = 1.5 div oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
@@ -5798,7 +5798,7 @@ begin
   T('kinds decl True shl 2', 'const C = True shl 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl True shr 2', 'const C = True shr 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
 end;
-procedure GenSec_ops_const_4775;
+procedure GenSec_ops_const_191;
 begin
   T('kinds decl True = 2', 'const C = True = 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
   T('kinds decl True <> 2', 'const C = True <> 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
@@ -5826,7 +5826,7 @@ begin
   T('kinds decl True + 2.5', 'const C = True + 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl True - 2.5', 'const C = True - 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
 end;
-procedure GenSec_ops_const_4800;
+procedure GenSec_ops_const_192;
 begin
   T('kinds decl True * 2.5', 'const C = True * 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl True / 2.5', 'const C = True / 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
@@ -5854,7 +5854,7 @@ begin
   T('kinds decl True xor True', 'const C = True xor True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
   T('kinds decl True shl True', 'const C = True shl True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
 end;
-procedure GenSec_ops_const_4825;
+procedure GenSec_ops_const_193;
 begin
   T('kinds decl True shr True', 'const C = True shr True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('kinds decl True = True', 'const C = True = True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
@@ -5882,7 +5882,7 @@ begin
   T('kinds decl True >= oa', 'const C = True >= oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl HIntE + 2', 'const C = HIntE + 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '3');
 end;
-procedure GenSec_ops_const_4850;
+procedure GenSec_ops_const_194;
 begin
   T('kinds decl HIntE - 2', 'const C = HIntE - 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '4294967295');
   T('kinds decl HIntE * 2', 'const C = HIntE * 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
@@ -5910,7 +5910,7 @@ begin
   T('kinds decl HIntE or ''b''', 'const C = HIntE or ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '99');
   T('kinds decl HIntE xor ''b''', 'const C = HIntE xor ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '99');
 end;
-procedure GenSec_ops_const_4875;
+procedure GenSec_ops_const_195;
 begin
   T('kinds decl HIntE shl ''b''', 'const C = HIntE shl ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('kinds decl HIntE shr ''b''', 'const C = HIntE shr ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
@@ -5938,7 +5938,7 @@ begin
   T('kinds decl HIntE > 2.5', 'const C = HIntE > 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl HIntE >= 2.5', 'const C = HIntE >= 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
 end;
-procedure GenSec_ops_const_4900;
+procedure GenSec_ops_const_196;
 begin
   T('kinds decl HIntE + True', 'const C = HIntE + True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '2');
   T('kinds decl HIntE - True', 'const C = HIntE - True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
@@ -5966,7 +5966,7 @@ begin
   T('kinds decl HIntE and oa', 'const C = HIntE and oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
   T('kinds decl HIntE or oa', 'const C = HIntE or oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
 end;
-procedure GenSec_ops_const_4925;
+procedure GenSec_ops_const_197;
 begin
   T('kinds decl HIntE xor oa', 'const C = HIntE xor oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl HIntE shl oa', 'const C = HIntE shl oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -5994,7 +5994,7 @@ begin
   T('int decl 7 * #$20AC', 'const C = 7 * #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 7 div #$20AC', 'const C = 7 div #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
 end;
-procedure GenSec_ops_const_4950;
+procedure GenSec_ops_const_198;
 begin
   T('int decl 7 and #$20AC', 'const C = 7 and #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 7 < #$20AC', 'const C = 7 < #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6022,7 +6022,7 @@ begin
   T('int decl 4000000000 div ''ab''', 'const C = 4000000000 div ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecDivideByZero@1:30');
   T('int decl 4000000000 and ''ab''', 'const C = 4000000000 and ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:30');
 end;
-procedure GenSec_ops_const_4975;
+procedure GenSec_ops_const_199;
 begin
   T('int decl 4000000000 < ''ab''', 'const C = 4000000000 < ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:28');
   T('int decl 4000000000 + #$20AC', 'const C = 4000000000 + #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6050,7 +6050,7 @@ begin
   T('int decl 5000000000 and ''a''', 'const C = 5000000000 and ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 5000000000 < ''a''', 'const C = 5000000000 < ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
 end;
-procedure GenSec_ops_const_5000;
+procedure GenSec_ops_const_200;
 begin
   T('int decl 5000000000 + ''ab''', 'const C = 5000000000 + ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:28');
   T('int decl 5000000000 - ''ab''', 'const C = 5000000000 - ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:28');
@@ -6084,7 +6084,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 end;
-procedure GenSec_ops_const_5025;
+procedure GenSec_ops_const_201;
 begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -6262,7 +6262,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 end;
-procedure GenSec_ops_const_5050;
+procedure GenSec_ops_const_202;
 begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -6314,7 +6314,7 @@ begin
   T('int decl HIntU8 - True', 'const C = HIntU8 - True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HIntU8 * True', 'const C = HIntU8 * True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
 end;
-procedure GenSec_ops_const_5075;
+procedure GenSec_ops_const_203;
 begin
   T('int decl HIntU8 div True', 'const C = HIntU8 div True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HIntU8 and True', 'const C = HIntU8 and True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6342,7 +6342,7 @@ begin
   T('int decl HInt8 * #$20AC', 'const C = HInt8 * #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HInt8 div #$20AC', 'const C = HInt8 div #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
 end;
-procedure GenSec_ops_const_5100;
+procedure GenSec_ops_const_204;
 begin
   T('int decl HInt8 and #$20AC', 'const C = HInt8 and #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HInt8 < #$20AC', 'const C = HInt8 < #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6370,7 +6370,7 @@ begin
   T('int decl HIntU16 div ''ab''', 'const C = HIntU16 div ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecDivideByZero@1:27');
   T('int decl HIntU16 and ''ab''', 'const C = HIntU16 and ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:27');
 end;
-procedure GenSec_ops_const_5125;
+procedure GenSec_ops_const_205;
 begin
   T('int decl HIntU16 < ''ab''', 'const C = HIntU16 < ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:25');
   T('int decl HIntU16 + #$20AC', 'const C = HIntU16 + #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6398,7 +6398,7 @@ begin
   T('int decl HInt16 and ''a''', 'const C = HInt16 and ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HInt16 < ''a''', 'const C = HInt16 < ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
 end;
-procedure GenSec_ops_const_5150;
+procedure GenSec_ops_const_206;
 begin
   T('int decl HInt16 + ''ab''', 'const C = HInt16 + ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('int decl HInt16 - ''ab''', 'const C = HInt16 - ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
@@ -6426,7 +6426,7 @@ begin
   T('int decl HInt16 < oa', 'const C = HInt16 < oa;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('host set plus', 'begin' + #10 + 'RB(oa in (HSet + HSetB)); RB(ob in (HSet + HSetB)); RB(oc in (HSet + HSetB));' + #10 + 'end.', 'T,T,T');
 end;
-procedure GenSec_ops_const_5175;
+procedure GenSec_ops_const_207;
 begin
   T('host set minus', 'begin' + #10 + 'RB(oa in (HSet - HSetB)); RB(oc in (HSet - HSetB));' + #10 + 'end.', 'T,T');
   T('host set times', 'begin' + #10 + 'RB(oa in (HSet * HSetB)); RB(oc in (HSet * HSetB));' + #10 + 'end.', 'F,F');
@@ -6454,7 +6454,7 @@ begin
   T('host enum minus', 'const C = -HIntE;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:17');
   T('host enum not expr', 'begin' + #10 + 'RI(Ord(not HIntE));' + #10 + 'end.', '#C:ecTypeMismatch@2:18');
 end;
-procedure GenSec_ops_const_5200;
+procedure GenSec_ops_const_208;
 begin
   T('host one char string', 'const D = HOneChar;' + #10 + 'begin' + #10 + 'RS(D); RI(Length(D));' + #10 + 'end.', 'q,1');
   T('host one char tbtString', 'const D = HOneTbt;' + #10 + 'begin' + #10 + 'RS(D); RI(Length(D));' + #10 + 'end.', 'q,1');
@@ -6485,212 +6485,212 @@ end;
 procedure GenSec_ops_const;
 begin
   GenSec_ops_const_0;
+  GenSec_ops_const_1;
+  GenSec_ops_const_2;
+  GenSec_ops_const_3;
+  GenSec_ops_const_4;
+  GenSec_ops_const_5;
+  GenSec_ops_const_6;
+  GenSec_ops_const_7;
+  GenSec_ops_const_8;
+  GenSec_ops_const_9;
+  GenSec_ops_const_10;
+  GenSec_ops_const_11;
+  GenSec_ops_const_12;
+  GenSec_ops_const_13;
+  GenSec_ops_const_14;
+  GenSec_ops_const_15;
+  GenSec_ops_const_16;
+  GenSec_ops_const_17;
+  GenSec_ops_const_18;
+  GenSec_ops_const_19;
+  GenSec_ops_const_20;
+  GenSec_ops_const_21;
+  GenSec_ops_const_22;
+  GenSec_ops_const_23;
+  GenSec_ops_const_24;
   GenSec_ops_const_25;
+  GenSec_ops_const_26;
+  GenSec_ops_const_27;
+  GenSec_ops_const_28;
+  GenSec_ops_const_29;
+  GenSec_ops_const_30;
+  GenSec_ops_const_31;
+  GenSec_ops_const_32;
+  GenSec_ops_const_33;
+  GenSec_ops_const_34;
+  GenSec_ops_const_35;
+  GenSec_ops_const_36;
+  GenSec_ops_const_37;
+  GenSec_ops_const_38;
+  GenSec_ops_const_39;
+  GenSec_ops_const_40;
+  GenSec_ops_const_41;
+  GenSec_ops_const_42;
+  GenSec_ops_const_43;
+  GenSec_ops_const_44;
+  GenSec_ops_const_45;
+  GenSec_ops_const_46;
+  GenSec_ops_const_47;
+  GenSec_ops_const_48;
+  GenSec_ops_const_49;
   GenSec_ops_const_50;
+  GenSec_ops_const_51;
+  GenSec_ops_const_52;
+  GenSec_ops_const_53;
+  GenSec_ops_const_54;
+  GenSec_ops_const_55;
+  GenSec_ops_const_56;
+  GenSec_ops_const_57;
+  GenSec_ops_const_58;
+  GenSec_ops_const_59;
+  GenSec_ops_const_60;
+  GenSec_ops_const_61;
+  GenSec_ops_const_62;
+  GenSec_ops_const_63;
+  GenSec_ops_const_64;
+  GenSec_ops_const_65;
+  GenSec_ops_const_66;
+  GenSec_ops_const_67;
+  GenSec_ops_const_68;
+  GenSec_ops_const_69;
+  GenSec_ops_const_70;
+  GenSec_ops_const_71;
+  GenSec_ops_const_72;
+  GenSec_ops_const_73;
+  GenSec_ops_const_74;
   GenSec_ops_const_75;
+  GenSec_ops_const_76;
+  GenSec_ops_const_77;
+  GenSec_ops_const_78;
+  GenSec_ops_const_79;
+  GenSec_ops_const_80;
+  GenSec_ops_const_81;
+  GenSec_ops_const_82;
+  GenSec_ops_const_83;
+  GenSec_ops_const_84;
+  GenSec_ops_const_85;
+  GenSec_ops_const_86;
+  GenSec_ops_const_87;
+  GenSec_ops_const_88;
+  GenSec_ops_const_89;
+  GenSec_ops_const_90;
+  GenSec_ops_const_91;
+  GenSec_ops_const_92;
+  GenSec_ops_const_93;
+  GenSec_ops_const_94;
+  GenSec_ops_const_95;
+  GenSec_ops_const_96;
+  GenSec_ops_const_97;
+  GenSec_ops_const_98;
+  GenSec_ops_const_99;
   GenSec_ops_const_100;
+  GenSec_ops_const_101;
+  GenSec_ops_const_102;
+  GenSec_ops_const_103;
+  GenSec_ops_const_104;
+  GenSec_ops_const_105;
+  GenSec_ops_const_106;
+  GenSec_ops_const_107;
+  GenSec_ops_const_108;
+  GenSec_ops_const_109;
+  GenSec_ops_const_110;
+  GenSec_ops_const_111;
+  GenSec_ops_const_112;
+  GenSec_ops_const_113;
+  GenSec_ops_const_114;
+  GenSec_ops_const_115;
+  GenSec_ops_const_116;
+  GenSec_ops_const_117;
+  GenSec_ops_const_118;
+  GenSec_ops_const_119;
+  GenSec_ops_const_120;
+  GenSec_ops_const_121;
+  GenSec_ops_const_122;
+  GenSec_ops_const_123;
+  GenSec_ops_const_124;
   GenSec_ops_const_125;
+  GenSec_ops_const_126;
+  GenSec_ops_const_127;
+  GenSec_ops_const_128;
+  GenSec_ops_const_129;
+  GenSec_ops_const_130;
+  GenSec_ops_const_131;
+  GenSec_ops_const_132;
+  GenSec_ops_const_133;
+  GenSec_ops_const_134;
+  GenSec_ops_const_135;
+  GenSec_ops_const_136;
+  GenSec_ops_const_137;
+  GenSec_ops_const_138;
+  GenSec_ops_const_139;
+  GenSec_ops_const_140;
+  GenSec_ops_const_141;
+  GenSec_ops_const_142;
+  GenSec_ops_const_143;
+  GenSec_ops_const_144;
+  GenSec_ops_const_145;
+  GenSec_ops_const_146;
+  GenSec_ops_const_147;
+  GenSec_ops_const_148;
+  GenSec_ops_const_149;
   GenSec_ops_const_150;
+  GenSec_ops_const_151;
+  GenSec_ops_const_152;
+  GenSec_ops_const_153;
+  GenSec_ops_const_154;
+  GenSec_ops_const_155;
+  GenSec_ops_const_156;
+  GenSec_ops_const_157;
+  GenSec_ops_const_158;
+  GenSec_ops_const_159;
+  GenSec_ops_const_160;
+  GenSec_ops_const_161;
+  GenSec_ops_const_162;
+  GenSec_ops_const_163;
+  GenSec_ops_const_164;
+  GenSec_ops_const_165;
+  GenSec_ops_const_166;
+  GenSec_ops_const_167;
+  GenSec_ops_const_168;
+  GenSec_ops_const_169;
+  GenSec_ops_const_170;
+  GenSec_ops_const_171;
+  GenSec_ops_const_172;
+  GenSec_ops_const_173;
+  GenSec_ops_const_174;
   GenSec_ops_const_175;
+  GenSec_ops_const_176;
+  GenSec_ops_const_177;
+  GenSec_ops_const_178;
+  GenSec_ops_const_179;
+  GenSec_ops_const_180;
+  GenSec_ops_const_181;
+  GenSec_ops_const_182;
+  GenSec_ops_const_183;
+  GenSec_ops_const_184;
+  GenSec_ops_const_185;
+  GenSec_ops_const_186;
+  GenSec_ops_const_187;
+  GenSec_ops_const_188;
+  GenSec_ops_const_189;
+  GenSec_ops_const_190;
+  GenSec_ops_const_191;
+  GenSec_ops_const_192;
+  GenSec_ops_const_193;
+  GenSec_ops_const_194;
+  GenSec_ops_const_195;
+  GenSec_ops_const_196;
+  GenSec_ops_const_197;
+  GenSec_ops_const_198;
+  GenSec_ops_const_199;
   GenSec_ops_const_200;
-  GenSec_ops_const_225;
-  GenSec_ops_const_250;
-  GenSec_ops_const_275;
-  GenSec_ops_const_300;
-  GenSec_ops_const_325;
-  GenSec_ops_const_350;
-  GenSec_ops_const_375;
-  GenSec_ops_const_400;
-  GenSec_ops_const_425;
-  GenSec_ops_const_450;
-  GenSec_ops_const_475;
-  GenSec_ops_const_500;
-  GenSec_ops_const_525;
-  GenSec_ops_const_550;
-  GenSec_ops_const_575;
-  GenSec_ops_const_600;
-  GenSec_ops_const_625;
-  GenSec_ops_const_650;
-  GenSec_ops_const_675;
-  GenSec_ops_const_700;
-  GenSec_ops_const_725;
-  GenSec_ops_const_750;
-  GenSec_ops_const_775;
-  GenSec_ops_const_800;
-  GenSec_ops_const_825;
-  GenSec_ops_const_850;
-  GenSec_ops_const_875;
-  GenSec_ops_const_900;
-  GenSec_ops_const_925;
-  GenSec_ops_const_950;
-  GenSec_ops_const_975;
-  GenSec_ops_const_1000;
-  GenSec_ops_const_1025;
-  GenSec_ops_const_1050;
-  GenSec_ops_const_1075;
-  GenSec_ops_const_1100;
-  GenSec_ops_const_1125;
-  GenSec_ops_const_1150;
-  GenSec_ops_const_1175;
-  GenSec_ops_const_1200;
-  GenSec_ops_const_1225;
-  GenSec_ops_const_1250;
-  GenSec_ops_const_1275;
-  GenSec_ops_const_1300;
-  GenSec_ops_const_1325;
-  GenSec_ops_const_1350;
-  GenSec_ops_const_1375;
-  GenSec_ops_const_1400;
-  GenSec_ops_const_1425;
-  GenSec_ops_const_1450;
-  GenSec_ops_const_1475;
-  GenSec_ops_const_1500;
-  GenSec_ops_const_1525;
-  GenSec_ops_const_1550;
-  GenSec_ops_const_1575;
-  GenSec_ops_const_1600;
-  GenSec_ops_const_1625;
-  GenSec_ops_const_1650;
-  GenSec_ops_const_1675;
-  GenSec_ops_const_1700;
-  GenSec_ops_const_1725;
-  GenSec_ops_const_1750;
-  GenSec_ops_const_1775;
-  GenSec_ops_const_1800;
-  GenSec_ops_const_1825;
-  GenSec_ops_const_1850;
-  GenSec_ops_const_1875;
-  GenSec_ops_const_1900;
-  GenSec_ops_const_1925;
-  GenSec_ops_const_1950;
-  GenSec_ops_const_1975;
-  GenSec_ops_const_2000;
-  GenSec_ops_const_2025;
-  GenSec_ops_const_2050;
-  GenSec_ops_const_2075;
-  GenSec_ops_const_2100;
-  GenSec_ops_const_2125;
-  GenSec_ops_const_2150;
-  GenSec_ops_const_2175;
-  GenSec_ops_const_2200;
-  GenSec_ops_const_2225;
-  GenSec_ops_const_2250;
-  GenSec_ops_const_2275;
-  GenSec_ops_const_2300;
-  GenSec_ops_const_2325;
-  GenSec_ops_const_2350;
-  GenSec_ops_const_2375;
-  GenSec_ops_const_2400;
-  GenSec_ops_const_2425;
-  GenSec_ops_const_2450;
-  GenSec_ops_const_2475;
-  GenSec_ops_const_2500;
-  GenSec_ops_const_2525;
-  GenSec_ops_const_2550;
-  GenSec_ops_const_2575;
-  GenSec_ops_const_2600;
-  GenSec_ops_const_2625;
-  GenSec_ops_const_2650;
-  GenSec_ops_const_2675;
-  GenSec_ops_const_2700;
-  GenSec_ops_const_2725;
-  GenSec_ops_const_2750;
-  GenSec_ops_const_2775;
-  GenSec_ops_const_2800;
-  GenSec_ops_const_2825;
-  GenSec_ops_const_2850;
-  GenSec_ops_const_2875;
-  GenSec_ops_const_2900;
-  GenSec_ops_const_2925;
-  GenSec_ops_const_2950;
-  GenSec_ops_const_2975;
-  GenSec_ops_const_3000;
-  GenSec_ops_const_3025;
-  GenSec_ops_const_3050;
-  GenSec_ops_const_3075;
-  GenSec_ops_const_3100;
-  GenSec_ops_const_3125;
-  GenSec_ops_const_3150;
-  GenSec_ops_const_3175;
-  GenSec_ops_const_3200;
-  GenSec_ops_const_3225;
-  GenSec_ops_const_3250;
-  GenSec_ops_const_3275;
-  GenSec_ops_const_3300;
-  GenSec_ops_const_3325;
-  GenSec_ops_const_3350;
-  GenSec_ops_const_3375;
-  GenSec_ops_const_3400;
-  GenSec_ops_const_3425;
-  GenSec_ops_const_3450;
-  GenSec_ops_const_3475;
-  GenSec_ops_const_3500;
-  GenSec_ops_const_3525;
-  GenSec_ops_const_3550;
-  GenSec_ops_const_3575;
-  GenSec_ops_const_3600;
-  GenSec_ops_const_3625;
-  GenSec_ops_const_3650;
-  GenSec_ops_const_3675;
-  GenSec_ops_const_3700;
-  GenSec_ops_const_3725;
-  GenSec_ops_const_3750;
-  GenSec_ops_const_3775;
-  GenSec_ops_const_3800;
-  GenSec_ops_const_3825;
-  GenSec_ops_const_3850;
-  GenSec_ops_const_3875;
-  GenSec_ops_const_3900;
-  GenSec_ops_const_3925;
-  GenSec_ops_const_3950;
-  GenSec_ops_const_3975;
-  GenSec_ops_const_4000;
-  GenSec_ops_const_4025;
-  GenSec_ops_const_4050;
-  GenSec_ops_const_4075;
-  GenSec_ops_const_4100;
-  GenSec_ops_const_4125;
-  GenSec_ops_const_4150;
-  GenSec_ops_const_4175;
-  GenSec_ops_const_4200;
-  GenSec_ops_const_4225;
-  GenSec_ops_const_4250;
-  GenSec_ops_const_4275;
-  GenSec_ops_const_4300;
-  GenSec_ops_const_4325;
-  GenSec_ops_const_4350;
-  GenSec_ops_const_4375;
-  GenSec_ops_const_4400;
-  GenSec_ops_const_4425;
-  GenSec_ops_const_4450;
-  GenSec_ops_const_4475;
-  GenSec_ops_const_4500;
-  GenSec_ops_const_4525;
-  GenSec_ops_const_4550;
-  GenSec_ops_const_4575;
-  GenSec_ops_const_4600;
-  GenSec_ops_const_4625;
-  GenSec_ops_const_4650;
-  GenSec_ops_const_4675;
-  GenSec_ops_const_4700;
-  GenSec_ops_const_4725;
-  GenSec_ops_const_4750;
-  GenSec_ops_const_4775;
-  GenSec_ops_const_4800;
-  GenSec_ops_const_4825;
-  GenSec_ops_const_4850;
-  GenSec_ops_const_4875;
-  GenSec_ops_const_4900;
-  GenSec_ops_const_4925;
-  GenSec_ops_const_4950;
-  GenSec_ops_const_4975;
-  GenSec_ops_const_5000;
-  GenSec_ops_const_5025;
-  GenSec_ops_const_5050;
-  GenSec_ops_const_5075;
-  GenSec_ops_const_5100;
-  GenSec_ops_const_5125;
-  GenSec_ops_const_5150;
-  GenSec_ops_const_5175;
-  GenSec_ops_const_5200;
+  GenSec_ops_const_201;
+  GenSec_ops_const_202;
+  GenSec_ops_const_203;
+  GenSec_ops_const_204;
+  GenSec_ops_const_205;
+  GenSec_ops_const_206;
+  GenSec_ops_const_207;
+  GenSec_ops_const_208;
 end;

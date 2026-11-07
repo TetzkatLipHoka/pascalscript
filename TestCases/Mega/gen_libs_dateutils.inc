@@ -1484,15 +1484,8 @@ begin
     't.Date := 693596; t.Time := 43200000; RF(TimeStampToDateTime(t)); t.Date := 739000; t.Time := 0; RF(TimeStampToDateTime(t)); t.Date := 0; try RF(TimeStampToDateTime(t)); except RN(' + '''exc''); end;' +
     #10 + 'end.', '2.5,45406,exc');
 {$ENDIF}
-{$IFDEF LIB_64}
 {$IFNDEF LIBG_c00d50fd}
   {$IFDEF LIBG_7e9bf6a4}K('BUG: Win64 before 10.3 takes a const record of 8 bytes by value, the Rtti.Invoke path passes its address'); {$ENDIF} T('f.TimeStampToMSecs', 'var t: TTimeStamp;' + #10 + 'begin' + #10 + 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(''exc''); end;' + #10 + 'end.', '86400005,exc');
-{$ENDIF}
-{$ENDIF}
-{$IFNDEF LIB_64}
-{$IFDEF LIB_HEAPWRITE}
-  K('BUG: uPSC_dateutils registers Comp as an Int64, Win32 returns a Comp on the FPU stack: the value is garbage and the stack grows'); T('f.TimeStampToMSecs(Win32)', 'var t: TTimeStamp;' + #10 + 'begin' + #10 + 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(''exc''); end;' + #10 + 'end.', '86400005,exc');
-{$ENDIF}
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 {$IFNDEF LIBG_14344584}
@@ -1510,6 +1503,9 @@ begin
 {$ENDIF}
   T('c.HoursPerDay', 'begin' + #10 + 'RI(HoursPerDay);' + #10 + 'end.', '24');
   T('c.MinsPerHour', 'begin' + #10 + 'RI(MinsPerHour);' + #10 + 'end.', '60');
+end;
+procedure GenSec_libs_dateutils_30;
+begin
   T('c.SecsPerMin', 'begin' + #10 + 'RI(SecsPerMin);' + #10 + 'end.', '60');
   T('c.MSecsPerSec', 'begin' + #10 + 'RI(MSecsPerSec);' + #10 + 'end.', '1000');
   T('c.MinsPerDay', 'begin' + #10 + 'RI(MinsPerDay);' + #10 + 'end.', '1440');
@@ -1523,9 +1519,6 @@ begin
   T('c.YearsPerCentury', 'begin' + #10 + 'RI(YearsPerCentury);' + #10 + 'end.', '100');
   T('c.YearsPerMillennium', 'begin' + #10 + 'RI(YearsPerMillennium);' + #10 + 'end.', '1000');
   T('c.DayMonday', 'begin' + #10 + 'RI(DayMonday);' + #10 + 'end.', '1');
-end;
-procedure GenSec_libs_dateutils_30;
-begin
   T('c.DayTuesday', 'begin' + #10 + 'RI(DayTuesday);' + #10 + 'end.', '2');
   T('c.DayWednesday', 'begin' + #10 + 'RI(DayWednesday);' + #10 + 'end.', '3');
   T('c.DayThursday', 'begin' + #10 + 'RI(DayThursday);' + #10 + 'end.', '4');
@@ -1548,6 +1541,9 @@ begin
 {$IFDEF LIB_CV28}
   T('c.MonthMarch', 'begin' + #10 + 'RI(MonthMarch);' + #10 + 'end.', '3');
 {$ENDIF}
+end;
+procedure GenSec_libs_dateutils_31;
+begin
 {$IFDEF LIB_CV28}
   T('c.MonthApril', 'begin' + #10 + 'RI(MonthApril);' + #10 + 'end.', '4');
 {$ENDIF}
@@ -1607,6 +1603,9 @@ begin
 {$IFDEF LIB_CV28}
   T('t.TDate', 'var d: TDate;' + #10 + 'begin' + #10 + 'd := 1.5; RF(d);' + #10 + 'end.', '1.5');
 {$ENDIF}
+end;
+procedure GenSec_libs_dateutils_32;
+begin
 {$IFDEF LIB_CV28}
   T('t.TTime', 'var d: TTime;' + #10 + 'begin' + #10 + 'd := 0.5; RF(d);' + #10 + 'end.', '0.5');
 {$ENDIF}
@@ -1648,4 +1647,6 @@ begin
   GenSec_libs_dateutils_28;
   GenSec_libs_dateutils_29;
   GenSec_libs_dateutils_30;
+  GenSec_libs_dateutils_31;
+  GenSec_libs_dateutils_32;
 end;

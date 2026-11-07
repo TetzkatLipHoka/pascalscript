@@ -160,7 +160,12 @@ begin
   end
   else if (N = 'CLASSES') then
   begin
-    if Comp <> nil then SIRegister_Classes(Comp, True);
+    if Comp <> nil then
+    begin
+      if Comp.FindClass('TPersistent') = nil then
+        SIRegister_Std(Comp);
+      SIRegister_Classes(Comp, True);
+    end;
   end
   {$IFDEF PS_STDLIB_VCL}
   else if (N = 'GRAPHICS') then

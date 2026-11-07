@@ -28,7 +28,7 @@ begin
   T('var Byte to UnicodeString', 'var a: Byte; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := 1; b := a; RS(b); a := 255; b := a; RS(b); a := 7; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Byte to PChar', 'var a: Byte; b: PChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RS(b); a := 255; b := a; RS(b); a := 7; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
 end;
-procedure GenSec_ops_assign_25;
+procedure GenSec_ops_assign_1;
 begin
   T('var Byte to PAnsiChar', 'var a: Byte; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RA(b); a := 255; b := a; RA(b); a := 7; b := a; RA(b); a := 65; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Byte to PWideChar', 'var a: Byte; b: PWideChar;' + #10 + 'begin' + #10 + 'a := 1; b := a; RW(b); a := 255; b := a; RW(b); a := 7; b := a; RW(b); a := 65; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
@@ -65,12 +65,12 @@ begin
   T('var ShortInt to ByteBool', 'var a: ShortInt; b: ByteBool;' + #10 + 'begin' + #10 + 'a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);' + #10 + 'end.', 'T,T,T');
   T('var ShortInt to WordBool', 'var a: ShortInt; b: WordBool;' + #10 + 'begin' + #10 + 'a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);' + #10 + 'end.', 'T,T,T');
 end;
-procedure GenSec_ops_assign_50;
+procedure GenSec_ops_assign_2;
 begin
   T('var ShortInt to LongBool', 'var a: ShortInt; b: LongBool;' + #10 + 'begin' + #10 + 'a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);' + #10 + 'end.', 'T,T,T');
-  T('var ShortInt to Char', 'var a: ShortInt; b: Char;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
+  T('var ShortInt to Char', 'var a: ShortInt; b: Char;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '65408,127,65533');
   T('var ShortInt to AnsiChar', 'var a: ShortInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
-  T('var ShortInt to WideChar', 'var a: ShortInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
+  T('var ShortInt to WideChar', 'var a: ShortInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '65408,127,65533');
   T('var ShortInt to string', 'var a: ShortInt; b: string;' + #10 + 'begin' + #10 + 'a := -128; b := a; RS(b); a := 127; b := a; RS(b); a := -3; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ShortInt to AnsiString', 'var a: ShortInt; b: AnsiString;' + #10 + 'begin' + #10 + 'a := -128; b := a; RA(b); a := 127; b := a; RA(b); a := -3; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ShortInt to WideString', 'var a: ShortInt; b: WideString;' + #10 + 'begin' + #10 + 'a := -128; b := a; RW(b); a := 127; b := a; RW(b); a := -3; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -99,7 +99,7 @@ begin
   T('var Word to Integer', 'var a: Word; b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(b); a := 65535; b := a; RI(b); a := 300; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '1,65535,300,65');
   T('var Word to Int64', 'var a: Word; b: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(b); a := 65535; b := a; RI(b); a := 300; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '1,65535,300,65');
 end;
-procedure GenSec_ops_assign_75;
+procedure GenSec_ops_assign_3;
 begin
   T('var Word to UInt64', 'var a: Word; b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := a; RU(b); a := 65535; b := a; RU(b); a := 300; b := a; RU(b); a := 65; b := a; RU(b);' + #10 + 'end.', '1,65535,300,65');
   T('var Word to NativeInt', 'var a: Word; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := a; RI(b); a := 65535; b := a; RI(b); a := 300; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '1,65535,300,65');
@@ -135,7 +135,7 @@ begin
   T('var Word to TR', 'type TR = record x: Integer; s: string; end; var a: Word; b: TR;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RI(b.x); RS(b.s); a := 65535; b := a; RI(b.x); RS(b.s); a := 300; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
 end;
-procedure GenSec_ops_assign_100;
+procedure GenSec_ops_assign_4;
 begin
   T('var Word to TA', 'type TA = array of Integer; var a: Word; b: TA;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RI(Length(b)); RI(b[0]); a := 65535; b := a; RI(Length(b)); RI(b[0]); a := 300; b := a; RI(Length(b)); RI(b[0]); a := 65; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
@@ -167,7 +167,7 @@ begin
   T('var SmallInt to AnsiString', 'var a: SmallInt; b: AnsiString;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RA(b); a := 32767; b := a; RA(b); a := -300; b := a; RA(b); a := 65; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('var SmallInt to WideString', 'var a: SmallInt; b: WideString;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RW(b); a := 32767; b := a; RW(b); a := -300; b := a; RW(b); a := 65; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
 end;
-procedure GenSec_ops_assign_125;
+procedure GenSec_ops_assign_5;
 begin
   T('var SmallInt to UnicodeString', 'var a: SmallInt; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RS(b); a := 32767; b := a; RS(b); a := -300; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('var SmallInt to PChar', 'var a: SmallInt; b: PChar;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RS(b); a := 32767; b := a; RS(b); a := -300; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -203,7 +203,7 @@ begin
   T('var Cardinal to Currency', 'var a: Cardinal; b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a; RF(b); a := 4294967295; b := a; RF(b); a := 100000; b := a; RF(b); a := 65; b := a; RF(b);' + #10 + 'end.', '1,4294967295,100000,65');
   T('var Cardinal to Boolean', 'var a: Cardinal; b: Boolean;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b); a := 4294967295; b := a; RB(b); a := 100000; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'T,T,T,T');
 end;
-procedure GenSec_ops_assign_150;
+procedure GenSec_ops_assign_6;
 begin
   T('var Cardinal to ByteBool', 'var a: Cardinal; b: ByteBool;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b); a := 4294967295; b := a; RB(b); a := 100000; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'T,T,T,T');
   T('var Cardinal to WordBool', 'var a: Cardinal; b: WordBool;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b); a := 4294967295; b := a; RB(b); a := 100000; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'T,T,T,T');
@@ -241,7 +241,7 @@ begin
   T('var Integer to SmallInt', 'var a: Integer; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '0,-1,31072,65');
   T('var Integer to Cardinal', 'var a: Integer; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '2147483648,2147483647,4294867296,65');
 end;
-procedure GenSec_ops_assign_175;
+procedure GenSec_ops_assign_7;
 begin
   T('var Integer to Integer', 'var a: Integer; b: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '-2147483648,2147483647,-100000,65');
   T('var Integer to Int64', 'var a: Integer; b: Int64;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '-2147483648,2147483647,-100000,65');
@@ -281,7 +281,7 @@ begin
     'a := -2147483648; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 2147483647; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := -100000; b := a; RB(e0 in b); RB(e1 in b); RB(' +
     'e2 in b); a := 65; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
 end;
-procedure GenSec_ops_assign_200;
+procedure GenSec_ops_assign_8;
 begin
   T('var Integer to Pointer', 'var a: Integer; b: Pointer;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RB(b = nil); a := 2147483647; b := a; RB(b = nil); a := -100000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 +
     'end.', '#C:ecTypeMismatch@3:37');
@@ -338,7 +338,7 @@ begin
   T('var Int64 to string', 'var a: Int64; b: string;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; b := a; RS(b); a := 9223372036854775807; b := a; RS(b); a := 5000000000; b := a; RS(b); a := 65; b := a; RS(b);' + #10 +
     'end.', '#C:ecTypeMismatch@3:34');
 end;
-procedure GenSec_ops_assign_225;
+procedure GenSec_ops_assign_9;
 begin
   T('var Int64 to AnsiString', 'var a: Int64; b: AnsiString;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; b := a; RA(b); a := 9223372036854775807; b := a; RA(b); a := 5000000000; b := a; RA(b); a := 65; b := a; RA(b);' + #10 +
     'end.', '#C:ecTypeMismatch@3:34');
@@ -456,7 +456,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 end;
-procedure GenSec_ops_assign_250;
+procedure GenSec_ops_assign_10;
 begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -605,7 +605,7 @@ begin
   T('var NativeInt to ShortInt', 'var a: NativeInt; b: ShortInt;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '0,-1,96,65');
   T('var NativeInt to Word', 'var a: NativeInt; b: Word;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '0,65535,31072,65');
 end;
-procedure GenSec_ops_assign_275;
+procedure GenSec_ops_assign_11;
 begin
   T('var NativeInt to SmallInt', 'var a: NativeInt; b: SmallInt;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '0,-1,31072,65');
   T('var NativeInt to Cardinal', 'var a: NativeInt; b: Cardinal;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RI(b); a := 2147483647; b := a; RI(b); a := -100000; b := a; RI(b); a := 65; b := a; RI(b);' + #10 + 'end.', '2147483648,2147483647,4294867296,65');
@@ -642,7 +642,7 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: NativeInt; b: Variant;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := a; RV(b); a := 2147483647; b := a; RV(b); a := -100000; b := a; RV(b); a := 65; b := a; RV(b);' + #10 + 'end.', '-2147483648,2147483647,-100000,65');
 end;
-procedure GenSec_ops_assign_300;
+procedure GenSec_ops_assign_12;
 begin
   T('var NativeInt to TE', 'type TE = (e0, e1, e2); var a: NativeInt; b: TE;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '0,255,96,65');
@@ -678,7 +678,7 @@ begin
   T('var Single to Char', 'var a: Single; b: Char;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(Ord(b)); a := -2.25; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b)); a := 0; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Single to AnsiChar', 'var a: Single; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(Ord(b)); a := -2.25; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b)); a := 0; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
-procedure GenSec_ops_assign_325;
+procedure GenSec_ops_assign_13;
 begin
   T('var Single to WideChar', 'var a: Single; b: WideChar;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(Ord(b)); a := -2.25; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b)); a := 0; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Single to string', 'var a: Single; b: string;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RS(b); a := -2.25; b := a; RS(b); a := 65; b := a; RS(b); a := 0; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -714,7 +714,7 @@ begin
   T('var Double to NativeInt', 'var a: Double; b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(b); a := -2.25; b := a; RI(b); a := 65; b := a; RI(b); a := 0; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Double to Single', 'var a: Double; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b); a := 65; b := a; RF(b); a := 0; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25,65,0');
 end;
-procedure GenSec_ops_assign_350;
+procedure GenSec_ops_assign_14;
 begin
   T('var Double to Double', 'var a: Double; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b); a := 65; b := a; RF(b); a := 0; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25,65,0');
   T('var Double to Extended', 'var a: Double; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b); a := 65; b := a; RF(b); a := 0; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25,65,0');
@@ -750,7 +750,7 @@ begin
     'a := 1.5; b := a; RI(b[0]); RI(b[1]); a := -2.25; b := a; RI(b[0]); RI(b[1]); a := 65; b := a; RI(b[0]); RI(b[1]); a := 0; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Extended to Byte', 'var a: Extended; b: Byte;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(b); a := -2.25; b := a; RI(b); a := 65; b := a; RI(b); a := 0; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
-procedure GenSec_ops_assign_375;
+procedure GenSec_ops_assign_15;
 begin
   T('var Extended to ShortInt', 'var a: Extended; b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(b); a := -2.25; b := a; RI(b); a := 65; b := a; RI(b); a := 0; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Extended to Word', 'var a: Extended; b: Word;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(b); a := -2.25; b := a; RI(b); a := 65; b := a; RI(b); a := 0; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -778,7 +778,7 @@ begin
   T('var Extended to PChar', 'var a: Extended; b: PChar;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RS(b); a := -2.25; b := a; RS(b); a := 65; b := a; RS(b); a := 0; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Extended to PAnsiChar', 'var a: Extended; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RA(b); a := -2.25; b := a; RA(b); a := 65; b := a; RA(b); a := 0; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
-procedure GenSec_ops_assign_400;
+procedure GenSec_ops_assign_16;
 begin
   T('var Extended to PWideChar', 'var a: Extended; b: PWideChar;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RW(b); a := -2.25; b := a; RW(b); a := 65; b := a; RW(b); a := 0; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Extended to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -814,7 +814,7 @@ begin
   T('var Currency to WordBool', 'var a: Currency; b: WordBool;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RB(b); a := -2.25; b := a; RB(b); a := 65; b := a; RB(b); a := 0; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Currency to LongBool', 'var a: Currency; b: LongBool;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RB(b); a := -2.25; b := a; RB(b); a := 65; b := a; RB(b); a := 0; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
-procedure GenSec_ops_assign_425;
+procedure GenSec_ops_assign_17;
 begin
   T('var Currency to Char', 'var a: Currency; b: Char;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(Ord(b)); a := -2.25; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b)); a := 0; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Currency to AnsiChar', 'var a: Currency; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RI(Ord(b)); a := -2.25; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b)); a := 0; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -850,7 +850,7 @@ begin
   T('var Boolean to Int64', 'var a: Boolean; b: Int64;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b); a := False; b := a; RI(b);' + #10 + 'end.', '1,0');
   T('var Boolean to UInt64', 'var a: Boolean; b: UInt64;' + #10 + 'begin' + #10 + 'a := True; b := a; RU(b); a := False; b := a; RU(b);' + #10 + 'end.', '1,0');
 end;
-procedure GenSec_ops_assign_450;
+procedure GenSec_ops_assign_18;
 begin
   T('var Boolean to NativeInt', 'var a: Boolean; b: NativeInt;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b); a := False; b := a; RI(b);' + #10 + 'end.', '1,0');
   T('var Boolean to Single', 'var a: Boolean; b: Single;' + #10 + 'begin' + #10 + 'a := True; b := a; RF(b); a := False; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -881,7 +881,7 @@ begin
   T('var Boolean to TR', 'type TR = record x: Integer; s: string; end; var a: Boolean; b: TR;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b.x); RS(b.s); a := False; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var Boolean to TA', 'type TA = array of Integer; var a: Boolean; b: TA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Length(b)); RI(b[0]); a := False; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
-procedure GenSec_ops_assign_475;
+procedure GenSec_ops_assign_19;
 begin
   T('var Boolean to TSA', 'type TSA = array[0..1] of Integer; var a: Boolean; b: TSA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b[0]); RI(b[1]); a := False; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to Byte', 'var a: ByteBool; b: Byte;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b); a := False; b := a; RI(b);' + #10 + 'end.', '1,0');
@@ -909,7 +909,7 @@ begin
   T('var ByteBool to WideString', 'var a: ByteBool; b: WideString;' + #10 + 'begin' + #10 + 'a := True; b := a; RW(b); a := False; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to UnicodeString', 'var a: ByteBool; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := True; b := a; RS(b); a := False; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
-procedure GenSec_ops_assign_500;
+procedure GenSec_ops_assign_20;
 begin
   T('var ByteBool to PChar', 'var a: ByteBool; b: PChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RS(b); a := False; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to PAnsiChar', 'var a: ByteBool; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := True; b := a; RA(b); a := False; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -940,7 +940,7 @@ begin
   T('var WordBool to Boolean', 'var a: WordBool; b: Boolean;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b); a := False; b := a; RB(b);' + #10 + 'end.', 'T,F');
   T('var WordBool to ByteBool', 'var a: WordBool; b: ByteBool;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b); a := False; b := a; RB(b);' + #10 + 'end.', 'T,F');
 end;
-procedure GenSec_ops_assign_525;
+procedure GenSec_ops_assign_21;
 begin
   T('var WordBool to WordBool', 'var a: WordBool; b: WordBool;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b); a := False; b := a; RB(b);' + #10 + 'end.', 'T,F');
   T('var WordBool to LongBool', 'var a: WordBool; b: LongBool;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b); a := False; b := a; RB(b);' + #10 + 'end.', 'T,F');
@@ -971,7 +971,7 @@ begin
   T('var LongBool to Cardinal', 'var a: LongBool; b: Cardinal;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b); a := False; b := a; RI(b);' + #10 + 'end.', '1,0');
   T('var LongBool to Integer', 'var a: LongBool; b: Integer;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b); a := False; b := a; RI(b);' + #10 + 'end.', '1,0');
 end;
-procedure GenSec_ops_assign_550;
+procedure GenSec_ops_assign_22;
 begin
   T('var LongBool to Int64', 'var a: LongBool; b: Int64;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b); a := False; b := a; RI(b);' + #10 + 'end.', '1,0');
   T('var LongBool to UInt64', 'var a: LongBool; b: UInt64;' + #10 + 'begin' + #10 + 'a := True; b := a; RU(b); a := False; b := a; RU(b);' + #10 + 'end.', '1,0');
@@ -1002,7 +1002,7 @@ begin
     'a := True; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := False; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var LongBool to Pointer', 'var a: LongBool; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
 end;
-procedure GenSec_ops_assign_575;
+procedure GenSec_ops_assign_23;
 begin
   T('var LongBool to TR', 'type TR = record x: Integer; s: string; end; var a: LongBool; b: TR;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b.x); RS(b.s); a := False; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var LongBool to TA', 'type TA = array of Integer; var a: LongBool; b: TA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Length(b)); RI(b[0]); a := False; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1030,7 +1030,7 @@ begin
   T('var Char to string', 'var a: Char; b: string;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RS(b); a := #122; b := a; RS(b);' + #10 + 'end.', 'A,z');
   T('var Char to AnsiString', 'var a: Char; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RA(b); a := #122; b := a; RA(b);' + #10 + 'end.', 'a:A,a:z');
 end;
-procedure GenSec_ops_assign_600;
+procedure GenSec_ops_assign_24;
 begin
   T('var Char to WideString', 'var a: Char; b: WideString;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RW(b); a := #122; b := a; RW(b);' + #10 + 'end.', 'w:A,w:z');
   T('var Char to UnicodeString', 'var a: Char; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RS(b); a := #122; b := a; RS(b);' + #10 + 'end.', 'A,z');
@@ -1061,7 +1061,7 @@ begin
   T('var AnsiChar to Extended', 'var a: AnsiChar; b: Extended;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RF(b); a := #122; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var AnsiChar to Currency', 'var a: AnsiChar; b: Currency;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RF(b); a := #122; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
-procedure GenSec_ops_assign_625;
+procedure GenSec_ops_assign_25;
 begin
   T('var AnsiChar to Boolean', 'var a: AnsiChar; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RB(b); a := #122; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var AnsiChar to ByteBool', 'var a: AnsiChar; b: ByteBool;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RB(b); a := #122; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -1092,7 +1092,7 @@ begin
   T('var WideChar to Word', 'var a: WideChar; b: Word;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RI(b); a := #122; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var WideChar to SmallInt', 'var a: WideChar; b: SmallInt;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RI(b); a := #122; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
-procedure GenSec_ops_assign_650;
+procedure GenSec_ops_assign_26;
 begin
   T('var WideChar to Cardinal', 'var a: WideChar; b: Cardinal;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RI(b); a := #122; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var WideChar to Integer', 'var a: WideChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RI(b); a := #122; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -1122,7 +1122,7 @@ begin
     'a := ''A''; b := a; RV(b); a := #122; b := a; RV(b);' + #10 + 'end.', 'A,z');
   T('var WideChar to TE', 'type TE = (e0, e1, e2); var a: WideChar; b: TE;' + #10 + 'begin' + #10 + 'a := ''A''; b := a; RI(Ord(b)); a := #122; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
-procedure GenSec_ops_assign_675;
+procedure GenSec_ops_assign_27;
 begin
   T('var WideChar to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: WideChar; b: TS;' + #10 + 'begin' + #10 +
     'a := ''A''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := #122; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -1151,7 +1151,7 @@ begin
   T('var string to AnsiChar', 'var a: string; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var string to WideChar', 'var a: string; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
-procedure GenSec_ops_assign_700;
+procedure GenSec_ops_assign_28;
 begin
   T('var string to string', 'var a: string; b: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RS(b); a := ''12''; b := a; RS(b); a := ''Z''; b := a; RS(b);' + #10 + 'end.', 'Ab,12,Z');
   T('var string to AnsiString', 'var a: string; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RA(b); a := ''12''; b := a; RA(b); a := ''Z''; b := a; RA(b);' + #10 + 'end.', 'a:Ab,a:12,a:Z');
@@ -1187,7 +1187,7 @@ begin
   T('var AnsiString to Single', 'var a: AnsiString; b: Single;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RF(b); a := ''12''; b := a; RF(b); a := ''Z''; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var AnsiString to Double', 'var a: AnsiString; b: Double;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RF(b); a := ''12''; b := a; RF(b); a := ''Z''; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
-procedure GenSec_ops_assign_725;
+procedure GenSec_ops_assign_29;
 begin
   T('var AnsiString to Extended', 'var a: AnsiString; b: Extended;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RF(b); a := ''12''; b := a; RF(b); a := ''Z''; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var AnsiString to Currency', 'var a: AnsiString; b: Currency;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RF(b); a := ''12''; b := a; RF(b); a := ''Z''; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1221,7 +1221,7 @@ begin
   T('var WideString to Byte', 'var a: WideString; b: Byte;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(b); a := ''12''; b := a; RI(b); a := ''Z''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WideString to ShortInt', 'var a: WideString; b: ShortInt;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(b); a := ''12''; b := a; RI(b); a := ''Z''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
-procedure GenSec_ops_assign_750;
+procedure GenSec_ops_assign_30;
 begin
   T('var WideString to Word', 'var a: WideString; b: Word;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(b); a := ''12''; b := a; RI(b); a := ''Z''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WideString to SmallInt', 'var a: WideString; b: SmallInt;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(b); a := ''12''; b := a; RI(b); a := ''Z''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1249,7 +1249,7 @@ begin
   T('var WideString to PAnsiChar', 'var a: WideString; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RA(b); a := ''12''; b := a; RA(b); a := ''Z''; b := a; RA(b);' + #10 + 'end.', 'a:Ab,a:12,a:Z');
   T('var WideString to PWideChar', 'var a: WideString; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RW(b); a := ''12''; b := a; RW(b); a := ''Z''; b := a; RW(b);' + #10 + 'end.', 'w:Ab,w:12,w:Z');
 end;
-procedure GenSec_ops_assign_775;
+procedure GenSec_ops_assign_31;
 begin
   T('var WideString to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: WideString; b: Variant;' + #10 + 'begin' + #10 +
@@ -1285,7 +1285,7 @@ begin
   T('var UnicodeString to Char', 'var a: UnicodeString; b: Char;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 {$ENDIF}
 end;
-procedure GenSec_ops_assign_800;
+procedure GenSec_ops_assign_32;
 begin
 {$IFDEF UNICODE}
   T('var UnicodeString to AnsiChar', 'var a: UnicodeString; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1321,7 +1321,7 @@ begin
   T('var PChar to UInt64', 'var a: PChar; b: UInt64;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RU(b); a := ''12''; b := a; RU(b); a := ''Z''; b := a; RU(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PChar to NativeInt', 'var a: PChar; b: NativeInt;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(b); a := ''12''; b := a; RI(b); a := ''Z''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
-procedure GenSec_ops_assign_825;
+procedure GenSec_ops_assign_33;
 begin
   T('var PChar to Single', 'var a: PChar; b: Single;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RF(b); a := ''12''; b := a; RF(b); a := ''Z''; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PChar to Double', 'var a: PChar; b: Double;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RF(b); a := ''12''; b := a; RF(b); a := ''Z''; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1357,7 +1357,7 @@ begin
   T('var PChar to TSA', 'type TSA = array[0..1] of Integer; var a: PChar; b: TSA;' + #10 + 'begin' + #10 +
     'a := ''Ab''; b := a; RI(b[0]); RI(b[1]); a := ''12''; b := a; RI(b[0]); RI(b[1]); a := ''Z''; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#R:ErTypeMismatch');
 end;
-procedure GenSec_ops_assign_850;
+procedure GenSec_ops_assign_34;
 begin
   T('var PAnsiChar to Byte', 'var a: PAnsiChar; b: Byte;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(b); a := ''12''; b := a; RI(b); a := ''Z''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PAnsiChar to ShortInt', 'var a: PAnsiChar; b: ShortInt;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(b); a := ''12''; b := a; RI(b); a := ''Z''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1385,7 +1385,7 @@ begin
   T('var PAnsiChar to UnicodeString', 'var a: PAnsiChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RS(b); a := ''12''; b := a; RS(b); a := ''Z''; b := a; RS(b);' + #10 + 'end.', 'Ab,12,Z');
   T('var PAnsiChar to PChar', 'var a: PAnsiChar; b: PChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RS(b); a := ''12''; b := a; RS(b); a := ''Z''; b := a; RS(b);' + #10 + 'end.', 'Ab,12,Z');
 end;
-procedure GenSec_ops_assign_875;
+procedure GenSec_ops_assign_35;
 begin
   T('var PAnsiChar to PAnsiChar', 'var a: PAnsiChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RA(b); a := ''12''; b := a; RA(b); a := ''Z''; b := a; RA(b);' + #10 + 'end.', 'a:Ab,a:12,a:Z');
   T('var PAnsiChar to PWideChar', 'var a: PAnsiChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RW(b); a := ''12''; b := a; RW(b); a := ''Z''; b := a; RW(b);' + #10 + 'end.', 'w:Ab,w:12,w:Z');
@@ -1419,7 +1419,7 @@ begin
   T('var PWideChar to ByteBool', 'var a: PWideChar; b: ByteBool;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b); a := ''12''; b := a; RB(b); a := ''Z''; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PWideChar to WordBool', 'var a: PWideChar; b: WordBool;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b); a := ''12''; b := a; RB(b); a := ''Z''; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
-procedure GenSec_ops_assign_900;
+procedure GenSec_ops_assign_36;
 begin
   T('var PWideChar to LongBool', 'var a: PWideChar; b: LongBool;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b); a := ''12''; b := a; RB(b); a := ''Z''; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PWideChar to Char', 'var a: PWideChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1453,7 +1453,7 @@ begin
   T('var Variant to Integer', 'var a: Variant; b: Integer;' + #10 + 'begin' + #10 + 'a := 65; b := a; RI(b); a := 1.5; b := a; RI(b); a := ''12''; b := a; RI(b); a := True; b := a; RI(b);' + #10 + 'end.', '65,2,12,-1');
   T('var Variant to Int64', 'var a: Variant; b: Int64;' + #10 + 'begin' + #10 + 'a := 65; b := a; RI(b); a := 1.5; b := a; RI(b); a := ''12''; b := a; RI(b); a := True; b := a; RI(b);' + #10 + 'end.', '65,2,12,-1');
 end;
-procedure GenSec_ops_assign_925;
+procedure GenSec_ops_assign_37;
 begin
 {$IFNDEF VER150}
   T('var Variant to UInt64', 'var a: Variant; b: UInt64;' + #10 + 'begin' + #10 + 'a := 65; b := a; RU(b); a := 1.5; b := a; RU(b); a := ''12''; b := a; RU(b); a := True; b := a; RU(b);' + #10 + 'end.', '65,2,12,18446744073709551615');
@@ -1489,7 +1489,7 @@ begin
   T('var Variant to TR', 'type TR = record x: Integer; s: string; end; var a: Variant; b: TR;' + #10 + 'begin' + #10 +
     'try a := 65; b := a; RI(b.x); RS(b.s); a := 1.5; b := a; RI(b.x); RS(b.s); a := ''12''; b := a; RI(b.x); RS(b.s); a := True; b := a; RI(b.x); RS(b.s); except RN(''err''); end;' + #10 + 'end.', 'err');
 end;
-procedure GenSec_ops_assign_950;
+procedure GenSec_ops_assign_38;
 begin
   T('var Variant to TA', 'type TA = array of Integer; var a: Variant; b: TA;' + #10 + 'begin' + #10 +
     'try a := 65; b := a; RI(Length(b)); RI(b[0]); a := 1.5; b := a; RI(Length(b)); RI(b[0]); a := ''12''; b := a; RI(Length(b)); RI(b[0]); a := True; b := a; RI(Length(b)); RI(b[0]); e' +
@@ -1521,7 +1521,7 @@ begin
   T('var TE to AnsiString', 'type TE = (e0, e1, e2); var a: TE; b: AnsiString;' + #10 + 'begin' + #10 + 'a := e1; b := a; RA(b); a := e2; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
   T('var TE to WideString', 'type TE = (e0, e1, e2); var a: TE; b: WideString;' + #10 + 'begin' + #10 + 'a := e1; b := a; RW(b); a := e2; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
 end;
-procedure GenSec_ops_assign_975;
+procedure GenSec_ops_assign_39;
 begin
   T('var TE to UnicodeString', 'type TE = (e0, e1, e2); var a: TE; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := e1; b := a; RS(b); a := e2; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
   T('var TE to PChar', 'type TE = (e0, e1, e2); var a: TE; b: PChar;' + #10 + 'begin' + #10 + 'a := e1; b := a; RS(b); a := e2; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
@@ -1552,7 +1552,7 @@ begin
   T('var TS to Currency', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Currency;' + #10 + 'begin' + #10 + 'a := [e0, e2]; b := a; RF(b); a := []; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('var TS to Boolean', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: Boolean;' + #10 + 'begin' + #10 + 'a := [e0, e2]; b := a; RB(b); a := []; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
 end;
-procedure GenSec_ops_assign_1000;
+procedure GenSec_ops_assign_40;
 begin
   T('var TS to ByteBool', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: ByteBool;' + #10 + 'begin' + #10 + 'a := [e0, e2]; b := a; RB(b); a := []; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('var TS to WordBool', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; b: WordBool;' + #10 + 'begin' + #10 + 'a := [e0, e2]; b := a; RB(b); a := []; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
@@ -1586,7 +1586,7 @@ begin
   T('var Pointer to SmallInt', 'var a: Pointer; b: SmallInt;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('var Pointer to Cardinal', 'var a: Pointer; b: Cardinal;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
 end;
-procedure GenSec_ops_assign_1025;
+procedure GenSec_ops_assign_41;
 begin
   T('var Pointer to Integer', 'var a: Pointer; b: Integer;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('var Pointer to Int64', 'var a: Pointer; b: Int64;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -1616,7 +1616,7 @@ begin
   T('var Pointer to TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('var Pointer to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Pointer; b: TS;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
 end;
-procedure GenSec_ops_assign_1050;
+procedure GenSec_ops_assign_42;
 begin
   T('var Pointer to Pointer', 'var a: Pointer; b: Pointer;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('var Pointer to TR', 'type TR = record x: Integer; s: string; end; var a: Pointer; b: TR;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
@@ -1644,7 +1644,7 @@ begin
   T('var TR to WideChar', 'type TR = record x: Integer; s: string; end; var a: TR; b: WideChar;' + #10 + 'begin' + #10 + 'a.x := 5; a.s := ''q''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('var TR to string', 'type TR = record x: Integer; s: string; end; var a: TR; b: string;' + #10 + 'begin' + #10 + 'a.x := 5; a.s := ''q''; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
 end;
-procedure GenSec_ops_assign_1075;
+procedure GenSec_ops_assign_43;
 begin
   T('var TR to AnsiString', 'type TR = record x: Integer; s: string; end; var a: TR; b: AnsiString;' + #10 + 'begin' + #10 + 'a.x := 5; a.s := ''q''; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('var TR to WideString', 'type TR = record x: Integer; s: string; end; var a: TR; b: WideString;' + #10 + 'begin' + #10 + 'a.x := 5; a.s := ''q''; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -1675,7 +1675,7 @@ begin
   T('var TA to Double', 'type TA = array of Integer; var a: TA; b: Double;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('var TA to Extended', 'type TA = array of Integer; var a: TA; b: Extended;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
 end;
-procedure GenSec_ops_assign_1100;
+procedure GenSec_ops_assign_44;
 begin
   T('var TA to Currency', 'type TA = array of Integer; var a: TA; b: Currency;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('var TA to Boolean', 'type TA = array of Integer; var a: TA; b: Boolean;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
@@ -1716,7 +1716,7 @@ begin
   T('var TSA to ShortInt', 'type TSA = array[0..1] of Integer; var a: TSA; b: ShortInt;' + #10 + 'begin' + #10 + 'a[0] := 65; a[1] := 66; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('var TSA to Word', 'type TSA = array[0..1] of Integer; var a: TSA; b: Word;' + #10 + 'begin' + #10 + 'a[0] := 65; a[1] := 66; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
 end;
-procedure GenSec_ops_assign_1125;
+procedure GenSec_ops_assign_45;
 begin
   T('var TSA to SmallInt', 'type TSA = array[0..1] of Integer; var a: TSA; b: SmallInt;' + #10 + 'begin' + #10 + 'a[0] := 65; a[1] := 66; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('var TSA to Cardinal', 'type TSA = array[0..1] of Integer; var a: TSA; b: Cardinal;' + #10 + 'begin' + #10 + 'a[0] := 65; a[1] := 66; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
@@ -1746,7 +1746,7 @@ begin
     ' then RI(t) else if t = 11 then RB(v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: TSA; b: Variant;' + #10 + 'begin' + #10 +
     'try a[0] := 65; a[1] := 66; b := a; RV(b); except RN(''err''); end;' + #10 + 'end.', 'array');
 end;
-procedure GenSec_ops_assign_1150;
+procedure GenSec_ops_assign_46;
 begin
   T('var TSA to TE', 'type TSA = array[0..1] of Integer; TE = (e0, e1, e2); var a: TSA; b: TE;' + #10 + 'begin' + #10 + 'a[0] := 65; a[1] := 66; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('var TSA to TS', 'type TSA = array[0..1] of Integer; TE = (e0, e1, e2); TS = set of TE; var a: TSA; b: TS;' + #10 + 'begin' + #10 + 'a[0] := 65; a[1] := 66; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
@@ -1793,7 +1793,7 @@ begin
   T('byref Byte to AnsiChar', 'procedure P(var d: AnsiChar; const s: Byte); begin d := s; end; var a: Byte; b: AnsiChar;' + #10 + 'begin' + #10 +
     'a := 1; P(b, a); RI(Ord(b)); a := 255; P(b, a); RI(Ord(b)); a := 7; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '1,255,7,65');
 end;
-procedure GenSec_ops_assign_1175;
+procedure GenSec_ops_assign_47;
 begin
   T('byref Byte to WideChar', 'procedure P(var d: WideChar; const s: Byte); begin d := s; end; var a: Byte; b: WideChar;' + #10 + 'begin' + #10 +
     'a := 1; P(b, a); RI(Ord(b)); a := 255; P(b, a); RI(Ord(b)); a := 7; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '1,255,7,65');
@@ -1821,7 +1821,7 @@ begin
   T('byref ShortInt to Double', 'procedure P(var d: Double; const s: ShortInt); begin d := s; end; var a: ShortInt; b: Double;' + #10 + 'begin' + #10 + 'a := -128; P(b, a); RF(b); a := 127; P(b, a); RF(b); a := -3; P(b, a); RF(b);' +
     #10 + 'end.', '-128,127,-3');
   T('byref ShortInt to Char', 'procedure P(var d: Char; const s: ShortInt); begin d := s; end; var a: ShortInt; b: Char;' + #10 + 'begin' + #10 +
-    'a := -128; P(b, a); RI(Ord(b)); a := 127; P(b, a); RI(Ord(b)); a := -3; P(b, a); RI(Ord(b));' + #10 + 'end.', '128,127,253');
+    'a := -128; P(b, a); RI(Ord(b)); a := 127; P(b, a); RI(Ord(b)); a := -3; P(b, a); RI(Ord(b));' + #10 + 'end.', '65408,127,65533');
   T('byref ShortInt to string', 'procedure P(var d: string; const s: ShortInt); begin d := s; end; var a: ShortInt; b: string;' + #10 + 'begin' + #10 + 'a := -128; P(b, a); RS(b); a := 127; P(b, a); RS(b); a := -3; P(b, a); RS(b);' +
     #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref ShortInt to WideString', 'procedure P(var d: WideString; const s: ShortInt); begin d := s; end; var a: ShortInt; b: WideString;' + #10 + 'begin' + #10 +
@@ -1851,7 +1851,7 @@ begin
   T('byref SmallInt to Int64', 'procedure P(var d: Int64; const s: SmallInt); begin d := s; end; var a: SmallInt; b: Int64;' + #10 + 'begin' + #10 +
     'a := -32768; P(b, a); RI(b); a := 32767; P(b, a); RI(b); a := -300; P(b, a); RI(b); a := 65; P(b, a); RI(b);' + #10 + 'end.', '-32768,32767,-300,65');
 end;
-procedure GenSec_ops_assign_1200;
+procedure GenSec_ops_assign_48;
 begin
   T('byref SmallInt to Double', 'procedure P(var d: Double; const s: SmallInt); begin d := s; end; var a: SmallInt; b: Double;' + #10 + 'begin' + #10 +
     'a := -32768; P(b, a); RF(b); a := 32767; P(b, a); RF(b); a := -300; P(b, a); RF(b); a := 65; P(b, a); RF(b);' + #10 + 'end.', '-32768,32767,-300,65');
@@ -1904,15 +1904,15 @@ begin
     'a := -9223372036854775808; P(b, a); RI(b); a := 9223372036854775807; P(b, a); RI(b); a := 5000000000; P(b, a); RI(b); a := 65; P(b, a); RI(b);' + #10 + 'end.', '0,-1,0,65');
   T('byref Int64 to Word', 'procedure P(var d: Word; const s: Int64); begin d := s; end; var a: Int64; b: Word;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; P(b, a); RI(b); a := 9223372036854775807; P(b, a); RI(b); a := 5000000000; P(b, a); RI(b); a := 65; P(b, a); RI(b);' + #10 + 'end.', '0,65535,61952,65');
+end;
+procedure GenSec_ops_assign_49;
+begin
   T('byref Int64 to SmallInt', 'procedure P(var d: SmallInt; const s: Int64); begin d := s; end; var a: Int64; b: SmallInt;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; P(b, a); RI(b); a := 9223372036854775807; P(b, a); RI(b); a := 5000000000; P(b, a); RI(b); a := 65; P(b, a); RI(b);' + #10 + 'end.', '0,-1,-3584,65');
   T('byref Int64 to Cardinal', 'procedure P(var d: Cardinal; const s: Int64); begin d := s; end; var a: Int64; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; P(b, a); RI(b); a := 9223372036854775807; P(b, a); RI(b); a := 5000000000; P(b, a); RI(b); a := 65; P(b, a); RI(b);' + #10 + 'end.', '0,4294967295,705032704,65');
   T('byref Int64 to Integer', 'procedure P(var d: Integer; const s: Int64); begin d := s; end; var a: Int64; b: Integer;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; P(b, a); RI(b); a := 9223372036854775807; P(b, a); RI(b); a := 5000000000; P(b, a); RI(b); a := 65; P(b, a); RI(b);' + #10 + 'end.', '0,-1,705032704,65');
-end;
-procedure GenSec_ops_assign_1225;
-begin
   T('byref Int64 to Int64', 'procedure P(var d: Int64; const s: Int64); begin d := s; end; var a: Int64; b: Int64;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; P(b, a); RI(b); a := 9223372036854775807; P(b, a); RI(b); a := 5000000000; P(b, a); RI(b); a := 65; P(b, a); RI(b);' + #10 + 'end.', '-9223372036854775808,9223372036854775807,5000000000,65');
 {$IFNDEF VER150}
@@ -1958,6 +1958,9 @@ begin
     'a := -9223372036854775808; P(b, a); RA(b); a := 9223372036854775807; P(b, a); RA(b); a := 5000000000; P(b, a); RA(b); a := 65; P(b, a); RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref Int64 to PWideChar', 'procedure P(var d: PWideChar; const s: Int64); begin d := s; end; var a: Int64; b: PWideChar;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; P(b, a); RW(b); a := 9223372036854775807; P(b, a); RW(b); a := 5000000000; P(b, a); RW(b); a := 65; P(b, a); RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
+end;
+procedure GenSec_ops_assign_50;
+begin
   T('byref Int64 to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: Int64); begin d := s; end; var a: Int' + '64; b: Variant;' +
     #10 + 'begin' + #10 + 'a := -9223372036854775808; P(b, a); RV(b); a := 9223372036854775807; P(b, a); RV(b); a := 5000000000; P(b, a); RV(b); a := 65; P(b, a); RV(b);' + #10 + 'end.', '-9223372036854775808,9223372036854775807,5000000000,65');
@@ -1985,9 +1988,6 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-end;
-procedure GenSec_ops_assign_1250;
-begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF FPC}
@@ -2048,6 +2048,9 @@ begin
     'a := 1.5; P(b, a); RS(b); a := -2.25; P(b, a); RS(b); a := 65; P(b, a); RS(b); a := 0; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref Single to WideString', 'procedure P(var d: WideString; const s: Single); begin d := s; end; var a: Single; b: WideString;' + #10 + 'begin' + #10 +
     'a := 1.5; P(b, a); RW(b); a := -2.25; P(b, a); RW(b); a := 65; P(b, a); RW(b); a := 0; P(b, a); RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:62');
+end;
+procedure GenSec_ops_assign_51;
+begin
   T('byref Single to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: Single); begin d := s; end; var a: Si' +
     'ngle; b: Variant;' + #10 + 'begin' + #10 + 'a := 1.5; P(b, a); RV(b); a := -2.25; P(b, a); RV(b); a := 65; P(b, a); RV(b); a := 0; P(b, a); RV(b);' + #10 + 'end.', '1.5,-2.25,65,0');
@@ -2065,9 +2068,6 @@ begin
     'a := 1.5; P(b, a); RI(b); a := -2.25; P(b, a); RI(b); a := 65; P(b, a); RI(b); a := 0; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:59');
   T('byref Double to Int64', 'procedure P(var d: Int64; const s: Double); begin d := s; end; var a: Double; b: Int64;' + #10 + 'begin' + #10 +
     'a := 1.5; P(b, a); RI(b); a := -2.25; P(b, a); RI(b); a := 65; P(b, a); RI(b); a := 0; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:57');
-end;
-procedure GenSec_ops_assign_1275;
-begin
   T('byref Double to UInt64', 'procedure P(var d: UInt64; const s: Double); begin d := s; end; var a: Double; b: UInt64;' + #10 + 'begin' + #10 +
     'a := 1.5; P(b, a); RU(b); a := -2.25; P(b, a); RU(b); a := 65; P(b, a); RU(b); a := 0; P(b, a); RU(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref Double to NativeInt', 'procedure P(var d: NativeInt; const s: Double); begin d := s; end; var a: Double; b: NativeInt;' + #10 + 'begin' + #10 +
@@ -2102,6 +2102,9 @@ begin
     'a := 1.5; P(b, a); RW(b); a := -2.25; P(b, a); RW(b); a := 65; P(b, a); RW(b); a := 0; P(b, a); RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:62');
   T('byref Double to UnicodeString', 'procedure P(var d: UnicodeString; const s: Double); begin d := s; end; var a: Double; b: UnicodeString;' + #10 + 'begin' + #10 +
     'a := 1.5; P(b, a); RS(b); a := -2.25; P(b, a); RS(b); a := 65; P(b, a); RS(b); a := 0; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:65');
+end;
+procedure GenSec_ops_assign_52;
+begin
   T('byref Double to PChar', 'procedure P(var d: PChar; const s: Double); begin d := s; end; var a: Double; b: PChar;' + #10 + 'begin' + #10 +
     'a := 1.5; P(b, a); RS(b); a := -2.25; P(b, a); RS(b); a := 65; P(b, a); RS(b); a := 0; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:57');
   T('byref Double to PAnsiChar', 'procedure P(var d: PAnsiChar; const s: Double); begin d := s; end; var a: Double; b: PAnsiChar;' + #10 + 'begin' + #10 +
@@ -2119,9 +2122,6 @@ begin
     'a := 1.5; P(b, a); RF(b); a := -2.25; P(b, a); RF(b); a := 65; P(b, a); RF(b); a := 0; P(b, a); RF(b);' + #10 + 'end.', '1.5,-2.25,65,0');
   T('byref Extended to Char', 'procedure P(var d: Char; const s: Extended); begin d := s; end; var a: Extended; b: Char;' + #10 + 'begin' + #10 +
     'a := 1.5; P(b, a); RI(Ord(b)); a := -2.25; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b)); a := 0; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
-end;
-procedure GenSec_ops_assign_1300;
-begin
   T('byref Extended to string', 'procedure P(var d: string; const s: Extended); begin d := s; end; var a: Extended; b: string;' + #10 + 'begin' + #10 +
     'a := 1.5; P(b, a); RS(b); a := -2.25; P(b, a); RS(b); a := 65; P(b, a); RS(b); a := 0; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref Extended to WideString', 'procedure P(var d: WideString; const s: Extended); begin d := s; end; var a: Extended; b: WideString;' + #10 + 'begin' + #10 +
@@ -2150,6 +2150,9 @@ begin
   T('byref Boolean to Char', 'procedure P(var d: Char; const s: Boolean); begin d := s; end; var a: Boolean; b: Char;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(Ord(b)); a := False; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:57');
   T('byref Boolean to string', 'procedure P(var d: string; const s: Boolean); begin d := s; end; var a: Boolean; b: string;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RS(b); a := False; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:59');
   T('byref Boolean to WideString', 'procedure P(var d: WideString; const s: Boolean); begin d := s; end; var a: Boolean; b: WideString;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RW(b); a := False; P(b, a); RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:63');
+end;
+procedure GenSec_ops_assign_53;
+begin
   T('byref Boolean to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: Boolean); begin d := s; end; var a: B' +
     'oolean; b: Variant;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RV(b); a := False; P(b, a); RV(b);' + #10 + 'end.', 'T,F');
@@ -2163,9 +2166,6 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: ByteBool); begin d := s; end; var a: ' +
     'ByteBool; b: Variant;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RV(b); a := False; P(b, a); RV(b);' + #10 + 'end.', 'T,F');
   T('byref WordBool to Byte', 'procedure P(var d: Byte; const s: WordBool); begin d := s; end; var a: WordBool; b: Byte;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);' + #10 + 'end.', '1,0');
-end;
-procedure GenSec_ops_assign_1325;
-begin
   T('byref WordBool to Int64', 'procedure P(var d: Int64; const s: WordBool); begin d := s; end; var a: WordBool; b: Int64;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);' + #10 + 'end.', '1,0');
   T('byref WordBool to Double', 'procedure P(var d: Double; const s: WordBool); begin d := s; end; var a: WordBool; b: Double;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RF(b); a := False; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref WordBool to Char', 'procedure P(var d: Char; const s: WordBool); begin d := s; end; var a: WordBool; b: Char;' + #10 + 'begin' + #10 + 'a := True; P(b, a); RI(Ord(b)); a := False; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
@@ -2186,6 +2186,9 @@ begin
   T('byref Char to Byte', 'procedure P(var d: Byte; const s: Char); begin d := s; end; var a: Char; b: Byte;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:54');
   T('byref Char to ShortInt', 'procedure P(var d: ShortInt; const s: Char); begin d := s; end; var a: Char; b: ShortInt;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref Char to Word', 'procedure P(var d: Word; const s: Char); begin d := s; end; var a: Char; b: Word;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:54');
+end;
+procedure GenSec_ops_assign_54;
+begin
   T('byref Char to SmallInt', 'procedure P(var d: SmallInt; const s: Char); begin d := s; end; var a: Char; b: SmallInt;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref Char to Cardinal', 'procedure P(var d: Cardinal; const s: Char); begin d := s; end; var a: Char; b: Cardinal;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref Char to Integer', 'procedure P(var d: Integer; const s: Char); begin d := s; end; var a: Char; b: Integer;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:57');
@@ -2195,9 +2198,6 @@ begin
   T('byref Char to Single', 'procedure P(var d: Single; const s: Char); begin d := s; end; var a: Char; b: Single;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RF(b); a := #122; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:56');
   T('byref Char to Double', 'procedure P(var d: Double; const s: Char); begin d := s; end; var a: Char; b: Double;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RF(b); a := #122; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:56');
   T('byref Char to Extended', 'procedure P(var d: Extended; const s: Char); begin d := s; end; var a: Char; b: Extended;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RF(b); a := #122; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
-end;
-procedure GenSec_ops_assign_1350;
-begin
   T('byref Char to Currency', 'procedure P(var d: Currency; const s: Char); begin d := s; end; var a: Char; b: Currency;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RF(b); a := #122; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref Char to Boolean', 'procedure P(var d: Boolean; const s: Char); begin d := s; end; var a: Char; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RB(b); a := #122; P(b, a); RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:57');
   T('byref Char to ByteBool', 'procedure P(var d: ByteBool; const s: Char); begin d := s; end; var a: Char; b: ByteBool;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RB(b); a := #122; P(b, a); RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
@@ -2216,6 +2216,9 @@ begin
   T('byref Char to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: Char); begin d := s; end; var a: Char' + '; b: Variant;' +
     #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RV(b); a := #122; P(b, a); RV(b);' + #10 + 'end.', 'A,z');
+end;
+procedure GenSec_ops_assign_55;
+begin
   T('byref AnsiChar to Byte', 'procedure P(var d: Byte; const s: AnsiChar); begin d := s; end; var a: AnsiChar; b: Byte;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref AnsiChar to Int64', 'procedure P(var d: Int64; const s: AnsiChar); begin d := s; end; var a: AnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:59');
   T('byref AnsiChar to Double', 'procedure P(var d: Double; const s: AnsiChar); begin d := s; end; var a: AnsiChar; b: Double;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RF(b); a := #122; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
@@ -2227,9 +2230,6 @@ begin
     'AnsiChar; b: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RV(b); a := #122; P(b, a); RV(b);' + #10 + 'end.', 'A,z');
   T('byref WideChar to Byte', 'procedure P(var d: Byte; const s: WideChar); begin d := s; end; var a: WideChar; b: Byte;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref WideChar to Int64', 'procedure P(var d: Int64; const s: WideChar); begin d := s; end; var a: WideChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(b); a := #122; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:59');
-end;
-procedure GenSec_ops_assign_1375;
-begin
   T('byref WideChar to Double', 'procedure P(var d: Double; const s: WideChar); begin d := s; end; var a: WideChar; b: Double;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RF(b); a := #122; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref WideChar to Char', 'procedure P(var d: Char; const s: WideChar); begin d := s; end; var a: WideChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RI(Ord(b)); a := #122; P(b, a); RI(Ord(b));' + #10 + 'end.', '65,122');
   T('byref WideChar to string', 'procedure P(var d: string; const s: WideChar); begin d := s; end; var a: WideChar; b: string;' + #10 + 'begin' + #10 + 'a := ''A''; P(b, a); RS(b); a := #122; P(b, a); RS(b);' + #10 + 'end.', 'A,z');
@@ -2259,6 +2259,9 @@ begin
     #10 + 'end.', '#C:ecTypeMismatch@1:58');
   T('byref string to Double', 'procedure P(var d: Double; const s: string); begin d := s; end; var a: string; b: Double;' + #10 + 'begin' + #10 + 'a := ''Ab''; P(b, a); RF(b); a := ''12''; P(b, a); RF(b); a := ''Z''; P(b, a); RF(b);' +
     #10 + 'end.', '#C:ecTypeMismatch@1:58');
+end;
+procedure GenSec_ops_assign_56;
+begin
   T('byref string to Extended', 'procedure P(var d: Extended; const s: string); begin d := s; end; var a: string; b: Extended;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RF(b); a := ''12''; P(b, a); RF(b); a := ''Z''; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref string to Currency', 'procedure P(var d: Currency; const s: string); begin d := s; end; var a: string; b: Currency;' + #10 + 'begin' + #10 +
@@ -2277,9 +2280,6 @@ begin
     'a := ''Ab''; P(b, a); RI(Ord(b)); a := ''12''; P(b, a); RI(Ord(b)); a := ''Z''; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref string to WideChar', 'procedure P(var d: WideChar; const s: string); begin d := s; end; var a: string; b: WideChar;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RI(Ord(b)); a := ''12''; P(b, a); RI(Ord(b)); a := ''Z''; P(b, a); RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
-end;
-procedure GenSec_ops_assign_1400;
-begin
   T('byref string to string', 'procedure P(var d: string; const s: string); begin d := s; end; var a: string; b: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; P(b, a); RS(b); a := ''12''; P(b, a); RS(b); a := ''Z''; P(b, a); RS(b);' +
     #10 + 'end.', 'Ab,12,Z');
   T('byref string to AnsiString', 'procedure P(var d: AnsiString; const s: string); begin d := s; end; var a: string; b: AnsiString;' + #10 + 'begin' + #10 +
@@ -2314,6 +2314,9 @@ begin
     ': AnsiString; b: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; P(b, a); RV(b); a := ''12''; P(b, a); RV(b); a := ''Z''; P(b, a); RV(b);' + #10 + 'end.', 'Ab,12,Z');
   T('byref WideString to Byte', 'procedure P(var d: Byte; const s: WideString); begin d := s; end; var a: WideString; b: Byte;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := ''Z''; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
+end;
+procedure GenSec_ops_assign_57;
+begin
   T('byref WideString to ShortInt', 'procedure P(var d: ShortInt; const s: WideString); begin d := s; end; var a: WideString; b: ShortInt;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := ''Z''; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:64');
   T('byref WideString to Word', 'procedure P(var d: Word; const s: WideString); begin d := s; end; var a: WideString; b: Word;' + #10 + 'begin' + #10 +
@@ -2332,9 +2335,6 @@ begin
     'a := ''Ab''; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := ''Z''; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:65');
   T('byref WideString to Single', 'procedure P(var d: Single; const s: WideString); begin d := s; end; var a: WideString; b: Single;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RF(b); a := ''12''; P(b, a); RF(b); a := ''Z''; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:62');
-end;
-procedure GenSec_ops_assign_1425;
-begin
   T('byref WideString to Double', 'procedure P(var d: Double; const s: WideString); begin d := s; end; var a: WideString; b: Double;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RF(b); a := ''12''; P(b, a); RF(b); a := ''Z''; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:62');
   T('byref WideString to Extended', 'procedure P(var d: Extended; const s: WideString); begin d := s; end; var a: WideString; b: Extended;' + #10 + 'begin' + #10 +
@@ -2367,6 +2367,9 @@ begin
     'a := ''Ab''; P(b, a); RS(b); a := ''12''; P(b, a); RS(b); a := ''Z''; P(b, a); RS(b);' + #10 + 'end.', 'Ab,12,Z');
   T('byref WideString to PAnsiChar', 'procedure P(var d: PAnsiChar; const s: WideString); begin d := s; end; var a: WideString; b: PAnsiChar;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RA(b); a := ''12''; P(b, a); RA(b); a := ''Z''; P(b, a); RA(b);' + #10 + 'end.', 'a:Ab,a:12,a:Z');
+end;
+procedure GenSec_ops_assign_58;
+begin
   T('byref WideString to PWideChar', 'procedure P(var d: PWideChar; const s: WideString); begin d := s; end; var a: WideString; b: PWideChar;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RW(b); a := ''12''; P(b, a); RW(b); a := ''Z''; P(b, a); RW(b);' + #10 + 'end.', 'w:Ab,w:12,w:Z');
   T('byref WideString to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -2389,9 +2392,6 @@ begin
   T('byref UnicodeString to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: UnicodeString); begin d := s; end; va' +
     'r a: UnicodeString; b: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; P(b, a); RV(b); a := ''12''; P(b, a); RV(b); a := ''Z''; P(b, a); RV(b);' + #10 + 'end.', 'Ab,12,Z');
-end;
-procedure GenSec_ops_assign_1450;
-begin
   T('byref PChar to Byte', 'procedure P(var d: Byte; const s: PChar); begin d := s; end; var a: PChar; b: Byte;' + #10 + 'begin' + #10 + 'a := ''Ab''; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := ''Z''; P(b, a); RI(b);' + #10 +
     'end.', '#C:ecTypeMismatch@1:55');
   T('byref PChar to Int64', 'procedure P(var d: Int64; const s: PChar); begin d := s; end; var a: PChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''Ab''; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := ''Z''; P(b, a); RI(b);' +
@@ -2426,6 +2426,9 @@ begin
     'a := ''Ab''; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := ''Z''; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:59');
   T('byref PWideChar to Int64', 'procedure P(var d: Int64; const s: PWideChar); begin d := s; end; var a: PWideChar; b: Int64;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := ''Z''; P(b, a); RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
+end;
+procedure GenSec_ops_assign_59;
+begin
   T('byref PWideChar to Double', 'procedure P(var d: Double; const s: PWideChar); begin d := s; end; var a: PWideChar; b: Double;' + #10 + 'begin' + #10 +
     'a := ''Ab''; P(b, a); RF(b); a := ''12''; P(b, a); RF(b); a := ''Z''; P(b, a); RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:61');
   T('byref PWideChar to Char', 'procedure P(var d: Char; const s: PWideChar); begin d := s; end; var a: PWideChar; b: Char;' + #10 + 'begin' + #10 +
@@ -2445,9 +2448,6 @@ begin
     'a := 65; P(b, a); RI(b); a := 1.5; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := True; P(b, a); RI(b);' + #10 + 'end.', '65,2,12,65535');
   T('byref Variant to SmallInt', 'procedure P(var d: SmallInt; const s: Variant); begin d := s; end; var a: Variant; b: SmallInt;' + #10 + 'begin' + #10 +
     'a := 65; P(b, a); RI(b); a := 1.5; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := True; P(b, a); RI(b);' + #10 + 'end.', '65,2,12,-1');
-end;
-procedure GenSec_ops_assign_1475;
-begin
   T('byref Variant to Cardinal', 'procedure P(var d: Cardinal; const s: Variant); begin d := s; end; var a: Variant; b: Cardinal;' + #10 + 'begin' + #10 +
     'a := 65; P(b, a); RI(b); a := 1.5; P(b, a); RI(b); a := ''12''; P(b, a); RI(b); a := True; P(b, a); RI(b);' + #10 + 'end.', '65,2,12,4294967295');
   T('byref Variant to Integer', 'procedure P(var d: Integer; const s: Variant); begin d := s; end; var a: Variant; b: Integer;' + #10 + 'begin' + #10 +
@@ -2482,6 +2482,9 @@ begin
     'a := 65; P(b, a); RI(Ord(b)); a := 1.5; P(b, a); RI(Ord(b)); a := ''12''; P(b, a); RI(Ord(b)); a := True; P(b, a); RI(Ord(b));' + #10 + 'end.', '54,49,49,84');
   T('byref Variant to WideChar', 'procedure P(var d: WideChar; const s: Variant); begin d := s; end; var a: Variant; b: WideChar;' + #10 + 'begin' + #10 +
     'a := 65; P(b, a); RI(Ord(b)); a := 1.5; P(b, a); RI(Ord(b)); a := ''12''; P(b, a); RI(Ord(b)); a := True; P(b, a); RI(Ord(b));' + #10 + 'end.', '54,49,49,84');
+end;
+procedure GenSec_ops_assign_60;
+begin
   T('byref Variant to string', 'procedure P(var d: string; const s: Variant); begin d := s; end; var a: Variant; b: string;' + #10 + 'begin' + #10 +
     'a := 65; P(b, a); RS(b); a := 1.5; P(b, a); RS(b); a := ''12''; P(b, a); RS(b); a := True; P(b, a); RS(b);' + #10 + 'end.', '65,1\2C5,12,True');
   T('byref Variant to AnsiString', 'procedure P(var d: AnsiString; const s: Variant); begin d := s; end; var a: Variant; b: AnsiString;' + #10 + 'begin' + #10 +
@@ -2500,9 +2503,6 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; procedure P(var d: Variant; const s: Variant); begin d := s; end; var a: V' +
     'ariant; b: Variant;' + #10 + 'begin' + #10 + 'a := 65; P(b, a); RV(b); a := 1.5; P(b, a); RV(b); a := ''12''; P(b, a); RV(b); a := True; P(b, a); RV(b);' + #10 + 'end.', '65,1.5,12,T');
   T('param Byte to Integer', 'function F(s: Byte): Integer; begin Result := s; end; var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(F(a)); a := 255; RI(F(a)); a := 7; RI(F(a)); a := 65; RI(F(a));' + #10 + 'end.', '1,255,7,65');
-end;
-procedure GenSec_ops_assign_1500;
-begin
   T('param Byte to Double', 'function F(s: Byte): Double; begin Result := s; end; var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RF(F(a)); a := 255; RF(F(a)); a := 7; RF(F(a)); a := 65; RF(F(a));' + #10 + 'end.', '1,255,7,65');
   T('param Byte to string', 'function F(s: Byte): string; begin Result := s; end; var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RS(F(a)); a := 255; RS(F(a)); a := 7; RS(F(a)); a := 65; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:47');
   T('param Byte to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -2528,6 +2528,9 @@ begin
     #10 + 'a := -32768; RV(F(a)); a := 32767; RV(F(a)); a := -300; RV(F(a)); a := 65; RV(F(a));' + #10 + 'end.', '-32768,32767,-300,65');
   T('param Cardinal to Integer', 'function F(s: Cardinal): Integer; begin Result := s; end; var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RI(F(a)); a := 4294967295; RI(F(a)); a := 100000; RI(F(a)); a := 65; RI(F(a));' + #10 +
     'end.', '1,-1,100000,65');
+end;
+procedure GenSec_ops_assign_61;
+begin
   T('param Cardinal to Double', 'function F(s: Cardinal): Double; begin Result := s; end; var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RF(F(a)); a := 4294967295; RF(F(a)); a := 100000; RF(F(a)); a := 65; RF(F(a));' + #10 + 'end.', '1,4294967295,100000,65');
   T('param Cardinal to string', 'function F(s: Cardinal): string; begin Result := s; end; var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RS(F(a)); a := 4294967295; RS(F(a)); a := 100000; RS(F(a)); a := 65; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param Cardinal to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -2545,9 +2548,6 @@ begin
     #10 + 'end.', '2147483648,2147483647,4294867296,65');
   T('param Integer to Integer', 'function F(s: Integer): Integer; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(F(a)); a := 2147483647; RI(F(a)); a := -100000; RI(F(a)); a := 65; RI(F(a));' +
     #10 + 'end.', '-2147483648,2147483647,-100000,65');
-end;
-procedure GenSec_ops_assign_1525;
-begin
   T('param Integer to Int64', 'function F(s: Integer): Int64; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RI(F(a)); a := 2147483647; RI(F(a)); a := -100000; RI(F(a)); a := 65; RI(F(a));' + #10 +
     'end.', '-2147483648,2147483647,-100000,65');
 {$IFNDEF VER150}
@@ -2584,6 +2584,9 @@ begin
     'end.', '#C:ecTypeMismatch@1:50');
   T('param Integer to AnsiString', 'function F(s: Integer): AnsiString; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RA(F(a)); a := 2147483647; RA(F(a)); a := -100000; RA(F(a)); a := 65; RA(F(a));' +
     #10 + 'end.', '#C:ecTypeMismatch@1:54');
+end;
+procedure GenSec_ops_assign_62;
+begin
   T('param Integer to WideString', 'function F(s: Integer): WideString; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; RW(F(a)); a := 2147483647; RW(F(a)); a := -100000; RW(F(a)); a := 65; RW(F(a));' +
     #10 + 'end.', '#C:ecTypeMismatch@1:54');
   T('param Integer to UnicodeString', 'function F(s: Integer): UnicodeString; begin Result := s; end; var a: Integer;' + #10 + 'begin' + #10 +
@@ -2603,9 +2606,6 @@ begin
     'a := -9223372036854775808; RF(F(a)); a := 9223372036854775807; RF(F(a)); a := 5000000000; RF(F(a)); a := 65; RF(F(a));' + #10 + 'end.', '-9.22337203685478E18,9.22337203685478E18,5000000000,65');
   T('param Int64 to string', 'function F(s: Int64): string; begin Result := s; end; var a: Int64;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; RS(F(a)); a := 9223372036854775807; RS(F(a)); a := 5000000000; RS(F(a)); a := 65; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:48');
-end;
-procedure GenSec_ops_assign_1550;
-begin
   T('param Int64 to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: Int64): Variant; begin Result := s; end; var a: Int64;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; RV(F(a)); a := 9223372036854775807; RV(F(a)); a := 5000000000; RV(F(a)); a := 65; RV(F(a));' + #10 + 'end.', '-9223372036854775808,9223372036854775807,5000000000,65');
@@ -2658,6 +2658,9 @@ begin
   T('param Double to Byte', 'function F(s: Double): Byte; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RI(F(a)); a := -2.25; RI(F(a)); a := 65; RI(F(a)); a := 0; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:47');
   T('param Double to ShortInt', 'function F(s: Double): ShortInt; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RI(F(a)); a := -2.25; RI(F(a)); a := 65; RI(F(a)); a := 0; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param Double to Word', 'function F(s: Double): Word; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RI(F(a)); a := -2.25; RI(F(a)); a := 65; RI(F(a)); a := 0; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:47');
+end;
+procedure GenSec_ops_assign_63;
+begin
   T('param Double to SmallInt', 'function F(s: Double): SmallInt; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RI(F(a)); a := -2.25; RI(F(a)); a := 65; RI(F(a)); a := 0; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param Double to Cardinal', 'function F(s: Double): Cardinal; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RI(F(a)); a := -2.25; RI(F(a)); a := 65; RI(F(a)); a := 0; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param Double to Integer', 'function F(s: Double): Integer; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RI(F(a)); a := -2.25; RI(F(a)); a := 65; RI(F(a)); a := 0; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:50');
@@ -2667,9 +2670,6 @@ begin
   T('param Double to Single', 'function F(s: Double): Single; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RF(F(a)); a := -2.25; RF(F(a)); a := 65; RF(F(a)); a := 0; RF(F(a));' + #10 + 'end.', '1.5,-2.25,65,0');
   T('param Double to Double', 'function F(s: Double): Double; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RF(F(a)); a := -2.25; RF(F(a)); a := 65; RF(F(a)); a := 0; RF(F(a));' + #10 + 'end.', '1.5,-2.25,65,0');
   T('param Double to Extended', 'function F(s: Double): Extended; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RF(F(a)); a := -2.25; RF(F(a)); a := 65; RF(F(a)); a := 0; RF(F(a));' + #10 + 'end.', '1.5,-2.25,65,0');
-end;
-procedure GenSec_ops_assign_1575;
-begin
   T('param Double to Currency', 'function F(s: Double): Currency; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RF(F(a)); a := -2.25; RF(F(a)); a := 65; RF(F(a)); a := 0; RF(F(a));' + #10 + 'end.', '1.5,-2.25,65,0');
   T('param Double to Boolean', 'function F(s: Double): Boolean; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RB(F(a)); a := -2.25; RB(F(a)); a := 65; RB(F(a)); a := 0; RB(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:50');
   T('param Double to ByteBool', 'function F(s: Double): ByteBool; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5; RB(F(a)); a := -2.25; RB(F(a)); a := 65; RB(F(a)); a := 0; RB(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
@@ -2691,6 +2691,9 @@ begin
   T('param Double to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: Double): Variant; begin Result := s; end; var a: Double;' + #10 + 'begin' + #10 +
     'a := 1.5; RV(F(a)); a := -2.25; RV(F(a)); a := 65; RV(F(a)); a := 0; RV(F(a));' + #10 + 'end.', '1.5,-2.25,65,0');
+end;
+procedure GenSec_ops_assign_64;
+begin
   T('param Extended to Integer', 'function F(s: Extended): Integer; begin Result := s; end; var a: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; RI(F(a)); a := -2.25; RI(F(a)); a := 65; RI(F(a)); a := 0; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:52');
   T('param Extended to Double', 'function F(s: Extended): Double; begin Result := s; end; var a: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; RF(F(a)); a := -2.25; RF(F(a)); a := 65; RF(F(a)); a := 0; RF(F(a));' + #10 + 'end.', '1.5,-2.25,65,0');
   T('param Extended to string', 'function F(s: Extended): string; begin Result := s; end; var a: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; RS(F(a)); a := -2.25; RS(F(a)); a := 65; RS(F(a)); a := 0; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
@@ -2704,9 +2707,6 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: Currency): Variant; begin Result := s; end; var a: Currency;' + #10 + 'begin' +
     #10 + 'a := 1.5; RV(F(a)); a := -2.25; RV(F(a)); a := 65; RV(F(a)); a := 0; RV(F(a));' + #10 + 'end.', '1.5,-2.25,65,0');
   T('param Boolean to Integer', 'function F(s: Boolean): Integer; begin Result := s; end; var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RI(F(a)); a := False; RI(F(a));' + #10 + 'end.', '1,0');
-end;
-procedure GenSec_ops_assign_1600;
-begin
   T('param Boolean to Double', 'function F(s: Boolean): Double; begin Result := s; end; var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RF(F(a)); a := False; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:50');
   T('param Boolean to string', 'function F(s: Boolean): string; begin Result := s; end; var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RS(F(a)); a := False; RS(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:50');
   T('param Boolean to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -2731,6 +2731,9 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: LongBool): Variant; begin Result := s; end; var a: LongBool;' + #10 + 'begin' +
     #10 + 'a := True; RV(F(a)); a := False; RV(F(a));' + #10 + 'end.', 'T,F');
   T('param Char to Integer', 'function F(s: Char): Integer; begin Result := s; end; var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RI(F(a)); a := #122; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:48');
+end;
+procedure GenSec_ops_assign_65;
+begin
   T('param Char to Double', 'function F(s: Char): Double; begin Result := s; end; var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RF(F(a)); a := #122; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:47');
   T('param Char to string', 'function F(s: Char): string; begin Result := s; end; var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RS(F(a)); a := #122; RS(F(a));' + #10 + 'end.', 'A,z');
   T('param Char to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -2744,9 +2747,6 @@ begin
     #10 + 'a := ''A''; RV(F(a)); a := #122; RV(F(a));' + #10 + 'end.', 'A,z');
   T('param WideChar to Integer', 'function F(s: WideChar): Integer; begin Result := s; end; var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(F(a)); a := #122; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:52');
   T('param WideChar to Double', 'function F(s: WideChar): Double; begin Result := s; end; var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RF(F(a)); a := #122; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
-end;
-procedure GenSec_ops_assign_1625;
-begin
   T('param WideChar to string', 'function F(s: WideChar): string; begin Result := s; end; var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RS(F(a)); a := #122; RS(F(a));' + #10 + 'end.', 'A,z');
   T('param WideChar to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: WideChar): Variant; begin Result := s; end; var a: WideChar;' + #10 + 'begin' +
@@ -2765,6 +2765,9 @@ begin
   T('param string to Extended', 'function F(s: string): Extended; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(F(a)); a := ''12''; RF(F(a)); a := ''Z''; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param string to Currency', 'function F(s: string): Currency; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(F(a)); a := ''12''; RF(F(a)); a := ''Z''; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param string to Boolean', 'function F(s: string): Boolean; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(F(a)); a := ''12''; RB(F(a)); a := ''Z''; RB(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:50');
+end;
+procedure GenSec_ops_assign_66;
+begin
   T('param string to ByteBool', 'function F(s: string): ByteBool; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(F(a)); a := ''12''; RB(F(a)); a := ''Z''; RB(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param string to WordBool', 'function F(s: string): WordBool; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(F(a)); a := ''12''; RB(F(a)); a := ''Z''; RB(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
   T('param string to LongBool', 'function F(s: string): LongBool; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(F(a)); a := ''12''; RB(F(a)); a := ''Z''; RB(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:51');
@@ -2774,9 +2777,6 @@ begin
   T('param string to string', 'function F(s: string): string; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(F(a)); a := ''12''; RS(F(a)); a := ''Z''; RS(F(a));' + #10 + 'end.', 'Ab,12,Z');
   T('param string to AnsiString', 'function F(s: string): AnsiString; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RA(F(a)); a := ''12''; RA(F(a)); a := ''Z''; RA(F(a));' + #10 + 'end.', 'a:Ab,a:12,a:Z');
   T('param string to WideString', 'function F(s: string): WideString; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RW(F(a)); a := ''12''; RW(F(a)); a := ''Z''; RW(F(a));' + #10 + 'end.', 'w:Ab,w:12,w:Z');
-end;
-procedure GenSec_ops_assign_1650;
-begin
   T('param string to UnicodeString', 'function F(s: string): UnicodeString; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(F(a)); a := ''12''; RS(F(a)); a := ''Z''; RS(F(a));' + #10 + 'end.', 'Ab,12,Z');
   T('param string to PChar', 'function F(s: string): PChar; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(F(a)); a := ''12''; RS(F(a)); a := ''Z''; RS(F(a));' + #10 + 'end.', 'Ab,12,Z');
   T('param string to PAnsiChar', 'function F(s: string): PAnsiChar; begin Result := s; end; var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RA(F(a)); a := ''12''; RA(F(a)); a := ''Z''; RA(F(a));' + #10 + 'end.', 'a:Ab,a:12,a:Z');
@@ -2799,6 +2799,9 @@ begin
   T('param UnicodeString to Integer', 'function F(s: UnicodeString): Integer; begin Result := s; end; var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(F(a)); a := ''12''; RI(F(a)); a := ''Z''; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:57');
   T('param UnicodeString to Double', 'function F(s: UnicodeString): Double; begin Result := s; end; var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(F(a)); a := ''12''; RF(F(a)); a := ''Z''; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:56');
   T('param UnicodeString to string', 'function F(s: UnicodeString): string; begin Result := s; end; var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(F(a)); a := ''12''; RS(F(a)); a := ''Z''; RS(F(a));' + #10 + 'end.', 'Ab,12,Z');
+end;
+procedure GenSec_ops_assign_67;
+begin
   T('param UnicodeString to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: UnicodeString): Variant; begin Result := s; end; var a: Unic' + 'odeString;' + #10 +
     'begin' + #10 + 'a := ''Ab''; RV(F(a)); a := ''12''; RV(F(a)); a := ''Z''; RV(F(a));' + #10 + 'end.', 'Ab,12,Z');
@@ -2814,9 +2817,6 @@ begin
   T('param PAnsiChar to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; function F(s: PAnsiChar): Variant; begin Result := s; end; var a: PAnsiCha' + 'r;' + #10 +
     'begin' + #10 + 'a := ''Ab''; RV(F(a)); a := ''12''; RV(F(a)); a := ''Z''; RV(F(a));' + #10 + 'end.', 'Ab,12,Z');
-end;
-procedure GenSec_ops_assign_1675;
-begin
   T('param PWideChar to Integer', 'function F(s: PWideChar): Integer; begin Result := s; end; var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(F(a)); a := ''12''; RI(F(a)); a := ''Z''; RI(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:53');
   T('param PWideChar to Double', 'function F(s: PWideChar): Double; begin Result := s; end; var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(F(a)); a := ''12''; RF(F(a)); a := ''Z''; RF(F(a));' + #10 + 'end.', '#C:ecTypeMismatch@1:52');
   T('param PWideChar to string', 'function F(s: PWideChar): string; begin Result := s; end; var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(F(a)); a := ''12''; RS(F(a)); a := ''Z''; RS(F(a));' + #10 + 'end.', 'Ab,12,Z');
@@ -2837,6 +2837,9 @@ begin
   T('param Variant to Single', 'function F(s: Variant): Single; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(F(a)); a := 1.5; RF(F(a)); a := ''12''; RF(F(a)); a := True; RF(F(a));' + #10 + 'end.', '65,1.5,12,-1');
   T('param Variant to Double', 'function F(s: Variant): Double; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(F(a)); a := 1.5; RF(F(a)); a := ''12''; RF(F(a)); a := True; RF(F(a));' + #10 + 'end.', '65,1.5,12,-1');
   T('param Variant to Extended', 'function F(s: Variant): Extended; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(F(a)); a := 1.5; RF(F(a)); a := ''12''; RF(F(a)); a := True; RF(F(a));' + #10 + 'end.', '65,1.5,12,-1');
+end;
+procedure GenSec_ops_assign_68;
+begin
   T('param Variant to Currency', 'function F(s: Variant): Currency; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(F(a)); a := 1.5; RF(F(a)); a := ''12''; RF(F(a)); a := True; RF(F(a));' + #10 + 'end.', '65,1.5,12,-1');
   T('param Variant to Boolean', 'function F(s: Variant): Boolean; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RB(F(a)); a := 1.5; RB(F(a)); a := ''12''; RB(F(a)); a := True; RB(F(a));' + #10 + 'end.', 'T,T,T,T');
   T('param Variant to ByteBool', 'function F(s: Variant): ByteBool; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RB(F(a)); a := 1.5; RB(F(a)); a := ''12''; RB(F(a)); a := True; RB(F(a));' + #10 + 'end.', 'T,T,T,T');
@@ -2849,9 +2852,6 @@ begin
   T('param Variant to WideChar', 'function F(s: Variant): WideChar; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 +
     'a := 65; RI(Ord(F(a))); a := 1.5; RI(Ord(F(a))); a := ''12''; RI(Ord(F(a))); a := True; RI(Ord(F(a)));' + #10 + 'end.', '54,49,49,84');
   T('param Variant to string', 'function F(s: Variant): string; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RS(F(a)); a := 1.5; RS(F(a)); a := ''12''; RS(F(a)); a := True; RS(F(a));' + #10 + 'end.', '65,1\2C5,12,True');
-end;
-procedure GenSec_ops_assign_1700;
-begin
   T('param Variant to AnsiString', 'function F(s: Variant): AnsiString; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RA(F(a)); a := 1.5; RA(F(a)); a := ''12''; RA(F(a)); a := True; RA(F(a));' + #10 + 'end.', 'a:65,a:1\2C5,a:12,a:True');
   T('param Variant to WideString', 'function F(s: Variant): WideString; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RW(F(a)); a := 1.5; RW(F(a)); a := ''12''; RW(F(a)); a := True; RW(F(a));' + #10 + 'end.', 'w:65,w:1\2C5,w:12,w:True');
   T('param Variant to UnicodeString', 'function F(s: Variant): UnicodeString; begin Result := s; end; var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RS(F(a)); a := 1.5; RS(F(a)); a := ''12''; RS(F(a)); a := True; RS(F(a));' + #10 +
@@ -2875,6 +2875,9 @@ begin
   T('place dyn array in field', 'type TF = record v: array of Integer; end; var r: TF;' + #10 + 'begin' + #10 + 'SetLength(r.v, 2); r.v[1] := 3; RI(r.v[1]); RI(Length(r.v));' + #10 + 'end.', '3,2');
   T('place array const index', 'var d: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 3); d[2] := 9; d[0] := 1; RI(d[2]); RI(d[0]); RI(d[1]);' + #10 + 'end.', '9,1,0');
   T('place static const index', 'var d: array[0..2] of Integer;' + #10 + 'begin' + #10 + 'd[2] := 9; d[0] := 1; RI(d[2]); RI(d[0]);' + #10 + 'end.', '9,1');
+end;
+procedure GenSec_ops_assign_69;
+begin
   T('place static offset bound', 'var d: array[5..7] of Integer;' + #10 + 'begin' + #10 + 'd[5] := 9; d[7] := 1; RI(d[5]); RI(d[7]);' + #10 + 'end.', '9,1');
   T('place 2d', 'var d: array of array of Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 2); SetLength(d[1], 2); d[1][1] := 4; RI(d[1][1]); RI(Length(d[0]));' + #10 + 'end.', '4,0');
   T('place string in array', 'var d: array of string;' + #10 + 'begin' + #10 + 'SetLength(d, 2); d[1] := ''x''; d[1] := d[1] + ''y''; RS(d[1]); RS(d[0]);' + #10 + 'end.', 'xy,');
@@ -2884,9 +2887,6 @@ begin
   T('place const index Byte', 'type TD = array of Integer; procedure P(const x: TD; const k: Byte); begin RI(x[k]); end; var d: TD; i: Byte;' + #10 + 'begin' + #10 + 'SetLength(d, 3); d[2] := 9; i := 2; P(d, i);' + #10 + 'end.', '9');
   T('place dyn index ShortInt', 'var d: array of Integer; i: ShortInt;' + #10 + 'begin' + #10 + 'SetLength(d, 3); i := 2; d[i] := 9; RI(d[i]); i := 0; d[i] := 1; RI(d[i]); RI(d[2]);' + #10 + 'end.', '9,1,9');
   T('place static index ShortInt', 'var d: array[0..2] of Integer; i: ShortInt;' + #10 + 'begin' + #10 + 'i := 2; d[i] := 9; RI(d[i]); i := 0; d[i] := 1; RI(d[i]); RI(d[2]);' + #10 + 'end.', '9,1,9');
-end;
-procedure GenSec_ops_assign_1725;
-begin
   T('place var index ShortInt', 'type TD = array of Integer; procedure P(var x: TD; var k: ShortInt); begin x[k] := 9; RI(x[k]); end; var d: TD; i: ShortInt;' + #10 + 'begin' + #10 + 'SetLength(d, 3); i := 2; P(d, i); RI(d[2]);' + #10 +
     'end.', '9,9');
   T('place const index ShortInt', 'type TD = array of Integer; procedure P(const x: TD; const k: ShortInt); begin RI(x[k]); end; var d: TD; i: ShortInt;' + #10 + 'begin' + #10 + 'SetLength(d, 3); d[2] := 9; i := 2; P(d, i);' + #10 +
@@ -2909,6 +2909,9 @@ begin
     'end.', '9');
   T('place dyn index Integer', 'var d: array of Integer; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 3); i := 2; d[i] := 9; RI(d[i]); i := 0; d[i] := 1; RI(d[i]); RI(d[2]);' + #10 + 'end.', '9,1,9');
   T('place static index Integer', 'var d: array[0..2] of Integer; i: Integer;' + #10 + 'begin' + #10 + 'i := 2; d[i] := 9; RI(d[i]); i := 0; d[i] := 1; RI(d[i]); RI(d[2]);' + #10 + 'end.', '9,1,9');
+end;
+procedure GenSec_ops_assign_70;
+begin
   T('place var index Integer', 'type TD = array of Integer; procedure P(var x: TD; var k: Integer); begin x[k] := 9; RI(x[k]); end; var d: TD; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 3); i := 2; P(d, i); RI(d[2]);' + #10 +
     'end.', '9,9');
   T('place const index Integer', 'type TD = array of Integer; procedure P(const x: TD; const k: Integer); begin RI(x[k]); end; var d: TD; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 3); d[2] := 9; i := 2; P(d, i);' + #10 + 'end.', '9');
@@ -2921,9 +2924,6 @@ begin
   T('place static index UInt64', 'var d: array[0..2] of Integer; i: UInt64;' + #10 + 'begin' + #10 + 'i := 2; d[i] := 9; RI(d[i]); i := 0; d[i] := 1; RI(d[i]); RI(d[2]);' + #10 + 'end.', '9,1,9');
   T('place var index UInt64', 'type TD = array of Integer; procedure P(var x: TD; var k: UInt64); begin x[k] := 9; RI(x[k]); end; var d: TD; i: UInt64;' + #10 + 'begin' + #10 + 'SetLength(d, 3); i := 2; P(d, i); RI(d[2]);' + #10 +
     'end.', '9,9');
-end;
-procedure GenSec_ops_assign_1750;
-begin
   T('place const index UInt64', 'type TD = array of Integer; procedure P(const x: TD; const k: UInt64); begin RI(x[k]); end; var d: TD; i: UInt64;' + #10 + 'begin' + #10 + 'SetLength(d, 3); d[2] := 9; i := 2; P(d, i);' + #10 + 'end.', '9');
   T('place dyn index NativeInt', 'var d: array of Integer; i: NativeInt;' + #10 + 'begin' + #10 + 'SetLength(d, 3); i := 2; d[i] := 9; RI(d[i]); i := 0; d[i] := 1; RI(d[i]); RI(d[2]);' + #10 + 'end.', '9,1,9');
   T('place static index NativeInt', 'var d: array[0..2] of Integer; i: NativeInt;' + #10 + 'begin' + #10 + 'i := 2; d[i] := 9; RI(d[i]); i := 0; d[i] := 1; RI(d[i]); RI(d[2]);' + #10 + 'end.', '9,1,9');
@@ -2945,6 +2945,9 @@ begin
   T('place string index var', 'var s: string; i: Integer;' + #10 + 'begin' + #10 + 's := ''abc''; i := 2; RI(Ord(s[i])); s[i] := ''x''; RS(s);' + #10 + 'end.', '98,axc');
   T('place string in record', 'type TI = record a: Integer; b: string; c: Double; end; TO = record i: TI; q: Byte; end; var r: TI;' + #10 + 'begin' + #10 + 'r.b := ''abc''; RI(Ord(r.b[2])); r.b[2] := ''x''; RS(r.b);' + #10 + 'end.', '#C:ecBeginExpected@1:57');
   T('bounds dyn const', 'var d: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 2); RI(d[2]);' + #10 + 'end.', '#R:erCustomError:Array index out of bounds (2). Length is 2.');
+end;
+procedure GenSec_ops_assign_71;
+begin
   T('bounds dyn var', 'var d: array of Integer; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 2); i := 2; RI(d[i]);' + #10 + 'end.', '#R:erCustomError:Array index out of bounds (2). Length is 2.');
   T('bounds dyn negative', 'var d: array of Integer; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(d, 2); i := -1; RI(d[i]);' + #10 + 'end.', '#R:erCustomError:Array index out of bounds (-1). Length is 2.');
   T('bounds dyn Int64', 'var d: array of Integer; i: Int64;' + #10 + 'begin' + #10 + 'SetLength(d, 2); i := 5000000000; RI(d[i]);' + #10 + 'end.', '#R:erCustomError:Array index out of bounds (-1). Length is 2.');
@@ -2957,74 +2960,75 @@ end;
 procedure GenSec_ops_assign;
 begin
   GenSec_ops_assign_0;
+  GenSec_ops_assign_1;
+  GenSec_ops_assign_2;
+  GenSec_ops_assign_3;
+  GenSec_ops_assign_4;
+  GenSec_ops_assign_5;
+  GenSec_ops_assign_6;
+  GenSec_ops_assign_7;
+  GenSec_ops_assign_8;
+  GenSec_ops_assign_9;
+  GenSec_ops_assign_10;
+  GenSec_ops_assign_11;
+  GenSec_ops_assign_12;
+  GenSec_ops_assign_13;
+  GenSec_ops_assign_14;
+  GenSec_ops_assign_15;
+  GenSec_ops_assign_16;
+  GenSec_ops_assign_17;
+  GenSec_ops_assign_18;
+  GenSec_ops_assign_19;
+  GenSec_ops_assign_20;
+  GenSec_ops_assign_21;
+  GenSec_ops_assign_22;
+  GenSec_ops_assign_23;
+  GenSec_ops_assign_24;
   GenSec_ops_assign_25;
+  GenSec_ops_assign_26;
+  GenSec_ops_assign_27;
+  GenSec_ops_assign_28;
+  GenSec_ops_assign_29;
+  GenSec_ops_assign_30;
+  GenSec_ops_assign_31;
+  GenSec_ops_assign_32;
+  GenSec_ops_assign_33;
+  GenSec_ops_assign_34;
+  GenSec_ops_assign_35;
+  GenSec_ops_assign_36;
+  GenSec_ops_assign_37;
+  GenSec_ops_assign_38;
+  GenSec_ops_assign_39;
+  GenSec_ops_assign_40;
+  GenSec_ops_assign_41;
+  GenSec_ops_assign_42;
+  GenSec_ops_assign_43;
+  GenSec_ops_assign_44;
+  GenSec_ops_assign_45;
+  GenSec_ops_assign_46;
+  GenSec_ops_assign_47;
+  GenSec_ops_assign_48;
+  GenSec_ops_assign_49;
   GenSec_ops_assign_50;
-  GenSec_ops_assign_75;
-  GenSec_ops_assign_100;
-  GenSec_ops_assign_125;
-  GenSec_ops_assign_150;
-  GenSec_ops_assign_175;
-  GenSec_ops_assign_200;
-  GenSec_ops_assign_225;
-  GenSec_ops_assign_250;
-  GenSec_ops_assign_275;
-  GenSec_ops_assign_300;
-  GenSec_ops_assign_325;
-  GenSec_ops_assign_350;
-  GenSec_ops_assign_375;
-  GenSec_ops_assign_400;
-  GenSec_ops_assign_425;
-  GenSec_ops_assign_450;
-  GenSec_ops_assign_475;
-  GenSec_ops_assign_500;
-  GenSec_ops_assign_525;
-  GenSec_ops_assign_550;
-  GenSec_ops_assign_575;
-  GenSec_ops_assign_600;
-  GenSec_ops_assign_625;
-  GenSec_ops_assign_650;
-  GenSec_ops_assign_675;
-  GenSec_ops_assign_700;
-  GenSec_ops_assign_725;
-  GenSec_ops_assign_750;
-  GenSec_ops_assign_775;
-  GenSec_ops_assign_800;
-  GenSec_ops_assign_825;
-  GenSec_ops_assign_850;
-  GenSec_ops_assign_875;
-  GenSec_ops_assign_900;
-  GenSec_ops_assign_925;
-  GenSec_ops_assign_950;
-  GenSec_ops_assign_975;
-  GenSec_ops_assign_1000;
-  GenSec_ops_assign_1025;
-  GenSec_ops_assign_1050;
-  GenSec_ops_assign_1075;
-  GenSec_ops_assign_1100;
-  GenSec_ops_assign_1125;
-  GenSec_ops_assign_1150;
-  GenSec_ops_assign_1175;
-  GenSec_ops_assign_1200;
-  GenSec_ops_assign_1225;
-  GenSec_ops_assign_1250;
-  GenSec_ops_assign_1275;
-  GenSec_ops_assign_1300;
-  GenSec_ops_assign_1325;
-  GenSec_ops_assign_1350;
-  GenSec_ops_assign_1375;
-  GenSec_ops_assign_1400;
-  GenSec_ops_assign_1425;
-  GenSec_ops_assign_1450;
-  GenSec_ops_assign_1475;
-  GenSec_ops_assign_1500;
-  GenSec_ops_assign_1525;
-  GenSec_ops_assign_1550;
-  GenSec_ops_assign_1575;
-  GenSec_ops_assign_1600;
-  GenSec_ops_assign_1625;
-  GenSec_ops_assign_1650;
-  GenSec_ops_assign_1675;
-  GenSec_ops_assign_1700;
-  GenSec_ops_assign_1725;
-  GenSec_ops_assign_1750;
+  GenSec_ops_assign_51;
+  GenSec_ops_assign_52;
+  GenSec_ops_assign_53;
+  GenSec_ops_assign_54;
+  GenSec_ops_assign_55;
+  GenSec_ops_assign_56;
+  GenSec_ops_assign_57;
+  GenSec_ops_assign_58;
+  GenSec_ops_assign_59;
+  GenSec_ops_assign_60;
+  GenSec_ops_assign_61;
+  GenSec_ops_assign_62;
+  GenSec_ops_assign_63;
+  GenSec_ops_assign_64;
+  GenSec_ops_assign_65;
+  GenSec_ops_assign_66;
+  GenSec_ops_assign_67;
+  GenSec_ops_assign_68;
+  GenSec_ops_assign_69;
+  GenSec_ops_assign_70;
+  GenSec_ops_assign_71;
 end;

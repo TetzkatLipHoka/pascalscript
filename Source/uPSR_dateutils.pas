@@ -77,13 +77,24 @@ begin
 end;
 {$ENDIF}
 
+{ a Comp goes in and comes back on the FPU stack, where the script's Int64 does not }
+function PSMSecsToTimeStamp(MSecs: Int64): TTimeStamp;
+begin
+  Result := MSecsToTimeStamp(MSecs);
+end;
+
+function PSTimeStampToMSecs(const TimeStamp: TTimeStamp): Int64;
+begin
+  Result := Trunc(TimeStampToMSecs(TimeStamp));
+end;
+
 procedure RegisterDateTimeLibrary_R(S: TPSExec);
 begin
   // SysUtils
   S.RegisterDelphiFunction(@DateTimeToTimeStamp, 'DateTimeToTimeStamp', cdRegister);
   S.RegisterDelphiFunction(@TimeStampToDateTime, 'TimeStampToDateTime', cdRegister);
-  S.RegisterDelphiFunction(@MSecsToTimeStamp, 'MSecsToTimeStamp', cdRegister);
-  S.RegisterDelphiFunction(@TimeStampToMSecs, 'TimeStampToMSecs', cdRegister);
+  S.RegisterDelphiFunction(@PSMSecsToTimeStamp, 'MSecsToTimeStamp', cdRegister);
+  S.RegisterDelphiFunction(@PSTimeStampToMSecs, 'TimeStampToMSecs', cdRegister);
   S.RegisterDelphiFunction(@EncodeDate, 'EncodeDate', cdRegister);
   S.RegisterDelphiFunction(@EncodeTime, 'EncodeTime', cdRegister);
   S.RegisterDelphiFunction(@TryEncodeDate, 'TryEncodeDate', cdRegister);

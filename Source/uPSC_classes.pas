@@ -154,13 +154,13 @@ begin
     {$IFEND}
     RegisterMethod('procedure ReadBuffer(Buffer: AnyString; Count: LongInt)');
     RegisterMethod('procedure WriteBuffer(Buffer: AnyString; Count: LongInt)');
-    {$IFDEF DELPHI4UP}
+    {$IF defined(DELPHI4UP) or defined(FPC)}
     {$IFNDEF PS_NOINT64}
     RegisterMethod('function CopyFrom(Source: TStream; Count: Int64): Int64');
     {$ENDIF}
     {$ELSE}
     RegisterMethod('function CopyFrom(Source: TStream; Count: Integer): LongInt');
-    {$ENDIF}
+    {$IFEND}
     RegisterProperty('Position', 'Int64', iptrw);
     RegisterProperty('Size', 'Int64', iptrw);
   end;

@@ -14,6 +14,12 @@ implementation
 uses
   SysUtils;
 
+{ on Win32 Delphi's Sleep is stdcall }
+procedure PSSleep(Milliseconds: Cardinal);
+begin
+  Sleep(Milliseconds);
+end;
+
 procedure RegisterSysUtilsLibrary_R(S: TPSExec);
 begin
 //  s.RegisterDelphiFunction(@UpperCase, 'UpperCase', cdRegister );
@@ -114,7 +120,7 @@ begin
 //  s.RegisterDelphiFunction(@WideFormatBuf, 'WideFormatBuf', cdRegister );
 //  s.RegisterDelphiFunction(@WideFormatBuf, 'WideFormatBufS', cdRegister );
 
-  S.RegisterDelphiFunction( @Sleep, 'Sleep', cdRegister );
+  S.RegisterDelphiFunction( @PSSleep, 'Sleep', cdRegister );
   S.RegisterDelphiFunction( @GetModuleName, 'GetModuleName', cdRegister );
   S.RegisterDelphiFunction( @ByteToCharLen, 'ByteToCharLen', cdRegister );
   S.RegisterDelphiFunction( @CharToByteLen, 'CharToByteLen', cdRegister );

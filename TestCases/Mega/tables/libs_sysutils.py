@@ -224,8 +224,7 @@ C('GetLocaleFormatSettings', "GetLocaleFormatSettings(1033, fs); RS(fs.DecimalSe
 C('CompareMem', "s := 'abcd'; s2 := 'abxx'; RB(CompareMem(LibPtr(s), LibPtr(s2), 2)); RB(CompareMem(LibPtr(s), LibPtr(s2), 6)); RB(CompareMem(LibPtr(s), LibPtr(s2), 0));", PC)
 
 # the machine: only that they answer, and what a wrong argument gives
-C('Sleep', "Sleep(0); Sleep(1); RN('ok');", guard='LIB_SLEEPSAFE')
-C('Sleep(Win32 Delphi)', "Sleep(0); Sleep(1); RN('ok');", guard=['!LIB_SLEEPSAFE', 'LIB_HEAPWRITE'], known='BUG: uPSR_SysUtils registers Sleep as cdRegister, on Win32 it is stdcall: the call does not return where it should, and it can end the program')
+C('Sleep', "Sleep(0); Sleep(1); RN('ok');")
 C('GetCurrentDir', 'RB(Length(GetCurrentDir) > 0);')
 C('GetHomePath', 'RB(Length(GetHomePath) > 0);', guard='LIB_CV28')
 C('GetModuleName', 'RB(Length(GetModuleName(0)) >= 0);')
@@ -260,9 +259,9 @@ C('FileSetReadOnly', "s := LibTouch('o.txt', 0); RB(FileIsReadOnly(s)); RB(FileS
 C('FileSetAttr', "s := LibTouch('p.txt', 0); RI(FileSetAttr(s, faReadOnly, True)); RB(FileGetAttr(s, True) and faReadOnly <> 0); RI(FileSetAttr(s, 0, True)); RB(FileGetAttr(s, True) and faReadOnly <> 0); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
 C('FindFirst', "LibTouch('q1.txt', 4); LibTouch('q2.txt', 4);\n"
                "RI(FindFirst(LibTemp('q*.txt'), faAnyFile, sr)); RI(sr.Size); RB(sr.Attr and faDirectory = 0); s := sr.Name; RI(FindNext(sr)); RB(sr.Name <> s); RB(FindNext(sr) <> 0); FindClose(sr);\n"
-               "RB(FindFirst(LibTemp('none*.none'), faAnyFile, sr) <> 0); FindClose(sr); DeleteFile(LibTemp('q1.txt')); DeleteFile(LibTemp('q2.txt')); LibTempDel;", FV, guard='LIB_HEAPWRITE', known='BUG: script records are packed (TPSTypeRec_Record in uPSRuntime), TSearchRec of uPSC_SysUtils holds Size at 4 where Delphi has it at 8 and is smaller: FindFirst writes past the script variable')
-C('FindNext', "LibTouch('r.txt', 0); RI(FindFirst(LibTemp('r.txt'), faAnyFile, sr)); RB(FindNext(sr) <> 0); FindClose(sr); DeleteFile(LibTemp('r.txt')); LibTempDel;", FV, guard='LIB_HEAPWRITE', known='BUG: script records are packed (TPSTypeRec_Record in uPSRuntime), TSearchRec of uPSC_SysUtils holds Size at 4 where Delphi has it at 8 and is smaller: FindFirst writes past the script variable')
-C('FindClose', "LibTouch('s.txt', 0); RI(FindFirst(LibTemp('s.txt'), faAnyFile, sr)); FindClose(sr); RN('ok'); DeleteFile(LibTemp('s.txt')); LibTempDel;", FV, guard='LIB_HEAPWRITE', known='BUG: script records are packed (TPSTypeRec_Record in uPSRuntime), TSearchRec of uPSC_SysUtils holds Size at 4 where Delphi has it at 8 and is smaller: FindFirst writes past the script variable')
+               "RB(FindFirst(LibTemp('none*.none'), faAnyFile, sr) <> 0); FindClose(sr); DeleteFile(LibTemp('q1.txt')); DeleteFile(LibTemp('q2.txt')); LibTempDel;", FV, guard='!FPC')
+C('FindNext', "LibTouch('r.txt', 0); RI(FindFirst(LibTemp('r.txt'), faAnyFile, sr)); RB(FindNext(sr) <> 0); FindClose(sr); DeleteFile(LibTemp('r.txt')); LibTempDel;", FV, guard='!FPC')
+C('FindClose', "LibTouch('s.txt', 0); RI(FindFirst(LibTemp('s.txt'), faAnyFile, sr)); FindClose(sr); RN('ok'); DeleteFile(LibTemp('s.txt')); LibTempDel;", FV, guard='!FPC')
 C('ExtractShortPathName', "LibTouch('t.txt', 0); RB(Length(ExtractShortPathName(LibTemp('t.txt'))) > 0); RS(ExtractShortPathName('C:\\nonexistent_megalib.txt')); DeleteFile(LibTemp('t.txt')); LibTempDel;", FV)
 C('FileSearch', "LibTouch('u.txt', 0); RB(FileSearch('u.txt', LibTemp('')) <> ''); RS(FileSearch('nonexistent_megalib.txt', LibTemp(''))); RS(FileSearch('', '')); DeleteFile(LibTemp('u.txt')); LibTempDel;", FV)
 C('FileCreateSymLink', "try FileCreateSymLink(LibTemp('v.lnk'), LibTemp('none.txt')); RN('called'); except RN('exc'); end; DeleteFile(LibTemp('v.lnk')); LibTempDel;", FV, guard='LIB_CV28')

@@ -1203,15 +1203,8 @@ begin
   K('two TFormatSettings: uPSC_dateutils and uPSC_SysUtils each add their own type, a variable gets the first, this declaration takes the second'); T('f.GetLocaleFormatSettings', 'var fs: TFormatSettings;' + #10 + 'begin' + #10 + 'GetLocaleFormatSettings(1033, fs); RS(fs.DecimalSeparator); RS(fs.ThousandSeparator); RS(fs.LongMonthNames[1]);' + #10 + 'end.', '.,\2C,January');
   T('f.CompareMem', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
     's := ''abcd''; s2 := ''abxx''; RB(CompareMem(LibPtr(s), LibPtr(s2), 2)); RB(CompareMem(LibPtr(s), LibPtr(s2), 6)); RB(CompareMem(LibPtr(s), LibPtr(s2), 0));' + #10 + 'end.', 'T,F,T');
-{$IFDEF LIB_SLEEPSAFE}
 {$IFNDEF LIBG_c9964041}
   {$IFDEF LIBG_9093f806}K('BUG: uPSR_SysUtils registers Sleep as cdRegister, on Win32 it is stdcall: the call does not return where it should'); {$ENDIF} T('f.Sleep', 'begin' + #10 + 'Sleep(0); Sleep(1); RN(''ok'');' + #10 + 'end.', 'ok');
-{$ENDIF}
-{$ENDIF}
-{$IFNDEF LIB_SLEEPSAFE}
-{$IFDEF LIB_HEAPWRITE}
-  K('BUG: uPSR_SysUtils registers Sleep as cdRegister, on Win32 it is stdcall: the call does not return where it should, and it can end the program'); T('f.Sleep(Win32 Delphi)', 'begin' + #10 + 'Sleep(0); Sleep(1); RN(''ok'');' + #10 + 'end.', 'ok');
-{$ENDIF}
 {$ENDIF}
   T('f.GetCurrentDir', 'begin' + #10 + 'RB(Length(GetCurrentDir) > 0);' + #10 + 'end.', 'T');
 {$IFDEF LIB_CV28}
@@ -1294,22 +1287,22 @@ begin
     's := LibTouch(''p.txt'', 0); RI(FileSetAttr(s, faReadOnly, True)); RB(FileGetAttr(s, True) and faReadOnly <> 0); RI(FileSetAttr(s, 0, True)); RB(FileGetAttr(s, True) and faReadOnly' +
     ' <> 0); DeleteFile(s); LibTempDel;' + #10 + 'end.', '0,T,0,F');
 {$ENDIF}
-{$IFDEF LIB_HEAPWRITE}
-  K('BUG: script records are packed (TPSTypeRec_Record in uPSRuntime), TSearchRec of uPSC_SysUtils holds Size at 4 where Delphi has it at 8 and is smaller: FindFirst writes past the scr' + 'ipt variable'); T('f.FindFirst', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 + 'LibTouch(''q1.txt'', 4); LibTouch(''q2.txt'', 4);' + #10 +
+{$IFNDEF FPC}
+  T('f.FindFirst', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 + 'LibTouch(''q1.txt'', 4); LibTouch(''q2.txt'', 4);' + #10 +
     'RI(FindFirst(LibTemp(''q*.txt''), faAnyFile, sr)); RI(sr.Size); RB(sr.Attr and faDirectory = 0); s := sr.Name; RI(FindNext(sr)); RB(sr.Name <> s); RB(FindNext(sr) <> 0); FindClose(' + 'sr);' + #10 +
     'RB(FindFirst(LibTemp(''none*.none''), faAnyFile, sr) <> 0); FindClose(sr); DeleteFile(LibTemp(''q1.txt'')); DeleteFile(LibTemp(''q2.txt'')); LibTempDel;' + #10 + 'end.', '0,4,T,0,T,T,T');
 {$ENDIF}
-{$IFDEF LIB_HEAPWRITE}
-  K('BUG: script records are packed (TPSTypeRec_Record in uPSRuntime), TSearchRec of uPSC_SysUtils holds Size at 4 where Delphi has it at 8 and is smaller: FindFirst writes past the scr' + 'ipt variable'); T('f.FindNext', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
+{$IFNDEF FPC}
+  T('f.FindNext', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     'LibTouch(''r.txt'', 0); RI(FindFirst(LibTemp(''r.txt''), faAnyFile, sr)); RB(FindNext(sr) <> 0); FindClose(sr); DeleteFile(LibTemp(''r.txt'')); LibTempDel;' + #10 + 'end.', '0,T');
+{$ENDIF}
+{$IFNDEF FPC}
+  T('f.FindClose', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
+    'LibTouch(''s.txt'', 0); RI(FindFirst(LibTemp(''s.txt''), faAnyFile, sr)); FindClose(sr); RN(''ok''); DeleteFile(LibTemp(''s.txt'')); LibTempDel;' + #10 + 'end.', '0,ok');
 {$ENDIF}
 end;
 procedure GenSec_libs_sysutils_25;
 begin
-{$IFDEF LIB_HEAPWRITE}
-  K('BUG: script records are packed (TPSTypeRec_Record in uPSRuntime), TSearchRec of uPSC_SysUtils holds Size at 4 where Delphi has it at 8 and is smaller: FindFirst writes past the scr' + 'ipt variable'); T('f.FindClose', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
-    'LibTouch(''s.txt'', 0); RI(FindFirst(LibTemp(''s.txt''), faAnyFile, sr)); FindClose(sr); RN(''ok''); DeleteFile(LibTemp(''s.txt'')); LibTempDel;' + #10 + 'end.', '0,ok');
-{$ENDIF}
   {$IFDEF LIBG_14344584}K('overload: @ExtractShortPathName is the first overload, not the one ExtractShortPathName declares'); {$ENDIF} T('f.ExtractShortPathName', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     'LibTouch(''t.txt'', 0); RB(Length(ExtractShortPathName(LibTemp(''t.txt''))) > 0); RS(ExtractShortPathName(''C:\nonexistent_megalib.txt'')); DeleteFile(LibTemp(''t.txt'')); LibTempD' + 'el;' + #10 +
     'end.', 'T,');
@@ -1374,6 +1367,9 @@ begin
 {$ENDIF}
   T('c.faReadOnly', 'begin' + #10 + 'RI(faReadOnly);' + #10 + 'end.', '1');
   T('c.faHidden', 'begin' + #10 + 'RI(faHidden);' + #10 + 'end.', '2');
+end;
+procedure GenSec_libs_sysutils_26;
+begin
   T('c.faSysFile', 'begin' + #10 + 'RI(faSysFile);' + #10 + 'end.', '4');
   T('c.faVolumeID', 'begin' + #10 + 'RI(faVolumeID);' + #10 + 'end.', '8');
   T('c.faDirectory', 'begin' + #10 + 'RI(faDirectory);' + #10 + 'end.', '16');
@@ -1423,15 +1419,15 @@ begin
   T('t.TWordArray', 'var a: TWordArray;' + #10 + 'begin' + #10 + 'a[0] := 1; a[16383] := 65535; RI(a[0]); RI(a[16383]);' + #10 + 'end.', '1,65535');
   {$IFDEF LIBG_14344584}K('overload: on FPC @ExtractFileExt is the UnicodeString form, the script passes 8 bits'); {$ENDIF} T('t.TFileName', 'var f: TFileName;' + #10 + 'begin' + #10 + 'f := ''x.txt''; RS(f); RS(ExtractFileExt(f));' + #10 + 'end.', 'x.txt,.txt');
   T('t.TFloatValue', 'var v: TFloatValue;' + #10 + 'begin' + #10 + 'v := fvCurrency; RI(Ord(v)); v := fvExtended; RI(Ord(v));' + #10 + 'end.', '1,0');
+end;
+procedure GenSec_libs_sysutils_27;
+begin
   T('t.TFloatFormat', 'var f: TFloatFormat;' + #10 + 'begin' + #10 + 'f := ffCurrency; RI(Ord(f)); f := ffGeneral; RI(Ord(f)); f := ffExponent; RI(Ord(f)); f := ffFixed; RI(Ord(f)); f := ffNumber; RI(Ord(f));' + #10 + 'end.', '4,0,1,2,3');
   T('t.TFloatRec', 'var r: TFloatRec;' + #10 + 'begin' + #10 + 'r.Exponent := -3; r.Negative := True; r.Digits[0] := 7; r.Digits[20] := 8; RI(r.Exponent); RB(r.Negative); RI(r.Digits[0]); RI(r.Digits[20]);' + #10 + 'end.', '-3,T,7,8');
   T('t.TTimeStamp', 'var r: TTimeStamp;' + #10 + 'begin' + #10 + 'r.Time := 1; r.Date := 2; RI(r.Time); RI(r.Date);' + #10 + 'end.', '1,2');
   T('t.TMbcsByteType', 'var m: TMbcsByteType;' + #10 + 'begin' + #10 + 'm := mbTrailByte; RI(Ord(m)); m := mbLeadByte; RI(Ord(m)); m := mbSingleByte; RI(Ord(m));' + #10 + 'end.', '2,1,0');
   T('t.TBytes', 'var b: TBytes;' + #10 + 'begin' + #10 + 'SetLength(b, 2); b[0] := 7; b[1] := 255; RI(Length(b)); RI(b[1]); SetLength(b, 0); RI(Length(b));' + #10 + 'end.', '2,255,0');
   T('t.HMODULE', 'var h: HMODULE;' + #10 + 'begin' + #10 + 'h := 5; RI(h);' + #10 + 'end.', '5');
-end;
-procedure GenSec_libs_sysutils_26;
-begin
   T('t.TReplaceFlags', 'var f: TReplaceFlags;' + #10 + 'begin' + #10 + 'f := [rfIgnoreCase]; RB(rfReplaceAll in f); RB(rfIgnoreCase in f); f := f + [rfReplaceAll]; RB(rfReplaceAll in f);' + #10 + 'end.', 'F,T,T');
   T('t.TFilenameCaseMatch', 'var m: TFilenameCaseMatch;' + #10 + 'begin' + #10 + 'm := mkAmbiguous; RI(Ord(m)); m := mkNone; RI(Ord(m)); m := mkExactMatch; RI(Ord(m)); m := mkSingleMatch; RI(Ord(m));' + #10 + 'end.', '3,0,1,2');
 {$IFDEF LIB_CV28}
@@ -1492,4 +1488,5 @@ begin
   GenSec_libs_sysutils_24;
   GenSec_libs_sysutils_25;
   GenSec_libs_sysutils_26;
+  GenSec_libs_sysutils_27;
 end;
