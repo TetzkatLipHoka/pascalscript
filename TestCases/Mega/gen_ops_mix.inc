@@ -2498,7 +2498,9 @@ begin
   T('Char and Byte', 'var a: Char; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Char = Byte', 'var a: Char; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('Char < Byte', 'var a: Char; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$IFDEF UNICODE}
   T('Char + ShortInt', 'var a: Char; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\FFFD');
+{$ENDIF}
   T('Char - ShortInt', 'var a: Char; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Char * ShortInt', 'var a: Char; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('Char and ShortInt', 'var a: Char; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2517,7 +2519,9 @@ begin
   T('Char and Word', 'var a: Char; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('Char = Word', 'var a: Char; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('Char < Word', 'var a: Char; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('Char + SmallInt', 'var a: Char; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\FED4');
+{$ENDIF}
   T('Char - SmallInt', 'var a: Char; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char * SmallInt', 'var a: Char; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('Char and SmallInt', 'var a: Char; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
@@ -2668,31 +2672,41 @@ end;
 procedure GenSec_ops_mix_90;
 begin
 {$ENDIF}
+{$IFDEF UNICODE}
   T('AnsiChar + ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A?');
+{$ENDIF}
   T('AnsiChar - ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('AnsiChar * ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('AnsiChar and ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar = ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('AnsiChar < ShortInt', 'var a: AnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('AnsiChar + Word', 'var a: AnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'AI');
+{$ENDIF}
   T('AnsiChar - Word', 'var a: AnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiChar * Word', 'var a: AnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiChar and Word', 'var a: AnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiChar = Word', 'var a: AnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiChar < Word', 'var a: AnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('AnsiChar + SmallInt', 'var a: AnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A?');
+{$ENDIF}
   T('AnsiChar - SmallInt', 'var a: AnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar * SmallInt', 'var a: AnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar and SmallInt', 'var a: AnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiChar = SmallInt', 'var a: AnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiChar < SmallInt', 'var a: AnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('AnsiChar + Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A?');
+{$ENDIF}
   T('AnsiChar - Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiChar * Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiChar and Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('AnsiChar = Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiChar < Cardinal', 'var a: AnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
+{$IFDEF UNICODE}
   T('AnsiChar + Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A?');
+{$ENDIF}
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_mix_91;
@@ -2703,13 +2717,17 @@ begin
   T('AnsiChar and Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('AnsiChar = Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('AnsiChar < Integer', 'var a: AnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('AnsiChar + Int64', 'var a: AnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A?');
+{$ENDIF}
   T('AnsiChar - Int64', 'var a: AnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('AnsiChar * Int64', 'var a: AnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('AnsiChar and Int64', 'var a: AnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
   T('AnsiChar = Int64', 'var a: AnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('AnsiChar < Int64', 'var a: AnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
+{$IFDEF UNICODE}
   T('AnsiChar + UInt64', 'var a: AnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A?');
+{$ENDIF}
   T('AnsiChar - UInt64', 'var a: AnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('AnsiChar * UInt64', 'var a: AnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('AnsiChar and UInt64', 'var a: AnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:44');
@@ -2823,7 +2841,9 @@ begin
   T('WideChar and Byte', 'var a: WideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideChar = Byte', 'var a: WideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
   T('WideChar < Byte', 'var a: WideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:33');
+{$IFDEF UNICODE}
   T('WideChar + ShortInt', 'var a: WideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\FFFD');
+{$ENDIF}
   T('WideChar - ShortInt', 'var a: WideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideChar * ShortInt', 'var a: WideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideChar and ShortInt', 'var a: WideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -2837,7 +2857,9 @@ begin
   T('WideChar and Word', 'var a: WideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideChar = Word', 'var a: WideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideChar < Word', 'var a: WideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('WideChar + SmallInt', 'var a: WideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'A\FED4');
+{$ENDIF}
   T('WideChar - SmallInt', 'var a: WideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideChar * SmallInt', 'var a: WideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideChar and SmallInt', 'var a: WideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''A''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
@@ -2986,7 +3008,9 @@ begin
   T('string and Byte', 'var a: string; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('string = Byte', 'var a: string; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('string < Byte', 'var a: string; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('string + ShortInt', 'var a: string; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FFFD');
+{$ENDIF}
   T('string - ShortInt', 'var a: string; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('string * ShortInt', 'var a: string; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('string and ShortInt', 'var a: string; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3005,7 +3029,9 @@ procedure GenSec_ops_mix_101;
 begin
 {$ENDIF}
   T('string < Word', 'var a: string; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('string + SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FED4');
+{$ENDIF}
   T('string - SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('string * SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('string and SmallInt', 'var a: string; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -3151,7 +3177,9 @@ begin
   T('AnsiString and Byte', 'var a: AnsiString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiString = Byte', 'var a: AnsiString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('AnsiString < Byte', 'var a: AnsiString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('AnsiString + ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('AnsiString - ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiString * ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiString and ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3162,25 +3190,33 @@ begin
 {$ENDIF}
   T('AnsiString = ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('AnsiString < ShortInt', 'var a: AnsiString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('AnsiString + Word', 'var a: AnsiString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'AbI');
+{$ENDIF}
   T('AnsiString - Word', 'var a: AnsiString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiString * Word', 'var a: AnsiString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiString and Word', 'var a: AnsiString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('AnsiString = Word', 'var a: AnsiString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('AnsiString < Word', 'var a: AnsiString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('AnsiString + SmallInt', 'var a: AnsiString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('AnsiString - SmallInt', 'var a: AnsiString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString * SmallInt', 'var a: AnsiString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString and SmallInt', 'var a: AnsiString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('AnsiString = SmallInt', 'var a: AnsiString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('AnsiString < SmallInt', 'var a: AnsiString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+{$IFDEF UNICODE}
   T('AnsiString + Cardinal', 'var a: AnsiString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('AnsiString - Cardinal', 'var a: AnsiString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('AnsiString * Cardinal', 'var a: AnsiString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('AnsiString and Cardinal', 'var a: AnsiString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('AnsiString = Cardinal', 'var a: AnsiString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('AnsiString < Cardinal', 'var a: AnsiString; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('AnsiString + Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('AnsiString - Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('AnsiString * Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('AnsiString and Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
@@ -3191,13 +3227,17 @@ procedure GenSec_ops_mix_107;
 begin
 {$ENDIF}
   T('AnsiString < Integer', 'var a: AnsiString; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+{$IFDEF UNICODE}
   T('AnsiString + Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('AnsiString - Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('AnsiString * Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('AnsiString and Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('AnsiString = Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('AnsiString < Int64', 'var a: AnsiString; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+{$IFDEF UNICODE}
   T('AnsiString + UInt64', 'var a: AnsiString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('AnsiString - UInt64', 'var a: AnsiString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('AnsiString * UInt64', 'var a: AnsiString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('AnsiString and UInt64', 'var a: AnsiString; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -3311,7 +3351,9 @@ begin
   T('WideString and Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideString = Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('WideString < Byte', 'var a: WideString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('WideString + ShortInt', 'var a: WideString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FFFD');
+{$ENDIF}
   T('WideString - ShortInt', 'var a: WideString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideString * ShortInt', 'var a: WideString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('WideString and ShortInt', 'var a: WideString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3325,7 +3367,9 @@ begin
   T('WideString and Word', 'var a: WideString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('WideString = Word', 'var a: WideString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('WideString < Word', 'var a: WideString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('WideString + SmallInt', 'var a: WideString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FED4');
+{$ENDIF}
   T('WideString - SmallInt', 'var a: WideString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString * SmallInt', 'var a: WideString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('WideString and SmallInt', 'var a: WideString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -3474,7 +3518,9 @@ begin
   T('UnicodeString and Byte', 'var a: UnicodeString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('UnicodeString = Byte', 'var a: UnicodeString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('UnicodeString < Byte', 'var a: UnicodeString; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('UnicodeString + ShortInt', 'var a: UnicodeString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FFFD');
+{$ENDIF}
   T('UnicodeString - ShortInt', 'var a: UnicodeString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('UnicodeString * ShortInt', 'var a: UnicodeString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('UnicodeString and ShortInt', 'var a: UnicodeString; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3488,7 +3534,9 @@ begin
   T('UnicodeString and Word', 'var a: UnicodeString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('UnicodeString = Word', 'var a: UnicodeString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('UnicodeString < Word', 'var a: UnicodeString; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('UnicodeString + SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FED4');
+{$ENDIF}
   T('UnicodeString - SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('UnicodeString * SmallInt', 'var a: UnicodeString; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
 {$IFNDEF MEGA_MERGE}
@@ -3640,7 +3688,9 @@ begin
   T('PChar and Byte', 'var a: PChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PChar = Byte', 'var a: PChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PChar < Byte', 'var a: PChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('PChar + ShortInt', 'var a: PChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FFFD');
+{$ENDIF}
   T('PChar - ShortInt', 'var a: PChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PChar * ShortInt', 'var a: PChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PChar and ShortInt', 'var a: PChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3659,7 +3709,9 @@ begin
   T('PChar and Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('PChar = Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PChar < Word', 'var a: PChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('PChar + SmallInt', 'var a: PChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FED4');
+{$ENDIF}
   T('PChar - SmallInt', 'var a: PChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PChar * SmallInt', 'var a: PChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PChar and SmallInt', 'var a: PChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
@@ -3805,7 +3857,9 @@ begin
   T('PAnsiChar and Byte', 'var a: PAnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PAnsiChar = Byte', 'var a: PAnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PAnsiChar < Byte', 'var a: PAnsiChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('PAnsiChar + ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_mix_127;
@@ -3816,25 +3870,33 @@ begin
   T('PAnsiChar and ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar = ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PAnsiChar < ShortInt', 'var a: PAnsiChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
+{$IFDEF UNICODE}
   T('PAnsiChar + Word', 'var a: PAnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'AbI');
+{$ENDIF}
   T('PAnsiChar - Word', 'var a: PAnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PAnsiChar * Word', 'var a: PAnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PAnsiChar and Word', 'var a: PAnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('PAnsiChar = Word', 'var a: PAnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PAnsiChar < Word', 'var a: PAnsiChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('PAnsiChar + SmallInt', 'var a: PAnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('PAnsiChar - SmallInt', 'var a: PAnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar * SmallInt', 'var a: PAnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar and SmallInt', 'var a: PAnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PAnsiChar = SmallInt', 'var a: PAnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PAnsiChar < SmallInt', 'var a: PAnsiChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
+{$IFDEF UNICODE}
   T('PAnsiChar + Cardinal', 'var a: PAnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('PAnsiChar - Cardinal', 'var a: PAnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PAnsiChar * Cardinal', 'var a: PAnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PAnsiChar and Cardinal', 'var a: PAnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:41');
   T('PAnsiChar = Cardinal', 'var a: PAnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
   T('PAnsiChar < Cardinal', 'var a: PAnsiChar; b: Cardinal; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');
+{$IFDEF UNICODE}
   T('PAnsiChar + Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('PAnsiChar - Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
 end;
 procedure GenSec_ops_mix_128;
@@ -3843,13 +3905,17 @@ begin
   T('PAnsiChar and Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:42');
   T('PAnsiChar = Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('PAnsiChar < Integer', 'var a: PAnsiChar; b: Integer; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -100000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
+{$IFDEF UNICODE}
   T('PAnsiChar + Int64', 'var a: PAnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('PAnsiChar - Int64', 'var a: PAnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PAnsiChar * Int64', 'var a: PAnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PAnsiChar and Int64', 'var a: PAnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
   T('PAnsiChar = Int64', 'var a: PAnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PAnsiChar < Int64', 'var a: PAnsiChar; b: Int64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
+{$IFDEF UNICODE}
   T('PAnsiChar + UInt64', 'var a: PAnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab?');
+{$ENDIF}
   T('PAnsiChar - UInt64', 'var a: PAnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PAnsiChar * UInt64', 'var a: PAnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:43');
   T('PAnsiChar and UInt64', 'var a: PAnsiChar; b: UInt64; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 5000000000; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:45');
@@ -3963,7 +4029,9 @@ begin
   T('PWideChar and Byte', 'var a: PWideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PWideChar = Byte', 'var a: PWideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PWideChar < Byte', 'var a: PWideChar; b: Byte; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 7; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+{$IFDEF UNICODE}
   T('PWideChar + ShortInt', 'var a: PWideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FFFD');
+{$ENDIF}
   T('PWideChar - ShortInt', 'var a: PWideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PWideChar * ShortInt', 'var a: PWideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:35');
   T('PWideChar and ShortInt', 'var a: PWideChar; b: ShortInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -3; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
@@ -3977,7 +4045,9 @@ begin
   T('PWideChar and Word', 'var a: PWideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:38');
   T('PWideChar = Word', 'var a: PWideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a = b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
   T('PWideChar < Word', 'var a: PWideChar; b: Word; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := 300; try d := a < b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
+{$IFDEF UNICODE}
   T('PWideChar + SmallInt', 'var a: PWideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a + b; RS(d); except RN(''err''); end;' + #10 + 'end.', 'Ab\FED4');
+{$ENDIF}
   T('PWideChar - SmallInt', 'var a: PWideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a - b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PWideChar * SmallInt', 'var a: PWideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a * b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:37');
   T('PWideChar and SmallInt', 'var a: PWideChar; b: SmallInt; d: Variant;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := -300; try d := a and b; RS(d); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:39');

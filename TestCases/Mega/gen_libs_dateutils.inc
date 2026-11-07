@@ -2,7 +2,7 @@
 procedure GenSec_libs_dateutils_0;
 begin
   Section('libs_dateutils', CompLibsT, ExecLibsT);
-  {$IFDEF LIBG_8480f709}K('BUG: a record result on the Rtti.Invoke path needs a type found by name in the RTTI (InvokeCall.inc, btRecord), TTimeStamp has none: erCouldNotCallProc; the classic path works'); {$ENDIF} T('f.DateTimeToTimeStamp', 'var p0: TDateTime; res: TTimeStamp;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := DateTimeToTimeStamp(p0); RI(res.Time); RI(res.Date); except RN(''exc''); end;' + #10 +
+  T('f.DateTimeToTimeStamp', 'var p0: TDateTime; res: TTimeStamp;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := DateTimeToTimeStamp(p0); RI(res.Time); RI(res.Date); except RN(''exc''); end;' + #10 +
     'p0 := 0;' + #10 + 'try res := DateTimeToTimeStamp(p0); RI(res.Time); RI(res.Date); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 +
     'try res := DateTimeToTimeStamp(p0); RI(res.Time); RI(res.Date); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := DateTimeToTimeStamp(p0); RI(res.Time); RI(res.Date); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 +
@@ -1520,16 +1520,16 @@ begin
   T('f.DateTimeToFileDate', 'var d: TDateTime;' + #10 + 'begin' + #10 + 'd := 45351.5; RI(DateTimeToFileDate(d)); d := EncodeDate(1980, 1, 1); RI(DateTimeToFileDate(d)); d := 0; RI(DateTimeToFileDate(d));' + #10 + 'end.', '1482514432,2162688,0');
   T('f.FileDateToDateTime', 'var i: LongInt;' + #10 + 'begin' + #10 + 'i := 1482293248; RF(FileDateToDateTime(i)); i := 0; try RF(FileDateToDateTime(i)); except RN(''exc''); end;' + #10 + 'end.', '45348,exc');
 {$IFNDEF LIBG_0413907c}
-  {$IFDEF LIBG_8480f709}K('BUG: a record result on the Rtti.Invoke path needs a type found by name in the RTTI (InvokeCall.inc, btRecord), TTimeStamp has none: erCouldNotCallProc; the classic path works'); {$ENDIF} T('f.MSecsToTimeStamp', 'var t: TTimeStamp;' + #10 + 'begin' + #10 +
+  T('f.MSecsToTimeStamp', 'var t: TTimeStamp;' + #10 + 'begin' + #10 +
     't := MSecsToTimeStamp(86400000); RI(t.Time); RI(t.Date); t := MSecsToTimeStamp(1); RI(t.Time); RI(t.Date); try t := MSecsToTimeStamp(0); RI(t.Date); except RN(''exc''); end;' + #10 + 'end.', '0,1,1,0,exc');
 {$ENDIF}
 {$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_7e9bf6a4}K('BUG: Win64 before 10.3 takes a const record of 8 bytes by value, the Rtti.Invoke path passes its address'); {$ENDIF} T('f.TimeStampToDateTime', 'var t: TTimeStamp;' + #10 + 'begin' + #10 +
+  T('f.TimeStampToDateTime', 'var t: TTimeStamp;' + #10 + 'begin' + #10 +
     't.Date := 693596; t.Time := 43200000; RF(TimeStampToDateTime(t)); t.Date := 739000; t.Time := 0; RF(TimeStampToDateTime(t)); t.Date := 0; try RF(TimeStampToDateTime(t)); except RN(' + '''exc''); end;' +
     #10 + 'end.', '2.5,45406,exc');
 {$ENDIF}
-{$IFNDEF LIBG_c00d50fd}
-  {$IFDEF LIBG_7e9bf6a4}K('BUG: Win64 before 10.3 takes a const record of 8 bytes by value, the Rtti.Invoke path passes its address'); {$ENDIF} T('f.TimeStampToMSecs', 'var t: TTimeStamp;' + #10 + 'begin' + #10 + 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(''exc''); end;' + #10 + 'end.', '86400005,exc');
+{$IFNDEF LIBG_14344584}
+  T('f.TimeStampToMSecs', 'var t: TTimeStamp;' + #10 + 'begin' + #10 + 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(''exc''); end;' + #10 + 'end.', '86400005,exc');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 {$IFNDEF LIBG_14344584}

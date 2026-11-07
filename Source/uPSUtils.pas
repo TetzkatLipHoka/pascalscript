@@ -748,6 +748,7 @@ function WideLowerCase(const S: WideString): WideString;
 {$ENDIF}
 
 {$IF CompilerVersion < 23}
+function ValUInt64( const s: string; var v: UInt64 ): Integer;
 function StrToUInt64( const s: string ): UInt64;
 function StrToUInt64Def( const s: string; Default : UInt64 ): UInt64;
 function UIntToStr( UInt : UInt64 ): string;

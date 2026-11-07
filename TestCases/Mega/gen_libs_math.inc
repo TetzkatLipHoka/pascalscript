@@ -787,6 +787,11 @@ begin
 {$IFDEF LIB_CV24}
   T('c.sePCLMULQDQ', 'begin' + #10 + 'RI(sePCLMULQDQ);' + #10 + 'end.', '256');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_14;
+begin
+{$ENDIF}
   T('t.TPaymentTime', 'var p: TPaymentTime;' + #10 + 'begin' + #10 + 'p := ptStartOfPeriod; RI(Ord(p)); p := ptEndOfPeriod; RI(Ord(p));' + #10 + 'end.', '1,0');
   T('lit.MaxIntValue', 'begin' + #10 + 'RI(MaxIntValue([1, 5, 3]));' + #10 + 'end.', '5');
   T('lit.MinIntValue', 'begin' + #10 + 'RI(MinIntValue([1, -5, 3]));' + #10 + 'end.', '-5');
@@ -808,4 +813,5 @@ begin
   {$IFNDEF MEGA_MERGE}GenSec_libs_math_11;{$ENDIF}
   GenSec_libs_math_12;
   {$IFNDEF MEGA_MERGE}GenSec_libs_math_13;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_14;{$ENDIF}
 end;

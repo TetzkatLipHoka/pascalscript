@@ -12958,15 +12958,9 @@ begin
     #10 + '    end;' + #10 + 'end.');
   B('TDragObject.DragHandle', HVP_57, 'var o: TDragObject; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TDragObject.Create;' + #10 + '    try' + #10 + '      o.DragHandle := 5; RI(o.DragHandle);' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
-  {$IFDEF HOST_POINT64}
-K('BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134');
-{$ENDIF}
   B('TDragObject.DragPos', HVP_58, 'var o: TDragObject;  p: TPoint; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TDragObject.Create;' + #10 + '    try' + #10 +
     '      p.X := 3; p.Y := 4; o.DragPos := p; p := o.DragPos; RI(p.X); RI(p.Y);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 +
     '    end;' + #10 + 'end.');
-  {$IFDEF HOST_POINT64}
-K('BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134');
-{$ENDIF}
   B('TDragObject.DragTargetPos', HVP_59, 'var o: TDragObject;  p: TPoint; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TDragObject.Create;' + #10 + '    try' + #10 +
     '      p.X := 3; p.Y := 4; o.DragTargetPos := p; p := o.DragTargetPos; RI(p.X); RI(p.Y);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' +
     #10 + '    end;' + #10 + 'end.');
@@ -15250,9 +15244,6 @@ begin
     #10 + '  f.Free;' + #10 + 'end.', 'set,T,F');
   B('TFindDialog.Left', HVP_742, 'var o: TFindDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFindDialog.Create(f);' + #10 + '    try' + #10 +
     '      o.Left := 3; RI(o.Left);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  {$IFDEF HOST_POINT64}
-K('BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134');
-{$ENDIF}
   B('TFindDialog.Position', HVP_743, 'var o: TFindDialog;  p: TPoint; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFindDialog.Create(f);' + #10 + '    try' + #10 +
     '      p.X := 3; p.Y := 4; o.Position := p; p := o.Position; RI(p.X); RI(p.Y);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
     '  end;' + #10 + 'end.');
@@ -15544,9 +15535,6 @@ begin
     '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TControl.HasParent()', HVP_836, 'var o: TControl; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      RB(o.HasParent); o.Parent := nil; RB(o.HasParent);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  {$IFDEF HOST_POINT64}
-K('BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134');
-{$ENDIF}
   B('TControl.ClientToScreen, ScreenToClient()', HVP_837, 'var o: TControl;  p, q: TPoint; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      p.X := 5; p.Y := 6; q := o.ScreenToClient(o.ClientToScreen(p)); RI(q.X); RI(q.Y);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' +
     #10 + '  end;' + #10 + 'end.');
@@ -15555,7 +15543,7 @@ K('BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives
   B('TControl.Perform()', HVP_839, 'var o: TControl; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      RI(o.Perform(0, 0, 0));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   {$IFNDEF HOST2009UP}
-K('BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pa' + 's:6446');
+K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
 {$ENDIF}
   B('TControl.GetTextBuf()', HVP_840, 'var o: TControl;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      TPanel(o).Caption := ''abc''; s := ''xxxxxxxxxx'' + TPanel(o).Caption; RI(o.GetTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
@@ -15627,7 +15615,7 @@ begin
   B('TCustomEdit.Clear()', HVP_867, 'var o: TCustomEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.Text := ''abc''; o.Clear; RS(o.Text);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   {$IFNDEF HOST2009UP}
-K('BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pa' + 's:6446');
+K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
 {$ENDIF}
   B('TCustomEdit.GetSelTextBuf()', HVP_868, 'var o: TCustomEdit;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.Text := ''abcdef''; o.SelStart := 1; o.SelLength := 3; s := ''xxxxxxxxxx'' + o.Text; RI(o.GetSelTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
@@ -15652,9 +15640,6 @@ end;
 
 procedure HVB_875;
 begin
-  {$IFDEF HOST_POINT64}
-K('BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134');
-{$ENDIF}
   B('TCustomListBox.ItemAtPos, ItemRect()', HVP_875, 'var o: TCustomListBox;  p: TPoint; r: TRect; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TListBox.Create(f); o.Parent := f;' + #10 + '    try' +
     #10 + '      o.Items.Add(''a''); p.X := 1; p.Y := 1; RI(o.ItemAtPos(p, True)); r := o.ItemRect(0); RB(r.Bottom > r.Top);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
@@ -15752,11 +15737,11 @@ begin
   T('TCustomLinkLabel.Alignment out of range', 'var o: TCustomLinkLabel; f: TForm; begin f := TForm.CreateNew(nil, 0); o := TLinkLabel.Create(f); try o.Alignment := TAlignment(7); RN(''set''); except RN(''!''); end; f.Free; end.', '!');
 {$ENDIF}
   {$IFNDEF HOST2009UP}
-K('BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pa' + 's:6446');
+K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
 {$ENDIF}
   T('PChar(s): a host writes to the script''s string', 'var s, t: string; begin t := ''a''; s := ''xxxxx'' + t; HVPoke(PChar(s), 5); RS(Copy(s, 1, 3)); end.', 'xyz');
   {$IFNDEF HOST2009UP}
-K('BUG: with an 8 bit script string PChar(s) goes through a C string, so a string that begins with #0 reaches the host as nil (Delphi 7; the Unicode builds pass the string): uPSRuntim' + 'e.pas:6446');
+K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
 {$ENDIF}
   T('PChar(s) of a string that begins with #0', 'var s, t: string; begin t := ''a''; s := ''xxxxx'' + t; s[1] := #0; HVPoke(PChar(s), 5); RS(Copy(s, 1, 3)); end.', 'xyz');
   T('TForm.ShowModal reaches an override', 'var o: TForm; begin o := HVModal; RI(o.ShowModal); o.Free; end.', '42');

@@ -7794,6 +7794,7 @@ begin
             Result := False;
             exit;
           end;
+          if PType <> nil then
           case Params[c].ExpectedType.BaseType of
             btChar: Params[c].ExpectedType := FindBaseType(btString);
             {$IFNDEF PS_NOWIDESTRING}
@@ -8625,7 +8626,11 @@ begin
     { Val is no test of the range here: on Delphi XE4 to 10.1 Berlin the RTL's
       UInt64 Val takes 18446744073709551616 as 0 }
     if _LiteralFitsUInt64(s) then
+      {$IF CompilerVersion < 23}
+      Code := ValUInt64(string(s), U) { Val reads an Int64 before XE2 }
+      {$ELSE}
       Val(string(s), U, Code)
+      {$IFEND}
     else
       Code := 1;
     if Code = 0 then

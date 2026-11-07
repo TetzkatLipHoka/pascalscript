@@ -154,7 +154,7 @@ begin
   T('TMemoryStream.SaveToFile', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; m.Size := 7; f := LibTemp(''m.bin''); m.SaveToFile(f); m.Clear; m.LoadFromFile(f); RI(m.Size); DeleteFile(f);' + #10 +
     'try m.LoadFromFile(LibTemp(''none.bin'')); RN(''no exc''); except RN(''exc''); end;' + #10 + 'm.Free; LibTempDel;' + #10 + 'end.', '7,exc');
-  {$IFDEF LIBG_8c5bb77e}K('BUG: on FPC DELPHI4UP is not defined, so uPSC_classes declares Count as an Integer and uPSR_classes takes an Int64: on Win32 the count is lost'); {$ENDIF} T('TStream.CopyFrom', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
+  T('TStream.CopyFrom', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; m2 := TMemoryStream.Create; m.Size := 7; m.Position := 2; k := 3; RI(m2.CopyFrom(m, k)); RI(m2.Size); RI(m.Position); k := 0; RI(m2.CopyFrom(m, k)); RI(m' +
     '2.Size); m.Position := 6; k := 9;' + #10 + 'try m2.CopyFrom(m, k); RN(''no exc''); except RN(''exc''); end;' + #10 + 'm.Free; m2.Free;' + #10 + 'end.', '3,3,5,7,10,exc');
   T('TStringStream.Create', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
@@ -169,13 +169,13 @@ begin
     '.Position); hs.Free; fs.Free; DeleteFile(f); LibTempDel;' + #10 + 'end.', '4,T,2');
   T('TResourceStream.none', 'var r: TResourceStream;' + #10 + 'begin' + #10 + 'try r := TResourceStream.Create(0, ''NONE_MEGALIB'', ''RCDATA''); RN(''no exc''); r.Free; except RN(''exc''); end;' + #10 +
     'try r := TResourceStream.CreateFromID(0, 32000, ''RCDATA''); RN(''no exc''); r.Free; except RN(''exc''); end;' + #10 + 'end.', 'exc,exc');
+  T('TStream.Write', 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
+    'm := TMemoryStream.Create; a := ''abcdef''; RI(m.Write(a, 3)); RI(m.Position); RI(m.Size); RI(m.Write(a, 0)); RI(m.Size); m.Free;' + #10 + 'end.', '3,3,3,0,3');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_classes_3;
 begin
 {$ENDIF}
-  T('TStream.Write', 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
-    'm := TMemoryStream.Create; a := ''abcdef''; RI(m.Write(a, 3)); RI(m.Position); RI(m.Size); RI(m.Write(a, 0)); RI(m.Size); m.Free;' + #10 + 'end.', '3,3,3,0,3');
   T('TStream.Read', 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; a := ''abcdef''; m.Write(a, 6); m.Position := 1; SetLength(a, 2); RI(m.Read(a, 2)); RA(a); RI(m.Position); m.Position := 5; SetLength(a, 4); RI(m.Read(a,' + ' 4)); m.Free;' +
     #10 + 'end.', '2,a:bc,3,1');
@@ -232,11 +232,11 @@ begin
     '; end;try it := c.Items[-1]; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', 'T,TCollectionItem,exc,exc,exc,exc');
   T('TCollection.Items put', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 +
     'c := LibCollectionA; it := c.Add; it2 := c.Add; it.DisplayName := ''x''; c.Items[1] := it; RS(c.Items[1].DisplayName); RI(c.Count); c.Free;' + #10 + 'end.', 'TLibItem,2');
+  K('BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word'); T('TCollection.ItemClass', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'RB(c.ItemClass <> nil);' + #10 + 'finally' + #10 + 'c.Free;' + #10 +
+    'end;' + #10 + 'end.', 'T');
 end;
 procedure GenSec_libs_classes_4;
 begin
-  K('BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word'); T('TCollection.ItemClass', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'RB(c.ItemClass <> nil);' + #10 + 'finally' + #10 + 'c.Free;' + #10 +
-    'end;' + #10 + 'end.', 'T');
   T('TCollection.Item.Create', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 +
     'it := TCollectionItem.Create(c); RI(c.Count); RB(it.Collection = c); it := TCollectionItem.Create(nil); RB(it.Collection = nil); it.Free;' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 +
     'end.', '1,T,T');
@@ -256,9 +256,9 @@ begin
   T('TStrings.Create', 'var st: TStrings;' + #10 + 'begin' + #10 + 'st := TStrings.Create; RB(st <> nil); st.Free;' + #10 + 'end.', 'T');
   T('TStream.Create', 'var s: TStream;' + #10 + 'begin' + #10 + 's := TStream.Create; RB(s <> nil); s.Free;' + #10 + 'end.', 'T');
   T('TObject.Create', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; RB(o <> nil); o.Free;' + #10 + 'end.', 'T');
-  K('BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'); T('TObject.Destroy', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o.Destroy; RN(''ok'');' + #10 + 'end.', 'ok');
+  T('TObject.Destroy', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o.Destroy; RN(''ok'');' + #10 + 'end.', 'ok');
   T('TObject.Free nil', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; o.Free; RN(''ok'');' + #10 + 'end.', 'ok');
-  K('BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'); T('TObject.ClassName', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TStringList.Create; RS(o.ClassName); o.Free;' + #10 + 'end.', 'TStringList');
+  T('TObject.ClassName', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TStringList.Create; RS(o.ClassName); o.Free;' + #10 + 'end.', 'TStringList');
   T('TPersistent.Assign', 'var a, b: TPersistent;' + #10 + 'begin' + #10 + 'a := TStringList.Create; b := TStringList.Create; TStringList(a).Add(''x''); b.Assign(a); RI(TStringList(b).Count); a.Free; b.Free;' + #10 +
     'a := TPersistent.Create;' + #10 + 'try a.Assign(nil); RN(''no exc''); except RN(''exc''); end;' + #10 + 'a.Free;' + #10 + 'end.', '1,exc');
   T('TComponent.Create', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); RB(c.Owner = nil); d := TComponent.Create(c); RB(d.Owner = c); RI(c.ComponentCount); c.Free;' +
@@ -282,6 +282,11 @@ begin
   T('TComponent.DestroyComponents', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 +
     'c := TComponent.Create(nil); d := TComponent.Create(c); e := TComponent.Create(c); c.DestroyComponents; RI(c.ComponentCount); c.DestroyComponents; c.Free;' + #10 + 'end.', '0');
   T('TComponent.Owner', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); d := TComponent.Create(c); RB(d.Owner = c); RB(c.Owner = nil); c.Free;' + #10 + 'end.', 'T,T');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_classes_5;
+begin
+{$ENDIF}
   T('TComponent.Assign refused', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); d := TComponent.Create(nil);' + #10 + 'try c.Assign(d); RN(''no exc''); except RN(''exc''); end;' +
     #10 + 'c.Free; d.Free;' + #10 + 'end.', 'exc');
   T('c.soFromBeginning', 'begin' + #10 + 'RI(soFromBeginning);' + #10 + 'end.', '0');
@@ -309,12 +314,12 @@ begin
   T('t.TAlignment', 'var a: TAlignment;' + #10 + 'begin' + #10 + 'a := taLeftJustify; RI(Ord(a)); a := taRightJustify; RI(Ord(a)); a := taCenter; RI(Ord(a));' + #10 + 'end.', '0,1,2');
   T('t.TDuplicates', 'var a: TDuplicates;' + #10 + 'begin' + #10 + 'a := dupIgnore; RI(Ord(a)); a := dupAccept; RI(Ord(a)); a := dupError; RI(Ord(a));' + #10 + 'end.', '0,1,2');
   T('t.TOperation', 'var a: TOperation;' + #10 + 'begin' + #10 + 'a := opInsert; RI(Ord(a)); a := opRemove; RI(Ord(a));' + #10 + 'end.', '0,1');
+  T('t.THandle', 'var h: THandle;' + #10 + 'begin' + #10 + 'h := 7; RI(h);' + #10 + 'end.', '7');
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_libs_classes_5;
+procedure GenSec_libs_classes_6;
 begin
 {$ENDIF}
-  T('t.THandle', 'var h: THandle;' + #10 + 'begin' + #10 + 'h := 7; RI(h);' + #10 + 'end.', '7');
   T('t.TRect', 'var r: TRect;' + #10 + 'begin' + #10 + 'r.Left := 1; r.Top := 2; r.Right := 3; r.Bottom := 4; RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);' + #10 + 'end.', '1,2,3,4');
   T('t.TComponentState', 'var s: TComponentState;' + #10 + 'begin' + #10 + 's := [csLoading, csUpdating]; RB(csLoading in s); RB(csReading in s); s := []; RB(csLoading in s);' + #10 + 'end.', 'T,F,F');
   T('t.TNotifyEvent', 'var e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RB(Sender = nil);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'e := @H; e(nil); e := nil; RB(e = nil);' + #10 +
@@ -333,4 +338,5 @@ begin
   {$IFNDEF MEGA_MERGE}GenSec_libs_classes_3;{$ENDIF}
   GenSec_libs_classes_4;
   {$IFNDEF MEGA_MERGE}GenSec_libs_classes_5;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_classes_6;{$ENDIF}
 end;

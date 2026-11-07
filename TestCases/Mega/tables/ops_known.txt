@@ -1429,3 +1429,58 @@ pchar-empty	ops_mix.Pchar = nil
 pchar-empty	ops_str.empty is PChar
 pchar-empty	ops_str.empty is PAnsiChar
 pchar-empty	ops_str.empty is PWideChar
+guard:UNICODE	ops_assign.var ShortInt to Char
+guard:UNICODE	ops_assign.var SmallInt to Char
+guard:UNICODE	ops_assign.byref ShortInt to Char
+guard:UNICODE	ops_assign.byref SmallInt to Char
+guard:UNICODE	ops_cast.var ShortInt as Char
+guard:UNICODE	ops_cast.var SmallInt as Char
+guard:UNICODE	ops_mix.Char + ShortInt
+guard:UNICODE	ops_mix.Char + SmallInt
+guard:UNICODE	ops_mix.AnsiChar + ShortInt
+guard:UNICODE	ops_mix.AnsiChar + Word
+guard:UNICODE	ops_mix.AnsiChar + SmallInt
+guard:UNICODE	ops_mix.AnsiChar + Cardinal
+guard:UNICODE	ops_mix.AnsiChar + Integer
+guard:UNICODE	ops_mix.AnsiChar + Int64
+guard:UNICODE	ops_mix.AnsiChar + UInt64
+guard:UNICODE	ops_mix.WideChar + ShortInt
+guard:UNICODE	ops_mix.WideChar + SmallInt
+guard:UNICODE	ops_mix.string + ShortInt
+guard:UNICODE	ops_mix.string + SmallInt
+guard:UNICODE	ops_mix.AnsiString + ShortInt
+guard:UNICODE	ops_mix.AnsiString + Word
+guard:UNICODE	ops_mix.AnsiString + SmallInt
+guard:UNICODE	ops_mix.AnsiString + Cardinal
+guard:UNICODE	ops_mix.AnsiString + Integer
+guard:UNICODE	ops_mix.AnsiString + Int64
+guard:UNICODE	ops_mix.AnsiString + UInt64
+guard:UNICODE	ops_mix.WideString + ShortInt
+guard:UNICODE	ops_mix.WideString + SmallInt
+guard:UNICODE	ops_mix.UnicodeString + ShortInt
+guard:UNICODE	ops_mix.UnicodeString + SmallInt
+guard:UNICODE	ops_mix.PChar + ShortInt
+guard:UNICODE	ops_mix.PChar + SmallInt
+guard:UNICODE	ops_mix.PAnsiChar + ShortInt
+guard:UNICODE	ops_mix.PAnsiChar + Word
+guard:UNICODE	ops_mix.PAnsiChar + SmallInt
+guard:UNICODE	ops_mix.PAnsiChar + Cardinal
+guard:UNICODE	ops_mix.PAnsiChar + Integer
+guard:UNICODE	ops_mix.PAnsiChar + Int64
+guard:UNICODE	ops_mix.PAnsiChar + UInt64
+guard:UNICODE	ops_mix.PWideChar + ShortInt
+guard:UNICODE	ops_mix.PWideChar + SmallInt
+guard:!FPC	ops_variant.big to Byte
+guard:!FPC	ops_variant.big to Word
+guard:!FPC	ops_variant.var = ByteBool
+guard:!FPC	ops_variant.var <> ByteBool
+guard:!FPC	ops_variant.var <= ByteBool
+guard:!FPC	ops_variant.var > ByteBool
+guard:!FPC	ops_variant.var = WordBool
+guard:!FPC	ops_variant.var <> WordBool
+guard:!FPC	ops_variant.var <= WordBool
+guard:!FPC	ops_variant.var > WordBool
+guard:!FPC	ops_variant.var = LongBool
+guard:!FPC	ops_variant.var <> LongBool
+guard:!FPC	ops_variant.var <= LongBool
+guard:!FPC	ops_variant.var > LongBool

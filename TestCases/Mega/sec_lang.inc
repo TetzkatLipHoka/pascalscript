@@ -1401,11 +1401,7 @@ begin
     T('in a type block: ' + string(lName), 'type [' + lName + '] T = Integer; var v: T; begin v := 1; RI(v); end.', '1');
   end;
   T('a value of a type', '[AType(KType)] procedure P; begin RI(1); end; begin P; end.', '#C:ecTypeMismatch@1:13');
-  {$IFDEF UNICODE}
   T('a char for a string', '[AStr(''x'')] procedure P; begin RI(1); end; begin P; end.', '1');
-  {$ELSE}
-  T('a char for a string', '[AStr(''x'')] procedure P; begin RI(1); end; begin P; end.', '#C:ecTypeMismatch@1:10');
-  {$ENDIF}
   T('no fields', '[ANone()] procedure P; begin RI(1); end; begin P; end.', '1');
   T('no parentheses', '[ANone] procedure P; begin end; begin end.', '#C:ecOpenRoundExpected@1:7');
   T('only hidden fields', '[AOnlyHidden()] procedure P; begin RI(1); end; begin P; end.', '1');

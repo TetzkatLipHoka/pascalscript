@@ -108,9 +108,9 @@ for v, w in [('0', '0'), ('1.5', '1.5'), ('-2.25', '-2.25'), ('1000', '1000'), (
 
 # ---- arithmetic routines
 # the last digit of Sin(1) is the math library's
-for f, vs in [('Sin', ['0', '1']), ('Cos', ['0', '1']), ('Sqrt', ['0', '1', '4', '2', '1e300'])]:
+for f, vs in [('Sin', ['0', '0.5']), ('Cos', ['0', '1']), ('Sqrt', ['0', '1', '4', '2', '1e300'])]:
     for v in vs:
-        n(f'{f} {v}', f'd := {v}; RF({f}(d));', 'var d: Double;', guard='!FPC' if (f, v) == ('Sin', '1') else None)
+        n(f'{f} {v}', f'd := {v}; RF({f}(d));', 'var d: Double;')
 # whether Sqrt(-1) raises is the host's floating point mask, 12 and 13 mask by default: see sec_rt.inc for both
 MASKED = ['!VER150', '!VER200', '!VER300', '!VER310', '!VER320', '!VER330', '!VER340', '!VER350', '!FPC']
 n('Sqrt -1', "d := -1; try RF(Sqrt(d)); except RN('caught'); end;", 'var d: Double;', guard=MASKED)

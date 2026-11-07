@@ -3385,7 +3385,7 @@ begin
   T('from string PWideChar', 'var s: PWideChar; x: WideString;' + #10 + 'begin' + #10 + 'x := ''abc''; s := PWideChar(x); RS(s); x := ''def''; RS(x);' + #10 + 'end.', 'abc,def');
   T('char arith Char', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''A''; RI(Ord(c) + 1); c := Chr(Ord(c) + 1); RI(Ord(c));' + #10 + 'end.', '66,66');
   T('char succ Char', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''A''; c := Succ(c); RI(Ord(c)); c := Pred(c); RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
-  T('char inc Char', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''A''; Inc(c); RI(Ord(c)); Dec(c); RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
+  T('char inc Char', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''A''; Inc(c); RI(Ord(c)); Dec(c); RI(Ord(c));' + #10 + 'end.', '66,65');
 {$IFDEF UNICODE}
   T('char from int Char', 'var c: Char; i: Integer;' + #10 + 'begin' + #10 + 'i := 65; c := i; RI(Ord(c));' + #10 + 'end.', '65');
 {$ENDIF}
@@ -3416,7 +3416,7 @@ end;
 procedure GenSec_ops_str_98;
 begin
 {$ENDIF}
-  T('char inc WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''A''; Inc(c); RI(Ord(c)); Dec(c); RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
+  T('char inc WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''A''; Inc(c); RI(Ord(c)); Dec(c); RI(Ord(c));' + #10 + 'end.', '66,65');
   T('char from int WideChar', 'var c: WideChar; i: Integer;' + #10 + 'begin' + #10 + 'i := 65; c := i; RI(Ord(c));' + #10 + 'end.', '65');
   T('char from lit int WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := 65; RI(Ord(c));' + #10 + 'end.', '65');
   T('char from long WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''xy''; RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:10');

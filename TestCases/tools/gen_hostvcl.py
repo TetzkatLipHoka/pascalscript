@@ -313,17 +313,12 @@ KNOWN = {
     'TMenuItem.ImageIndex': DROPPED + 'TImageIndex, uPSC_menus.pas:166',
     'TMenuItem.GetImageList': DROPPED + 'TCustomImageList, uPSC_menus.pas',
 }
-KNOWN['PChar(s) of a string that begins with #0'] = 'BUG: with an 8 bit script string PChar(s) goes through a C string, so a string that begins with #0 reaches the host as nil (Delphi 7; the Unicode builds pass the string): uPSRuntime.pas:6446'
-PCHAR_COPY = 'BUG: with an 8 bit script string PChar(s) hands the host a copy, so what the host writes there does not reach s (Delphi 7; the Unicode builds pass the string itself): uPSRuntime.pas:6446'
+
+PCHAR_COPY = 'BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s'
+KNOWN['PChar(s) of a string that begins with #0'] = PCHAR_COPY
 KNOWN["PChar(s): a host writes to the script's string"] = PCHAR_COPY
 KNOWN['TControl.GetTextBuf'] = PCHAR_COPY
 KNOWN['TCustomEdit.GetSelTextBuf'] = PCHAR_COPY
-POINT64 = 'BUG: on 10 to 10.2 Win64 a TPoint passed by value through Rtti.Invoke arrives as the address of the record: InvokeCall.inc:134'
-KNOWN['TDragObject.DragPos'] = POINT64
-KNOWN['TDragObject.DragTargetPos'] = POINT64
-KNOWN['TFindDialog.Position'] = POINT64
-KNOWN['TControl.ClientToScreen, ScreenToClient'] = POINT64
-KNOWN['TCustomListBox.ItemAtPos, ItemRect'] = POINT64
 
 # the methods: class, name of the test, statements (| separates extra declarations), guard
 METHODS = [
@@ -1399,12 +1394,9 @@ def db_stmts(prop, typ, access, types, known_classes):
 
 
 # known only on the compilers that have the fault
-KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',
-                 'PChar(s) of a string that begins with #0': '!HOST2009UP',
-                 "PChar(s): a host writes to the script's string": '!HOST2009UP',
+KNOWN_ONLY_IF = {'PChar(s) of a string that begins with #0': '!HOST2009UP', "PChar(s): a host writes to the script's string": '!HOST2009UP',
                  'TControl.GetTextBuf()': '!HOST2009UP', 'TCustomEdit.GetSelTextBuf()': '!HOST2009UP',
-                 'TDragObject.DragPos': 'HOST_POINT64', 'TDragObject.DragTargetPos': 'HOST_POINT64', 'TFindDialog.Position': 'HOST_POINT64',
-                 'TControl.ClientToScreen, ScreenToClient()': 'HOST_POINT64', 'TCustomListBox.ItemAtPos, ItemRect()': 'HOST_POINT64'}
+                 'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',}
 
 # what does not build on an old compiler: Delphi's class lacks the member there, measured
 AUTO_GUARD = {

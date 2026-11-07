@@ -6654,8 +6654,12 @@ begin
         end;
       btCurrency: tbtcurrency(Dest^) := PSGetCurrency(Src, srctype);
       btPChar:
-        // the slot owns a managed string; its payload pointer IS the P-Char value
-        tbtstring(dest^) := PSGetAnsiString(Src, srcType);
+        // the slot owns a managed string; its payload pointer IS the P-Char value.
+        // Another P-Char is that pointer: the same text, not a C string read up to its #0
+        if srctype.BaseType = btPChar then
+          tbtstring(dest^) := tbtstring(Src^)
+        else
+          tbtstring(dest^) := PSGetAnsiString(Src, srcType);
       btString:
         tbtstring(dest^) := PSGetAnsiString(Src, srctype);
       btChar: tbtchar(dest^) := PSGetAnsiChar(Src, srctype);
@@ -6687,7 +6691,7 @@ begin
         case srctype.BaseType of
           btAnsiString: TbtAnsiString(Dest^) := TbtAnsiString(Src^);
           btAnsiChar: TbtAnsiString(Dest^) := TbtAnsiChar(Src^);
-          btPAnsiChar: TbtAnsiString(Dest^) := TbtAnsiString(PAnsiChar(Src^));
+          btPAnsiChar: TbtAnsiString(Dest^) := TbtAnsiString(Src^);
           else TbtAnsiString(Dest^) := TbtAnsiString(
             {$IFNDEF PS_NOWIDESTRING}PSGetUnicodeString(Src, srctype){$ELSE}PSGetAnsiString(Src, srctype){$ENDIF});
         end;
@@ -6695,7 +6699,10 @@ begin
       {$IFNDEF PS_NOWIDESTRING}
       btPWideChar:
         // the slot owns a managed string; its payload pointer IS the P-Char value
-        tbtunicodestring(dest^) := PSGetUnicodeString(Src, srcType);
+        if srctype.BaseType = btPWideChar then
+          tbtunicodestring(dest^) := tbtunicodestring(Src^)
+        else
+          tbtunicodestring(dest^) := PSGetUnicodeString(Src, srcType);
       btWideString: tbtwidestring(dest^) := PSGetWideString(Src, srctype);
       btUnicodeString: tbtUnicodeString(dest^) := PSGetUnicodeString(Src, srctype);
       btWideChar: TbtWideChar(dest^) := PSGetWideChar(Src, srcType); // OLD: widechar(PSGetUInt(Src, srctype));

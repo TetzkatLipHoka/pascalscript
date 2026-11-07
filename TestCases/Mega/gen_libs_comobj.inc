@@ -273,7 +273,7 @@ begin
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 {$IFNDEF FPC}
-  {$IFDEF LIBG_50c38b25}K('BUG: uPSR_comobj registers it as cdRegister, in this RTL it is stdcall'); {$ENDIF} T('IsEqualGUID', 'var g, h: TGUID;' + #10 + 'begin' + #10 + 'g := StringToGUID(''{01234567-89AB-CDEF-0123-456789ABCDEF}''); h := g; RB(IsEqualGUID(g, h)); h.D1 := 1; RB(IsEqualGUID(g, h));' + #10 + 'end.', 'T,F');
+  T('IsEqualGUID', 'var g, h: TGUID;' + #10 + 'begin' + #10 + 'g := StringToGUID(''{01234567-89AB-CDEF-0123-456789ABCDEF}''); h := g; RB(IsEqualGUID(g, h)); h.D1 := 1; RB(IsEqualGUID(g, h));' + #10 + 'end.', 'T,F');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF MEGA_MERGE}

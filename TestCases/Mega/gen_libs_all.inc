@@ -14,10 +14,10 @@ begin
   T('comobj', 'var g: TGUID;' + #10 + 'begin' + #10 + 'g := StringToGUID(''{01234567-89AB-CDEF-0123-456789ABCDEF}''); RS(GUIDToString(g));' + #10 + 'end.', '{01234567-89AB-CDEF-0123-456789ABCDEF}');
 {$ENDIF}
 {$ENDIF}
-  {$IFDEF LIBG_8480f709}K('BUG: a const record by value on the native side (at most 4 bytes, and 8 on Win64 before 10.3), the Rtti.Invoke path passes its address (InvokeCall.inc, btRecord)'); {$ENDIF} T('const record of 1 byte', 'var r: TLibRec1;' + #10 + 'begin' + #10 + 'r.a := 7; RI(LibRec1(r));' + #10 + 'end.', '7');
-  {$IFDEF LIBG_8480f709}K('BUG: a const record by value on the native side (at most 4 bytes, and 8 on Win64 before 10.3), the Rtti.Invoke path passes its address (InvokeCall.inc, btRecord)'); {$ENDIF} T('const record of 2 bytes', 'var r: TLibRec2;' + #10 + 'begin' + #10 + 'r.a := 7; RI(LibRec2(r));' + #10 + 'end.', '7');
-  {$IFDEF LIBG_8480f709}K('BUG: a const record by value on the native side (at most 4 bytes, and 8 on Win64 before 10.3), the Rtti.Invoke path passes its address (InvokeCall.inc, btRecord)'); {$ENDIF} T('const record of 4 bytes', 'var r: TLibRec4;' + #10 + 'begin' + #10 + 'r.a := 7; RI(LibRec4(r));' + #10 + 'end.', '7');
-  {$IFDEF LIBG_7e9bf6a4}K('BUG: a const record by value on the native side (at most 4 bytes, and 8 on Win64 before 10.3), the Rtti.Invoke path passes its address (InvokeCall.inc, btRecord)'); {$ENDIF} T('const record of 8 bytes', 'var r: TLibRec8;' + #10 + 'begin' + #10 + 'r.a := 6; r.b := 7; RI(LibRec8(r));' + #10 + 'end.', '7');
+  T('const record of 1 byte', 'var r: TLibRec1;' + #10 + 'begin' + #10 + 'r.a := 7; RI(LibRec1(r));' + #10 + 'end.', '7');
+  T('const record of 2 bytes', 'var r: TLibRec2;' + #10 + 'begin' + #10 + 'r.a := 7; RI(LibRec2(r));' + #10 + 'end.', '7');
+  T('const record of 4 bytes', 'var r: TLibRec4;' + #10 + 'begin' + #10 + 'r.a := 7; RI(LibRec4(r));' + #10 + 'end.', '7');
+  T('const record of 8 bytes', 'var r: TLibRec8;' + #10 + 'begin' + #10 + 'r.a := 6; r.b := 7; RI(LibRec8(r));' + #10 + 'end.', '7');
   T('const record of 16 bytes', 'var r: TLibRec16;' + #10 + 'begin' + #10 + 'r.a := 6; r.d := 7; RI(LibRec16(r));' + #10 + 'end.', '7');
   K('BUG: IfThen is registered by uPSC_Math and uPSC_StrUtils, the compiler finds only the later one, Math''s cannot be called beside StrUtils'); T('IfThen of Math beside StrUtils', 'var x, y: Extended;' + #10 + 'begin' + #10 + 'x := 1.5; y := 2.5; RF(IfThen(True, x, y));' + #10 + 'end.', '1.5');
   T('IfThen of StrUtils beside Math', 'begin' + #10 + 'RS(IfThen(True, ''a'', ''b''));' + #10 + 'end.', 'a');

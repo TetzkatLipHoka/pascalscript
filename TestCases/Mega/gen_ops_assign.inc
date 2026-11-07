@@ -72,7 +72,9 @@ procedure GenSec_ops_assign_2;
 begin
 {$ENDIF}
   T('var ShortInt to LongBool', 'var a: ShortInt; b: LongBool;' + #10 + 'begin' + #10 + 'a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);' + #10 + 'end.', 'T,T,T');
+{$IFDEF UNICODE}
   T('var ShortInt to Char', 'var a: ShortInt; b: Char;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '65408,127,65533');
+{$ENDIF}
   T('var ShortInt to AnsiChar', 'var a: ShortInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
   T('var ShortInt to WideChar', 'var a: ShortInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '65408,127,65533');
   T('var ShortInt to string', 'var a: ShortInt; b: string;' + #10 + 'begin' + #10 + 'a := -128; b := a; RS(b); a := 127; b := a; RS(b); a := -3; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -166,7 +168,9 @@ begin
   T('var SmallInt to ByteBool', 'var a: SmallInt; b: ByteBool;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'F,T,T,T');
   T('var SmallInt to WordBool', 'var a: SmallInt; b: WordBool;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'T,T,T,T');
   T('var SmallInt to LongBool', 'var a: SmallInt; b: LongBool;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; b := a; RB(b);' + #10 + 'end.', 'T,T,T,T');
+{$IFDEF UNICODE}
   T('var SmallInt to Char', 'var a: SmallInt; b: Char;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '32768,32767,65236,65');
+{$ENDIF}
   T('var SmallInt to AnsiChar', 'var a: SmallInt; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '0,255,212,65');
   T('var SmallInt to WideChar', 'var a: SmallInt; b: WideChar;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord(b)); a := 65; b := a; RI(Ord(b));' + #10 + 'end.', '32768,32767,65236,65');
   T('var SmallInt to string', 'var a: SmallInt; b: string;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RS(b); a := 32767; b := a; RS(b); a := -300; b := a; RS(b); a := 65; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -1892,8 +1896,10 @@ begin
     'end.', '-128,127,-3');
   T('byref ShortInt to Double', 'procedure P(var d: Double; const s: ShortInt); begin d := s; end; var a: ShortInt; b: Double;' + #10 + 'begin' + #10 + 'a := -128; P(b, a); RF(b); a := 127; P(b, a); RF(b); a := -3; P(b, a); RF(b);' +
     #10 + 'end.', '-128,127,-3');
+{$IFDEF UNICODE}
   T('byref ShortInt to Char', 'procedure P(var d: Char; const s: ShortInt); begin d := s; end; var a: ShortInt; b: Char;' + #10 + 'begin' + #10 +
     'a := -128; P(b, a); RI(Ord(b)); a := 127; P(b, a); RI(Ord(b)); a := -3; P(b, a); RI(Ord(b));' + #10 + 'end.', '65408,127,65533');
+{$ENDIF}
   T('byref ShortInt to string', 'procedure P(var d: string; const s: ShortInt); begin d := s; end; var a: ShortInt; b: string;' + #10 + 'begin' + #10 + 'a := -128; P(b, a); RS(b); a := 127; P(b, a); RS(b); a := -3; P(b, a); RS(b);' +
     #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref ShortInt to WideString', 'procedure P(var d: WideString; const s: ShortInt); begin d := s; end; var a: ShortInt; b: WideString;' + #10 + 'begin' + #10 +
@@ -1927,8 +1933,10 @@ procedure GenSec_ops_assign_48;
 begin
   T('byref SmallInt to Double', 'procedure P(var d: Double; const s: SmallInt); begin d := s; end; var a: SmallInt; b: Double;' + #10 + 'begin' + #10 +
     'a := -32768; P(b, a); RF(b); a := 32767; P(b, a); RF(b); a := -300; P(b, a); RF(b); a := 65; P(b, a); RF(b);' + #10 + 'end.', '-32768,32767,-300,65');
+{$IFDEF UNICODE}
   T('byref SmallInt to Char', 'procedure P(var d: Char; const s: SmallInt); begin d := s; end; var a: SmallInt; b: Char;' + #10 + 'begin' + #10 +
     'a := -32768; P(b, a); RI(Ord(b)); a := 32767; P(b, a); RI(Ord(b)); a := -300; P(b, a); RI(Ord(b)); a := 65; P(b, a); RI(Ord(b));' + #10 + 'end.', '32768,32767,65236,65');
+{$ENDIF}
   T('byref SmallInt to string', 'procedure P(var d: string; const s: SmallInt); begin d := s; end; var a: SmallInt; b: string;' + #10 + 'begin' + #10 +
     'a := -32768; P(b, a); RS(b); a := 32767; P(b, a); RS(b); a := -300; P(b, a); RS(b); a := 65; P(b, a); RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@1:60');
   T('byref SmallInt to WideString', 'procedure P(var d: WideString; const s: SmallInt); begin d := s; end; var a: SmallInt; b: WideString;' + #10 + 'begin' + #10 +

@@ -3,6 +3,2050 @@
 Generiert von `TestCases/tools/gen_mega.py`: Ausdrücke, die Script und Delphi verschieden behandeln.
 Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
+## ops_assign
+
+### Delphi nimmt an, Script lehnt ab (8)
+
+- `var PChar to Pointer`: `a := 'Ab'; b := a; RB(b = nil); a := '12'; b := a; RB(b = nil); a := 'Z'; b := a; RB(b = n`: #C:ecTypeMismatch@3:18
+- `var PAnsiChar to Pointer`: `a := 'Ab'; b := a; RB(b = nil); a := '12'; b := a; RB(b = nil); a := 'Z'; b := a; RB(b = n`: #C:ecTypeMismatch@3:18
+- `var PWideChar to Pointer`: `a := 'Ab'; b := a; RB(b = nil); a := '12'; b := a; RB(b = nil); a := 'Z'; b := a; RB(b = n`: #C:ecTypeMismatch@3:18
+- `var Pointer to PChar`: `a := nil; b := a; RS(b);`: #C:ecTypeMismatch@3:9
+- `var Pointer to PAnsiChar`: `a := nil; b := a; RA(b);`: #C:ecTypeMismatch@3:9
+- `var Pointer to PWideChar`: `a := nil; b := a; RW(b);`: #C:ecTypeMismatch@3:9
+- `var Pointer to Pointer`: `a := nil; b := a; RB(b = nil);`: #C:ecTypeMismatch@3:9
+- `var TA to Pointer`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RB(b = nil);`: #C:ecTypeMismatch@3:48
+
+### Script nimmt an, Delphi lehnt ab (275)
+
+- `var Byte to Boolean`: `a := 1; b := a; RB(b); a := 255; b := a; RB(b); a := 7; b := a; RB(b); a := 65; b := a; RB`: E2010 Incompatible types: 'Boolean' and 'Byte'
+- `var Byte to ByteBool`: `a := 1; b := a; RB(b); a := 255; b := a; RB(b); a := 7; b := a; RB(b); a := 65; b := a; RB`: E2010 Incompatible types: 'ByteBool' and 'Byte'
+- `var Byte to WordBool`: `a := 1; b := a; RB(b); a := 255; b := a; RB(b); a := 7; b := a; RB(b); a := 65; b := a; RB`: E2010 Incompatible types: 'WordBool' and 'Byte'
+- `var Byte to LongBool`: `a := 1; b := a; RB(b); a := 255; b := a; RB(b); a := 7; b := a; RB(b); a := 65; b := a; RB`: E2010 Incompatible types: 'LongBool' and 'Byte'
+- `var Byte to Char`: `a := 1; b := a; RI(Ord(b)); a := 255; b := a; RI(Ord(b)); a := 7; b := a; RI(Ord(b)); a :=`: E2010 Incompatible types: 'Char' and 'Byte'
+- `var Byte to AnsiChar`: `a := 1; b := a; RI(Ord(b)); a := 255; b := a; RI(Ord(b)); a := 7; b := a; RI(Ord(b)); a :=`: E2010 Incompatible types: 'AnsiChar' and 'Byte'
+- `var Byte to WideChar`: `a := 1; b := a; RI(Ord(b)); a := 255; b := a; RI(Ord(b)); a := 7; b := a; RI(Ord(b)); a :=`: E2010 Incompatible types: 'Char' and 'Byte'
+- `var Byte to TE`: `a := 1; b := a; RI(Ord(b)); a := 255; b := a; RI(Ord(b)); a := 7; b := a; RI(Ord(b)); a :=`: E2010 Incompatible types: 'TE' and 'Byte'
+- `var ShortInt to Boolean`: `a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);`: E2010 Incompatible types: 'Boolean' and 'ShortInt'
+- `var ShortInt to ByteBool`: `a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);`: E2010 Incompatible types: 'ByteBool' and 'ShortInt'
+- `var ShortInt to WordBool`: `a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);`: E2010 Incompatible types: 'WordBool' and 'ShortInt'
+- `var ShortInt to LongBool`: `a := -128; b := a; RB(b); a := 127; b := a; RB(b); a := -3; b := a; RB(b);`: E2010 Incompatible types: 'LongBool' and 'ShortInt'
+- `var ShortInt to Char`: `a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'ShortInt'
+- `var ShortInt to AnsiChar`: `a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));`: E2010 Incompatible types: 'AnsiChar' and 'ShortInt'
+- `var ShortInt to WideChar`: `a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'ShortInt'
+- `var ShortInt to TE`: `a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));`: E2010 Incompatible types: 'TE' and 'ShortInt'
+- `var Word to Boolean`: `a := 1; b := a; RB(b); a := 65535; b := a; RB(b); a := 300; b := a; RB(b); a := 65; b := a`: E2010 Incompatible types: 'Boolean' and 'Word'
+- `var Word to ByteBool`: `a := 1; b := a; RB(b); a := 65535; b := a; RB(b); a := 300; b := a; RB(b); a := 65; b := a`: E2010 Incompatible types: 'ByteBool' and 'Word'
+- `var Word to WordBool`: `a := 1; b := a; RB(b); a := 65535; b := a; RB(b); a := 300; b := a; RB(b); a := 65; b := a`: E2010 Incompatible types: 'WordBool' and 'Word'
+- `var Word to LongBool`: `a := 1; b := a; RB(b); a := 65535; b := a; RB(b); a := 300; b := a; RB(b); a := 65; b := a`: E2010 Incompatible types: 'LongBool' and 'Word'
+- `var Word to Char`: `a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); `: E2010 Incompatible types: 'Char' and 'Word'
+- `var Word to AnsiChar`: `a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); `: E2010 Incompatible types: 'AnsiChar' and 'Word'
+- `var Word to WideChar`: `a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); `: E2010 Incompatible types: 'Char' and 'Word'
+- `var Word to TE`: `a := 1; b := a; RI(Ord(b)); a := 65535; b := a; RI(Ord(b)); a := 300; b := a; RI(Ord(b)); `: E2010 Incompatible types: 'TE' and 'Word'
+- `var SmallInt to Boolean`: `a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; `: E2010 Incompatible types: 'Boolean' and 'SmallInt'
+- `var SmallInt to ByteBool`: `a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; `: E2010 Incompatible types: 'ByteBool' and 'SmallInt'
+- `var SmallInt to WordBool`: `a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; `: E2010 Incompatible types: 'WordBool' and 'SmallInt'
+- `var SmallInt to LongBool`: `a := -32768; b := a; RB(b); a := 32767; b := a; RB(b); a := -300; b := a; RB(b); a := 65; `: E2010 Incompatible types: 'LongBool' and 'SmallInt'
+- `var SmallInt to Char`: `a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord`: E2010 Incompatible types: 'Char' and 'SmallInt'
+- `var SmallInt to AnsiChar`: `a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord`: E2010 Incompatible types: 'AnsiChar' and 'SmallInt'
+- `var SmallInt to WideChar`: `a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord`: E2010 Incompatible types: 'Char' and 'SmallInt'
+- `var SmallInt to TE`: `a := -32768; b := a; RI(Ord(b)); a := 32767; b := a; RI(Ord(b)); a := -300; b := a; RI(Ord`: E2010 Incompatible types: 'TE' and 'SmallInt'
+- `var Cardinal to Boolean`: `a := 1; b := a; RB(b); a := 4294967295; b := a; RB(b); a := 100000; b := a; RB(b); a := 65`: E2010 Incompatible types: 'Boolean' and 'Cardinal'
+- `var Cardinal to ByteBool`: `a := 1; b := a; RB(b); a := 4294967295; b := a; RB(b); a := 100000; b := a; RB(b); a := 65`: E2010 Incompatible types: 'ByteBool' and 'Cardinal'
+- `var Cardinal to WordBool`: `a := 1; b := a; RB(b); a := 4294967295; b := a; RB(b); a := 100000; b := a; RB(b); a := 65`: E2010 Incompatible types: 'WordBool' and 'Cardinal'
+- `var Cardinal to LongBool`: `a := 1; b := a; RB(b); a := 4294967295; b := a; RB(b); a := 100000; b := a; RB(b); a := 65`: E2010 Incompatible types: 'LongBool' and 'Cardinal'
+- `var Cardinal to Char`: `a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(O`: E2010 Incompatible types: 'Char' and 'Cardinal'
+- `var Cardinal to AnsiChar`: `a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(O`: E2010 Incompatible types: 'AnsiChar' and 'Cardinal'
+- `var Cardinal to WideChar`: `a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(O`: E2010 Incompatible types: 'Char' and 'Cardinal'
+- `var Cardinal to TE`: `a := 1; b := a; RI(Ord(b)); a := 4294967295; b := a; RI(Ord(b)); a := 100000; b := a; RI(O`: E2010 Incompatible types: 'TE' and 'Cardinal'
+- `var Integer to Boolean`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'Boolean' and 'Integer'
+- `var Integer to ByteBool`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'ByteBool' and 'Integer'
+- `var Integer to WordBool`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'WordBool' and 'Integer'
+- `var Integer to LongBool`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'LongBool' and 'Integer'
+- `var Integer to Char`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'Char' and 'Integer'
+- `var Integer to AnsiChar`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'AnsiChar' and 'Integer'
+- `var Integer to WideChar`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'Char' and 'Integer'
+- `var Integer to TE`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'TE' and 'Integer'
+- `var Int64 to Boolean`: `a := -9223372036854775808; b := a; RB(b); a := 9223372036854775807; b := a; RB(b); a := 50`: E2010 Incompatible types: 'Boolean' and 'Int64'
+- `var Int64 to ByteBool`: `a := -9223372036854775808; b := a; RB(b); a := 9223372036854775807; b := a; RB(b); a := 50`: E2010 Incompatible types: 'ByteBool' and 'Int64'
+- `var Int64 to WordBool`: `a := -9223372036854775808; b := a; RB(b); a := 9223372036854775807; b := a; RB(b); a := 50`: E2010 Incompatible types: 'WordBool' and 'Int64'
+- `var Int64 to LongBool`: `a := -9223372036854775808; b := a; RB(b); a := 9223372036854775807; b := a; RB(b); a := 50`: E2010 Incompatible types: 'LongBool' and 'Int64'
+- `var Int64 to Char`: `a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)`: E2010 Incompatible types: 'Char' and 'Int64'
+- `var Int64 to AnsiChar`: `a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)`: E2010 Incompatible types: 'AnsiChar' and 'Int64'
+- `var Int64 to WideChar`: `a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)`: E2010 Incompatible types: 'Char' and 'Int64'
+- `var Int64 to TE`: `a := -9223372036854775808; b := a; RI(Ord(b)); a := 9223372036854775807; b := a; RI(Ord(b)`: E2010 Incompatible types: 'TE' and 'Int64'
+- `var UInt64 to Boolean`: `a := 1; b := a; RB(b); a := 18446744073709551615; b := a; RB(b); a := 5000000000; b := a; `: E2010 Incompatible types: 'Boolean' and 'UInt64'
+- `var UInt64 to ByteBool`: `a := 1; b := a; RB(b); a := 18446744073709551615; b := a; RB(b); a := 5000000000; b := a; `: E2010 Incompatible types: 'ByteBool' and 'UInt64'
+- `var UInt64 to WordBool`: `a := 1; b := a; RB(b); a := 18446744073709551615; b := a; RB(b); a := 5000000000; b := a; `: E2010 Incompatible types: 'WordBool' and 'UInt64'
+- `var UInt64 to LongBool`: `a := 1; b := a; RB(b); a := 18446744073709551615; b := a; RB(b); a := 5000000000; b := a; `: E2010 Incompatible types: 'LongBool' and 'UInt64'
+- `var UInt64 to Char`: `a := 1; b := a; RI(Ord(b)); a := 18446744073709551615; b := a; RI(Ord(b)); a := 5000000000`: E2010 Incompatible types: 'Char' and 'UInt64'
+- `var UInt64 to AnsiChar`: `a := 1; b := a; RI(Ord(b)); a := 18446744073709551615; b := a; RI(Ord(b)); a := 5000000000`: E2010 Incompatible types: 'AnsiChar' and 'UInt64'
+- `var UInt64 to WideChar`: `a := 1; b := a; RI(Ord(b)); a := 18446744073709551615; b := a; RI(Ord(b)); a := 5000000000`: E2010 Incompatible types: 'Char' and 'UInt64'
+- `var UInt64 to TE`: `a := 1; b := a; RI(Ord(b)); a := 18446744073709551615; b := a; RI(Ord(b)); a := 5000000000`: E2010 Incompatible types: 'TE' and 'UInt64'
+- `var NativeInt to Boolean`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'Boolean' and 'Integer'
+- `var NativeInt to ByteBool`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'ByteBool' and 'Integer'
+- `var NativeInt to WordBool`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'WordBool' and 'Integer'
+- `var NativeInt to LongBool`: `a := -2147483648; b := a; RB(b); a := 2147483647; b := a; RB(b); a := -100000; b := a; RB(`: E2010 Incompatible types: 'LongBool' and 'Integer'
+- `var NativeInt to Char`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'Char' and 'Integer'
+- `var NativeInt to AnsiChar`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'AnsiChar' and 'Integer'
+- `var NativeInt to WideChar`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'Char' and 'Integer'
+- `var NativeInt to TE`: `a := -2147483648; b := a; RI(Ord(b)); a := 2147483647; b := a; RI(Ord(b)); a := -100000; b`: E2010 Incompatible types: 'TE' and 'Integer'
+- `var Boolean to Byte`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `var Boolean to ShortInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'ShortInt' and 'Boolean'
+- `var Boolean to Word`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Word' and 'Boolean'
+- `var Boolean to SmallInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'SmallInt' and 'Boolean'
+- `var Boolean to Cardinal`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Cardinal' and 'Boolean'
+- `var Boolean to Integer`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `var Boolean to Int64`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `var Boolean to UInt64`: `a := True; b := a; RU(b); a := False; b := a; RU(b);`: E2010 Incompatible types: 'UInt64' and 'Boolean'
+- `var Boolean to NativeInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `var ByteBool to Byte`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Byte' and 'ByteBool'
+- `var ByteBool to ShortInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'ShortInt' and 'ByteBool'
+- `var ByteBool to Word`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Word' and 'ByteBool'
+- `var ByteBool to SmallInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'SmallInt' and 'ByteBool'
+- `var ByteBool to Cardinal`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Cardinal' and 'ByteBool'
+- `var ByteBool to Integer`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'ByteBool'
+- `var ByteBool to Int64`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Int64' and 'ByteBool'
+- `var ByteBool to UInt64`: `a := True; b := a; RU(b); a := False; b := a; RU(b);`: E2010 Incompatible types: 'UInt64' and 'ByteBool'
+- `var ByteBool to NativeInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'ByteBool'
+- `var WordBool to Byte`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Byte' and 'WordBool'
+- `var WordBool to ShortInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'ShortInt' and 'WordBool'
+- `var WordBool to Word`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Word' and 'WordBool'
+- `var WordBool to SmallInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'SmallInt' and 'WordBool'
+- `var WordBool to Cardinal`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Cardinal' and 'WordBool'
+- `var WordBool to Integer`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'WordBool'
+- `var WordBool to Int64`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Int64' and 'WordBool'
+- `var WordBool to UInt64`: `a := True; b := a; RU(b); a := False; b := a; RU(b);`: E2010 Incompatible types: 'UInt64' and 'WordBool'
+- `var WordBool to NativeInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'WordBool'
+- `var LongBool to Byte`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Byte' and 'LongBool'
+- `var LongBool to ShortInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'ShortInt' and 'LongBool'
+- `var LongBool to Word`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Word' and 'LongBool'
+- `var LongBool to SmallInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'SmallInt' and 'LongBool'
+- `var LongBool to Cardinal`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Cardinal' and 'LongBool'
+- `var LongBool to Integer`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'LongBool'
+- `var LongBool to Int64`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Int64' and 'LongBool'
+- `var LongBool to UInt64`: `a := True; b := a; RU(b); a := False; b := a; RU(b);`: E2010 Incompatible types: 'UInt64' and 'LongBool'
+- `var LongBool to NativeInt`: `a := True; b := a; RI(b); a := False; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'LongBool'
+- `var Char to AnsiChar`: `a := 'A'; b := a; RI(Ord(b)); a := #122; b := a; RI(Ord(b));`: E2010 Incompatible types: 'AnsiChar' and 'Char'
+- `var Char to PChar`: `a := 'A'; b := a; RS(b); a := #122; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'Char'
+- `var Char to PAnsiChar`: `a := 'A'; b := a; RA(b); a := #122; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'Char'
+- `var Char to PWideChar`: `a := 'A'; b := a; RW(b); a := #122; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'Char'
+- `var Char to TA`: `a := 'A'; b := a; RI(Length(b)); RI(b[0]); a := #122; b := a; RI(Length(b)); RI(b[0]);`: E2010 Incompatible types: 'TA' and 'Char'
+- `var Char to TSA`: `a := 'A'; b := a; RI(b[0]); RI(b[1]); a := #122; b := a; RI(b[0]); RI(b[1]);`: E2010 Incompatible types: 'TSA' and 'Char'
+- `var AnsiChar to Char`: `a := 'A'; b := a; RI(Ord(b)); a := #122; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'AnsiChar'
+- `var AnsiChar to WideChar`: `a := 'A'; b := a; RI(Ord(b)); a := #122; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'AnsiChar'
+- `var AnsiChar to PChar`: `a := 'A'; b := a; RS(b); a := #122; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'AnsiChar'
+- `var AnsiChar to PAnsiChar`: `a := 'A'; b := a; RA(b); a := #122; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'AnsiChar'
+- `var AnsiChar to PWideChar`: `a := 'A'; b := a; RW(b); a := #122; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'AnsiChar'
+- `var AnsiChar to TA`: `a := 'A'; b := a; RI(Length(b)); RI(b[0]); a := #122; b := a; RI(Length(b)); RI(b[0]);`: E2010 Incompatible types: 'TA' and 'AnsiChar'
+- `var AnsiChar to TSA`: `a := 'A'; b := a; RI(b[0]); RI(b[1]); a := #122; b := a; RI(b[0]); RI(b[1]);`: E2010 Incompatible types: 'TSA' and 'AnsiChar'
+- `var WideChar to AnsiChar`: `a := 'A'; b := a; RI(Ord(b)); a := #122; b := a; RI(Ord(b));`: E2010 Incompatible types: 'AnsiChar' and 'Char'
+- `var WideChar to PChar`: `a := 'A'; b := a; RS(b); a := #122; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'Char'
+- `var WideChar to PAnsiChar`: `a := 'A'; b := a; RA(b); a := #122; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'Char'
+- `var WideChar to PWideChar`: `a := 'A'; b := a; RW(b); a := #122; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'Char'
+- `var WideChar to TA`: `a := 'A'; b := a; RI(Length(b)); RI(b[0]); a := #122; b := a; RI(Length(b)); RI(b[0]);`: E2010 Incompatible types: 'TA' and 'Char'
+- `var WideChar to TSA`: `a := 'A'; b := a; RI(b[0]); RI(b[1]); a := #122; b := a; RI(b[0]); RI(b[1]);`: E2010 Incompatible types: 'TSA' and 'Char'
+- `var string to PChar`: `a := 'Ab'; b := a; RS(b); a := '12'; b := a; RS(b); a := 'Z'; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `var string to PAnsiChar`: `a := 'Ab'; b := a; RA(b); a := '12'; b := a; RA(b); a := 'Z'; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'string'
+- `var string to PWideChar`: `a := 'Ab'; b := a; RW(b); a := '12'; b := a; RW(b); a := 'Z'; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `var string to TA`: `a := 'Ab'; b := a; RI(Length(b)); RI(b[0]); a := '12'; b := a; RI(Length(b)); RI(b[0]); a `: E2010 Incompatible types: 'TA' and 'string'
+- `var string to TSA`: `a := 'Ab'; b := a; RI(b[0]); RI(b[1]); a := '12'; b := a; RI(b[0]); RI(b[1]); a := 'Z'; b `: E2010 Incompatible types: 'TSA' and 'string'
+- `var AnsiString to PChar`: `a := 'Ab'; b := a; RS(b); a := '12'; b := a; RS(b); a := 'Z'; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'AnsiString'
+- `var AnsiString to PAnsiChar`: `a := 'Ab'; b := a; RA(b); a := '12'; b := a; RA(b); a := 'Z'; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'AnsiString'
+- `var AnsiString to PWideChar`: `a := 'Ab'; b := a; RW(b); a := '12'; b := a; RW(b); a := 'Z'; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'AnsiString'
+- `var AnsiString to TA`: `a := 'Ab'; b := a; RI(Length(b)); RI(b[0]); a := '12'; b := a; RI(Length(b)); RI(b[0]); a `: E2010 Incompatible types: 'TA' and 'AnsiString'
+- `var AnsiString to TSA`: `a := 'Ab'; b := a; RI(b[0]); RI(b[1]); a := '12'; b := a; RI(b[0]); RI(b[1]); a := 'Z'; b `: E2010 Incompatible types: 'TSA' and 'AnsiString'
+- `var WideString to PChar`: `a := 'Ab'; b := a; RS(b); a := '12'; b := a; RS(b); a := 'Z'; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'WideString'
+- `var WideString to PAnsiChar`: `a := 'Ab'; b := a; RA(b); a := '12'; b := a; RA(b); a := 'Z'; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'WideString'
+- `var WideString to PWideChar`: `a := 'Ab'; b := a; RW(b); a := '12'; b := a; RW(b); a := 'Z'; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'WideString'
+- `var WideString to TA`: `a := 'Ab'; b := a; RI(Length(b)); RI(b[0]); a := '12'; b := a; RI(Length(b)); RI(b[0]); a `: E2010 Incompatible types: 'TA' and 'WideString'
+- `var WideString to TSA`: `a := 'Ab'; b := a; RI(b[0]); RI(b[1]); a := '12'; b := a; RI(b[0]); RI(b[1]); a := 'Z'; b `: E2010 Incompatible types: 'TSA' and 'WideString'
+- `var UnicodeString to PChar`: `a := 'Ab'; b := a; RS(b); a := '12'; b := a; RS(b); a := 'Z'; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `var UnicodeString to PAnsiChar`: `a := 'Ab'; b := a; RA(b); a := '12'; b := a; RA(b); a := 'Z'; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'string'
+- `var UnicodeString to PWideChar`: `a := 'Ab'; b := a; RW(b); a := '12'; b := a; RW(b); a := 'Z'; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `var UnicodeString to TA`: `a := 'Ab'; b := a; RI(Length(b)); RI(b[0]); a := '12'; b := a; RI(Length(b)); RI(b[0]); a `: E2010 Incompatible types: 'TA' and 'string'
+- `var UnicodeString to TSA`: `a := 'Ab'; b := a; RI(b[0]); RI(b[1]); a := '12'; b := a; RI(b[0]); RI(b[1]); a := 'Z'; b `: E2010 Incompatible types: 'TSA' and 'string'
+- `var PChar to PAnsiChar`: `a := 'Ab'; b := a; RA(b); a := '12'; b := a; RA(b); a := 'Z'; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'PWideChar'
+- `var PChar to Variant`: `a := 'Ab'; b := a; RV(b); a := '12'; b := a; RV(b); a := 'Z'; b := a; RV(b);`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `var PChar to TA`: `a := 'Ab'; b := a; RI(Length(b)); RI(b[0]); a := '12'; b := a; RI(Length(b)); RI(b[0]); a `: E2010 Incompatible types: 'TA' and 'PWideChar'
+- `var PChar to TSA`: `a := 'Ab'; b := a; RI(b[0]); RI(b[1]); a := '12'; b := a; RI(b[0]); RI(b[1]); a := 'Z'; b `: E2010 Incompatible types: 'TSA' and 'PWideChar'
+- `var PAnsiChar to PChar`: `a := 'Ab'; b := a; RS(b); a := '12'; b := a; RS(b); a := 'Z'; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'PAnsiChar'
+- `var PAnsiChar to PWideChar`: `a := 'Ab'; b := a; RW(b); a := '12'; b := a; RW(b); a := 'Z'; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'PAnsiChar'
+- `var PAnsiChar to Variant`: `a := 'Ab'; b := a; RV(b); a := '12'; b := a; RV(b); a := 'Z'; b := a; RV(b);`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `var PAnsiChar to TA`: `a := 'Ab'; b := a; RI(Length(b)); RI(b[0]); a := '12'; b := a; RI(Length(b)); RI(b[0]); a `: E2010 Incompatible types: 'TA' and 'PAnsiChar'
+- `var PAnsiChar to TSA`: `a := 'Ab'; b := a; RI(b[0]); RI(b[1]); a := '12'; b := a; RI(b[0]); RI(b[1]); a := 'Z'; b `: E2010 Incompatible types: 'TSA' and 'PAnsiChar'
+- `var PWideChar to PAnsiChar`: `a := 'Ab'; b := a; RA(b); a := '12'; b := a; RA(b); a := 'Z'; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'PWideChar'
+- `var PWideChar to Variant`: `a := 'Ab'; b := a; RV(b); a := '12'; b := a; RV(b); a := 'Z'; b := a; RV(b);`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `var PWideChar to TA`: `a := 'Ab'; b := a; RI(Length(b)); RI(b[0]); a := '12'; b := a; RI(Length(b)); RI(b[0]); a `: E2010 Incompatible types: 'TA' and 'PWideChar'
+- `var PWideChar to TSA`: `a := 'Ab'; b := a; RI(b[0]); RI(b[1]); a := '12'; b := a; RI(b[0]); RI(b[1]); a := 'Z'; b `: E2010 Incompatible types: 'TSA' and 'PWideChar'
+- `var Variant to Char`: `a := 65; b := a; RI(Ord(b)); a := 1.5; b := a; RI(Ord(b)); a := '12'; b := a; RI(Ord(b)); `: E2010 Incompatible types: 'Char' and 'Variant'
+- `var Variant to AnsiChar`: `a := 65; b := a; RI(Ord(b)); a := 1.5; b := a; RI(Ord(b)); a := '12'; b := a; RI(Ord(b)); `: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `var Variant to WideChar`: `a := 65; b := a; RI(Ord(b)); a := 1.5; b := a; RI(Ord(b)); a := '12'; b := a; RI(Ord(b)); `: E2010 Incompatible types: 'Char' and 'Variant'
+- `var Variant to PChar`: `a := 65; b := a; RS(b); a := 1.5; b := a; RS(b); a := '12'; b := a; RS(b); a := True; b :=`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `var Variant to PAnsiChar`: `a := 65; b := a; RA(b); a := 1.5; b := a; RA(b); a := '12'; b := a; RA(b); a := True; b :=`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `var Variant to PWideChar`: `a := 65; b := a; RW(b); a := 1.5; b := a; RW(b); a := '12'; b := a; RW(b); a := True; b :=`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `var Variant to TS`: `try a := 65; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 1.5; b := a; RB(e0 in b);`: E2010 Incompatible types: 'TS' and 'Variant'
+- `var Variant to TR`: `try a := 65; b := a; RI(b.x); RS(b.s); a := 1.5; b := a; RI(b.x); RS(b.s); a := '12'; b :=`: E2010 Incompatible types: 'TR' and 'Variant'
+- `var Variant to TSA`: `try a := 65; b := a; RI(b[0]); RI(b[1]); a := 1.5; b := a; RI(b[0]); RI(b[1]); a := '12'; `: E2010 Incompatible types: 'TSA' and 'Variant'
+- `var TE to Byte`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'Byte' and 'TE'
+- `var TE to ShortInt`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'ShortInt' and 'TE'
+- `var TE to Word`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'Word' and 'TE'
+- `var TE to SmallInt`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'SmallInt' and 'TE'
+- `var TE to Cardinal`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'Cardinal' and 'TE'
+- `var TE to Integer`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'TE'
+- `var TE to Int64`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'Int64' and 'TE'
+- `var TE to UInt64`: `a := e1; b := a; RU(b); a := e2; b := a; RU(b);`: E2010 Incompatible types: 'UInt64' and 'TE'
+- `var TE to NativeInt`: `a := e1; b := a; RI(b); a := e2; b := a; RI(b);`: E2010 Incompatible types: 'Integer' and 'TE'
+- `var TS to Variant`: `try a := [e0, e2]; b := a; RV(b); a := []; b := a; RV(b); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TS'
+- `var TR to Variant`: `try a.x := 5; a.s := 'q'; b := a; RV(b); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TR'
+- `var TA to Char`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'TA'
+- `var TA to AnsiChar`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(Ord(b));`: E2010 Incompatible types: 'AnsiChar' and 'TA'
+- `var TA to WideChar`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'TA'
+- `var TA to string`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RS(b);`: E2010 Incompatible types: 'string' and 'TA'
+- `var TA to AnsiString`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RA(b);`: E2010 Incompatible types: 'AnsiString' and 'TA'
+- `var TA to WideString`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RW(b);`: E2010 Incompatible types: 'WideString' and 'TA'
+- `var TA to UnicodeString`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RS(b);`: E2010 Incompatible types: 'string' and 'TA'
+- `var TA to PChar`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'TA'
+- `var TA to PAnsiChar`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'TA'
+- `var TA to PWideChar`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'TA'
+- `var TA to TSA`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(b[0]); RI(b[1]);`: E2010 Incompatible types: 'TSA' and 'TA'
+- `var TSA to Char`: `a[0] := 65; a[1] := 66; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'TSA'
+- `var TSA to AnsiChar`: `a[0] := 65; a[1] := 66; b := a; RI(Ord(b));`: E2010 Incompatible types: 'AnsiChar' and 'TSA'
+- `var TSA to WideChar`: `a[0] := 65; a[1] := 66; b := a; RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'TSA'
+- `var TSA to string`: `a[0] := 65; a[1] := 66; b := a; RS(b);`: E2010 Incompatible types: 'string' and 'TSA'
+- `var TSA to AnsiString`: `a[0] := 65; a[1] := 66; b := a; RA(b);`: E2010 Incompatible types: 'AnsiString' and 'TSA'
+- `var TSA to WideString`: `a[0] := 65; a[1] := 66; b := a; RW(b);`: E2010 Incompatible types: 'WideString' and 'TSA'
+- `var TSA to UnicodeString`: `a[0] := 65; a[1] := 66; b := a; RS(b);`: E2010 Incompatible types: 'string' and 'TSA'
+- `var TSA to PChar`: `a[0] := 65; a[1] := 66; b := a; RS(b);`: E2010 Incompatible types: 'PWideChar' and 'TSA'
+- `var TSA to PAnsiChar`: `a[0] := 65; a[1] := 66; b := a; RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'TSA'
+- `var TSA to PWideChar`: `a[0] := 65; a[1] := 66; b := a; RW(b);`: E2010 Incompatible types: 'PWideChar' and 'TSA'
+- `var TSA to Variant`: `try a[0] := 65; a[1] := 66; b := a; RV(b); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TSA'
+- `var TSA to TA`: `a[0] := 65; a[1] := 66; b := a; RI(Length(b)); RI(b[0]);`: E2010 Incompatible types: 'TA' and 'TSA'
+- `byref Byte to Boolean`: `a := 1; P(b, a); RB(b); a := 255; P(b, a); RB(b); a := 7; P(b, a); RB(b); a := 65; P(b, a)`: E2010 Incompatible types: 'Boolean' and 'Byte'
+- `byref Byte to ByteBool`: `a := 1; P(b, a); RB(b); a := 255; P(b, a); RB(b); a := 7; P(b, a); RB(b); a := 65; P(b, a)`: E2010 Incompatible types: 'ByteBool' and 'Byte'
+- `byref Byte to WordBool`: `a := 1; P(b, a); RB(b); a := 255; P(b, a); RB(b); a := 7; P(b, a); RB(b); a := 65; P(b, a)`: E2010 Incompatible types: 'WordBool' and 'Byte'
+- `byref Byte to LongBool`: `a := 1; P(b, a); RB(b); a := 255; P(b, a); RB(b); a := 7; P(b, a); RB(b); a := 65; P(b, a)`: E2010 Incompatible types: 'LongBool' and 'Byte'
+- `byref Byte to Char`: `a := 1; P(b, a); RI(Ord(b)); a := 255; P(b, a); RI(Ord(b)); a := 7; P(b, a); RI(Ord(b)); a`: E2010 Incompatible types: 'Char' and 'Byte'
+- `byref Byte to AnsiChar`: `a := 1; P(b, a); RI(Ord(b)); a := 255; P(b, a); RI(Ord(b)); a := 7; P(b, a); RI(Ord(b)); a`: E2010 Incompatible types: 'AnsiChar' and 'Byte'
+- `byref Byte to WideChar`: `a := 1; P(b, a); RI(Ord(b)); a := 255; P(b, a); RI(Ord(b)); a := 7; P(b, a); RI(Ord(b)); a`: E2010 Incompatible types: 'Char' and 'Byte'
+- `byref ShortInt to Char`: `a := -128; P(b, a); RI(Ord(b)); a := 127; P(b, a); RI(Ord(b)); a := -3; P(b, a); RI(Ord(b)`: E2010 Incompatible types: 'Char' and 'ShortInt'
+- `byref Word to Char`: `a := 1; P(b, a); RI(Ord(b)); a := 65535; P(b, a); RI(Ord(b)); a := 300; P(b, a); RI(Ord(b)`: E2010 Incompatible types: 'Char' and 'Word'
+- `byref SmallInt to Char`: `a := -32768; P(b, a); RI(Ord(b)); a := 32767; P(b, a); RI(Ord(b)); a := -300; P(b, a); RI(`: E2010 Incompatible types: 'Char' and 'SmallInt'
+- `byref Cardinal to Char`: `a := 1; P(b, a); RI(Ord(b)); a := 4294967295; P(b, a); RI(Ord(b)); a := 100000; P(b, a); R`: E2010 Incompatible types: 'Char' and 'Cardinal'
+- `byref Integer to Char`: `a := -2147483648; P(b, a); RI(Ord(b)); a := 2147483647; P(b, a); RI(Ord(b)); a := -100000;`: E2010 Incompatible types: 'Char' and 'Integer'
+- `byref Int64 to Boolean`: `a := -9223372036854775808; P(b, a); RB(b); a := 9223372036854775807; P(b, a); RB(b); a := `: E2010 Incompatible types: 'Boolean' and 'Int64'
+- `byref Int64 to ByteBool`: `a := -9223372036854775808; P(b, a); RB(b); a := 9223372036854775807; P(b, a); RB(b); a := `: E2010 Incompatible types: 'ByteBool' and 'Int64'
+- `byref Int64 to WordBool`: `a := -9223372036854775808; P(b, a); RB(b); a := 9223372036854775807; P(b, a); RB(b); a := `: E2010 Incompatible types: 'WordBool' and 'Int64'
+- `byref Int64 to LongBool`: `a := -9223372036854775808; P(b, a); RB(b); a := 9223372036854775807; P(b, a); RB(b); a := `: E2010 Incompatible types: 'LongBool' and 'Int64'
+- `byref Int64 to Char`: `a := -9223372036854775808; P(b, a); RI(Ord(b)); a := 9223372036854775807; P(b, a); RI(Ord(`: E2010 Incompatible types: 'Char' and 'Int64'
+- `byref Int64 to AnsiChar`: `a := -9223372036854775808; P(b, a); RI(Ord(b)); a := 9223372036854775807; P(b, a); RI(Ord(`: E2010 Incompatible types: 'AnsiChar' and 'Int64'
+- `byref Int64 to WideChar`: `a := -9223372036854775808; P(b, a); RI(Ord(b)); a := 9223372036854775807; P(b, a); RI(Ord(`: E2010 Incompatible types: 'Char' and 'Int64'
+- `byref UInt64 to Char`: `a := 1; P(b, a); RI(Ord(b)); a := 18446744073709551615; P(b, a); RI(Ord(b)); a := 50000000`: E2010 Incompatible types: 'Char' and 'UInt64'
+- `byref NativeInt to Char`: `a := -2147483648; P(b, a); RI(Ord(b)); a := 2147483647; P(b, a); RI(Ord(b)); a := -100000;`: E2010 Incompatible types: 'Char' and 'Integer'
+- `byref Boolean to Byte`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Byte' and 'Boolean'
+- `byref Boolean to Int64`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Int64' and 'Boolean'
+- `byref ByteBool to Byte`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Byte' and 'ByteBool'
+- `byref ByteBool to Int64`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Int64' and 'ByteBool'
+- `byref WordBool to Byte`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Byte' and 'WordBool'
+- `byref WordBool to Int64`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Int64' and 'WordBool'
+- `byref LongBool to Byte`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Byte' and 'LongBool'
+- `byref LongBool to Int64`: `a := True; P(b, a); RI(b); a := False; P(b, a); RI(b);`: E2010 Incompatible types: 'Int64' and 'LongBool'
+- `byref Char to AnsiChar`: `a := 'A'; P(b, a); RI(Ord(b)); a := #122; P(b, a); RI(Ord(b));`: E2010 Incompatible types: 'AnsiChar' and 'Char'
+- `byref Char to PChar`: `a := 'A'; P(b, a); RS(b); a := #122; P(b, a); RS(b);`: E2010 Incompatible types: 'PWideChar' and 'Char'
+- `byref Char to PAnsiChar`: `a := 'A'; P(b, a); RA(b); a := #122; P(b, a); RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'Char'
+- `byref Char to PWideChar`: `a := 'A'; P(b, a); RW(b); a := #122; P(b, a); RW(b);`: E2010 Incompatible types: 'PWideChar' and 'Char'
+- `byref AnsiChar to Char`: `a := 'A'; P(b, a); RI(Ord(b)); a := #122; P(b, a); RI(Ord(b));`: E2010 Incompatible types: 'Char' and 'AnsiChar'
+- `byref string to PChar`: `a := 'Ab'; P(b, a); RS(b); a := '12'; P(b, a); RS(b); a := 'Z'; P(b, a); RS(b);`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `byref string to PAnsiChar`: `a := 'Ab'; P(b, a); RA(b); a := '12'; P(b, a); RA(b); a := 'Z'; P(b, a); RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'string'
+- `byref string to PWideChar`: `a := 'Ab'; P(b, a); RW(b); a := '12'; P(b, a); RW(b); a := 'Z'; P(b, a); RW(b);`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `byref WideString to PChar`: `a := 'Ab'; P(b, a); RS(b); a := '12'; P(b, a); RS(b); a := 'Z'; P(b, a); RS(b);`: E2010 Incompatible types: 'PWideChar' and 'WideString'
+- `byref WideString to PAnsiChar`: `a := 'Ab'; P(b, a); RA(b); a := '12'; P(b, a); RA(b); a := 'Z'; P(b, a); RA(b);`: E2010 Incompatible types: 'PAnsiChar' and 'WideString'
+- `byref WideString to PWideChar`: `a := 'Ab'; P(b, a); RW(b); a := '12'; P(b, a); RW(b); a := 'Z'; P(b, a); RW(b);`: E2010 Incompatible types: 'PWideChar' and 'WideString'
+- `byref PChar to Variant`: `a := 'Ab'; P(b, a); RV(b); a := '12'; P(b, a); RV(b); a := 'Z'; P(b, a); RV(b);`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `byref PAnsiChar to Variant`: `a := 'Ab'; P(b, a); RV(b); a := '12'; P(b, a); RV(b); a := 'Z'; P(b, a); RV(b);`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `byref PWideChar to Variant`: `a := 'Ab'; P(b, a); RV(b); a := '12'; P(b, a); RV(b); a := 'Z'; P(b, a); RV(b);`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `byref Variant to Char`: `a := 65; P(b, a); RI(Ord(b)); a := 1.5; P(b, a); RI(Ord(b)); a := '12'; P(b, a); RI(Ord(b)`: E2010 Incompatible types: 'Char' and 'Variant'
+- `byref Variant to AnsiChar`: `a := 65; P(b, a); RI(Ord(b)); a := 1.5; P(b, a); RI(Ord(b)); a := '12'; P(b, a); RI(Ord(b)`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `byref Variant to WideChar`: `a := 65; P(b, a); RI(Ord(b)); a := 1.5; P(b, a); RI(Ord(b)); a := '12'; P(b, a); RI(Ord(b)`: E2010 Incompatible types: 'Char' and 'Variant'
+- `byref Variant to PChar`: `a := 65; P(b, a); RS(b); a := 1.5; P(b, a); RS(b); a := '12'; P(b, a); RS(b); a := True; P`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `byref Variant to PAnsiChar`: `a := 65; P(b, a); RA(b); a := 1.5; P(b, a); RA(b); a := '12'; P(b, a); RA(b); a := True; P`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `byref Variant to PWideChar`: `a := 65; P(b, a); RW(b); a := 1.5; P(b, a); RW(b); a := '12'; P(b, a); RW(b); a := True; P`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `param Integer to Boolean`: `a := -2147483648; RB(F(a)); a := 2147483647; RB(F(a)); a := -100000; RB(F(a)); a := 65; RB`: E2010 Incompatible types: 'Boolean' and 'Integer'
+- `param Integer to ByteBool`: `a := -2147483648; RB(F(a)); a := 2147483647; RB(F(a)); a := -100000; RB(F(a)); a := 65; RB`: E2010 Incompatible types: 'ByteBool' and 'Integer'
+- `param Integer to WordBool`: `a := -2147483648; RB(F(a)); a := 2147483647; RB(F(a)); a := -100000; RB(F(a)); a := 65; RB`: E2010 Incompatible types: 'WordBool' and 'Integer'
+- `param Integer to LongBool`: `a := -2147483648; RB(F(a)); a := 2147483647; RB(F(a)); a := -100000; RB(F(a)); a := 65; RB`: E2010 Incompatible types: 'LongBool' and 'Integer'
+- `param Integer to Char`: `a := -2147483648; RI(Ord(F(a))); a := 2147483647; RI(Ord(F(a))); a := -100000; RI(Ord(F(a)`: E2010 Incompatible types: 'Char' and 'Integer'
+- `param Integer to AnsiChar`: `a := -2147483648; RI(Ord(F(a))); a := 2147483647; RI(Ord(F(a))); a := -100000; RI(Ord(F(a)`: E2010 Incompatible types: 'AnsiChar' and 'Integer'
+- `param Integer to WideChar`: `a := -2147483648; RI(Ord(F(a))); a := 2147483647; RI(Ord(F(a))); a := -100000; RI(Ord(F(a)`: E2010 Incompatible types: 'Char' and 'Integer'
+- `param Boolean to Integer`: `a := True; RI(F(a)); a := False; RI(F(a));`: E2010 Incompatible types: 'Integer' and 'Boolean'
+- `param ByteBool to Integer`: `a := True; RI(F(a)); a := False; RI(F(a));`: E2010 Incompatible types: 'Integer' and 'ByteBool'
+- `param WordBool to Integer`: `a := True; RI(F(a)); a := False; RI(F(a));`: E2010 Incompatible types: 'Integer' and 'WordBool'
+- `param LongBool to Integer`: `a := True; RI(F(a)); a := False; RI(F(a));`: E2010 Incompatible types: 'Integer' and 'LongBool'
+- `param string to PChar`: `a := 'Ab'; RS(F(a)); a := '12'; RS(F(a)); a := 'Z'; RS(F(a));`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `param string to PAnsiChar`: `a := 'Ab'; RA(F(a)); a := '12'; RA(F(a)); a := 'Z'; RA(F(a));`: E2010 Incompatible types: 'PAnsiChar' and 'string'
+- `param string to PWideChar`: `a := 'Ab'; RW(F(a)); a := '12'; RW(F(a)); a := 'Z'; RW(F(a));`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `param PChar to Variant`: `a := 'Ab'; RV(F(a)); a := '12'; RV(F(a)); a := 'Z'; RV(F(a));`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `param PAnsiChar to Variant`: `a := 'Ab'; RV(F(a)); a := '12'; RV(F(a)); a := 'Z'; RV(F(a));`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `param PWideChar to Variant`: `a := 'Ab'; RV(F(a)); a := '12'; RV(F(a)); a := 'Z'; RV(F(a));`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `param Variant to Char`: `a := 65; RI(Ord(F(a))); a := 1.5; RI(Ord(F(a))); a := '12'; RI(Ord(F(a))); a := True; RI(O`: E2010 Incompatible types: 'Char' and 'Variant'
+- `param Variant to AnsiChar`: `a := 65; RI(Ord(F(a))); a := 1.5; RI(Ord(F(a))); a := '12'; RI(Ord(F(a))); a := True; RI(O`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `param Variant to WideChar`: `a := 65; RI(Ord(F(a))); a := 1.5; RI(Ord(F(a))); a := '12'; RI(Ord(F(a))); a := True; RI(O`: E2010 Incompatible types: 'Char' and 'Variant'
+- `param Variant to PChar`: `a := 65; RS(F(a)); a := 1.5; RS(F(a)); a := '12'; RS(F(a)); a := True; RS(F(a));`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `param Variant to PAnsiChar`: `a := 65; RA(F(a)); a := 1.5; RA(F(a)); a := '12'; RA(F(a)); a := True; RA(F(a));`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `param Variant to PWideChar`: `a := 65; RW(F(a)); a := 1.5; RW(F(a)); a := '12'; RW(F(a)); a := True; RW(F(a));`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+
+## ops_cast
+
+### Delphi nimmt an, Script lehnt ab (612)
+
+- `const0 Byte as AnsiChar`: `RI(Ord(AnsiChar(Byte(65))));`: #C:ecTypeMismatch@2:27
+- `const1 Byte as AnsiChar`: `RI(Ord(AnsiChar(Byte(255))));`: #C:ecTypeMismatch@2:28
+- `const2 Byte as AnsiChar`: `RI(Ord(AnsiChar(Byte(1))));`: #C:ecTypeMismatch@2:26
+- `var Byte as PChar`: `a := 65; RS(PChar(a)); a := 255; RS(PChar(a)); a := 1; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 Byte as PChar`: `RS(PChar(Byte(65)));`: #C:ecTypeMismatch@2:18
+- `const1 Byte as PChar`: `RS(PChar(Byte(255)));`: #C:ecTypeMismatch@2:19
+- `const2 Byte as PChar`: `RS(PChar(Byte(1)));`: #C:ecTypeMismatch@2:17
+- `var Byte as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 255; RA(PAnsiChar(a)); a := 1; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 Byte as PAnsiChar`: `RA(PAnsiChar(Byte(65)));`: #C:ecTypeMismatch@2:22
+- `const1 Byte as PAnsiChar`: `RA(PAnsiChar(Byte(255)));`: #C:ecTypeMismatch@2:23
+- `const2 Byte as PAnsiChar`: `RA(PAnsiChar(Byte(1)));`: #C:ecTypeMismatch@2:21
+- `var Byte as PWideChar`: `a := 65; RW(PWideChar(a)); a := 255; RW(PWideChar(a)); a := 1; RW(PWideChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 Byte as PWideChar`: `RW(PWideChar(Byte(65)));`: #C:ecTypeMismatch@2:22
+- `const1 Byte as PWideChar`: `RW(PWideChar(Byte(255)));`: #C:ecTypeMismatch@2:23
+- `const2 Byte as PWideChar`: `RW(PWideChar(Byte(1)));`: #C:ecTypeMismatch@2:21
+- `const0 Byte as Variant`: `RV(Variant(Byte(65)));`: #C:ecTypeMismatch@3:21
+- `const1 Byte as Variant`: `RV(Variant(Byte(255)));`: #C:ecTypeMismatch@3:22
+- `const2 Byte as Variant`: `RV(Variant(Byte(1)));`: #C:ecTypeMismatch@3:20
+- `const0 ShortInt as AnsiChar`: `RI(Ord(AnsiChar(ShortInt(65))));`: #C:ecTypeMismatch@2:31
+- `const1 ShortInt as AnsiChar`: `RI(Ord(AnsiChar(ShortInt(127))));`: #C:ecTypeMismatch@2:32
+- `const2 ShortInt as AnsiChar`: `RI(Ord(AnsiChar(ShortInt(-128))));`: #C:ecTypeMismatch@2:33
+- `var ShortInt as PChar`: `a := 65; RS(PChar(a)); a := 127; RS(PChar(a)); a := -128; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 ShortInt as PChar`: `RS(PChar(ShortInt(65)));`: #C:ecTypeMismatch@2:22
+- `const1 ShortInt as PChar`: `RS(PChar(ShortInt(127)));`: #C:ecTypeMismatch@2:23
+- `const2 ShortInt as PChar`: `RS(PChar(ShortInt(-128)));`: #C:ecTypeMismatch@2:24
+- `var ShortInt as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 127; RA(PAnsiChar(a)); a := -128; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 ShortInt as PAnsiChar`: `RA(PAnsiChar(ShortInt(65)));`: #C:ecTypeMismatch@2:26
+- `const1 ShortInt as PAnsiChar`: `RA(PAnsiChar(ShortInt(127)));`: #C:ecTypeMismatch@2:27
+- `const2 ShortInt as PAnsiChar`: `RA(PAnsiChar(ShortInt(-128)));`: #C:ecTypeMismatch@2:28
+- `var ShortInt as PWideChar`: `a := 65; RW(PWideChar(a)); a := 127; RW(PWideChar(a)); a := -128; RW(PWideChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 ShortInt as PWideChar`: `RW(PWideChar(ShortInt(65)));`: #C:ecTypeMismatch@2:26
+- `const1 ShortInt as PWideChar`: `RW(PWideChar(ShortInt(127)));`: #C:ecTypeMismatch@2:27
+- `const2 ShortInt as PWideChar`: `RW(PWideChar(ShortInt(-128)));`: #C:ecTypeMismatch@2:28
+- `const0 ShortInt as Variant`: `RV(Variant(ShortInt(65)));`: #C:ecTypeMismatch@3:25
+- `const1 ShortInt as Variant`: `RV(Variant(ShortInt(127)));`: #C:ecTypeMismatch@3:26
+- `const2 ShortInt as Variant`: `RV(Variant(ShortInt(-128)));`: #C:ecTypeMismatch@3:27
+- `const0 Word as AnsiChar`: `RI(Ord(AnsiChar(Word(65))));`: #C:ecTypeMismatch@2:27
+- `const1 Word as AnsiChar`: `RI(Ord(AnsiChar(Word(65535))));`: #C:ecTypeMismatch@2:30
+- `const2 Word as AnsiChar`: `RI(Ord(AnsiChar(Word(1))));`: #C:ecTypeMismatch@2:26
+- `var Word as PChar`: `a := 65; RS(PChar(a)); a := 65535; RS(PChar(a)); a := 1; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 Word as PChar`: `RS(PChar(Word(65)));`: #C:ecTypeMismatch@2:18
+- `const1 Word as PChar`: `RS(PChar(Word(65535)));`: #C:ecTypeMismatch@2:21
+- `const2 Word as PChar`: `RS(PChar(Word(1)));`: #C:ecTypeMismatch@2:17
+- `var Word as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 65535; RA(PAnsiChar(a)); a := 1; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 Word as PAnsiChar`: `RA(PAnsiChar(Word(65)));`: #C:ecTypeMismatch@2:22
+- `const1 Word as PAnsiChar`: `RA(PAnsiChar(Word(65535)));`: #C:ecTypeMismatch@2:25
+- `const2 Word as PAnsiChar`: `RA(PAnsiChar(Word(1)));`: #C:ecTypeMismatch@2:21
+- `var Word as PWideChar`: `a := 65; RW(PWideChar(a)); a := 65535; RW(PWideChar(a)); a := 1; RW(PWideChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 Word as PWideChar`: `RW(PWideChar(Word(65)));`: #C:ecTypeMismatch@2:22
+- `const1 Word as PWideChar`: `RW(PWideChar(Word(65535)));`: #C:ecTypeMismatch@2:25
+- `const2 Word as PWideChar`: `RW(PWideChar(Word(1)));`: #C:ecTypeMismatch@2:21
+- `const0 Word as Variant`: `RV(Variant(Word(65)));`: #C:ecTypeMismatch@3:21
+- `const1 Word as Variant`: `RV(Variant(Word(65535)));`: #C:ecTypeMismatch@3:24
+- `const2 Word as Variant`: `RV(Variant(Word(1)));`: #C:ecTypeMismatch@3:20
+- `const0 SmallInt as AnsiChar`: `RI(Ord(AnsiChar(SmallInt(65))));`: #C:ecTypeMismatch@2:31
+- `const1 SmallInt as AnsiChar`: `RI(Ord(AnsiChar(SmallInt(32767))));`: #C:ecTypeMismatch@2:34
+- `const2 SmallInt as AnsiChar`: `RI(Ord(AnsiChar(SmallInt(-32768))));`: #C:ecTypeMismatch@2:35
+- `var SmallInt as PChar`: `a := 65; RS(PChar(a)); a := 32767; RS(PChar(a)); a := -32768; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 SmallInt as PChar`: `RS(PChar(SmallInt(65)));`: #C:ecTypeMismatch@2:22
+- `const1 SmallInt as PChar`: `RS(PChar(SmallInt(32767)));`: #C:ecTypeMismatch@2:25
+- `const2 SmallInt as PChar`: `RS(PChar(SmallInt(-32768)));`: #C:ecTypeMismatch@2:26
+- `var SmallInt as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 32767; RA(PAnsiChar(a)); a := -32768; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 SmallInt as PAnsiChar`: `RA(PAnsiChar(SmallInt(65)));`: #C:ecTypeMismatch@2:26
+- `const1 SmallInt as PAnsiChar`: `RA(PAnsiChar(SmallInt(32767)));`: #C:ecTypeMismatch@2:29
+- `const2 SmallInt as PAnsiChar`: `RA(PAnsiChar(SmallInt(-32768)));`: #C:ecTypeMismatch@2:30
+- `var SmallInt as PWideChar`: `a := 65; RW(PWideChar(a)); a := 32767; RW(PWideChar(a)); a := -32768; RW(PWideChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 SmallInt as PWideChar`: `RW(PWideChar(SmallInt(65)));`: #C:ecTypeMismatch@2:26
+- `const1 SmallInt as PWideChar`: `RW(PWideChar(SmallInt(32767)));`: #C:ecTypeMismatch@2:29
+- `const2 SmallInt as PWideChar`: `RW(PWideChar(SmallInt(-32768)));`: #C:ecTypeMismatch@2:30
+- `const0 SmallInt as Variant`: `RV(Variant(SmallInt(65)));`: #C:ecTypeMismatch@3:25
+- `const1 SmallInt as Variant`: `RV(Variant(SmallInt(32767)));`: #C:ecTypeMismatch@3:28
+- `const2 SmallInt as Variant`: `RV(Variant(SmallInt(-32768)));`: #C:ecTypeMismatch@3:29
+- `const0 Cardinal as AnsiChar`: `RI(Ord(AnsiChar(Cardinal(65))));`: #C:ecTypeMismatch@2:31
+- `const1 Cardinal as AnsiChar`: `RI(Ord(AnsiChar(Cardinal(4294967295))));`: #C:ecTypeMismatch@2:39
+- `const2 Cardinal as AnsiChar`: `RI(Ord(AnsiChar(Cardinal(1))));`: #C:ecTypeMismatch@2:30
+- `var Cardinal as PChar`: `a := 65; RS(PChar(a)); a := 4294967295; RS(PChar(a)); a := 1; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 Cardinal as PChar`: `RS(PChar(Cardinal(65)));`: #C:ecTypeMismatch@2:22
+- `const1 Cardinal as PChar`: `RS(PChar(Cardinal(4294967295)));`: #C:ecTypeMismatch@2:30
+- `const2 Cardinal as PChar`: `RS(PChar(Cardinal(1)));`: #C:ecTypeMismatch@2:21
+- `var Cardinal as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 4294967295; RA(PAnsiChar(a)); a := 1; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 Cardinal as PAnsiChar`: `RA(PAnsiChar(Cardinal(65)));`: #C:ecTypeMismatch@2:26
+- `const1 Cardinal as PAnsiChar`: `RA(PAnsiChar(Cardinal(4294967295)));`: #C:ecTypeMismatch@2:34
+- `const2 Cardinal as PAnsiChar`: `RA(PAnsiChar(Cardinal(1)));`: #C:ecTypeMismatch@2:25
+- `var Cardinal as PWideChar`: `a := 65; RW(PWideChar(a)); a := 4294967295; RW(PWideChar(a)); a := 1; RW(PWideChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 Cardinal as PWideChar`: `RW(PWideChar(Cardinal(65)));`: #C:ecTypeMismatch@2:26
+- `const1 Cardinal as PWideChar`: `RW(PWideChar(Cardinal(4294967295)));`: #C:ecTypeMismatch@2:34
+- `const2 Cardinal as PWideChar`: `RW(PWideChar(Cardinal(1)));`: #C:ecTypeMismatch@2:25
+- `const0 Cardinal as Variant`: `RV(Variant(Cardinal(65)));`: #C:ecTypeMismatch@3:25
+- `const1 Cardinal as Variant`: `RV(Variant(Cardinal(4294967295)));`: #C:ecTypeMismatch@3:33
+- `const2 Cardinal as Variant`: `RV(Variant(Cardinal(1)));`: #C:ecTypeMismatch@3:24
+- `const0 Integer as AnsiChar`: `RI(Ord(AnsiChar(Integer(65))));`: #C:ecTypeMismatch@2:30
+- `const1 Integer as AnsiChar`: `RI(Ord(AnsiChar(Integer(2147483647))));`: #C:ecTypeMismatch@2:38
+- `const2 Integer as AnsiChar`: `RI(Ord(AnsiChar(Integer(-2147483648))));`: #C:ecTypeMismatch@2:39
+- `lit 65 as AnsiChar`: `RI(Ord(AnsiChar(65)));`: #C:ecTypeMismatch@2:21
+- `var Integer as PChar`: `a := 65; RS(PChar(a)); a := 2147483647; RS(PChar(a)); a := -2147483648; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 Integer as PChar`: `RS(PChar(Integer(65)));`: #C:ecTypeMismatch@2:21
+- `const1 Integer as PChar`: `RS(PChar(Integer(2147483647)));`: #C:ecTypeMismatch@2:29
+- `const2 Integer as PChar`: `RS(PChar(Integer(-2147483648)));`: #C:ecTypeMismatch@2:30
+- `lit 65 as PChar`: `RS(PChar(65));`: #C:ecTypeMismatch@2:12
+- `var Integer as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 2147483647; RA(PAnsiChar(a)); a := -2147483648; RA(PAnsiCh`: #C:ecTypeMismatch@3:24
+- `const0 Integer as PAnsiChar`: `RA(PAnsiChar(Integer(65)));`: #C:ecTypeMismatch@2:25
+- `const1 Integer as PAnsiChar`: `RA(PAnsiChar(Integer(2147483647)));`: #C:ecTypeMismatch@2:33
+- `const2 Integer as PAnsiChar`: `RA(PAnsiChar(Integer(-2147483648)));`: #C:ecTypeMismatch@2:34
+- `lit 65 as PAnsiChar`: `RA(PAnsiChar(65));`: #C:ecTypeMismatch@2:16
+- `var Integer as PWideChar`: `a := 65; RW(PWideChar(a)); a := 2147483647; RW(PWideChar(a)); a := -2147483648; RW(PWideCh`: #C:ecTypeMismatch@3:24
+- `const0 Integer as PWideChar`: `RW(PWideChar(Integer(65)));`: #C:ecTypeMismatch@2:25
+- `const1 Integer as PWideChar`: `RW(PWideChar(Integer(2147483647)));`: #C:ecTypeMismatch@2:33
+- `const2 Integer as PWideChar`: `RW(PWideChar(Integer(-2147483648)));`: #C:ecTypeMismatch@2:34
+- `lit 65 as PWideChar`: `RW(PWideChar(65));`: #C:ecTypeMismatch@2:16
+- `const0 Integer as Variant`: `RV(Variant(Integer(65)));`: #C:ecTypeMismatch@3:24
+- `const1 Integer as Variant`: `RV(Variant(Integer(2147483647)));`: #C:ecTypeMismatch@3:32
+- `const2 Integer as Variant`: `RV(Variant(Integer(-2147483648)));`: #C:ecTypeMismatch@3:33
+- `lit 65 as Variant`: `RV(Variant(65));`: #C:ecTypeMismatch@3:15
+- `const0 Int64 as AnsiChar`: `RI(Ord(AnsiChar(Int64(65))));`: #C:ecTypeMismatch@2:28
+- `const1 Int64 as AnsiChar`: `RI(Ord(AnsiChar(Int64(9223372036854775807))));`: #C:ecTypeMismatch@2:45
+- `const2 Int64 as AnsiChar`: `RI(Ord(AnsiChar(Int64(-9223372036854775808))));`: #C:ecTypeMismatch@2:46
+- `var Int64 as PChar`: `a := 65; RS(PChar(a)); a := 9223372036854775807; RS(PChar(a)); a := -9223372036854775808; `: #C:ecTypeMismatch@3:20
+- `const0 Int64 as PChar`: `RS(PChar(Int64(65)));`: #C:ecTypeMismatch@2:19
+- `const1 Int64 as PChar`: `RS(PChar(Int64(9223372036854775807)));`: #C:ecTypeMismatch@2:36
+- `const2 Int64 as PChar`: `RS(PChar(Int64(-9223372036854775808)));`: #C:ecTypeMismatch@2:37
+- `var Int64 as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 9223372036854775807; RA(PAnsiChar(a)); a := -9223372036854`: #C:ecTypeMismatch@3:24
+- `const0 Int64 as PAnsiChar`: `RA(PAnsiChar(Int64(65)));`: #C:ecTypeMismatch@2:23
+- `const1 Int64 as PAnsiChar`: `RA(PAnsiChar(Int64(9223372036854775807)));`: #C:ecTypeMismatch@2:40
+- `const2 Int64 as PAnsiChar`: `RA(PAnsiChar(Int64(-9223372036854775808)));`: #C:ecTypeMismatch@2:41
+- `var Int64 as PWideChar`: `a := 65; RW(PWideChar(a)); a := 9223372036854775807; RW(PWideChar(a)); a := -9223372036854`: #C:ecTypeMismatch@3:24
+- `const0 Int64 as PWideChar`: `RW(PWideChar(Int64(65)));`: #C:ecTypeMismatch@2:23
+- `const1 Int64 as PWideChar`: `RW(PWideChar(Int64(9223372036854775807)));`: #C:ecTypeMismatch@2:40
+- `const2 Int64 as PWideChar`: `RW(PWideChar(Int64(-9223372036854775808)));`: #C:ecTypeMismatch@2:41
+- `const0 Int64 as Variant`: `RV(Variant(Int64(65)));`: #C:ecTypeMismatch@3:22
+- `const1 Int64 as Variant`: `RV(Variant(Int64(9223372036854775807)));`: #C:ecTypeMismatch@3:39
+- `const2 Int64 as Variant`: `RV(Variant(Int64(-9223372036854775808)));`: #C:ecTypeMismatch@3:40
+- `const0 UInt64 as AnsiChar`: `RI(Ord(AnsiChar(UInt64(65))));`: #C:ecTypeMismatch@2:29
+- `const1 UInt64 as AnsiChar`: `RI(Ord(AnsiChar(UInt64(18446744073709551615))));`: #C:ecTypeMismatch@2:47
+- `const2 UInt64 as AnsiChar`: `RI(Ord(AnsiChar(UInt64(1))));`: #C:ecTypeMismatch@2:28
+- `var UInt64 as PChar`: `a := 65; RS(PChar(a)); a := 18446744073709551615; RS(PChar(a)); a := 1; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 UInt64 as PChar`: `RS(PChar(UInt64(65)));`: #C:ecTypeMismatch@2:20
+- `const1 UInt64 as PChar`: `RS(PChar(UInt64(18446744073709551615)));`: #C:ecTypeMismatch@2:38
+- `const2 UInt64 as PChar`: `RS(PChar(UInt64(1)));`: #C:ecTypeMismatch@2:19
+- `var UInt64 as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 18446744073709551615; RA(PAnsiChar(a)); a := 1; RA(PAnsiCh`: #C:ecTypeMismatch@3:24
+- `const0 UInt64 as PAnsiChar`: `RA(PAnsiChar(UInt64(65)));`: #C:ecTypeMismatch@2:24
+- `const1 UInt64 as PAnsiChar`: `RA(PAnsiChar(UInt64(18446744073709551615)));`: #C:ecTypeMismatch@2:42
+- `const2 UInt64 as PAnsiChar`: `RA(PAnsiChar(UInt64(1)));`: #C:ecTypeMismatch@2:23
+- `var UInt64 as PWideChar`: `a := 65; RW(PWideChar(a)); a := 18446744073709551615; RW(PWideChar(a)); a := 1; RW(PWideCh`: #C:ecTypeMismatch@3:24
+- `const0 UInt64 as PWideChar`: `RW(PWideChar(UInt64(65)));`: #C:ecTypeMismatch@2:24
+- `const1 UInt64 as PWideChar`: `RW(PWideChar(UInt64(18446744073709551615)));`: #C:ecTypeMismatch@2:42
+- `const2 UInt64 as PWideChar`: `RW(PWideChar(UInt64(1)));`: #C:ecTypeMismatch@2:23
+- `const0 UInt64 as Variant`: `RV(Variant(UInt64(65)));`: #C:ecTypeMismatch@3:23
+- `const1 UInt64 as Variant`: `RV(Variant(UInt64(18446744073709551615)));`: #C:ecTypeMismatch@3:41
+- `const2 UInt64 as Variant`: `RV(Variant(UInt64(1)));`: #C:ecTypeMismatch@3:22
+- `const0 NativeInt as AnsiChar`: `RI(Ord(AnsiChar(NativeInt(65))));`: #C:ecTypeMismatch@2:32
+- `const1 NativeInt as AnsiChar`: `RI(Ord(AnsiChar(NativeInt(2147483647))));`: #C:ecTypeMismatch@2:40
+- `const2 NativeInt as AnsiChar`: `RI(Ord(AnsiChar(NativeInt(-2147483648))));`: #C:ecTypeMismatch@2:41
+- `var NativeInt as string`: `a := 65; RS(string(a)); a := 2147483647; RS(string(a)); a := -2147483648; RS(string(a));`: #C:ecTypeMismatch@3:21
+- `var NativeInt as AnsiString`: `a := 65; RA(AnsiString(a)); a := 2147483647; RA(AnsiString(a)); a := -2147483648; RA(AnsiS`: #C:ecTypeMismatch@3:25
+- `var NativeInt as WideString`: `a := 65; RW(WideString(a)); a := 2147483647; RW(WideString(a)); a := -2147483648; RW(WideS`: #C:ecTypeMismatch@3:25
+- `var NativeInt as UnicodeString`: `a := 65; RS(UnicodeString(a)); a := 2147483647; RS(UnicodeString(a)); a := -2147483648; RS`: #C:ecTypeMismatch@3:28
+- `var NativeInt as PChar`: `a := 65; RS(PChar(a)); a := 2147483647; RS(PChar(a)); a := -2147483648; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 NativeInt as PChar`: `RS(PChar(NativeInt(65)));`: #C:ecTypeMismatch@2:23
+- `const1 NativeInt as PChar`: `RS(PChar(NativeInt(2147483647)));`: #C:ecTypeMismatch@2:31
+- `const2 NativeInt as PChar`: `RS(PChar(NativeInt(-2147483648)));`: #C:ecTypeMismatch@2:32
+- `var NativeInt as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := 2147483647; RA(PAnsiChar(a)); a := -2147483648; RA(PAnsiCh`: #C:ecTypeMismatch@3:24
+- `const0 NativeInt as PAnsiChar`: `RA(PAnsiChar(NativeInt(65)));`: #C:ecTypeMismatch@2:27
+- `const1 NativeInt as PAnsiChar`: `RA(PAnsiChar(NativeInt(2147483647)));`: #C:ecTypeMismatch@2:35
+- `const2 NativeInt as PAnsiChar`: `RA(PAnsiChar(NativeInt(-2147483648)));`: #C:ecTypeMismatch@2:36
+- `var NativeInt as PWideChar`: `a := 65; RW(PWideChar(a)); a := 2147483647; RW(PWideChar(a)); a := -2147483648; RW(PWideCh`: #C:ecTypeMismatch@3:24
+- `const0 NativeInt as PWideChar`: `RW(PWideChar(NativeInt(65)));`: #C:ecTypeMismatch@2:27
+- `const1 NativeInt as PWideChar`: `RW(PWideChar(NativeInt(2147483647)));`: #C:ecTypeMismatch@2:35
+- `const2 NativeInt as PWideChar`: `RW(PWideChar(NativeInt(-2147483648)));`: #C:ecTypeMismatch@2:36
+- `const0 NativeInt as Variant`: `RV(Variant(NativeInt(65)));`: #C:ecTypeMismatch@3:26
+- `const1 NativeInt as Variant`: `RV(Variant(NativeInt(2147483647)));`: #C:ecTypeMismatch@3:34
+- `const2 NativeInt as Variant`: `RV(Variant(NativeInt(-2147483648)));`: #C:ecTypeMismatch@3:35
+- `var Single as LongBool`: `a := 2.5; RB(LongBool(a)); a := 65; RB(LongBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 Single as Variant`: `RV(Variant(Single(2.5)));`: #C:ecTypeMismatch@3:24
+- `const0 Double as Variant`: `RV(Variant(Double(2.5)));`: #C:ecTypeMismatch@3:24
+- `lit 2.5 as Variant`: `RV(Variant(2.5));`: #C:ecTypeMismatch@3:16
+- `const0 Extended as Variant`: `RV(Variant(Extended(2.5)));`: #C:ecTypeMismatch@3:26
+- `const0 Currency as Variant`: `RV(Variant(Currency(2.5)));`: #C:ecTypeMismatch@3:26
+- `var Boolean as Char`: `a := True; RI(Ord(Char(a))); a := False; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:25
+- `const0 Boolean as Char`: `RI(Ord(Char(Boolean(True))));`: #C:ecTypeMismatch@2:26
+- `lit True as Char`: `RI(Ord(Char(True)));`: #C:ecTypeMismatch@2:17
+- `var Boolean as AnsiChar`: `a := True; RI(Ord(AnsiChar(a))); a := False; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 Boolean as AnsiChar`: `RI(Ord(AnsiChar(Boolean(True))));`: #C:ecTypeMismatch@2:30
+- `lit True as AnsiChar`: `RI(Ord(AnsiChar(True)));`: #C:ecTypeMismatch@2:21
+- `var Boolean as WideChar`: `a := True; RI(Ord(WideChar(a))); a := False; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 Boolean as WideChar`: `RI(Ord(WideChar(Boolean(True))));`: #C:ecTypeMismatch@2:30
+- `lit True as WideChar`: `RI(Ord(WideChar(True)));`: #C:ecTypeMismatch@2:21
+- `var Boolean as PChar`: `a := True; RS(PChar(a)); a := False; RS(PChar(a));`: #C:ecTypeMismatch@3:22
+- `const0 Boolean as PChar`: `RS(PChar(Boolean(True)));`: #C:ecTypeMismatch@2:23
+- `lit True as PChar`: `RS(PChar(True));`: #C:ecTypeMismatch@2:14
+- `var Boolean as PAnsiChar`: `a := True; RA(PAnsiChar(a)); a := False; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 Boolean as PAnsiChar`: `RA(PAnsiChar(Boolean(True)));`: #C:ecTypeMismatch@2:27
+- `lit True as PAnsiChar`: `RA(PAnsiChar(True));`: #C:ecTypeMismatch@2:18
+- `var Boolean as PWideChar`: `a := True; RW(PWideChar(a)); a := False; RW(PWideChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 Boolean as PWideChar`: `RW(PWideChar(Boolean(True)));`: #C:ecTypeMismatch@2:27
+- `lit True as PWideChar`: `RW(PWideChar(True));`: #C:ecTypeMismatch@2:18
+- `const0 Boolean as Variant`: `RV(Variant(Boolean(True)));`: #C:ecTypeMismatch@3:26
+- `lit True as Variant`: `RV(Variant(True));`: #C:ecTypeMismatch@3:17
+- `var Boolean as TE`: `a := True; RI(Ord(TE(a))); a := False; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:23
+- `const0 Boolean as TE`: `RI(Ord(TE(Boolean(True))));`: #C:ecTypeMismatch@3:24
+- `lit True as TE`: `RI(Ord(TE(True)));`: #C:ecTypeMismatch@3:15
+- `var ByteBool as Char`: `a := True; RI(Ord(Char(a))); a := False; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:25
+- `const0 ByteBool as Char`: `RI(Ord(Char(ByteBool(True))));`: #C:ecTypeMismatch@2:27
+- `var ByteBool as AnsiChar`: `a := True; RI(Ord(AnsiChar(a))); a := False; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 ByteBool as AnsiChar`: `RI(Ord(AnsiChar(ByteBool(True))));`: #C:ecTypeMismatch@2:31
+- `var ByteBool as WideChar`: `a := True; RI(Ord(WideChar(a))); a := False; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 ByteBool as WideChar`: `RI(Ord(WideChar(ByteBool(True))));`: #C:ecTypeMismatch@2:31
+- `var ByteBool as PChar`: `a := True; RS(PChar(a)); a := False; RS(PChar(a));`: #C:ecTypeMismatch@3:22
+- `const0 ByteBool as PChar`: `RS(PChar(ByteBool(True)));`: #C:ecTypeMismatch@2:24
+- `var ByteBool as PAnsiChar`: `a := True; RA(PAnsiChar(a)); a := False; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 ByteBool as PAnsiChar`: `RA(PAnsiChar(ByteBool(True)));`: #C:ecTypeMismatch@2:28
+- `var ByteBool as PWideChar`: `a := True; RW(PWideChar(a)); a := False; RW(PWideChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 ByteBool as PWideChar`: `RW(PWideChar(ByteBool(True)));`: #C:ecTypeMismatch@2:28
+- `const0 ByteBool as Variant`: `RV(Variant(ByteBool(True)));`: #C:ecTypeMismatch@3:27
+- `var ByteBool as TE`: `a := True; RI(Ord(TE(a))); a := False; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:23
+- `const0 ByteBool as TE`: `RI(Ord(TE(ByteBool(True))));`: #C:ecTypeMismatch@3:25
+- `var WordBool as Char`: `a := True; RI(Ord(Char(a))); a := False; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:25
+- `const0 WordBool as Char`: `RI(Ord(Char(WordBool(True))));`: #C:ecTypeMismatch@2:27
+- `var WordBool as AnsiChar`: `a := True; RI(Ord(AnsiChar(a))); a := False; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 WordBool as AnsiChar`: `RI(Ord(AnsiChar(WordBool(True))));`: #C:ecTypeMismatch@2:31
+- `var WordBool as WideChar`: `a := True; RI(Ord(WideChar(a))); a := False; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 WordBool as WideChar`: `RI(Ord(WideChar(WordBool(True))));`: #C:ecTypeMismatch@2:31
+- `var WordBool as PChar`: `a := True; RS(PChar(a)); a := False; RS(PChar(a));`: #C:ecTypeMismatch@3:22
+- `const0 WordBool as PChar`: `RS(PChar(WordBool(True)));`: #C:ecTypeMismatch@2:24
+- `var WordBool as PAnsiChar`: `a := True; RA(PAnsiChar(a)); a := False; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 WordBool as PAnsiChar`: `RA(PAnsiChar(WordBool(True)));`: #C:ecTypeMismatch@2:28
+- `var WordBool as PWideChar`: `a := True; RW(PWideChar(a)); a := False; RW(PWideChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 WordBool as PWideChar`: `RW(PWideChar(WordBool(True)));`: #C:ecTypeMismatch@2:28
+- `const0 WordBool as Variant`: `RV(Variant(WordBool(True)));`: #C:ecTypeMismatch@3:27
+- `var WordBool as TE`: `a := True; RI(Ord(TE(a))); a := False; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:23
+- `const0 WordBool as TE`: `RI(Ord(TE(WordBool(True))));`: #C:ecTypeMismatch@3:25
+- `var LongBool as Single`: `a := True; RF(Single(a)); a := False; RF(Single(a));`: #C:ecTypeMismatch@3:23
+- `var LongBool as Char`: `a := True; RI(Ord(Char(a))); a := False; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:25
+- `const0 LongBool as Char`: `RI(Ord(Char(LongBool(True))));`: #C:ecTypeMismatch@2:27
+- `var LongBool as AnsiChar`: `a := True; RI(Ord(AnsiChar(a))); a := False; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 LongBool as AnsiChar`: `RI(Ord(AnsiChar(LongBool(True))));`: #C:ecTypeMismatch@2:31
+- `var LongBool as WideChar`: `a := True; RI(Ord(WideChar(a))); a := False; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 LongBool as WideChar`: `RI(Ord(WideChar(LongBool(True))));`: #C:ecTypeMismatch@2:31
+- `var LongBool as PChar`: `a := True; RS(PChar(a)); a := False; RS(PChar(a));`: #C:ecTypeMismatch@3:22
+- `const0 LongBool as PChar`: `RS(PChar(LongBool(True)));`: #C:ecTypeMismatch@2:24
+- `var LongBool as PAnsiChar`: `a := True; RA(PAnsiChar(a)); a := False; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 LongBool as PAnsiChar`: `RA(PAnsiChar(LongBool(True)));`: #C:ecTypeMismatch@2:28
+- `var LongBool as PWideChar`: `a := True; RW(PWideChar(a)); a := False; RW(PWideChar(a));`: #C:ecTypeMismatch@3:26
+- `const0 LongBool as PWideChar`: `RW(PWideChar(LongBool(True)));`: #C:ecTypeMismatch@2:28
+- `const0 LongBool as Variant`: `RV(Variant(LongBool(True)));`: #C:ecTypeMismatch@3:27
+- `var LongBool as TE`: `a := True; RI(Ord(TE(a))); a := False; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:23
+- `const0 LongBool as TE`: `RI(Ord(TE(LongBool(True))));`: #C:ecTypeMismatch@3:25
+- `var Char as Byte`: `a := 'A'; RI(Byte(a));`: #C:ecTypeMismatch@3:20
+- `const0 Char as Byte`: `RI(Byte(Char('A')));`: #C:ecTypeMismatch@2:18
+- `lit 'A' as Byte`: `RI(Byte('A'));`: #C:ecTypeMismatch@2:12
+- `var Char as ShortInt`: `a := 'A'; RI(ShortInt(a));`: #C:ecTypeMismatch@3:24
+- `const0 Char as ShortInt`: `RI(ShortInt(Char('A')));`: #C:ecTypeMismatch@2:22
+- `lit 'A' as ShortInt`: `RI(ShortInt('A'));`: #C:ecTypeMismatch@2:16
+- `var Char as Word`: `a := 'A'; RI(Word(a));`: #C:ecTypeMismatch@3:20
+- `const0 Char as Word`: `RI(Word(Char('A')));`: #C:ecTypeMismatch@2:18
+- `lit 'A' as Word`: `RI(Word('A'));`: #C:ecTypeMismatch@2:12
+- `var Char as SmallInt`: `a := 'A'; RI(SmallInt(a));`: #C:ecTypeMismatch@3:24
+- `const0 Char as SmallInt`: `RI(SmallInt(Char('A')));`: #C:ecTypeMismatch@2:22
+- `lit 'A' as SmallInt`: `RI(SmallInt('A'));`: #C:ecTypeMismatch@2:16
+- `var Char as Cardinal`: `a := 'A'; RI(Cardinal(a));`: #C:ecTypeMismatch@3:24
+- `const0 Char as Cardinal`: `RI(Cardinal(Char('A')));`: #C:ecTypeMismatch@2:22
+- `lit 'A' as Cardinal`: `RI(Cardinal('A'));`: #C:ecTypeMismatch@2:16
+- `var Char as Integer`: `a := 'A'; RI(Integer(a));`: #C:ecTypeMismatch@3:23
+- `const0 Char as Integer`: `RI(Integer(Char('A')));`: #C:ecTypeMismatch@2:21
+- `lit 'A' as Integer`: `RI(Integer('A'));`: #C:ecTypeMismatch@2:15
+- `var Char as Int64`: `a := 'A'; RI(Int64(a));`: #C:ecTypeMismatch@3:21
+- `const0 Char as Int64`: `RI(Int64(Char('A')));`: #C:ecTypeMismatch@2:19
+- `lit 'A' as Int64`: `RI(Int64('A'));`: #C:ecTypeMismatch@2:13
+- `var Char as UInt64`: `a := 'A'; RU(UInt64(a));`: #C:ecTypeMismatch@3:22
+- `const0 Char as UInt64`: `RU(UInt64(Char('A')));`: #C:ecTypeMismatch@2:20
+- `lit 'A' as UInt64`: `RU(UInt64('A'));`: #C:ecTypeMismatch@2:14
+- `var Char as NativeInt`: `a := 'A'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 Char as NativeInt`: `RI(NativeInt(Char('A')));`: #C:ecTypeMismatch@2:23
+- `lit 'A' as NativeInt`: `RI(NativeInt('A'));`: #C:ecTypeMismatch@2:17
+- `var Char as Boolean`: `a := 'A'; RB(Boolean(a));`: #C:ecTypeMismatch@3:23
+- `const0 Char as Boolean`: `RB(Boolean(Char('A')));`: #C:ecTypeMismatch@2:21
+- `lit 'A' as Boolean`: `RB(Boolean('A'));`: #C:ecTypeMismatch@2:15
+- `var Char as ByteBool`: `a := 'A'; RB(ByteBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 Char as ByteBool`: `RB(ByteBool(Char('A')));`: #C:ecTypeMismatch@2:22
+- `lit 'A' as ByteBool`: `RB(ByteBool('A'));`: #C:ecTypeMismatch@2:16
+- `var Char as WordBool`: `a := 'A'; RB(WordBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 Char as WordBool`: `RB(WordBool(Char('A')));`: #C:ecTypeMismatch@2:22
+- `lit 'A' as WordBool`: `RB(WordBool('A'));`: #C:ecTypeMismatch@2:16
+- `var Char as LongBool`: `a := 'A'; RB(LongBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 Char as LongBool`: `RB(LongBool(Char('A')));`: #C:ecTypeMismatch@2:22
+- `lit 'A' as LongBool`: `RB(LongBool('A'));`: #C:ecTypeMismatch@2:16
+- `const0 Char as AnsiChar`: `RI(Ord(AnsiChar(Char('A'))));`: #C:ecTypeMismatch@2:28
+- `lit 'A' as AnsiChar`: `RI(Ord(AnsiChar('A')));`: #C:ecTypeMismatch@2:22
+- `const0 Char as string`: `RS(string(Char('A')));`: #C:ecTypeMismatch@2:21
+- `lit 'A' as string`: `RS(string('A'));`: #C:ecTypeMismatch@2:15
+- `const0 Char as AnsiString`: `RA(AnsiString(Char('A')));`: #C:ecTypeMismatch@2:25
+- `lit 'A' as AnsiString`: `RA(AnsiString('A'));`: #C:ecTypeMismatch@2:19
+- `const0 Char as WideString`: `RW(WideString(Char('A')));`: #C:ecTypeMismatch@2:25
+- `lit 'A' as WideString`: `RW(WideString('A'));`: #C:ecTypeMismatch@2:19
+- `const0 Char as UnicodeString`: `RS(UnicodeString(Char('A')));`: #C:ecTypeMismatch@2:28
+- `lit 'A' as UnicodeString`: `RS(UnicodeString('A'));`: #C:ecTypeMismatch@2:22
+- `const0 Char as PChar`: `RS(PChar(Char('A')));`: #C:ecTypeMismatch@2:20
+- `lit 'A' as PChar`: `RS(PChar('A'));`: #C:ecTypeMismatch@2:14
+- `const0 Char as PAnsiChar`: `RA(PAnsiChar(Char('A')));`: #C:ecTypeMismatch@2:24
+- `lit 'A' as PAnsiChar`: `RA(PAnsiChar('A'));`: #C:ecTypeMismatch@2:18
+- `const0 Char as PWideChar`: `RW(PWideChar(Char('A')));`: #C:ecTypeMismatch@2:24
+- `lit 'A' as PWideChar`: `RW(PWideChar('A'));`: #C:ecTypeMismatch@2:18
+- `const0 Char as Variant`: `RV(Variant(Char('A')));`: #C:ecTypeMismatch@3:22
+- `lit 'A' as Variant`: `RV(Variant('A'));`: #C:ecTypeMismatch@3:16
+- `var Char as TE`: `a := 'A'; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:22
+- `const0 Char as TE`: `RI(Ord(TE(Char('A'))));`: #C:ecTypeMismatch@3:20
+- `lit 'A' as TE`: `RI(Ord(TE('A')));`: #C:ecTypeMismatch@3:14
+- `var AnsiChar as Byte`: `a := 'A'; RI(Byte(a));`: #C:ecTypeMismatch@3:20
+- `const0 AnsiChar as Byte`: `RI(Byte(AnsiChar('A')));`: #C:ecTypeMismatch@2:22
+- `var AnsiChar as ShortInt`: `a := 'A'; RI(ShortInt(a));`: #C:ecTypeMismatch@3:24
+- `const0 AnsiChar as ShortInt`: `RI(ShortInt(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `var AnsiChar as Word`: `a := 'A'; RI(Word(a));`: #C:ecTypeMismatch@3:20
+- `const0 AnsiChar as Word`: `RI(Word(AnsiChar('A')));`: #C:ecTypeMismatch@2:22
+- `var AnsiChar as SmallInt`: `a := 'A'; RI(SmallInt(a));`: #C:ecTypeMismatch@3:24
+- `const0 AnsiChar as SmallInt`: `RI(SmallInt(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `var AnsiChar as Cardinal`: `a := 'A'; RI(Cardinal(a));`: #C:ecTypeMismatch@3:24
+- `const0 AnsiChar as Cardinal`: `RI(Cardinal(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `var AnsiChar as Integer`: `a := 'A'; RI(Integer(a));`: #C:ecTypeMismatch@3:23
+- `const0 AnsiChar as Integer`: `RI(Integer(AnsiChar('A')));`: #C:ecTypeMismatch@2:25
+- `var AnsiChar as Int64`: `a := 'A'; RI(Int64(a));`: #C:ecTypeMismatch@3:21
+- `const0 AnsiChar as Int64`: `RI(Int64(AnsiChar('A')));`: #C:ecTypeMismatch@2:23
+- `var AnsiChar as UInt64`: `a := 'A'; RU(UInt64(a));`: #C:ecTypeMismatch@3:22
+- `const0 AnsiChar as UInt64`: `RU(UInt64(AnsiChar('A')));`: #C:ecTypeMismatch@2:24
+- `var AnsiChar as NativeInt`: `a := 'A'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 AnsiChar as NativeInt`: `RI(NativeInt(AnsiChar('A')));`: #C:ecTypeMismatch@2:27
+- `var AnsiChar as Boolean`: `a := 'A'; RB(Boolean(a));`: #C:ecTypeMismatch@3:23
+- `const0 AnsiChar as Boolean`: `RB(Boolean(AnsiChar('A')));`: #C:ecTypeMismatch@2:25
+- `var AnsiChar as ByteBool`: `a := 'A'; RB(ByteBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 AnsiChar as ByteBool`: `RB(ByteBool(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `var AnsiChar as WordBool`: `a := 'A'; RB(WordBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 AnsiChar as WordBool`: `RB(WordBool(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `var AnsiChar as LongBool`: `a := 'A'; RB(LongBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 AnsiChar as LongBool`: `RB(LongBool(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `const0 AnsiChar as Char`: `RI(Ord(Char(AnsiChar('A'))));`: #C:ecTypeMismatch@2:28
+- `const0 AnsiChar as AnsiChar`: `RI(Ord(AnsiChar(AnsiChar('A'))));`: #C:ecTypeMismatch@2:32
+- `const0 AnsiChar as WideChar`: `RI(Ord(WideChar(AnsiChar('A'))));`: #C:ecTypeMismatch@2:32
+- `const0 AnsiChar as string`: `RS(string(AnsiChar('A')));`: #C:ecTypeMismatch@2:25
+- `const0 AnsiChar as AnsiString`: `RA(AnsiString(AnsiChar('A')));`: #C:ecTypeMismatch@2:29
+- `const0 AnsiChar as WideString`: `RW(WideString(AnsiChar('A')));`: #C:ecTypeMismatch@2:29
+- `const0 AnsiChar as UnicodeString`: `RS(UnicodeString(AnsiChar('A')));`: #C:ecTypeMismatch@2:32
+- `const0 AnsiChar as PChar`: `RS(PChar(AnsiChar('A')));`: #C:ecTypeMismatch@2:24
+- `const0 AnsiChar as PAnsiChar`: `RA(PAnsiChar(AnsiChar('A')));`: #C:ecTypeMismatch@2:28
+- `const0 AnsiChar as PWideChar`: `RW(PWideChar(AnsiChar('A')));`: #C:ecTypeMismatch@2:28
+- `const0 AnsiChar as Variant`: `RV(Variant(AnsiChar('A')));`: #C:ecTypeMismatch@3:26
+- `var AnsiChar as TE`: `a := 'A'; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:22
+- `const0 AnsiChar as TE`: `RI(Ord(TE(AnsiChar('A'))));`: #C:ecTypeMismatch@3:24
+- `var WideChar as Byte`: `a := 'A'; RI(Byte(a));`: #C:ecTypeMismatch@3:20
+- `const0 WideChar as Byte`: `RI(Byte(WideChar('A')));`: #C:ecTypeMismatch@2:22
+- `var WideChar as ShortInt`: `a := 'A'; RI(ShortInt(a));`: #C:ecTypeMismatch@3:24
+- `const0 WideChar as ShortInt`: `RI(ShortInt(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `var WideChar as Word`: `a := 'A'; RI(Word(a));`: #C:ecTypeMismatch@3:20
+- `const0 WideChar as Word`: `RI(Word(WideChar('A')));`: #C:ecTypeMismatch@2:22
+- `var WideChar as SmallInt`: `a := 'A'; RI(SmallInt(a));`: #C:ecTypeMismatch@3:24
+- `const0 WideChar as SmallInt`: `RI(SmallInt(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `var WideChar as Cardinal`: `a := 'A'; RI(Cardinal(a));`: #C:ecTypeMismatch@3:24
+- `const0 WideChar as Cardinal`: `RI(Cardinal(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `var WideChar as Integer`: `a := 'A'; RI(Integer(a));`: #C:ecTypeMismatch@3:23
+- `const0 WideChar as Integer`: `RI(Integer(WideChar('A')));`: #C:ecTypeMismatch@2:25
+- `var WideChar as Int64`: `a := 'A'; RI(Int64(a));`: #C:ecTypeMismatch@3:21
+- `const0 WideChar as Int64`: `RI(Int64(WideChar('A')));`: #C:ecTypeMismatch@2:23
+- `var WideChar as UInt64`: `a := 'A'; RU(UInt64(a));`: #C:ecTypeMismatch@3:22
+- `const0 WideChar as UInt64`: `RU(UInt64(WideChar('A')));`: #C:ecTypeMismatch@2:24
+- `var WideChar as NativeInt`: `a := 'A'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 WideChar as NativeInt`: `RI(NativeInt(WideChar('A')));`: #C:ecTypeMismatch@2:27
+- `var WideChar as Boolean`: `a := 'A'; RB(Boolean(a));`: #C:ecTypeMismatch@3:23
+- `const0 WideChar as Boolean`: `RB(Boolean(WideChar('A')));`: #C:ecTypeMismatch@2:25
+- `var WideChar as ByteBool`: `a := 'A'; RB(ByteBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 WideChar as ByteBool`: `RB(ByteBool(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `var WideChar as WordBool`: `a := 'A'; RB(WordBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 WideChar as WordBool`: `RB(WordBool(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `var WideChar as LongBool`: `a := 'A'; RB(LongBool(a));`: #C:ecTypeMismatch@3:24
+- `const0 WideChar as LongBool`: `RB(LongBool(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `const0 WideChar as AnsiChar`: `RI(Ord(AnsiChar(WideChar('A'))));`: #C:ecTypeMismatch@2:32
+- `const0 WideChar as string`: `RS(string(WideChar('A')));`: #C:ecTypeMismatch@2:25
+- `const0 WideChar as AnsiString`: `RA(AnsiString(WideChar('A')));`: #C:ecTypeMismatch@2:29
+- `const0 WideChar as WideString`: `RW(WideString(WideChar('A')));`: #C:ecTypeMismatch@2:29
+- `const0 WideChar as UnicodeString`: `RS(UnicodeString(WideChar('A')));`: #C:ecTypeMismatch@2:32
+- `const0 WideChar as PChar`: `RS(PChar(WideChar('A')));`: #C:ecTypeMismatch@2:24
+- `const0 WideChar as PAnsiChar`: `RA(PAnsiChar(WideChar('A')));`: #C:ecTypeMismatch@2:28
+- `const0 WideChar as PWideChar`: `RW(PWideChar(WideChar('A')));`: #C:ecTypeMismatch@2:28
+- `const0 WideChar as Variant`: `RV(Variant(WideChar('A')));`: #C:ecTypeMismatch@3:26
+- `var WideChar as TE`: `a := 'A'; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:22
+- `const0 WideChar as TE`: `RI(Ord(TE(WideChar('A'))));`: #C:ecTypeMismatch@3:24
+- `var string as NativeInt`: `a := 'Ab'; RI(NativeInt(a)); a := '12'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:26
+- `const0 string as string`: `RS(string(string('Ab')));`: #C:ecTypeMismatch@2:23
+- `lit 'Ab' as string`: `RS(string('Ab'));`: #C:ecTypeMismatch@2:16
+- `const0 string as AnsiString`: `RA(AnsiString(string('Ab')));`: #C:ecTypeMismatch@2:27
+- `lit 'Ab' as AnsiString`: `RA(AnsiString('Ab'));`: #C:ecTypeMismatch@2:20
+- `const0 string as WideString`: `RW(WideString(string('Ab')));`: #C:ecTypeMismatch@2:27
+- `lit 'Ab' as WideString`: `RW(WideString('Ab'));`: #C:ecTypeMismatch@2:20
+- `const0 string as UnicodeString`: `RS(UnicodeString(string('Ab')));`: #C:ecTypeMismatch@2:30
+- `lit 'Ab' as UnicodeString`: `RS(UnicodeString('Ab'));`: #C:ecTypeMismatch@2:23
+- `const0 string as PChar`: `RS(PChar(string('Ab')));`: #C:ecTypeMismatch@2:22
+- `lit 'Ab' as PChar`: `RS(PChar('Ab'));`: #C:ecTypeMismatch@2:15
+- `const0 string as PAnsiChar`: `RA(PAnsiChar(string('Ab')));`: #C:ecTypeMismatch@2:26
+- `lit 'Ab' as PAnsiChar`: `RA(PAnsiChar('Ab'));`: #C:ecTypeMismatch@2:19
+- `const0 string as PWideChar`: `RW(PWideChar(string('Ab')));`: #C:ecTypeMismatch@2:26
+- `lit 'Ab' as PWideChar`: `RW(PWideChar('Ab'));`: #C:ecTypeMismatch@2:19
+- `const0 string as Variant`: `RV(Variant(string('Ab')));`: #C:ecTypeMismatch@3:24
+- `lit 'Ab' as Variant`: `RV(Variant('Ab'));`: #C:ecTypeMismatch@3:17
+- `var AnsiString as NativeInt`: `a := 'Ab'; RI(NativeInt(a)); a := '12'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:26
+- `const0 AnsiString as string`: `RS(string(AnsiString('Ab')));`: #C:ecTypeMismatch@2:27
+- `const0 AnsiString as AnsiString`: `RA(AnsiString(AnsiString('Ab')));`: #C:ecTypeMismatch@2:31
+- `const0 AnsiString as WideString`: `RW(WideString(AnsiString('Ab')));`: #C:ecTypeMismatch@2:31
+- `const0 AnsiString as UnicodeString`: `RS(UnicodeString(AnsiString('Ab')));`: #C:ecTypeMismatch@2:34
+- `const0 AnsiString as PChar`: `RS(PChar(AnsiString('Ab')));`: #C:ecTypeMismatch@2:26
+- `const0 AnsiString as PAnsiChar`: `RA(PAnsiChar(AnsiString('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 AnsiString as PWideChar`: `RW(PWideChar(AnsiString('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 AnsiString as Variant`: `RV(Variant(AnsiString('Ab')));`: #C:ecTypeMismatch@3:28
+- `var WideString as NativeInt`: `a := 'Ab'; RI(NativeInt(a)); a := '12'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:26
+- `const0 WideString as string`: `RS(string(WideString('Ab')));`: #C:ecTypeMismatch@2:27
+- `const0 WideString as AnsiString`: `RA(AnsiString(WideString('Ab')));`: #C:ecTypeMismatch@2:31
+- `const0 WideString as WideString`: `RW(WideString(WideString('Ab')));`: #C:ecTypeMismatch@2:31
+- `const0 WideString as UnicodeString`: `RS(UnicodeString(WideString('Ab')));`: #C:ecTypeMismatch@2:34
+- `const0 WideString as PChar`: `RS(PChar(WideString('Ab')));`: #C:ecTypeMismatch@2:26
+- `const0 WideString as PAnsiChar`: `RA(PAnsiChar(WideString('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 WideString as PWideChar`: `RW(PWideChar(WideString('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 WideString as Variant`: `RV(Variant(WideString('Ab')));`: #C:ecTypeMismatch@3:28
+- `var UnicodeString as NativeInt`: `a := 'Ab'; RI(NativeInt(a)); a := '12'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:26
+- `const0 UnicodeString as string`: `RS(string(UnicodeString('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 UnicodeString as AnsiString`: `RA(AnsiString(UnicodeString('Ab')));`: #C:ecTypeMismatch@2:34
+- `const0 UnicodeString as WideString`: `RW(WideString(UnicodeString('Ab')));`: #C:ecTypeMismatch@2:34
+- `const0 UnicodeString as UnicodeString`: `RS(UnicodeString(UnicodeString('Ab')));`: #C:ecTypeMismatch@2:37
+- `const0 UnicodeString as PChar`: `RS(PChar(UnicodeString('Ab')));`: #C:ecTypeMismatch@2:29
+- `const0 UnicodeString as PAnsiChar`: `RA(PAnsiChar(UnicodeString('Ab')));`: #C:ecTypeMismatch@2:33
+- `const0 UnicodeString as PWideChar`: `RW(PWideChar(UnicodeString('Ab')));`: #C:ecTypeMismatch@2:33
+- `const0 UnicodeString as Variant`: `RV(Variant(UnicodeString('Ab')));`: #C:ecTypeMismatch@3:31
+- `var PChar as Byte`: `a := 'Ab'; RI(Byte(a)); a := '12'; RI(Byte(a));`: #C:ecTypeMismatch@3:21
+- `const0 PChar as Byte`: `RI(Byte(PChar('Ab')));`: #C:ecTypeMismatch@2:20
+- `var PChar as ShortInt`: `a := 'Ab'; RI(ShortInt(a)); a := '12'; RI(ShortInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 PChar as ShortInt`: `RI(ShortInt(PChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PChar as Word`: `a := 'Ab'; RI(Word(a)); a := '12'; RI(Word(a));`: #C:ecTypeMismatch@3:21
+- `const0 PChar as Word`: `RI(Word(PChar('Ab')));`: #C:ecTypeMismatch@2:20
+- `var PChar as SmallInt`: `a := 'Ab'; RI(SmallInt(a)); a := '12'; RI(SmallInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 PChar as SmallInt`: `RI(SmallInt(PChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PChar as Cardinal`: `a := 'Ab'; RI(Cardinal(a)); a := '12'; RI(Cardinal(a));`: #C:ecTypeMismatch@3:25
+- `const0 PChar as Cardinal`: `RI(Cardinal(PChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PChar as Integer`: `a := 'Ab'; RI(Integer(a)); a := '12'; RI(Integer(a));`: #C:ecTypeMismatch@3:24
+- `const0 PChar as Integer`: `RI(Integer(PChar('Ab')));`: #C:ecTypeMismatch@2:23
+- `var PChar as Int64`: `a := 'Ab'; RI(Int64(a)); a := '12'; RI(Int64(a));`: #C:ecTypeMismatch@3:22
+- `const0 PChar as Int64`: `RI(Int64(PChar('Ab')));`: #C:ecTypeMismatch@2:21
+- `var PChar as UInt64`: `a := 'Ab'; RU(UInt64(a)); a := '12'; RU(UInt64(a));`: #C:ecTypeMismatch@3:23
+- `const0 PChar as UInt64`: `RU(UInt64(PChar('Ab')));`: #C:ecTypeMismatch@2:22
+- `var PChar as NativeInt`: `a := 'Ab'; RI(NativeInt(a)); a := '12'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:26
+- `const0 PChar as NativeInt`: `RI(NativeInt(PChar('Ab')));`: #C:ecTypeMismatch@2:25
+- `var PChar as Boolean`: `a := 'Ab'; RB(Boolean(a)); a := '12'; RB(Boolean(a));`: #C:ecTypeMismatch@3:24
+- `const0 PChar as Boolean`: `RB(Boolean(PChar('Ab')));`: #C:ecTypeMismatch@2:23
+- `var PChar as ByteBool`: `a := 'Ab'; RB(ByteBool(a)); a := '12'; RB(ByteBool(a));`: #C:ecTypeMismatch@3:25
+- `const0 PChar as ByteBool`: `RB(ByteBool(PChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PChar as WordBool`: `a := 'Ab'; RB(WordBool(a)); a := '12'; RB(WordBool(a));`: #C:ecTypeMismatch@3:25
+- `const0 PChar as WordBool`: `RB(WordBool(PChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PChar as LongBool`: `a := 'Ab'; RB(LongBool(a)); a := '12'; RB(LongBool(a));`: #C:ecTypeMismatch@3:25
+- `var PChar as Char`: `a := 'Ab'; RI(Ord(Char(a))); a := '12'; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:25
+- `const0 PChar as Char`: `RI(Ord(Char(PChar('Ab'))));`: #C:ecTypeMismatch@2:24
+- `var PChar as AnsiChar`: `a := 'Ab'; RI(Ord(AnsiChar(a))); a := '12'; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 PChar as AnsiChar`: `RI(Ord(AnsiChar(PChar('Ab'))));`: #C:ecTypeMismatch@2:28
+- `var PChar as WideChar`: `a := 'Ab'; RI(Ord(WideChar(a))); a := '12'; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 PChar as WideChar`: `RI(Ord(WideChar(PChar('Ab'))));`: #C:ecTypeMismatch@2:28
+- `const0 PChar as string`: `RS(string(PChar('Ab')));`: #C:ecTypeMismatch@2:22
+- `const0 PChar as AnsiString`: `RA(AnsiString(PChar('Ab')));`: #C:ecTypeMismatch@2:26
+- `const0 PChar as WideString`: `RW(WideString(PChar('Ab')));`: #C:ecTypeMismatch@2:26
+- `const0 PChar as UnicodeString`: `RS(UnicodeString(PChar('Ab')));`: #C:ecTypeMismatch@2:29
+- `const0 PChar as PChar`: `RS(PChar(PChar('Ab')));`: #C:ecTypeMismatch@2:21
+- `const0 PChar as PAnsiChar`: `RA(PAnsiChar(PChar('Ab')));`: #C:ecTypeMismatch@2:25
+- `const0 PChar as PWideChar`: `RW(PWideChar(PChar('Ab')));`: #C:ecTypeMismatch@2:25
+- `var PChar as TE`: `a := 'Ab'; RI(Ord(TE(a))); a := '12'; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:23
+- `const0 PChar as TE`: `RI(Ord(TE(PChar('Ab'))));`: #C:ecTypeMismatch@3:22
+- `var PAnsiChar as Byte`: `a := 'Ab'; RI(Byte(a)); a := '12'; RI(Byte(a));`: #C:ecTypeMismatch@3:21
+- `const0 PAnsiChar as Byte`: `RI(Byte(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PAnsiChar as ShortInt`: `a := 'Ab'; RI(ShortInt(a)); a := '12'; RI(ShortInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 PAnsiChar as ShortInt`: `RI(ShortInt(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PAnsiChar as Word`: `a := 'Ab'; RI(Word(a)); a := '12'; RI(Word(a));`: #C:ecTypeMismatch@3:21
+- `const0 PAnsiChar as Word`: `RI(Word(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PAnsiChar as SmallInt`: `a := 'Ab'; RI(SmallInt(a)); a := '12'; RI(SmallInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 PAnsiChar as SmallInt`: `RI(SmallInt(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PAnsiChar as Cardinal`: `a := 'Ab'; RI(Cardinal(a)); a := '12'; RI(Cardinal(a));`: #C:ecTypeMismatch@3:25
+- `const0 PAnsiChar as Cardinal`: `RI(Cardinal(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PAnsiChar as Integer`: `a := 'Ab'; RI(Integer(a)); a := '12'; RI(Integer(a));`: #C:ecTypeMismatch@3:24
+- `const0 PAnsiChar as Integer`: `RI(Integer(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:27
+- `var PAnsiChar as Int64`: `a := 'Ab'; RI(Int64(a)); a := '12'; RI(Int64(a));`: #C:ecTypeMismatch@3:22
+- `const0 PAnsiChar as Int64`: `RI(Int64(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:25
+- `var PAnsiChar as UInt64`: `a := 'Ab'; RU(UInt64(a)); a := '12'; RU(UInt64(a));`: #C:ecTypeMismatch@3:23
+- `const0 PAnsiChar as UInt64`: `RU(UInt64(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:26
+- `var PAnsiChar as NativeInt`: `a := 'Ab'; RI(NativeInt(a)); a := '12'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:26
+- `const0 PAnsiChar as NativeInt`: `RI(NativeInt(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:29
+- `var PAnsiChar as Boolean`: `a := 'Ab'; RB(Boolean(a)); a := '12'; RB(Boolean(a));`: #C:ecTypeMismatch@3:24
+- `const0 PAnsiChar as Boolean`: `RB(Boolean(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:27
+- `var PAnsiChar as ByteBool`: `a := 'Ab'; RB(ByteBool(a)); a := '12'; RB(ByteBool(a));`: #C:ecTypeMismatch@3:25
+- `const0 PAnsiChar as ByteBool`: `RB(ByteBool(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PAnsiChar as WordBool`: `a := 'Ab'; RB(WordBool(a)); a := '12'; RB(WordBool(a));`: #C:ecTypeMismatch@3:25
+- `const0 PAnsiChar as WordBool`: `RB(WordBool(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PAnsiChar as LongBool`: `a := 'Ab'; RB(LongBool(a)); a := '12'; RB(LongBool(a));`: #C:ecTypeMismatch@3:25
+- `var PAnsiChar as Char`: `a := 'Ab'; RI(Ord(Char(a))); a := '12'; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:25
+- `const0 PAnsiChar as Char`: `RI(Ord(Char(PAnsiChar('Ab'))));`: #C:ecTypeMismatch@2:28
+- `var PAnsiChar as AnsiChar`: `a := 'Ab'; RI(Ord(AnsiChar(a))); a := '12'; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 PAnsiChar as AnsiChar`: `RI(Ord(AnsiChar(PAnsiChar('Ab'))));`: #C:ecTypeMismatch@2:32
+- `var PAnsiChar as WideChar`: `a := 'Ab'; RI(Ord(WideChar(a))); a := '12'; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 PAnsiChar as WideChar`: `RI(Ord(WideChar(PAnsiChar('Ab'))));`: #C:ecTypeMismatch@2:32
+- `const0 PAnsiChar as string`: `RS(string(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:26
+- `const0 PAnsiChar as AnsiString`: `RA(AnsiString(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 PAnsiChar as WideString`: `RW(WideString(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 PAnsiChar as UnicodeString`: `RS(UnicodeString(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:33
+- `const0 PAnsiChar as PChar`: `RS(PChar(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:25
+- `const0 PAnsiChar as PAnsiChar`: `RA(PAnsiChar(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:29
+- `const0 PAnsiChar as PWideChar`: `RW(PWideChar(PAnsiChar('Ab')));`: #C:ecTypeMismatch@2:29
+- `var PAnsiChar as TE`: `a := 'Ab'; RI(Ord(TE(a))); a := '12'; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:23
+- `const0 PAnsiChar as TE`: `RI(Ord(TE(PAnsiChar('Ab'))));`: #C:ecTypeMismatch@3:26
+- `var PWideChar as Byte`: `a := 'Ab'; RI(Byte(a)); a := '12'; RI(Byte(a));`: #C:ecTypeMismatch@3:21
+- `const0 PWideChar as Byte`: `RI(Byte(PWideChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PWideChar as ShortInt`: `a := 'Ab'; RI(ShortInt(a)); a := '12'; RI(ShortInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 PWideChar as ShortInt`: `RI(ShortInt(PWideChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PWideChar as Word`: `a := 'Ab'; RI(Word(a)); a := '12'; RI(Word(a));`: #C:ecTypeMismatch@3:21
+- `const0 PWideChar as Word`: `RI(Word(PWideChar('Ab')));`: #C:ecTypeMismatch@2:24
+- `var PWideChar as SmallInt`: `a := 'Ab'; RI(SmallInt(a)); a := '12'; RI(SmallInt(a));`: #C:ecTypeMismatch@3:25
+- `const0 PWideChar as SmallInt`: `RI(SmallInt(PWideChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PWideChar as Cardinal`: `a := 'Ab'; RI(Cardinal(a)); a := '12'; RI(Cardinal(a));`: #C:ecTypeMismatch@3:25
+- `const0 PWideChar as Cardinal`: `RI(Cardinal(PWideChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PWideChar as Integer`: `a := 'Ab'; RI(Integer(a)); a := '12'; RI(Integer(a));`: #C:ecTypeMismatch@3:24
+- `const0 PWideChar as Integer`: `RI(Integer(PWideChar('Ab')));`: #C:ecTypeMismatch@2:27
+- `var PWideChar as Int64`: `a := 'Ab'; RI(Int64(a)); a := '12'; RI(Int64(a));`: #C:ecTypeMismatch@3:22
+- `const0 PWideChar as Int64`: `RI(Int64(PWideChar('Ab')));`: #C:ecTypeMismatch@2:25
+- `var PWideChar as UInt64`: `a := 'Ab'; RU(UInt64(a)); a := '12'; RU(UInt64(a));`: #C:ecTypeMismatch@3:23
+- `const0 PWideChar as UInt64`: `RU(UInt64(PWideChar('Ab')));`: #C:ecTypeMismatch@2:26
+- `var PWideChar as NativeInt`: `a := 'Ab'; RI(NativeInt(a)); a := '12'; RI(NativeInt(a));`: #C:ecTypeMismatch@3:26
+- `const0 PWideChar as NativeInt`: `RI(NativeInt(PWideChar('Ab')));`: #C:ecTypeMismatch@2:29
+- `var PWideChar as Boolean`: `a := 'Ab'; RB(Boolean(a)); a := '12'; RB(Boolean(a));`: #C:ecTypeMismatch@3:24
+- `const0 PWideChar as Boolean`: `RB(Boolean(PWideChar('Ab')));`: #C:ecTypeMismatch@2:27
+- `var PWideChar as ByteBool`: `a := 'Ab'; RB(ByteBool(a)); a := '12'; RB(ByteBool(a));`: #C:ecTypeMismatch@3:25
+- `const0 PWideChar as ByteBool`: `RB(ByteBool(PWideChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PWideChar as WordBool`: `a := 'Ab'; RB(WordBool(a)); a := '12'; RB(WordBool(a));`: #C:ecTypeMismatch@3:25
+- `const0 PWideChar as WordBool`: `RB(WordBool(PWideChar('Ab')));`: #C:ecTypeMismatch@2:28
+- `var PWideChar as LongBool`: `a := 'Ab'; RB(LongBool(a)); a := '12'; RB(LongBool(a));`: #C:ecTypeMismatch@3:25
+- `var PWideChar as Char`: `a := 'Ab'; RI(Ord(Char(a))); a := '12'; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:25
+- `const0 PWideChar as Char`: `RI(Ord(Char(PWideChar('Ab'))));`: #C:ecTypeMismatch@2:28
+- `var PWideChar as AnsiChar`: `a := 'Ab'; RI(Ord(AnsiChar(a))); a := '12'; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 PWideChar as AnsiChar`: `RI(Ord(AnsiChar(PWideChar('Ab'))));`: #C:ecTypeMismatch@2:32
+- `var PWideChar as WideChar`: `a := 'Ab'; RI(Ord(WideChar(a))); a := '12'; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:29
+- `const0 PWideChar as WideChar`: `RI(Ord(WideChar(PWideChar('Ab'))));`: #C:ecTypeMismatch@2:32
+- `const0 PWideChar as string`: `RS(string(PWideChar('Ab')));`: #C:ecTypeMismatch@2:26
+- `const0 PWideChar as AnsiString`: `RA(AnsiString(PWideChar('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 PWideChar as WideString`: `RW(WideString(PWideChar('Ab')));`: #C:ecTypeMismatch@2:30
+- `const0 PWideChar as UnicodeString`: `RS(UnicodeString(PWideChar('Ab')));`: #C:ecTypeMismatch@2:33
+- `const0 PWideChar as PChar`: `RS(PChar(PWideChar('Ab')));`: #C:ecTypeMismatch@2:25
+- `const0 PWideChar as PAnsiChar`: `RA(PAnsiChar(PWideChar('Ab')));`: #C:ecTypeMismatch@2:29
+- `const0 PWideChar as PWideChar`: `RW(PWideChar(PWideChar('Ab')));`: #C:ecTypeMismatch@2:29
+- `var PWideChar as TE`: `a := 'Ab'; RI(Ord(TE(a))); a := '12'; RI(Ord(TE(a)));`: #C:ecTypeMismatch@3:23
+- `const0 PWideChar as TE`: `RI(Ord(TE(PWideChar('Ab'))));`: #C:ecTypeMismatch@3:26
+- `var TE as Boolean`: `a := e1; RB(Boolean(a)); a := e2; RB(Boolean(a));`: #C:ecTypeMismatch@3:22
+- `const0 TE as Boolean`: `RB(Boolean(TE(e1)));`: #C:ecTypeMismatch@3:18
+- `var TE as ByteBool`: `a := e1; RB(ByteBool(a)); a := e2; RB(ByteBool(a));`: #C:ecTypeMismatch@3:23
+- `const0 TE as ByteBool`: `RB(ByteBool(TE(e1)));`: #C:ecTypeMismatch@3:19
+- `var TE as WordBool`: `a := e1; RB(WordBool(a)); a := e2; RB(WordBool(a));`: #C:ecTypeMismatch@3:23
+- `const0 TE as WordBool`: `RB(WordBool(TE(e1)));`: #C:ecTypeMismatch@3:19
+- `var TE as LongBool`: `a := e1; RB(LongBool(a)); a := e2; RB(LongBool(a));`: #C:ecTypeMismatch@3:23
+- `const0 TE as LongBool`: `RB(LongBool(TE(e1)));`: #C:ecTypeMismatch@3:19
+- `var TE as Char`: `a := e1; RI(Ord(Char(a))); a := e2; RI(Ord(Char(a)));`: #C:ecTypeMismatch@3:23
+- `const0 TE as Char`: `RI(Ord(Char(TE(e1))));`: #C:ecTypeMismatch@3:19
+- `var TE as AnsiChar`: `a := e1; RI(Ord(AnsiChar(a))); a := e2; RI(Ord(AnsiChar(a)));`: #C:ecTypeMismatch@3:27
+- `const0 TE as AnsiChar`: `RI(Ord(AnsiChar(TE(e1))));`: #C:ecTypeMismatch@3:23
+- `var TE as WideChar`: `a := e1; RI(Ord(WideChar(a))); a := e2; RI(Ord(WideChar(a)));`: #C:ecTypeMismatch@3:27
+- `const0 TE as WideChar`: `RI(Ord(WideChar(TE(e1))));`: #C:ecTypeMismatch@3:23
+- `var TE as PChar`: `a := e1; RS(PChar(a)); a := e2; RS(PChar(a));`: #C:ecTypeMismatch@3:20
+- `const0 TE as PChar`: `RS(PChar(TE(e1)));`: #C:ecTypeMismatch@3:16
+- `var TE as PAnsiChar`: `a := e1; RA(PAnsiChar(a)); a := e2; RA(PAnsiChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 TE as PAnsiChar`: `RA(PAnsiChar(TE(e1)));`: #C:ecTypeMismatch@3:20
+- `var TE as PWideChar`: `a := e1; RW(PWideChar(a)); a := e2; RW(PWideChar(a));`: #C:ecTypeMismatch@3:24
+- `const0 TE as PWideChar`: `RW(PWideChar(TE(e1)));`: #C:ecTypeMismatch@3:20
+- `const0 TE as Variant`: `RV(Variant(TE(e1)));`: #C:ecTypeMismatch@3:19
+- `cast enum enum`: `x := e1; y := TF(x); RI(Ord(y));`: #C:ecTypeMismatch@3:19
+- `cast pointer`: `p := nil; RI(Integer(p)); RB(Pointer(0) = nil);`: #C:ecTypeMismatch@3:9
+- `set enum small const`: `c := [e0, e1] + [e1, e2]; RB(e1 in c); c := [e0, e1] - [e1, e2]; RB(e1 in c); c := [e0, e1`: #C:ecTypeMismatch@3:25
+- `set enum small const compare`: `a := [e0, e1]; RB(a = [e0, e1]); RB([e0, e1] = a); RB(a <> [e1, e2]); RB(a <= [e0, e1] + [`: #C:ecTypeMismatch@3:98
+- `set enum small const const`: `RB([e0, e1] = [e0, e1]); RB([e0, e1] <> [e1, e2]); RB([e0, e1] <= [e0, e1]); RB([e0, e1] >`: #C:ecTypeMismatch@3:75
+- `set enum small empty`: `a := []; RB(a = []); RB([] = a); RB(e1 in a); a := a + [e1]; RB(e1 in a); a := a - [e1]; R`: #C:ecTypeMismatch@3:115
+- `set enum small var elem`: `e := e1; a := [e]; RB(e1 in a); RB(e in a);`: #C:ecTypeMismatch@3:18
+- `set enum 16 const`: `c := [a0, a9] + [a9, a5]; RB(a9 in c); c := [a0, a9] - [a9, a5]; RB(a9 in c); c := [a0, a9`: #C:ecTypeMismatch@3:25
+- `set enum 16 const compare`: `a := [a0, a9]; RB(a = [a0, a9]); RB([a0, a9] = a); RB(a <> [a9, a5]); RB(a <= [a0, a9] + [`: #C:ecTypeMismatch@3:98
+- `set enum 16 const const`: `RB([a0, a9] = [a0, a9]); RB([a0, a9] <> [a9, a5]); RB([a0, a9] <= [a0, a9]); RB([a0, a9] >`: #C:ecTypeMismatch@3:75
+- `set enum 16 empty`: `a := []; RB(a = []); RB([] = a); RB(a9 in a); a := a + [a9]; RB(a9 in a); a := a - [a9]; R`: #C:ecTypeMismatch@3:115
+- `set enum 16 var elem`: `e := a9; a := [e]; RB(a9 in a); RB(e in a);`: #C:ecTypeMismatch@3:18
+- `set enum 40 const`: `c := [b00, b39] + [b39, b20]; RB(b39 in c); c := [b00, b39] - [b39, b20]; RB(b39 in c); c `: #C:ecTypeMismatch@3:29
+- `set enum 40 const compare`: `a := [b00, b39]; RB(a = [b00, b39]); RB([b00, b39] = a); RB(a <> [b39, b20]); RB(a <= [b00`: #C:ecTypeMismatch@3:110
+- `set enum 40 const const`: `RB([b00, b39] = [b00, b39]); RB([b00, b39] <> [b39, b20]); RB([b00, b39] <= [b00, b39]); R`: #C:ecTypeMismatch@3:87
+- `set enum 40 empty`: `a := []; RB(a = []); RB([] = a); RB(b39 in a); a := a + [b39]; RB(b39 in a); a := a - [b39`: #C:ecTypeMismatch@3:121
+- `set enum 40 var elem`: `e := b39; a := [e]; RB(b39 in a); RB(e in a);`: #C:ecTypeMismatch@3:19
+- `set Byte const`: `c := [1, 200] + [200, 100]; RB(200 in c); c := [1, 200] - [200, 100]; RB(200 in c); c := [`: #C:ecTypeMismatch@3:27
+- `set Byte const compare`: `a := [1, 200]; RB(a = [1, 200]); RB([1, 200] = a); RB(a <> [200, 100]); RB(a <= [1, 200] +`: #C:ecTypeMismatch@3:102
+- `set Byte const const`: `RB([1, 200] = [1, 200]); RB([1, 200] <> [200, 100]); RB([1, 200] <= [1, 200]); RB([1, 200]`: #C:ecTypeMismatch@3:77
+- `set Byte empty`: `a := []; RB(a = []); RB([] = a); RB(200 in a); a := a + [200]; RB(200 in a); a := a - [200`: #C:ecTypeMismatch@3:121
+- `set Byte var elem`: `e := 200; a := [e]; RB(200 in a); RB(e in a);`: #C:ecTypeMismatch@3:19
+- `set range plus`: `a := [1, 15]; b := [15, 7]; c := a + b; RB(15 in c); RB(7 in c);`: #C:ecIdentifierExpected@1:18
+- `set range minus`: `a := [1, 15]; b := [15, 7]; c := a - b; RB(15 in c); RB(7 in c); c := b - a; RB(7 in c);`: #C:ecIdentifierExpected@1:18
+- `set range times`: `a := [1, 15]; b := [15, 7]; c := a * b; RB(15 in c); RB(7 in c);`: #C:ecIdentifierExpected@1:18
+- `set range compare`: `a := [1, 15]; b := [15, 7]; RB(a = b); RB(a <> b); RB(a <= b); RB(a >= b); b := a; RB(a = `: #C:ecIdentifierExpected@1:18
+- `set range const`: `c := [1, 15] + [15, 7]; RB(15 in c); c := [1, 15] - [15, 7]; RB(15 in c); c := [1, 15] * [`: #C:ecIdentifierExpected@1:18
+- `set range const compare`: `a := [1, 15]; RB(a = [1, 15]); RB([1, 15] = a); RB(a <> [15, 7]); RB(a <= [1, 15] + [15, 7`: #C:ecIdentifierExpected@1:18
+- `set range const const`: `RB([1, 15] = [1, 15]); RB([1, 15] <> [15, 7]); RB([1, 15] <= [1, 15]); RB([1, 15] >= [15, `: #C:ecIdentifierExpected@1:18
+- `set range empty`: `a := []; RB(a = []); RB([] = a); RB(15 in a); a := a + [15]; RB(15 in a); a := a - [15]; R`: #C:ecIdentifierExpected@1:18
+- `set range self`: `a := [1, 15]; a := a + a; RB(15 in a); a := a - a; RB(15 in a); a := [1, 15]; a := a * a; `: #C:ecIdentifierExpected@1:18
+- `set range var elem`: `e := 15; a := [e]; RB(15 in a); RB(e in a);`: #C:ecIdentifierExpected@1:18
+- `set range param`: `a := [1, 15]; P(a); RB(15 in a);`: #C:ecIdentifierExpected@1:18
+- `set range const param`: `a := [1, 15]; P(a);`: #C:ecIdentifierExpected@1:18
+- `set range field`: `r.s := [1, 15]; RB(15 in r.s); r.s := r.s + [15, 7]; RB(7 in r.s);`: #C:ecIdentifierExpected@1:18
+- `set range element`: `SetLength(d, 1); d[0] := [1, 15]; RB(15 in d[0]);`: #C:ecIdentifierExpected@1:18
+- `set range result`: `a := F; RB(15 in a); RB(7 in F);`: #C:ecIdentifierExpected@1:18
+- `set Char const`: `c := ['a', 'z'] + ['z', 'm']; RB('z' in c); c := ['a', 'z'] - ['z', 'm']; RB('z' in c); c `: #C:ecTypeMismatch@3:29
+- `set Char const compare`: `a := ['a', 'z']; RB(a = ['a', 'z']); RB(['a', 'z'] = a); RB(a <> ['z', 'm']); RB(a <= ['a'`: #C:ecTypeMismatch@3:110
+- `set Char const const`: `RB(['a', 'z'] = ['a', 'z']); RB(['a', 'z'] <> ['z', 'm']); RB(['a', 'z'] <= ['a', 'z']); R`: #C:ecTypeMismatch@3:87
+- `set Char empty`: `a := []; RB(a = []); RB([] = a); RB('z' in a); a := a + ['z']; RB('z' in a); a := a - ['z'`: #C:ecTypeMismatch@3:121
+- `set Char var elem`: `e := 'z'; a := [e]; RB('z' in a); RB(e in a);`: #C:ecTypeMismatch@3:19
+- `set var past Byte`: `i := 300; a := [i]; RB(44 in a);`: #C:ecTypeMismatch@3:19
+- `set var range`: `i := 1; j := 3; a := [i..j]; RB(1 in a); RB(2 in a); RB(3 in a); RB(4 in a);`: #C:ecTypeMismatch@3:27
+- `set int cast`: `a := [0]; RI(Byte(a));`: #C:ecIdentifierExpected@1:18
+
+### Script nimmt an, Delphi lehnt ab (12)
+
+- `var PChar as Variant`: `a := 'Ab'; RV(Variant(a)); a := '12'; RV(Variant(a));`: E2089 Invalid typecast
+- `var PAnsiChar as Variant`: `a := 'Ab'; RV(Variant(a)); a := '12'; RV(Variant(a));`: E2089 Invalid typecast
+- `var PWideChar as Variant`: `a := 'Ab'; RV(Variant(a)); a := '12'; RV(Variant(a));`: E2089 Invalid typecast
+- `var Variant as Char`: `a := 65; RI(Ord(Char(a))); a := '12'; RI(Ord(Char(a)));`: E2089 Invalid typecast
+- `var Variant as AnsiChar`: `a := 65; RI(Ord(AnsiChar(a))); a := '12'; RI(Ord(AnsiChar(a)));`: E2089 Invalid typecast
+- `var Variant as WideChar`: `a := 65; RI(Ord(WideChar(a))); a := '12'; RI(Ord(WideChar(a)));`: E2089 Invalid typecast
+- `var Variant as PChar`: `a := 65; RS(PChar(a)); a := '12'; RS(PChar(a));`: E2089 Invalid typecast
+- `var Variant as PAnsiChar`: `a := 65; RA(PAnsiChar(a)); a := '12'; RA(PAnsiChar(a));`: E2089 Invalid typecast
+- `var Variant as PWideChar`: `a := 65; RW(PWideChar(a)); a := '12'; RW(PWideChar(a));`: E2089 Invalid typecast
+- `in real`: `a := 1.5; RB(a in [1, 2]);`: E2015 Operator not applicable to this operand type
+- `in string`: `a := 'x'; RB(a in ['x']);`: E2015 Operator not applicable to this operand type
+- `set other type assign`: `a := [e1]; b := a;`: E2010 Incompatible types: 'TT' and 'TS'
+
+### Wert weicht ab (57)
+
+- `var ByteBool as Byte`: `a := True; RI(Byte(a)); a := False; RI(Byte(a));`: Script 1,0 / 1,0, Delphi 255,0 / 255,0
+- `const0 ByteBool as Byte`: `RI(Byte(ByteBool(True)));`: Script 1 / 1, Delphi 255 / 255
+- `var ByteBool as ShortInt`: `a := True; RI(ShortInt(a)); a := False; RI(ShortInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 ByteBool as ShortInt`: `RI(ShortInt(ByteBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var ByteBool as Word`: `a := True; RI(Word(a)); a := False; RI(Word(a));`: Script 1,0 / 1,0, Delphi 65535,0 / 65535,0
+- `const0 ByteBool as Word`: `RI(Word(ByteBool(True)));`: Script 1 / 1, Delphi 65535 / 65535
+- `var ByteBool as SmallInt`: `a := True; RI(SmallInt(a)); a := False; RI(SmallInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 ByteBool as SmallInt`: `RI(SmallInt(ByteBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var ByteBool as Cardinal`: `a := True; RI(Cardinal(a)); a := False; RI(Cardinal(a));`: Script 1,0 / 1,0, Delphi 4294967295,0 / 4294967295,0
+- `const0 ByteBool as Cardinal`: `RI(Cardinal(ByteBool(True)));`: Script 1 / 1, Delphi 4294967295 / 4294967295
+- `var ByteBool as Integer`: `a := True; RI(Integer(a)); a := False; RI(Integer(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 ByteBool as Integer`: `RI(Integer(ByteBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var ByteBool as Int64`: `a := True; RI(Int64(a)); a := False; RI(Int64(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 ByteBool as Int64`: `RI(Int64(ByteBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var ByteBool as UInt64`: `a := True; RU(UInt64(a)); a := False; RU(UInt64(a));`: Script 1,0 / 1,0, Delphi 18446744073709551615,0 / 18446744073709551615,0
+- `const0 ByteBool as UInt64`: `RU(UInt64(ByteBool(True)));`: Script 1 / 1, Delphi 18446744073709551615 / 18446744073709551615
+- `var ByteBool as NativeInt`: `a := True; RI(NativeInt(a)); a := False; RI(NativeInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 ByteBool as NativeInt`: `RI(NativeInt(ByteBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var WordBool as Byte`: `a := True; RI(Byte(a)); a := False; RI(Byte(a));`: Script 1,0 / 1,0, Delphi 255,0 / 255,0
+- `const0 WordBool as Byte`: `RI(Byte(WordBool(True)));`: Script 1 / 1, Delphi 255 / 255
+- `var WordBool as ShortInt`: `a := True; RI(ShortInt(a)); a := False; RI(ShortInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 WordBool as ShortInt`: `RI(ShortInt(WordBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var WordBool as Word`: `a := True; RI(Word(a)); a := False; RI(Word(a));`: Script 1,0 / 1,0, Delphi 65535,0 / 65535,0
+- `const0 WordBool as Word`: `RI(Word(WordBool(True)));`: Script 1 / 1, Delphi 65535 / 65535
+- `var WordBool as SmallInt`: `a := True; RI(SmallInt(a)); a := False; RI(SmallInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 WordBool as SmallInt`: `RI(SmallInt(WordBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var WordBool as Cardinal`: `a := True; RI(Cardinal(a)); a := False; RI(Cardinal(a));`: Script 1,0 / 1,0, Delphi 4294967295,0 / 4294967295,0
+- `const0 WordBool as Cardinal`: `RI(Cardinal(WordBool(True)));`: Script 1 / 1, Delphi 4294967295 / 4294967295
+- `var WordBool as Integer`: `a := True; RI(Integer(a)); a := False; RI(Integer(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 WordBool as Integer`: `RI(Integer(WordBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var WordBool as Int64`: `a := True; RI(Int64(a)); a := False; RI(Int64(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 WordBool as Int64`: `RI(Int64(WordBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var WordBool as UInt64`: `a := True; RU(UInt64(a)); a := False; RU(UInt64(a));`: Script 1,0 / 1,0, Delphi 18446744073709551615,0 / 18446744073709551615,0
+- `const0 WordBool as UInt64`: `RU(UInt64(WordBool(True)));`: Script 1 / 1, Delphi 18446744073709551615 / 18446744073709551615
+- `var WordBool as NativeInt`: `a := True; RI(NativeInt(a)); a := False; RI(NativeInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 WordBool as NativeInt`: `RI(NativeInt(WordBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var LongBool as Byte`: `a := True; RI(Byte(a)); a := False; RI(Byte(a));`: Script 1,0 / 1,0, Delphi 255,0 / 255,0
+- `const0 LongBool as Byte`: `RI(Byte(LongBool(True)));`: Script 1 / 1, Delphi 255 / 255
+- `var LongBool as ShortInt`: `a := True; RI(ShortInt(a)); a := False; RI(ShortInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 LongBool as ShortInt`: `RI(ShortInt(LongBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var LongBool as Word`: `a := True; RI(Word(a)); a := False; RI(Word(a));`: Script 1,0 / 1,0, Delphi 65535,0 / 65535,0
+- `const0 LongBool as Word`: `RI(Word(LongBool(True)));`: Script 1 / 1, Delphi 65535 / 65535
+- `var LongBool as SmallInt`: `a := True; RI(SmallInt(a)); a := False; RI(SmallInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 LongBool as SmallInt`: `RI(SmallInt(LongBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var LongBool as Cardinal`: `a := True; RI(Cardinal(a)); a := False; RI(Cardinal(a));`: Script 1,0 / 1,0, Delphi 4294967295,0 / 4294967295,0
+- `const0 LongBool as Cardinal`: `RI(Cardinal(LongBool(True)));`: Script 1 / 1, Delphi 4294967295 / 4294967295
+- `var LongBool as Integer`: `a := True; RI(Integer(a)); a := False; RI(Integer(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 LongBool as Integer`: `RI(Integer(LongBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var LongBool as Int64`: `a := True; RI(Int64(a)); a := False; RI(Int64(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 LongBool as Int64`: `RI(Int64(LongBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `var LongBool as UInt64`: `a := True; RU(UInt64(a)); a := False; RU(UInt64(a));`: Script 1,0 / 1,0, Delphi 18446744073709551615,0 / 18446744073709551615,0
+- `const0 LongBool as UInt64`: `RU(UInt64(LongBool(True)));`: Script 1 / 1, Delphi 18446744073709551615 / 18446744073709551615
+- `var LongBool as NativeInt`: `a := True; RI(NativeInt(a)); a := False; RI(NativeInt(a));`: Script 1,0 / 1,0, Delphi -1,0 / -1,0
+- `const0 LongBool as NativeInt`: `RI(NativeInt(LongBool(True)));`: Script 1 / 1, Delphi -1 / -1
+- `ByteBool normalised`: `b := ByteBool(2); RB(b); RI(Ord(b)); RI(Byte(b));`: Script T,2,2 / T,2,2, Delphi T,255,255 / T,255,255
+- `WordBool normalised`: `b := WordBool(256); RB(b); RI(Ord(b)); RI(Word(b));`: Script T,256,256 / T,256,256, Delphi T,65535,65535 / T,65535,65535
+- `LongBool normalised`: `b := LongBool(65536); RB(b); RI(Ord(b)); RI(Integer(b));`: Script T,65536,65536 / T,65536,65536, Delphi T,-1,-1 / T,-1,-1
+
+## ops_mix
+
+### Delphi nimmt an, Script lehnt ab (28)
+
+- `PChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PChar = Pointer`: `a := 'Ab'; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PChar < Pointer`: `a := 'Ab'; b := nil; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PAnsiChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PAnsiChar = Pointer`: `a := 'Ab'; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PAnsiChar < Pointer`: `a := 'Ab'; b := nil; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PWideChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PWideChar = Pointer`: `a := 'Ab'; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `PWideChar < Pointer`: `a := 'Ab'; b := nil; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
+- `Pointer - PChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer = PChar`: `a := nil; b := 'Ab'; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer < PChar`: `a := nil; b := 'Ab'; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer - PAnsiChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer = PAnsiChar`: `a := nil; b := 'Ab'; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer < PAnsiChar`: `a := nil; b := 'Ab'; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer - PWideChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer = PWideChar`: `a := nil; b := 'Ab'; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer < PWideChar`: `a := nil; b := 'Ab'; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer = Pointer`: `a := nil; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `Pointer = TA`: `a := nil; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
+- `TA = Pointer`: `SetLength(a, 1); a[0] := 5; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:37
+- `TA + TA`: `SetLength(a, 1); a[0] := 5; SetLength(b, 1); b[0] := 5; try d := a + b; RS(d); except RN('`: #C:ecTypeMismatch@3:71
+- `Low High enum`: `RI(Ord(Low(TE))); RI(Ord(High(TE)));`: #C:ecTypeMismatch@3:17
+- `array nil`: `RB(a = nil); SetLength(a, 1); RB(a = nil); a := nil; RI(Length(a));`: #C:ecTypeMismatch@3:11
+- `pointer nil`: `p := nil; RB(p = nil); RB(p <> nil); RB(nil = p);`: #C:ecTypeMismatch@3:9
+- `pointer to int`: `p := nil; i := Integer(p); RI(i);`: #C:ecTypeMismatch@3:9
+- `pointer from int`: `i := 0; p := Pointer(i); RB(p = nil);`: #C:ecTypeMismatch@3:36
+- `nil = nil`: `RB(nil = nil);`: #C:ecTypeMismatch@2:13
+
+### Script nimmt an, Delphi lehnt ab (262)
+
+- `Byte + Boolean`: `a := 7; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Byte - Boolean`: `a := 7; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Byte + ByteBool`: `a := 7; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Byte - ByteBool`: `a := 7; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Byte + WordBool`: `a := 7; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Byte - WordBool`: `a := 7; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Byte + LongBool`: `a := 7; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Byte - LongBool`: `a := 7; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Byte + TE`: `a := 7; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Byte - TE`: `a := 7; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ShortInt + Boolean`: `a := -3; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ShortInt - Boolean`: `a := -3; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ShortInt + ByteBool`: `a := -3; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ShortInt - ByteBool`: `a := -3; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ShortInt + WordBool`: `a := -3; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ShortInt - WordBool`: `a := -3; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ShortInt + LongBool`: `a := -3; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ShortInt - LongBool`: `a := -3; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ShortInt + TE`: `a := -3; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ShortInt - TE`: `a := -3; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Word + Boolean`: `a := 300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Word - Boolean`: `a := 300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Word + ByteBool`: `a := 300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Word - ByteBool`: `a := 300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Word + WordBool`: `a := 300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Word - WordBool`: `a := 300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Word + LongBool`: `a := 300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Word - LongBool`: `a := 300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Word + TE`: `a := 300; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Word - TE`: `a := 300; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `SmallInt + Boolean`: `a := -300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `SmallInt - Boolean`: `a := -300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `SmallInt + ByteBool`: `a := -300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `SmallInt - ByteBool`: `a := -300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `SmallInt + WordBool`: `a := -300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `SmallInt - WordBool`: `a := -300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `SmallInt + LongBool`: `a := -300; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `SmallInt - LongBool`: `a := -300; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `SmallInt + TE`: `a := -300; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `SmallInt - TE`: `a := -300; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Cardinal + Boolean`: `a := 100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Cardinal - Boolean`: `a := 100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Cardinal + ByteBool`: `a := 100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Cardinal - ByteBool`: `a := 100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Cardinal + WordBool`: `a := 100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Cardinal - WordBool`: `a := 100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Cardinal + LongBool`: `a := 100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Cardinal - LongBool`: `a := 100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Cardinal + TE`: `a := 100000; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Cardinal - TE`: `a := 100000; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Integer + Boolean`: `a := -100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Integer - Boolean`: `a := -100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Integer + ByteBool`: `a := -100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Integer - ByteBool`: `a := -100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Integer + WordBool`: `a := -100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Integer - WordBool`: `a := -100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Integer + LongBool`: `a := -100000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Integer - LongBool`: `a := -100000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Integer + TE`: `a := -100000; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Integer - TE`: `a := -100000; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Int64 + Boolean`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Int64 - Boolean`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Int64 + ByteBool`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Int64 - ByteBool`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Int64 + WordBool`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Int64 - WordBool`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Int64 + LongBool`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Int64 - LongBool`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Int64 + TE`: `a := 5000000000; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Int64 - TE`: `a := 5000000000; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `UInt64 + Boolean`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `UInt64 - Boolean`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `UInt64 + ByteBool`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `UInt64 - ByteBool`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `UInt64 + WordBool`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `UInt64 - WordBool`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `UInt64 + LongBool`: `a := 5000000000; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `UInt64 - LongBool`: `a := 5000000000; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `UInt64 + TE`: `a := 5000000000; b := e1; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `UInt64 - TE`: `a := 5000000000; b := e1; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + Byte`: `a := True; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - Byte`: `a := True; b := 7; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + ShortInt`: `a := True; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - ShortInt`: `a := True; b := -3; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + Word`: `a := True; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - Word`: `a := True; b := 300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + SmallInt`: `a := True; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - SmallInt`: `a := True; b := -300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + Cardinal`: `a := True; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - Cardinal`: `a := True; b := 100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + Integer`: `a := True; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - Integer`: `a := True; b := -100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + Int64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - Int64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Boolean + UInt64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Boolean - UInt64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + Byte`: `a := True; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - Byte`: `a := True; b := 7; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + ShortInt`: `a := True; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - ShortInt`: `a := True; b := -3; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + Word`: `a := True; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - Word`: `a := True; b := 300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + SmallInt`: `a := True; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - SmallInt`: `a := True; b := -300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + Cardinal`: `a := True; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - Cardinal`: `a := True; b := 100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + Integer`: `a := True; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - Integer`: `a := True; b := -100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + Int64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - Int64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `ByteBool + UInt64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `ByteBool - UInt64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + Byte`: `a := True; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - Byte`: `a := True; b := 7; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + ShortInt`: `a := True; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - ShortInt`: `a := True; b := -3; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + Word`: `a := True; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - Word`: `a := True; b := 300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + SmallInt`: `a := True; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - SmallInt`: `a := True; b := -300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + Cardinal`: `a := True; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - Cardinal`: `a := True; b := 100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + Integer`: `a := True; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - Integer`: `a := True; b := -100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + Int64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - Int64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `WordBool + UInt64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WordBool - UInt64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + Byte`: `a := True; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - Byte`: `a := True; b := 7; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + ShortInt`: `a := True; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - ShortInt`: `a := True; b := -3; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + Word`: `a := True; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - Word`: `a := True; b := 300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + SmallInt`: `a := True; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - SmallInt`: `a := True; b := -300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + Cardinal`: `a := True; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - Cardinal`: `a := True; b := 100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + Integer`: `a := True; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - Integer`: `a := True; b := -100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + Int64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - Int64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `LongBool + UInt64`: `a := True; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `LongBool - UInt64`: `a := True; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `Char + Byte`: `a := 'A'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Char + ShortInt`: `a := 'A'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Char + Word`: `a := 'A'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Char + SmallInt`: `a := 'A'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Char + Cardinal`: `a := 'A'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Char + Integer`: `a := 'A'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Char + Int64`: `a := 'A'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `Char + UInt64`: `a := 'A'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + Byte`: `a := 'A'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + ShortInt`: `a := 'A'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + Word`: `a := 'A'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + SmallInt`: `a := 'A'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + Cardinal`: `a := 'A'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + Integer`: `a := 'A'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + Int64`: `a := 'A'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `AnsiChar + UInt64`: `a := 'A'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + Byte`: `a := 'A'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + ShortInt`: `a := 'A'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + Word`: `a := 'A'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + SmallInt`: `a := 'A'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + Cardinal`: `a := 'A'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + Integer`: `a := 'A'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + Int64`: `a := 'A'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `WideChar + UInt64`: `a := 'A'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `string + Byte`: `a := 'Ab'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Byte'
+- `string + ShortInt`: `a := 'Ab'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'ShortInt'
+- `string + Word`: `a := 'Ab'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Word'
+- `string + SmallInt`: `a := 'Ab'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'SmallInt'
+- `string + Cardinal`: `a := 'Ab'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Cardinal'
+- `string + Integer`: `a := 'Ab'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Integer'
+- `string + Int64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Int64'
+- `string + UInt64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'UInt64'
+- `AnsiString + Byte`: `a := 'Ab'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'Byte'
+- `AnsiString + ShortInt`: `a := 'Ab'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'ShortInt'
+- `AnsiString + Word`: `a := 'Ab'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'Word'
+- `AnsiString + SmallInt`: `a := 'Ab'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'SmallInt'
+- `AnsiString + Cardinal`: `a := 'Ab'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'Cardinal'
+- `AnsiString + Integer`: `a := 'Ab'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'Integer'
+- `AnsiString + Int64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'Int64'
+- `AnsiString + UInt64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'AnsiString' and 'UInt64'
+- `WideString + Byte`: `a := 'Ab'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'Byte'
+- `WideString + ShortInt`: `a := 'Ab'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'ShortInt'
+- `WideString + Word`: `a := 'Ab'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'Word'
+- `WideString + SmallInt`: `a := 'Ab'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'SmallInt'
+- `WideString + Cardinal`: `a := 'Ab'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'Cardinal'
+- `WideString + Integer`: `a := 'Ab'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'Integer'
+- `WideString + Int64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'Int64'
+- `WideString + UInt64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'WideString' and 'UInt64'
+- `UnicodeString + Byte`: `a := 'Ab'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Byte'
+- `UnicodeString + ShortInt`: `a := 'Ab'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'ShortInt'
+- `UnicodeString + Word`: `a := 'Ab'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Word'
+- `UnicodeString + SmallInt`: `a := 'Ab'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'SmallInt'
+- `UnicodeString + Cardinal`: `a := 'Ab'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Cardinal'
+- `UnicodeString + Integer`: `a := 'Ab'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Integer'
+- `UnicodeString + Int64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'Int64'
+- `UnicodeString + UInt64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'string' and 'UInt64'
+- `PChar + Byte`: `a := 'Ab'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + ShortInt`: `a := 'Ab'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + Word`: `a := 'Ab'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + SmallInt`: `a := 'Ab'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + Cardinal`: `a := 'Ab'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + Integer`: `a := 'Ab'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + Int64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + UInt64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PAnsiChar + Byte`: `a := 'Ab'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PAnsiChar + ShortInt`: `a := 'Ab'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PAnsiChar + Word`: `a := 'Ab'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PAnsiChar + SmallInt`: `a := 'Ab'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PAnsiChar + Cardinal`: `a := 'Ab'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PAnsiChar + Integer`: `a := 'Ab'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PAnsiChar + Int64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PAnsiChar + UInt64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PWideChar + Byte`: `a := 'Ab'; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + ShortInt`: `a := 'Ab'; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + Word`: `a := 'Ab'; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + SmallInt`: `a := 'Ab'; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + Cardinal`: `a := 'Ab'; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + Integer`: `a := 'Ab'; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + Int64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + UInt64`: `a := 'Ab'; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `TE + Byte`: `a := e1; b := 7; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - Byte`: `a := e1; b := 7; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TE + ShortInt`: `a := e1; b := -3; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - ShortInt`: `a := e1; b := -3; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TE + Word`: `a := e1; b := 300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - Word`: `a := e1; b := 300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TE + SmallInt`: `a := e1; b := -300; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - SmallInt`: `a := e1; b := -300; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TE + Cardinal`: `a := e1; b := 100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - Cardinal`: `a := e1; b := 100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TE + Integer`: `a := e1; b := -100000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - Integer`: `a := e1; b := -100000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TE + Int64`: `a := e1; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - Int64`: `a := e1; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TE + UInt64`: `a := e1; b := 5000000000; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
+- `TE - UInt64`: `a := e1; b := 5000000000; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TS + TS`: `a := [e1]; b := [e1]; try d := a + b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TS'
+- `TS - TS`: `a := [e1]; b := [e1]; try d := a - b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TS'
+- `TS * TS`: `a := [e1]; b := [e1]; try d := a * b; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TS'
+- `TR = TR`: `a.x := 5; b.x := 5; try d := a = b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `TSA = TSA`: `a[0] := 5; a[1] := 6; b[0] := 5; b[1] := 6; try d := a = b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
+- `enum plus`: `e := e1; f := e + 1; RI(Ord(f)); f := 1 + e; RI(Ord(f));`: E2008 Incompatible types
+- `enum minus`: `e := e2; f := e - 1; RI(Ord(f)); i := e - 1; RI(i);`: E2015 Operator not applicable to this operand type
+- `enum const plus`: `f := e1 + 1; RI(Ord(f));`: E2008 Incompatible types
+- `enum const minus`: `f := e2 - 1; RI(Ord(f));`: E2015 Operator not applicable to this operand type
+- `enum to int`: `e := e1; i := e; RI(i);`: E2010 Incompatible types: 'Integer' and 'TE'
+- `int to enum`: `i := 1; e := i; RI(Ord(e));`: E2010 Incompatible types: 'TE' and 'Integer'
+- `record equal`: `a.x := 1; b.x := 1; RB(a = b);`: E2015 Operator not applicable to this operand type
+- `array other`: `SetLength(a, 1); a[0] := 7; b := a; RI(b[0]);`: E2010 Incompatible types: 'TB' and 'TA'
+- `array of other element`: `SetLength(a, 1); b := a;`: E2010 Incompatible types: 'array of Int64' and 'array of Integer'
+- `static to dynamic`: `s[0] := 1; s[1] := 2; d := s; RI(Length(d)); RI(d[1]);`: E2010 Incompatible types: 'array of Integer' and 'array[0..1] of Integer'
+- `dynamic to static`: `SetLength(d, 2); s := d; RI(s[0]);`: E2010 Incompatible types: 'array[0..1] of Integer' and 'array of Integer'
+- `static other size`: `t[0] := 1; s := t;`: E2010 Incompatible types: 'array[0..1] of Integer' and 'array[0..2] of Integer'
+- `Inc Double`: `d := 1.5; Inc(d); RF(d);`: E2064 Left side cannot be assigned to
+- `Dec Double`: `d := 1.5; Dec(d); RF(d);`: E2064 Left side cannot be assigned to
+- `Inc string`: `s := 'a'; Inc(s);`: E2064 Left side cannot be assigned to
+- `Dec string`: `s := 'a'; Dec(s);`: E2064 Left side cannot be assigned to
+- `Include Char`: `a := []; c := 'x'; Include(a, c); RB('x' in a); Exclude(a, c); RB('x' in a);`: E2010 Incompatible types: 'AnsiChar' and 'Char'
+
+### Wert weicht ab (1)
+
+- `Pchar = nil`: `s := ''; RB(s = nil);`: Script T / T, Delphi F / F
+
+## ops_str
+
+### Delphi nimmt an, Script lehnt ab (28)
+
+- `Integer + PChar`: `a := 'ab'; b := 65; RS(b + a);`: #C:ecTypeMismatch@3:29
+- `Int64 + PChar`: `a := 'ab'; b := 65; RS(b + a);`: #C:ecTypeMismatch@3:29
+- `Integer + PAnsiChar`: `a := 'ab'; b := 65; RS(b + a);`: #C:ecTypeMismatch@3:29
+- `Int64 + PAnsiChar`: `a := 'ab'; b := 65; RS(b + a);`: #C:ecTypeMismatch@3:29
+- `Integer + PWideChar`: `a := 'ab'; b := 65; RS(b + a);`: #C:ecTypeMismatch@3:29
+- `Int64 + PWideChar`: `a := 'ab'; b := 65; RS(b + a);`: #C:ecTypeMismatch@3:29
+- `index of literal string`: `RI(Ord('abc'[2]));`: #C:ecCloseRoundExpected@2:13
+- `index ansi value AnsiString`: `s := 'abc'; c := #65; s[2] := c; RI(Ord(s[2]));`: #C:ecTypeMismatch@3:32
+- `index of literal AnsiString`: `RI(Ord('abc'[2]));`: #C:ecCloseRoundExpected@2:13
+- `index of literal WideString`: `RI(Ord('abc'[2]));`: #C:ecCloseRoundExpected@2:13
+- `index of literal UnicodeString`: `RI(Ord('abc'[2]));`: #C:ecCloseRoundExpected@2:13
+- `index read PChar`: `s := 'abc'; RI(Ord(s[0])); RI(Ord(s[2]));`: #C:ecSemicolonExpected@3:21
+- `index end PChar`: `s := 'abc'; RI(Ord(s[3]));`: #C:ecSemicolonExpected@3:21
+- `nil PChar`: `s := nil; RB(s = nil); RS(s);`: #C:ecTypeMismatch@3:9
+- `index read PAnsiChar`: `s := 'abc'; RI(Ord(s[0])); RI(Ord(s[2]));`: #C:ecSemicolonExpected@3:21
+- `index end PAnsiChar`: `s := 'abc'; RI(Ord(s[3]));`: #C:ecSemicolonExpected@3:21
+- `nil PAnsiChar`: `s := nil; RB(s = nil); RS(s);`: #C:ecTypeMismatch@3:9
+- `index read PWideChar`: `s := 'abc'; RI(Ord(s[0])); RI(Ord(s[2]));`: #C:ecSemicolonExpected@3:21
+- `index end PWideChar`: `s := 'abc'; RI(Ord(s[3]));`: #C:ecSemicolonExpected@3:21
+- `nil PWideChar`: `s := nil; RB(s = nil); RS(s);`: #C:ecTypeMismatch@3:9
+- `char succ Char`: `c := 'A'; c := Succ(c); RI(Ord(c)); c := Pred(c); RI(Ord(c));`: #C:ecTypeMismatch@3:22
+- `upcase Char`: `c := 'b'; RI(Ord(UpCase(c)));`: #C:ecUnknownIdentifier@3:18
+- `char succ AnsiChar`: `c := 'A'; c := Succ(c); RI(Ord(c)); c := Pred(c); RI(Ord(c));`: #C:ecTypeMismatch@3:22
+- `upcase AnsiChar`: `c := 'b'; RI(Ord(UpCase(c)));`: #C:ecUnknownIdentifier@3:18
+- `char succ WideChar`: `c := 'A'; c := Succ(c); RI(Ord(c)); c := Pred(c); RI(Ord(c));`: #C:ecTypeMismatch@3:22
+- `upcase WideChar`: `c := 'b'; RI(Ord(UpCase(c)));`: #C:ecUnknownIdentifier@3:18
+- `lit multi line`: `s := '''
+  ab
+  cd
+  '''; RS(s);`: #C:ecStringError@3:6
+- `static array to string`: `d[0] := 'a'; d[1] := 'b'; s := d; RS(s);`: #C:ecTypeMismatch@3:33
+
+### Script nimmt an, Delphi lehnt ab (111)
+
+- `cmp Char = AnsiChar`: `a := 'a'; b := 'a'; RB(a = b); a := 'a'; b := 'a'; RB(a = b); a := 'b'; b := 'a'; RB(a = b`: E2015 Operator not applicable to this operand type
+- `cmp Char <> AnsiChar`: `a := 'a'; b := 'a'; RB(a <> b); a := 'a'; b := 'a'; RB(a <> b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp Char < AnsiChar`: `a := 'a'; b := 'a'; RB(a < b); a := 'a'; b := 'a'; RB(a < b); a := 'b'; b := 'a'; RB(a < b`: E2015 Operator not applicable to this operand type
+- `cmp Char <= AnsiChar`: `a := 'a'; b := 'a'; RB(a <= b); a := 'a'; b := 'a'; RB(a <= b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp Char > AnsiChar`: `a := 'a'; b := 'a'; RB(a > b); a := 'a'; b := 'a'; RB(a > b); a := 'b'; b := 'a'; RB(a > b`: E2015 Operator not applicable to this operand type
+- `cmp Char >= AnsiChar`: `a := 'a'; b := 'a'; RB(a >= b); a := 'a'; b := 'a'; RB(a >= b); a := 'b'; b := 'a'; RB(a >`: E2015 Operator not applicable to this operand type
+- `Char + Integer`: `a := 'a'; b := 65; RS(a + b);`: E2008 Incompatible types
+- `Char + Int64`: `a := 'a'; b := 65; RS(a + b);`: E2008 Incompatible types
+- `minus Char`: `a := 'a'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not Char`: `a := 'a'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar = Char`: `a := 'a'; b := 'a'; RB(a = b); a := 'a'; b := 'a'; RB(a = b); a := 'b'; b := 'a'; RB(a = b`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar <> Char`: `a := 'a'; b := 'a'; RB(a <> b); a := 'a'; b := 'a'; RB(a <> b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar < Char`: `a := 'a'; b := 'a'; RB(a < b); a := 'a'; b := 'a'; RB(a < b); a := 'b'; b := 'a'; RB(a < b`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar <= Char`: `a := 'a'; b := 'a'; RB(a <= b); a := 'a'; b := 'a'; RB(a <= b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar > Char`: `a := 'a'; b := 'a'; RB(a > b); a := 'a'; b := 'a'; RB(a > b); a := 'b'; b := 'a'; RB(a > b`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar >= Char`: `a := 'a'; b := 'a'; RB(a >= b); a := 'a'; b := 'a'; RB(a >= b); a := 'b'; b := 'a'; RB(a >`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar = WideChar`: `a := 'a'; b := 'a'; RB(a = b); a := 'a'; b := 'a'; RB(a = b); a := 'b'; b := 'a'; RB(a = b`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar <> WideChar`: `a := 'a'; b := 'a'; RB(a <> b); a := 'a'; b := 'a'; RB(a <> b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar < WideChar`: `a := 'a'; b := 'a'; RB(a < b); a := 'a'; b := 'a'; RB(a < b); a := 'b'; b := 'a'; RB(a < b`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar <= WideChar`: `a := 'a'; b := 'a'; RB(a <= b); a := 'a'; b := 'a'; RB(a <= b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar > WideChar`: `a := 'a'; b := 'a'; RB(a > b); a := 'a'; b := 'a'; RB(a > b); a := 'b'; b := 'a'; RB(a > b`: E2015 Operator not applicable to this operand type
+- `cmp AnsiChar >= WideChar`: `a := 'a'; b := 'a'; RB(a >= b); a := 'a'; b := 'a'; RB(a >= b); a := 'b'; b := 'a'; RB(a >`: E2015 Operator not applicable to this operand type
+- `AnsiChar + Integer`: `a := 'a'; b := 65; RS(a + b);`: E2008 Incompatible types
+- `AnsiChar + Int64`: `a := 'a'; b := 65; RS(a + b);`: E2008 Incompatible types
+- `minus AnsiChar`: `a := 'a'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not AnsiChar`: `a := 'a'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `cmp WideChar = AnsiChar`: `a := 'a'; b := 'a'; RB(a = b); a := 'a'; b := 'a'; RB(a = b); a := 'b'; b := 'a'; RB(a = b`: E2015 Operator not applicable to this operand type
+- `cmp WideChar <> AnsiChar`: `a := 'a'; b := 'a'; RB(a <> b); a := 'a'; b := 'a'; RB(a <> b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp WideChar < AnsiChar`: `a := 'a'; b := 'a'; RB(a < b); a := 'a'; b := 'a'; RB(a < b); a := 'b'; b := 'a'; RB(a < b`: E2015 Operator not applicable to this operand type
+- `cmp WideChar <= AnsiChar`: `a := 'a'; b := 'a'; RB(a <= b); a := 'a'; b := 'a'; RB(a <= b); a := 'b'; b := 'a'; RB(a <`: E2015 Operator not applicable to this operand type
+- `cmp WideChar > AnsiChar`: `a := 'a'; b := 'a'; RB(a > b); a := 'a'; b := 'a'; RB(a > b); a := 'b'; b := 'a'; RB(a > b`: E2015 Operator not applicable to this operand type
+- `cmp WideChar >= AnsiChar`: `a := 'a'; b := 'a'; RB(a >= b); a := 'a'; b := 'a'; RB(a >= b); a := 'b'; b := 'a'; RB(a >`: E2015 Operator not applicable to this operand type
+- `WideChar + Integer`: `a := 'a'; b := 65; RS(a + b);`: E2008 Incompatible types
+- `WideChar + Int64`: `a := 'a'; b := 65; RS(a + b);`: E2008 Incompatible types
+- `minus WideChar`: `a := 'a'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not WideChar`: `a := 'a'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `string + Integer`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'string' and 'Integer'
+- `string + Int64`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'string' and 'Int64'
+- `minus string`: `a := 'ab'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not string`: `a := 'ab'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `AnsiString + Integer`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'AnsiString' and 'Integer'
+- `AnsiString + Int64`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'AnsiString' and 'Int64'
+- `minus AnsiString`: `a := 'ab'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not AnsiString`: `a := 'ab'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `WideString + Integer`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'WideString' and 'Integer'
+- `WideString + Int64`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'WideString' and 'Int64'
+- `minus WideString`: `a := 'ab'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not WideString`: `a := 'ab'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `UnicodeString + Integer`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'string' and 'Integer'
+- `UnicodeString + Int64`: `a := 'ab'; b := 65; RS(a + b);`: E2010 Incompatible types: 'string' and 'Int64'
+- `minus UnicodeString`: `a := 'ab'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not UnicodeString`: `a := 'ab'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `concat PChar + PChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PChar + PChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PChar + PChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PChar + PChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `concat PChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PChar + PAnsiChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `concat PChar + PWideChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PChar + PWideChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PChar + PWideChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PChar + PWideChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `minus PChar`: `a := 'ab'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not PChar`: `a := 'ab'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `concat PAnsiChar + PChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PAnsiChar + PChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PAnsiChar + PChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PAnsiChar + PChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `concat PAnsiChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PAnsiChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PAnsiChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PAnsiChar + PAnsiChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `concat PAnsiChar + PWideChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PAnsiChar + PWideChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PAnsiChar + PWideChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PAnsiChar + PWideChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `minus PAnsiChar`: `a := 'ab'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not PAnsiChar`: `a := 'ab'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `concat PWideChar + PChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PWideChar + PChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PWideChar + PChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PWideChar + PChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `concat PWideChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PWideChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PWideChar + PAnsiChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PWideChar + PAnsiChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `concat PWideChar + PWideChar`: `a := 'ab'; b := 'cd'; RS(a + b);`: E2015 Operator not applicable to this operand type
+- `concat ansi PWideChar + PWideChar`: `a := 'ab'; b := 'cd'; RA(a + b);`: E2015 Operator not applicable to this operand type
+- `concat wide PWideChar + PWideChar`: `a := 'ab'; b := 'cd'; RW(a + b);`: E2015 Operator not applicable to this operand type
+- `concat store PWideChar + PWideChar`: `a := 'ab'; b := 'cd'; s := a + b; RS(s); t := b + a; RW(t);`: E2015 Operator not applicable to this operand type
+- `minus PWideChar`: `a := 'ab'; RS(-a);`: E2015 Operator not applicable to this operand type
+- `not PWideChar`: `a := 'ab'; RS(not a);`: E2015 Operator not applicable to this operand type
+- `wide PWideChar + PWideChar`: `a := #$20AC; b := #$20AD; s := a + b; RI(Length(s)); RI(Ord(s[1])); RI(Ord(s[2]));`: E2015 Operator not applicable to this operand type
+- `native string PWideChar`: `a := #$20AC; b := a; s := b; RI(Length(s)); RI(Ord(s[1]));`: E2010 Incompatible types: 'PWideChar' and 'string'
+- `native Char PWideChar`: `a := #$20AC; b := a; s := b; RI(Length(s)); RI(Ord(s[1]));`: E2010 Incompatible types: 'PWideChar' and 'Char'
+- `index wide value AnsiString`: `s := 'abc'; c := #65; s[2] := c; RI(Ord(s[2]));`: E2010 Incompatible types: 'AnsiChar' and 'Char'
+- `char from int Char`: `i := 65; c := i; RI(Ord(c));`: E2010 Incompatible types: 'Char' and 'Integer'
+- `char from lit int Char`: `c := 65; RI(Ord(c));`: E2010 Incompatible types: 'Char' and 'Integer'
+- `char arith AnsiChar`: `c := 'A'; RI(Ord(c) + 1); c := Chr(Ord(c) + 1); RI(Ord(c));`: E2010 Incompatible types: 'AnsiChar' and 'Char'
+- `char from int AnsiChar`: `i := 65; c := i; RI(Ord(c));`: E2010 Incompatible types: 'AnsiChar' and 'Integer'
+- `char from lit int AnsiChar`: `c := 65; RI(Ord(c));`: E2010 Incompatible types: 'AnsiChar' and 'Integer'
+- `char from int WideChar`: `i := 65; c := i; RI(Ord(c));`: E2010 Incompatible types: 'Char' and 'Integer'
+- `char from lit int WideChar`: `c := 65; RI(Ord(c));`: E2010 Incompatible types: 'Char' and 'Integer'
+- `lit char then line`: `s := #65
+#66; RS(s);`: E2066 Missing operator or semicolon
+- `array of int to string`: `SetLength(d, 2); d[0] := 65; d[1] := 66; s := d; RS(s);`: E2010 Incompatible types: 'AnsiString' and 'array of Byte'
+- `string to array of int`: `s := 'AB'; d := s; RI(Length(d)); RI(d[0]);`: E2010 Incompatible types: 'array of Byte' and 'AnsiString'
+- `wide to array of word`: `s := 'AB'; d := s; RI(Length(d)); RI(d[0]);`: E2010 Incompatible types: 'array of Word' and 'WideString'
+- `array of word to wide`: `SetLength(d, 2); d[0] := 65; d[1] := 66; s := d; RW(s);`: E2010 Incompatible types: 'WideString' and 'array of Word'
+- `array of word to unicode`: `SetLength(d, 2); d[0] := 65; d[1] := 66; s := d; RS(s);`: E2010 Incompatible types: 'string' and 'array of Word'
+
+### Wert weicht ab (3)
+
+- `empty is PChar`: `s := ''; RB(s = nil); RS(s);`: Script T, / T,, Delphi F, / F,
+- `empty is PAnsiChar`: `s := ''; RB(s = nil); RS(s);`: Script T, / T,, Delphi F, / F,
+- `empty is PWideChar`: `s := ''; RB(s = nil); RS(s);`: Script T, / T,, Delphi F, / F,
+
+## ops_variant
+
+### Delphi nimmt an, Script lehnt ab (409)
+
+- `Single mod var`: `x := 2.5; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var mod Single`: `x := 2.5; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Single mod var text`: `x := 2.5; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Single and var`: `x := 2.5; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var and Single`: `x := 2.5; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Single and var text`: `x := 2.5; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Single or var`: `x := 2.5; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var or Single`: `x := 2.5; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Single or var text`: `x := 2.5; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Single xor var`: `x := 2.5; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor Single`: `x := 2.5; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Single xor var text`: `x := 2.5; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Single shl var`: `x := 2.5; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shl Single`: `x := 2.5; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Single shl var text`: `x := 2.5; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Single shr var`: `x := 2.5; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shr Single`: `x := 2.5; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Single shr var text`: `x := 2.5; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Double mod var`: `x := 2.5; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var mod Double`: `x := 2.5; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Double mod var text`: `x := 2.5; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Double and var`: `x := 2.5; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var and Double`: `x := 2.5; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Double and var text`: `x := 2.5; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Double or var`: `x := 2.5; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var or Double`: `x := 2.5; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Double or var text`: `x := 2.5; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Double xor var`: `x := 2.5; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor Double`: `x := 2.5; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Double xor var text`: `x := 2.5; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Double shl var`: `x := 2.5; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shl Double`: `x := 2.5; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Double shl var text`: `x := 2.5; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Double shr var`: `x := 2.5; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shr Double`: `x := 2.5; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Double shr var text`: `x := 2.5; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Extended mod var`: `x := 2.5; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var mod Extended`: `x := 2.5; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Extended mod var text`: `x := 2.5; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Extended and var`: `x := 2.5; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var and Extended`: `x := 2.5; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Extended and var text`: `x := 2.5; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Extended or var`: `x := 2.5; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var or Extended`: `x := 2.5; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Extended or var text`: `x := 2.5; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Extended xor var`: `x := 2.5; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor Extended`: `x := 2.5; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Extended xor var text`: `x := 2.5; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Extended shl var`: `x := 2.5; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shl Extended`: `x := 2.5; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Extended shl var text`: `x := 2.5; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Extended shr var`: `x := 2.5; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shr Extended`: `x := 2.5; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Extended shr var text`: `x := 2.5; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Currency mod var`: `x := 2.5; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var mod Currency`: `x := 2.5; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Currency mod var text`: `x := 2.5; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Currency and var`: `x := 2.5; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var and Currency`: `x := 2.5; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Currency and var text`: `x := 2.5; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Currency or var`: `x := 2.5; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var or Currency`: `x := 2.5; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Currency or var text`: `x := 2.5; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Currency xor var`: `x := 2.5; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor Currency`: `x := 2.5; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Currency xor var text`: `x := 2.5; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Currency shl var`: `x := 2.5; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shl Currency`: `x := 2.5; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Currency shl var text`: `x := 2.5; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Currency shr var`: `x := 2.5; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shr Currency`: `x := 2.5; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Currency shr var text`: `x := 2.5; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Boolean + var`: `x := True; a := 3; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var + Boolean`: `x := True; a := 3; try RV(a + x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Boolean + var text`: `x := True; a := 'q'; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean - var`: `x := True; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - Boolean`: `x := True; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Boolean - var text`: `x := True; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean * var`: `x := True; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * Boolean`: `x := True; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Boolean * var text`: `x := True; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean / var`: `x := True; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / Boolean`: `x := True; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Boolean / var text`: `x := True; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean div var`: `x := True; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div Boolean`: `x := True; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean div var text`: `x := True; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `Boolean mod var`: `x := True; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod Boolean`: `x := True; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean mod var text`: `x := True; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `var and Boolean`: `x := True; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var or Boolean`: `x := True; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor Boolean`: `x := True; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean shl var`: `x := True; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl Boolean`: `x := True; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean shl var text`: `x := True; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `Boolean shr var`: `x := True; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr Boolean`: `x := True; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Boolean shr var text`: `x := True; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `Boolean + var into`: `x := True; a := 3; try d := x + a; RF(d); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool + var`: `x := True; a := 3; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var + ByteBool`: `x := True; a := 3; try RV(a + x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `ByteBool + var text`: `x := True; a := 'q'; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool - var`: `x := True; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - ByteBool`: `x := True; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `ByteBool - var text`: `x := True; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool * var`: `x := True; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * ByteBool`: `x := True; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `ByteBool * var text`: `x := True; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool / var`: `x := True; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / ByteBool`: `x := True; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `ByteBool / var text`: `x := True; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool div var`: `x := True; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div ByteBool`: `x := True; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool div var text`: `x := True; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `ByteBool mod var`: `x := True; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod ByteBool`: `x := True; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool mod var text`: `x := True; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `var and ByteBool`: `x := True; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var or ByteBool`: `x := True; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor ByteBool`: `x := True; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool shl var`: `x := True; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl ByteBool`: `x := True; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool shl var text`: `x := True; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `ByteBool shr var`: `x := True; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr ByteBool`: `x := True; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `ByteBool shr var text`: `x := True; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `ByteBool + var into`: `x := True; a := 3; try d := x + a; RF(d); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool + var`: `x := True; a := 3; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var + WordBool`: `x := True; a := 3; try RV(a + x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WordBool + var text`: `x := True; a := 'q'; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool - var`: `x := True; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - WordBool`: `x := True; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WordBool - var text`: `x := True; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool * var`: `x := True; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * WordBool`: `x := True; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WordBool * var text`: `x := True; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool / var`: `x := True; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / WordBool`: `x := True; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WordBool / var text`: `x := True; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool div var`: `x := True; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div WordBool`: `x := True; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool div var text`: `x := True; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WordBool mod var`: `x := True; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod WordBool`: `x := True; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool mod var text`: `x := True; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `var and WordBool`: `x := True; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var or WordBool`: `x := True; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor WordBool`: `x := True; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool shl var`: `x := True; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl WordBool`: `x := True; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool shl var text`: `x := True; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WordBool shr var`: `x := True; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr WordBool`: `x := True; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WordBool shr var text`: `x := True; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WordBool + var into`: `x := True; a := 3; try d := x + a; RF(d); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool + var`: `x := True; a := 3; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var + LongBool`: `x := True; a := 3; try RV(a + x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `LongBool + var text`: `x := True; a := 'q'; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool - var`: `x := True; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - LongBool`: `x := True; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `LongBool - var text`: `x := True; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool * var`: `x := True; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * LongBool`: `x := True; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `LongBool * var text`: `x := True; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool / var`: `x := True; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / LongBool`: `x := True; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `LongBool / var text`: `x := True; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool div var`: `x := True; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div LongBool`: `x := True; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool div var text`: `x := True; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `LongBool mod var`: `x := True; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod LongBool`: `x := True; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool mod var text`: `x := True; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `var and LongBool`: `x := True; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var or LongBool`: `x := True; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor LongBool`: `x := True; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool shl var`: `x := True; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl LongBool`: `x := True; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool shl var text`: `x := True; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `LongBool shr var`: `x := True; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr LongBool`: `x := True; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `LongBool shr var text`: `x := True; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `LongBool + var into`: `x := True; a := 3; try d := x + a; RF(d); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Char - var`: `x := '7'; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var - Char`: `x := '7'; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `Char - var text`: `x := '7'; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char * var`: `x := '7'; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var * Char`: `x := '7'; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `Char * var text`: `x := '7'; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char / var`: `x := '7'; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var / Char`: `x := '7'; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `Char / var text`: `x := '7'; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char div var`: `x := '7'; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var div Char`: `x := '7'; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char div var text`: `x := '7'; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Char mod var`: `x := '7'; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var mod Char`: `x := '7'; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char mod var text`: `x := '7'; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Char and var`: `x := '7'; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var and Char`: `x := '7'; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char and var text`: `x := '7'; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Char or var`: `x := '7'; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var or Char`: `x := '7'; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `Char or var text`: `x := '7'; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `Char xor var`: `x := '7'; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor Char`: `x := '7'; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char xor var text`: `x := '7'; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Char shl var`: `x := '7'; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shl Char`: `x := '7'; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char shl var text`: `x := '7'; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `Char shr var`: `x := '7'; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shr Char`: `x := '7'; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `Char shr var text`: `x := '7'; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiChar + var`: `x := '7'; a := 3; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var + AnsiChar`: `x := '7'; a := 3; try RV(a + x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `AnsiChar + var text`: `x := '7'; a := 'q'; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar - var`: `x := '7'; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var - AnsiChar`: `x := '7'; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `AnsiChar - var text`: `x := '7'; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar * var`: `x := '7'; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var * AnsiChar`: `x := '7'; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `AnsiChar * var text`: `x := '7'; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar / var`: `x := '7'; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var / AnsiChar`: `x := '7'; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `AnsiChar / var text`: `x := '7'; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar div var`: `x := '7'; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var div AnsiChar`: `x := '7'; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar div var text`: `x := '7'; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiChar mod var`: `x := '7'; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var mod AnsiChar`: `x := '7'; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar mod var text`: `x := '7'; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiChar and var`: `x := '7'; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var and AnsiChar`: `x := '7'; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar and var text`: `x := '7'; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiChar or var`: `x := '7'; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var or AnsiChar`: `x := '7'; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `AnsiChar or var text`: `x := '7'; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiChar xor var`: `x := '7'; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor AnsiChar`: `x := '7'; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar xor var text`: `x := '7'; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiChar shl var`: `x := '7'; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shl AnsiChar`: `x := '7'; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar shl var text`: `x := '7'; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiChar shr var`: `x := '7'; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shr AnsiChar`: `x := '7'; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiChar shr var text`: `x := '7'; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiChar + var into`: `x := '7'; a := 3; try d := x + a; RF(d); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar - var`: `x := '7'; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var - WideChar`: `x := '7'; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `WideChar - var text`: `x := '7'; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar * var`: `x := '7'; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var * WideChar`: `x := '7'; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `WideChar * var text`: `x := '7'; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar / var`: `x := '7'; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `var / WideChar`: `x := '7'; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:31
+- `WideChar / var text`: `x := '7'; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar div var`: `x := '7'; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var div WideChar`: `x := '7'; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar div var text`: `x := '7'; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `WideChar mod var`: `x := '7'; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var mod WideChar`: `x := '7'; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar mod var text`: `x := '7'; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `WideChar and var`: `x := '7'; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var and WideChar`: `x := '7'; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar and var text`: `x := '7'; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `WideChar or var`: `x := '7'; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var or WideChar`: `x := '7'; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WideChar or var text`: `x := '7'; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideChar xor var`: `x := '7'; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var xor WideChar`: `x := '7'; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar xor var text`: `x := '7'; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `WideChar shl var`: `x := '7'; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shl WideChar`: `x := '7'; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar shl var text`: `x := '7'; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `WideChar shr var`: `x := '7'; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var shr WideChar`: `x := '7'; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideChar shr var text`: `x := '7'; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `string - var`: `x := '12'; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - string`: `x := '12'; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `string - var text`: `x := '12'; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string * var`: `x := '12'; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * string`: `x := '12'; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `string * var text`: `x := '12'; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string / var`: `x := '12'; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / string`: `x := '12'; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `string / var text`: `x := '12'; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string div var`: `x := '12'; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div string`: `x := '12'; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string div var text`: `x := '12'; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `string mod var`: `x := '12'; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod string`: `x := '12'; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string mod var text`: `x := '12'; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `string and var`: `x := '12'; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var and string`: `x := '12'; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string and var text`: `x := '12'; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `string or var`: `x := '12'; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var or string`: `x := '12'; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `string or var text`: `x := '12'; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `string xor var`: `x := '12'; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var xor string`: `x := '12'; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string xor var text`: `x := '12'; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `string shl var`: `x := '12'; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl string`: `x := '12'; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string shl var text`: `x := '12'; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `string shr var`: `x := '12'; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr string`: `x := '12'; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `string shr var text`: `x := '12'; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `const string to var`: `a := string('12'); RV(a);`: #C:ecTypeMismatch@3:18
+- `AnsiString + var`: `x := '12'; a := 3; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var + AnsiString`: `x := '12'; a := 3; try RV(a + x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `AnsiString + var text`: `x := '12'; a := 'q'; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString - var`: `x := '12'; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - AnsiString`: `x := '12'; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `AnsiString - var text`: `x := '12'; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString * var`: `x := '12'; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * AnsiString`: `x := '12'; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `AnsiString * var text`: `x := '12'; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString / var`: `x := '12'; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / AnsiString`: `x := '12'; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `AnsiString / var text`: `x := '12'; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString div var`: `x := '12'; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div AnsiString`: `x := '12'; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString div var text`: `x := '12'; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `AnsiString mod var`: `x := '12'; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod AnsiString`: `x := '12'; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString mod var text`: `x := '12'; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `AnsiString and var`: `x := '12'; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var and AnsiString`: `x := '12'; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString and var text`: `x := '12'; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `AnsiString or var`: `x := '12'; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var or AnsiString`: `x := '12'; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `AnsiString or var text`: `x := '12'; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `AnsiString xor var`: `x := '12'; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var xor AnsiString`: `x := '12'; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString xor var text`: `x := '12'; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `AnsiString shl var`: `x := '12'; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl AnsiString`: `x := '12'; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString shl var text`: `x := '12'; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `AnsiString shr var`: `x := '12'; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr AnsiString`: `x := '12'; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `AnsiString shr var text`: `x := '12'; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `const AnsiString to var`: `a := AnsiString('12'); RV(a);`: #C:ecTypeMismatch@3:22
+- `AnsiString + var into`: `x := '12'; a := 3; try d := x + a; RF(d); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString - var`: `x := '12'; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - WideString`: `x := '12'; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WideString - var text`: `x := '12'; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString * var`: `x := '12'; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * WideString`: `x := '12'; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WideString * var text`: `x := '12'; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString / var`: `x := '12'; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / WideString`: `x := '12'; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `WideString / var text`: `x := '12'; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString div var`: `x := '12'; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div WideString`: `x := '12'; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString div var text`: `x := '12'; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WideString mod var`: `x := '12'; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod WideString`: `x := '12'; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString mod var text`: `x := '12'; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WideString and var`: `x := '12'; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var and WideString`: `x := '12'; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString and var text`: `x := '12'; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WideString or var`: `x := '12'; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var or WideString`: `x := '12'; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `WideString or var text`: `x := '12'; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `WideString xor var`: `x := '12'; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var xor WideString`: `x := '12'; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString xor var text`: `x := '12'; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WideString shl var`: `x := '12'; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl WideString`: `x := '12'; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString shl var text`: `x := '12'; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `WideString shr var`: `x := '12'; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr WideString`: `x := '12'; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `WideString shr var text`: `x := '12'; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `const WideString to var`: `a := WideString('12'); RV(a);`: #C:ecTypeMismatch@3:22
+- `UnicodeString - var`: `x := '12'; a := 3; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var - UnicodeString`: `x := '12'; a := 3; try RV(a - x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `UnicodeString - var text`: `x := '12'; a := 'q'; try RV(x - a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString * var`: `x := '12'; a := 3; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var * UnicodeString`: `x := '12'; a := 3; try RV(a * x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `UnicodeString * var text`: `x := '12'; a := 'q'; try RV(x * a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString / var`: `x := '12'; a := 3; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var / UnicodeString`: `x := '12'; a := 3; try RV(a / x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `UnicodeString / var text`: `x := '12'; a := 'q'; try RV(x / a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString div var`: `x := '12'; a := 3; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var div UnicodeString`: `x := '12'; a := 3; try RV(a div x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString div var text`: `x := '12'; a := 'q'; try RV(x div a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `UnicodeString mod var`: `x := '12'; a := 3; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var mod UnicodeString`: `x := '12'; a := 3; try RV(a mod x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString mod var text`: `x := '12'; a := 'q'; try RV(x mod a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `UnicodeString and var`: `x := '12'; a := 3; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var and UnicodeString`: `x := '12'; a := 3; try RV(a and x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString and var text`: `x := '12'; a := 'q'; try RV(x and a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `UnicodeString or var`: `x := '12'; a := 3; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `var or UnicodeString`: `x := '12'; a := 3; try RV(a or x); except RN('err'); end;`: #C:ecTypeMismatch@3:33
+- `UnicodeString or var text`: `x := '12'; a := 'q'; try RV(x or a); except RN('err'); end;`: #C:ecTypeMismatch@3:35
+- `UnicodeString xor var`: `x := '12'; a := 3; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var xor UnicodeString`: `x := '12'; a := 3; try RV(a xor x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString xor var text`: `x := '12'; a := 'q'; try RV(x xor a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `UnicodeString shl var`: `x := '12'; a := 3; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shl UnicodeString`: `x := '12'; a := 3; try RV(a shl x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString shl var text`: `x := '12'; a := 'q'; try RV(x shl a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `UnicodeString shr var`: `x := '12'; a := 3; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `var shr UnicodeString`: `x := '12'; a := 3; try RV(a shr x); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+- `UnicodeString shr var text`: `x := '12'; a := 'q'; try RV(x shr a); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `const UnicodeString to var`: `a := UnicodeString('12'); RV(a);`: #C:ecTypeMismatch@3:25
+- `PAnsiChar + var`: `x := '12'; a := 3; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `var + PAnsiChar`: `x := '12'; a := 3; try RV(a + x); except RN('err'); end;`: #C:ecTypeMismatch@3:32
+- `PAnsiChar + var text`: `x := '12'; a := 'q'; try RV(x + a); except RN('err'); end;`: #C:ecTypeMismatch@3:34
+
+### Script nimmt an, Delphi lehnt ab (64)
+
+- `int to Char`: `a := Integer(7); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `int to AnsiChar`: `a := Integer(7); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `int to WideChar`: `a := Integer(7); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `int to PChar`: `a := Integer(7); try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `int to PAnsiChar`: `a := Integer(7); try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `int to PWideChar`: `a := Integer(7); try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `neg to Char`: `a := Integer(-3); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `neg to AnsiChar`: `a := Integer(-3); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `neg to WideChar`: `a := Integer(-3); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `neg to PChar`: `a := Integer(-3); try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `neg to PAnsiChar`: `a := Integer(-3); try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `neg to PWideChar`: `a := Integer(-3); try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `real to Char`: `a := Double(2.5); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `real to AnsiChar`: `a := Double(2.5); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `real to WideChar`: `a := Double(2.5); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `real to PChar`: `a := Double(2.5); try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `real to PAnsiChar`: `a := Double(2.5); try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `real to PWideChar`: `a := Double(2.5); try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `str to Char`: `a := '12'; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `str to AnsiChar`: `a := '12'; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `str to WideChar`: `a := '12'; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `str to PChar`: `a := '12'; try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `str to PAnsiChar`: `a := '12'; try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `str to PWideChar`: `a := '12'; try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `text to Char`: `a := 'abc'; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `text to AnsiChar`: `a := 'abc'; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `text to WideChar`: `a := 'abc'; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `text to PChar`: `a := 'abc'; try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `text to PAnsiChar`: `a := 'abc'; try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `text to PWideChar`: `a := 'abc'; try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `bool to Char`: `a := True; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `bool to AnsiChar`: `a := True; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `bool to WideChar`: `a := True; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `bool to PChar`: `a := True; try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `bool to PAnsiChar`: `a := True; try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `bool to PWideChar`: `a := True; try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `null to Char`: `a := Null; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `null to AnsiChar`: `a := Null; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `null to WideChar`: `a := Null; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `null to PChar`: `a := Null; try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `null to PAnsiChar`: `a := Null; try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `null to PWideChar`: `a := Null; try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `empty to Char`: `a := Unassigned; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `empty to AnsiChar`: `a := Unassigned; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `empty to WideChar`: `a := Unassigned; try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `empty to PChar`: `a := Unassigned; try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `empty to PAnsiChar`: `a := Unassigned; try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `empty to PWideChar`: `a := Unassigned; try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `big to Char`: `a := Int64(5000000000); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `big to AnsiChar`: `a := Int64(5000000000); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'AnsiChar' and 'Variant'
+- `big to WideChar`: `a := Int64(5000000000); try d := a; RI(Ord(d)); except RN('err'); end;`: E2010 Incompatible types: 'Char' and 'Variant'
+- `big to PChar`: `a := Int64(5000000000); try d := a; RS(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `big to PAnsiChar`: `a := Int64(5000000000); try d := a; RA(d); except RN('err'); end;`: E2010 Incompatible types: 'PAnsiChar' and 'Variant'
+- `big to PWideChar`: `a := Int64(5000000000); try d := a; RW(d); except RN('err'); end;`: E2010 Incompatible types: 'PWideChar' and 'Variant'
+- `PChar to var`: `x := '12'; a := x; RV(a);`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PChar + var into`: `x := '12'; a := 3; try d := x + a; RF(d); except RN('err'); end;`: E2010 Incompatible types: 'Double' and 'AnsiString'
+- `PAnsiChar to var`: `x := '12'; a := x; RV(a);`: E2010 Incompatible types: 'Variant' and 'PAnsiChar'
+- `PWideChar to var`: `x := '12'; a := x; RV(a);`: E2010 Incompatible types: 'Variant' and 'PWideChar'
+- `PWideChar + var into`: `x := '12'; a := 3; try d := x + a; RF(d); except RN('err'); end;`: E2010 Incompatible types: 'Double' and 'AnsiString'
+- `in set`: `a := 1; RB(a in [1, 2]);`: E2015 Operator not applicable to this operand type
+- `record from Variant`: `try r := a; RN('fine'); except RN('err'); end;`: E2010 Incompatible types: 'T' and 'Variant'
+- `Variant from record`: `try a := r; RN('fine'); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'T'
+- `set to Variant`: `x := [e1]; try a := x; RI(VarType(a)); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TS'
+- `Variant to set`: `a := 1; try x := a; RB(e0 in x); except RN('err'); end;`: E2010 Incompatible types: 'TS' and 'Variant'
+
+### Wert weicht ab (84)
+
+- `vv int / neg`: `a := Integer(7); b := Integer(-3); try RV(a / b); except RN('err'); end;`: Script -2 / -2, Delphi -2.33333333333333 / -2.33333333333333
+- `vv int / real`: `a := Integer(7); b := Double(2.5); try RV(a / b); except RN('err'); end;`: Script 3 / 3, Delphi 2.8 / 2.8
+- `vv int / str`: `a := Integer(7); b := '12'; try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi 0.583333333333333 / 0.583333333333333
+- `vv int / empty`: `a := Integer(7); b := Unassigned; try RV(a / b); except RN('err'); end;`: Script err / err, Delphi INF / INF
+- `vv int / big`: `a := Integer(7); b := Int64(5000000000); try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi 1.4E-9 / 1.4E-9
+- `vv neg / int`: `a := Integer(-3); b := Integer(7); try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi -0.428571428571429 / -0.428571428571429
+- `vv neg / real`: `a := Integer(-3); b := Double(2.5); try RV(a / b); except RN('err'); end;`: Script -1 / -1, Delphi -1.2 / -1.2
+- `vv neg / str`: `a := Integer(-3); b := '12'; try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi -0.25 / -0.25
+- `vv neg / empty`: `a := Integer(-3); b := Unassigned; try RV(a / b); except RN('err'); end;`: Script err / err, Delphi -INF / -INF
+- `vv neg / big`: `a := Integer(-3); b := Int64(5000000000); try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi -6E-10 / -6E-10
+- `vv real div int`: `a := Double(2.5); b := Integer(7); try RV(a div b); except RN('err'); end;`: Script 0.357142857142857 / 0.357142857142857, Delphi 0 / 0
+- `vv real div neg`: `a := Double(2.5); b := Integer(-3); try RV(a div b); except RN('err'); end;`: Script -0.833333333333333 / -0.833333333333333, Delphi 0 / 0
+- `vv real div str`: `a := Double(2.5); b := '12'; try RV(a div b); except RN('err'); end;`: Script 0.208333333333333 / 0.208333333333333, Delphi 0 / 0
+- `vv real div bool`: `a := Double(2.5); b := True; try RV(a div b); except RN('err'); end;`: Script -2.5 / -2.5, Delphi -2 / -2
+- `vv real div big`: `a := Double(2.5); b := Int64(5000000000); try RV(a div b); except RN('err'); end;`: Script 5E-10 / 5E-10, Delphi err / err
+- `vv str / int`: `a := '12'; b := Integer(7); try RV(a / b); except RN('err'); end;`: Script 1 / 1, Delphi 1.71428571428571 / 1.71428571428571
+- `vv str / real`: `a := '12'; b := Double(2.5); try RV(a / b); except RN('err'); end;`: Script 6 / 6, Delphi 4.8 / 4.8
+- `vv str / empty`: `a := '12'; b := Unassigned; try RV(a / b); except RN('err'); end;`: Script err / err, Delphi INF / INF
+- `vv str / big`: `a := '12'; b := Int64(5000000000); try RV(a / b); except RN('err'); end;`: Script err / err, Delphi 2.4E-9 / 2.4E-9
+- `vv bool / int`: `a := True; b := Integer(7); try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi -0.142857142857143 / -0.142857142857143
+- `vv bool / neg`: `a := True; b := Integer(-3); try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi 0.333333333333333 / 0.333333333333333
+- `vv bool / real`: `a := True; b := Double(2.5); try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi -0.4 / -0.4
+- `vv bool / str`: `a := True; b := '12'; try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi -0.0833333333333333 / -0.0833333333333333
+- `vv bool / empty`: `a := True; b := Unassigned; try RV(a / b); except RN('err'); end;`: Script err / err, Delphi -INF / -INF
+- `vv bool / big`: `a := True; b := Int64(5000000000); try RV(a / b); except RN('err'); end;`: Script 0 / 0, Delphi -2E-10 / -2E-10
+- `vv big / int`: `a := Int64(5000000000); b := Integer(7); try RV(a / b); except RN('err'); end;`: Script 714285714 / 714285714, Delphi 714285714.285714 / 714285714.285714
+- `vv big / neg`: `a := Int64(5000000000); b := Integer(-3); try RV(a / b); except RN('err'); end;`: Script -1666666666 / -1666666666, Delphi -1666666666.66667 / -1666666666.66667
+- `vv big / real`: `a := Int64(5000000000); b := Double(2.5); try RV(a / b); except RN('err'); end;`: Script err / err, Delphi 2000000000 / 2000000000
+- `vv big / str`: `a := Int64(5000000000); b := '12'; try RV(a / b); except RN('err'); end;`: Script err / err, Delphi 416666666.666667 / 416666666.666667
+- `vv big / empty`: `a := Int64(5000000000); b := Unassigned; try RV(a / b); except RN('err'); end;`: Script err / err, Delphi INF / INF
+- `Byte / var`: `x := 7; a := 3; try RV(x / a); except RN('err'); end;`: Script 2 / 2, Delphi 2.33333333333333 / 2.33333333333333
+- `var / Byte`: `x := 7; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi 0.428571428571429 / 0.428571428571429
+- `var / Word`: `x := 300; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi 0.01 / 0.01
+- `var / SmallInt`: `x := -300; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi -0.01 / -0.01
+- `Cardinal / var`: `x := 100000; a := 3; try RV(x / a); except RN('err'); end;`: Script 33333 / 33333, Delphi 33333.3333333333 / 33333.3333333333
+- `var / Cardinal`: `x := 100000; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi 3E-5 / 3E-5
+- `Integer / var`: `x := -100000; a := 3; try RV(x / a); except RN('err'); end;`: Script -33333 / -33333, Delphi -33333.3333333333 / -33333.3333333333
+- `var / Integer`: `x := -100000; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi -3E-5 / -3E-5
+- `Int64 / var`: `x := 5000000000; a := 3; try RV(x / a); except RN('err'); end;`: Script 1666666666 / 1666666666, Delphi 1666666666.66667 / 1666666666.66667
+- `var / Int64`: `x := 5000000000; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi 6E-10 / 6E-10
+- `UInt64 / var`: `x := 5000000000; a := 3; try RV(x / a); except RN('err'); end;`: Script 1666666666 / 1666666666, Delphi 1666666666.66667 / 1666666666.66667
+- `var / UInt64`: `x := 5000000000; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi 6E-10 / 6E-10
+- `NativeInt / var`: `x := -100000; a := 3; try RV(x / a); except RN('err'); end;`: Script -33333 / -33333, Delphi -33333.3333333333 / -33333.3333333333
+- `var / NativeInt`: `x := -100000; a := 3; try RV(a / x); except RN('err'); end;`: Script 0 / 0, Delphi -3E-5 / -3E-5
+- `var / Single`: `x := 2.5; a := 3; try RV(a / x); except RN('err'); end;`: Script 1 / 1, Delphi 1.2 / 1.2
+- `Single div var`: `x := 2.5; a := 3; try RV(x div a); except RN('err'); end;`: Script 0.833333333333333 / 0.833333333333333, Delphi 0 / 0
+- `var / Double`: `x := 2.5; a := 3; try RV(a / x); except RN('err'); end;`: Script 1 / 1, Delphi 1.2 / 1.2
+- `Double div var`: `x := 2.5; a := 3; try RV(x div a); except RN('err'); end;`: Script 0.833333333333333 / 0.833333333333333, Delphi 0 / 0
+- `var / Extended`: `x := 2.5; a := 3; try RV(a / x); except RN('err'); end;`: Script 1 / 1, Delphi 1.2 / 1.2
+- `Extended div var`: `x := 2.5; a := 3; try RV(x div a); except RN('err'); end;`: Script 0.833333333333333 / 0.833333333333333, Delphi 0 / 0
+- `var / Currency`: `x := 2.5; a := 3; try RV(a / x); except RN('err'); end;`: Script 1 / 1, Delphi 1.2 / 1.2
+- `Currency div var`: `x := 2.5; a := 3; try RV(x div a); except RN('err'); end;`: Script 0.8333 / 0.8333, Delphi 0 / 0
+- `Boolean and var`: `x := True; a := 3; try RV(x and a); except RN('err'); end;`: Script T / T, Delphi 3 / 3
+- `Boolean or var`: `x := True; a := 3; try RV(x or a); except RN('err'); end;`: Script T / T, Delphi -1 / -1
+- `Boolean or var text`: `x := True; a := 'q'; try RV(x or a); except RN('err'); end;`: Script err / err, Delphi T / T
+- `Boolean xor var`: `x := True; a := 3; try RV(x xor a); except RN('err'); end;`: Script T / T, Delphi -4 / -4
+- `ByteBool and var`: `x := True; a := 3; try RV(x and a); except RN('err'); end;`: Script T / T, Delphi 3 / 3
+- `ByteBool or var`: `x := True; a := 3; try RV(x or a); except RN('err'); end;`: Script T / T, Delphi -1 / -1
+- `ByteBool or var text`: `x := True; a := 'q'; try RV(x or a); except RN('err'); end;`: Script err / err, Delphi T / T
+- `ByteBool xor var`: `x := True; a := 3; try RV(x xor a); except RN('err'); end;`: Script T / T, Delphi -4 / -4
+- `WordBool and var`: `x := True; a := 3; try RV(x and a); except RN('err'); end;`: Script T / T, Delphi 3 / 3
+- `WordBool or var`: `x := True; a := 3; try RV(x or a); except RN('err'); end;`: Script T / T, Delphi -1 / -1
+- `WordBool or var text`: `x := True; a := 'q'; try RV(x or a); except RN('err'); end;`: Script err / err, Delphi T / T
+- `WordBool xor var`: `x := True; a := 3; try RV(x xor a); except RN('err'); end;`: Script T / T, Delphi -4 / -4
+- `LongBool and var`: `x := True; a := 3; try RV(x and a); except RN('err'); end;`: Script T / T, Delphi 3 / 3
+- `LongBool or var`: `x := True; a := 3; try RV(x or a); except RN('err'); end;`: Script T / T, Delphi -1 / -1
+- `LongBool or var text`: `x := True; a := 'q'; try RV(x or a); except RN('err'); end;`: Script err / err, Delphi T / T
+- `LongBool xor var`: `x := True; a := 3; try RV(x xor a); except RN('err'); end;`: Script T / T, Delphi -4 / -4
+- `PChar + var`: `x := '12'; a := 3; try RV(x + a); except RN('err'); end;`: Script 15 / 15, Delphi 123 / 123
+- `var + PChar`: `x := '12'; a := 3; try RV(a + x); except RN('err'); end;`: Script 15 / 15, Delphi 312 / 312
+- `var < PChar`: `x := '12'; a := 3; try RB(a < x); except RN('err'); end;`: Script T / T, Delphi F / F
+- `var <= PChar`: `x := '12'; a := 3; try RB(a <= x); except RN('err'); end;`: Script T / T, Delphi F / F
+- `var > PChar`: `x := '12'; a := 3; try RB(a > x); except RN('err'); end;`: Script F / F, Delphi T / T
+- `var >= PChar`: `x := '12'; a := 3; try RB(a >= x); except RN('err'); end;`: Script F / F, Delphi T / T
+- `var < PAnsiChar`: `x := '12'; a := 3; try RB(a < x); except RN('err'); end;`: Script T / T, Delphi F / F
+- `var <= PAnsiChar`: `x := '12'; a := 3; try RB(a <= x); except RN('err'); end;`: Script T / T, Delphi F / F
+- `var > PAnsiChar`: `x := '12'; a := 3; try RB(a > x); except RN('err'); end;`: Script F / F, Delphi T / T
+- `var >= PAnsiChar`: `x := '12'; a := 3; try RB(a >= x); except RN('err'); end;`: Script F / F, Delphi T / T
+- `PWideChar + var`: `x := '12'; a := 3; try RV(x + a); except RN('err'); end;`: Script 15 / 15, Delphi 123 / 123
+- `var + PWideChar`: `x := '12'; a := 3; try RV(a + x); except RN('err'); end;`: Script 15 / 15, Delphi 312 / 312
+- `var < PWideChar`: `x := '12'; a := 3; try RB(a < x); except RN('err'); end;`: Script T / T, Delphi F / F
+- `var <= PWideChar`: `x := '12'; a := 3; try RB(a <= x); except RN('err'); end;`: Script T / T, Delphi F / F
+- `var > PWideChar`: `x := '12'; a := 3; try RB(a > x); except RN('err'); end;`: Script F / F, Delphi T / T
+- `var >= PWideChar`: `x := '12'; a := 3; try RB(a >= x); except RN('err'); end;`: Script F / F, Delphi T / T
+
+## rtbuiltin
+
+### Delphi nimmt an, Script lehnt ab (6)
+
+- `High of a type`: `RI(High(Byte));`: #C:ecTypeMismatch@2:15
+- `Low of a type`: `RI(Low(ShortInt));`: #C:ecTypeMismatch@2:18
+- `Inc by two`: `x := 1; Inc(x, 2); RI(x);`: #C:ecInvalidnumberOfParameters@3:18
+- `Dec by two`: `x := 1; Dec(x, 2); RI(x);`: #C:ecInvalidnumberOfParameters@3:18
+- `SizeOf of a type`: `RI(SizeOf(Integer));`: #C:ecTypeMismatch@2:20
+- `SizeOf of a string type`: `RI(SizeOf(string));`: #C:ecTypeMismatch@2:19
+
+### Script nimmt an, Delphi lehnt ab (15)
+
+- `Length of an Integer`: `i := 1; RI(Length(i));`: E2008 Incompatible types
+- `Low of a Double`: `RI(Low(x));`: E2008 Incompatible types
+- `High of a Double`: `RI(High(x));`: E2008 Incompatible types
+- `Inc of a Double`: `d := 1; Inc(d); RF(d);`: E2064 Left side cannot be assigned to
+- `Dec of a string`: `x := 'a'; Dec(x); RS(x);`: E2064 Left side cannot be assigned to
+- `Assigned empty string`: `x := ''; RB(Assigned(x));`: E2008 Incompatible types
+- `Assigned filled string`: `x := 'a'; RB(Assigned(x));`: E2008 Incompatible types
+- `Assigned empty AnsiString`: `x := ''; RB(Assigned(x));`: E2008 Incompatible types
+- `Assigned filled AnsiString`: `x := 'a'; RB(Assigned(x));`: E2008 Incompatible types
+- `Assigned empty WideString`: `x := ''; RB(Assigned(x));`: E2008 Incompatible types
+- `Assigned filled WideString`: `x := 'a'; RB(Assigned(x));`: E2008 Incompatible types
+- `Assigned UnicodeString`: `x := 'a'; RB(Assigned(x));`: E2008 Incompatible types
+- `Assigned empty Variant`: `RB(Assigned(v));`: E2008 Incompatible types
+- `Assigned null Variant`: `v := Null; RB(Assigned(v));`: E2008 Incompatible types
+- `Assigned Variant`: `v := 1; RB(Assigned(v));`: E2008 Incompatible types
+
+### Wert weicht ab (2)
+
+- `Assigned empty PChar`: `x := ''; RB(Assigned(x));`: Script F / F, Delphi T / T
+- `Assigned empty PAnsiChar`: `x := ''; RB(Assigned(x));`: Script F / F, Delphi T / T
+
 ## smoke
 
 ### Script nimmt an, Delphi lehnt ab (1)

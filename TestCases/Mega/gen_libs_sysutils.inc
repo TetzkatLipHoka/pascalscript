@@ -1240,7 +1240,7 @@ begin
   T('f.CompareMem', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
     's := ''abcd''; s2 := ''abxx''; RB(CompareMem(LibPtr(s), LibPtr(s2), 2)); RB(CompareMem(LibPtr(s), LibPtr(s2), 6)); RB(CompareMem(LibPtr(s), LibPtr(s2), 0));' + #10 + 'end.', 'T,F,T');
 {$IFNDEF LIBG_c9964041}
-  {$IFDEF LIBG_9093f806}K('BUG: uPSR_SysUtils registers Sleep as cdRegister, on Win32 it is stdcall: the call does not return where it should'); {$ENDIF} T('f.Sleep', 'begin' + #10 + 'Sleep(0); Sleep(1); RN(''ok'');' + #10 + 'end.', 'ok');
+  {$IFDEF LIBG_c9964041}K('BUG: uPSR_SysUtils registers Sleep as cdRegister, on Win32 it is stdcall: the call does not return where it should'); {$ENDIF} T('f.Sleep', 'begin' + #10 + 'Sleep(0); Sleep(1); RN(''ok'');' + #10 + 'end.', 'ok');
 {$ENDIF}
   T('f.GetCurrentDir', 'begin' + #10 + 'RB(Length(GetCurrentDir) > 0);' + #10 + 'end.', 'T');
 {$IFDEF LIB_CV28}
@@ -1447,7 +1447,7 @@ begin
 {$IFNDEF LIBG_14344584}
   T('c.DefaultFalseBoolStr', 'begin' + #10 + 'RS(DefaultFalseBoolStr);' + #10 + 'end.', 'False');
 {$ENDIF}
-  {$IFDEF LIBG_2d1b7e89}K('BUG: the compiler refuses to compare a PChar with nil'); {$ENDIF} T('lit.PChar compared with nil', 'var p: PChar;' + #10 + 'begin' + #10 + 'p := ''a''; RB(p = nil);' + #10 + 'end.', 'F');
+  T('lit.PChar compared with nil', 'var p: PChar;' + #10 + 'begin' + #10 + 'p := ''a''; RB(p = nil);' + #10 + 'end.', 'F');
 {$IFNDEF LIBG_c00d50fd}
   T('c.MinCurrency', 'begin' + #10 + 'LibFmtOn; RF(MinCurrency); LibFmtOff;' + #10 + 'end.', '-922337203685478');
 {$ENDIF}

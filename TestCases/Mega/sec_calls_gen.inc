@@ -95455,7 +95455,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r5.const', 20, cfFree,
     'procedure H(const a0: TCaRcr5)',
     @CaF3310, cdCdecl,
@@ -95559,8 +95558,7 @@ begin
     '110000,12');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r5.const', 20, cfFree,
     'procedure H(const a0: TCaRcr5)',
     @CaF3323, cdStdCall,
@@ -95651,7 +95649,6 @@ begin
     'var v0: TCaRcr5;  begin  v0.f0 := 110000; v0.f1 := 12; H(v0);  end.',
     '110000,12');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.r5.const', 20, cfFree,
     'procedure H(const a0: TCaRcr5)',
     @CaF3336, cdSafeCall,
@@ -95897,7 +95894,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r6.const', 21, cfFree,
     'procedure H(const a0: TCaRcr6)',
     @CaF3375, cdCdecl,
@@ -95998,8 +95994,7 @@ begin
     '110000,1101');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r6.const', 21, cfFree,
     'procedure H(const a0: TCaRcr6)',
     @CaF3388, cdStdCall,
@@ -96093,7 +96088,6 @@ end;
 procedure CaB_gen_3400;
 begin
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.r6.const', 21, cfFree,
     'procedure H(const a0: TCaRcr6)',
     @CaF3401, cdSafeCall,
@@ -96336,7 +96330,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r7.const', 22, cfFree,
     'procedure H(const a0: TCaRcr7)',
     @CaF3440, cdCdecl,
@@ -96440,8 +96433,7 @@ begin
     '110000,12,1102');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r7.const', 22, cfFree,
     'procedure H(const a0: TCaRcr7)',
     @CaF3453, cdStdCall,
@@ -96532,7 +96524,6 @@ begin
     'var v0: TCaRcr7;  begin  v0.f0 := 110000; v0.f1 := 12; v0.f2 := 1102; H(v0);  end.',
     '110000,12,1102');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.r7.const', 22, cfFree,
     'procedure H(const a0: TCaRcr7)',
     @CaF3466, cdSafeCall,
@@ -96781,7 +96772,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r8.const', 23, cfFree,
     'procedure H(const a0: TCaRcr8)',
     @CaF3505, cdCdecl,
@@ -96874,8 +96864,7 @@ begin
     '110000,110001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r8.const', 23, cfFree,
     'procedure H(const a0: TCaRcr8)',
     @CaF3518, cdStdCall,
@@ -96970,7 +96959,6 @@ begin
     'var v0: TCaRcr8;  begin  v0.f0 := 110000; v0.f1 := 110001; H(v0);  end.',
     '110000,110001');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.r8.const', 23, cfFree,
     'procedure H(const a0: TCaRcr8)',
     @CaF3531, cdSafeCall,
@@ -97218,7 +97206,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r9.const', 24, cfFree,
     'procedure H(const a0: TCaRcr9)',
     @CaF3570, cdCdecl,
@@ -97311,8 +97298,7 @@ begin
     '110000,110001,13');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r9.const', 24, cfFree,
     'procedure H(const a0: TCaRcr9)',
     @CaF3583, cdStdCall,
@@ -97403,7 +97389,6 @@ begin
     'var v0: TCaRcr9;  begin  v0.f0 := 110000; v0.f1 := 110001; v0.f2 := 13; H(v0);  end.',
     '110000,110001,13');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.r9.const', 24, cfFree,
     'procedure H(const a0: TCaRcr9)',
     @CaF3596, cdSafeCall,
@@ -97649,7 +97634,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r12.const', 25, cfFree,
     'procedure H(const a0: TCaRcr12)',
     @CaF3635, cdCdecl,
@@ -97745,8 +97729,7 @@ begin
     '110000,110001,110002');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r12.const', 25, cfFree,
     'procedure H(const a0: TCaRcr12)',
     @CaF3648, cdStdCall,
@@ -97837,7 +97820,6 @@ begin
     'var v0: TCaRcr12;  begin  v0.f0 := 110000; v0.f1 := 110001; v0.f2 := 110002; H(v0);  end.',
     '110000,110001,110002');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.r12.const', 25, cfFree,
     'procedure H(const a0: TCaRcr12)',
     @CaF3661, cdSafeCall,
@@ -98083,7 +98065,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r16.const', 26, cfFree,
     'procedure H(const a0: TCaRcr16)',
     @CaF3700, cdCdecl,
@@ -98176,8 +98157,7 @@ begin
     '110000,110001,110002,110003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r16.const', 26, cfFree,
     'procedure H(const a0: TCaRcr16)',
     @CaF3713, cdStdCall,
@@ -98271,7 +98251,6 @@ begin
     'var v0: TCaRcr16;  begin  v0.f0 := 110000; v0.f1 := 110001; v0.f2 := 110002; v0.f3 := 110003; H(v0);  end.',
     '110000,110001,110002,110003');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.r16.const', 26, cfFree,
     'procedure H(const a0: TCaRcr16)',
     @CaF3726, cdSafeCall,
@@ -98523,7 +98502,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.r32.const', 27, cfFree,
     'procedure H(const a0: TCaRcr32)',
     @CaF3765, cdCdecl,
@@ -98619,8 +98597,7 @@ begin
     '110000,110001,110002,110003,110004,110005,110006,110007');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S9}
-{$IFDEF CA_S8}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.r32.const', 27, cfFree,
     'procedure H(const a0: TCaRcr32)',
     @CaF3778, cdStdCall,
@@ -98713,8 +98690,7 @@ begin
     @CaF3790, cdSafeCall,
     'var v0: TCaRcr32;  begin  v0.f0 := 110000; v0.f1 := 110001; v0.f2 := 110002; v0.f3 := 110003; v0.f4 := 110004; v0.f5 := 110005; v0.f6 := 110006; v0.f7 := 110007; H(v0);  end.',
     '110000,110001,110002,110003,110004,110005,110006,110007');
-{$IFNDEF CA_S11}
-{$IFDEF CA_S10}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S7}
   CaGo('free.saf.r32.const', 27, cfFree,
     'procedure H(const a0: TCaRcr32)',
     @CaF3791, cdSafeCall,
@@ -99400,7 +99376,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rd8.const', 29, cfFree,
     'procedure H(const a0: TCaRcrd8)',
     @CaF3895, cdCdecl,
@@ -99493,8 +99468,7 @@ begin
     '1.5');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.rd8.const', 29, cfFree,
     'procedure H(const a0: TCaRcrd8)',
     @CaF3908, cdStdCall,
@@ -99589,7 +99563,6 @@ end;
 procedure CaB_gen_3920;
 begin
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
 {$IFDEF CA_S6}CaK(CaW3);{$ENDIF}
   CaGo('free.saf.rd8.const', 29, cfFree,
     'procedure H(const a0: TCaRcrd8)',
@@ -99835,7 +99808,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rd16.const', 30, cfFree,
     'procedure H(const a0: TCaRcrd16)',
     @CaF3960, cdCdecl,
@@ -99931,8 +99903,7 @@ begin
     '1.5,2.5');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.rd16.const', 30, cfFree,
     'procedure H(const a0: TCaRcrd16)',
     @CaF3973, cdStdCall,
@@ -100023,7 +99994,6 @@ begin
     'var v0: TCaRcrd16;  begin  v0.f0 := 1.5; v0.f1 := 2.5; H(v0);  end.',
     '1.5,2.5');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.rd16.const', 30, cfFree,
     'procedure H(const a0: TCaRcrd16)',
     @CaF3986, cdSafeCall,
@@ -100269,7 +100239,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rfd.const', 31, cfFree,
     'procedure H(const a0: TCaRcrfd)',
     @CaF4025, cdCdecl,
@@ -100362,8 +100331,7 @@ begin
     '2.5,2.5');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.rfd.const', 31, cfFree,
     'procedure H(const a0: TCaRcrfd)',
     @CaF4038, cdStdCall,
@@ -100457,7 +100425,6 @@ begin
     'var v0: TCaRcrfd;  begin  v0.f0 := 2.5; v0.f1 := 2.5; H(v0);  end.',
     '2.5,2.5');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.rfd.const', 31, cfFree,
     'procedure H(const a0: TCaRcrfd)',
     @CaF4051, cdSafeCall,
@@ -101123,7 +101090,7 @@ begin
     '101,102,103,104,105,106,sa0,12,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsb.val', 33, cfFree,
     'procedure H(a0: TCaRcrmsb)',
     @CaF4154, cdCdecl,
@@ -101132,7 +101099,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW5);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rmsb.const', 33, cfFree,
     'procedure H(const a0: TCaRcrmsb)',
     @CaF4155, cdCdecl,
@@ -101161,7 +101128,7 @@ begin
     'sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsb.val.p1', 33, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsb; a2: Integer)',
     @CaF4159, cdCdecl,
@@ -101170,7 +101137,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsb.val.p2', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsb; a3: Integer)',
     @CaF4160, cdCdecl,
@@ -101189,7 +101156,7 @@ begin
     '101,102,151,sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsb.val.p3', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsb; a4: Integer)',
     @CaF4162, cdCdecl,
@@ -101205,7 +101172,7 @@ begin
     '101,102,103,151,sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsb.val.p4', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsb; a5: Integer)',
     @CaF4164, cdCdecl,
@@ -101221,7 +101188,7 @@ begin
     '101,102,103,104,151,sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsb.val.p6', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsb; a7: Integer)',
     @CaF4166, cdCdecl,
@@ -101230,7 +101197,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsb.val', 33, cfFree,
     'procedure H(a0: TCaRcrmsb)',
     @CaF4167, cdStdCall,
@@ -101267,7 +101234,7 @@ begin
     'sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsb.val.p1', 33, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsb; a2: Integer)',
     @CaF4172, cdStdCall,
@@ -101276,7 +101243,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsb.val.p2', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsb; a3: Integer)',
     @CaF4173, cdStdCall,
@@ -101292,7 +101259,7 @@ begin
     '101,102,151,sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsb.val.p3', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsb; a4: Integer)',
     @CaF4175, cdStdCall,
@@ -101308,7 +101275,7 @@ begin
     '101,102,103,151,sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsb.val.p4', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsb; a5: Integer)',
     @CaF4177, cdStdCall,
@@ -101324,7 +101291,7 @@ begin
     '101,102,103,104,151,sb0,42');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsb.val.p6', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsb; a7: Integer)',
     @CaF4179, cdStdCall,
@@ -101332,7 +101299,7 @@ begin
     '101,102,103,104,105,106,sa0,12,151');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsb.val', 33, cfFree,
     'procedure H(a0: TCaRcrmsb)',
     @CaF4180, cdSafeCall,
@@ -101360,7 +101327,7 @@ begin
     'var r: TCaRcrmsb;  begin   r := H(); RS(r.f0); RI(r.f1); end.',
     'sb0,42');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsb.val.p1', 33, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsb; a2: Integer)',
     @CaF4185, cdSafeCall,
@@ -101369,7 +101336,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsb.val.p2', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsb; a3: Integer)',
     @CaF4186, cdSafeCall,
@@ -101384,7 +101351,7 @@ begin
     'var r: TCaRcrmsb;  begin   r := H(101, 102, 151); RS(r.f0); RI(r.f1); end.',
     '101,102,151,sb0,42');
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsb.val.p3', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsb; a4: Integer)',
     @CaF4188, cdSafeCall,
@@ -101396,7 +101363,7 @@ begin
     @CaF4189, cdSafeCall,
     'var r: TCaRcrmsb;  begin   r := H(101, 102, 103, 151); RS(r.f0); RI(r.f1); end.',
     '101,102,103,151,sb0,42');
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsb.val.p4', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsb; a5: Integer)',
     @CaF4190, cdSafeCall,
@@ -101409,7 +101376,7 @@ begin
     'var r: TCaRcrmsb;  begin   r := H(101, 102, 103, 104, 151); RS(r.f0); RI(r.f1); end.',
     '101,102,103,104,151,sb0,42');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsb.val.p6', 33, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsb; a7: Integer)',
     @CaF4192, cdSafeCall,
@@ -101585,7 +101552,7 @@ begin
     '101,102,103,104,105,106,11,sa1,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmbs.val', 34, cfFree,
     'procedure H(a0: TCaRcrmbs)',
     @CaF4219, cdCdecl,
@@ -101594,7 +101561,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW5);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rmbs.const', 34, cfFree,
     'procedure H(const a0: TCaRcrmbs)',
     @CaF4220, cdCdecl,
@@ -101623,7 +101590,7 @@ begin
     '41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmbs.val.p1', 34, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmbs; a2: Integer)',
     @CaF4224, cdCdecl,
@@ -101632,7 +101599,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmbs.val.p2', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmbs; a3: Integer)',
     @CaF4225, cdCdecl,
@@ -101648,7 +101615,7 @@ begin
     '101,102,151,41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmbs.val.p3', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmbs; a4: Integer)',
     @CaF4227, cdCdecl,
@@ -101664,7 +101631,7 @@ begin
     '101,102,103,151,41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmbs.val.p4', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmbs; a5: Integer)',
     @CaF4229, cdCdecl,
@@ -101680,7 +101647,7 @@ begin
     '101,102,103,104,151,41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmbs.val.p6', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmbs; a7: Integer)',
     @CaF4231, cdCdecl,
@@ -101689,7 +101656,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmbs.val', 34, cfFree,
     'procedure H(a0: TCaRcrmbs)',
     @CaF4232, cdStdCall,
@@ -101726,7 +101693,7 @@ begin
     '41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmbs.val.p1', 34, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmbs; a2: Integer)',
     @CaF4237, cdStdCall,
@@ -101735,7 +101702,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmbs.val.p2', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmbs; a3: Integer)',
     @CaF4238, cdStdCall,
@@ -101751,7 +101718,7 @@ begin
     '101,102,151,41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmbs.val.p3', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmbs; a4: Integer)',
     @CaF4240, cdStdCall,
@@ -101770,7 +101737,7 @@ begin
     '101,102,103,151,41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmbs.val.p4', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmbs; a5: Integer)',
     @CaF4242, cdStdCall,
@@ -101786,7 +101753,7 @@ begin
     '101,102,103,104,151,41,sb1');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmbs.val.p6', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmbs; a7: Integer)',
     @CaF4244, cdStdCall,
@@ -101794,7 +101761,7 @@ begin
     '101,102,103,104,105,106,11,sa1,151');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmbs.val', 34, cfFree,
     'procedure H(a0: TCaRcrmbs)',
     @CaF4245, cdSafeCall,
@@ -101822,7 +101789,7 @@ begin
     'var r: TCaRcrmbs;  begin   r := H(); RI(r.f0); RS(r.f1); end.',
     '41,sb1');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmbs.val.p1', 34, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmbs; a2: Integer)',
     @CaF4250, cdSafeCall,
@@ -101831,7 +101798,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmbs.val.p2', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmbs; a3: Integer)',
     @CaF4251, cdSafeCall,
@@ -101846,7 +101813,7 @@ begin
     'var r: TCaRcrmbs;  begin   r := H(101, 102, 151); RI(r.f0); RS(r.f1); end.',
     '101,102,151,41,sb1');
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmbs.val.p3', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmbs; a4: Integer)',
     @CaF4253, cdSafeCall,
@@ -101858,7 +101825,7 @@ begin
     @CaF4254, cdSafeCall,
     'var r: TCaRcrmbs;  begin   r := H(101, 102, 103, 151); RI(r.f0); RS(r.f1); end.',
     '101,102,103,151,41,sb1');
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmbs.val.p4', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmbs; a5: Integer)',
     @CaF4255, cdSafeCall,
@@ -101871,7 +101838,7 @@ begin
     'var r: TCaRcrmbs;  begin   r := H(101, 102, 103, 104, 151); RI(r.f0); RS(r.f1); end.',
     '101,102,103,104,151,41,sb1');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmbs.val.p6', 34, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmbs; a7: Integer)',
     @CaF4257, cdSafeCall,
@@ -102047,7 +102014,7 @@ begin
     '101,102,103,104,105,106,sa0,110001,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsi.val', 35, cfFree,
     'procedure H(a0: TCaRcrmsi)',
     @CaF4284, cdCdecl,
@@ -102056,7 +102023,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW5);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rmsi.const', 35, cfFree,
     'procedure H(const a0: TCaRcrmsi)',
     @CaF4285, cdCdecl,
@@ -102085,7 +102052,7 @@ begin
     'sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsi.val.p1', 35, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsi; a2: Integer)',
     @CaF4289, cdCdecl,
@@ -102094,7 +102061,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsi.val.p2', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsi; a3: Integer)',
     @CaF4290, cdCdecl,
@@ -102110,7 +102077,7 @@ begin
     '101,102,151,sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsi.val.p3', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsi; a4: Integer)',
     @CaF4292, cdCdecl,
@@ -102126,7 +102093,7 @@ begin
     '101,102,103,151,sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsi.val.p4', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsi; a5: Integer)',
     @CaF4294, cdCdecl,
@@ -102142,7 +102109,7 @@ begin
     '101,102,103,104,151,sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsi.val.p6', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsi; a7: Integer)',
     @CaF4296, cdCdecl,
@@ -102151,7 +102118,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsi.val', 35, cfFree,
     'procedure H(a0: TCaRcrmsi)',
     @CaF4297, cdStdCall,
@@ -102188,7 +102155,7 @@ begin
     'sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsi.val.p1', 35, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsi; a2: Integer)',
     @CaF4302, cdStdCall,
@@ -102197,7 +102164,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsi.val.p2', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsi; a3: Integer)',
     @CaF4303, cdStdCall,
@@ -102213,7 +102180,7 @@ begin
     '101,102,151,sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsi.val.p3', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsi; a4: Integer)',
     @CaF4305, cdStdCall,
@@ -102229,7 +102196,7 @@ begin
     '101,102,103,151,sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsi.val.p4', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsi; a5: Integer)',
     @CaF4307, cdStdCall,
@@ -102245,7 +102212,7 @@ begin
     '101,102,103,104,151,sb0,410001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsi.val.p6', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsi; a7: Integer)',
     @CaF4309, cdStdCall,
@@ -102253,7 +102220,7 @@ begin
     '101,102,103,104,105,106,sa0,110001,151');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsi.val', 35, cfFree,
     'procedure H(a0: TCaRcrmsi)',
     @CaF4310, cdSafeCall,
@@ -102281,7 +102248,7 @@ begin
     'var r: TCaRcrmsi;  begin   r := H(); RS(r.f0); RI(r.f1); end.',
     'sb0,410001');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsi.val.p1', 35, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsi; a2: Integer)',
     @CaF4315, cdSafeCall,
@@ -102290,7 +102257,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsi.val.p2', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsi; a3: Integer)',
     @CaF4316, cdSafeCall,
@@ -102305,7 +102272,7 @@ begin
     'var r: TCaRcrmsi;  begin   r := H(101, 102, 151); RS(r.f0); RI(r.f1); end.',
     '101,102,151,sb0,410001');
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsi.val.p3', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsi; a4: Integer)',
     @CaF4318, cdSafeCall,
@@ -102317,7 +102284,7 @@ begin
     @CaF4319, cdSafeCall,
     'var r: TCaRcrmsi;  begin   r := H(101, 102, 103, 151); RS(r.f0); RI(r.f1); end.',
     '101,102,103,151,sb0,410001');
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsi.val.p4', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsi; a5: Integer)',
     @CaF4320, cdSafeCall,
@@ -102333,7 +102300,7 @@ begin
     'var r: TCaRcrmsi;  begin   r := H(101, 102, 103, 104, 151); RS(r.f0); RI(r.f1); end.',
     '101,102,103,104,151,sb0,410001');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsi.val.p6', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsi; a7: Integer)',
     @CaF4322, cdSafeCall,
@@ -102506,7 +102473,7 @@ begin
     '101,102,103,104,105,106,sa0,sa1,sa2,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsss.val', 36, cfFree,
     'procedure H(a0: TCaRcrmsss)',
     @CaF4349, cdCdecl,
@@ -102515,7 +102482,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW5);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rmsss.const', 36, cfFree,
     'procedure H(const a0: TCaRcrmsss)',
     @CaF4350, cdCdecl,
@@ -102544,7 +102511,7 @@ begin
     'sb0,sb1,sb2');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsss.val.p1', 36, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsss; a2: Integer)',
     @CaF4354, cdCdecl,
@@ -102553,7 +102520,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsss.val.p2', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsss; a3: Integer)',
     @CaF4355, cdCdecl,
@@ -102569,7 +102536,7 @@ begin
     '101,102,151,sb0,sb1,sb2');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsss.val.p3', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsss; a4: Integer)',
     @CaF4357, cdCdecl,
@@ -102585,7 +102552,7 @@ begin
     '101,102,103,151,sb0,sb1,sb2');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsss.val.p4', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsss; a5: Integer)',
     @CaF4359, cdCdecl,
@@ -102604,7 +102571,7 @@ end;
 procedure CaB_gen_4360;
 begin
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsss.val.p6', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsss; a7: Integer)',
     @CaF4361, cdCdecl,
@@ -102613,7 +102580,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsss.val', 36, cfFree,
     'procedure H(a0: TCaRcrmsss)',
     @CaF4362, cdStdCall,
@@ -102650,7 +102617,7 @@ begin
     'sb0,sb1,sb2');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsss.val.p1', 36, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsss; a2: Integer)',
     @CaF4367, cdStdCall,
@@ -102659,7 +102626,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsss.val.p2', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsss; a3: Integer)',
     @CaF4368, cdStdCall,
@@ -102675,7 +102642,7 @@ begin
     '101,102,151,sb0,sb1,sb2');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsss.val.p3', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsss; a4: Integer)',
     @CaF4370, cdStdCall,
@@ -102691,7 +102658,7 @@ begin
     '101,102,103,151,sb0,sb1,sb2');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsss.val.p4', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsss; a5: Integer)',
     @CaF4372, cdStdCall,
@@ -102707,7 +102674,7 @@ begin
     '101,102,103,104,151,sb0,sb1,sb2');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsss.val.p6', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsss; a7: Integer)',
     @CaF4374, cdStdCall,
@@ -102715,7 +102682,7 @@ begin
     '101,102,103,104,105,106,sa0,sa1,sa2,151');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsss.val', 36, cfFree,
     'procedure H(a0: TCaRcrmsss)',
     @CaF4375, cdSafeCall,
@@ -102743,7 +102710,7 @@ begin
     'var r: TCaRcrmsss;  begin   r := H(); RS(r.f0); RS(r.f1); RS(r.f2); end.',
     'sb0,sb1,sb2');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsss.val.p1', 36, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsss; a2: Integer)',
     @CaF4380, cdSafeCall,
@@ -102752,7 +102719,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsss.val.p2', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsss; a3: Integer)',
     @CaF4381, cdSafeCall,
@@ -102767,7 +102734,7 @@ begin
     'var r: TCaRcrmsss;  begin   r := H(101, 102, 151); RS(r.f0); RS(r.f1); RS(r.f2); end.',
     '101,102,151,sb0,sb1,sb2');
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsss.val.p3', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsss; a4: Integer)',
     @CaF4383, cdSafeCall,
@@ -102779,7 +102746,7 @@ begin
     @CaF4384, cdSafeCall,
     'var r: TCaRcrmsss;  begin   r := H(101, 102, 103, 151); RS(r.f0); RS(r.f1); RS(r.f2); end.',
     '101,102,103,151,sb0,sb1,sb2');
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsss.val.p4', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsss; a5: Integer)',
     @CaF4385, cdSafeCall,
@@ -102792,7 +102759,7 @@ begin
     'var r: TCaRcrmsss;  begin   r := H(101, 102, 103, 104, 151); RS(r.f0); RS(r.f1); RS(r.f2); end.',
     '101,102,103,104,151,sb0,sb1,sb2');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsss.val.p6', 36, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsss; a7: Integer)',
     @CaF4387, cdSafeCall,
@@ -102968,7 +102935,7 @@ begin
     '101,102,103,104,105,106,sa0,110001,110002,110003,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsiii.val', 37, cfFree,
     'procedure H(a0: TCaRcrmsiii)',
     @CaF4414, cdCdecl,
@@ -102977,7 +102944,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW5);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rmsiii.const', 37, cfFree,
     'procedure H(const a0: TCaRcrmsiii)',
     @CaF4415, cdCdecl,
@@ -103006,7 +102973,7 @@ begin
     'sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsiii.val.p1', 37, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsiii; a2: Integer)',
     @CaF4419, cdCdecl,
@@ -103015,7 +102982,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsiii.val.p2', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsiii; a3: Integer)',
     @CaF4420, cdCdecl,
@@ -103031,7 +102998,7 @@ begin
     '101,102,151,sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsiii.val.p3', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsiii; a4: Integer)',
     @CaF4422, cdCdecl,
@@ -103047,7 +103014,7 @@ begin
     '101,102,103,151,sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsiii.val.p4', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsiii; a5: Integer)',
     @CaF4424, cdCdecl,
@@ -103063,7 +103030,7 @@ begin
     '101,102,103,104,151,sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmsiii.val.p6', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsiii; a7: Integer)',
     @CaF4426, cdCdecl,
@@ -103072,7 +103039,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsiii.val', 37, cfFree,
     'procedure H(a0: TCaRcrmsiii)',
     @CaF4427, cdStdCall,
@@ -103109,7 +103076,7 @@ begin
     'sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsiii.val.p1', 37, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsiii; a2: Integer)',
     @CaF4432, cdStdCall,
@@ -103118,7 +103085,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsiii.val.p2', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsiii; a3: Integer)',
     @CaF4433, cdStdCall,
@@ -103134,7 +103101,7 @@ begin
     '101,102,151,sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsiii.val.p3', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsiii; a4: Integer)',
     @CaF4435, cdStdCall,
@@ -103150,7 +103117,7 @@ begin
     '101,102,103,151,sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsiii.val.p4', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsiii; a5: Integer)',
     @CaF4437, cdStdCall,
@@ -103166,7 +103133,7 @@ begin
     '101,102,103,104,151,sb0,410001,410002,410003');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmsiii.val.p6', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsiii; a7: Integer)',
     @CaF4439, cdStdCall,
@@ -103174,7 +103141,7 @@ begin
     '101,102,103,104,105,106,sa0,110001,110002,110003,151');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsiii.val', 37, cfFree,
     'procedure H(a0: TCaRcrmsiii)',
     @CaF4440, cdSafeCall,
@@ -103205,7 +103172,7 @@ begin
     'var r: TCaRcrmsiii;  begin   r := H(); RS(r.f0); RI(r.f1); RI(r.f2); RI(r.f3); end.',
     'sb0,410001,410002,410003');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsiii.val.p1', 37, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmsiii; a2: Integer)',
     @CaF4445, cdSafeCall,
@@ -103214,7 +103181,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsiii.val.p2', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsiii; a3: Integer)',
     @CaF4446, cdSafeCall,
@@ -103229,7 +103196,7 @@ begin
     'var r: TCaRcrmsiii;  begin   r := H(101, 102, 151); RS(r.f0); RI(r.f1); RI(r.f2); RI(r.f3); end.',
     '101,102,151,sb0,410001,410002,410003');
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsiii.val.p3', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsiii; a4: Integer)',
     @CaF4448, cdSafeCall,
@@ -103241,7 +103208,7 @@ begin
     @CaF4449, cdSafeCall,
     'var r: TCaRcrmsiii;  begin   r := H(101, 102, 103, 151); RS(r.f0); RI(r.f1); RI(r.f2); RI(r.f3); end.',
     '101,102,103,151,sb0,410001,410002,410003');
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsiii.val.p4', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmsiii; a5: Integer)',
     @CaF4450, cdSafeCall,
@@ -103254,7 +103221,7 @@ begin
     'var r: TCaRcrmsiii;  begin   r := H(101, 102, 103, 104, 151); RS(r.f0); RI(r.f1); RI(r.f2); RI(r.f3); end.',
     '101,102,103,104,151,sb0,410001,410002,410003');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmsiii.val.p6', 37, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmsiii; a7: Integer)',
     @CaF4452, cdSafeCall,
@@ -104289,7 +104256,7 @@ begin
     '101,102,103,104,105,106,va0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmv.val', 40, cfFree,
     'procedure H(a0: TCaRcrmv)',
     @CaF4609, cdCdecl,
@@ -104298,7 +104265,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW5);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rmv.const', 40, cfFree,
     'procedure H(const a0: TCaRcrmv)',
     @CaF4610, cdCdecl,
@@ -104327,7 +104294,7 @@ begin
     'vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmv.val.p1', 40, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmv; a2: Integer)',
     @CaF4614, cdCdecl,
@@ -104336,7 +104303,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmv.val.p2', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmv; a3: Integer)',
     @CaF4615, cdCdecl,
@@ -104352,7 +104319,7 @@ begin
     '101,102,151,vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmv.val.p3', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmv; a4: Integer)',
     @CaF4617, cdCdecl,
@@ -104368,7 +104335,7 @@ begin
     '101,102,103,151,vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmv.val.p4', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmv; a5: Integer)',
     @CaF4619, cdCdecl,
@@ -104384,7 +104351,7 @@ begin
     '101,102,103,104,151,vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.cde.rmv.val.p6', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmv; a7: Integer)',
     @CaF4621, cdCdecl,
@@ -104393,7 +104360,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmv.val', 40, cfFree,
     'procedure H(a0: TCaRcrmv)',
     @CaF4622, cdStdCall,
@@ -104430,7 +104397,7 @@ begin
     'vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmv.val.p1', 40, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmv; a2: Integer)',
     @CaF4627, cdStdCall,
@@ -104439,7 +104406,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmv.val.p2', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmv; a3: Integer)',
     @CaF4628, cdStdCall,
@@ -104455,7 +104422,7 @@ begin
     '101,102,151,vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmv.val.p3', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmv; a4: Integer)',
     @CaF4630, cdStdCall,
@@ -104471,7 +104438,7 @@ begin
     '101,102,103,151,vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmv.val.p4', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmv; a5: Integer)',
     @CaF4632, cdStdCall,
@@ -104487,7 +104454,7 @@ begin
     '101,102,103,104,151,vb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S12}
+{$IFNDEF CA_S8}
   CaGo('free.std.rmv.val.p6', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmv; a7: Integer)',
     @CaF4634, cdStdCall,
@@ -104495,7 +104462,7 @@ begin
     '101,102,103,104,105,106,va0,151');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmv.val', 40, cfFree,
     'procedure H(a0: TCaRcrmv)',
     @CaF4635, cdSafeCall,
@@ -104523,7 +104490,7 @@ begin
     'var r: TCaRcrmv;  begin   r := H(); RS(r.f0); end.',
     'vb0');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmv.val.p1', 40, cfFree,
     'procedure H(a0: Integer; a1: TCaRcrmv; a2: Integer)',
     @CaF4640, cdSafeCall,
@@ -104535,7 +104502,7 @@ end;
 procedure CaB_gen_4640;
 begin
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmv.val.p2', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmv; a3: Integer)',
     @CaF4641, cdSafeCall,
@@ -104550,7 +104517,7 @@ begin
     'var r: TCaRcrmv;  begin   r := H(101, 102, 151); RS(r.f0); end.',
     '101,102,151,vb0');
 {$ENDIF}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmv.val.p3', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmv; a4: Integer)',
     @CaF4643, cdSafeCall,
@@ -104562,7 +104529,7 @@ begin
     @CaF4644, cdSafeCall,
     'var r: TCaRcrmv;  begin   r := H(101, 102, 103, 151); RS(r.f0); end.',
     '101,102,103,151,vb0');
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmv.val.p4', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrmv; a5: Integer)',
     @CaF4645, cdSafeCall,
@@ -104575,7 +104542,7 @@ begin
     'var r: TCaRcrmv;  begin   r := H(101, 102, 103, 104, 151); RS(r.f0); end.',
     '101,102,103,104,151,vb0');
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S13}
+{$IFNDEF CA_S7}
   CaGo('free.saf.rmv.val.p6', 40, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrmv; a7: Integer)',
     @CaF4647, cdSafeCall,
@@ -106046,7 +106013,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rpi.const', 44, cfFree,
     'procedure H(const a0: TCaRcrpi)',
     @CaF4870, cdCdecl,
@@ -106142,8 +106108,7 @@ begin
     'pa0,110001');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.rpi.const', 44, cfFree,
     'procedure H(const a0: TCaRcrpi)',
     @CaF4883, cdStdCall,
@@ -106234,7 +106199,6 @@ begin
     'var v0: TCaRcrpi;  begin  v0.f0 := ''pa0''; v0.f1 := 110001; H(v0);  end.',
     'pa0,110001');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.rpi.const', 44, cfFree,
     'procedure H(const a0: TCaRcrpi)',
     @CaF4896, cdSafeCall,
@@ -111925,7 +111889,7 @@ begin
     @CaF5756, cdRegister,
     'var v0: TCaArams1;  begin   H(v0); RS(v0[0]); end.',
     'sb0');
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ams1.ret', 58, cfFree,
     'function H: TCaArams1',
     @CaF5757, cdRegister,
@@ -111946,7 +111910,7 @@ begin
     '101,102,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ams1.ret.p2', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArams1',
     @CaF5760, cdRegister,
@@ -111961,7 +111925,7 @@ begin
     @CaF5761, cdRegister,
     'var v3: TCaArams1;  begin  v3[0] := ''sa0''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,sa0,151');
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ams1.ret.p3', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArams1',
     @CaF5762, cdRegister,
@@ -111972,7 +111936,7 @@ begin
     @CaF5763, cdRegister,
     'var v4: TCaArams1;  begin  v4[0] := ''sa0''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,sa0,151');
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ams1.ret.p4', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArams1',
     @CaF5764, cdRegister,
@@ -112014,7 +111978,7 @@ begin
     'sb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ams1.ret', 58, cfFree,
     'function H: TCaArams1',
     @CaF5770, cdPascal,
@@ -112036,7 +112000,7 @@ begin
     '101,102,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ams1.ret.p2', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArams1',
     @CaF5773, cdPascal,
@@ -112051,7 +112015,7 @@ begin
     '101,102,103,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ams1.ret.p3', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArams1',
     @CaF5775, cdPascal,
@@ -112066,7 +112030,7 @@ begin
     '101,102,103,104,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ams1.ret.p4', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArams1',
     @CaF5777, cdPascal,
@@ -112109,7 +112073,7 @@ begin
     'sb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ams1.ret', 58, cfFree,
     'function H: TCaArams1',
     @CaF5783, cdCdecl,
@@ -112131,7 +112095,7 @@ begin
     '101,102,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ams1.ret.p2', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArams1',
     @CaF5786, cdCdecl,
@@ -112146,7 +112110,7 @@ begin
     '101,102,103,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ams1.ret.p3', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArams1',
     @CaF5788, cdCdecl,
@@ -112161,7 +112125,7 @@ begin
     '101,102,103,104,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ams1.ret.p4', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArams1',
     @CaF5790, cdCdecl,
@@ -112204,7 +112168,7 @@ begin
     'sb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ams1.ret', 58, cfFree,
     'function H: TCaArams1',
     @CaF5796, cdStdCall,
@@ -112226,7 +112190,7 @@ begin
     '101,102,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ams1.ret.p2', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArams1',
     @CaF5799, cdStdCall,
@@ -112244,7 +112208,7 @@ end;
 procedure CaB_gen_5800;
 begin
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ams1.ret.p3', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArams1',
     @CaF5801, cdStdCall,
@@ -112259,7 +112223,7 @@ begin
     '101,102,103,104,sa0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ams1.ret.p4', 58, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArams1',
     @CaF5803, cdStdCall,
@@ -112791,7 +112755,7 @@ begin
     @CaF5886, cdRegister,
     'var v0: TCaArama1;  begin   H(v0); RA(v0[0]); end.',
     'a:tb0');
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ama1.ret', 60, cfFree,
     'function H: TCaArama1',
     @CaF5887, cdRegister,
@@ -112812,7 +112776,7 @@ begin
     '101,102,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ama1.ret.p2', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArama1',
     @CaF5890, cdRegister,
@@ -112824,7 +112788,7 @@ begin
     @CaF5891, cdRegister,
     'var v3: TCaArama1;  begin  v3[0] := ''ta0''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,a:ta0,151');
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ama1.ret.p3', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArama1',
     @CaF5892, cdRegister,
@@ -112835,7 +112799,7 @@ begin
     @CaF5893, cdRegister,
     'var v4: TCaArama1;  begin  v4[0] := ''ta0''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,a:ta0,151');
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.reg.ama1.ret.p4', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArama1',
     @CaF5894, cdRegister,
@@ -112877,7 +112841,7 @@ begin
     'a:tb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ama1.ret', 60, cfFree,
     'function H: TCaArama1',
     @CaF5900, cdPascal,
@@ -112899,7 +112863,7 @@ begin
     '101,102,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ama1.ret.p2', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArama1',
     @CaF5903, cdPascal,
@@ -112914,7 +112878,7 @@ begin
     '101,102,103,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ama1.ret.p3', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArama1',
     @CaF5905, cdPascal,
@@ -112929,7 +112893,7 @@ begin
     '101,102,103,104,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.pas.ama1.ret.p4', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArama1',
     @CaF5907, cdPascal,
@@ -112972,7 +112936,7 @@ begin
     'a:tb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ama1.ret', 60, cfFree,
     'function H: TCaArama1',
     @CaF5913, cdCdecl,
@@ -112994,7 +112958,7 @@ begin
     '101,102,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ama1.ret.p2', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArama1',
     @CaF5916, cdCdecl,
@@ -113009,7 +112973,7 @@ begin
     '101,102,103,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ama1.ret.p3', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArama1',
     @CaF5918, cdCdecl,
@@ -113024,7 +112988,7 @@ begin
     '101,102,103,104,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.cde.ama1.ret.p4', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArama1',
     @CaF5920, cdCdecl,
@@ -113070,7 +113034,7 @@ begin
     'a:tb0');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ama1.ret', 60, cfFree,
     'function H: TCaArama1',
     @CaF5926, cdStdCall,
@@ -113092,7 +113056,7 @@ begin
     '101,102,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ama1.ret.p2', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArama1',
     @CaF5929, cdStdCall,
@@ -113107,7 +113071,7 @@ begin
     '101,102,103,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ama1.ret.p3', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArama1',
     @CaF5931, cdStdCall,
@@ -113122,7 +113086,7 @@ begin
     '101,102,103,104,a:ta0,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S14}CaK(CaW6);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW5);{$ENDIF}
   CaGo('free.std.ama1.ret.p4', 60, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArama1',
     @CaF5933, cdStdCall,
@@ -115209,7 +115173,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rnest.const', 65, cfFree,
     'procedure H(const a0: TCaRnest)',
     @CaF6235, cdCdecl,
@@ -115313,8 +115276,7 @@ begin
     '110000,12,13');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.rnest.const', 65, cfFree,
     'procedure H(const a0: TCaRnest)',
     @CaF6248, cdStdCall,
@@ -115405,7 +115367,6 @@ begin
     'var v0: TCaRnest;  begin  v0.n.f0 := 110000; v0.n.f1 := 12; v0.x := 13; H(v0);  end.',
     '110000,12,13');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.rnest.const', 65, cfFree,
     'procedure H(const a0: TCaRnest)',
     @CaF6261, cdSafeCall,
@@ -115653,7 +115614,6 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.cde.rarr.const', 66, cfFree,
     'procedure H(const a0: TCaRarr)',
     @CaF6300, cdCdecl,
@@ -115747,8 +115707,7 @@ begin
     '11,12,13,14,pa4,pa5');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFNDEF CA_S3}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
+{$IFNDEF CA_S8}
   CaGo('free.std.rarr.const', 66, cfFree,
     'procedure H(const a0: TCaRarr)',
     @CaF6313, cdStdCall,
@@ -115843,7 +115802,6 @@ begin
     'var v0: TCaRarr;  begin  v0.b := 11; v0.a[0] := 12; v0.a[1] := 13; v0.a[2] := 14; v0.p[0] := ''pa4''; v0.p[1] := ''pa5''; H(v0);  end.',
     '11,12,13,14,pa4,pa5');
 {$IFNDEF CA_S7}
-{$IFDEF CA_S5}CaK(CaW4);{$ENDIF}
   CaGo('free.saf.rarr.const', 66, cfFree,
     'procedure H(const a0: TCaRarr)',
     @CaF6326, cdSafeCall,
@@ -122134,7 +122092,7 @@ begin
     @CaF7297, cdRegister,
     'var v0: TCaEvN;  begin   H(v0); v0(7); end.',
     '2007');
-{$IFDEF CA_S15}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.metn.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7298, cdRegister,
@@ -122155,7 +122113,7 @@ begin
     '101,102,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.metn.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7301, cdRegister,
@@ -122167,7 +122125,7 @@ begin
     @CaF7302, cdRegister,
     'var v3: TCaEvN;  begin  v3 := CaTinyA().OnA; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1007,151');
-{$IFDEF CA_S15}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.metn.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7303, cdRegister,
@@ -122178,7 +122136,7 @@ begin
     @CaF7304, cdRegister,
     'var v4: TCaEvN;  begin  v4 := CaTinyA().OnA; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1007,151');
-{$IFDEF CA_S15}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.metn.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7305, cdRegister,
@@ -122220,7 +122178,7 @@ begin
     '2007');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.metn.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7311, cdPascal,
@@ -122242,7 +122200,7 @@ begin
     '101,102,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.metn.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7314, cdPascal,
@@ -122257,7 +122215,7 @@ begin
     '101,102,103,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.metn.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7316, cdPascal,
@@ -122272,7 +122230,7 @@ begin
     '101,102,103,104,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.metn.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7318, cdPascal,
@@ -122318,7 +122276,7 @@ begin
     '2007');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.metn.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7324, cdCdecl,
@@ -122340,7 +122298,7 @@ begin
     '101,102,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.metn.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7327, cdCdecl,
@@ -122355,7 +122313,7 @@ begin
     '101,102,103,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.metn.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7329, cdCdecl,
@@ -122370,7 +122328,7 @@ begin
     '101,102,103,104,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.metn.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7331, cdCdecl,
@@ -122413,7 +122371,7 @@ begin
     '2007');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.metn.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7337, cdStdCall,
@@ -122435,7 +122393,7 @@ begin
     '101,102,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.metn.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7340, cdStdCall,
@@ -122450,7 +122408,7 @@ begin
     '101,102,103,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.metn.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7342, cdStdCall,
@@ -122465,7 +122423,7 @@ begin
     '101,102,103,104,1007,151');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.metn.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7344, cdStdCall,
@@ -122584,7 +122542,7 @@ begin
     '2007');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.mets.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7363, cdRegister,
@@ -122611,7 +122569,7 @@ begin
 {$ENDIF}
 {$IFDEF CA_HANDLER}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.mets.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7366, cdRegister,
@@ -122627,7 +122585,7 @@ begin
     '101,102,103,3007,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.mets.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7368, cdRegister,
@@ -122642,7 +122600,7 @@ begin
     '101,102,103,104,3007,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.reg.mets.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7370, cdRegister,
@@ -122696,7 +122654,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.mets.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7376, cdPascal,
@@ -122724,7 +122682,7 @@ begin
 {$ENDIF}
 {$IFDEF CA_HANDLER}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.mets.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7379, cdPascal,
@@ -122743,7 +122701,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.mets.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7381, cdPascal,
@@ -122762,7 +122720,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.pas.mets.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7383, cdPascal,
@@ -122817,7 +122775,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.mets.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7389, cdCdecl,
@@ -122845,7 +122803,7 @@ begin
 {$ENDIF}
 {$IFDEF CA_HANDLER}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.mets.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7392, cdCdecl,
@@ -122864,7 +122822,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.mets.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7394, cdCdecl,
@@ -122883,7 +122841,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.cde.mets.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7396, cdCdecl,
@@ -122941,7 +122899,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.mets.ret', 78, cfFree,
     'function H: TCaEvN',
     @CaF7402, cdStdCall,
@@ -122969,7 +122927,7 @@ begin
 {$ENDIF}
 {$IFDEF CA_HANDLER}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.mets.ret.p2', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaEvN',
     @CaF7405, cdStdCall,
@@ -122988,7 +122946,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.mets.ret.p3', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaEvN',
     @CaF7407, cdStdCall,
@@ -123007,7 +122965,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW7);{$ENDIF}
+{$IFDEF CA_S2}CaK(CaW6);{$ENDIF}
   CaGo('free.std.mets.ret.p4', 78, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaEvN',
     @CaF7409, cdStdCall,
@@ -133582,7 +133540,7 @@ begin
     @CaF8953, cdRegister,
     'var v0: TCaArai2;  begin  v0[0] := 5; v0[1] := 6; H(v0);  end.',
     '1,5,6');
-{$IFDEF CA_S16}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW7);{$ENDIF}
   CaGo('open.reg.static.var', 54, cfFree,
     'procedure H(var a0: array of Integer)',
     @CaF8954, cdRegister,
@@ -133603,7 +133561,7 @@ begin
     '1,5,6');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S17}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW7);{$ENDIF}
   CaGo('open.pas.static.var', 54, cfFree,
     'procedure H(var a0: array of Integer)',
     @CaF8957, cdPascal,
@@ -133630,7 +133588,7 @@ begin
 {$ENDIF}
 {$IFNDEF CA_FPC64}
 {$IFNDEF FPC}
-{$IFDEF CA_S18}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW7);{$ENDIF}
   CaGo('open.cde.static.var', 54, cfFree,
     'procedure H(var a0: array of Integer)',
     @CaF8960, cdCdecl,
@@ -133656,7 +133614,7 @@ begin
     '1,5,6');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S17}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW7);{$ENDIF}
   CaGo('open.std.static.var', 54, cfFree,
     'procedure H(var a0: array of Integer)',
     @CaF8963, cdStdCall,
@@ -133673,7 +133631,7 @@ begin
     @CaF8965, cdSafeCall,
     'var v0: TCaArai2;  begin  v0[0] := 5; v0[1] := 6; H(v0);  end.',
     '1,5,6');
-{$IFDEF CA_S16}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW7);{$ENDIF}
   CaGo('open.saf.static.var', 54, cfFree,
     'procedure H(var a0: array of Integer)',
     @CaF8966, cdSafeCall,
@@ -133788,7 +133746,7 @@ begin
     @CaF8981, cdSafeCall,
     'begin   H([1], [2, 3]);  end.',
     '0,i:1,1,i:2,i:3');
-{$IFDEF CA_S19}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.reg.p70', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Integ' +
     'er; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Int' +
@@ -133802,7 +133760,7 @@ begin
     '101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,' +
     '146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170');
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S19}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.pas.p70', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Integ' +
     'er; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Int' +
@@ -133817,7 +133775,7 @@ begin
     '146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S19}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.cde.p70', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Integ' +
     'er; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Int' +
@@ -133832,7 +133790,7 @@ begin
     '146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170');
 {$ENDIF}
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S19}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.std.p70', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Integ' +
     'er; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Int' +
@@ -133846,7 +133804,7 @@ begin
     '101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,' +
     '146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170');
 {$ENDIF}
-{$IFDEF CA_S19}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.saf.p70', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Integ' +
     'er; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Int' +
@@ -133920,7 +133878,7 @@ begin
     '135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160);  end.',
     '101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,' +
     '146,147,148,149,150,151,152,153,154,155,156,157,158,159,160');
-{$IFDEF CA_S19}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.reg.p70.rets', 1, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Intege' +
     'r; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Inte' +
@@ -133935,7 +133893,7 @@ begin
     '101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,' +
     '146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,beta');
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S19}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.std.p70.rets', 1, cfFree,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Intege' +
     'r; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Inte' +
@@ -134280,33 +134238,33 @@ begin
     @CaF9053, cdSafeCall,
     'var e0: Currency;  begin e0 := 12345.6789; H([e0]);  end.',
     '0,y:12345.6789');
-{$IFDEF CA_S16}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('aoc.reg.bool', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9054, cdRegister,
     'var e0: Boolean;  begin e0 := True; H([e0]);  end.',
     '0,b:T');
-{$IFDEF CA_S16}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('aoc.pas.bool', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9055, cdPascal,
     'var e0: Boolean;  begin e0 := True; H([e0]);  end.',
     '0,b:T');
 {$IFNDEF FPC}
-{$IFDEF CA_S18}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('aoc.cde.bool', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9056, cdCdecl,
     'var e0: Boolean;  begin e0 := True; H([e0]);  end.',
     '0,b:T');
 {$ENDIF}
-{$IFDEF CA_S16}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('aoc.std.bool', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9057, cdStdCall,
     'var e0: Boolean;  begin e0 := True; H([e0]);  end.',
     '0,b:T');
-{$IFDEF CA_S16}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('aoc.saf.bool', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9058, cdSafeCall,
@@ -134929,14 +134887,14 @@ begin
     'var e0: UnicodeString;  begin e0 := ''eta''; H([e0]);  end.',
     '0,w:eta');
 {$ENDIF}
-{$IFDEF CA_S16}CaK(CaW11);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW10);{$ENDIF}
   CaGo('aoc.reg.nil', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9154, cdRegister,
     'begin   H([nil]);  end.',
     '0,P:nil');
 {$IFNDEF CA_FPC64}
-{$IFDEF CA_S17}CaK(CaW11);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
   CaGo('aoc.std.nil', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9155, cdStdCall,

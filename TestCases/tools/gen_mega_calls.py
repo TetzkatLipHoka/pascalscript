@@ -585,8 +585,8 @@ W_OPENCH = 'BUG: a var parameter array of Char or PChar is declared as array of 
 W_RTTI = ('BUG: InvokeCall.inc passes every record and static array as a pointer: one the routine takes by value (1 to 4 bytes, Win64 1, 2, 4, and every size under cdecl, stdcall, '
           'safecall) reads the pointer as its data')
 W_ROPEN = 'BUG: InvokeCall.inc has no arm for an open array of AnsiString: refused with erCouldNotCallProc'
-W_CONST = 'LIMIT: the compiler keeps no const flag: x86.inc pushes an unmanaged record above 4 bytes by value under cdecl, stdcall, safecall, where a const one goes by reference'
-W_MGD = 'LIMIT: x86.inc passes a managed record above 4 bytes as a pointer, also under cdecl, stdcall, safecall, where only a const parameter takes one'
+W_CONST = 'LIMIT: the compiler keeps no const flag: an unmanaged record above 4 bytes is pushed by value under cdecl, stdcall, safecall, where a const one goes by reference'
+W_MGD = 'LIMIT: a managed record above 4 bytes goes as a pointer, also under cdecl, stdcall, safecall, where only a const parameter takes one'
 W_VAR = 'LIMIT: the compiler keeps no const flag: under cdecl, stdcall, safecall a Variant by value is pushed whole, a const one goes by reference, each layer serves one of them'
 W_FPC64 = 'LIMIT: x64.inc passes every record and static array by reference on Free Pascal, where a value one of 1, 2, 4 or 8 bytes goes in a register, the stated gap there'
 W_FPC32C = 'LIMIT: x86.inc, Free Pascal: a const record or Variant goes by value under cdecl and stdcall, where the routine has it differently'
@@ -642,6 +642,8 @@ WHY = [  # (regex on the test name, the configurations it speaks of, reason): th
     (r'^mix\w*\.saf\.|^rnd\.saf\.|^dm\.saf|^cm\.saf|\.saf$', RTTI32, W_SAFEF),
     # by value and const
     (r'\.vari\.(val|const|lit)(\.|$)', ANY, W_VAR),
+    (in_mode(MGD_B, 'val'), RTTI32, W_MGD),
+    (in_mode(UNM_B, 'const'), RTTI32, W_CONST),
     (in_mode(ALLREC, 'val|const|lit'), RTTI, W_RTTI),
     (r'^prop\.\w+\.(' + ALLREC + r')$', RTTI, W_RTTI),
     (in_mode(MGD_B, 'val'), CL32D | FPC32, W_MGD),
@@ -670,9 +672,8 @@ def reason_of(name, tag):
 # Known failures that write through a wrong pointer or leave the stack wrong: measured to bring the program down on some
 # compilers, by chance not on others. They are left out wherever they fail, or a plain run could end in them.
 HAZARD = [(r'\.(r3|a3)\.(val|const)(\.|$)|^prop\.\w+\.(r3|a3)$', RTTI32),
-          (r'^(free|dm|cm)\.(std|saf|cde)\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.val|^iface\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.val\.(std|saf|cde)$', RTTI32),
           (r'\.(rmsb|rmbs|rmsi|rmsss|rmsiii|rmv)\.val(\.|$)', RTTI32 | CL32D | FPC32),
-          (r'\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.const(\.|$)', CL32D | FPC32),
+          (r'\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.const(\.|$)', RTTI32 | CL32D | FPC32),
           (r'\.(r3|rms|rma|rmw|a1|a2|a4|af1|ai1|aw2|ama1|ams1)\.ret\.p\d', CL32D | FPC32),
           (r'^(event|named)\.(rma|ama1)\.ret', ANY)]
 
