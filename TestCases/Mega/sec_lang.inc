@@ -79,11 +79,12 @@ begin
   { an event of a script routine holds a record the run time never frees, on purpose: native code can outlive the
     script (uPSRuntime PFree), so these would count as leaks; RN instead of RI: the object is reached from native code }
   GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; o.OnChange := @Changed; o.Add(''a''); o.Free; end.';
-  P('method event from a script routine', LangObserve, '1');
+  { Free Pascal has no handler for such a method on Win64: the run time refuses it }
+  P('method event from a script routine', LangObserve, {$IFDEF FPC}{$IFDEF CPUX64}'#R:erException'{$ELSE}'1'{$ENDIF}{$ELSE}'1'{$ENDIF});
   GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin end; begin o := TStringList.Create; RB(Assigned(o.OnChange)); o.OnChange := @Changed; RB(Assigned(o.OnChange)); o.OnChange := nil; RB(Assigned(o.OnChange)); o.Free; end.';
-  P('method event read back', LangObserve, 'F,T,F');
+  P('method event read back', LangObserve, {$IFDEF FPC}{$IFDEF CPUX64}'F#R:erException'{$ELSE}'F,T,F'{$ENDIF}{$ELSE}'F,T,F'{$ENDIF});
   GLangSrc := 'var o: TStringList; e: TNotifyEvent; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; e := @Changed; o.OnChange := e; o.Add(''a''); e(nil); o.Free; end.';
-  P('method event through a variable', LangObserve, '1,1');
+  P('method event through a variable', LangObserve, {$IFDEF FPC}{$IFDEF CPUX64}'#R:erException'{$ELSE}'1,1'{$ENDIF}{$ELSE}'1,1'{$ENDIF});
   { what fails here takes its compile state with it: P does not count that }
   GLangSrc := 'type TR = record a: Integer; end; function F(x: Integer): TR; begin Result.a := x + 1; end; begin RI(F(F(1).a).a); end.';
   K('BUG: a field of a function result as the argument of a call whose own result is read by field: EAccessViolation leaves the compiler');
@@ -826,7 +827,8 @@ begin
   {$ENDIF}
   T('AddType of an AnsiString', 'var x: X; begin x := ''a''; RA(x); end.', 'a:a');
   GLangKind := 11;
-  T('AddType of a Comp', 'begin end.', '#C:ecCustomError@1:1');
+  { in Free Pascal for Win64 a Comp is of the kind of an Int64 }
+  T('AddType of a Comp', 'begin end.', {$IFDEF FPC}{$IFDEF CPUX64}''{$ELSE}'#C:ecCustomError@1:1'{$ENDIF}{$ELSE}'#C:ecCustomError@1:1'{$ENDIF});
   GLangKind := 12;
   T('AddType of an interface', 'begin end.', '#C:ecCustomError@1:1');
   GLangKind := 0;
@@ -1771,28 +1773,28 @@ begin
   T('a method as a statement', 'var e: TExt; begin e := TExt.Make; e.Meth(1); RI(1); end.', '1');
   T('a method of a parameter', 'procedure P(x: TExt); begin RI(x.Meth(1)); end; begin P(TExt.Make); end.', '1001');
   T('a method of a result', 'function F: TExt; begin Result := TExt.Make; end; begin RI(F.Meth(1)); end.', '1001');
-  T('compare', 'var e, f: TExt; begin e := nil; f := nil; RB(e = f); RB(e <> f); end.', '?');
-  T('compare with nil', 'var e: TExt; begin e := nil; RB(e = nil); RB(nil = e); end.', '?');
-  T('cast', 'var e: TExt; begin e := TExt(e); RI(1); end.', '?');
-  T('cast from a class', 'var o: TObject; e: TExt; begin e := TExt(o); end.', '?');
-  T('with', 'var e: TExt; begin e := nil; with e do RI(Meth(1)); end.', '?');
-  T('unknown member', 'var e: TExt; begin e.Nothing; end.', '?');
-  T('member not callable', 'var e: TExt; begin e.NoCall; end.', '?');
-  T('no member', 'var e: TExt; begin e.; end.', '?');
-  T('member is a number', 'var e: TExt; begin e.1; end.', '?');
-  T('unknown class function', 'begin TExt.Nothing; end.', '?');
-  T('class function not callable', 'begin TExt.NoCall; end.', '?');
-  T('type alone', 'begin TExt; end.', '?');
-  T('type and something', 'begin TExt 1; end.', '?');
-  T('cast unclosed', 'var e: TExt; begin e := TExt(e; end.', '?');
-  T('cast of nothing', 'var e: TExt; begin e := TExt(); end.', '?');
-  T('cast of a number', 'var e: TExt; begin e := TExt(1); end.', '?');
-  T('method with a wrong argument', 'var e: TExt; begin e.Meth(''a''); end.', '?');
-  T('none: nil', 'var e: TExtNone; begin e := nil; end.', '?');
-  T('none: compare', 'var e, f: TExtNone; begin RB(e = f); end.', '?');
-  T('none: member', 'var e: TExtNone; begin e.Nothing; end.', '?');
-  T('none: class function', 'begin TExtNone.Nothing; end.', '?');
-  T('none: cast', 'var e: TExtNone; f: TExt; begin e := TExtNone(f); end.', '?');
+  T('compare', 'var e, f: TExt; begin e := nil; f := nil; RB(e = f); RB(e <> f); end.', 'T,F');
+  T('compare with nil', 'var e: TExt; begin e := nil; RB(e = nil); RB(nil = e); end.', '#C:ecTypeMismatch@1:40');
+  T('cast', 'var e: TExt; begin e := TExt(e); RI(1); end.', '1');
+  T('cast from a class', 'var o: TObject; e: TExt; begin e := TExt(o); end.', '#C:ecTypeMismatch@1:43');
+  T('with', 'var e: TExt; begin e := nil; with e do RI(Meth(1)); end.', '#C:ecClassTypeExpected@1:37');
+  T('unknown member', 'var e: TExt; begin e.Nothing; end.', '#C:ecUnknownIdentifier@1:22');
+  T('member not callable', 'var e: TExt; begin e.NoCall; end.', '#C:ecUnknownIdentifier@1:28');
+  T('no member', 'var e: TExt; begin e.; end.', '#C:ecIdentifierExpected@1:22');
+  T('member is a number', 'var e: TExt; begin e.1; end.', '#C:ecIdentifierExpected@1:22');
+  T('unknown class function', 'begin TExt.Nothing; end.', '#C:ecUnknownIdentifier@1:12');
+  T('class function not callable', 'begin TExt.NoCall; end.', '#C:ecUnknownIdentifier@1:12');
+  T('type alone', 'begin TExt; end.', '#C:ecPeriodExpected@1:11');
+  T('type and something', 'begin TExt 1; end.', '#C:ecPeriodExpected@1:12');
+  T('cast unclosed', 'var e: TExt; begin e := TExt(e; end.', '#C:ecCloseRoundExpected@1:31');
+  T('cast of nothing', 'var e: TExt; begin e := TExt(); end.', '#C:ecSyntaxError@1:30');
+  T('cast of a number', 'var e: TExt; begin e := TExt(1); end.', '#C:ecTypeMismatch@1:31');
+  T('method with a wrong argument', 'var e: TExt; begin e.Meth(''a''); end.', '#C:ecTypeMismatch@1:31');
+  T('none: nil', 'var e: TExtNone; begin e := nil; end.', '#C:ecTypeMismatch@1:32');
+  T('none: compare', 'var e, f: TExtNone; begin RB(e = f); end.', '#C:ecTypeMismatch@1:36');
+  T('none: member', 'var e: TExtNone; begin e.Nothing; end.', '#C:ecUnknownIdentifier@1:26');
+  T('none: class function', 'begin TExtNone.Nothing; end.', '#C:ecUnknownIdentifier@1:16');
+  T('none: cast', 'var e: TExtNone; f: TExt; begin e := TExtNone(f); end.', '#C:ecTypeMismatch@1:48');
 end;
 
 { ---- the parser, on its own ---------------------------------------------------------------------------------------- }

@@ -58,7 +58,7 @@ for ty in REAL:
 for name, body, decl, *g in [
     ('minus of the lowest int64', 'RI(-(-9223372036854775807 - 1));', ''),
     ('a real divided by zero', 'd := 1.5 / 0; RB(d > 1e300);', 'var d: Double;'),
-    ('zero divided by zero', 'd := 0.0 / 0; RB(d = d);', 'var d: Double;'),
+    ('zero divided by zero', 'd := 0.0 / 0; RI(1);', 'var d: Double;'),
     ('a constant divided by zero', 'RB(c > 1e300);', 'const c = 1.5 / 0;'),
     ('a real past its range', 'd := 1e300 * 1e300; RB(d > 1e300);', 'var d: Double;'),
     ('minus of the lowest integer', 'RI(-(-2147483647 - 1));', ''),

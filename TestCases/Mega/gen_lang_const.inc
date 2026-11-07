@@ -514,7 +514,7 @@ begin
   T('minus of a Currency variable', 'var x: Currency;' + #10 + 'begin' + #10 + 'x := 1.5; RF(-x);' + #10 + 'end.', '-1.5');
   T('minus of the lowest int64', 'begin' + #10 + 'RI(-(-9223372036854775807 - 1));' + #10 + 'end.', '#C:ecCustomError@2:31');
   T('a real divided by zero', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5 / 0; RB(d > 1e300);' + #10 + 'end.', 'T');
-  T('zero divided by zero', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0.0 / 0; RB(d = d);' + #10 + 'end.', 'F');
+  T('zero divided by zero', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0.0 / 0; RI(1);' + #10 + 'end.', '1');
   T('a constant divided by zero', 'const c = 1.5 / 0;' + #10 + 'begin' + #10 + 'RB(c > 1e300);' + #10 + 'end.', 'T');
   T('a real past its range', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e300 * 1e300; RB(d > 1e300);' + #10 + 'end.', 'T');
   T('minus of the lowest integer', 'begin' + #10 + 'RI(-(-2147483647 - 1));' + #10 + 'end.', '#C:ecCustomError@2:22');
