@@ -98,6 +98,8 @@ type
     FOnSourceLine: TOnSourceLine;
     FDebugEnabled: Boolean;
     FStepToLine: Cardinal;
+    { the run paused at this instruction, its source line reported: resumed, it runs }
+    FResuming: Boolean;
   protected
     
     procedure SourceChanged;
@@ -304,7 +306,7 @@ begin
   Name := FastUppercase( Name );
   for i := 0 to FGlobalVarNames.Count-1 do
     begin
-    if ( FGlobalVarNames[ i ] = Name ) then
+    if ( FastUppercase( FGlobalVarNames[ i ] ) = Name ) then
       begin
       result := FGlobalVars[i];
       break;
@@ -325,7 +327,7 @@ begin
   Name := FastUppercase( Name );
   for i := 0 to CurrentProcParams.Count-1 do
     begin
-    if ( CurrentProcParams[ i ] = Name ) then
+    if ( FastUppercase( CurrentProcParams[ i ] ) = Name ) then
       begin
       result := FStack[Cardinal(Longint(FCurrStackBase) - Longint(I) - 1)];
       break;
@@ -346,7 +348,7 @@ begin
   Name := FastUppercase( Name );
   for i := 0 to CurrentProcVars.Count-1 do
     begin
-    if ( CurrentProcVars[ i ] = Name ) then
+    if ( FastUppercase( CurrentProcVars[ i ] ) = Name ) then
       begin
       result := FStack[Cardinal(Longint(FCurrStackBase) + Longint(I) + 1)];
       break;
@@ -545,6 +547,7 @@ begin
             if Data[i] <> #1 then
             begin
               ClearDebug;
+              Result := 0;
               Exit;
             end;
             if cp + 4 - 1 > Length(data) then exit;
@@ -572,6 +575,7 @@ begin
         else
           begin
             ClearDebug;
+            Result := 0;
             Exit;
           end;
       end;
@@ -773,12 +777,14 @@ end;
 procedure TPSDebugExec.ClearDebug;
 begin
   inherited;
+  FResuming := False;
   FDebugMode := dmRun;
 end;
 
 function TPSDebugExec.LoadData(const s: TbtAnsiString): Boolean;
 begin
   Result := inherited LoadData(s);
+  FResuming := False;
   FDebugMode := dmRun;
 end;
 
@@ -802,7 +808,7 @@ begin
     if i < Longint(pt.Count) then
     begin
       r := pt[I];
-      if r^.Position = FCurrentPosition then
+      if (r^.Position = FCurrentPosition) and not FResuming then
       begin
         FCurrentSourcePos := r^.SourcePosition;
         FCurrentRow := r^.Row;
@@ -831,6 +837,7 @@ begin
       inherited Pause;
     end;
   end;
+  FResuming := FStatus = isPaused;
 end;
 
 
@@ -896,6 +903,7 @@ end;
 
 procedure TPSDebugExec.Stop;
 begin
+  FResuming := False;
   FDebugMode := dmRun;
   inherited Stop;
 end;

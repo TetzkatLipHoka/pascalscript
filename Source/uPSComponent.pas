@@ -607,6 +607,7 @@ begin
   FComp.AllowNoBegin := icAllowNoBegin in FCompOptions;
   FComp.AllowUnit := icAllowUnit in FCompOptions;
   FComp.AllowNoEnd := icAllowNoEnd in FCompOptions;
+  try
   if FUsePreProcessor then
   begin
     FPP.Clear;
@@ -620,7 +621,6 @@ begin
     Fpp.PreProcess(FMainFileName, dta);
     if FComp.Compile(dta) then
     begin
-      FCanAdd := False;
       if (not SuppressLoadData) and (not LoadExec) then
       begin
         Result := False;
@@ -633,13 +633,15 @@ begin
     FComp.OnTranslateLineInfo := nil;
     if FComp.Compile(FScript.Text) then
     begin
-      FCanAdd := False;
       if not LoadExec then
       begin
         Result := False;
       end else
         Result := True;
     end else Result := False;
+  end;
+  finally
+    FCanAdd := False;
   end;
 end;
 

@@ -752,9 +752,7 @@ begin
   PPT('error: not closed, nested', '{$IFDEF X}{$IFDEF Y}{$ENDIF}', '#E:Define not closed');
   PPT('error: unknown', 'a|{$FOO}', '#E:Unknown compiler directives in ''main'' at 2:1');
   PPT('error: unknown with an operand', '{$FOO BAR}', '#E:Unknown compiler directives in ''main'' at 1:1');
-  K('BUG: an unknown directive in a skipped block is refused where Delphi skips it, so {$IFDEF FPC}{$MODE DELPHI}{$ENDIF} does not preprocess: uPSPreProcessor.pas:1094');
   PPT('error: unknown in a skipped block passes', '{$IFDEF X}{$FOO}{$ENDIF}ok', 'ok');
-  K('BUG: an IF the preprocessor cannot read is refused in a skipped block too: uPSPreProcessor.pas:1074');
   PPT('error: unreadable IF in a skipped block passes', '{$IFDEF X}{$IF FOO BAR}{$ENDIF}{$ENDIF}ok', 'ok');
   PPT('error: unknown, paren form', '(*$FOO*)', '#E:Unknown compiler directives in ''main'' at 1:1');
   PPT('error: nothing after the dollar', '{$}', '#E:Unknown compiler directives in ''main'' at 1:1');
@@ -776,7 +774,6 @@ begin
   PPT('error: comment the text ends in passes', 'a{b', 'a{b');
   PPT('error: paren comment the text ends in passes', 'a(*b', 'a(*b');
   { IF: DEFINED and the operators }
-  K('BUG: {$IF DEFINED(X)} without another blank is refused as too few parameters: uPSPreProcessor.pas:877 counts blanks in the operand');
   PPT('if: DEFINED alone', '{$DEFINE X}{$IF DEFINED(X)}yes{$ENDIF}', 'yes');
   PPT('if: DEFINED with a blank before the parenthesis', '{$DEFINE X}{$IF DEFINED (X)}yes{$ENDIF}', 'yes');
   PPT('if: nothing', '{$IF}', '#E:Too less parameters in ''main'' at 1:1');
@@ -796,7 +793,6 @@ begin
   HP_Truth('if: blanks doubled', 'DEFINED(A)  AND  DEFINED(B)', 'FFFT');
   HP_Truth('if: names that hold an operator', 'DEFINED(A) AND NOT DEFINED(FOR)', 'FFTT');
   PPT('if: in off stays off, AND', '{$DEFINE A}{$DEFINE B}{$IFDEF N}{$IF DEFINED(A) AND DEFINED(B)}x{$ENDIF}{$ENDIF}y', 'y');
-  K('BUG: an OR term switches a condition on inside a skipped block: uPSPreProcessor.pas:921 ORs with the outer state instead of keeping it apart');
   PPT('if: in off stays off, OR', '{$DEFINE A}{$DEFINE B}{$IFDEF N}{$IF DEFINED(A) OR DEFINED(B)}x{$ENDIF}{$ENDIF}y', 'y');
   PPT('if: ELSE', '{$DEFINE A}{$IF DEFINED(N) AND DEFINED(A)}x{$ELSE}y{$ENDIF}', 'y');
   PPT('if: DEFINED without its parenthesis closed', '{$IF DEFINED(A AND B}', '#E:Invalid parameters in ''main'' at 1:1');
@@ -807,21 +803,15 @@ begin
   {$IFNDEF FPC}
   { COMPILERVERSION: Delphi's order, the constant on the left }
   ver := IntToStr(Trunc(CompilerVersion));
-  K('BUG: {$IF COMPILERVERSION >= n} compares n >= CompilerVersion, the operands swapped: uPSPreProcessor.pas:1055');
   PPT('compilerversion: >= 1', '{$IF COMPILERVERSION >= 1}yes{$ELSE}no{$ENDIF}', 'yes');
-  K('BUG: {$IF COMPILERVERSION <= n} compares n <= CompilerVersion, the operands swapped: uPSPreProcessor.pas:1057');
   PPT('compilerversion: <= 9999', '{$IF COMPILERVERSION <= 9999}yes{$ELSE}no{$ENDIF}', 'yes');
-  K('BUG: {$IF COMPILERVERSION > n} compares n > CompilerVersion, the operands swapped: uPSPreProcessor.pas:1061');
   PPT('compilerversion: > 1', '{$IF COMPILERVERSION > 1}yes{$ELSE}no{$ENDIF}', 'yes');
-  K('BUG: {$IF COMPILERVERSION < n} compares n < CompilerVersion, the operands swapped: uPSPreProcessor.pas:1059');
   PPT('compilerversion: < 9999', '{$IF COMPILERVERSION < 9999}yes{$ELSE}no{$ENDIF}', 'yes');
   PPT('compilerversion: = this', '{$IF COMPILERVERSION = ' + ver + '}yes{$ELSE}no{$ENDIF}', 'yes');
   PPT('compilerversion: = another', '{$IF COMPILERVERSION = 1}yes{$ELSE}no{$ENDIF}', 'no');
   PPT('compilerversion: no number', '{$IF COMPILERVERSION = x}yes{$ELSE}no{$ENDIF}', 'no');
   PPT('compilerversion: no operator', '{$IF COMPILERVERSION 1}yes{$ENDIF}', '#E:Invalid parameters in ''main'' at 1:1');
-  K('BUG: without another blank {$IF COMPILERVERSION>=1} is refused as too few parameters: uPSPreProcessor.pas:877');
   PPT('compilerversion: no blanks at all', '{$IF COMPILERVERSION>=1}yes{$ELSE}no{$ENDIF}', 'yes');
-  K('BUG: the version condition ignores a skipped block around it: uPSPreProcessor.pas:1062 sets DoWrite without the outer state');
   PPT('compilerversion: in off stays off', '{$IFDEF N}{$IF COMPILERVERSION = ' + ver + '}x{$ENDIF}{$ENDIF}y', 'y');
   {$ENDIF}
   { what is blanked for compatibility }
@@ -829,12 +819,11 @@ begin
     PPT('dummy: ' + Dummies[i], 'a{$' + Dummies[i] + ' ON}b', 'a b');
   { what the engine defines by itself }
   {$IFDEF MSWINDOWS}
-  {$IFNDEF FPC}
-  K('BUG: PreProcess replaces the predefined symbols with the host''s Defines (Assign): uPSPreProcessor.pas:1135, so doAddStdPredefines is lost');
-  {$ENDIF}
   PPT('predefined: MSWINDOWS', '{$IFDEF MSWINDOWS}yes{$ELSE}no{$ENDIF}', 'yes');
-  {$IFNDEF FPC}
-  K('BUG: PreProcess replaces the predefined symbols with the host''s Defines (Assign): uPSPreProcessor.pas:1135, so doAddStdPredefines is lost');
+  {$IFDEF WIN64}
+  PPT('predefined: WIN64, not WIN32', '{$IFDEF WIN64}64{$ENDIF}{$IFDEF WIN32}32{$ENDIF}', '64');
+  {$ELSE}
+  PPT('predefined: WIN32, not WIN64', '{$IFDEF WIN64}64{$ENDIF}{$IFDEF WIN32}32{$ENDIF}', '32');
   {$ENDIF}
   PPT('predefined: VER', '{$IFDEF VER' + IntToStr(PSCurrentBuildNo) + '}yes{$ELSE}no{$ENDIF}', 'yes');
   {$ENDIF}
@@ -844,9 +833,6 @@ begin
   PPT('defines: UNDEF of the host''s', '{$UNDEF HOSTA}{$IFDEF HOSTA}a{$ELSE}b{$ENDIF}', 'b');
   HP_Defs := '';
   P('defines: Defines takes a copy, to itself too', HP_DefinesCopy, '1,yes');
-  {$IFDEF FPC}
-  K('BUG: on FPC PreProcess adds the host''s Defines to what the run before left (AddStrings), so a DEFINE of one run holds in the next: uPSPreProcessor.pas:1133');
-  {$ENDIF}
   P('run: the next run starts anew', HP_SecondRun, 'gone');
   P('run: Clear', HP_ClearKeeps, 'a,0,0,,main,b d');
   P('run: properties', HP_Props, '20,3,T,T,T,T,F,T,F,F');

@@ -695,6 +695,9 @@ type
     { the runs RunProc began, still going: a Stop in one of them leaves the
       stack below it to whatever began the run }
     FNestedRuns: Longint;
+    { an exception no frame took ended the run at the top: its state stays for a
+      host to look at, but nothing can resume behind the fault }
+    FEndedOnError: Boolean;
     FOnException: TPSOnException;
     function ReadData(var Data; Len: Cardinal): Boolean;
     function ReadLong(var b: Cardinal): Boolean;
@@ -3331,6 +3334,16 @@ var
     ExEx := ENoError;
   end;
 
+  procedure EndRun;
+  begin
+    { a Stop made before the exception stands }
+    if FStatus = isRunning then
+    begin
+      FStatus := isPaused;
+      FEndedOnError := FNestedRuns = 0;
+    end;
+  end;
+
 begin
   ExProc := proc;
   ExPos := Position;
@@ -3361,9 +3374,7 @@ begin
       FExceptionStack.DeleteLast;
 
       FCurrStackBase := InvalidVal;
-      { a Stop made before the exception stands }
-      if FStatus = isRunning then
-        FStatus := isPaused;
+      EndRun;
       exit;
     end;
     FCurrProc := pp.CurrProc;
@@ -3403,9 +3414,7 @@ begin
     pp.Free;
     FExceptionStack.DeleteLast;
   end;
-  { a Stop made before the exception stands }
-  if FStatus = isRunning then
-    FStatus := isPaused;
+  EndRun;
 end;
 
 procedure TPSExec.ResumeUnwinding;
@@ -10189,7 +10198,8 @@ begin
   { the handler is called from a local: for the field, Delphi 10 Seattle's Win64
     compiler reads Self from a stack slot it never writes }
   lOnException := FOnException;
-  if @lOnException <> nil then
+  { erNoError clears the state, nothing was raised }
+  if (@lOnException <> nil) and (Ec <> erNoError) then
     lOnException({Sender:}Self, {ExError:}Ec, {ExParam:}sParam, {ExObject:}ExObject, {ProcNo:}C, {Position:}FCurrentPosition);
   ExceptionProc({proc:}C, {Position:}FCurrentPosition, {Ex:}EC, {S:}sParam, {NewObject:}ExObject);
 end;
@@ -10379,6 +10389,16 @@ begin
 {$IFDEF LOG}
   ODS_stack(Fstack);
 {$ENDIF}
+  if FEndedOnError and (FNestedRuns = 0) then
+  begin
+    FEndedOnError := False;
+    if FStatus = isPaused then
+    begin
+      FStatus := isLoaded;
+      FStack.Clear;
+      FTempVars.Clear;
+    end;
+  end;
   if FStatus = isLoaded then
   begin
     for i := FExceptionStack.Count -1 downto 0 do

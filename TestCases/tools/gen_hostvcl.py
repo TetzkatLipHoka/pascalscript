@@ -302,7 +302,6 @@ GUARD = {
     'TControl.StyleElements': 'HOSTXE2UP', 'TControl.StyleName': 'HOST11UP',
 }
 DROPPED = 'BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: '
-EV_DIALOG = 'BUG: uPSI_Dialogs binds event properties with RegisterPropertyHelper where the run time needs RegisterEventPropertyHelper: a script assigns them, reading one back stops with erCouldNotCallProc, uPSI_Dialogs.pas:884'
 KNOWN = {
     'TForm.TileMode': DROPPED + 'TTileMode, uPSC_forms.pas:160',
     'TForm.Icon': DROPPED + 'TIcon, uPSC_forms.pas:178',
@@ -325,11 +324,6 @@ KNOWN['TDragObject.DragTargetPos'] = POINT64
 KNOWN['TFindDialog.Position'] = POINT64
 KNOWN['TControl.ClientToScreen, ScreenToClient'] = POINT64
 KNOWN['TCustomListBox.ItemAtPos, ItemRect'] = POINT64
-for _k in ('TFindDialog.OnFind', 'TPageSetupDialog.BeforePaint', 'TPageSetupDialog.OnDrawFullPage', 'TPageSetupDialog.OnDrawMinMargin',
-           'TPageSetupDialog.OnDrawMargin', 'TPageSetupDialog.OnDrawGreekText', 'TPageSetupDialog.OnDrawEnvStamp', 'TPageSetupDialog.OnDrawRetAddress',
-           'TFontDialog.OnApply', 'TOpenDialog.OnCanClose', 'TOpenDialog.OnFolderChange', 'TOpenDialog.OnSelectionChange', 'TOpenDialog.OnTypeChange',
-           'TCommonDialog.OnClose', 'TCommonDialog.OnShow'):
-    KNOWN[_k] = EV_DIALOG
 
 # the methods: class, name of the test, statements (| separates extra declarations), guard
 METHODS = [
@@ -782,16 +776,6 @@ REG_DECLARED = ["var o: TRegistry; begin RB(o.LoadKey('a', 'b')); end.", "var o:
                 "var o: TRegistry; begin RB(o.RestoreKey('a', 'b')); end.", "var o: TRegistry; begin RB(o.ReplaceKey('a', 'b', 'c')); end.", "var o: TRegistry; begin RB(o.RegistryConnect('a')); end."]
 
 
-INI_ABSTRACT = ('ReadString', 'WriteString', 'ReadSection', 'EraseSection', 'DeleteKey', 'UpdateFile')
-
-
-def ini_known(st):
-    if any('o.' + m in st for m in INI_ABSTRACT):
-        return ('BUG: uPSI_IniFiles has the virtual abstract methods of TCustomIniFile commented out at run time, so a script calling '
-                'ReadString, WriteString, ReadSection, ReadSections, ReadSectionValues, EraseSection, DeleteKey or UpdateFile does not load: erCannotImport, uPSI_IniFiles.pas:242')
-    return None
-
-
 CLASSES = [
     # TStrings
     ('TStrings', 'Add, Delete, Clear, Count', "o.Add('a'); o.Add('b'); RI(o.Count); o.Delete(0); RS(o[0]); o.Clear; RI(o.Count);"),
@@ -881,10 +865,7 @@ def add_classes(g):
         g.script_only(name, src, want)
 
 
-CLASS_KNOWN = {
-    'TComponent: ClassName': 'BUG: uPSC_std declares TObject.ClassName and uPSR_std binds it to nothing, so a script calling it does not load: erCannotImport, uPSR_std.pas:21',
-    'TComponent: Destroy': 'BUG: uPSC_std declares TObject.Destroy and uPSR_std binds it to nothing, so a script calling it does not load: erCannotImport, uPSR_std.pas:21',
-}
+CLASS_KNOWN = {}
 
 
 def add_ini(g):
@@ -895,11 +876,11 @@ def add_ini(g):
         setup = f"HVDel('a.ini'); o := {con}.Create(HVTemp('a.ini'));"
         for title, body in INI_SHARED:
             st, x = (body.rsplit('|', 1) + [''])[:2]
-            g.both(f'{cls}: {title}', f'o: {cls}; {x}', f'o: {con}; {x}', setup, st, "o.Free; HVDel('a.ini');", False, known=ini_known(st))
+            g.both(f'{cls}: {title}', f'o: {cls}; {x}', f'o: {con}; {x}', setup, st, "o.Free; HVDel('a.ini');", False)
     setup = "HVDel('a.ini'); HVDel('b.ini'); o := TMemIniFile.Create(HVTemp('a.ini'));"
     for title, body in INI_MEM:
         st, x = (body.rsplit('|', 1) + [''])[:2]
-        g.both(f'TMemIniFile: {title}', f'o: TMemIniFile; {x}', f'o: TMemIniFile; {x}', setup, st, "o.Free; HVDel('a.ini'); HVDel('b.ini');", False, known=ini_known(st))
+        g.both(f'TMemIniFile: {title}', f'o: TMemIniFile; {x}', f'o: TMemIniFile; {x}', setup, st, "o.Free; HVDel('a.ini'); HVDel('b.ini');", False)
     for title, ds, dd, setup, st, down in OTHER_INI:
         g.both(title, ds, dd, setup, st, down, False)
     g.tests.append(dict(kind='SECTION', name='hostreg'))
@@ -908,7 +889,7 @@ def add_ini(g):
         g.both(f'TRegistry: {title}', f'o: TRegistry; {x}', f'o: TRegistry; {x}', REG_SETUP, st, REG_DOWN, False, known=REG_KNOWN.get(title))
     for title, ds, dd, setup, st, down in REG_OTHER:
         st, x = (st.rsplit('|', 1) + [''])[:2]
-        g.both(title, f'{ds} {x}', f'{dd} {x}', setup, st, down, False, known=ini_known(st) if title.startswith('TRegistryIniFile') else None)
+        g.both(title, f'{ds} {x}', f'{dd} {x}', setup, st, down, False)
     for i, src in enumerate(REG_DECLARED):
         g.compile_only.append((f'hostreg: declared {i}', src, None))
     g.tests.append(dict(kind='SECTION', name='hostdlg'))
@@ -917,11 +898,7 @@ def add_ini(g):
 
 
 MSGDLG = 'BUG: @CreateMessageDialog binds an overload of five parameters from Delphi 10.4 on while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847'
-REG_KNOWN = {
-    'the root key constants': 'BUG: on Delphi 7 the constant HKEY_CURRENT_USER mismatches the type HKEY the import declares for RootKey: ecTypeMismatch, uPSI_Registry.pas:157',
-    'values': 'BUG: the script declares TRegDataInfo unaligned, RegData at 0 and DataSize at 1, while Delphi aligns DataSize at 4: the script reads the wrong bytes and Delphi writes past its record, uPSI_Registry.pas:172',
-    'binary data': 'BUG: ReadBinaryData and WriteBinaryData are declared with var BufSize where Delphi takes it by value, so the routine gets an address as the size: uPSI_Registry.pas:120,136',
-}
+REG_KNOWN = {}
 
 
 def add_event(g, cls, prop, typ, sig, con, setup, form, teardown, extra, guard):
@@ -955,19 +932,6 @@ def add_event(g, cls, prop, typ, sig, con, setup, form, teardown, extra, guard):
     if typ.upper() == 'TNOTIFYEVENT' and rtti:
         want += ',fired'
     g.script_only(key, src, want, guard=guard, known=KNOWN.get(key))
-    if KNOWN.get(key) == EV_DIALOG:
-        # what works of it: assigned, held, fired
-        body = f"o.{p} := @H; RB(HVEv(o, '{p}')); o.{p} := nil; RB(HVEv(o, '{p}'));"
-        want = 'T,F'
-        if typ.upper() == 'TNOTIFYEVENT':
-            body += f" o.{p} := @H; HVFire(o, '{p}'); o.{p} := nil;"
-            want += ',fired'
-        inner = setup + '\n' + body + ('\n' + teardown if teardown else '')
-        if form:
-            src = decl + h + "begin\n  f := TForm.CreateNew(nil, 0);\n" + inner + "\n  f.Free;\nend."
-        else:
-            src = decl + h + "begin\n" + inner + "\nend."
-        g.script_only(key + ' assigned', src, want, guard=guard)
 
 
 # ---------- uPSC_DB ----------
@@ -1439,7 +1403,6 @@ KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog withou
                  'PChar(s) of a string that begins with #0': '!HOST2009UP',
                  "PChar(s): a host writes to the script's string": '!HOST2009UP',
                  'TControl.GetTextBuf()': '!HOST2009UP', 'TCustomEdit.GetSelTextBuf()': '!HOST2009UP',
-                 'TRegistry: the root key constants': 'HOST_HKEYCONST',
                  'TDragObject.DragPos': 'HOST_POINT64', 'TDragObject.DragTargetPos': 'HOST_POINT64', 'TFindDialog.Position': 'HOST_POINT64',
                  'TControl.ClientToScreen, ScreenToClient()': 'HOST_POINT64', 'TCustomListBox.ItemAtPos, ItemRect()': 'HOST_POINT64'}
 

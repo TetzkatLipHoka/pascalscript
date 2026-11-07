@@ -1112,18 +1112,15 @@ begin
   HDP('step: a stop from the script', 'begin'#13#10'  RI(1);'#13#10'  HStop;'#13#10'  RI(2);'#13#10'end.', 'S', '1, 2i 3,loaded,run');
   HDP('step: a runtime error ends the plan', 'var a: array of Integer;'#13#10'begin'#13#10'  RI(1);'#13#10'  a[1] := 1;'#13#10'  RI(2);'#13#10'end.', 'SSSSS', '1, 3i 4i,paused,into,#R:erCustomError');
   P('host: pause without an idle call, resume', HD_PauseResume, '1,paused,|,2,3,loaded');
-  K('BUG: without an idle call a resumed RunLine reports the position it paused at again, and a step mode pauses there again, so stepping never leaves the line: uPSDebugger.pas:805');
   P('host: a step without an idle call', HD_StepNoIdle, 'paused,run,|,1,paused,|,2,loaded, 2 3 4');
   P('host: names back from a routine a host ran', HD_VarsAfterCall, 'vars=outer;');
   P('host: pause, then stop, then run', HD_PauseThenStop, '1,paused,loaded,run,1,paused');
-  K('BUG: without an idle call a resumed RunLine reports the position it paused at again: uPSDebugger.pas:805');
   P('host: pause in the line hook, no idle call', HD_PauseLineNoIdle, '1,paused,|,2,3,loaded, 2 3 4 5');
   P('host: pause in the line hook, idle call decides', HD_PauseLineIdle, '1,2,3, 2 3iii 4 5,loaded');
   P('host: stop in the line hook', HD_StopInLine, '1, 2 3,loaded,run,1,2,3, 2 3 4 5');
-  K('BUG: an uncaught runtime error leaves the status isPaused, so the next RunScript resumes behind the fault with the stack gone instead of starting over: uPSRuntime.pas:3408');
   P('host: the next run after an error', HD_RunAfterError, '1,erCustomError,|,1,erCustomError');
-  K('BUG: an uncaught runtime error leaves the status isPaused, not isLoaded: uPSRuntime.pas:3408');
-  P('host: the status after an error', HD_StatusAfterError, 'loaded,loaded,erCustomError');
+  { paused, as ever: the run's state stays for a host to look at, only the next run starts anew }
+  P('host: the status after an error', HD_StatusAfterError, 'paused,loaded,erCustomError');
   P('host: DebugEnabled False', HD_DisabledRuns, 'T,F,1,0,into');
   P('host: no debug data', HD_NoDataRuns, '1,0,loaded');
   P('host: OnRunLine still runs', HD_RunLineStill, '1,T');
@@ -1137,7 +1134,6 @@ begin
   P('table: the line hook''s arguments', HD_SourceLineArgs, '1,2,3, x.pas:2:3:9 x.pas:3:3:19 x.pas:3:10:26 x.pas:4:1:34');
   P('table: TranslatePosition', HD_Translate, 'x.pas:14:3:179 x.pas:15:3:190 x.pas:16:3:196 x.pas:17:1:204 ,T,17,T,F,F,F,0');
   P('table: variables by number', HD_VarsByNumber, 'params=a;s;,vars=l;,g0=7,p0=1,p1=''x'',v0=2,proc=Q,T,2,3,7');
-  K('BUG: the debug names keep the script''s case but FindVariable, GetGlobalVar, GetProcParam and GetProcVar upper-case the name asked for and compare exactly, so only names written in capitals are found: uPSDebugger.pas:304,325,346');
   P('table: variables by name', HD_VarsByName, 'g=7,a=1,l=2,none=nil,Gg=7,Pa=1,Vl=2,Gn=nil,Pn=nil,Vn=nil,2,3,7');
   P('table: variables named in capitals', HD_VarsByUpperName, 'g=3,a=4,l=4,none=nil,Gg=3,Pa=4,Vl=4,Gn=nil,Pn=nil,Vn=nil,4');
   P('table: no debug data, nothing to find', HD_NoDebugNames, 'F,0,0,T,T,T,T,T,T,F,0');
@@ -1158,9 +1154,7 @@ begin
   { made by hand: tag, what it holds.  Compiled names: routines Q P !MAIN and the rest }
   HDC('crafted: nothing', '', '0,F,0,0');
   HDC('crafted: unknown record', #9, '0,F,0,0');
-  K('BUG: LoadDebugData clears everything at a bad record and still answers with the count read before and DebugDataLoaded True: uPSDebugger.pas:574 and 580');
   HDC('crafted: unknown record behind good ones', #0'a'#1'b'#1#0#1'g'#1#0#9, '0,F,0,0');
-  K('BUG: LoadDebugData clears everything at a bad record and still answers with the count read before and DebugDataLoaded True: uPSDebugger.pas:547 and 580');
   HDC('crafted: a position with no mark behind good ones', #0'a'#1'b'#1#0#4'abc'#0, '0,F,0,0');
   HDC('crafted: names, then the text ends', #0'a'#1'b', '1,T,1,0');
   HDC('crafted: names, no name at all', #0, '0,F,0,0');

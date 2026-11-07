@@ -239,8 +239,8 @@ begin
   begin
     RegisterConstructor(@TCustomIniFile.Create, 'Create');
     RegisterMethod(@TCustomIniFile.SectionExists, 'SectionExists');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.ReadString, 'ReadString');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.WriteString, 'WriteString');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.ReadString, 'ReadString');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.WriteString, 'WriteString');
     RegisterVirtualMethod(@TCustomIniFile.ReadInteger, 'ReadInteger');
     RegisterVirtualMethod(@TCustomIniFile.WriteInteger, 'WriteInteger');
     RegisterVirtualMethod(@TCustomIniFile.ReadBool, 'ReadBool');
@@ -255,12 +255,12 @@ begin
     RegisterVirtualMethod(@TCustomIniFile.WriteDateTime, 'WriteDateTime');
     RegisterVirtualMethod(@TCustomIniFile.WriteFloat, 'WriteFloat');
     RegisterVirtualMethod(@TCustomIniFile.WriteTime, 'WriteTime');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.ReadSection, 'ReadSection');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.ReadSections, 'ReadSections');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.ReadSectionValues, 'ReadSectionValues');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.EraseSection, 'EraseSection');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.DeleteKey, 'DeleteKey');
-//    RegisterVirtualAbstractMethod(@TCustomIniFile, @!.UpdateFile, 'UpdateFile');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.ReadSection, 'ReadSection');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.ReadSections, 'ReadSections');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.ReadSectionValues, 'ReadSectionValues');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.EraseSection, 'EraseSection');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.DeleteKey, 'DeleteKey');
+    RegisterVirtualAbstractMethod(TMemIniFile, @TMemIniFile.UpdateFile, 'UpdateFile');
     RegisterMethod(@TCustomIniFile.ValueExists, 'ValueExists');
     RegisterPropertyHelper(@TCustomIniFileFileName_R,nil,'FileName');
   end;

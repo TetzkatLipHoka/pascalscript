@@ -16,12 +16,33 @@ uses
   Classes;
 
 {$IFDEF DELPHI10UP}{$REGION 'TObject'}{$ENDIF}
+type
+  { ClassName is a class method and a destructor takes a flag: neither can be
+    called through its address the way a script calls a method }
+  TPSObjectCalls = class(TObject)
+  public
+    function PSClassName: string;
+    procedure PSDestroy;
+  end;
+
+function TPSObjectCalls.PSClassName: string;
+begin
+  Result := ClassName;
+end;
+
+procedure TPSObjectCalls.PSDestroy;
+begin
+  Destroy;
+end;
+
 procedure RIRegisterTObject(CL: TPSRuntimeClassImporter);
 begin
   with cl.Add(TObject) do
   begin
     RegisterConstructor(@TObject.Create, 'Create');
     RegisterMethod(@TObject.Free, 'Free');
+    RegisterMethod(@TPSObjectCalls.PSDestroy, 'Destroy');
+    RegisterMethod(@TPSObjectCalls.PSClassName, 'ClassName');
   end;
 end;
 {$IFDEF DELPHI10UP}{$ENDREGION}{$ENDIF}

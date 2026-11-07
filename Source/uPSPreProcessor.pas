@@ -652,7 +652,11 @@ begin
   {$ENDIF }
   {$IFDEF MSWINDOWS }
     FCurrentDefines.Add ('MSWINDOWS');
+    {$IFDEF WIN64 }
+    FCurrentDefines.Add ('WIN64');
+    {$ELSE }
     FCurrentDefines.Add ('WIN32');
+    {$ENDIF }
   {$ENDIF }
   {$IFDEF LINUX }
     FCurrentDefines.Add ('LINUX');
@@ -660,6 +664,28 @@ begin
   {$IFDEF POSIX }
     FCurrentDefines.Add('POSIX');
   {$ENDIF }
+end;
+
+{ the compiler's version against the number in aText; what is no number is
+  never true }
+function _VersionHolds(const aOp, aText: tbtstring): Boolean;
+var
+  lNum: Extended;
+  lCode: Integer;
+begin
+  Val(string(aText), lNum, lCode);
+  if lCode <> 0 then
+    Result := False
+  else if aOp = '>=' then
+    Result := CompilerVersion >= lNum
+  else if aOp = '<=' then
+    Result := CompilerVersion <= lNum
+  else if aOp = '>' then
+    Result := CompilerVersion > lNum
+  else if aOp = '<' then
+    Result := CompilerVersion < lNum
+  else
+    Result := CompilerVersion = lNum;
 end;
 
 { the place of the first blank in aText -- a space, a tab, a line break or
@@ -872,9 +898,12 @@ begin
             ds.FInElse := True;
             //JeromeWelsh - nesting fix
             ds.DoWrite := not ds.DoWrite and FDefineState.DoPrevWrite;
-          end else if (Name = 'IF') then
+          end else if (Name = 'IF') and not FDefineState.DoWrite then
+            { a skipped block only counts its conditions, nothing in them is read }
+            FDefineState.Add.DoWrite := False
+          else if (Name = 'IF') then
           begin
-            if pos(' ', s) = 0 then raise EPSPreProcessor.CreateFmt(RPS_DefineTooLessParameters, [FileName, Parser.Row, Parser.Col]);
+            if s = '' then raise EPSPreProcessor.CreateFmt(RPS_DefineTooLessParameters, [FileName, Parser.Row, Parser.Col]);
             S := Trim( S );
             S := UpperCase( s );
             S := StringReplace( s, #32#32, #32, [ rfReplaceAll ] );
@@ -1051,16 +1080,10 @@ begin
               begin
               S := StringReplace( s, #32, '', [ rfReplaceAll ] );
 
-              if ( Copy( S, 16, 2 ) = '>=' ) then
-                FDefineState.Add.DoWrite := ( StrToIntDef( Copy( S, 18, Length( S )-17 ), -1 ) >= CompilerVersion )
-              else if ( Copy( S, 16, 2 ) = '<=' ) then
-                FDefineState.Add.DoWrite := ( StrToIntDef( Copy( S, 18, Length( S )-17 ), High( Integer ) ) <= CompilerVersion )
-              else if ( Copy( S, 16, 1 ) = '<' ) then
-                FDefineState.Add.DoWrite := ( StrToIntDef( Copy( S, 17, Length( S )-16 ), High( Integer ) ) < CompilerVersion )
-              else if ( Copy( S, 16, 1 ) = '>' ) then
-                FDefineState.Add.DoWrite := ( StrToIntDef( Copy( S, 17, Length( S )-16 ), -1 ) > CompilerVersion )
-              else if ( Copy( S, 16, 1 ) = '=' ) then
-                FDefineState.Add.DoWrite := ( StrToIntDef( Copy( S, 17, Length( S )-16 ), -1 ) = CompilerVersion )
+              if ( Copy( S, 16, 2 ) = '>=' ) or ( Copy( S, 16, 2 ) = '<=' ) then
+                FDefineState.Add.DoWrite := _VersionHolds( Copy( S, 16, 2 ), Copy( S, 18, Length( S )-17 ) )
+              else if ( Copy( S, 16, 1 ) = '<' ) or ( Copy( S, 16, 1 ) = '>' ) or ( Copy( S, 16, 1 ) = '=' ) then
+                FDefineState.Add.DoWrite := _VersionHolds( Copy( S, 16, 1 ), Copy( S, 17, Length( S )-16 ) )
               else
                 raise EPSPreProcessor.CreateFmt(RPS_DefineInvalidParameters, [FileName, Parser.Row, Parser.Col]);
               end
@@ -1089,7 +1112,9 @@ begin
             If @OnProcessUnknowDirective <> Nil then begin
               OnProcessUnknowDirective (Self, Parser, FDefineState.DoWrite, name, s, AppContinue);
             end;
-            If AppContinue then
+            { Delphi skips what it does not know in a skipped block; an ELSEIF is
+              a condition this block would have to answer, it cannot pass unread }
+            If AppContinue and (FDefineState.DoWrite or ((Name = 'ELSEIF') and FDefineState.DoPrevWrite)) then
             //-- end jgv
               raise EPSPreProcessor.CreateFmt(RPS_UnknownCompilerDirective, [FileName, Parser.Row, Parser.Col]);
           end;
@@ -1129,11 +1154,8 @@ begin
   FAddedPosition := 0;
   { a call refused before its end left its conditions open }
   FDefineState.Clear;
-  {$IFDEF FPC}
-  FCurrentDefines.AddStrings(FDefines);
-  {$ELSE}
   FCurrentDefines.Assign(FDefines);
-  {$ENDIF}
+  doAddStdPredefines;
   Stream := TMemoryStream.Create;
   try
     IntPreProcess(0, '', FileName, ModuleName, Stream);

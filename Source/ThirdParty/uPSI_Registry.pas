@@ -117,7 +117,7 @@ begin
     RegisterMethod('Function OpenKey( const Key : string; CanCreate : Boolean) : Boolean');
     RegisterMethod('Function OpenKeyReadOnly( const Key : String) : Boolean');
     RegisterMethod('Function ReadCurrency( const Name : string) : Currency');
-    RegisterMethod('Function ReadBinaryData( const Name : string; var Buffer, BufSize : Integer) : Integer');
+    RegisterMethod('Function ReadBinaryData( const Name : string; var Buffer : Integer; BufSize : Integer) : Integer');
     RegisterMethod('Function ReadBool( const Name : string) : Boolean');
     RegisterMethod('Function ReadDate( const Name : string) : TDateTime');
     RegisterMethod('Function ReadDateTime( const Name : string) : TDateTime');
@@ -133,7 +133,7 @@ begin
     RegisterMethod('Function UnLoadKey( const Key : string) : Boolean');
     RegisterMethod('Function ValueExists( const Name : string) : Boolean');
     RegisterMethod('Procedure WriteCurrency( const Name : string; Value : Currency)');
-    RegisterMethod('Procedure WriteBinaryData( const Name : string; var Buffer, BufSize : Integer)');
+    RegisterMethod('Procedure WriteBinaryData( const Name : string; var Buffer : Integer; BufSize : Integer)');
     RegisterMethod('Procedure WriteBool( const Name : string; Value : Boolean)');
     RegisterMethod('Procedure WriteDate( const Name : string; Value : TDateTime)');
     RegisterMethod('Procedure WriteDateTime( const Name : string; Value : TDateTime)');
@@ -151,16 +151,26 @@ begin
 end;
 
 (*----------------------------------------------------------------------------*)
+procedure AddRootKey(CL: TPSPascalCompiler; const Name: string; Value: HKEY);
+begin
+  {$IFDEF CPUX64}
+  CL.AddConstantN(Name, 'HKEY').SetUInt64(Value);
+  {$ELSE}
+  CL.AddConstantN(Name, 'HKEY').SetUInt(Value);
+  {$ENDIF}
+end;
+
+(*----------------------------------------------------------------------------*)
 procedure SIRegister_Registry(CL: TPSPascalCompiler);
 begin
-  CL.AddConstant( 'HKEY_CLASSES_ROOT', HKEY_CLASSES_ROOT );
-  CL.AddConstant( 'HKEY_CURRENT_USER', HKEY_CURRENT_USER );
-  CL.AddConstant( 'HKEY_LOCAL_MACHINE', HKEY_LOCAL_MACHINE );
-  CL.AddConstant( 'HKEY_USERS', HKEY_USERS );
-  CL.AddConstant( 'HKEY_PERFORMANCE_DATA', HKEY_PERFORMANCE_DATA );
-  CL.AddConstant( 'HKEY_CURRENT_CONFIG', HKEY_CURRENT_CONFIG );
-  CL.AddConstant( 'HKEY_DYN_DATA', HKEY_DYN_DATA );
-  CL.AddTypeS( 'HKEY', 'longword' );
+  CL.AddTypeS( 'HKEY', 'NativeUInt' );
+  AddRootKey( CL, 'HKEY_CLASSES_ROOT', HKEY_CLASSES_ROOT );
+  AddRootKey( CL, 'HKEY_CURRENT_USER', HKEY_CURRENT_USER );
+  AddRootKey( CL, 'HKEY_LOCAL_MACHINE', HKEY_LOCAL_MACHINE );
+  AddRootKey( CL, 'HKEY_USERS', HKEY_USERS );
+  AddRootKey( CL, 'HKEY_PERFORMANCE_DATA', HKEY_PERFORMANCE_DATA );
+  AddRootKey( CL, 'HKEY_CURRENT_CONFIG', HKEY_CURRENT_CONFIG );
+  AddRootKey( CL, 'HKEY_DYN_DATA', HKEY_DYN_DATA );
 
   CL.AddClassN(CL.FindClass('TOBJECT'),'ERegistryException');
   CL.AddTypeS('TFileTime', 'record dwLowDateTime: LongWord; dwHighDateTime: LongWord; end;' );
@@ -169,7 +179,8 @@ begin
    +'Time : TFileTime; end');
   CL.AddTypeS('TRegDataType', '( rdUnknown, rdString, rdExpandString, rdInteger'
    +', rdBinary )');
-  CL.AddTypeS('TRegDataInfo', 'record RegData : TRegDataType; DataSize : Intege'
+  { a script's record has no alignment: the padding is Delphi's }
+  CL.AddTypeS('TRegDataInfo', 'record RegData : TRegDataType; Pad1, Pad2, Pad3 : Byte; DataSize : Intege'
    +'r; end');
   SIRegister_TRegistry(CL);
   SIRegister_TRegIniFile(CL);

@@ -3081,7 +3081,6 @@ begin
   P('script: SuppressLoadData, nothing compiled', HC_SuppressNothing, 'F,Script is not compiled');
   P('script: AddFunction and the variables', HC_Adds, 'T,T,T,T,T,T,T,T,T,0,F,F,F,F,F,F,F,Unable to find variable,Unable to find variable,134,3,4,T,4,T,3,T');
   P('script: nothing added outside the event', HC_AddOutside, 'F,F,F,F');
-  K('BUG: after a refused compile FCanAdd stays True, so AddFunction raises from the compiler where it should answer False: uPSComponent.pas:642');
   P('script: nothing added after a refused compile', HC_AddAfterRefused, 'F,F');
   P('script: bad things added in the event', HC_AddBadThings, 'EPSCompilerException,EPSCompilerException,EPSCompilerException,EPSCompilerException,T,0');
   P('script: SetVarToInstance', HC_InstanceSet, 'T,T,0,T,F,0,T,from script\0D\0A');
@@ -3090,8 +3089,7 @@ begin
   P('script: the error''s details', HC_ExecErrors, 'T,ErNoError,F,erCustomError,boom,boom,T,T,T,3,3,,T,F,0,0,0,,boom');
   P('script: events around an error', HC_EventsOnError, 'T,1,F,[OnExecute][OnAfterExecute],boom,F,F,[OnExecute][OnAfterExecute]');
   P('script: the error''s place through the preprocessor', HC_ErrorPreproc, 'T,F,2,3,main.pas');
-  K('BUG: Execute after a run that ended on an error resumes behind the fault instead of starting over; the status stays isPaused: uPSRuntime.pas:3408');
-  P('script: Execute after an error starts over', HC_RunAfterErr, '1,F,|,1,F,|,erCustomError');
+  P('script: Execute after an error starts over', HC_RunAfterErr, 'T,1,F,|,1,F,|,erCustomError');
   P('script: TranslatePositionPos, TranslatePositionRC', HC_Translate, 'T,T,9,main.pas,T,2,3,F,F');
   P('script: notification variant', HC_Notif, 'T,T,T,T,T,T,T,T,T,5,8,T,[get NV][set NV][get NV],8');
   P('script: notification variant without handlers', HC_NotifNoHandler, 'T,T,T,T,T,T,T,T,T,read raised,write raised,after,T,No Error');
@@ -3127,7 +3125,6 @@ begin
   P('ext: compile when needed', HC_XCompile, 'T,F,1,T,1,T,[changed],T,2,T,F,F,T,T');
   P('ext: under a run', HC_XUnderRun, 'T,1,C:Script engine already running,E:Script engine already running,S:Script engine already running,L:Script engine already running,2,T');
   P('ext: its events', HC_XEvents, 'T,F,[Main Proc:0][A:0 @TOBJECT][cleanup][exc erCustomError oops],F,[Main Proc:0][A:0 @TOBJECT][cleanup],T,[Main Proc:0][A:0 @TOBJECT][cleanup no]');
-  K('BUG: every Compile tells OnException of an error erNoError that nothing raised: uPSComponent.pas:577');
   P('ext: OnException only on an exception', HC_XExcOnCompile, 'T,,T,');
   P('ext: GetValueDefs, all', HC_DefsAll, 'T,T,T,T,T,T,T,T,T,T,var \5Ccolumn{}\5Cstyle{+B}GI\5Cstyle{-B} : LongInt');
   P('ext: GetValueDefs, the items', HC_DefsItems, 'const \5Ccolumn{}\5Cstyle{+B}CC\5Cstyle{-B} ,Function \5Ccolumn{}\5Cstyle{+B}FR\5Cstyle{-B} (\5Cstyle{+B}Var\5Cstyle{-B} a:LongInt;s:string;b:LongInt):TStringList,var \5Ccolumn{}\5' + 'Cstyle{+B}GI\5Cstyle{-B} : LongInt,Procedure \5Ccolumn{}\5Cstyle{+B}PN\5Cstyle{-B} ,Procedure \5Ccolumn{}\5Cstyle{+B}RI\5Cstyle{-B} (v:Int64),Type \5Ccolumn{}\5Cstyle{+B}TBox\5Csty' + 'le{-B} ,T');
