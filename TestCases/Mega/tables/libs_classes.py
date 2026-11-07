@@ -6,7 +6,7 @@ Stream.Read and Write take the buffer differently in a script (AnyString) than i
 are S tests with the values worked out by hand.
 """
 from libsig import finish
-from megagen import N, S
+from megagen import A, N, S
 
 SECTION = 'libs_classes'
 COMP = 'CompClassesT'
@@ -33,7 +33,9 @@ T('TStrings.Clear', "sl.Add('a'); sl.Clear; RI(sl.Count); sl.Clear; RI(sl.Count)
 T('TStrings.Delete', "sl.Add('a'); sl.Add('b'); sl.Delete(0); RS(sl[0]); RI(sl.Count);\n" + X('sl.Delete(5)') + X('sl.Delete(-1)'))
 T('TStrings.IndexOf', "sl.Add('a'); sl.Add('B'); RI(sl.IndexOf('b')); RI(sl.IndexOf('x')); RI(sl.IndexOf('')); sl.Add(''); RI(sl.IndexOf(''));")
 T('TStrings.Insert', "sl.Add('a'); sl.Insert(0, 'z'); sl.Insert(2, 'y'); RS(sl.Text);\n" + X("sl.Insert(9, 'q')") + X("sl.Insert(-1, 'q')"))
-T('TStrings.Capacity', "sl.Capacity := 20; RI(sl.Capacity); sl.Add('a'); sl.Capacity := 1; RI(sl.Capacity);\n" + X('sl.Capacity := 0'))
+T('TStrings.Capacity', "sl.Capacity := 20; RI(sl.Capacity); sl.Add('a'); sl.Capacity := 1; RI(sl.Capacity);")
+# Delphi 7 lets the list shrink under its strings, which ruins the heap in Delphi as well
+T('TStrings.Capacity below Count', "sl.Add('a'); sl.Add('b');\n" + X('sl.Capacity := 1'), guard='!VER150')
 T('TStrings.Delimiter', "RS(sl.Delimiter); sl.Delimiter := ';'; RS(sl.Delimiter); sl.Add('a'); sl.Add('b'); RS(sl.DelimitedText);")
 T('TStrings.StrictDelimiter', "RB(sl.StrictDelimiter); sl.StrictDelimiter := True; RB(sl.StrictDelimiter); sl.Delimiter := ';'; sl.DelimitedText := 'a b;c'; RI(sl.Count); RS(sl[0]);\n"
   "sl.StrictDelimiter := False; sl.DelimitedText := 'a b;c'; RI(sl.Count); RS(sl[0]);")
@@ -53,7 +55,8 @@ T('TStrings.Move', "sl.Add('a'); sl.Add('b'); sl.Add('c'); sl.Move(0, 2); RS(sl.
 T('TStrings.SetText', "p := 'x' + #13#10 + 'y'; sl.SetText(p); RI(sl.Count); RS(sl[1]);")
 T('TStrings.Names', "sl.Add('k=v'); sl.Add('nope'); sl.Add('=w'); RS(sl.Names[0]); RS(sl.Names[1]); RS(sl.Names[2]);\n" + X('s := sl.Names[5]'))
 T('TStrings.Values', "sl.Values['k'] := 'v'; RS(sl.Text); RS(sl.Values['k']); RS(sl.Values['x']); sl.Values['k'] := 'w'; RS(sl.Text); sl.Values['k'] := ''; RI(sl.Count); RS(sl.Values['']);")
-T('TStrings.ValueFromIndex', "sl.Add('k=v'); sl.Add('nope'); RS(sl.ValueFromIndex[0]); RS(sl.ValueFromIndex[1]); sl.ValueFromIndex[0] := 'w'; RS(sl[0]); sl.ValueFromIndex[0] := ''; RS(sl[0]);")
+T('TStrings.ValueFromIndex', "sl.Add('k=v'); sl.Add('nope'); RS(sl.ValueFromIndex[0]); sl.ValueFromIndex[0] := 'w'; RS(sl[0]); sl.ValueFromIndex[0] := ''; RS(sl[0]);")
+T('TStrings.ValueFromIndex without a name', "sl.Add('nope'); RS(sl.ValueFromIndex[0]);")
 T('TStrings.AddObject', "o := sl; RI(sl.AddObject('a', o)); RB(sl.Objects[0] = sl); RI(sl.AddObject('b', nil)); RB(sl.Objects[1] = nil);")
 T('TStrings.IndexOfObject', "o := sl; sl.AddObject('a', nil); sl.AddObject('b', o); RI(sl.IndexOfObject(o)); RI(sl.IndexOfObject(nil));")
 T('TStrings.InsertObject', "sl.Add('a'); o := sl; sl.InsertObject(0, 'z', o); RS(sl[0]); RB(sl.Objects[0] = sl);\n" + X("sl.InsertObject(9, 'q', nil)"))
@@ -136,6 +139,7 @@ L('Delete', "c.Add; c.Add; c.Delete(0); RI(c.Count);\n" + X('c.Delete(5)') + X('
 L('FindItemID', "it := c.Add; RB(c.FindItemID(it.ID) = it); RB(c.FindItemID(99) = nil);")
 L('Insert', "it := c.Add; it2 := c.Insert(0); RI(it2.Index); RI(it.Index); RI(c.Count);")
 L('Items', "it := c.Add; it2 := c.Add; RB(c.Items[0] = it); it.DisplayName := 'x'; RS(c.Items[0].DisplayName);\n" + X('c.Items[1] := it') + X('it := c.Items[9]') + X('c.Items[9] := it') + X('it := c.Items[-1]'))
+TESTS.append(N('TCollection.Items put', "c := LibCollectionA; it := c.Add; it2 := c.Add; it.DisplayName := 'x'; c.Items[1] := it; RS(c.Items[1].DisplayName); RI(c.Count); c.Free;", CO))
 L('ItemClass', "RB(c.ItemClass <> nil);", known='BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word')
 L('Item.Create', "it := TCollectionItem.Create(c); RI(c.Count); RB(it.Collection = c); it := TCollectionItem.Create(nil); RB(it.Collection = nil); it.Free;")
 L('Item.Collection', "it := c.Add; RB(it.Collection = c); it.Collection := nil; RI(c.Count); RB(it.Collection = nil); it.Collection := c; RI(c.Count);")
@@ -144,6 +148,10 @@ L('Item.ID', "it := c.Add; it2 := c.Add; RI(it2.ID - it.ID); c.Delete(0); it := 
 L('Item.DisplayName', "it := c.Add; RS(it.DisplayName); it.DisplayName := 'n'; RS(it.DisplayName); it.DisplayName := ''; RS(it.DisplayName);")
 TESTS.append(S('TCollection.Create refuses', "try c := TCollection.Create; RN('no exc'); c.Free; except RN('exc'); end;", 'var c: TCollection;', want='exc'))
 TESTS.append(S('TOwnedCollection.Create refuses', "try c := TOwnedCollection.Create; RN('no exc'); c.Free; except RN('exc'); end;", 'var c: TOwnedCollection;', want='exc'))
+
+# abstract classes: Delphi creates them, and only a call of what is abstract fails. A script may refuse earlier, that is conformance.md's
+TESTS.append(A('TStrings.Create', "st := TStrings.Create; RB(st <> nil); st.Free;", 'var st: TStrings;'))
+TESTS.append(A('TStream.Create', "s := TStream.Create; RB(s <> nil); s.Free;", 'var s: TStream;'))
 
 # TObject, TPersistent, TComponent
 TESTS.append(N('TObject.Create', "o := TObject.Create; RB(o <> nil); o.Free;", 'var o: TObject;'))

@@ -79,14 +79,14 @@ for r in ROUTINES:
         TESTS.append(N('f.RandomFrom', "SetLength(p0, 2); p0[0] := 1.5; p0[1] := 2.5; res := RandomFrom(p0); RB((res = 1.5) or (res = 2.5));",
                        'var p0: TLibFloats; res: Extended;'))
     else:
-        TESTS.append(test(r, samples(r.params, choose), name='f.' + r.name))
+        TESTS.append(test(r, samples(r.params, choose), name='f.' + r.name, fmt=True))
 
 FLOAT_CONSTS = ['MinSingle', 'MaxSingle', 'MinDouble', 'MaxDouble', 'MinExtended', 'MaxExtended', 'MinComp', 'MaxComp', 'NaN',
                 'Infinity', 'NegInfinity']
 INT_CONSTS = ['NegativeValue', 'ZeroValue', 'PositiveValue', 'seSSE', 'seSSE2', 'seSSE3', 'seSSSE3', 'seSSE41', 'seSSE42', 'sePOPCNT',
               'seAESNI', 'sePCLMULQDQ']
 for c in FLOAT_CONSTS:
-    TESTS.append(N('c.' + c, f'RF({c});'))
+    TESTS.append(N('c.' + c, f'LibFmtOn; RF({c}); LibFmtOff;'))
 for c in INT_CONSTS:
     TESTS.append(N('c.' + c, f'RI({c});', guard='LIB_CV24' if c.startswith('se') else None))
 TESTS.append(N('t.TPaymentTime', 'p := ptStartOfPeriod; RI(Ord(p)); p := ptEndOfPeriod; RI(Ord(p));', 'var p: TPaymentTime;'))

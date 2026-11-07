@@ -1,35 +1,20 @@
 unit MegaLibs;
 { Only in the oracle program of gen_mega.py (Delphi 13.2): the names the import libraries give to scripts that Delphi
   does not have, each one the routine the name means. FormatS is what uPSC_SysUtils declares, Format with its
-  settings is what it stands for. Beside them the helpers of libs_common.inc and the types a test's declarations
-  name that live in a unit the oracle does not use. }
+  settings is what it stands for. The rest of what the tests need, on every compiler, is in MegaLibs0. }
 
 interface
 
 uses
-  SysUtils, Classes, Types, Math, Windows, ActiveX, ComObj;
+  SysUtils, Classes, Math, ActiveX, ComObj;
 
 type
-  TStringDynArray = Types.TStringDynArray;
-  TSystemTime = Windows.TSystemTime;
-  TLibFloats = array of Extended;
-  TRect = Types.TRect;
+  TEraInfo = TFormatSettings.TEraInfo;
   TGUID = System.TGUID;
   TCLSID = ActiveX.TCLSID;
   TIID = ActiveX.TIID;
   TOleEnum = ActiveX.TOleEnum;
   HResult = System.HRESULT;
-
-const
-  MSecPerDay = 86400000;
-
-procedure LibFmtOn;
-procedure LibFmtOff;
-function LibTemp(const Name: string): string;
-procedure LibTempDel;
-function LibTouch(const Name: string; Size: Integer): string;
-function LibPtr(const s: string): Pointer;
-function LibCollection: TCollection;
 
 { ComObj: the routines of uPSC_comobj are those of these units }
 function CreateOleObject(const ClassName: string): IDispatch;
@@ -106,8 +91,6 @@ function CompareValueF(const A: Extended; B: Extended; Epsilon: Extended): Short
 function SameValueF(const A: Extended; B: Extended; Epsilon: Extended): Boolean;
 
 implementation
-
-{$I libs_common.inc}
 
 function UpperCaseS(const S: string; LocaleOptions: TLocaleOptions): string;
 begin

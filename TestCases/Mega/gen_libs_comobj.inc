@@ -135,6 +135,9 @@ begin
     'd := CreateOleObject(''Scripting.Dictionary'');' + #10 + 'x := 1.5; d.Add(''a'', x); x := d.Item(''a''); RF(x); d.Add(''l'', 2.5); x := d.Item(''l''); RF(x);' + #10 + 'end.', '1.5,2.5');
 {$ENDIF}
 {$ENDIF}
+end;
+procedure GenSec_libs_comobj_1;
+begin
 {$IFDEF MSWINDOWS}
 {$IFNDEF FPC}
   T('direct Single', 'var d, d2, v: Variant; s: string; w: WideString; x: Double; cu: Currency; b: Boolean; dt: TDateTime; k: Int64; n: Integer; by: Byte; wd: Word; si: Single;' + #10 + 'begin' + #10 +
@@ -268,12 +271,17 @@ begin
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 {$IFNDEF FPC}
-  T('IsEqualGUID', 'var g, h: TGUID;' + #10 + 'begin' + #10 + 'g := StringToGUID(''{01234567-89AB-CDEF-0123-456789ABCDEF}''); h := g; RB(IsEqualGUID(g, h)); h.D1 := 1; RB(IsEqualGUID(g, h));' + #10 + 'end.', 'T,F');
+  {$IFDEF LIBG_50c38b25}K('BUG: uPSR_comobj registers it as cdRegister, in this RTL it is stdcall'); {$ENDIF} T('IsEqualGUID', 'var g, h: TGUID;' + #10 + 'begin' + #10 + 'g := StringToGUID(''{01234567-89AB-CDEF-0123-456789ABCDEF}''); h := g; RB(IsEqualGUID(g, h)); h.D1 := 1; RB(IsEqualGUID(g, h));' + #10 + 'end.', 'T,F');
 {$ENDIF}
 {$ENDIF}
+end;
+procedure GenSec_libs_comobj_2;
+begin
 {$IFDEF MSWINDOWS}
 {$IFNDEF FPC}
-  T('CreateGUID', 'var g: TGUID;' + #10 + 'begin' + #10 + 'RI(CreateGUID(g)); RB(GUIDToString(g) <> ''{00000000-0000-0000-0000-000000000000}'');' + #10 + 'end.', '0,T');
+{$IFNDEF LIBG_50c38b25}
+  {$IFDEF LIBG_50c38b25}K('BUG: uPSR_comobj registers it as cdRegister, in this RTL it is stdcall'); {$ENDIF} T('CreateGUID', 'var g: TGUID;' + #10 + 'begin' + #10 + 'RI(CreateGUID(g)); RB(GUIDToString(g) <> ''{00000000-0000-0000-0000-000000000000}'');' + #10 + 'end.', '0,T');
+{$ENDIF}
 {$ENDIF}
 {$ENDIF}
 {$IFDEF MSWINDOWS}
@@ -300,4 +308,6 @@ end;
 procedure GenSec_libs_comobj;
 begin
   GenSec_libs_comobj_0;
+  GenSec_libs_comobj_1;
+  GenSec_libs_comobj_2;
 end;

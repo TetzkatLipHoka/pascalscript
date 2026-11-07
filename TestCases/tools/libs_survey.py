@@ -10,7 +10,9 @@ This tool measures that per test and writes it down, so that the suite stays qui
 
 libs_known.py    per test the configurations where it fails, the reason, and where it must not run at all
 libs_groups.inc  a define per set of configurations, for guards and known marks: TestCases/Mega/libs_groups.inc
-A failure this tool has no reason for is printed and stands as UNCLASSIFIED: look at it, and add a rule to REASONS.
+A test that fails where Delphi itself says what the script says there (it asks a native program of that compiler) tells
+nothing about the engine and stays off there. A failure this tool has no reason for is printed and stands as
+UNCLASSIFIED: look at it, and add a rule to REASONS.
 Run gen_mega.py on the libs_ tables afterwards. The classification of the overloads reads the
 RTL sources of C:/Delphi/<version>/source; FPC has none here, so there a rule goes by what Delphi overloads.
 """
@@ -18,6 +20,7 @@ import glob
 import hashlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -48,10 +51,17 @@ REASONS = [
     (r'f\.File(Read|Write)$', 'BUG: uPSC_SysUtils declares FileRead and FileWrite, uPSR_SysUtils registers them as FileReadB and FileWriteB: the script does not load'),
     (r'f\.FileCreate$', 'BUG: uPSC_SysUtils declares FileCreate twice, the later form with three parameters hides this one'),
     (r'f\.(DateTimeToTimeStamp|MSecsToTimeStamp)$', 'BUG: a record result on the Rtti.Invoke path needs a type found by name in the RTTI (InvokeCall.inc, btRecord), TTimeStamp has none: erCouldNotCallProc; the classic path works'),
-    (r'f\.TimeStampToMSecs$', 'BUG: uPSC_dateutils registers Comp as an Int64, Win32 returns a Comp on the FPU stack: the value is garbage and the stack grows'),
+    (r'f\.(TimeStampToDateTime|TimeStampToMSecs)$', 'BUG: Win64 before 10.3 takes a const record of 8 bytes by value, the Rtti.Invoke path passes its address'),
     (r'f\.GetLocaleFormatSettings$', 'two TFormatSettings: uPSC_dateutils and uPSC_SysUtils each add their own type, a variable gets the first, this declaration takes the second'),
     (r'f\.(StrAlloc|StrDispose|StrNew|StrBufSize)$', 'overload: @StrBufSize and @StrDispose are the first overloads, for PAnsiChar'),
+    (r'const record of', 'BUG: a const record by value on the native side (at most 4 bytes, and 8 on Win64 before 10.3), the Rtti.Invoke path passes its address (InvokeCall.inc, btRecord)'),
+    (r'TStream\.CopyFrom$', 'BUG: on FPC DELPHI4UP is not defined, so uPSC_classes declares Count as an Integer and uPSR_classes takes an Int64: on Win32 the count is lost'),
+    (r'libs_stdlib\.uses.*(SysUtils|sysutils|all five)|libs_all\.one call each|t\.TFileName$', 'overload: on FPC @ExtractFileExt is the UnicodeString form, the script passes 8 bits'),
+    (r'f\.(FileClose|FileGetDate)$', 'overload: on FPC @FileOpen is the UnicodeString form, the script passes 8 bits'),
+    (r'lit\.SumInt$', 'overload: on FPC @SumInt is the first overload'),
     (r'lit\.PChar compared with nil', 'BUG: the compiler refuses to compare a PChar with nil'),
+    (r'lit\.float literal', 'BUG: uPSCompiler reads a float literal with Val, whose Win64 result is a unit in the last place off where Delphi\'s compiler is not'),
+    (r'\.(IsEqualGUID|CreateGUID)$', 'BUG: uPSR_comobj registers it as cdRegister, in this RTL it is stdcall'),
 ]
 
 
@@ -70,6 +80,17 @@ def overloaded():
                 t = t[:i.start()] if i else t
                 for m in re.finditer(r'(?im)^\s*(?:function|procedure)\s+(\w+)\b[^;]*(?:\([^)]*\))?[^;]*;[^\n]*\boverload\b', t):
                     res.add(m.group(1).upper())
+    # Free Pascal's sources are not here, but its compiled units name every form of a routine
+    for u in ('sysutils', 'math', 'strutils', 'dateutils'):
+        for bits in ('i386-win32', 'x86_64-win64'):
+            found = glob.glob(f'C:/FPC/3.2.2/units/{bits}/**/{u}.ppu', recursive=True)
+            if not found:
+                continue
+            o = subprocess.run(['C:/FPC/3.2.2/bin/i386-Win32/ppudump.exe', found[0]], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.decode('latin1', 'replace')
+            seen = {}
+            for m in re.finditer(r'Alias names : \w+_\$\$_(\w+?)(?:\$|\s)', o):
+                seen[m.group(1)] = seen.get(m.group(1), 0) + 1
+            res.update(k for k, n in seen.items() if n > 1)
     return res
 
 
@@ -105,6 +126,79 @@ def reason_for(tid, got):
     if t and t.upper() in OV:
         return f'overload: @{t} is the first overload, not the one {name} declares'
     return None
+
+
+def native_values(cfg, out, tids, tests):
+    """What the statements of these tests print when compiled by that configuration's own compiler: {id: value}."""
+    live = [(i, t, tid) for i, (tid, t) in enumerate((x, tests[x]) for x in sorted(tids) if x in tests and tests[x].kind in ('N', 'A'))]
+    if not live:
+        return {}
+    d = os.path.join(out, 'native', cfg.replace('/', '_'))
+    os.makedirs(d, exist_ok=True)
+    mega = os.path.join(ROOT, 'TestCases', 'Mega')
+    for f in ('MegaSink.pas', 'MegaLibs0.pas', 'libs_common.inc'):
+        shutil.copy(os.path.join(mega, f), d)
+    uses = 'SysUtils, Classes, Math, StrUtils, DateUtils, Variants, MegaSink, MegaLibs0'
+    if cfg == 'D7' or cfg == 'D2009':
+        lib = f'C:/Delphi/{cfg[1:]}/lib'
+        cmd = [f'C:/Delphi/{cfg[1:]}/bin/dcc32.exe', '-B', '-Q', '-U' + lib, '-I' + lib, 'Native.dpr']
+    elif cfg.startswith('fpc'):
+        cmd = ['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', '-Sh', 'Native.dpr'] + (['-Twin64', '-Px86_64'] if '64' in cfg else [])
+    else:
+        ver, dc = cfg.split('/')[:2]
+        lib = f'C:/Delphi/{ver}/lib/{"win32" if dc == "dcc32" else "win64"}/release'
+        cmd = [f'C:/Delphi/{ver}/bin/{dc}.exe', '-B', '-Q', '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win', f'-U{lib}', f'-I{lib}', f'-R{lib}', 'Native.dpr']
+    for _ in range(60):
+        if not live:
+            return {}
+        lines = ['program Native;', '{$IFDEF FPC}{$MODE DELPHI}{$ELSE}{$APPTYPE CONSOLE}{$ENDIF}', '{$Q-}{$R-}{$B-}{$X+}{$H+}', '{$WARNINGS OFF}{$HINTS OFF}',
+                 'uses', '  ' + uses + ';', 'type TProc0 = procedure;', 'procedure Go(i: Integer; p: TProc0);', 'begin', "  GOut := '';",
+                 "  try p(); except on E: Exception do RN('!' + E.ClassName); end;", '  LibFmtOff;', '  WriteLn(i, #9, GOut);', 'end;']
+        where = []
+        for i, t, _tid in live:
+            start = len(lines) + 1
+            lines.append(f'procedure N{i};')
+            if t.decl:
+                lines.extend(t.decl.splitlines())
+            lines.append('begin')
+            lines.extend(t.body.splitlines())
+            lines.append('end;')
+            where.append((start, len(lines), i))
+        lines.append('begin')
+        lines.extend(f'  Go({i}, N{i});' for i, _t, _tid in live)
+        lines.append('end.')
+        open(os.path.join(d, 'Native.dpr'), 'w', encoding='latin1', errors='replace', newline='\r\n').write('\n'.join(lines) + '\n')
+        exe = os.path.join(d, 'Native.exe')
+        if os.path.exists(exe):
+            os.remove(exe)
+        p = subprocess.run(cmd, cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        o = p.stdout.decode('latin1', 'replace')
+        bad = set()
+        for m in re.finditer(r'Native\.dpr\((\d+)(?:,\d+)?\)\s+(?:Fehler|Error|Fatal|Schwerwiegend)', o):
+            ln = int(m.group(1))
+            for a, b, i in where:
+                if a <= ln <= b:
+                    bad.add(i)
+        if os.path.exists(exe) and p.returncode == 0:
+            break
+        if not bad:
+            print(f'  native {cfg}: does not build: {o[-300:]}')
+            return {}
+        live = [x for x in live if x[0] not in bad]
+    names = {i: tid for i, _t, tid in live}
+    res = {}
+    # ponytail: what stands behind a crash stays unmeasured, its test then counts as not explained; run tests apart if that happens
+    try:
+        q = subprocess.run([exe], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, timeout=120)
+        text = q.stdout.decode('latin1', 'replace')
+    except subprocess.TimeoutExpired as e:
+        text = (e.stdout or b'').decode('latin1', 'replace')
+    for line in text.splitlines():
+        if '\t' in line:
+            a, b = line.split('\t', 1)
+            if a.isdigit() and int(a) in names:
+                res[names[int(a)]] = b
+    return res
 
 
 def run(exe, args, dump):
@@ -148,6 +242,11 @@ def main():
     skips = {k: dict(v) for k, v in K.SKIPS.items()}
     reasons = dict(K.REASON)
     unclassified = []
+    sys.path.insert(0, os.path.join(ROOT, 'TestCases', 'Mega', 'tables'))
+    tests = {}
+    for mod in ('libs_math', 'libs_sysutils', 'libs_strutils', 'libs_dateutils', 'libs_classes', 'libs_dll', 'libs_comobj', 'libs_stdlib', 'libs_all'):
+        m = __import__(mod)
+        tests.update({f'{m.SECTION}.{t.name}': t for t in m.TESTS})
     for cfg, (folder, _) in CONFIGS.items():
         if flt and flt not in cfg:
             continue
@@ -164,9 +263,25 @@ def main():
             print(f'{cfg:22} {mode:6} {runs[mode]["total"]}', flush=True)
         r = runs['']
         ids = {k for k in r['seen'] if k.startswith('libs_')} | {k for k in r['fail'] if k.startswith('libs_')}
+        # the classic configurations have their compiler's RTL
+        native = {}
+        if not cfg.startswith('13.2'):
+            native = native_values(cfg.replace('/classic', ''), out, [k for k in r['fail'] if k.startswith('libs_') and k not in r['crash']], tests)
+            print(f'{cfg:22} native {len(native)} of {len(r["fail"])}', flush=True)
         for tid in ids:
             cur = fails.setdefault(tid, set())
-            if tid in r['fail']:
+            got = r['seen'].get(tid, '')
+            if tid in skips:  # it ran, so this measurement replaces the last one
+                skips[tid].pop(cfg, None)
+            if tid in r['fail'] and re.match(r'#C:ec(UnknownIdentifier|UnknownType)@', got) and not cfg.startswith('13.2') and not tid.endswith('ItemClass'):
+                # the library does not declare it for this compiler: that is what the guard follows, not a failure
+                skips.setdefault(tid, {})[cfg] = 'not declared here'
+                cur.discard(cfg)
+            elif tid in native and native[tid] == got:
+                # Delphi says the same here: this compiler's RTL differs from 13.2's
+                skips.setdefault(tid, {})[cfg] = 'its RTL answers differently'
+                cur.discard(cfg)
+            elif tid in r['fail']:
                 cur.add(cfg)
                 got = r['seen'].get(tid, r['fail'][tid])
                 if tid not in reasons or reasons[tid] == 'UNCLASSIFIED':
@@ -186,8 +301,12 @@ def main():
                     if tid.startswith('libs_') and tid not in r['fail']:
                         skips.setdefault(tid, {})[cfg] = 'fails on a dirty heap only'
                         unclassified.append((cfg + '/dirty', tid, x['fail'][tid][:160]))
+                for tid in r['fail']:
+                    if tid.startswith('libs_') and tid not in x['fail'] and tid in x['seen']:
+                        skips.setdefault(tid, {})[cfg] = 'passes on a dirty heap only'
     fails = {k: sorted(v) for k, v in sorted(fails.items()) if v}
-    reasons = {k: reasons[k] for k in fails}
+    skips = {k: v for k, v in skips.items() if v}
+    reasons = {k: reasons.get(k, 'UNCLASSIFIED') for k in fails}
     with open(os.path.join(HERE, 'libs_known.py'), 'w', newline='\n') as f:
         f.write('"""Written by libs_survey.py: what the matrix measured for the tests of the import libraries."""\n')
         f.write('FAILS = {\n')
@@ -207,10 +326,13 @@ def main():
         sets.add(tuple(sorted(v)))
     with open(os.path.join(ROOT, 'TestCases', 'Mega', 'libs_groups.inc'), 'w', newline='\n') as f:
         f.write('{ Written by TestCases/tools/libs_survey.py: a define for each set of configurations where tests of libs_*.py fail. }\n')
+        atoms = {c: f'LIBC{i}' for i, c in enumerate(CONFIGS)}
+        for c, a in atoms.items():
+            f.write(f'{{$IF {CONFIGS[c][1]}}}{{$DEFINE {a}}}{{$IFEND}}\n')
         for s in sorted(sets):
             if not s or len(s) == len(CONFIGS):
                 continue
-            cond = ' or '.join(f'({CONFIGS[c][1]})' for c in s)
+            cond = ' or '.join(f'defined({atoms[c]})' for c in s)
             f.write(f'{{$IF {cond}}}{{$DEFINE {group_name(s)}}}{{$IFEND}}\n')
     print(len(fails), 'tests fail somewhere,', len(skips), 'left out somewhere,', len(unclassified), 'without a reason:')
     for x in unclassified:

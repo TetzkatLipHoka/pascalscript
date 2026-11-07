@@ -20,13 +20,20 @@ begin
     'sl.Add(''a''); sl.Insert(0, ''z''); sl.Insert(2, ''y''); RS(sl.Text);' + #10 +
     'try sl.Insert(9, ''q''); RN(''no exc''); except RN(''exc''); end;try sl.Insert(-1, ''q''); RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'z\0D\0Aa\0D\0Ay\0D\0A,exc,exc');
   T('TStrings.Capacity', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
-    'sl.Capacity := 20; RI(sl.Capacity); sl.Add(''a''); sl.Capacity := 1; RI(sl.Capacity);' + #10 + 'try sl.Capacity := 0; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + '  sl.Free;' +
-    #10 + 'end;' + #10 + 'end.', '20,1,exc');
+    'sl.Capacity := 20; RI(sl.Capacity); sl.Add(''a''); sl.Capacity := 1; RI(sl.Capacity);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', '20,1');
+{$IFNDEF VER150}
+{$IFNDEF LIBG_14344584}
+  T('TStrings.Capacity below Count', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
+    'sl.Add(''a''); sl.Add(''b'');' + #10 + 'try sl.Capacity := 1; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'exc');
+{$ENDIF}
+{$ENDIF}
   T('TStrings.Delimiter', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'RS(sl.Delimiter); sl.Delimiter := '';''; RS(sl.Delimiter); sl.Add(''a''); sl.Add(''b''); RS(sl.DelimitedText);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', '\2C,;,a;b');
+{$IFNDEF LIBG_82d7ba52}
   T('TStrings.StrictDelimiter', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'RB(sl.StrictDelimiter); sl.StrictDelimiter := True; RB(sl.StrictDelimiter); sl.Delimiter := '';''; sl.DelimitedText := ''a b;c''; RI(sl.Count); RS(sl[0]);' + #10 +
     'sl.StrictDelimiter := False; sl.DelimitedText := ''a b;c''; RI(sl.Count); RS(sl[0]);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'F,T,2,a b,3,a');
+{$ENDIF}
   T('TStrings.DelimitedText', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl.DelimitedText := ''a,b,"c d"''; RI(sl.Count); RS(sl[2]); RS(sl.DelimitedText); sl.DelimitedText := ''''; RI(sl.Count);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', '3,c d,a\2Cb\2C"c d",0');
   T('TStrings.NameValueSeparator', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
@@ -49,6 +56,9 @@ begin
     'try o := sl.Objects[5]; RN(''no exc''); except RN(''exc''); end;try sl.Objects[5] := nil; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'T,T,exc,exc');
   T('TStrings.BeginUpdate', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl.BeginUpdate; sl.Add(''a''); sl.BeginUpdate; sl.EndUpdate; sl.EndUpdate; RI(sl.Count);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_libs_classes_1;
+begin
   T('TStrings.Equals', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl2 := TStringList.Create; RB(sl.Equals(sl2)); sl.Add(''a''); RB(sl.Equals(sl2)); sl2.Add(''a''); RB(sl.Equals(sl2)); sl2[0] := ''A''; RB(sl.Equals(sl2)); sl2.Free;' + #10 + 'finally' + #10 +
     '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'T,F,T,F');
@@ -66,12 +76,18 @@ begin
   T('TStrings.Names', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl.Add(''k=v''); sl.Add(''nope''); sl.Add(''=w''); RS(sl.Names[0]); RS(sl.Names[1]); RS(sl.Names[2]);' + #10 + 'try s := sl.Names[5]; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 +
     '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'k,,,exc');
+{$IFNDEF LIBG_14344584}
   T('TStrings.Values', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl.Values[''k''] := ''v''; RS(sl.Text); RS(sl.Values[''k'']); RS(sl.Values[''x'']); sl.Values[''k''] := ''w''; RS(sl.Text); sl.Values[''k''] := ''''; RI(sl.Count); RS(sl.Values[''''' + ']);' + #10 +
     'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'k=v\0D\0A,v,,k=w\0D\0A,0,');
+{$ENDIF}
   T('TStrings.ValueFromIndex', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
-    'sl.Add(''k=v''); sl.Add(''nope''); RS(sl.ValueFromIndex[0]); RS(sl.ValueFromIndex[1]); sl.ValueFromIndex[0] := ''w''; RS(sl[0]); sl.ValueFromIndex[0] := ''''; RS(sl[0]);' + #10 + 'finally' + #10 +
-    '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'v,,k=w,nope');
+    'sl.Add(''k=v''); sl.Add(''nope''); RS(sl.ValueFromIndex[0]); sl.ValueFromIndex[0] := ''w''; RS(sl[0]); sl.ValueFromIndex[0] := ''''; RS(sl[0]);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' +
+    #10 + 'end.', 'v,k=w,nope');
+{$IFNDEF LIBG_82d7ba52}
+  T('TStrings.ValueFromIndex without a name', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
+    'sl.Add(''nope''); RS(sl.ValueFromIndex[0]);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', '');
+{$ENDIF}
   T('TStrings.AddObject', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'o := sl; RI(sl.AddObject(''a'', o)); RB(sl.Objects[0] = sl); RI(sl.AddObject(''b'', nil)); RB(sl.Objects[1] = nil);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', '0,T,1,T');
   T('TStrings.IndexOfObject', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
@@ -96,6 +112,9 @@ begin
     '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'T,0,F,1,F,2,F,0');
   T('TStringList.Sort', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl.Add(''c''); sl.Add(''a''); sl.Add(''b''); sl.Sort; RS(sl.CommaText); sl.Clear; sl.Sort; RI(sl.Count);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'a\2Cb\2Cc,0');
+end;
+procedure GenSec_libs_classes_2;
+begin
   T('TStringList.CaseSensitive', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'RB(sl.CaseSensitive); sl.Add(''a''); RI(sl.IndexOf(''A'')); sl.CaseSensitive := True; RB(sl.CaseSensitive); RI(sl.IndexOf(''A'')); RI(sl.IndexOf(''a''));' + #10 + 'finally' + #10 + '  sl.Free;' + #10 +
     'end;' + #10 + 'end.', 'F,0,T,-1,0');
@@ -131,7 +150,7 @@ begin
   T('TMemoryStream.SaveToFile', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; m.Size := 7; f := LibTemp(''m.bin''); m.SaveToFile(f); m.Clear; m.LoadFromFile(f); RI(m.Size); DeleteFile(f);' + #10 +
     'try m.LoadFromFile(LibTemp(''none.bin'')); RN(''no exc''); except RN(''exc''); end;' + #10 + 'm.Free; LibTempDel;' + #10 + 'end.', '7,exc');
-  T('TStream.CopyFrom', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
+  {$IFDEF LIBG_8c5bb77e}K('BUG: on FPC DELPHI4UP is not defined, so uPSC_classes declares Count as an Integer and uPSR_classes takes an Int64: on Win32 the count is lost'); {$ENDIF} T('TStream.CopyFrom', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; m2 := TMemoryStream.Create; m.Size := 7; m.Position := 2; k := 3; RI(m2.CopyFrom(m, k)); RI(m2.Size); RI(m.Position); k := 0; RI(m2.CopyFrom(m, k)); RI(m' +
     '2.Size); m.Position := 6; k := 9;' + #10 + 'try m2.CopyFrom(m, k); RN(''no exc''); except RN(''exc''); end;' + #10 + 'm.Free; m2.Free;' + #10 + 'end.', '3,3,5,7,10,exc');
   T('TStringStream.Create', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
@@ -146,6 +165,9 @@ begin
     '.Position); hs.Free; fs.Free; DeleteFile(f); LibTempDel;' + #10 + 'end.', '4,T,2');
   T('TResourceStream.none', 'var r: TResourceStream;' + #10 + 'begin' + #10 + 'try r := TResourceStream.Create(0, ''NONE_MEGALIB'', ''RCDATA''); RN(''no exc''); r.Free; except RN(''exc''); end;' + #10 +
     'try r := TResourceStream.CreateFromID(0, 32000, ''RCDATA''); RN(''no exc''); r.Free; except RN(''exc''); end;' + #10 + 'end.', 'exc,exc');
+end;
+procedure GenSec_libs_classes_3;
+begin
   T('TStream.Write', 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; a := ''abcdef''; RI(m.Write(a, 3)); RI(m.Position); RI(m.Size); RI(m.Write(a, 0)); RI(m.Size); m.Free;' + #10 + 'end.', '3,3,3,0,3');
   T('TStream.Read', 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
@@ -170,8 +192,10 @@ begin
     'try p.Error(''msg''); RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally p.Free; ss.Free; LibFmtOff; end;' + #10 + 'end.', 'exc');
   T('TParser.ErrorStr', 'var ss: TStringStream; p: TParser; m2: TMemoryStream;' + #10 + 'begin' + #10 + 'LibFmtOn; ss := TStringStream.Create(''abc''); p := TParser.Create(ss); try' + #10 +
     'try p.ErrorStr(''msg''); RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally p.Free; ss.Free; LibFmtOff; end;' + #10 + 'end.', 'exc');
+{$IFNDEF LIBG_14344584}
   T('TParser.SourcePos', 'var ss: TStringStream; p: TParser; m2: TMemoryStream;' + #10 + 'begin' + #10 + 'LibFmtOn; ss := TStringStream.Create(''abc def''); p := TParser.Create(ss); try' + #10 +
     'RI(p.SourcePos); p.NextToken; RI(p.SourcePos);' + #10 + 'finally p.Free; ss.Free; LibFmtOff; end;' + #10 + 'end.', '0,4');
+{$ENDIF}
   T('TParser.HexToBinary', 'var ss: TStringStream; p: TParser; m2: TMemoryStream;' + #10 + 'begin' + #10 + 'LibFmtOn; ss := TStringStream.Create(''{0A0B}''); p := TParser.Create(ss); try' + #10 +
     'm2 := TMemoryStream.Create; RI(Ord(p.Token)); p.HexToBinary(m2); RI(m2.Size); m2.Free;' + #10 + 'finally p.Free; ss.Free; LibFmtOff; end;' + #10 + 'end.', '123,2');
   T('TParser.HexToBinary bad', 'var ss: TStringStream; p: TParser; m2: TMemoryStream;' + #10 + 'begin' + #10 + 'LibFmtOn; ss := TStringStream.Create(''{0}''); p := TParser.Create(ss); try' + #10 + 'm2 := TMemoryStream.Create;' + #10 +
@@ -188,8 +212,10 @@ begin
     #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', '1');
   T('TCollection.Clear', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'c.Add; c.Clear; RI(c.Count); c.Clear;' + #10 + 'finally' + #10 +
     'c.Free;' + #10 + 'end;' + #10 + 'end.', '0');
+{$IFNDEF LIBG_14344584}
   T('TCollection.Delete', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'c.Add; c.Add; c.Delete(0); RI(c.Count);' + #10 +
     'try c.Delete(5); RN(''no exc''); except RN(''exc''); end;try c.Delete(-1); RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', '1,exc,exc');
+{$ENDIF}
   T('TCollection.FindItemID', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 +
     'it := c.Add; RB(c.FindItemID(it.ID) = it); RB(c.FindItemID(99) = nil);' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', 'T,T');
   T('TCollection.Insert', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 +
@@ -198,7 +224,12 @@ begin
     'it := c.Add; it2 := c.Add; RB(c.Items[0] = it); it.DisplayName := ''x''; RS(c.Items[0].DisplayName);' + #10 +
     'try c.Items[1] := it; RN(''no exc''); except RN(''exc''); end;try it := c.Items[9]; RN(''no exc''); except RN(''exc''); end;try c.Items[9] := it; RN(''no exc''); except RN(''exc'')' +
     '; end;try it := c.Items[-1]; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', 'T,TCollectionItem,exc,exc,exc,exc');
-  T('TCollection.ItemClass', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'RB(c.ItemClass <> nil);' + #10 + 'finally' + #10 + 'c.Free;' + #10 +
+  T('TCollection.Items put', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 +
+    'c := LibCollectionA; it := c.Add; it2 := c.Add; it.DisplayName := ''x''; c.Items[1] := it; RS(c.Items[1].DisplayName); RI(c.Count); c.Free;' + #10 + 'end.', 'TLibItem,2');
+end;
+procedure GenSec_libs_classes_4;
+begin
+  K('BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word'); T('TCollection.ItemClass', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'RB(c.ItemClass <> nil);' + #10 + 'finally' + #10 + 'c.Free;' + #10 +
     'end;' + #10 + 'end.', 'T');
   T('TCollection.Item.Create', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 +
     'it := TCollectionItem.Create(c); RI(c.Count); RB(it.Collection = c); it := TCollectionItem.Create(nil); RB(it.Collection = nil); it.Free;' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 +
@@ -208,16 +239,20 @@ begin
   T('TCollection.Item.Index', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 +
     'it := c.Add; it2 := c.Add; RI(it.Index); it.Index := 1; RI(it.Index); RI(it2.Index);' + #10 +
     'try it.Index := 99; RN(''no exc''); except RN(''exc''); end;try it.Index := -5; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', '0,1,0,exc,exc');
+{$IFNDEF LIBG_14344584}
   T('TCollection.Item.ID', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 +
     'it := c.Add; it2 := c.Add; RI(it2.ID - it.ID); c.Delete(0); it := c.Add; RI(it.ID - it2.ID);' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', '1,1');
+{$ENDIF}
   T('TCollection.Item.DisplayName', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 +
     'it := c.Add; RS(it.DisplayName); it.DisplayName := ''n''; RS(it.DisplayName); it.DisplayName := ''''; RS(it.DisplayName);' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', 'TCollectionItem,TCollectionItem,TCollectionItem');
   T('TCollection.Create refuses', 'var c: TCollection;' + #10 + 'begin' + #10 + 'try c := TCollection.Create; RN(''no exc''); c.Free; except RN(''exc''); end;' + #10 + 'end.', 'exc');
   T('TOwnedCollection.Create refuses', 'var c: TOwnedCollection;' + #10 + 'begin' + #10 + 'try c := TOwnedCollection.Create; RN(''no exc''); c.Free; except RN(''exc''); end;' + #10 + 'end.', 'exc');
+  T('TStrings.Create', 'var st: TStrings;' + #10 + 'begin' + #10 + 'st := TStrings.Create; RB(st <> nil); st.Free;' + #10 + 'end.', 'T');
+  T('TStream.Create', 'var s: TStream;' + #10 + 'begin' + #10 + 's := TStream.Create; RB(s <> nil); s.Free;' + #10 + 'end.', 'T');
   T('TObject.Create', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; RB(o <> nil); o.Free;' + #10 + 'end.', 'T');
-  T('TObject.Destroy', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o.Destroy; RN(''ok'');' + #10 + 'end.', 'ok');
+  K('BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'); T('TObject.Destroy', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o.Destroy; RN(''ok'');' + #10 + 'end.', 'ok');
   T('TObject.Free nil', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; o.Free; RN(''ok'');' + #10 + 'end.', 'ok');
-  T('TObject.ClassName', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TStringList.Create; RS(o.ClassName); o.Free;' + #10 + 'end.', 'TStringList');
+  K('BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'); T('TObject.ClassName', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TStringList.Create; RS(o.ClassName); o.Free;' + #10 + 'end.', 'TStringList');
   T('TPersistent.Assign', 'var a, b: TPersistent;' + #10 + 'begin' + #10 + 'a := TStringList.Create; b := TStringList.Create; TStringList(a).Add(''x''); b.Assign(a); RI(TStringList(b).Count); a.Free; b.Free;' + #10 +
     'a := TPersistent.Create;' + #10 + 'try a.Assign(nil); RN(''no exc''); except RN(''exc''); end;' + #10 + 'a.Free;' + #10 + 'end.', '1,exc');
   T('TComponent.Create', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); RB(c.Owner = nil); d := TComponent.Create(c); RB(d.Owner = c); RI(c.ComponentCount); c.Free;' +
@@ -246,7 +281,9 @@ begin
   T('c.soFromBeginning', 'begin' + #10 + 'RI(soFromBeginning);' + #10 + 'end.', '0');
   T('c.soFromCurrent', 'begin' + #10 + 'RI(soFromCurrent);' + #10 + 'end.', '1');
   T('c.soFromEnd', 'begin' + #10 + 'RI(soFromEnd);' + #10 + 'end.', '2');
+{$IFNDEF LIBG_50c38b25}
   T('c.fmCreate', 'begin' + #10 + 'RI(fmCreate);' + #10 + 'end.', '65280');
+{$ENDIF}
   T('c.fmOpenRead', 'begin' + #10 + 'RI(fmOpenRead);' + #10 + 'end.', '0');
   T('c.fmOpenWrite', 'begin' + #10 + 'RI(fmOpenWrite);' + #10 + 'end.', '1');
   T('c.fmOpenReadWrite', 'begin' + #10 + 'RI(fmOpenReadWrite);' + #10 + 'end.', '2');
@@ -266,6 +303,9 @@ begin
   T('t.TAlignment', 'var a: TAlignment;' + #10 + 'begin' + #10 + 'a := taLeftJustify; RI(Ord(a)); a := taRightJustify; RI(Ord(a)); a := taCenter; RI(Ord(a));' + #10 + 'end.', '0,1,2');
   T('t.TDuplicates', 'var a: TDuplicates;' + #10 + 'begin' + #10 + 'a := dupIgnore; RI(Ord(a)); a := dupAccept; RI(Ord(a)); a := dupError; RI(Ord(a));' + #10 + 'end.', '0,1,2');
   T('t.TOperation', 'var a: TOperation;' + #10 + 'begin' + #10 + 'a := opInsert; RI(Ord(a)); a := opRemove; RI(Ord(a));' + #10 + 'end.', '0,1');
+end;
+procedure GenSec_libs_classes_5;
+begin
   T('t.THandle', 'var h: THandle;' + #10 + 'begin' + #10 + 'h := 7; RI(h);' + #10 + 'end.', '7');
   T('t.TRect', 'var r: TRect;' + #10 + 'begin' + #10 + 'r.Left := 1; r.Top := 2; r.Right := 3; r.Bottom := 4; RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);' + #10 + 'end.', '1,2,3,4');
   T('t.TComponentState', 'var s: TComponentState;' + #10 + 'begin' + #10 + 's := [csLoading, csUpdating]; RB(csLoading in s); RB(csReading in s); s := []; RB(csLoading in s);' + #10 + 'end.', 'T,F,F');
@@ -280,4 +320,9 @@ end;
 procedure GenSec_libs_classes;
 begin
   GenSec_libs_classes_0;
+  GenSec_libs_classes_1;
+  GenSec_libs_classes_2;
+  GenSec_libs_classes_3;
+  GenSec_libs_classes_4;
+  GenSec_libs_classes_5;
 end;

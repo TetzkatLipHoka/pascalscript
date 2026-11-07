@@ -9,6 +9,10 @@
   {$DEFINE LIB_CV23} { PascalScriptFPC.inc: FPC counts as 23 in the version guards of the library }
 {$ENDIF}
 
+{$IF defined(CPUX64) or defined(CPUX86_64)}{$DEFINE LIB_64}{$IFEND}
+{$IF defined(LIB_64) or defined(FPC)}{$DEFINE LIB_SLEEPSAFE}{$IFEND}
+{ what a wrong overload can do on the stack of a Unicode Delphi on Win32: it can end the program, not always }
+{$IF defined(UNICODE) and not defined(LIB_64) and not defined(FPC)}{$DEFINE LIB_U32}{$IFEND}
 {$I libs_groups.inc}
 {$I libs_common.inc}
 
@@ -23,6 +27,8 @@ begin
   Sender.AddDelphiFunction('function LibTemp(const Name: string): string');
   Sender.AddDelphiFunction('procedure LibTempDel');
   Sender.AddDelphiFunction('function LibTouch(const Name: string; Size: Integer): string');
+  Sender.AddDelphiFunction('function LibExists(const Name: string): Boolean');
+  Sender.AddDelphiFunction('function LibDirExists(const Name: string): Boolean');
   Sender.AddDelphiFunction('function LibPtr(const s: string): Pointer');
   {$IFDEF LIB_CV28}
   if Sender.FindType('TWin32FindData') <> nil then
@@ -47,6 +53,8 @@ begin
   Exec.RegisterDelphiFunction(@LibTemp, 'LibTemp', cdRegister);
   Exec.RegisterDelphiFunction(@LibTempDel, 'LibTempDel', cdRegister);
   Exec.RegisterDelphiFunction(@LibTouch, 'LibTouch', cdRegister);
+  Exec.RegisterDelphiFunction(@LibExists, 'LibExists', cdRegister);
+  Exec.RegisterDelphiFunction(@LibDirExists, 'LibDirExists', cdRegister);
   Exec.RegisterDelphiFunction(@LibPtr, 'LibPtr', cdRegister);
 end;
 
@@ -91,12 +99,14 @@ procedure CompClassesT(Sender: TPSPascalCompiler);
 begin
   CompLibsT(Sender);
   Sender.AddDelphiFunction('function LibCollection: TCollection');
+  Sender.AddDelphiFunction('function LibCollectionA: TCollection');
 end;
 
 procedure ExecClassesT(Exec: TPSExec);
 begin
   ExecLibsT(Exec);
   Exec.RegisterDelphiFunction(@LibCollection, 'LibCollection', cdRegister);
+  Exec.RegisterDelphiFunction(@LibCollectionA, 'LibCollectionA', cdRegister);
 end;
 
 { the resolver alone decides what a script sees, as in a host of uPSStdLib }
@@ -169,12 +179,36 @@ begin
   {$ENDIF}
 end;
 
+{ a record by const, of the sizes the calling conventions treat apart: libraries are full of them }
+type
+  TLibRec1 = record a: Byte; end;
+  TLibRec2 = record a: Word; end;
+  TLibRec4 = record a: Integer; end;
+  TLibRec8 = record a, b: Integer; end;
+  TLibRec16 = record a, b, c, d: Integer; end;
+
+function LibRec1(const r: TLibRec1): Integer; begin Result := r.a; end;
+function LibRec2(const r: TLibRec2): Integer; begin Result := r.a; end;
+function LibRec4(const r: TLibRec4): Integer; begin Result := r.a; end;
+function LibRec8(const r: TLibRec8): Integer; begin Result := r.b; end;
+function LibRec16(const r: TLibRec16): Integer; begin Result := r.d; end;
+
 { every library the suite is built with, together }
 procedure CompAll(Sender: TPSPascalCompiler);
 begin
   StdLibRegisterCompiletime(Sender);
   LibCompHost(Sender);
   CompDll(Sender);
+  Sender.AddTypeS('TLibRec1', 'record a: Byte; end');
+  Sender.AddTypeS('TLibRec2', 'record a: Word; end');
+  Sender.AddTypeS('TLibRec4', 'record a: Integer; end');
+  Sender.AddTypeS('TLibRec8', 'record a, b: Integer; end');
+  Sender.AddTypeS('TLibRec16', 'record a, b, c, d: Integer; end');
+  Sender.AddDelphiFunction('function LibRec1(const r: TLibRec1): Integer');
+  Sender.AddDelphiFunction('function LibRec2(const r: TLibRec2): Integer');
+  Sender.AddDelphiFunction('function LibRec4(const r: TLibRec4): Integer');
+  Sender.AddDelphiFunction('function LibRec8(const r: TLibRec8): Integer');
+  Sender.AddDelphiFunction('function LibRec16(const r: TLibRec16): Integer');
   {$IFNDEF FPC}
   SIRegister_ComObj(Sender);
   {$ENDIF}
@@ -185,6 +219,11 @@ begin
   ExecStdLib(Exec);
   LibExecHost(Exec);
   ExecDll(Exec);
+  Exec.RegisterDelphiFunction(@LibRec1, 'LibRec1', cdRegister);
+  Exec.RegisterDelphiFunction(@LibRec2, 'LibRec2', cdRegister);
+  Exec.RegisterDelphiFunction(@LibRec4, 'LibRec4', cdRegister);
+  Exec.RegisterDelphiFunction(@LibRec8, 'LibRec8', cdRegister);
+  Exec.RegisterDelphiFunction(@LibRec16, 'LibRec16', cdRegister);
   {$IFNDEF FPC}
   RIRegister_ComObj(Exec);
   {$ENDIF}
@@ -206,6 +245,12 @@ end;
 procedure LibP_OnChanging;
 begin
   GOut := Observe(LIB_ONCHANGE + 'sl := TStringList.Create; sl.OnChanging := @H; sl.Add(''a''); RB(sl.OnChanging <> nil); sl.OnChanging := nil; RB(sl.OnChanging = nil); sl.Add(''b''); sl.Free;' + LIB_END);
+end;
+
+{ the buffer of GetText is the caller's, and StrDispose is not reliable beside the overload rule: a P test, which -leaks does not look at }
+procedure LibP_GetText;
+begin
+  GOut := Observe('var sl: TStringList; p: PChar;' + #10 + 'begin' + #10 + 'sl := TStringList.Create; sl.Add(''a''); sl.Add(''b''); p := sl.GetText; RS(p); sl.Clear; p := sl.GetText; RS(p); sl.Free;' + LIB_END);
 end;
 
 { each library alone on the empty script: a host need not take them all. }
@@ -340,6 +385,7 @@ begin
   P('TStringList.OnChange', LibP_OnChange, 'T,T,T,T,T');
   P('TStringList.OnChanging', LibP_OnChanging, 'T,T,T');
   {$ENDIF}
+  P('TStrings.GetText', LibP_GetText, 'a\0D\0Ab\0D\0A,');
   Section('libs_register');
   P('std alone', LibP_Std, '');
   P('std and classes', LibP_StdClasses, '');
@@ -347,7 +393,8 @@ begin
   P('classes without std', LibP_Classes, '#C:ecCustomError@1:1'); { "Register STD first", says its header }
   P('dateutils alone', LibP_Date, '');
   P('dateutils twice', LibP_DateTwice, '');
-  P('sysutils alone', LibP_SysUtils, '#C:ecCustomError@1:1'); { "register the date/time library first", says uPSStdLib }
+  { "register the date/time library first", says uPSStdLib: from XE7, where TEraInfo needs TDate }
+  P('sysutils alone', LibP_SysUtils, {$IFDEF LIB_CV28}'#C:ecCustomError@1:1'{$ELSE}''{$ENDIF});
   P('sysutils twice', LibP_SysTwice, '');
   P('math alone', LibP_Math, '');
   P('math twice', LibP_MathTwice, '');
@@ -361,4 +408,5 @@ begin
   P('declaration too short', LibP_DllDecl, 'F,11,T,T,T,F,T,F');
   P('UnloadAll', LibP_DllUnloadAll, 'T,21,T,T,21,T,T,T');
   {$ENDIF}
+  LibTempDel; { what a test that stopped early left behind }
 end;

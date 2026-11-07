@@ -92,7 +92,7 @@ C('CurrentYear', 'RB(CurrentYear >= 2024);')
 C('IsToday', 'RB(IsToday(Now)); RB(IsToday(0));')
 # the local time zone must not show: only the UTC forms are compared
 C('DateTimeToUnix', 'd := 45351.5; RI(DateTimeToUnix(d, True)); d := 0; RI(DateTimeToUnix(d, True)); d := 25569; RI(DateTimeToUnix(d, True)); d := -1.5; RI(DateTimeToUnix(d, True)); d := 45351.5; RB(DateTimeToUnix(d, False) <> 0);', 'var d: TDateTime;')
-C('UnixToDateTime', 'i := 0; RF(UnixToDateTime(i, True)); i := 86400; RF(UnixToDateTime(i, True)); i := -86400; RF(UnixToDateTime(i, True)); i := 1709208000; RF(UnixToDateTime(i, True)); i := 1709208000; RB(UnixToDateTime(i, False) > 0);', 'var i: Int64;')
+C('UnixToDateTime', 'i := 0; RF(UnixToDateTime(i, True)); i := 86400; RF(UnixToDateTime(i, True)); i := -86400; RF(UnixToDateTime(i, True)); i := 1709208000; RF(UnixToDateTime(i, True)); i := -3000000000; RF(UnixToDateTime(i, True)); i := -2209161600; RF(UnixToDateTime(i, True)); i := 1709208000; RB(UnixToDateTime(i, False) > 0);', 'var i: Int64;')
 C('DateToISO8601', 'd := 45351.5; RS(DateToISO8601(d, True)); d := 0; RS(DateToISO8601(d, True)); d := 45351.5; RB(Length(DateToISO8601(d, False)) > 0);', 'var d: TDateTime;', guard='LIB_CV24')
 C('ISO8601ToDate', "try RF(ISO8601ToDate('2024-02-29T12:00:00.000Z', True)); RF(ISO8601ToDate('2000-01-01T00:00:00Z', True)); except RN('exc'); end; try RF(ISO8601ToDate('x', True)); except RN('exc'); end; RB(ISO8601ToDate('2024-02-29T12:00:00.000Z', False) > 0);", guard='LIB_CV24')
 C('TryISO8601ToDate', "RB(TryISO8601ToDate('2024-02-29T12:00:00.000Z', d, True)); RF(d); RB(TryISO8601ToDate('x', d, True));", 'var d: TDateTime;', guard='LIB_CV24')
@@ -100,7 +100,10 @@ C('DateTimeToFileDate', 'd := 45351.5; RI(DateTimeToFileDate(d)); d := EncodeDat
 C('FileDateToDateTime', 'i := 1482293248; RF(FileDateToDateTime(i)); i := 0; try RF(FileDateToDateTime(i)); except RN(\'exc\'); end;', 'var i: LongInt;')
 C('MSecsToTimeStamp', 't := MSecsToTimeStamp(86400000); RI(t.Time); RI(t.Date); t := MSecsToTimeStamp(1); RI(t.Time); RI(t.Date); try t := MSecsToTimeStamp(0); RI(t.Date); except RN(\'exc\'); end;', 'var t: TTimeStamp;')
 C('TimeStampToDateTime', 't.Date := 693596; t.Time := 43200000; RF(TimeStampToDateTime(t)); t.Date := 739000; t.Time := 0; RF(TimeStampToDateTime(t)); t.Date := 0; try RF(TimeStampToDateTime(t)); except RN(\'exc\'); end;', 'var t: TTimeStamp;')
-C('TimeStampToMSecs', 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(\'exc\'); end;', 'var t: TTimeStamp;')
+# on Win32 a Comp result stays on the FPU stack behind the script's back, and ruins what follows
+TSM = 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(\'exc\'); end;'
+C('TimeStampToMSecs', TSM, 'var t: TTimeStamp;', guard='LIB_64')
+C('TimeStampToMSecs(Win32)', TSM, 'var t: TTimeStamp;', guard=['!LIB_64', 'LIB_HEAPWRITE'], known='BUG: uPSC_dateutils registers Comp as an Int64, Win32 returns a Comp on the FPU stack: the value is garbage and the stack grows')
 C('SystemTimeToDateTime', 'st.wYear := 2024; st.wMonth := 2; st.wDay := 29; st.wHour := 12; st.wMinute := 30; st.wSecond := 15; st.wMilliseconds := 500; st.wDayOfWeek := 0; RF(SystemTimeToDateTime(st)); st.wMonth := 13; try RF(SystemTimeToDateTime(st)); except RN(\'exc\'); end;', 'var st: TSystemTime;', guard='MSWINDOWS')
 C('TrySystemTimeToDateTime', 'st.wYear := 2024; st.wMonth := 2; st.wDay := 29; st.wHour := 12; st.wMinute := 30; st.wSecond := 15; st.wMilliseconds := 500; st.wDayOfWeek := 0; RB(TrySystemTimeToDateTime(st, d)); RF(d); st.wMonth := 13; RB(TrySystemTimeToDateTime(st, d));', 'var st: TSystemTime; d: TDateTime;', guard=['MSWINDOWS', 'LIB_CV28'])
 
@@ -116,6 +119,11 @@ for c in ['MinDateTime', 'MaxDateTime', 'OneHour', 'OneMinute', 'OneSecond', 'On
 for c in ['EpochAsJulianDate', 'EpochAsUnixDate']:
     TESTS.append(N('c.' + c, f'RF({c});', guard='LIB_CV28'))
 
+# the Win64 RTL's Val is a unit in the last place off where the compiler is not, and the script compiler uses Val
+TESTS.append(N('lit.float literal', 'x := 45657.999988425925; y := 45657; RF(x - y);', 'var x, y: Double;'))
+TESTS.append(N('t.Comp', 'c := 5; RF(c); c := -7; RF(c);', 'var c: Comp;'))
+TESTS.append(N('t.TLocalTimeType', 'a := lttInvalid; RI(Ord(a)); a := lttStandard; RI(Ord(a)); a := lttDaylight; RI(Ord(a)); a := lttAmbiguous; RI(Ord(a));', 'var a: TLocalTimeType;', guard='LIB_CV28'))
+TESTS.append(N('t.TEraInfo', "e.EraName := 'x'; e.EraOffset := 2; e.EraStart := 1.5; e.EraEnd := 2.5; RS(e.EraName); RI(e.EraOffset); RF(e.EraStart); RF(e.EraEnd);", 'var e: TEraInfo;', guard='LIB_CV28'))
 TESTS.append(N('t.TDateTime', 'd := 1.5; RF(d); d := d + 1; RF(d);', 'var d: TDateTime;'))
 TESTS.append(N('t.TDate', 'd := 1.5; RF(d);', 'var d: TDate;', guard='LIB_CV28'))
 TESTS.append(N('t.TTime', 'd := 0.5; RF(d);', 'var d: TTime;', guard='LIB_CV28'))

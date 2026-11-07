@@ -1,8 +1,9 @@
 { What the tests of the import libraries call, in the script as a host routine and in the oracle program from
   MegaLibs.pas: the same code on both sides, so the two print the same. It builds on every compiler of the suite.
 
-  LibFmtOn makes the formats independent of the machine's locale, LibFmtOff puts them back: a table's expected
-  values must not depend on the locale, and a test in another section must not see these formats.
+  LibFmtOn makes the formats independent of the machine's locale and masks the floating point exceptions, LibFmtOff
+  puts them back: a table's expected values must not depend on the locale or the compiler's start-up, and a test in
+  another section must not see these.
   LibTemp names a file in a temporary folder of this process, LibTempDel removes the folder again.
   LibTouch makes a file there, so that tests of the file routines do not rest on the routines they test.
   LibPtr hands out the address of a string's text: a script cannot write a pointer.
@@ -17,8 +18,19 @@
 {$ENDIF}
 
 type
+  {$IFDEF FPC}
+  TLibMask = TFPUExceptionMask;
+  {$ELSE}
+  {$IF Declared(TArithmeticExceptionMask)}
+  TLibMask = TArithmeticExceptionMask;
+  {$ELSE}
+  TLibMask = TFPUExceptionMask;
+  {$IFEND}
+  {$ENDIF}
+
   TLibFmtSaved = record
     Saved: Boolean;
+    Mask: TLibMask;
     Decimal, Thousand, DateSep, TimeSep, List: Char;
     ShortDate, LongDate, ShortTime, LongTime, AM, PM, Curr: string;
     CurrFormat, NegCurr, CurrDecimals: Byte;
@@ -34,6 +46,8 @@ begin
   if GLibFmt.Saved then
     Exit;
   GLibFmt.Saved := True;
+  { what a compiler's start-up leaves differs: 13.2 masks all, Delphi 7 raises }
+  GLibFmt.Mask := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
   {$IFDEF LIB_FMTRECORD}
   GLibFmt.Decimal := FormatSettings.DecimalSeparator;
   GLibFmt.Thousand := FormatSettings.ThousandSeparator;
@@ -108,6 +122,7 @@ begin
   if not GLibFmt.Saved then
     Exit;
   GLibFmt.Saved := False;
+  SetExceptionMask(GLibFmt.Mask);
   {$IFDEF LIB_FMTRECORD}
   FormatSettings.DecimalSeparator := GLibFmt.Decimal;
   FormatSettings.ThousandSeparator := GLibFmt.Thousand;
@@ -154,7 +169,7 @@ begin
   begin
     Randomize;
     n := Random(MaxInt);
-    GLibTempDir := IncludeTrailingPathDelimiter(GetEnvironmentVariable('TEMP')) + 'megalib' + IntToStr(n) + PathDelim;
+    GLibTempDir := IncludeTrailingPathDelimiter(SysUtils.GetEnvironmentVariable('TEMP')) + 'megalib' + IntToStr(n) + PathDelim;
     ForceDirectories(GLibTempDir);
   end;
   Result := GLibTempDir;
@@ -197,6 +212,17 @@ begin
   end;
 end;
 
+{ whether it is there, for the tests of what makes it: what the library's FileExists takes differs by compiler }
+function LibExists(const Name: string): Boolean;
+begin
+  Result := FileExists(Name);
+end;
+
+function LibDirExists(const Name: string): Boolean;
+begin
+  Result := DirectoryExists(Name);
+end;
+
 function LibPtr(const s: string): Pointer;
 begin
   Result := Pointer(s);
@@ -205,4 +231,21 @@ end;
 function LibCollection: TCollection;
 begin
   Result := TCollection.Create(TCollectionItem);
+end;
+
+type
+  { an item that takes another's name: TCollectionItem itself refuses Assign }
+  TLibItem = class(TCollectionItem)
+  public
+    procedure Assign(Source: TPersistent); override;
+  end;
+
+procedure TLibItem.Assign(Source: TPersistent);
+begin
+  DisplayName := TCollectionItem(Source).DisplayName;
+end;
+
+function LibCollectionA: TCollection;
+begin
+  Result := TCollection.Create(TLibItem);
 end;

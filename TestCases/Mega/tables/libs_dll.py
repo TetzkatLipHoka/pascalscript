@@ -32,6 +32,7 @@ D('cdecl', "function abs(x: Integer): Integer; external 'abs@msvcrt.dll cdecl';\
 D('cdecl labs', "function labs(x: LongInt): LongInt; external 'labs@msvcrt.dll cdecl';\n", 'RI(labs(-2147483647));', '2147483647')
 D('register without parameters', "function GetCurrentThreadId: Cardinal; external 'GetCurrentThreadId@kernel32.dll register';\n", 'RB(GetCurrentThreadId > 0);', 'T')
 D('no convention named', "function GetCurrentThreadId: Cardinal; external 'GetCurrentThreadId@kernel32.dll';\n", 'RB(GetCurrentThreadId > 0);', 'T')
+D('a space, then no convention', "function GetCurrentThreadId: Cardinal; external 'GetCurrentThreadId@kernel32.dll ';\n", 'RB(GetCurrentThreadId > 0);', 'T')
 D('quoted library', "function MulDiv(a, b, c: Integer): Integer; external 'MulDiv@\"kernel32.dll\" stdcall';\n", 'RI(MulDiv(6, 7, 2));', '21')
 D('quoted library, no options', "function GetCurrentThreadId: Cardinal; external 'GetCurrentThreadId@\"kernel32.dll\"';\n", 'RB(GetCurrentThreadId > 0);', 'T')
 D('library in utf8 mark', "function MulDiv(a, b, c: Integer): Integer; external 'MulDiv@<utf8>kernel32.dll stdcall';\n", 'RI(MulDiv(6, 7, 2));', '21')
@@ -41,6 +42,8 @@ D('both options', "function MulDiv(a, b, c: Integer): Integer; external 'MulDiv@
 # types
 D('Int64 result', "function GetTickCount64: Int64; external 'GetTickCount64@kernel32.dll stdcall';\n", 'RB(GetTickCount64 > 0);', 'T')
 D('var Int64', "function QueryPerformanceFrequency(var f: Int64): LongBool; external 'QueryPerformanceFrequency@kernel32.dll stdcall';\nvar x: Int64;\n", 'x := 0; QueryPerformanceFrequency(x); RB(x > 0);', 'T')
+D('Int64 argument and result', "function _abs64(x: Int64): Int64; external '_abs64@msvcrt.dll cdecl';\nvar x: Int64;\n", 'x := -9000000000; RI(_abs64(x));', '9000000000')
+D('double result from text', "function atof(s: PAnsiChar): Double; external 'atof@msvcrt.dll cdecl';\n", "RF(atof('2.5'));", '2.5')
 D('double args and result', "function pow(x, y: Double): Double; external 'pow@msvcrt.dll cdecl';\n", 'RF(pow(2, 10)); RF(pow(9, 0.5)); RF(pow(2, -1));', '1024,3,0.5')
 D('double, one arg', "function sqrt(x: Double): Double; external 'sqrt@msvcrt.dll cdecl';\n", 'RF(sqrt(16));', '4')
 D('PAnsiChar', "function lstrlenA(s: PAnsiChar): Integer; external 'lstrlenA@kernel32.dll stdcall';\n", "RI(lstrlenA('abc')); RI(lstrlenA(''));", '3,0')

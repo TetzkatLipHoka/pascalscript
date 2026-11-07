@@ -24,6 +24,9 @@ begin
   T('no convention named', 'function GetCurrentThreadId: Cardinal; external ''GetCurrentThreadId@kernel32.dll'';' + #10 + #10 + 'begin' + #10 + 'RB(GetCurrentThreadId > 0);' + #10 + 'end.', 'T');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
+  T('a space, then no convention', 'function GetCurrentThreadId: Cardinal; external ''GetCurrentThreadId@kernel32.dll '';' + #10 + #10 + 'begin' + #10 + 'RB(GetCurrentThreadId > 0);' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFDEF MSWINDOWS}
   T('quoted library', 'function MulDiv(a, b, c: Integer): Integer; external ''MulDiv@"kernel32.dll" stdcall'';' + #10 + #10 + 'begin' + #10 + 'RI(MulDiv(6, 7, 2));' + #10 + 'end.', '21');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
@@ -47,6 +50,12 @@ begin
 {$IFDEF MSWINDOWS}
   T('var Int64', 'function QueryPerformanceFrequency(var f: Int64): LongBool; external ''QueryPerformanceFrequency@kernel32.dll stdcall'';' + #10 + 'var x: Int64;' + #10 + #10 + 'begin' + #10 +
     'x := 0; QueryPerformanceFrequency(x); RB(x > 0);' + #10 + 'end.', 'T');
+{$ENDIF}
+{$IFDEF MSWINDOWS}
+  T('Int64 argument and result', 'function _abs64(x: Int64): Int64; external ''_abs64@msvcrt.dll cdecl'';' + #10 + 'var x: Int64;' + #10 + #10 + 'begin' + #10 + 'x := -9000000000; RI(_abs64(x));' + #10 + 'end.', '9000000000');
+{$ENDIF}
+{$IFDEF MSWINDOWS}
+  T('double result from text', 'function atof(s: PAnsiChar): Double; external ''atof@msvcrt.dll cdecl'';' + #10 + #10 + 'begin' + #10 + 'RF(atof(''2.5''));' + #10 + 'end.', '2.5');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
   T('double args and result', 'function pow(x, y: Double): Double; external ''pow@msvcrt.dll cdecl'';' + #10 + #10 + 'begin' + #10 + 'RF(pow(2, 10)); RF(pow(9, 0.5)); RF(pow(2, -1));' + #10 + 'end.', '1024,3,0.5');
@@ -123,6 +132,9 @@ begin
   T('no such function, delayload called', 'function Nope(a: Integer): Integer; external ''NoSuchFunction_megalib@kernel32.dll stdcall delayload'';' + #10 + #10 + 'begin' + #10 + 'try RI(Nope(1)); except RN(''exc''); end; RI(DllGetLastError);' +
     #10 + 'end.', 'exc,127');
 {$ENDIF}
+end;
+procedure GenSec_libs_dll_1;
+begin
 {$IFDEF MSWINDOWS}
   T('empty library name', 'function Nope: Integer; external ''Nope@ stdcall delayload'';' + #10 + #10 + 'begin' + #10 + 'try RI(Nope); except RN(''exc''); end; RI(DllGetLastError);' + #10 + 'end.', 'exc,126');
 {$ENDIF}
@@ -178,4 +190,5 @@ end;
 procedure GenSec_libs_dll;
 begin
   GenSec_libs_dll_0;
+  GenSec_libs_dll_1;
 end;

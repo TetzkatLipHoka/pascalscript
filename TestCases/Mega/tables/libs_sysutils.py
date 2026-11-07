@@ -164,6 +164,11 @@ for name, r in unique_names(ROUTINES):
         continue
     if r.name in FORMAT_ROUTINES:
         TESTS.append(test(r, format_rows(r), name='f.' + name, fmt=True))
+    elif name == 'AnsiCompareFileName':
+        # the first overload ends the program on Win32 now and then
+        TESTS.append(test(r, values(r), name='f.' + name, fmt=True, sign=True, guard='!LIB_U32'))
+        TESTS.append(test(r, values(r), name='f.AnsiCompareFileName(Win32)', fmt=True, sign=True, guard=['LIB_U32', 'LIB_HEAPWRITE'],
+                          known='overload: @AnsiCompareFileName is the first overload, it can end the program'))
     elif name == 'TryStrToFloat(string,Single)':
         # @TryStrToFloat takes Extended first, and writes ten bytes into a Single on the script's stack
         TESTS.append(test(r, values(r), name='f.' + name, fmt=True, guard='LIB_HEAPWRITE', known='overload: @TryStrToFloat is the first overload, it writes ten bytes into a Single'))
@@ -219,8 +224,8 @@ C('GetLocaleFormatSettings', "GetLocaleFormatSettings(1033, fs); RS(fs.DecimalSe
 C('CompareMem', "s := 'abcd'; s2 := 'abxx'; RB(CompareMem(LibPtr(s), LibPtr(s2), 2)); RB(CompareMem(LibPtr(s), LibPtr(s2), 6)); RB(CompareMem(LibPtr(s), LibPtr(s2), 0));", PC)
 
 # the machine: only that they answer, and what a wrong argument gives
-C('Sleep', "Sleep(0); Sleep(1); RN('ok');", known='BUG: uPSR_SysUtils registers Sleep as cdRegister, on Win32 it is stdcall: the call does not return where it should', guard='!CPUX64')
-C('Sleep(Win64)', "Sleep(0); Sleep(1); RN('ok');", guard='CPUX64')
+C('Sleep', "Sleep(0); Sleep(1); RN('ok');", guard='LIB_SLEEPSAFE')
+C('Sleep(Win32 Delphi)', "Sleep(0); Sleep(1); RN('ok');", guard=['!LIB_SLEEPSAFE', 'LIB_HEAPWRITE'], known='BUG: uPSR_SysUtils registers Sleep as cdRegister, on Win32 it is stdcall: the call does not return where it should, and it can end the program')
 C('GetCurrentDir', 'RB(Length(GetCurrentDir) > 0);')
 C('GetHomePath', 'RB(Length(GetHomePath) > 0);', guard='LIB_CV28')
 C('GetModuleName', 'RB(Length(GetModuleName(0)) >= 0);')
@@ -233,15 +238,15 @@ C('LoadStr', 'RS(LoadStr(1));')
 C('FmtLoadStr', "RS(FmtLoadStr(1, [1, 'a']));")
 FV = 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;'
 # the file system, all in a folder of its own
-C('CreateDir', "s := LibTemp('d1'); RB(CreateDir(s)); RB(DirectoryExists(s, True)); RB(CreateDir(s)); RB(RemoveDir(s)); RB(RemoveDir(s)); LibTempDel;", FV)
+C('CreateDir', "s := LibTemp('d1'); RB(CreateDir(s)); RB(LibDirExists(s)); RB(CreateDir(s)); RB(RemoveDir(s)); RB(RemoveDir(s)); LibTempDel;", FV)
 C('RemoveDir', "s := LibTemp('d2'); RB(RemoveDir(s)); LibTempDel;", FV)
-C('ForceDirectories', "s := LibTemp('d3\\e\\f'); RB(ForceDirectories(s)); RB(DirectoryExists(s, True)); RB(ForceDirectories(s)); RemoveDir(s); RemoveDir(LibTemp('d3\\e')); RemoveDir(LibTemp('d3')); try RB(ForceDirectories('')); except RN('exc'); end; LibTempDel;", FV)
+C('ForceDirectories', "s := LibTemp('d3\\e\\f'); RB(ForceDirectories(s)); RB(LibDirExists(s)); RB(ForceDirectories(s)); RemoveDir(s); RemoveDir(LibTemp('d3\\e')); RemoveDir(LibTemp('d3')); try RB(ForceDirectories('')); except RN('exc'); end; LibTempDel;", FV)
 C('SetCurrentDir', "s := GetCurrentDir; RB(SetCurrentDir(LibTemp(''))); RB(SameText(IncludeTrailingPathDelimiter(GetCurrentDir), LibTemp(''))); RB(SetCurrentDir(LibTemp('none'))); RB(SetCurrentDir(s)); LibTempDel;", FV)
-C('DeleteFile', "s := LibTouch('a.txt', 0); RB(DeleteFile(s)); RB(FileExists(s, True)); RB(DeleteFile(s)); LibTempDel;", FV)
-C('RenameFile', "s := LibTouch('b.txt', 0); s2 := LibTemp('c.txt'); RB(RenameFile(s, s2)); RB(FileExists(s, True)); RB(FileExists(s2, True)); RB(RenameFile(s, s2)); DeleteFile(s2); LibTempDel;", FV)
-C('FileCreate', "s := LibTemp('d.txt'); h := FileCreate(s); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(FileExists(s, True)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28', known='BUG: uPSC_SysUtils declares FileCreate twice, the later form with three parameters hides this one')
+C('DeleteFile', "s := LibTouch('a.txt', 0); RB(DeleteFile(s)); RB(LibExists(s)); RB(DeleteFile(s)); LibTempDel;", FV)
+C('RenameFile', "s := LibTouch('b.txt', 0); s2 := LibTemp('c.txt'); RB(RenameFile(s, s2)); RB(LibExists(s)); RB(LibExists(s2)); RB(RenameFile(s, s2)); DeleteFile(s2); LibTempDel;", FV)
+C('FileCreate', "s := LibTemp('d.txt'); h := FileCreate(s); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(LibExists(s)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28', known='BUG: uPSC_SysUtils declares FileCreate twice, the later form with three parameters hides this one')
 C('FileCreate(mode)', "s := LibTemp('e.txt'); h := FileCreate(s, fmOpenReadWrite, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
-C('FileCreateA', "s := LibTemp('f.txt'); h := FileCreateA(s, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(FileExists(s, True)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
+C('FileCreateA', "s := LibTemp('f.txt'); h := FileCreateA(s, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(LibExists(s)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
 C('FileWrite', "s := LibTouch('g.txt', 0); h := FileOpen(s, fmOpenReadWrite); SetLength(b, 4); b[0] := 1; b[1] := 2; b[2] := 3; b[3] := 4; RI(FileWrite(h, b, 1, 2)); RI(FileSeek(h, 0, 2)); FileClose(h); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
 C('FileRead', "s := LibTouch('h.txt', 0); h := FileOpen(s, fmOpenReadWrite); SetLength(b, 3); b[0] := 7; b[1] := 8; b[2] := 9; FileWrite(h, b, 0, 3); FileClose(h);\n"
               "h := FileOpen(s, fmOpenRead); SetLength(b, 5); b[0] := 0; b[1] := 0; b[2] := 0; RI(FileRead(h, b, 1, 2)); RI(b[1]); RI(b[2]); RI(b[0]); FileClose(h); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
@@ -266,6 +271,15 @@ C('FileGetSymLinkTarget(String,string)', "try RB(FileGetSymLinkTarget('C:\\nonex
 C('FileSystemAttributes', "fa := FileSystemAttributes('C:\\'); RB(fsLocal in fa); try fa := FileSystemAttributes('Q:\\nonexistent'); RB(fsRemovable in fa); except RN('exc'); end;", 'var fa: TFileSystemAttributes;', guard='LIB_CV28')
 C('FileGetDateTimeInfo', "RB(FileGetDateTimeInfo('C:\\nonexistent_megalib', fi, True)); s := LibTouch('w.txt', 0); RB(FileGetDateTimeInfo(s, fi, True)); DeleteFile(s); LibTempDel;", 'var fi: TDateTimeInfoRec; s: string;', guard='LIB_CV28')
 
+# before XE7 these have no parameter behind the first ones
+OLD = '!LIB_CV28'
+C('FileExists(old)', "RB(FileExists('C:\\nonexistent_megalib.txt')); RB(FileExists('')); s := LibTouch('x.txt', 0); RB(FileExists(s)); DeleteFile(s); LibTempDel;", FV, guard=OLD)
+C('DirectoryExists(old)', "RB(DirectoryExists('C:\\nonexistent_megalib')); RB(DirectoryExists('')); RB(DirectoryExists('C:\\'));", FV, guard=OLD)
+C('IsValidIdent(old)', "RB(IsValidIdent('abc')); RB(IsValidIdent('')); RB(IsValidIdent('1a')); RB(IsValidIdent('a.b'));", FV, guard=OLD)
+C('FileGetAttr(old)', "RI(FileGetAttr('C:\\nonexistent_megalib.txt'));", FV, guard=OLD)
+C('FileSetAttr(old)', "s := LibTouch('y.txt', 0); RI(FileSetAttr(s, faReadOnly)); RB(FileGetAttr(s) and faReadOnly <> 0); RI(FileSetAttr(s, 0)); DeleteFile(s); LibTempDel;", FV, guard=OLD)
+C('FileSetDate(old)', "s := LibTouch('z.txt', 0); h := FileOpen(s, fmOpenReadWrite); i := DateTimeToFileDate(EncodeDate(2020, 1, 2)); RI(FileSetDate(h, i)); FileClose(h); RB(FileAge(s) = i); DeleteFile(s); LibTempDel;", FV, guard=OLD)
+
 # constants
 for c in ['fmOpenRead', 'fmOpenWrite', 'fmOpenReadWrite', 'fmExclusive', 'fmShareCompat', 'fmShareExclusive', 'fmShareDenyWrite', 'fmShareDenyRead',
           'fmShareDenyNone', 'faInvalid', 'faReadOnly', 'faHidden', 'faSysFile', 'faVolumeID', 'faDirectory', 'faArchive', 'faNormal', 'faTemporary',
@@ -276,7 +290,7 @@ for c in ['PathDelim', 'DriveDelim', 'PathSep', 'DefaultTrueBoolStr', 'DefaultFa
     TESTS.append(N('c.' + c, f'RS({c});'))
 TESTS.append(N('lit.PChar compared with nil', "p := 'a'; RB(p = nil);", 'var p: PChar;'))
 for c in ['MinCurrency', 'MaxCurrency']:
-    TESTS.append(N('c.' + c, f'RF({c});'))
+    TESTS.append(N('c.' + c, f'LibFmtOn; RF({c}); LibFmtOff;'))
 
 # types
 T = lambda name, body, decl: TESTS.append(N('t.' + name, body, decl))  # noqa: E731
@@ -296,6 +310,10 @@ T('TFilenameCaseMatch', 'm := mkAmbiguous; RI(Ord(m)); m := mkNone; RI(Ord(m)); 
 TESTS.append(N('t.TLocaleOptions', 'l := loUserLocale; RI(Ord(l)); l := loInvariantLocale; RI(Ord(l));', 'var l: TLocaleOptions;', guard='LIB_CV28'))
 TESTS.append(N('t.TFileSystemAttribute', 'a := fsSymLink; RI(Ord(a)); a := fsCaseSensitive; RI(Ord(a)); a := fsCasePreserving; RI(Ord(a)); a := fsLocal; RI(Ord(a)); a := fsNetwork; RI(Ord(a)); a := fsRemovable; RI(Ord(a));', 'var a: TFileSystemAttribute;', guard='LIB_CV28'))
 T('TFormatSettings', "InitFS(f); RS(f.CurrencyString); RI(f.CurrencyFormat); RI(f.NegCurrFormat); RS(f.ThousandSeparator); RS(f.DecimalSeparator); RI(f.CurrencyDecimals); RS(f.DateSeparator); RS(f.TimeSeparator); RS(f.ListSeparator); RS(f.ShortDateFormat); RS(f.LongDateFormat); RS(f.TimeAMString); RS(f.TimePMString); RS(f.ShortTimeFormat); RS(f.LongTimeFormat); RS(f.ShortMonthNames[12]); RS(f.LongMonthNames[1]); RS(f.ShortDayNames[7]); RS(f.LongDayNames[1]); RI(f.TwoDigitYearCenturyWindow);", FS_DECL + 'var f: TFormatSettings;')
+T('TReplaceFlag', 'f := rfIgnoreCase; RI(Ord(f)); f := rfReplaceAll; RI(Ord(f));', 'var f: TReplaceFlag;')
+TESTS.append(N('t.TFileSystemAttributes', 's := [fsLocal, fsSymLink]; RB(fsLocal in s); RB(fsNetwork in s);', 'var s: TFileSystemAttributes;', guard='LIB_CV28'))
+TESTS.append(N('t.TSymLinkRec', "r.TargetName := 'x'; r.Attr := 2; r.Size := 3; RS(r.TargetName); RI(r.Attr); RI(r.Size);", 'var r: TSymLinkRec;', guard='LIB_CV28'))
+T('TWin32FindData', "r.dwFileAttributes := 7; r.nFileSizeLow := 8; r.cFileName[0] := 'x'; r.cFileName[259] := 'y'; r.cAlternateFileName[13] := 'z'; RI(r.dwFileAttributes); RI(r.nFileSizeLow); RC(r.cFileName[0]); RC(r.cFileName[259]); RC(r.cAlternateFileName[13]);", 'var r: TWin32FindData;')
 T('TSearchRec', "r.Time := 1; r.Size := 2; r.Attr := 3; r.Name := 'n'; r.ExcludeAttr := 4; RI(r.Time); RI(r.Size); RI(r.Attr); RS(r.Name); RI(r.ExcludeAttr);", 'var r: TSearchRec;')
 
 TESTS = finish(SECTION, TESTS)
