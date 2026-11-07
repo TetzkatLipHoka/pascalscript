@@ -9,6 +9,9 @@
   - a length of up to 1 GB characters is believed, and EOutOfMemory or EIntOverflow leaves LoadData; so does the
     exception of PushType for a value larger than a stack holds. Counted and not failed. First: 2830 on Win32.
   - nested static arrays of size 0 hang LoadData, see RT_HANG_CASES below: the walk has not met it.
+  - an attribute of a record whose value has that record's type frees the record's lists before they are read, which
+    the dirty heap shows: no record in the images has an attribute, so that the walk does not make one by a byte (first
+    in the walk when one did: 19989 on Win64). The test is 'attribute of a record of that record' in sec_rtload.inc.
   When these are fixed the filters go, and any exception is a finding. }
 
 type
@@ -99,8 +102,9 @@ end;
 procedure RtFuzzRegister(E: TPSExec);
 begin
   RtRegSinks(E);
-  E.RegisterAttributeType(RtDisUse, 'MARK');
-  E.RegisterAttributeType(RtDisUse, 'TAG');
+  { a host that reads nothing: a value made of damaged bytes need not be a number its reader can write }
+  E.RegisterAttributeType(RtAttrDummyUse, 'MARK');
+  E.RegisterAttributeType(RtAttrDummyUse, 'TAG');
   E.RegisterFunctionName(RtHostFalseName, RtHostFalse, nil, nil);
 end;
 
@@ -110,10 +114,11 @@ begin
   Result :=
     'type [Mark(5)] TT = Integer;' + #10 +
     '  TSet = set of Byte;' + #10 +
-    '  [Tag(''text'')] TR = record a: TT; b: array[0..3] of TT; c: array of string; d: TSet; end;' + #10 +
+    '  TR = record a: TT; b: array[0..3] of TT; c: array of string; d: TSet; end;' + #10 +
+    '  [Tag(''text'')] TA = array of TT;' + #10 +
     '[Mark(6)] procedure Pr(var x: TR); begin x.a := 1; x.b[2] := 2; SetLength(x.c, 2); x.c[1] := ''q''; x.d := [1, 2]; end;' + #10 +
-    '[Tag(''x'')] function Fn(const y: TR): string; begin Result := y.c[1]; end;' + #10 +
-    'var a: TR; s: string;' + #10 +
+    '[Tag(''xy'')] function Fn(const y: TR): string; begin Result := y.c[1]; end;' + #10 +
+    'var a: TR; s: string; b: TA;' + #10 +
     'begin Pr(a); s := Fn(a); RS(s); end.';
 end;
 
@@ -136,9 +141,9 @@ begin
     RtName('BA') + RtL(1) + RtL(6) + RtL(1) + RtL(2);  { S64 }
   lTypes := RtTy(btU8) + RtTy(btString) + RtTy(btS32) + RtTy(btAnsiString) + RtTy(btWideString) + RtB(btSet) + RtL(16) + RtL(0) + RtTy(btS64);
   lCount := 7;
-  lTypes := lTypes + RtB(128 + btRecord) + RtL(2) + RtL(0) + RtL(1) + RtName('NAMEDREC') + lAttr;
+  lTypes := lTypes + RtB(128 + btRecord) + RtL(2) + RtL(0) + RtL(1) + RtName('NAMEDREC') + RtL(0);
   Inc(lCount);
-  lTypes := lTypes + RtB(128 + btArray) + RtL(1) + RtName('NAMEDARR') + RtL(0);
+  lTypes := lTypes + RtB(128 + btArray) + RtL(1) + RtName('NAMEDARR') + lAttr;
   Inc(lCount);
   lTypes := lTypes + RtB(btStaticArray) + RtL(1) + RtL(4) + RtL(2) + RtL(0);
   Inc(lCount);
@@ -254,19 +259,17 @@ begin
         else
           Inc(GRtFuzzRefused);
       except
-        on X: EOutOfMemory do
-          Inc(GRtFuzzKnownExc);
-        on X: EIntOverflow do
-          Inc(GRtFuzzKnownExc);
-        on X: EAccessViolation do
-          RtFuzzNoteExc(1, X.ClassName, i);
-        on X: ERangeError do
-          RtFuzzNoteExc(2, X.ClassName, i);
         on X: Exception do
-          if X.Message = 'Out Of Memory' then
+        begin
+          if (X is EOutOfMemory) or (X is EIntOverflow) or (X.Message = 'Out Of Memory') then
             Inc(GRtFuzzKnownExc)
+          else if X is EAccessViolation then
+            RtFuzzNoteExc(1, X.ClassName, i)
+          else if X is ERangeError then
+            RtFuzzNoteExc(2, X.ClassName, i)
           else
             RtFuzzNoteExc(3, X.ClassName, i);
+        end;
       end;
       try
         if IFPS3DataToText(lMut, lOut) then
@@ -279,7 +282,12 @@ begin
       end;
     end;
   finally
-    E.Free;
+    try
+      E.Free;
+    except
+      on X: Exception do
+        RN('Free raised ' + X.Message);
+    end;
   end;
 end;
 
@@ -393,8 +401,8 @@ begin
   K('BUG: LoadData hangs on nested static arrays of elements of size 0 (InitializeVariant, uPSRuntime.pas:2805)');
   RtFuzzHangCase;
   {$ENDIF}
-  if GetEnvironmentVariable('RTFUZZ') <> '' then
-    RtFuzzShow(StrToInt(GetEnvironmentVariable('RTFUZZ')));
+  if SysUtils.GetEnvironmentVariable('RTFUZZ') <> '' then
+    RtFuzzShow(StrToInt(SysUtils.GetEnvironmentVariable('RTFUZZ')));
   { 25000 cases, a range to each test: what a range finds tells where to look }
   for i := 0 to 4 do
     RtFuzzRange(i * 5000, 5000, 'T,T,T');

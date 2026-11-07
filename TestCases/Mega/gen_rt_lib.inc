@@ -12,7 +12,7 @@ begin
   T('record of an object whole', 'type TR = record f: TObject; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := TObject.Create; q := r; RB(q.f = r.f); r.f.Free;' + #10 + 'end.', 'T');
   T('nil object method', 'var x: TObject;' + #10 + 'begin' + #10 + 'x := nil; x.Free; RI(1);' + #10 + 'end.', '1');
   T('an object into an interface it lacks', 'var x: TObject; i: IUnknown;' + #10 + 'begin' + #10 + 'x := TObject.Create; try i := x; except RI(Ord(ExceptionType)); RB(Pos(''Cannot cast'', ExceptionParam) > 0); end; x.Free;' + #10 + 'end.', '23,T');
-  T('an object into an interface it lacks, uncaught', 'var x: TObject; i: IUnknown;' + #10 + 'begin' + #10 + 'x := TObject.Create; i := x;' + #10 + 'end.', '#R:erInterfaceNotSupported');
+  T('an object into an interface it lacks, uncaught', 'var x: TObject; i: IUnknown;' + #10 + 'begin' + #10 + 'x := TObject.Create; try i := x; finally x.Free; end;' + #10 + 'end.', '#R:erInterfaceNotSupported');
   T('nil object into an interface', 'var x: TObject; i: IUnknown;' + #10 + 'begin' + #10 + 'x := nil; i := x; RB(i = nil);' + #10 + 'end.', 'T');
   T('Assigned TStrings', 'var x: TStringList;' + #10 + 'begin' + #10 + 'x := TStringList.Create; RB(Assigned(x)); x.Free; x := nil; RB(Assigned(x));' + #10 + 'end.', 'T,F');
 end;

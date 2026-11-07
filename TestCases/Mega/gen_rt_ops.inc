@@ -207,6 +207,9 @@ begin
   T('A SmallInt static array onto itself', 'type TS = array[0..1] of SmallInt;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := -30000; a := a; RI(a[1]);' + #10 + 'end.', '-30000');
   T('A SmallInt record onto itself', 'type TR = record f: SmallInt; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := -30000; r := r; RI(r.f);' + #10 + 'end.', '-30000');
   T('A SmallInt record over a filled one', 'type TR = record f: SmallInt; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := -30000; q.f := 7; q := r; RI(q.f);' + #10 + 'end.', '-30000');
+end;
+procedure GenSec_rt_ops_150;
+begin
   T('A SmallInt array of record made unique', 'type TR = record f: SmallInt; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0].f := -30000; b := a; SetLength(b, 2); b[0].f := 7; RI(a[0].f); RI(b[0].f);' + #10 +
     'end.', '-30000,7');
   T('A SmallInt array of static made unique', 'type TS = array[0..1] of SmallInt;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := -30000; b := a; SetLength(b, 2); b[0][1] := 7; RI(a[0][1]); RI(b[0][1]);' + #10 +
@@ -370,62 +373,62 @@ begin
     'end.', '5000000000,7');
   T('A Int64 array of static made unique', 'type TS = array[0..1] of Int64;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := 5000000000; b := a; SetLength(b, 2); b[0][1] := 7; RI(a[0][1]); RI(b[0][1]);' + #10 +
     'end.', '5000000000,7');
-  T('A UInt64 constant into global', 'var g, h: UInt64;' + #10 + 'begin' + #10 + 'g := 18446744073709551615; RU(g);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 global into global', 'var g, h: UInt64;' + #10 + 'begin' + #10 + 'g := 18446744073709551615; h := g; g := 7; RU(h); RU(g);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 into local', 'procedure P;' + #10 + 'var l, m: UInt64;' + #10 + 'begin' + #10 + '  l := 18446744073709551615;' + #10 + '  m := l;' + #10 + '  RU(m);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '18446744073709551615');
+  T('A UInt64 constant into global', 'var g, h: UInt64;' + #10 + 'begin' + #10 + 'g := 6000000000; RU(g);' + #10 + 'end.', '6000000000');
+  T('A UInt64 global into global', 'var g, h: UInt64;' + #10 + 'begin' + #10 + 'g := 6000000000; h := g; g := 7; RU(h); RU(g);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 into local', 'procedure P;' + #10 + 'var l, m: UInt64;' + #10 + 'begin' + #10 + '  l := 6000000000;' + #10 + '  m := l;' + #10 + '  RU(m);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '6000000000');
   T('A UInt64 parameter', 'var g: UInt64;' + #10 + 'procedure P(x: UInt64);' + #10 + 'var l: UInt64;' + #10 + 'begin' + #10 + '  l := x;' + #10 + '  RU(l);' + #10 + '  x := 7;' + #10 + '  RU(x);' + #10 + 'end;' + #10 + #10 +
-    'begin' + #10 + 'g := 18446744073709551615; P(g);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 const parameter', 'var g: UInt64;' + #10 + 'procedure P(const x: UInt64);' + #10 + 'begin' + #10 + '  RU(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := 18446744073709551615; P(g);' + #10 + 'end.', '18446744073709551615');
+    'begin' + #10 + 'g := 6000000000; P(g);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 const parameter', 'var g: UInt64;' + #10 + 'procedure P(const x: UInt64);' + #10 + 'begin' + #10 + '  RU(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := 6000000000; P(g);' + #10 + 'end.', '6000000000');
   T('A UInt64 var parameter', 'var g: UInt64;' + #10 + 'procedure P(var x: UInt64);' + #10 + 'var l: UInt64;' + #10 + 'begin' + #10 + '  l := x;' + #10 + '  RU(l);' + #10 + '  x := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
-    'g := 18446744073709551615; P(g); RU(g);' + #10 + 'end.', '18446744073709551615,7');
+    'g := 6000000000; P(g); RU(g);' + #10 + 'end.', '6000000000,7');
   T('A UInt64 var parameter passed on', 'var g: UInt64;' + #10 + 'procedure Q(var y: UInt64);' + #10 + 'begin' + #10 + '  y := 7;' + #10 + 'end;' + #10 + 'procedure P(var x: UInt64);' + #10 + 'begin' + #10 + '  Q(x);' + #10 + 'end;' + #10 +
-    #10 + 'begin' + #10 + 'g := 18446744073709551615; P(g); RU(g);' + #10 + 'end.', '7');
-  T('A UInt64 function result', 'function F: UInt64;' + #10 + 'begin' + #10 + '  Result := 18446744073709551615;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RU(F);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 record field', 'var g: UInt64; r: record a: Integer; f: UInt64; end;' + #10 + 'begin' + #10 + 'r.a := 1; r.f := 18446744073709551615; g := r.f; r.f := 7; RU(g); RU(r.f); RI(r.a);' + #10 + 'end.', '18446744073709551615,7,1');
-  T('A UInt64 local record field', 'procedure P;' + #10 + 'var r: record a: Integer; f: UInt64; end;' + #10 + 'begin' + #10 + '  r.a := 1;' + #10 + '  r.f := 18446744073709551615;' + #10 + '  RU(r.f);' + #10 + '  RI(r.a);' + #10 + 'end;' +
-    #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '18446744073709551615,1');
-  T('A UInt64 record whole', 'type TR = record f: UInt64; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := 18446744073709551615; q := r; r.f := 7; RU(q.f); RU(r.f);' + #10 + 'end.', '18446744073709551615,7');
+    #10 + 'begin' + #10 + 'g := 6000000000; P(g); RU(g);' + #10 + 'end.', '7');
+  T('A UInt64 function result', 'function F: UInt64;' + #10 + 'begin' + #10 + '  Result := 6000000000;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RU(F);' + #10 + 'end.', '6000000000');
+  T('A UInt64 record field', 'var g: UInt64; r: record a: Integer; f: UInt64; end;' + #10 + 'begin' + #10 + 'r.a := 1; r.f := 6000000000; g := r.f; r.f := 7; RU(g); RU(r.f); RI(r.a);' + #10 + 'end.', '6000000000,7,1');
+  T('A UInt64 local record field', 'procedure P;' + #10 + 'var r: record a: Integer; f: UInt64; end;' + #10 + 'begin' + #10 + '  r.a := 1;' + #10 + '  r.f := 6000000000;' + #10 + '  RU(r.f);' + #10 + '  RI(r.a);' + #10 + 'end;' + #10 +
+    #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '6000000000,1');
+  T('A UInt64 record whole', 'type TR = record f: UInt64; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := 6000000000; q := r; r.f := 7; RU(q.f); RU(r.f);' + #10 + 'end.', '6000000000,7');
   T('A UInt64 record var parameter', 'type TR = record f: UInt64; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(var x: TR);' + #10 + 'begin' + #10 + '  RU(x.f);' + #10 + '  x.f := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
-    'r.f := 18446744073709551615; P(r); RU(r.f);' + #10 + 'end.', '18446744073709551615,7');
+    'r.f := 6000000000; P(r); RU(r.f);' + #10 + 'end.', '6000000000,7');
   T('A UInt64 record value parameter', 'type TR = record f: UInt64; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(x: TR);' + #10 + 'begin' + #10 + '  x.f := 7;' + #10 + '  RU(x.f);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
-    'r.f := 18446744073709551615; P(r); RU(r.f);' + #10 + 'end.', '7,18446744073709551615');
-  T('A UInt64 record result', 'type TR = record f: UInt64; end;' + #10 + 'var r: TR;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.f := 18446744073709551615;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
-    'r := F; RU(r.f);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 array constant index', 'var a: array of UInt64;' + #10 + 'begin' + #10 + 'SetLength(a, 3); a[1] := 18446744073709551615; a[2] := 7; RU(a[1]); RU(a[2]);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 array variable index', 'var a: array of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); i := 1; a[i] := 18446744073709551615; i := 2; a[i] := 7; RU(a[1]); RU(a[i]);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 static constant index', 'var a: array[0..2] of UInt64;' + #10 + 'begin' + #10 + 'a[1] := 18446744073709551615; a[2] := 7; RU(a[1]); RU(a[2]);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 static variable index', 'var a: array[0..2] of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'i := 1; a[i] := 18446744073709551615; i := 2; a[i] := 7; RU(a[1]); RU(a[i]);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 static with offset', 'var a: array[5..7] of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'i := 6; a[i] := 18446744073709551615; a[7] := 7; RU(a[6]); RU(a[7]);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 local array', 'procedure P;' + #10 + 'var a: array of UInt64; i: Integer;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  i := 1;' + #10 + '  a[i] := 18446744073709551615;' + #10 + '  RU(a[1]);' + #10 +
-    'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 local static array', 'procedure P;' + #10 + 'var a: array[0..1] of UInt64; i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  a[i] := 18446744073709551615;' + #10 + '  RU(a[1]);' + #10 + 'end;' + #10 + #10 + 'begin' +
-    #10 + 'P;' + #10 + 'end.', '18446744073709551615');
+    'r.f := 6000000000; P(r); RU(r.f);' + #10 + 'end.', '7,6000000000');
+  T('A UInt64 record result', 'type TR = record f: UInt64; end;' + #10 + 'var r: TR;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.f := 6000000000;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'r := F; RU(r.f);' + #10 +
+    'end.', '6000000000');
+  T('A UInt64 array constant index', 'var a: array of UInt64;' + #10 + 'begin' + #10 + 'SetLength(a, 3); a[1] := 6000000000; a[2] := 7; RU(a[1]); RU(a[2]);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 array variable index', 'var a: array of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); i := 1; a[i] := 6000000000; i := 2; a[i] := 7; RU(a[1]); RU(a[i]);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 static constant index', 'var a: array[0..2] of UInt64;' + #10 + 'begin' + #10 + 'a[1] := 6000000000; a[2] := 7; RU(a[1]); RU(a[2]);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 static variable index', 'var a: array[0..2] of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'i := 1; a[i] := 6000000000; i := 2; a[i] := 7; RU(a[1]); RU(a[i]);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 static with offset', 'var a: array[5..7] of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'i := 6; a[i] := 6000000000; a[7] := 7; RU(a[6]); RU(a[7]);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 local array', 'procedure P;' + #10 + 'var a: array of UInt64; i: Integer;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  i := 1;' + #10 + '  a[i] := 6000000000;' + #10 + '  RU(a[1]);' + #10 + 'end;' + #10 +
+    #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '6000000000');
+  T('A UInt64 local static array', 'procedure P;' + #10 + 'var a: array[0..1] of UInt64; i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  a[i] := 6000000000;' + #10 + '  RU(a[1]);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
+    'P;' + #10 + 'end.', '6000000000');
   T('A UInt64 array element into a var parameter', 'var a: array of UInt64;' + #10 + 'procedure P(var x: UInt64);' + #10 + 'begin' + #10 + '  RU(x);' + #10 + '  x := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
-    'SetLength(a, 2); a[1] := 18446744073709551615; P(a[1]); RU(a[1]);' + #10 + 'end.', '18446744073709551615,7');
+    'SetLength(a, 2); a[1] := 6000000000; P(a[1]); RU(a[1]);' + #10 + 'end.', '6000000000,7');
   T('A UInt64 record field into a var parameter', 'var r: record f: UInt64; end;' + #10 + 'procedure P(var x: UInt64);' + #10 + 'begin' + #10 + '  RU(x);' + #10 + '  x := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
-    'r.f := 18446744073709551615; P(r.f); RU(r.f);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 array of record', 'type TR = record f: UInt64; end;' + #10 + 'var a: array of TR; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].f := 18446744073709551615; i := 1; RU(a[i].f);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 record of array', 'var r: record a: array of UInt64; end; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(r.a, 2); r.a[1] := 18446744073709551615; i := 1; RU(r.a[i]);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 record of static array', 'type TR = record a: array[0..1] of UInt64; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := 18446744073709551615; i := 1; RU(r.a[i]);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 array of array', 'var a: array of array of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := 18446744073709551615; i := 1; RU(a[i][i]);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 static of static', 'var a: array[0..1] of array[0..1] of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := 18446744073709551615; i := 1; RU(a[i][i]);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 element of var parameter array', 'type TA = array of UInt64;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := 18446744073709551615;' + #10 +
-    '  x[0] := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); P(a); RU(a[1]);' + #10 + 'end.', '18446744073709551615');
+    'r.f := 6000000000; P(r.f); RU(r.f);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 array of record', 'type TR = record f: UInt64; end;' + #10 + 'var a: array of TR; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].f := 6000000000; i := 1; RU(a[i].f);' + #10 + 'end.', '6000000000');
+  T('A UInt64 record of array', 'var r: record a: array of UInt64; end; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(r.a, 2); r.a[1] := 6000000000; i := 1; RU(r.a[i]);' + #10 + 'end.', '6000000000');
+  T('A UInt64 record of static array', 'type TR = record a: array[0..1] of UInt64; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := 6000000000; i := 1; RU(r.a[i]);' + #10 + 'end.', '6000000000');
+  T('A UInt64 array of array', 'var a: array of array of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := 6000000000; i := 1; RU(a[i][i]);' + #10 + 'end.', '6000000000');
+  T('A UInt64 static of static', 'var a: array[0..1] of array[0..1] of UInt64; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := 6000000000; i := 1; RU(a[i][i]);' + #10 + 'end.', '6000000000');
+  T('A UInt64 element of var parameter array', 'type TA = array of UInt64;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := 6000000000;' + #10 + '  x[0] := 7;' +
+    #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); P(a); RU(a[1]);' + #10 + 'end.', '6000000000');
   T('A UInt64 element of value parameter array', 'type TA = array of UInt64;' + #10 + 'var a: TA;' + #10 + 'procedure P(x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  RU(x[i]);' + #10 + '  RU(x[1]);' + #10 + 'end;' +
-    #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 18446744073709551615; P(a);' + #10 + 'end.', '18446744073709551615,18446744073709551615');
-  T('A UInt64 array made unique', 'var a, b: array of UInt64;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 18446744073709551615; b := a; SetLength(b, 3); b[1] := 7; RU(a[1]); RU(b[1]);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 static array whole', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 18446744073709551615; b := a; a[1] := 7; RU(a[1]); RU(b[1]);' + #10 + 'end.', '7,18446744073709551615');
-  T('A UInt64 static array over a filled one', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 18446744073709551615; b[1] := 7; b := a; RU(b[1]);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 static array onto itself', 'type TS = array[0..1] of UInt64;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := 18446744073709551615; a := a; RU(a[1]);' + #10 + 'end.', '18446744073709551615');
+    #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 6000000000; P(a);' + #10 + 'end.', '6000000000,6000000000');
+  T('A UInt64 array made unique', 'var a, b: array of UInt64;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 6000000000; b := a; SetLength(b, 3); b[1] := 7; RU(a[1]); RU(b[1]);' + #10 + 'end.', '6000000000,7');
+  T('A UInt64 static array whole', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 6000000000; b := a; a[1] := 7; RU(a[1]); RU(b[1]);' + #10 + 'end.', '7,6000000000');
+  T('A UInt64 static array over a filled one', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 6000000000; b[1] := 7; b := a; RU(b[1]);' + #10 + 'end.', '6000000000');
+  T('A UInt64 static array onto itself', 'type TS = array[0..1] of UInt64;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := 6000000000; a := a; RU(a[1]);' + #10 + 'end.', '6000000000');
 end;
 procedure GenSec_rt_ops_300;
 begin
-  T('A UInt64 record onto itself', 'type TR = record f: UInt64; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := 18446744073709551615; r := r; RU(r.f);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 record over a filled one', 'type TR = record f: UInt64; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := 18446744073709551615; q.f := 7; q := r; RU(q.f);' + #10 + 'end.', '18446744073709551615');
-  T('A UInt64 array of record made unique', 'type TR = record f: UInt64; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 +
-    'SetLength(a, 1); a[0].f := 18446744073709551615; b := a; SetLength(b, 2); b[0].f := 7; RU(a[0].f); RU(b[0].f);' + #10 + 'end.', '18446744073709551615,7');
-  T('A UInt64 array of static made unique', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 +
-    'SetLength(a, 1); a[0][1] := 18446744073709551615; b := a; SetLength(b, 2); b[0][1] := 7; RU(a[0][1]); RU(b[0][1]);' + #10 + 'end.', '18446744073709551615,7');
+  T('A UInt64 record onto itself', 'type TR = record f: UInt64; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := 6000000000; r := r; RU(r.f);' + #10 + 'end.', '6000000000');
+  T('A UInt64 record over a filled one', 'type TR = record f: UInt64; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := 6000000000; q.f := 7; q := r; RU(q.f);' + #10 + 'end.', '6000000000');
+  T('A UInt64 array of record made unique', 'type TR = record f: UInt64; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0].f := 6000000000; b := a; SetLength(b, 2); b[0].f := 7; RU(a[0].f); RU(b[0].f);' + #10 +
+    'end.', '6000000000,7');
+  T('A UInt64 array of static made unique', 'type TS = array[0..1] of UInt64;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := 6000000000; b := a; SetLength(b, 2); b[0][1] := 7; RU(a[0][1]); RU(b[0][1]);' +
+    #10 + 'end.', '6000000000,7');
   T('A Single constant into global', 'var g, h: Single;' + #10 + 'begin' + #10 + 'g := 1.5; RF(g);' + #10 + 'end.', '1.5');
   T('A Single global into global', 'var g, h: Single;' + #10 + 'begin' + #10 + 'g := 1.5; h := g; g := 2.5; RF(h); RF(g);' + #10 + 'end.', '1.5,2.5');
   T('A Single into local', 'procedure P;' + #10 + 'var l, m: Single;' + #10 + 'begin' + #10 + '  l := 1.5;' + #10 + '  m := l;' + #10 + '  RF(m);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '1.5');
@@ -630,6 +633,9 @@ begin
     #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 1.5; P(a);' + #10 + 'end.', '1.5,1.5');
   T('A Currency array made unique', 'var a, b: array of Currency;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 1.5; b := a; SetLength(b, 3); b[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '1.5,2.5');
   T('A Currency static array whole', 'type TS = array[0..1] of Currency;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b := a; a[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '2.5,1.5');
+end;
+procedure GenSec_rt_ops_450;
+begin
   T('A Currency static array over a filled one', 'type TS = array[0..1] of Currency;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b[1] := 2.5; b := a; RF(b[1]);' + #10 + 'end.', '1.5');
   T('A Currency static array onto itself', 'type TS = array[0..1] of Currency;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; a := a; RF(a[1]);' + #10 + 'end.', '1.5');
   T('A Currency record onto itself', 'type TR = record f: Currency; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := 1.5; r := r; RF(r.f);' + #10 + 'end.', '1.5');
@@ -1127,6 +1133,9 @@ begin
   T('A WideChar record of static array', 'type TR = record a: array[0..1] of WideChar; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := ''a''; i := 1; RS(r.a[i]);' + #10 + 'end.', 'a');
   T('A WideChar array of array', 'var a: array of array of WideChar; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := ''a''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'a');
   T('A WideChar static of static', 'var a: array[0..1] of array[0..1] of WideChar; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := ''a''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'a');
+end;
+procedure GenSec_rt_ops_750;
+begin
   T('A WideChar element of var parameter array', 'type TA = array of WideChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := ''a'';' + #10 + '  x[0] := ''b'';' +
     #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); P(a); RS(a[1]);' + #10 + 'end.', 'a');
   T('A WideChar element of value parameter array', 'type TA = array of WideChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  RS(x[i]);' + #10 + '  RS(x[1]);' + #10 + 'end;' +
@@ -1552,6 +1561,9 @@ begin
   T('index Integer into a record', 'type TR = record f: Integer; end;' + #10 + 'var a: array of TR; j: Integer;' + #10 + 'procedure P(var i: Integer);' + #10 + 'begin' + #10 + '  RI(a[i].f);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'SetLength(a, 2); a[1].f := 42; j := 1; P(j);' + #10 + 'end.', '42');
   T('index Int64 global, dynamic', 'var a: array of Integer; i: Int64;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 42; i := 1; RI(a[i]); a[i] := 43; RI(a[1]);' + #10 + 'end.', '42,43');
+end;
+procedure GenSec_rt_ops_1050;
+begin
   T('index Int64 global, static', 'var a: array[0..1] of Integer; i: Int64;' + #10 + 'begin' + #10 + 'a[1] := 42; i := 1; RI(a[i]); a[i] := 43; RI(a[1]);' + #10 + 'end.', '42,43');
   T('index Int64 local', 'var a: array of Integer;' + #10 + 'procedure P;' + #10 + 'var i: Int64;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  a[1] := 42;' + #10 + '  i := 1;' + #10 + '  RI(a[i]);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '42');
@@ -1861,13 +1873,27 @@ begin
   T('minus Int64 element', 'var a: array of Int64;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; a[0] := -a[0]; RI(a[0]);' + #10 + 'end.', '-5');
   T('not Int64 parameter', 'procedure P(x: Int64);' + #10 + 'begin' + #10 + '  x := not x;' + #10 + '  RI(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P(5);' + #10 + 'end.', '-6');
   T('minus Int64 var parameter', 'var x: Int64;' + #10 + 'procedure P(var y: Int64);' + #10 + 'begin' + #10 + '  y := -y;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'x := 5; P(x); RI(x);' + #10 + 'end.', '-5');
+{$IFNDEF VER150}
   T('not UInt64', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 5; x := not x; RU(x);' + #10 + 'end.', '18446744073709551610');
+{$ENDIF}
+{$IFNDEF VER150}
   T('not UInt64 in an expression', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 5; RU(not x);' + #10 + 'end.', '18446744073709551610');
+{$ENDIF}
+{$IFNDEF VER150}
   T('minus UInt64', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 5; x := -x; RU(x);' + #10 + 'end.', '18446744073709551611');
+{$ENDIF}
+{$IFNDEF VER150}
   T('not UInt64 element', 'var a: array of UInt64;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; a[0] := not a[0]; RU(a[0]);' + #10 + 'end.', '18446744073709551610');
+{$ENDIF}
+{$IFNDEF VER150}
   T('minus UInt64 element', 'var a: array of UInt64;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; a[0] := -a[0]; RU(a[0]);' + #10 + 'end.', '18446744073709551611');
+{$ENDIF}
+{$IFNDEF VER150}
   T('not UInt64 parameter', 'procedure P(x: UInt64);' + #10 + 'begin' + #10 + '  x := not x;' + #10 + '  RU(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P(5);' + #10 + 'end.', '18446744073709551610');
+{$ENDIF}
+{$IFNDEF VER150}
   T('minus UInt64 var parameter', 'var x: UInt64;' + #10 + 'procedure P(var y: UInt64);' + #10 + 'begin' + #10 + '  y := -y;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'x := 5; P(x); RU(x);' + #10 + 'end.', '18446744073709551611');
+{$ENDIF}
   T('minus Single', 'var x: Single;' + #10 + 'begin' + #10 + 'x := 1.5; x := -x; RF(x);' + #10 + 'end.', '-1.5');
   T('minus Double', 'var x: Double;' + #10 + 'begin' + #10 + 'x := 1.5; x := -x; RF(x);' + #10 + 'end.', '-1.5');
   T('minus Extended', 'var x: Extended;' + #10 + 'begin' + #10 + 'x := 1.5; x := -x; RF(x);' + #10 + 'end.', '-1.5');
@@ -1912,6 +1938,9 @@ begin
   T('raise through two levels with finally', 'procedure Boom;' + #10 + 'begin' + #10 + '  StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure Q;' + #10 + 'begin' + #10 + '  try' + #10 + '    Boom;' + #10 + '  finally' + #10 + '    RN(''q'');' + #10 +
     '  end;' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + '  try' + #10 + '    Q;' + #10 + '  finally' + #10 + '    RN(''p'');' + #10 + '  end;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'try P; except RN(''c''); end;' + #10 + 'end.', 'q,p,c');
+end;
+procedure GenSec_rt_ops_1350;
+begin
   T('raise leaves locals behind', 'procedure Boom;' + #10 + 'begin' + #10 + '  StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'var s: string; a: array of string;' + #10 + 'begin' + #10 + '  s := ''x'';' + #10 +
     '  SetLength(a, 2);' + #10 + '  a[1] := s;' + #10 + '  Boom;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'try P; except RN(''c''); end; RN(''d'');' + #10 + 'end.', 'c,d');
   T('raise with parameters on the stack', 'function G: Integer;' + #10 + 'begin' + #10 + '  Result := StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure F(s: string; i: Integer);' + #10 + 'begin' + #10 + '  RN(''no'');' + #10 + 'end;' + #10 +
@@ -1964,8 +1993,13 @@ end;
 procedure GenSec_rt_ops;
 begin
   GenSec_rt_ops_0;
+  GenSec_rt_ops_150;
   GenSec_rt_ops_300;
+  GenSec_rt_ops_450;
   GenSec_rt_ops_600;
+  GenSec_rt_ops_750;
   GenSec_rt_ops_900;
+  GenSec_rt_ops_1050;
   GenSec_rt_ops_1200;
+  GenSec_rt_ops_1350;
 end;

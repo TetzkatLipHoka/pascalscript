@@ -273,8 +273,11 @@ begin
   RtLoad('type name cut', RtOneType(RtB(128 + btS32) + RtL(3) + 'x'), 'erUnexpectedEof');
   RtLoad('type name past the image', RtOneType(RtB(128 + btS32) + RtL(1000)), 'erUnexpectedEof');
   RtLoad('type name of no length', RtOneType(RtB(128 + btS32) + RtL(0) + RtL(0)), 'ok');
+  { where a character is one byte, 1 GB may or may not be had: not a test there }
+  {$IF SizeOf(TbtChar) = 2}
   RtLenKnown('type name', '4001');
   RtLoad('type name length at the limit', RtOneType(RtB(128 + btS32) + RtL(PSAddrNegativeStackStart)), 'erUnexpectedEof');
+  {$IFEND}
   { a class }
   RtLoad('class', RtOneType(RtB(btClass) + RtName('TX') + RtL(0)), 'ok');
   RtLoad('class of no name', RtOneType(RtB(btClass) + RtL(0) + RtL(0)), 'ok');
@@ -415,6 +418,13 @@ begin
   K('BUG: PushType raises Out Of Memory for an attribute value of a type larger than a stack can hold, and it leaves LoadData (ReadAttrib, uPSRuntime.pas:3568)');
   RtLoad('attribute value larger than a stack', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) +
     RtB(btStaticArray) + RtL(0) + RtL($1FFFFFFF) + RtL(0) + RtL(0) + RtAttrType(RtL(1), 1), 'erOutOfMemory');
+  { the type being read has its number already. A record's lists are freed before its attributes, whose value needs them }
+  {$IFDEF CPUX64}
+  if DirtyHeapOn then
+    K('BUG: TPSTypeRec_Record.Destroy frees its field lists before inherited frees the attributes: a value of the record''s own type reads them freed (uPSRuntime.pas:2754)');
+  {$ENDIF}
+  RtLoad('attribute of a record of that record', RtHdr(2, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) +
+    RtB(btRecord) + RtL(1) + RtL(0) + RtL(1) + RtName('AT') + RtL(1) + RtL(1), 'erInvalidType');
   RtLoad('attribute of a type no attribute has', RtAttrVal(btVariant, '', ''), 'erInvalidType');
   RtLoad('attribute of a record', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) + RtB(btRecord) + RtL(1) + RtL(0) + RtL(0) +
     RtAttrType(RtL(1), 1), 'erInvalidType');
@@ -490,10 +500,12 @@ begin
   RtLoad('export decl too long', lS + RtName('F') + RtL(PSAddrNegativeStackStart + 1), 'erUnexpectedEof');
   RtLoad('export decl cut', lS + RtName('F') + RtL(3) + 'x', 'erUnexpectedEof');
   RtLoad('exported', lS + RtName('F') + RtName('-1'), 'ok');
+  {$IF SizeOf(TbtChar) = 2}
   RtLenKnown('export name', '4123');
   RtLoad('export name at the limit', lS + RtL(PSAddrNegativeStackStart), 'erUnexpectedEof');
   RtLenKnown('export decl', '4142');
   RtLoad('export decl at the limit', lS + RtName('F') + RtL(PSAddrNegativeStackStart), 'erUnexpectedEof');
+  {$IFEND}
   { attributes, flag 4 }
   RtLoad('internal attribute cut', lH + RtB(4) + RtL(0) + RtL(4), 'ErOutOfRange');
   RtLoad('internal attribute value past', lH + RtB(4) + RtL(0) + RtL(4) + RtL(1) + RtName('AT') + RtL(1) + RtL(0), 'ErOutOfRange');
@@ -841,6 +853,37 @@ begin
   lF2 := lAdd10 + RtB(cm_poexh) + RtB(4) + RtB(Cm_R);
 end;
 
+{ the errors only damaged code can bring, in a frame: the handler sees them as any other, ExceptionType says which }
+procedure RtCaught(const Name: string; const Body: TbtAnsiString; Err: TPSError);
+var
+  lHandler, lBody: TbtAnsiString;
+begin
+  lBody := Body + RtB(cm_poexh) + RtB(0);
+  lHandler := RtB(Cm_Pt) + RtL(RtTInt) + RtB(Cm_C) + RtL(2) + RtB(CM_A) + RtG(RtTInt) + RtSk(1) + RtB(CM_PO) + RtB(cm_poexh) + RtB(2);
+  GRtExtName := 'EXCEPTIONTYPE';
+  try
+    RtAsm(Name, RtTryHead(InvalidVal, Length(lBody), InvalidVal, Length(lBody) + Length(lHandler)) + lBody + lHandler, IntToStr(Ord(Err)) + ':ErNoError');
+  finally
+    GRtExtName := RtHostFalseName;
+  end;
+end;
+
+procedure RtOpsCaught;
+begin
+  RtCaught('caught, no opcode', RtB(254), erInvalidOpcode);
+  RtCaught('caught, no global', RtB(CM_A) + RtG(RtTInt) + RtG(RtNoVar), erOutOfGlobalVarsRange);
+  RtCaught('caught, no stack place', RtB(CM_A) + RtG(RtTInt) + RtSk(100), erOutOfStackRange);
+  RtCaught('caught, nothing to pop', RtB(CM_PO), erOutOfStackRange);
+  RtCaught('caught, no routine', RtB(Cm_C) + RtL(100), erOutOfProcRange);
+  RtCaught('caught, into a constant', RtB(CM_A) + RtC32(1) + RtC32(2), erInvalidOpcodeParameter);
+  RtCaught('caught, no operand kind', RtB(CM_A) + RtB(9) + RtL(0) + RtC32(2), erInvalidOpcodeParameter);
+  RtCaught('caught, no type', RtB(Cm_Pt) + RtL(RtNoVar), erInvalidType);
+  RtCaught('caught, no field', RtB(CM_A) + RtG(RtTInt) + RtF(RtTRec, 5), ErOutOfRange);
+  RtCaught('caught, refused', RtB(CM_A) + RtG(RtTSet) + RtG(RtTInt), ErTypeMismatch);
+  RtCaught('caught, nil pointer', RtB(CM_A) + RtG(RtTInt) + RtG(RtTPtr), erNullPointerException);
+  RtCaught('caught, nil routine', RtB(Cm_cv) + RtG(RtTProc), erNullPointerException);
+end;
+
 { ---- pointers in records and arrays, which CopyArrayContents takes one way when borrowed and another when owned }
 procedure RtOpsPointerCopies;
 begin
@@ -849,6 +892,8 @@ begin
   RtAsm('an owned copy is its own', RtB(cm_spc) + RtF(RtTRecP, 0) + RtC32(7) + RtB(CM_A) + RtG(RtVRecP2) + RtG(RtTRecP) + RtB(CM_A) + RtF(RtVRecP2, 0) + RtC32(8) + RtB(CM_A) + RtG(RtTInt) + RtF(RtTRecP, 0), '7:ErNoError');
   RtAsm('an owned pointer field replaced by nil', RtB(cm_spc) + RtF(RtVRecP2, 0) + RtC32(7) + RtB(CM_A) + RtG(RtVRecP2) + RtG(RtTRecP) + RtB(CM_A) + RtG(RtTInt) + RtF(RtVRecP2, 0), '0:erNullPointerException');
   RtAsm('an owned pointer field replaced by a borrowed', RtB(cm_spc) + RtF(RtVRecP2, 0) + RtC32(7) + RtB(cm_sp) + RtF(RtTRecP, 0) + RtG(RtTInt2) + RtB(CM_A) + RtG(RtVRecP2) + RtG(RtTRecP) + RtB(CM_A) + RtF(RtVRecP2, 0) + RtC32(9) + RtB(CM_A) + RtG(RtTInt) + RtG(RtTInt2), '9:ErNoError');
+  RtAsm('an array of pointers, one of them nil, copied', RtB(cm_spc) + RtF(RtTStatP, 0) + RtC32(7) + RtB(CM_A) + RtG(RtVStatP2) + RtG(RtTStatP) + RtB(CM_A) + RtG(RtTInt) + RtF(RtVStatP2, 0), '7:ErNoError');
+  RtAsm('an array of pointers, one of them nil, copied', RtB(cm_spc) + RtF(RtTStatP, 0) + RtC32(7) + RtB(CM_A) + RtG(RtVStatP2) + RtG(RtTStatP) + RtB(CM_A) + RtG(RtTInt) + RtF(RtVStatP2, 0), '7:ErNoError');
   RtAsm('an array of pointers copied', RtB(cm_spc) + RtF(RtTStatP, 0) + RtC32(7) + RtB(cm_sp) + RtF(RtTStatP, 1) + RtG(RtTInt2) + RtB(CM_A) + RtG(RtVStatP2) + RtG(RtTStatP) + RtB(CM_A) + RtG(RtTInt) + RtF(RtVStatP2, 0), '7:ErNoError');
   { a pointer to a pointer, which only a host makes: nothing takes it as a value }
   GRtPointerToPointer := True;
@@ -860,10 +905,48 @@ begin
   end;
 end;
 
+function RtStdImageForCut: TbtAnsiString;
+begin
+  Result := RtImg(RtB(Cm_R), RtB(Cm_R));
+end;
+
+{ a table of each kind of entry with all attributes, cut anywhere: nothing raises, and only a cut in what is not read
+  is taken }
+procedure RtCutImageRun;
+var
+  E: TPSExec;
+  lData: TbtAnsiString;
+  i, lRaised: Integer;
+  lV: string;
+begin
+  lData := RtStdImageForCut;
+  lRaised := 0;
+  E := TPSExec.Create;
+  try
+    E.RegisterFunctionName(RtHostFalseName, RtHostFalse, nil, nil);
+    RB(RtLoadVerdict(E, lData) = 'ok');
+    for i := 0 to Length(lData) - 1 do
+    begin
+      lV := RtLoadVerdict(E, Copy(lData, 1, i));
+      if Pos('#X', lV) = 1 then
+        Inc(lRaised);
+    end;
+    RI(lRaised);
+  finally
+    E.Free;
+  end;
+end;
+
 { ---- the interpreter's guards }
 procedure RtOpsAssign;
 begin
   RtAsm('A constant', RtB(CM_A) + RtG(RtTInt) + RtC32(5), '5:ErNoError');
+  RtAsm('A onto itself', RtB(CM_A) + RtG(RtTInt2) + RtG(RtTInt2), '0:ErNoError');
+  RtAsm('A static array onto itself', RtB(CM_A) + RtF(RtTStat, 1) + RtC32(5) + RtB(CM_A) + RtG(RtTStat) + RtG(RtTStat) + RtB(CM_A) + RtG(RtTInt) + RtF(RtTStat, 1), '5:ErNoError');
+  RtAsm('A record onto itself', RtB(CM_A) + RtF(RtTRec, 0) + RtC32(5) + RtB(CM_A) + RtG(RtTRec) + RtG(RtTRec) + RtB(CM_A) + RtG(RtTInt) + RtF(RtTRec, 0), '5:ErNoError');
+  RtAsm('A onto itself', RtB(CM_A) + RtG(RtTInt2) + RtG(RtTInt2), '0:ErNoError');
+  RtAsm('A static array onto itself', RtB(CM_A) + RtF(RtTStat, 1) + RtC32(5) + RtB(CM_A) + RtG(RtTStat) + RtG(RtTStat) + RtB(CM_A) + RtG(RtTInt) + RtF(RtTStat, 1), '5:ErNoError');
+  RtAsm('A record onto itself', RtB(CM_A) + RtF(RtTRec, 0) + RtC32(5) + RtB(CM_A) + RtG(RtTRec) + RtG(RtTRec) + RtB(CM_A) + RtG(RtTInt) + RtF(RtTRec, 0), '5:ErNoError');
   RtAsm('A global', RtB(CM_A) + RtG(RtTInt2) + RtC32(6) + RtB(CM_A) + RtG(RtTInt) + RtG(RtTInt2), '6:ErNoError');
   RtAsmRaw('A cut', RtB(CM_A), '0:ErOutOfRange');
   RtAsmRaw('A cut in the destination', RtB(CM_A) + RtB(0) + RtB(0), '0:ErOutOfRange');
@@ -1263,6 +1346,7 @@ begin
   P('each length of a script 2', RtCutRun, '0,0,0,T,T,0');
   GRtSrc := RtRichScript3;
   P('each length of a script 3', RtCutRun, '0,0,0,T,T,0');
+  P('each length of a table of every kind', RtCutImageRun, 'T,0');
 
   Section('rtasm');
   RtOpsAssign;
@@ -1275,6 +1359,7 @@ begin
   RtOpsPointers;
   RtOpsFrames;
   RtOpsHandFrames;
+  RtOpsCaught;
   RtOpsPointerCopies;
   RtOpsBuiltins;
 end;

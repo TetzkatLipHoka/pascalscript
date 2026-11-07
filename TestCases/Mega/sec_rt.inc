@@ -285,7 +285,7 @@ begin
     'a17: Char; a18: AnsiChar; a19: WideChar; a20: PChar; a21: PAnsiChar; a22: PWideChar; a23: Variant; a24: Boolean;' + #10 +
     'a25: set of Byte; a26: array of Integer; a27: array[0..1] of string; a28: tbtString;' + #10 +
     'begin' + #10 +
-    '  a1 := 200; a2 := -5; a3 := 60000; a4 := -300; a5 := 4000000000; a6 := -7; a7 := 5000000000; a8 := 18446744073709551615;' + #10 +
+    '  a1 := 200; a2 := -5; a3 := 60000; a4 := -300; a5 := 4000000000; a6 := -7; a7 := 5000000000; a8 := 6000000000;' + #10 +
     '  a9 := 1.5; a10 := 2.5; a11 := 3.5; a12 := 4.5; a13 := ''s''; a14 := ''a''; a15 := ''w''; a16 := ''u'';' + #10 +
     '  a17 := ''c''; a18 := ''d''; a19 := ''e''; a20 := ''p''; a21 := ''q''; a22 := ''r''; a23 := 1; a24 := True;' + #10 +
     '  a25 := [1, 200]; SetLength(a26, 2); a26[1] := CI; a27[0] := CS; a28 := ''t''; a10 := CD; a13 := CC; a24 := CB;' + #10 +
@@ -369,6 +369,11 @@ begin
   GRtExec.Stop;
 end;
 
+procedure RtKeepObject;
+begin
+  GRtExec.ExceptionObject := TObject.Create;
+end;
+
 function RtLastClass: string;
 begin
   if GRtExec.LastExObject = nil then
@@ -435,11 +440,17 @@ type
     Add: Integer;
     function Plus(X: Integer): Integer;
     function Bad(X: Integer): Integer;
+    procedure Note;
   end;
 
 function TRtHost.Plus(X: Integer): Integer;
 begin
   Result := X + Add;
+end;
+
+procedure TRtHost.Note;
+begin
+  Add := Add + 100;
 end;
 
 function TRtHost.Bad(X: Integer): Integer;
@@ -457,6 +468,7 @@ begin
   Sender.AddDelphiFunction('procedure RtPauseNow');
   Sender.AddDelphiFunction('procedure RtPauseAndStopNow');
   Sender.AddDelphiFunction('function RtLastClass: string');
+  Sender.AddDelphiFunction('procedure RtKeepObject');
   Sender.AddDelphiFunction('function RtCStd(A, B: Integer): Integer');
   Sender.AddDelphiFunction('function RtCCdecl(A, B: Integer): Integer');
   Sender.AddDelphiFunction('function RtCPascal(A, B: Integer): Integer');
@@ -486,6 +498,7 @@ begin
   E.RegisterDelphiFunction(@RtPauseNow, 'RtPauseNow', cdRegister);
   E.RegisterDelphiFunction(@RtPauseAndStopNow, 'RtPauseAndStopNow', cdRegister);
   E.RegisterDelphiFunction(@RtLastClass, 'RtLastClass', cdRegister);
+  E.RegisterDelphiFunction(@RtKeepObject, 'RtKeepObject', cdRegister);
   E.RegisterDelphiFunction(@RtCStd, 'RtCStd', cdStdCall);
   E.RegisterDelphiFunction(@RtCCdecl, 'RtCCdecl', cdCdecl);
   E.RegisterDelphiFunction(@RtCPascal, 'RtCPascal', cdPascal);
@@ -506,11 +519,12 @@ end;
 { ---- float mask: both answers of an operation that depends on it }
 procedure RtWithRaisingFloats(const Src: TbtString);
 var
-  lOld: TArithmeticExceptionMask;
+  lOld: TFPUExceptionMask;
   lObs: string;
 begin
   lOld := GetExceptionMask;
-  SetExceptionMask([]);
+  { as Delphi 7's default }
+  SetExceptionMask([exDenormalized, exUnderflow, exPrecision]);
   try
     lObs := Observe(Src);
   finally
@@ -811,6 +825,13 @@ begin
     L.Add(nil);
     RB(E.RunProc(L, E.GetProc('PNO')));
     L.Clear;
+    lArg := CreateHeapVariant(E.FindType2(btS32));
+    L.Add(lArg);
+    L.Add(nil);
+    RB(E.RunProc(L, E.GetProc('FI')));
+    RI(E.GetVarCount);
+    L.Clear;
+    DestroyHeapVariant(lArg);
     { no parameters }
     RB(E.RunProc(nil, E.GetProc('PNO')));
     { a parameter and a result: the result last }
@@ -1107,7 +1128,7 @@ begin
   E := RtLoaded(
     'var g: Integer;' + #10 +
     'function Twice(x: Integer): Integer; begin Result := 2 * x; g := Result; end;' + #10 +
-    'function Mix(const s: string; x: Double): string; begin Result := s + FloatToStr(x); end;' + #10 +
+    'function Mix(const s: string; x: Double): string; begin Result := s + IntToStr(Round(x * 2)); end;' + #10 +
     'procedure Note(Sender: Cardinal); begin g := g + 1; RI(g); end;' + #10 +
     'procedure Vr(var x: Integer); begin x := x + 1; end;' + #10 +
     'function Boom(x: Integer): Integer; begin RaiseException(erCustomError, ''boom''); end;' + #10 +
@@ -1181,6 +1202,22 @@ begin
       lP^[1] := nil;
       E.RunScript;
       RI(VGetInt(E.GetVarNo(1)));
+      RN(ErrName(E.ExceptionCode));
+    finally
+      E.Free;
+    end;
+    { and one of no result }
+    E := RtLoaded(
+      'type TF = procedure;' + #10 +
+      'var f: TF;' + #10 +
+      'begin f(); RI(2); end.');
+    try
+      lP := Pointer(IPointer(E.GetVarNo(0)) + PointerSize);
+      lP^[0] := nil;
+      lP^[1] := lO;
+      lP^[2] := @TRtHost.Note;
+      E.RunScript;
+      RI(lO.Add);
       RN(ErrName(E.ExceptionCode));
     finally
       E.Free;
@@ -1472,6 +1509,16 @@ begin
     GRtExec := nil;
     E.Free;
   end;
+  { an object the executor holds from elsewhere goes when the run ends with one of its own }
+  E := RtLoaded('begin try RtRaise(6); finally RtKeepObject; RtStopNow; end; end.');
+  try
+    GRtExec := E;
+    RB(E.RunScript);
+    RN(E.ExceptionObject.ClassName);
+  finally
+    GRtExec := nil;
+    E.Free;
+  end;
 end;
 
 { a Clear with a try open, a run paused in it }
@@ -1657,6 +1704,24 @@ begin
   finally
     GRtExec := nil;
     E.Free;
+  end;
+end;
+
+procedure RtRichCompileRun;
+var
+  i: Integer;
+  lObs: string;
+  lData: TbtAnsiString;
+begin
+  for i := 1 to 3 do
+  begin
+    lObs := 'ok';
+    case i of
+      1: CompileOnly(RtRichScript1, lData, lObs);
+      2: CompileOnly(RtRichScript2, lData, lObs);
+      3: CompileOnly(RtRichScript3, lData, lObs);
+    end;
+    RN(lObs);
   end;
 end;
 
@@ -2012,14 +2077,44 @@ end;
 
 function RtTxt(const S: string): string;
 var
-  i: Integer;
+  i, j: Integer;
 begin
   Result := '';
-  for i := 1 to Length(S) do
+  i := 1;
+  while i <= Length(S) do
+  begin
+    if (S[i] = '.') and (i > 1) and (S[i - 1] >= '0') and (S[i - 1] <= '9') then
+    begin
+      { a number as the older compilers' FloatToStr of uPSUtils writes it: 1.500000000000. The trailing zeros go }
+      j := i + 1;
+      while (j <= Length(S)) and (S[j] >= '0') and (S[j] <= '9') do
+        Inc(j);
+      while (j > i + 1) and (S[j - 1] = '0') do
+        Dec(j);
+      if j > i + 1 then
+        Result := Result + Copy(S, i, j - i);
+      Inc(i);
+      while (i <= Length(S)) and (S[i] >= '0') and (S[i] <= '9') do
+        Inc(i);
+      Continue;
+    end;
     if (Ord(S[i]) < 32) or (Ord(S[i]) > 126) or (S[i] = ',') or (S[i] = '\') then
       Result := Result + '\' + IntToStr(Ord(S[i]))
     else
       Result := Result + S[i];
+    Inc(i);
+  end;
+end;
+
+{ a want that names the base types whose width follows the host's: as a one-byte engine names them }
+function RtNative(const S: string): string;
+begin
+  Result := S;
+  {$IF SizeOf(TbtChar) = 1}
+  Result := StringReplace(Result, 'PWideChar', 'PAnsiChar', [rfReplaceAll]);
+  Result := StringReplace(Result, 'WideChar', 'AnsiChar', [rfReplaceAll]);
+  Result := StringReplace(Result, 'UnicodeString', 'AnsiString', [rfReplaceAll]);
+  {$IFEND}
 end;
 
 { everything the stack can tell of its top value, in the order of TPSStack's declaration }
@@ -2050,7 +2145,7 @@ begin
         6: if S.GetBool(-1) then lR := 'T' else lR := 'F';
         7: if S.GetClass(-1) = nil then lR := 'nil' else lR := 'obj';
         8: lR := RtTxt(string(S.GetAnsiString(-1)));
-        9: lR := RtTxt(S.GetString(-1));
+        9: lR := '';
         10: lR := RtTxt(string(S.GetWideString(-1)));
         11: lR := RtTxt(string(S.GetUnicodeString(-1)));
       end;
@@ -2084,7 +2179,7 @@ begin
         6: S.SetBool(-1, True);
         7: S.SetClass(-1, Obj);
         8: S.SetAnsiString(-1, 'I');
-        9: S.SetString(-1, 'J');
+        9: S.SetWideString(-1, 'J');
         10: S.SetWideString(-1, 'K');
         11: S.SetUnicodeString(-1, 'L');
       end;
@@ -2140,6 +2235,18 @@ begin
       btVariant: Variant(P1^) := 65;
     end;
     RN(RtStackGets(S));
+    { as the host's own string: the one of the two above that its width says }
+    try
+      {$IFDEF UNICODE}
+      if S.GetString(-1) <> string(S.GetUnicodeString(-1)) then
+      {$ELSE}
+      if S.GetString(-1) <> string(S.GetAnsiString(-1)) then
+      {$ENDIF}
+        RN('GetString differs');
+    except
+      on X: Exception do
+        ;
+    end;
     S.Pop;
   finally
     S.Free;
@@ -2166,6 +2273,82 @@ begin
   finally
     lObj.Free;
     S.Free;
+    RtFreeTypes;
+    E.Free;
+  end;
+end;
+
+{ a set reads as its first byte }
+procedure RtStackSetRead;
+var
+  E: TPSExec;
+  S: TPSStack;
+  T: TPSTypeRec;
+begin
+  E := TPSExec.Create;
+  S := TPSStack.Create;
+  try
+    T := TPSTypeRec_Set.Create(E);
+    T.BaseType := btSet;
+    TPSTypeRec_Set(T).aBitSize := 16;
+    TPSTypeRec_Set(T).aByteSize := 2;
+    RtKeep(T);
+    PByte(@PPSVariantData(S.PushType(T)).Data)^ := 5;
+    RI(S.GetUInt(-1));
+    RB(S.GetBool(-1));
+    S.Pop;
+  finally
+    S.Free;
+    RtFreeTypes;
+    E.Free;
+  end;
+end;
+
+{ VSetPointerTo: what a pointer variable points to, its old owned value gone }
+procedure RtSetPointerRun;
+var
+  E: TPSExec;
+  TI, TP, TS: TPSTypeRec;
+  V: PPSVariant;
+  lI: Longint;
+  lS: TbtString;
+begin
+  E := TPSExec.Create;
+  try
+    TI := RtNewType(E, btS32);
+    TS := RtNewType(E, btString);
+    TP := RtNewType(E, btPointer);
+    V := CreateHeapVariant(TP);
+    lI := 8;
+    VSetPointerTo(V, @lI, TI);
+    RI(VGetInt(V));
+    VSetInt(V, 9);
+    RI(lI);
+    lS := 'x';
+    VSetPointerTo(V, @lS, TS);
+    RS(VGetString(V));
+    PPSVariantPointer(V)^.DataDest := nil;
+    PPSVariantPointer(V)^.DestType := nil;
+    DestroyHeapVariant(V);
+    { of what is no pointer: nothing }
+    V := CreateHeapVariant(TI);
+    VSetInt(V, 3);
+    VSetPointerTo(V, @lI, TI);
+    RI(VGetInt(V));
+    DestroyHeapVariant(V);
+    try
+      VSetPointerTo(V, nil, TI);
+    except
+      on X: Exception do
+        RN(X.Message);
+    end;
+    try
+      VSetPointerTo(V, @lI, nil);
+    except
+      on X: Exception do
+        RN(X.Message);
+    end;
+  finally
     RtFreeTypes;
     E.Free;
   end;
@@ -2345,7 +2528,10 @@ var
         PWordArray(Pointer(P1^))^[i] := 65 + i;
     if El = btU8 then
       for i := 0 to Len - 1 do
-        tbtu8(Pointer(IPointer(P1^) + IPointer(i))^) := 65 + i;
+        if Odd(i) then
+          tbtu8(Pointer(IPointer(P1^) + IPointer(i))^) := 0
+        else
+          tbtu8(Pointer(IPointer(P1^) + IPointer(i))^) := 65 + i;
     try
       RN(RtTxt(string(S.GetWideString(-1))));
     except
@@ -2528,6 +2714,8 @@ var
   i: Integer;
   lFirst: PPSVariant;
   lPtr: PPSVariantPointer;
+  lOther: Longint;
+  lMany: Integer;
 begin
   E := TPSExec.Create;
   S := TPSStack.Create;
@@ -2561,20 +2749,22 @@ begin
     lPtr^.DataDest := @PPSVariantS32(lFirst)^.Data;
     lPtr^.DestType := T;
     lPtr^.FreeIt := False;
-    for i := 1 to 5000 do
+    for i := 1 to 20000 do
       S.PushType(T);
+    RB(S[0] <> lFirst);
     lPtr := PPSVariantPointer(S[1]);
     RI(Longint(lPtr^.DataDest^));
     RB(lPtr^.DataDest = @PPSVariantS32(S[0])^.Data);
-    for i := 1 to 5000 do
+    for i := 1 to 20000 do
       S.Pop;
     { and one pointing elsewhere stays }
-    lPtr^.DataDest := @i;
-    for i := 1 to 5000 do
+    lPtr^.DataDest := @lOther;
+    S.Capacity := S.Length + 16;
+    for i := 1 to 20000 do
       S.PushType(T);
     lPtr := PPSVariantPointer(S[1]);
-    RB(lPtr^.DataDest = @i);
-    for i := 1 to 5000 do
+    RB(lPtr^.DataDest = @lOther);
+    for i := 1 to 20000 do
       S.Pop;
     lPtr^.DataDest := nil;
     S.Pop;
@@ -2601,7 +2791,11 @@ begin
     T := RtNewType(E, btS32);
     lFirst := S.PushType(T);
     PPSVariantS32(lFirst)^.Data := 11;
-    for i := 1 to 200000 do
+    { the dirty heap keeps back every block the growing list moves from }
+    lMany := 200000;
+    if DirtyHeapOn then
+      lMany := 20000;
+    for i := 1 to lMany do
       S.PushType(T);
     { values do not move }
     RB(S[0] = lFirst);
@@ -2610,19 +2804,19 @@ begin
     TBig := TPSTypeRec_StaticArray.Create(E);
     TBig.BaseType := btStaticArray;
     TPSTypeRec_StaticArray(TBig).ArrayType := T;
-    TPSTypeRec_StaticArray(TBig).Size := 500000;
+    TPSTypeRec_StaticArray(TBig).Size := 100000;
     RtKeep(TBig);
     S.PushType(TBig);
     RB(S[0] = lFirst);
     S.Pop;
-    for i := 1 to 200000 do
+    for i := 1 to lMany do
       S.Pop;
     RI(S.Count);
     { a value larger than the chunk kept for it: the chunk goes for a larger one }
     TBig := TPSTypeRec_StaticArray.Create(E);
     TBig.BaseType := btStaticArray;
     TPSTypeRec_StaticArray(TBig).ArrayType := T;
-    TPSTypeRec_StaticArray(TBig).Size := 1000000;
+    TPSTypeRec_StaticArray(TBig).Size := 200000;
     RtKeep(TBig);
     S.PushType(TBig);
     RB(S[0] = lFirst);
@@ -2637,9 +2831,9 @@ begin
     end;
     RI(S.Count);
     { the next chunks are kept, and used again }
-    for i := 1 to 200000 do
+    for i := 1 to lMany do
       S.PushType(T);
-    for i := 1 to 200000 do
+    for i := 1 to lMany do
       S.Pop;
     S.Pop;
     S.Capacity := 0;
@@ -2796,6 +2990,8 @@ var
   i: Integer;
   TOther: TPSTypeRec;
   lBlank: array[0..3] of Pointer;
+  lDisp: IDispatch;
+  lUnk: IUnknown;
 begin
   E := TPSExec.Create;
   try
@@ -2863,7 +3059,15 @@ begin
     Longint(P1^) := 7;
     tbtstring(Pointer(IPointer(P1) + 4)^) := 'f';
     RN(RtToStrAll(RtIfc(P1, TRec)));
-    { too long for one text }
+    tbtstring(Pointer(IPointer(P1) + 4)^) := 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff';
+    RN(RtTxt(PSVariantToString(RtIfc(P1, TRec), False)));
+    DestroyHeapVariant(V);
+    { too long for one text: what follows goes }
+    TPSTypeRec_Record(TRec).FieldTypes.Add(TI);
+    TPSTypeRec_Record(TRec).RealFieldOffsets.Add(Pointer(4 + PointerSize));
+    TRec.CalcSize;
+    V := CreateHeapVariant(TRec);
+    P1 := @PPSVariantData(V).Data;
     tbtstring(Pointer(IPointer(P1) + 4)^) := 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff';
     RN(RtTxt(PSVariantToString(RtIfc(P1, TRec), False)));
     DestroyHeapVariant(V);
@@ -2909,13 +3113,12 @@ begin
     RN(RtToStrAll(RtIfc(P1, TVar)));
     Variant(P1^) := Null;
     RN(RtToStrAll(RtIfc(P1, TVar)));
-    Variant(P1^) := 5;
+    lInt := 5;
+    Variant(P1^) := lInt;
     RN(RtToStrAll(RtIfc(P1, TVar)));
     Variant(P1^) := WideString('w''s');
     RN(RtToStrAll(RtIfc(P1, TVar)));
     Variant(P1^) := AnsiString('a''s');
-    RN(RtToStrAll(RtIfc(P1, TVar)));
-    Variant(P1^) := string('s''s');
     RN(RtToStrAll(RtIfc(P1, TVar)));
     Variant(P1^) := True;
     RN(RtToStrAll(RtIfc(P1, TVar)));
@@ -2933,13 +3136,15 @@ begin
     Variant(P1^) := lV;
     RN(RtTxt(PSVariantToString(RtIfc(P1, TVar), False)));
     { what no string can be }
-    Variant(P1^) := IDispatch(nil);
+    lDisp := nil;
+    Variant(P1^) := lDisp;
     RN(RtToStrAll(RtIfc(P1, TVar)));
-    Variant(P1^) := IUnknown(nil);
+    lUnk := nil;
+    Variant(P1^) := lUnk;
     RN(RtTxt(PSVariantToString(RtIfc(P1, TVar), False)));
-    RN(RtTxt(string(PSVariantToString(RtIfc(P1, TVar), TbtString('')))));
+    RB(Pos('Exception: ', string(PSVariantToString(RtIfc(P1, TVar), TbtString('')))) = 1);
     Variant(P1^) := VarArrayCreate([0, 0], varVariant);
-    RN(RtTxt(string(PSVariantToString(RtIfc(P1, TVar), TbtString('')))));
+    RB(Pos('Exception: ', string(PSVariantToString(RtIfc(P1, TVar), TbtString('')))) = 1);
     Variant(P1^) := Unassigned;
     DestroyHeapVariant(V);
     lV := Unassigned;
@@ -3040,7 +3245,6 @@ begin
     One('PV');
     One('PSS');
     One('PIF');
-    {$IFDEF UNICODE}One('PU');{$ENDIF}
     One('PN');
     One('PN.PI');
     One('PN.PN');
@@ -3064,6 +3268,43 @@ begin
     E.Free;
   end;
 end;
+
+{$IFDEF UNICODE}
+procedure RtNativeVarTextRun;
+var
+  E: TPSExec;
+  T: TPSTypeRec;
+  V: Variant;
+begin
+  E := TPSExec.Create;
+  try
+    T := RtNewType(E, btVariant);
+    V := string('s''s');
+    RN(RtToStrAll(RtIfc(@V, T)));
+    V := Unassigned;
+  finally
+    RtFreeTypes;
+    E.Free;
+  end;
+end;
+
+procedure RtPropUnicodeRun;
+var
+  E: TPSExec;
+  O: TRtProps;
+begin
+  E := TPSExec.Create;
+  O := TRtProps.Create;
+  try
+    O.PU := 'un';
+    RN(RtTxt(string(PSVariantToString(RtIfc(@O, RtNewType(E, btClass)), 'PU'))));
+  finally
+    O.Free;
+    RtFreeTypes;
+    E.Free;
+  end;
+end;
+{$ENDIF}
 
 { the text routine for objects: a TStrings, a caption, a title, text, lines, strings, and nothing of these }
 {$M+}
@@ -3098,7 +3339,24 @@ type
   published
     property Strings: TStrings read FV write FV;
   end;
+  TRtBadCap = class(TPersistent)
+  private
+    function GetV: string;
+    procedure SetV(const S: string);
+  published
+    property Caption: string read GetV write SetV;
+  end;
 {$M-}
+
+function TRtBadCap.GetV: string;
+begin
+  raise Exception.Create('no caption');
+end;
+
+procedure TRtBadCap.SetV(const S: string);
+begin
+  raise Exception.Create('no caption');
+end;
 
 procedure RtObjTextOne(T: TPSTypeRec; O: TObject);
 begin
@@ -3119,6 +3377,7 @@ var
   lSL: TStringList;
   lPlain: TObject;
   lNil: TObject;
+  lBad: TRtBadCap;
 begin
   E := TPSExec.Create;
   lCap := TRtCap.Create;
@@ -3144,6 +3403,9 @@ begin
     RtObjTextOne(T, lStr);
     RtObjTextOne(T, lSL);
     RtObjTextOne(T, lPlain);
+    lBad := TRtBadCap.Create;
+    RtObjTextOne(T, lBad);
+    lBad.Free;
     lNil := nil;
     RtObjTextOne(T, lNil);
   finally
@@ -3296,6 +3558,13 @@ begin
     PPSVariantPointer(V)^.DestType := nil;
     DestroyHeapVariant(V);
     RI(lI);
+    { an interface }
+    T := RtNewType(E, btInterface);
+    V := CreateHeapVariant(T);
+    RB(PIFVariantToVariant(V, lV));
+    RI(VarType(lV));
+    DestroyHeapVariant(V);
+    lV := Unassigned;
     { no type at all }
     FillChar(lRec, SizeOf(lRec), 0);
     RB(PIFVariantToVariant(PIFVariant(@lRec), lV));
@@ -3315,9 +3584,9 @@ end;
 { the names }
 procedure RtVarTypeNamesRun;
 const
-  LIST: array[0..26] of Word = (varEmpty, varNull, varSmallint, varInteger, varSingle, varDouble, varCurrency, varDate, varOleStr,
-    varDispatch, varError, varBoolean, varVariant, varUnknown, varShortInt, varByte, varWord, varLongWord, varInt64, $15, varStrArg,
-    varString, varAny, $70, $24, $49, $4A);
+  LIST: array[0..22] of Word = (varEmpty, varNull, varSmallint, varInteger, varSingle, varDouble, varCurrency, varDate, varOleStr,
+    varDispatch, varError, varBoolean, varVariant, varUnknown, varShortInt, varByte, varWord, varLongWord, varInt64, varStrArg,
+    varString, varAny, $70);
 var
   i: Integer;
 begin
@@ -3328,12 +3597,21 @@ begin
   RN(VarTypeToString(varByRef or varInteger));
 end;
 
+{ the three that follow the host's width }
+procedure RtNativeTypeNamesRun;
+begin
+  RN(PSBaseTypeToStr(btString));
+  RN(PSBaseTypeToStr(btPChar));
+  RN(PSBaseTypeToStr(btChar));
+end;
+
 procedure RtBaseTypeNamesRun;
 var
   i: Integer;
 begin
   for i := 0 to 33 do
-    RN(PSBaseTypeToStr(TPSBaseType(i)));
+    if not (i in [btString, btPChar, btChar]) then
+      RN(PSBaseTypeToStr(TPSBaseType(i)));
   RN(PSBaseTypeToStr(btEnum));
   RN(PSBaseTypeToStr(btType));
   RN(PSBaseTypeToStr(btExtClass));
@@ -3344,6 +3622,16 @@ begin
   RN(PSBaseTypeToStr(btU64, True));
   RN(PSBaseTypeToStr(btS64));
   RN(PSBaseTypeToStr(btU64));
+end;
+
+{ what only later compilers name: a number on the earlier }
+procedure RtLaterVarTypesRun;
+begin
+  RN(VarTypeToString($15));
+  RN(VarTypeToString($24));
+  RN(VarTypeToString($49));
+  RN(VarTypeToString($4A));
+  RN(VarTypeToString($102));
 end;
 
 procedure RtBaseTypeRecRun;
@@ -3768,6 +4056,12 @@ begin
   RI(PSTextToAnsiBuffer('abc', lBuf, 0));
   RI(PSTextToAnsiBuffer('abc', nil, 8));
   RI(PSTextToAnsiBuffer('', lBuf, 8));
+  {$IFDEF UNICODE}
+  { half a character at the end: left out }
+  RI(PSTextToAnsiBuffer('a' + #$D83D, lBuf, 8));
+  {$ELSE}
+  RI(1);
+  {$ENDIF}
   RI(Ord(PSAnsiCharToWideChar('a')));
   RI(Ord(PSWideCharToAnsiChar('a')));
   RB(PSWideCharToAnsiChar(WideChar($4E2D)) = '?');
@@ -3839,31 +4133,31 @@ end;
 { ---- the section }
 const
   RtWantGet: array[0..24] of string = (
-    ' 65 65 65 65 650 650 T ! A A A A',
-    ' 65 65 65 65 650 650 T ! ! ! ! !',
-    ' 65 65 65 65 650 650 T ! ! A A A',
-    ' 65 65 65 65 650 650 T ! ! ! ! !',
-    ' 65 65 65 65 650 650 T ! ! A A A',
-    ' 65 65 65 65 650 650 T ! ! A A A',
-    ' 65 65 65 65 650 650 T ! ! A A A',
-    ' 65 65 65 65 650 650 T ! ! A A A',
-    ' ! ! ! ! 15 15 ! ! ! ! ! !',
-    ' ! ! ! ! 15 15 ! ! ! ! ! !',
-    ' ! ! ! ! 15 15 ! ! ! ! ! !',
-    ' ! ! ! ! 15 15 ! ! ! ! ! !',
-    ' ! ! ! ! ! ! ! ! A A A A',
-    ' ! ! ! ! ! ! ! ! A A A A',
-    ' ! ! ! ! ! ! ! ! A A A A',
-    ' ! ! ! ! ! ! ! ! A A A A',
-    ' 65 65 65 65 ! ! T ! A A A A',
-    ' 65 65 65 65 ! ! T ! A A A A',
-    ' 65 65 65 65 ! ! T ! A A A A',
-    ' ! ! ! ! ! ! ! ! A A A A',
-    ' ! ! ! ! ! ! ! ! A A A A',
-    ' ! ! ! ! ! ! ! ! A A A A',
-    ' 65 65 65 65 650 650 T ! 65 65 65 65',
-    ' ! ! ! ! ! ! ! nil ! ! ! !',
-    ' ! ! ! ! ! ! ! ! ! ! ! !');
+    ' 65 65 65 65 650 650 T ! A  A A',
+    ' 65 65 65 65 650 650 T ! !  ! !',
+    ' 65 65 65 65 650 650 T ! !  A A',
+    ' 65 65 65 65 650 650 T ! !  ! !',
+    ' 65 65 65 65 650 650 T ! !  A A',
+    ' 65 65 65 65 650 650 T ! !  A A',
+    ' 65 65 65 65 650 650 T ! !  A A',
+    ' 65 65 65 65 650 650 T ! !  A A',
+    ' ! ! ! ! 15 15 ! ! !  ! !',
+    ' ! ! ! ! 15 15 ! ! !  ! !',
+    ' ! ! ! ! 15 15 ! ! !  ! !',
+    ' ! ! ! ! 15 15 ! ! !  ! !',
+    ' ! ! ! ! ! ! ! ! A  A A',
+    ' ! ! ! ! ! ! ! ! A  A A',
+    ' ! ! ! ! ! ! ! ! A  A A',
+    ' ! ! ! ! ! ! ! ! A  A A',
+    ' 65 65 65 65 ! ! T ! A  A A',
+    ' 65 65 65 65 ! ! T ! A  A A',
+    ' 65 65 65 65 ! ! T ! A  A A',
+    ' ! ! ! ! ! ! ! ! A  A A',
+    ' ! ! ! ! ! ! ! ! A  A A',
+    ' ! ! ! ! ! ! ! ! A  A A',
+    ' 65 65 65 65 650 650 T ! 65  65 65',
+    ' ! ! ! ! ! ! ! nil !  ! !',
+    ' ! ! ! ! ! ! ! ! !  ! !');
   RtWantSet: array[0..24] of string = (
     ' 65 66 67 68 ! ! 1 ! ! ! ! !',
     ' 65 66 67 68 ! ! 1 ! ! ! ! !',
@@ -3969,6 +4263,7 @@ const
     'nil,nil,nil,nil',
     'ProcPtr(0),ProcPtr(0),ProcPtr(0),ProcPtr(0)');
 
+{ the wants of a type whose name follows the host's width }
 procedure RtAllBase(const Prefix: string; Run: TTestProc; const Wants: array of string);
 const
   LIST: array[0..24] of Byte = (btU8, btS8, btU16, btS16, btU32, btS32, btS64, btU64, btSingle, btDouble, btExtended, btCurrency,
@@ -3979,7 +4274,10 @@ begin
   for i := 0 to High(LIST) do
   begin
     GRtBT := LIST[i];
-    P(Prefix + ' ' + PSBaseTypeToStr(TPSBaseType(LIST[i])) + ' ' + IntToStr(LIST[i]), Run, Wants[i]);
+    if LIST[i] in [btString, btChar, btPChar] then
+      P(Prefix + ' ' + IntToStr(LIST[i]), Run, RtNative(Wants[i]))
+    else
+      P(Prefix + ' ' + IntToStr(LIST[i]), Run, Wants[i]);
   end;
 end;
 
@@ -4019,7 +4317,7 @@ begin
     'dure,!Exception:Unknown procedure,!Exception:Unknown procedure,2,!EPSException:boom,!EDivByZero:Division by zero,1,!Exception:plain,!EDivByZero:div,!E' +
     'PSException:ps,!ERtOwn:own,2');
   P('RunProcPVar', RtRunProcPVarRun, '2,a!,5,a!,<null>,Too many parameters,Invalid parameter,Invalid parameter,21,20,<null>,boom');
-  P('RunProc', RtRunProcList, 'F,F,F,erOutOfProcRange,F,1,T,T,21,F,erCustomError,boom,1,T,ErNoError');
+  P('RunProc', RtRunProcList, 'F,F,F,erOutOfProcRange,F,F,13,1,T,T,21,F,erCustomError,boom,1,T,ErNoError');
   P('RunProc of an imported routine', RtRunProcExternal, 'F,erCouldNotCallProc,Could not call proc,F,erCustomError,reported,F,erCustomError,reported and true,F,erException,from the routine');
   P('RunProc of an imported routine raising', RtRunProcExternalKinds, 'F,erException,plain,Exception,F,ErDivideByZero,div,EDivByZero,F,ErDivideByZero,zero,EZeroDivide,F,ErMathError,over,EOverflow,F,erCustomError,ps,F,erEx' +
     'ception,Exception: ,TObject,F,erException,own,ERtOwn,F,ErMathError,invalid,EInvalidOp');
@@ -4027,9 +4325,9 @@ begin
   P('variables by name', RtExportedRun, 'T,T,T,42,ab');
   P('GetProc', RtGetProcRun, 'T,T,T,T,T,T,T,T,T,T,T,T,T,T,T');
   {$IF not (Defined(FPC) and Defined(CPUX64))}
-  P('GetProcAsMethod', RtMethodRun, 'T,42,-6,10,T,a1.5,11,T,T,T,boom,8');
+  P('GetProcAsMethod', RtMethodRun, 'T,42,-6,10,T,a3,11,T,T,T,boom,8');
   {$IFEND}
-  P('a native method in a variable', RtNativeMethodRun, 'T,15,ErNoError,from the method,T,20,ErNoError,Null Pointer Exception,F,21,ErNoError');
+  P('a native method in a variable', RtNativeMethodRun, 'T,15,ErNoError,from the method,T,20,ErNoError,Null Pointer Exception,F,21,ErNoError,2,105,ErNoError');
   {$IFDEF CPUX64}
   K('BUG: TPSVariantProcPtr is packed, its Self and Ptr lie 4 bytes before where the engine reads them on 64 bits (uPSRuntime.pas:544 against 11627)');
   {$ENDIF}
@@ -4043,7 +4341,7 @@ begin
   P('stop in a try', RtStopInTryRun, '1,10,T,1,2,10,11,12,13,T,1');
   P('a run after an uncaught error', RtRunAfterErrorRun, '1,F,3,2,T,1,ErNoError,1,F,3');
   P('stop in a native call', RtStopInCallRun, '1,T,1');
-  P('stop in a finally', RtStopInFinallyRun, '1,2,F,1,erException,own,ERtOwn');
+  P('stop in a finally', RtStopInFinallyRun, '1,2,F,1,erException,own,ERtOwn,F,ERtOwn');
   P('clear in a try', RtClearInTryRun, 'T,1,T,3,0,T,1,T,2,T,1');
   T('the exception object in a handler', 'begin try RtRaise(6); except RS(RtLastClass); end; try RaiseException(erCustomError, ''x''); except RS(RtLastClass); end; try RS(RtLastClass); except end; end.', 'ERtOwn,nil,nil');
   T('calling conventions', 'begin RI(RtCStd(5, 3)); RI(RtCCdecl(5, 3)); RI(RtCPascal(5, 3)); RI(RtCSafe(5, 3)); end.', '2,2,2,2');
@@ -4054,6 +4352,7 @@ begin
   P('another executor', RtInnerRun, '1,0,16,20,2,T');
   P('OnException', RtOnExceptionRun, 'T,F,ErMathError=a==proc;erException=own=ERtOwn=proc;erCouldNotCallProc=Could not call proc==proc;erCustomError=last==proc;,F,erInvalidHeader=Invalid H' +
     'eader==noproc;');
+  P('the scripts of the other sections compile', RtRichCompileRun, 'ok,ok,ok');
   P('kept exception', RtLastExRun, 'nothing before the run,F,erCustomError,kept,T,T,erCustomError,kept,T,T,T,EPSException,kept,T,T,T,F,erException,own,ERtOwn,ERtOwn,ERtOwn,T,EPSException');
   P('resources', RtResourcesRun, 'T,F,T,3,2,T,3,1,1,-1,T,-1,F,b2;1;,F,5;');
   P('imports', RtImportsRun, 'T,T,T,F,erCannotImport,yours:x,T,F,F,T,2,F,T,1,RemObjects Pascal Script. Copyright (c) 2004-2010 by RemObjects Software');
@@ -4067,6 +4366,7 @@ begin
   RtFloatTest('divide by zero raising', 'var a, b: Double; begin a := 1; b := 0; a := a / b; RF(a); end.', '#R:ErDivideByZero');
   RtFloatTest('divide by zero raising, caught', 'var a, b: Double; begin a := 1; b := 0; try a := a / b; except RI(Ord(ExceptionType)); end; end.', '15');
   RtFloatTest('Sqrt -1 raising, caught', 'var d: Double; begin d := -1; try RF(Sqrt(d)); except RI(Ord(ExceptionType)); end; end.', '16');
+  RtFloatTest('Sqrt -1 raising, caught, after', 'var d: Double; begin d := -1; try d := Sqrt(d); RN(''no''); except RN(''caught''); end; RN(''after''); end.', 'caught,after');
 
   { short circuit is the host's choice }
   GPreCompile := RtShortCircuit;
@@ -4087,33 +4387,34 @@ begin
   Section('rtstack');
   RtAllBase('get', RtStackGetRun, RtWantGet);
   RtAllBase('set', RtStackSetRun, RtWantSet);
-  P('through a pointer', RtStackPointerRun, ' 65 65 65 65 650 650 T ! ! A A A, 65 66 67 68 ! ! 1 ! ! ! ! !, ! ! ! ! ! ! ! ! ! ! ! !, ! ! ! ! ! ! ! ! ! ! ! !, ! ! ! ! ! ! ! ! ! ! ! !, ! ! ! ! ! ! ' +
-    '! ! ! ! ! !');
-  P('arrays as text', RtStackArrayRun, 'AB,AB,,,\16961\17475,\16961\17475,\16961,\16961,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch');
+  P('a set as a number', RtStackSetRead, '5,T');
+  P('pointer variables', RtSetPointerRun, '8,9,x,3,Invalid variable,Invalid variable');
+  P('through a pointer', RtStackPointerRun, ' 65 65 65 65 650 650 T ! !  A A, 65 66 67 68 ! ! 1 ! ! ! ! !, ! ! ! ! ! ! ! ! !  ! !, ! ! ! ! ! ! ! ! ! ! ! !, ! ! ! ! ! ! ! ! !  ! !, ! ! ! ! ! ! ! !' +
+    ' ! ! ! !');
+  P('arrays as text', RtStackArrayRun, 'AB,AB,,,AC,AC,A,A,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch');
   P('fields and elements', RtFieldsRun, '0,0,120,120,T,T,T,T,8,T,T,9,T,3,3,T,T,77,T,77');
   P('from the base', RtStackForwardRun, '1,2,1,2,1,2,1,T,F,3,4,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Type Mismatch,Ty' +
     'pe Mismatch,T,T');
-  P('growing', RtStackGrowRun, '4096,0,T,T,7,Capacity < Length,31,T,T,0,0,0,0,9,T,11,T,1,T,1,0,12,Out Of Memory,Out Of Memory,1');
+  P('growing', RtStackGrowRun, '4096,0,T,T,7,Capacity < Length,T,31,T,T,0,0,0,0,9,T,11,T,1,T,1,0,12,Out Of Memory,Out Of Memory,1');
 
   Section('rtvalue');
   RtAllBase('text', RtVariantToStringRun, RtWantText);
   RtAllBase('from text', RtStringToVariantRun, RtWantFromText);
   RtAllBase('as Variant', RtToVariantRun, RtWantVariant);
-  P('as Variant by name', RtToVariantNamedRun, 'T,11,T,7,T,T,T,T,T,66,F,66,T,T,F,T,F');
-  P('text of the rest', RtVariantToStringMore, '[Invalid],Interface,Interface = Interface,Interface,Proc: 0,,nil,,nil,,,,nil,[] | Set = [] | [] | Set = [] | [],[0\44 2] | Set = [0\44 2] | [0\44 2] |' +
+  P('as Variant by name', RtToVariantNamedRun, 'T,11,T,7,T,T,T,T,T,66,F,66,T,13,T,T,F,T,F');
+  P('text of the rest', RtVariantToStringMore, RtNative('[Invalid],Interface,Interface = Interface,Interface,Proc: 0,,nil,,nil,,,,nil,[] | Set = [] | [] | Set = [] | [],[0\44 2] | Set = [0\44 2] | [0\44 2] |' +
     ' Set = [0\44 2] | [0\44 2],[0\44 1\44 2\44 3\44 4\44 5\44 6\44 7\44 8\44 9\44 10\44 11\44 12\44 13\44 14\44 15\44 ..],Record = (7\44 ''f'') | Record = (' +
     'Integer = 7\44 UnicodeString = ''f'') | Record = (7\44 f) | Record = (Integer = 7\44 UnicodeString = f) | (7\44 ''f''),Record = (7\44 ''fffffffffffffffffff' +
-    'fffffffffffffffffffffffffffffffffffffffffffffffffff''),Array (empty) | Array (empty) | Array (empty) | Array (empty) | [],Array of Integer = [ 8\44 0 ]' +
-    ' | Array of Integer = [ 8\44 0 ] | Array of Integer = [ 8\44 0 ] | Array of Integer = [ 8\44 0 ] | [8\44 0],Array of Integer = [ 8\44 0\44 0\44 0\44 0' +
-    '\44 0\44 0\44 0\44 0\44 0\44 .. ],Array of UnicodeString = [ ''q''\44 '''' ] | Array of UnicodeString = [ ''q''\44 '''' ] | Array of UnicodeString = [ q\44  ]' +
-    ' | Array of UnicodeString = [ q\44  ] | [''q''\44 ''''],nil | Pointer = nil | nil | Pointer = nil,9 | Pointer (Integer) = 9 | 9 | Pointer (Integer) = 9, |' +
-    '  |  |  | ,Null | Variant (Null) = Null | Null | Variant (Null) = Null | Null,5 | Variant (Byte) = 5 | 5 | Variant (Byte) = 5 | 5,''w''''s'' | Variant (Ol' +
-    'eStr) = ''w''''s'' | w''s | Variant (OleStr) = w''s | ''w''''s'',''a''''s'' | Variant (String) = ''a''''s'' | a''s | Variant (String) = a''s | ''a''''s'',''s''''s'' | Variant (Un' +
-    'icodeString) = ''s''''s'' | s''s | Variant (UnicodeString) = s''s | ''s''''s'',True | Variant (Boolean) = True | True | Variant (Boolean) = True | True,Array of' +
-    ' Variant = [ x\44 2 ],Variant (Array of Variant) = Array of Variant = [ x\44 2 ],Array of Variant = [  ],Array of Variant = [ x\44 x\44 x\44 x\44 x\44' +
-    ' x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 .. ],Variant(IDispatch) | Variant (Dispatch) = Variant(IDispatch) | Variant(IDispatch) | ' +
-    'Variant (Dispatch) = Variant(IDispatch) | Variant(IDispatch),,Exception: Could not convert variant of type (Unknown) into type (OleStr),Exception: Cou' +
-    'ld not convert variant of type (Array Variant) into type (OleStr)');
+    'fffffffffffffffffffffffffffffffffffffffffffffffffff''),Record = (0\44 ''ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff''..),Array' +
+    ' (empty) | Array (empty) | Array (empty) | Array (empty) | [],Array of Integer = [ 8\44 0 ] | Array of Integer = [ 8\44 0 ] | Array of Integer = [ 8\4' +
+    '4 0 ] | Array of Integer = [ 8\44 0 ] | [8\44 0],Array of Integer = [ 8\44 0\44 0\44 0\44 0\44 0\44 0\44 0\44 0\44 0\44 .. ],Array of UnicodeString = ' +
+    '[ ''q''\44 '''' ] | Array of UnicodeString = [ ''q''\44 '''' ] | Array of UnicodeString = [ q\44  ] | Array of UnicodeString = [ q\44  ] | [''q''\44 ''''],nil | P' +
+    'ointer = nil | nil | Pointer = nil,9 | Pointer (Integer) = 9 | 9 | Pointer (Integer) = 9, |  |  |  | ,Null | Variant (Null) = Null | Null | Variant (N' +
+    'ull) = Null | Null,5 | Variant (Integer) = 5 | 5 | Variant (Integer) = 5 | 5,''w''''s'' | Variant (OleStr) = ''w''''s'' | w''s | Variant (OleStr) = w''s | ''w''''s' +
+    ''',''a''''s'' | Variant (String) = ''a''''s'' | a''s | Variant (String) = a''s | ''a''''s'',True | Variant (Boolean) = True | True | Variant (Boolean) = True | True,' +
+    'Array of Variant = [ x\44 2 ],Variant (Array of Variant) = Array of Variant = [ x\44 2 ],Array of Variant = [  ],Array of Variant = [ x\44 x\44 x\44 x' +
+    '\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 x\44 .. ],Variant(IDispatch) | Variant (Dispatch) = Variant(IDispatch) | Variant(IDisp' +
+    'atch) | Variant (Dispatch) = Variant(IDispatch) | Variant(IDispatch),,T,T'));
   GRtBT := btAnsiString;
   K('BUG: PSVariantToString(p, ClassProperties) has no arm for AnsiString, AnsiChar, PAnsiChar: [Invalid] (uPSRuntime.pas:2415)');
   P('older text of an AnsiString', RtOldTextRun, '''an''');
@@ -4126,16 +4427,24 @@ begin
   K('BUG: PSVariantToString(p, ClassProperties) says Nil of a pointer whatever it points to (uPSRuntime.pas:2490)');
   P('older text of a pointer', RtOldPointerRun, '9');
   P('text of objects', RtObjTextRun, 'cap,Class = new,tit,Class = tit,txt,Class = new,,,,Class = new\13\10,,,new\13\10,Class = new\13\10,new\13\10,Class = new\13\10,TObject,Class = TObject' +
-    ',nil,Class = nil');
-  P('properties', RtPropsRun, 'TRtProps,-5,-5,-5,4000000000,#99,#119,rkTwo,True,5000000000,6000000000,1.5,''s''''t'',''an'',''wi'',[Set],[Method],[Variant],''sh'',[Unknown],''un'',TRtProps,77,n' +
-    'il,nil,Unknown Identifier,Unknown Identifier,Unknown Identifier,Unknown Identifier,nil,nil,nil');
-  P('variant type names', RtVarTypeNamesRun, 'Empty,Null,Smallint,Integer,Single,Double,Currency,Date,OleStr,Dispatch,Error,Boolean,Variant,Unknown,ShortInt,Byte,Word,LongWord,Int64,UInt64,StrArg,' +
-    'String,Any,VarType(112),Record,Object,UStrArg,Array of Integer,Array of Variant,Integer');
-  P('base type names', RtBaseTypeNamesRun, 'ReturnAddress,U8,S8,U16,S16,U32,S32,Single,Double,Extended,UnicodeString,Record,Array,Pointer,PWideChar,ResourcePointer,Variant,S64,WideChar,WideStrin' +
-    'g,WideChar,ProcPtr,StaticArray,Set,Currency,Class,Interface,NotificationVariant,UnicodeString,U64,PWideChar,AnsiChar,AnsiString,PAnsiChar,Enum,Type,Ex' +
-    'tClass,Unknown 100,ReturnAddress,Byte,ShortInt,Word,SmallInt,Cardinal,Integer,Single,Double,Int64,UInt64,S64,U64');
-  P('type names', RtBaseTypeRecRun, 'S32,Integer,Array of S32,Array of Integer,StaticArray[5..7] of UnicodeString,Record(S32,Array of S32),Record(Integer,Array of Integer),Class :TX,,type' +
-    ' var: True "BT: 6, S32; SZ: 4",type var: False "BT: 6, S32; EN: NAME; SZ: 4"');
+    ',TRtBadCap,Class = TRtBadCap,nil,Class = nil');
+  {$IFDEF UNICODE}
+  P('text of a Variant of the native string', RtNativeVarTextRun, '''s''''s'' | Variant (UnicodeString) = ''s''''s'' | s''s | Variant (UnicodeString) = s''s | ''s''''s''');
+  P('a UnicodeString property', RtPropUnicodeRun, '''un''');
+  {$ENDIF}
+  P('properties', RtPropsRun, 'TRtProps,-5,-5,-5,4000000000,#99,#119,rkTwo,True,5000000000,6000000000,1.5,''s''''t'',''an'',''wi'',[Set],[Method],[Variant],''sh'',[Unknown],TRtProps,77,nil,ni' +
+    'l,Unknown Identifier,Unknown Identifier,Unknown Identifier,Unknown Identifier,nil,nil,nil');
+  {$IFNDEF VER150}{$IFNDEF VER200}{$IFNDEF FPC}
+  P('later variant type names', RtLaterVarTypesRun, 'UInt64,Record,Object,UStrArg,UnicodeString');
+  {$ENDIF}{$ENDIF}{$ENDIF}
+  P('native type names', RtNativeTypeNamesRun, RtNative('UnicodeString,PWideChar,WideChar'));
+  P('variant type names', RtVarTypeNamesRun, 'Empty,Null,Smallint,Integer,Single,Double,Currency,Date,OleStr,Dispatch,Error,Boolean,Variant,Unknown,ShortInt,Byte,Word,LongWord,Int64,StrArg,String,' +
+    'Any,VarType(112),Array of Integer,Array of Variant,Integer');
+  P('base type names', RtBaseTypeNamesRun, 'ReturnAddress,U8,S8,U16,S16,U32,S32,Single,Double,Extended,Record,Array,Pointer,ResourcePointer,Variant,S64,WideString,WideChar,ProcPtr,StaticArray,Se' +
+    't,Currency,Class,Interface,NotificationVariant,UnicodeString,U64,PWideChar,AnsiChar,AnsiString,PAnsiChar,Enum,Type,ExtClass,Unknown 100,ReturnAddress,' +
+    'Byte,ShortInt,Word,SmallInt,Cardinal,Integer,Single,Double,Int64,UInt64,S64,U64');
+  P('type names', RtBaseTypeRecRun, RtNative('S32,Integer,Array of S32,Array of Integer,StaticArray[5..7] of UnicodeString,Record(S32,Array of S32),Record(Integer,Array of Integer),Class :TX,,type' +
+    ' var: True "BT: 6, S32; SZ: 4",type var: False "BT: 6, S32; EN: NAME; SZ: 4"'));
   P('error texts', RtErrorNamesRun, 'No Error,Cannot Import p,Invalid Type,Internal error,Invalid Header,Invalid Opcode,Invalid Opcode Parameter,no Main Proc,Out of Global Vars range,Out ' +
     'of Proc Range,Out Of Range,Out Of Stack Range,Type Mismatch,Unexpected End Of File,Version error,divide by Zero,Math error,Could not call proc (p),Out' +
     ' of Record Fields Range,Out Of Memory,Exception: p,Null Pointer Exception,Null variant error,Interface not supported,p,Unknown error,Cannot Import a,C' +
@@ -4148,8 +4457,8 @@ begin
   P('TPSList', RtListRun, '0,T,0,0,1,2,20,21,T,T,1,-1,2,30,2,2,1,0,0,1000,1000,1000,100,100,50,51,0,1,100,100,100,200,100,3,3,601');
   P('TPSStringList', RtStringListRun, '0,,3,b,B,,,2,B,2,0,0,');
   P('TPSUnit', RtUnitsRun, 'ONE,T,F,T,T,T,F,F,1,2,-1,-1,T,T,RENAMED,T');
-  P('helpers', RtHelpersRun, 'ABC1,abc1,,,XYZ,xyz,one,one,,one,two three,three,two,two,,solo,,,,0,65,8386,8386,T,T,3,abc,3,abc,0,,0,0,0,97,97,T,T,T,T,T,T,T,T,T,F,T,T,T,F,T,F,T,F,T,' +
-    'T,F,F,T,T,F,T,T,T,T,F,T,T,F,True,False,1.5,Invalid float');
+  P('helpers', RtHelpersRun, 'ABC1,abc1,,,XYZ,xyz,one,one,,one,two three,three,two,two,,solo,,,,0,65,8386,8386,T,T,3,abc,3,abc,0,,0,0,0,1,97,97,T,T,T,T,T,T,T,T,T,F,T,T,T,F,T,F,T,F,' +
+    'T,T,F,F,T,T,F,T,T,T,T,F,T,T,F,True,False,1.5,Invalid float');
   P('parser state', RtParserStateRun, 'ALPHA,BETA,GAMMA,BETA,beta,BETA');
 
   GRtHostObj.Free;

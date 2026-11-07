@@ -15,7 +15,7 @@ TESTS = [
     S('record of an object whole', 'r.f := TObject.Create; q := r; RB(q.f = r.f); r.f.Free;', 'type TR = record f: TObject; end;\nvar r, q: TR;', want='T'),
     S('nil object method', 'x := nil; x.Free; RI(1);', 'var x: TObject;', want='?'),
     S('an object into an interface it lacks', 'x := TObject.Create; try i := x; except RI(Ord(ExceptionType)); RB(Pos(\'Cannot cast\', ExceptionParam) > 0); end; x.Free;', 'var x: TObject; i: IUnknown;', want='?'),
-    S('an object into an interface it lacks, uncaught', 'x := TObject.Create; i := x;', 'var x: TObject; i: IUnknown;', want='?'),
+    S('an object into an interface it lacks, uncaught', 'x := TObject.Create; try i := x; finally x.Free; end;', 'var x: TObject; i: IUnknown;', want='?'),
     S('nil object into an interface', 'x := nil; i := x; RB(i = nil);', 'var x: TObject; i: IUnknown;', want='?'),
     S('Assigned TStrings', 'x := TStringList.Create; RB(Assigned(x)); x.Free; x := nil; RB(Assigned(x));', 'var x: TStringList;', want='T,F'),
 ]

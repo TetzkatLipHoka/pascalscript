@@ -60,20 +60,28 @@ n('IntToStr Low(Int64)', "i := -9223372036854775807; i := i - 1; RS(IntToStr(i))
 n('IntToStr of Byte', 'b := 200; RS(IntToStr(b));', 'var b: Byte;')
 n('IntToStr of ShortInt', 'b := -100; RS(IntToStr(b));', 'var b: ShortInt;')
 n('IntToStr of Cardinal', 'b := 4000000000; RS(IntToStr(b));', 'var b: Cardinal;')
+# past Int64 there is no UInt64 on Delphi 7, whose name for it is Int64
+D7 = '!VER150'
+# and a literal past Int64 is no script's on 2009 either
+OLD = ['!VER150', '!VER200']
+s('a literal past Int64 on 2009', 'u := 18446744073709551615; RU(u);', 'var u: UInt64;', want='18446744073709551615', guard='VER200',
+  known='BUG: Delphi 2009 takes the literal, the compiler of a script built with it refuses it: presumably by the Val in StrToUInt64 of uPSUtils (uPSUtils.pas:2211), which on 2009 reads an Int64')
 for v in ['0', '1', '4294967295', '4294967296', '18446744073709551615']:
-    n(f'UIntToStr {v}', f'u := {v}; RS(UIntToStr(u));', 'var u: UInt64;')
+    n(f'UIntToStr {v}', f'u := {v}; RS(UIntToStr(u));', 'var u: UInt64;', guard=OLD if len(v) > 19 else None)
 for v in ['0', '1', '18446744073709551615']:
-    s(f'UInt64ToStr {v}', f'u := {v}; RS(UInt64ToStr(u));', 'var u: UInt64;', want=v)
+    s(f'UInt64ToStr {v}', f'u := {v}; RS(UInt64ToStr(u));', 'var u: UInt64;', want=v, guard=OLD if len(v) > 19 else None)
 for v in ['0', '-1', '9223372036854775807']:
     s(f'Int64ToStr {v}', f'i := {v}; RS(Int64ToStr(i));', 'var i: Int64;', want=v)
 
 for v in ['0', '-5', '+7', ' 12', '$FF', '0x10', 'x1F', '2147483647', '-2147483648']:
     n(f'StrToInt {v}', f"RI(StrToInt('{v}'));")
+# StrToInt of Free Pascal's RTL does not see this one on x64
+PAST = lambda v: '!FPC' if v == '2147483648' else None
 for v in ['x', '', '2147483648', '1 ', '1.5', '--1', '$', '-']:
-    n(f'StrToInt refuses {v!r}'.replace("'", ''), f"try RI(StrToInt('{v}')); except RN('caught'); end;")
-    s(f'StrToInt uncaught {v!r}'.replace("'", ''), f"RI(1); RI(StrToInt('{v}')); RI(2);", want='1#R:erException')
+    n(f'StrToInt refuses {v!r}'.replace("'", ''), f"try RI(StrToInt('{v}')); except RN('caught'); end;", guard=PAST(v))
+    s(f'StrToInt uncaught {v!r}'.replace("'", ''), f"RI(1); RI(StrToInt('{v}')); RI(2);", want='1#R:erException', guard=PAST(v))
 for v, d in [('5', '9'), ('x', '9'), ('', '-9'), ('2147483648', '7'), ('$10', '0')]:
-    n(f'StrToIntDef {v!r} {d}'.replace("'", ''), f"RI(StrToIntDef('{v}', {d}));")
+    n(f'StrToIntDef {v!r} {d}'.replace("'", ''), f"RI(StrToIntDef('{v}', {d}));", guard=PAST(v))
 for v in ['0', '-5', '9223372036854775807', '-9223372036854775808', '$7FFFFFFFFFFFFFFF']:
     n(f'StrToInt64 {v}', f"RI(StrToInt64('{v}'));")
 for v in ['x', '', '9223372036854775808']:
@@ -81,24 +89,29 @@ for v in ['x', '', '9223372036854775808']:
 for v, d in [('5', '9'), ('x', '-9'), ('', '9223372036854775807')]:
     n(f'StrToInt64Def {v!r} {d}'.replace("'", ''), f"RI(StrToInt64Def('{v}', {d}));")
 for v in ['0', '18446744073709551615', '$FFFFFFFFFFFFFFFF', '9223372036854775808']:
-    n(f'StrToUInt64 {v}', f"RU(StrToUInt64('{v}'));")
+    n(f'StrToUInt64 {v}', f"RU(StrToUInt64('{v}'));", guard=D7 if len(v) > 1 else None)
+n('StrToUInt64 by a past-Int32 value', "RU(StrToUInt64('5000000000'));")
 for v in ['x', '', '-1', '18446744073709551616']:
     n(f'StrToUInt64 refuses {v!r}'.replace("'", ''), f"try RU(StrToUInt64('{v}')); except RN('caught'); end;")
 for v, d in [('5', '9'), ('x', '18446744073709551615'), ('18446744073709551616', '3')]:
-    n(f'StrToUInt64Def {v!r} {d}'.replace("'", ''), f"RU(StrToUInt64Def('{v}', {d}));")
+    n(f'StrToUInt64Def {v!r} {d}'.replace("'", ''), f"RU(StrToUInt64Def('{v}', {d}));", guard=OLD if d == '18446744073709551615' else None)
 
 # StrToFloat and FloatToStr of a script always use the dot, on any locale: not Delphi's, so by hand
 for v, w in [('0', '0'), ('1.5', '1.5'), ('-2.25', '-2.25'), ('1e3', '1000'), ('  7', '7')]:
     s(f'StrToFloat {v}', f"RF(StrToFloat('{v}'));", want=w)
 for v in ['x', '', '1,5', '1.5x']:
     s(f'StrToFloat refuses {v!r}'.replace("'", ''), f"RI(1); RF(StrToFloat('{v}'));", want='1#R:erException')
+OLDF = 'BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'
 for v, w in [('0', '0'), ('1.5', '1.5'), ('-2.25', '-2.25'), ('1000', '1000'), ('1e20', '1E20')]:
-    s(f'FloatToStr {v}', f'd := {v}; RS(FloatToStr(d));', 'var d: Double;', want=w)
+    s(f'FloatToStr {v}', f'd := {v}; RS(FloatToStr(d));', 'var d: Double;', want=w, guard=['!VER150', '!VER200'])
+    s(f'FloatToStr {v} before XE, 7', f'd := {v}; RS(FloatToStr(d));', 'var d: Double;', want=w, guard='VER150', known=OLDF)
+    s(f'FloatToStr {v} before XE, 2009', f'd := {v}; RS(FloatToStr(d));', 'var d: Double;', want=w, guard='VER200', known=OLDF)
 
 # ---- arithmetic routines
+# the last digit of Sin(1) is the math library's
 for f, vs in [('Sin', ['0', '1']), ('Cos', ['0', '1']), ('Sqrt', ['0', '1', '4', '2', '1e300'])]:
     for v in vs:
-        n(f'{f} {v}', f'd := {v}; RF({f}(d));', 'var d: Double;')
+        n(f'{f} {v}', f'd := {v}; RF({f}(d));', 'var d: Double;', guard='!FPC' if (f, v) == ('Sin', '1') else None)
 # whether Sqrt(-1) raises is the host's floating point mask, 12 and 13 mask by default: see sec_rt.inc for both
 MASKED = ['!VER150', '!VER200', '!VER300', '!VER310', '!VER320', '!VER330', '!VER340', '!VER350', '!FPC']
 n('Sqrt -1', "d := -1; try RF(Sqrt(d)); except RN('caught'); end;", 'var d: Double;', guard=MASKED)
@@ -213,6 +226,7 @@ s('WStrSet unicode 0', "w := 'abc'; WStrSet('Z', 0, w);", 'var w: UnicodeString;
 s('WStrSet of an AnsiString', "a := 'abc'; WStrSet('Z', 1, a);", 'var a: AnsiString;', want='#R:erCouldNotCallProc')
 
 # ---- PadL, PadR, PadZ: padding only, a longer text stays whole
+PADW = 'BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'
 for tn, t, sink in STRSU:
     gu = 'UNICODE' if tn == 'UnicodeString' else None
     pre = {'RA': 'a:', 'RW': 'w:'}.get(sink, '')
@@ -223,7 +237,10 @@ for tn, t, sink in STRSU:
             if w is None:
                 pad = ch * (ln - len(v))
                 w = pad + v if left else v + pad
-            s(f'{f} {tn} {v!r} {ln}'.replace("'", ''), f"x := '{v}'; {sink}({f}(x, {ln}));", d, want=pre + w, guard=gu)
+            neg = tn == 'WideString' and ln < len(v)
+            s(f'{f} {tn} {v!r} {ln}'.replace("'", ''), f"x := '{v}'; {sink}({f}(x, {ln}));", d, want=pre + w, guard='!VER150' if neg else gu)
+            if neg:
+                s(f'{f} {tn} {v!r} {ln} on 7'.replace("'", ''), f"x := '{v}'; {sink}({f}(x, {ln}));", d, want=pre + w, guard='VER150', known=PADW)
     if tn == 'string':
         twins(first, 'string', 'tbtString')
 
@@ -255,7 +272,7 @@ for tn, t in INTS:
     n(f'Low of a {tn}', 'RI(Low(x));', f'var x: {t};')
     n(f'High of a {tn}', 'RI(High(x));', f'var x: {t};')
 n('Low of a UInt64', 'RU(Low(x));', 'var x: UInt64;')
-a('High of a UInt64', 'RU(High(x));', 'var x: UInt64;')
+a('High of a UInt64', 'RU(High(x));', 'var x: UInt64;', guard=D7)
 for tn in ['Char', 'AnsiChar', 'WideChar']:
     a(f'Low of a {tn}', 'RI(Ord(Low(x)));', f'var x: {tn};')
     a(f'High of a {tn}', 'RI(Ord(High(x)));', f'var x: {tn};', guard='UNICODE' if tn == 'Char' else None)
@@ -288,8 +305,8 @@ for v in ['9223372036854775807', '0', '-9223372036854775807']:
     n(f'Inc Int64 {v}', f'x := {v}; Inc(x); RI(x);', 'var x: Int64;')
     n(f'Dec Int64 {v}', f'x := {v}; Dec(x); RI(x);', 'var x: Int64;')
 for v in ['18446744073709551615', '0', '5']:
-    n(f'Inc UInt64 {v}', f'x := {v}; Inc(x); RU(x);', 'var x: UInt64;')
-    n(f'Dec UInt64 {v}', f'x := {v}; Dec(x); RU(x);', 'var x: UInt64;')
+    n(f'Inc UInt64 {v}', f'x := {v}; Inc(x); RU(x);', 'var x: UInt64;', guard=OLD if len(v) > 1 else None)
+    n(f'Dec UInt64 {v}', f'x := {v}; Dec(x); RU(x);', 'var x: UInt64;', guard=OLD if len(v) > 1 else (D7 if v == '0' else None))
 n('Inc of a record field', 'r.a := 1; Inc(r.a); RI(r.a);', 'var r: record a: Integer; end;')
 n('Inc of an array element', 'SetLength(x, 2); x[1] := 7; Inc(x[1]); RI(x[1]);', 'var x: array of Integer;')
 n('Dec of a static array element', 'x[1] := 7; Dec(x[1]); RI(x[1]);', 'var x: array[0..2] of Word;')
@@ -347,7 +364,7 @@ n('FillChar Double', 'FillChar(d, SizeOf(d), 0); RF(d);', 'var d: Double;')
 # ---- SizeOf
 for t in ['Byte', 'ShortInt', 'Word', 'SmallInt', 'Cardinal', 'Integer', 'Int64', 'UInt64', 'Single', 'Double', 'Extended', 'Currency',
           'Boolean', 'Char', 'AnsiChar', 'WideChar', 'string', 'AnsiString', 'WideString', 'Variant', 'PChar', 'PAnsiChar']:
-    n(f'SizeOf {t} variable', 'RI(SizeOf(x));', f'var x: {t};')
+    n(f'SizeOf {t} variable', 'RI(SizeOf(x));', f'var x: {t};', guard='UNICODE' if t == 'Char' else None)
 n('SizeOf array', 'RI(SizeOf(x));', 'var x: array of Integer;')
 n('SizeOf static array', 'RI(SizeOf(x));', 'var x: array[0..3] of Word;')
 n('SizeOf nested static array', 'RI(SizeOf(x));', 'var x: array[0..1] of array[0..3] of Word;')
@@ -397,10 +414,10 @@ n('VarIsEmpty Null', 'v := Null; RB(VarIsEmpty(v));', 'var v: Variant;')
 n('VarIsNull', 'v := Null; RB(VarIsNull(v));', 'var v: Variant;')
 n('VarIsNull fresh', 'RB(VarIsNull(v));', 'var v: Variant;')
 n('VarIsNull value', 'v := 1; RB(VarIsNull(v));', 'var v: Variant;')
-n('VarIsClear fresh', 'RB(VarIsClear(v));', 'var v: Variant;', guard='!VER140')
-n('VarIsClear value', 'v := 1; RB(VarIsClear(v));', 'var v: Variant;', guard='!VER140')
+n('VarIsClear fresh', 'RB(VarIsClear(v));', 'var v: Variant;', guard=['!VER140', '!FPC'])
+n('VarIsClear value', 'v := 1; RB(VarIsClear(v));', 'var v: Variant;', guard=['!VER140', '!FPC'])
 for val, nm in [('Unassigned', 'Empty'), ('Null', 'Null'), ("'a'", 'string'), ('True', 'Boolean')]:
-    n(f'VarType {nm}', f'v := {val}; RI(VarType(v));', 'var v: Variant;')
+    n(f'VarType {nm}', f'v := {val}; RI(VarType(v));', 'var v: Variant;', guard='UNICODE' if nm == 'string' else None)
 # Delphi gives a constant the smallest type that holds it: 1 is a Byte, 1.5 a Currency. A script keeps the constant's type
 s('VarType of the constant 1', 'v := 1; RI(VarType(v));', 'var v: Variant;', want='3')
 s('VarType of the constant 1.5', 'v := 1.5; RI(VarType(v));', 'var v: Variant;', want='5')

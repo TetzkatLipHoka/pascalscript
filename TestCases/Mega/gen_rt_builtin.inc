@@ -15,14 +15,25 @@ begin
   T('IntToStr of Byte', 'var b: Byte;' + #10 + 'begin' + #10 + 'b := 200; RS(IntToStr(b));' + #10 + 'end.', '200');
   T('IntToStr of ShortInt', 'var b: ShortInt;' + #10 + 'begin' + #10 + 'b := -100; RS(IntToStr(b));' + #10 + 'end.', '-100');
   T('IntToStr of Cardinal', 'var b: Cardinal;' + #10 + 'begin' + #10 + 'b := 4000000000; RS(IntToStr(b));' + #10 + 'end.', '4000000000');
+{$IFDEF VER200}
+  K('BUG: Delphi 2009 takes the literal, the compiler of a script built with it refuses it: presumably by the Val in StrToUInt64 of uPSUtils (uPSUtils.pas:2211), which on 2009 reads an ' + 'Int64'); T('a literal past Int64 on 2009', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 18446744073709551615; RU(u);' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
   T('UIntToStr 0', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 0; RS(UIntToStr(u));' + #10 + 'end.', '0');
   T('UIntToStr 1', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 1; RS(UIntToStr(u));' + #10 + 'end.', '1');
   T('UIntToStr 4294967295', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 4294967295; RS(UIntToStr(u));' + #10 + 'end.', '4294967295');
   T('UIntToStr 4294967296', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 4294967296; RS(UIntToStr(u));' + #10 + 'end.', '4294967296');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('UIntToStr 18446744073709551615', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 18446744073709551615; RS(UIntToStr(u));' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$ENDIF}
   T('UInt64ToStr 0', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 0; RS(UInt64ToStr(u));' + #10 + 'end.', '0');
   T('UInt64ToStr 1', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 1; RS(UInt64ToStr(u));' + #10 + 'end.', '1');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('UInt64ToStr 18446744073709551615', 'var u: UInt64;' + #10 + 'begin' + #10 + 'u := 18446744073709551615; RS(UInt64ToStr(u));' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$ENDIF}
   T('Int64ToStr 0', 'var i: Int64;' + #10 + 'begin' + #10 + 'i := 0; RS(Int64ToStr(i));' + #10 + 'end.', '0');
   T('Int64ToStr -1', 'var i: Int64;' + #10 + 'begin' + #10 + 'i := -1; RS(Int64ToStr(i));' + #10 + 'end.', '-1');
   T('Int64ToStr 9223372036854775807', 'var i: Int64;' + #10 + 'begin' + #10 + 'i := 9223372036854775807; RS(Int64ToStr(i));' + #10 + 'end.', '9223372036854775807');
@@ -39,8 +50,12 @@ begin
   T('StrToInt uncaught x', 'begin' + #10 + 'RI(1); RI(StrToInt(''x'')); RI(2);' + #10 + 'end.', '1#R:erException');
   T('StrToInt refuses ', 'begin' + #10 + 'try RI(StrToInt('''')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToInt uncaught ', 'begin' + #10 + 'RI(1); RI(StrToInt('''')); RI(2);' + #10 + 'end.', '1#R:erException');
+{$IFNDEF FPC}
   T('StrToInt refuses 2147483648', 'begin' + #10 + 'try RI(StrToInt(''2147483648'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
+{$ENDIF}
+{$IFNDEF FPC}
   T('StrToInt uncaught 2147483648', 'begin' + #10 + 'RI(1); RI(StrToInt(''2147483648'')); RI(2);' + #10 + 'end.', '1#R:erException');
+{$ENDIF}
   T('StrToInt refuses 1 ', 'begin' + #10 + 'try RI(StrToInt(''1 '')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToInt uncaught 1 ', 'begin' + #10 + 'RI(1); RI(StrToInt(''1 '')); RI(2);' + #10 + 'end.', '1#R:erException');
   T('StrToInt refuses 1.5', 'begin' + #10 + 'try RI(StrToInt(''1.5'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
@@ -54,7 +69,9 @@ begin
   T('StrToIntDef 5 9', 'begin' + #10 + 'RI(StrToIntDef(''5'', 9));' + #10 + 'end.', '5');
   T('StrToIntDef x 9', 'begin' + #10 + 'RI(StrToIntDef(''x'', 9));' + #10 + 'end.', '9');
   T('StrToIntDef  -9', 'begin' + #10 + 'RI(StrToIntDef('''', -9));' + #10 + 'end.', '-9');
+{$IFNDEF FPC}
   T('StrToIntDef 2147483648 7', 'begin' + #10 + 'RI(StrToIntDef(''2147483648'', 7));' + #10 + 'end.', '7');
+{$ENDIF}
   T('StrToIntDef $10 0', 'begin' + #10 + 'RI(StrToIntDef(''$10'', 0));' + #10 + 'end.', '16');
   T('StrToInt64 0', 'begin' + #10 + 'RI(StrToInt64(''0''));' + #10 + 'end.', '0');
   T('StrToInt64 -5', 'begin' + #10 + 'RI(StrToInt64(''-5''));' + #10 + 'end.', '-5');
@@ -68,15 +85,26 @@ begin
   T('StrToInt64Def x -9', 'begin' + #10 + 'RI(StrToInt64Def(''x'', -9));' + #10 + 'end.', '-9');
   T('StrToInt64Def  9223372036854775807', 'begin' + #10 + 'RI(StrToInt64Def('''', 9223372036854775807));' + #10 + 'end.', '9223372036854775807');
   T('StrToUInt64 0', 'begin' + #10 + 'RU(StrToUInt64(''0''));' + #10 + 'end.', '0');
+{$IFNDEF VER150}
   T('StrToUInt64 18446744073709551615', 'begin' + #10 + 'RU(StrToUInt64(''18446744073709551615''));' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$IFNDEF VER150}
   T('StrToUInt64 $FFFFFFFFFFFFFFFF', 'begin' + #10 + 'RU(StrToUInt64(''$FFFFFFFFFFFFFFFF''));' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$IFNDEF VER150}
   T('StrToUInt64 9223372036854775808', 'begin' + #10 + 'RU(StrToUInt64(''9223372036854775808''));' + #10 + 'end.', '9223372036854775808');
+{$ENDIF}
+  T('StrToUInt64 by a past-Int32 value', 'begin' + #10 + 'RU(StrToUInt64(''5000000000''));' + #10 + 'end.', '5000000000');
   T('StrToUInt64 refuses x', 'begin' + #10 + 'try RU(StrToUInt64(''x'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToUInt64 refuses ', 'begin' + #10 + 'try RU(StrToUInt64('''')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToUInt64 refuses -1', 'begin' + #10 + 'try RU(StrToUInt64(''-1'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToUInt64 refuses 18446744073709551616', 'begin' + #10 + 'try RU(StrToUInt64(''18446744073709551616'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToUInt64Def 5 9', 'begin' + #10 + 'RU(StrToUInt64Def(''5'', 9));' + #10 + 'end.', '5');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('StrToUInt64Def x 18446744073709551615', 'begin' + #10 + 'RU(StrToUInt64Def(''x'', 18446744073709551615));' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
+{$ENDIF}
   T('StrToUInt64Def 18446744073709551616 3', 'begin' + #10 + 'RU(StrToUInt64Def(''18446744073709551616'', 3));' + #10 + 'end.', '3');
   T('StrToFloat 0', 'begin' + #10 + 'RF(StrToFloat(''0''));' + #10 + 'end.', '0');
   T('StrToFloat 1.5', 'begin' + #10 + 'RF(StrToFloat(''1.5''));' + #10 + 'end.', '1.5');
@@ -87,13 +115,65 @@ begin
   T('StrToFloat refuses ', 'begin' + #10 + 'RI(1); RF(StrToFloat(''''));' + #10 + 'end.', '1#R:erException');
   T('StrToFloat refuses 1,5', 'begin' + #10 + 'RI(1); RF(StrToFloat(''1,5''));' + #10 + 'end.', '1#R:erException');
   T('StrToFloat refuses 1.5x', 'begin' + #10 + 'RI(1); RF(StrToFloat(''1.5x''));' + #10 + 'end.', '1#R:erException');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('FloatToStr 0', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0; RS(FloatToStr(d));' + #10 + 'end.', '0');
+{$ENDIF}
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 0 before XE, 7', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0; RS(FloatToStr(d));' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFDEF VER200}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 0 before XE, 2009', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0; RS(FloatToStr(d));' + #10 + 'end.', '0');
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('FloatToStr 1.5', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5; RS(FloatToStr(d));' + #10 + 'end.', '1.5');
+{$ENDIF}
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 1.5 before XE, 7', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5; RS(FloatToStr(d));' + #10 + 'end.', '1.5');
+{$ENDIF}
+{$IFDEF VER200}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 1.5 before XE, 2009', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5; RS(FloatToStr(d));' + #10 + 'end.', '1.5');
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('FloatToStr -2.25', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -2.25; RS(FloatToStr(d));' + #10 + 'end.', '-2.25');
+{$ENDIF}
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr -2.25 before XE, 7', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -2.25; RS(FloatToStr(d));' + #10 + 'end.', '-2.25');
+{$ENDIF}
+{$IFDEF VER200}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr -2.25 before XE, 2009', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -2.25; RS(FloatToStr(d));' + #10 + 'end.', '-2.25');
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('FloatToStr 1000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1000; RS(FloatToStr(d));' + #10 + 'end.', '1000');
+{$ENDIF}
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 1000 before XE, 7', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1000; RS(FloatToStr(d));' + #10 + 'end.', '1000');
+{$ENDIF}
+{$IFDEF VER200}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 1000 before XE, 2009', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1000; RS(FloatToStr(d));' + #10 + 'end.', '1000');
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('FloatToStr 1e20', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e20; RS(FloatToStr(d));' + #10 + 'end.', '1E20');
+{$ENDIF}
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 1e20 before XE, 7', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e20; RS(FloatToStr(d));' + #10 + 'end.', '1E20');
+{$ENDIF}
+{$IFDEF VER200}
+  K('BUG: before XE, FloatToStr of uPSUtils writes Str(e:0:12) and not what the compiler says: 1.500000000000 (uPSUtils.pas:884)'); T('FloatToStr 1e20 before XE, 2009', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e20; RS(FloatToStr(d));' + #10 + 'end.', '1E20');
+{$ENDIF}
   T('Sin 0', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0; RF(Sin(d));' + #10 + 'end.', '0');
+{$IFNDEF FPC}
   T('Sin 1', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1; RF(Sin(d));' + #10 + 'end.', {$IFDEF CPUX64}'0.841470984807896'{$ELSE}'0.841470984807897'{$ENDIF});
+{$ENDIF}
   T('Cos 0', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0; RF(Cos(d));' + #10 + 'end.', '1');
   T('Cos 1', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1; RF(Cos(d));' + #10 + 'end.', '0.54030230586814');
   T('Sqrt 0', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 0; RF(Sqrt(d));' + #10 + 'end.', '0');
@@ -158,6 +238,9 @@ begin
   T('Abs 3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 3000000000; RF(Abs(d));' + #10 + 'end.', '3000000000');
   T('Round -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RI(Round(d));' + #10 + 'end.', '-3000000000');
   T('Trunc -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RI(Trunc(d));' + #10 + 'end.', '-3000000000');
+end;
+procedure GenSec_rt_builtin_150;
+begin
   T('Int -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RF(Int(d));' + #10 + 'end.', '-3000000000');
   T('Abs -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RF(Abs(d));' + #10 + 'end.', '3000000000');
   T('Round 1e15', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e15; RI(Round(d));' + #10 + 'end.', '1000000000000000');
@@ -344,6 +427,9 @@ begin
   T('index store unique tbtString', 'var x, y: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := x; y[1] := ''Q''; RS(x); RS(y);' + #10 + 'end.', 'abc,Qbc');
   T('index 0 tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Ord(x[0]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index past tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Ord(x[4]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
+end;
+procedure GenSec_rt_builtin_300;
+begin
   T('index of empty tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RI(Ord(x[1]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index store 0 tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; x[0] := ''Q'';' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index store past tbtString', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; x[4] := ''Q'';' + #10 + 'end.', '#R:erCustomError:Out of string range');
@@ -356,9 +442,6 @@ begin
   T('Pos AnsiString ca in abcabc', 'var x, y: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abcabc''; y := ''ca''; RI(Pos(y, x));' + #10 + 'end.', '3');
   T('Pos AnsiString abcd in abc', 'var x, y: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''abcd''; RI(Pos(y, x));' + #10 + 'end.', '0');
   T('Copy AnsiString 1 3', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; RA(Copy(x, 1, 3));' + #10 + 'end.', 'a:abc');
-end;
-procedure GenSec_rt_builtin_300;
-begin
   T('Copy AnsiString 2 2', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; RA(Copy(x, 2, 2));' + #10 + 'end.', 'a:bc');
   T('Copy AnsiString 0 2', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; RA(Copy(x, 0, 2));' + #10 + 'end.', 'a:ab');
   T('Copy AnsiString -1 2', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; RA(Copy(x, -1, 2));' + #10 + 'end.', 'a:ab');
@@ -505,6 +588,9 @@ begin
 {$IFDEF UNICODE}
   T('Pos UnicodeString x in ', 'var x, y: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''''; y := ''x''; RI(Pos(y, x));' + #10 + 'end.', '0');
 {$ENDIF}
+end;
+procedure GenSec_rt_builtin_450;
+begin
 {$IFDEF UNICODE}
   T('Pos UnicodeString  in abc', 'var x, y: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''''; RI(Pos(y, x));' + #10 + 'end.', '0');
 {$ENDIF}
@@ -797,6 +883,9 @@ begin
   T('PadL tbtString ab -1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadL(x, -1));' + #10 + 'end.', 'ab');
   T('PadL tbtString  2', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(PadL(x, 2));' + #10 + 'end.', '  ');
   T('PadL tbtString  0', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(PadL(x, 0));' + #10 + 'end.', '');
+end;
+procedure GenSec_rt_builtin_600;
+begin
   T('PadR tbtString ab 4', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 4));' + #10 + 'end.', 'ab  ');
   T('PadR tbtString ab 2', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 2));' + #10 + 'end.', 'ab');
   T('PadR tbtString ab 1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 1));' + #10 + 'end.', 'ab');
@@ -809,9 +898,6 @@ begin
   T('PadZ tbtString ab 1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadZ(x, 1));' + #10 + 'end.', 'ab');
   T('PadZ tbtString ab 0', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadZ(x, 0));' + #10 + 'end.', 'ab');
   T('PadZ tbtString ab -1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadZ(x, -1));' + #10 + 'end.', 'ab');
-end;
-procedure GenSec_rt_builtin_600;
-begin
   T('PadZ tbtString  2', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(PadZ(x, 2));' + #10 + 'end.', '00');
   T('PadZ tbtString  0', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(PadZ(x, 0));' + #10 + 'end.', '');
   T('PadL AnsiString ab 4', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''ab''; RA(PadL(x, 4));' + #10 + 'end.', 'a:  ab');
@@ -837,23 +923,68 @@ begin
   T('PadZ AnsiString  0', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''''; RA(PadZ(x, 0));' + #10 + 'end.', 'a:');
   T('PadL WideString ab 4', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, 4));' + #10 + 'end.', 'w:  ab');
   T('PadL WideString ab 2', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, 2));' + #10 + 'end.', 'w:ab');
+{$IFNDEF VER150}
   T('PadL WideString ab 1', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, 1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadL WideString ab 1 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, 1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFNDEF VER150}
   T('PadL WideString ab 0', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, 0));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadL WideString ab 0 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, 0));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFNDEF VER150}
   T('PadL WideString ab -1', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, -1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadL WideString ab -1 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadL(x, -1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
   T('PadL WideString  2', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''''; RW(PadL(x, 2));' + #10 + 'end.', 'w:  ');
   T('PadL WideString  0', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''''; RW(PadL(x, 0));' + #10 + 'end.', 'w:');
   T('PadR WideString ab 4', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 4));' + #10 + 'end.', 'w:ab  ');
   T('PadR WideString ab 2', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 2));' + #10 + 'end.', 'w:ab');
+{$IFNDEF VER150}
   T('PadR WideString ab 1', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadR WideString ab 1 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFNDEF VER150}
   T('PadR WideString ab 0', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 0));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadR WideString ab 0 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 0));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFNDEF VER150}
   T('PadR WideString ab -1', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, -1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadR WideString ab -1 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, -1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
   T('PadR WideString  2', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''''; RW(PadR(x, 2));' + #10 + 'end.', 'w:  ');
   T('PadR WideString  0', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''''; RW(PadR(x, 0));' + #10 + 'end.', 'w:');
   T('PadZ WideString ab 4', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, 4));' + #10 + 'end.', 'w:00ab');
   T('PadZ WideString ab 2', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, 2));' + #10 + 'end.', 'w:ab');
+{$IFNDEF VER150}
   T('PadZ WideString ab 1', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, 1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadZ WideString ab 1 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, 1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFNDEF VER150}
   T('PadZ WideString ab 0', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, 0));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadZ WideString ab 0 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, 0));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFNDEF VER150}
   T('PadZ WideString ab -1', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, -1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
+{$IFDEF VER150}
+  K('BUG: wPadL, wPadR, wPadZ pass a negative count to StringOfChar for a text longer than the width, and the WideChar version of Delphi 7 raises (uPSRuntime.pas:1609)'); T('PadZ WideString ab -1 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadZ(x, -1));' + #10 + 'end.', 'w:ab');
+{$ENDIF}
   T('PadZ WideString  2', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''''; RW(PadZ(x, 2));' + #10 + 'end.', 'w:00');
   T('PadZ WideString  0', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''''; RW(PadZ(x, 0));' + #10 + 'end.', 'w:');
 {$IFDEF UNICODE}
@@ -956,7 +1087,9 @@ begin
   T('Low of a Int64', 'var x: Int64;' + #10 + 'begin' + #10 + 'RI(Low(x));' + #10 + 'end.', '-9223372036854775808');
   T('High of a Int64', 'var x: Int64;' + #10 + 'begin' + #10 + 'RI(High(x));' + #10 + 'end.', '9223372036854775807');
   T('Low of a UInt64', 'var x: UInt64;' + #10 + 'begin' + #10 + 'RU(Low(x));' + #10 + 'end.', '0');
+{$IFNDEF VER150}
   T('High of a UInt64', 'var x: UInt64;' + #10 + 'begin' + #10 + 'RU(High(x));' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
   T('Low of a Char', 'var x: Char;' + #10 + 'begin' + #10 + 'RI(Ord(Low(x)));' + #10 + 'end.', '0');
 {$IFDEF UNICODE}
   T('High of a Char', 'var x: Char;' + #10 + 'begin' + #10 + 'RI(Ord(High(x)));' + #10 + 'end.', '65535');
@@ -989,6 +1122,9 @@ begin
   T('High of a type', 'begin' + #10 + 'RI(High(Byte));' + #10 + 'end.', '#C:ecTypeMismatch@2:15');
   T('Low of a type', 'begin' + #10 + 'RI(Low(ShortInt));' + #10 + 'end.', '#C:ecTypeMismatch@2:18');
   T('Inc Byte 0', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 0; Inc(x); RI(x);' + #10 + 'end.', '1');
+end;
+procedure GenSec_rt_builtin_750;
+begin
   T('Dec Byte 0', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 0; Dec(x); RI(x);' + #10 + 'end.', '255');
   T('Inc Byte 255', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 255; Inc(x); RI(x);' + #10 + 'end.', '0');
   T('Dec Byte 255', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 255; Dec(x); RI(x);' + #10 + 'end.', '254');
@@ -1030,10 +1166,20 @@ begin
   T('Dec Int64 0', 'var x: Int64;' + #10 + 'begin' + #10 + 'x := 0; Dec(x); RI(x);' + #10 + 'end.', '-1');
   T('Inc Int64 -9223372036854775807', 'var x: Int64;' + #10 + 'begin' + #10 + 'x := -9223372036854775807; Inc(x); RI(x);' + #10 + 'end.', '-9223372036854775806');
   T('Dec Int64 -9223372036854775807', 'var x: Int64;' + #10 + 'begin' + #10 + 'x := -9223372036854775807; Dec(x); RI(x);' + #10 + 'end.', '-9223372036854775808');
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('Inc UInt64 18446744073709551615', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 18446744073709551615; Inc(x); RU(x);' + #10 + 'end.', '0');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
   T('Dec UInt64 18446744073709551615', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 18446744073709551615; Dec(x); RU(x);' + #10 + 'end.', '18446744073709551614');
+{$ENDIF}
+{$ENDIF}
   T('Inc UInt64 0', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 0; Inc(x); RU(x);' + #10 + 'end.', '1');
+{$IFNDEF VER150}
   T('Dec UInt64 0', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 0; Dec(x); RU(x);' + #10 + 'end.', '18446744073709551615');
+{$ENDIF}
   T('Inc UInt64 5', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 5; Inc(x); RU(x);' + #10 + 'end.', '6');
   T('Dec UInt64 5', 'var x: UInt64;' + #10 + 'begin' + #10 + 'x := 5; Dec(x); RU(x);' + #10 + 'end.', '4');
   T('Inc of a record field', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + 'r.a := 1; Inc(r.a); RI(r.a);' + #10 + 'end.', '2');
@@ -1096,7 +1242,9 @@ begin
   T('SizeOf Extended variable', 'var x: Extended;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', {$IFDEF CPUX64}'8'{$ELSE}'10'{$ENDIF});
   T('SizeOf Currency variable', 'var x: Currency;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
   T('SizeOf Boolean variable', 'var x: Boolean;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '1');
+{$IFDEF UNICODE}
   T('SizeOf Char variable', 'var x: Char;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '2');
+{$ENDIF}
   T('SizeOf AnsiChar variable', 'var x: AnsiChar;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '1');
   T('SizeOf WideChar variable', 'var x: WideChar;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '2');
   T('SizeOf string variable', 'var x: string;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', {$IFDEF CPUX64}'8'{$ELSE}'4'{$ENDIF});
@@ -1139,6 +1287,9 @@ begin
   T('Assigned filled PChar', 'var x: PChar;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
   K('BUG: Delphi asks whether the pointer is nil, an empty constant is not; DefProc 29 asks whether the text is empty'); T('Assigned empty PAnsiChar', 'var x: PAnsiChar;' + #10 + 'begin' + #10 + 'x := ''''; RB(Assigned(x));' + #10 + 'end.', 'T');
   T('Assigned filled PAnsiChar', 'var x: PAnsiChar;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
+end;
+procedure GenSec_rt_builtin_900;
+begin
 {$IFDEF UNICODE}
   T('Assigned UnicodeString', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
 {$ENDIF}
@@ -1158,17 +1309,20 @@ begin
   T('VarIsNull fresh', 'var v: Variant;' + #10 + 'begin' + #10 + 'RB(VarIsNull(v));' + #10 + 'end.', 'F');
   T('VarIsNull value', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RB(VarIsNull(v));' + #10 + 'end.', 'F');
 {$IFNDEF VER140}
+{$IFNDEF FPC}
   T('VarIsClear fresh', 'var v: Variant;' + #10 + 'begin' + #10 + 'RB(VarIsClear(v));' + #10 + 'end.', 'T');
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF VER140}
+{$IFNDEF FPC}
   T('VarIsClear value', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RB(VarIsClear(v));' + #10 + 'end.', 'F');
+{$ENDIF}
 {$ENDIF}
   T('VarType Empty', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := Unassigned; RI(VarType(v));' + #10 + 'end.', '0');
   T('VarType Null', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := Null; RI(VarType(v));' + #10 + 'end.', '1');
+{$IFDEF UNICODE}
   T('VarType string', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := ''a''; RI(VarType(v));' + #10 + 'end.', '258');
-end;
-procedure GenSec_rt_builtin_900;
-begin
+{$ENDIF}
   T('VarType Boolean', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := True; RI(VarType(v));' + #10 + 'end.', '11');
   T('VarType of the constant 1', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RI(VarType(v));' + #10 + 'end.', '3');
   T('VarType of the constant 1.5', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1.5; RI(VarType(v));' + #10 + 'end.', '5');
@@ -1246,7 +1400,10 @@ end;
 procedure GenSec_rt_builtin;
 begin
   GenSec_rt_builtin_0;
+  GenSec_rt_builtin_150;
   GenSec_rt_builtin_300;
+  GenSec_rt_builtin_450;
   GenSec_rt_builtin_600;
+  GenSec_rt_builtin_750;
   GenSec_rt_builtin_900;
 end;

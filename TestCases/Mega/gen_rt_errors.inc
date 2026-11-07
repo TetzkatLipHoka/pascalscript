@@ -178,6 +178,9 @@ begin
   T('ExceptionType in a finally with error', 'begin' + #10 + 'try try RaiseException(erCustomError, ''a''); finally RI(Ord(ExceptionType)); RI(Length(ExceptionParam)); end; except RS(ExceptionParam); end;' + #10 + 'end.', '0,0,a');
   T('RaiseLastException outside', 'begin' + #10 + 'RaiseLastException; RI(1);' + #10 + 'end.', '1');
   T('RaiseLastException in a try without error', 'begin' + #10 + 'try RaiseLastException; RI(1); except RI(2); end;' + #10 + 'end.', '1');
+end;
+procedure GenSec_rt_errors_150;
+begin
   T('RaiseLastException in a handler', 'begin' + #10 + 'try try RaiseException(erCustomError, ''a''); except RaiseLastException; RN(''no''); end; except RS(ExceptionParam); end;' + #10 + 'end.', 'a');
   T('RaiseLastException uncaught', 'begin' + #10 + 'try RaiseException(erCustomError, ''a''); except RI(1); RaiseLastException; RI(2); end; RI(3);' + #10 + 'end.', '1#R:erCustomError:a');
   T('RaiseLastException keeps the type', 'begin' + #10 + 'try try RaiseException(ErMathError, ''a''); except RaiseLastException; end; except RI(Ord(ExceptionType)); end;' + #10 + 'end.', '16');
@@ -262,4 +265,5 @@ end;
 procedure GenSec_rt_errors;
 begin
   GenSec_rt_errors_0;
+  GenSec_rt_errors_150;
 end;

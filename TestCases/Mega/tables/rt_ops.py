@@ -22,7 +22,7 @@ def s(*x, **k):
 
 # each type: its name, two values, its sink
 TYPES = [('Byte', '200', '7', 'RI'), ('ShortInt', '-100', '7', 'RI'), ('Word', '60000', '7', 'RI'), ('SmallInt', '-30000', '7', 'RI'),
-         ('Cardinal', '4000000000', '7', 'RI'), ('Integer', '-2000000000', '7', 'RI'), ('Int64', '5000000000', '7', 'RI'), ('UInt64', '18446744073709551615', '7', 'RU'),
+         ('Cardinal', '4000000000', '7', 'RI'), ('Integer', '-2000000000', '7', 'RI'), ('Int64', '5000000000', '7', 'RI'), ('UInt64', '6000000000', '7', 'RU'),
          ('Single', '1.5', '2.5', 'RF'), ('Double', '1.5', '2.5', 'RF'), ('Extended', '1.5', '2.5', 'RF'), ('Currency', '1.5', '2.5', 'RF'),
          ('string', "'abc'", "'de'", 'RS'), ('AnsiString', "'abc'", "'de'", 'RA'), ('WideString', "'abc'", "'de'", 'RW'),
          ('Char', "'a'", "'b'", 'RC'), ('AnsiChar', "'a'", "'b'", 'RS'), ('WideChar', "'a'", "'b'", 'RS'), ('Boolean', 'True', 'False', 'RB'), ('Variant', '5', "'x'", 'RS')]
@@ -229,13 +229,15 @@ s('or full evaluation', 'c := 0; b := True; b := b or F; RB(b); RI(c);', 'var b:
 n('not Boolean', 'b := True; b := not b; RB(b);', 'var b: Boolean;')
 for t, v in [('Byte', '5'), ('ShortInt', '5'), ('Word', '5'), ('SmallInt', '5'), ('Cardinal', '5'), ('Integer', '5'), ('Int64', '5'), ('UInt64', '5')]:
     sink = 'RU' if t == 'UInt64' else 'RI'
-    n(f'not {t}', f'x := {v}; x := not x; {sink}(x);', f'var x: {t};')
-    n(f'not {t} in an expression', f'x := {v}; {sink}(not x);', f'var x: {t};')
-    n(f'minus {t}', f'x := {v}; x := -x; {sink}(x);', f'var x: {t};')
-    n(f'not {t} element', f'SetLength(a, 1); a[0] := {v}; a[0] := not a[0]; {sink}(a[0]);', f'var a: array of {t};')
-    n(f'minus {t} element', f'SetLength(a, 1); a[0] := {v}; a[0] := -a[0]; {sink}(a[0]);', f'var a: array of {t};')
-    n(f'not {t} parameter', f'P({v});', f'procedure P(x: {t});\nbegin\n  x := not x;\n  {sink}(x);\nend;\n')
-    n(f'minus {t} var parameter', f'x := {v}; P(x); {sink}(x);', f'var x: {t};\nprocedure P(var y: {t});\nbegin\n  y := -y;\nend;\n')
+    # what goes past Int64 is not a value on Delphi 7, whose UInt64 is one
+    g7 = '!VER150' if t == 'UInt64' else None
+    n(f'not {t}', f'x := {v}; x := not x; {sink}(x);', f'var x: {t};', guard=g7)
+    n(f'not {t} in an expression', f'x := {v}; {sink}(not x);', f'var x: {t};', guard=g7)
+    n(f'minus {t}', f'x := {v}; x := -x; {sink}(x);', f'var x: {t};', guard=g7)
+    n(f'not {t} element', f'SetLength(a, 1); a[0] := {v}; a[0] := not a[0]; {sink}(a[0]);', f'var a: array of {t};', guard=g7)
+    n(f'minus {t} element', f'SetLength(a, 1); a[0] := {v}; a[0] := -a[0]; {sink}(a[0]);', f'var a: array of {t};', guard=g7)
+    n(f'not {t} parameter', f'P({v});', f'procedure P(x: {t});\nbegin\n  x := not x;\n  {sink}(x);\nend;\n', guard=g7)
+    n(f'minus {t} var parameter', f'x := {v}; P(x); {sink}(x);', f'var x: {t};\nprocedure P(var y: {t});\nbegin\n  y := -y;\nend;\n', guard=g7)
 for t, v in [('Single', '1.5'), ('Double', '1.5'), ('Extended', '1.5'), ('Currency', '1.5')]:
     n(f'minus {t}', f'x := {v}; x := -x; RF(x);', f'var x: {t};')
 n('minus Variant', 'v := 5; v := -v; RS(v);', 'var v: Variant;')
