@@ -193,11 +193,15 @@ type
   private
     FInElse: Boolean;
     FDoWrite: Boolean;
+    FTaken: Boolean;
   public
-    
+
     property InElse: Boolean read FInElse write FInElse;
-    
+
     property DoWrite: Boolean read FDoWrite write FDoWrite;
+
+    { a branch before the current one was taken: what follows is off }
+    property Taken: Boolean read FTaken write FTaken;
   end;
 
   TPSDefineStates = class(TObject)
@@ -666,26 +670,235 @@ begin
   {$ENDIF }
 end;
 
-{ the compiler's version against the number in aText; what is no number is
-  never true }
-function _VersionHolds(const aOp, aText: tbtstring): Boolean;
+type
+  { what the condition of a $IF or a $ELSEIF comes to }
+  TPSIfVerdict = (ivHolds, ivFails, ivInvalid, ivUnknown);
+
+{ the condition of a $IF or a $ELSEIF, with Delphi's precedence: NOT, then AND,
+  then OR and XOR, then one comparison; of DEFINED(name), True, False,
+  CompilerVersion, RTLVersion, numbers and parentheses. A name it does not know
+  is ivUnknown, for the host to answer; a Boolean against a number, or a number
+  as the condition, is ivInvalid, as in Delphi }
+function _IfVerdict(const aText: tbtstring; aDefines: TStrings): TPSIfVerdict;
+type
+  TValue = record
+    IsBool, B: Boolean;
+    N: Extended;
+  end;
 var
-  lNum: Extended;
-  lCode: Integer;
+  lText, lTok: tbtstring;
+  lPos: Longint;
+  lFailed: TPSIfVerdict;
+  lValue: TValue;
+
+  procedure Fail(aVerdict: TPSIfVerdict);
+  begin
+    if lFailed = ivHolds then
+      lFailed := aVerdict;
+  end;
+
+  function IsNameChar(c: tbtchar; aFirst: Boolean): Boolean;
+  begin
+    case c of
+      'A'..'Z', '_': Result := True;
+      '0'..'9': Result := not aFirst;
+    else
+      Result := False;
+    end;
+  end;
+
+  { the next token, '' at the end }
+  procedure Next;
+  var
+    lStart: Longint;
+  begin
+    while (lPos <= Length(lText)) and (lText[lPos] <= ' ') do
+      Inc(lPos);
+    lStart := lPos;
+    if lPos <= Length(lText) then
+      case lText[lPos] of
+        'A'..'Z', '_':
+          while (lPos <= Length(lText)) and IsNameChar(lText[lPos], False) do
+            Inc(lPos);
+        '0'..'9':
+          while (lPos <= Length(lText)) and ((lText[lPos] = '.') or IsNameChar(lText[lPos], False)) do
+            Inc(lPos);
+        '<', '>':
+          begin
+            Inc(lPos);
+            if (lPos <= Length(lText)) and ((lText[lPos] = '=') or ((lText[lPos] = '>') and (lText[lPos - 1] = '<'))) then
+              Inc(lPos);
+          end;
+      else
+        Inc(lPos);
+      end;
+    lTok := Copy(lText, lStart, lPos - lStart);
+  end;
+
+  function Bool(aB: Boolean): TValue;
+  begin
+    Result.IsBool := True;
+    Result.B := aB;
+    Result.N := 0;
+  end;
+
+  function Num(const aN: Extended): TValue;
+  begin
+    Result.IsBool := False;
+    Result.B := False;
+    Result.N := aN;
+  end;
+
+  function Comparison: TValue;
+
+    function Factor: TValue;
+    var
+      lCode: Integer;
+      lN: Extended;
+    begin
+      Result := Bool(False);
+      if lTok = 'NOT' then
+      begin
+        Next;
+        Result := Factor;
+        if not Result.IsBool then
+          Fail(ivInvalid);
+        Result.B := not Result.B;
+      end else if lTok = '(' then
+      begin
+        Next;
+        Result := Comparison;
+        if lTok <> ')' then
+          Fail(ivInvalid);
+        Next;
+      end else if lTok = 'DEFINED' then
+      begin
+        Next;
+        if lTok <> '(' then
+          Fail(ivInvalid);
+        Next;
+        if (lTok = '') or not IsNameChar(lTok[1], True) then
+          Fail(ivInvalid);
+        Result := Bool(aDefines.IndexOf(string(lTok)) >= 0);
+        Next;
+        if lTok <> ')' then
+          Fail(ivInvalid);
+        Next;
+      end else if (lTok = 'TRUE') or (lTok = 'FALSE') then
+      begin
+        Result := Bool(lTok = 'TRUE');
+        Next;
+      end else if lTok = 'COMPILERVERSION' then
+      begin
+        Result := Num(CompilerVersion);
+        Next;
+      {$IFNDEF FPC}
+      end else if lTok = 'RTLVERSION' then
+      begin
+        Result := Num(RTLVersion);
+        Next;
+      {$ENDIF}
+      end else if (lTok <> '') and (lTok[1] >= '0') and (lTok[1] <= '9') then
+      begin
+        Val(string(lTok), lN, lCode);
+        if lCode <> 0 then
+          Fail(ivInvalid);
+        Result := Num(lN);
+        Next;
+      end else if (lTok <> '') and IsNameChar(lTok[1], True) then
+      begin
+        Fail(ivUnknown);
+        Next;
+      end else
+        Fail(ivInvalid);
+    end;
+
+    function Term: TValue;
+    var
+      lRight: TValue;
+    begin
+      Result := Factor;
+      while lTok = 'AND' do
+      begin
+        Next;
+        lRight := Factor;
+        if not (Result.IsBool and lRight.IsBool) then
+          Fail(ivInvalid);
+        Result.B := Result.B and lRight.B;
+      end;
+    end;
+
+    function Simple: TValue;
+    var
+      lOp: tbtstring;
+      lRight: TValue;
+    begin
+      Result := Term;
+      while (lTok = 'OR') or (lTok = 'XOR') do
+      begin
+        lOp := lTok;
+        Next;
+        lRight := Term;
+        if not (Result.IsBool and lRight.IsBool) then
+          Fail(ivInvalid);
+        if lOp = 'OR' then
+          Result.B := Result.B or lRight.B
+        else
+          Result.B := Result.B xor lRight.B;
+      end;
+    end;
+
+  var
+    lOp: tbtstring;
+    lRight: TValue;
+    lLeft, lRightN: Extended;
+  begin
+    Result := Simple;
+    if (lTok = '=') or (lTok = '<>') or (lTok = '<') or (lTok = '>') or (lTok = '<=') or (lTok = '>=') then
+    begin
+      lOp := lTok;
+      Next;
+      lRight := Simple;
+      if Result.IsBool <> lRight.IsBool then
+        Fail(ivInvalid);
+      if Result.IsBool then
+      begin
+        lLeft := Ord(Result.B);
+        lRightN := Ord(lRight.B);
+      end else
+      begin
+        lLeft := Result.N;
+        lRightN := lRight.N;
+      end;
+      if lOp = '=' then
+        Result := Bool(lLeft = lRightN)
+      else if lOp = '<>' then
+        Result := Bool(lLeft <> lRightN)
+      else if lOp = '<' then
+        Result := Bool(lLeft < lRightN)
+      else if lOp = '>' then
+        Result := Bool(lLeft > lRightN)
+      else if lOp = '<=' then
+        Result := Bool(lLeft <= lRightN)
+      else
+        Result := Bool(lLeft >= lRightN);
+    end;
+  end;
+
 begin
-  Val(string(aText), lNum, lCode);
-  if lCode <> 0 then
-    Result := False
-  else if aOp = '>=' then
-    Result := CompilerVersion >= lNum
-  else if aOp = '<=' then
-    Result := CompilerVersion <= lNum
-  else if aOp = '>' then
-    Result := CompilerVersion > lNum
-  else if aOp = '<' then
-    Result := CompilerVersion < lNum
+  lText := UpperCase(aText);
+  lPos := 1;
+  lFailed := ivHolds;
+  Next;
+  lValue := Comparison;
+  if (lTok <> '') or not lValue.IsBool then
+    Fail(ivInvalid);
+  if lFailed <> ivHolds then
+    Result := lFailed
+  else if lValue.B then
+    Result := ivHolds
   else
-    Result := CompilerVersion = lNum;
+    Result := ivFails;
 end;
 
 { the place of the first blank in aText -- a space, a tab, a line break or
@@ -705,24 +918,16 @@ end;
 
 procedure TPSPreProcessor.IntPreProcess(Level: Integer; const OrgFileName: tbtstring; FileName: tbtstring;
   const ModuleName: tbtstring; Dest: TStream);
-const
-  sDEFINED = 'DEFINED(';
-  sDECLARED= 'DECLARED(';
-  sNOT     = 'NOT';
-  sAND     = 'AND';
-  sOR      = 'OR';
-  sANDNOT  = 'ANDNOT';
-  sORNOT   = 'ORNOT';
-  sCompilerVersion = 'COMPILERVERSION';
 var
   Parser: TPSPascalPreProcessorParser;
   dta: tbtstring;
   item: TPSLineInfo;
-  s, ts, name: tbtstring;
-  current, i, j : Longint;
+  s, name: tbtstring;
+  current, i : Longint;
   ds: TPSDefineState;
   AppContinue: Boolean;
   ADoWrite: Boolean;
+  lVerdict: TPSIfVerdict;
   lAdded: Cardinal;
   lOffsetIdx: Longint;
   lName: tbtstring;
@@ -897,205 +1102,52 @@ begin
               raise EPSPreProcessor.CreateFmt(RPS_ElseTwice, [FileName, Parser.Row, Parser.Col]);
             ds.FInElse := True;
             //JeromeWelsh - nesting fix
-            ds.DoWrite := not ds.DoWrite and FDefineState.DoPrevWrite;
+            ds.DoWrite := not (ds.DoWrite or ds.Taken) and FDefineState.DoPrevWrite;
           end else if (Name = 'IF') and not FDefineState.DoWrite then
             { a skipped block only counts its conditions, nothing in them is read }
             FDefineState.Add.DoWrite := False
           else if (Name = 'IF') then
           begin
             if s = '' then raise EPSPreProcessor.CreateFmt(RPS_DefineTooLessParameters, [FileName, Parser.Row, Parser.Col]);
-            S := Trim( S );
-            S := UpperCase( s );
-            S := StringReplace( s, #32#32, #32, [ rfReplaceAll ] );
-            S := StringReplace( s, ' (', '(', [ rfReplaceAll ] );
-            S := StringReplace( s, '( ', '(', [ rfReplaceAll ] );
-            S := StringReplace( s, ' )', ')', [ rfReplaceAll ] );
-            S := StringReplace( s, ') ', ')', [ rfReplaceAll ] );
-
-            if ( Copy( s, 1, Length( sDEFINED ) ) = sDEFINED ) OR
-               ( Copy( s, 1, Length( sNOT ) + Length( sDEFINED ) ) = sNOT + sDEFINED ) OR
-                ( Copy( s, 1, Length( sNOT ) + Length( sDEFINED ) + 1 ) = sNOT + ' ' + sDEFINED ) then
-              begin
-              S := StringReplace( s, ' NOT', 'NOT', [ rfReplaceAll ] );
-              S := StringReplace( s, 'NOT ', 'NOT', [ rfReplaceAll ] );
-
-              S := StringReplace( s, ' AND', 'AND', [ rfReplaceAll ] );
-              S := StringReplace( s, 'AND ', 'AND', [ rfReplaceAll ] );
-              S := StringReplace( s, ' OR', 'OR', [ rfReplaceAll ] );
-              S := StringReplace( s, 'OR ', 'OR', [ rfReplaceAll ] );
-
-              ADoWrite := FDefineState.DoWrite;
-              ts := s;
-
-              if ( Copy( ts, 1, Length( sNOT ) ) = sNOT ) then
-                begin
-                j := 2;
-                ts := Copy( ts, Length( sNOT )+1, Length( ts )-Length( sNOT ) );
-                end
-              else
-                j := 0; // AND
-
-              while ( ts <> '' ) do
-                begin
-                i := PosEx( ')', ts, Length( sDEFINED )+1 );
-                if ( i = 0 ) then
-                  begin
-                  raise EPSPreProcessor.CreateFmt(RPS_DefineInvalidParameters, [FileName, Parser.Row, Parser.Col]);
-                  Break;
-                  end;
-
-                if ( j = 0 ) then // AND
-                  ADoWrite := (FCurrentDefines.IndexOf( Copy( ts, Length( sDefined )+1, i-Length( sDefined )-1 ) ) >= 0) and ADoWrite
-                else if ( j = 1 ) then // OR
-                  ADoWrite := (FCurrentDefines.IndexOf( Copy( ts, Length( sDefined )+1, i-Length( sDefined )-1 ) ) >= 0) OR ADoWrite
-                else if ( j = 2 ) then // (AND) NOT
-                  ADoWrite := (FCurrentDefines.IndexOf( Copy( ts, Length( sDefined )+1, i-Length( sDefined )-1 ) ) < 0) AND ADoWrite
-                else if ( j = 3 ) then // OR NOT
-                  ADoWrite := (FCurrentDefines.IndexOf( Copy( ts, Length( sDefined )+1, i-Length( sDefined )-1 ) ) < 0) OR ADoWrite
-                else
-                  ADoWrite := (FCurrentDefines.IndexOf( Copy( ts, Length( sDefined )+1, i-Length( sDefined )-1 ) ) >= 0) OR ADoWrite;
-                ts := Copy( ts, i+1, Length( ts )-i );
-
-                if ( Copy( ts, 1, Length( sANDNOT ) ) = sANDNOT ) then
-                  begin
-                  j  := 2;
-                  ts := Copy( ts, Length( sANDNOT )+1, Length( ts )-Length( sANDNOT ) );
-                  end
-                else if ( Copy( ts, 1, Length( sORNOT ) ) = sORNOT ) then
-                  begin
-                  j  := 3;
-                  ts := Copy( ts, Length( sORNOT )+1, Length( ts )-Length( sORNOT ) );
-                  end
-                else if ( Copy( ts, 1, Length( sAND ) ) = sAND ) then
-                  begin
-                  j  := 0;
-                  ts := Copy( ts, Length( sAND )+1, Length( ts )-Length( sAND ) );
-                  end
-                else if ( Copy( ts, 1, Length( sOR ) ) = sOR ) then
-                  begin
-                  j := 1;
-                  ts := Copy( ts, Length( sOR )+1, Length( ts )-Length( sOR ) );
-                  end;
-                end;
-
-              FDefineState.Add.DoWrite := ADoWrite;
-              end
-
-(*
-            else if Assigned( fCompiler ) AND ( Copy( s, 1, Length( sDECLARED ) ) = sDECLARED ) OR
-               ( Copy( s, 1, Length( sNOT ) + Length( sDECLARED ) ) = sNOT + sDECLARED ) OR
-                ( Copy( s, 1, Length( sNOT ) + Length( sDECLARED ) + 1 ) = sNOT + ' ' + sDECLARED ) then
-              begin
-              S := StringReplace( s, ' NOT', 'NOT', [ rfReplaceAll ] );
-              S := StringReplace( s, 'NOT ', 'NOT', [ rfReplaceAll ] );
-
-              S := StringReplace( s, ' AND', 'AND', [ rfReplaceAll ] );
-              S := StringReplace( s, 'AND ', 'AND', [ rfReplaceAll ] );
-              S := StringReplace( s, ' OR', 'OR', [ rfReplaceAll ] );
-              S := StringReplace( s, 'OR ', 'OR', [ rfReplaceAll ] );
-
-              ADoWrite := FDefineState.DoWrite;
-              ts := s;
-
-              if ( Copy( ts, 1, Length( sNOT ) ) = sNOT ) then
-                begin
-                j := 2;
-                ts := Copy( ts, Length( sNOT )+1, Length( ts )-Length( sNOT ) );
-                end
-              else
-                j := 0; // AND
-
-              while ( ts <> '' ) do
-                begin
-                i := PosEx( ')', ts, Length( sDECLARED )+1 );
-                if ( i = 0 ) then
-                  begin
-                  raise EPSPreProcessor.CreateFmt(RPS_DefineInvalidParameters, [FileName, Parser.Row, Parser.Col]);
-                  Break;
-                  end;
-
-//                if ( fCompiler.GetConstant( Copy( ts, Length( sDECLARED )+1, i-Length( sDECLARED )-1 ) ) <> nil ) then
-//                  k := 0
-//                else
-                  k := -1;
-
-//                if ( k < 0 ) then
-//                  begin
-//                  if ( fCompiler.GetVariable( Copy( ts, Length( sDECLARED )+1, i-Length( sDECLARED )-1 ) ) <> nil ) then
-//                    k := 0
-//                  end;
-
-//                if ( k < 0 ) then
-//                  k := fCompiler.FindProc( Copy( ts, Length( sDECLARED )+1, i-Length( sDECLARED )-1 ) );
-//                if ( k < 0 ) then
-//                  begin
-//                  if ( fCompiler.FindType( Copy( ts, Length( sDECLARED )+1, i-Length( sDECLARED )-1 ) ) <> nil ) then
-//                    k := 0
-//                  end;
-//                if ( k < 0 ) then
-//                  begin
-//                  if ( fCompiler.FindClass( Copy( ts, Length( sDECLARED )+1, i-Length( sDECLARED )-1 ) ) <> nil ) then
-//                    k := 0
-//                  end;
-
-                if ( j = 0 ) then // AND
-                  ADoWrite := (k >= 0) and ADoWrite
-                else if ( j = 1 ) then // OR
-                  ADoWrite := (k >= 0) OR ADoWrite
-                else if ( j = 2 ) then // (AND) NOT
-                  ADoWrite := (k < 0) AND ADoWrite
-                else if ( j = 3 ) then // OR NOT
-                  ADoWrite := (k < 0) OR ADoWrite
-                else
-                  ADoWrite := (k >= 0) OR ADoWrite;
-                ts := Copy( ts, i+1, Length( ts )-i );
-
-                if ( Copy( ts, 1, Length( sANDNOT ) ) = sANDNOT ) then
-                  begin
-                  j  := 2;
-                  ts := Copy( ts, Length( sANDNOT )+1, Length( ts )-Length( sANDNOT ) );
-                  end
-                else if ( Copy( ts, 1, Length( sORNOT ) ) = sORNOT ) then
-                  begin
-                  j  := 3;
-                  ts := Copy( ts, Length( sORNOT )+1, Length( ts )-Length( sORNOT ) );
-                  end
-                else if ( Copy( ts, 1, Length( sAND ) ) = sAND ) then
-                  begin
-                  j  := 0;
-                  ts := Copy( ts, Length( sAND )+1, Length( ts )-Length( sAND ) );
-                  end
-                else if ( Copy( ts, 1, Length( sOR ) ) = sOR ) then
-                  begin
-                  j := 1;
-                  ts := Copy( ts, Length( sOR )+1, Length( ts )-Length( sOR ) );
-                  end;
-                end;
-
-              FDefineState.Add.DoWrite := ADoWrite;
-              end
-*)
-
-            else if ( Copy( s, 1, Length( sCompilerVersion ) ) = sCompilerVersion ) then
-              begin
-              S := StringReplace( s, #32, '', [ rfReplaceAll ] );
-
-              if ( Copy( S, 16, 2 ) = '>=' ) or ( Copy( S, 16, 2 ) = '<=' ) then
-                FDefineState.Add.DoWrite := _VersionHolds( Copy( S, 16, 2 ), Copy( S, 18, Length( S )-17 ) )
-              else if ( Copy( S, 16, 1 ) = '<' ) or ( Copy( S, 16, 1 ) = '>' ) or ( Copy( S, 16, 1 ) = '=' ) then
-                FDefineState.Add.DoWrite := _VersionHolds( Copy( S, 16, 1 ), Copy( S, 17, Length( S )-16 ) )
-              else
-                raise EPSPreProcessor.CreateFmt(RPS_DefineInvalidParameters, [FileName, Parser.Row, Parser.Col]);
-              end
-            else
-              begin
-              If @OnProcessUnknowDirective <> Nil then begin
-                OnProcessUnknowDirective (Self, Parser, FDefineState.DoWrite, name, s, AppContinue);
-              end;
+            lVerdict := _IfVerdict(s, FCurrentDefines);
+            if lVerdict = ivInvalid then
+              raise EPSPreProcessor.CreateFmt(RPS_DefineInvalidParameters, [FileName, Parser.Row, Parser.Col]);
+            if lVerdict = ivUnknown then
+            begin
+              { a name the preprocessor does not know: the host may answer for
+                the whole block }
+              If @OnProcessUnknowDirective <> Nil then
+                OnProcessUnknowDirective(Self, Parser, FDefineState.DoWrite, name, s, AppContinue);
               If AppContinue then
-              //-- end jgv
                 raise EPSPreProcessor.CreateFmt(RPS_UnknownCompilerDirective, [FileName, Parser.Row, Parser.Col]);
-              end;
+            end else
+              FDefineState.Add.DoWrite := lVerdict = ivHolds;
+          end else if (Name = 'ELSEIF') then
+          begin
+            if FDefineState.Count = 0 then
+              raise EPSPreProcessor.CreateFmt(RPS_NoIfdefForElse, [FileName, Parser.Row, Parser.Col]);
+            ds := FDefineState[FDefineState.Count -1];
+            if ds.InElse then
+              raise EPSPreProcessor.CreateFmt(RPS_ElseTwice, [FileName, Parser.Row, Parser.Col]);
+            { after a branch taken, or in a skipped block, the condition is not
+              read, as in Delphi }
+            ds.Taken := ds.Taken or ds.DoWrite;
+            ds.DoWrite := False;
+            if not ds.Taken and FDefineState.DoPrevWrite then
+            begin
+              if s = '' then raise EPSPreProcessor.CreateFmt(RPS_DefineTooLessParameters, [FileName, Parser.Row, Parser.Col]);
+              lVerdict := _IfVerdict(s, FCurrentDefines);
+              if lVerdict = ivInvalid then
+                raise EPSPreProcessor.CreateFmt(RPS_DefineInvalidParameters, [FileName, Parser.Row, Parser.Col]);
+              if lVerdict = ivUnknown then
+              begin
+                If @OnProcessUnknowDirective <> Nil then
+                  OnProcessUnknowDirective(Self, Parser, True, name, s, AppContinue);
+                If AppContinue then
+                  raise EPSPreProcessor.CreateFmt(RPS_UnknownCompilerDirective, [FileName, Parser.Row, Parser.Col]);
+              end else
+                ds.DoWrite := lVerdict = ivHolds;
+            end;
 
           // Compatibility Dummys
           end else if (Name = 'UNSAFE_TYPE') OR (Name = 'UNSAFE_CODE') OR (Name = 'UNSAFE_CAST') OR (Name = 'SYMBOL_PLATFORM') OR
@@ -1112,9 +1164,8 @@ begin
             If @OnProcessUnknowDirective <> Nil then begin
               OnProcessUnknowDirective (Self, Parser, FDefineState.DoWrite, name, s, AppContinue);
             end;
-            { Delphi skips what it does not know in a skipped block; an ELSEIF is
-              a condition this block would have to answer, it cannot pass unread }
-            If AppContinue and (FDefineState.DoWrite or ((Name = 'ELSEIF') and FDefineState.DoPrevWrite)) then
+            { Delphi skips what it does not know in a skipped block }
+            If AppContinue and FDefineState.DoWrite then
             //-- end jgv
               raise EPSPreProcessor.CreateFmt(RPS_UnknownCompilerDirective, [FileName, Parser.Row, Parser.Col]);
           end;

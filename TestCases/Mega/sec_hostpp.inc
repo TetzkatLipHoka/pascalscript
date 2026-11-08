@@ -798,8 +798,39 @@ begin
   PPT('if: DEFINED without its parenthesis closed', '{$IF DEFINED(A AND B}', '#E:Invalid parameters in ''main'' at 1:1');
   PPT('if: rubbish behind a term', '{$IF DEFINED(A) XYZ}', '#E:Invalid parameters in ''main'' at 1:1');
   PPT('if: unknown expression', '{$IF FOO BAR}', '#E:Unknown compiler directives in ''main'' at 1:1');
-  PPT('if: parenthesized expression is not understood', '{$IF (DEFINED(A)) AND (DEFINED(B))}', '#E:Unknown compiler directives in ''main'' at 1:1');
-  PPT('if: ELSEIF is not understood', '{$IF DEFINED(A) AND DEFINED(B)}{$ELSEIF DEFINED(A)}{$ENDIF}', '#E:Unknown compiler directives in ''main'' at 1:32');
+  { Delphi's precedence: NOT, then AND, then OR and XOR, then a comparison }
+  HP_Truth('if: parentheses', '(DEFINED(A)) AND (DEFINED(B))', 'FFFT');
+  HP_Truth('if: parentheses change the order', 'DEFINED(A) AND (DEFINED(B) OR NOT DEFINED(B))', 'FFTT');
+  HP_Truth('if: AND before OR', 'DEFINED(A) OR DEFINED(B) AND NOT DEFINED(A)', 'FTTT');
+  HP_Truth('if: NOT of parentheses', 'NOT (DEFINED(A) OR DEFINED(B))', 'TFFF');
+  HP_Truth('if: XOR', 'DEFINED(A) XOR DEFINED(B)', 'FTTF');
+  HP_Truth('if: Booleans equal', 'DEFINED(A) = DEFINED(B)', 'TFFT');
+  HP_Truth('if: Booleans unequal', 'DEFINED(A) <> DEFINED(B)', 'FTTF');
+  PPT('if: True', '{$IF True}yes{$ELSE}no{$ENDIF}', 'yes');
+  PPT('if: False', '{$IF False}yes{$ELSE}no{$ENDIF}', 'no');
+  PPT('if: numbers compared', '{$IF 2 > 1}a{$ENDIF}{$IF 1.5 >= 1.25}b{$ENDIF}{$IF 1 <> 1}c{$ENDIF}{$IF 2 <= 2}d{$ENDIF}', 'a b d');
+  PPT('if: a number is no condition', '{$IF 1}yes{$ENDIF}', '#E:Invalid parameters in ''main'' at 1:1');
+  PPT('if: a Boolean against a number', '{$IF True = 1}yes{$ENDIF}', '#E:Invalid parameters in ''main'' at 1:1');
+  PPT('if: a parenthesis not closed', '{$IF (DEFINED(A)}yes{$ENDIF}', '#E:Invalid parameters in ''main'' at 1:1');
+  PPT('if: an operator at the end', '{$IF DEFINED(A) AND}yes{$ENDIF}', '#E:Invalid parameters in ''main'' at 1:1');
+  { a name it does not know is the host's to answer, as an unknown directive is }
+  PPT('if: DECLARED is not known', '{$IF DECLARED(X)}yes{$ENDIF}', '#E:Unknown compiler directives in ''main'' at 1:1');
+  PPT('if: an unknown name among known ones', '{$DEFINE A}{$IF DEFINED(A) OR FOO}yes{$ENDIF}', '#E:Unknown compiler directives in ''main'' at 1:12');
+  { ELSEIF: the first branch that holds, after IF, IFDEF or IFNDEF }
+  PPT('elseif: the first that holds', '{$DEFINE B}{$IF DEFINED(A)}a{$ELSEIF DEFINED(B)}b{$ELSEIF True}c{$ELSE}d{$ENDIF}', 'b');
+  PPT('elseif: none holds, ELSE', '{$IF DEFINED(A)}a{$ELSEIF DEFINED(B)}b{$ELSE}d{$ENDIF}', 'd');
+  PPT('elseif: IF holds', '{$IF True}a{$ELSEIF True}b{$ELSE}d{$ENDIF}', 'a');
+  PPT('elseif: after IFDEF', '{$DEFINE B}{$IFDEF A}a{$ELSEIF DEFINED(B)}b{$ENDIF}', 'b');
+  PPT('elseif: after IFNDEF', '{$DEFINE A}{$IFNDEF A}a{$ELSEIF True}b{$ENDIF}', 'b');
+  PPT('elseif: in lower case', '{$if false}a{$elseif true}b{$ifend}', 'b');
+  PPT('elseif: an IF inside a branch', '{$IF False}a{$ELSEIF True}{$IF True}b{$ELSE}c{$ENDIF}{$ENDIF}', 'b');
+  PPT('elseif: not read after a branch taken', '{$IF True}a{$ELSEIF FOO BAR}b{$ENDIF}', 'a');
+  PPT('elseif: not read in a skipped block', '{$IFDEF N}{$IF False}a{$ELSEIF FOO}b{$ENDIF}{$ENDIF}c', 'c');
+  PPT('elseif: in a skipped block stays off', '{$IFDEF N}{$IF False}a{$ELSEIF True}b{$ELSE}c{$ENDIF}{$ENDIF}d', 'd');
+  PPT('error: ELSEIF without IF', '{$ELSEIF True}', '#E:No IFDEF for ELSE in ''main'' at 1:1');
+  PPT('error: ELSEIF after ELSE', '{$IF True}{$ELSE}{$ELSEIF True}{$ENDIF}', '#E:Can''t use ELSE twice in ''main'' at 1:18');
+  PPT('error: ELSEIF without a condition', '{$IF False}{$ELSEIF}{$ENDIF}', '#E:Too less parameters in ''main'' at 1:12');
+  PPT('error: ELSEIF of an unknown name', '{$IF False}{$ELSEIF FOO}{$ENDIF}', '#E:Unknown compiler directives in ''main'' at 1:12');
   {$IFNDEF FPC}
   { COMPILERVERSION: Delphi's order, the constant on the left }
   ver := IntToStr(Trunc(CompilerVersion));
@@ -809,7 +840,10 @@ begin
   PPT('compilerversion: < 9999', '{$IF COMPILERVERSION < 9999}yes{$ELSE}no{$ENDIF}', 'yes');
   PPT('compilerversion: = this', '{$IF COMPILERVERSION = ' + ver + '}yes{$ELSE}no{$ENDIF}', 'yes');
   PPT('compilerversion: = another', '{$IF COMPILERVERSION = 1}yes{$ELSE}no{$ENDIF}', 'no');
-  PPT('compilerversion: no number', '{$IF COMPILERVERSION = x}yes{$ELSE}no{$ENDIF}', 'no');
+  PPT('compilerversion: against an unknown name', '{$IF COMPILERVERSION = x}yes{$ELSE}no{$ENDIF}', '#E:Unknown compiler directives in ''main'' at 1:1');
+  PPT('compilerversion: a fraction', '{$IF COMPILERVERSION > ' + ver + '.5}yes{$ELSE}no{$ENDIF}', 'no');
+  PPT('compilerversion: in an expression', '{$IF (COMPILERVERSION >= 1) AND NOT DEFINED(N)}yes{$ELSE}no{$ENDIF}', 'yes');
+  PPT('rtlversion: >= 1', '{$IF RTLVERSION >= 1}yes{$ELSE}no{$ENDIF}', 'yes');
   PPT('compilerversion: no operator', '{$IF COMPILERVERSION 1}yes{$ENDIF}', '#E:Invalid parameters in ''main'' at 1:1');
   PPT('compilerversion: no blanks at all', '{$IF COMPILERVERSION>=1}yes{$ELSE}no{$ENDIF}', 'yes');
   PPT('compilerversion: in off stays off', '{$IFDEF N}{$IF COMPILERVERSION = ' + ver + '}x{$ENDIF}{$ENDIF}y', 'y');
