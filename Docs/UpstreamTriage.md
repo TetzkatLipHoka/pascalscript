@@ -64,7 +64,7 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 | #286 | Need Old Delphi 7 for Legacy App | 2025 | behoben (Build), Rest Nutzungsfrage | Die MegaSuite baut und läuft auf D7 (Matrix). Die „seltsame Zahl“ ist die Bytecode-Position; die Zeile liefert `TPSDebugExec`: `hostcomp.script: TranslatePositionPos, TranslatePositionRC`, `hostdebug.table: TranslatePosition` | – |
 | #279 | Using unit-importer on newer delphi versions | 2025 | alter Importer | an den Generator (`Docs/ImportAnalyse.md`) | – |
 | #276 | Universal support for any processor for Lazarus | 2025 | Feature-Wunsch, außer Reichweite | braucht FPC 3.3.1 (`ffi.manager` für `Rtti.Invoke`). `PascalScriptFPC.inc` wählt auf ARM schon `InvokeCall.inc`; kein FPC trunk, kein ARM hier | – |
-| #275 | Dynamic Method Not Support? AV occured | 2025 | besteht (Delphi), ohne AV | `upstream.i275` ×2, known: `RegisterVirtualMethod` sucht nur in der VMT, eine dynamische Methode (`TPersistent.GetNamePath`) findet es nicht, `LoadData` lehnt mit `erCannotImport` ab statt später eine AV. FPC grün (dort ist `dynamic` = `virtual`). Fix: Selektor in der DMT suchen und beim Aufruf über die Klasse des Objekts auflösen, etwa 50 Zeilen in `uPSRuntime` | – |
+| #275 | Dynamic Method Not Support? AV occured | 2025 | behoben | `upstream.i275` ×2 (`TPersistent.GetNamePath`, dazu über die Überschreibung in `TComponent`): `RegisterVirtualMethod` suchte nur in der VMT. Was dort fehlt, sucht es jetzt in der DMT der Klasse und ihrer Eltern; der Aufruf löst den Selektor über die Klasse des Objekts auf, wie `System.GetDynaMethod` (D7 hat es nicht, darum eine eigene Suche). FPC: `dynamic` ist dort `virtual`, nichts zu tun | Upstream-Schritt |
 | #268 | Platform support FMX | 2023 | außer Reichweite | Unter Delphi bekommen nur `cpuarm`/`cpuarm64` `empty_methods_handler`; die Ziel-RTL von Android, iOS, macOS fehlt hier | – |
 | #255 | delphi 11 is case sensitive | 2021 | behoben | Ursache ist keine Groß-/Kleinschreibung, sondern ein unregistrierter Property-Typ: `RegisterProperty` verwarf die Property still. Jetzt Opt-in `StrictPropertyRegistration`, `RegisterPublishedProperty` liefert False (unser #307); `calls.register.errors` | – |
 | #246 | packed and bitpacked records | 2021 | `packed` behoben, `bitpacked` Feature-Wunsch | Seit Bytecode-Build 24 legt `packed` die Felder lückenlos an, ein Record ohne `packed` wird ausgerichtet wie in Delphi: `upstream.i246 packed record`, `lang_type.record packed`, `rtbuiltin.SizeOf record …`, `hostalign`; `upstream.i246 bitpacked record` pinnt `ecUnknownType` | – |
@@ -100,7 +100,7 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 | #20 | Add methods and properties for data navigation for data table | 2012 | behoben | `uPSC_DB`: `First`, `Last`, `Next`, `Prior`, `MoveBy`, `EOF`, `BOF`; `hostdb.TDataSet.First, Last, Next, Prior, MoveBy()`, `hostdb.TDataSet.EOF` | – |
 | #19 | PascalScript isn't compiled with FPC 2.6.1+Win x64 | 2012 | behoben | `x64.inc` nimmt `PtrUInt` unter FPC; Matrix fpc-w64; Konstruktoren `upstream.i154` | – |
 | #17 | Unit Importing new feature request | 2012 | alter Importer | an den Generator | – |
-| #16 | Invalid Jump? | 2012 | besteht | `upstream.i16`, known: `goto` aus einem `case`-Zweig zu einem Label des umgebenden Blocks ergibt `ecInvalidJump`. Ursache: `case` (wie `for`) hält Temporäre auf dem Stack, ein Sprung nach außen müsste sie abräumen wie `Break`. Compiler-Eingriff mittlerer Größe | – |
+| #16 | Invalid Jump? | 2012 | behoben | `upstream.i16`, `lang_stmt.goto *`: `goto` aus `for`, `while`, `repeat`, `case` und `with` ist erlaubt wie in Delphi und räumt ab, was diese auf den Stack gelegt haben (`cm_po`). Ein Sprung zurück kennt die Tiefe des Labels; einer nach vorn reserviert so viele `cm_nop`, wie Temporäre liegen, und das Setzen des Labels macht die nötigen davon zu `cm_po`. Aus einem `try` bleibt verboten (Delphi: E2127), ebenso hinein in eine Anweisung, die Temporäre hält (Delphi nimmt das an, bei `for` undefiniert) | Upstream-Schritt |
 | #15 | Wrong error position for "period ('.') expected" | 2012 | behoben | `upstream.i15`: ohne und mit Dateinamen Zeile 3, Spalte 4; `hostpp.*` | – |
 | #14 | TBits methods doesn't work properly | 2012 | behoben | `upstream.i14`, `libs_classes.TBits.all` | – |
 | #13 | Label/Goto unsupported? | 2012 | behoben | `upstream.i13` ×2, auch hinter `uses` | – |
@@ -110,17 +110,16 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 | #8 | AV when assign a new event to TDataSet.OnNewRecord | 2012 | behoben | `hostdb.TDataSet.OnNewRecord` | – |
 | #6 | PChar bug | 2012 | behoben | `upstream.i6`, auch auf D7 im Ansi-Modus | – |
 | #4 | TestApplication raises AV | 2012 | außer Reichweite | Sample, nicht in unserem Baum | – |
-| #2 | Add BCD variant support | 2012 | besteht | `upstream.i2`, known: `v / 4` auf einem BCD-Variant nimmt den `div`-Zweig und wirft. Ursache: ein Opcode für `/` und `div` (der QUIRK in `ops_variant`); gehört zu Block B (Bytecode-Build 24) | – |
+| #2 | Add BCD variant support | 2012 | behoben | `upstream.i2`, `ops_variant`: `div` eines Variants hat seit Bytecode-Build 24 den eigenen Rechencode 11, `/` eines Variants teilt wie Delphi (auch BCD, Integer-Inhalte reell). Älterer Bytecode behält die alte Regel (`/` nur bei reellem Inhalt). Der QUIRK `var-slash` ist weg, 52 Abweichungen weniger in `conformance.md` | Upstream-Schritt |
 | #1 | Debug sample doesn't compile in 3.0.49.861 | 2012 | außer Reichweite | Sample, nicht in unserem Baum | – |
 
 ## Zählung
 
 | Urteil | Anzahl | Issues |
 |---|---|---|
-| behoben | 30 | #296, #286, #255, #198, #154, #150, #145, #143, #136, #132, #120, #112, #110, #100, #88, #85, #71, #35, #33, #27, #21, #20, #19, #15, #14, #13, #12, #9, #8, #6 |
+| behoben | 34 | #296, #286, #275, #255, #198, #154, #150, #145, #143, #136, #132, #121, #120, #112, #110, #100, #88, #85, #71, #35, #33, #27, #21, #20, #19, #16, #15, #14, #13, #12, #9, #8, #6, #2 |
 | behoben bis auf einen Feature-Wunsch | 1 | #246 (`packed` ja, `bitpacked` nein) |
-| teilweise behoben | 1 | #121 (Windows ja, außerhalb nein) |
-| besteht | 3 | #2, #16, #275 |
+| besteht | 0 | |
 | nicht reproduzierbar | 0 | |
 | Feature-Wunsch | 6 | #52, #74, #109, #131, #148, #276 |
 | alter Importer | 2 | #17, #279 |
@@ -128,13 +127,8 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 
 ## Was noch zu tun wäre
 
-1. **#275, dynamische Methoden:** `RegisterVirtualMethod` (oder ein neues `RegisterDynamicMethod`) sucht in der DMT, ruft über den Selektor. Nur `uPSRuntime`, etwa 50 Zeilen, testbar auf allen Delphi.
-2. **#16, goto aus case/for:** Der Sprung muss die Temporären des Blocks abräumen wie `Break`. Compiler, nach der Overload-Arbeit nebenan.
-3. **#2, `/` gegen `div` bei Variants:** eigener Opcode, mit Bytecode-Build 24 (Block B).
-4. **#121 außerhalb Windows:** `CheckIntf` nur im Variant-Zweig an `PS_NOIDISPATCH` binden (`uPSCompiler`, klein, nach der Overload-Arbeit).
-5. **Linux, Rest des SysV-Pfads:** Extended im Bytecode unter Linux, Method als Ergebnis einer nativen Routine; MEMORY-Records als Wert mit dem const-Flag (Block B); die volle MegaSuite unter Linux (`gen_ops_arith.inc`).
-6. **`FPC_UNICODE`:** `uPSR_SysUtils` und `uPSR_dateutils` ohne `var string`/`PChar` an die RTL (oder gleich vom Generator), dann ein Matrix-Eintrag für `FPC_UNICODE`.
-7. **#208, Delphi POSIX64:** `empty_methods_handler` und `InvokeCall.inc` für x86_64 ohne Windows, `LongInt`-Breite; braucht die Linux64-RTL.
+1. **`FPC_UNICODE`:** `uPSR_SysUtils` und `uPSR_dateutils` ohne `var string`/`PChar` an die RTL (oder gleich vom Generator), dann ein Matrix-Eintrag für `FPC_UNICODE`.
+2. **#208, Delphi POSIX64:** `empty_methods_handler` und `InvokeCall.inc` für x86_64 ohne Windows, `LongInt`-Breite; braucht die Linux64-RTL.
 
 ## Nebenfund
 
