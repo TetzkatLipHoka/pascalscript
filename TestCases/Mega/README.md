@@ -112,6 +112,7 @@ Each run of `matrix.py` leaves its whole output beside the program, `<program>.o
 
 - **FPC Win64 links about 8192 routines with unwind data** and then loses a symbol. `MEGA_MERGE` in `gen_all.inc` makes four generated procedures one there, and the call matrix is smaller on that target.
 - **`const` records above 4 bytes and `const` Variants under cdecl, stdcall and safecall:** the compiler keeps no const flag, so natively they go by reference and here by value, which leaves the stack wrong under stdcall. `HAZARD` in `gen_mega_calls.py` keeps those calls out on Rtti Win32, classic Win32 and FPC Win32; they would disturb the tests after them.
+- **Delphi 7 and `x, y: Extended`:** in one list Delphi 7 lays out Extended fields without the gap it leaves between `x: Extended; y: Extended`, which the run time gives every record (bytecode build 24 aligns a record as the host's compiler does, a packed one not). No test declares such a list natively.
 - **Non-Windows:** nothing here runs on Linux or ARM. The suite builds with FPC and explains itself; run it there with `megarun.py`, and the known lists will show what differs.
 
 ## Coverage

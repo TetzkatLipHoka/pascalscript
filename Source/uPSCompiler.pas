@@ -298,7 +298,12 @@ type
   TPSRecordType = class(TPSType)
   private
     FRecordSubVals: TPSList;
+    FPacked: Boolean;
   public
+
+    { declared packed: no gaps between the fields, the run time aligns
+      them otherwise }
+    property IsPacked: Boolean read FPacked write FPacked;
 
     constructor Create;
 
@@ -1992,7 +1997,6 @@ const
   RPS_InvalidTypeForVar = 'Invalid type for variable %s';
   RPS_InvalidType = 'Invalid Type';
   RPS_UnableToRegisterType = 'Unable to register type %s';
-  RPS_RecordNotPacked = 'Record %s must be packed (padding-free) to be registered via RTTI';
   RPS_RecordFieldNoRTTI = 'Record %s: field %s has an anonymous type without RTTI (declare and use a named type)';
   RPS_UnknownInterface = 'Unknown interface: %s';
   RPS_ConstantValueMismatch = 'Constant Value Type Mismatch';
@@ -3223,6 +3227,7 @@ var
   i: Integer;
   TypeName, Decl: TbtString;
   PackedOfs: Integer;
+  lGaps: Boolean;
 begin
   if FProcs = nil then
     raise EPSCompilerException.Create(RPS_OnUseEventOnly);
@@ -3239,23 +3244,29 @@ begin
     fields := rt.GetFields;
     if Length(fields) = 0 then
       raise EPSCompilerException.CreateFmt(RPS_UnableToRegisterType, [TypeName]);
-    Decl := 'record ';
+    Decl := '';
     PackedOfs := 0;
+    lGaps := False;
     for i := 0 to High(fields) do
     begin
       ft := fields[i].FieldType;
       if ft = nil then // anonymous types (e.g. 'array[0..7] of X' inline) have no RTTI
         raise EPSCompilerException.CreateFmt(RPS_RecordFieldNoRTTI, [TypeName, TbtString(fields[i].Name)]);
-      // Pascal Script records are packed; refuse layouts with padding, the
-      // field offsets would not match and host interop would corrupt data
       if fields[i].Offset <> PackedOfs then
-        raise EPSCompilerException.CreateFmt(RPS_RecordNotPacked, [TypeName]);
+        lGaps := True;
       Decl := Decl + TbtString(fields[i].Name) + ': ' + RttiFieldTypeDecl(ft) + '; ';
-      Inc(PackedOfs, ft.TypeSize);
+      PackedOfs := fields[i].Offset + ft.TypeSize;
     end;
     if PackedOfs <> rt.TypeSize then // tail padding
-      raise EPSCompilerException.CreateFmt(RPS_RecordNotPacked, [TypeName]);
-    Decl := Decl + 'end;';
+      lGaps := True;
+    { one without gaps as packed, which keeps it so wherever it is a field;
+      the run time aligns the fields of one with gaps as this compiler did.
+      ponytail: a contiguous record that is not packed natively gets
+      alignment 1 as a field of a script record; RTTI does not say packed }
+    if lGaps then
+      Decl := 'record ' + Decl + 'end;'
+    else
+      Decl := 'packed record ' + Decl + 'end;';
     Result := AddTypeS(TypeName, Decl);
   finally
     ctx.Free;
@@ -6259,6 +6270,7 @@ var
   RecSubVals: TPSList;
 //  FArrayStart, FArrayLength: Longint;
   lLength: Int64;
+  lPacked: Boolean;
   rvv: PIFPSRecordFieldTypeDef;
   p, p2: TPSType;
   tempf: PIfRVariant;
@@ -6269,9 +6281,11 @@ var
   lGuidRefused: Boolean;
 {$ENDIF}
 begin
-  { issue #246: accept Delphi's 'packed' before structured type declarations.
-    PascalScript records/arrays are always packed, so it only affects parsing }
-  if (FParser.CurrTokenID = CSTI_Identifier) and (FParser.GetToken = 'PACKED') then
+  { issue #246: Delphi's 'packed' before structured type declarations. A
+    record lays its fields out one after the other then, otherwise each on
+    its alignment, as Delphi does; arrays and sets have no gaps either way }
+  lPacked := (FParser.CurrTokenID = CSTI_Identifier) and (FParser.GetToken = 'PACKED');
+  if lPacked then
   begin
     FParser.Next;
     if not ((FParser.CurrTokenId = CSTII_Record) or (FParser.CurrTokenId = CSTII_Array) or
@@ -6635,6 +6649,7 @@ begin
     until FParser.CurrTokenId = CSTII_End;
     FParser.Next; // skip CSTII_End
     P := TPSRecordType.Create;
+    TPSRecordType(p).IsPacked := lPacked;
     p.Name := FastUppercase(Name);
     p.OriginalName := Name;
     p.BaseType := btRecord;
@@ -16865,6 +16880,7 @@ var
             WriteData( n, 4);
             for n := 0 to TPSRecordType(x).RecValCount - 1 do
               WriteTypeNo(TPSRecordType(x).RecVal(n).FType.FinalTypeNo);
+            WriteLong(Ord(TPSRecordType(x).IsPacked)); // build 24: 0 aligned, 1 packed
           end;
           if FExportName <> '' then
           begin

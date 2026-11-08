@@ -14,7 +14,7 @@ const
 
   PSLowBuildSupport = 12;
 
-  PSCurrentBuildNo = 23;
+  PSCurrentBuildNo = 24; // 24: a record's layout, aligned or packed
 
   PSCurrentversion = '1.31';
   (*

@@ -7,6 +7,7 @@
 {$I sec_calls_gen3.inc}
 {$I sec_calls_gen4.inc}
 {$I sec_host0.inc}
+{$I sec_hostalign.inc}
 {$I sec_hostcomp.inc}
 {$I sec_hostdb.inc}
 {$I sec_hostdebug.inc}
@@ -91,6 +92,7 @@ begin
   Sec_calls_gen2;
   Sec_calls_gen3;
   Sec_calls_gen4;
+  Sec_hostalign;
   Sec_hostcomp;
   Sec_hostdb;
   Sec_hostdebug;

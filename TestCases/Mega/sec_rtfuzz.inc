@@ -130,7 +130,7 @@ begin
     RtName('BA') + RtL(1) + RtL(6) + RtL(1) + RtL(2);  { S64 }
   lTypes := RtTy(btU8) + RtTy(btString) + RtTy(btS32) + RtTy(btAnsiString) + RtTy(btWideString) + RtB(btSet) + RtL(16) + RtL(0) + RtTy(btS64);
   lCount := 7;
-  lTypes := lTypes + RtB(128 + btRecord) + RtL(2) + RtL(0) + RtL(1) + RtName('NAMEDREC') + RtL(0);
+  lTypes := lTypes + RtB(128 + btRecord) + RtL(2) + RtL(0) + RtL(1) + RtL(1) + RtName('NAMEDREC') + RtL(0);
   Inc(lCount);
   lTypes := lTypes + RtB(128 + btArray) + RtL(1) + RtName('NAMEDARR') + lAttr;
   Inc(lCount);

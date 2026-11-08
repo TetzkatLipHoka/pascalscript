@@ -371,8 +371,23 @@ n('SizeOf small set', 'RI(SizeOf(x));', 'type TE = (e0, e1);\nvar x: set of TE;'
 n('SizeOf set of Byte', 'RI(SizeOf(x));', 'var x: set of Byte;')
 n('SizeOf record of one field', 'RI(SizeOf(x));', 'var x: record a: Integer; end;')
 n('SizeOf record of two Integers', 'RI(SizeOf(x));', 'var x: record a, b: Integer; end;')
-# fields lie side by side in a script's record, without Delphi's alignment
-s('SizeOf record with a gap in Delphi', 'RI(SizeOf(x));', 'var x: record a: Byte; b: Integer; end;', want='5')
+# a record's fields on their alignment, as Delphi lays them out (bytecode build 24)
+for nm, fields in [('with a gap', 'a: Byte; b: Integer;'), ('with a gap at the end', 'a: Integer; b: Byte;'),
+                   ('of a Word and a Byte', 'a: Word; b: Byte;'), ('with a Double', 'a: Byte; b: Double;'),
+                   ('with an Int64 between', 'a: Byte; b: Int64; c: Byte;'), ('with a Currency', 'a: Byte; c: Currency;'),
+                   ('with a string', 'a: Byte; s: string; b: Byte;'), ('with a Variant', 'a: Byte; v: Variant;'),
+                   ('with a static array', 'a: Byte; w: array[0..2] of Word;'),
+                   ('with a record', 'a: Byte; r: record b: Byte; d: Double; end;'),
+                   ('with a packed record', 'a: Byte; r: packed record b: Byte; i: Integer; end; c: Word;')]:
+    n(f'SizeOf record {nm}', 'RI(SizeOf(x));', f'var x: record {fields} end;')
+# a set of 2 bytes: Delphi aligns it on 1, Free Pascal on 2, the Integer behind it lands on 4 either way
+n('SizeOf record with a small set', 'RI(SizeOf(x));', 'type TE = (e0, e1, e2, e3, e4, e5, e6, e7, e8, e9);\nvar x: record a: Byte; st: set of TE; c: Integer; end;')
+# Free Pascal aligns an Extended of Win32 on 16, Delphi on 8: the run time takes what the compiler that built it does
+n('SizeOf record with an Extended', 'RI(SizeOf(x));', 'var x: record a: Byte; e: Extended; b: Byte; end;', guard='!FPC')
+n('SizeOf packed record with a Double', 'RI(SizeOf(x));', 'var x: packed record a: Byte; d: Double; end;')
+n('SizeOf record of a named type', 'RI(SizeOf(x));', 'type R = record a: Byte; d: Double; end;\nvar x: R;')
+n('record fields behind a gap', 'x.a := 1; x.d := 2.5; x.c := 3; RI(x.a); RF(x.d); RI(x.c);',
+  'var x: record a: Byte; d: Double; c: Byte; end;')
 n('SizeOf packed record', 'RI(SizeOf(x));', 'var x: packed record a: Byte; b: Integer; end;')
 a('SizeOf of a type', 'RI(SizeOf(Integer));')
 a('SizeOf of a string type', 'RI(SizeOf(string));')

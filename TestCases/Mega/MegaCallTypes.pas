@@ -129,6 +129,11 @@ type
   TCaRcrq = packed record f0: PAnsiChar; end;
   TCaRcrr = packed record f0: PWideChar; end;
   TCaRcrpi = packed record f0: PChar; f1: Integer; end;
+  TCaRcrab = record f0: Byte; f1: Integer; end;
+  TCaRcrabd = record f0: Byte; f1: Double; end;
+  TCaRcraib = record f0: Integer; f1: Byte; end;
+  TCaRcrawb = record f0: Word; f1: Byte; end;
+  TCaRcrabs = record f0: Byte; f1: string; end;
   TCaAra1 = array[0..0] of Byte;
   TCaAra2 = array[0..1] of Byte;
   TCaAra3 = array[0..2] of Byte;
@@ -416,6 +421,11 @@ begin
   CaKeep := TypeInfo(TCaRcrq);
   CaKeep := TypeInfo(TCaRcrr);
   CaKeep := TypeInfo(TCaRcrpi);
+  CaKeep := TypeInfo(TCaRcrab);
+  CaKeep := TypeInfo(TCaRcrabd);
+  CaKeep := TypeInfo(TCaRcraib);
+  CaKeep := TypeInfo(TCaRcrawb);
+  CaKeep := TypeInfo(TCaRcrabs);
   CaKeep := TypeInfo(TCaAra1);
   CaKeep := TypeInfo(TCaAra2);
   CaKeep := TypeInfo(TCaAra3);

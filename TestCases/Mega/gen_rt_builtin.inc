@@ -1397,13 +1397,30 @@ begin
   T('SizeOf set of Byte', 'var x: set of Byte;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '32');
   T('SizeOf record of one field', 'var x: record a: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
   T('SizeOf record of two Integers', 'var x: record a, b: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
-  T('SizeOf record with a gap in Delphi', 'var x: record a: Byte; b: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '5');
-  T('SizeOf packed record', 'var x: packed record a: Byte; b: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '5');
+  T('SizeOf record with a gap', 'var x: record a: Byte; b: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
+  T('SizeOf record with a gap at the end', 'var x: record a: Integer; b: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_35;
 begin
 {$ENDIF}
+  T('SizeOf record of a Word and a Byte', 'var x: record a: Word; b: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
+  T('SizeOf record with a Double', 'var x: record a: Byte; b: Double; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '16');
+  T('SizeOf record with an Int64 between', 'var x: record a: Byte; b: Int64; c: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '24');
+  T('SizeOf record with a Currency', 'var x: record a: Byte; c: Currency; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '16');
+  T('SizeOf record with a string', 'var x: record a: Byte; s: string; b: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', {$IFDEF CPUX64}'24'{$ELSE}'12'{$ENDIF});
+  T('SizeOf record with a Variant', 'var x: record a: Byte; v: Variant; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', {$IFDEF CPUX64}'32'{$ELSE}'24'{$ENDIF});
+  T('SizeOf record with a static array', 'var x: record a: Byte; w: array[0..2] of Word; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
+  T('SizeOf record with a record', 'var x: record a: Byte; r: record b: Byte; d: Double; end; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '24');
+  T('SizeOf record with a packed record', 'var x: record a: Byte; r: packed record b: Byte; i: Integer; end; c: Word; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
+  T('SizeOf record with a small set', 'type TE = (e0, e1, e2, e3, e4, e5, e6, e7, e8, e9);' + #10 + 'var x: record a: Byte; st: set of TE; c: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
+{$IFNDEF FPC}
+  T('SizeOf record with an Extended', 'var x: record a: Byte; e: Extended; b: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '24');
+{$ENDIF}
+  T('SizeOf packed record with a Double', 'var x: packed record a: Byte; d: Double; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '9');
+  T('SizeOf record of a named type', 'type R = record a: Byte; d: Double; end;' + #10 + 'var x: R;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '16');
+  T('record fields behind a gap', 'var x: record a: Byte; d: Double; c: Byte; end;' + #10 + 'begin' + #10 + 'x.a := 1; x.d := 2.5; x.c := 3; RI(x.a); RF(x.d); RI(x.c);' + #10 + 'end.', '1,2.5,3');
+  T('SizeOf packed record', 'var x: packed record a: Byte; b: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '5');
   T('SizeOf of a type', 'begin' + #10 + 'RI(SizeOf(Integer));' + #10 + 'end.', '#C:ecTypeMismatch@2:20');
   T('SizeOf of a string type', 'begin' + #10 + 'RI(SizeOf(string));' + #10 + 'end.', '#C:ecTypeMismatch@2:19');
   T('SizeOf of a constant', 'begin' + #10 + 'RI(SizeOf(1));' + #10 + 'end.', '4');
@@ -1414,6 +1431,9 @@ begin
   T('Assigned procedural', 'type TP = procedure;' + #10 + 'var x: TP;' + #10 + 'procedure Q;' + #10 + 'begin' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'x := @Q; RB(Assigned(x));' + #10 + 'end.', 'T');
   T('Assigned Integer 1', 'var x: Integer;' + #10 + 'begin' + #10 + 'x := 1; RB(Assigned(x));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('Assigned Integer 0', 'var x: Integer;' + #10 + 'begin' + #10 + 'x := 0; RB(Assigned(x));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
+end;
+procedure GenSec_rt_builtin_36;
+begin
   T('Assigned Byte 1', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 1; RB(Assigned(x));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('Assigned Word 1', 'var x: Word;' + #10 + 'begin' + #10 + 'x := 1; RB(Assigned(x));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('Assigned Cardinal 0', 'var x: Cardinal;' + #10 + 'begin' + #10 + 'x := 0; RB(Assigned(x));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
@@ -1429,9 +1449,6 @@ begin
   T('Assigned filled PChar', 'var x: PChar;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
   K('LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil'); T('Assigned empty PAnsiChar', 'var x: PAnsiChar;' + #10 + 'begin' + #10 + 'x := ''''; RB(Assigned(x));' + #10 + 'end.', 'T');
   T('Assigned filled PAnsiChar', 'var x: PAnsiChar;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
-end;
-procedure GenSec_rt_builtin_36;
-begin
 {$IFDEF UNICODE}
   T('Assigned UnicodeString', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''a''; RB(Assigned(x));' + #10 + 'end.', 'T');
 {$ENDIF}
@@ -1444,6 +1461,11 @@ begin
   T('Assigned interface without the class library', 'var x: IUnknown;' + #10 + 'begin' + #10 + 'x := nil; RB(Assigned(x));' + #10 + 'end.', '#L:erCannotImport');
   T('Assigned fresh interface', 'var x: IUnknown;' + #10 + 'begin' + #10 + 'RB(Assigned(x));' + #10 + 'end.', 'F');
   T('VarIsEmpty fresh', 'var v: Variant;' + #10 + 'begin' + #10 + 'RB(VarIsEmpty(v));' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_rt_builtin_37;
+begin
+{$ENDIF}
   T('VarIsEmpty set', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RB(VarIsEmpty(v));' + #10 + 'end.', 'F');
   T('VarIsEmpty Unassigned', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; v := Unassigned; RB(VarIsEmpty(v));' + #10 + 'end.', 'T');
   T('VarIsEmpty Null', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := Null; RB(VarIsEmpty(v));' + #10 + 'end.', 'F');
@@ -1469,11 +1491,6 @@ begin
   T('VarType of the constant 1', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RI(VarType(v));' + #10 + 'end.', '3');
   T('VarType of the constant 1.5', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1.5; RI(VarType(v));' + #10 + 'end.', '5');
   T('VarType from Byte', 'var x: Byte; v: Variant;' + #10 + 'begin' + #10 + 'x := 200; v := x; RI(VarType(v));' + #10 + 'end.', '17');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_rt_builtin_37;
-begin
-{$ENDIF}
   T('VarType from ShortInt', 'var x: ShortInt; v: Variant;' + #10 + 'begin' + #10 + 'x := -5; v := x; RI(VarType(v));' + #10 + 'end.', '16');
   T('VarType from Word', 'var x: Word; v: Variant;' + #10 + 'begin' + #10 + 'x := 60000; v := x; RI(VarType(v));' + #10 + 'end.', '18');
   T('VarType from SmallInt', 'var x: SmallInt; v: Variant;' + #10 + 'begin' + #10 + 'x := -300; v := x; RI(VarType(v));' + #10 + 'end.', '2');
@@ -1484,6 +1501,11 @@ begin
   T('VarType from Double', 'var x: Double; v: Variant;' + #10 + 'begin' + #10 + 'x := 1.5; v := x; RI(VarType(v));' + #10 + 'end.', '5');
   T('VarType from Currency', 'var x: Currency; v: Variant;' + #10 + 'begin' + #10 + 'x := 1.5; v := x; RI(VarType(v));' + #10 + 'end.', '6');
   T('VarType from AnsiString', 'var x: AnsiString; v: Variant;' + #10 + 'begin' + #10 + 'x := ''a''; v := x; RI(VarType(v));' + #10 + 'end.', '256');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_rt_builtin_38;
+begin
+{$ENDIF}
   T('VarType from WideString', 'var x: WideString; v: Variant;' + #10 + 'begin' + #10 + 'x := ''a''; v := x; RI(VarType(v));' + #10 + 'end.', '8');
   T('VarToStr Empty', 'var v: Variant;' + #10 + 'begin' + #10 + 'RS(VarToStr(v));' + #10 + 'end.', '');
   T('VarToStr Null', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := Null; RS(VarToStr(v));' + #10 + 'end.', '');
@@ -1499,11 +1521,6 @@ begin
   T('VarArrayLowBound', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); v := a; RI(VarArrayLowBound(v, 1));' + #10 + 'end.', '0');
   T('VarArrayHighBound', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); v := a; RI(VarArrayHighBound(v, 1));' + #10 + 'end.', '2');
   T('Variant array element', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 42; v := a; RI(v[1]);' + #10 + 'end.', '42');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_rt_builtin_38;
-begin
-{$ENDIF}
   T('VarArrayLowBound no array', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'v := 1; try RI(VarArrayLowBound(v, 1)); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('VarArrayHighBound dim 2', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); v := a; try RI(VarArrayHighBound(v, 2)); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('VarArrayGet', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 42; v := a; RI(VarArrayGet(v, 1));' + #10 + 'end.', '42');
@@ -1514,6 +1531,11 @@ begin
   T('VarArraySet leaves the array', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 1; v := a; VarArraySet(7, 0, v); RI(a[0]);' + #10 + 'end.', '1');
   T('GetArrayLength', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 3); RI(GetArrayLength(x));' + #10 + 'end.', '3');
   T('GetArrayLength empty', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'RI(GetArrayLength(x));' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_rt_builtin_39;
+begin
+{$ENDIF}
   T('GetArrayLength static', 'var x: array[1..7] of Integer;' + #10 + 'begin' + #10 + 'RI(GetArrayLength(x));' + #10 + 'end.', '7');
   T('SetArrayLength', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetArrayLength(x, 3); RI(Length(x));' + #10 + 'end.', '3');
   T('SetArrayLength to 0', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetArrayLength(x, 3); SetArrayLength(x, 0); RI(Length(x));' + #10 + 'end.', '0');
@@ -1529,11 +1551,6 @@ begin
   T('SetLength unshares growing', 'var x, y: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 2); x[0] := 1; y := x; SetLength(y, 3); y[0] := 2; RI(x[0]); RI(y[0]);' + #10 + 'end.', '1,2');
   T('SetLength unshares shrinking', 'var x, y: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 2); x[0] := 1; y := x; SetLength(y, 1); y[0] := 2; RI(x[0]); RI(y[0]);' + #10 + 'end.', '1,2');
   T('SetLength unshares strings', 'var x, y: array of string;' + #10 + 'begin' + #10 + 'SetLength(x, 2); x[0] := ''a''; y := x; SetLength(y, 3); y[0] := ''b''; RS(x[0]); RS(y[0]);' + #10 + 'end.', 'a,b');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_rt_builtin_39;
-begin
-{$ENDIF}
   T('SetLength shared to 0', 'var x, y: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 2); x[0] := 1; y := x; SetLength(y, 0); RI(x[0]); RI(Length(y));' + #10 + 'end.', '1,0');
   T('SetLength of nested', 'var x: array of array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 2); SetLength(x[1], 3); x[1][2] := 9; RI(x[1][2]); RI(Length(x[0]));' + #10 + 'end.', '9,0');
   T('SetLength nested shrink', 'var x: array of array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 2); SetLength(x[1], 3); SetLength(x, 1); RI(Length(x));' + #10 + 'end.', '1');
@@ -1544,6 +1561,9 @@ begin
   T('SetLength array negative', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 2); try SetLength(x, -1); except RN(''caught''); end; RI(Length(x));' + #10 + 'end.', 'caught,2');
   T('SetLength array negative uncaught', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, -1);' + #10 + 'end.', '#R:erException');
   T('SetLength array past Longint size', 'var x: array of Int64;' + #10 + 'begin' + #10 + 'try SetLength(x, 2147483647); except RN(''caught''); end;' + #10 + 'end.', 'caught');
+end;
+procedure GenSec_rt_builtin_40;
+begin
   T('SetLength array past Longint size uncaught', 'var x: array of Int64;' + #10 + 'begin' + #10 + 'SetLength(x, 2147483647);' + #10 + 'end.', '#R:erException');
   T('assign array shares', 'var x, y: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 1); x[0] := 1; y := x; y[0] := 2; RI(x[0]);' + #10 + 'end.', '2');
   T('assign array onto itself', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 1); x[0] := 1; x := x; RI(x[0]);' + #10 + 'end.', '1');
@@ -1596,4 +1616,5 @@ begin
   {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_37;{$ENDIF}
   {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_38;{$ENDIF}
   {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_39;{$ENDIF}
+  GenSec_rt_builtin_40;
 end;

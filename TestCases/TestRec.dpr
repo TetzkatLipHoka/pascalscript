@@ -52,7 +52,7 @@ begin
   if Name = 'SYSTEM' then
   begin
     // PascalScript records are always packed; the parser has no 'packed' keyword
-    Sender.AddTypeS('TAnsiRec', 'record A: AnsiChar; N: Integer; Buf: array[0..7] of AnsiChar; S: AnsiString; end;');
+    Sender.AddTypeS('TAnsiRec', 'packed record A: AnsiChar; N: Integer; Buf: array[0..7] of AnsiChar; S: AnsiString; end;');
     Sender.AddTypeS('TSysCharSet', 'set of AnsiChar');
     Sender.AddDelphiFunction('procedure Check(b: Boolean; const msg: string)');
     Sender.AddDelphiFunction('procedure FillRec(var r: TAnsiRec)');

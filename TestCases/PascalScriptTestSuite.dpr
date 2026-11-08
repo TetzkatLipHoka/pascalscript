@@ -1575,7 +1575,7 @@ begin
   if Name = 'SYSTEM' then
   begin
     AddCommonDecls(Sender);
-    Sender.AddTypeS('TNeutralRec', 'record N: Integer; D: Double; S: string; end;');
+    Sender.AddTypeS('TNeutralRec', 'packed record N: Integer; D: Double; S: string; end;');
     Sender.AddDelphiFunction('procedure FillNRec(var r: TNeutralRec)');
     Sender.AddDelphiFunction('function CheckNRec(const r: TNeutralRec): Boolean');
     Result := True;
@@ -1590,7 +1590,7 @@ begin
   begin
     AddCommonDecls(Sender);
     Sender.AddTypeS('TAnsiRec',
-      'record A: AnsiChar; N: Integer; Buf: array[0..7] of AnsiChar; S: AnsiString; end;');
+      'packed record A: AnsiChar; N: Integer; Buf: array[0..7] of AnsiChar; S: AnsiString; end;');
     Sender.AddTypeS('TSysCharSet', 'set of AnsiChar');
     Sender.AddDelphiFunction('procedure FillARec(var r: TAnsiRec)');
     Sender.AddDelphiFunction('function CheckARec(const r: TAnsiRec): Boolean');
@@ -1724,7 +1724,7 @@ begin
   if Name = 'SYSTEM' then
   begin
     AddCommonDecls(Sender);
-    Sender.AddTypeS('TPRec', 'record A: PAnsiChar; W: PWideChar; end;');
+    Sender.AddTypeS('TPRec', 'packed record A: PAnsiChar; W: PWideChar; end;');
     Sender.AddDelphiFunction('procedure PrimeBufs');
     Sender.AddDelphiFunction('procedure TrashBufs');
     Sender.AddDelphiFunction('function GetPW: PWideChar');

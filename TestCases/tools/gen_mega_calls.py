@@ -285,12 +285,17 @@ def define_composites():
                # with managed fields
                ('rms', 's'), ('rmsb', 'sb'), ('rmbs', 'bs'), ('rmsi', 'si'), ('rmsss', 'sss'), ('rmsiii', 'siii'), ('rma', 'a'), ('rmw', 'W'), ('rmv', 'v'),
                # P-Chars: a var parameter borrows their ownership, a result copies them
-               ('rp', 'p'), ('rq', 'q'), ('rr', 'r'), ('rpi', 'pi')]
+               ('rp', 'p'), ('rq', 'q'), ('rr', 'r'), ('rpi', 'pi'),
+               # aligned on both sides, as Delphi lays out a record that is not packed: gaps inside and at the end
+               ('rab', 'bi'), ('rabd', 'bd'), ('raib', 'ib'), ('rawb', 'wb'), ('rabs', 'bs')]
     for key, kinds in records:
         accessors = [(f'.f{i}', k) for i, k in enumerate(kinds)]
         fields_s = ' '.join(f'f{i}: {FIELD[k][0]};' for i, k in enumerate(kinds))
         name = 'TCaRc' + key
-        t.append(composite(key, name, f'record {fields_s} end', f'packed record {fields_s} end', accessors))
+        rec = 'record' if key in ALIGNED else 'packed record'
+        t.append(composite(key, name, f'{rec} {fields_s} end', f'{rec} {fields_s} end', accessors))
+        if key in ALIGNED:
+            t[-1].guard = ['!CA_FPC64']  # Free Pascal x86_64 has its limit of routines, see Out.write
     arrays = [('a1', 'b', 1), ('a2', 'b', 2), ('a3', 'b', 3), ('a4', 'b', 4), ('a5', 'b', 5), ('a8', 'b', 8), ('a16', 'b', 16), ('aw2', 'w', 2),
               ('ai1', 'i', 1), ('ai2', 'i', 2), ('ai4', 'i', 4), ('ad1', 'd', 1), ('af1', 'f', 1),
               ('ams1', 's', 1), ('ams2', 's', 2), ('ama1', 'a', 1), ('amv1', 'v', 1), ('ap2', 'p', 2), ('aq2', 'q', 2), ('ar2', 'r', 2)]
@@ -303,10 +308,10 @@ def define_composites():
     # a record holding a record and an array, as the field-wise copy and the borrow walk them
     inner = 'TCaRcr5'
     rdeps = [x for x in next(y for y in t if y.key == 'r5').hooks]
-    d = f'record n: {inner}; x: Byte; end'
+    d = f'packed record n: {inner}; x: Byte; end'
     hook_deps = rdeps
     t.append(composite('rnest', 'TCaRnest', d, f'packed record n: {inner}; x: Byte; end', [('.n.f0', 'i'), ('.n.f1', 'b'), ('.x', 'b')], deps=hook_deps))
-    d = 'record b: Byte; a: TCaAra3; p: TCaArap2; end'
+    d = 'packed record b: Byte; a: TCaAra3; p: TCaArap2; end'
     adeps = next(y for y in t if y.key == 'a3').hooks + next(y for y in t if y.key == 'ap2').hooks
     d2 = 'packed record b: Byte; a: TCaAra3; p: TCaArap2; end'
     t.append(composite('rarr', 'TCaRarr', d, d2, [('.b', 'b'), ('.a[0]', 'b'), ('.a[1]', 'b'), ('.a[2]', 'b'), ('.p[0]', 'p'), ('.p[1]', 'p')], deps=adeps))
@@ -558,11 +563,12 @@ SYMBOLS = {}    # frozenset of tags: number
 REASONS = {}    # reason: number
 SEEN_UNEXPLAINED = []
 
-ALLREC = ('r1|r2|r3|r4|r4w|r4i|rf4|r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rarr|rpi|rms|rma|rmw|rp|rq|rr|rmsb|rmbs|rmsi|rmsss|rmsiii|rmv|'
+ALIGNED = ('rab', 'rabd', 'raib', 'rawb', 'rabs')
+ALLREC = ('r1|r2|r3|r4|r4w|r4i|rf4|r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rarr|rpi|rms|rma|rmw|rp|rq|rr|rmsb|rmbs|rmsi|rmsss|rmsiii|rmv|rab|rabd|raib|rawb|rabs|'
           'a1|a2|a3|a4|a5|a8|a16|aw2|ai1|ai2|ai4|ad1|af1|ams1|ams2|ama1|amv1|ap2|aq2|ar2')
 PCH = 'pchr|pach|pwch|rp|rq|rr|rpi|rarr|ap2|aq2|ar2'
-MGD_B = 'rmsb|rmbs|rmsi|rmsss|rmsiii|rmv|ams2|amv1'
-UNM_B = 'r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rarr|rpi|a5|a8|a16|ai2|ai4|ad1|ap2|aq2|ar2'
+MGD_B = 'rmsb|rmbs|rmsi|rmsss|rmsiii|rmv|rabs|ams2|amv1'
+UNM_B = 'r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rarr|rpi|rab|rabd|raib|a5|a8|a16|ai2|ai4|ad1|ap2|aq2|ar2'
 UNICODE_D = RTTI | {'D2009', '12.3c-32', '12.3c-64'}
 CLASSIC = CL32D | CL64D | FPC32 | FPC64
 REGFORM = r'(?:^(?:free|dm|cm)\.reg\.|^(?:method|virtual|dynamic|abstract|mixm|rndm)\.|^iface\..*\.reg$)'
@@ -672,8 +678,8 @@ def reason_of(name, tag):
 # Known failures that write through a wrong pointer or leave the stack wrong: measured to bring the program down on some
 # compilers, by chance not on others. They are left out wherever they fail, or a plain run could end in them.
 HAZARD = [(r'\.(r3|a3)\.(val|const)(\.|$)|^prop\.\w+\.(r3|a3)$', RTTI32),
-          (r'\.(rmsb|rmbs|rmsi|rmsss|rmsiii|rmv)\.val(\.|$)', RTTI32 | CL32D | FPC32),
-          (r'\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr)\.const(\.|$)', RTTI32 | CL32D | FPC32),
+          (r'\.(rmsb|rmbs|rmsi|rmsss|rmsiii|rmv|rabs)\.val(\.|$)', RTTI32 | CL32D | FPC32),
+          (r'\.(r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rpi|rarr|rab|rabd|raib)\.const(\.|$)', RTTI32 | CL32D | FPC32),
           (r'\.(r3|rms|rma|rmw|a1|a2|a4|af1|ai1|aw2|ama1|ams1)\.ret\.p\d', CL32D | FPC32),
           (r'^(event|named)\.(rma|ama1)\.ret', ANY)]
 

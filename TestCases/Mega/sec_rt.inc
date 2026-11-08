@@ -142,7 +142,7 @@ begin
     RtTU8: Result := RtTy(btU8);
     RtTStr: Result := RtTy(btString);
     RtTPtr: Result := RtTy(btPointer);
-    RtTRec: Result := RtB(btRecord) + RtL(2) + RtL(RtTInt) + RtL(RtTU8) + RtL(0);
+    RtTRec: Result := RtB(btRecord) + RtL(2) + RtL(RtTInt) + RtL(RtTU8) + RtL(1) + RtL(0);
     RtTArr: Result := RtB(btArray) + RtL(RtTInt) + RtL(0);
     RtTStat: Result := RtB(btStaticArray) + RtL(RtTInt) + RtL(2) + RtL(0) + RtL(0);
     RtTSet: Result := RtB(btSet) + RtL(16) + RtL(0);
@@ -167,9 +167,9 @@ begin
     RtTPWCh: Result := RtTy(btPWideChar);
     RtTWCh: Result := RtTy(btWideChar);
     RtTACh: Result := RtTy(btAnsiChar);
-    RtTRecS: Result := RtB(btRecord) + RtL(1) + RtL(RtTStr) + RtL(0);
+    RtTRecS: Result := RtB(btRecord) + RtL(1) + RtL(RtTStr) + RtL(1) + RtL(0);
     RtTArrS: Result := RtB(btArray) + RtL(RtTStr) + RtL(0);
-    RtTRecP: Result := RtB(btRecord) + RtL(1) + RtL(RtTPtr) + RtL(0);
+    RtTRecP: Result := RtB(btRecord) + RtL(1) + RtL(RtTPtr) + RtL(1) + RtL(0);
     RtTClass: Result := RtB(btClass) + RtName('TX') + RtL(0);
     RtTStatP: Result := RtB(btStaticArray) + RtL(RtTPtr) + RtL(2) + RtL(0) + RtL(0);
     RtTIntf: Result := RtB(btInterface) + RtL(1) + RtL(1) + RtL(1) + RtL(1) + RtL(0);

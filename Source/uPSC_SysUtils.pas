@@ -140,7 +140,7 @@ begin
 
   S.AddTypeS( 'TFloatValue', '(fvExtended, fvCurrency)' );
   S.AddTypeS( 'TFloatFormat', '(ffGeneral, ffExponent, ffFixed, ffNumber, ffCurrency)' );
-  S.AddTypeS( 'TFloatRec', 'record Exponent: Smallint; Negative: Boolean; Digits: array[0..20] of Byte; end;' );
+  S.AddTypeS( 'TFloatRec', 'packed record Exponent: Smallint; Negative: Boolean; Digits: array[0..20] of Byte; end;' );
   S.AddTypeS( 'TTimeStamp', 'record Time: Integer; Date: Integer; end;' );
   S.AddTypeS( 'TMbcsByteType', '(mbSingleByte, mbLeadByte, mbTrailByte)' );
   S.AddTypeS( 'TBytes', 'Array of Byte' );
@@ -151,7 +151,8 @@ begin
 
   S.AddTypeCopyN( 'HMODULE', 'THandle' );
 
-  t := '{packed }record dwFileAttributes: Integer; ftCreationTime: Int64; ftLastAccessTime: Int64; ftLastWriteTime: Int64; nFileSizeHigh: Integer; nFileSizeLow: Integer; dwReserved0: Integer; dwReserved1: Integer; cFileName: array[0..259] of Char; ' + 'cAlternateFileName: array[0..13] of Char; end;';
+  { packed: Windows declares the times as FILETIME, two DWORDs on 4, not an Int64 on 8 }
+  t := 'packed record dwFileAttributes: Integer; ftCreationTime: Int64; ftLastAccessTime: Int64; ftLastWriteTime: Int64; nFileSizeHigh: Integer; nFileSizeLow: Integer; dwReserved0: Integer; dwReserved1: Integer; cFileName: array[0..259] of Char; ' + 'cAlternateFileName: array[0..13] of Char; end;';
   S.AddTypeS( 'TWin32FindData', t );
 
   {$IFDEF FPC}

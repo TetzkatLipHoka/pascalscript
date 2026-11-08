@@ -246,11 +246,16 @@ type
   private
     FFieldTypes: TPSList;
     FRealFieldOffsets: TPSList;
+    FAlign: Cardinal;
   public
 
     property FieldTypes: TPSList read FFieldTypes;
 
     property RealFieldOffsets: TPSList read FRealFieldOffsets;
+
+    { the alignment the record has as a field and rounds its size to: its
+      largest field's, as Delphi aligns it; 1 for a packed record }
+    property Align: Cardinal read FAlign;
 
     procedure CalcSize; override;
 
@@ -2794,11 +2799,69 @@ begin
   inherited;
   FrealSize := TPSTypeRec(FFieldTypes[FFieldTypes.Count-1]).RealSize +
     IPointer(RealFieldOffsets[RealFieldOffsets.Count -1]);
+  FrealSize := (FrealSize + FAlign - 1) div FAlign * FAlign;
+end;
+
+{ The alignment the compiler that built this unit gives a field of each type
+  in a record: the offset of v behind a Byte, measured, not assumed. Delphi
+  aligns a set on 1 and an Extended on 8, Free Pascal a set on up to 8 and an
+  Extended of Win32 on 16 }
+type
+  TPSAlignWord = record c: Byte; v: Word; end;
+  TPSAlignLong = record c: Byte; v: Longint; end;
+  TPSAlignInt64 = record c: Byte; v: Int64; end;
+  TPSAlignSingle = record c: Byte; v: Single; end;
+  TPSAlignDouble = record c: Byte; v: Double; end;
+  TPSAlignExtended = record c: Byte; v: Extended; end;
+  TPSAlignCurrency = record c: Byte; v: Currency; end;
+  TPSAlignPointer = record c: Byte; v: Pointer; end;
+  TPSAlignVariant = record c: Byte; v: Variant; end;
+  TPSAlignSet2 = record c: Byte; v: set of 0..15; end;
+  TPSAlignSet3 = record c: Byte; v: set of 0..23; end;
+  TPSAlignSet4 = record c: Byte; v: set of 0..31; end;
+  TPSAlignSetN = record c: Byte; v: set of 0..39; end;
+
+function PSFieldAlign(aType: TPSTypeRec): Cardinal;
+var
+  lSize: Longint;
+begin
+  case aType.BaseType of
+    btU16, btS16{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}: Result := IPointer(@TPSAlignWord(nil^).v);
+    btU32, btS32: Result := IPointer(@TPSAlignLong(nil^).v);
+    {$IFNDEF PS_NOINT64}btS64: Result := IPointer(@TPSAlignInt64(nil^).v);{$ENDIF}
+    {$IFNDEF PS_NOUINT64}btU64: Result := IPointer(@TPSAlignInt64(nil^).v);{$ENDIF}
+    btSingle: Result := IPointer(@TPSAlignSingle(nil^).v);
+    btDouble: Result := IPointer(@TPSAlignDouble(nil^).v);
+    btExtended: Result := IPointer(@TPSAlignExtended(nil^).v);
+    btCurrency: Result := IPointer(@TPSAlignCurrency(nil^).v);
+    btVariant: Result := IPointer(@TPSAlignVariant(nil^).v);
+    btChar: if SizeOf(TbtChar) = 1 then Result := 1 else Result := IPointer(@TPSAlignWord(nil^).v);
+    btRecord: Result := TPSTypeRec_Record(aType).Align;
+    btStaticArray: Result := PSFieldAlign(TPSTypeRec_StaticArray(aType).ArrayType);
+    btSet:
+      begin
+        lSize := TPSTypeRec_Set(aType).aByteSize;
+        case lSize of
+          1: Result := 1;
+          2: Result := IPointer(@TPSAlignSet2(nil^).v);
+          3: Result := IPointer(@TPSAlignSet3(nil^).v);
+          4: Result := IPointer(@TPSAlignSet4(nil^).v);
+        else
+          Result := IPointer(@TPSAlignSetN(nil^).v);
+        end;
+      end;
+    btU8, btS8, btAnsiChar: Result := 1;
+  else
+    { strings, P-chars, classes, interfaces, dynamic arrays, and the slots
+      of a pointer and a procedural value: pointers }
+    Result := IPointer(@TPSAlignPointer(nil^).v);
+  end;
 end;
 
 constructor TPSTypeRec_Record.Create(Owner: TPSExec);
 begin
   inherited Create(Owner);
+  FAlign := 1;
   FRealFieldOffsets := TPSList.Create;
   FFieldTypes := TPSList.Create;
 end;
@@ -2855,12 +2918,11 @@ begin
     btReturnAddress:; // there is no point in initializing a return address
     btRecord:
       begin
+        { the gaps too: a comparison of records compares all their bytes }
+        FillChar(p^, aType.RealSize, 0);
         for i := 0 to TPSTypeRec_Record(aType).FFieldTypes.Count -1 do
-        begin
-          t := TPSTypeRec_Record(aType).FieldTypes[i];
-          InitializeVariant(P, t);
-          p := Pointer(IPointer(p) + t.FrealSize);
-        end;
+          InitializeVariant(Pointer(IPointer(p) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])),
+            TPSTypeRec_Record(aType).FieldTypes[i]);
       end;
     btStaticArray:
       begin
@@ -3042,8 +3104,7 @@ begin
         begin
           t := TPSTypeRec_Record(aType).FieldTypes[i];
           if t.BaseType in NeedFinalization then
-            FinalizeVariant(p, t);
-          p := Pointer(IPointer(p) + t.FrealSize);
+            FinalizeVariant(Pointer(IPointer(p) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])), t);
         end;
       end;
     btStaticArray:
@@ -3911,27 +3972,31 @@ var
     l2, l: Longint;
     d: Cardinal;
 
-    { the sum of a record's field sizes, which the Longint offsets below wrap }
-    function RecordSize(Dta: TPSTypeRec_Record): Int64;
+    { The fields' offsets: each on its type's alignment, as Delphi lays out a
+      record, or one after the other for a packed one (aPacked) and for every
+      record of bytecode before build 24. False when the record outgrows a
+      Longint, whose offsets would wrap }
+    function resolve(Dta: TPSTypeRec_Record; aPacked: Boolean): Boolean;
     var
+      offs: Int64;
       l: Longint;
-    begin
-      Result := 0;
-      for l := 0 to Dta.FieldTypes.Count -1 do
-        Result := Result + TPSTypeRec(Dta.FieldTypes[l]).RealSize;
-    end;
-
-    function resolve(Dta: TPSTypeRec_Record): Boolean;
-    var
-      offs, l: Longint;
+      a: Cardinal;
     begin
       offs := 0;
+      Dta.FAlign := 1;
       for l := 0 to Dta.FieldTypes.Count -1 do
       begin
-        Dta.RealFieldOffsets.Add(Pointer(offs));
+        if aPacked then
+          a := 1
+        else
+          a := PSFieldAlign(TPSTypeRec(Dta.FieldTypes[l]));
+        if a > Dta.FAlign then
+          Dta.FAlign := a;
+        offs := (offs + a - 1) div a * a;
+        Dta.RealFieldOffsets.Add(Pointer(IPointer(offs)));
         offs := offs + TPSTypeRec(Dta.FieldTypes[l]).RealSize;
       end;
-      Result := True;
+      Result := (offs + Dta.FAlign - 1) div Dta.FAlign * Dta.FAlign <= High(Longint);
     end;
   begin
     LoadTypes := True;
@@ -4132,7 +4197,16 @@ var
               TPSTypeRec_Record(curR).FFieldTypes.Add(FTypes[l2]);
               Dec(D);
             end;
-            if not resolve(TPSTypeRec_Record(curr)) then
+            { since build 24 the layout: 0 aligned, 1 packed }
+            d := 1;
+            if (HDR.PSBuildNo >= 24) and not Read(d, 4) then
+            begin
+              curr.Free;
+              cmd_err(erUnexpectedEof);
+              LoadTypes := false;
+              exit;
+            end;
+            if (d > 1) or not resolve(TPSTypeRec_Record(curr), d = 1) then
             begin
               curr.Free;
               cmd_err(erInvalidType);
@@ -4176,11 +4250,10 @@ var
         Curr.ExportNameHash := MakeHash(Curr.ExportName);
       end;
       curr.CalcSize;
-      { a static array whose size a Longint cannot hold got a wrapped size, which every allocation then trusted }
-      if ((curr is TPSTypeRec_StaticArray) and (Int64(TPSTypeRec_StaticArray(curr).ArrayType.RealSize) *
-        TPSTypeRec_StaticArray(curr).Size > High(Longint))) or
-        { so did a record whose fields' sizes sum past it }
-        ((curr is TPSTypeRec_Record) and (RecordSize(TPSTypeRec_Record(curr)) > High(Longint))) then
+      { a static array whose size a Longint cannot hold got a wrapped size, which every allocation then trusted;
+        resolve refuses such a record }
+      if (curr is TPSTypeRec_StaticArray) and (Int64(TPSTypeRec_StaticArray(curr).ArrayType.RealSize) *
+        TPSTypeRec_StaticArray(curr).Size > High(Longint)) then
       begin
         cmd_err(erInvalidType);
         LoadTypes := False;

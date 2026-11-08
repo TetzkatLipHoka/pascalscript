@@ -41,7 +41,7 @@ type
     Inner: TInner;
     Arr: TIntArr;
   end;
-  TBad = record // nicht packed: Padding zwischen B und D
+  TBad = record // nicht packed: Padding zwischen B und D, seit Bytecode-Build 24 so ausgerichtet wie hier
     B: Byte;
     D: Double;
   end;
@@ -68,6 +68,12 @@ begin
   SetLength(r.Arr, 2);
   r.Arr[0] := 8;
   r.Arr[1] := 9;
+end;
+
+procedure FillBad(var r: TBad);
+begin
+  r.B := 7;
+  r.D := 1.5;
 end;
 
 procedure Check(b: Boolean; const msg: TbtString);
@@ -117,6 +123,7 @@ begin
         GAnonRejected := True;
     end;
     Sender.AddDelphiFunction('procedure FillFull(var r: TFull)');
+    Sender.AddDelphiFunction('procedure FillBad(var r: TBad)');
     Result := True;
   end
   else
@@ -147,6 +154,7 @@ const
     '  v: TMyVar;'#13#10 +
     '  ev: TMyEvent;'#13#10 +
     '  r: TFull;'#13#10 +
+    '  b: TBad;'#13#10 +
     '  s: string;'#13#10 +
     'begin'#13#10 +
     '  f := frBanana;'#13#10 +
@@ -187,6 +195,8 @@ const
     '  Check(r.S = ''txt'', ''tkRecord: string field'');'#13#10 +
     '  Check((r.Inner.X = 11) and (r.Inner.Y = 22), ''tkRecord: nested record (rekursiv)'');'#13#10 +
     '  Check(r.Arr[0] + r.Arr[1] = 17, ''tkRecord: dynarray field'');'#13#10 +
+    '  FillBad(b);'#13#10 +
+    '  Check((b.B = 7) and (b.D = 1.5) and (SizeOf(b) = 16), ''tkRecord mit Luecke: Delphis Offsets und Groesse'');'#13#10 +
     'end.';
 
 var
@@ -214,6 +224,7 @@ begin
   try
     Exec.RegisterDelphiFunction(@Check, 'CHECK', cdRegister);
     Exec.RegisterDelphiFunction(@FillFull, 'FILLFULL', cdRegister);
+    Exec.RegisterDelphiFunction(@FillBad, 'FILLBAD', cdRegister);
     if not Exec.LoadData(Data) then
     begin
       WriteLn('LOAD ERROR: ', TIFErrorToString(Exec.ExceptionCode, Exec.ExceptionString));
@@ -231,6 +242,6 @@ begin
   finally
     Exec.Free;
   end;
-  Check(GBadRejected, 'nicht-packed Record via RTTI abgelehnt');
+  Check(not GBadRejected, 'Record mit Luecken via RTTI angenommen');
   Check(GAnonRejected, 'anonymer Feldtyp via RTTI abgelehnt (klare Meldung)');
 end.

@@ -136,6 +136,37 @@ begin
   P(Name, RtLoadRun, Want);
 end;
 
+{ the layout the loader gives the last type of the image, a record: the offset of each field, then its size }
+procedure RtLayoutRun;
+var
+  E: TPSExec;
+  R: TPSTypeRec_Record;
+  i: Integer;
+  s: string;
+begin
+  E := TPSExec.Create;
+  try
+    if not E.LoadData(GRtImage) then
+      RN('refused')
+    else
+    begin
+      R := TPSTypeRec_Record(E.GetTypeNo(E.GetTypeCount - 1));
+      s := '';
+      for i := 0 to R.RealFieldOffsets.Count - 1 do
+        s := s + IntToStr(IPointer(R.RealFieldOffsets[i])) + ' ';
+      RN(s + '/ ' + IntToStr(R.RealSize));
+    end;
+  finally
+    E.Free;
+  end;
+end;
+
+procedure RtLayout(const Name: string; const Image: TbtAnsiString; const Want: string);
+begin
+  GRtImage := Image;
+  P(Name, RtLayoutRun, Want);
+end;
+
 { a header with this type table and nothing else }
 function RtOneType(const T: TbtAnsiString): TbtAnsiString;
 begin
@@ -315,7 +346,7 @@ begin
   RtLoad('array element past', RtTwoTypes(RtTy(btS32), RtB(btArray) + RtL(1)), 'ErTypeMismatch');
   RtLoad('array of itself', RtOneType(RtB(btArray) + RtL(0)), 'ErTypeMismatch');
   { a record }
-  RtLoad('record', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(2) + RtL(0) + RtL(0) + RtL(0)), 'ok');
+  RtLoad('record', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(2) + RtL(0) + RtL(0) + RtL(1) + RtL(0)), 'ok');
   RtLoad('record of no fields', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(0)), 'erUnexpectedEof');
   RtLoad('record count cut', RtTwoTypes(RtTy(btS32), RtB(btRecord) + 'x'), 'erUnexpectedEof');
   RtLoad('record field cut', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(1) + 'x'), 'erUnexpectedEof');
@@ -323,13 +354,31 @@ begin
   RtLoad('record field past', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(1) + RtL(1)), 'ErOutOfRange');
   RtLoad('record field all bits', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(1) + RtL($FFFFFFFF)), 'ErOutOfRange');
   RtLoad('record of itself', RtOneType(RtB(btRecord) + RtL(1) + RtL(0)), 'ErOutOfRange');
+  { the layout since build 24: 0 aligned, 1 packed, nothing else }
+  RtLoad('record layout 2', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(1) + RtL(0) + RtL(2) + RtL(0)), 'erInvalidType');
+  RtLoad('record layout all bits', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(1) + RtL(0) + RtL($FFFFFFFF) + RtL(0)), 'erInvalidType');
+  RtLoad('record layout cut', RtTwoTypes(RtTy(btS32), RtB(btRecord) + RtL(1) + RtL(0) + 'x'), 'erUnexpectedEof');
+  { types 0 and 1: a Byte and a Longint }
+  RtLayout('layout aligned', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btU8) + RtTy(btS32) +
+    RtB(btRecord) + RtL(2) + RtL(0) + RtL(1) + RtL(0) + RtL(0), '0 4 / 8');
+  RtLayout('layout packed', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btU8) + RtTy(btS32) +
+    RtB(btRecord) + RtL(2) + RtL(0) + RtL(1) + RtL(1) + RtL(0), '0 1 / 5');
+  RtLayout('layout with a gap at the end', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btU8) + RtTy(btS32) +
+    RtB(btRecord) + RtL(2) + RtL(1) + RtL(0) + RtL(0) + RtL(0), '0 4 / 8');
+  RtLayout('layout of an aligned record in one', RtHdr(4, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btU8) + RtTy(btS32) +
+    RtB(btRecord) + RtL(2) + RtL(0) + RtL(1) + RtL(0) + RtL(0) + RtB(btRecord) + RtL(2) + RtL(0) + RtL(2) + RtL(0) + RtL(0), '0 4 / 12');
+  RtLayout('layout of a packed record in one', RtHdr(4, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btU8) + RtTy(btS32) +
+    RtB(btRecord) + RtL(2) + RtL(0) + RtL(1) + RtL(1) + RtL(0) + RtB(btRecord) + RtL(2) + RtL(0) + RtL(2) + RtL(0) + RtL(0), '0 1 / 6');
+  { bytecode before build 24 has no layout: its records are packed, as that compiler laid them out }
+  RtLayout('layout of build 23', RtHdr(3, 0, 0, InvalidVal, 23) + RtTy(btU8) + RtTy(btS32) +
+    RtB(btRecord) + RtL(2) + RtL(0) + RtL(1) + RtL(0), '0 1 / 5');
   lBig := RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS64) +
     RtB(btStaticArray) + RtL(0) + RtL($0FFFFFFF) + RtL(0) + RtL(0) +
-    RtB(btRecord) + RtL(2) + RtL(1) + RtL(1) + RtL(0);
+    RtB(btRecord) + RtL(2) + RtL(1) + RtL(1) + RtL(1) + RtL(0);
   RtLoad('record too large for a Longint', lBig, 'erInvalidType');
   { what it says of its own record }
-  RtLoad('a record of a record', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) + RtB(btRecord) + RtL(1) + RtL(0) + RtL(0) +
-    RtB(btRecord) + RtL(1) + RtL(1) + RtL(0), 'ok');
+  RtLoad('a record of a record', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) + RtB(btRecord) + RtL(1) + RtL(0) + RtL(1) + RtL(0) +
+    RtB(btRecord) + RtL(1) + RtL(1) + RtL(1) + RtL(0), 'ok');
 end;
 
 { ---- attributes on a type }
@@ -419,9 +468,9 @@ begin
   if DirtyHeapOn then
   {$ENDIF}
   RtLoad('attribute of a record of that record', RtHdr(2, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) +
-    RtB(btRecord) + RtL(1) + RtL(0) + RtL(1) + RtName('AT') + RtL(1) + RtL(1), 'erInvalidType');
+    RtB(btRecord) + RtL(1) + RtL(0) + RtL(1) + RtL(1) + RtName('AT') + RtL(1) + RtL(1), 'erInvalidType');
   RtLoad('attribute of a type no attribute has', RtAttrVal(btVariant, '', ''), 'erInvalidType');
-  RtLoad('attribute of a record', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) + RtB(btRecord) + RtL(1) + RtL(0) + RtL(0) +
+  RtLoad('attribute of a record', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) + RtB(btRecord) + RtL(1) + RtL(0) + RtL(1) + RtL(0) +
     RtAttrType(RtL(1), 1), 'erInvalidType');
   RtLoad('attribute of an array', RtHdr(3, 0, 0, InvalidVal, PSCurrentBuildNo) + RtTy(btS32) + RtB(btArray) + RtL(0) + RtL(0) +
     RtAttrType(RtL(1), 1), 'erInvalidType');
