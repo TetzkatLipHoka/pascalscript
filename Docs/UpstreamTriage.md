@@ -41,15 +41,18 @@ Erster Lauf dieses Baums unter Linux. Weder die Library noch die MegaSuite baute
 | c868d56 | `_FpuRestore` in `uPSCompiler` las seinen Parameter aus `ECX` (Win64) statt aus `RDI` (System V): AV im Compiler bei `s := 1.5`, sonst entmaskierte FPU-Exceptions (ErMathError, „Out Of Range“) |
 | 7b65cee | Die Call-Matrix deklarierte `safecall` mit offenen Arrays, das FPC außerhalb von Windows ablehnt: neue Wache `CA_FPCUNIX` im Generator |
 
-Gemessen mit `TestCases/tools/linux_subset.sh` (Call-Matrix und `upstream`): vor d149e88 und den Fixes 6735 Tests, **1816 FAIL**; danach 8704 Tests (1971 neue, weil der Handler jetzt da ist), **329 FAIL**: 1593 behoben, keiner gebrochen, 1907 der neuen grün. Was bleibt:
+Gemessen mit `TestCases/tools/linux_subset.sh` (Call-Matrix und `upstream`): vor d149e88 und den Fixes 6735 Tests, **1816 FAIL**; danach 8704 Tests (1971 neue, weil der Handler jetzt da ist), **329 FAIL**: 1593 behoben, keiner gebrochen, 1907 der neuen grün. Unter Windows ändert keiner dieser Commits etwas: Alles Neue hängt an „FPC und nicht `MSWINDOWS`“ bzw. an `sysv_methods_handler`.
 
-- **Extended:** Scripts mit Extended-Parametern scheitern schon beim Laden (`erOutOfGlobalVarsRange`), vor und nach den Fixes gleich. Das liegt am Bytecode für das 10-Byte-Extended unter Linux, nicht an den Aufrufen. Rund 150 Tests.
-- **Records der Klasse MEMORY als Wert** (gepackt mit unausgerichtetem Feld, oder über 16 Byte): gehen über Zeiger, wie ein const-Parameter; der Wert-Fall braucht das const-Flag (Block B).
-- **Method als Ergebnis einer nativen Routine** (`calls.*.mets.ret`): nicht umgesetzt, im PR auch nicht.
-- **Interface-Methoden** kompilieren nicht (Issue #121, siehe dort).
-- **Die volle MegaSuite** baut unter Linux nicht: interner Fehler 2012101204 bzw. Linkfehler, sobald `gen_ops_arith.inc` dazukommt (per Halbierung eingegrenzt, Ursache offen). Alle `sec_*` mit den ersten 16 Tabellen bauen.
+Stand nach Block B und dem Linux-Schritt (2026-11-08): **die volle MegaSuite läuft unter Linux grün**, 50523 Tests, 0 FAIL, 276 known, 0 XPASS, 0 Leaks; die 5 Abbrüche sind die bekannten `ops_variant.vv … / empty` (RTE 200) wie auf FPC Win32. Was dazu nötig war:
 
-Unter Windows ändert keiner dieser Commits etwas: Alles Neue hängt an „FPC und nicht `MSWINDOWS`“ bzw. an `sysv_methods_handler`.
+- **Build:** Das Objekt der vollen Suite hat rund 129000 Sektionen, mehr als der interne ELF-Schreiber von FPC 3.2.2 zählt (internal error 2012101204): `-Aas`. `cwstring` für WideString. `linux_subset.sh` baut ohne Abschnittsliste die ganze Suite.
+- **Extended:** Der Compiler schrieb Extended-Konstanten auf jedem CPUX64 als Double, die Runtime liest unter Linux 10 Byte. `_FpuMaskAll`/`_FpuRestore` maskieren dort auch die x87.
+- **#121:** `PS_NOIDISPATCH` schaltete `CheckIntf` ganz ab, jetzt nur noch den Variant-Zweig.
+- **Aufrufe (Call-Matrix als eigene Konfiguration `lx64`):** verwaltete Records als Wert nach System V (die Routine kopiert selbst), Klasse MEMORY als Kopie auf dem Stack, `const` per Zeiger, Extended und 16-Byte-Werte auf dem Stack nur auf 8 ausgerichtet (FPC weicht vom ABI ab), Method als Ergebnis in RAX:RDX, WideString im array of const als `vtUnicodeString`. lx64 hat 18 Tests mit Befund, alle in Kategorien, die jede Plattform teilt; vorher 86.
+- **Plattformwerte:** THandle ist ein Longint, `DriveDelim` ein leerer String, eine WideString-Eigenschaft `tkUString`, `GetFileSize` ohne Exception, Byte → WideChar nach Ordinalwert, Zeichenliterale bis `#255` als Byte (UTF-8 als ANSI-Codepage).
+- **Die Suite:** LF als Zeilenumbruch der Libraries, `{$IF SizeOf(Extended) = 8}` statt CPUX64 für die x87-Tests (Linux rechnet Extended auf der x87 wie Win32), IDispatch nur unter Windows, Format-Settings des Orakel-Windows, Temp-Ordner per `GetTempDir`; `libs_survey.py` misst `fpc-lx64` samt nativem Vergleich in WSL.
+
+Bekannt bleibt: Ein P-Char in einem Record- oder Array-Ergebnis eines Script-Events zeigt auf Text, den das Script nach dem Aufruf freigibt (wie auf fpc32, `W_PEV`); unter Linux nennt FPC ein SSE-`0/0` nach einer früheren maskierten Division durch Null `EZeroDivide` (klebende MXCSR-Flags, nativ ebenso).
 
 ## Issues
 
@@ -76,7 +79,7 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 | #136 | PascalScript & Lazarus 1.6 | 2016 | behoben (1, 2), (3) ohne LCL nicht prüfbar | (1) FPC baut, Matrix fpc-w32/w64; (2) `upstream.i136` auf FPC; (3) Script-Ereignis an Steuerelementen auf Delphi: `hostvcl.TScrollBox.OnClick` u. a. | – |
 | #132 | Calling RaiseException in script lead to resource leak | 2016 | behoben | `upstream.i132` ×2, unter `-leaks -dirty` ohne Leck: die Exception wird nach `ExceptionProc` freigegeben | – |
 | #131 | Class property helpers change | 2016 | Feature-Wunsch | Helfer bleiben `procedure(Self; var Value)`; der Generator kann sie erzeugen | – |
-| #121 | assignment expected for call | 2015 | behoben unter Windows, besteht außerhalb | `upstream.i121` (Interface-Methode als Anweisung, Objekt an Interface-Variable), `calls.assign.intf.fromobject`. Unter Linux genau der gemeldete Fehler (`ecAssignmentExpected`), dort known: `PS_NOIDISPATCH`, außerhalb Windows gesetzt, schaltet in `uPSCompiler` die ganze `CheckIntf`-Auflösung ab, nicht nur den IDispatch-Zweig. Fix: nur den Variant-Zweig wachen, die Funktion und neun Aufrufstellen in `uPSCompiler`; wegen der Arbeit nebenan dort nicht gemacht | 65b8ff4 (Marke) |
+| #121 | assignment expected for call | 2015 | behoben | `upstream.i121` (Interface-Methode als Anweisung, Objekt an Interface-Variable), `calls.assign.intf.fromobject`, auf allen Windows-Konfigurationen und unter Linux x86_64. Dort war es genau der gemeldete Fehler (`ecAssignmentExpected`): `PS_NOIDISPATCH`, außerhalb Windows gesetzt, schaltete in `uPSCompiler` die ganze `CheckIntf`-Auflösung ab. Jetzt wacht es nur den Variant-Zweig | 65b8ff4 (Marke), Linux-Schritt |
 | #120 | btClass Return Type not implemented in arm | 2015 | behoben, nur gelesen | `arm.inc`: `btClass` im Result-Fall. `arm.inc` steckt in keinem Standard-Build mehr (FPC-ARM nimmt `InvokeCall.inc`) und wird hier nicht gebaut | c658c9a |
 | #112 | Possible bug with TDateTime type | 2015 | behoben | `upstream.i112` auf allen Windows-Konfigurationen und unter Linux x86_64; dort lieferte er vor c868d56 `NAN,NAN,NAN` | c868d56 |
 | #110 | Add PWideChar type | 2015 | behoben | `upstream.i110 i145`, `ops_types`/`ops_str` mit `PWideChar` (`PS_NATIVESTRINGS`) | – |
