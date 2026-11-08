@@ -1,4 +1,5 @@
-"""Compiles each library unit with FPC on its own and lists all errors. usage: fpcunits.py <source tree> <work dir> [win64]"""
+"""Compiles each library unit with FPC on its own and lists all errors.
+usage: fpcunits.py <source tree> <work dir> [win64] [-d<define> ...], e.g. -dFPC_UNICODE -dPS_NATIVESTRINGS"""
 import os
 import re
 import shutil
@@ -7,6 +8,7 @@ import sys
 
 src, work = sys.argv[1:3]
 extra = ['-Twin64', '-Px86_64'] if 'win64' in sys.argv[3:] else []
+defs = [a for a in sys.argv[3:] if a.startswith('-d')]
 os.makedirs(work, exist_ok=True)
 for f in os.listdir(src):
     if f.endswith(('.pas', '.inc')):
@@ -19,7 +21,7 @@ UNITS = ['uPSUtils', 'uPSCompiler', 'uPSRuntime', 'uPSPreProcessor', 'uPSDebugge
          'uPSC_dll', 'uPSR_dll', 'uPSStdLib']
 total = 0
 for u in UNITS:
-    r = subprocess.run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', '-Se50', '-FU' + o] + extra + [u + '.pas'],
+    r = subprocess.run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', '-Se50', '-FU' + o] + extra + defs + [u + '.pas'],
                        cwd=work, capture_output=True, stdin=subprocess.DEVNULL, timeout=200)
     lines = r.stdout.decode('latin1', 'replace').splitlines()
     errs = [re.sub(r'^.*[\\/]', '', x) for x in lines if re.search(r'Error:|Fatal:', x)

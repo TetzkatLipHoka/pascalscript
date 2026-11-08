@@ -38,6 +38,11 @@
     {$DEFINE PS_FPCSTRINGWORKAROUND}
   {$ifend}
   {$DEFINE DELPHI3UP}
+  { FPC_UNICODE: string is UnicodeString, as from Delphi 2009 on (upstream PR #324) }
+  {$IFDEF FPC_UNICODE}
+    {$DEFINE DELPHI4UP}
+    {$DEFINE DELPHI2009UP}
+  {$ENDIF}
   {$DEFINE DELPHI6UP}
   { fcl-db declares TObjectField, TArrayField, TField.ParentField, TFieldDefs.ParentDef,
     TDataSet.SparseArrays and TFieldDef's child definitions from Free Pascal 3.2.4 on }

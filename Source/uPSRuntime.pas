@@ -13042,7 +13042,8 @@ var
   {$ENDIF}
 begin
   {$IFDEF MSWINDOWS}
-  Handle := FindFirstFile(PChar(FileName), FindData);
+  { Free Pascal's Windows unit stays Ansi under FPC_UNICODE }
+  Handle := FindFirstFile({$IFDEF FPC}PAnsiChar(AnsiString(FileName)){$ELSE}PChar(FileName){$ENDIF}, FindData);
   if Handle <> INVALID_HANDLE_VALUE then begin
     Windows.FindClose(Handle);
     if (FindData.dwFileAttributes and FILE_ATTRIBUTE_DIRECTORY) = 0 then begin
