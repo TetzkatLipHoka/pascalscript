@@ -1020,7 +1020,12 @@ function ParamAsVariable(const Modifier: tbtchar; aType: TPSTypeRec): Boolean;
 
 { empty_methods_handler: the platforms where no native stub carries a call into a script
   method, so MyAllMethodsHandler is empty and ResultAsRegister, which only the stubs use,
-  is not compiled.  Defined here so that this interface can test it. }
+  is not compiled.  Defined here so that this interface can test it.
+  sysv_methods_handler: Free Pascal on x86_64 Unix, where x64sysvhandler.inc is the stub
+  instead (upstream PR #324) }
+{$if defined(fpc) and defined(cpux86_64) and defined(unix)}
+  {$define sysv_methods_handler}
+{$ifend}
 {$ifdef fpc}
   {$if defined(cpupowerpc) or defined(cpuarm) or defined(CPUX64)}
     {$define empty_methods_handler}
@@ -1401,9 +1406,9 @@ const
   RPS_InvalidArray = 'Invalid array';
   RPS_OLEError = 'OLE error %.8x';
   RPS_UnknownProcedure = 'Unknown procedure';
-{$IFDEF FPC}{$IFDEF empty_methods_handler}
+{$IFDEF FPC}{$IFDEF empty_methods_handler}{$IFNDEF sysv_methods_handler}
   RPS_NoNativeMethodsHandler = 'A script method cannot be bound to a native event on this platform';
-{$ENDIF}{$ENDIF}
+{$ENDIF}{$ENDIF}{$ENDIF}
   RPS_NotEnoughParameters = 'Not enough parameters';
   RPS_InvalidParameter = 'Invalid parameter';
   RPS_TooManyParameters = 'Too many parameters';
@@ -13857,9 +13862,9 @@ begin
     Result.Code := nil;
     Result.Data := nil;
   end else begin
-    {$IFDEF FPC}{$IFDEF empty_methods_handler}
+    {$IFDEF FPC}{$IFDEF empty_methods_handler}{$IFNDEF sysv_methods_handler}
     raise Exception.Create(RPS_NoNativeMethodsHandler);
-    {$ENDIF}{$ENDIF}
+    {$ENDIF}{$ENDIF}{$ENDIF}
     Result.Code := @MyAllMethodsHandler;
     Result.Data := GetMethodInfoRec(FSE, No);
   end;
@@ -15984,12 +15989,8 @@ begin
   Result := (Modifier = '%') or (Modifier = '!') or AlwaysAsVariable(aType);
 end;
 
-{$ifdef empty_methods_handler}
-procedure MyAllMethodsHandler;
-begin
-end;
-{$else}
-
+{ the helpers below serve the native stubs, the System V one too }
+{$if not defined(empty_methods_handler) or defined(sysv_methods_handler)}
 
 { Copies a value parameter native code hands a script procedure it calls as a
   method; aCopied turns False when the copy fails (CopyArrayContents takes the
@@ -16079,6 +16080,17 @@ begin
     if aWriteBacks[lIdx] <> nil then
       TMethod(aWriteBacks[lIdx]^) := ProcPtrToMethod(Se, @PPSVariantData(Params[lIdx])^.Data);
 end;
+{$ifend}
+
+{$ifdef empty_methods_handler}
+{$ifdef sysv_methods_handler}
+{$I x64sysvhandler.inc}
+{$else}
+procedure MyAllMethodsHandler;
+begin
+end;
+{$endif}
+{$else}
 
 {$IFNDEF CPU64}
 { Whether a 32-bit native caller passes a method parameter by reference: a var
