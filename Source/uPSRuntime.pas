@@ -1894,9 +1894,10 @@ begin
     {$IFDEF DELPHI6UP}
     {$IFNDEF PS_NOWIDESTRING}
       tkWString: begin Result := MakeWString(GetWideStrProp(Instance, pp)); exit; end;
-    {$IFDEF UNICODE}
+    {$IF defined(UNICODE) or defined(FPC)}
+      { Free Pascal outside Windows gives a WideString this kind too: the two are one type there }
       tkUString: begin Result := MakeWString({$IFDEF DELPHI_TOKYO_UP}GetStrProp{$ELSE}GetUnicodeStrProp{$ENDIF}(Instance, pp)); exit; end;
-    {$ENDIF}
+    {$IFEND}
       {$ENDIF}
     {$ENDIF}
       else begin Result := '[Unknown]'; exit; end;
@@ -5227,7 +5228,7 @@ begin
     if (src = nil) or (aType = nil) then raise Exception.Create(RPS_TypeMismatch);
   end;
   case aType.BaseType of
-    btU8: Result := chr(tbtu8(src^));
+    btU8: Result := tbtWideString(WideChar(tbtu8(src^))); { the ordinal, as every other integer: no code page }
     btS8: Result := tbtWideString(WideChar(Word(tbts8(src^))));
     btU16, btS16: Result := widechar(src^);
     btU32, btS32: Result := tbtWideString(WideChar(Word(tbtU32(Src^))));
@@ -5280,7 +5281,7 @@ begin
     if (src = nil) or (aType = nil) then raise Exception.Create(RPS_TypeMismatch);
   end;
   case aType.BaseType of
-    btU8: Result := chr(tbtu8(src^));
+    btU8: Result := TbtUnicodeString(WideChar(tbtu8(src^))); { the ordinal, as every other integer: no code page }
     btS8: Result := TbtUnicodeString(WideChar(Word(tbts8(src^))));
     btU16, btS16: Result := widechar(src^);
     btU32, btS32: Result := TbtUnicodeString(WideChar(Word(tbtU32(Src^))));
@@ -13179,7 +13180,7 @@ var
   Handle: THandle;
   FindData: TWin32FindData;
   {$ELSE}
-  stm: {Classes.}TFileStream;
+  sr: TSearchRec;
   {$ENDIF}
 begin
   {$IFDEF MSWINDOWS}
@@ -13194,13 +13195,14 @@ begin
   end;
   Result := -1;
   {$ELSE !MSWINDOWS}
-  stm := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
-  try
-    Result := stm.Size;
-  except
-    Result := -1;
+  { as on Windows: -1 for a file that is not there and for a folder, no exception }
+  Result := -1;
+  if SysUtils.FindFirst(FileName, faAnyFile, sr) = 0 then
+  begin
+    if sr.Attr and faDirectory = 0 then
+      Result := sr.Size;
+    SysUtils.FindClose(sr);
   end;
-  stm.Free;
   {$ENDIF !MSWINDOWS}
 end;
 

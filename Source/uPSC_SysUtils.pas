@@ -119,7 +119,11 @@ begin
   S.AddConstant('faAnyFile', faAnyFile);
 
   S.AddConstant('PathDelim', tbtChar( PathDelim ) );
+  {$IFDEF MSWINDOWS}
   S.AddConstant('DriveDelim', tbtChar( DriveDelim ) );
+  {$ELSE}
+  S.AddConstant('DriveDelim', tbtAnsiString( DriveDelim ) ); { an empty string outside Windows, not a character }
+  {$ENDIF}
   S.AddConstant('PathSep', tbtChar( PathSep ) );
 
   {$IF Declared(DefaultTrueBoolStr)}

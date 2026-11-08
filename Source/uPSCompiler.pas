@@ -18185,16 +18185,13 @@ begin
   {$IFDEF CPUX64}
     {$IFNDEF PS_NOUINT64}
     AddTypeCopyN('NativeUInt', 'UInt64');
-    AddTypeCopyN('THandle', 'UInt64');
     AddTypeCopyN('Pointer', 'UInt64');
     {$ELSE}
     {$IFNDEF PS_NOINT64}
     AddTypeCopyN('NativeUInt', 'Int64');
-    AddTypeCopyN('THandle', 'Int64');
     AddTypeCopyN('Pointer', 'Int64');
     {$ELSE}
     AddTypeCopyN('NativeUInt', 'LongWord');
-    AddTypeCopyN('THandle', 'LongWord');
     AddTypeCopyN('Pointer', 'LongWord');
     {$ENDIF PS_NOINT64}
     {$ENDIF PS_NOUINT64}
@@ -18207,9 +18204,13 @@ begin
   {$ELSE}
   AddTypeCopyN('NativeInt', 'LongInt');
   AddTypeCopyN('NativeUInt', 'LongWord');
-  AddTypeCopyN('THandle', 'LongWord');
   AddTypeCopyN('Pointer', 'LongWord');
   {$ENDIF}
+  {$IF defined(FPC) and defined(UNIX)}
+  AddTypeCopyN('THandle', 'LongInt'); { Free Pascal outside Windows: a file descriptor, a Longint }
+  {$ELSE}
+  AddTypeCopyN('THandle', 'NativeUInt');
+  {$IFEND}
 
   AddType('Single', btSingle);
   AddType('Double', btDouble);
