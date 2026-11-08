@@ -344,14 +344,8 @@ begin
   Section('upstream', nil, nil);
   P('i15 period expected through the preprocessor', UpPeriod, 'F,:3:4,F,saved:3:4');
   Section('upstream', UpComp275, UpExec275);
-  {$IFNDEF FPC}
-  K('RegisterVirtualMethod finds only virtual methods: a dynamic one is not in the VMT, LoadData refuses the class');
-  {$ENDIF}
   T('i275 TPersistent.GetNamePath, a dynamic method', 'var P: TPersistent; begin P := TPersistent.Create; RS(P.GetNamePath); P.Free; end.',
     'TPersistent');
-  {$IFNDEF FPC}
-  K('RegisterVirtualMethod finds only virtual methods: a dynamic one is not in the VMT, LoadData refuses the class');
-  {$ENDIF}
   T('i275 GetNamePath on a TComponent', 'var P: TPersistent; c: TComponent; begin c := TComponent.Create(nil); c.Name := ''abc''; P := c;' +
     ' RS(P.GetNamePath); c.Free; end.', 'abc');
 end;

@@ -26,6 +26,7 @@ const // TPSRuntimeClass.Register*  => RTCLRG_*
   RTCLRG_METHOD_NAME          = 8;
   RTCLRG_METHOD_VIRT_ABSTRACT = 1;
   RTCLRG_METHOD_VIRT          = 1;
+  RTCLRG_METHOD_DYNA          = 10; { a dynamic method: PointerInList is its selector (issue #275) }
 
 //RTCLRG_PROP_INFO        = 2;
   RTCLRG_PROP_HELPER      = 3;
@@ -603,7 +604,7 @@ type
     b: byte;
     case byte of
     RTCLRG_METHOD: (Ptr: Pointer);
-      RTCLRG_METHOD_VIRT: (PointerInList, ClassTypeP: Pointer); // == RTCLRG_METHOD_VIRT_ABSTRACT
+      RTCLRG_METHOD_VIRT: (PointerInList, ClassTypeP: Pointer); // == RTCLRG_METHOD_VIRT_ABSTRACT, and RTCLRG_METHOD_DYNA
     RTCLRG_PROP_HELPER: (FReadFunc, FWriteFunc: Pointer); {Property Helper}
     RTCLRG_CONSTRUCTOR: (Ptr2{, ClassTypeP}: Pointer);
     RTCLRG_CONTRUCTOR_VIRT: (PointerInList2: Pointer);
@@ -14110,6 +14111,55 @@ begin
   {$endif CPUX64}
 end;
 
+{ A dynamic method is not in the VMT but in the dynamic method table of the
+  class that declares or overrides it: a Word count, as many SmallInt
+  selectors, as many addresses; a call looks the selector up from the
+  object's class through its parents, as System.GetDynaMethod does (Delphi 7
+  has none of its own to call).  With aPtr the selector of that address is
+  looked up instead, into aSelector.  Free Pascal makes a dynamic method a
+  virtual one. }
+function _DynaMethod(c: TClass; aPtr: Pointer; var aSelector: SmallInt): Pointer;
+var
+  lTab: PAnsiChar;
+  lCount, i: Integer;
+  lAddr: Pointer;
+begin
+  while c <> nil do
+  begin
+    lTab := PPointer(PAnsiChar(c) + vmtDynamicTable)^;
+    if lTab <> nil then
+    begin
+      lCount := PWord(lTab)^;
+      for i := 0 to lCount - 1 do
+      begin
+        lAddr := PPointer(lTab + 2 + lCount * 2 + i * SizeOf(Pointer))^;
+        if ((aPtr = nil) and (PSmallInt(lTab + 2 + i * 2)^ = aSelector)) or ((aPtr <> nil) and (lAddr = aPtr)) then
+        begin
+          aSelector := PSmallInt(lTab + 2 + i * 2)^;
+          Result := lAddr;
+          Exit;
+        end;
+      end;
+    end;
+    c := c.ClassParent;
+  end;
+  Result := nil;
+end;
+
+{ a method RegisterVirtualMethod did not find in the VMT, as a dynamic one where it is one }
+procedure _DynaSlot(p: PClassItem; c: TClass; aPtr: Pointer);
+var
+  lSelector: SmallInt;
+begin
+  CheckPackagePtr(PByteArray(aPtr));
+  lSelector := 0;
+  if (p^.PointerInList = Pointer(-1)) and (_DynaMethod(c, aPtr, lSelector) <> nil) then
+  begin
+    p^.b := RTCLRG_METHOD_DYNA;
+    p^.PointerInList := Pointer(NativeInt(lSelector));
+  end;
+end;
+
 {$IFDEF VER90}{$DEFINE NO_vmtSelfPtr}{$ENDIF}
 //{$IFDEF FPC}{$DEFINE NO_vmtSelfPtr}{$ENDIF}
 
@@ -14362,6 +14412,7 @@ var
   CurrStack: Cardinal;
   cc: TPSCallingConvention;
   s: tbtString;
+  {$IFNDEF FPC}lSelector: SmallInt;{$ENDIF}
 begin
   s := p.Decl;
   if length(S) < 2 then
@@ -14409,6 +14460,13 @@ begin
   try
     if p.Ext2 = nil then
       Result := Caller.InnerfuseCall(FSelf, p.Ext1, cc, MyList, v)
+    {$IFNDEF FPC}
+    else if p.Ext2 = Pointer(2) then
+    begin
+      lSelector := SmallInt(NativeInt(p.Ext1));
+      Result := Caller.InnerfuseCall(FSelf, _DynaMethod(TObject(FSelf).ClassType, nil, lSelector), cc, MyList, v);
+    end
+    {$ENDIF}
     else
       Result := Caller.InnerfuseCall(FSelf, VirtualMethodPtrToPtr(p.Ext1, FSelf), cc, MyList, v);
   finally
@@ -15499,6 +15557,14 @@ begin
             p.ext2 := pointer(1);
 //            p.FWrap := Assigned(px^.ClassTypeP);
           end;
+        {$IFNDEF FPC}
+        RTCLRG_METHOD_DYNA: // ext1=selector, ext2=2
+          begin
+            p.ProcPtr := ClassCallProcMethod;
+            p.Ext1 := px^.PointerInList;
+            p.Ext2 := Pointer(2);
+          end;
+        {$ENDIF}
         RTCLRG_PROP_HELPER:
           begin
             p.ProcPtr := ClassCallProcPropertyHelper;
@@ -15832,6 +15898,7 @@ begin
   p^.FNameHash := MakeHash(p^.FName);
   p^.b := RTCLRG_METHOD_VIRT_ABSTRACT;
   p^.PointerInList := FindVirtualMethodPtr(Self, ClassDef, ProcPtr);
+  {$IFNDEF FPC}_DynaSlot(p, ClassDef, ProcPtr);{$ENDIF}
   FClassItems.Add(p);
 end;
 
@@ -15930,6 +15997,7 @@ begin
   p^.FNameHash := MakeHash(p^.FName);
   p^.b := RTCLRG_METHOD_VIRT;
   p^.PointerInList := FindVirtualMethodPtr(Self, FClass, ProcPtr);
+  {$IFNDEF FPC}_DynaSlot(p, FClass, ProcPtr);{$ENDIF}
   FClassItems.Add(p);
 end;
 
