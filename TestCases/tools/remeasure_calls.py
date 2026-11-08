@@ -3,6 +3,8 @@
 usage: python TestCases/tools/remeasure_calls.py <workdir> <out> [jobs]
 Generates with --bare, builds and runs section calls everywhere, twice, then generates marked, runs the -dirty -leaks
 round, and writes gen_mega_calls_known.txt with --collect. Only its own process trees are killed.
+lx64 is Free Pascal on Linux x86_64, in WSL: a copy of the tree in ~/rc_<round>, built by linux_subset.sh from the
+sections of the matrix alone, with ~/fpc/bin/fpc.
 """
 import concurrent.futures
 import os
@@ -16,7 +18,9 @@ jobs = int(sys.argv[3]) if len(sys.argv) > 3 else 8
 TOOLS = os.path.join(wd, 'TestCases', 'tools')
 MEGA = os.path.join(wd, 'TestCases', 'Mega')
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
-TAGS = ['D7', 'D2009'] + [f'{v}-{b}' for v in ('10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2') for b in ('32', '64')] + ['12.3c-32', '12.3c-64', 'fpc32', 'fpc64']
+TAGS = ['D7', 'D2009'] + [f'{v}-{b}' for v in ('10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2') for b in ('32', '64')] + ['12.3c-32', '12.3c-64', 'fpc32', 'fpc64', 'lx64']
+WSL_WD = '/mnt/' + wd[0].lower() + wd[2:].replace(os.sep, '/')
+CALL_INCS = ['sec_calls.inc', 'sec_calls_gen.inc', 'sec_calls_gen2.inc', 'sec_calls_gen3.inc', 'sec_calls_gen4.inc']
 
 
 def run(cmd, cwd=None, timeout=3600):
@@ -29,8 +33,27 @@ def run(cmd, cwd=None, timeout=3600):
         return -1, 'TIMEOUT'
 
 
+def wsl(cmd):
+    return run(['wsl', '-e', 'bash', '-lc', cmd], timeout=7200)
+
+
+def build_lx64(round_):
+    """Returns the program's path in WSL, or None with the log written."""
+    tree, o = f'~/rc_{round_}', f'~/rc_{round_}_out'
+    rc, t = wsl(f'rsync -a --delete --exclude .git --exclude .claude --exclude "*.exe" --exclude "*.dcu" --exclude "*.o" --exclude "*.ppu" '
+                f'"{WSL_WD}/" {tree}/ && rm -rf {o} && NORUN=1 bash {tree}/TestCases/tools/linux_subset.sh {tree} {o} ~/fpc/bin/fpc '
+                + ' '.join(CALL_INCS))
+    if rc:
+        open(os.path.join(out, 'lx64', f'build{round_}.log'), 'w', encoding='latin1', errors='replace').write(t)
+        print('lx64 KEIN BUILD', round_, flush=True)
+        return None
+    return o + '/MegaSuite'
+
+
 def build(tag, round_):
     """Returns the executable, or None with the log written."""
+    if tag == 'lx64':
+        return build_lx64(round_)
     o = os.path.join(out, tag, 'b' + round_)
     shutil.rmtree(o, ignore_errors=True)
     os.makedirs(o)
@@ -66,7 +89,12 @@ def build(tag, round_):
 
 
 def supervised(exe, args, dest):
-    rc, t = run([sys.executable, os.path.join(TOOLS, 'megarun.py'), exe, '-only', 'calls.'] + args, os.path.dirname(exe))
+    if exe.startswith('~/'):
+        d = exe.rsplit('/', 1)[0]
+        tree = d[:-len('_out')]
+        rc, t = wsl(f'cd {d} && python3 {tree}/TestCases/tools/megarun.py ./MegaSuite -only calls. ' + ' '.join(args))
+    else:
+        rc, t = run([sys.executable, os.path.join(TOOLS, 'megarun.py'), exe, '-only', 'calls.'] + args, os.path.dirname(exe))
     open(dest, 'w', encoding='latin1', errors='replace').write(t)
     last = [x for x in t.splitlines() if 'Total' in x]
     return last[-1] if last else t[-80:]

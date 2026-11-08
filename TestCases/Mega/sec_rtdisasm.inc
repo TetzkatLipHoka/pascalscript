@@ -343,7 +343,7 @@ begin
     'l: \00\00 RI|Proc [2] Export: !MASTERPROC -| [0] CALL 0| [5] RET|'));
   RtDis('parameters', 'procedure Q(a: Integer; var b: string; const c: Double); begin end; var s: string; begin Q(1, s, 2.0); end.', False, RtU('[VARS]|Var [0]: UnicodeString |[PROCS]|Proc [0] Export: !MAIN -| [] PUSHTYPE (Double) // 1| [] ASSIGN Base[1]; [2]| [] PUSHTYPE (Pointer) // 2| [] SET' +
     'POINTER Base[2]: GlobalVar[0]| [] PUSHTYPE (S32) // 3| [] ASSIGN Base[3]; [1]| [] CALL 1| [] POP // 2| [] POP // 1| [] POP // 0| [] RET|Proc [1] Expor' +
-    't: Q - @ ! @| [] RET|Proc [2] Export: !MASTERPROC -| [] CALL 0| [] RET|'));
+    't: Q - @ ! #| [] RET|Proc [2] Export: !MASTERPROC -| [] CALL 0| [] RET|')); { # const, since bytecode build 24 }
   RtDis('function', 'function F(a: Integer): Integer; begin Result := a; end; begin F(1); end.', True, RtU('[VARS]|[PROCS]|Proc [0] Export: !MAIN -| [0] PUSHTYPE (S32) // 1| [5] PUSHTYPE (S32) // 2| [10] ASSIGN Base[2]; [1]| [25] PUSHVAR Base[1] // 3| [31] C' +
     'ALL 1| [36] POP // 2| [37] POP // 1| [38] POP // 0| [39] RET|Proc [1] Export: F  @| [0] ASSIGN Base[-1]; Base[-2]| [11] RET|Proc [2] Export: !MASTERPR' +
     'OC -| [0] CALL 0| [5] RET|'));

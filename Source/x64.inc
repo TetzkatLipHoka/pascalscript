@@ -549,6 +549,9 @@ _XMM0: Double;
   pp: ^Byte;
   IsSafeCall: Boolean;
   BorrowList: TPSPCharBorrowList;
+{$IF defined(FPC) and not defined(WINDOWS)}
+  ResMethod: Pointer;
+{$IFEND}
 
   function rp(p: PPSVariantIFC): PPSVariantIFC;
   begin
@@ -636,14 +639,12 @@ _XMM0: Double;
 {$ENDIF}
 
 {$IFNDEF DELPHI}
+  { on the next eightbyte: Free Pascal aligns an Extended, a record of two
+    eightbytes and a method there on 8, not on 16 (measured with 3.2.2) }
   procedure StoreStack(const aData; Len: Integer);
   var
     p: Pointer;
   begin
-    if Len > 8 then
-      if Length(Stack) mod 16 <> 0 then begin
-        SetLength(Stack, Length(Stack)+ (16-(Length(Stack) mod 16)));
-      end;
     SetLength(Stack, Length(Stack)+Len);
     p := @Stack[Length(Stack)-Len];
     Move(aData, p^, Len);
@@ -731,7 +732,28 @@ _XMM0: Double;
     StoreReg(RegData);
   end;
 
+  {$IF defined(FPC) and defined(WINDOWS)}
+  { the type of a record's only field, btU8 for anything else }
+  function FpcFloatField(t: TPSTypeRec): TPSBaseType;
+  begin
+    Result := btU8;
+    if (t.BaseType = btRecord) and (TPSTypeRec_Record(t).FieldTypes.Count = 1) then
+      Result := TPSTypeRec(TPSTypeRec_Record(t).FieldTypes[0]).BaseType;
+  end;
+  {$IFEND}
+
   {$IF defined(FPC) and not defined(WINDOWS)}
+  { a value of class MEMORY on the stack: whole eightbytes, on 8, the gap zero }
+  procedure StoreStackCopy(const Data: Pointer; Size: Integer);
+  var
+    n: Integer;
+  begin
+    n := (Size + 7) and not 7;
+    SetLength(Stack, Length(Stack) + n);
+    FillChar(Stack[Length(Stack) - n], n, 0);
+    Move(Data^, Stack[Length(Stack) - n], Size);
+  end;
+
   procedure StoreSmallRecord(const Data: Pointer; t: TPSTypeRec);
   var
     cl: TSysVClasses;
@@ -1034,15 +1056,35 @@ _XMM0: Double;
             { FPC Win64 ABI: a value record is passed by value (in a register)
               only at sizes 1, 2, 4, or 8 and a const record by reference at
               every size; a set by value only when it is a small set of at most
-              4 bytes; a static array never; for all calling conventions. The
-              script compiler keeps no const flag, so every record goes by
-              reference here, as a const one: a value record of 1, 2, 4 or 8
-              bytes is the stated gap. See aggregate_in_registers_win64 and
+              4 bytes; a static array never; for all calling conventions. Since
+              bytecode build 24 the const flag tells them apart: a value record
+              of 1, 2, 4 or 8 bytes goes in a register below, a const one and
+              every other by reference. See aggregate_in_registers_win64 and
               the arraydef and setdef cases of push_addr_param in
               https://gitlab.com/freepascal.org/fpc/source/-/blob/main/compiler/x86_64/cpupara.pas
               and is_smallset in
               https://gitlab.com/freepascal.org/fpc/source/-/blob/main/compiler/defutil.pas }
             if (fvar^.aType.BaseType = btSet) and (fvar^.aType.RealSize in [1, 2, 3, 4]) then
+              StoreRegBytes(fvar.Dta, fvar^.aType.RealSize)
+            else if FpcFloatField(fvar^.aType) in [btSingle, btDouble, btExtended] then
+            begin
+              { a record whose only field is a Single or a Double (an Extended
+                is one there) travels in the XMM register of its slot, a const
+                one its reference there; measured on Free Pascal 3.2.2, whose
+                own call of such a const one stops with internal error
+                2009112505 }
+              if fVar^.ConstParam then
+                StoreReg(Double(Pointer(@fVar.Dta)^))
+              else if FpcFloatField(fvar^.aType) = btSingle then
+                StoreReg(Single(fvar.Dta^))
+              else
+                StoreReg(Double(fvar.Dta^));
+            end
+            else if (fvar^.aType.BaseType = btRecord) and not fVar^.ConstParam and
+              (fvar^.aType.RealSize in [1, 2, 4, 8]) then
+              { a value one in a register, since bytecode build 24 says which;
+                a managed one too: the routine adds its own reference to what
+                the register holds and releases it (measured) }
               StoreRegBytes(fvar.Dta, fvar^.aType.RealSize)
             else
               StoreReg(IPointer(fVar.Dta));
@@ -1051,9 +1093,16 @@ _XMM0: Double;
             if (fvar^.aType.BaseType = btRecord) and SysVInRegisters(fvar^.aType) then
               StoreSmallRecord(fvar.Dta, fvar^.aType)
             else if (fvar^.aType.BaseType = btRecord) then
-              { class MEMORY: by reference, as a const one goes; by value it would be a copy on
-                the stack, but the compiler keeps no const flag }
-              StoreReg(IPointer(fVar.Dta))
+            begin
+              { class MEMORY: a const one by reference, a value one a copy on the
+                stack, in whole eightbytes; Free Pascal takes a const one as a
+                copy too under safecall. A managed one alike: the routine adds
+                its own references to the copy and releases them (measured) }
+              if fVar^.ConstParam and (CallingConv <> cdSafeCall) then
+                StoreReg(IPointer(fVar.Dta))
+              else
+                StoreStackCopy(fvar.Dta, fvar^.aType.RealSize);
+            end
             else if (fvar^.aType.BaseType = btSet) and (fvar^.aType.RealSize > 4) then
               { Free Pascal passes a set by value only when it is a small one, of at most
                 4 bytes, as on Win64 }
@@ -1070,7 +1119,7 @@ _XMM0: Double;
             StoreReg(IPointer(fVar.Dta));
           end;
         {$IF defined(FPC) and not defined(WINDOWS)}
-        btExtended: begin { SysV: 80-bit, in memory, 16 bytes aligned }
+        btExtended: begin { SysV: 80-bit, in memory, 16 bytes on the next eightbyte (StoreStack) }
             FillChar(ExtBuf, SizeOf(ExtBuf), 0);
             Move(fvar.dta^, ExtBuf, SizeOf(tbtextended));
             StoreStack(ExtBuf, 16);
@@ -1245,7 +1294,7 @@ begin
       {$IFDEF x64_string_result_as_varparameter}
       btstring, btWideString, btUnicodeString, btAnsiString,
       {$ENDIF}
-      btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}{$IFNDEF FPC}, btProcPtr{$ENDIF}:
+      btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}{$IF not defined(FPC) or defined(WINDOWS)}, btProcPtr{$IFEND}:
         GetPtr(res);
       btRecord,
       btSet{$IFDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
@@ -1256,6 +1305,9 @@ begin
       btS16, btClass, btU32, btS32, btPChar, btPAnsiChar, {$IFNDEF PS_NOINT64}btS64, btU64, {$ENDIF}btCurrency
       {$IFNDEF x64_string_result_as_varparameter}, btUnicodeString, btWideString, btString, btAnsiString{$ENDIF}:
         ; { returned in RAX or XMM0 }
+      {$IF defined(FPC) and not defined(WINDOWS)}
+      btProcPtr: ResMethod := PSBorrowMethod(Self, res.Dta, BorrowList); { from RAX and RDX below }
+      {$IFEND}
     else
       exit; { a result the call layer does not return: the routine is not called }
     end;
@@ -1274,7 +1326,7 @@ begin
         {$IFDEF x64_string_result_as_varparameter}
         btstring, btWideString, btUnicodeString, btAnsiString,
         {$ENDIF}
-        btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}{$IFNDEF FPC}, btProcPtr{$ENDIF}:
+        btInterface, btArray, btVariant{$IFNDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}{$IF not defined(FPC) or defined(WINDOWS)}, btProcPtr{$IFEND}:
           GetPtr(res);
         btRecord,
         btSet{$IFDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
@@ -1359,7 +1411,14 @@ begin
         {$IFDEF x64_string_result_as_varparameter}
         btWidestring,btUnicodestring, btstring, btAnsiString,
         {$ENDIF}
-        {$IFNDEF DELPHI_and_WINDOWS}btStaticArray, {$ENDIF}{$IFNDEF FPC}btProcPtr, {$ENDIF}btArray:;
+        {$IFNDEF DELPHI_and_WINDOWS}btStaticArray, {$ENDIF}{$IF not defined(FPC) or defined(WINDOWS)}btProcPtr, {$IFEND}btArray:;
+        {$IF defined(FPC) and not defined(WINDOWS)}
+        btProcPtr: { System V: a method comes in RAX and RDX, its code and its data }
+          begin
+            TMethod(ResMethod^).Code := Pointer(_RAX);
+            TMethod(ResMethod^).Data := Pointer(Registers._RDX);
+          end;
+        {$IFEND}
         {$IFNDEF x64_string_result_as_varparameter}
         btUnicodeString, btWideString, btstring, btAnsiString:  Int64(res.dta^) := _RAX;
         {$ENDIF}

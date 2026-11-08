@@ -295,7 +295,7 @@ def define_composites():
         rec = 'record' if key in ALIGNED else 'packed record'
         t.append(composite(key, name, f'{rec} {fields_s} end', f'{rec} {fields_s} end', accessors))
         if key in ALIGNED:
-            t[-1].guard = ['!CA_FPC64']  # Free Pascal x86_64 has its limit of routines, see Out.write
+            t[-1].guard = ['!CA_FPCW64']  # Free Pascal Win64 has its limit of routines, see Out.write
     arrays = [('a1', 'b', 1), ('a2', 'b', 2), ('a3', 'b', 3), ('a4', 'b', 4), ('a5', 'b', 5), ('a8', 'b', 8), ('a16', 'b', 16), ('aw2', 'w', 2),
               ('ai1', 'i', 1), ('ai2', 'i', 2), ('ai4', 'i', 4), ('ad1', 'd', 1), ('af1', 'f', 1),
               ('ams1', 's', 1), ('ams2', 's', 2), ('ama1', 'a', 1), ('amv1', 'v', 1), ('ap2', 'p', 2), ('aq2', 'q', 2), ('ar2', 'r', 2)]
@@ -548,13 +548,13 @@ class Out:
 
 # ------------------------------------------------------------------------------------- what is known to fail, and why
 
-TAGS = ['D7', 'D2009'] + [f'{v}-{b}' for v in ('10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2') for b in ('32', '64')] + ['12.3c-32', '12.3c-64', 'fpc32', 'fpc64']
+TAGS = ['D7', 'D2009'] + [f'{v}-{b}' for v in ('10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2') for b in ('32', '64')] + ['12.3c-32', '12.3c-64', 'fpc32', 'fpc64', 'lx64']
 RTTI = {t for t in TAGS if t[0].isdigit() and 'c' not in t}
 RTTI32 = {t for t in RTTI if t.endswith('32')}
 RTTI64 = {t for t in RTTI if t.endswith('64')}
 CL32D = {'D7', 'D2009', '12.3c-32'}
 CL64D = {'12.3c-64'}
-FPC32, FPC64 = {'fpc32'}, {'fpc64'}
+FPC32, FPC64, LX64 = {'fpc32'}, {'fpc64'}, {'lx64'}   # lx64: Free Pascal on Linux x86_64
 ANY = set(TAGS)
 KNOWN_FILE = os.path.join(HERE, 'gen_mega_calls_known.txt')
 MEASURED = {}   # test: (the configurations it fails on, those it has to be left out of, those it is left out of in the round for leaks and dirty memory)
@@ -570,7 +570,7 @@ PCH = 'pchr|pach|pwch|rp|rq|rr|rpi|rarr|ap2|aq2|ar2'
 MGD_B = 'rmsb|rmbs|rmsi|rmsss|rmsiii|rmv|rabs|ams2|amv1'
 UNM_B = 'r5|r6|r7|r8|r9|r12|r16|r32|rd8|rd16|rfd|rnest|rarr|rpi|rab|rabd|raib|a5|a8|a16|ai2|ai4|ad1|ap2|aq2|ar2'
 UNICODE_D = RTTI | {'D2009', '12.3c-32', '12.3c-64'}
-CLASSIC = CL32D | CL64D | FPC32 | FPC64
+CLASSIC = CL32D | CL64D | FPC32 | FPC64 | LX64
 REGFORM = r'(?:^(?:free|dm|cm)\.reg\.|^(?:method|virtual|dynamic|abstract|mixm|rndm)\.|^iface\..*\.reg$)'
 
 
@@ -592,9 +592,6 @@ W_RTTI = ('BUG: InvokeCall.inc passes every record and static array as a pointer
           'safecall) reads the pointer as its data')
 W_ROPEN = 'BUG: InvokeCall.inc has no arm for an open array of AnsiString: refused with erCouldNotCallProc'
 W_MGD = 'LIMIT: a managed record above 4 bytes goes as a pointer, also under cdecl, stdcall, safecall, where only a const parameter takes one'
-W_FPC64 = 'LIMIT: x64.inc passes every record and static array by reference on Free Pascal, where a value one of 1, 2, 4 or 8 bytes goes in a register, the stated gap there'
-W_FPC32C = ('LIMIT: Free Pascal Win32 takes a const parameter of an interface method as a value one, and a managed record above 4 bytes '
-            'by value goes as a pointer, where the routine has it whole on the stack')
 W_NIL = 'LIMIT: the compiler refuses nil as an element of an array of const, Delphi takes it'
 W_BOOL = 'LIMIT: a Boolean is a byte at run time: an array of const gets it as an integer, Delphi as vtBoolean'
 W_STATV = 'LIMIT: the compiler refuses a static array for a var open array parameter, Delphi takes it'
@@ -620,7 +617,7 @@ WHY = [  # (regex on the test name, the configurations it speaks of, reason): th
     (r'^many\.', CL64D | FPC64 | RTTI64, W_P64),
     (r'^iface\.(rms|rma|ams1)\.ret\.(cde|std)$', {'D7', 'D2009'}, W_D7I),
     (r'^form\.rtti\.pansi\.write$|^published\.(astr|curr)$', ANY, W_PUB),
-    (r'^published\.u64$', FPC32 | FPC64, W_PUBU64),
+    (r'^published\.u64$', FPC32 | FPC64 | LX64, W_PUBU64),
     (r'^keep\.open\.var$|^open\.\w+\.(pchr|pach|pwch)\.var', UNICODE_D, W_OPENCH),
     (r'^open\.\w+\.char\.var', UNICODE_D, W_OPENCH),
     (r'^keep\.open\.var$|^open\.\w+\.(pchr|pach|pwch)\.var', ANY, W_POPEN),
@@ -649,10 +646,7 @@ WHY = [  # (regex on the test name, the configurations it speaks of, reason): th
     (in_mode(MGD_B, 'val'), RTTI32, W_MGD),
     (in_mode(ALLREC, 'val|const|lit'), RTTI, W_RTTI),
     (r'^prop\.\w+\.(' + ALLREC + r')$', RTTI, W_RTTI),
-    (in_mode(MGD_B, 'val'), CL32D | FPC32, W_MGD),
-    ('^iface' + in_mode(MGD_B, 'const'), FPC32, W_FPC32C),
-    (in_mode(ALLREC, 'val|const'), FPC64, W_FPC64),
-    (r'^prop\.\w+\.(' + ALLREC + r')$', FPC64, W_FPC64),
+    (in_mode(MGD_B, 'val'), CL32D, W_MGD),
 ]
 
 
@@ -844,8 +838,8 @@ def free_matrix(out):
             # behind the registers
             if not ty.minor:
                 for k in (1, 2, 3, 4, 6):
-                    # on Win64 only the fourth register has an edge, and Free Pascal x86_64 has its limit of routines
-                    few = ['!CA_FPC64'] if k in (1, 2, 6) else []
+                    # on Win64 only the fourth register has an edge, and Free Pascal Win64 has its limit of routines
+                    few = ['!CA_FPCW64'] if k in (1, 2, 6) else []
                     if 'val' in ty.modes:
                         emit_free(out, f'free.{conv}.{ty.key}.val.p{k}', sig_of(ty, 'val', k), conv, few)
                     if 'ret' in ty.modes and k in (2, 3, 4):
@@ -897,7 +891,7 @@ def open_matrix(out):
             for mode in o.modes:
                 emit_free(out, f'open.{conv}.{key}.{mode}', Sig([Param(o, mode)]), conv)
             for k in (1, 2, 3, 4):
-                emit_free(out, f'open.{conv}.{key}.val.p{k}', sig_of(o, 'val', k), conv, ['!CA_FPC64'] if k < 3 else [])
+                emit_free(out, f'open.{conv}.{key}.val.p{k}', sig_of(o, 'val', k), conv, ['!CA_FPCW64'] if k < 3 else [])
                 if key in ('int', 'str'):
                     emit_free(out, f'open.{conv}.{key}.var.p{k}', sig_of(o, 'var', k), conv)
             # with a result beside it, in its register or on the stack
@@ -955,7 +949,7 @@ def open_static(out):
 # as vtInteger, its high values negative, a UInt64 as vtInt64, a Boolean as vtBoolean.
 CONST_ELEMS = [('byte', 'i:200'), ('sint', 'i:-100'), ('word', 'i:60000'), ('smal', 'i:-30000'), ('card', 'i:-294967296'), ('int', 'i:-2000000000'),
                ('i64', 'j:-5000000000'), ('u64', 'j:6000000000'), ('sing', 'e:1.5'), ('doub', 'e:3.14159265358979'), ('exte', 'e:3.14159265358979'),
-               ('curr', 'y:12345.6789'), ('bool', 'b:T'), ('achr', 'c:66'), ('wchr', 'C:67'), ('astr', 'a:gamma'), ('wstr', 'w:eps'),
+               ('curr', 'y:12345.6789'), ('bool', 'b:T'), ('achr', 'c:66'), ('wchr', 'C:67'), ('astr', 'a:gamma'),
                ('pach', 'p:qone'), ('pwch', 'q:rone'), ('vari', 'v:123'), ('obj', 'o:TCaTiny'), ('intf', 'n:set')]
 # what differs with the width of a script string: (Unicode Delphi, the others)
 CONST_ELEMS_WIDE = [('char', 'C:65', 'c:65'), ('str', 'u:alpha', 'a:alpha'), ('tstr', 'u:iota', 'a:iota'), ('pchr', 'q:pone', 'p:pone')]
@@ -1016,6 +1010,10 @@ def aoc_matrix(out):
         ty = TY['ustr']
         emit_aoc(out, f'aoc.{conv}.ustr', conv, [(ty, ty.vals[0])], '0,u:eta', list(guards.get(conv, ())) + ['!VER150'])
         emit_aoc(out, f'aoc.{conv}.ustr', conv, [(ty, ty.vals[0])], '0,w:eta', ['VER150'])
+        # a WideString element: one type with UnicodeString on Free Pascal outside Windows, which passes it as vtUnicodeString
+        ty = TY['wstr']
+        emit_aoc(out, f'aoc.{conv}.wstr', conv, [(ty, ty.vals[0])], '0,w:eps', list(guards.get(conv, ())) + ['!FPC_WIDESTRING_EQUAL_UNICODESTRING'])
+        emit_aoc(out, f'aoc.{conv}.wstr', conv, [(ty, ty.vals[0])], '0,u:eps', list(guards.get(conv, ())) + ['FPC_WIDESTRING_EQUAL_UNICODESTRING'])
     # several, at each register position
     nil_el = aoc_ty()
     for conv in ('reg', 'std'):
@@ -1035,7 +1033,7 @@ def aoc_matrix(out):
 CONST_VAR = [('byte', 'i:200', 'i:201'), ('sint', 'i:-100', 'i:-99'), ('word', 'i:60000', 'i:60001'), ('smal', 'i:-30000', 'i:-29999'), ('card', 'i:-294967296', 'i:-294967295'),
              ('int', 'i:-2000000000', 'i:-1999999999'), ('i64', 'j:-5000000000', 'j:-4999999999'), ('u64', 'j:6000000000', 'j:6000000001'), ('sing', 'e:1.5', 'e:2.5'),
              ('doub', 'e:3.14159265358979', 'e:4.14159265358979'), ('exte', 'e:3.14159265358979', 'e:4.14159265358979'), ('curr', 'y:12345.6789', 'y:12346.6789'),
-             ('achr', 'c:66', 'c:113'), ('wchr', 'C:67', 'C:113'), ('astr', 'a:gamma', 'a:new'), ('wstr', 'w:eps', 'w:new'), ('pach', 'p:qone', 'p:new'), ('pwch', 'q:rone', 'q:new'),
+             ('achr', 'c:66', 'c:113'), ('wchr', 'C:67', 'C:113'), ('astr', 'a:gamma', 'a:new'), ('pach', 'p:qone', 'p:new'), ('pwch', 'q:rone', 'q:new'),
              ('vari', 'v:123', 'v:123'), ('obj', 'o:TCaTiny', 'o:nil'), ('intf', 'n:set', 'n:set')]
 CONST_VAR_WIDE = [('char', 'C:65', 'C:113', 'c:65', 'c:113'), ('str', 'u:alpha', 'u:new', 'a:alpha', 'a:new'), ('tstr', 'u:iota', 'u:new', 'a:iota', 'a:new'), ('pchr', 'q:pone', 'q:new', 'p:pone', 'p:new')]
 
@@ -1061,6 +1059,8 @@ def aoc_var_matrix(out):
     # ustr: a UnicodeString element, a WideString on Delphi 7
     emit('ustr', 'u:eta', 'u:new', ['!VER150'])
     emit('ustr', 'w:eta', 'w:new', ['VER150'])
+    emit('wstr', 'w:eps', 'w:new', ['!FPC_WIDESTRING_EQUAL_UNICODESTRING'])
+    emit('wstr', 'u:eps', 'u:new', ['FPC_WIDESTRING_EQUAL_UNICODESTRING'])
 
 
 # ------------------------------------------------------------------------------------------------- the callee's forms

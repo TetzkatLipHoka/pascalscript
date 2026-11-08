@@ -19676,12 +19676,16 @@ begin
   if Decl.Result = nil then result := '-1' else
   result := IntToStr(Decl.Result.FinalTypeNo);
 
+  { @ by value, ! var or out, # const (bytecode build 24): a native caller
+    passes some const ones by reference }
   for i := 0 to decl.ParamCount -1 do
   begin
-    if decl.GetParam(i).Mode = pmIn then
-      Result := Result + ' @'
+    if decl.GetParam(i).Mode <> pmIn then
+      Result := Result + ' !'
+    else if decl.GetParam(i).IsConst then
+      Result := Result + ' #'
     else
-      Result := Result + ' !';
+      Result := Result + ' @';
     Result := Result + inttostr(decl.GetParam(i).aType.FinalTypeNo);
   end;
 end;

@@ -4,7 +4,8 @@
   MethodParameter and ProcPtrToMethod, and an exception reaches the native caller as there.
   RDI = Self (PScriptMethodInfo), then the hidden result pointer if any, then the
   parameters: integers in RSI RDX RCX R8 R9, floats in XMM0..7, the rest on the stack.
-  Extended travels on the stack, 16 bytes aligned. }
+  Extended travels on the stack, 16 bytes on the next eightbyte (Free Pascal 3.2.2, measured;
+  the ABI would align it on 16). }
 type
   TSysVFrame = packed record
     Int: array[0..5] of IPointer;     //   0: RDI RSI RDX RCX R8 R9
@@ -186,7 +187,9 @@ begin
       Params[I] := MethodParameter(Self^.Se, fmod, cpt, slot, Params, lWriteBacks, I);
     end
     else if (fmod = '!') or (fmod = '%') or (cpt.BaseType in [btVariant, btStaticArray]) or
-       ((cpt.BaseType = btSet) and (cpt.RealSize > 4)) then
+       ((cpt.BaseType = btSet) and (cpt.RealSize > 4)) or
+       { a const record of class MEMORY comes by reference, a value one as a copy on the stack }
+       ((fmod = '#') and (cpt.BaseType = btRecord) and not SysVInRegisters(cpt)) then
       Params[I] := NativeReferenceParameter(Self^.Se, fmod, cpt, Pointer(NextInt^), lCopied)
     else
     begin
@@ -195,10 +198,8 @@ begin
       case cpt.BaseType of
         btSingle, btDouble:
           slot := NextFloat;
-        btExtended:
+        btExtended: { 16 bytes on the next eightbyte: Free Pascal does not align it on 16 }
           begin
-            if (IPointer(sp) and 15) <> 0 then
-              Inc(sp, 8);
             slot := sp;
             Inc(sp, 16);
           end;

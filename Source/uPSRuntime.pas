@@ -13597,6 +13597,13 @@ begin
             tvarrec(p^).VType := vtWideChar;
             tvarrec(p^).VWideChar := tbtwidechar(cp^);
           end;
+        {$IFDEF FPC_WIDESTRING_EQUAL_UNICODESTRING}
+        { one type there, which Free Pascal passes as vtUnicodeString (measured) }
+        btUnicodeString, btWideString: begin
+          tvarrec(p^).VType := vtUnicodeString;
+          tbtunicodestring(TVarRec(p^).VUnicodeString) := tbtunicodestring(cp^);
+        end;
+        {$ELSE}
         {$IFNDEF WIDESTRING_EQUAL_UNICODESTRING}
         btUnicodeString: begin
           tvarrec(p^).VType := vtUnicodeString;
@@ -13609,6 +13616,7 @@ begin
           tvarrec(p^).VType := vtWideString;
           tbtwidestring(TVarRec(p^).VWideString) := tbtwidestring(cp^);
         end;
+        {$ENDIF}
         {$ENDIF !PS_NOWIDESTRING}
         btU8: begin
             tvarrec(p^).VType := vtInteger;
@@ -14821,6 +14829,10 @@ begin
   end;
 end;
 
+{ The helpers of a property take the value and the indexes as const ones,
+  procedure ..._W(Self: TX; const T: TValue; const t1: TIndex), the read one
+  its value as a var one: a const record goes by reference where the
+  convention has it so }
 function ClassCallProcProperty(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
 var
   n: TPSVariantIFC;
@@ -15072,7 +15084,7 @@ begin
     Params.Add(NewPPSVariantIFC(Stack[Longint(Stack.Count) - 1], True));
     for i := Stack.Count -3 downto Longint(Stack.Count) - ParamCount -2 do
     begin
-      Params.Add(NewPPSVariantIFC(Stack[I], False));
+      Params.Add(NewPPSParamIFC(Stack[I], #2));
     end;
     try
       Result := Caller.InnerfuseCall(FSelf, p.Ext1, cdRegister, Params, nil);
@@ -15095,11 +15107,11 @@ begin
       exit;
     end;
     Params := TPSList.Create;
-    Params.Add(NewPPSVariantIFC(Stack[Longint(Stack.Count) - ParamCount - 2], False));
+    Params.Add(NewPPSParamIFC(Stack[Longint(Stack.Count) - ParamCount - 2], #2));
 
     for i := Stack.Count -2 downto Longint(Stack.Count) - ParamCount -1 do
     begin
-      Params.Add(NewPPSVariantIFC(Stack[I], False));
+      Params.Add(NewPPSParamIFC(Stack[I], #2));
     end;
     try
       Result := Caller.InnerfuseCall(FSelf, p.Ext2, cdregister, Params, nil);
@@ -15146,7 +15158,7 @@ begin
     Params := TPSList.Create;
     Params.Add(NewPPSVariantIFC(Stack[Longint(Stack.Count) - 1], True));
     for i := Stack.Count -3 downto Longint(Stack.Count) - ParamCount -2 do
-      Params.Add(NewPPSVariantIFC(Stack[I], False));
+      Params.Add(NewPPSParamIFC(Stack[I], #2));
     tt := CreateHeapVariant(Caller.FindType2(btString));
     if tt = nil then
     begin
@@ -15155,7 +15167,7 @@ begin
       exit;
     end;
     PPSVariantAString(tt).Data := p.Name;
-    Params.Add(NewPPSVariantIFC(tt, false));
+    Params.Add(NewPPSParamIFC(tt, #2));
     try
       Result := Caller.InnerfuseCall(FSelf, p.Ext1, cdRegister, Params, nil);
     finally
@@ -15178,7 +15190,7 @@ begin
       exit;
     end;
     Params := TPSList.Create;
-    Params.Add(NewPPSVariantIFC(Stack[Longint(Stack.Count) - ParamCount - 2], False));
+    Params.Add(NewPPSParamIFC(Stack[Longint(Stack.Count) - ParamCount - 2], #2));
 
     for i := Stack.Count -2 downto Longint(Stack.Count) - ParamCount -1 do
     begin
@@ -15192,7 +15204,7 @@ begin
       exit;
     end;
     PPSVariantAString(tt).Data := p.Name;
-    Params.Add(NewPPSVariantIFC(tt, false));
+    Params.Add(NewPPSParamIFC(tt, #2));
     try
       Result := Caller.InnerfuseCall(FSelf, p.Ext2, cdregister, Params, nil);
     finally

@@ -11,6 +11,7 @@
   {$IFDEF CPUX64}
     {$IFDEF MSWINDOWS}
     {$DEFINE CA_NOHANDLER} { Free Pascal Win64 has no native stub for a script method: empty_methods_handler; Unix has x64sysvhandler.inc }
+    {$DEFINE CA_FPCW64} { Free Pascal Win64 loses the $unwind$ symbol of about the 8192nd routine: some tests stay out there }
     {$ENDIF}
     {$DEFINE CA_FPC64}
   {$ELSE}
@@ -43,7 +44,7 @@
 
 { this configuration by name: what the matrix measured is looked up by it }
 {$IFDEF FPC}
-  {$IFDEF CPUX64}{$DEFINE CA_C_fpc64}{$ELSE}{$DEFINE CA_C_fpc32}{$ENDIF}
+  {$IFDEF CPUX64}{$IFDEF MSWINDOWS}{$DEFINE CA_C_fpc64}{$ELSE}{$DEFINE CA_C_lx64}{$ENDIF}{$ELSE}{$DEFINE CA_C_fpc32}{$ENDIF}
 {$ENDIF}
 {$IFDEF VER150}{$DEFINE CA_C_D7}{$ENDIF}
 {$IFDEF VER200}{$DEFINE CA_C_D2009}{$ENDIF}

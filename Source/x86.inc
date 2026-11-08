@@ -528,9 +528,10 @@ var
               if DataSize <= 4 then
                 UseReg := False
               { a const one goes by reference under stdcall, by value under
-                cdecl, a managed one too: the routine reads it there as it is }
-              else if ((CallingConv = cdCdecl) and (not IsManagedType(fVar^.aType) or fVar^.ConstParam)) or
-                ((CallingConv = cdStdCall) and not IsManagedType(fVar^.aType) and not fVar^.ConstParam) then
+                cdecl; a managed one alike: the routine adds its own references
+                to the copy and releases them (measured) }
+              else if (CallingConv = cdCdecl) or
+                ((CallingConv = cdStdCall) and not fVar^.ConstParam) then
               begin
                 UseReg := False;
                 tempstr := StringOfChar(AnsiChar(#0), ((DataSize + 3) div 4) * 4);
@@ -916,7 +917,7 @@ begin
               {$IFNDEF PS_FPCSTRINGWORKAROUND}btstring,{$ENDIF}
               btAnsiString,
               btArray,
-              btInterface, btVariant{$IFNDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}{$IFNDEF FPC}, btProcPtr{$ENDIF}: GetPtr(res);
+              btInterface, btVariant{$IFNDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}, btProcPtr: GetPtr(res);
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if ResultUsesResultPointer(res) then GetPtr(res);
@@ -1002,7 +1003,7 @@ begin
               {$IFNDEF PS_NOWIDESTRING}btWidestring,btUnicodestring,{$ENDIF}
               btArray,
               {$IFNDEF PS_FPCSTRINGWORKAROUND}btstring,{$ENDIF}
-              btAnsiString{$IFNDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}{$IFNDEF FPC}, btProcPtr{$ENDIF}: RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
+              btAnsiString{$IFNDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}, btProcPtr: RealCall_Register(Address, EAX, EDX, ECX, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if not ResultUsesResultPointer(res) then
@@ -1041,7 +1042,7 @@ begin
           end;
           if assigned(res) then begin
             case res^.aType.BaseType of
-              {$IFNDEF PS_NOWIDESTRING}btWideString, btUnicodeString, {$ENDIF}{$IFNDEF FPC}btProcPtr, {$ENDIF}btInterface, btArray, btString, btAnsiString, btVariant{$IFDEF FPC}, btStaticArray{$ENDIF}: GetPtr(res);
+              {$IFNDEF PS_NOWIDESTRING}btWideString, btUnicodeString, {$ENDIF}btProcPtr, btInterface, btArray, btString, btAnsiString, btVariant{$IFDEF FPC}, btStaticArray{$ENDIF}: GetPtr(res);
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if ResultUsesResultPointer(res) then GetPtr(res);
@@ -1112,7 +1113,7 @@ begin
                 end;
               {$ENDIF}
               btVariant, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}
-              {$IFNDEF FPC}btProcPtr, {$ENDIF}btInterface, btArray, btstring, btAnsiString{$IFDEF FPC}, btStaticArray{$ENDIF}: RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
+              btProcPtr, btInterface, btArray, btstring, btAnsiString{$IFDEF FPC}, btStaticArray{$ENDIF}: RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil);
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if not ResultUsesResultPointer(res) then
@@ -1224,7 +1225,7 @@ begin
                 end;
               {$ENDIF}
               btVariant, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}
-              {$IFNDEF FPC}btProcPtr, {$ENDIF}btInterface, btArray, btstring, btAnsiString{$IFDEF FPC}, btStaticArray{$ENDIF}: begin GetPtr(res); {$IFDEF FPC}SelfAheadOfResult;{$ENDIF} RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
+              btProcPtr, btInterface, btArray, btstring, btAnsiString{$IFDEF FPC}, btStaticArray{$ENDIF}: begin GetPtr(res); {$IFDEF FPC}SelfAheadOfResult;{$ENDIF} RealCall_Cdecl(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if ResultUsesResultPointer(res) then
@@ -1334,7 +1335,7 @@ begin
                 end;
               {$ENDIF}
               btVariant, {$IFNDEF PS_NOWIDESTRING}btUnicodeString, btWideString, {$ENDIF}
-              {$IFNDEF FPC}btProcPtr, {$ENDIF}btInterface, btArray, btstring, btAnsiString{$IFDEF FPC}, btStaticArray{$ENDIF}: begin GetPtr(res); {$IFDEF FPC}SelfAheadOfResult;{$ENDIF} RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
+              btProcPtr, btInterface, btArray, btstring, btAnsiString{$IFDEF FPC}, btStaticArray{$ENDIF}: begin GetPtr(res); {$IFDEF FPC}SelfAheadOfResult;{$ENDIF} RealCall_Other(Address, @Stack[Length(Stack)-3], Length(Stack) div 4, 0, nil); end;
               btRecord{$IFDEF DELPHI_and_MSWINDOWS}, btStaticArray{$ENDIF}:
                 begin
                   if ResultUsesResultPointer(res) then
