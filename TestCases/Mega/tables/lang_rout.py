@@ -370,3 +370,31 @@ for name, body, decl, want in [
     ('method event, other signature', 'o := TStringList.Create; o.OnChange := @Show; o.Free;', 'var o: TStringList;', '?'),
 ]:
     add(S('procedural ' + name, body, PROCS + decl, want=want if want != '#C:?' else '?'))
+
+# ---- default parameter values, against Delphi -----------------------------------------------------------------------
+
+for name, body, decl in [
+    ('default: one left out', "P(1); P(2, 'y');", "procedure P(a: Integer; b: string = 'x');\nbegin\n  RI(a);\n  RS(b);\nend;"),
+    ('default: two left out', 'P; P(5); P(5, 6);', 'procedure P(a: Integer = 1; b: Integer = 2);\nbegin\n  RI(a);\n  RI(b);\nend;'),
+    ('default: empty parentheses', 'P();', 'procedure P(a: Integer = 1);\nbegin\n  RI(a);\nend;'),
+    ('default: const parameter', 'P;', 'procedure P(const a: Integer = 3);\nbegin\n  RI(a);\nend;'),
+    ('default: nil', 'P;', 'procedure P(a: TObject = nil);\nbegin\n  RB(a = nil);\nend;'),
+    ('default: a constant expression', 'P;', 'const C = 3;\nprocedure P(a: Integer = C * 2);\nbegin\n  RI(a);\nend;'),
+    ('default: a real', 'P;', 'procedure P(a: Double = 1.5);\nbegin\n  RF(a);\nend;'),
+    ('default: an integer for a real', 'P;', 'procedure P(a: Double = 2);\nbegin\n  RF(a);\nend;'),
+    ('default: a Boolean', 'P;', 'procedure P(a: Boolean = True);\nbegin\n  RB(a);\nend;'),
+    ('default: a character', 'P;', "procedure P(a: Char = 'z');\nbegin\n  RC(a);\nend;"),
+    ('default: a string of a character', 'P;', "procedure P(a: string = 'z');\nbegin\n  RS(a);\nend;"),
+    ('default: an enumeration', 'P;', 'type TE = (e1, e2, e3);\nprocedure P(a: TE = e2);\nbegin\n  RI(Ord(a));\nend;'),
+    ('default: a function', 'RI(F(1)); RI(F);', 'function F(a: Integer = 10): Integer;\nbegin\n  Result := a * 2;\nend;'),
+    ('default: in an expression', 'RI(F + F(1));', 'function F(a: Integer = 10): Integer;\nbegin\n  Result := a;\nend;'),
+    ('default: forward, repeated', 'P;', 'procedure P(a: Integer = 4); forward;\nprocedure P(a: Integer = 4);\nbegin\n  RI(a);\nend;'),
+    ('default: required after one', 'RI(1);', 'procedure P(a: Integer = 1; b: string);\nbegin\nend;'),
+    ('default: of a var parameter', 'RI(1);', 'procedure P(var a: Integer = 1);\nbegin\nend;'),
+    ('default: of two names', 'RI(1);', 'procedure P(a, b: Integer = 1);\nbegin\nend;'),
+    ('default: of the wrong type', 'RI(1);', "procedure P(a: Integer = 'x');\nbegin\nend;"),
+    ('default: nil for an integer', 'RI(1);', 'procedure P(a: Integer = nil);\nbegin\nend;'),
+    ('default: no constant', 'RI(1);', 'var v: Integer;\nprocedure P(a: Integer = v);\nbegin\nend;'),
+    ('default: too many arguments still', 'P(1, 2);', 'procedure P(a: Integer = 1);\nbegin\nend;'),
+]:
+    add(A(name, body, decl))

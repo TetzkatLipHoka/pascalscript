@@ -54,10 +54,20 @@ type
     FDeclarePos: Cardinal;
     FDeclareRow: Cardinal;
     FDeclareCol: Cardinal;
+    FHasDefault: Boolean;
+    FDefaultValue: Pointer;
     procedure SetName(const s: tbtString);
   public
 
+    destructor Destroy; override;
+
     property Name: tbtString read FName;
+
+    { the parameter has a default value: the constant DefaultValue (a
+      PIfRVariant the parameter owns), or nil where DefaultValue is nil }
+    property HasDefault: Boolean read FHasDefault write FHasDefault;
+
+    property DefaultValue: Pointer read FDefaultValue write FDefaultValue;
 
     property OrgName: tbtString read FOrgName write SetName;
 
@@ -82,6 +92,7 @@ type
   private
     FParams: TPSList;
     FResult: TPSType;
+    FOverload: Boolean;
     function GetParam(I: Longint): TPSParameterDecl;
     function GetParamCount: Longint;
   public
@@ -97,6 +108,10 @@ type
 
 
     property Result : TPSType read FResult write FResult;
+
+    { declared with the directive overload: a call chooses among the
+      routines of its name so declared }
+    property Overload: Boolean read FOverload write FOverload;
 
 
     procedure Assign(Params: TPSParametersDecl);
@@ -119,11 +134,18 @@ type
     FExportName: Boolean;
     FImportDecl: tbtString;
     FOrgName: tbtString;
+    FImportName: tbtString;
     {$IFDEF PS_USESSUPPORT}
     FDeclareUnit: tbtString;
     {$ENDIF}
     procedure SetName(const Value: tbtString);
+    function GetImportName: tbtString;
+    procedure SetImportName(const Value: tbtString);
   public
+
+    { the name the run time binds the routine by: Name, or for an overload
+      after the first one Name$n, unless the host gives another (in upper case) }
+    property ImportName: tbtString read GetImportName write SetImportName;
 
     property OrgName: tbtString read FOrgName write FOrgName;
   
@@ -1118,6 +1140,9 @@ type
     function ApplyAttribsToFunction(func: TPSProcedure): boolean;
     function ProcessFunction(AlwaysForward: Boolean; Att: TPSAttributes): Boolean;
     function ValidateParameters(BlockInfo: TPSBlockInfo; Params: TPSParameters; ParamTypes: TPSParametersDecl): boolean;
+
+    function ReadParamDefault(aParser: TPSPascalParser; aDecl: TPSParametersDecl; aFirst: Longint;
+      aReport: Boolean): Boolean;
 
     function IsVarInCompatible(ft1, ft2: TPSType): Boolean;
     function GetTypeNo(BlockInfo: TPSBlockInfo; p: TPSValue): TPSType;
@@ -2327,7 +2352,14 @@ var
   VCType: TPSType;
   ERow, EPos, ECol: Integer;
   AParserState: TPSPascalParserStateData;
-  AParserRestoreState: Boolean;
+  lFirstParam: Longint;
+
+  function IsWord(const aWord: tbtString): Boolean;
+  begin
+    Result := {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
+      SameText(Parser.OriginalToken, aWord);
+  end;
+
 begin
   Result := False;
   if CustomParser = nil then begin
@@ -2521,6 +2553,7 @@ begin
             exit;
           end;
         end;
+        lFirstParam := DestDecl.ParamCount;
         while Pos(tbtchar('|'), VNames) > 0 do
         begin
           with DestDecl.AddParam do
@@ -2538,6 +2571,13 @@ begin
           Delete(VNames, 1, Pos(tbtchar('|'), VNames));
         end;
         Parser.Next;
+        if not Owner.ReadParamDefault(Parser, DestDecl, lFirstParam, Parser = CustomParser) then
+        begin
+          if Parser <> CustomParser then
+            Parser.Free;
+          Result := False;
+          exit;
+        end;
         if Parser.CurrTokenId = CSTI_CloseRound then
           break;
         if Parser.CurrTokenId <> CSTI_Semicolon then
@@ -2592,54 +2632,38 @@ begin
   else
     Func := mftProc;
 
+  { the directives, overload and a calling convention, in either order: the
+    parser stays at the semicolon before what is none }
   if Parser.CurrTokenId = CSTI_SemiColon then
   begin
     Parser.StateSave(AParserState, pslFull);
-    AParserRestoreState := True;
     Parser.Next;
-    if (Parser.CurrTokenId = CSTI_Identifier) then
+    while Parser.CurrTokenId = CSTI_Identifier do
     begin
-      if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
-        SameText(Parser.OriginalToken, 'safecall') then
-      begin
-        CC := cdSafecall;
-        Parser.StateSave(AParserState, pslFull);
-        Parser.Next;
-      end
-      else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
-        SameText(Parser.OriginalToken, 'stdcall') then
-      begin
-        CC := cdStdCall;
-        Parser.StateSave(AParserState, pslFull);
-        Parser.Next;
-      end
-      else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
-        SameText(Parser.OriginalToken, 'pascal') then
-      begin
-        CC := cdPascal;
-        Parser.StateSave(AParserState, pslFull);
-        Parser.Next;
-      end
-      else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
-        SameText(Parser.OriginalToken, 'cdecl') then
-      begin
-        CC := cdCdecl;
-        Parser.StateSave(AParserState, pslFull);
-        Parser.Next;
-      end
-      else if {$if SizeOf(TbtChar) = 1}{$IFDEF _ANSISTRINGS_}AnsiStrings.{$ENDIF}{$ifend}
-        SameText(Parser.OriginalToken, 'register') then
-      begin
-        CC := cdRegister;
-        Parser.StateSave(AParserState, pslFull);
-        Parser.Next;
-      end;
-      //
-      AParserRestoreState := Parser.CurrTokenId <> CSTI_SemiColon;
-    end; // if (Parser.CurrTokenId = CSTI_Identifier)
-    if AParserRestoreState {?and (Parser.CurrTokenId <> CSTI_EOF)} then
-      Parser.StateRestore(AParserState);
-  end; // if Parser.CurrTokenId = CSTI_SemiColon
+      if IsWord('overload') then
+        DestDecl.Overload := True
+      else if IsWord('safecall') then
+        CC := cdSafecall
+      else if IsWord('stdcall') then
+        CC := cdStdCall
+      else if IsWord('pascal') then
+        CC := cdPascal
+      else if IsWord('cdecl') then
+        CC := cdCdecl
+      else if IsWord('register') then
+        CC := cdRegister
+      else
+        Break;
+      { a directive with no semicolon after it: the parser stays at it }
+      Parser.StateSave(AParserState, pslFull);
+      Parser.Next;
+      if Parser.CurrTokenId <> CSTI_SemiColon then
+        Break;
+      Parser.StateSave(AParserState, pslFull);
+      Parser.Next;
+    end;
+    Parser.StateRestore(AParserState);
+  end;
 
   if Parser <> CustomParser then
     Parser.Free;
@@ -7364,6 +7388,7 @@ var
   FuncNo, I: Longint;
   Block: TPSBlockInfo;
   lMessages, lMsgIdx: Cardinal;
+  lFirstParam: Longint;
 begin
   Result := False;
 
@@ -7500,6 +7525,7 @@ begin
           FunctionTempType := at2ut(ReadType('', FParser));
           if FunctionTempType = nil then
             exit;
+          lFirstParam := FunctionDecl.ParamCount;
           while Pos(tbtchar('|'), FunctionParamNames) > 0 do
           begin
             with FunctionDecl.AddParam do
@@ -7516,6 +7542,8 @@ begin
             end;
             Delete(FunctionParamNames, 1, Pos(tbtchar('|'), FunctionParamNames));
           end;
+          if not ReadParamDefault(FParser, FunctionDecl, lFirstParam, True) then
+            exit;
           if FParser.CurrTokenId = CSTI_CloseRound then
             break;
           if FParser.CurrTokenId <> CSTI_Semicolon then
@@ -7749,10 +7777,87 @@ begin
     Result := False;
 end;
 
+{ the default value of the parameters aDecl took last, from aFirst on, where
+  the token after their type is "=": of one parameter, by value or const, a
+  constant of its type or nil, as in Delphi; a parameter after one with a
+  default needs one too. aReport False: a host's declaration, refused with no
+  message }
+function TPSPascalCompiler.ReadParamDefault(aParser: TPSPascalParser; aDecl: TPSParametersDecl; aFirst: Longint;
+  aReport: Boolean): Boolean;
+
+  function Refuse(aError: TPSPascalCompilerErrorType; const aText: tbtString): Boolean;
+  begin
+    if aReport then
+      MakeError('', aError, aText);
+    Result := False;
+  end;
+
+var
+  lParam: TPSParameterDecl;
+  lValue: PIfRVariant;
+  lParser: TPSPascalParser;
+begin
+  Result := True;
+  if aParser.CurrTokenId <> CSTI_Equal then
+  begin
+    if (aFirst > 0) and aDecl.Params[aFirst - 1].HasDefault then
+      Result := Refuse(ecCustomError, 'Default value required for ''' + aDecl.Params[aFirst].OrgName + '''');
+    exit;
+  end;
+  lParam := aDecl.Params[aDecl.ParamCount - 1];
+  if aFirst <> aDecl.ParamCount - 1 then
+  begin
+    Result := Refuse(ecCustomError, 'Parameter ''' + aDecl.Params[aFirst + 1].OrgName +
+      ''' not allowed here due to default value');
+    exit;
+  end;
+  if (lParam.Mode <> pmIn) or (lParam.aType = nil) then
+  begin
+    Result := Refuse(ecCustomError, 'Default parameter ''' + lParam.OrgName + ''' must be by-value or const');
+    exit;
+  end;
+  aParser.Next;
+  if aParser.CurrTokenId = CSTII_Nil then
+  begin
+    if not (GetTypeCopyLink(lParam.aType).BaseType in [btClass, btPointer, btProcPtr, btArray, btPChar, btPAnsiChar
+      {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]) then
+    begin
+      Result := Refuse(ecTypeMismatch, '');
+      exit;
+    end;
+    aParser.Next;
+  end else
+  begin
+    { a host's declaration has a parser of its own, which a string constant
+      is read through too }
+    lParser := FParser;
+    FParser := aParser;
+    try
+      lValue := ReadConstant(aParser, CSTI_CloseRound);
+    finally
+      FParser := lParser;
+    end;
+    if lValue = nil then
+    begin
+      Result := False;
+      exit;
+    end;
+    if not IsCompatibleType(lParam.aType, lValue.FType, False) then
+    begin
+      DisposeVariant(lValue);
+      Result := Refuse(ecTypeMismatch, '');
+      exit;
+    end;
+    lParam.DefaultValue := lValue;
+  end;
+  lParam.HasDefault := True;
+end;
+
 function TPSPascalCompiler.ValidateParameters(BlockInfo: TPSBlockInfo; Params: TPSParameters; ParamTypes: TPSParametersDecl): boolean;
 var
   i, c: Longint;
   pType: TPSType;
+  lDefault: PIfRVariant;
 
 begin
   UseProc(ParamTypes);
@@ -7761,6 +7866,21 @@ begin
   begin
     while (c < Longint(Params.Count)) and (Params[c].Val = nil) do
       Inc(c);
+    if (c >= Longint(Params.Count)) and ParamTypes.Params[i].HasDefault then
+      { an argument left out: its default, as if written here }
+      with Params.Add do
+      begin
+        lDefault := ParamTypes.Params[i].DefaultValue;
+        if lDefault = nil then
+          Val := TPSValueNil.Create
+        else
+        begin
+          Val := TPSValueData.Create;
+          TPSValueData(Val).Data := NewVariant(at2ut(lDefault.FType));
+          CopyVariantContents(lDefault, TPSValueData(Val).Data);
+        end;
+        Val.SetParserPos(FParser);
+      end;
     if c >= Longint(Params.Count) then
     begin
       MakeError('', ecInvalidnumberOfParameters, '');
@@ -13240,6 +13360,280 @@ begin
         end;
   end;
 
+  { the routine of an overloaded host routine's group that the arguments call,
+    as Delphi chooses: each argument costs against its parameter, an exact type
+    nothing, an integer constant the less the smaller a type that holds it, an
+    integer before a real, a real constant the less the wider the real, a
+    character before a string, a Variant the most; the least total wins and a
+    tie is ambiguous. aProcNo where it is alone; InvalidVal, with an error,
+    where no routine takes the arguments }
+  function ChooseOverload(aProcNo: Cardinal; aParams: TPSParameters): Cardinal;
+  const
+    cNone = -1;
+
+    function NumSize(b: TPSBaseType): Longint;
+    begin
+      case b of
+        btU8, btS8: Result := 1;
+        btU16, btS16: Result := 2;
+        btU32, btS32, btSingle: Result := 4;
+        btExtended: Result := 10;
+      else
+        Result := 8;
+      end;
+    end;
+
+    function IsUnsigned(b: TPSBaseType): Boolean;
+    begin
+      Result := b in [btU8, btU16, btU32{$IFNDEF PS_NOUINT64}, btU64{$ENDIF}];
+    end;
+
+    function IsChar(b: TPSBaseType): Boolean;
+    begin
+      Result := b in [btChar, btAnsiChar{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}];
+    end;
+
+    { every value of aFrom is one of aTo, both integer types }
+    function Widens(aFrom, aTo: TPSBaseType): Boolean;
+    begin
+      if IsUnsigned(aFrom) = IsUnsigned(aTo) then
+        Result := NumSize(aTo) >= NumSize(aFrom)
+      else
+        Result := IsUnsigned(aFrom) and (NumSize(aTo) > NumSize(aFrom));
+    end;
+
+    { the integer constant; aHuge for a UInt64 above High(Int64) }
+    function ConstInt(aData: PIfRVariant; out aHuge: Boolean): Int64;
+    begin
+      aHuge := False;
+      case aData.FType.BaseType of
+        btU8: Result := aData.tU8;
+        btS8: Result := aData.tS8;
+        btU16: Result := aData.tU16;
+        btS16: Result := aData.tS16;
+        btU32: Result := aData.tU32;
+        btS32: Result := aData.tS32;
+      {$IFNDEF PS_NOINT64}
+        btS64: Result := aData.tS64;
+      {$ENDIF}
+      {$IFNDEF PS_NOUINT64}
+        btU64:
+          begin
+            Result := Int64(aData.tU64);
+            aHuge := Result < 0;
+          end;
+      {$ENDIF}
+      else
+        Result := 0;
+      end;
+    end;
+
+    function Holds(const aValue: Int64; aHuge: Boolean; aTo: TPSBaseType): Boolean;
+    begin
+      if aHuge then
+        Result := aTo = btU64
+      else
+        case aTo of
+          btU8: Result := (aValue >= 0) and (aValue <= 255);
+          btS8: Result := (aValue >= -128) and (aValue <= 127);
+          btU16: Result := (aValue >= 0) and (aValue <= 65535);
+          btS16: Result := (aValue >= -32768) and (aValue <= 32767);
+          btU32: Result := (aValue >= 0) and (aValue <= High(Cardinal));
+          btS32: Result := (aValue >= Low(Longint)) and (aValue <= High(Longint));
+          btU64: Result := aValue >= 0;
+        else
+          Result := True;
+        end;
+    end;
+
+    function ArgCost(aParam: TPSParameterDecl; aVal: TPSValue): Longint;
+    var
+      lTo, lFrom: TPSType;
+      lToB, lFromB: TPSBaseType;
+      lValue: Int64;
+      lHuge: Boolean;
+    begin
+      Result := cNone;
+      lTo := aParam.aType;
+      if aParam.Mode <> pmIn then
+      begin
+        { a variable of the parameter's type }
+        if aVal is TPSValueVar then
+        begin
+          lFrom := GetTypeNo(BlockInfo, aVal);
+          if (lTo = nil) or ((lFrom <> nil) and IsSameScriptType(GetTypeCopyLink(lTo), GetTypeCopyLink(lFrom))) then
+            Result := 0;
+        end;
+        exit;
+      end;
+      if lTo = nil then
+      begin
+        Result := 40;
+        exit;
+      end;
+      lTo := GetTypeCopyLink(lTo);
+      lToB := lTo.BaseType;
+      if aVal is TPSValueNil then
+      begin
+        if lToB in [btClass, btPointer, btProcPtr, btArray, btPChar, btPAnsiChar
+          {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}] then
+          Result := 10;
+        exit;
+      end;
+      { an array constructor goes into an array or a set, @P into a procedural type }
+      if aVal is TPSValueArray then
+      begin
+        if lToB in [btArray, btSet] then
+          Result := 10;
+        exit;
+      end;
+      if aVal is TPSValueProcPtr then
+      begin
+        if lToB = btProcPtr then
+          Result := 10;
+        exit;
+      end;
+      lFrom := GetTypeNo(BlockInfo, aVal);
+      if lFrom = nil then
+        exit;
+      lFrom := GetTypeCopyLink(lFrom);
+      lFromB := lFrom.BaseType;
+      { an integer constant has no type of its own here: it is told below }
+      if ((lFrom = lTo) or IsSameScriptType(lFrom, lTo)) and not ((aVal is TPSValueData) and IsIntType(lFromB)) then
+        Result := 0
+      else if lToB in [btVariant, btNotificationVariant] then
+        Result := 60
+      else if IsIntType(lFromB) and IsIntType(lToB) then
+      begin
+        if aVal is TPSValueData then
+        begin
+          lValue := ConstInt(TPSValueData(aVal).Data, lHuge);
+          if Holds(lValue, lHuge, lToB) then
+            Result := 1 + 2 * NumSize(lToB) + Ord(IsUnsigned(lToB));
+        end else if Widens(lFromB, lToB) then
+          Result := 1 + 2 * NumSize(lToB) + Ord(IsUnsigned(lToB))
+        else
+          Result := 20 + 2 * NumSize(lToB);
+      end else if IsIntType(lFromB) and IsRealType(lToB) then
+        Result := 40 + NumSize(lToB)
+      else if IsRealType(lFromB) and IsRealType(lToB) then
+      begin
+        if aVal is TPSValueData then
+          Result := 11 - NumSize(lToB)
+        else if NumSize(lToB) >= NumSize(lFromB) then
+          Result := 1 + NumSize(lToB) - NumSize(lFromB)
+        else
+          Result := 20;
+      end else if IsRealType(lFromB) and IsIntType(lToB) then
+        Result := cNone
+      else if IsChar(lFromB) and IsChar(lToB) then
+        Result := 2
+      else if IsChar(lFromB) and IsStringType(lToB) then
+        Result := 5
+      else if IsStringType(lFromB) and IsStringType(lToB) then
+        Result := 2
+      else if IsStringType(lFromB) and IsChar(lToB) then
+        Result := cNone
+      else if IsCompatibleType(lTo, lFrom, False) then
+        Result := 30;
+    end;
+
+    function CallCost(aDecl: TPSParametersDecl): Longint;
+    var
+      i, lArg, lCost: Longint;
+    begin
+      Result := 0;
+      lArg := 0;
+      for i := 0 to aDecl.ParamCount - 1 do
+      begin
+        while (lArg < Longint(aParams.Count)) and (aParams[lArg].Val = nil) do
+          Inc(lArg);
+        if lArg >= Longint(aParams.Count) then
+        begin
+          if not aDecl.Params[i].HasDefault then
+          begin
+            Result := cNone;
+            exit;
+          end;
+          Continue;
+        end;
+        lCost := ArgCost(aDecl.Params[i], aParams[lArg].Val);
+        if lCost = cNone then
+        begin
+          Result := cNone;
+          exit;
+        end;
+        Inc(Result, lCost);
+        Inc(lArg);
+      end;
+      while lArg < Longint(aParams.Count) do
+      begin
+        if aParams[lArg].Val <> nil then
+        begin
+          Result := cNone;
+          exit;
+        end;
+        Inc(lArg);
+      end;
+    end;
+
+  var
+    lReg, lCand, lBest: TPSRegProc;
+    lIdx, lCost, lBestCost, lCount: Longint;
+    lTie: Boolean;
+  begin
+    Result := aProcNo;
+    lReg := TPSExternalProcedure(FProcs[aProcNo]).RegProc;
+    lBest := nil;
+    lBestCost := cNone;
+    lTie := False;
+    lCount := 0;
+    for lIdx := 0 to FRegProcs.Count - 1 do
+    begin
+      lCand := FRegProcs[lIdx];
+      if (lCand.NameHash <> lReg.NameHash) or (lCand.Name <> lReg.Name) or not lCand.Decl.Overload
+        {$IFDEF PS_USESSUPPORT} or (lCand.DeclareUnit <> lReg.DeclareUnit){$ENDIF} then
+        Continue;
+      Inc(lCount);
+      lCost := CallCost(lCand.Decl);
+      if lCost = cNone then
+        Continue;
+      if (lBest = nil) or (lCost < lBestCost) then
+      begin
+        lBest := lCand;
+        lBestCost := lCost;
+        lTie := False;
+      end else if lCost = lBestCost then
+        lTie := True;
+    end;
+    { alone: the call is read as ever }
+    if lCount < 2 then
+      exit;
+    if lBest = nil then
+    begin
+      MakeError('', ecCustomError, 'There is no overloaded version of ''' + lReg.OrgName +
+        ''' that can be called with these arguments');
+      Result := InvalidVal;
+      exit;
+    end;
+    if lTie then
+    begin
+      MakeError('', ecCustomError, 'Ambiguous overloaded call to ''' + lReg.OrgName + '''');
+      Result := InvalidVal;
+      exit;
+    end;
+    if lBest = lReg then
+      exit;
+    for lIdx := 0 to FProcs.Count - 1 do
+      if (TPSProcedure(FProcs[lIdx]).ClassType = TPSExternalProcedure) and
+        (TPSExternalProcedure(FProcs[lIdx]).RegProc = lBest) then
+      begin
+        Result := lIdx;
+        exit;
+      end;
+    Result := UseRegProc(lBest);
+  end;
+
   function ReadProcParameters(ProcNo: Cardinal; FSelf: TPSValue): TPSValue;
   var
     Decl: TPSParametersDecl;
@@ -13268,6 +13662,22 @@ begin
       Result.Free;
       Result := nil;
       exit;
+    end;
+    { an overloaded host routine: the one the arguments call }
+    if (FSelf = nil) and (TPSProcedure(FProcs[ProcNo]).ClassType = TPSExternalProcedure) and
+      TPSExternalProcedure(FProcs[ProcNo]).RegProc.Decl.Overload then
+    begin
+      ProcNo := ChooseOverload(ProcNo, TPSValueProc(Result).Parameters);
+      if ProcNo = InvalidVal then
+      begin
+        Result.Free;
+        Result := nil;
+        exit;
+      end;
+      Decl := TPSExternalProcedure(FProcs[ProcNo]).RegProc.Decl;
+      UseProc(Decl);
+      TPSValueProcNo(Result).ProcNo := ProcNo;
+      TPSValueProcNo(Result).ResultType := Decl.Result;
     end;
 
     if not ValidateParameters(BlockInfo, TPSValueProc(Result).Parameters, Decl) then
@@ -16291,8 +16701,8 @@ var
             WriteByte( att or 3); // imported
             if xe.RegProc.FExportName then
             begin
-              WriteByte(Length(xe.RegProc.Name));
-              WriteData(xe.RegProc.Name[1], (Length(xe.RegProc.Name) and $FF)*SizeOf(TbtChar));
+              WriteByte(Length(xe.RegProc.ImportName));
+              WriteData(xe.RegProc.ImportName[1], (Length(xe.RegProc.ImportName) and $FF)*SizeOf(TbtChar));
             end else begin
               WriteByte(0);
             end;
@@ -16300,8 +16710,8 @@ var
             WriteData(xe.RegProc.ImportDecl[1], Length(xe.RegProc.ImportDecl)*SizeOf(TbtChar));
           end else begin
             WriteByte(att or 1); // imported
-            WriteByte(Length(xe.RegProc.Name));
-            WriteData(xe.RegProc.Name[1], (Length(xe.RegProc.Name) and $FF)*SizeOf(TbtChar));
+            WriteByte(Length(xe.RegProc.ImportName));
+            WriteData(xe.RegProc.ImportName[1], (Length(xe.RegProc.ImportName) and $FF)*SizeOf(TbtChar));
           end;
         end;
         if xp.Attributes.Count <> 0 then
@@ -18967,7 +19377,7 @@ var
   pDecl: TPSParametersDecl;
   DOrgName: tbtString;
   FT: TPMFuncType;
-  i: Longint;
+  i, lOverloads: Longint;
 begin
   if FProcs = nil then
     raise EPSCompilerException.Create(RPS_OnUseEventOnly);
@@ -18979,7 +19389,7 @@ begin
     if not ParseMethod(Self, '', Decl, DOrgName, pDecl, FT) then
       Raise EPSCompilerException.CreateFmt(RPS_UnableToRegisterFunction, [Decl]);
 
-    if not(FAllowDuplicateRegister) AND _IsRegisteredName(Self, DOrgName) then
+    if not(FAllowDuplicateRegister) AND not pDecl.Overload AND _IsRegisteredName(Self, DOrgName) then
       Raise EPSCompilerException.CreateFmt(RPS_DuplicateIdent, [Decl]);
 
     p := TPSRegProc.Create;
@@ -18990,6 +19400,17 @@ begin
     p.DeclareUnit := fModule;
     {$ENDIF}
     p.Decl.Assign(pDecl);
+    { an overload after the first is bound by a name of its own }
+    if pDecl.Overload then
+    begin
+      lOverloads := 0;
+      for i := 0 to FRegProcs.Count - 1 do
+        if (TPSRegProc(FRegProcs[i]).NameHash = p.NameHash) and (TPSRegProc(FRegProcs[i]).Name = p.Name) and
+          TPSRegProc(FRegProcs[i]).Decl.Overload then
+          Inc(lOverloads);
+      if lOverloads > 0 then
+        p.ImportName := p.Name + '$' + IntToStr(lOverloads + 1);
+    end;
 
     FRegProcs.Add(p);
 
@@ -19298,6 +19719,19 @@ procedure TPSRegProc.SetName(const Value: tbtString);
 begin
   FName := Value;
   FNameHash := MakeHash(FName);
+end;
+
+function TPSRegProc.GetImportName: tbtString;
+begin
+  if FImportName <> '' then
+    Result := FImportName
+  else
+    Result := FName;
+end;
+
+procedure TPSRegProc.SetImportName(const Value: tbtString);
+begin
+  FImportName := FastUppercase(Value);
 end;
 
 { TPSRecordFieldTypeDef }
@@ -20975,6 +21409,12 @@ begin
   FName := FastUppercase(s);
 end;
 
+destructor TPSParameterDecl.Destroy;
+begin
+  DisposeVariant(PIfRVariant(FDefaultValue));
+  inherited;
+end;
+
 
 { TPSParametersDecl }
 
@@ -20987,6 +21427,7 @@ begin
     TPSParameterDecl(Fparams[i]).Free;
   FParams.Clear;
   FResult := Params.Result;
+  FOverload := Params.Overload;
 
   for i := 0 to Params.FParams.count -1 do
   begin
@@ -20998,6 +21439,9 @@ begin
     np.DeclarePos:=orgp.DeclarePos;
     np.DeclareRow:=orgp.DeclareRow;
     np.DeclareCol:=orgp.DeclareCol;
+    np.HasDefault := orgp.HasDefault;
+    if orgp.DefaultValue <> nil then
+      np.DefaultValue := DuplicateVariant(PIfRVariant(orgp.DefaultValue));
   end;
 end;
 

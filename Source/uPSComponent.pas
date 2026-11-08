@@ -524,7 +524,7 @@ begin
   p := Comp.AddDelphiFunction(Decl);
   if p <> nil then
   begin
-    Exec.RegisterDelphiFunction(Ptr, p.Name, CallingConv);
+    Exec.RegisterDelphiFunction(Ptr, p.ImportName, CallingConv);
     Result := True;
   end else Result := False;
 end;
@@ -910,7 +910,7 @@ begin
   p := Comp.AddDelphiFunction(Decl);
   if p <> nil then
   begin
-    Exec.RegisterDelphiMethod(Slf, Ptr, p.Name, CallingConv);
+    Exec.RegisterDelphiMethod(Slf, Ptr, p.ImportName, CallingConv);
     Result := True;
   end else Result := False;
 end;

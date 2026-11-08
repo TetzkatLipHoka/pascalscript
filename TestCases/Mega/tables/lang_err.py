@@ -417,7 +417,6 @@ for kw in ['procedure', 'function']:
     C('ecColonExpected', f'{kw} P(a ~b: Integer){r};\nbegin\nend;')
     C('ecColonExpected', f'{kw} P(a, b~){r};\nbegin\nend;')
     C('ecSemicolonExpected', f'{kw} P(a: Integer ~b: Integer){r};\nbegin\nend;')
-    C('ecSemicolonExpected', f'{kw} P(a: Integer ~= 1){r};\nbegin\nend;')
     C('ecIdentifierExpected', f'{kw} P(a: ~1){r};\nbegin\nend;')
     C('ecUnknownType', f'{kw} P(a: ~TNothing){r};\nbegin\nend;')
     C('ecSemicolonExpected', f'{kw} P{r} ~begin end;')
@@ -921,7 +920,7 @@ C('ecDuplicateIdentifier', 'procedure Q;\nbegin\n  RI(1);\nend;\nvar ~RI: Intege
 # the interface part
 C('ecIdentifierExpected', 'unit U;\ninterface\nprocedure ~1;')
 C('ecBeginExpected', 'unit U;\ninterface\nprocedure P;\nprocedure P;~')
-C('ecSemicolonExpected', I_ + 'procedure A; stdcall; safecall ~1; end;')
+C('ecSemicolonExpected', I_ + 'procedure A; stdcall; ~safecall 1; end;')
 C('ecCustomError', I_ + 'procedure A; stdcall; ~1; end;', 'method: a number behind one')
 # calls of what has no value
 C('ecTypeMismatch', 'procedure P;\nbegin\nend;\nvar i: Integer;\nbegin\n  i := -P~;\nend.')

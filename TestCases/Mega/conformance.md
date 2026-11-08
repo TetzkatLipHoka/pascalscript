@@ -3,6 +3,50 @@
 Generiert von `TestCases/tools/gen_mega.py`: Ausdrücke, die Script und Delphi verschieden behandeln.
 Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
+## lang_rout
+
+### Delphi nimmt an, Script lehnt ab (26)
+
+- `set of char`: `x := ['a']; RB('a' in x);`: #C:ecTypeMismatch@1:18
+- `result element`: `RI(F[1]);`: #C:ecSemicolonExpected@7:5
+- `local shadows a function`: `P;`: #C:ecDuplicateIdentifier@7:3
+- `local shadows a constant`: `P; RI(C);`: #C:ecDuplicateIdentifier@4:3
+- `name as result`: `RI(F);`: #C:ecIdentifierExpected@3:5
+- `name as result of a parameterless call`: `RI(F(0));`: #C:ecInvalidnumberOfParameters@3:5
+- `a variable named result`: `Result := 1; RI(Result);`: #C:ecDuplicateIdentifier@1:5
+- `a local named result`: `P;`: #C:ecDuplicateIdentifier@3:3
+- `a function named result`: `Result;`: #C:ecDuplicateIdentifier@1:11
+- `a local named as its function`: `RI(F);`: #C:ecDuplicateIdentifier@3:3
+- `a parameter named as its function`: `RI(F(1));`: #C:ecDuplicateIdentifier@1:12
+- `a label named as its function`: `P;`: #C:ecDuplicateIdentifier@3:3
+- `forward, body with fewer`: `RI(1);`: #C:ecForwardParameterMismatch@3:1
+- `forward, no list in the body`: `P(2);`: #C:ecForwardParameterMismatch@3:1
+- `overload`: `P(1);`: #C:ecBeginExpected@1:26
+- `stdcall`: `P;`: #C:ecBeginExpected@1:14
+- `inline`: `P;`: #C:ecBeginExpected@1:14
+- `nested routine`: `P;`: #C:ecBeginExpected@2:3
+- `local const`: `P;`: #C:ecBeginExpected@2:1
+- `local type`: `P;`: #C:ecBeginExpected@2:1
+- `untyped var parameter`: `P(i);`: #C:ecColonExpected@2:18
+- `untyped const parameter`: `P(i);`: #C:ecColonExpected@2:20
+- `a routine named as a host type`: `P;`: #C:ecDuplicateIdentifier@1:11
+- `a routine named as a host constant`: `RI(1);`: #C:ecDuplicateIdentifier@1:11
+- `array of const`: `P([1, 'a', 2.5, True]);`: #C:ecIdentifierExpected@1:31
+- `array of const empty`: `P([]);`: #C:ecIdentifierExpected@1:31
+
+### Script nimmt an, Delphi lehnt ab (10)
+
+- `host function as a statement`: `Length('a'); RI(1);`: E2014 Statement expected, but expression of type 'Integer' found
+- `other array to var`: `P(q);`: E2033 Types of actual and formal var parameters must be identical: MegaOracle.N328.TR and MegaOracle.N328.TQ
+- `inline array parameter`: `P(a);`: E2029 'OF' expected but '[' found
+- `inline enum parameter`: `P(b);`: E2029 Identifier expected but '(' found
+- `inline set result`: `F;`: E2029 Identifier expected but 'SET' found
+- `array literal for a variant`: `v := [1, 2]; RI(1);`: E2010 Incompatible types: 'Variant' and 'Set'
+- `other element to open array`: `P(d);`: E2010 Incompatible types: 'array of Integer' and 'array of Byte'
+- `open array result`: `F;`: E2029 Identifier expected but 'ARRAY' found
+- `setlength of open array`: `P([1]);`: E2008 Incompatible types
+- `assign to an element of a const open array`: `P([1]);`: E2064 Left side cannot be assigned to
+
 ## ops_arith
 
 ### Delphi nimmt an, Script lehnt ab (59)

@@ -10,6 +10,7 @@
 {$I sec_hostcomp.inc}
 {$I sec_hostdb.inc}
 {$I sec_hostdebug.inc}
+{$I sec_hostov.inc}
 {$I sec_hostpp.inc}
 {$I sec_hostvcl.inc}
 {$I sec_lang.inc}
@@ -92,6 +93,7 @@ begin
   Sec_hostcomp;
   Sec_hostdb;
   Sec_hostdebug;
+  Sec_hostov;
   Sec_hostpp;
   Sec_hostvcl;
   Sec_lang_probes;
