@@ -1567,6 +1567,40 @@ begin
   end;
 end;
 
+{ EndedOnError tells an uncaught error from a pause: both leave the run paused }
+procedure RtEndedOnErrorRun;
+var
+  E: TPSExec;
+begin
+  E := RtLoaded('begin RI(1); RaiseException(erCustomError, ''x''); end.');
+  try
+    RB(E.EndedOnError);
+    RB(E.RunScript);
+    RI(Ord(E.Status));
+    RB(E.EndedOnError);
+    { the last run still ended on it after a Stop, as ExceptionCode tells }
+    E.Stop;
+    RI(Ord(E.Status));
+    RB(E.EndedOnError);
+    E.Clear;
+    RB(E.EndedOnError);
+  finally
+    E.Free;
+  end;
+  E := RtLoaded('begin RI(1); RtPauseNow; RI(2); end.');
+  try
+    GRtExec := E;
+    RB(E.RunScript);
+    RI(Ord(E.Status));
+    RB(E.EndedOnError);
+    RB(E.RunScript);
+    RB(E.EndedOnError);
+  finally
+    GRtExec := nil;
+    E.Free;
+  end;
+end;
+
 { RunLine of a class that overrides it }
 type
   TRtCountExec = class(TPSExec)
@@ -4341,6 +4375,7 @@ begin
   P('stop and pause in a nested run', RtNestedStopRun, '5,6,T,1');
   P('stop in a try', RtStopInTryRun, '1,10,T,1,2,10,11,12,13,T,1');
   P('a run after an uncaught error', RtRunAfterErrorRun, '1,F,3,1,F,3,erCustomError,1,F,3');
+  P('EndedOnError', RtEndedOnErrorRun, 'F,1,F,3,T,1,T,F,1,T,3,F,2,T,F');
   P('stop in a native call', RtStopInCallRun, '1,T,1');
   P('stop in a finally', RtStopInFinallyRun, '1,2,F,1,erException,own,ERtOwn,F,ERtOwn');
   P('clear in a try', RtClearInTryRun, 'T,1,T,3,0,T,1,T,2,T,1');

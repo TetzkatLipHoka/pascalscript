@@ -852,6 +852,10 @@ type
     property CallCleanup: Boolean read FCallCleanup write FCallCleanup;
 
     property Status: TPSStatus Read FStatus;
+    { True when the last run RunScript began ended on an exception no frame
+      took: Status stays isPaused then, as at a pause, so that a host can look
+      at the state; the next run or Clear sets it back }
+    property EndedOnError: Boolean Read FEndedOnError;
 
     property OnRunLine: TPSOnLineEvent Read FOnRunLine Write FOnRunLine;
 
@@ -3315,6 +3319,7 @@ begin
   FData := nil;
   FDataLength := 0;
   FStatus := isNotLoaded;
+  FEndedOnError := False;
   FResources.Clear;
   FExportedVars.Clear;
   FCurrStackBase := InvalidVal;
