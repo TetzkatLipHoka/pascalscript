@@ -3718,6 +3718,50 @@ begin
   Result := P;
 end;
 
+{ What a refused import is called in its error (issue #100): the routine and
+  the library of a DLL import, class and method of a class one; otherwise
+  the declaration up to its binary part }
+function ImportDisplayName(const aDecl: tbtString): tbtString;
+var
+  lRest: tbtString;
+  i: Integer;
+begin
+  if Copy(aDecl, 1, 4) = 'dll:' then
+  begin
+    { dll:<library>#0<routine>#0<convention and parameters> }
+    lRest := Copy(aDecl, 5, MaxInt);
+    i := Pos(tbtChar(#0), lRest);
+    if i > 0 then
+    begin
+      Result := Copy(lRest, i + 1, MaxInt);
+      if Pos(tbtChar(#0), Result) > 0 then
+        Result := Copy(Result, 1, Pos(tbtChar(#0), Result) - 1);
+      Result := Result + ' from ' + Copy(lRest, 1, i - 1);
+      Exit;
+    end;
+  end else if Copy(aDecl, 1, 6) = 'class:' then
+  begin
+    { class:<class>|<method>|#0<parameters> }
+    lRest := Copy(aDecl, 7, MaxInt);
+    i := Pos(tbtChar('|'), lRest);
+    if i > 0 then
+    begin
+      Result := Copy(lRest, i + 1, MaxInt);
+      if Pos(tbtChar('|'), Result) > 0 then
+        Result := Copy(Result, 1, Pos(tbtChar('|'), Result) - 1);
+      Result := Copy(lRest, 1, i - 1) + '.' + Result;
+      Exit;
+    end;
+  end;
+  Result := aDecl;
+  for i := 1 to Length(Result) do
+    if Ord(Result[i]) < 32 then
+    begin
+      SetLength(Result, i - 1);
+      Break;
+    end;
+end;
+
 function TPSExec.LoadData(const s: TbtAnsiString): Boolean;
 var
   HDR: TPSHeader;
@@ -4327,7 +4371,7 @@ var
           if TPSExternalProcRec(Curr).Name <> '' then
             CMD_Err(erCannotImport, TPSExternalProcRec(Curr).Name)
           else
-            CMD_Err(erCannotImport, TPSExternalProcRec(curr).Decl);
+            CMD_Err(erCannotImport, ImportDisplayName(TPSExternalProcRec(curr).Decl));
           Curr.Free;
           LoadProcs := False;
           exit;

@@ -81,7 +81,7 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 | #112 | Possible bug with TDateTime type | 2015 | behoben | `upstream.i112` auf allen Windows-Konfigurationen und unter Linux x86_64; dort lieferte er vor c868d56 `NAN,NAN,NAN` | c868d56 |
 | #110 | Add PWideChar type | 2015 | behoben | `upstream.i110 i145`, `ops_types`/`ops_str` mit `PWideChar` (`PS_NATIVESTRINGS`) | – |
 | #109 | Add support for COM enumerators/collections | 2015 | Feature-Wunsch | kein for-in (#52); `IEnumVARIANT` nur über einen Host-Import | – |
-| #100 | No error message when dynamic dll does not exist | 2015 | teilweise behoben | `upstream.i100`: `LoadData` liefert False, `erCannotImport`, der Text nennt die DLL, allerdings roh (Importdeklaration mit `#0`-Trennern). `TPSScript.Compile` gibt False ohne Compiler-Meldung zurück, der Host muss den Exec-Fehler lesen. `libs_dll.no such library` u. a. | – |
+| #100 | No error message when dynamic dll does not exist | 2015 | behoben | `upstream.i100`: `LoadData` liefert False, `erCannotImport`, der Text nennt Routine und DLL im Klartext (`FindWindowA from user32.dll2`, eine Klassenmethode als `Klasse.Methode`) statt der rohen Importdeklaration. `TPSScript.Compile` nimmt den Ladefehler als Meldung in `CompilerMessages` auf, ohne Platz im Script: `hostcomp.script: i100 the load error among the messages`. Nebenbei lädt `Compile` ohne Präprozessor bei `SuppressLoadData` nicht mehr vorab: `hostcomp.script: SuppressLoadData without the preprocessor` | – |
 | #88 | TFileStream not useable in FPC | 2014 | behoben | `upstream.i88` auf fpc-w32/w64 und Linux x86_64, `libs_classes.TFileStream.Create` | – |
 | #85 | 'Unable to register type TDrawItemEvent' | 2014 | behoben | `uPSC_stdctrls` registriert `TDrawItemEvent` mit `TOwnerDrawState`; `hostvcl.TListBox.OnDrawItem`, `hostvcl.TComboBox.OnDrawItem` | – |
 | #74 | Support for local constants | 2014 | Feature-Wunsch, besteht | `upstream.i74`, known; `lang_rout.local const` in `conformance.md` | – |
@@ -114,9 +114,9 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 
 | Urteil | Anzahl | Issues |
 |---|---|---|
-| behoben | 29 | #296, #286, #255, #198, #154, #150, #145, #143, #136, #132, #120, #112, #110, #88, #85, #71, #35, #33, #27, #21, #20, #19, #15, #14, #13, #12, #9, #8, #6 |
+| behoben | 30 | #296, #286, #255, #198, #154, #150, #145, #143, #136, #132, #120, #112, #110, #100, #88, #85, #71, #35, #33, #27, #21, #20, #19, #15, #14, #13, #12, #9, #8, #6 |
 | behoben bis auf einen Feature-Wunsch | 1 | #246 (`packed` ja, `bitpacked` nein) |
-| teilweise behoben | 2 | #100; #121 (Windows ja, außerhalb nein) |
+| teilweise behoben | 1 | #121 (Windows ja, außerhalb nein) |
 | besteht | 3 | #2, #16, #275 |
 | nicht reproduzierbar | 0 | |
 | Feature-Wunsch | 6 | #52, #74, #109, #131, #148, #276 |
@@ -128,11 +128,10 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 1. **#275, dynamische Methoden:** `RegisterVirtualMethod` (oder ein neues `RegisterDynamicMethod`) sucht in der DMT, ruft über den Selektor. Nur `uPSRuntime`, etwa 50 Zeilen, testbar auf allen Delphi.
 2. **#16, goto aus case/for:** Der Sprung muss die Temporären des Blocks abräumen wie `Break`. Compiler, nach der Overload-Arbeit nebenan.
 3. **#2, `/` gegen `div` bei Variants:** eigener Opcode, mit Bytecode-Build 24 (Block B).
-4. **#100:** Die Meldung beim fehlenden DLL-Import lesbar machen (Name und DLL statt Rohdeklaration), und ob `TPSScript.Compile` einen `LoadData`-Fehler als Meldung aufnimmt.
-5. **#121 außerhalb Windows:** `CheckIntf` nur im Variant-Zweig an `PS_NOIDISPATCH` binden (`uPSCompiler`, klein, nach der Overload-Arbeit).
-6. **Linux, Rest des SysV-Pfads:** Extended im Bytecode unter Linux, Method als Ergebnis einer nativen Routine; MEMORY-Records als Wert mit dem const-Flag (Block B); die volle MegaSuite unter Linux (`gen_ops_arith.inc`).
-7. **`FPC_UNICODE`:** `uPSR_SysUtils` und `uPSR_dateutils` ohne `var string`/`PChar` an die RTL (oder gleich vom Generator), dann ein Matrix-Eintrag für `FPC_UNICODE`.
-8. **#208, Delphi POSIX64:** `empty_methods_handler` und `InvokeCall.inc` für x86_64 ohne Windows, `LongInt`-Breite; braucht die Linux64-RTL.
+4. **#121 außerhalb Windows:** `CheckIntf` nur im Variant-Zweig an `PS_NOIDISPATCH` binden (`uPSCompiler`, klein, nach der Overload-Arbeit).
+5. **Linux, Rest des SysV-Pfads:** Extended im Bytecode unter Linux, Method als Ergebnis einer nativen Routine; MEMORY-Records als Wert mit dem const-Flag (Block B); die volle MegaSuite unter Linux (`gen_ops_arith.inc`).
+6. **`FPC_UNICODE`:** `uPSR_SysUtils` und `uPSR_dateutils` ohne `var string`/`PChar` an die RTL (oder gleich vom Generator), dann ein Matrix-Eintrag für `FPC_UNICODE`.
+7. **#208, Delphi POSIX64:** `empty_methods_handler` und `InvokeCall.inc` für x86_64 ohne Windows, `LongInt`-Breite; braucht die Linux64-RTL.
 
 ## Nebenfund
 

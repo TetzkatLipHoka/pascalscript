@@ -231,6 +231,7 @@ begin
     RB(E.LoadData(Data));
     RN(ErrName(E.ExceptionCode));
     RB(Pos('user32.dll2', string(E.ExceptionString)) > 0);
+    RS(string(E.ExceptionString));
   finally
     E.Free;
   end;
@@ -339,7 +340,7 @@ begin
     ' var s: string; p: PWideChar; begin s := ''a'' + #228 + #8364 + #1074; p := s; RI(L1(p)); RI(L2(s)); RI(L3(s)); RS(p); end.',
     '4,4,4,a\E4\20AC\432');
   {$IFEND}
-  P('i100 a DLL that is not there', UpNoDll, 'F,erCannotImport,T');
+  P('i100 a DLL that is not there', UpNoDll, 'F,erCannotImport,T,FindWindowA from user32.dll2');
   {$ENDIF}
   Section('upstream', UpCompHelp, UpExec);
   P('i296 Format on items of registered TStrings', UpRunHelp, 'Jane likes Jane,Test OK,Test Jane ');

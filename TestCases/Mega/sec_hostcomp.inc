@@ -1538,6 +1538,56 @@ begin
   end;
 end;
 
+{ issue #100: a load that fails is an error among the compiler's messages, with no place in the script, the routine
+  named, and for a DLL import the library too }
+procedure HC_LoadMessage;
+var
+  S: TPSScript;
+  D: TPSDllPlugin;
+begin
+  S := HC_New('begin NotAtRun; end.');
+  D := TPSDllPlugin.Create(nil);
+  try
+    S.OnCompile := HC_Ev.CompMissing;
+    RB(S.Compile);
+    HC_FirstMsg(S);
+    S.UsePreProcessor := True;
+    S.MainFileName := 'm';
+    RB(S.Compile);
+    HC_FirstMsg(S);
+    S.UsePreProcessor := False;
+    S.OnCompile := HC_Ev.Comp;
+    TPSPluginItem(S.Plugins.Add).Plugin := D;
+    S.Script.Text := 'function FindWindow(C1, C2: PChar): Longint; external ''FindWindowA@user32.dll2 stdcall''; begin end.';
+    RB(S.Compile);
+    HC_FirstMsg(S);
+    { left to the run, the load is not the compilation's }
+    S.SuppressLoadData := True;
+    RB(S.Compile);
+    RI(S.CompilerMessageCount);
+  finally
+    S.Free;
+    D.Free;
+  end;
+end;
+
+{ SuppressLoadData through the branch of Compile without the preprocessor: it loaded all the same }
+procedure HC_SuppressPlain;
+var
+  S: TPSScript;
+begin
+  S := HC_New('begin RI(1); end.');
+  try
+    S.SuppressLoadData := True;
+    RB(S.Compile);
+    RI(Ord(S.Exec.Status));
+    RB(S.Execute);
+    RI(Ord(S.Exec.Status));
+  finally
+    S.Free;
+  end;
+end;
+
 procedure HC_DefaultPlugins;
 var
   S: TPSScript;
@@ -3078,6 +3128,9 @@ begin
   P('script: GetCompiled, SetCompiled', HC_GetSet, 'Script is not compiled,T,5,T,5,T,refused,F');
   P('script: LoadExec', HC_LoadExecCalls, 'F,T,T,T,F,1,T');
   P('script: SuppressLoadData', HC_Suppress, 'T,0,1,T,1');
+  P('script: SuppressLoadData without the preprocessor', HC_SuppressPlain, 'T,0,1,T,1');
+  P('script: i100 the load error among the messages', HC_LoadMessage, 'F,1,[Error] (0:0): Cannot Import NOTATRUN,' +
+    'F,1,[Error] (0:0): Cannot Import NOTATRUN,F,1,[Error] (0:0): Cannot Import FindWindowA from user32.dll2,T,0');
   P('script: SuppressLoadData, nothing compiled', HC_SuppressNothing, 'F,Script is not compiled');
   P('script: AddFunction and the variables', HC_Adds, 'T,T,T,T,T,T,T,T,T,0,F,F,F,F,F,F,F,Unable to find variable,Unable to find variable,134,3,4,T,4,T,3,T');
   P('script: nothing added outside the event', HC_AddOutside, 'F,F,F,F');

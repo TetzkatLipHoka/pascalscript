@@ -566,6 +566,23 @@ function TPSScript.Compile: Boolean;
 var
   i: Longint;
   dta: tbtstring;
+
+  { the load behind a compilation, unless SuppressLoadData leaves it to the
+    run: one that fails is an error among the compiler's messages too, the
+    routine and the library it could not import named (issue #100), where
+    a host that shows CompilerMessages looks }
+  function LoadCompiled: Boolean;
+  begin
+    Result := SuppressLoadData or LoadExec;
+    if not Result then
+      { no place in the script: the preprocessor leaves a placed one as it is }
+      with FComp.MakeError('', ecCustomError, ExecErrorToString) do
+      begin
+        SetCustomPos(0, 0, 0);
+        Placed := True;
+      end;
+  end;
+
 begin
   { a compiled script is loaded only while none of it runs }
   if Running then raise Exception.Create(RPS_ScripEngineAlreadyRunning);
@@ -619,26 +636,12 @@ begin
     Fpp.MainFile := FScript.Text;
     Fpp.MainFileName := FMainFileName;
     Fpp.PreProcess(FMainFileName, dta);
-    if FComp.Compile(dta) then
-    begin
-      if (not SuppressLoadData) and (not LoadExec) then
-      begin
-        Result := False;
-      end else
-        Result := True;
-    end else Result := False;
+    Result := FComp.Compile(dta) and LoadCompiled;
     Fpp.AdjustMessages(Comp);
   end else
   begin
     FComp.OnTranslateLineInfo := nil;
-    if FComp.Compile(FScript.Text) then
-    begin
-      if not LoadExec then
-      begin
-        Result := False;
-      end else
-        Result := True;
-    end else Result := False;
+    Result := FComp.Compile(FScript.Text) and LoadCompiled;
   end;
   finally
     FCanAdd := False;
