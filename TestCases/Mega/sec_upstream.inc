@@ -310,7 +310,9 @@ begin
   T('i198 a dynamic array as the result', 'var a: TUpStrArr; begin a := UpStrArr; RI(Length(a)); RS(a[0]); RI(Length(UpStrArr)); end.', '1,TestReturn,1');
   T('i112 a TDateTime from a native routine', 'var DT: TDateTime; begin DT := UpDate; RF(DT); RF(DT - Trunc(DT)); RF(UpDate - 43832); end.', '43832.75,0.75,0.75');
   {$IFNDEF FPC}
-  K('the runtime has one opcode for / and div; a Variant that is no Single, Double or Currency divides with div, see ops_variant');
+  {$IFDEF VER150}
+  K('the FMTBcd of Delphi 7 raises EConvertError for a BCD divided by an integer, natively too');
+  {$ENDIF}
   T('i2 a BCD Variant divided', 'var v: Variant; begin v := UpBcd; try v := v / 4; RF(v); except RN(''err''); end; end.', '2.5');
   {$ENDIF}
   { classes }

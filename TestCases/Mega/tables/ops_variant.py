@@ -13,8 +13,8 @@ DECL = RV_DECL + ' var a, b: Variant;'
 for ln, lv in HOLDS:
     for rn, rv in HOLDS:
         for op in OPS:
-            if ln == 'real' and rn == 'empty' and op in ('/', 'div'):
-                continue  # a real by 0: the host's exception mask decides, see ops_float
+            if rn == 'empty' and (op == '/' or ln == 'real' and op == 'div'):
+                continue  # a real by 0: the host's exception mask decides, see ops_float (Delphi up to 10.3 raises, 12.3 gives INF)
             TESTS.append(A(f'vv {ln} {op} {rn}', f"a := {lv}; b := {rv}; try RV(a {op} b); except RN('err'); end;", DECL))
         for op in COMPARE:
             TESTS.append(A(f'vv {ln} {op} {rn}', f"a := {lv}; b := {rv}; try RB(a {op} b); except RN('err'); end;", DECL))
@@ -107,3 +107,18 @@ TESTS += [
     S('uncaught if text', "a := 'x'; if a then RN('y');", 'var a: Variant;', want='?'),
 ]
 apply_known(SECTION, TESTS)
+# the engine divides a Variant with the host's Variant RTL, and Free Pascal's answers otherwise
+FPC_RTL = {
+    'vv int / bool': 'a Boolean divisor raises', 'vv neg / bool': 'a Boolean divisor raises', 'vv str / bool': 'a Boolean divisor raises',
+    'vv bool / bool': 'a Boolean divisor raises', 'vv bool / str': 'a Boolean dividend raises',
+    'vv real div big': 'the real is narrowed to an Int64 without the range check',
+    'var / Cardinal': 'VarToStr writes 0.00003 for 3E-5', 'var / Integer': 'VarToStr writes 0.00003 for 3E-5',
+    'var / NativeInt': 'VarToStr writes 0.00003 for 3E-5',
+}
+for t in TESTS:
+    if t.name in FPC_RTL:
+        t.known = "Free Pascal's Variant RTL: " + FPC_RTL[t.name]
+        t.known_if = 'FPC'
+    elif t.name == 'Currency div var':
+        t.known = "Free Pascal's Variant RTL on Win64 rounds the Currency 2.5 to 3 for div, the x87 to 2"
+        t.known_if = 'defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)'

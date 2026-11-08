@@ -9627,7 +9627,10 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           exit;
         end;
         BlockWriteByte(BlockInfo, Cm_CA);
-        if BVAL.Operator = otIntDiv then
+        { div is / for the runtime, which divides by the operands' types; a
+          Variant holds any, and its div has code 11 since bytecode build 24
+          (issue #2) }
+        if (BVAL.Operator = otIntDiv) and not (GetTypeNo(BlockInfo, Output).BaseType in [btVariant, btNotificationVariant]) then
           BlockWriteByte(BlockInfo, Ord(otDiv))
         else
           BlockWriteByte(BlockInfo, Ord(BVal.Operator));

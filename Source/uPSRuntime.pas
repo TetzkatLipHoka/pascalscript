@@ -708,6 +708,9 @@ type
     { an exception no frame took ended the run at the top: its state stays for a
       host to look at, but nothing can resume behind the fault }
     FEndedOnError: Boolean;
+    { bytecode build 24 and later: / of a Variant divides as Delphi does, its div
+      has calc code 11; before, / of a Variant was a div unless it held a real }
+    FVariantSlash: Boolean;
     FOnException: TPSOnException;
     function ReadData(var Data; Len: Cardinal): Boolean;
     function ReadLong(var b: Cardinal): Boolean;
@@ -4540,6 +4543,7 @@ begin
     CMD_Err(erVersionError);
     exit;
   end;
+  FVariantSlash := HDR.PSBuildNo >= 24;
   { every entry takes bytes; a count past 2^31 would also wrap the loops }
   if (HDR.TypeCount > Cardinal(Length(s))) or (HDR.ProcCount > Cardinal(Length(s))) or
     (HDR.VarCount > Cardinal(Length(s))) then begin
@@ -8846,7 +8850,7 @@ begin
                   Result := false;
                 end else
                 begin
-                  if VarIsFloat(variant(var1^)) then
+                  if FVariantSlash or VarIsFloat(variant(var1^)) then
                     Variant(var1^) := Variant(var1^) / tvar
                   else
                     Variant(var1^) := Variant(var1^) div tvar;
@@ -9179,6 +9183,15 @@ begin
             CMD_Err(erTypeMismatch);
             exit;
           end;
+        end;
+      11:
+        begin { div of a Variant, bytecode build 24 }
+          if (var1Type.BaseType <> btVariant) or not IntPIFVariantToVariant(var2, var2type, tvar) then
+          begin
+            CMD_Err(erTypeMismatch);
+            exit;
+          end;
+          Variant(var1^) := Variant(var1^) div tvar;
         end;
       {$IFDEF DELPHI10UP}{$ENDREGION}{$ENDIF}
     else begin
@@ -10883,6 +10896,7 @@ begin
                   8 = OR<br>
                   9 = XOR<br>
                   10 = AS<br>
+                  11 = DIV of a Variant (build 24)<br>
                 </i><br>
                 VarDest, // no data<br>
                 VarSrc: TPSVariable;<br>

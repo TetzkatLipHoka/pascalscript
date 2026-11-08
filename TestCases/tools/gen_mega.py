@@ -239,8 +239,11 @@ def write_table(name, mod, tests):
             call = ''
             if kn:
                 call += f'K({pas_str(kn)}); '
-                if getattr(t, 'known_if', None):  # known only where the compiler has that define
-                    call = '{$IFDEF ' + t.known_if + '}' + call + '{$ENDIF} '
+                if getattr(t, 'known_if', None):  # known only where the compiler has that define, or the condition holds
+                    if ' ' in t.known_if or '(' in t.known_if:
+                        call = '{$IF ' + t.known_if + '}' + call + '{$IFEND} '
+                    else:
+                        call = '{$IFDEF ' + t.known_if + '}' + call + '{$ENDIF} '
             fn = 'M' if t.kind == 'H' else 'T'
             x87 = bool(X87.search(script_text(t))) and not SSE.search(script_text(t))
             call += f'{fn}({pas_str(t.name)}, {pas_str(script_text(t))}, {variant(t.want32, t.want64, x87, getattr(t, "unix", None), sec.startswith("libs_"))});'

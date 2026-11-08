@@ -453,7 +453,8 @@ begin
   RtDisOne('CA or', RtB(CM_CA) + RtB(8) + RtG(1) + RtG(2), ' [0] CALC GlobalVar[1] OR GlobalVar[2]|');
   RtDisOne('CA xor', RtB(CM_CA) + RtB(9) + RtG(1) + RtG(2), ' [0] CALC GlobalVar[1] XOR GlobalVar[2]|');
   RtDisOne('CA as', RtB(CM_CA) + RtB(10) + RtG(1) + RtG(2), ' [0] CALC GlobalVar[1] AS GlobalVar[2]|');
-  RtDisOne('CA of no kind', RtB(CM_CA) + RtB(11) + RtG(1) + RtG(2), '');
+  RtDisOne('CA div', RtB(CM_CA) + RtB(11) + RtG(1) + RtG(2), ' [0] CALC GlobalVar[1] DIV GlobalVar[2]|'); { div of a Variant, build 24 }
+  RtDisOne('CA of no kind', RtB(CM_CA) + RtB(12) + RtG(1) + RtG(2), '');
   RtDisOne('CA cut', RtB(CM_CA), '');
   RtDisOne('CO >=', RtB(CM_CO) + RtB(0) + RtG(1) + RtG(2) + RtG(3), ' [0] COMPARE into GlobalVar[1]: GlobalVar[2] >= GlobalVar[3]|');
   RtDisOne('CO <=', RtB(CM_CO) + RtB(1) + RtG(1) + RtG(2) + RtG(3), ' [0] COMPARE into GlobalVar[1]: GlobalVar[2] <= GlobalVar[3]|');

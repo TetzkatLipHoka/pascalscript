@@ -67,75 +67,22 @@ var-other	ops_variant.Boolean and var
 var-other	ops_variant.Boolean or var
 var-other	ops_variant.Boolean or var text
 var-other	ops_variant.Boolean xor var
-var-slash	ops_variant.Byte / var
 var-other	ops_variant.ByteBool and var
 var-other	ops_variant.ByteBool or var
 var-other	ops_variant.ByteBool or var text
 var-other	ops_variant.ByteBool xor var
-var-slash	ops_variant.Cardinal / var
-var-slash	ops_variant.Currency div var
-var-slash	ops_variant.Double div var
-var-slash	ops_variant.Extended div var
-var-slash	ops_variant.Int64 / var
-var-slash	ops_variant.Integer / var
 var-other	ops_variant.LongBool and var
 var-other	ops_variant.LongBool or var
 var-other	ops_variant.LongBool or var text
 var-other	ops_variant.LongBool xor var
-var-slash	ops_variant.NativeInt / var
 var-other	ops_variant.PChar + var
 var-other	ops_variant.PWideChar + var
-var-slash	ops_variant.Single div var
-var-slash	ops_variant.UInt64 / var
 var-other	ops_variant.WordBool and var
 var-other	ops_variant.WordBool or var
 var-other	ops_variant.WordBool or var text
 var-other	ops_variant.WordBool xor var
 var-other	ops_variant.var + PChar
 var-other	ops_variant.var + PWideChar
-var-slash	ops_variant.var / Byte
-var-slash	ops_variant.var / Cardinal
-var-slash	ops_variant.var / Currency
-var-slash	ops_variant.var / Double
-var-slash	ops_variant.var / Extended
-var-slash	ops_variant.var / Int64
-var-slash	ops_variant.var / Integer
-var-slash	ops_variant.var / NativeInt
-var-slash	ops_variant.var / Single
-var-slash	ops_variant.var / SmallInt
-var-slash	ops_variant.var / UInt64
-var-slash	ops_variant.var / Word
-var-slash	ops_variant.vv big / empty
-var-slash	ops_variant.vv big / int
-var-slash	ops_variant.vv big / neg
-var-slash	ops_variant.vv big / real
-var-slash	ops_variant.vv big / str
-var-slash	ops_variant.vv bool / big
-var-slash	ops_variant.vv bool / empty
-var-slash	ops_variant.vv bool / int
-var-slash	ops_variant.vv bool / neg
-var-slash	ops_variant.vv bool / real
-var-slash	ops_variant.vv bool / str
-var-slash	ops_variant.vv int / big
-var-slash	ops_variant.vv int / empty
-var-slash	ops_variant.vv int / neg
-var-slash	ops_variant.vv int / real
-var-slash	ops_variant.vv int / str
-var-slash	ops_variant.vv neg / big
-var-slash	ops_variant.vv neg / empty
-var-slash	ops_variant.vv neg / int
-var-slash	ops_variant.vv neg / real
-var-slash	ops_variant.vv neg / str
-var-slash	ops_variant.vv real div big
-var-slash	ops_variant.vv real div bool
-var-slash	ops_variant.vv real div empty
-var-slash	ops_variant.vv real div int
-var-slash	ops_variant.vv real div neg
-var-slash	ops_variant.vv real div str
-var-slash	ops_variant.vv str / big
-var-slash	ops_variant.vv str / empty
-var-slash	ops_variant.vv str / int
-var-slash	ops_variant.vv str / real
 guard:!VER300	ops_arith.cc0 Integer div UInt64
 guard:UNICODE	ops_arith.cc0 Integer div UInt64
 guard:!VER300	ops_arith.cc0 Integer mod UInt64

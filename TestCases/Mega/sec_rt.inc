@@ -523,6 +523,10 @@ var
   lObs: string;
 begin
   lOld := GetExceptionMask;
+  { Free Pascal names an SSE exception by the status flags of MXCSR: a flag an earlier masked
+    operation of another test left (ops_float.round past masked) would name the next one, so
+    they go first; ClearExceptions of 3.2.2 clears the x87's only (measured on Win64) }
+  {$IFDEF FPC}ClearExceptions(False);{$IFDEF CPUX64} SetMXCSR(GetMXCSR and not $3F);{$ENDIF}{$ENDIF}
   { as Delphi 7's default }
   SetExceptionMask([exDenormalized, exUnderflow, exPrecision]);
   try

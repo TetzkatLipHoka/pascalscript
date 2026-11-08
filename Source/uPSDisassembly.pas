@@ -255,6 +255,7 @@ var
             8: s:= 'OR';
             9: s:= 'XOR';
             10: s:= 'AS';
+            11: s:= 'DIV';
             else
               exit;
             end;
