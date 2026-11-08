@@ -24,6 +24,14 @@ const
   cFsPad1 = '';
   cFsPad2 = '';
   {$ENDIF}
+  { from XE7 on: a byte before NormalizedLocaleName, where Delphi aligns the string, and in TEraInfo four
+    before EraStart on Win64, where a TDate takes eight }
+  cFsPad3 = 'Pad3: Byte; ';
+  {$IFDEF CPUX64}
+  cEraPad = 'Pad: Integer; ';
+  {$ELSE}
+  cEraPad = '';
+  {$ENDIF}
 
 {$IFNDEF FPC}
 { a script's record has no alignment, native code writes where its compiler laid the fields out: the padding is made
@@ -158,10 +166,10 @@ begin
 
   {$IF CompilerVersion >= 28}
   if S.FindType('TEraInfo') = nil then
-    S.AddTypeS('TEraInfo', 'record EraName: string; EraOffset: Integer; EraStart: TDate; EraEnd: TDate; end;' );
+    S.AddTypeS('TEraInfo', 'record EraName: string; EraOffset: Integer; ' + cEraPad + 'EraStart: TDate; EraEnd: TDate; end;' );
   t := 'record CurrencyString: string; CurrencyFormat: Byte; CurrencyDecimals: Byte; DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; ShortDateFormat: string; LongDateFormat: string; TimeAMString: string; TimePMString: string; ShortTimeFormat:' +
        ' string; LongTimeFormat: string; ShortMonthNames: array[1..12] of string; LongMonthNames: array[1..12] of string; ShortDayNames: array[1..7] of string; LongDayNames: array[1..7] of string; EraInfo: array of TEraInfo; ThousandSeparator: Char; ' +
-       'DecimalSeparator: Char; TwoDigitYearCenturyWindow: Word; NegCurrFormat: Byte; NormalizedLocaleName: string; end;';
+       'DecimalSeparator: Char; TwoDigitYearCenturyWindow: Word; NegCurrFormat: Byte; ' + cFsPad3 + 'NormalizedLocaleName: string; end;';
   { one type with the other unit's, so that a script's settings fit the routines of both }
   if S.FindType('TFormatSettings') = nil then
     S.AddTypeS('TFormatSettings', t);

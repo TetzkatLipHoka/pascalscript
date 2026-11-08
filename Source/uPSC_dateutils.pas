@@ -24,6 +24,14 @@ const
   cFsPad1 = '';
   cFsPad2 = '';
   {$ENDIF}
+  { from XE7 on: a byte before NormalizedLocaleName, where Delphi aligns the string, and in TEraInfo four
+    before EraStart on Win64, where a TDate takes eight }
+  cFsPad3 = 'Pad3: Byte; ';
+  {$IFDEF CPUX64}
+  cEraPad = 'Pad: Integer; ';
+  {$ELSE}
+  cEraPad = '';
+  {$ENDIF}
 
 procedure RegisterDatetimeLibrary_C(S: TPSPascalCompiler);
 var
@@ -47,10 +55,10 @@ begin
 
   {$IF CompilerVersion >= 28}
   if s.FindType('TEraInfo') = nil then
-    s.AddTypeS('TEraInfo', 'record EraName: string; EraOffset: Integer; EraStart: TDate; EraEnd: TDate; end' );
+    s.AddTypeS('TEraInfo', 'record EraName: string; EraOffset: Integer; ' + cEraPad + 'EraStart: TDate; EraEnd: TDate; end' );
   Str := 'record CurrencyString: string; CurrencyFormat: Byte; CurrencyDecimals: Byte; DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; ShortDateFormat: string; LongDateFormat: string; TimeAMString: string; TimePMString: string; ' +
          'ShortTimeFormat: string; LongTimeFormat: string; ShortMonthNames: array[1..12] of string; LongMonthNames: array[1..12] of string; ShortDayNames: array[1..7] of string; LongDayNames: array[1..7] of string; EraInfo: array of TEraInfo; ' +
-         'ThousandSeparator: Char; DecimalSeparator: Char; TwoDigitYearCenturyWindow: Word; NegCurrFormat: Byte; NormalizedLocaleName: string; end;';
+         'ThousandSeparator: Char; DecimalSeparator: Char; TwoDigitYearCenturyWindow: Word; NegCurrFormat: Byte; ' + cFsPad3 + 'NormalizedLocaleName: string; end;';
   { one type with the other unit's, so that a script's settings fit the routines of both }
   if s.FindType('TFormatSettings') = nil then
     s.AddTypeS('TFormatSettings', Str);
