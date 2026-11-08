@@ -485,7 +485,9 @@ var
               branch below }
             if (fVar^.aType.BaseType = btRecord) and (DataSize > 4) and
                (CallingConv in [cdCdecl, cdStdCall, cdSafeCall]) and
-               not IsManagedType(fVar^.aType) then
+               not IsManagedType(fVar^.aType) and
+               { a const one goes by reference (bytecode build 24 says which) }
+               not fVar^.ConstParam then
             begin
               UseReg := False;
               tempstr := StringOfChar(AnsiChar(#0), ((DataSize + 3) div 4) * 4);
@@ -525,7 +527,10 @@ var
             if fVar^.aType.BaseType = btRecord then
               if DataSize <= 4 then
                 UseReg := False
-              else if (CallingConv in [cdCdecl, cdStdCall]) and not IsManagedType(fVar^.aType) then
+              { a const one goes by reference under stdcall, by value under
+                cdecl, a managed one too: the routine reads it there as it is }
+              else if ((CallingConv = cdCdecl) and (not IsManagedType(fVar^.aType) or fVar^.ConstParam)) or
+                ((CallingConv = cdStdCall) and not IsManagedType(fVar^.aType) and not fVar^.ConstParam) then
               begin
                 UseReg := False;
                 tempstr := StringOfChar(AnsiChar(#0), ((DataSize + 3) div 4) * 4);
@@ -623,6 +628,17 @@ var
               if DataSize = 3 then
                 UseReg := False;
             end else
+            { a Variant by value goes whole on the stack under cdecl, stdcall
+              and safecall, as it is: the routine copies it itself and clears
+              its copy (measured on Delphi 7, 2009, 13.2); a const one, and
+              one under register, by reference }
+            if (fVar^.aType.BaseType = btVariant) and not fVar^.ConstParam and
+               (CallingConv in [cdCdecl, cdStdCall, cdSafeCall]) then
+            begin
+              tempstr := StringOfChar(AnsiChar(#0), SizeOf(Variant));
+              Move(fvar.dta^, tempstr[1], SizeOf(Variant));
+              UseReg := False;
+            end else
             {$ENDIF}
             {$IFDEF FPC}
             { Free Pascal Win32: a static array of 1-4 bytes is passed by value
@@ -633,6 +649,17 @@ var
             begin
               tempstr := StringOfChar(AnsiChar(#0),4);
               Move(fvar.dta^, tempstr[1], fvar^.aType.RealSize);
+              UseReg := False;
+            end else
+            { Free Pascal Win32 pushes a Variant whole under cdecl and pascal,
+              a value one under stdcall and safecall too, and takes a const one
+              by reference there and under register; the routine copies a value
+              one itself (measured on 3.2.2) }
+            if (fVar^.aType.BaseType = btVariant) and ((CallingConv in [cdCdecl, cdPascal]) or
+               ((CallingConv in [cdStdCall, cdSafeCall]) and not fVar^.ConstParam)) then
+            begin
+              tempstr := StringOfChar(AnsiChar(#0), SizeOf(Variant));
+              Move(fvar.dta^, tempstr[1], SizeOf(Variant));
               UseReg := False;
             end else
             {$ENDIF}

@@ -591,11 +591,10 @@ W_OPENCH = 'BUG: a var parameter array of Char or PChar is declared as array of 
 W_RTTI = ('BUG: InvokeCall.inc passes every record and static array as a pointer: one the routine takes by value (1 to 4 bytes, Win64 1, 2, 4, and every size under cdecl, stdcall, '
           'safecall) reads the pointer as its data')
 W_ROPEN = 'BUG: InvokeCall.inc has no arm for an open array of AnsiString: refused with erCouldNotCallProc'
-W_CONST = 'LIMIT: the compiler keeps no const flag: an unmanaged record above 4 bytes is pushed by value under cdecl, stdcall, safecall, where a const one goes by reference'
 W_MGD = 'LIMIT: a managed record above 4 bytes goes as a pointer, also under cdecl, stdcall, safecall, where only a const parameter takes one'
-W_VAR = 'LIMIT: the compiler keeps no const flag: under cdecl, stdcall, safecall a Variant by value is pushed whole, a const one goes by reference, each layer serves one of them'
 W_FPC64 = 'LIMIT: x64.inc passes every record and static array by reference on Free Pascal, where a value one of 1, 2, 4 or 8 bytes goes in a register, the stated gap there'
-W_FPC32C = 'LIMIT: x86.inc, Free Pascal: a const record or Variant goes by value under cdecl and stdcall, where the routine has it differently'
+W_FPC32C = ('LIMIT: Free Pascal Win32 takes a const parameter of an interface method as a value one, and a managed record above 4 bytes '
+            'by value goes as a pointer, where the routine has it whole on the stack')
 W_NIL = 'LIMIT: the compiler refuses nil as an element of an array of const, Delphi takes it'
 W_BOOL = 'LIMIT: a Boolean is a byte at run time: an array of const gets it as an integer, Delphi as vtBoolean'
 W_STATV = 'LIMIT: the compiler refuses a static array for a var open array parameter, Delphi takes it'
@@ -647,14 +646,11 @@ WHY = [  # (regex on the test name, the configurations it speaks of, reason): th
     (r'\.(sing|doub|exte|curr)\.(edge\d\.)?ret(\.|$)', RTTI32, W_SAFEF),
     (r'^mix\w*\.saf\.|^rnd\.saf\.|^dm\.saf|^cm\.saf|\.saf$', RTTI32, W_SAFEF),
     # by value and const
-    (r'\.vari\.(val|const|lit)(\.|$)', ANY, W_VAR),
     (in_mode(MGD_B, 'val'), RTTI32, W_MGD),
-    (in_mode(UNM_B, 'const'), RTTI32, W_CONST),
     (in_mode(ALLREC, 'val|const|lit'), RTTI, W_RTTI),
     (r'^prop\.\w+\.(' + ALLREC + r')$', RTTI, W_RTTI),
     (in_mode(MGD_B, 'val'), CL32D | FPC32, W_MGD),
-    (in_mode(UNM_B, 'const'), CL32D, W_CONST),
-    (in_mode(UNM_B + '|' + MGD_B, 'const'), FPC32, W_FPC32C),
+    ('^iface' + in_mode(MGD_B, 'const'), FPC32, W_FPC32C),
     (in_mode(ALLREC, 'val|const'), FPC64, W_FPC64),
     (r'^prop\.\w+\.(' + ALLREC + r')$', FPC64, W_FPC64),
 ]

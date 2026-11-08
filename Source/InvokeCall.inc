@@ -142,7 +142,7 @@ begin
   //as x86.inc and x64.inc, which say why
   {$IFDEF CPUX86}
   lByValue := (lSize <= 4) or
-    (not lIsArray and not lManaged and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]));
+    (not lIsArray and not lManaged and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]) and not aValue^.ConstParam);
   {$ELSE}
   lByValue := (lSize in [1, 2, 4]) or ((lSize = 8) and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]))
     {$IFNDEF DELPHI_RIO_UP} or (lSize = 8) {$ENDIF};
@@ -482,7 +482,14 @@ begin
       //15
       //btResourcePointer
       //16
-      btVariant:                        aValues := aValues + [TValue.From(Variant(aValue^.dta^))];
+      btVariant:
+        {$IFDEF CPUX86}
+        { a const one by reference under cdecl, stdcall and safecall, where Invoke pushes a value one whole }
+        if aValue^.ConstParam and (aCallingConv in [cdCdecl, cdStdCall, cdSafeCall]) then
+          aValues := aValues + [TValue.From<Pointer>(aValue^.dta)]
+        else
+        {$ENDIF}
+          aValues := aValues + [TValue.From(Variant(aValue^.dta^))];
       {$IFNDEF PS_NOINT64}
       //17
       btS64:                            aValues := aValues + [TValue.From<Int64>(PInt64(aValue^.dta)^)];

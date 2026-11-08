@@ -260,7 +260,7 @@ begin
   end;
   for i := length(s) downto 2 do
   begin
-    MyList[i - 2] := NewPPSVariantIFC(Stack[CurrStack], s[i] <> #0);
+    MyList[i - 2] := NewPPSParamIFC(Stack[CurrStack], s[i]);
     inc(CurrStack);
   end;
   if s[1] <> #0 then

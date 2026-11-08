@@ -620,6 +620,10 @@ type
     Dta: Pointer;
     aType: TPSTypeRec;
     VarParam: Boolean;
+    { a const parameter of a call into native code (bytecode build 24), which
+      some conventions pass by reference where they push a value one whole;
+      False everywhere else }
+    ConstParam: Boolean;
   end;
   PIFPSVariantIFC = PPSVariantIFC;
   TIFPSVariantIFC = TPSVariantIFC;
@@ -1079,6 +1083,10 @@ function NewTPSVariantRecordIFC(avar: PPSVariant; Fieldno: Longint): TPSVariantI
 function NewTPSVariantIFC(avar: PPSVariant; varparam: boolean): TPSVariantIFC;
 
 function NewPPSVariantIFC(avar: PPSVariant; varparam: boolean): PPSVariantIFC;
+
+{ a parameter of a call into native code by its byte in the declaration the
+  compiler wrote: #1 var or out, #2 const, #0 by value }
+function NewPPSParamIFC(avar: PPSVariant; aMode: tbtChar): PPSVariantIFC;
 
 procedure DisposePPSVariantIFC(aVar: PPSVariantIFC);
 
@@ -14159,6 +14167,7 @@ end;
 function NewTPSVariantIFC(avar: PPSVariant; varparam: boolean): TPSVariantIFC;
 begin
   Result.VarParam := varparam;
+  Result.ConstParam := False;
   if avar = nil then
   begin
     Result.aType := nil;
@@ -14257,6 +14266,12 @@ begin
   Result^ := NewTPSVariantIFC(avar, varparam);
 end;
 
+function NewPPSParamIFC(avar: PPSVariant; aMode: tbtChar): PPSVariantIFC;
+begin
+  Result := NewPPSVariantIFC(avar, aMode = #1);
+  Result^.ConstParam := aMode = #2;
+end;
+
 
 procedure DisposePPSVariantIFC(aVar: PPSVariantIFC);
 begin
@@ -14322,7 +14337,7 @@ begin
   for i := length(s) downto 2 do
   begin
     n := Stack[CurrStack];
-    MyList[i - 2] := NewPPSVariantIFC(n, s[i] <> #0);
+    MyList[i - 2] := NewPPSParamIFC(n, s[i]);
     inc(CurrStack);
   end;
   if s[1] <> #0 then
@@ -14425,9 +14440,9 @@ begin
     n :=Stack[CurrStack];
 //    if s[i] <> #0 then
 //    begin
-//      MyList[i - 2] := NewPPSVariantIFC(n, s[i] <> #0);
+//      MyList[i - 2] := NewPPSParamIFC(n, s[i]);
 //    end;
-    MyList[i - 1] := NewPPSVariantIFC(n, s[i] <> #0);
+    MyList[i - 1] := NewPPSParamIFC(n, s[i]);
     inc(CurrStack);
   end;
   if s[1] <> #0 then
@@ -14516,7 +14531,7 @@ begin
   for i := length(s) downto 2 do
   begin
     n :=Stack[CurrStack];
-    MyList[i - 1] := NewPPSVariantIFC(n, s[i] <> #0);
+    MyList[i - 1] := NewPPSParamIFC(n, s[i]);
     inc(CurrStack);
   end;
   if s[1] <> #0 then
@@ -14690,7 +14705,7 @@ begin
   end;
   for i := length(s) downto 2 do
   begin
-    MyList[i - 2] := NewPPSVariantIFC(Stack[CurrStack], s[i] <> #0);
+    MyList[i - 2] := NewPPSParamIFC(Stack[CurrStack], s[i]);
     inc(CurrStack);
   end;
   if s[1] <> #0 then
@@ -15615,7 +15630,7 @@ begin
   for i := length(s) downto 2 do
   begin
     n := FStack[CurrStack];
-    MyList[i - 2] := NewPPSVariantIFC(n, s[i] <> #0);
+    MyList[i - 2] := NewPPSParamIFC(n, s[i]);
     inc(CurrStack);
   end;
   if s[1] <> #0 then
@@ -16995,7 +17010,7 @@ begin
   end;
   for i := L downto 2 do
   begin
-    MyList[i - 2] := NewPPSVariantIFC(Stack[CurrStack], s[i] <> #0);
+    MyList[i - 2] := NewPPSParamIFC(Stack[CurrStack], s[i]);
     inc(CurrStack);
   end;
   if s[1] <> #0 then

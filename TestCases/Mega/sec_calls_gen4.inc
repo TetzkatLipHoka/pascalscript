@@ -38876,7 +38876,9 @@ begin
   CaGoR('runp.pach.val', CaR19398, 'a:qone,a:qtwo');
   CaGoR('runp.pach.var', CaR19399, 'a:qone,a:qtwo');
   CaGoR('runp.pwch.val', CaR19400, 'w:rone,w:rtwo');
+{$IFNDEF CA_S5}
   CaGoR('runp.pwch.var', CaR19401, 'w:rone,w:rtwo');
+{$ENDIF}
 end;
 procedure Sec_calls_gen4;
 begin

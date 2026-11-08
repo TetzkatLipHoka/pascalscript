@@ -56,6 +56,7 @@ type
     FDeclareCol: Cardinal;
     FHasDefault: Boolean;
     FDefaultValue: Pointer;
+    FConst: Boolean;
     procedure SetName(const s: tbtString);
   public
 
@@ -70,6 +71,10 @@ type
     property DefaultValue: Pointer read FDefaultValue write FDefaultValue;
 
     property OrgName: tbtString read FOrgName write SetName;
+
+    { declared const: Mode is pmIn, as for a value parameter; a native call
+      passes some types by reference then }
+    property IsConst: Boolean read FConst write FConst;
 
     property aType: TPSType read FType write FType;
 
@@ -2074,6 +2079,19 @@ const
   RPS_NotProperty = 'Not a property : ''%s''';
   RPS_UnknownProperty = 'Unknown Property : ''%s''';
 
+{ The byte a declaration holds for a parameter: #1 var or out, #2 const
+  (since bytecode build 24: a const record or Variant goes by reference
+  where a value one is pushed whole), #0 by value }
+function ParamModeBit(aParam: TPSParameterDecl): tbtChar;
+begin
+  if aParam.Mode <> pmIn then
+    Result := #1
+  else if aParam.IsConst then
+    Result := #2
+  else
+    Result := #0;
+end;
+
 function DeclToBits(const Decl: TPSParametersDecl): tbtString;
 var
   i: longint;
@@ -2086,10 +2104,7 @@ begin
     Result := Result + #1;
   for i := 0 to Decl.ParamCount -1 do
   begin
-    if Decl.Params[i].Mode <> pmIn then
-      Result := Result + #1
-    else
-      Result := Result + #0;
+    Result := Result + ParamModeBit(Decl.Params[i]);
   end;
 end;
 
@@ -2365,6 +2380,7 @@ var
   FuncType: Byte;
   VNames: tbtString;
   modifier: TPSParameterMode;
+  lConst: Boolean;
   VCType: TPSType;
   ERow, EPos, ECol: Integer;
   AParserState: TPSPascalParserStateData;
@@ -2413,9 +2429,11 @@ begin
     begin
       while True do
       begin
+        lConst := False;
         if Parser.CurrTokenId = CSTII_Const then
         begin
           modifier := pmIn;
+          lConst := True;
           Parser.Next;
         end
         else
@@ -2581,6 +2599,7 @@ begin
             DeclareRow := ERow;
             DeclareCol := ECol;
             Mode := modifier;
+            IsConst := lConst;
             OrgName := copy(VNames, 1, Pos(tbtchar('|'), VNames) - 1);
             aType := VCType;
           end;
@@ -3282,6 +3301,7 @@ var
   VNames, Name: tbtString;
   Decl: TPSParametersDecl;
   modifier: TPSParameterMode;
+  lConst: Boolean;
   VCType: TPSType;
   x: TPSRegProc;
 begin
@@ -3313,6 +3333,7 @@ begin
       begin
         while True do
         begin
+          lConst := False;
           if Parser.CurrTokenId = CSTII_Out then
           begin
             Modifier := pmOut;
@@ -3321,6 +3342,7 @@ begin
           if Parser.CurrTokenId = CSTII_Const then
           begin
             Modifier := pmIn;
+            lConst := True;
             Parser.Next;
           end else
           if Parser.CurrTokenId = CSTII_Var then
@@ -3357,6 +3379,7 @@ begin
             with Decl.AddParam do
             begin
               Mode := modifier;
+              IsConst := lConst;
               OrgName := copy(VNames, 1, Pos(tbtchar('|'), VNames) - 1);
               aType := VCType;
             end;
@@ -3400,10 +3423,7 @@ begin
       x.ImportDecl := x.ImportDecl + #1;
     for i := 0 to Decl.ParamCount -1 do
     begin
-      if Decl.Params[i].Mode <> pmIn then
-        x.ImportDecl := x.ImportDecl + #1
-      else
-        x.ImportDecl := x.ImportDecl + #0;
+      x.ImportDecl := x.ImportDecl + ParamModeBit(Decl.Params[i]);
     end;
 
     FRegProcs.Add(x);
@@ -6028,6 +6048,7 @@ var
   IsFunction: Boolean;
   VNames: tbtString;
   modifier: TPSParameterMode;
+  lConst: Boolean;
   Decl: TPSParametersDecl;
   VCType: TPSType;
 begin
@@ -6045,9 +6066,11 @@ begin
       begin
         while True do
         begin
+          lConst := False;
           if FParser.CurrTokenId = CSTII_Const then
           begin
             Modifier := pmIn;
+            lConst := True;
             FParser.Next;
           end else
           if FParser.CurrTokenId = CSTII_Out then
@@ -6126,6 +6149,7 @@ begin
             with Decl.AddParam do
             begin
               Mode := modifier;
+              IsConst := lConst;
               OrgName := copy(VNames, 1, Pos(tbtchar('|'), VNames) - 1);
               FType := VCType;
             end;
@@ -7407,6 +7431,7 @@ var
   ParamNo: Cardinal;
   FunctionDecl: TPSParametersDecl;
   modifier: TPSParameterMode;
+  lConst: Boolean;
   Func: TPSInternalProcedure;
   F2: TPSProcedure;
   EPos, ECol, ERow: Cardinal;
@@ -7552,9 +7577,11 @@ begin
           ParamNo := 0;
         while True do
         begin
+          lConst := False;
           if FParser.CurrTokenId = CSTII_Const then
           begin
             modifier := pmIn;
+            lConst := True;
             FParser.Next;
           end
           else
@@ -7625,6 +7652,7 @@ begin
             begin
               OrgName := copy(FunctionParamNames, 1, Pos(tbtchar('|'), FunctionParamNames) - 1);
               Mode := modifier;
+              IsConst := lConst;
               aType := FunctionTempType;
               {$IFDEF PS_USESSUPPORT}
               DeclareUnit:=fModule;
@@ -19696,10 +19724,7 @@ begin
       p.ImportDecl := p.ImportDecl + #1;
     for i := 0 to pDecl.ParamCount -1 do
     begin
-      if pDecl.Params[i].Mode <> pmIn then
-        p.ImportDecl := p.ImportDecl + #1
-      else
-        p.ImportDecl := p.ImportDecl + #0;
+      p.ImportDecl := p.ImportDecl + ParamModeBit(pDecl.Params[i]);
     end;
 
     if Assigned( FOnAddFunction ) then
@@ -20951,10 +20976,7 @@ begin
       s := s + #1;
     for i := 0 to C.Decl.ParamCount -1 do
     begin
-      if c.Decl.Params[i].Mode <> pmIn then
-        s := s + #1
-      else
-        s := s + #0;
+      s := s + ParamModeBit(c.Decl.Params[i]);
     end;
     P.RegProc.ImportDecl := s;
     C.MethodNo := ProcNo;
@@ -21047,10 +21069,7 @@ begin
       s := s + #1;
     for i := 0 to c.Decl.ParamCount -1 do
     begin
-      if c.Decl.Params[i].Mode <> pmIn then
-        s := s + #1
-      else
-        s := s + #0;
+      s := s + ParamModeBit(c.Decl.Params[i]);
     end;
     P.RegProc.ImportDecl := s;
     C.MethodNo := ProcNo;
@@ -21734,6 +21753,7 @@ begin
     np := AddParam;
     np.OrgName := orgp.OrgName;
     np.Mode := orgp.Mode;
+    np.IsConst := orgp.IsConst;
     np.aType := orgp.aType;
     np.DeclarePos:=orgp.DeclarePos;
     np.DeclareRow:=orgp.DeclareRow;
@@ -21939,7 +21959,7 @@ begin
   _PSAppendByte(s, ord(c.CC));
   _PSAppendByte(s, Ord(c.Decl.Result <> nil));
   for i := 0 to C.Decl.ParamCount -1 do
-    _PSAppendByte(s, Ord(c.Decl.Params[i].Mode <> pmIn));
+    _PSAppendByte(s, Ord(ParamModeBit(c.Decl.Params[i])));
   {$ELSE}
   s := tbtstring('intf:.') + PS_mi2s(c.AbsoluteProcOffset) + tbtchar(ord(c.CC));
   if c.Decl.Result = nil then
@@ -21948,10 +21968,7 @@ begin
     s := s + #1;
   for i := 0 to C.Decl.ParamCount -1 do
   begin
-    if c.Decl.Params[i].Mode <> pmIn then
-      s := s + #1
-    else
-      s := s + #0;
+    s := s + ParamModeBit(c.Decl.Params[i]);
   end;
   {$ENDIF}
   P.RegProc.ImportDecl := s;
