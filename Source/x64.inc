@@ -590,8 +590,11 @@ _XMM0: Double;
     else
     {$IFEND}
       {$IF defined(FPC) and not defined(MSWINDOWS)}
+      { System V: a record of class MEMORY, and one with a managed field, as Free Pascal returns it }
       if res^.aType.BaseType = btRecord then
-        Result := res^.aType.RealSize > 16
+        Result := not SysVInRegisters(res^.aType) or IsManagedType(res^.aType)
+      else if res^.aType.BaseType = btSet then
+        Result := res^.aType.RealSize > 4
       else
       {$IFEND}
       Result := res^.aType.RealSize > PointerSize;
@@ -1045,8 +1048,16 @@ _XMM0: Double;
               StoreReg(IPointer(fVar.Dta));
             {$ENDIF}
             {$ELSE}
-            if (fvar^.aType.BaseType = btRecord) and (fvar^.aType.RealSize <= 16) then
+            if (fvar^.aType.BaseType = btRecord) and SysVInRegisters(fvar^.aType) then
               StoreSmallRecord(fvar.Dta, fvar^.aType)
+            else if (fvar^.aType.BaseType = btRecord) then
+              { class MEMORY: by reference, as a const one goes; by value it would be a copy on
+                the stack, but the compiler keeps no const flag }
+              StoreReg(IPointer(fVar.Dta))
+            else if (fvar^.aType.BaseType = btSet) and (fvar^.aType.RealSize > 4) then
+              { Free Pascal passes a set by value only when it is a small one, of at most
+                4 bytes, as on Win64 }
+              StoreReg(IPointer(fVar.Dta))
             else if (fvar^.aType.BaseType <> btStaticArray) and
                (fvar^.aType.RealSize <= sizeof(IPointer)) then
               StoreRegBytes(fvar.Dta, fvar^.aType.RealSize)
@@ -1139,9 +1150,17 @@ _XMM0: Double;
               TMethodCallData(p^).Data := ProcPtrToMethod(Self, fvar.dta);
               StoreReg(IPointer(@TMethodCallData(p^).Data));
             {$ELSE}
+              { System V: a method is a record of two pointers, two eightbytes of class
+                INTEGER: in two registers while they last, on the stack otherwise }
               GetMem(p, PointerSize2);
               TMethod(p^) := ProcPtrToMethod(Self, FVar.Dta);
-              StoreStack(p^, Pointersize2);
+              if RegUsage + 2 <= 6 then
+              begin
+                StoreReg(IPointer(TMethod(p^).Code));
+                StoreReg(IPointer(TMethod(p^).Data));
+              end
+              else
+                StoreStack(p^, Pointersize2);
               FreeMem(p);
             {$IFEND}
           end;
@@ -1280,12 +1299,12 @@ begin
       case res^.aType.BaseType of
         btRecord, btSet{$IFDEF DELPHI_and_WINDOWS}, btStaticArray{$ENDIF}:
           begin
-            {$IF defined(DELPHI_and_WINDOWS) or (defined(FPC) and defined(WINDOWS))}
+            {$IF defined(DELPHI_and_WINDOWS) or defined(FPC)}
             { A result that used the hidden result pointer is already in place }
             if not ResultUsesResultPointer(res) then
             {$IFEND}
             {$IF defined(FPC) and not defined(WINDOWS)}
-            if (res^.aType.BaseType = btRecord) and (res^.aType.RealSize <= 16) then
+            if res^.aType.BaseType = btRecord then
               StoreRecordResult(res)
             else
             {$IFEND}

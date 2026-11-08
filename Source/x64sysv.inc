@@ -40,3 +40,44 @@ begin
   end;
 end;
 
+
+{ A field off its natural alignment -- a packed record's -- or an Extended makes a
+  record of class MEMORY: it does not travel in registers }
+function SysVAligned(t: TPSTypeRec; ofs: Integer): Boolean;
+var i: Integer; r: TPSTypeRec_Record; a: TPSTypeRec_StaticArray;
+begin
+  Result := True;
+  case t.BaseType of
+    btRecord:
+      begin
+        r := TPSTypeRec_Record(t);
+        for i := 0 to r.FieldTypes.Count - 1 do
+          if not SysVAligned(TPSTypeRec(r.FieldTypes[i]), ofs + Integer(IPointer(r.RealFieldOffsets[i]))) then
+          begin
+            Result := False;
+            Exit;
+          end;
+      end;
+    btStaticArray:
+      begin
+        a := TPSTypeRec_StaticArray(t);
+        for i := 0 to a.Size - 1 do
+          if not SysVAligned(a.ArrayType, ofs + i * Integer(a.ArrayType.RealSize)) then
+          begin
+            Result := False;
+            Exit;
+          end;
+      end;
+    btExtended:
+      Result := False;
+  else
+    if t.RealSize in [2, 4, 8] then
+      Result := ofs mod Integer(t.RealSize) = 0;
+  end;
+end;
+
+{ whether a record travels in registers: up to 16 bytes, every field aligned }
+function SysVInRegisters(t: TPSTypeRec): Boolean;
+begin
+  Result := (t.RealSize <= 16) and SysVAligned(t, 0);
+end;
