@@ -16,6 +16,8 @@ unit MegaCore;
     -supervised   print "RUN n name" before each test, for megarun.py
     -dump <file>  add name, tab, observation of each test to the file; a want of '?' passes and is filled in from this
     -strict       a test marked as known that passes counts as a failure
+    -break        stop at the first failure, known test that passes or leak: what follows a broken heap or a
+                  broken machine says nothing new
     -leaks        run each test three times and report what the last run left on the heap
     -dirty        see PSDirtyHeap }
 
@@ -72,6 +74,8 @@ var
   GStrict: Boolean = False;
   GLeaks: Boolean = False;
   GDumping: Boolean = False;
+  GBreak: Boolean = False;
+  GStopped: Boolean = False;
   GDumpFile: TextFile;
   GSteps: Int64 = 0;
   GPassed: Integer = 0;
@@ -301,6 +305,11 @@ begin
     Inc(GFailed);
     WriteLn('FAIL: ', Id, ' [got "', Obs, '", want "', Want, '"]');
   end;
+  if GBreak and not GStopped and ((GFailed > 0) or (GXPass > 0) or (GLeaked > 0)) then
+  begin
+    GStopped := True;
+    WriteLn('BREAK: ', Id, ' [the run stops here]');
+  end;
   GKnown := '';
   if GVerbose or GSupervised then
     Flush(Output);
@@ -309,7 +318,7 @@ end;
 function Selected(const Id: string): Boolean;
 begin
   Inc(GIdx);
-  Result := (GIdx >= GFrom) and ((GOnly = '') or (Pos(GOnly, Id) > 0));
+  Result := not GStopped and (GIdx >= GFrom) and ((GOnly = '') or (Pos(GOnly, Id) > 0));
   if Result and GSupervised then
   begin
     if GKnown <> '' then
@@ -413,6 +422,8 @@ begin
       GStrict := True
     else if ParamStr(i) = '-leaks' then
       GLeaks := True
+    else if ParamStr(i) = '-break' then
+      GBreak := True
     else if ParamStr(i) = '-only' then
     begin
       Inc(i);

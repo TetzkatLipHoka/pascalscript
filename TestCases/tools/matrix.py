@@ -41,6 +41,9 @@ DIRTY = {'13.2/dcc32', '13.2/dcc64', 'D2009', 'fpc-w32'}
 # pmatrix.py --quick: a step between two full runs, without them
 if os.environ.get('MATRIX_QUICK'):
     DIRTY = set()
+# pmatrix.py --break: the suite stops at its first failure
+if os.environ.get('MATRIX_BREAK'):
+    PROGS = [(d, p, a + ['-break'] if p == MEGA else a) for d, p, a in PROGS]
 
 
 def run(cmd, cwd=None, timeout=300):

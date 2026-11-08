@@ -72,6 +72,10 @@ while True:
     else:
         print(f'FAIL: {last[1]} [no verdict: the program ended with {rc} or hung]', flush=True)
         fails += 1
+        if '-break' in args:
+            print(f'BREAK: {last[1]} [the run stops here]', flush=True)
+            crashed += 1
+            break
     crashed += 1
     start = last[0] + 1
 

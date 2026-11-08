@@ -1,7 +1,9 @@
 """matrix.py over every configuration at once, one process per compiler; or the quick set, for a step between two full
 runs: Delphi 7 (ANSI, classic calls), 13.2 for Win32 and Win64 (Rtti calls), FPC for Win32; no rounds on a dirty heap.
 
-usage: python TestCases/tools/pmatrix.py <workdir> <out> [program] [--quick] [--jobs N]
+usage: python TestCases/tools/pmatrix.py <workdir> <out> [program] [--quick] [--break] [--jobs N]
+--break: each suite stops at its first failure, a known test that passes or a leak, so that one fault is looked at once
+instead of in the faults it brings after it.
 The log of each configuration is <out>/log_<filter>.txt; each run's whole output lies beside its program
 (<program>.out.txt), every test that fails, passes against its known mark or leaks is named in the log.
 """
@@ -22,7 +24,11 @@ if '--jobs' in sys.argv:
 wd, out = args[0], args[1]
 prog = args[2] if len(args) > 2 else ''
 os.makedirs(out, exist_ok=True)
-env = dict(os.environ, MATRIX_QUICK='1') if quick else None
+env = dict(os.environ)
+if quick:
+    env['MATRIX_QUICK'] = '1'
+if '--break' in sys.argv:
+    env['MATRIX_BREAK'] = '1'
 
 
 def one(f):
