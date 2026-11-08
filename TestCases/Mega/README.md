@@ -96,11 +96,14 @@ The expected values are measured; these tools measure them again after a change 
 |---|---|---|
 | `tools/gen_mega.py <table>` | `gen_<table>.inc`, wants from Delphi 13.2; `conformance.md` | 2 min and up |
 | `tools/remeasure_calls.py <workdir> <out> [jobs]` | what the call matrix knows on which compiler: `gen_mega_calls_known.txt`, `calls_known.inc`, `sec_calls_gen*.inc`. A failure with no rule in `WHY` is printed, and has to be looked at | 5 min |
-| `tools/libs_survey.py <matrix out>` | what the library tables know per compiler: `libs_known.py`, `libs_groups.inc`; then `gen_mega.py` on `libs_*` | 36 min |
+| `tools/libs_survey.py <matrix out> [configs] [tables]` | what the library tables know per compiler: `libs_known.py`, `libs_groups.inc`; then `gen_mega.py` on `libs_*`. `configs` and `tables` are lists with commas (`D2009,fpc`, `libs_sysutils,libs_dateutils`): only those are measured again, the rest is kept | 36 min for all |
 | `tools/gen_hostvcl.py` | `sec_hostvcl.inc`, `sec_hostdb.inc`, with the native oracle in the same process | 1 min |
 | `tools/matrix.py <workdir> <out> [filter] [program]` | every program on every installed compiler; one filter (`D7`, `13.2/dcc64`, ...) per call, several calls can run at once | 12 min for all, 8 at once |
+| `tools/pmatrix.py <workdir> <out> [program] [--quick]` | `matrix.py` on every configuration at once; `--quick` for a step between two full runs: D7, 13.2 Win32 and Win64, FPC Win32, no rounds on a dirty heap | 12 min, quick 5 min |
 | `tools/coverage.py <workdir> <out> [--config classic] [--bits 64]` | `summary.txt`, `uncovered.txt`: line coverage over all programs, needs DelphiCodeCoverage | 1 h and more |
 | `tools/regress.py <base> <current> <testcases> <out>` | the older programs, base tree against current, in the ANSI mode too | |
+
+Each run of `matrix.py` leaves its whole output beside the program, `<program>.out.txt`, and names in its log every test that fails, passes against its known mark or leaks: a test that does so only now and then is named the time it does.
 
 `gen_mega.py` leaves an executable built while wants were still open: after regenerating a table, build again with `gen_mega.py smoke` before judging a run.
 

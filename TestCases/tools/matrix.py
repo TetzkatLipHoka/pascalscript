@@ -38,6 +38,9 @@ FPC_SKIP = OLD_SKIP | {'ProbeNexusNonCore'}
 NATIVE = {'PascalScriptTestSuite', 'NexusChecks', MEGA}
 # a second round of the suite on a heap full of garbage, watching for leaks, on one compiler of each kind
 DIRTY = {'13.2/dcc32', '13.2/dcc64', 'D2009', 'fpc-w32'}
+# pmatrix.py --quick: a step between two full runs, without them
+if os.environ.get('MATRIX_QUICK'):
+    DIRTY = set()
 
 
 def run(cmd, cwd=None, timeout=300):
@@ -66,13 +69,22 @@ def report(tag, prog, exe, args, build_out, cwd=None):
     else:
         exe_cmd = [exe]
     rc, t = run(exe_cmd + args, cwd=cwd or os.path.dirname(exe), timeout=3600)
-    fails = [x for x in t.splitlines() if x.startswith('FAIL')]
+    # the whole output beside the program, and what names a test in the log: which test it was, even when it
+    # happens only now and then
+    with open(os.path.join(os.path.dirname(exe), prog.replace(' ', '') + '.out.txt'), 'w', encoding='latin1',
+              errors='replace') as f:
+        f.write(t)
+    # a known failure is no news, unless it ended the program or hung
+    fails = [x for x in t.splitlines() if x.startswith(('FAIL', 'XPASS', 'LEAK')) or
+             (x.startswith('XFAIL') and ('ended with' in x or 'hung' in x))]
     last = [x for x in t.splitlines() if re.search(r'Total|Fails:|Passed:|Checks:', x)]
     s = (last[-1].strip() if last else t.strip()[-70:])[:70]
     print(f'{tag:24}{prog:24} rc={rc} {s}{"  <--" if rc else ""}', flush=True)
     bad += 1 if rc else 0
-    for x in fails[:8]:
-        print('    ' + x[:125], flush=True)
+    for x in fails[:12]:
+        print('    ' + x[:160], flush=True)
+    if len(fails) > 12:
+        print(f'    ... {len(fails) - 12} more in {prog.replace(" ", "")}.out.txt', flush=True)
     if prog == MEGA and tag in DIRTY:
         report(tag, prog + ' -dirty', exe, args + ['-dirty', '-leaks'], build_out, cwd)
 

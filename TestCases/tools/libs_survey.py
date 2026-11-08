@@ -6,7 +6,11 @@ put off on purpose), so that a test fails on the compilers where that overload i
 This tool measures that per test and writes it down, so that the suite stays quiet and -strict still notices a change:
 
   python TestCases/tools/matrix.py <worktree> <out> '' MegaSuite     builds and runs every configuration
-  python TestCases/tools/libs_survey.py <out> [filter]               runs what that built, updates the files below
+  python TestCases/tools/libs_survey.py <out> [configs] [tables]    runs what that built, updates the files below
+
+configs and tables: lists with commas, parts of a configuration's name (D2009,fpc) and table sections
+(libs_sysutils,libs_dateutils): only those are measured again, what the files know of the others is kept. Each run's
+output lies beside its dump, libs_run<mode>.txt, so that a test that fails only now and then can be named.
 
 libs_known.py    per test the configurations where it fails, the reason, and where it must not run at all
 libs_groups.inc  a define per set of configurations, for guards and known marks: TestCases/Mega/libs_groups.inc
@@ -208,6 +212,8 @@ def run(exe, args, dump):
     p = subprocess.run([sys.executable, os.path.join(HERE, 'megarun.py'), exe, '-dump', dump] + args, cwd=cwd, stdout=subprocess.PIPE,
                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     o = p.stdout.decode('latin1', 'replace')
+    with open(dump.replace('libs_dump', 'libs_run'), 'w', encoding='latin1', errors='replace') as f:
+        f.write(o)
     res = {'fail': {}, 'pass': set(), 'crash': set(), 'leak': set(), 'total': ''}
     for line in o.splitlines():
         m = re.match(r'(FAIL|XFAIL|XPASS|LEAK): (.*?) \[(.*)\]\s*$', line)
@@ -236,7 +242,11 @@ def run(exe, args, dump):
 
 def main():
     out = os.path.abspath(sys.argv[1])
-    flt = sys.argv[2] if len(sys.argv) > 2 else ''
+    flts = [x for x in (sys.argv[2] if len(sys.argv) > 2 else '').split(',') if x]
+    tables = [x for x in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if x]
+
+    def mine(tid):
+        return tid.startswith('libs_') and (not tables or tid.split('.', 1)[0] in tables)
     import libs_known as K
     fails = {k: set(v) for k, v in K.FAILS.items()}
     skips = {k: dict(v) for k, v in K.SKIPS.items()}
@@ -248,7 +258,7 @@ def main():
         m = __import__(mod)
         tests.update({f'{m.SECTION}.{t.name}': t for t in m.TESTS})
     for cfg, (folder, _) in CONFIGS.items():
-        if flt and flt not in cfg:
+        if flts and not any(x in cfg for x in flts):
             continue
         exe = os.path.join(out, folder, 'MegaSuite.exe')
         if not os.path.exists(exe):
@@ -262,11 +272,11 @@ def main():
             runs[mode] = run(exe, args, os.path.join(out, folder, f'libs_dump{mode}.txt'))
             print(f'{cfg:22} {mode:6} {runs[mode]["total"]}', flush=True)
         r = runs['']
-        ids = {k for k in r['seen'] if k.startswith('libs_')} | {k for k in r['fail'] if k.startswith('libs_')}
+        ids = {k for k in r['seen'] if mine(k)} | {k for k in r['fail'] if mine(k)}
         # the classic configurations have their compiler's RTL
         native = {}
         if not cfg.startswith('13.2'):
-            native = native_values(cfg.replace('/classic', ''), out, [k for k in r['fail'] if k.startswith('libs_') and k not in r['crash']], tests)
+            native = native_values(cfg.replace('/classic', ''), out, [k for k in r['fail'] if mine(k) and k not in r['crash']], tests)
             print(f'{cfg:22} native {len(native)} of {len(r["fail"])}', flush=True)
         for tid in ids:
             cur = fails.setdefault(tid, set())
@@ -294,18 +304,19 @@ def main():
         # what ends the program, or differs only on a dirty heap, or leaks, is left out where it does: it would take others with it
         for mode, x in runs.items():
             for tid in x['crash'] | x['leak']:
-                if tid.startswith('libs_'):
+                if mine(tid):
                     skips.setdefault(tid, {})[cfg] = 'ends the program' if tid in x['crash'] else 'leaks'
             if mode:
                 for tid in x['fail']:
-                    if tid.startswith('libs_') and tid not in r['fail']:
+                    if mine(tid) and tid not in r['fail']:
                         skips.setdefault(tid, {})[cfg] = 'fails on a dirty heap only'
                         unclassified.append((cfg + '/dirty', tid, x['fail'][tid][:160]))
                 for tid in r['fail']:
-                    if tid.startswith('libs_') and tid not in x['fail'] and tid in x['seen']:
+                    if mine(tid) and tid not in x['fail'] and tid in x['seen']:
                         skips.setdefault(tid, {})[cfg] = 'passes on a dirty heap only'
-    fails = {k: sorted(v) for k, v in sorted(fails.items()) if v}
-    skips = {k: v for k, v in skips.items() if v}
+    # what names no test any more (a renamed overload, a routine gone) goes
+    fails = {k: sorted(v) for k, v in sorted(fails.items()) if v and k in tests}
+    skips = {k: v for k, v in skips.items() if v and k in tests}
     reasons = {k: reasons.get(k, 'UNCLASSIFIED') for k in fails}
     with open(os.path.join(HERE, 'libs_known.py'), 'w', newline='\n') as f:
         f.write('"""Written by libs_survey.py: what the matrix measured for the tests of the import libraries."""\n')
