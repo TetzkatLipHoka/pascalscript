@@ -60679,19 +60679,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7460(a0: array of Byte); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7461(const a0: array of Byte); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7462(var a0: array of Byte); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 77; a0[1] := 200;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7463(a0: Integer; a1: array of Byte; a2: Integer); safecall;
 begin
@@ -60700,6 +60707,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7464(a0: Integer; a1: Integer; a2: array of Byte; a3: Integer); safecall;
 begin
@@ -60709,6 +60718,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7465(a0: Integer; a1: Integer; a2: Integer; a3: array of Byte; a4: Integer); safecall;
 begin
   RI(a0);
@@ -60717,6 +60728,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0]); RI(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7466(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Byte; a5: Integer); safecall;
 begin
   RI(a0);
@@ -60726,16 +60739,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0]); RI(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7467(a0: array of Byte): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7468(a0: array of Byte): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7469(a0: array of Byte); register;
 begin
   RI(Integer(High(a0)));
@@ -61052,19 +61070,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7510(a0: array of ShortInt); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7511(const a0: array of ShortInt); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7512(var a0: array of ShortInt); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 77; a0[1] := -100;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7513(a0: Integer; a1: array of ShortInt; a2: Integer); safecall;
 begin
@@ -61073,6 +61098,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7514(a0: Integer; a1: Integer; a2: array of ShortInt; a3: Integer); safecall;
 begin
@@ -61082,6 +61109,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7515(a0: Integer; a1: Integer; a2: Integer; a3: array of ShortInt; a4: Integer); safecall;
 begin
   RI(a0);
@@ -61090,6 +61119,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0]); RI(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7516(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of ShortInt; a5: Integer); safecall;
 begin
   RI(a0);
@@ -61099,16 +61130,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0]); RI(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7517(a0: array of ShortInt): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7518(a0: array of ShortInt): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7519(a0: array of ShortInt); register;
 begin
   RI(Integer(High(a0)));
@@ -61425,19 +61461,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7560(a0: array of Word); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7561(const a0: array of Word); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7562(var a0: array of Word); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 7777; a0[1] := 60000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7563(a0: Integer; a1: array of Word; a2: Integer); safecall;
 begin
@@ -61446,6 +61489,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7564(a0: Integer; a1: Integer; a2: array of Word; a3: Integer); safecall;
 begin
@@ -61455,6 +61500,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7565(a0: Integer; a1: Integer; a2: Integer; a3: array of Word; a4: Integer); safecall;
 begin
   RI(a0);
@@ -61463,6 +61510,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0]); RI(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7566(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Word; a5: Integer); safecall;
 begin
   RI(a0);
@@ -61472,16 +61521,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0]); RI(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7567(a0: array of Word): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7568(a0: array of Word): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7569(a0: array of Word); register;
 begin
   RI(Integer(High(a0)));
@@ -61798,19 +61852,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7610(a0: array of SmallInt); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7611(const a0: array of SmallInt); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7612(var a0: array of SmallInt); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 7777; a0[1] := -30000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7613(a0: Integer; a1: array of SmallInt; a2: Integer); safecall;
 begin
@@ -61819,6 +61880,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7614(a0: Integer; a1: Integer; a2: array of SmallInt; a3: Integer); safecall;
 begin
@@ -61828,6 +61891,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7615(a0: Integer; a1: Integer; a2: Integer; a3: array of SmallInt; a4: Integer); safecall;
 begin
   RI(a0);
@@ -61836,6 +61901,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0]); RI(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7616(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of SmallInt; a5: Integer); safecall;
 begin
   RI(a0);
@@ -61845,16 +61912,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0]); RI(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7617(a0: array of SmallInt): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7618(a0: array of SmallInt): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7619(a0: array of SmallInt); register;
 begin
   RI(Integer(High(a0)));
@@ -62171,19 +62243,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7660(a0: array of Cardinal); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7661(const a0: array of Cardinal); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7662(var a0: array of Cardinal); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 77777; a0[1] := 4000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7663(a0: Integer; a1: array of Cardinal; a2: Integer); safecall;
 begin
@@ -62192,6 +62271,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7664(a0: Integer; a1: Integer; a2: array of Cardinal; a3: Integer); safecall;
 begin
@@ -62201,6 +62282,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7665(a0: Integer; a1: Integer; a2: Integer; a3: array of Cardinal; a4: Integer); safecall;
 begin
   RI(a0);
@@ -62209,6 +62292,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0]); RI(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7666(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Cardinal; a5: Integer); safecall;
 begin
   RI(a0);
@@ -62218,16 +62303,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0]); RI(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7667(a0: array of Cardinal): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7668(a0: array of Cardinal): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7669(a0: array of Cardinal); register;
 begin
   RI(Integer(High(a0)));
@@ -62712,19 +62802,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7726(a0: array of Integer); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7727(const a0: array of Integer); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7728(var a0: array of Integer); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 77777; a0[1] := -2000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7729(a0: Integer; a1: array of Integer; a2: Integer); safecall;
 begin
@@ -62733,6 +62830,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7730(a0: Integer; var a1: array of Integer; a2: Integer); safecall;
 begin
   RI(a0);
@@ -62740,6 +62839,8 @@ begin
   RI(a2);
   a1[0] := 77777; a1[1] := -2000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7731(a0: Integer; a1: Integer; a2: array of Integer; a3: Integer); safecall;
 begin
@@ -62749,6 +62850,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7732(a0: Integer; a1: Integer; var a2: array of Integer; a3: Integer); safecall;
 begin
   RI(a0);
@@ -62757,6 +62860,8 @@ begin
   RI(a3);
   a2[0] := 77777; a2[1] := -2000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7733(a0: Integer; a1: Integer; a2: Integer; a3: array of Integer; a4: Integer); safecall;
 begin
   RI(a0);
@@ -62765,6 +62870,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0]); RI(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7734(a0: Integer; a1: Integer; a2: Integer; var a3: array of Integer; a4: Integer); safecall;
 begin
   RI(a0);
@@ -62774,6 +62881,8 @@ begin
   RI(a4);
   a3[0] := 77777; a3[1] := -2000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7735(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Integer; a5: Integer); safecall;
 begin
   RI(a0);
@@ -62783,6 +62892,8 @@ begin
   RI(Integer(High(a4))); RI(a4[0]); RI(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7736(a0: Integer; a1: Integer; a2: Integer; a3: Integer; var a4: array of Integer; a5: Integer); safecall;
 begin
   RI(a0);
@@ -62793,16 +62904,21 @@ begin
   RI(a5);
   a4[0] := 77777; a4[1] := -2000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7737(a0: array of Integer): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7738(a0: array of Integer): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7739(a0: array of Integer); register;
 begin
   RI(Integer(High(a0)));
@@ -63119,19 +63235,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7780(a0: array of Int64); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7781(const a0: array of Int64); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7782(var a0: array of Int64); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 7777777777; a0[1] := -5000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7783(a0: Integer; a1: array of Int64; a2: Integer); safecall;
 begin
@@ -63140,6 +63263,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7784(a0: Integer; a1: Integer; a2: array of Int64; a3: Integer); safecall;
 begin
@@ -63149,6 +63274,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7785(a0: Integer; a1: Integer; a2: Integer; a3: array of Int64; a4: Integer); safecall;
 begin
   RI(a0);
@@ -63157,6 +63284,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0]); RI(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7786(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Int64; a5: Integer); safecall;
 begin
   RI(a0);
@@ -63166,16 +63295,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0]); RI(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7787(a0: array of Int64): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7788(a0: array of Int64): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7789(a0: array of Int64); register;
 begin
   RI(Integer(High(a0)));
@@ -63492,19 +63626,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7830(a0: array of UInt64); safecall;
 begin
   RI(Integer(High(a0))); RU(a0[0]); RU(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7831(const a0: array of UInt64); safecall;
 begin
   RI(Integer(High(a0))); RU(a0[0]); RU(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7832(var a0: array of UInt64); safecall;
 begin
   RI(Integer(High(a0))); RU(a0[0]); RU(a0[1]);
   a0[0] := 7777777777; a0[1] := 6000000000;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7833(a0: Integer; a1: array of UInt64; a2: Integer); safecall;
 begin
@@ -63513,6 +63654,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7834(a0: Integer; a1: Integer; a2: array of UInt64; a3: Integer); safecall;
 begin
@@ -63522,6 +63665,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7835(a0: Integer; a1: Integer; a2: Integer; a3: array of UInt64; a4: Integer); safecall;
 begin
   RI(a0);
@@ -63530,6 +63675,8 @@ begin
   RI(Integer(High(a3))); RU(a3[0]); RU(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7836(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of UInt64; a5: Integer); safecall;
 begin
   RI(a0);
@@ -63539,16 +63686,21 @@ begin
   RI(Integer(High(a4))); RU(a4[0]); RU(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7837(a0: array of UInt64): Integer; safecall;
 begin
   RI(Integer(High(a0))); RU(a0[0]); RU(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7838(a0: array of UInt64): string; safecall;
 begin
   RI(Integer(High(a0))); RU(a0[0]); RU(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7839(a0: array of UInt64); register;
 begin
   RI(Integer(High(a0)));
@@ -63865,19 +64017,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7880(a0: array of Single); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7881(const a0: array of Single); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7882(var a0: array of Single); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   a0[0] := -2.25; a0[1] := 1.5;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7883(a0: Integer; a1: array of Single; a2: Integer); safecall;
 begin
@@ -63886,6 +64045,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7884(a0: Integer; a1: Integer; a2: array of Single; a3: Integer); safecall;
 begin
@@ -63895,6 +64056,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7885(a0: Integer; a1: Integer; a2: Integer; a3: array of Single; a4: Integer); safecall;
 begin
   RI(a0);
@@ -63903,6 +64066,8 @@ begin
   RI(Integer(High(a3))); RF(a3[0]); RF(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7886(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Single; a5: Integer); safecall;
 begin
   RI(a0);
@@ -63912,16 +64077,21 @@ begin
   RI(Integer(High(a4))); RF(a4[0]); RF(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7887(a0: array of Single): Integer; safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7888(a0: array of Single): string; safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7889(a0: array of Single); register;
 begin
   RI(Integer(High(a0)));
@@ -64238,19 +64408,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7930(a0: array of Double); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7931(const a0: array of Double); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7932(var a0: array of Double); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   a0[0] := -2.25; a0[1] := 3.14159265358979;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7933(a0: Integer; a1: array of Double; a2: Integer); safecall;
 begin
@@ -64259,6 +64436,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7934(a0: Integer; a1: Integer; a2: array of Double; a3: Integer); safecall;
 begin
@@ -64268,6 +64447,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7935(a0: Integer; a1: Integer; a2: Integer; a3: array of Double; a4: Integer); safecall;
 begin
   RI(a0);
@@ -64276,6 +64457,8 @@ begin
   RI(Integer(High(a3))); RF(a3[0]); RF(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7936(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Double; a5: Integer); safecall;
 begin
   RI(a0);
@@ -64285,16 +64468,21 @@ begin
   RI(Integer(High(a4))); RF(a4[0]); RF(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7937(a0: array of Double): Integer; safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7938(a0: array of Double): string; safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7939(a0: array of Double); register;
 begin
   RI(Integer(High(a0)));
@@ -64611,19 +64799,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7980(a0: array of Extended); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7981(const a0: array of Extended); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7982(var a0: array of Extended); safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   a0[0] := -2.25; a0[1] := 3.14159265358979;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7983(a0: Integer; a1: array of Extended; a2: Integer); safecall;
 begin
@@ -64632,6 +64827,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF7984(a0: Integer; a1: Integer; a2: array of Extended; a3: Integer); safecall;
 begin
@@ -64641,6 +64838,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7985(a0: Integer; a1: Integer; a2: Integer; a3: array of Extended; a4: Integer); safecall;
 begin
   RI(a0);
@@ -64649,6 +64848,8 @@ begin
   RI(Integer(High(a3))); RF(a3[0]); RF(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF7986(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Extended; a5: Integer); safecall;
 begin
   RI(a0);
@@ -64658,16 +64859,21 @@ begin
   RI(Integer(High(a4))); RF(a4[0]); RF(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7987(a0: array of Extended): Integer; safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF7988(a0: array of Extended): string; safecall;
 begin
   RI(Integer(High(a0))); RF(a0[0]); RF(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF7989(a0: array of Extended); register;
 begin
   RI(Integer(High(a0)));
@@ -64984,19 +65190,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8030(a0: array of Boolean); safecall;
 begin
   RI(Integer(High(a0))); RB(a0[0]); RB(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8031(const a0: array of Boolean); safecall;
 begin
   RI(Integer(High(a0))); RB(a0[0]); RB(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8032(var a0: array of Boolean); safecall;
 begin
   RI(Integer(High(a0))); RB(a0[0]); RB(a0[1]);
   a0[0] := False; a0[1] := True;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8033(a0: Integer; a1: array of Boolean; a2: Integer); safecall;
 begin
@@ -65005,6 +65218,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8034(a0: Integer; a1: Integer; a2: array of Boolean; a3: Integer); safecall;
 begin
@@ -65014,6 +65229,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8035(a0: Integer; a1: Integer; a2: Integer; a3: array of Boolean; a4: Integer); safecall;
 begin
   RI(a0);
@@ -65022,6 +65239,8 @@ begin
   RI(Integer(High(a3))); RB(a3[0]); RB(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8036(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Boolean; a5: Integer); safecall;
 begin
   RI(a0);
@@ -65031,16 +65250,21 @@ begin
   RI(Integer(High(a4))); RB(a4[0]); RB(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8037(a0: array of Boolean): Integer; safecall;
 begin
   RI(Integer(High(a0))); RB(a0[0]); RB(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8038(a0: array of Boolean): string; safecall;
 begin
   RI(Integer(High(a0))); RB(a0[0]); RB(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8039(a0: array of Boolean); register;
 begin
   RI(Integer(High(a0)));
@@ -65357,19 +65581,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8080(a0: array of Char); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8081(const a0: array of Char); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8082(var a0: array of Char); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   a0[0] := 'z'; a0[1] := 'A';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8083(a0: Integer; a1: array of Char; a2: Integer); safecall;
 begin
@@ -65378,6 +65609,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8084(a0: Integer; a1: Integer; a2: array of Char; a3: Integer); safecall;
 begin
@@ -65387,6 +65620,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8085(a0: Integer; a1: Integer; a2: Integer; a3: array of Char; a4: Integer); safecall;
 begin
   RI(a0);
@@ -65395,6 +65630,8 @@ begin
   RI(Integer(High(a3))); RI(Ord(a3[0])); RI(Ord(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8086(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Char; a5: Integer); safecall;
 begin
   RI(a0);
@@ -65404,16 +65641,21 @@ begin
   RI(Integer(High(a4))); RI(Ord(a4[0])); RI(Ord(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8087(a0: array of Char): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8088(a0: array of Char): string; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8089(a0: array of Char); register;
 begin
   RI(Integer(High(a0)));
@@ -65730,19 +65972,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8130(a0: array of AnsiChar); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8131(const a0: array of AnsiChar); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8132(var a0: array of AnsiChar); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   a0[0] := 'y'; a0[1] := 'B';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8133(a0: Integer; a1: array of AnsiChar; a2: Integer); safecall;
 begin
@@ -65751,6 +66000,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8134(a0: Integer; a1: Integer; a2: array of AnsiChar; a3: Integer); safecall;
 begin
@@ -65760,6 +66011,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8135(a0: Integer; a1: Integer; a2: Integer; a3: array of AnsiChar; a4: Integer); safecall;
 begin
   RI(a0);
@@ -65768,6 +66021,8 @@ begin
   RI(Integer(High(a3))); RI(Ord(a3[0])); RI(Ord(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8136(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of AnsiChar; a5: Integer); safecall;
 begin
   RI(a0);
@@ -65777,16 +66032,21 @@ begin
   RI(Integer(High(a4))); RI(Ord(a4[0])); RI(Ord(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8137(a0: array of AnsiChar): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8138(a0: array of AnsiChar): string; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8139(a0: array of AnsiChar); register;
 begin
   RI(Integer(High(a0)));
@@ -66103,19 +66363,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8180(a0: array of WideChar); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8181(const a0: array of WideChar); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8182(var a0: array of WideChar); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   a0[0] := 'x'; a0[1] := 'C';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8183(a0: Integer; a1: array of WideChar; a2: Integer); safecall;
 begin
@@ -66124,6 +66391,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8184(a0: Integer; a1: Integer; a2: array of WideChar; a3: Integer); safecall;
 begin
@@ -66133,6 +66402,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8185(a0: Integer; a1: Integer; a2: Integer; a3: array of WideChar; a4: Integer); safecall;
 begin
   RI(a0);
@@ -66141,6 +66412,8 @@ begin
   RI(Integer(High(a3))); RI(Ord(a3[0])); RI(Ord(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8186(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of WideChar; a5: Integer); safecall;
 begin
   RI(a0);
@@ -66150,16 +66423,21 @@ begin
   RI(Integer(High(a4))); RI(Ord(a4[0])); RI(Ord(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8187(a0: array of WideChar): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8188(a0: array of WideChar): string; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8189(a0: array of WideChar); register;
 begin
   RI(Integer(High(a0)));
@@ -66644,19 +66922,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8246(a0: array of string); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0]); RS(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8247(const a0: array of string); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0]); RS(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8248(var a0: array of string); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0]); RS(a0[1]);
   a0[0] := 'beta'; a0[1] := 'alpha';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8249(a0: Integer; a1: array of string; a2: Integer); safecall;
 begin
@@ -66665,6 +66950,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8250(a0: Integer; var a1: array of string; a2: Integer); safecall;
 begin
   RI(a0);
@@ -66672,6 +66959,8 @@ begin
   RI(a2);
   a1[0] := 'beta'; a1[1] := 'alpha';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8251(a0: Integer; a1: Integer; a2: array of string; a3: Integer); safecall;
 begin
@@ -66681,6 +66970,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8252(a0: Integer; a1: Integer; var a2: array of string; a3: Integer); safecall;
 begin
   RI(a0);
@@ -66689,6 +66980,8 @@ begin
   RI(a3);
   a2[0] := 'beta'; a2[1] := 'alpha';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8253(a0: Integer; a1: Integer; a2: Integer; a3: array of string; a4: Integer); safecall;
 begin
   RI(a0);
@@ -66697,6 +66990,8 @@ begin
   RI(Integer(High(a3))); RS(a3[0]); RS(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8254(a0: Integer; a1: Integer; a2: Integer; var a3: array of string; a4: Integer); safecall;
 begin
   RI(a0);
@@ -66706,6 +67001,8 @@ begin
   RI(a4);
   a3[0] := 'beta'; a3[1] := 'alpha';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8255(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of string; a5: Integer); safecall;
 begin
   RI(a0);
@@ -66715,6 +67012,8 @@ begin
   RI(Integer(High(a4))); RS(a4[0]); RS(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8256(a0: Integer; a1: Integer; a2: Integer; a3: Integer; var a4: array of string; a5: Integer); safecall;
 begin
   RI(a0);
@@ -66725,16 +67024,21 @@ begin
   RI(a5);
   a4[0] := 'beta'; a4[1] := 'alpha';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8257(a0: array of string): Integer; safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0]); RS(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8258(a0: array of string): string; safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0]); RS(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8259(a0: array of string); register;
 begin
   RI(Integer(High(a0)));
@@ -67051,19 +67355,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8300(a0: array of AnsiString); safecall;
 begin
   RI(Integer(High(a0))); RA(a0[0]); RA(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8301(const a0: array of AnsiString); safecall;
 begin
   RI(Integer(High(a0))); RA(a0[0]); RA(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8302(var a0: array of AnsiString); safecall;
 begin
   RI(Integer(High(a0))); RA(a0[0]); RA(a0[1]);
   a0[0] := 'delta'; a0[1] := 'gamma';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8303(a0: Integer; a1: array of AnsiString; a2: Integer); safecall;
 begin
@@ -67072,6 +67383,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8304(a0: Integer; a1: Integer; a2: array of AnsiString; a3: Integer); safecall;
 begin
@@ -67081,6 +67394,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8305(a0: Integer; a1: Integer; a2: Integer; a3: array of AnsiString; a4: Integer); safecall;
 begin
   RI(a0);
@@ -67089,6 +67404,8 @@ begin
   RI(Integer(High(a3))); RA(a3[0]); RA(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8306(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of AnsiString; a5: Integer); safecall;
 begin
   RI(a0);
@@ -67098,16 +67415,21 @@ begin
   RI(Integer(High(a4))); RA(a4[0]); RA(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8307(a0: array of AnsiString): Integer; safecall;
 begin
   RI(Integer(High(a0))); RA(a0[0]); RA(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8308(a0: array of AnsiString): string; safecall;
 begin
   RI(Integer(High(a0))); RA(a0[0]); RA(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8309(a0: array of AnsiString); register;
 begin
   RI(Integer(High(a0)));
@@ -67424,19 +67746,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8350(a0: array of WideString); safecall;
 begin
   RI(Integer(High(a0))); RW(a0[0]); RW(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8351(const a0: array of WideString); safecall;
 begin
   RI(Integer(High(a0))); RW(a0[0]); RW(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8352(var a0: array of WideString); safecall;
 begin
   RI(Integer(High(a0))); RW(a0[0]); RW(a0[1]);
   a0[0] := 'zeta'; a0[1] := 'eps';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8353(a0: Integer; a1: array of WideString; a2: Integer); safecall;
 begin
@@ -67445,6 +67774,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8354(a0: Integer; a1: Integer; a2: array of WideString; a3: Integer); safecall;
 begin
@@ -67454,6 +67785,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8355(a0: Integer; a1: Integer; a2: Integer; a3: array of WideString; a4: Integer); safecall;
 begin
   RI(a0);
@@ -67462,6 +67795,8 @@ begin
   RI(Integer(High(a3))); RW(a3[0]); RW(a3[1]);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8356(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of WideString; a5: Integer); safecall;
 begin
   RI(a0);
@@ -67471,16 +67806,21 @@ begin
   RI(Integer(High(a4))); RW(a4[0]); RW(a4[1]);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8357(a0: array of WideString): Integer; safecall;
 begin
   RI(Integer(High(a0))); RW(a0[0]); RW(a0[1]);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8358(a0: array of WideString): string; safecall;
 begin
   RI(Integer(High(a0))); RW(a0[0]); RW(a0[1]);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8359(a0: array of WideString); register;
 begin
   RI(Integer(High(a0)));
@@ -67797,19 +68137,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8400(a0: array of tbtUnicodeString); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8401(const a0: array of tbtUnicodeString); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8402(var a0: array of tbtUnicodeString); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   a0[0] := 'theta'; a0[1] := 'eta';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8403(a0: Integer; a1: array of tbtUnicodeString; a2: Integer); safecall;
 begin
@@ -67818,6 +68165,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8404(a0: Integer; a1: Integer; a2: array of tbtUnicodeString; a3: Integer); safecall;
 begin
@@ -67827,6 +68176,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8405(a0: Integer; a1: Integer; a2: Integer; a3: array of tbtUnicodeString; a4: Integer); safecall;
 begin
   RI(a0);
@@ -67835,6 +68186,8 @@ begin
   RI(Integer(High(a3))); RS(string(a3[0])); RS(string(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8406(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of tbtUnicodeString; a5: Integer); safecall;
 begin
   RI(a0);
@@ -67844,16 +68197,21 @@ begin
   RI(Integer(High(a4))); RS(string(a4[0])); RS(string(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8407(a0: array of tbtUnicodeString): Integer; safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8408(a0: array of tbtUnicodeString): string; safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8409(a0: array of tbtUnicodeString); register;
 begin
   RI(Integer(High(a0)));
@@ -68170,19 +68528,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8450(a0: array of tbtString); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8451(const a0: array of tbtString); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8452(var a0: array of tbtString); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   a0[0] := 'kappa'; a0[1] := 'iota';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8453(a0: Integer; a1: array of tbtString; a2: Integer); safecall;
 begin
@@ -68191,6 +68556,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8454(a0: Integer; a1: Integer; a2: array of tbtString; a3: Integer); safecall;
 begin
@@ -68200,6 +68567,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8455(a0: Integer; a1: Integer; a2: Integer; a3: array of tbtString; a4: Integer); safecall;
 begin
   RI(a0);
@@ -68208,6 +68577,8 @@ begin
   RI(Integer(High(a3))); RS(string(a3[0])); RS(string(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8456(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of tbtString; a5: Integer); safecall;
 begin
   RI(a0);
@@ -68217,16 +68588,21 @@ begin
   RI(Integer(High(a4))); RS(string(a4[0])); RS(string(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8457(a0: array of tbtString): Integer; safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8458(a0: array of tbtString): string; safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8459(a0: array of tbtString); register;
 begin
   RI(Integer(High(a0)));
@@ -68543,19 +68919,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8500(a0: array of PChar); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8501(const a0: array of PChar); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8502(var a0: array of PChar); safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   a0[0] := CaPC('ptwo'); a0[1] := CaPC('pone');
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8503(a0: Integer; a1: array of PChar; a2: Integer); safecall;
 begin
@@ -68564,6 +68947,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8504(a0: Integer; a1: Integer; a2: array of PChar; a3: Integer); safecall;
 begin
@@ -68573,6 +68958,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8505(a0: Integer; a1: Integer; a2: Integer; a3: array of PChar; a4: Integer); safecall;
 begin
   RI(a0);
@@ -68581,6 +68968,8 @@ begin
   RI(Integer(High(a3))); RS(string(a3[0])); RS(string(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8506(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of PChar; a5: Integer); safecall;
 begin
   RI(a0);
@@ -68590,16 +68979,21 @@ begin
   RI(Integer(High(a4))); RS(string(a4[0])); RS(string(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8507(a0: array of PChar): Integer; safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8508(a0: array of PChar): string; safecall;
 begin
   RI(Integer(High(a0))); RS(string(a0[0])); RS(string(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8509(a0: array of PChar); register;
 begin
   RI(Integer(High(a0)));
@@ -68916,19 +69310,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8550(a0: array of PAnsiChar); safecall;
 begin
   RI(Integer(High(a0))); RA(AnsiString(a0[0])); RA(AnsiString(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8551(const a0: array of PAnsiChar); safecall;
 begin
   RI(Integer(High(a0))); RA(AnsiString(a0[0])); RA(AnsiString(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8552(var a0: array of PAnsiChar); safecall;
 begin
   RI(Integer(High(a0))); RA(AnsiString(a0[0])); RA(AnsiString(a0[1]));
   a0[0] := CaPA('qtwo'); a0[1] := CaPA('qone');
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8553(a0: Integer; a1: array of PAnsiChar; a2: Integer); safecall;
 begin
@@ -68937,6 +69338,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8554(a0: Integer; a1: Integer; a2: array of PAnsiChar; a3: Integer); safecall;
 begin
@@ -68946,6 +69349,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8555(a0: Integer; a1: Integer; a2: Integer; a3: array of PAnsiChar; a4: Integer); safecall;
 begin
   RI(a0);
@@ -68954,6 +69359,8 @@ begin
   RI(Integer(High(a3))); RA(AnsiString(a3[0])); RA(AnsiString(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8556(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of PAnsiChar; a5: Integer); safecall;
 begin
   RI(a0);
@@ -68963,16 +69370,21 @@ begin
   RI(Integer(High(a4))); RA(AnsiString(a4[0])); RA(AnsiString(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8557(a0: array of PAnsiChar): Integer; safecall;
 begin
   RI(Integer(High(a0))); RA(AnsiString(a0[0])); RA(AnsiString(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8558(a0: array of PAnsiChar): string; safecall;
 begin
   RI(Integer(High(a0))); RA(AnsiString(a0[0])); RA(AnsiString(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8559(a0: array of PAnsiChar); register;
 begin
   RI(Integer(High(a0)));
@@ -69289,19 +69701,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8600(a0: array of PWideChar); safecall;
 begin
   RI(Integer(High(a0))); RW(WideString(a0[0])); RW(WideString(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8601(const a0: array of PWideChar); safecall;
 begin
   RI(Integer(High(a0))); RW(WideString(a0[0])); RW(WideString(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8602(var a0: array of PWideChar); safecall;
 begin
   RI(Integer(High(a0))); RW(WideString(a0[0])); RW(WideString(a0[1]));
   a0[0] := CaPW('rtwo'); a0[1] := CaPW('rone');
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8603(a0: Integer; a1: array of PWideChar; a2: Integer); safecall;
 begin
@@ -69310,6 +69729,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8604(a0: Integer; a1: Integer; a2: array of PWideChar; a3: Integer); safecall;
 begin
@@ -69319,6 +69740,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8605(a0: Integer; a1: Integer; a2: Integer; a3: array of PWideChar; a4: Integer); safecall;
 begin
   RI(a0);
@@ -69327,6 +69750,8 @@ begin
   RI(Integer(High(a3))); RW(WideString(a3[0])); RW(WideString(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8606(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of PWideChar; a5: Integer); safecall;
 begin
   RI(a0);
@@ -69336,16 +69761,21 @@ begin
   RI(Integer(High(a4))); RW(WideString(a4[0])); RW(WideString(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8607(a0: array of PWideChar): Integer; safecall;
 begin
   RI(Integer(High(a0))); RW(WideString(a0[0])); RW(WideString(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8608(a0: array of PWideChar): string; safecall;
 begin
   RI(Integer(High(a0))); RW(WideString(a0[0])); RW(WideString(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8609(a0: array of PWideChar); register;
 begin
   RI(Integer(High(a0)));
@@ -69662,19 +70092,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8650(a0: array of Variant); safecall;
 begin
   RI(Integer(High(a0))); RS(VarToStr(a0[0])); RS(VarToStr(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8651(const a0: array of Variant); safecall;
 begin
   RI(Integer(High(a0))); RS(VarToStr(a0[0])); RS(VarToStr(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8652(var a0: array of Variant); safecall;
 begin
   RI(Integer(High(a0))); RS(VarToStr(a0[0])); RS(VarToStr(a0[1]));
   a0[0] := 'vbeta'; a0[1] := 123;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8653(a0: Integer; a1: array of Variant; a2: Integer); safecall;
 begin
@@ -69683,6 +70120,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8654(a0: Integer; a1: Integer; a2: array of Variant; a3: Integer); safecall;
 begin
@@ -69692,6 +70131,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8655(a0: Integer; a1: Integer; a2: Integer; a3: array of Variant; a4: Integer); safecall;
 begin
   RI(a0);
@@ -69700,6 +70141,8 @@ begin
   RI(Integer(High(a3))); RS(VarToStr(a3[0])); RS(VarToStr(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8656(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Variant; a5: Integer); safecall;
 begin
   RI(a0);
@@ -69709,16 +70152,21 @@ begin
   RI(Integer(High(a4))); RS(VarToStr(a4[0])); RS(VarToStr(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8657(a0: array of Variant): Integer; safecall;
 begin
   RI(Integer(High(a0))); RS(VarToStr(a0[0])); RS(VarToStr(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8658(a0: array of Variant): string; safecall;
 begin
   RI(Integer(High(a0))); RS(VarToStr(a0[0])); RS(VarToStr(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8659(a0: array of Variant); register;
 begin
   RI(Integer(High(a0)));
@@ -70035,19 +70483,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8700(a0: array of TCaEn3); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8701(const a0: array of TCaEn3); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8702(var a0: array of TCaEn3); safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   a0[0] := ca3c; a0[1] := ca3b;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8703(a0: Integer; a1: array of TCaEn3; a2: Integer); safecall;
 begin
@@ -70056,6 +70511,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8704(a0: Integer; a1: Integer; a2: array of TCaEn3; a3: Integer); safecall;
 begin
@@ -70065,6 +70522,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8705(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaEn3; a4: Integer); safecall;
 begin
   RI(a0);
@@ -70073,6 +70532,8 @@ begin
   RI(Integer(High(a3))); RI(Ord(a3[0])); RI(Ord(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8706(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaEn3; a5: Integer); safecall;
 begin
   RI(a0);
@@ -70082,16 +70543,21 @@ begin
   RI(Integer(High(a4))); RI(Ord(a4[0])); RI(Ord(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8707(a0: array of TCaEn3): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8708(a0: array of TCaEn3): string; safecall;
 begin
   RI(Integer(High(a0))); RI(Ord(a0[0])); RI(Ord(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8709(a0: array of TCaEn3); register;
 begin
   RI(Integer(High(a0)));
@@ -70408,19 +70874,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8750(a0: array of TCaRcr5); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8751(const a0: array of TCaRcr5); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8752(var a0: array of TCaRcr5); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
   a0[0].f0 := 410000; a0[0].f1 := 42; a0[1].f0 := 110000; a0[1].f1 := 12;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8753(a0: Integer; a1: array of TCaRcr5; a2: Integer); safecall;
 begin
@@ -70429,6 +70902,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8754(a0: Integer; a1: Integer; a2: array of TCaRcr5; a3: Integer); safecall;
 begin
@@ -70438,6 +70913,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8755(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcr5; a4: Integer); safecall;
 begin
   RI(a0);
@@ -70446,6 +70923,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0].f0); RI(a3[0].f1); RI(a3[1].f0); RI(a3[1].f1);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8756(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcr5; a5: Integer); safecall;
 begin
   RI(a0);
@@ -70455,16 +70934,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0].f0); RI(a4[0].f1); RI(a4[1].f0); RI(a4[1].f1);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8757(a0: array of TCaRcr5): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8758(a0: array of TCaRcr5): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8759(a0: array of TCaRcr5); register;
 begin
   RI(Integer(High(a0)));
@@ -70763,19 +71247,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8797(a0: array of TCaRcr8); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8798(const a0: array of TCaRcr8); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8799(var a0: array of TCaRcr8); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
   a0[0].f0 := 410000; a0[0].f1 := 410001; a0[1].f0 := 110000; a0[1].f1 := 110001;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8800(a0: Integer; a1: array of TCaRcr8; a2: Integer); safecall;
 begin
@@ -70784,6 +71275,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8801(a0: Integer; a1: Integer; a2: array of TCaRcr8; a3: Integer); safecall;
 begin
@@ -70793,6 +71286,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8802(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcr8; a4: Integer); safecall;
 begin
   RI(a0);
@@ -70801,6 +71296,8 @@ begin
   RI(Integer(High(a3))); RI(a3[0].f0); RI(a3[0].f1); RI(a3[1].f0); RI(a3[1].f1);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8803(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcr8; a5: Integer); safecall;
 begin
   RI(a0);
@@ -70810,16 +71307,21 @@ begin
   RI(Integer(High(a4))); RI(a4[0].f0); RI(a4[0].f1); RI(a4[1].f0); RI(a4[1].f1);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8804(a0: array of TCaRcr8): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8805(a0: array of TCaRcr8): string; safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0].f0); RI(a0[0].f1); RI(a0[1].f0); RI(a0[1].f1);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8806(a0: array of TCaRcr8); register;
 begin
   RI(Integer(High(a0)));
@@ -71118,19 +71620,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8844(a0: array of TCaRcrms); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RS(a0[1].f0);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8845(const a0: array of TCaRcrms); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RS(a0[1].f0);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8846(var a0: array of TCaRcrms); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RS(a0[1].f0);
   a0[0].f0 := 'sb0'; a0[1].f0 := 'sa0';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8847(a0: Integer; a1: array of TCaRcrms; a2: Integer); safecall;
 begin
@@ -71139,6 +71648,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8848(a0: Integer; a1: Integer; a2: array of TCaRcrms; a3: Integer); safecall;
 begin
@@ -71148,6 +71659,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8849(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcrms; a4: Integer); safecall;
 begin
   RI(a0);
@@ -71156,6 +71669,8 @@ begin
   RI(Integer(High(a3))); RS(a3[0].f0); RS(a3[1].f0);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8850(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcrms; a5: Integer); safecall;
 begin
   RI(a0);
@@ -71165,16 +71680,21 @@ begin
   RI(Integer(High(a4))); RS(a4[0].f0); RS(a4[1].f0);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8851(a0: array of TCaRcrms): Integer; safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RS(a0[1].f0);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8852(a0: array of TCaRcrms): string; safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RS(a0[1].f0);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8853(a0: array of TCaRcrms); register;
 begin
   RI(Integer(High(a0)));
@@ -71473,19 +71993,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8891(a0: array of TCaRcrmsi); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RI(a0[0].f1); RS(a0[1].f0); RI(a0[1].f1);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8892(const a0: array of TCaRcrmsi); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RI(a0[0].f1); RS(a0[1].f0); RI(a0[1].f1);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8893(var a0: array of TCaRcrmsi); safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RI(a0[0].f1); RS(a0[1].f0); RI(a0[1].f1);
   a0[0].f0 := 'sb0'; a0[0].f1 := 410001; a0[1].f0 := 'sa0'; a0[1].f1 := 110001;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8894(a0: Integer; a1: array of TCaRcrmsi; a2: Integer); safecall;
 begin
@@ -71494,6 +72021,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8895(a0: Integer; a1: Integer; a2: array of TCaRcrmsi; a3: Integer); safecall;
 begin
@@ -71503,6 +72032,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8896(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcrmsi; a4: Integer); safecall;
 begin
   RI(a0);
@@ -71511,6 +72042,8 @@ begin
   RI(Integer(High(a3))); RS(a3[0].f0); RI(a3[0].f1); RS(a3[1].f0); RI(a3[1].f1);
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8897(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcrmsi; a5: Integer); safecall;
 begin
   RI(a0);
@@ -71520,16 +72053,21 @@ begin
   RI(Integer(High(a4))); RS(a4[0].f0); RI(a4[0].f1); RS(a4[1].f0); RI(a4[1].f1);
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8898(a0: array of TCaRcrmsi): Integer; safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RI(a0[0].f1); RS(a0[1].f0); RI(a0[1].f1);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8899(a0: array of TCaRcrmsi): string; safecall;
 begin
   RI(Integer(High(a0))); RS(a0[0].f0); RI(a0[0].f1); RS(a0[1].f0); RI(a0[1].f1);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8900(a0: array of TCaRcrmsi); register;
 begin
   RI(Integer(High(a0)));
@@ -71828,19 +72366,26 @@ begin
   Result := 'beta';
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8938(a0: array of TCaTiny); safecall;
 begin
   RI(Integer(High(a0))); RI(CaTagOf(a0[0])); RI(CaTagOf(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8939(const a0: array of TCaTiny); safecall;
 begin
   RI(Integer(High(a0))); RI(CaTagOf(a0[0])); RI(CaTagOf(a0[1]));
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8940(var a0: array of TCaTiny); safecall;
 begin
   RI(Integer(High(a0))); RI(CaTagOf(a0[0])); RI(CaTagOf(a0[1]));
   a0[0] := CaTinyB(); a0[1] := CaTinyA();
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8941(a0: Integer; a1: array of TCaTiny; a2: Integer); safecall;
 begin
@@ -71849,6 +72394,8 @@ begin
   RI(a2);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
 procedure CaF8942(a0: Integer; a1: Integer; a2: array of TCaTiny; a3: Integer); safecall;
 begin
@@ -71858,6 +72405,8 @@ begin
   RI(a3);
 end;
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8943(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaTiny; a4: Integer); safecall;
 begin
   RI(a0);
@@ -71866,6 +72415,8 @@ begin
   RI(Integer(High(a3))); RI(CaTagOf(a3[0])); RI(CaTagOf(a3[1]));
   RI(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8944(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaTiny; a5: Integer); safecall;
 begin
   RI(a0);
@@ -71875,16 +72426,21 @@ begin
   RI(Integer(High(a4))); RI(CaTagOf(a4[0])); RI(CaTagOf(a4[1]));
   RI(a5);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8945(a0: array of TCaTiny): Integer; safecall;
 begin
   RI(Integer(High(a0))); RI(CaTagOf(a0[0])); RI(CaTagOf(a0[1]));
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF8946(a0: array of TCaTiny): string; safecall;
 begin
   RI(Integer(High(a0))); RI(CaTagOf(a0[0])); RI(CaTagOf(a0[1]));
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaF8947(a0: array of TCaTiny); register;
 begin
   RI(Integer(High(a0)));
@@ -71989,19 +72545,25 @@ begin
   a0[0] := 7; a0[1] := 8;
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8964(a0: array of Integer); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8965(const a0: array of Integer); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8966(var a0: array of Integer); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   a0[0] := 7; a0[1] := 8;
 end;
+{$ENDIF}
 procedure CaF8967(a0: array of Integer; const a1: array of Integer; a2: array of string); register;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
@@ -72098,12 +72660,15 @@ begin
   CaShowVR(a1);
 end;
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8979(a0: array of Integer; const a1: array of Integer; a2: array of string); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
   RI(Integer(High(a1))); RI(a1[0]); RI(a1[1]);
   RI(Integer(High(a2))); RS(a2[0]); RS(a2[1]);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8980(var a0: array of Integer; var a1: array of string); safecall;
 begin
   RI(Integer(High(a0))); RI(a0[0]); RI(a0[1]);
@@ -72111,11 +72676,14 @@ begin
   a0[0] := 77777; a0[1] := -2000000000;
   a1[0] := 'beta'; a1[1] := 'alpha';
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8981(a0: array of const; const a1: array of const); safecall;
 begin
   CaShowVR(a0);
   CaShowVR(a1);
 end;
+{$ENDIF}
 procedure CaF8982(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Integer; a13: Integer; a14: Integer; a15: Integer; a16: Integer; a17: Integer; a18: Integer; a19: Integer; a20: Integer; a21: Integer; a22: Integer; a23: Integer; a24: Integer; a25: Integer; a26: Integer; a27: Integer; a28: Integer; a29: Integer; a30: Integer; a31: Integer; a32: Integer; a33: Integer; a34: Integer; a35: Integer; a36: Integer; a37: Integer; a38: Integer; a39: Integer; a40: Integer; a41: Integer; a42: Integer; a43: Integer; a44: Integer; a45: Integer; a46: Integer; a47: Integer; a48: Integer; a49: Integer; a50: Integer; a51: Integer; a52: Integer; a53: Integer; a54: Integer; a55: Integer; a56: Integer; a57: Integer; a58: Integer; a59: Integer; a60: Integer; a61: Integer; a62: Integer; a63: Integer; a64: Integer; a65: Integer; a66: Integer; a67: Integer; a68: Integer; a69: Integer); register;
 begin
   RI(a0);
@@ -72976,10 +73544,12 @@ procedure CaF8997(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF8998(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF8999(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -72998,10 +73568,12 @@ procedure CaF9002(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9003(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9004(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73020,10 +73592,12 @@ procedure CaF9007(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9008(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9009(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73042,10 +73616,12 @@ procedure CaF9012(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9013(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9014(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73064,10 +73640,12 @@ procedure CaF9017(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9018(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9019(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73086,10 +73664,12 @@ procedure CaF9022(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9023(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9024(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73108,10 +73688,12 @@ procedure CaF9027(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9028(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9029(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73130,10 +73712,12 @@ procedure CaF9032(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9033(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9034(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73152,10 +73736,12 @@ procedure CaF9037(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9038(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9039(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73174,10 +73760,12 @@ procedure CaF9042(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9043(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9044(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73196,10 +73784,12 @@ procedure CaF9047(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9048(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9049(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73218,10 +73808,12 @@ procedure CaF9052(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9053(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9054(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73240,10 +73832,12 @@ procedure CaF9057(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9058(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9059(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73262,10 +73856,12 @@ procedure CaF9062(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9063(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9064(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73284,10 +73880,12 @@ procedure CaF9067(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9068(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9069(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73306,10 +73904,12 @@ procedure CaF9072(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9073(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9074(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73328,10 +73928,12 @@ procedure CaF9077(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9078(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9079(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73350,10 +73952,12 @@ procedure CaF9082(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9083(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9084(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73372,10 +73976,12 @@ procedure CaF9087(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9088(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9089(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73394,10 +74000,12 @@ procedure CaF9092(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9093(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9094(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73416,10 +74024,12 @@ procedure CaF9097(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9098(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 procedure CaF9099(a0: array of const); register;
 begin
   CaShowVR(a0);
@@ -73438,10 +74048,12 @@ procedure CaF9102(a0: array of const); stdcall;
 begin
   CaShowVR(a0);
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9103(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 {$IFDEF UNICODE}
 procedure CaF9104(a0: array of const); register;
 begin
@@ -73495,16 +74107,20 @@ begin
 end;
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9112(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9113(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 {$ENDIF}
 {$IFDEF UNICODE}
 procedure CaF9114(a0: array of const); register;
@@ -73559,16 +74175,20 @@ begin
 end;
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9122(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9123(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 {$ENDIF}
 {$IFDEF UNICODE}
 procedure CaF9124(a0: array of const); register;
@@ -73623,16 +74243,20 @@ begin
 end;
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9132(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9133(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 {$ENDIF}
 {$IFDEF UNICODE}
 procedure CaF9134(a0: array of const); register;
@@ -73687,16 +74311,20 @@ begin
 end;
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9142(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9143(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
 procedure CaF9144(a0: array of const); register;
@@ -73749,10 +74377,12 @@ begin
 end;
 {$ENDIF}
 {$IFNDEF VER150}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9152(a0: array of const); safecall;
 begin
   CaShowVR(a0);
 end;
+{$ENDIF}
 {$ENDIF}
 {$IFDEF VER150}
 procedure CaF9153(a0: array of const); safecall;
@@ -73936,17 +74566,22 @@ begin
   CaShowVR(a0);
   Result := 'beta';
 end;
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9182(a0: Integer; a1: array of const); safecall;
 begin
   RI(a0);
   CaShowVR(a1);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9183(a0: Integer; a1: Integer; a2: array of const); safecall;
 begin
   RI(a0);
   RI(a1);
   CaShowVR(a2);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9184(a0: Integer; a1: Integer; a2: Integer; a3: array of const); safecall;
 begin
   RI(a0);
@@ -73954,6 +74589,8 @@ begin
   RI(a2);
   CaShowVR(a3);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 procedure CaF9185(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of const); safecall;
 begin
   RI(a0);
@@ -73962,16 +74599,21 @@ begin
   RI(a3);
   CaShowVR(a4);
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF9186(a0: array of const): Integer; safecall;
 begin
   CaShowVR(a0);
   Result := 77777;
 end;
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 function CaF9187(a0: array of const): string; safecall;
 begin
   CaShowVR(a0);
   Result := 'beta';
 end;
+{$ENDIF}
 procedure CaB_gen_0;
 begin
   CaGo('free.reg.byte.val', 1, cfFree,
@@ -123340,21 +123982,28 @@ begin
     'var v0: array of Byte; var r: string;  begin  SetLength(v0, 2); v0[0] := 200; v0[1] := 77; r := H(v0); RS(r); end.',
     '1,200,77,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.byte.val', 1, cfFree,
     'procedure H(a0: array of Byte)',
     @CaF7460, cdSafeCall,
     'var v0: array of Byte;  begin  SetLength(v0, 2); v0[0] := 200; v0[1] := 77; H(v0);  end.',
     '1,200,77');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.byte.const', 1, cfFree,
     'procedure H(const a0: array of Byte)',
     @CaF7461, cdSafeCall,
     'var v0: array of Byte;  begin  SetLength(v0, 2); v0[0] := 200; v0[1] := 77; H(v0);  end.',
     '1,200,77');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.byte.var', 1, cfFree,
     'procedure H(var a0: array of Byte)',
     @CaF7462, cdSafeCall,
     'var v0: array of Byte;  begin  SetLength(v0, 2); v0[0] := 200; v0[1] := 77; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,200,77,1,77,200');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.byte.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Byte; a2: Integer)',
@@ -123362,6 +124011,8 @@ begin
     'var v1: array of Byte;  begin  SetLength(v1, 2); v1[0] := 200; v1[1] := 77; H(101, v1, 151);  end.',
     '101,1,200,77,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.byte.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Byte; a3: Integer)',
@@ -123369,26 +124020,35 @@ begin
     'var v2: array of Byte;  begin  SetLength(v2, 2); v2[0] := 200; v2[1] := 77; H(101, 102, v2, 151);  end.',
     '101,102,1,200,77,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.byte.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Byte; a4: Integer)',
     @CaF7465, cdSafeCall,
     'var v3: array of Byte;  begin  SetLength(v3, 2); v3[0] := 200; v3[1] := 77; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,200,77,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.byte.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Byte; a5: Integer)',
     @CaF7466, cdSafeCall,
     'var v4: array of Byte;  begin  SetLength(v4, 2); v4[0] := 200; v4[1] := 77; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,200,77,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.byte.ret', 1, cfFree,
     'function H(a0: array of Byte): Integer',
     @CaF7467, cdSafeCall,
     'var v0: array of Byte; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 200; v0[1] := 77; r := H(v0); RI(r); end.',
     '1,200,77,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.byte.rets', 1, cfFree,
     'function H(a0: array of Byte): string',
     @CaF7468, cdSafeCall,
     'var v0: array of Byte; var r: string;  begin  SetLength(v0, 2); v0[0] := 200; v0[1] := 77; r := H(v0); RS(r); end.',
     '1,200,77,beta');
+{$ENDIF}
   CaGo('open.reg.byte.empty', 1, cfFree,
     'procedure H(a0: array of Byte)',
     @CaF7469, cdRegister,
@@ -123681,21 +124341,28 @@ begin
     'var v0: array of ShortInt; var r: string;  begin  SetLength(v0, 2); v0[0] := -100; v0[1] := 77; r := H(v0); RS(r); end.',
     '1,-100,77,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sint.val', 1, cfFree,
     'procedure H(a0: array of ShortInt)',
     @CaF7510, cdSafeCall,
     'var v0: array of ShortInt;  begin  SetLength(v0, 2); v0[0] := -100; v0[1] := 77; H(v0);  end.',
     '1,-100,77');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sint.const', 1, cfFree,
     'procedure H(const a0: array of ShortInt)',
     @CaF7511, cdSafeCall,
     'var v0: array of ShortInt;  begin  SetLength(v0, 2); v0[0] := -100; v0[1] := 77; H(v0);  end.',
     '1,-100,77');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sint.var', 1, cfFree,
     'procedure H(var a0: array of ShortInt)',
     @CaF7512, cdSafeCall,
     'var v0: array of ShortInt;  begin  SetLength(v0, 2); v0[0] := -100; v0[1] := 77; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,-100,77,1,77,-100');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.sint.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of ShortInt; a2: Integer)',
@@ -123703,6 +124370,8 @@ begin
     'var v1: array of ShortInt;  begin  SetLength(v1, 2); v1[0] := -100; v1[1] := 77; H(101, v1, 151);  end.',
     '101,1,-100,77,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.sint.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of ShortInt; a3: Integer)',
@@ -123710,26 +124379,35 @@ begin
     'var v2: array of ShortInt;  begin  SetLength(v2, 2); v2[0] := -100; v2[1] := 77; H(101, 102, v2, 151);  end.',
     '101,102,1,-100,77,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sint.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of ShortInt; a4: Integer)',
     @CaF7515, cdSafeCall,
     'var v3: array of ShortInt;  begin  SetLength(v3, 2); v3[0] := -100; v3[1] := 77; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,-100,77,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sint.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of ShortInt; a5: Integer)',
     @CaF7516, cdSafeCall,
     'var v4: array of ShortInt;  begin  SetLength(v4, 2); v4[0] := -100; v4[1] := 77; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,-100,77,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sint.ret', 1, cfFree,
     'function H(a0: array of ShortInt): Integer',
     @CaF7517, cdSafeCall,
     'var v0: array of ShortInt; var r: Integer;  begin  SetLength(v0, 2); v0[0] := -100; v0[1] := 77; r := H(v0); RI(r); end.',
     '1,-100,77,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sint.rets', 1, cfFree,
     'function H(a0: array of ShortInt): string',
     @CaF7518, cdSafeCall,
     'var v0: array of ShortInt; var r: string;  begin  SetLength(v0, 2); v0[0] := -100; v0[1] := 77; r := H(v0); RS(r); end.',
     '1,-100,77,beta');
+{$ENDIF}
   CaGo('open.reg.sint.empty', 1, cfFree,
     'procedure H(a0: array of ShortInt)',
     @CaF7519, cdRegister,
@@ -124022,24 +124700,31 @@ begin
     'var v0: array of Word; var r: string;  begin  SetLength(v0, 2); v0[0] := 60000; v0[1] := 7777; r := H(v0); RS(r); end.',
     '1,60000,7777,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.word.val', 1, cfFree,
     'procedure H(a0: array of Word)',
     @CaF7560, cdSafeCall,
     'var v0: array of Word;  begin  SetLength(v0, 2); v0[0] := 60000; v0[1] := 7777; H(v0);  end.',
     '1,60000,7777');
+{$ENDIF}
 end;
 procedure CaB_gen_7560;
 begin
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.word.const', 1, cfFree,
     'procedure H(const a0: array of Word)',
     @CaF7561, cdSafeCall,
     'var v0: array of Word;  begin  SetLength(v0, 2); v0[0] := 60000; v0[1] := 7777; H(v0);  end.',
     '1,60000,7777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.word.var', 1, cfFree,
     'procedure H(var a0: array of Word)',
     @CaF7562, cdSafeCall,
     'var v0: array of Word;  begin  SetLength(v0, 2); v0[0] := 60000; v0[1] := 7777; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,60000,7777,1,7777,60000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.word.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Word; a2: Integer)',
@@ -124047,6 +124732,8 @@ begin
     'var v1: array of Word;  begin  SetLength(v1, 2); v1[0] := 60000; v1[1] := 7777; H(101, v1, 151);  end.',
     '101,1,60000,7777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.word.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Word; a3: Integer)',
@@ -124054,26 +124741,35 @@ begin
     'var v2: array of Word;  begin  SetLength(v2, 2); v2[0] := 60000; v2[1] := 7777; H(101, 102, v2, 151);  end.',
     '101,102,1,60000,7777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.word.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Word; a4: Integer)',
     @CaF7565, cdSafeCall,
     'var v3: array of Word;  begin  SetLength(v3, 2); v3[0] := 60000; v3[1] := 7777; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,60000,7777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.word.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Word; a5: Integer)',
     @CaF7566, cdSafeCall,
     'var v4: array of Word;  begin  SetLength(v4, 2); v4[0] := 60000; v4[1] := 7777; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,60000,7777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.word.ret', 1, cfFree,
     'function H(a0: array of Word): Integer',
     @CaF7567, cdSafeCall,
     'var v0: array of Word; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 60000; v0[1] := 7777; r := H(v0); RI(r); end.',
     '1,60000,7777,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.word.rets', 1, cfFree,
     'function H(a0: array of Word): string',
     @CaF7568, cdSafeCall,
     'var v0: array of Word; var r: string;  begin  SetLength(v0, 2); v0[0] := 60000; v0[1] := 7777; r := H(v0); RS(r); end.',
     '1,60000,7777,beta');
+{$ENDIF}
   CaGo('open.reg.word.empty', 1, cfFree,
     'procedure H(a0: array of Word)',
     @CaF7569, cdRegister,
@@ -124366,21 +125062,28 @@ begin
     'var v0: array of SmallInt; var r: string;  begin  SetLength(v0, 2); v0[0] := -30000; v0[1] := 7777; r := H(v0); RS(r); end.',
     '1,-30000,7777,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.smal.val', 1, cfFree,
     'procedure H(a0: array of SmallInt)',
     @CaF7610, cdSafeCall,
     'var v0: array of SmallInt;  begin  SetLength(v0, 2); v0[0] := -30000; v0[1] := 7777; H(v0);  end.',
     '1,-30000,7777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.smal.const', 1, cfFree,
     'procedure H(const a0: array of SmallInt)',
     @CaF7611, cdSafeCall,
     'var v0: array of SmallInt;  begin  SetLength(v0, 2); v0[0] := -30000; v0[1] := 7777; H(v0);  end.',
     '1,-30000,7777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.smal.var', 1, cfFree,
     'procedure H(var a0: array of SmallInt)',
     @CaF7612, cdSafeCall,
     'var v0: array of SmallInt;  begin  SetLength(v0, 2); v0[0] := -30000; v0[1] := 7777; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,-30000,7777,1,7777,-30000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.smal.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of SmallInt; a2: Integer)',
@@ -124388,6 +125091,8 @@ begin
     'var v1: array of SmallInt;  begin  SetLength(v1, 2); v1[0] := -30000; v1[1] := 7777; H(101, v1, 151);  end.',
     '101,1,-30000,7777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.smal.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of SmallInt; a3: Integer)',
@@ -124395,26 +125100,35 @@ begin
     'var v2: array of SmallInt;  begin  SetLength(v2, 2); v2[0] := -30000; v2[1] := 7777; H(101, 102, v2, 151);  end.',
     '101,102,1,-30000,7777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.smal.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of SmallInt; a4: Integer)',
     @CaF7615, cdSafeCall,
     'var v3: array of SmallInt;  begin  SetLength(v3, 2); v3[0] := -30000; v3[1] := 7777; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,-30000,7777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.smal.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of SmallInt; a5: Integer)',
     @CaF7616, cdSafeCall,
     'var v4: array of SmallInt;  begin  SetLength(v4, 2); v4[0] := -30000; v4[1] := 7777; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,-30000,7777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.smal.ret', 1, cfFree,
     'function H(a0: array of SmallInt): Integer',
     @CaF7617, cdSafeCall,
     'var v0: array of SmallInt; var r: Integer;  begin  SetLength(v0, 2); v0[0] := -30000; v0[1] := 7777; r := H(v0); RI(r); end.',
     '1,-30000,7777,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.smal.rets', 1, cfFree,
     'function H(a0: array of SmallInt): string',
     @CaF7618, cdSafeCall,
     'var v0: array of SmallInt; var r: string;  begin  SetLength(v0, 2); v0[0] := -30000; v0[1] := 7777; r := H(v0); RS(r); end.',
     '1,-30000,7777,beta');
+{$ENDIF}
   CaGo('open.reg.smal.empty', 1, cfFree,
     'procedure H(a0: array of SmallInt)',
     @CaF7619, cdRegister,
@@ -124707,21 +125421,28 @@ begin
     'var v0: array of Cardinal; var r: string;  begin  SetLength(v0, 2); v0[0] := 4000000000; v0[1] := 77777; r := H(v0); RS(r); end.',
     '1,4000000000,77777,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.card.val', 1, cfFree,
     'procedure H(a0: array of Cardinal)',
     @CaF7660, cdSafeCall,
     'var v0: array of Cardinal;  begin  SetLength(v0, 2); v0[0] := 4000000000; v0[1] := 77777; H(v0);  end.',
     '1,4000000000,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.card.const', 1, cfFree,
     'procedure H(const a0: array of Cardinal)',
     @CaF7661, cdSafeCall,
     'var v0: array of Cardinal;  begin  SetLength(v0, 2); v0[0] := 4000000000; v0[1] := 77777; H(v0);  end.',
     '1,4000000000,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.card.var', 1, cfFree,
     'procedure H(var a0: array of Cardinal)',
     @CaF7662, cdSafeCall,
     'var v0: array of Cardinal;  begin  SetLength(v0, 2); v0[0] := 4000000000; v0[1] := 77777; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,4000000000,77777,1,77777,4000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.card.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Cardinal; a2: Integer)',
@@ -124729,6 +125450,8 @@ begin
     'var v1: array of Cardinal;  begin  SetLength(v1, 2); v1[0] := 4000000000; v1[1] := 77777; H(101, v1, 151);  end.',
     '101,1,4000000000,77777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.card.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Cardinal; a3: Integer)',
@@ -124736,26 +125459,35 @@ begin
     'var v2: array of Cardinal;  begin  SetLength(v2, 2); v2[0] := 4000000000; v2[1] := 77777; H(101, 102, v2, 151);  end.',
     '101,102,1,4000000000,77777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.card.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Cardinal; a4: Integer)',
     @CaF7665, cdSafeCall,
     'var v3: array of Cardinal;  begin  SetLength(v3, 2); v3[0] := 4000000000; v3[1] := 77777; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,4000000000,77777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.card.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Cardinal; a5: Integer)',
     @CaF7666, cdSafeCall,
     'var v4: array of Cardinal;  begin  SetLength(v4, 2); v4[0] := 4000000000; v4[1] := 77777; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,4000000000,77777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.card.ret', 1, cfFree,
     'function H(a0: array of Cardinal): Integer',
     @CaF7667, cdSafeCall,
     'var v0: array of Cardinal; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 4000000000; v0[1] := 77777; r := H(v0); RI(r); end.',
     '1,4000000000,77777,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.card.rets', 1, cfFree,
     'function H(a0: array of Cardinal): string',
     @CaF7668, cdSafeCall,
     'var v0: array of Cardinal; var r: string;  begin  SetLength(v0, 2); v0[0] := 4000000000; v0[1] := 77777; r := H(v0); RS(r); end.',
     '1,4000000000,77777,beta');
+{$ENDIF}
   CaGo('open.reg.card.empty', 1, cfFree,
     'procedure H(a0: array of Cardinal)',
     @CaF7669, cdRegister,
@@ -125163,21 +125895,28 @@ begin
     'var v0: array of Integer; var r: string;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; r := H(v0); RS(r); end.',
     '1,-2000000000,77777,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.val', 1, cfFree,
     'procedure H(a0: array of Integer)',
     @CaF7726, cdSafeCall,
     'var v0: array of Integer;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; H(v0);  end.',
     '1,-2000000000,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.const', 1, cfFree,
     'procedure H(const a0: array of Integer)',
     @CaF7727, cdSafeCall,
     'var v0: array of Integer;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; H(v0);  end.',
     '1,-2000000000,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.var', 1, cfFree,
     'procedure H(var a0: array of Integer)',
     @CaF7728, cdSafeCall,
     'var v0: array of Integer;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,-2000000000,77777,1,77777,-2000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.int.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Integer; a2: Integer)',
@@ -125185,11 +125924,15 @@ begin
     'var v1: array of Integer;  begin  SetLength(v1, 2); v1[0] := -2000000000; v1[1] := 77777; H(101, v1, 151);  end.',
     '101,1,-2000000000,77777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.var.p1', 1, cfFree,
     'procedure H(a0: Integer; var a1: array of Integer; a2: Integer)',
     @CaF7730, cdSafeCall,
     'var v1: array of Integer;  begin  SetLength(v1, 2); v1[0] := -2000000000; v1[1] := 77777; H(101, v1, 151); RI(High(v1)); RI(v1[0]); RI(v1[1]); end.',
     '101,1,-2000000000,77777,151,1,77777,-2000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.int.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Integer; a3: Integer)',
@@ -125197,41 +125940,56 @@ begin
     'var v2: array of Integer;  begin  SetLength(v2, 2); v2[0] := -2000000000; v2[1] := 77777; H(101, 102, v2, 151);  end.',
     '101,102,1,-2000000000,77777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.var.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; var a2: array of Integer; a3: Integer)',
     @CaF7732, cdSafeCall,
     'var v2: array of Integer;  begin  SetLength(v2, 2); v2[0] := -2000000000; v2[1] := 77777; H(101, 102, v2, 151); RI(High(v2)); RI(v2[0]); RI(v2[1]); end.',
     '101,102,1,-2000000000,77777,151,1,77777,-2000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Integer; a4: Integer)',
     @CaF7733, cdSafeCall,
     'var v3: array of Integer;  begin  SetLength(v3, 2); v3[0] := -2000000000; v3[1] := 77777; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,-2000000000,77777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.var.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; var a3: array of Integer; a4: Integer)',
     @CaF7734, cdSafeCall,
     'var v3: array of Integer;  begin  SetLength(v3, 2); v3[0] := -2000000000; v3[1] := 77777; H(101, 102, 103, v3, 151); RI(High(v3)); RI(v3[0]); RI(v3[1]); end.',
     '101,102,103,1,-2000000000,77777,151,1,77777,-2000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Integer; a5: Integer)',
     @CaF7735, cdSafeCall,
     'var v4: array of Integer;  begin  SetLength(v4, 2); v4[0] := -2000000000; v4[1] := 77777; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,-2000000000,77777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.var.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; var a4: array of Integer; a5: Integer)',
     @CaF7736, cdSafeCall,
     'var v4: array of Integer;  begin  SetLength(v4, 2); v4[0] := -2000000000; v4[1] := 77777; H(101, 102, 103, 104, v4, 151); RI(High(v4)); RI(v4[0]); RI(v4[1]); end.',
     '101,102,103,104,1,-2000000000,77777,151,1,77777,-2000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.ret', 1, cfFree,
     'function H(a0: array of Integer): Integer',
     @CaF7737, cdSafeCall,
     'var v0: array of Integer; var r: Integer;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; r := H(v0); RI(r); end.',
     '1,-2000000000,77777,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.int.rets', 1, cfFree,
     'function H(a0: array of Integer): string',
     @CaF7738, cdSafeCall,
     'var v0: array of Integer; var r: string;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; r := H(v0); RS(r); end.',
     '1,-2000000000,77777,beta');
+{$ENDIF}
   CaGo('open.reg.int.empty', 1, cfFree,
     'procedure H(a0: array of Integer)',
     @CaF7739, cdRegister,
@@ -125524,21 +126282,28 @@ begin
     'var v0: array of Int64; var r: string;  begin  SetLength(v0, 2); v0[0] := -5000000000; v0[1] := 7777777777; r := H(v0); RS(r); end.',
     '1,-5000000000,7777777777,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.i64.val', 1, cfFree,
     'procedure H(a0: array of Int64)',
     @CaF7780, cdSafeCall,
     'var v0: array of Int64;  begin  SetLength(v0, 2); v0[0] := -5000000000; v0[1] := 7777777777; H(v0);  end.',
     '1,-5000000000,7777777777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.i64.const', 1, cfFree,
     'procedure H(const a0: array of Int64)',
     @CaF7781, cdSafeCall,
     'var v0: array of Int64;  begin  SetLength(v0, 2); v0[0] := -5000000000; v0[1] := 7777777777; H(v0);  end.',
     '1,-5000000000,7777777777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.i64.var', 1, cfFree,
     'procedure H(var a0: array of Int64)',
     @CaF7782, cdSafeCall,
     'var v0: array of Int64;  begin  SetLength(v0, 2); v0[0] := -5000000000; v0[1] := 7777777777; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,-5000000000,7777777777,1,7777777777,-5000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.i64.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Int64; a2: Integer)',
@@ -125546,6 +126311,8 @@ begin
     'var v1: array of Int64;  begin  SetLength(v1, 2); v1[0] := -5000000000; v1[1] := 7777777777; H(101, v1, 151);  end.',
     '101,1,-5000000000,7777777777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.i64.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Int64; a3: Integer)',
@@ -125553,26 +126320,35 @@ begin
     'var v2: array of Int64;  begin  SetLength(v2, 2); v2[0] := -5000000000; v2[1] := 7777777777; H(101, 102, v2, 151);  end.',
     '101,102,1,-5000000000,7777777777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.i64.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Int64; a4: Integer)',
     @CaF7785, cdSafeCall,
     'var v3: array of Int64;  begin  SetLength(v3, 2); v3[0] := -5000000000; v3[1] := 7777777777; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,-5000000000,7777777777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.i64.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Int64; a5: Integer)',
     @CaF7786, cdSafeCall,
     'var v4: array of Int64;  begin  SetLength(v4, 2); v4[0] := -5000000000; v4[1] := 7777777777; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,-5000000000,7777777777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.i64.ret', 1, cfFree,
     'function H(a0: array of Int64): Integer',
     @CaF7787, cdSafeCall,
     'var v0: array of Int64; var r: Integer;  begin  SetLength(v0, 2); v0[0] := -5000000000; v0[1] := 7777777777; r := H(v0); RI(r); end.',
     '1,-5000000000,7777777777,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.i64.rets', 1, cfFree,
     'function H(a0: array of Int64): string',
     @CaF7788, cdSafeCall,
     'var v0: array of Int64; var r: string;  begin  SetLength(v0, 2); v0[0] := -5000000000; v0[1] := 7777777777; r := H(v0); RS(r); end.',
     '1,-5000000000,7777777777,beta');
+{$ENDIF}
   CaGo('open.reg.i64.empty', 1, cfFree,
     'procedure H(a0: array of Int64)',
     @CaF7789, cdRegister,
@@ -125865,21 +126641,28 @@ begin
     'var v0: array of UInt64; var r: string;  begin  SetLength(v0, 2); v0[0] := 6000000000; v0[1] := 7777777777; r := H(v0); RS(r); end.',
     '1,6000000000,7777777777,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.u64.val', 1, cfFree,
     'procedure H(a0: array of UInt64)',
     @CaF7830, cdSafeCall,
     'var v0: array of UInt64;  begin  SetLength(v0, 2); v0[0] := 6000000000; v0[1] := 7777777777; H(v0);  end.',
     '1,6000000000,7777777777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.u64.const', 1, cfFree,
     'procedure H(const a0: array of UInt64)',
     @CaF7831, cdSafeCall,
     'var v0: array of UInt64;  begin  SetLength(v0, 2); v0[0] := 6000000000; v0[1] := 7777777777; H(v0);  end.',
     '1,6000000000,7777777777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.u64.var', 1, cfFree,
     'procedure H(var a0: array of UInt64)',
     @CaF7832, cdSafeCall,
     'var v0: array of UInt64;  begin  SetLength(v0, 2); v0[0] := 6000000000; v0[1] := 7777777777; H(v0); RI(High(v0)); RU(v0[0]); RU(v0[1]); end.',
     '1,6000000000,7777777777,1,7777777777,6000000000');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.u64.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of UInt64; a2: Integer)',
@@ -125887,6 +126670,8 @@ begin
     'var v1: array of UInt64;  begin  SetLength(v1, 2); v1[0] := 6000000000; v1[1] := 7777777777; H(101, v1, 151);  end.',
     '101,1,6000000000,7777777777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.u64.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of UInt64; a3: Integer)',
@@ -125894,26 +126679,35 @@ begin
     'var v2: array of UInt64;  begin  SetLength(v2, 2); v2[0] := 6000000000; v2[1] := 7777777777; H(101, 102, v2, 151);  end.',
     '101,102,1,6000000000,7777777777,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.u64.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of UInt64; a4: Integer)',
     @CaF7835, cdSafeCall,
     'var v3: array of UInt64;  begin  SetLength(v3, 2); v3[0] := 6000000000; v3[1] := 7777777777; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,6000000000,7777777777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.u64.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of UInt64; a5: Integer)',
     @CaF7836, cdSafeCall,
     'var v4: array of UInt64;  begin  SetLength(v4, 2); v4[0] := 6000000000; v4[1] := 7777777777; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,6000000000,7777777777,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.u64.ret', 1, cfFree,
     'function H(a0: array of UInt64): Integer',
     @CaF7837, cdSafeCall,
     'var v0: array of UInt64; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 6000000000; v0[1] := 7777777777; r := H(v0); RI(r); end.',
     '1,6000000000,7777777777,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.u64.rets', 1, cfFree,
     'function H(a0: array of UInt64): string',
     @CaF7838, cdSafeCall,
     'var v0: array of UInt64; var r: string;  begin  SetLength(v0, 2); v0[0] := 6000000000; v0[1] := 7777777777; r := H(v0); RS(r); end.',
     '1,6000000000,7777777777,beta');
+{$ENDIF}
   CaGo('open.reg.u64.empty', 1, cfFree,
     'procedure H(a0: array of UInt64)',
     @CaF7839, cdRegister,
@@ -126206,24 +127000,31 @@ begin
     'var v0: array of Single; var r: string;  begin  SetLength(v0, 2); v0[0] := 1.5; v0[1] := -2.25; r := H(v0); RS(r); end.',
     '1,1.5,-2.25,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sing.val', 1, cfFree,
     'procedure H(a0: array of Single)',
     @CaF7880, cdSafeCall,
     'var v0: array of Single;  begin  SetLength(v0, 2); v0[0] := 1.5; v0[1] := -2.25; H(v0);  end.',
     '1,1.5,-2.25');
+{$ENDIF}
 end;
 procedure CaB_gen_7880;
 begin
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sing.const', 1, cfFree,
     'procedure H(const a0: array of Single)',
     @CaF7881, cdSafeCall,
     'var v0: array of Single;  begin  SetLength(v0, 2); v0[0] := 1.5; v0[1] := -2.25; H(v0);  end.',
     '1,1.5,-2.25');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sing.var', 1, cfFree,
     'procedure H(var a0: array of Single)',
     @CaF7882, cdSafeCall,
     'var v0: array of Single;  begin  SetLength(v0, 2); v0[0] := 1.5; v0[1] := -2.25; H(v0); RI(High(v0)); RF(v0[0]); RF(v0[1]); end.',
     '1,1.5,-2.25,1,-2.25,1.5');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.sing.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Single; a2: Integer)',
@@ -126231,6 +127032,8 @@ begin
     'var v1: array of Single;  begin  SetLength(v1, 2); v1[0] := 1.5; v1[1] := -2.25; H(101, v1, 151);  end.',
     '101,1,1.5,-2.25,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.sing.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Single; a3: Integer)',
@@ -126238,26 +127041,35 @@ begin
     'var v2: array of Single;  begin  SetLength(v2, 2); v2[0] := 1.5; v2[1] := -2.25; H(101, 102, v2, 151);  end.',
     '101,102,1,1.5,-2.25,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sing.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Single; a4: Integer)',
     @CaF7885, cdSafeCall,
     'var v3: array of Single;  begin  SetLength(v3, 2); v3[0] := 1.5; v3[1] := -2.25; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,1.5,-2.25,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sing.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Single; a5: Integer)',
     @CaF7886, cdSafeCall,
     'var v4: array of Single;  begin  SetLength(v4, 2); v4[0] := 1.5; v4[1] := -2.25; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,1.5,-2.25,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sing.ret', 1, cfFree,
     'function H(a0: array of Single): Integer',
     @CaF7887, cdSafeCall,
     'var v0: array of Single; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 1.5; v0[1] := -2.25; r := H(v0); RI(r); end.',
     '1,1.5,-2.25,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.sing.rets', 1, cfFree,
     'function H(a0: array of Single): string',
     @CaF7888, cdSafeCall,
     'var v0: array of Single; var r: string;  begin  SetLength(v0, 2); v0[0] := 1.5; v0[1] := -2.25; r := H(v0); RS(r); end.',
     '1,1.5,-2.25,beta');
+{$ENDIF}
   CaGo('open.reg.sing.empty', 1, cfFree,
     'procedure H(a0: array of Single)',
     @CaF7889, cdRegister,
@@ -126550,21 +127362,28 @@ begin
     'var v0: array of Double; var r: string;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; r := H(v0); RS(r); end.',
     '1,3.14159265358979,-2.25,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.doub.val', 1, cfFree,
     'procedure H(a0: array of Double)',
     @CaF7930, cdSafeCall,
     'var v0: array of Double;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; H(v0);  end.',
     '1,3.14159265358979,-2.25');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.doub.const', 1, cfFree,
     'procedure H(const a0: array of Double)',
     @CaF7931, cdSafeCall,
     'var v0: array of Double;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; H(v0);  end.',
     '1,3.14159265358979,-2.25');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.doub.var', 1, cfFree,
     'procedure H(var a0: array of Double)',
     @CaF7932, cdSafeCall,
     'var v0: array of Double;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; H(v0); RI(High(v0)); RF(v0[0]); RF(v0[1]); end.',
     '1,3.14159265358979,-2.25,1,-2.25,3.14159265358979');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.doub.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Double; a2: Integer)',
@@ -126572,6 +127391,8 @@ begin
     'var v1: array of Double;  begin  SetLength(v1, 2); v1[0] := 3.14159265358979; v1[1] := -2.25; H(101, v1, 151);  end.',
     '101,1,3.14159265358979,-2.25,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.doub.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Double; a3: Integer)',
@@ -126579,26 +127400,35 @@ begin
     'var v2: array of Double;  begin  SetLength(v2, 2); v2[0] := 3.14159265358979; v2[1] := -2.25; H(101, 102, v2, 151);  end.',
     '101,102,1,3.14159265358979,-2.25,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.doub.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Double; a4: Integer)',
     @CaF7935, cdSafeCall,
     'var v3: array of Double;  begin  SetLength(v3, 2); v3[0] := 3.14159265358979; v3[1] := -2.25; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,3.14159265358979,-2.25,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.doub.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Double; a5: Integer)',
     @CaF7936, cdSafeCall,
     'var v4: array of Double;  begin  SetLength(v4, 2); v4[0] := 3.14159265358979; v4[1] := -2.25; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,3.14159265358979,-2.25,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.doub.ret', 1, cfFree,
     'function H(a0: array of Double): Integer',
     @CaF7937, cdSafeCall,
     'var v0: array of Double; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; r := H(v0); RI(r); end.',
     '1,3.14159265358979,-2.25,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.doub.rets', 1, cfFree,
     'function H(a0: array of Double): string',
     @CaF7938, cdSafeCall,
     'var v0: array of Double; var r: string;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; r := H(v0); RS(r); end.',
     '1,3.14159265358979,-2.25,beta');
+{$ENDIF}
   CaGo('open.reg.doub.empty', 1, cfFree,
     'procedure H(a0: array of Double)',
     @CaF7939, cdRegister,
@@ -126891,21 +127721,28 @@ begin
     'var v0: array of Extended; var r: string;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; r := H(v0); RS(r); end.',
     '1,3.14159265358979,-2.25,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.exte.val', 1, cfFree,
     'procedure H(a0: array of Extended)',
     @CaF7980, cdSafeCall,
     'var v0: array of Extended;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; H(v0);  end.',
     '1,3.14159265358979,-2.25');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.exte.const', 1, cfFree,
     'procedure H(const a0: array of Extended)',
     @CaF7981, cdSafeCall,
     'var v0: array of Extended;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; H(v0);  end.',
     '1,3.14159265358979,-2.25');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.exte.var', 1, cfFree,
     'procedure H(var a0: array of Extended)',
     @CaF7982, cdSafeCall,
     'var v0: array of Extended;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; H(v0); RI(High(v0)); RF(v0[0]); RF(v0[1]); end.',
     '1,3.14159265358979,-2.25,1,-2.25,3.14159265358979');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.exte.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Extended; a2: Integer)',
@@ -126913,6 +127750,8 @@ begin
     'var v1: array of Extended;  begin  SetLength(v1, 2); v1[0] := 3.14159265358979; v1[1] := -2.25; H(101, v1, 151);  end.',
     '101,1,3.14159265358979,-2.25,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.exte.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Extended; a3: Integer)',
@@ -126920,26 +127759,35 @@ begin
     'var v2: array of Extended;  begin  SetLength(v2, 2); v2[0] := 3.14159265358979; v2[1] := -2.25; H(101, 102, v2, 151);  end.',
     '101,102,1,3.14159265358979,-2.25,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.exte.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Extended; a4: Integer)',
     @CaF7985, cdSafeCall,
     'var v3: array of Extended;  begin  SetLength(v3, 2); v3[0] := 3.14159265358979; v3[1] := -2.25; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,3.14159265358979,-2.25,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.exte.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Extended; a5: Integer)',
     @CaF7986, cdSafeCall,
     'var v4: array of Extended;  begin  SetLength(v4, 2); v4[0] := 3.14159265358979; v4[1] := -2.25; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,3.14159265358979,-2.25,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.exte.ret', 1, cfFree,
     'function H(a0: array of Extended): Integer',
     @CaF7987, cdSafeCall,
     'var v0: array of Extended; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; r := H(v0); RI(r); end.',
     '1,3.14159265358979,-2.25,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.exte.rets', 1, cfFree,
     'function H(a0: array of Extended): string',
     @CaF7988, cdSafeCall,
     'var v0: array of Extended; var r: string;  begin  SetLength(v0, 2); v0[0] := 3.14159265358979; v0[1] := -2.25; r := H(v0); RS(r); end.',
     '1,3.14159265358979,-2.25,beta');
+{$ENDIF}
   CaGo('open.reg.exte.empty', 1, cfFree,
     'procedure H(a0: array of Extended)',
     @CaF7989, cdRegister,
@@ -127232,21 +128080,28 @@ begin
     'var v0: array of Boolean; var r: string;  begin  SetLength(v0, 2); v0[0] := True; v0[1] := False; r := H(v0); RS(r); end.',
     '1,T,F,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.bool.val', 1, cfFree,
     'procedure H(a0: array of Boolean)',
     @CaF8030, cdSafeCall,
     'var v0: array of Boolean;  begin  SetLength(v0, 2); v0[0] := True; v0[1] := False; H(v0);  end.',
     '1,T,F');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.bool.const', 1, cfFree,
     'procedure H(const a0: array of Boolean)',
     @CaF8031, cdSafeCall,
     'var v0: array of Boolean;  begin  SetLength(v0, 2); v0[0] := True; v0[1] := False; H(v0);  end.',
     '1,T,F');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.bool.var', 1, cfFree,
     'procedure H(var a0: array of Boolean)',
     @CaF8032, cdSafeCall,
     'var v0: array of Boolean;  begin  SetLength(v0, 2); v0[0] := True; v0[1] := False; H(v0); RI(High(v0)); RB(v0[0]); RB(v0[1]); end.',
     '1,T,F,1,F,T');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.bool.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Boolean; a2: Integer)',
@@ -127254,6 +128109,8 @@ begin
     'var v1: array of Boolean;  begin  SetLength(v1, 2); v1[0] := True; v1[1] := False; H(101, v1, 151);  end.',
     '101,1,T,F,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.bool.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Boolean; a3: Integer)',
@@ -127261,26 +128118,35 @@ begin
     'var v2: array of Boolean;  begin  SetLength(v2, 2); v2[0] := True; v2[1] := False; H(101, 102, v2, 151);  end.',
     '101,102,1,T,F,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.bool.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Boolean; a4: Integer)',
     @CaF8035, cdSafeCall,
     'var v3: array of Boolean;  begin  SetLength(v3, 2); v3[0] := True; v3[1] := False; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,T,F,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.bool.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Boolean; a5: Integer)',
     @CaF8036, cdSafeCall,
     'var v4: array of Boolean;  begin  SetLength(v4, 2); v4[0] := True; v4[1] := False; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,T,F,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.bool.ret', 1, cfFree,
     'function H(a0: array of Boolean): Integer',
     @CaF8037, cdSafeCall,
     'var v0: array of Boolean; var r: Integer;  begin  SetLength(v0, 2); v0[0] := True; v0[1] := False; r := H(v0); RI(r); end.',
     '1,T,F,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.bool.rets', 1, cfFree,
     'function H(a0: array of Boolean): string',
     @CaF8038, cdSafeCall,
     'var v0: array of Boolean; var r: string;  begin  SetLength(v0, 2); v0[0] := True; v0[1] := False; r := H(v0); RS(r); end.',
     '1,T,F,beta');
+{$ENDIF}
   CaGo('open.reg.bool.empty', 1, cfFree,
     'procedure H(a0: array of Boolean)',
     @CaF8039, cdRegister,
@@ -127573,24 +128439,31 @@ begin
     'var v0: array of Char; var r: string;  begin  SetLength(v0, 2); v0[0] := ''A''; v0[1] := ''z''; r := H(v0); RS(r); end.',
     '1,65,122,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.char.val', 1, cfFree,
     'procedure H(a0: array of Char)',
     @CaF8080, cdSafeCall,
     'var v0: array of Char;  begin  SetLength(v0, 2); v0[0] := ''A''; v0[1] := ''z''; H(v0);  end.',
     '1,65,122');
+{$ENDIF}
 end;
 procedure CaB_gen_8080;
 begin
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.char.const', 1, cfFree,
     'procedure H(const a0: array of Char)',
     @CaF8081, cdSafeCall,
     'var v0: array of Char;  begin  SetLength(v0, 2); v0[0] := ''A''; v0[1] := ''z''; H(v0);  end.',
     '1,65,122');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.char.var', 1, cfFree,
     'procedure H(var a0: array of Char)',
     @CaF8082, cdSafeCall,
     'var v0: array of Char;  begin  SetLength(v0, 2); v0[0] := ''A''; v0[1] := ''z''; H(v0); RI(High(v0)); RI(Ord(v0[0])); RI(Ord(v0[1])); end.',
     '1,65,122,1,122,65');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.char.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Char; a2: Integer)',
@@ -127598,6 +128471,8 @@ begin
     'var v1: array of Char;  begin  SetLength(v1, 2); v1[0] := ''A''; v1[1] := ''z''; H(101, v1, 151);  end.',
     '101,1,65,122,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.char.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Char; a3: Integer)',
@@ -127605,26 +128480,35 @@ begin
     'var v2: array of Char;  begin  SetLength(v2, 2); v2[0] := ''A''; v2[1] := ''z''; H(101, 102, v2, 151);  end.',
     '101,102,1,65,122,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.char.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Char; a4: Integer)',
     @CaF8085, cdSafeCall,
     'var v3: array of Char;  begin  SetLength(v3, 2); v3[0] := ''A''; v3[1] := ''z''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,65,122,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.char.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Char; a5: Integer)',
     @CaF8086, cdSafeCall,
     'var v4: array of Char;  begin  SetLength(v4, 2); v4[0] := ''A''; v4[1] := ''z''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,65,122,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.char.ret', 1, cfFree,
     'function H(a0: array of Char): Integer',
     @CaF8087, cdSafeCall,
     'var v0: array of Char; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''A''; v0[1] := ''z''; r := H(v0); RI(r); end.',
     '1,65,122,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.char.rets', 1, cfFree,
     'function H(a0: array of Char): string',
     @CaF8088, cdSafeCall,
     'var v0: array of Char; var r: string;  begin  SetLength(v0, 2); v0[0] := ''A''; v0[1] := ''z''; r := H(v0); RS(r); end.',
     '1,65,122,beta');
+{$ENDIF}
   CaGo('open.reg.char.empty', 1, cfFree,
     'procedure H(a0: array of Char)',
     @CaF8089, cdRegister,
@@ -127917,21 +128801,28 @@ begin
     'var v0: array of AnsiChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''B''; v0[1] := ''y''; r := H(v0); RS(r); end.',
     '1,66,121,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.achr.val', 1, cfFree,
     'procedure H(a0: array of AnsiChar)',
     @CaF8130, cdSafeCall,
     'var v0: array of AnsiChar;  begin  SetLength(v0, 2); v0[0] := ''B''; v0[1] := ''y''; H(v0);  end.',
     '1,66,121');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.achr.const', 1, cfFree,
     'procedure H(const a0: array of AnsiChar)',
     @CaF8131, cdSafeCall,
     'var v0: array of AnsiChar;  begin  SetLength(v0, 2); v0[0] := ''B''; v0[1] := ''y''; H(v0);  end.',
     '1,66,121');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.achr.var', 1, cfFree,
     'procedure H(var a0: array of AnsiChar)',
     @CaF8132, cdSafeCall,
     'var v0: array of AnsiChar;  begin  SetLength(v0, 2); v0[0] := ''B''; v0[1] := ''y''; H(v0); RI(High(v0)); RI(Ord(v0[0])); RI(Ord(v0[1])); end.',
     '1,66,121,1,121,66');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.achr.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of AnsiChar; a2: Integer)',
@@ -127939,6 +128830,8 @@ begin
     'var v1: array of AnsiChar;  begin  SetLength(v1, 2); v1[0] := ''B''; v1[1] := ''y''; H(101, v1, 151);  end.',
     '101,1,66,121,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.achr.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of AnsiChar; a3: Integer)',
@@ -127946,26 +128839,35 @@ begin
     'var v2: array of AnsiChar;  begin  SetLength(v2, 2); v2[0] := ''B''; v2[1] := ''y''; H(101, 102, v2, 151);  end.',
     '101,102,1,66,121,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.achr.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of AnsiChar; a4: Integer)',
     @CaF8135, cdSafeCall,
     'var v3: array of AnsiChar;  begin  SetLength(v3, 2); v3[0] := ''B''; v3[1] := ''y''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,66,121,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.achr.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of AnsiChar; a5: Integer)',
     @CaF8136, cdSafeCall,
     'var v4: array of AnsiChar;  begin  SetLength(v4, 2); v4[0] := ''B''; v4[1] := ''y''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,66,121,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.achr.ret', 1, cfFree,
     'function H(a0: array of AnsiChar): Integer',
     @CaF8137, cdSafeCall,
     'var v0: array of AnsiChar; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''B''; v0[1] := ''y''; r := H(v0); RI(r); end.',
     '1,66,121,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.achr.rets', 1, cfFree,
     'function H(a0: array of AnsiChar): string',
     @CaF8138, cdSafeCall,
     'var v0: array of AnsiChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''B''; v0[1] := ''y''; r := H(v0); RS(r); end.',
     '1,66,121,beta');
+{$ENDIF}
   CaGo('open.reg.achr.empty', 1, cfFree,
     'procedure H(a0: array of AnsiChar)',
     @CaF8139, cdRegister,
@@ -128258,21 +129160,28 @@ begin
     'var v0: array of WideChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''C''; v0[1] := ''x''; r := H(v0); RS(r); end.',
     '1,67,120,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wchr.val', 1, cfFree,
     'procedure H(a0: array of WideChar)',
     @CaF8180, cdSafeCall,
     'var v0: array of WideChar;  begin  SetLength(v0, 2); v0[0] := ''C''; v0[1] := ''x''; H(v0);  end.',
     '1,67,120');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wchr.const', 1, cfFree,
     'procedure H(const a0: array of WideChar)',
     @CaF8181, cdSafeCall,
     'var v0: array of WideChar;  begin  SetLength(v0, 2); v0[0] := ''C''; v0[1] := ''x''; H(v0);  end.',
     '1,67,120');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wchr.var', 1, cfFree,
     'procedure H(var a0: array of WideChar)',
     @CaF8182, cdSafeCall,
     'var v0: array of WideChar;  begin  SetLength(v0, 2); v0[0] := ''C''; v0[1] := ''x''; H(v0); RI(High(v0)); RI(Ord(v0[0])); RI(Ord(v0[1])); end.',
     '1,67,120,1,120,67');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.wchr.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of WideChar; a2: Integer)',
@@ -128280,6 +129189,8 @@ begin
     'var v1: array of WideChar;  begin  SetLength(v1, 2); v1[0] := ''C''; v1[1] := ''x''; H(101, v1, 151);  end.',
     '101,1,67,120,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.wchr.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of WideChar; a3: Integer)',
@@ -128287,26 +129198,35 @@ begin
     'var v2: array of WideChar;  begin  SetLength(v2, 2); v2[0] := ''C''; v2[1] := ''x''; H(101, 102, v2, 151);  end.',
     '101,102,1,67,120,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wchr.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of WideChar; a4: Integer)',
     @CaF8185, cdSafeCall,
     'var v3: array of WideChar;  begin  SetLength(v3, 2); v3[0] := ''C''; v3[1] := ''x''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,67,120,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wchr.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of WideChar; a5: Integer)',
     @CaF8186, cdSafeCall,
     'var v4: array of WideChar;  begin  SetLength(v4, 2); v4[0] := ''C''; v4[1] := ''x''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,67,120,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wchr.ret', 1, cfFree,
     'function H(a0: array of WideChar): Integer',
     @CaF8187, cdSafeCall,
     'var v0: array of WideChar; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''C''; v0[1] := ''x''; r := H(v0); RI(r); end.',
     '1,67,120,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wchr.rets', 1, cfFree,
     'function H(a0: array of WideChar): string',
     @CaF8188, cdSafeCall,
     'var v0: array of WideChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''C''; v0[1] := ''x''; r := H(v0); RS(r); end.',
     '1,67,120,beta');
+{$ENDIF}
   CaGo('open.reg.wchr.empty', 1, cfFree,
     'procedure H(a0: array of WideChar)',
     @CaF8189, cdRegister,
@@ -128714,21 +129634,28 @@ begin
     'var v0: array of string; var r: string;  begin  SetLength(v0, 2); v0[0] := ''alpha''; v0[1] := ''beta''; r := H(v0); RS(r); end.',
     '1,alpha,beta,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.val', 1, cfFree,
     'procedure H(a0: array of string)',
     @CaF8246, cdSafeCall,
     'var v0: array of string;  begin  SetLength(v0, 2); v0[0] := ''alpha''; v0[1] := ''beta''; H(v0);  end.',
     '1,alpha,beta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.const', 1, cfFree,
     'procedure H(const a0: array of string)',
     @CaF8247, cdSafeCall,
     'var v0: array of string;  begin  SetLength(v0, 2); v0[0] := ''alpha''; v0[1] := ''beta''; H(v0);  end.',
     '1,alpha,beta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.var', 1, cfFree,
     'procedure H(var a0: array of string)',
     @CaF8248, cdSafeCall,
     'var v0: array of string;  begin  SetLength(v0, 2); v0[0] := ''alpha''; v0[1] := ''beta''; H(v0); RI(High(v0)); RS(v0[0]); RS(v0[1]); end.',
     '1,alpha,beta,1,beta,alpha');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.str.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of string; a2: Integer)',
@@ -128736,11 +129663,15 @@ begin
     'var v1: array of string;  begin  SetLength(v1, 2); v1[0] := ''alpha''; v1[1] := ''beta''; H(101, v1, 151);  end.',
     '101,1,alpha,beta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.var.p1', 1, cfFree,
     'procedure H(a0: Integer; var a1: array of string; a2: Integer)',
     @CaF8250, cdSafeCall,
     'var v1: array of string;  begin  SetLength(v1, 2); v1[0] := ''alpha''; v1[1] := ''beta''; H(101, v1, 151); RI(High(v1)); RS(v1[0]); RS(v1[1]); end.',
     '101,1,alpha,beta,151,1,beta,alpha');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.str.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of string; a3: Integer)',
@@ -128748,41 +129679,56 @@ begin
     'var v2: array of string;  begin  SetLength(v2, 2); v2[0] := ''alpha''; v2[1] := ''beta''; H(101, 102, v2, 151);  end.',
     '101,102,1,alpha,beta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.var.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; var a2: array of string; a3: Integer)',
     @CaF8252, cdSafeCall,
     'var v2: array of string;  begin  SetLength(v2, 2); v2[0] := ''alpha''; v2[1] := ''beta''; H(101, 102, v2, 151); RI(High(v2)); RS(v2[0]); RS(v2[1]); end.',
     '101,102,1,alpha,beta,151,1,beta,alpha');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of string; a4: Integer)',
     @CaF8253, cdSafeCall,
     'var v3: array of string;  begin  SetLength(v3, 2); v3[0] := ''alpha''; v3[1] := ''beta''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,alpha,beta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.var.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; var a3: array of string; a4: Integer)',
     @CaF8254, cdSafeCall,
     'var v3: array of string;  begin  SetLength(v3, 2); v3[0] := ''alpha''; v3[1] := ''beta''; H(101, 102, 103, v3, 151); RI(High(v3)); RS(v3[0]); RS(v3[1]); end.',
     '101,102,103,1,alpha,beta,151,1,beta,alpha');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of string; a5: Integer)',
     @CaF8255, cdSafeCall,
     'var v4: array of string;  begin  SetLength(v4, 2); v4[0] := ''alpha''; v4[1] := ''beta''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,alpha,beta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.var.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; var a4: array of string; a5: Integer)',
     @CaF8256, cdSafeCall,
     'var v4: array of string;  begin  SetLength(v4, 2); v4[0] := ''alpha''; v4[1] := ''beta''; H(101, 102, 103, 104, v4, 151); RI(High(v4)); RS(v4[0]); RS(v4[1]); end.',
     '101,102,103,104,1,alpha,beta,151,1,beta,alpha');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.ret', 1, cfFree,
     'function H(a0: array of string): Integer',
     @CaF8257, cdSafeCall,
     'var v0: array of string; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''alpha''; v0[1] := ''beta''; r := H(v0); RI(r); end.',
     '1,alpha,beta,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.str.rets', 1, cfFree,
     'function H(a0: array of string): string',
     @CaF8258, cdSafeCall,
     'var v0: array of string; var r: string;  begin  SetLength(v0, 2); v0[0] := ''alpha''; v0[1] := ''beta''; r := H(v0); RS(r); end.',
     '1,alpha,beta,beta');
+{$ENDIF}
   CaGo('open.reg.str.empty', 1, cfFree,
     'procedure H(a0: array of string)',
     @CaF8259, cdRegister,
@@ -129075,21 +130021,28 @@ begin
     'var v0: array of AnsiString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''gamma''; v0[1] := ''delta''; r := H(v0); RS(r); end.',
     '1,a:gamma,a:delta,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.astr.val', 1, cfFree,
     'procedure H(a0: array of AnsiString)',
     @CaF8300, cdSafeCall,
     'var v0: array of AnsiString;  begin  SetLength(v0, 2); v0[0] := ''gamma''; v0[1] := ''delta''; H(v0);  end.',
     '1,a:gamma,a:delta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.astr.const', 1, cfFree,
     'procedure H(const a0: array of AnsiString)',
     @CaF8301, cdSafeCall,
     'var v0: array of AnsiString;  begin  SetLength(v0, 2); v0[0] := ''gamma''; v0[1] := ''delta''; H(v0);  end.',
     '1,a:gamma,a:delta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.astr.var', 1, cfFree,
     'procedure H(var a0: array of AnsiString)',
     @CaF8302, cdSafeCall,
     'var v0: array of AnsiString;  begin  SetLength(v0, 2); v0[0] := ''gamma''; v0[1] := ''delta''; H(v0); RI(High(v0)); RA(v0[0]); RA(v0[1]); end.',
     '1,a:gamma,a:delta,1,a:delta,a:gamma');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.astr.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of AnsiString; a2: Integer)',
@@ -129097,6 +130050,8 @@ begin
     'var v1: array of AnsiString;  begin  SetLength(v1, 2); v1[0] := ''gamma''; v1[1] := ''delta''; H(101, v1, 151);  end.',
     '101,1,a:gamma,a:delta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.astr.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of AnsiString; a3: Integer)',
@@ -129104,26 +130059,35 @@ begin
     'var v2: array of AnsiString;  begin  SetLength(v2, 2); v2[0] := ''gamma''; v2[1] := ''delta''; H(101, 102, v2, 151);  end.',
     '101,102,1,a:gamma,a:delta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.astr.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of AnsiString; a4: Integer)',
     @CaF8305, cdSafeCall,
     'var v3: array of AnsiString;  begin  SetLength(v3, 2); v3[0] := ''gamma''; v3[1] := ''delta''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,a:gamma,a:delta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.astr.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of AnsiString; a5: Integer)',
     @CaF8306, cdSafeCall,
     'var v4: array of AnsiString;  begin  SetLength(v4, 2); v4[0] := ''gamma''; v4[1] := ''delta''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,a:gamma,a:delta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.astr.ret', 1, cfFree,
     'function H(a0: array of AnsiString): Integer',
     @CaF8307, cdSafeCall,
     'var v0: array of AnsiString; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''gamma''; v0[1] := ''delta''; r := H(v0); RI(r); end.',
     '1,a:gamma,a:delta,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.astr.rets', 1, cfFree,
     'function H(a0: array of AnsiString): string',
     @CaF8308, cdSafeCall,
     'var v0: array of AnsiString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''gamma''; v0[1] := ''delta''; r := H(v0); RS(r); end.',
     '1,a:gamma,a:delta,beta');
+{$ENDIF}
   CaGo('open.reg.astr.empty', 1, cfFree,
     'procedure H(a0: array of AnsiString)',
     @CaF8309, cdRegister,
@@ -129416,21 +130380,28 @@ begin
     'var v0: array of WideString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''eps''; v0[1] := ''zeta''; r := H(v0); RS(r); end.',
     '1,w:eps,w:zeta,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wstr.val', 1, cfFree,
     'procedure H(a0: array of WideString)',
     @CaF8350, cdSafeCall,
     'var v0: array of WideString;  begin  SetLength(v0, 2); v0[0] := ''eps''; v0[1] := ''zeta''; H(v0);  end.',
     '1,w:eps,w:zeta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wstr.const', 1, cfFree,
     'procedure H(const a0: array of WideString)',
     @CaF8351, cdSafeCall,
     'var v0: array of WideString;  begin  SetLength(v0, 2); v0[0] := ''eps''; v0[1] := ''zeta''; H(v0);  end.',
     '1,w:eps,w:zeta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wstr.var', 1, cfFree,
     'procedure H(var a0: array of WideString)',
     @CaF8352, cdSafeCall,
     'var v0: array of WideString;  begin  SetLength(v0, 2); v0[0] := ''eps''; v0[1] := ''zeta''; H(v0); RI(High(v0)); RW(v0[0]); RW(v0[1]); end.',
     '1,w:eps,w:zeta,1,w:zeta,w:eps');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.wstr.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of WideString; a2: Integer)',
@@ -129438,6 +130409,8 @@ begin
     'var v1: array of WideString;  begin  SetLength(v1, 2); v1[0] := ''eps''; v1[1] := ''zeta''; H(101, v1, 151);  end.',
     '101,1,w:eps,w:zeta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.wstr.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of WideString; a3: Integer)',
@@ -129445,26 +130418,35 @@ begin
     'var v2: array of WideString;  begin  SetLength(v2, 2); v2[0] := ''eps''; v2[1] := ''zeta''; H(101, 102, v2, 151);  end.',
     '101,102,1,w:eps,w:zeta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wstr.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of WideString; a4: Integer)',
     @CaF8355, cdSafeCall,
     'var v3: array of WideString;  begin  SetLength(v3, 2); v3[0] := ''eps''; v3[1] := ''zeta''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,w:eps,w:zeta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wstr.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of WideString; a5: Integer)',
     @CaF8356, cdSafeCall,
     'var v4: array of WideString;  begin  SetLength(v4, 2); v4[0] := ''eps''; v4[1] := ''zeta''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,w:eps,w:zeta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wstr.ret', 1, cfFree,
     'function H(a0: array of WideString): Integer',
     @CaF8357, cdSafeCall,
     'var v0: array of WideString; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''eps''; v0[1] := ''zeta''; r := H(v0); RI(r); end.',
     '1,w:eps,w:zeta,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.wstr.rets', 1, cfFree,
     'function H(a0: array of WideString): string',
     @CaF8358, cdSafeCall,
     'var v0: array of WideString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''eps''; v0[1] := ''zeta''; r := H(v0); RS(r); end.',
     '1,w:eps,w:zeta,beta');
+{$ENDIF}
   CaGo('open.reg.wstr.empty', 1, cfFree,
     'procedure H(a0: array of WideString)',
     @CaF8359, cdRegister,
@@ -129757,24 +130739,31 @@ begin
     'var v0: array of UnicodeString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''eta''; v0[1] := ''theta''; r := H(v0); RS(r); end.',
     '1,eta,theta,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.ustr.val', 1, cfFree,
     'procedure H(a0: array of UnicodeString)',
     @CaF8400, cdSafeCall,
     'var v0: array of UnicodeString;  begin  SetLength(v0, 2); v0[0] := ''eta''; v0[1] := ''theta''; H(v0);  end.',
     '1,eta,theta');
+{$ENDIF}
 end;
 procedure CaB_gen_8400;
 begin
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.ustr.const', 1, cfFree,
     'procedure H(const a0: array of UnicodeString)',
     @CaF8401, cdSafeCall,
     'var v0: array of UnicodeString;  begin  SetLength(v0, 2); v0[0] := ''eta''; v0[1] := ''theta''; H(v0);  end.',
     '1,eta,theta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.ustr.var', 1, cfFree,
     'procedure H(var a0: array of UnicodeString)',
     @CaF8402, cdSafeCall,
     'var v0: array of UnicodeString;  begin  SetLength(v0, 2); v0[0] := ''eta''; v0[1] := ''theta''; H(v0); RI(High(v0)); RS(v0[0]); RS(v0[1]); end.',
     '1,eta,theta,1,theta,eta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.ustr.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of UnicodeString; a2: Integer)',
@@ -129782,6 +130771,8 @@ begin
     'var v1: array of UnicodeString;  begin  SetLength(v1, 2); v1[0] := ''eta''; v1[1] := ''theta''; H(101, v1, 151);  end.',
     '101,1,eta,theta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.ustr.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of UnicodeString; a3: Integer)',
@@ -129789,26 +130780,35 @@ begin
     'var v2: array of UnicodeString;  begin  SetLength(v2, 2); v2[0] := ''eta''; v2[1] := ''theta''; H(101, 102, v2, 151);  end.',
     '101,102,1,eta,theta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.ustr.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of UnicodeString; a4: Integer)',
     @CaF8405, cdSafeCall,
     'var v3: array of UnicodeString;  begin  SetLength(v3, 2); v3[0] := ''eta''; v3[1] := ''theta''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,eta,theta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.ustr.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of UnicodeString; a5: Integer)',
     @CaF8406, cdSafeCall,
     'var v4: array of UnicodeString;  begin  SetLength(v4, 2); v4[0] := ''eta''; v4[1] := ''theta''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,eta,theta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.ustr.ret', 1, cfFree,
     'function H(a0: array of UnicodeString): Integer',
     @CaF8407, cdSafeCall,
     'var v0: array of UnicodeString; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''eta''; v0[1] := ''theta''; r := H(v0); RI(r); end.',
     '1,eta,theta,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.ustr.rets', 1, cfFree,
     'function H(a0: array of UnicodeString): string',
     @CaF8408, cdSafeCall,
     'var v0: array of UnicodeString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''eta''; v0[1] := ''theta''; r := H(v0); RS(r); end.',
     '1,eta,theta,beta');
+{$ENDIF}
   CaGo('open.reg.ustr.empty', 1, cfFree,
     'procedure H(a0: array of UnicodeString)',
     @CaF8409, cdRegister,
@@ -130101,21 +131101,28 @@ begin
     'var v0: array of tbtString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''iota''; v0[1] := ''kappa''; r := H(v0); RS(r); end.',
     '1,iota,kappa,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.tstr.val', 1, cfFree,
     'procedure H(a0: array of tbtString)',
     @CaF8450, cdSafeCall,
     'var v0: array of tbtString;  begin  SetLength(v0, 2); v0[0] := ''iota''; v0[1] := ''kappa''; H(v0);  end.',
     '1,iota,kappa');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.tstr.const', 1, cfFree,
     'procedure H(const a0: array of tbtString)',
     @CaF8451, cdSafeCall,
     'var v0: array of tbtString;  begin  SetLength(v0, 2); v0[0] := ''iota''; v0[1] := ''kappa''; H(v0);  end.',
     '1,iota,kappa');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.tstr.var', 1, cfFree,
     'procedure H(var a0: array of tbtString)',
     @CaF8452, cdSafeCall,
     'var v0: array of tbtString;  begin  SetLength(v0, 2); v0[0] := ''iota''; v0[1] := ''kappa''; H(v0); RI(High(v0)); RS(v0[0]); RS(v0[1]); end.',
     '1,iota,kappa,1,kappa,iota');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.tstr.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of tbtString; a2: Integer)',
@@ -130123,6 +131130,8 @@ begin
     'var v1: array of tbtString;  begin  SetLength(v1, 2); v1[0] := ''iota''; v1[1] := ''kappa''; H(101, v1, 151);  end.',
     '101,1,iota,kappa,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.tstr.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of tbtString; a3: Integer)',
@@ -130130,26 +131139,35 @@ begin
     'var v2: array of tbtString;  begin  SetLength(v2, 2); v2[0] := ''iota''; v2[1] := ''kappa''; H(101, 102, v2, 151);  end.',
     '101,102,1,iota,kappa,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.tstr.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of tbtString; a4: Integer)',
     @CaF8455, cdSafeCall,
     'var v3: array of tbtString;  begin  SetLength(v3, 2); v3[0] := ''iota''; v3[1] := ''kappa''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,iota,kappa,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.tstr.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of tbtString; a5: Integer)',
     @CaF8456, cdSafeCall,
     'var v4: array of tbtString;  begin  SetLength(v4, 2); v4[0] := ''iota''; v4[1] := ''kappa''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,iota,kappa,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.tstr.ret', 1, cfFree,
     'function H(a0: array of tbtString): Integer',
     @CaF8457, cdSafeCall,
     'var v0: array of tbtString; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''iota''; v0[1] := ''kappa''; r := H(v0); RI(r); end.',
     '1,iota,kappa,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.tstr.rets', 1, cfFree,
     'function H(a0: array of tbtString): string',
     @CaF8458, cdSafeCall,
     'var v0: array of tbtString; var r: string;  begin  SetLength(v0, 2); v0[0] := ''iota''; v0[1] := ''kappa''; r := H(v0); RS(r); end.',
     '1,iota,kappa,beta');
+{$ENDIF}
   CaGo('open.reg.tstr.empty', 1, cfFree,
     'procedure H(a0: array of tbtString)',
     @CaF8459, cdRegister,
@@ -130442,21 +131460,28 @@ begin
     'var v0: array of PChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''pone''; v0[1] := ''ptwo''; r := H(v0); RS(r); end.',
     '1,pone,ptwo,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pchr.val', 1, cfFree,
     'procedure H(a0: array of PChar)',
     @CaF8500, cdSafeCall,
     'var v0: array of PChar;  begin  SetLength(v0, 2); v0[0] := ''pone''; v0[1] := ''ptwo''; H(v0);  end.',
     '1,pone,ptwo');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pchr.const', 1, cfFree,
     'procedure H(const a0: array of PChar)',
     @CaF8501, cdSafeCall,
     'var v0: array of PChar;  begin  SetLength(v0, 2); v0[0] := ''pone''; v0[1] := ''ptwo''; H(v0);  end.',
     '1,pone,ptwo');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pchr.var', 1, cfFree,
     'procedure H(var a0: array of PChar)',
     @CaF8502, cdSafeCall,
     'var v0: array of PChar;  begin  SetLength(v0, 2); v0[0] := ''pone''; v0[1] := ''ptwo''; H(v0); RI(High(v0)); RS(v0[0]); RS(v0[1]); end.',
     '1,pone,ptwo,1,ptwo,pone');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.pchr.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of PChar; a2: Integer)',
@@ -130464,6 +131489,8 @@ begin
     'var v1: array of PChar;  begin  SetLength(v1, 2); v1[0] := ''pone''; v1[1] := ''ptwo''; H(101, v1, 151);  end.',
     '101,1,pone,ptwo,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.pchr.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of PChar; a3: Integer)',
@@ -130471,26 +131498,35 @@ begin
     'var v2: array of PChar;  begin  SetLength(v2, 2); v2[0] := ''pone''; v2[1] := ''ptwo''; H(101, 102, v2, 151);  end.',
     '101,102,1,pone,ptwo,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pchr.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of PChar; a4: Integer)',
     @CaF8505, cdSafeCall,
     'var v3: array of PChar;  begin  SetLength(v3, 2); v3[0] := ''pone''; v3[1] := ''ptwo''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,pone,ptwo,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pchr.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of PChar; a5: Integer)',
     @CaF8506, cdSafeCall,
     'var v4: array of PChar;  begin  SetLength(v4, 2); v4[0] := ''pone''; v4[1] := ''ptwo''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,pone,ptwo,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pchr.ret', 1, cfFree,
     'function H(a0: array of PChar): Integer',
     @CaF8507, cdSafeCall,
     'var v0: array of PChar; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''pone''; v0[1] := ''ptwo''; r := H(v0); RI(r); end.',
     '1,pone,ptwo,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pchr.rets', 1, cfFree,
     'function H(a0: array of PChar): string',
     @CaF8508, cdSafeCall,
     'var v0: array of PChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''pone''; v0[1] := ''ptwo''; r := H(v0); RS(r); end.',
     '1,pone,ptwo,beta');
+{$ENDIF}
   CaGo('open.reg.pchr.empty', 1, cfFree,
     'procedure H(a0: array of PChar)',
     @CaF8509, cdRegister,
@@ -130783,21 +131819,28 @@ begin
     'var v0: array of PAnsiChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''qone''; v0[1] := ''qtwo''; r := H(v0); RS(r); end.',
     '1,a:qone,a:qtwo,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pach.val', 1, cfFree,
     'procedure H(a0: array of PAnsiChar)',
     @CaF8550, cdSafeCall,
     'var v0: array of PAnsiChar;  begin  SetLength(v0, 2); v0[0] := ''qone''; v0[1] := ''qtwo''; H(v0);  end.',
     '1,a:qone,a:qtwo');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pach.const', 1, cfFree,
     'procedure H(const a0: array of PAnsiChar)',
     @CaF8551, cdSafeCall,
     'var v0: array of PAnsiChar;  begin  SetLength(v0, 2); v0[0] := ''qone''; v0[1] := ''qtwo''; H(v0);  end.',
     '1,a:qone,a:qtwo');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pach.var', 1, cfFree,
     'procedure H(var a0: array of PAnsiChar)',
     @CaF8552, cdSafeCall,
     'var v0: array of PAnsiChar;  begin  SetLength(v0, 2); v0[0] := ''qone''; v0[1] := ''qtwo''; H(v0); RI(High(v0)); RA(v0[0]); RA(v0[1]); end.',
     '1,a:qone,a:qtwo,1,a:qtwo,a:qone');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.pach.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of PAnsiChar; a2: Integer)',
@@ -130805,6 +131848,8 @@ begin
     'var v1: array of PAnsiChar;  begin  SetLength(v1, 2); v1[0] := ''qone''; v1[1] := ''qtwo''; H(101, v1, 151);  end.',
     '101,1,a:qone,a:qtwo,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.pach.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of PAnsiChar; a3: Integer)',
@@ -130812,26 +131857,35 @@ begin
     'var v2: array of PAnsiChar;  begin  SetLength(v2, 2); v2[0] := ''qone''; v2[1] := ''qtwo''; H(101, 102, v2, 151);  end.',
     '101,102,1,a:qone,a:qtwo,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pach.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of PAnsiChar; a4: Integer)',
     @CaF8555, cdSafeCall,
     'var v3: array of PAnsiChar;  begin  SetLength(v3, 2); v3[0] := ''qone''; v3[1] := ''qtwo''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,a:qone,a:qtwo,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pach.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of PAnsiChar; a5: Integer)',
     @CaF8556, cdSafeCall,
     'var v4: array of PAnsiChar;  begin  SetLength(v4, 2); v4[0] := ''qone''; v4[1] := ''qtwo''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,a:qone,a:qtwo,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pach.ret', 1, cfFree,
     'function H(a0: array of PAnsiChar): Integer',
     @CaF8557, cdSafeCall,
     'var v0: array of PAnsiChar; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''qone''; v0[1] := ''qtwo''; r := H(v0); RI(r); end.',
     '1,a:qone,a:qtwo,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pach.rets', 1, cfFree,
     'function H(a0: array of PAnsiChar): string',
     @CaF8558, cdSafeCall,
     'var v0: array of PAnsiChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''qone''; v0[1] := ''qtwo''; r := H(v0); RS(r); end.',
     '1,a:qone,a:qtwo,beta');
+{$ENDIF}
   CaGo('open.reg.pach.empty', 1, cfFree,
     'procedure H(a0: array of PAnsiChar)',
     @CaF8559, cdRegister,
@@ -131124,24 +132178,31 @@ begin
     'var v0: array of PWideChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''rone''; v0[1] := ''rtwo''; r := H(v0); RS(r); end.',
     '1,w:rone,w:rtwo,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pwch.val', 1, cfFree,
     'procedure H(a0: array of PWideChar)',
     @CaF8600, cdSafeCall,
     'var v0: array of PWideChar;  begin  SetLength(v0, 2); v0[0] := ''rone''; v0[1] := ''rtwo''; H(v0);  end.',
     '1,w:rone,w:rtwo');
+{$ENDIF}
 end;
 procedure CaB_gen_8600;
 begin
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pwch.const', 1, cfFree,
     'procedure H(const a0: array of PWideChar)',
     @CaF8601, cdSafeCall,
     'var v0: array of PWideChar;  begin  SetLength(v0, 2); v0[0] := ''rone''; v0[1] := ''rtwo''; H(v0);  end.',
     '1,w:rone,w:rtwo');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pwch.var', 1, cfFree,
     'procedure H(var a0: array of PWideChar)',
     @CaF8602, cdSafeCall,
     'var v0: array of PWideChar;  begin  SetLength(v0, 2); v0[0] := ''rone''; v0[1] := ''rtwo''; H(v0); RI(High(v0)); RW(v0[0]); RW(v0[1]); end.',
     '1,w:rone,w:rtwo,1,w:rtwo,w:rone');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.pwch.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of PWideChar; a2: Integer)',
@@ -131149,6 +132210,8 @@ begin
     'var v1: array of PWideChar;  begin  SetLength(v1, 2); v1[0] := ''rone''; v1[1] := ''rtwo''; H(101, v1, 151);  end.',
     '101,1,w:rone,w:rtwo,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.pwch.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of PWideChar; a3: Integer)',
@@ -131156,26 +132219,35 @@ begin
     'var v2: array of PWideChar;  begin  SetLength(v2, 2); v2[0] := ''rone''; v2[1] := ''rtwo''; H(101, 102, v2, 151);  end.',
     '101,102,1,w:rone,w:rtwo,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pwch.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of PWideChar; a4: Integer)',
     @CaF8605, cdSafeCall,
     'var v3: array of PWideChar;  begin  SetLength(v3, 2); v3[0] := ''rone''; v3[1] := ''rtwo''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,w:rone,w:rtwo,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pwch.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of PWideChar; a5: Integer)',
     @CaF8606, cdSafeCall,
     'var v4: array of PWideChar;  begin  SetLength(v4, 2); v4[0] := ''rone''; v4[1] := ''rtwo''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,w:rone,w:rtwo,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pwch.ret', 1, cfFree,
     'function H(a0: array of PWideChar): Integer',
     @CaF8607, cdSafeCall,
     'var v0: array of PWideChar; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ''rone''; v0[1] := ''rtwo''; r := H(v0); RI(r); end.',
     '1,w:rone,w:rtwo,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.pwch.rets', 1, cfFree,
     'function H(a0: array of PWideChar): string',
     @CaF8608, cdSafeCall,
     'var v0: array of PWideChar; var r: string;  begin  SetLength(v0, 2); v0[0] := ''rone''; v0[1] := ''rtwo''; r := H(v0); RS(r); end.',
     '1,w:rone,w:rtwo,beta');
+{$ENDIF}
   CaGo('open.reg.pwch.empty', 1, cfFree,
     'procedure H(a0: array of PWideChar)',
     @CaF8609, cdRegister,
@@ -131468,21 +132540,28 @@ begin
     'var v0: array of Variant; var r: string;  begin  SetLength(v0, 2); v0[0] := 123; v0[1] := ''vbeta''; r := H(v0); RS(r); end.',
     '1,123,vbeta,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.vari.val', 1, cfFree,
     'procedure H(a0: array of Variant)',
     @CaF8650, cdSafeCall,
     'var v0: array of Variant;  begin  SetLength(v0, 2); v0[0] := 123; v0[1] := ''vbeta''; H(v0);  end.',
     '1,123,vbeta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.vari.const', 1, cfFree,
     'procedure H(const a0: array of Variant)',
     @CaF8651, cdSafeCall,
     'var v0: array of Variant;  begin  SetLength(v0, 2); v0[0] := 123; v0[1] := ''vbeta''; H(v0);  end.',
     '1,123,vbeta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.vari.var', 1, cfFree,
     'procedure H(var a0: array of Variant)',
     @CaF8652, cdSafeCall,
     'var v0: array of Variant;  begin  SetLength(v0, 2); v0[0] := 123; v0[1] := ''vbeta''; H(v0); RI(High(v0)); RS(v0[0]); RS(v0[1]); end.',
     '1,123,vbeta,1,vbeta,123');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.vari.val.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of Variant; a2: Integer)',
@@ -131490,6 +132569,8 @@ begin
     'var v1: array of Variant;  begin  SetLength(v1, 2); v1[0] := 123; v1[1] := ''vbeta''; H(101, v1, 151);  end.',
     '101,1,123,vbeta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.vari.val.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of Variant; a3: Integer)',
@@ -131497,26 +132578,35 @@ begin
     'var v2: array of Variant;  begin  SetLength(v2, 2); v2[0] := 123; v2[1] := ''vbeta''; H(101, 102, v2, 151);  end.',
     '101,102,1,123,vbeta,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.vari.val.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of Variant; a4: Integer)',
     @CaF8655, cdSafeCall,
     'var v3: array of Variant;  begin  SetLength(v3, 2); v3[0] := 123; v3[1] := ''vbeta''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,123,vbeta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.vari.val.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of Variant; a5: Integer)',
     @CaF8656, cdSafeCall,
     'var v4: array of Variant;  begin  SetLength(v4, 2); v4[0] := 123; v4[1] := ''vbeta''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,123,vbeta,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.vari.ret', 1, cfFree,
     'function H(a0: array of Variant): Integer',
     @CaF8657, cdSafeCall,
     'var v0: array of Variant; var r: Integer;  begin  SetLength(v0, 2); v0[0] := 123; v0[1] := ''vbeta''; r := H(v0); RI(r); end.',
     '1,123,vbeta,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.vari.rets', 1, cfFree,
     'function H(a0: array of Variant): string',
     @CaF8658, cdSafeCall,
     'var v0: array of Variant; var r: string;  begin  SetLength(v0, 2); v0[0] := 123; v0[1] := ''vbeta''; r := H(v0); RS(r); end.',
     '1,123,vbeta,beta');
+{$ENDIF}
   CaGo('open.reg.vari.empty', 1, cfFree,
     'procedure H(a0: array of Variant)',
     @CaF8659, cdRegister,
@@ -131809,21 +132899,28 @@ begin
     'var v0: array of TCaEn3; var r: string;  begin  SetLength(v0, 2); v0[0] := ca3b; v0[1] := ca3c; r := H(v0); RS(r); end.',
     '1,1,2,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.en1.val', 2, cfFree,
     'procedure H(a0: array of TCaEn3)',
     @CaF8700, cdSafeCall,
     'var v0: array of TCaEn3;  begin  SetLength(v0, 2); v0[0] := ca3b; v0[1] := ca3c; H(v0);  end.',
     '1,1,2');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.en1.const', 2, cfFree,
     'procedure H(const a0: array of TCaEn3)',
     @CaF8701, cdSafeCall,
     'var v0: array of TCaEn3;  begin  SetLength(v0, 2); v0[0] := ca3b; v0[1] := ca3c; H(v0);  end.',
     '1,1,2');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.en1.var', 2, cfFree,
     'procedure H(var a0: array of TCaEn3)',
     @CaF8702, cdSafeCall,
     'var v0: array of TCaEn3;  begin  SetLength(v0, 2); v0[0] := ca3b; v0[1] := ca3c; H(v0); RI(High(v0)); RI(Ord(v0[0])); RI(Ord(v0[1])); end.',
     '1,1,2,1,2,1');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.en1.val.p1', 2, cfFree,
     'procedure H(a0: Integer; a1: array of TCaEn3; a2: Integer)',
@@ -131831,6 +132928,8 @@ begin
     'var v1: array of TCaEn3;  begin  SetLength(v1, 2); v1[0] := ca3b; v1[1] := ca3c; H(101, v1, 151);  end.',
     '101,1,1,2,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.en1.val.p2', 2, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of TCaEn3; a3: Integer)',
@@ -131838,26 +132937,35 @@ begin
     'var v2: array of TCaEn3;  begin  SetLength(v2, 2); v2[0] := ca3b; v2[1] := ca3c; H(101, 102, v2, 151);  end.',
     '101,102,1,1,2,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.en1.val.p3', 2, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaEn3; a4: Integer)',
     @CaF8705, cdSafeCall,
     'var v3: array of TCaEn3;  begin  SetLength(v3, 2); v3[0] := ca3b; v3[1] := ca3c; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,1,2,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.en1.val.p4', 2, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaEn3; a5: Integer)',
     @CaF8706, cdSafeCall,
     'var v4: array of TCaEn3;  begin  SetLength(v4, 2); v4[0] := ca3b; v4[1] := ca3c; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,1,2,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.en1.ret', 2, cfFree,
     'function H(a0: array of TCaEn3): Integer',
     @CaF8707, cdSafeCall,
     'var v0: array of TCaEn3; var r: Integer;  begin  SetLength(v0, 2); v0[0] := ca3b; v0[1] := ca3c; r := H(v0); RI(r); end.',
     '1,1,2,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.en1.rets', 2, cfFree,
     'function H(a0: array of TCaEn3): string',
     @CaF8708, cdSafeCall,
     'var v0: array of TCaEn3; var r: string;  begin  SetLength(v0, 2); v0[0] := ca3b; v0[1] := ca3c; r := H(v0); RS(r); end.',
     '1,1,2,beta');
+{$ENDIF}
   CaGo('open.reg.en1.empty', 2, cfFree,
     'procedure H(a0: array of TCaEn3)',
     @CaF8709, cdRegister,
@@ -132154,22 +133262,29 @@ begin
     'var v0: array of TCaRcr5; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 12; v0[1].f0 := 410000; v0[1].f1 := 42; r := H(v0); RS(r); end.',
     '1,110000,12,410000,42,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r5.val', 20, cfFree,
     'procedure H(a0: array of TCaRcr5)',
     @CaF8750, cdSafeCall,
     'var v0: array of TCaRcr5;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 12; v0[1].f0 := 410000; v0[1].f1 := 42; H(v0);  end.',
     '1,110000,12,410000,42');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r5.const', 20, cfFree,
     'procedure H(const a0: array of TCaRcr5)',
     @CaF8751, cdSafeCall,
     'var v0: array of TCaRcr5;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 12; v0[1].f0 := 410000; v0[1].f1 := 42; H(v0);  end.',
     '1,110000,12,410000,42');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r5.var', 20, cfFree,
     'procedure H(var a0: array of TCaRcr5)',
     @CaF8752, cdSafeCall,
     'var v0: array of TCaRcr5;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 12; v0[1].f0 := 410000; v0[1].f1 := 42; H(v0); RI(High(v0)); RI(v0[0].f0); RI(v0[0].f1); RI(v0[1' +
     '].f0); RI(v0[1].f1); end.',
     '1,110000,12,410000,42,1,410000,42,110000,12');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.r5.val.p1', 20, cfFree,
     'procedure H(a0: Integer; a1: array of TCaRcr5; a2: Integer)',
@@ -132177,6 +133292,8 @@ begin
     'var v1: array of TCaRcr5;  begin  SetLength(v1, 2); v1[0].f0 := 110000; v1[0].f1 := 12; v1[1].f0 := 410000; v1[1].f1 := 42; H(101, v1, 151);  end.',
     '101,1,110000,12,410000,42,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.r5.val.p2', 20, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of TCaRcr5; a3: Integer)',
@@ -132184,26 +133301,35 @@ begin
     'var v2: array of TCaRcr5;  begin  SetLength(v2, 2); v2[0].f0 := 110000; v2[0].f1 := 12; v2[1].f0 := 410000; v2[1].f1 := 42; H(101, 102, v2, 151);  end.',
     '101,102,1,110000,12,410000,42,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r5.val.p3', 20, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcr5; a4: Integer)',
     @CaF8755, cdSafeCall,
     'var v3: array of TCaRcr5;  begin  SetLength(v3, 2); v3[0].f0 := 110000; v3[0].f1 := 12; v3[1].f0 := 410000; v3[1].f1 := 42; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,110000,12,410000,42,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r5.val.p4', 20, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcr5; a5: Integer)',
     @CaF8756, cdSafeCall,
     'var v4: array of TCaRcr5;  begin  SetLength(v4, 2); v4[0].f0 := 110000; v4[0].f1 := 12; v4[1].f0 := 410000; v4[1].f1 := 42; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,110000,12,410000,42,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r5.ret', 20, cfFree,
     'function H(a0: array of TCaRcr5): Integer',
     @CaF8757, cdSafeCall,
     'var v0: array of TCaRcr5; var r: Integer;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 12; v0[1].f0 := 410000; v0[1].f1 := 42; r := H(v0); RI(r); end.',
     '1,110000,12,410000,42,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r5.rets', 20, cfFree,
     'function H(a0: array of TCaRcr5): string',
     @CaF8758, cdSafeCall,
     'var v0: array of TCaRcr5; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 12; v0[1].f0 := 410000; v0[1].f1 := 42; r := H(v0); RS(r); end.',
     '1,110000,12,410000,42,beta');
+{$ENDIF}
   CaGo('open.reg.r5.empty', 20, cfFree,
     'procedure H(a0: array of TCaRcr5)',
     @CaF8759, cdRegister,
@@ -132479,22 +133605,29 @@ begin
     'var v0: array of TCaRcr8; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 110001; v0[1].f0 := 410000; v0[1].f1 := 410001; r := H(v0); RS(r); end.',
     '1,110000,110001,410000,410001,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r8.val', 23, cfFree,
     'procedure H(a0: array of TCaRcr8)',
     @CaF8797, cdSafeCall,
     'var v0: array of TCaRcr8;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 110001; v0[1].f0 := 410000; v0[1].f1 := 410001; H(v0);  end.',
     '1,110000,110001,410000,410001');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r8.const', 23, cfFree,
     'procedure H(const a0: array of TCaRcr8)',
     @CaF8798, cdSafeCall,
     'var v0: array of TCaRcr8;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 110001; v0[1].f0 := 410000; v0[1].f1 := 410001; H(v0);  end.',
     '1,110000,110001,410000,410001');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r8.var', 23, cfFree,
     'procedure H(var a0: array of TCaRcr8)',
     @CaF8799, cdSafeCall,
     'var v0: array of TCaRcr8;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 110001; v0[1].f0 := 410000; v0[1].f1 := 410001; H(v0); RI(High(v0)); RI(v0[0].f0); RI(v0[0].f1);' +
     ' RI(v0[1].f0); RI(v0[1].f1); end.',
     '1,110000,110001,410000,410001,1,410000,410001,110000,110001');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.r8.val.p1', 23, cfFree,
     'procedure H(a0: Integer; a1: array of TCaRcr8; a2: Integer)',
@@ -132502,9 +133635,11 @@ begin
     'var v1: array of TCaRcr8;  begin  SetLength(v1, 2); v1[0].f0 := 110000; v1[0].f1 := 110001; v1[1].f0 := 410000; v1[1].f1 := 410001; H(101, v1, 151);  end.',
     '101,1,110000,110001,410000,410001,151');
 {$ENDIF}
+{$ENDIF}
 end;
 procedure CaB_gen_8800;
 begin
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.r8.val.p2', 23, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of TCaRcr8; a3: Integer)',
@@ -132512,26 +133647,35 @@ begin
     'var v2: array of TCaRcr8;  begin  SetLength(v2, 2); v2[0].f0 := 110000; v2[0].f1 := 110001; v2[1].f0 := 410000; v2[1].f1 := 410001; H(101, 102, v2, 151);  end.',
     '101,102,1,110000,110001,410000,410001,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r8.val.p3', 23, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcr8; a4: Integer)',
     @CaF8802, cdSafeCall,
     'var v3: array of TCaRcr8;  begin  SetLength(v3, 2); v3[0].f0 := 110000; v3[0].f1 := 110001; v3[1].f0 := 410000; v3[1].f1 := 410001; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,110000,110001,410000,410001,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r8.val.p4', 23, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcr8; a5: Integer)',
     @CaF8803, cdSafeCall,
     'var v4: array of TCaRcr8;  begin  SetLength(v4, 2); v4[0].f0 := 110000; v4[0].f1 := 110001; v4[1].f0 := 410000; v4[1].f1 := 410001; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,110000,110001,410000,410001,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r8.ret', 23, cfFree,
     'function H(a0: array of TCaRcr8): Integer',
     @CaF8804, cdSafeCall,
     'var v0: array of TCaRcr8; var r: Integer;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 110001; v0[1].f0 := 410000; v0[1].f1 := 410001; r := H(v0); RI(r); end.',
     '1,110000,110001,410000,410001,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.r8.rets', 23, cfFree,
     'function H(a0: array of TCaRcr8): string',
     @CaF8805, cdSafeCall,
     'var v0: array of TCaRcr8; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := 110000; v0[0].f1 := 110001; v0[1].f0 := 410000; v0[1].f1 := 410001; r := H(v0); RS(r); end.',
     '1,110000,110001,410000,410001,beta');
+{$ENDIF}
   CaGo('open.reg.r8.empty', 23, cfFree,
     'procedure H(a0: array of TCaRcr8)',
     @CaF8806, cdRegister,
@@ -132803,21 +133947,28 @@ begin
     'var v0: array of TCaRcrms; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[1].f0 := ''sb0''; r := H(v0); RS(r); end.',
     '1,sa0,sb0,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rms.val', 32, cfFree,
     'procedure H(a0: array of TCaRcrms)',
     @CaF8844, cdSafeCall,
     'var v0: array of TCaRcrms;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[1].f0 := ''sb0''; H(v0);  end.',
     '1,sa0,sb0');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rms.const', 32, cfFree,
     'procedure H(const a0: array of TCaRcrms)',
     @CaF8845, cdSafeCall,
     'var v0: array of TCaRcrms;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[1].f0 := ''sb0''; H(v0);  end.',
     '1,sa0,sb0');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rms.var', 32, cfFree,
     'procedure H(var a0: array of TCaRcrms)',
     @CaF8846, cdSafeCall,
     'var v0: array of TCaRcrms;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[1].f0 := ''sb0''; H(v0); RI(High(v0)); RS(v0[0].f0); RS(v0[1].f0); end.',
     '1,sa0,sb0,1,sb0,sa0');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.rms.val.p1', 32, cfFree,
     'procedure H(a0: Integer; a1: array of TCaRcrms; a2: Integer)',
@@ -132825,6 +133976,8 @@ begin
     'var v1: array of TCaRcrms;  begin  SetLength(v1, 2); v1[0].f0 := ''sa0''; v1[1].f0 := ''sb0''; H(101, v1, 151);  end.',
     '101,1,sa0,sb0,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.rms.val.p2', 32, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of TCaRcrms; a3: Integer)',
@@ -132832,26 +133985,35 @@ begin
     'var v2: array of TCaRcrms;  begin  SetLength(v2, 2); v2[0].f0 := ''sa0''; v2[1].f0 := ''sb0''; H(101, 102, v2, 151);  end.',
     '101,102,1,sa0,sb0,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rms.val.p3', 32, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcrms; a4: Integer)',
     @CaF8849, cdSafeCall,
     'var v3: array of TCaRcrms;  begin  SetLength(v3, 2); v3[0].f0 := ''sa0''; v3[1].f0 := ''sb0''; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,sa0,sb0,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rms.val.p4', 32, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcrms; a5: Integer)',
     @CaF8850, cdSafeCall,
     'var v4: array of TCaRcrms;  begin  SetLength(v4, 2); v4[0].f0 := ''sa0''; v4[1].f0 := ''sb0''; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,sa0,sb0,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rms.ret', 32, cfFree,
     'function H(a0: array of TCaRcrms): Integer',
     @CaF8851, cdSafeCall,
     'var v0: array of TCaRcrms; var r: Integer;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[1].f0 := ''sb0''; r := H(v0); RI(r); end.',
     '1,sa0,sb0,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rms.rets', 32, cfFree,
     'function H(a0: array of TCaRcrms): string',
     @CaF8852, cdSafeCall,
     'var v0: array of TCaRcrms; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[1].f0 := ''sb0''; r := H(v0); RS(r); end.',
     '1,sa0,sb0,beta');
+{$ENDIF}
   CaGo('open.reg.rms.empty', 32, cfFree,
     'procedure H(a0: array of TCaRcrms)',
     @CaF8853, cdRegister,
@@ -133127,22 +134289,29 @@ begin
     'var v0: array of TCaRcrmsi; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[0].f1 := 110001; v0[1].f0 := ''sb0''; v0[1].f1 := 410001; r := H(v0); RS(r); end.',
     '1,sa0,110001,sb0,410001,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rmsi.val', 35, cfFree,
     'procedure H(a0: array of TCaRcrmsi)',
     @CaF8891, cdSafeCall,
     'var v0: array of TCaRcrmsi;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[0].f1 := 110001; v0[1].f0 := ''sb0''; v0[1].f1 := 410001; H(v0);  end.',
     '1,sa0,110001,sb0,410001');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rmsi.const', 35, cfFree,
     'procedure H(const a0: array of TCaRcrmsi)',
     @CaF8892, cdSafeCall,
     'var v0: array of TCaRcrmsi;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[0].f1 := 110001; v0[1].f0 := ''sb0''; v0[1].f1 := 410001; H(v0);  end.',
     '1,sa0,110001,sb0,410001');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rmsi.var', 35, cfFree,
     'procedure H(var a0: array of TCaRcrmsi)',
     @CaF8893, cdSafeCall,
     'var v0: array of TCaRcrmsi;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[0].f1 := 110001; v0[1].f0 := ''sb0''; v0[1].f1 := 410001; H(v0); RI(High(v0)); RS(v0[0].f0); RI(v0[0].' +
     'f1); RS(v0[1].f0); RI(v0[1].f1); end.',
     '1,sa0,110001,sb0,410001,1,sb0,410001,sa0,110001');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.rmsi.val.p1', 35, cfFree,
     'procedure H(a0: Integer; a1: array of TCaRcrmsi; a2: Integer)',
@@ -133150,6 +134319,8 @@ begin
     'var v1: array of TCaRcrmsi;  begin  SetLength(v1, 2); v1[0].f0 := ''sa0''; v1[0].f1 := 110001; v1[1].f0 := ''sb0''; v1[1].f1 := 410001; H(101, v1, 151);  end.',
     '101,1,sa0,110001,sb0,410001,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.rmsi.val.p2', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of TCaRcrmsi; a3: Integer)',
@@ -133157,26 +134328,35 @@ begin
     'var v2: array of TCaRcrmsi;  begin  SetLength(v2, 2); v2[0].f0 := ''sa0''; v2[0].f1 := 110001; v2[1].f0 := ''sb0''; v2[1].f1 := 410001; H(101, 102, v2, 151);  end.',
     '101,102,1,sa0,110001,sb0,410001,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rmsi.val.p3', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaRcrmsi; a4: Integer)',
     @CaF8896, cdSafeCall,
     'var v3: array of TCaRcrmsi;  begin  SetLength(v3, 2); v3[0].f0 := ''sa0''; v3[0].f1 := 110001; v3[1].f0 := ''sb0''; v3[1].f1 := 410001; H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,sa0,110001,sb0,410001,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rmsi.val.p4', 35, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaRcrmsi; a5: Integer)',
     @CaF8897, cdSafeCall,
     'var v4: array of TCaRcrmsi;  begin  SetLength(v4, 2); v4[0].f0 := ''sa0''; v4[0].f1 := 110001; v4[1].f0 := ''sb0''; v4[1].f1 := 410001; H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,sa0,110001,sb0,410001,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rmsi.ret', 35, cfFree,
     'function H(a0: array of TCaRcrmsi): Integer',
     @CaF8898, cdSafeCall,
     'var v0: array of TCaRcrmsi; var r: Integer;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[0].f1 := 110001; v0[1].f0 := ''sb0''; v0[1].f1 := 410001; r := H(v0); RI(r); end.',
     '1,sa0,110001,sb0,410001,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.rmsi.rets', 35, cfFree,
     'function H(a0: array of TCaRcrmsi): string',
     @CaF8899, cdSafeCall,
     'var v0: array of TCaRcrmsi; var r: string;  begin  SetLength(v0, 2); v0[0].f0 := ''sa0''; v0[0].f1 := 110001; v0[1].f0 := ''sb0''; v0[1].f1 := 410001; r := H(v0); RS(r); end.',
     '1,sa0,110001,sb0,410001,beta');
+{$ENDIF}
   CaGo('open.reg.rmsi.empty', 35, cfFree,
     'procedure H(a0: array of TCaRcrmsi)',
     @CaF8900, cdRegister,
@@ -133448,21 +134628,28 @@ begin
     'var v0: array of TCaTiny; var r: string;  begin  SetLength(v0, 2); v0[0] := CaTinyA(); v0[1] := CaTinyB(); r := H(v0); RS(r); end.',
     '1,1001,1002,beta');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.obj.val', 78, cfFree,
     'procedure H(a0: array of TCaTiny)',
     @CaF8938, cdSafeCall,
     'var v0: array of TCaTiny;  begin  SetLength(v0, 2); v0[0] := CaTinyA(); v0[1] := CaTinyB(); H(v0);  end.',
     '1,1001,1002');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.obj.const', 78, cfFree,
     'procedure H(const a0: array of TCaTiny)',
     @CaF8939, cdSafeCall,
     'var v0: array of TCaTiny;  begin  SetLength(v0, 2); v0[0] := CaTinyA(); v0[1] := CaTinyB(); H(v0);  end.',
     '1,1001,1002');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.obj.var', 78, cfFree,
     'procedure H(var a0: array of TCaTiny)',
     @CaF8940, cdSafeCall,
     'var v0: array of TCaTiny;  begin  SetLength(v0, 2); v0[0] := CaTinyA(); v0[1] := CaTinyB(); H(v0); RI(High(v0)); RI(CaTagOf(v0[0])); RI(CaTagOf(v0[1])); end.',
     '1,1001,1002,1,1002,1001');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.obj.val.p1', 78, cfFree,
     'procedure H(a0: Integer; a1: array of TCaTiny; a2: Integer)',
@@ -133470,6 +134657,8 @@ begin
     'var v1: array of TCaTiny;  begin  SetLength(v1, 2); v1[0] := CaTinyA(); v1[1] := CaTinyB(); H(101, v1, 151);  end.',
     '101,1,1001,1002,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFNDEF CA_FPC64}
   CaGo('open.saf.obj.val.p2', 78, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of TCaTiny; a3: Integer)',
@@ -133477,26 +134666,35 @@ begin
     'var v2: array of TCaTiny;  begin  SetLength(v2, 2); v2[0] := CaTinyA(); v2[1] := CaTinyB(); H(101, 102, v2, 151);  end.',
     '101,102,1,1001,1002,151');
 {$ENDIF}
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.obj.val.p3', 78, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of TCaTiny; a4: Integer)',
     @CaF8943, cdSafeCall,
     'var v3: array of TCaTiny;  begin  SetLength(v3, 2); v3[0] := CaTinyA(); v3[1] := CaTinyB(); H(101, 102, 103, v3, 151);  end.',
     '101,102,103,1,1001,1002,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.obj.val.p4', 78, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of TCaTiny; a5: Integer)',
     @CaF8944, cdSafeCall,
     'var v4: array of TCaTiny;  begin  SetLength(v4, 2); v4[0] := CaTinyA(); v4[1] := CaTinyB(); H(101, 102, 103, 104, v4, 151);  end.',
     '101,102,103,104,1,1001,1002,151');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.obj.ret', 78, cfFree,
     'function H(a0: array of TCaTiny): Integer',
     @CaF8945, cdSafeCall,
     'var v0: array of TCaTiny; var r: Integer;  begin  SetLength(v0, 2); v0[0] := CaTinyA(); v0[1] := CaTinyB(); r := H(v0); RI(r); end.',
     '1,1001,1002,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.obj.rets', 78, cfFree,
     'function H(a0: array of TCaTiny): string',
     @CaF8946, cdSafeCall,
     'var v0: array of TCaTiny; var r: string;  begin  SetLength(v0, 2); v0[0] := CaTinyA(); v0[1] := CaTinyB(); r := H(v0); RS(r); end.',
     '1,1001,1002,beta');
+{$ENDIF}
   CaGo('open.reg.obj.empty', 78, cfFree,
     'procedure H(a0: array of TCaTiny)',
     @CaF8947, cdRegister,
@@ -133621,22 +134819,28 @@ begin
     'var v0: TCaArai2;  begin  v0[0] := 5; v0[1] := 6; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,5,6,1,7,8');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.static.val', 54, cfFree,
     'procedure H(a0: array of Integer)',
     @CaF8964, cdSafeCall,
     'var v0: TCaArai2;  begin  v0[0] := 5; v0[1] := 6; H(v0);  end.',
     '1,5,6');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.static.const', 54, cfFree,
     'procedure H(const a0: array of Integer)',
     @CaF8965, cdSafeCall,
     'var v0: TCaArai2;  begin  v0[0] := 5; v0[1] := 6; H(v0);  end.',
     '1,5,6');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
 {$IFDEF CA_S11}CaK(CaW7);{$ENDIF}
   CaGo('open.saf.static.var', 54, cfFree,
     'procedure H(var a0: array of Integer)',
     @CaF8966, cdSafeCall,
     'var v0: TCaArai2;  begin  v0[0] := 5; v0[1] := 6; H(v0); RI(High(v0)); RI(v0[0]); RI(v0[1]); end.',
     '1,5,6,1,7,8');
+{$ENDIF}
   CaGo('open.reg.many', 1, cfFree,
     'procedure H(a0: array of Integer; const a1: array of Integer; a2: array of string)',
     @CaF8967, cdRegister,
@@ -133729,23 +134933,29 @@ begin
     'begin   H([1], [2, 3]);  end.',
     '0,i:1,1,i:2,i:3');
 {$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.many', 1, cfFree,
     'procedure H(a0: array of Integer; const a1: array of Integer; a2: array of string)',
     @CaF8979, cdSafeCall,
     'var v0: array of Integer; var v1: array of Integer; var v2: array of string;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; SetLength(v1, 2); v1[0] := -2000000000;' +
     ' v1[1] := 77777; SetLength(v2, 2); v2[0] := ''alpha''; v2[1] := ''beta''; H(v0, v1, v2);  end.',
     '1,-2000000000,77777,1,-2000000000,77777,1,alpha,beta');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('open.saf.many.var', 1, cfFree,
     'procedure H(var a0: array of Integer; var a1: array of string)',
     @CaF8980, cdSafeCall,
     'var v0: array of Integer; var v1: array of string;  begin  SetLength(v0, 2); v0[0] := -2000000000; v0[1] := 77777; SetLength(v1, 2); v1[0] := ''alpha''; v1[1] := ''beta''; H(v0, v1' +
     '); RI(High(v0)); RI(v0[0]); RI(v0[1]); RI(High(v1)); RS(v1[0]); RS(v1[1]); end.',
     '1,-2000000000,77777,1,alpha,beta,1,77777,-2000000000,1,beta,alpha');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.two', 1, cfFree,
     'procedure H(a0: array of const; const a1: array of const)',
     @CaF8981, cdSafeCall,
     'begin   H([1], [2, 3]);  end.',
     '0,i:1,1,i:2,i:3');
+{$ENDIF}
 {$IFDEF CA_S14}CaK(CaW8);{$ENDIF}
   CaGo('many.reg.p70', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Integer; a7: Integer; a8: Integer; a9: Integer; a10: Integer; a11: Integer; a12: Integ' +
@@ -133930,11 +135140,13 @@ begin
     @CaF8997, cdStdCall,
     'var e0: Byte;  begin e0 := 200; H([e0]);  end.',
     '0,i:200');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.byte', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF8998, cdSafeCall,
     'var e0: Byte;  begin e0 := 200; H([e0]);  end.',
     '0,i:200');
+{$ENDIF}
   CaGo('aoc.reg.sint', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF8999, cdRegister,
@@ -133960,11 +135172,13 @@ begin
     @CaF9002, cdStdCall,
     'var e0: ShortInt;  begin e0 := -100; H([e0]);  end.',
     '0,i:-100');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.sint', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9003, cdSafeCall,
     'var e0: ShortInt;  begin e0 := -100; H([e0]);  end.',
     '0,i:-100');
+{$ENDIF}
   CaGo('aoc.reg.word', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9004, cdRegister,
@@ -133987,11 +135201,13 @@ begin
     @CaF9007, cdStdCall,
     'var e0: Word;  begin e0 := 60000; H([e0]);  end.',
     '0,i:60000');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.word', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9008, cdSafeCall,
     'var e0: Word;  begin e0 := 60000; H([e0]);  end.',
     '0,i:60000');
+{$ENDIF}
   CaGo('aoc.reg.smal', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9009, cdRegister,
@@ -134014,11 +135230,13 @@ begin
     @CaF9012, cdStdCall,
     'var e0: SmallInt;  begin e0 := -30000; H([e0]);  end.',
     '0,i:-30000');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.smal', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9013, cdSafeCall,
     'var e0: SmallInt;  begin e0 := -30000; H([e0]);  end.',
     '0,i:-30000');
+{$ENDIF}
   CaGo('aoc.reg.card', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9014, cdRegister,
@@ -134041,11 +135259,13 @@ begin
     @CaF9017, cdStdCall,
     'var e0: Cardinal;  begin e0 := 4000000000; H([e0]);  end.',
     '0,i:-294967296');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.card', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9018, cdSafeCall,
     'var e0: Cardinal;  begin e0 := 4000000000; H([e0]);  end.',
     '0,i:-294967296');
+{$ENDIF}
   CaGo('aoc.reg.int', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9019, cdRegister,
@@ -134068,11 +135288,13 @@ begin
     @CaF9022, cdStdCall,
     'var e0: Integer;  begin e0 := -2000000000; H([e0]);  end.',
     '0,i:-2000000000');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.int', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9023, cdSafeCall,
     'var e0: Integer;  begin e0 := -2000000000; H([e0]);  end.',
     '0,i:-2000000000');
+{$ENDIF}
   CaGo('aoc.reg.i64', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9024, cdRegister,
@@ -134095,11 +135317,13 @@ begin
     @CaF9027, cdStdCall,
     'var e0: Int64;  begin e0 := -5000000000; H([e0]);  end.',
     '0,j:-5000000000');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.i64', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9028, cdSafeCall,
     'var e0: Int64;  begin e0 := -5000000000; H([e0]);  end.',
     '0,j:-5000000000');
+{$ENDIF}
   CaGo('aoc.reg.u64', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9029, cdRegister,
@@ -134122,11 +135346,13 @@ begin
     @CaF9032, cdStdCall,
     'var e0: UInt64;  begin e0 := 6000000000; H([e0]);  end.',
     '0,j:6000000000');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.u64', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9033, cdSafeCall,
     'var e0: UInt64;  begin e0 := 6000000000; H([e0]);  end.',
     '0,j:6000000000');
+{$ENDIF}
   CaGo('aoc.reg.sing', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9034, cdRegister,
@@ -134149,11 +135375,13 @@ begin
     @CaF9037, cdStdCall,
     'var e0: Single;  begin e0 := 1.5; H([e0]);  end.',
     '0,e:1.5');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.sing', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9038, cdSafeCall,
     'var e0: Single;  begin e0 := 1.5; H([e0]);  end.',
     '0,e:1.5');
+{$ENDIF}
   CaGo('aoc.reg.doub', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9039, cdRegister,
@@ -134179,11 +135407,13 @@ begin
     @CaF9042, cdStdCall,
     'var e0: Double;  begin e0 := 3.14159265358979; H([e0]);  end.',
     '0,e:3.14159265358979');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.doub', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9043, cdSafeCall,
     'var e0: Double;  begin e0 := 3.14159265358979; H([e0]);  end.',
     '0,e:3.14159265358979');
+{$ENDIF}
   CaGo('aoc.reg.exte', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9044, cdRegister,
@@ -134206,11 +135436,13 @@ begin
     @CaF9047, cdStdCall,
     'var e0: Extended;  begin e0 := 3.14159265358979; H([e0]);  end.',
     '0,e:3.14159265358979');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.exte', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9048, cdSafeCall,
     'var e0: Extended;  begin e0 := 3.14159265358979; H([e0]);  end.',
     '0,e:3.14159265358979');
+{$ENDIF}
   CaGo('aoc.reg.curr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9049, cdRegister,
@@ -134233,11 +135465,13 @@ begin
     @CaF9052, cdStdCall,
     'var e0: Currency;  begin e0 := 12345.6789; H([e0]);  end.',
     '0,y:12345.6789');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.curr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9053, cdSafeCall,
     'var e0: Currency;  begin e0 := 12345.6789; H([e0]);  end.',
     '0,y:12345.6789');
+{$ENDIF}
 {$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('aoc.reg.bool', 1, cfFree,
     'procedure H(a0: array of const)',
@@ -134264,12 +135498,14 @@ begin
     @CaF9057, cdStdCall,
     'var e0: Boolean;  begin e0 := True; H([e0]);  end.',
     '0,b:T');
+{$IFNDEF CA_FPCUNIX}
 {$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('aoc.saf.bool', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9058, cdSafeCall,
     'var e0: Boolean;  begin e0 := True; H([e0]);  end.',
     '0,b:T');
+{$ENDIF}
   CaGo('aoc.reg.achr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9059, cdRegister,
@@ -134292,11 +135528,13 @@ begin
     @CaF9062, cdStdCall,
     'var e0: AnsiChar;  begin e0 := ''B''; H([e0]);  end.',
     '0,c:66');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.achr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9063, cdSafeCall,
     'var e0: AnsiChar;  begin e0 := ''B''; H([e0]);  end.',
     '0,c:66');
+{$ENDIF}
   CaGo('aoc.reg.wchr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9064, cdRegister,
@@ -134319,11 +135557,13 @@ begin
     @CaF9067, cdStdCall,
     'var e0: WideChar;  begin e0 := ''C''; H([e0]);  end.',
     '0,C:67');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.wchr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9068, cdSafeCall,
     'var e0: WideChar;  begin e0 := ''C''; H([e0]);  end.',
     '0,C:67');
+{$ENDIF}
   CaGo('aoc.reg.astr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9069, cdRegister,
@@ -134346,11 +135586,13 @@ begin
     @CaF9072, cdStdCall,
     'var e0: AnsiString;  begin e0 := ''gamma''; H([e0]);  end.',
     '0,a:gamma');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.astr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9073, cdSafeCall,
     'var e0: AnsiString;  begin e0 := ''gamma''; H([e0]);  end.',
     '0,a:gamma');
+{$ENDIF}
   CaGo('aoc.reg.wstr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9074, cdRegister,
@@ -134373,11 +135615,13 @@ begin
     @CaF9077, cdStdCall,
     'var e0: WideString;  begin e0 := ''eps''; H([e0]);  end.',
     '0,w:eps');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.wstr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9078, cdSafeCall,
     'var e0: WideString;  begin e0 := ''eps''; H([e0]);  end.',
     '0,w:eps');
+{$ENDIF}
   CaGo('aoc.reg.pach', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9079, cdRegister,
@@ -134403,11 +135647,13 @@ begin
     @CaF9082, cdStdCall,
     'var e0: PAnsiChar;  begin e0 := ''qone''; H([e0]);  end.',
     '0,p:qone');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.pach', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9083, cdSafeCall,
     'var e0: PAnsiChar;  begin e0 := ''qone''; H([e0]);  end.',
     '0,p:qone');
+{$ENDIF}
   CaGo('aoc.reg.pwch', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9084, cdRegister,
@@ -134430,11 +135676,13 @@ begin
     @CaF9087, cdStdCall,
     'var e0: PWideChar;  begin e0 := ''rone''; H([e0]);  end.',
     '0,q:rone');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.pwch', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9088, cdSafeCall,
     'var e0: PWideChar;  begin e0 := ''rone''; H([e0]);  end.',
     '0,q:rone');
+{$ENDIF}
   CaGo('aoc.reg.vari', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9089, cdRegister,
@@ -134457,11 +135705,13 @@ begin
     @CaF9092, cdStdCall,
     'var e0: Variant;  begin e0 := 123; H([e0]);  end.',
     '0,v:123');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.vari', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9093, cdSafeCall,
     'var e0: Variant;  begin e0 := 123; H([e0]);  end.',
     '0,v:123');
+{$ENDIF}
   CaGo('aoc.reg.obj', 78, cfFree,
     'procedure H(a0: array of const)',
     @CaF9094, cdRegister,
@@ -134484,11 +135734,13 @@ begin
     @CaF9097, cdStdCall,
     'var e0: TCaTiny;  begin e0 := CaTinyA(); H([e0]);  end.',
     '0,o:TCaTiny');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.obj', 78, cfFree,
     'procedure H(a0: array of const)',
     @CaF9098, cdSafeCall,
     'var e0: TCaTiny;  begin e0 := CaTinyA(); H([e0]);  end.',
     '0,o:TCaTiny');
+{$ENDIF}
   CaGo('aoc.reg.intf', 79, cfFree,
     'procedure H(a0: array of const)',
     @CaF9099, cdRegister,
@@ -134511,11 +135763,13 @@ begin
     @CaF9102, cdStdCall,
     'var e0: ICaTiny;  begin e0 := CaMakeI(2001); H([e0]);  end.',
     '0,n:set');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.intf', 79, cfFree,
     'procedure H(a0: array of const)',
     @CaF9103, cdSafeCall,
     'var e0: ICaTiny;  begin e0 := CaMakeI(2001); H([e0]);  end.',
     '0,n:set');
+{$ENDIF}
 {$IFDEF UNICODE}
   CaGo('aoc.reg.char', 1, cfFree,
     'procedure H(a0: array of const)',
@@ -134577,18 +135831,22 @@ begin
     '0,c:65');
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.char', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9112, cdSafeCall,
     'var e0: Char;  begin e0 := ''A''; H([e0]);  end.',
     '0,C:65');
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.char', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9113, cdSafeCall,
     'var e0: Char;  begin e0 := ''A''; H([e0]);  end.',
     '0,c:65');
+{$ENDIF}
 {$ENDIF}
 {$IFDEF UNICODE}
   CaGo('aoc.reg.str', 1, cfFree,
@@ -134654,18 +135912,22 @@ begin
     '0,a:alpha');
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.str', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9122, cdSafeCall,
     'var e0: string;  begin e0 := ''alpha''; H([e0]);  end.',
     '0,u:alpha');
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.str', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9123, cdSafeCall,
     'var e0: string;  begin e0 := ''alpha''; H([e0]);  end.',
     '0,a:alpha');
+{$ENDIF}
 {$ENDIF}
 {$IFDEF UNICODE}
   CaGo('aoc.reg.tstr', 1, cfFree,
@@ -134728,18 +135990,22 @@ begin
     '0,a:iota');
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.tstr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9132, cdSafeCall,
     'var e0: tbtString;  begin e0 := ''iota''; H([e0]);  end.',
     '0,u:iota');
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.tstr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9133, cdSafeCall,
     'var e0: tbtString;  begin e0 := ''iota''; H([e0]);  end.',
     '0,a:iota');
+{$ENDIF}
 {$ENDIF}
 {$IFDEF UNICODE}
   CaGo('aoc.reg.pchr', 1, cfFree,
@@ -134802,18 +136068,22 @@ begin
     '0,p:pone');
 {$ENDIF}
 {$IFDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.pchr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9142, cdSafeCall,
     'var e0: PChar;  begin e0 := ''pone''; H([e0]);  end.',
     '0,q:pone');
 {$ENDIF}
+{$ENDIF}
 {$IFNDEF UNICODE}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.pchr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9143, cdSafeCall,
     'var e0: PChar;  begin e0 := ''pone''; H([e0]);  end.',
     '0,p:pone');
+{$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
   CaGo('aoc.reg.ustr', 1, cfFree,
@@ -134874,11 +136144,13 @@ begin
     '0,w:eta');
 {$ENDIF}
 {$IFNDEF VER150}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.ustr', 1, cfFree,
     'procedure H(a0: array of const)',
     @CaF9152, cdSafeCall,
     'var e0: UnicodeString;  begin e0 := ''eta''; H([e0]);  end.',
     '0,u:eta');
+{$ENDIF}
 {$ENDIF}
 {$IFDEF VER150}
   CaGo('aoc.saf.ustr', 1, cfFree,
@@ -135048,36 +136320,48 @@ begin
     @CaF9181, cdStdCall,
     'var e0: Integer; var e1: Double; var e2: AnsiString; var r: string; begin e0 := -2000000000; e1 := 3.14159265358979; e2 := ''gamma''; r := H([e0, e1, e2]); RS(r); end.',
     '2,i:-2000000000,e:3.14159265358979,a:gamma,beta');
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.many.p1', 1, cfFree,
     'procedure H(a0: Integer; a1: array of const)',
     @CaF9182, cdSafeCall,
     'var e0: Integer; var e1: Double; var e2: AnsiString;  begin e0 := -2000000000; e1 := 3.14159265358979; e2 := ''gamma''; H(101, [e0, e1, e2]);  end.',
     '101,2,i:-2000000000,e:3.14159265358979,a:gamma');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.many.p2', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: array of const)',
     @CaF9183, cdSafeCall,
     'var e0: Integer; var e1: Double; var e2: AnsiString;  begin e0 := -2000000000; e1 := 3.14159265358979; e2 := ''gamma''; H(101, 102, [e0, e1, e2]);  end.',
     '101,102,2,i:-2000000000,e:3.14159265358979,a:gamma');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.many.p3', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: array of const)',
     @CaF9184, cdSafeCall,
     'var e0: Integer; var e1: Double; var e2: AnsiString;  begin e0 := -2000000000; e1 := 3.14159265358979; e2 := ''gamma''; H(101, 102, 103, [e0, e1, e2]);  end.',
     '101,102,103,2,i:-2000000000,e:3.14159265358979,a:gamma');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.many.p4', 1, cfFree,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: array of const)',
     @CaF9185, cdSafeCall,
     'var e0: Integer; var e1: Double; var e2: AnsiString;  begin e0 := -2000000000; e1 := 3.14159265358979; e2 := ''gamma''; H(101, 102, 103, 104, [e0, e1, e2]);  end.',
     '101,102,103,104,2,i:-2000000000,e:3.14159265358979,a:gamma');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.many.ret', 1, cfFree,
     'function H(a0: array of const): Integer',
     @CaF9186, cdSafeCall,
     'var e0: Integer; var e1: Double; var e2: AnsiString; var r: Integer; begin e0 := -2000000000; e1 := 3.14159265358979; e2 := ''gamma''; r := H([e0, e1, e2]); RI(r); end.',
     '2,i:-2000000000,e:3.14159265358979,a:gamma,77777');
+{$ENDIF}
+{$IFNDEF CA_FPCUNIX}
   CaGo('aoc.saf.many.rets', 1, cfFree,
     'function H(a0: array of const): string',
     @CaF9187, cdSafeCall,
     'var e0: Integer; var e1: Double; var e2: AnsiString; var r: string; begin e0 := -2000000000; e1 := 3.14159265358979; e2 := ''gamma''; r := H([e0, e1, e2]); RS(r); end.',
     '2,i:-2000000000,e:3.14159265358979,a:gamma,beta');
+{$ENDIF}
   CaGo('aocv.reg.byte', 1, cfFree,
     'procedure H(var a: array of const)',
     @CaVarConst, cdRegister,

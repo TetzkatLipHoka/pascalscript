@@ -799,6 +799,9 @@ def conv_guard(sig, conv):
         # Free Pascal i386 stops with internal error 200109227 on a cdecl result of 3, 5, 6 or 7 bytes
         if sig.ret is not None and sig.ret.key in ('r3', 'a3', 'r5', 'r6', 'r7', 'a5', 'rnest'):
             g.append('!CA_FPC32')
+    # Free Pascal outside Windows declares no safecall routine with an open array: varargs or an illegal expression
+    if conv == 'saf' and any(p.ty.dtype.startswith('array of') for p in sig.params):
+        g.append('!CA_FPCUNIX')
     # Free Pascal x86_64 has one convention under all these names, and has to stay below its limit of routines, see Out.write
     if conv in ('pas', 'cde', 'std'):
         g.append('!CA_FPC64')
@@ -996,7 +999,8 @@ def want_expr(w):
 
 
 def aoc_matrix(out):
-    guards = {'cde': ['!FPC']}     # Free Pascal takes a cdecl array of const only as external C varargs
+    guards = {'cde': ['!FPC'],     # Free Pascal takes a cdecl array of const only as external C varargs
+              'saf': ['!CA_FPCUNIX']}  # and outside Windows a safecall one not at all
     for key, w in CONST_ELEMS:
         ty = TY[key]
         for conv, _, _ in CONVS:

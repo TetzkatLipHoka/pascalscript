@@ -14,6 +14,9 @@
   {$ELSE}
     {$DEFINE CA_FPC32}
   {$ENDIF}
+  {$IFNDEF MSWINDOWS}
+    {$DEFINE CA_FPCUNIX} { safecall takes no open array there }
+  {$ENDIF}
 {$ELSE}
   {$IF CompilerVersion < 30}
     {$DEFINE CA_CLASSIC}
