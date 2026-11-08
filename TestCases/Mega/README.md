@@ -121,4 +121,4 @@ Lines of the library over all programs, on Delphi 12.3:
 
 The older programs alone reached 62 %. Measured 2026-11-07.
 
-What stays uncovered is the typed comparison arms of `DoBooleanCalc` for an Integer, which sit behind the general rule `NumericCompare` at its top and are no longer reached, and else mostly cleanup behind a failure that an earlier check already catches, in `TPSPascalCompiler.ProcessSub` and `DoPreCalc`, and guards of the class call helpers in `uPSRuntime.pas` against a stack no compiled code leaves. Members of `uPSR_DB.pas` and `uPSR_menus.pas` that show as uncovered are the ones the compiler side does not register; see the known list.
+What stays uncovered is mostly cleanup behind a failure that an earlier check already catches, in `TPSPascalCompiler.ProcessSub` and `DoPreCalc`, and guards of the class call helpers in `uPSRuntime.pas` against a stack no compiled code leaves. Members of `uPSR_DB.pas` and `uPSR_menus.pas` that show as uncovered are the ones the compiler side does not register; see the known list.

@@ -1548,7 +1548,7 @@ begin
   end;
 end;
 
-{ an uncaught error leaves the run paused, the next RunScript goes on behind the failed instruction }
+{ an uncaught error leaves the run paused, the next RunScript starts anew }
 procedure RtRunAfterErrorRun;
 var
   E: TPSExec;

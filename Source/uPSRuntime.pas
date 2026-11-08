@@ -7280,21 +7280,9 @@ begin
                   if (var2 = nil) or (var2type = nil) then raise Exception.Create(RPS_TypeMismatch);
                 end;
                 case var2type.BaseType of
-                  btU8: b := tbts32(var1^) >= tbtu8(Var2^);
-                  btS8: b := tbts32(var1^) >= tbts8(Var2^);
-                  btU16: b := tbts32(var1^) >= tbtu16(Var2^);
-                  btS16: b := tbts32(var1^) >= tbts16(Var2^);
-                  btU32: b := tbts32(var1^) >= Longint(tbtu32(Var2^));
-                  btS32: b := tbts32(var1^) >= tbts32(Var2^);
-                  btDouble: b := PSGetReal(Var1, var1type) >= tbtdouble(var2^);
-                  btSingle: B := psGetReal(Var1, var1Type) >= tbtsingle(var2^);
-                  btExtended: B := psGetReal(Var1, var1Type) >= tbtExtended(var2^);
-                  btCurrency: b := PSGetReal(Var1, var1type) >= tbtcurrency(var2^);
-              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) >= tbts64(Var2^);{$ENDIF}
               {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) >= tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) >= Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) >= Ord(tbtwidechar(Var2^));{$ENDIF}
-                  btVariant: b := tbts32(var1^) >= Variant(Var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
               end;
@@ -7368,21 +7356,9 @@ begin
                   if (var2 = nil) or (var2type = nil) then raise Exception.Create(RPS_TypeMismatch);
                 end;
                 case var2type.BaseType of
-                  btU8: b := tbts32(var1^) <= tbtu8(Var2^);
-                  btS8: b := tbts32(var1^) <= tbts8(Var2^);
-                  btU16: b := tbts32(var1^) <= tbtu16(Var2^);
-                  btS16: b := tbts32(var1^) <= tbts16(Var2^);
-                  btU32: b := tbts32(var1^) <= Longint(tbtu32(Var2^));
-                  btS32: b := tbts32(var1^) <= tbts32(Var2^);
-                  btDouble: b := PSGetReal(Var1, var1type) <= tbtdouble(var2^);
-                  btSingle: B := psGetReal(Var1, var1Type) <= tbtsingle(var2^);
-                  btExtended: B := psGetReal(Var1, var1Type) <= tbtExtended(var2^);
-                  btCurrency: b := PSGetReal(Var1, var1type) <= tbtcurrency(var2^);
-              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) <= tbts64(Var2^);{$ENDIF}
               {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) <= tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) <= Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) <= Ord(tbtwidechar(Var2^));{$ENDIF}
-                  btVariant: b := tbts32(var1^) <= Variant(Var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
               end;            btSingle: b := tbtsingle(var1^) <= PSGetReal(Var2, var2type);
@@ -7455,21 +7431,9 @@ begin
                   if (var2 = nil) or (var2type = nil) then raise Exception.Create(RPS_TypeMismatch);
                 end;
                 case var2type.BaseType of
-                  btU8: b := tbts32(var1^) > tbtu8(Var2^);
-                  btS8: b := tbts32(var1^) > tbts8(Var2^);
-                  btU16: b := tbts32(var1^) > tbtu16(Var2^);
-                  btS16: b := tbts32(var1^) > tbts16(Var2^);
-                  btU32: b := tbts32(var1^) > Longint(tbtu32(Var2^));
-                  btS32: b := tbts32(var1^) > tbts32(Var2^);
-                  btDouble: b := PSGetReal(Var1, var1type) > tbtdouble(var2^);
-                  btSingle: B := psGetReal(Var1, var1Type) > tbtsingle(var2^);
-                  btExtended: B := psGetReal(Var1, var1Type) > tbtExtended(var2^);
-                  btCurrency: b := PSGetReal(Var1, var1type) > tbtcurrency(var2^);
-              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) > tbts64(Var2^);{$ENDIF}
               {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) > tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) > Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) > Ord(tbtwidechar(Var2^));{$ENDIF}
-                  btVariant: b := tbts32(var1^) > Variant(Var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
               end;            btSingle: b := tbtsingle(var1^) > PSGetReal(Var2, var2type);
@@ -7535,21 +7499,9 @@ begin
                   if (var2 = nil) or (var2type = nil) then raise Exception.Create(RPS_TypeMismatch);
                 end;
                 case var2type.BaseType of
-                  btU8: b := tbts32(var1^) < tbtu8(Var2^);
-                  btS8: b := tbts32(var1^) < tbts8(Var2^);
-                  btU16: b := tbts32(var1^) < tbtu16(Var2^);
-                  btS16: b := tbts32(var1^) < tbts16(Var2^);
-                  btU32: b := tbts32(var1^) < Longint(tbtu32(Var2^));
-                  btS32: b := tbts32(var1^) < tbts32(Var2^);
-                  btDouble: b := PSGetReal(Var1, var1type) < tbtdouble(var2^);
-                  btSingle: B := psGetReal(Var1, var1Type) < tbtsingle(var2^);
-                  btExtended: B := psGetReal(Var1, var1Type) < tbtExtended(var2^);
-                  btCurrency: b := PSGetReal(Var1, var1type) < tbtcurrency(var2^);
-              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) < tbts64(Var2^);{$ENDIF}
               {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) < tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) < Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) < Ord(tbtwidechar(Var2^));{$ENDIF}
-                  btVariant: b := tbts32(var1^) < Variant(Var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
               end;            btSingle: b := tbtsingle(var1^) < PSGetReal(Var2, var2type);
@@ -7648,21 +7600,10 @@ begin
                   if (var2 = nil) or (var2type = nil) then raise Exception.Create(RPS_TypeMismatch);
                 end;
                 case var2type.BaseType of
-                  btU8: b := tbts32(var1^) <> tbtu8(Var2^);
-                  btS8: b := tbts32(var1^) <> tbts8(Var2^);
-                  btU16: b := tbts32(var1^) <> tbtu16(Var2^);
-                  btS16: b := tbts32(var1^) <> tbts16(Var2^);
-                  btProcPtr, btU32: b := tbts32(var1^)<> Longint(tbtu32(Var2^));
-                  btS32: b := tbts32(var1^) <> tbts32(Var2^);
-                  btDouble: b := PSGetReal(Var1, var1type) <> tbtdouble(var2^);
-                  btSingle: B := psGetReal(Var1, var1Type) <> tbtsingle(var2^);
-                  btExtended: B := psGetReal(Var1, var1Type) <> tbtExtended(var2^);
-                  btCurrency: b := PSGetReal(Var1, var1type) <> tbtcurrency(var2^);
-              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) <> tbts64(Var2^);{$ENDIF}
+                  btProcPtr: b := tbts32(var1^)<> Longint(tbtu32(Var2^));
               {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) <> tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) <> Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) <> Ord(tbtwidechar(Var2^));{$ENDIF}
-                  btVariant: b := tbts32(var1^) <> Variant(Var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
               end;            btSingle: b := tbtsingle(var1^) <> PSGetReal(Var2, var2type);
@@ -7778,21 +7719,10 @@ begin
                   if (var2 = nil) or (var2type = nil) then raise Exception.Create(RPS_TypeMismatch);
                 end;
                 case var2type.BaseType of
-                  btU8: b := tbts32(var1^) = tbtu8(Var2^);
-                  btS8: b := tbts32(var1^) = tbts8(Var2^);
-                  btU16: b := tbts32(var1^) = tbtu16(Var2^);
-                  btS16: b := tbts32(var1^) = tbts16(Var2^);
-                  btProcPtr, btU32: b := tbts32(var1^) = Longint(tbtu32(Var2^));
-                  btS32: b := tbts32(var1^) = tbts32(Var2^);
-                  btDouble: b := PSGetReal(Var1, var1type) = tbtdouble(var2^);
-                  btSingle: B := psGetReal(Var1, var1Type) = tbtsingle(var2^);
-                  btExtended: B := psGetReal(Var1, var1Type) = tbtExtended(var2^);
-                  btCurrency: b := PSGetReal(Var1, var1type) = tbtcurrency(var2^);
-              {$IFNDEF PS_NOINT64} btS64: b := tbts32(var1^) = tbts64(Var2^);{$ENDIF}
+                  btProcPtr: b := tbts32(var1^) = Longint(tbtu32(Var2^));
               {$IFNDEF PS_NOUINT64} btU64: b := tbts32(var1^) = tbtu64(Var2^);{$ENDIF}
                   btChar: b := tbts32(var1^) = Ord(tbtchar(Var2^));
               {$IFNDEF PS_NOWIDESTRING}    btWideChar: b := tbts32(var1^) = Ord(tbtwidechar(Var2^));{$ENDIF}
-                  btVariant: b := tbts32(var1^) = Variant(Var2^);
                   else raise Exception.Create(RPS_TypeMismatch);
                 end;
               end;            btSingle: b := tbtsingle(var1^) = PSGetReal(Var2, var2type);
