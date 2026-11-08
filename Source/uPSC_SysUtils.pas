@@ -14,6 +14,17 @@ implementation
 uses
   SysUtils;
 
+const
+  { TFormatSettings before XE7: a Char of two bytes leaves gaps where Delphi lays the record out, the
+    script's record has none }
+  {$IFDEF UNICODE}
+  cFsPad1 = 'Pad1: Byte; ';
+  cFsPad2 = 'Pad2: Word; ';
+  {$ELSE}
+  cFsPad1 = '';
+  cFsPad2 = '';
+  {$ENDIF}
+
 {$IFNDEF FPC}
 { a script's record has no alignment, native code writes where its compiler laid the fields out: the padding is made
   from what this compiler says, and some spare room behind it }
@@ -146,18 +157,23 @@ begin
   {$ENDIF}
 
   {$IF CompilerVersion >= 28}
-  S.AddTypeS( 'TEraInfo', 'record EraName: string; EraOffset: Integer; EraStart: TDate; EraEnd: TDate; end;' );
+  if S.FindType('TEraInfo') = nil then
+    S.AddTypeS('TEraInfo', 'record EraName: string; EraOffset: Integer; EraStart: TDate; EraEnd: TDate; end;' );
   t := 'record CurrencyString: string; CurrencyFormat: Byte; CurrencyDecimals: Byte; DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; ShortDateFormat: string; LongDateFormat: string; TimeAMString: string; TimePMString: string; ShortTimeFormat:' +
        ' string; LongTimeFormat: string; ShortMonthNames: array[1..12] of string; LongMonthNames: array[1..12] of string; ShortDayNames: array[1..7] of string; LongDayNames: array[1..7] of string; EraInfo: array of TEraInfo; ThousandSeparator: Char; ' +
        'DecimalSeparator: Char; TwoDigitYearCenturyWindow: Word; NegCurrFormat: Byte; NormalizedLocaleName: string; end;';
-  S.AddTypeS( 'TFormatSettings', t );
+  { one type with the other unit's, so that a script's settings fit the routines of both }
+  if S.FindType('TFormatSettings') = nil then
+    S.AddTypeS('TFormatSettings', t);
   {$ELSE}
   // literals kept under 255 chars for Delphi 7
-  t := 'record CurrencyFormat: Byte; NegCurrFormat: Byte; ThousandSeparator: Char; DecimalSeparator: Char; CurrencyDecimals: Byte; DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; ' +
+  t := 'record CurrencyFormat: Byte; NegCurrFormat: Byte; ThousandSeparator: Char; DecimalSeparator: Char; CurrencyDecimals: Byte; ' + cFsPad1 + 'DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; ' + cFsPad2 + '' +
        'CurrencyString: string; ShortDateFormat: string; LongDateFormat: string; TimeAMString: string; TimePMString: string; ShortTimeFormat: string; LongTimeFormat: string; ' +
        'ShortMonthNames: array[1..12] of string; LongMonthNames: array[1..12] of string; ShortDayNames: array[1..7] of string; LongDayNames: array[1..7] of string; ' +
        'TwoDigitYearCenturyWindow: Word; end;';
-  S.AddTypeS( 'TFormatSettings', t );
+  { one type with the other unit's, so that a script's settings fit the routines of both }
+  if S.FindType('TFormatSettings') = nil then
+    S.AddTypeS('TFormatSettings', t);
   {$IFEND}
 
 //  s.AddDelphiFunction('function UpperCase(const S: string): string;' );
@@ -241,20 +257,26 @@ begin
   s.AddDelphiFunction('function StrBufSize(const Str: PChar): Cardinal;' );
   s.AddDelphiFunction('function StrNew(const Str: PChar): PChar;' );
   s.AddDelphiFunction('procedure StrDispose(Str: PChar);' );
-  s.AddDelphiFunction('function Format(const Format: string; const Args: array of const): string;' );
+  s.AddDelphiFunction('function Format(const Format: string; const Args: array of const): string; overload;');
   s.AddDelphiFunction('function FormatS(const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings): string;' );
-  s.AddDelphiFunction('procedure FmtStr(var Result: string; const Format: string; const Args: array of const);' );
+  s.AddDelphiFunction('function Format(const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings): string; overload;').ImportName := 'FormatS';
+  s.AddDelphiFunction('procedure FmtStr(var Result: string; const Format: string; const Args: array of const); overload;');
   s.AddDelphiFunction('procedure FmtStrS(var Result: string; const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings);' );
-  s.AddDelphiFunction('function StrFmt(Buffer, Format: PChar;  const Args: array of const): PChar;' );
+  s.AddDelphiFunction('procedure FmtStr(var Result: string; const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings); overload;').ImportName := 'FmtStrS';
+  s.AddDelphiFunction('function StrFmt(Buffer, Format: PChar;  const Args: array of const): PChar; overload;');
   s.AddDelphiFunction('function StrFmtS(Buffer, Format: PChar; const Args: array of const; const FormatSettings: TFormatSettings): PChar;' );
-  s.AddDelphiFunction('function StrLFmt(Buffer: PChar; MaxBufLen: Cardinal; Format: PChar; const Args: array of const): PChar;' );
+  s.AddDelphiFunction('function StrFmt(Buffer, Format: PChar; const Args: array of const; const FormatSettings: TFormatSettings): PChar; overload;').ImportName := 'StrFmtS';
+  s.AddDelphiFunction('function StrLFmt(Buffer: PChar; MaxBufLen: Cardinal; Format: PChar; const Args: array of const): PChar; overload;');
   s.AddDelphiFunction('function StrLFmtS(Buffer: PChar; MaxBufLen: Cardinal; Format: PChar; const Args: array of const;  const FormatSettings: TFormatSettings): PChar;' );
+  s.AddDelphiFunction('function StrLFmt(Buffer: PChar; MaxBufLen: Cardinal; Format: PChar; const Args: array of const;  const FormatSettings: TFormatSettings): PChar; overload;').ImportName := 'StrLFmtS';
 //  s.AddDelphiFunction('function FormatBuf(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const): Cardinal;' );
 //  s.AddDelphiFunction('function FormatBufS(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const; const FormatSettings: TFormatSettings): Cardinal;' );
-  s.AddDelphiFunction('function WideFormat(const Format: WideString; const Args: array of const): WideString;' );
+  s.AddDelphiFunction('function WideFormat(const Format: WideString; const Args: array of const): WideString; overload;');
   s.AddDelphiFunction('function WideFormatS(const Format: WideString; const Args: array of const; const AFormatSettings: TFormatSettings): WideString;' );
-  s.AddDelphiFunction('procedure WideFmtStr(var Result: WideString; const Format: WideString; const Args: array of const);' );
+  s.AddDelphiFunction('function WideFormat(const Format: WideString; const Args: array of const; const AFormatSettings: TFormatSettings): WideString; overload;').ImportName := 'WideFormatS';
+  s.AddDelphiFunction('procedure WideFmtStr(var Result: WideString; const Format: WideString; const Args: array of const); overload;');
   s.AddDelphiFunction('procedure WideFmtStrS(var Result: WideString; const Format: WideString; const Args: array of const; const AFormatSettings: TFormatSettings);' );
+  s.AddDelphiFunction('procedure WideFmtStr(var Result: WideString; const Format: WideString; const Args: array of const; const AFormatSettings: TFormatSettings); overload;').ImportName := 'WideFmtStrS';
 //  s.AddDelphiFunction('function WideFormatBuf(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const): Cardinal;' );
 //  s.AddDelphiFunction('function WideFormatBufS(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const; const AFormatSettings: TFormatSettings): Cardinal;' );
 
@@ -363,38 +385,47 @@ begin
   s.AddDelphiFunction('function GetCurrentDir: string;');
 //  s.AddDelphiFunction('function FloatToStr(Value: Extended): string;');
   s.AddDelphiFunction('function FloatToStrS(Value: Extended; const FormatSettings: TFormatSettings): string;');
-  s.AddDelphiFunction('function CurrToStr(Value: Currency): string;');
+  s.AddDelphiFunction('function CurrToStr(Value: Currency): string; overload;');
   s.AddDelphiFunction('function CurrToStrS(Value: Currency; const FormatSettings: TFormatSettings): string;');
+  s.AddDelphiFunction('function CurrToStr(Value: Currency; const FormatSettings: TFormatSettings): string; overload;').ImportName := 'CurrToStrS';
   s.AddDelphiFunction('function FloatToCurr(const Value: Extended): Currency;');
   s.AddDelphiFunction('function TryFloatToCurr(const Value: Extended; out AResult: Currency): Boolean;');
-  s.AddDelphiFunction('function FloatToStrF(Value: Extended; Format: TFloatFormat; Precision: Integer; Digits: Integer): string;');
+  s.AddDelphiFunction('function FloatToStrF(Value: Extended; Format: TFloatFormat; Precision: Integer; Digits: Integer): string; overload;');
   s.AddDelphiFunction('function FloatToStrFS(Value: Extended; Format: TFloatFormat; Precision: Integer; Digits: Integer; const FormatSettings: TFormatSettings): string;');
-  s.AddDelphiFunction('function CurrToStrF(Value: Currency; Format: TFloatFormat; Digits: Integer): string;');
+  s.AddDelphiFunction('function FloatToStrF(Value: Extended; Format: TFloatFormat; Precision: Integer; Digits: Integer; const FormatSettings: TFormatSettings): string; overload;').ImportName := 'FloatToStrFS';
+  s.AddDelphiFunction('function CurrToStrF(Value: Currency; Format: TFloatFormat; Digits: Integer): string; overload;');
   s.AddDelphiFunction('function CurrToStrFS(Value: Currency; Format: TFloatFormat; Digits: Integer; const FormatSettings: TFormatSettings): string;');
+  s.AddDelphiFunction('function CurrToStrF(Value: Currency; Format: TFloatFormat; Digits: Integer; const FormatSettings: TFormatSettings): string; overload;').ImportName := 'CurrToStrFS';
 //  s.AddDelphiFunction('function FloatToText(BufferArg: PChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer): Integer;');
 //  s.AddDelphiFunction('function FloatToTextS(BufferArg: PChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer; const FormatSettings: TFormatSettings): Integer;');
-  s.AddDelphiFunction('function FormatFloat(const Format: string; Value: Extended): string;');
+  s.AddDelphiFunction('function FormatFloat(const Format: string; Value: Extended): string; overload;');
   s.AddDelphiFunction('function FormatFloatS(const Format: string; Value: Extended; const FormatSettings: TFormatSettings): string;');
-  s.AddDelphiFunction('function FormatCurr(const Format: string; Value: Currency): string;');
+  s.AddDelphiFunction('function FormatFloat(const Format: string; Value: Extended; const FormatSettings: TFormatSettings): string; overload;').ImportName := 'FormatFloatS';
+  s.AddDelphiFunction('function FormatCurr(const Format: string; Value: Currency): string; overload;');
   s.AddDelphiFunction('function FormatCurrS(const Format: string; Value: Currency; const FormatSettings: TFormatSettings): string;');
+  s.AddDelphiFunction('function FormatCurr(const Format: string; Value: Currency; const FormatSettings: TFormatSettings): string; overload;').ImportName := 'FormatCurrS';
 //  s.AddDelphiFunction('function FloatToTextFmt(Buf: PChar; const Value; ValueType: TFloatValue; Format: PChar): Integer;');
 //  s.AddDelphiFunction('function FloatToTextFmtS(Buf: PChar; const Value; ValueType: TFloatValue; Format: PChar; const FormatSettings: TFormatSettings): Integer;');
 //  s.AddDelphiFunction('function StrToFloat(const S: string): Extended;');
   s.AddDelphiFunction('function StrToFloatS(const S: string; const FormatSettings: TFormatSettings): Extended;');
-  s.AddDelphiFunction('function StrToFloatDef(const S: string; const Default: Extended): Extended;');
+  s.AddDelphiFunction('function StrToFloatDef(const S: string; const Default: Extended): Extended; overload;');
   s.AddDelphiFunction('function StrToFloatDefS(const S: string; const Default: Extended; const FormatSettings: TFormatSettings): Extended;');
+  s.AddDelphiFunction('function StrToFloatDef(const S: string; const Default: Extended; const FormatSettings: TFormatSettings): Extended; overload;').ImportName := 'StrToFloatDefS';
   s.AddDelphiFunction('function TryStrToFloat(const S: string; out Value: Extended): Boolean;');
   s.AddDelphiFunction('function TryStrToFloatS(const S: string; out Value: Extended; const FormatSettings: TFormatSettings): Boolean;');
   s.AddDelphiFunction('function TryStrToFloat(const S: string; out Value: Double): Boolean;');
   s.AddDelphiFunction('function TryStrToFloatS(const S: string; out Value: Double; const FormatSettings: TFormatSettings): Boolean;');
   s.AddDelphiFunction('function TryStrToFloat(const S: string; out Value: Single): Boolean;');
   s.AddDelphiFunction('function TryStrToFloatS(const S: string; out Value: Single; const FormatSettings: TFormatSettings): Boolean;');
-  s.AddDelphiFunction('function StrToCurr(const S: string): Currency;');
+  s.AddDelphiFunction('function StrToCurr(const S: string): Currency; overload;');
   s.AddDelphiFunction('function StrToCurrS(const S: string; const FormatSettings: TFormatSettings): Currency;');
-  s.AddDelphiFunction('function StrToCurrDef(const S: string; const Default: Currency): Currency;');
+  s.AddDelphiFunction('function StrToCurr(const S: string; const FormatSettings: TFormatSettings): Currency; overload;').ImportName := 'StrToCurrS';
+  s.AddDelphiFunction('function StrToCurrDef(const S: string; const Default: Currency): Currency; overload;');
   s.AddDelphiFunction('function StrToCurrDefS(const S: string; const Default: Currency; const FormatSettings: TFormatSettings): Currency;');
-  s.AddDelphiFunction('function TryStrToCurr(const S: string; out Value: Currency): Boolean;');
+  s.AddDelphiFunction('function StrToCurrDef(const S: string; const Default: Currency; const FormatSettings: TFormatSettings): Currency; overload;').ImportName := 'StrToCurrDefS';
+  s.AddDelphiFunction('function TryStrToCurr(const S: string; out Value: Currency): Boolean; overload;');
   s.AddDelphiFunction('function TryStrToCurrS(const S: string; out Value: Currency; const FormatSettings: TFormatSettings): Boolean;');
+  s.AddDelphiFunction('function TryStrToCurr(const S: string; out Value: Currency; const FormatSettings: TFormatSettings): Boolean; overload;').ImportName := 'TryStrToCurrS';
 //  s.AddDelphiFunction('procedure FloatToDecimal(var Result: TFloatRec; const Value; ValueType: TFloatValue; Precision: Integer; Decimals: Integer);');
 //  s.AddDelphiFunction('function TextToFloat(Buffer: PChar; var Value; ValueType: TFloatValue): Boolean;');
 //  s.AddDelphiFunction('function TextToFloatS(Buffer: PChar; var Value; ValueType: TFloatValue; const FormatSettings: TFormatSettings): Boolean;');

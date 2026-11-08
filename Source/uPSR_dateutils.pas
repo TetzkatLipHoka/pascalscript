@@ -88,6 +88,90 @@ begin
   Result := Trunc(TimeStampToMSecs(TimeStamp));
 end;
 
+{ wrappers: @Name of an overloaded routine is its first overload, a call takes the one its arguments name }
+
+function PS_DateToStrS(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.DateToStr(DateTime, AFormatSettings);
+end;
+
+function PS_TimeToStrS(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.TimeToStr(DateTime, AFormatSettings);
+end;
+
+function PS_DateTimeToStrS(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.DateTimeToStr(DateTime, AFormatSettings);
+end;
+
+function PS_StrToDateS(const S: string; const AFormatSettings: TFormatSettings): TDateTime;
+begin
+  Result := SysUtils.StrToDate(S, AFormatSettings);
+end;
+
+function PS_StrToDateDefS(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime;
+begin
+  {$IFDEF FPC}
+  { FPC's StrToDateDef takes a separator, not the settings }
+  if not SysUtils.TryStrToDate(S, Result, AFormatSettings) then
+    Result := Default;
+  {$ELSE}
+  Result := SysUtils.StrToDateDef(S, Default, AFormatSettings);
+  {$ENDIF}
+end;
+
+function PS_TryStrToDateS(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean;
+begin
+  Result := SysUtils.TryStrToDate(S, Value, AFormatSettings);
+end;
+
+function PS_StrToTimeS(const S: string; const AFormatSettings: TFormatSettings): TDateTime;
+begin
+  Result := SysUtils.StrToTime(S, AFormatSettings);
+end;
+
+function PS_StrToTimeDefS(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime;
+begin
+  {$IFDEF FPC}
+  { FPC's StrToTimeDef takes a separator, not the settings }
+  if not SysUtils.TryStrToTime(S, Result, AFormatSettings) then
+    Result := Default;
+  {$ELSE}
+  Result := SysUtils.StrToTimeDef(S, Default, AFormatSettings);
+  {$ENDIF}
+end;
+
+function PS_TryStrToTimeS(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean;
+begin
+  Result := SysUtils.TryStrToTime(S, Value, AFormatSettings);
+end;
+
+function PS_StrToDateTimeS(const S: string; const AFormatSettings: TFormatSettings): TDateTime;
+begin
+  Result := SysUtils.StrToDateTime(S, AFormatSettings);
+end;
+
+function PS_StrToDateTimeDefS(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime;
+begin
+  Result := SysUtils.StrToDateTimeDef(S, Default, AFormatSettings);
+end;
+
+function PS_TryStrToDateTimeS(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean;
+begin
+  Result := SysUtils.TryStrToDateTime(S, Value, AFormatSettings);
+end;
+
+function PS_FormatDateTimeS(const Format: string; DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.FormatDateTime(Format, DateTime, AFormatSettings);
+end;
+
+procedure PS_DateTimeToStringS(var Result: string; const Format: string; DateTime: TDateTime; const AFormatSettings: TFormatSettings);
+begin
+  SysUtils.DateTimeToString(Result, Format, DateTime, AFormatSettings);
+end;
+
 procedure RegisterDateTimeLibrary_R(S: TPSExec);
 begin
   // SysUtils
@@ -122,33 +206,33 @@ begin
   S.RegisterDelphiFunction(@ReplaceDate, 'ReplaceDate', cdRegister);
   S.RegisterDelphiFunction(@IsLeapYear, 'IsLeapYear', cdRegister);
   S.RegisterDelphiFunction(@DateToStr, 'DateToStr', cdRegister);
-  S.RegisterDelphiFunction(@DateToStr, 'DateToStrS', cdRegister);
+  S.RegisterDelphiFunction(@PS_DateToStrS, 'DateToStrS', cdRegister);
   S.RegisterDelphiFunction(@TimeToStr, 'TimeToStr', cdRegister);
-  S.RegisterDelphiFunction(@TimeToStr, 'TimeToStrS', cdRegister);
+  S.RegisterDelphiFunction(@PS_TimeToStrS, 'TimeToStrS', cdRegister);
   S.RegisterDelphiFunction(@DateTimeToStr, 'DateTimeToStr', cdRegister);
-  S.RegisterDelphiFunction(@DateTimeToStr, 'DateTimeToStrS', cdRegister);
+  S.RegisterDelphiFunction(@PS_DateTimeToStrS, 'DateTimeToStrS', cdRegister);
   S.RegisterDelphiFunction(@StrToDate, 'StrToDate', cdRegister);
-  S.RegisterDelphiFunction(@StrToDate, 'StrToDateS', cdRegister);
+  S.RegisterDelphiFunction(@PS_StrToDateS, 'StrToDateS', cdRegister);
   S.RegisterDelphiFunction(@StrToDateDef, 'StrToDateDef', cdRegister);
-  S.RegisterDelphiFunction(@StrToDateDef, 'StrToDateDefS', cdRegister);
+  S.RegisterDelphiFunction(@PS_StrToDateDefS, 'StrToDateDefS', cdRegister);
   S.RegisterDelphiFunction(@TryStrToDate, 'TryStrToDate', cdRegister);
-  S.RegisterDelphiFunction(@TryStrToDate, 'TryStrToDateS', cdRegister);
+  S.RegisterDelphiFunction(@PS_TryStrToDateS, 'TryStrToDateS', cdRegister);
   S.RegisterDelphiFunction(@StrToTime, 'StrToTime', cdRegister);
-  S.RegisterDelphiFunction(@StrToTime, 'StrToTimeS', cdRegister);
+  S.RegisterDelphiFunction(@PS_StrToTimeS, 'StrToTimeS', cdRegister);
   S.RegisterDelphiFunction(@StrToTimeDef, 'StrToTimeDef', cdRegister);
-  S.RegisterDelphiFunction(@StrToTimeDef, 'StrToTimeDefS', cdRegister);
+  S.RegisterDelphiFunction(@PS_StrToTimeDefS, 'StrToTimeDefS', cdRegister);
   S.RegisterDelphiFunction(@TryStrToTime, 'TryStrToTime', cdRegister);
-  S.RegisterDelphiFunction(@TryStrToTime, 'TryStrToTimeS', cdRegister);
+  S.RegisterDelphiFunction(@PS_TryStrToTimeS, 'TryStrToTimeS', cdRegister);
   S.RegisterDelphiFunction(@StrToDateTime, 'StrToDateTime', cdRegister);
-  S.RegisterDelphiFunction(@StrToDateTime, 'StrToDateTimeS', cdRegister);
+  S.RegisterDelphiFunction(@PS_StrToDateTimeS, 'StrToDateTimeS', cdRegister);
   S.RegisterDelphiFunction(@StrToDateTimeDef, 'StrToDateTimeDef', cdRegister);
-  S.RegisterDelphiFunction(@StrToDateTimeDef, 'StrToDateTimeDefS', cdRegister);
+  S.RegisterDelphiFunction(@PS_StrToDateTimeDefS, 'StrToDateTimeDefS', cdRegister);
   S.RegisterDelphiFunction(@TryStrToDateTime, 'TryStrToDateTime', cdRegister);
-  S.RegisterDelphiFunction(@TryStrToDateTime, 'TryStrToDateTimeS', cdRegister);
+  S.RegisterDelphiFunction(@PS_TryStrToDateTimeS, 'TryStrToDateTimeS', cdRegister);
   S.RegisterDelphiFunction(@FormatDateTime, 'FormatDateTime', cdRegister);
-  S.RegisterDelphiFunction(@FormatDateTime, 'FormatDateTimeS', cdRegister);
+  S.RegisterDelphiFunction(@PS_FormatDateTimeS, 'FormatDateTimeS', cdRegister);
   S.RegisterDelphiFunction(@DateTimeToString, 'DateTimeToString', cdRegister);
-  S.RegisterDelphiFunction(@DateTimeToString, 'DateTimeToStringS', cdRegister);
+  S.RegisterDelphiFunction(@PS_DateTimeToStringS, 'DateTimeToStringS', cdRegister);
   S.RegisterDelphiFunction(@FloatToDateTime, 'FloatToDateTime', cdRegister);
   {$IF Declared(TryFloatToDateTime)}
   S.RegisterDelphiFunction(@TryFloatToDateTime, 'TryFloatToDateTime', cdRegister);

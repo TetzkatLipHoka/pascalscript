@@ -20,6 +20,112 @@ begin
   Sleep(Milliseconds);
 end;
 
+{ wrappers: @Name of an overloaded routine is its first overload, a call takes the one its arguments name }
+
+function PS_FormatS(const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.Format(Format, Args, AFormatSettings);
+end;
+
+procedure PS_FmtStrS(var Result: string; const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings);
+begin
+  SysUtils.FmtStr(Result, Format, Args, AFormatSettings);
+end;
+
+function PS_StrFmtS(Buffer, Format: PChar; const Args: array of const; const FormatSettings: TFormatSettings): PChar;
+begin
+  Result := SysUtils.StrFmt(Buffer, Format, Args, FormatSettings);
+end;
+
+function PS_StrLFmtS(Buffer: PChar; MaxBufLen: Cardinal; Format: PChar; const Args: array of const;  const FormatSettings: TFormatSettings): PChar;
+begin
+  Result := SysUtils.StrLFmt(Buffer, MaxBufLen, Format, Args, FormatSettings);
+end;
+
+function PS_WideFormatS(const Format: WideString; const Args: array of const; const AFormatSettings: TFormatSettings): WideString;
+begin
+  Result := SysUtils.WideFormat(Format, Args, AFormatSettings);
+end;
+
+procedure PS_WideFmtStrS(var Result: WideString; const Format: WideString; const Args: array of const; const AFormatSettings: TFormatSettings);
+begin
+  SysUtils.WideFmtStr(Result, Format, Args, AFormatSettings);
+end;
+
+function PS_CurrToStrS(Value: Currency; const FormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.CurrToStr(Value, FormatSettings);
+end;
+
+function PS_FloatToStrFS(Value: Extended; Format: TFloatFormat; Precision: Integer; Digits: Integer; const FormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.FloatToStrF(Value, Format, Precision, Digits, FormatSettings);
+end;
+
+function PS_CurrToStrFS(Value: Currency; Format: TFloatFormat; Digits: Integer; const FormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.CurrToStrF(Value, Format, Digits, FormatSettings);
+end;
+
+function PS_FormatFloatS(const Format: string; Value: Extended; const FormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.FormatFloat(Format, Value, FormatSettings);
+end;
+
+function PS_FormatCurrS(const Format: string; Value: Currency; const FormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.FormatCurr(Format, Value, FormatSettings);
+end;
+
+function PS_StrToFloatDefS(const S: string; const Default: Extended; const FormatSettings: TFormatSettings): Extended;
+begin
+  Result := SysUtils.StrToFloatDef(S, Default, FormatSettings);
+end;
+
+function PS_StrToCurrS(const S: string; const FormatSettings: TFormatSettings): Currency;
+begin
+  Result := SysUtils.StrToCurr(S, FormatSettings);
+end;
+
+function PS_StrToCurrDefS(const S: string; const Default: Currency; const FormatSettings: TFormatSettings): Currency;
+begin
+  Result := SysUtils.StrToCurrDef(S, Default, FormatSettings);
+end;
+
+function PS_TryStrToCurrS(const S: string; out Value: Currency; const FormatSettings: TFormatSettings): Boolean;
+begin
+  Result := SysUtils.TryStrToCurr(S, Value, FormatSettings);
+end;
+
+function PS_FloatToStrS(Value: Extended; const FormatSettings: TFormatSettings): string;
+begin
+  Result := SysUtils.FloatToStr(Value, FormatSettings);
+end;
+
+function PS_StrToFloatS(const S: string; const FormatSettings: TFormatSettings): Extended;
+begin
+  Result := SysUtils.StrToFloat(S, FormatSettings);
+end;
+
+{$IF CompilerVersion >= 28}
+
+function PS_TextToExtendedS(const S: string; var Value: Extended; const AFormatSettings: TFormatSettings): Boolean;
+begin
+  Result := SysUtils.TextToFloat(S, Value, AFormatSettings);
+end;
+
+function PS_TextToDoubleS(const S: string; var Value: Double; const AFormatSettings: TFormatSettings): Boolean;
+begin
+  Result := SysUtils.TextToFloat(S, Value, AFormatSettings);
+end;
+
+function PS_TextToCurrencyS(const S: string; var Value: Currency; const AFormatSettings: TFormatSettings): Boolean;
+begin
+  Result := SysUtils.TextToFloat(S, Value, AFormatSettings);
+end;
+
+{$IFEND}
+
 procedure RegisterSysUtilsLibrary_R(S: TPSExec);
 begin
 //  s.RegisterDelphiFunction(@UpperCase, 'UpperCase', cdRegister );
@@ -104,19 +210,19 @@ begin
   s.RegisterDelphiFunction(@StrNew, 'StrNew', cdRegister );
   s.RegisterDelphiFunction(@StrDispose, 'StrDispose', cdRegister );
   s.RegisterDelphiFunction(@Format, 'Format', cdRegister );
-  s.RegisterDelphiFunction(@Format, 'FormatS', cdRegister );
+  s.RegisterDelphiFunction(@PS_FormatS, 'FormatS', cdRegister );
   s.RegisterDelphiFunction(@FmtStr, 'FmtStr', cdRegister );
-  s.RegisterDelphiFunction(@FmtStr, 'FmtStrS', cdRegister );
+  s.RegisterDelphiFunction(@PS_FmtStrS, 'FmtStrS', cdRegister );
   s.RegisterDelphiFunction(@StrFmt, 'StrFmt', cdRegister );
-  s.RegisterDelphiFunction(@StrFmt, 'StrFmtS', cdRegister );
+  s.RegisterDelphiFunction(@PS_StrFmtS, 'StrFmtS', cdRegister );
   s.RegisterDelphiFunction(@StrLFmt, 'StrLFmt', cdRegister );
-  s.RegisterDelphiFunction(@StrLFmt, 'StrLFmtS', cdRegister );
+  s.RegisterDelphiFunction(@PS_StrLFmtS, 'StrLFmtS', cdRegister );
 //  s.RegisterDelphiFunction(@FormatBuf, 'FormatBuf', cdRegister );
 //  s.RegisterDelphiFunction(@FormatBuf, 'FormatBufS', cdRegister );
   s.RegisterDelphiFunction(@WideFormat, 'WideFormat', cdRegister );
-  s.RegisterDelphiFunction(@WideFormat, 'WideFormatS', cdRegister );
+  s.RegisterDelphiFunction(@PS_WideFormatS, 'WideFormatS', cdRegister );
   s.RegisterDelphiFunction(@WideFmtStr, 'WideFmtStr', cdRegister );
-  s.RegisterDelphiFunction(@WideFmtStr, 'WideFmtStrS', cdRegister );
+  s.RegisterDelphiFunction(@PS_WideFmtStrS, 'WideFmtStrS', cdRegister );
 //  s.RegisterDelphiFunction(@WideFormatBuf, 'WideFormatBuf', cdRegister );
 //  s.RegisterDelphiFunction(@WideFormatBuf, 'WideFormatBufS', cdRegister );
 
@@ -203,46 +309,46 @@ begin
   S.RegisterDelphiFunction( @DiskSize, 'DiskSize', cdRegister );
   S.RegisterDelphiFunction( @GetCurrentDir, 'GetCurrentDir', cdRegister );
 //  S.RegisterDelphiFunction( @FloatToStr, 'FloatToStr', cdRegister );
-  S.RegisterDelphiFunction( @FloatToStr, 'FloatToStrS', cdRegister );
+  S.RegisterDelphiFunction( @PS_FloatToStrS, 'FloatToStrS', cdRegister );
   S.RegisterDelphiFunction( @CurrToStr, 'CurrToStr', cdRegister );
-  S.RegisterDelphiFunction( @CurrToStr, 'CurrToStrS', cdRegister );
+  S.RegisterDelphiFunction( @PS_CurrToStrS, 'CurrToStrS', cdRegister );
   S.RegisterDelphiFunction( @FloatToCurr, 'FloatToCurr', cdRegister );
   S.RegisterDelphiFunction( @TryFloatToCurr, 'TryFloatToCurr', cdRegister );
   S.RegisterDelphiFunction( @FloatToStrF, 'FloatToStrF', cdRegister );
-  S.RegisterDelphiFunction( @FloatToStrF, 'FloatToStrFS', cdRegister );
+  S.RegisterDelphiFunction( @PS_FloatToStrFS, 'FloatToStrFS', cdRegister );
   S.RegisterDelphiFunction( @CurrToStrF, 'CurrToStrF', cdRegister );
-  S.RegisterDelphiFunction( @CurrToStrF, 'CurrToStrFS', cdRegister );
+  S.RegisterDelphiFunction( @PS_CurrToStrFS, 'CurrToStrFS', cdRegister );
 //  S.RegisterDelphiFunction( @FloatToText, 'FloatToText', cdRegister );
 //  S.RegisterDelphiFunction( @FloatToText, 'FloatToTextS', cdRegister );
   S.RegisterDelphiFunction( @FormatFloat, 'FormatFloat', cdRegister );
-  S.RegisterDelphiFunction( @FormatFloat, 'FormatFloatS', cdRegister );
+  S.RegisterDelphiFunction( @PS_FormatFloatS, 'FormatFloatS', cdRegister );
   S.RegisterDelphiFunction( @FormatCurr, 'FormatCurr', cdRegister );
-  S.RegisterDelphiFunction( @FormatCurr, 'FormatCurrS', cdRegister );
+  S.RegisterDelphiFunction( @PS_FormatCurrS, 'FormatCurrS', cdRegister );
 //  S.RegisterDelphiFunction( @FloatToTextFmt, 'FloatToTextFmt', cdRegister );
 //  S.RegisterDelphiFunction( @FloatToTextFmt, 'FloatToTextFmtS', cdRegister );
 //  S.RegisterDelphiFunction( @StrToFloat, 'StrToFloat', cdRegister );
-  S.RegisterDelphiFunction( @StrToFloat, 'StrToFloatS', cdRegister );
+  S.RegisterDelphiFunction( @PS_StrToFloatS, 'StrToFloatS', cdRegister );
   S.RegisterDelphiFunction( @StrToFloatDef, 'StrToFloatDef', cdRegister );
-  S.RegisterDelphiFunction( @StrToFloatDef, 'StrToFloatDefS', cdRegister );
+  S.RegisterDelphiFunction( @PS_StrToFloatDefS, 'StrToFloatDefS', cdRegister );
   S.RegisterDelphiFunction( @TryStrToFloat, 'TryStrToFloat', cdRegister );
   S.RegisterDelphiFunction( @TryStrToFloat, 'TryStrToFloatS', cdRegister );
   S.RegisterDelphiFunction( @StrToCurr, 'StrToCurr', cdRegister );
-  S.RegisterDelphiFunction( @StrToCurr, 'StrToCurrS', cdRegister );
+  S.RegisterDelphiFunction( @PS_StrToCurrS, 'StrToCurrS', cdRegister );
   S.RegisterDelphiFunction( @StrToCurrDef, 'StrToCurrDef', cdRegister );
-  S.RegisterDelphiFunction( @StrToCurrDef, 'StrToCurrDefS', cdRegister );
+  S.RegisterDelphiFunction( @PS_StrToCurrDefS, 'StrToCurrDefS', cdRegister );
   S.RegisterDelphiFunction( @TryStrToCurr, 'TryStrToCurr', cdRegister );
-  S.RegisterDelphiFunction( @TryStrToCurr, 'TryStrToCurrS', cdRegister );
+  S.RegisterDelphiFunction( @PS_TryStrToCurrS, 'TryStrToCurrS', cdRegister );
 //  S.RegisterDelphiFunction( @FloatToDecimal, 'FloatToDecimal', cdRegister );
 //  S.RegisterDelphiFunction( @TextToFloat, 'TextToFloat', cdRegister );
 //  S.RegisterDelphiFunction( @TextToFloat, 'TextToFloatS', cdRegister );
 
   {$IF CompilerVersion >= 28}
   S.RegisterDelphiFunction( @TextToFloat, 'TextToExtended', cdRegister );
-  S.RegisterDelphiFunction( @TextToFloat, 'TextToExtendedS', cdRegister );
+  S.RegisterDelphiFunction( @PS_TextToExtendedS, 'TextToExtendedS', cdRegister );
   S.RegisterDelphiFunction( @TextToFloat, 'TextToDouble', cdRegister );
-  S.RegisterDelphiFunction( @TextToFloat, 'TextToDoubleS', cdRegister );
+  S.RegisterDelphiFunction( @PS_TextToDoubleS, 'TextToDoubleS', cdRegister );
   S.RegisterDelphiFunction( @TextToFloat, 'TextToCurrency', cdRegister );
-  S.RegisterDelphiFunction( @TextToFloat, 'TextToCurrencyS', cdRegister );
+  S.RegisterDelphiFunction( @PS_TextToCurrencyS, 'TextToCurrencyS', cdRegister );
 //  S.RegisterDelphiFunction( @HashName, 'HashName', cdRegister );
   {$IFEND}
 

@@ -14,6 +14,17 @@ implementation
 uses
   DateUtils;
 
+const
+  { TFormatSettings before XE7: a Char of two bytes leaves gaps where Delphi lays the record out, the
+    script's record has none }
+  {$IFDEF UNICODE}
+  cFsPad1 = 'Pad1: Byte; ';
+  cFsPad2 = 'Pad2: Word; ';
+  {$ELSE}
+  cFsPad1 = '';
+  cFsPad2 = '';
+  {$ENDIF}
+
 procedure RegisterDatetimeLibrary_C(S: TPSPascalCompiler);
 var
   Str : String;
@@ -35,16 +46,21 @@ begin
   S.AddConstant( 'MaxDateTime', MaxDateTime );
 
   {$IF CompilerVersion >= 28}
-  s.AddTypeS('TEraInfo', 'record EraName: string; EraOffset: Integer; EraStart: TDate; EraEnd: TDate; end' );
+  if s.FindType('TEraInfo') = nil then
+    s.AddTypeS('TEraInfo', 'record EraName: string; EraOffset: Integer; EraStart: TDate; EraEnd: TDate; end' );
   Str := 'record CurrencyString: string; CurrencyFormat: Byte; CurrencyDecimals: Byte; DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; ShortDateFormat: string; LongDateFormat: string; TimeAMString: string; TimePMString: string; ' +
          'ShortTimeFormat: string; LongTimeFormat: string; ShortMonthNames: array[1..12] of string; LongMonthNames: array[1..12] of string; ShortDayNames: array[1..7] of string; LongDayNames: array[1..7] of string; EraInfo: array of TEraInfo; ' +
          'ThousandSeparator: Char; DecimalSeparator: Char; TwoDigitYearCenturyWindow: Word; NegCurrFormat: Byte; NormalizedLocaleName: string; end;';
-  s.AddTypeS( 'TFormatSettings', Str );
+  { one type with the other unit's, so that a script's settings fit the routines of both }
+  if s.FindType('TFormatSettings') = nil then
+    s.AddTypeS('TFormatSettings', Str);
   {$ELSE}
-  Str := 'record CurrencyFormat: Byte; NegCurrFormat: Byte; ThousandSeparator: Char; DecimalSeparator: Char; CurrencyDecimals: Byte; DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; CurrencyString: string; ShortDateFormat: string; ' +
+  Str := 'record CurrencyFormat: Byte; NegCurrFormat: Byte; ThousandSeparator: Char; DecimalSeparator: Char; CurrencyDecimals: Byte; ' + cFsPad1 + 'DateSeparator: Char; TimeSeparator: Char; ListSeparator: Char; ' + cFsPad2 + 'CurrencyString: string; ShortDateFormat: string; ' +
          'LongDateFormat: string; TimeAMString: string; TimePMString: string; ShortTimeFormat: string; LongTimeFormat: string; ShortMonthNames: array[1..12] of string; LongMonthNames: array[1..12] of string; ShortDayNames: array[1..7] of string; ' +
          'LongDayNames: array[1..7] of string; TwoDigitYearCenturyWindow: Word; end';
-  s.AddTypeS( 'TFormatSettings', Str );
+  { one type with the other unit's, so that a script's settings fit the routines of both }
+  if s.FindType('TFormatSettings') = nil then
+    s.AddTypeS('TFormatSettings', Str);
   {$IFEND}
 
   S.AddConstant('HoursPerDay', HoursPerDay);
@@ -93,34 +109,48 @@ begin
   s.AddDelphiFunction('procedure ReplaceTime(var DateTime: TDateTime; const NewTime: TDateTime);');
   s.AddDelphiFunction('procedure ReplaceDate(var DateTime: TDateTime; const NewDate: TDateTime);');
   s.AddDelphiFunction('function IsLeapYear(Year: Word): Boolean;');
-  s.AddDelphiFunction('function DateToStr(const DateTime: TDateTime): string;');
+  s.AddDelphiFunction('function DateToStr(const DateTime: TDateTime): string; overload;');
   s.AddDelphiFunction('function DateToStrS(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;');
-  s.AddDelphiFunction('function TimeToStr(const DateTime: TDateTime): string;');
+  s.AddDelphiFunction('function DateToStr(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string; overload;').ImportName := 'DateToStrS';
+  s.AddDelphiFunction('function TimeToStr(const DateTime: TDateTime): string; overload;');
   s.AddDelphiFunction('function TimeToStrS(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;');
-  s.AddDelphiFunction('function DateTimeToStr(const DateTime: TDateTime): string;');
+  s.AddDelphiFunction('function TimeToStr(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string; overload;').ImportName := 'TimeToStrS';
+  s.AddDelphiFunction('function DateTimeToStr(const DateTime: TDateTime): string; overload;');
   s.AddDelphiFunction('function DateTimeToStrS(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;');
-  s.AddDelphiFunction('function StrToDate(const S: string): TDateTime;');
+  s.AddDelphiFunction('function DateTimeToStr(const DateTime: TDateTime; const AFormatSettings: TFormatSettings): string; overload;').ImportName := 'DateTimeToStrS';
+  s.AddDelphiFunction('function StrToDate(const S: string): TDateTime; overload;');
   s.AddDelphiFunction('function StrToDateS(const S: string; const AFormatSettings: TFormatSettings): TDateTime;');
-  s.AddDelphiFunction('function StrToDateDef(const S: string; const Default: TDateTime): TDateTime;');
+  s.AddDelphiFunction('function StrToDate(const S: string; const AFormatSettings: TFormatSettings): TDateTime; overload;').ImportName := 'StrToDateS';
+  s.AddDelphiFunction('function StrToDateDef(const S: string; const Default: TDateTime): TDateTime; overload;');
   s.AddDelphiFunction('function StrToDateDefS(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime;');
-  s.AddDelphiFunction('function TryStrToDate(const S: string; out Value: TDateTime): Boolean;');
+  s.AddDelphiFunction('function StrToDateDef(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime; overload;').ImportName := 'StrToDateDefS';
+  s.AddDelphiFunction('function TryStrToDate(const S: string; out Value: TDateTime): Boolean; overload;');
   s.AddDelphiFunction('function TryStrToDateS(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean;');
-  s.AddDelphiFunction('function StrToTime(const S: string): TDateTime;');
+  s.AddDelphiFunction('function TryStrToDate(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean; overload;').ImportName := 'TryStrToDateS';
+  s.AddDelphiFunction('function StrToTime(const S: string): TDateTime; overload;');
   s.AddDelphiFunction('function StrToTimeS(const S: string; const AFormatSettings: TFormatSettings): TDateTime;');
-  s.AddDelphiFunction('function StrToTimeDef(const S: string; const Default: TDateTime): TDateTime;');
+  s.AddDelphiFunction('function StrToTime(const S: string; const AFormatSettings: TFormatSettings): TDateTime; overload;').ImportName := 'StrToTimeS';
+  s.AddDelphiFunction('function StrToTimeDef(const S: string; const Default: TDateTime): TDateTime; overload;');
   s.AddDelphiFunction('function StrToTimeDefS(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime;');
-  s.AddDelphiFunction('function TryStrToTime(const S: string; out Value: TDateTime): Boolean;');
+  s.AddDelphiFunction('function StrToTimeDef(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime; overload;').ImportName := 'StrToTimeDefS';
+  s.AddDelphiFunction('function TryStrToTime(const S: string; out Value: TDateTime): Boolean; overload;');
   s.AddDelphiFunction('function TryStrToTimeS(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean;');
-  s.AddDelphiFunction('function StrToDateTime(const S: string): TDateTime;');
+  s.AddDelphiFunction('function TryStrToTime(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean; overload;').ImportName := 'TryStrToTimeS';
+  s.AddDelphiFunction('function StrToDateTime(const S: string): TDateTime; overload;');
   s.AddDelphiFunction('function StrToDateTimeS(const S: string; const AFormatSettings: TFormatSettings): TDateTime;');
-  s.AddDelphiFunction('function StrToDateTimeDef(const S: string; const Default: TDateTime): TDateTime;');
+  s.AddDelphiFunction('function StrToDateTime(const S: string; const AFormatSettings: TFormatSettings): TDateTime; overload;').ImportName := 'StrToDateTimeS';
+  s.AddDelphiFunction('function StrToDateTimeDef(const S: string; const Default: TDateTime): TDateTime; overload;');
   s.AddDelphiFunction('function StrToDateTimeDefS(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime;');
-  s.AddDelphiFunction('function TryStrToDateTime(const S: string; out Value: TDateTime): Boolean;');
+  s.AddDelphiFunction('function StrToDateTimeDef(const S: string; const Default: TDateTime; const AFormatSettings: TFormatSettings): TDateTime; overload;').ImportName := 'StrToDateTimeDefS';
+  s.AddDelphiFunction('function TryStrToDateTime(const S: string; out Value: TDateTime): Boolean; overload;');
   s.AddDelphiFunction('function TryStrToDateTimeS(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean;');
-  s.AddDelphiFunction('function FormatDateTime(const fmt: string; D: TDateTime): string;');
+  s.AddDelphiFunction('function TryStrToDateTime(const S: string; out Value: TDateTime; const AFormatSettings: TFormatSettings): Boolean; overload;').ImportName := 'TryStrToDateTimeS';
+  s.AddDelphiFunction('function FormatDateTime(const fmt: string; D: TDateTime): string; overload;');
   s.AddDelphiFunction('function FormatDateTimeS(const Format: string; DateTime: TDateTime; const AFormatSettings: TFormatSettings): string;');
-  s.AddDelphiFunction('procedure DateTimeToString(var Result: string; const Format: string; DateTime: TDateTime);');
+  s.AddDelphiFunction('function FormatDateTime(const Format: string; DateTime: TDateTime; const AFormatSettings: TFormatSettings): string; overload;').ImportName := 'FormatDateTimeS';
+  s.AddDelphiFunction('procedure DateTimeToString(var Result: string; const Format: string; DateTime: TDateTime); overload;');
   s.AddDelphiFunction('procedure DateTimeToStringS(var Result: string; const Format: string; DateTime: TDateTime; const AFormatSettings: TFormatSettings);');
+  s.AddDelphiFunction('procedure DateTimeToString(var Result: string; const Format: string; DateTime: TDateTime; const AFormatSettings: TFormatSettings); overload;').ImportName := 'DateTimeToStringS';
   s.AddDelphiFunction('function FloatToDateTime(const Value: Extended): TDateTime;');
   {$IF Declared(TryFloatToDateTime)}
   s.AddDelphiFunction('function TryFloatToDateTime(const Value: Extended; out AResult: TDateTime): Boolean;');

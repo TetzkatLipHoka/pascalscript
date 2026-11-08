@@ -95,7 +95,8 @@ def routines(unit, kinds=('AddDelphiFunction',)):
         if not all(x[0] for x in stack):
             continue
         for kind in kinds:
-            m = re.search(kind + r"\(\s*'(.*)'\s*\)\s*;", s, re.I)
+            # an overload may name what the run time binds it by: ...').ImportName := 'X';
+            m = re.search(kind + r"\(\s*'(.*)'\s*\)(?:\.ImportName\s*:=\s*'\w+')?\s*;", s, re.I)
             if m:
                 name, params, ret = parse_sig(m.group(1))
                 out.append(Routine(name, params, ret, [x[1] for x in stack if x[1]]))
