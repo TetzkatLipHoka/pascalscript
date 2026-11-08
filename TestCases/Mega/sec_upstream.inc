@@ -322,9 +322,6 @@ begin
   T('i88 TFileStream', 'var aStream: TFileStream; n: string; begin n := ''upstream_i88.tmp''; aStream := TFileStream.Create(n, fmCreate);' +
     ' RI(aStream.Size); aStream.Free; end.', '0');
   DeleteFile('upstream_i88.tmp');
-  {$IFNDEF MSWINDOWS}
-  K('PS_NOIDISPATCH, set outside Windows, leaves out CheckIntf: no method of an interface resolves');
-  {$ENDIF}
   T('i121 calling a method of an interface', 'var m: TUpOut; i: IUpOut; begin m := TUpOut.Create; i := m; i.WriteOutput(''1''); end.', '1');
   T('i136 TMemoryStream', 'var MS: TMemoryStream; begin MS := TMemoryStream.Create; MS.Size := 3; RI(MS.Size); RI(MS.Position); MS.Free; end.', '3,0');
   T('i154 a constructor from the script', 'var sl: TStringList; c: TComponent; begin sl := TStringList.Create; sl.Add(''Test''); RI(sl.Count);' +

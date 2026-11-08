@@ -2204,9 +2204,16 @@ begin
       {$IF NOT Defined( PS_NOINT64 ) AND NOT Defined( PS_NOUINT64 )}
       if ExecIs64Bit then begin
         {$IFDEF CPUX64}
-        { On 64-bit Exec, Extended is an alias for Double, so write a Double instead }
-        TempDouble := p^.textended;
-        BlockWriteData(BlockInfo, TempDouble, sizeof(tbtDouble));
+        { On 64-bit Exec, Extended is an alias for Double, so write a Double
+          instead -- on Windows: Free Pascal on x86_64 Linux keeps the 10 bytes
+          of the x87, which its run time reads }
+        if SizeOf(tbtExtended) <> SizeOf(tbtDouble) then
+          BlockWriteData(BlockInfo, p^.textended, sizeof(tbtExtended))
+        else
+        begin
+          TempDouble := p^.textended;
+          BlockWriteData(BlockInfo, TempDouble, sizeof(tbtDouble));
+        end;
         {$ELSE}
         BlockWriteData(BlockInfo, p^.textended, sizeof(tbtExtended));
         {$ENDIF}
@@ -8268,11 +8275,24 @@ end;
 {$PUSH}{$ASMMODE INTEL}
 var
   lCSR: Cardinal;
+  {$IFNDEF MSWINDOWS}
+  lCW: Word;
+  {$ENDIF}
 asm
   stmxcsr lCSR
   mov     eax, lCSR
   or      lCSR, $1F80
   ldmxcsr lCSR
+  {$IFNDEF MSWINDOWS}
+  { Extended is the x87's outside Windows: its control word too, in the high
+    half; MXCSR has nothing above bit 15 }
+  fnstcw  lCW
+  movzx   edx, lCW
+  shl     edx, 16
+  or      eax, edx
+  or      lCW, $3F
+  fldcw   lCW
+  {$ENDIF}
 end;
 {$POP}
 {$ELSE}
@@ -8313,11 +8333,21 @@ end;
 {$PUSH}{$ASMMODE INTEL}
 var
   lCSR: Cardinal;
+  {$IFNDEF MSWINDOWS}
+  lCW: Word;
+  {$ENDIF}
 asm
   {$IFDEF MSWINDOWS}
   mov     lCSR, ecx
   {$ELSE}
   mov     lCSR, edi { System V passes the first parameter in RDI }
+  and     lCSR, $FFFF
+  { the x87's control word from the high half, its flags cleared first }
+  mov     eax, edi
+  shr     eax, 16
+  mov     lCW, ax
+  fnclex
+  fldcw   lCW
   {$ENDIF}
   ldmxcsr lCSR
 end;
@@ -11004,7 +11034,9 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         if (FType = nil) or (FType.BaseType <> btClass) then Exit;
       end; {while}
     end;
-{$IFNDEF PS_NOIDISPATCH}
+    { the members of an interface after it, and without PS_NOIDISPATCH those of
+      a Variant, bound late; issue #121: outside Windows, where there is no
+      IDispatch, an interface's methods went with it }
     procedure CheckIntf(var P: TPSValue; const VarType: TPSVariableType; VarNo: Cardinal; ImplicitPeriod: Boolean);
     var
       Procno: Cardinal;
@@ -11016,7 +11048,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     begin
       FType := GetTypeNo(BlockInfo, p);
       if FType = nil then exit;
-      if (FType.BaseType <> btInterface) and (Ftype.BaseType <> BtVariant) and (FType.BaseType <> btNotificationVariant) then Exit;
+      if (FType.BaseType <> btInterface) {$IFNDEF PS_NOIDISPATCH}and (Ftype.BaseType <> BtVariant) and (FType.BaseType <> btNotificationVariant){$ENDIF} then Exit;
 
       CheckArrayProperty:=(FParser.CurrTokenID=CSTI_OpenBlock) and
         (Ftype.BaseType = BtVariant);
@@ -11041,6 +11073,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
            Exit;
           end;
         end;
+        {$IFNDEF PS_NOIDISPATCH}
         if (FType.BaseType = btVariant) or (FType.BaseType = btNotificationVariant) then
         begin
           if HasArrayProperty then begin
@@ -11054,6 +11087,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           p := ReadIDispatchParameters(s, TPSVariantType(FType), p);
           if (FType = nil) or (FType.BaseType <> btInterface) then Exit;
         end else
+        {$ENDIF}
         begin
           { a keyword's GetToken is empty, the name of IUnknown's dummy methods }
           s := FastUppercase(FParser.OriginalToken);
@@ -11076,11 +11110,10 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           end;
           ImplicitPeriod := False;
           FType := GetTypeNo(BlockInfo, p);
-          if (FType = nil) or ((FType.BaseType <> btInterface) and (Ftype.BaseType <> btVariant) and (Ftype.BaseType <> btNotificationVariant)) then Exit;
+          if (FType = nil) or ((FType.BaseType <> btInterface) {$IFNDEF PS_NOIDISPATCH}and (Ftype.BaseType <> btVariant) and (Ftype.BaseType <> btNotificationVariant){$ENDIF}) then Exit;
         end;
       end; {while}
     end;
-    {$ENDIF}
     function ExtCheckClassType(FType: TPSType; const ParserPos: Cardinal): TPSValue;
     var
       FType2: TPSType;
@@ -11397,7 +11430,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
             if TWith <> nil then CheckFurther(TWith, False);
             if TWith <> nil then CheckClass(TWith, vt, vno, False);
             if TWith <> nil then  CheckExtClass(TWith, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if TWith <> nil then CheckIntf(TWith, vt, vno, False);{$ENDIF}
+if TWith <> nil then CheckIntf(TWith, vt, vno, False);
             if TWith <> nil then CheckProcCall(TWith);
             if TWith <> nil then CheckClassArrayProperty(TWith, vt, vno);
             vno := InvalidVal;
@@ -11436,7 +11469,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           if Result <> nil then CheckFurther(Result, False);
           if Result <> nil then CheckClass(Result, vt, vno, False);
           if Result <> nil then  CheckExtClass(Result, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if Result <> nil then CheckIntf(Result, vt, vno, False);{$ENDIF}
+if Result <> nil then CheckIntf(Result, vt, vno, False);
           if Result <> nil then CheckProcCall(Result);
           if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
           vno := InvalidVal;
@@ -11468,7 +11501,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           if Result <> nil then CheckFurther(Result, False);
           if Result <> nil then CheckClass(Result, vt, vno, False);
           if Result <> nil then  CheckExtClass(Result, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if Result <> nil then CheckIntf(Result, vt, vno, False);{$ENDIF}
+if Result <> nil then CheckIntf(Result, vt, vno, False);
           if Result <> nil then CheckProcCall(Result);
           if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
           vno := InvalidVal;
@@ -11502,7 +11535,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           if Result <> nil then CheckFurther(Result, False);
           if Result <> nil then CheckClass(Result, vt, vno, False);
           if Result <> nil then  CheckExtClass(Result, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if Result <> nil then CheckIntf(Result, vt, vno, False);{$ENDIF}
+if Result <> nil then CheckIntf(Result, vt, vno, False);
           if Result <> nil then CheckProcCall(Result);
           if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
           vno := InvalidVal;
@@ -11541,7 +11574,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           if Result <> nil then CheckFurther(Result, False);
           if Result <> nil then CheckClass(Result, vt, vno, False);
           if Result <> nil then  CheckExtClass(Result, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if Result <> nil then CheckIntf(Result, vt, vno, False);{$ENDIF}
+if Result <> nil then CheckIntf(Result, vt, vno, False);
           if Result <> nil then CheckProcCall(Result);
           if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
           vno := InvalidVal;
@@ -11571,7 +11604,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           if Result <> nil then CheckFurther(Result, False);
           if Result <> nil then CheckClass(Result, vt, vno, False);
           if Result <> nil then  CheckExtClass(Result, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if Result <> nil then CheckIntf(Result, vt, vno, False);{$ENDIF}
+if Result <> nil then CheckIntf(Result, vt, vno, False);
           if Result <> nil then CheckProcCall(Result);
           if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
           vno := InvalidVal;
@@ -11603,7 +11636,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         if Result <> nil then CheckFurther(Result, False);
         if Result <> nil then CheckClass(Result, vt, vno, False);
         if Result <> nil then  CheckExtClass(Result, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if Result <> nil then CheckIntf(Result, vt, vno, False);{$ENDIF}
+if Result <> nil then CheckIntf(Result, vt, vno, False);
         if Result <> nil then CheckProcCall(Result);
         if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
         vno := InvalidVal;
@@ -11639,7 +11672,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         if Result <> nil then CheckFurther(Result, False);
         if Result <> nil then CheckClass(Result, vt, vno, False);
         if Result <> nil then  CheckExtClass(Result, vt, vno, False);
-{$IFNDEF PS_NOIDISPATCH}if Result <> nil then CheckIntf(Result, vt, vno, False);{$ENDIF}
+if Result <> nil then CheckIntf(Result, vt, vno, False);
         if Result <> nil then CheckProcCall(Result);
         if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
         vno := InvalidVal;
@@ -13465,7 +13498,7 @@ begin
       if Val <> nil then CheckFurther(Val, False);
       if Val <> nil then CheckClass(Val, vt, InvalidVal, False);
       if Val <> nil then  CheckExtClass(Val, vt, InvalidVal, False);
-{$IFNDEF PS_NOIDISPATCH}if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);{$ENDIF}
+if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       if Val <> nil then CheckProcCall(Val);
       if Val<> nil then CheckClassArrayProperty(Val, vt, InvalidVal);
     until (Val = nil) or (Temp = Val);
@@ -16733,9 +16766,15 @@ var
           {$IFNDEF PS_NOINT64}
           if FExecIs64Bit then begin
             {$IFDEF CPUX64}
-            { On 64-bit Exec, Extended is an alias for Double, so write a Double instead }
-            TempDouble := p^.textended;
-            WriteData(TempDouble, sizeof(tbtDouble));
+            { as BlockWriteVariant: a Double on Windows, the 10 bytes where
+              Extended has them }
+            if SizeOf(tbtExtended) <> SizeOf(tbtDouble) then
+              WriteData(p^.textended, sizeof(tbtExtended))
+            else
+            begin
+              TempDouble := p^.textended;
+              WriteData(TempDouble, sizeof(tbtDouble));
+            end;
             {$ELSE}
             WriteData(p^.textended, sizeof(tbtExtended));
             {$ENDIF}

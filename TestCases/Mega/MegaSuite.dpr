@@ -9,6 +9,9 @@ program MegaSuite;
 
 uses
   PSDirtyHeap, // has to be the first
+  {$IFDEF UNIX}
+  cwstring, // Free Pascal outside Windows converts to and from WideString only with a widestring manager
+  {$ENDIF}
   uPSUtils,
   SysUtils, // behind uPSUtils: its IntToStr and the like take TbtString
   Classes,
