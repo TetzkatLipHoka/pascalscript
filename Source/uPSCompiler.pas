@@ -8270,7 +8270,11 @@ end;
 var
   lCSR: Cardinal;
 asm
+  {$IFDEF MSWINDOWS}
   mov     lCSR, ecx
+  {$ELSE}
+  mov     lCSR, edi { System V passes the first parameter in RDI }
+  {$ENDIF}
   ldmxcsr lCSR
 end;
 {$POP}

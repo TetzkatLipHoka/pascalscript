@@ -21,6 +21,7 @@
 {$I sec_rtdisasm.inc}
 {$I sec_rtfuzz.inc}
 {$I sec_rtload.inc}
+{$I sec_upstream.inc}
 {$I gen_lang_const.inc}
 {$I gen_lang_err.inc}
 {$I gen_lang_parse.inc}
@@ -116,4 +117,5 @@ begin
   Sec_rtdisasm;
   Sec_rtfuzz;
   Sec_rtload;
+  Sec_upstream;
 end;

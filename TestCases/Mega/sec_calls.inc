@@ -9,10 +9,15 @@
 {$IFDEF FPC}
   {$DEFINE CA_CLASSIC}
   {$IFDEF CPUX64}
-    {$DEFINE CA_NOHANDLER} { Free Pascal x86_64 has no native stub for a script method: empty_methods_handler }
+    {$IFDEF MSWINDOWS}
+    {$DEFINE CA_NOHANDLER} { Free Pascal Win64 has no native stub for a script method: empty_methods_handler; Unix has x64sysvhandler.inc }
+    {$ENDIF}
     {$DEFINE CA_FPC64}
   {$ELSE}
     {$DEFINE CA_FPC32}
+  {$ENDIF}
+  {$IFNDEF MSWINDOWS}
+    {$DEFINE CA_FPCUNIX} { safecall takes no open array there }
   {$ENDIF}
 {$ELSE}
   {$IF CompilerVersion < 30}

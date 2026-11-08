@@ -26,6 +26,7 @@ uses
   {$ENDIF}
   {$IFNDEF FPC}
   DB,
+  FMTBcd,
   Graphics,
   Controls,
   Forms,

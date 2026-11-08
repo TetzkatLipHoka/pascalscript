@@ -409,7 +409,8 @@ begin
         btU8, btS8, btChar, btAnsiChar: pbyte(res.dta)^ := lo(lo(lo(armasmcall(rint, rfloat, address, st, stindex, rtINT))));
         btU16, btS16{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}:
                                  pword(res.dta)^ := lo(lo(armasmcall(rint, rfloat, address, st, stindex, rtINT)));
-        btU32, btS32:            pdword(res.dta)^ := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));
+        { a class comes back in r0, as a 32-bit integer does (upstream issue #120) }
+        btU32, btS32, btClass:   pdword(res.dta)^ := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));
         // P-Char slots own their content: copy the returned data
         btPChar:                 begin
                                    tempdw := lo(armasmcall(rint, rfloat, address, st, stindex, rtINT));

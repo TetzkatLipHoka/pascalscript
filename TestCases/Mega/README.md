@@ -39,6 +39,7 @@ About 63000 tests on Delphi 13.2 Win64, fewer where a compiler lacks a feature. 
 | `calls` | 20046 | calls between script and native code: each calling convention, each layer (Rtti and classic), parameters and results of every kind, events, interfaces |
 | `libs_*` | 1014 | the import units: SysUtils, StrUtils, Math, DateUtils, Classes, ComObj, the DLL import, against the native routines |
 | `host*` | 1816 | what a host does: components, the VCL and DB imports, ini files and registry, the debugger, the preprocessor |
+| `upstream` | 33 | the open issues of github.com/remobjects/pascalscript, each as reported: `i<n>` is issue #n, the verdicts are in `Docs/UpstreamTriage.md` |
 
 ## What a test observes
 
