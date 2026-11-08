@@ -315,12 +315,15 @@ begin
   S.AddTypeS( 'TReplaceFlags', 'set of TReplaceFlag' );
   s.AddDelphiFunction('function StringReplace(const S, OldPattern, NewPattern: string; Flags: TReplaceFlags): string;');
 
+  { Windows only, as in the RTL }
+  {$IFDEF MSWINDOWS}
   s.AddDelphiFunction('function CheckWin32Version(AMajor: Integer; AMinor: Integer{ = 0}): Boolean;');
   s.AddDelphiFunction('function GetFileVersion(const AFileName: string): Cardinal;');
   {$IF CompilerVersion >= 28}
   s.AddDelphiFunction('function GetProductVersion(const AFileName: string; var AMajor, AMinor, ABuild: Cardinal): Boolean;');
   {$IFEND}
   s.AddDelphiFunction('procedure GetLocaleFormatSettings(LCID: Integer; var FormatSettings: TFormatSettings);');
+  {$ENDIF}
 
   s.AddDelphiFunction('function ForceDirectories(Dir: string): Boolean;');
   s.AddDelphiFunction('function FindFirst(const Path: string; Attr: Integer; var F: TSearchRec): Integer;');

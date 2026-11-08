@@ -12612,6 +12612,8 @@ begin
           exit;
         end;
 
+        { only Windows has a debugger channel for it: elsewhere the call does nothing }
+        {$IFDEF MSWINDOWS}
         case temp.aType.BaseType of
           btString,
           btPChar,
@@ -12627,6 +12629,7 @@ begin
           btUnicodeString : OutputDebugStringW( PWideChar( Stack.GetWideString(-1) ) );
           {$ENDIF}
         end;
+        {$ENDIF}
         end;
     else
     begin

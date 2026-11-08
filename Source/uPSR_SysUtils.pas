@@ -259,12 +259,15 @@ begin
 //  S.RegisterDelphiFunction( @AnsiStrScan, 'AnsiStrScan', cdRegister );
   S.RegisterDelphiFunction( @StringReplace, 'StringReplace', cdRegister );
 
+  { Windows only, as in the RTL }
+  {$IFDEF MSWINDOWS}
   S.RegisterDelphiFunction( @CheckWin32Version, 'CheckWin32Version', cdRegister );
   S.RegisterDelphiFunction( @GetFileVersion, 'GetFileVersion', cdRegister );
   {$IF CompilerVersion >= 28}
   S.RegisterDelphiFunction( @GetProductVersion, 'GetProductVersion', cdRegister );
   {$IFEND}
   S.RegisterDelphiFunction( @GetLocaleFormatSettings, 'GetLocaleFormatSettings', cdRegister );
+  {$ENDIF}
 
   S.RegisterDelphiFunction( @ForceDirectories, 'ForceDirectories', cdRegister );
   S.RegisterDelphiFunction( @FindFirst, 'FindFirst', cdRegister );
