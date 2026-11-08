@@ -515,6 +515,29 @@ begin
   if Obs <> '' then Result := Result + ' [' + Obs + ']';
 end;
 
+
+{ a check ends with ExitProcess, which does not finalize the units: the VCL
+  deletes the global atoms it added for this process there. Left, they stay
+  until the user logs off, and some thousand runs fill the table, so that the
+  clipboard and the elevation prompt fail all over Windows }
+procedure QuitCheck(aCode: Cardinal);
+
+  procedure Drop(const aName: string);
+  var
+    lAtom: ATOM;
+  begin
+    lAtom := GlobalFindAtom(PChar(aName));
+    if lAtom <> 0 then
+      GlobalDeleteAtom(lAtom);
+  end;
+
+begin
+  Drop(Format('Delphi%.8X', [GetCurrentProcessID]));
+  Drop(Format('ControlOfs%.8X%.8X', [HInstance, MainThreadID]));
+  Drop(Format('WndProcPtr%.8X%.8X', [HInstance, MainThreadID]));
+  ExitProcess(aCode);
+end;
+
 procedure RunChild(n: Integer);
 var
   c: TCheck;
@@ -540,13 +563,13 @@ begin
       begin
         WriteLn(Line('PASS', c, ''));
         Flush(Output);
-        ExitProcess(EXIT_PASS);
+        QuitCheck(EXIT_PASS);
       end;
     vSkip:
       begin
         WriteLn(Line('SKIP', c, GObs));
         Flush(Output);
-        ExitProcess(EXIT_SKIP);
+        QuitCheck(EXIT_SKIP);
       end;
   else
     if GStrict then
@@ -554,7 +577,7 @@ begin
     else
       WriteLn(Line('SKIP', c, 'bug: ' + GObs));
     Flush(Output);
-    ExitProcess(EXIT_BUG);
+    QuitCheck(EXIT_BUG);
   end;
 end;
 
