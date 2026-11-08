@@ -58,8 +58,16 @@ for name, body, decl in [
     ('char from a variable', 'i := 65; RS(Chr(i));', 'var i: Integer;'),
     ('empty string length', "RI(Length(''));", ''),
     ('length of a char', "RI(Length('a'));", ''),
+    # a code up to 255 is the byte it names for an AnsiChar and an AnsiString, whatever the code page: as a
+    # character #$80 is U+20AC on cp1252, and $C8 is none alone in UTF-8
+    ('ansi char of code 128', 'c := #$80; RI(Ord(c));', 'var c: AnsiChar;'),
+    ('ansi char against its literal', 'c := #$80; RB(c = #$80);', 'var c: AnsiChar;'),
+    ('ansi string of codes above ascii', "s := 'x'#$80#200; RI(Length(s)); RI(Ord(s[2])); RI(Ord(s[3]));", 'var s: AnsiString;'),
 ]:
     add(N('string ' + name, body, decl))
+# a WideChar constant narrowed to an AnsiChar: the code page's character, best fit (W1061)
+add(N('string ansi char of a wide constant', 'c := #$20AC; RI(Ord(c)); c := #$100; RI(Ord(c)); c := Chr(128); RI(Ord(c));',
+      'var c: AnsiChar;', guard='UNICODE'))
 for name, body, decl in [
     ('char code 256', 'RI(Ord(#256));', ''),
     ('two strings side by side', "RS('a' 'b');", ''),

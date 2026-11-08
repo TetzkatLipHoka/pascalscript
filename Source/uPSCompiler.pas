@@ -8720,7 +8720,10 @@ begin
 end;
 
 function TPSPascalCompiler.ReadString: PIfRVariant;
-{$IFNDEF PS_NOWIDESTRING}var wchar: Boolean;{$ENDIF}
+{ lBytes is the literal as a tbtString: a character literal up to #255 the byte
+  it names, as Delphi and Free Pascal make it for an AnsiChar or AnsiString
+  whatever the code page; temp3 the literal as Unicode, kept when wchar }
+{$IFNDEF PS_NOWIDESTRING}var wchar: Boolean; lBytes: tbtString;{$ENDIF}
 
   function ParseString({$IFNDEF PS_NOWIDESTRING}var res: tbtunicodestring{$ELSE}var res: tbtString{$ENDIF}): Boolean;
   var
@@ -8736,7 +8739,7 @@ function TPSPascalCompiler.ReadString: PIfRVariant;
       lIdx: Longint;
       lBase: Longint;
       lDigit: Longint;
-      {$IFNDEF PS_NOWIDESTRING}lChar: widechar;{$ENDIF}
+      {$IFNDEF PS_NOWIDESTRING}lChar: widechar; lAnsi: tbtAnsiString; lWide: tbtunicodestring;{$ENDIF}
     begin
       Result := False;
       if (Length(s) > 1) and (s[2] = '$') then
@@ -8776,14 +8779,25 @@ function TPSPascalCompiler.ReadString: PIfRVariant;
       end else
       begin
         lChar := widechar(w);
-        temp3 := temp3 + lChar;
         if w > $FF then
           wchar := true
-        else if w >= $80 then begin
-          s := tbtstring(lChar);
-          if (Length(s) <> 1) or (tbtunicodestring(s)[1] <> lChar) then
-            wchar := true;
+        else
+        begin
+          { as a character, a code up to 255 is what the ANSI code page has for
+            that byte, as Delphi takes it from the source's: #$80 is U+20AC on
+            cp1252, U+0402 on cp1251; where the byte alone is none (UTF-8),
+            the code point, as Free Pascal has it }
+          lAnsi := tbtAnsiString(AnsiChar(w));
+          lWide := tbtunicodestring(lAnsi);
+          if (Length(lWide) = 1) and (tbtAnsiString(lWide) = lAnsi) then
+            lChar := lWide[1];
+          {$IF SizeOf(TbtChar) = 1}
+          lBytes := lBytes + tbtchar(w);
+          {$ELSE}
+          lBytes := lBytes + lChar;
+          {$IFEND}
         end;
+        temp3 := temp3 + lChar;
       end;
       {$ELSE}
       temp3 := temp3 + tbtchar(w);
@@ -8812,6 +8826,7 @@ function TPSPascalCompiler.ReadString: PIfRVariant;
     lastwasstring: Boolean;
   begin
     temp3 := '';
+    {$IFNDEF PS_NOWIDESTRING}lBytes := '';{$ENDIF}
     while (FParser.CurrTokenId = CSTI_String) or (FParser.CurrTokenId = CSTI_Char) do
     begin
       lastwasstring := FParser.CurrTokenId = CSTI_String;
@@ -8822,11 +8837,17 @@ function TPSPascalCompiler.ReadString: PIfRVariant;
         temp3 := temp3 + {$IFNDEF PS_NOWIDESTRING}{$IFDEF DELPHI6UP}System.{$IFDEF DELPHI2009UP}{$IFDEF FPC}UTF8Decode{$ELSE}UTF8ToWidestring{$ENDIF}{$ELSE}UTF8Decode{$ENDIF}{$ENDIF}{$ENDIF}(PString(FParser.GetToken));
         {$IFNDEF PS_NOWIDESTRING}wchar:=true;{$ENDIF}
         end else
+        begin
           temp3 := temp3 + {$IFNDEF PS_NOWIDESTRING}tbtUnicodestring{$ENDIF}(PString(FParser.GetToken));
+          {$IFNDEF PS_NOWIDESTRING}lBytes := lBytes + PString(FParser.GetToken);{$ENDIF}
+        end;
 
         FParser.Next;
         if FParser.CurrTokenId = CSTI_String then
+        begin
           temp3 := temp3 + #39;
+          {$IFNDEF PS_NOWIDESTRING}lBytes := lBytes + #39;{$ENDIF}
+        end;
       end {if}
       else
       begin
@@ -8872,7 +8893,7 @@ begin
       tbtunicodestring(Result^.tunistring) := w;
      end;
   end else begin
-    s := tbtstring(w);
+    s := lBytes;
 {$ENDIF}
     New(Result);
     if Length(s) = 1 then

@@ -6798,7 +6798,15 @@ begin
       btString:
         tbtstring(dest^) := PSGetAnsiString(Src, srctype);
       btChar: tbtchar(dest^) := PSGetAnsiChar(Src, srctype);
-      btAnsiChar: TbtAnsiChar(dest^) := TbtAnsiChar(PSGetAnsiChar(Src, srctype));
+      { a character goes through the ANSI code page, best fit, as Delphi narrows a WideChar
+        constant and as an AnsiString takes it; an integer is its low byte }
+      btAnsiChar:
+        {$IF SizeOf(TbtChar) = 2}
+        if not (srctype.BaseType in [btU8, btS8, btU16, btS16, btU32, btS32{$IFNDEF PS_NOINT64}, btS64{$ENDIF}{$IFNDEF PS_NOUINT64}, btU64{$ENDIF}]) then
+          TbtAnsiChar(dest^) := PSWideCharToAnsiChar(PSGetAnsiChar(Src, srctype))
+        else
+        {$IFEND}
+          TbtAnsiChar(dest^) := TbtAnsiChar(PSGetAnsiChar(Src, srctype));
       btAnsiString:
         begin
           if srctype.BaseType = btPointer then
