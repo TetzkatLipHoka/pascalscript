@@ -100,4 +100,53 @@ begin
   Add(s);
 end;
 
+{$IFDEF UNIX}
+{ The expected values were measured under the format settings of the German Windows the oracle runs on; Free Pascal
+  starts from its own outside Windows, for the suite and for a native program of libs_survey.py alike. Its texts are
+  bytes there: an umlaut as the Latin-1 byte the output shows }
+procedure PinFormatSettings;
+const
+  SMon: array[1..12] of string = ('Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez');
+  LMon: array[1..12] of string = ('Januar', 'Februar', 'M'#$E4'rz', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September',
+    'Oktober', 'November', 'Dezember');
+  SDay: array[1..7] of string = ('So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa');
+  LDay: array[1..7] of string = ('Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag');
+var
+  i: Integer;
+begin
+  with DefaultFormatSettings do
+  begin
+    CurrencyFormat := 3;
+    NegCurrFormat := 8;
+    CurrencyDecimals := 2;
+    ThousandSeparator := '.';
+    DecimalSeparator := ',';
+    DateSeparator := '.';
+    TimeSeparator := ':';
+    ListSeparator := ';';
+    ShortDateFormat := 'dd/mm/yyyy';
+    LongDateFormat := 'dddd, d/ mmmm yyyy';
+    TimeAMString := '';
+    TimePMString := '';
+    ShortTimeFormat := 'hh:nn';
+    LongTimeFormat := 'hh:nn:ss';
+    TwoDigitYearCenturyWindow := 50;
+    for i := 1 to 12 do
+    begin
+      ShortMonthNames[i] := SMon[i];
+      LongMonthNames[i] := LMon[i];
+    end;
+    for i := 1 to 7 do
+    begin
+      ShortDayNames[i] := SDay[i];
+      LongDayNames[i] := LDay[i];
+    end;
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF UNIX}
+initialization
+  PinFormatSettings;
+{$ENDIF}
 end.

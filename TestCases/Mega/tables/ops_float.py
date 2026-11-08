@@ -24,6 +24,11 @@ def both(name, body, decl, guard=None):
 def uncaught(name, body, decl, want):
     """Stops the script, with the exceptions raised. The reason for S: Delphi's output is an exception class, the engine's an error code."""
     TESTS.append(S(name, f'old := SetExceptionMask({UNMASKED}); try {body} finally SetExceptionMask(old); end;', f'var {OLD} ' + decl, want=want))
+    if ' 0 / 0 ' in name and not name.startswith('Extended'):
+        # Free Pascal on Linux names the exception by the sticky flags of MXCSR: after an earlier masked division by zero
+        # an invalid operation comes as EZeroDivide, in its native code as well (measured with 3.2.2)
+        TESTS[-1].known = 'Linux: Free Pascal names an SSE exception by the sticky flags of MXCSR, a division by zero left there wins'
+        TESTS[-1].known_if = 'UNIX'
 
 
 for t in REALS:

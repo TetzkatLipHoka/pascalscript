@@ -3,6 +3,104 @@
 Generiert von `TestCases/tools/gen_mega.py`: Ausdrücke, die Script und Delphi verschieden behandeln.
 Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
+## lang_const
+
+### Delphi nimmt an, Script lehnt ab (47)
+
+- `cast Byte of Char`: `RI(Byte(Char('A')));`: #C:ecTypeMismatch@2:18
+- `cast Byte of AnsiChar`: `RI(Byte(AnsiChar('A')));`: #C:ecTypeMismatch@2:22
+- `cast Byte of WideChar`: `RI(Byte(WideChar('A')));`: #C:ecTypeMismatch@2:22
+- `cast ShortInt of Char`: `RI(ShortInt(Char('A')));`: #C:ecTypeMismatch@2:22
+- `cast ShortInt of AnsiChar`: `RI(ShortInt(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `cast ShortInt of WideChar`: `RI(ShortInt(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `cast Word of Char`: `RI(Word(Char('A')));`: #C:ecTypeMismatch@2:18
+- `cast Word of AnsiChar`: `RI(Word(AnsiChar('A')));`: #C:ecTypeMismatch@2:22
+- `cast Word of WideChar`: `RI(Word(WideChar('A')));`: #C:ecTypeMismatch@2:22
+- `cast SmallInt of Char`: `RI(SmallInt(Char('A')));`: #C:ecTypeMismatch@2:22
+- `cast SmallInt of AnsiChar`: `RI(SmallInt(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `cast SmallInt of WideChar`: `RI(SmallInt(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `cast Cardinal of Char`: `RI(Cardinal(Char('A')));`: #C:ecTypeMismatch@2:22
+- `cast Cardinal of AnsiChar`: `RI(Cardinal(AnsiChar('A')));`: #C:ecTypeMismatch@2:26
+- `cast Cardinal of WideChar`: `RI(Cardinal(WideChar('A')));`: #C:ecTypeMismatch@2:26
+- `cast Integer of Char`: `RI(Integer(Char('A')));`: #C:ecTypeMismatch@2:21
+- `cast Integer of AnsiChar`: `RI(Integer(AnsiChar('A')));`: #C:ecTypeMismatch@2:25
+- `cast Integer of WideChar`: `RI(Integer(WideChar('A')));`: #C:ecTypeMismatch@2:25
+- `cast Int64 of Char`: `RI(Int64(Char('A')));`: #C:ecTypeMismatch@2:19
+- `cast Int64 of AnsiChar`: `RI(Int64(AnsiChar('A')));`: #C:ecTypeMismatch@2:23
+- `cast Int64 of WideChar`: `RI(Int64(WideChar('A')));`: #C:ecTypeMismatch@2:23
+- `cast UInt64 of Char`: `RU(UInt64(Char('A')));`: #C:ecTypeMismatch@2:20
+- `cast UInt64 of AnsiChar`: `RU(UInt64(AnsiChar('A')));`: #C:ecTypeMismatch@2:24
+- `cast UInt64 of WideChar`: `RU(UInt64(WideChar('A')));`: #C:ecTypeMismatch@2:24
+- `cast Char of AnsiChar`: `RI(Ord(Char(AnsiChar('A'))));`: #C:ecTypeMismatch@2:28
+- `cast AnsiChar of Byte`: `RI(Ord(AnsiChar(Byte(65))));`: #C:ecTypeMismatch@2:27
+- `cast AnsiChar of ShortInt`: `RI(Ord(AnsiChar(ShortInt(65))));`: #C:ecTypeMismatch@2:31
+- `cast AnsiChar of Word`: `RI(Ord(AnsiChar(Word(65))));`: #C:ecTypeMismatch@2:27
+- `cast AnsiChar of SmallInt`: `RI(Ord(AnsiChar(SmallInt(65))));`: #C:ecTypeMismatch@2:31
+- `cast AnsiChar of Cardinal`: `RI(Ord(AnsiChar(Cardinal(65))));`: #C:ecTypeMismatch@2:31
+- `cast AnsiChar of Integer`: `RI(Ord(AnsiChar(Integer(65))));`: #C:ecTypeMismatch@2:30
+- `cast AnsiChar of Int64`: `RI(Ord(AnsiChar(Int64(65))));`: #C:ecTypeMismatch@2:28
+- `cast AnsiChar of UInt64`: `RI(Ord(AnsiChar(UInt64(65))));`: #C:ecTypeMismatch@2:29
+- `cast AnsiChar of Char`: `RI(Ord(AnsiChar(Char('A'))));`: #C:ecTypeMismatch@2:28
+- `cast AnsiChar of AnsiChar`: `RI(Ord(AnsiChar(AnsiChar('A'))));`: #C:ecTypeMismatch@2:32
+- `cast AnsiChar of WideChar`: `RI(Ord(AnsiChar(WideChar('A'))));`: #C:ecTypeMismatch@2:32
+- `cast WideChar of AnsiChar`: `RI(Ord(WideChar(AnsiChar('A'))));`: #C:ecTypeMismatch@2:32
+- `cast Boolean of Char`: `RB(Boolean(Char('A')));`: #C:ecTypeMismatch@2:21
+- `cast Boolean of AnsiChar`: `RB(Boolean(AnsiChar('A')));`: #C:ecTypeMismatch@2:25
+- `cast Boolean of WideChar`: `RB(Boolean(WideChar('A')));`: #C:ecTypeMismatch@2:25
+- `a cast past currency`: `RF(Currency(1e300));`: #C:ecCustomError@2:19
+- `set with a variable of a set range`: `i := 1; s := [i, 2..3]; RB(1 in s);`: #C:ecTypeMismatch@4:23
+- `nil into a pchar`: `p := nil; RB(p = nil);`: #C:ecTypeMismatch@3:9
+- `nil compared with nil`: `RB(nil = nil);`: #C:ecTypeMismatch@2:13
+- `variant array element`: `v := VarArrayCreate([0, 1], varVariant); v[0] := 5; RI(v[0]);`: #C:ecUnknownIdentifier@3:6
+- `char into an ansistring`: `s := 'ab'; c := 'x'; s[2] := c; RA(s);`: #C:ecTypeMismatch@3:31
+- `high of a type name`: `RI(High(Byte)); RI(Low(ShortInt));`: #C:ecTypeMismatch@2:15
+
+### Script nimmt an, Delphi lehnt ab (5)
+
+- `char from a function result`: `RC(F[2]);`: E2010 Incompatible types: 'Char' and 'AnsiChar'
+- `delete of a AnsiChar`: `c := 'a'; Delete(c, 1, 1);`: E2197 Constant object cannot be passed as var parameter
+- `high of an enum, into an integer`: `i := High(e); RI(i);`: E2010 Incompatible types: 'Integer' and 'TE'
+- `high of an enum as a statement`: `High(e); RI(1);`: E2014 Statement expected, but expression of type 'MegaOracle.N719.TE' found
+- `include into no set`: `Include(i, 1);`: E2008 Incompatible types
+
+## lang_parse
+
+### Delphi nimmt an, Script lehnt ab (15)
+
+- `an ampersand name`: `&begin := 1; RI(&begin);`: #C:ecSyntaxError@1:5
+- `an ampersand octal`: `RI(&17);`: #C:ecSyntaxError@2:4
+- `a percent binary`: `RI(%101);`: #C:ecSyntaxError@2:4
+- `an underscore in a number`: `RI(1_000);`: #C:ecCommaExpected@2:5
+- `a hex with a binary marker`: `RI($FF_FF);`: #C:ecCommaExpected@2:7
+- `a unit-qualified type`: `x := 1; RI(x);`: #C:ecUnknownType@1:8
+- `a generic`: `RI(1);`: #C:ecUnknownType@1:8
+- `an inline variable`: `var i := 1; RI(i);`: #C:ecIdentifierExpected@2:1
+- `an inline variable with a type`: `var i: Integer := 1; RI(i);`: #C:ecIdentifierExpected@2:1
+- `a for with an inline variable`: `for var i := 1 to 2 do RI(i);`: #C:ecIdentifierExpected@2:5
+- `an in loop`: `for i in [1, 2] do RI(i);`: #C:ecAssignmentExpected@3:7
+- `a constant in a body`: `const c = 1; RI(c);`: #C:ecIdentifierExpected@2:1
+- `succ of a string`: `RS(Succ('a'));`: #C:ecTypeMismatch@2:12
+- `pred of a char`: `RC(Pred('b'));`: #C:ecTypeMismatch@2:12
+- `succ of a char`: `RC(Succ('a'));`: #C:ecTypeMismatch@2:12
+
+### Script nimmt an, Delphi lehnt ab (15)
+
+- `a period and an exponent`: `RF(1.e2);`: E2003 Undeclared identifier: 'e2'
+- `string a space between code and string`: `RS(#65 'b');`: E2066 Missing operator or semicolon
+- `string a space between codes`: `RS(#65 #66);`: E2066 Missing operator or semicolon
+- `no semicolon between statements`: `RI(1) RI(2);`: E2066 Missing operator or semicolon
+- `no semicolon, then an assignment`: `i := 1; RI(i) i := 2; RI(i);`: E2066 Missing operator or semicolon
+- `no semicolon after a block`: `begin RI(1) end RI(2);`: E2066 Missing operator or semicolon
+- `no semicolon after a try`: `try finally end RI(1);`: E2066 Missing operator or semicolon
+- `no semicolon after a case`: `i := 1; case i of 1: ; end RI(1);`: E2066 Missing operator or semicolon
+- `no semicolon after a repeat`: `repeat until True RI(1);`: E2066 Missing operator or semicolon
+- `no semicolon after an exit`: `if False then Exit; RI(1); Exit RI(2);`: E2066 Missing operator or semicolon
+- `no semicolon after a goto`: `goto L L: RI(1);`: E2066 Missing operator or semicolon
+- `an assignment to a parenthesized field`: `(r).a := 1;`: E2064 Left side cannot be assigned to
+- `plus of a string`: `RS(+'a');`: E2015 Operator not applicable to this operand type
+- `assigned of a string`: `s := 'a'; RB(Assigned(s));`: E2008 Incompatible types
+- `assigned of a variant`: `RB(Assigned(v));`: E2008 Incompatible types
+
 ## lang_rout
 
 ### Delphi nimmt an, Script lehnt ab (25)
@@ -36,7 +134,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 ### Script nimmt an, Delphi lehnt ab (10)
 
 - `host function as a statement`: `Length('a'); RI(1);`: E2014 Statement expected, but expression of type 'Integer' found
-- `other array to var`: `P(q);`: E2033 Types of actual and formal var parameters must be identical: MegaOracle.N328.TR and MegaOracle.N328.TQ
+- `other array to var`: `P(q);`: E2033 Types of actual and formal var parameters must be identical: MegaOracle.N2387.TR and MegaOracle.N2387.TQ
 - `inline array parameter`: `P(a);`: E2029 'OF' expected but '[' found
 - `inline enum parameter`: `P(b);`: E2029 Identifier expected but '(' found
 - `inline set result`: `F;`: E2029 Identifier expected but 'SET' found
@@ -49,6 +147,208 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 ### Wert weicht ab (1)
 
 - `overload: @P into a procedural type`: `q := @P; q(1); r := @P; r('a');`: Script I,S / I,S, Delphi I,I / I,I
+
+## lang_stmt
+
+### Delphi nimmt an, Script lehnt ab (27)
+
+- `for char`: `for c := 'a' to 'c' do RC(c);`: #C:ecTypeMismatch@3:7
+- `for char down`: `for c := 'c' downto 'a' do RC(c);`: #C:ecTypeMismatch@3:7
+- `for ansichar`: `for c := 'a' to 'c' do RC(Char(c));`: #C:ecTypeMismatch@3:7
+- `for widechar`: `for c := 'a' to 'c' do RC(Char(c));`: #C:ecTypeMismatch@3:7
+- `try raise another constructor`: `try raise Exception.CreateFmt('x', []); except RI(1); end;`: #C:ecIdentifierExpected@2:21
+- `try raise at`: `try raise Exception.Create('a') at nil; except RI(1); end;`: #C:ecUnknownIdentifier@2:33
+- `try on clause`: `try raise Exception.Create('a'); except on E: Exception do RI(1); end;`: #C:ecUnknownIdentifier@2:41
+- `try on clause without a name`: `try raise Exception.Create('a'); except on Exception do RI(1); end;`: #C:ecUnknownIdentifier@2:41
+- `exit with a value`: `RI(F);`: #C:ecSemicolonExpected@3:7
+- `exit with empty parentheses`: `RI(1); Exit(); RI(2);`: #C:ecSemicolonExpected@2:12
+- `exit as a variable`: `Exit := 1; RI(Exit);`: #C:ecIdentifierExpected@1:5
+- `goto out of a for`: `for i := 1 to 3 do begin RI(i); goto L; end; RI(8); L: RI(9);`: #C:ecInvalidJump@4:44
+- `goto out of a while`: `i := 0; while True do begin i := i + 1; if i = 2 then goto L; end; RI(8); L: RI(i);`: #C:ecInvalidJump@4:66
+- `goto out of a repeat`: `i := 0; repeat i := i + 1; if i = 2 then goto L; until False; RI(8); L: RI(i);`: #C:ecInvalidJump@4:61
+- `goto into a case arm`: `i := 2; goto L; case i of 1: begin L: RI(1); end; end;`: #C:ecInvalidJump@4:54
+- `goto as a case arm`: `i := 1; case i of 1: goto L; end; RI(1); L: RI(2);`: #C:ecInvalidJump@4:33
+- `goto out of a case arm`: `i := 1; case i of 1: begin goto L; end; end; RI(8); L: RI(9);`: #C:ecInvalidJump@4:44
+- `goto out of a with`: `with r do begin a := 1; goto L; end; RI(8); L: RI(r.a);`: #C:ecInvalidJump@5:36
+- `goto into a with`: `goto L; with r do begin L: a := 1; end; RI(r.a);`: #C:ecInvalidJump@5:39
+- `goto numeric label`: `goto 1; RI(1); 1: RI(2);`: #C:ecIdentifierExpected@1:7
+- `goto unset label`: `RI(1);`: #C:ecUnSetLabel@4:5
+- `with subject in a subject`: `with r, i do begin a := 1; x := 2; y := 3; end; RI(r.a); RI(r.i.x); RI(r.i.y);`: #C:ecUnknownIdentifier@5:9
+- `assign element of function result`: `RI(F[1]);`: #C:ecSemicolonExpected@8:5
+- `assign field of element of function result`: `RI(F[1].a);`: #C:ecSemicolonExpected@9:5
+- `assign nil to array`: `SetLength(a, 1); a := nil; RI(Length(a));`: #C:ecTypeMismatch@3:26
+- `assign two dimensions, comma`: `SetLength(m, 2); SetLength(m[1], 2); m[1, 1].a := 7; RI(m[1, 1].a);`: #C:ecCloseBlockExpected@4:41
+- `assign to a function result element`: `F[0] := 1;`: #C:ecSemicolonExpected@7:2
+
+### Script nimmt an, Delphi lehnt ab (43)
+
+- `if integer condition`: `if 1 then RI(1);`: E2012 Type of expression must be BOOLEAN
+- `while integer condition`: `while 0 do RI(1);`: E2012 Type of expression must be BOOLEAN
+- `repeat integer condition`: `repeat RI(1); until 1;`: E2012 Type of expression must be BOOLEAN
+- `for variant counter`: `for v := 1 to 2 do RI(v);`: E2032 For loop control variable must have ordinal type
+- `for enum counter, integer bounds`: `for e := 0 to 1 do RI(Ord(e));`: E2010 Incompatible types: 'TE' and 'Integer'
+- `for integer counter, enum bounds`: `for i := e0 to e1 do RI(i);`: E2010 Incompatible types: 'Integer' and 'TE'
+- `for assign to counter`: `for i := 1 to 3 do begin RI(i); i := 3; end;`: E2081 Assignment to FOR-Loop variable 'i'
+- `for field counter`: `for r.a := 1 to 2 do RI(r.a);`: E1019 For loop control variable must be simple local variable
+- `for element counter`: `for a[0] := 1 to 2 do RI(a[0]);`: E1019 For loop control variable must be simple local variable
+- `for global counter in function`: `F; RI(i);`: E1019 For loop control variable must be simple local variable
+- `for var param counter`: `j := 0; F(j); RI(j);`: E1019 For loop control variable must be simple local variable
+- `case string`: `s := 'b'; case s of 'a': RI(1); 'b', 'c': RI(2); else RI(3); end;`: E2001 Ordinal type required
+- `case string range`: `s := 'b'; case s of 'a'..'c': RI(1); else RI(3); end;`: E2001 Ordinal type required
+- `case string no match`: `s := 'z'; case s of 'a': RI(1); end; RN('e');`: E2001 Ordinal type required
+- `case float`: `d := 1.5; case d of 1.5: RI(1); else RI(2); end;`: E2001 Ordinal type required
+- `case variable label`: `i := 1; j := 1; case i of j: RI(1); else RI(2); end;`: E2026 Constant expression expected
+- `case function label`: `i := 1; case i of F: RI(1); else RI(2); end;`: E2026 Constant expression expected
+- `case type mismatch label`: `i := 1; case i of 'a': RI(1); end;`: E2010 Incompatible types: 'Integer' and 'Char'
+- `case duplicate label`: `i := 1; case i of 1: RI(1); 1: RI(2); end;`: E2030 Duplicate case label
+- `case overlapping ranges`: `i := 3; case i of 1..3: RI(1); 3..5: RI(2); end;`: E2030 Duplicate case label
+- `case inverted range`: `i := 3; case i of 5..1: RI(1); else RI(2); end;`: E2011 Low bound exceeds high bound
+- `case record selector`: `case r of 1: RI(1); end;`: E2001 Ordinal type required
+- `case set selector`: `case s of 1: RI(1); end;`: E2001 Ordinal type required
+- `case enum selector, integer label`: `x := e1; case x of 1: RI(1); end;`: E2010 Incompatible types: 'TE' and 'Integer'
+- `case integer selector, enum label`: `i := 1; case i of e1: RI(1); end;`: E2010 Incompatible types: 'Integer' and 'TE'
+- `case char selector, string label`: `c := 'a'; case c of 'ab': RI(1); else RI(2); end;`: E2010 Incompatible types: 'Char' and 'string'
+- `try except then finally`: `try RI(1); except RI(2); finally RI(3); end; RI(4);`: E2029 'END' expected but 'FINALLY' found
+- `try except then finally, raising`: `try raise Exception.Create('x'); except RI(2); finally RI(3); end; RI(4);`: E2029 'END' expected but 'FINALLY' found
+- `try finally then except`: `try RI(1); finally RI(2); except RI(3); end; RI(4);`: E2029 'END' expected but 'EXCEPT' found
+- `try finally then except, raising`: `try raise Exception.Create('x'); finally RI(2); except RI(3); end; RI(4);`: E2029 'END' expected but 'EXCEPT' found
+- `try exit in finally`: `P; RI(2);`: E2126 Cannot BREAK, CONTINUE or EXIT out of a FINALLY clause
+- `try break in finally`: `for i := 1 to 3 do try RI(i); finally Break; end; RN('e');`: E2126 Cannot BREAK, CONTINUE or EXIT out of a FINALLY clause
+- `try continue in finally`: `for i := 1 to 2 do try RI(i); finally Continue; end; RN('e');`: E2126 Cannot BREAK, CONTINUE or EXIT out of a FINALLY clause
+- `try reraise without exception`: `raise;`: E2145 Re-raising an exception only allowed in exception handler
+- `try reraise without exception, caught`: `try raise; except RI(1); end;`: E2145 Re-raising an exception only allowed in exception handler
+- `try raise a class never declared`: `try raise TNoSuchClass.Create('x'); except RI(1); end;`: E2003 Undeclared identifier: 'TNoSuchClass'
+- `try bare raise before except`: `try raise except RI(1); end;`: E2145 Re-raising an exception only allowed in exception handler
+- `try bare raise before finally`: `try try raise finally RI(1); end; except RI(2); end;`: E2145 Re-raising an exception only allowed in exception handler
+- `goto label set twice`: `goto L; L: RI(1); L: RI(2);`: E2073 Label already defined: 'L'
+- `assign to a parenthesized variable`: `(i) := 1;`: E2064 Left side cannot be assigned to
+- `assign to a const parameter`: `P(1);`: E2064 Left side cannot be assigned to
+- `assign to a const record parameter field`: `P(r);`: E2064 Left side cannot be assigned to
+- `assign value of a statement`: `i := 1 RI(i);`: E2066 Missing operator or semicolon
+
+## lang_type
+
+### Delphi nimmt an, Script lehnt ab (73)
+
+- `record function result deep field`: `RI(F.i.a);`: #C:ecVariableExpected@8:8
+- `record function result static element`: `RI(F.v[1]);`: #C:ecSemicolonExpected@7:7
+- `record function result dynamic element`: `RI(F.d[0]);`: #C:ecSemicolonExpected@8:7
+- `record empty`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `record last field without semicolon`: `r.a := 1; RI(r.a);`: #C:ecSemicolonExpected@1:29
+- `record variant part`: `r.a := 1; RI(r.b);`: #C:ecIdentifierExpected@1:18
+- `record const with a record value`: `RI(C.a);`: #C:ecIsExpected@2:8
+- `record typed constant`: `RI(C);`: #C:ecIsExpected@1:8
+- `record pointer type`: `RI(1);`: #C:ecIdentifierExpected@1:11
+- `record subrange type`: `x := 1; RI(x);`: #C:ecIdentifierExpected@1:11
+- `record string with a length`: `x := 'a'; RS(x);`: #C:ecSemicolonExpected@1:14
+- `record type type`: `x := 1; RI(x);`: #C:ecIdentifierExpected@1:11
+- `record file type`: `RI(1);`: #C:ecUnknownType@1:8
+- `record class of`: `RI(1);`: #C:ecIdentifierExpected@1:11
+- `array copy of a dynamic array`: `SetLength(a, 2); a[1] := 5; b := Copy(a, 0, 2); b[1] := 6; RI(a[1]); RI(b[1]);`: #C:ecTypeMismatch@4:47
+- `array comma dimensions`: `a[1, 2] := 5; RI(a[1, 2]);`: #C:ecCloseBlockExpected@1:18
+- `array integer type index`: `RI(1);`: #C:ecSyntaxError@1:18
+- `array char type index`: `RI(1);`: #C:ecSyntaxError@1:18
+- `array char bounds`: `a['b'] := 1; RI(a['b']);`: #C:ecTypeMismatch@1:17
+- `array compare dynamic with nil`: `RB(a = nil);`: #C:ecTypeMismatch@3:11
+- `array setlength with two dimensions`: `SetLength(a, 2, 2); RI(Length(a[1]));`: #C:ecInvalidnumberOfParameters@3:19
+- `set of char, wide`: `s := ['a', 'b']; RB('a' in s); RB('c' in s);`: #C:ecTypeMismatch@1:18
+- `set of char, range, wide`: `s := ['a'..'c']; RB('b' in s); RB('d' in s);`: #C:ecTypeMismatch@1:18
+- `set of char, variable, wide`: `s := ['a']; c := 'a'; RB(c in s);`: #C:ecTypeMismatch@1:18
+- `set of char, union, wide`: `s := ['a']; s := s + ['b']; RB('b' in s);`: #C:ecTypeMismatch@1:18
+- `set a variable in a set literal`: `i := 3; s := [i]; RB(3 in s);`: #C:ecTypeMismatch@5:17
+- `set an expression in a set literal`: `i := 3; s := [i + 1]; RB(4 in s);`: #C:ecTypeMismatch@5:21
+- `set a variable bound in a set literal`: `i := 3; s := [i..5]; RB(4 in s);`: #C:ecTypeMismatch@5:19
+- `set an inline enum set`: `s := [b]; RB(b in s);`: #C:ecIdentifierExpected@1:15
+- `set of a subrange`: `s := [1]; RB(1 in s);`: #C:ecIdentifierExpected@1:18
+- `set range too long`: `s := [0..256];`: #C:ecTypeMismatch@4:13
+- `names low and high`: `RI(Ord(Low(TE))); RI(Ord(High(TE)));`: #C:ecTypeMismatch@5:17
+- `names boolean high and low`: `RB(Low(Boolean)); RB(High(Boolean));`: #C:ecTypeMismatch@2:17
+- `names variable hides a host constant`: `erCustomError := 1; RI(erCustomError);`: #C:ecDuplicateIdentifier@1:5
+- `names const hides a host constant`: `RI(erCustomError);`: #C:ecDuplicateIdentifier@1:7
+- `names type hides a host type`: `x := 1; RI(x);`: #C:ecDuplicateIdentifier@1:6
+- `names member as a type`: `RI(1);`: #C:ecDuplicateIdentifier@1:12
+- `names member with a value`: `RI(Ord(b));`: #C:ecCloseRoundExpected@1:14
+- `names local as its routine`: `P;`: #C:ecDuplicateIdentifier@3:3
+- `names local as another routine`: `P;`: #C:ecDuplicateIdentifier@6:3
+- `names local as a constant`: `P;`: #C:ecDuplicateIdentifier@4:3
+- `names local as a host constant`: `P;`: #C:ecDuplicateIdentifier@3:3
+- `names label as a global`: `P;`: #C:ecDuplicateIdentifier@4:3
+- `names label as a constant`: `P;`: #C:ecDuplicateIdentifier@4:3
+- `names label as a routine`: `P;`: #C:ecDuplicateIdentifier@6:3
+- `names parameter named result in a procedure`: `P(1);`: #C:ecDuplicateIdentifier@1:13
+- `names variable named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:5
+- `names constant named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:7
+- `names type named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:6
+- `names routine named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:11
+- `names member named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:12
+- `names ord as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `names chr as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved chr as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved chr as a field`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `reserved exit as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved exit as a field`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `reserved export as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved export as a field`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `reserved external as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved external as a field`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `reserved forward as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved forward as a field`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `reserved ord as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved ord as a field`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `reserved out as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
+- `reserved out as a field`: `RI(1);`: #C:ecIdentifierExpected@1:18
+- `word override as a variable`: `override := 1; RI(override);`: #C:ecIdentifierExpected@1:5
+- `word private as a variable`: `private := 1; RI(private);`: #C:ecIdentifierExpected@1:5
+- `word protected as a variable`: `protected := 1; RI(protected);`: #C:ecIdentifierExpected@1:5
+- `word public as a variable`: `public := 1; RI(public);`: #C:ecIdentifierExpected@1:5
+- `word published as a variable`: `published := 1; RI(published);`: #C:ecIdentifierExpected@1:5
+- `word virtual as a variable`: `virtual := 1; RI(virtual);`: #C:ecIdentifierExpected@1:5
+
+### Script nimmt an, Delphi lehnt ab (43)
+
+- `record compare`: `RB(r = q);`: E2015 Operator not applicable to this operand type
+- `array empty bounds`: `RI(High(a));`: E2011 Low bound exceeds high bound
+- `array other enum as an index`: `a[f1] := 1;`: E2010 Incompatible types: 'TE' and 'TF'
+- `array integer index on an enum array`: `a[1] := 1; RI(a[e1]);`: E2010 Incompatible types: 'TE' and 'Integer'
+- `array anonymous arrays assigned`: `SetLength(a, 1); b := a; RI(Length(b));`: E2008 Incompatible types
+- `array named and anonymous assigned`: `SetLength(a, 1); b := a; RI(Length(b));`: E2010 Incompatible types: 'array of Integer' and 'TA'
+- `array two named assigned`: `SetLength(a, 1); b := a; RI(Length(b));`: E2010 Incompatible types: 'TB' and 'TA'
+- `array two static assigned`: `a[0] := 1; b := a; RI(b[0]);`: E2010 Incompatible types: 'TB' and 'TA'
+- `array static of another size assigned`: `b := a;`: E2010 Incompatible types: 'array[0..2] of Integer' and 'array[0..1] of Integer'
+- `array dynamic to static assigned`: `b := a;`: E2010 Incompatible types: 'array[0..1] of Integer' and 'array of Integer'
+- `array static to dynamic assigned`: `b := a;`: E2010 Incompatible types: 'array of Integer' and 'array[0..1] of Integer'
+- `array setlength of a static`: `SetLength(a, 1);`: E2008 Incompatible types
+- `array length of an integer`: `RI(Length(i));`: E2008 Incompatible types
+- `set in with a string`: `RB('ab' in ['a']);`: E2015 Operator not applicable to this operand type
+- `set in with a float`: `RB(1.5 in [1]);`: E2015 Operator not applicable to this operand type
+- `set include wrong element`: `Include(s, e0);`: E2010 Incompatible types: 'Byte' and 'TE'
+- `names integer to enum`: `e := 1;`: E2010 Incompatible types: 'TE' and 'Integer'
+- `names enum to integer`: `i := e1; RI(i);`: E2010 Incompatible types: 'Integer' and 'TE'
+- `names enum plus integer`: `e := e1 + 1;`: E2008 Incompatible types
+- `names variable as a type`: `RI(1);`: E2004 Identifier redeclared: 'T'
+- `names raise as a variable`: `RI(1);`: E2029 Identifier expected but 'RAISE' found
+- `names packed as a variable`: `Packed := 1; RI(Packed);`: E2029 Identifier expected but 'PACKED' found
+- `names procedure type in a type block`: `P;`: E2029 Identifier expected but 'PROCEDURE' found
+- `word contains as a variable`: `contains := 1; RI(contains);`: E2007 Constant or type identifier expected
+- `word default as a variable`: `default := 1; RI(default);`: E2007 Constant or type identifier expected
+- `word deprecated as a variable`: `deprecated := 1; RI(deprecated);`: E2007 Constant or type identifier expected
+- `word dispid as a variable`: `dispid := 1; RI(dispid);`: E2007 Constant or type identifier expected
+- `word dispinterface as a variable`: `dispinterface := 1; RI(dispinterface);`: E2029 Identifier expected but 'DISPINTERFACE' found
+- `word dynamic as a variable`: `dynamic := 1; RI(dynamic);`: E2007 Constant or type identifier expected
+- `word experimental as a variable`: `experimental := 1; RI(experimental);`: E2007 Constant or type identifier expected
+- `word far as a variable`: `far := 1; RI(far);`: E2007 Constant or type identifier expected
+- `word file as a variable`: `file := 1; RI(file);`: E2029 Identifier expected but 'FILE' found
+- `word inline as a variable`: `inline := 1; RI(inline);`: E2029 Identifier expected but 'INLINE' found
+- `word library as a variable`: `library := 1; RI(library);`: E2029 Identifier expected but 'LIBRARY' found
+- `word object as a variable`: `object := 1; RI(object);`: E2029 Identifier expected but 'OBJECT' found
+- `word resourcestring as a variable`: `resourcestring := 1; RI(resourcestring);`: E2029 Identifier expected but 'RESOURCESTRING' found
+- `word safecall as a variable`: `safecall := 1; RI(safecall);`: E2066 Missing operator or semicolon
+- `word sealed as a variable`: `sealed := 1; RI(sealed);`: E2066 Missing operator or semicolon
+- `word static as a variable`: `static := 1; RI(static);`: E2066 Missing operator or semicolon
+- `word stdcall as a variable`: `stdcall := 1; RI(stdcall);`: E2066 Missing operator or semicolon
+- `word stored as a variable`: `stored := 1; RI(stored);`: E2066 Missing operator or semicolon
+- `word strict as a variable`: `strict := 1; RI(strict);`: E2066 Missing operator or semicolon
+- `word threadvar as a variable`: `threadvar := 1; RI(threadvar);`: E2029 Identifier expected but 'THREADVAR' found
 
 ## ops_arith
 
@@ -1377,6 +1677,53 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `WordBool normalised`: `b := WordBool(256); RB(b); RI(Ord(b)); RI(Word(b));`: Script T,256,256 / T,256,256, Delphi T,65535,65535 / T,65535,65535
 - `LongBool normalised`: `b := LongBool(65536); RB(b); RI(Ord(b)); RI(Integer(b));`: Script T,65536,65536 / T,65536,65536, Delphi T,-1,-1 / T,-1,-1
 
+## ops_const
+
+### Delphi nimmt an, Script lehnt ab (23)
+
+- `expr func`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr Ord`: `RI(C);`: #C:ecSyntaxError@1:11
+- `expr / 0`: `RF(C);`: #C:ecDivideByZero@1:16
+- `expr local const`: `P;`: #C:ecBeginExpected@1:14
+- `expr local shadow`: `RI(C); P;`: #C:ecBeginExpected@1:27
+- `typed Integer`: `RI(C);`: #C:ecIsExpected@1:8
+- `typed string`: `RS(C);`: #C:ecIsExpected@1:8
+- `typed array`: `RI(C[1]);`: #C:ecIsExpected@1:8
+- `typed record`: `RI(C.a);`: #C:ecIsExpected@1:41
+- `expr cast Byte`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast ShortInt`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast Word`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast SmallInt`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast Cardinal`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast Integer`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast Int64`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast UInt64`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `expr cast NativeInt`: `RI(C);`: #C:ecUnknownIdentifier@1:11
+- `real form 1_000`: `RF(1_000);`: #C:ecCommaExpected@2:5
+- `real form 1_000.5`: `RF(1_000.5);`: #C:ecCommaExpected@2:5
+- `real form %101`: `RF(%101);`: #C:ecSyntaxError@2:4
+- `real form &17`: `RF(&17);`: #C:ecSyntaxError@2:4
+
+### Script nimmt an, Delphi lehnt ab (6)
+
+- `expr 60000 * 60000`: `RI(C);`: E2099 Overflow in conversion or arithmetic operation
+- `expr bool + int`: `RI(C);`: E2008 Incompatible types
+- `expr int and bool`: `RI(C);`: E2015 Operator not applicable to this operand type
+- `expr real div`: `RF(C);`: E2015 Operator not applicable to this operand type
+- `real form 1.`: `RF(1.);`: E2029 ')' expected but ']' found
+- `real form 1.e3`: `RF(1.e3);`: E2003 Undeclared identifier: 'e3'
+
+### Wert weicht ab (1)
+
+- `expr real 7 / 2`: `RF(C);`: Script 3 / 3, Delphi 3.5 / 3.5
+
+## ops_float
+
+### Delphi nimmt an, Script lehnt ab (1)
+
+- `Currency frac`: `c := 1.2345; RI(Trunc(c)); RI(Round(c)); RF(Frac(c)); RF(Int(c));`: #C:ecUnknownIdentifier@3:45
+
 ## ops_mix
 
 ### Delphi nimmt an, Script lehnt ab (28)
@@ -1847,6 +2194,35 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `empty is PChar`: `s := ''; RB(s = nil); RS(s);`: Script T, / T,, Delphi F, / F,
 - `empty is PAnsiChar`: `s := ''; RB(s = nil); RS(s);`: Script T, / T,, Delphi F, / F,
 - `empty is PWideChar`: `s := ''; RB(s = nil); RS(s);`: Script T, / T,, Delphi F, / F,
+
+## ops_types
+
+### Delphi nimmt an, Script lehnt ab (18)
+
+- `Byte Inc by`: `a := 7; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:18
+- `Byte Low High`: `RI(Low(Byte)); RI(High(Byte));`: #C:ecTypeMismatch@2:14
+- `ShortInt Inc by`: `a := -3; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:19
+- `ShortInt Low High`: `RI(Low(ShortInt)); RI(High(ShortInt));`: #C:ecTypeMismatch@2:18
+- `Word Inc by`: `a := 300; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:20
+- `Word Low High`: `RI(Low(Word)); RI(High(Word));`: #C:ecTypeMismatch@2:14
+- `SmallInt Inc by`: `a := -300; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:21
+- `SmallInt Low High`: `RI(Low(SmallInt)); RI(High(SmallInt));`: #C:ecTypeMismatch@2:18
+- `Cardinal Inc by`: `a := 100000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:23
+- `Cardinal Low High`: `RI(Low(Cardinal)); RI(High(Cardinal));`: #C:ecTypeMismatch@2:18
+- `Integer Inc by`: `a := -100000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:24
+- `Integer Low High`: `RI(Low(Integer)); RI(High(Integer));`: #C:ecTypeMismatch@2:17
+- `Int64 Inc by`: `a := 5000000000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:27
+- `Int64 Low High`: `RI(Low(Int64)); RI(High(Int64));`: #C:ecTypeMismatch@2:15
+- `UInt64 Inc by`: `a := 5000000000; Inc(a, 2); RU(a); Dec(a, 3); RU(a);`: #C:ecInvalidnumberOfParameters@3:27
+- `UInt64 Low High`: `RU(Low(UInt64)); RU(High(UInt64));`: #C:ecTypeMismatch@2:16
+- `NativeInt Inc by`: `a := -100000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);`: #C:ecInvalidnumberOfParameters@3:24
+- `NativeInt Low High`: `RI(Low(NativeInt)); RI(High(NativeInt));`: #C:ecTypeMismatch@2:19
+
+### Wert weicht ab (3)
+
+- `ByteBool values`: `a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));`: Script T,F,T,1 / T,F,T,1, Delphi T,F,T,255 / T,F,T,255
+- `WordBool values`: `a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));`: Script T,F,T,1 / T,F,T,1, Delphi T,F,T,65535 / T,F,T,65535
+- `LongBool values`: `a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));`: Script T,F,T,1 / T,F,T,1, Delphi T,F,T,-1 / T,F,T,-1
 
 ## ops_variant
 
@@ -2329,7 +2705,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `set to Variant`: `x := [e1]; try a := x; RI(VarType(a)); except RN('err'); end;`: E2010 Incompatible types: 'Variant' and 'TS'
 - `Variant to set`: `a := 1; try x := a; RB(e0 in x); except RN('err'); end;`: E2010 Incompatible types: 'TS' and 'Variant'
 
-### Wert weicht ab (84)
+### Wert weicht ab (72)
 
 - `vv int / neg`: `a := Integer(7); b := Integer(-3); try RV(a / b); except RN('err'); end;`: Script -2 / -2, Delphi -2.33333333333333 / -2.33333333333333
 - `vv int / real`: `a := Integer(7); b := Double(2.5); try RV(a / b); except RN('err'); end;`: Script 3 / 3, Delphi 2.8 / 2.8
@@ -2401,20 +2777,8 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `LongBool xor var`: `x := True; a := 3; try RV(x xor a); except RN('err'); end;`: Script T / T, Delphi -4 / -4
 - `PChar + var`: `x := '12'; a := 3; try RV(x + a); except RN('err'); end;`: Script 15 / 15, Delphi 123 / 123
 - `var + PChar`: `x := '12'; a := 3; try RV(a + x); except RN('err'); end;`: Script 15 / 15, Delphi 312 / 312
-- `var < PChar`: `x := '12'; a := 3; try RB(a < x); except RN('err'); end;`: Script T / T, Delphi F / F
-- `var <= PChar`: `x := '12'; a := 3; try RB(a <= x); except RN('err'); end;`: Script T / T, Delphi F / F
-- `var > PChar`: `x := '12'; a := 3; try RB(a > x); except RN('err'); end;`: Script F / F, Delphi T / T
-- `var >= PChar`: `x := '12'; a := 3; try RB(a >= x); except RN('err'); end;`: Script F / F, Delphi T / T
-- `var < PAnsiChar`: `x := '12'; a := 3; try RB(a < x); except RN('err'); end;`: Script T / T, Delphi F / F
-- `var <= PAnsiChar`: `x := '12'; a := 3; try RB(a <= x); except RN('err'); end;`: Script T / T, Delphi F / F
-- `var > PAnsiChar`: `x := '12'; a := 3; try RB(a > x); except RN('err'); end;`: Script F / F, Delphi T / T
-- `var >= PAnsiChar`: `x := '12'; a := 3; try RB(a >= x); except RN('err'); end;`: Script F / F, Delphi T / T
 - `PWideChar + var`: `x := '12'; a := 3; try RV(x + a); except RN('err'); end;`: Script 15 / 15, Delphi 123 / 123
 - `var + PWideChar`: `x := '12'; a := 3; try RV(a + x); except RN('err'); end;`: Script 15 / 15, Delphi 312 / 312
-- `var < PWideChar`: `x := '12'; a := 3; try RB(a < x); except RN('err'); end;`: Script T / T, Delphi F / F
-- `var <= PWideChar`: `x := '12'; a := 3; try RB(a <= x); except RN('err'); end;`: Script T / T, Delphi F / F
-- `var > PWideChar`: `x := '12'; a := 3; try RB(a > x); except RN('err'); end;`: Script F / F, Delphi T / T
-- `var >= PWideChar`: `x := '12'; a := 3; try RB(a >= x); except RN('err'); end;`: Script F / F, Delphi T / T
 
 ## rtbuiltin
 
@@ -2449,6 +2813,12 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 - `Assigned empty PChar`: `x := ''; RB(Assigned(x));`: Script F / F, Delphi T / T
 - `Assigned empty PAnsiChar`: `x := ''; RB(Assigned(x));`: Script F / F, Delphi T / T
+
+## rtops
+
+### Delphi nimmt an, Script lehnt ab (1)
+
+- `function result by name`: `RI(F);`: #C:ecIdentifierExpected@3:5
 
 ## smoke
 

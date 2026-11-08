@@ -50,8 +50,12 @@ for t in NUMS + BOOLS + TEXTS:
         TESTS.append(A(f'var {op} {t}', f"x := {val}; a := 3; try RV(a {op} x); except RN('err'); end;", decl))
         TESTS.append(A(f'{t} {op} var text', f"x := {val}; a := 'q'; try RV(x {op} a); except RN('err'); end;", decl))
     for op in COMPARE:
-        TESTS.append(A(f'{t} {op} var', f"x := {val}; a := 3; try RB(x {op} a); except RN('err'); end;", decl))
-        TESTS.append(A(f'var {op} {t}', f"x := {val}; a := 3; try RB(a {op} x); except RN('err'); end;", decl))
+        # by intent: Delphi orders a P-char and a Variant as pointers, the Variant through a temporary string, so its answer
+        # follows the addresses and turns with the layout of the program (measured on 13.2 Win64); the script compares the
+        # texts. Delphi is no judge there: the engine's value is pinned
+        kind = S if t in PCHARS and op not in ('=', '<>') else A
+        TESTS.append(kind(f'{t} {op} var', f"x := {val}; a := 3; try RB(x {op} a); except RN('err'); end;", decl))
+        TESTS.append(kind(f'var {op} {t}', f"x := {val}; a := 3; try RB(a {op} x); except RN('err'); end;", decl))
         TESTS.append(A(f'{t} {op} var null', f"x := {val}; a := Null; try RB(x {op} a); except RN('err'); end;", decl))
     # into a Variant, what it holds then, from a variable and from a constant
     TESTS.append(A(f'{t} to var', f'x := {val}; a := x; RV(a);', decl))

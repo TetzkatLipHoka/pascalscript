@@ -43,7 +43,7 @@ TESTS = [
     A('interface to object', 'i := nil; o := i;', 'var i: IUnknown; o: TObject;'),
     A('interface in Variant', 'i := nil; v := i; RI(VarType(v));', 'var i: IUnknown; v: Variant;'),
     A('interface from Variant', 'v := Unassigned; i := v; RB(i = nil);', 'var i: IUnknown; v: Variant;'),
-    A('dispatch from Variant', 'v := Unassigned; i := v; RB(i = nil);', 'var i: IDispatch; v: Variant;'),
+    A('dispatch from Variant', 'v := Unassigned; i := v; RB(i = nil);', 'var i: IDispatch; v: Variant;', guard='MSWINDOWS'),  # IDispatch is Windows'
     A('interface to dispatch nil', 'i := nil; d := i as IDispatch;', 'var i: IUnknown; d: IDispatch;'),
     A('interface order', 'i := nil; j := nil; RB(i < j);', 'var i, j: IUnknown;'),
     A('interface compare nil object', 'i := nil; o := nil; RB(i = o);', 'var i: IUnknown; o: TObject;'),

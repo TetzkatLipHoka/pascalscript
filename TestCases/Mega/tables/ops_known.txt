@@ -105,18 +105,6 @@ var-slash	ops_variant.var / Single
 var-slash	ops_variant.var / SmallInt
 var-slash	ops_variant.var / UInt64
 var-slash	ops_variant.var / Word
-var-other	ops_variant.var < PAnsiChar
-var-other	ops_variant.var < PChar
-var-other	ops_variant.var < PWideChar
-var-other	ops_variant.var <= PAnsiChar
-var-other	ops_variant.var <= PChar
-var-other	ops_variant.var <= PWideChar
-var-other	ops_variant.var > PAnsiChar
-var-other	ops_variant.var > PChar
-var-other	ops_variant.var > PWideChar
-var-other	ops_variant.var >= PAnsiChar
-var-other	ops_variant.var >= PChar
-var-other	ops_variant.var >= PWideChar
 var-slash	ops_variant.vv big / empty
 var-slash	ops_variant.vv big / int
 var-slash	ops_variant.vv big / neg

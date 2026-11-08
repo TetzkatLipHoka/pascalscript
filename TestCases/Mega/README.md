@@ -7,14 +7,14 @@ Every path of the engine, table by table. It complements the older programs in `
 Build `MegaSuite.dpr` like any console program, with the library and this folder in the unit path, and on Unicode Delphi with `-DPS_NATIVESTRINGS`. It needs no arguments, prints what fails and a last line `Total: ...`, and its exit code is 0 when nothing failed.
 
 ```bash
-fpc -Mdelphi -Fu../.. -Fi../.. -dPS_NATIVESTRINGS MegaSuite.dpr && ./MegaSuite
+fpc -Mdelphi -Aas -Fu../.. -Fi../.. -dPS_NATIVESTRINGS MegaSuite.dpr && ./MegaSuite
 ```
 
 ```bash
 python ../tools/megarun.py ./MegaSuite -strict
 ```
 
-`megarun.py` restarts behind a crash or a hang, so that one costs a single test. On Linux or ARM this is all that is needed. A line there that differs from Windows is the point of running it.
+`megarun.py` restarts behind a crash or a hang, so that one costs a single test. On Linux or ARM this is all that is needed. `-Aas` has GNU as write the object: the suite's has some 129000 sections, more than the internal writer of Free Pascal 3.2.2 can count (internal error 2012101204). `TestCases/tools/linux_subset.sh` builds and runs it there, or some sections of it. A line there that differs from Windows is the point of running it.
 
 | Switch | Effect |
 |---|---|
@@ -96,7 +96,7 @@ The expected values are measured; these tools measure them again after a change 
 | Tool | Writes | Time here |
 |---|---|---|
 | `tools/gen_mega.py <table>` | `gen_<table>.inc`, wants from Delphi 13.2; `conformance.md` | 2 min and up |
-| `tools/remeasure_calls.py <workdir> <out> [jobs]` | what the call matrix knows on which compiler: `gen_mega_calls_known.txt`, `calls_known.inc`, `sec_calls_gen*.inc`. A failure with no rule in `WHY` is printed, and has to be looked at | 5 min |
+| `tools/remeasure_calls.py <workdir> <out> [jobs]` | what the call matrix knows on which compiler: `gen_mega_calls_known.txt`, `calls_known.inc`, `sec_calls_gen*.inc`; `lx64`, Free Pascal on Linux x86_64, is built and run in WSL from the matrix's sections alone. A failure with no rule in `WHY` is printed, and has to be looked at | 35 min |
 | `tools/libs_survey.py <matrix out> [configs] [tables]` | what the library tables know per compiler: `libs_known.py`, `libs_groups.inc`; then `gen_mega.py` on `libs_*`. `configs` and `tables` are lists with commas (`D2009,fpc`, `libs_sysutils,libs_dateutils`): only those are measured again, the rest is kept | 36 min for all |
 | `tools/gen_hostvcl.py` | `sec_hostvcl.inc`, `sec_hostdb.inc`, with the native oracle in the same process | 1 min |
 | `tools/matrix.py <workdir> <out> [filter] [program]` | every program on every installed compiler; one filter (`D7`, `13.2/dcc64`, ...) per call, several calls can run at once | 12 min for all, 8 at once |
@@ -113,7 +113,7 @@ Each run of `matrix.py` leaves its whole output beside the program, `<program>.o
 - **FPC Win64 links about 8192 routines with unwind data** and then loses a symbol. `MEGA_MERGE` in `gen_all.inc` makes four generated procedures one there, and the call matrix is smaller on that target.
 - **Records with managed fields by value under cdecl, stdcall and safecall:** Delphi 7 and 2009 have the routine copy what lies on the stack, 13.2 has the caller copy it and the routine free it (measured, `Delphi_Eigenheiten.md`); the call layers pass a pointer, which only a `const` parameter takes. `HAZARD` in `gen_mega_calls.py` keeps those calls out on Win32; they would disturb the tests after them. A `const` record or Variant goes by reference since bytecode build 24, as Delphi passes it.
 - **Delphi 7 and `x, y: Extended`:** in one list Delphi 7 lays out Extended fields without the gap it leaves between `x: Extended; y: Extended`, which the run time gives every record (bytecode build 24 aligns a record as the host's compiler does, a packed one not). No test declares such a list natively.
-- **Non-Windows:** nothing here runs on Linux or ARM. The suite builds with FPC and explains itself; run it there with `megarun.py`, and the known lists will show what differs.
+- **Non-Windows:** Linux x86_64 with Free Pascal 3.2.2 runs in WSL: the call matrix as its configuration `lx64`, the whole suite with `linux_subset.sh`, the libraries in `libs_survey.py` as `fpc-lx64`. What the platform answers otherwise is written as such: a line break of LF, `{$IF SizeOf(Extended) = 8}` where Win32 and Win64 differ in the floating point model (Linux has the 80-bit Extended of Win32), `unix=` for a value of the platform, a guard `MSWINDOWS` for IDispatch; the format settings are pinned there to those of the German Windows the oracle runs on (`MegaSink.pas`). ARM is not built.
 
 ## Coverage
 

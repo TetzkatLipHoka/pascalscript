@@ -169,15 +169,20 @@ begin
   begin
     Randomize;
     n := Random(MaxInt);
+    {$IFDEF UNIX}
+    GLibTempDir := GetTempDir(False) + 'megalib' + IntToStr(n) + PathDelim; { TEMP is Windows' }
+    {$ELSE}
     GLibTempDir := IncludeTrailingPathDelimiter(SysUtils.GetEnvironmentVariable('TEMP')) + 'megalib' + IntToStr(n) + PathDelim;
+    {$ENDIF}
     ForceDirectories(GLibTempDir);
   end;
   Result := GLibTempDir;
 end;
 
+{ a name below the temp folder; a backslash in it is the path delimiter there too }
 function LibTemp(const Name: string): string;
 begin
-  Result := LibTempDir + Name;
+  Result := LibTempDir + {$IFDEF UNIX}StringReplace(Name, '\', PathDelim, [rfReplaceAll]){$ELSE}Name{$ENDIF};
 end;
 
 { removes the files named here and the folder; what a failed test left behind goes with the temp folder's next cleanup }

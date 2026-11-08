@@ -4458,7 +4458,9 @@ begin
   GRtBT := btAnsiChar;
   P('older text of an AnsiChar', RtOldTextRun, '''a''');
   P('older text of a pointer', RtOldPointerRun, '9');
-  P('text of objects', RtObjTextRun, 'cap,Class = new,tit,Class = tit,txt,Class = new,,,,Class = new\13\10,,,new\13\10,Class = new\13\10,new\13\10,Class = new\13\10,TObject,Class = TObject' +
+  { a line break of the platform }
+  P('text of objects', RtObjTextRun, {$IFDEF MSWINDOWS}'cap,Class = new,tit,Class = tit,txt,Class = new,,,,Class = new\13\10,,,new\13\10,Class = new\13\10,new\13\10,Class = new\13\10,TObject,Class = TObject'{$ELSE}
+    'cap,Class = new,tit,Class = tit,txt,Class = new,,,,Class = new\10,,,new\10,Class = new\10,new\10,Class = new\10,TObject,Class = TObject'{$ENDIF} +
     ',TRtBadCap,Class = TRtBadCap,nil,Class = nil');
   {$IFDEF UNICODE}
   P('text of a Variant of the native string', RtNativeVarTextRun, '''s''''s'' | Variant (UnicodeString) = ''s''''s'' | s''s | Variant (UnicodeString) = s''s | ''s''''s''');

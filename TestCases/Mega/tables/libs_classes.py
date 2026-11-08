@@ -61,7 +61,7 @@ T('TStrings.AddObject', "o := sl; RI(sl.AddObject('a', o)); RB(sl.Objects[0] = s
 T('TStrings.IndexOfObject', "o := sl; sl.AddObject('a', nil); sl.AddObject('b', o); RI(sl.IndexOfObject(o)); RI(sl.IndexOfObject(nil));")
 T('TStrings.InsertObject', "sl.Add('a'); o := sl; sl.InsertObject(0, 'z', o); RS(sl[0]); RB(sl.Objects[0] = sl);\n" + X("sl.InsertObject(9, 'q', nil)"))
 T('TStrings.typed var', "st := sl; st.Add('a'); RI(st.Count); RS(st[0]); RB(st = sl);")
-T('TStrings.SaveToFile', "sl.Add('a'); sl.Add('b'); s := LibTemp('sl.txt'); sl.SaveToFile(s); sl.Clear; sl.LoadFromFile(s); RI(sl.Count); RS(sl[1]); DeleteFile(s);\n" + X("sl.LoadFromFile(LibTemp('none.txt'))") + X("sl.SaveToFile('C:\\nonexistent_megalib\\x.txt')") + "\nLibTempDel;")
+T('TStrings.SaveToFile', "sl.Add('a'); sl.Add('b'); s := LibTemp('sl.txt'); sl.SaveToFile(s); sl.Clear; sl.LoadFromFile(s); RI(sl.Count); RS(sl[1]); DeleteFile(s);\n" + X("sl.LoadFromFile(LibTemp('none.txt'))") + X("sl.SaveToFile(LibTemp('nonexistent_megalib\\x.txt'))") + "\nLibTempDel;")
 T('TStrings.SaveToStream', "sl.Add('a'); sl.Add('b'); ms := TMemoryStream.Create; sl.SaveToStream(ms); RI(ms.Size); ms.Position := 0; sl.Clear; sl.LoadFromStream(ms); RI(sl.Count); RS(sl[1]); ms.Position := ms.Size; sl.LoadFromStream(ms); RI(sl.Count); ms.Free;")
 T('TStrings.Assign', "sl.Add('a'); sl2 := TStringList.Create; sl2.Assign(sl); RI(sl2.Count); RS(sl2[0]); sl2.Clear; sl.Assign(sl2); RI(sl.Count); sl2.Free;\n" + X('sl.Assign(nil)'))
 
@@ -89,7 +89,7 @@ TESTS.append(N('TMemoryStream.SaveToFile', "m := TMemoryStream.Create; m.Size :=
 TESTS.append(N('TStream.CopyFrom', 'm := TMemoryStream.Create; m2 := TMemoryStream.Create; m.Size := 7; m.Position := 2; k := 3; RI(m2.CopyFrom(m, k)); RI(m2.Size); RI(m.Position); k := 0; RI(m2.CopyFrom(m, k)); RI(m2.Size); m.Position := 6; k := 9;\n' + X('m2.CopyFrom(m, k)') + '\nm.Free; m2.Free;', MS))
 TESTS.append(N('TStringStream.Create', "ss := TStringStream.Create('abc'); RI(ss.Size); RI(ss.Position); ss.Free; ss := TStringStream.Create(''); RI(ss.Size); ss.Free;", MS))
 TESTS.append(N('TFileStream.Create', "f := LibTemp('f.bin'); fs := TFileStream.Create(f, fmCreate); RI(fs.Size); fs.Size := 5; RI(fs.Size); RI(fs.Position); fs.Position := 3; RI(fs.Position); fs.Free;\n"
-               "fs := TFileStream.Create(f, fmOpenRead or fmShareDenyNone); RI(fs.Size); RB(fs.Handle <> 0); fs.Free; DeleteFile(f);\n" + X("fs := TFileStream.Create(LibTemp('none.bin'), fmOpenRead)") + X("fs := TFileStream.Create('C:\\nonexistent_megalib\\x.bin', fmCreate)") + "\nLibTempDel;", MS))
+               "fs := TFileStream.Create(f, fmOpenRead or fmShareDenyNone); RI(fs.Size); RB(fs.Handle <> 0); fs.Free; DeleteFile(f);\n" + X("fs := TFileStream.Create(LibTemp('none.bin'), fmOpenRead)") + X("fs := TFileStream.Create(LibTemp('nonexistent_megalib\\x.bin'), fmCreate)") + "\nLibTempDel;", MS))
 TESTS.append(N('THandleStream.Create', "f := LibTemp('h.bin'); fs := TFileStream.Create(f, fmCreate); fs.Size := 4; hs := THandleStream.Create(fs.Handle); RI(hs.Size); RB(hs.Handle = fs.Handle); hs.Position := 2; RI(fs.Position); hs.Free; fs.Free; DeleteFile(f); LibTempDel;", MS))
 TESTS.append(N('TResourceStream.none', "try r := TResourceStream.Create(0, 'NONE_MEGALIB', 'RCDATA'); RN('no exc'); r.Free; except RN('exc'); end;\n"
                "try r := TResourceStream.CreateFromID(0, 32000, 'RCDATA'); RN('no exc'); r.Free; except RN('exc'); end;", 'var r: TResourceStream;'))

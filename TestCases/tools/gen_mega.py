@@ -179,11 +179,27 @@ def script_text(t):
     return (t.decl + '\n' if t.decl else '') + 'begin\n' + t.body + '\nend.'
 
 
-def variant(a, b):
-    """The Pascal expression of an expected value that may differ between Win32 and Win64."""
+# a test of the x87: where Win32 and Win64 differ in it, the size of Extended decides, for Linux x86_64 computes an
+# Extended, a Currency and a real literal on the x87 as Win32 does, a Double and a Single in SSE as Win64
+X87 = re.compile(r'Extended|Currency|\d[eE][+-]?\d|\d\.\d|SetExceptionMask')
+SSE = re.compile(r'Double|Single|NativeInt')
+
+
+def variant(a, b, x87=False, unix=None, lb=False):
+    """The Pascal expression of an expected value that may differ between Win32 and Win64, and outside Windows. lb: its
+    line breaks are the platform's, as a library writes them; a literal #13#10 stays what it is"""
     if a == b:
-        return pas_str(a)
-    return '{$IFDEF CPUX64}' + pas_str(b) + '{$ELSE}' + pas_str(a) + '{$ENDIF}'
+        e = pas_str(a)
+    elif x87:
+        e = '{$IF SizeOf(Extended) = 8}' + pas_str(b) + '{$ELSE}' + pas_str(a) + '{$IFEND}'
+    else:
+        e = '{$IFDEF CPUX64}' + pas_str(b) + '{$ELSE}' + pas_str(a) + '{$ENDIF}'
+    if unix is None and lb and (r'\0D\0A' in a or r'\0D\0A' in b):
+        # a line break of Windows, a bare line feed elsewhere
+        unix = b.replace(r'\0D\0A', r'\0A') if a == b or not x87 else a.replace(r'\0D\0A', r'\0A')
+    if unix is not None:
+        e = '{$IFDEF MSWINDOWS}' + e + '{$ELSE}' + pas_str(unix) + '{$ENDIF}'
+    return e
 
 
 def write_table(name, mod, tests):
@@ -226,7 +242,8 @@ def write_table(name, mod, tests):
                 if getattr(t, 'known_if', None):  # known only where the compiler has that define
                     call = '{$IFDEF ' + t.known_if + '}' + call + '{$ENDIF} '
             fn = 'M' if t.kind == 'H' else 'T'
-            call += f'{fn}({pas_str(t.name)}, {pas_str(script_text(t))}, {variant(t.want32, t.want64)});'
+            x87 = bool(X87.search(script_text(t))) and not SSE.search(script_text(t))
+            call += f'{fn}({pas_str(t.name)}, {pas_str(script_text(t))}, {variant(t.want32, t.want64, x87, getattr(t, "unix", None), sec.startswith("libs_"))});'
             out.append(wrap_guard(t, '  ' + call))
         out.append('end;')
     out.append(f'procedure GenSec_{name};')

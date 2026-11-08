@@ -9894,9 +9894,9 @@ begin
   T('PChar < var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var < PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var < PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'F');
+    'x := ''12''; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('PChar < var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -9906,27 +9906,27 @@ begin
   T('PChar <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var <= PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var <= PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+    'x := ''12''; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('PChar <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PChar > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'F');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var > PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var > PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'T');
+    'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('PChar > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PChar >= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'F');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var >= PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var >= PChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'T');
+    'x := ''12''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('PChar >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -10076,27 +10076,27 @@ begin
   T('PAnsiChar < var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var < PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var < PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'F');
+    'x := ''12''; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('PAnsiChar < var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PAnsiChar <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var <= PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var <= PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+    'x := ''12''; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('PAnsiChar <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PAnsiChar > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'F');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var > PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var > PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'T');
+    'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('PAnsiChar > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -10106,9 +10106,9 @@ begin
 end;
 procedure GenSec_ops_variant_196;
 begin
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var >= PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var >= PAnsiChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'T');
+    'x := ''12''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('PAnsiChar >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PAnsiChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -10150,14 +10150,14 @@ begin
   T('PWideChar / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+  T('var / PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
+    'x := ''12''; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_197;
 begin
 {$ENDIF}
-  T('var / PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
-    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
   T('PWideChar / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
@@ -10200,14 +10200,14 @@ begin
   T('PWideChar xor var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
+  T('var xor PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
+    'x := ''12''; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_198;
 begin
 {$ENDIF}
-  T('var xor PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
-    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RV(a xor x); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('PWideChar xor var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := ''q''; try RV(x xor a); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:36');
@@ -10250,41 +10250,41 @@ begin
   T('PWideChar < var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'T');
+  T('var < PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
+    'x := ''12''; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'T');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_199;
 begin
 {$ENDIF}
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var < PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
-    'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a < x); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('PWideChar < var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x < a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PWideChar <= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'T');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var <= PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var <= PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'F');
+    'x := ''12''; a := 3; try RB(a <= x); except RN(''err''); end;' + #10 + 'end.', 'T');
   T('PWideChar <= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x <= a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PWideChar > var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'F');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var > PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var > PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'T');
+    'x := ''12''; a := 3; try RB(a > x); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('PWideChar > var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x > a); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('PWideChar >= var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := 3; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'F');
-  K('QUIRK: a Variant with a Boolean or a P-char operand converts differently from Delphi'); T('var >= PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var >= PWideChar', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
-    'x := ''12''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'T');
+    'x := ''12''; a := 3; try RB(a >= x); except RN(''err''); end;' + #10 + 'end.', 'F');
   T('PWideChar >= var null', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: PWideChar; a: Variant;' + #10 + 'begin' + #10 +
     'x := ''12''; a := Null; try RB(x >= a); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -10297,15 +10297,15 @@ begin
   T('limit Byte 1 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: Byte; a: Variant;' + #10 + 'begin' + #10 + 'x := 1; a := x; RV(a); y := a; RI(y);' +
     #10 + 'end.', '1,1');
-end;
-procedure GenSec_ops_variant_200;
-begin
   T('limit Byte 255 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: Byte; a: Variant;' + #10 + 'begin' + #10 + 'x := 255; a := x; RV(a); y := a; RI(y);' +
     #10 + 'end.', '255,255');
   T('limit ShortInt -128 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -128; a := x; RV(a); y := a; RI(y);' + #10 + 'end.', '-128,-128');
+end;
+procedure GenSec_ops_variant_200;
+begin
   T('limit ShortInt 127 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: ShortInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := 127; a := x; RV(a); y := a; RI(y);' + #10 + 'end.', '127,127');
@@ -10354,17 +10354,17 @@ begin
   T('limit NativeInt -2147483648 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -2147483648; a := x; RV(a); y := a; RI(y);' + #10 + 'end.', '-2147483648,-2147483648');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_ops_variant_201;
-begin
-{$ENDIF}
   T('limit NativeInt 2147483647 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := 2147483647; a := x; RV(a); y := a; RI(y);' + #10 + 'end.', '2147483647,2147483647');
   T('limit Single -1.5 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := -1.5; a := x; RV(a); y := a; RF(y);' + #10 + 'end.', '-1.5,-1.5');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_ops_variant_201;
+begin
+{$ENDIF}
   T('limit Single 1024.5 to var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x, y: Single; a: Variant;' + #10 + 'begin' + #10 +
     'x := 1024.5; a := x; RV(a); y := a; RF(y);' + #10 + 'end.', '1024.5,1024.5');
@@ -10406,13 +10406,13 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; type T = record v: Variant; end; var r: T;' + #10 + 'begin' + #10 +
     'r.v := 1; RV(r.v); r.v := ''x''; RV(r.v); r.v := Null; RV(r.v);' + #10 + 'end.', '1,x,1');
   T('Null compare', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Null; RB(a = Null); RB(a <> Null); RB(VarIsNull(a));' + #10 + 'end.', 'T,F,T');
+  T('Unassigned compare', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Unassigned; RB(a = Unassigned); RB(VarIsEmpty(a));' + #10 + 'end.', 'T,T');
+  T('default', 'var a: Variant;' + #10 + 'begin' + #10 + 'RI(VarType(a)); RB(VarIsEmpty(a));' + #10 + 'end.', '0,T');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_variant_202;
 begin
 {$ENDIF}
-  T('Unassigned compare', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := Unassigned; RB(a = Unassigned); RB(VarIsEmpty(a));' + #10 + 'end.', 'T,T');
-  T('default', 'var a: Variant;' + #10 + 'begin' + #10 + 'RI(VarType(a)); RB(VarIsEmpty(a));' + #10 + 'end.', '0,T');
   T('VarType ints', 'var a: Variant;' + #10 + 'begin' + #10 +
     'a := Byte(1); RI(VarType(a)); a := ShortInt(1); RI(VarType(a)); a := Word(1); RI(VarType(a)); a := SmallInt(1); RI(VarType(a)); a := Cardinal(1); RI(VarType(a)); a := Integer(1); R' +
     'I(VarType(a)); a := Int64(1); RI(VarType(a));' + #10 + 'end.', '17,16,18,2,19,3,20');

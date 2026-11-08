@@ -174,8 +174,9 @@ n('Pos ansi in wide', "a := 'c'; w := 'abc'; RI(Pos(a, w));", 'var a: AnsiString
 n('Pos char code past 255', "w := 'a' + #$20AC + 'b'; RI(Pos(#$20AC, w));", 'var w: WideString;')
 n('UpperCase leaves non-ASCII in string', "x := 'a' + #228; RS(UpperCase(x));", 'var x: string;')
 n('LowerCase leaves non-ASCII in string', "x := 'A' + #196; RS(LowerCase(x));", 'var x: string;')
-n('AnsiUpperCase', "x := 'a' + #228 + 'b'; RS(AnsiUpperCase(x));", 'var x: string;')
-n('AnsiLowerCase', "x := 'A' + #196 + 'B'; RS(AnsiLowerCase(x));", 'var x: string;')
+# where the ANSI code page is UTF-8 (Linux) the byte of an umlaut is no character: it stays, as in a native program there
+n('AnsiUpperCase', "x := 'a' + #228 + 'b'; RS(AnsiUpperCase(x));", 'var x: string;', unix='A\E4B')
+n('AnsiLowerCase', "x := 'A' + #196 + 'B'; RS(AnsiLowerCase(x));", 'var x: string;', unix='a\C4b')
 n('AnsiUpperCase empty', "RS(AnsiUpperCase(''));")
 n('AnsiLowerCase empty', "RS(AnsiLowerCase(''));")
 n('Delete of a record field', "r.s := 'abc'; Delete(r.s, 1, 1); RS(r.s);", 'var r: record s: string; end;')

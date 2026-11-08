@@ -877,8 +877,8 @@ begin
   T('Pos char code past 255', 'var w: WideString;' + #10 + 'begin' + #10 + 'w := ''a'' + #$20AC + ''b''; RI(Pos(#$20AC, w));' + #10 + 'end.', '2');
   T('UpperCase leaves non-ASCII in string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''a'' + #228; RS(UpperCase(x));' + #10 + 'end.', 'A\E4');
   T('LowerCase leaves non-ASCII in string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''A'' + #196; RS(LowerCase(x));' + #10 + 'end.', 'a\C4');
-  T('AnsiUpperCase', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''a'' + #228 + ''b''; RS(AnsiUpperCase(x));' + #10 + 'end.', 'A\C4B');
-  T('AnsiLowerCase', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''A'' + #196 + ''B''; RS(AnsiLowerCase(x));' + #10 + 'end.', 'a\E4b');
+  T('AnsiUpperCase', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''a'' + #228 + ''b''; RS(AnsiUpperCase(x));' + #10 + 'end.', {$IFDEF MSWINDOWS}'A\C4B'{$ELSE}'A\E4B'{$ENDIF});
+  T('AnsiLowerCase', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''A'' + #196 + ''B''; RS(AnsiLowerCase(x));' + #10 + 'end.', {$IFDEF MSWINDOWS}'a\E4b'{$ELSE}'a\C4b'{$ENDIF});
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_21;
@@ -1376,7 +1376,7 @@ begin
   T('SizeOf UInt64 variable', 'var x: UInt64;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
   T('SizeOf Single variable', 'var x: Single;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
   T('SizeOf Double variable', 'var x: Double;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
-  T('SizeOf Extended variable', 'var x: Extended;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', {$IFDEF CPUX64}'8'{$ELSE}'10'{$ENDIF});
+  T('SizeOf Extended variable', 'var x: Extended;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'8'{$ELSE}'10'{$IFEND});
   T('SizeOf Currency variable', 'var x: Currency;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
   T('SizeOf Boolean variable', 'var x: Boolean;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '1');
 {$IFDEF UNICODE}

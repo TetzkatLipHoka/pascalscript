@@ -45,7 +45,9 @@ begin
   T('interface to object', 'var i: IUnknown; o: TObject;' + #10 + 'begin' + #10 + 'i := nil; o := i;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('interface in Variant', 'var i: IUnknown; v: Variant;' + #10 + 'begin' + #10 + 'i := nil; v := i; RI(VarType(v));' + #10 + 'end.', '13');
   T('interface from Variant', 'var i: IUnknown; v: Variant;' + #10 + 'begin' + #10 + 'v := Unassigned; i := v; RB(i = nil);' + #10 + 'end.', 'T');
+{$IFDEF MSWINDOWS}
   T('dispatch from Variant', 'var i: IDispatch; v: Variant;' + #10 + 'begin' + #10 + 'v := Unassigned; i := v; RB(i = nil);' + #10 + 'end.', 'T');
+{$ENDIF}
   K('BUG: as on a nil interface raises erTypeMismatch, Delphi gives nil'); T('interface to dispatch nil', 'var i: IUnknown; d: IDispatch;' + #10 + 'begin' + #10 + 'i := nil; d := i as IDispatch;' + #10 + 'end.', '');
   T('interface order', 'var i, j: IUnknown;' + #10 + 'begin' + #10 + 'i := nil; j := nil; RB(i < j);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('interface compare nil object', 'var i: IUnknown; o: TObject;' + #10 + 'begin' + #10 + 'i := nil; o := nil; RB(i = o);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');

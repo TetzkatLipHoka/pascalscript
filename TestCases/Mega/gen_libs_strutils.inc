@@ -156,7 +156,7 @@ begin
     'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.AnsiEndsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''World'';' + #10 + 'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
@@ -232,7 +232,7 @@ begin
 end;
 procedure GenSec_libs_strutils_4;
 begin
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.StuffString', 'var p0: string; p1: Cardinal; p2: Cardinal; p3: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 1; p3 := ''hello'';' + #10 +
     'try res := StuffString(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0; p3 := '''';' + #10 +
     'try res := StuffString(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 3; p2 := 3; p3 := ''World'';' + #10 +
@@ -312,7 +312,7 @@ begin
     'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := 1;' + #10 + 'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := 1;' + #10 +
     'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,0,0,0,0,1');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.RandomFrom', 'var a: array of string; s: string;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := ''x''; a[1] := ''y''; s := RandomFrom(a); RB((s = ''x'') or (s = ''y''));' + #10 +
     'try SetLength(a, 0); s := RandomFrom(a); RN(''none''); except RN(''exc''); end;' + #10 + 'end.', 'T,exc');
 {$ENDIF}

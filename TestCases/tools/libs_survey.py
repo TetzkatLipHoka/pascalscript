@@ -41,8 +41,10 @@ for v, d in [('10', 'VER300'), ('10.1', 'VER310'), ('10.2', 'VER320'), ('10.3', 
 CONFIGS['12.3/dcc32/classic'] = ('12.3_dcc32_c_MegaSuite', 'defined(VER360) and not defined(CPUX64) and defined(PS_USECLASSICINVOKE)')
 CONFIGS['12.3/dcc64/classic'] = ('12.3_dcc64_c_MegaSuite', 'defined(VER360) and defined(CPUX64) and defined(PS_USECLASSICINVOKE)')
 CONFIGS['fpc-w32'] = ('fpc-w32_MegaSuite', 'defined(FPC) and not defined(CPUX86_64)')
-CONFIGS['fpc-w64'] = ('fpc-w64_MegaSuite', 'defined(FPC) and defined(CPUX86_64)')
-DIRTY = {'13.2/dcc32', '13.2/dcc64', 'D2009', 'fpc-w32'}
+CONFIGS['fpc-w64'] = ('fpc-w64_MegaSuite', 'defined(FPC) and defined(CPUX86_64) and defined(MSWINDOWS)')
+# Free Pascal on Linux x86_64, in WSL: <out>/fpc-lx64_MegaSuite/MegaSuite, built by linux_subset.sh with that folder as its out
+CONFIGS['fpc-lx64'] = ('fpc-lx64_MegaSuite', 'defined(FPC) and defined(CPUX86_64) and defined(UNIX)')
+DIRTY = {'13.2/dcc32', '13.2/dcc64', 'D2009', 'fpc-w32', 'fpc-lx64'}
 RTLS = ['7', '2009', '10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2']
 
 # test id (regex) -> why it fails, when the cause is not the overload rule below
@@ -146,6 +148,10 @@ def native_values(cfg, out, tids, tests):
     if cfg == 'D7' or cfg == 'D2009':
         lib = f'C:/Delphi/{cfg[1:]}/lib'
         cmd = [f'C:/Delphi/{cfg[1:]}/bin/dcc32.exe', '-B', '-Q', '-U' + lib, '-I' + lib, 'Native.dpr']
+    elif cfg == 'fpc-lx64':
+        uses = 'cwstring, ' + uses
+        cmd = wsl('FPC=~/fpc/bin/fpc; U=$(dirname $(dirname $FPC))/lib/fpc/$($FPC -iV)/units/$($FPC -iTP)-$($FPC -iTO); '
+                  '$FPC -n -Fu"$U/*" -Mdelphi -Sh Native.dpr', d)
     elif cfg.startswith('fpc'):
         cmd = ['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', '-Sh', 'Native.dpr'] + (['-Twin64', '-Px86_64'] if '64' in cfg else [])
     else:
@@ -172,7 +178,7 @@ def native_values(cfg, out, tids, tests):
         lines.extend(f'  Go({i}, N{i});' for i, _t, _tid in live)
         lines.append('end.')
         open(os.path.join(d, 'Native.dpr'), 'w', encoding='latin1', errors='replace', newline='\r\n').write('\n'.join(lines) + '\n')
-        exe = os.path.join(d, 'Native.exe')
+        exe = os.path.join(d, 'Native' if cfg == 'fpc-lx64' else 'Native.exe')
         if os.path.exists(exe):
             os.remove(exe)
         p = subprocess.run(cmd, cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
@@ -193,7 +199,8 @@ def native_values(cfg, out, tids, tests):
     res = {}
     # ponytail: what stands behind a crash stays unmeasured, its test then counts as not explained; run tests apart if that happens
     try:
-        q = subprocess.run([exe], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, timeout=120)
+        q = subprocess.run(wsl('./Native', d) if cfg == 'fpc-lx64' else [exe], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, timeout=120)
         text = q.stdout.decode('latin1', 'replace')
     except subprocess.TimeoutExpired as e:
         text = (e.stdout or b'').decode('latin1', 'replace')
@@ -205,11 +212,25 @@ def native_values(cfg, out, tids, tests):
     return res
 
 
+def wsl_path(p):
+    p = os.path.abspath(p)
+    return '/mnt/' + p[0].lower() + p[2:].replace(os.sep, '/')
+
+
+def wsl(cmd, cwd):
+    """A command line of bash in WSL, in the folder cwd of Windows."""
+    return ['wsl', '-e', 'bash', '-lc', f'cd "{wsl_path(cwd)}" && ' + cmd]
+
+
 def run(exe, args, dump):
     if os.path.exists(dump):
         os.remove(dump)
     cwd = os.path.dirname(exe)
-    p = subprocess.run([sys.executable, os.path.join(HERE, 'megarun.py'), exe, '-dump', dump] + args, cwd=cwd, stdout=subprocess.PIPE,
+    if exe.endswith('.exe'):
+        cmd = [sys.executable, os.path.join(HERE, 'megarun.py'), exe, '-dump', dump] + args
+    else:  # Linux
+        cmd = wsl(f'python3 "{wsl_path(os.path.join(HERE, "megarun.py"))}" ./MegaSuite -dump "{wsl_path(dump)}" ' + ' '.join(args), cwd)
+    p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     o = p.stdout.decode('latin1', 'replace')
     with open(dump.replace('libs_dump', 'libs_run'), 'w', encoding='latin1', errors='replace') as f:
@@ -260,7 +281,7 @@ def main():
     for cfg, (folder, _) in CONFIGS.items():
         if flts and not any(x in cfg for x in flts):
             continue
-        exe = os.path.join(out, folder, 'MegaSuite.exe')
+        exe = os.path.join(out, folder, 'MegaSuite' if cfg == 'fpc-lx64' else 'MegaSuite.exe')
         if not os.path.exists(exe):
             print(f'{cfg:22} no program')
             continue

@@ -2730,7 +2730,7 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-  T('expr real past', 'const C = 1e308 * 1e308;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IFDEF CPUX64}'INF'{$ELSE}'1E616'{$ENDIF});
+  T('expr real past', 'const C = 1e308 * 1e308;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'INF'{$ELSE}'1E616'{$IFEND});
   T('expr used in bound', 'const C = 2; D = C + 1; var d: array[C..D] of Integer;' + #10 + 'begin' + #10 + 'RI(High(d)); RI(Low(d));' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:29');
   T('expr used as index', 'const C = 1; var d: array[0..2] of Integer;' + #10 + 'begin' + #10 + 'd[C] := 5; RI(d[C]);' + #10 + 'end.', '5');
   T('expr used as arg', 'const C = 5; function F(x: Integer): Integer; begin Result := x * 2; end;' + #10 + 'begin' + #10 + 'RI(F(C));' + #10 + 'end.', '10');
@@ -3000,18 +3000,18 @@ begin
   T('real to int 1e-300', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e-300; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
   T('real 5e-324 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 5e-324; RF(a);' + #10 + 'end.', '0');
   T('real 5e-324 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 5e-324; RF(a);' + #10 + 'end.', '4.94065645841247E-324');
-  T('real 5e-324 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 5e-324; RF(a);' + #10 + 'end.', {$IFDEF CPUX64}'4.94065645841247E-324'{$ELSE}'5E-324'{$ENDIF});
+  T('real 5e-324 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 5e-324; RF(a);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'4.94065645841247E-324'{$ELSE}'5E-324'{$IFEND});
   T('real 5e-324 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 5e-324; RF(a);' + #10 + 'end.', '0');
-  T('real bare 5e-324', 'begin' + #10 + 'RF(5e-324);' + #10 + 'end.', {$IFDEF CPUX64}'4.94065645841247E-324'{$ELSE}'5E-324'{$ENDIF});
-  T('real decl 5e-324', 'const C = 5e-324;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IFDEF CPUX64}'4.94065645841247E-324'{$ELSE}'5E-324'{$ENDIF});
+  T('real bare 5e-324', 'begin' + #10 + 'RF(5e-324);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'4.94065645841247E-324'{$ELSE}'5E-324'{$IFEND});
+  T('real decl 5e-324', 'const C = 5e-324;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'4.94065645841247E-324'{$ELSE}'5E-324'{$IFEND});
   T('real decl to cur 5e-324', 'const C = 5e-324; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0');
   T('real to int 5e-324', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 5e-324; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
   T('real 1e-400 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e-400; RF(a);' + #10 + 'end.', '0');
   T('real 1e-400 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1e-400; RF(a);' + #10 + 'end.', '0');
-  T('real 1e-400 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1e-400; RF(a);' + #10 + 'end.', {$IFDEF CPUX64}'0'{$ELSE}'1E-400'{$ENDIF});
+  T('real 1e-400 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1e-400; RF(a);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0'{$ELSE}'1E-400'{$IFEND});
   T('real 1e-400 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1e-400; RF(a);' + #10 + 'end.', '0');
-  T('real bare 1e-400', 'begin' + #10 + 'RF(1e-400);' + #10 + 'end.', {$IFDEF CPUX64}'0'{$ELSE}'1E-400'{$ENDIF});
-  T('real decl 1e-400', 'const C = 1e-400;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IFDEF CPUX64}'0'{$ELSE}'1E-400'{$ENDIF});
+  T('real bare 1e-400', 'begin' + #10 + 'RF(1e-400);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0'{$ELSE}'1E-400'{$IFEND});
+  T('real decl 1e-400', 'const C = 1e-400;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0'{$ELSE}'1E-400'{$IFEND});
   T('real decl to cur 1e-400', 'const C = 1e-400; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0');
 {$IFNDEF MEGA_MERGE}
 end;
@@ -3021,10 +3021,10 @@ begin
   T('real to int 1e-400', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e-400; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
   T('real 1e4000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', 'INF');
   T('real 1e4000 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', 'INF');
-  T('real 1e4000 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', {$IFDEF CPUX64}'INF'{$ELSE}'1E4000'{$ENDIF});
+  T('real 1e4000 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'INF'{$ELSE}'1E4000'{$IFEND});
   T('real 1e4000 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:12');
-  T('real bare 1e4000', 'begin' + #10 + 'RF(1e4000);' + #10 + 'end.', {$IFDEF CPUX64}'INF'{$ELSE}'1E4000'{$ENDIF});
-  T('real decl 1e4000', 'const C = 1e4000;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IFDEF CPUX64}'INF'{$ELSE}'1E4000'{$ENDIF});
+  T('real bare 1e4000', 'begin' + #10 + 'RF(1e4000);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'INF'{$ELSE}'1E4000'{$IFEND});
+  T('real decl 1e4000', 'const C = 1e4000;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'INF'{$ELSE}'1E4000'{$IFEND});
   T('real decl to cur 1e4000', 'const C = 1e4000; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
   T('real to int 1e4000', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e4000; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
   T('real 1.5e4932 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1.5e4932; RF(a);' + #10 + 'end.', 'INF');
@@ -3188,7 +3188,7 @@ begin
   T('cur decl 1.00005', 'const C = 1.00005; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '1');
   T('cur func 1.00005', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(1.00005));' + #10 + 'end.', '1');
   T('cur minus 1.00005', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(1.00005); RF(a);' + #10 + 'end.', '-1');
-  T('cur plus 1.00005', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 1.00005; RF(b); b := a - 1.00005; RF(b);' + #10 + 'end.', {$IFDEF CPUX64}'2,-0.0001'{$ELSE}'2,0'{$ENDIF});
+  T('cur plus 1.00005', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 1.00005; RF(b); b := a - 1.00005; RF(b);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'2,-0.0001'{$ELSE}'2,0'{$IFEND});
   T('cur lit 1.00015', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1.00015; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '1,2,1.0002');
   T('cur const 1.00015', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(1.00015); RF(a);' + #10 + 'end.', '1.0002');
   T('cur decl 1.00015', 'const C = 1.00015; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '1.0002');

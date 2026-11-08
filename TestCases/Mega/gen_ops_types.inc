@@ -29,7 +29,7 @@ begin
   T('Int64 lo', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '-9223372036854775808');
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_ops_types_25;
+procedure GenSec_ops_types_1;
 begin
 {$ENDIF}
   T('Int64 hi', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RI(a);' + #10 + 'end.', '9223372036854775807');
@@ -65,7 +65,7 @@ begin
   T('Currency hi', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1048576.25; RF(a);' + #10 + 'end.', '1048576.25');
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_ops_types_50;
+procedure GenSec_ops_types_2;
 begin
 {$ENDIF}
   T('Currency mid', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.25; RF(a);' + #10 + 'end.', '0.25');
@@ -95,7 +95,7 @@ begin
   T('Cardinal Inc Dec', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; Inc(a); RI(a); Dec(a); RI(a);' + #10 + 'end.', '100001,100000');
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_ops_types_75;
+procedure GenSec_ops_types_3;
 begin
 {$ENDIF}
   T('Cardinal Inc by', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 100000; Inc(a, 2); RI(a); Dec(a, 3); RI(a);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:23');
@@ -136,7 +136,7 @@ begin
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('ByteBool values', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));' + #10 + 'end.', 'T,F,T,255');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('WordBool values', 'var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));' + #10 + 'end.', 'T,F,T,65535');
 end;
-procedure GenSec_ops_types_100;
+procedure GenSec_ops_types_4;
 begin
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('LongBool values', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RB(a); a := False; RB(a); a := not a; RB(a); RI(Ord(a));' + #10 + 'end.', 'T,F,T,-1');
   T('Char values', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Ord(a)); a := #0; RI(Ord(a)); a := #127; RI(Ord(a));' + #10 + 'end.', '65,0,127');
@@ -153,8 +153,8 @@ end;
 procedure GenSec_ops_types;
 begin
   GenSec_ops_types_0;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_types_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_types_50;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_types_75;{$ENDIF}
-  GenSec_ops_types_100;
+  {$IFNDEF MEGA_MERGE}GenSec_ops_types_1;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_types_2;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_types_3;{$ENDIF}
+  GenSec_ops_types_4;
 end;

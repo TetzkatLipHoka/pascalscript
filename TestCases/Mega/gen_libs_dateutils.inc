@@ -59,6 +59,7 @@ begin
     'try DecodeTime(p0, p1, p2, p3, p4); RI(p1); RI(p2); RI(p3); RI(p4); except RN(''exc''); end;' + #10 + 'p0 := 0.25; p1 := 0; p2 := 0; p3 := 0; p4 := 0;' + #10 +
     'try DecodeTime(p0, p1, p2, p3, p4); RI(p1); RI(p2); RI(p3); RI(p4); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 0; p2 := 0; p3 := 0; p4 := 0;' + #10 +
     'try DecodeTime(p0, p1, p2, p3, p4); RI(p1); RI(p2); RI(p3); RI(p4); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '12,0,0,0,0,0,0,0,18,0,0,0,12,0,0,0,18,0,0,0,6,0,0,0,12,0,0,0');
+{$IFNDEF LIBG_8b1185f8}
   T('f.DateTimeToSystemTime', 'var p0: TDateTime; p1: TSystemTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 +
     'try DateTimeToSystemTime(p0, p1); RI(p1.wYear); RI(p1.wMonth); RI(p1.wDayOfWeek); RI(p1.wDay); RI(p1.wHour); RI(p1.wMinute); RI(p1.wSecond); RI(p1.wMilliseconds); except RN(''exc''' + '); end;' + #10 +
     'p0 := 0;' + #10 + 'try DateTimeToSystemTime(p0, p1); RI(p1.wYear); RI(p1.wMonth); RI(p1.wDayOfWeek); RI(p1.wDay); RI(p1.wHour); RI(p1.wMinute); RI(p1.wSecond); RI(p1.wMilliseconds); except RN(''exc''' +
@@ -73,11 +74,12 @@ begin
     'p0 := 2958465.5;' + #10 +
     'try DateTimeToSystemTime(p0, p1); RI(p1.wYear); RI(p1.wMonth); RI(p1.wDayOfWeek); RI(p1.wDay); RI(p1.wHour); RI(p1.wMinute); RI(p1.wSecond); RI(p1.wMilliseconds); except RN(''exc''' + '); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', '2024,2,4,29,12,0,0,0,1899,12,6,30,0,0,0,0,2000,1,6,1,18,0,0,0,1899,12,5,29,12,0,0,0,2024,12,2,31,18,0,0,0,1899,12,6,30,6,0,0,0,9999,12,5,31,12,0,0,0');
+{$ENDIF}
   T('f.DayOfWeek', 'var p0: TDateTime; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := DayOfWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := DayOfWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := DayOfWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := DayOfWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := DayOfWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := DayOfWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := DayOfWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '5,7,7,6,3,7,6');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.IncMonth', 'var p0: TDateTime; p1: Integer; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 1;' + #10 + 'try res := IncMonth(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := -1;' + #10 + 'try res := IncMonth(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := 0;' + #10 + 'try res := IncMonth(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := -1.5; p1 := 12;' + #10 + 'try res := IncMonth(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75; p1 := 1000;' + #10 +
@@ -198,12 +200,12 @@ begin
     'p0 := -1.5; InitFS(p1);' + #10 + 'try res := DateTimeToStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75; InitFS(p1);' + #10 +
     'try res := DateTimeToStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25; InitFS(p1);' + #10 + 'try res := DateTimeToStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := 2958465.5; InitFS(p1);' + #10 + 'try res := DateTimeToStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '29.02.2024 12-00-00,30.12.1899,01.01.2000 18-00-00,29.12.1899 12-00-00,31.12.2024 18-00-00,30.12.1899 06-00-00,31.12.9999 12-00-00');
-  {$IFDEF LIBG_14344584}K('overload: @StrToDate is the first overload, not the one StrToDate declares'); {$ENDIF} T('f.StrToDate(string)', 'var p0: string; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDate is the first overload, not the one StrToDate declares'); {$ENDIF} T('f.StrToDate(string)', 'var p0: string; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 +
     'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''x'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29'';' + #10 +
     'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''12:30'';' +
     #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''12:30:15'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00'';' + #10 +
     'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351,exc,exc,exc,exc,exc,exc,exc,exc');
-  {$IFDEF LIBG_14344584}K('overload: @StrToDate is the first overload, not the one StrToDateS declares'); {$ENDIF} T('f.StrToDateS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDate is the first overload, not the one StrToDateS declares'); {$ENDIF} T('f.StrToDateS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -216,7 +218,7 @@ begin
     'p0 := ''12:30:15''; InitFS(p1);' + #10 + 'try res := StrToDateS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; InitFS(p1);' + #10 +
     'try res := StrToDateS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; InitFS(p1);' + #10 + 'try res := StrToDateS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', 'exc,exc,exc,exc,exc,exc,exc,exc,exc');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.StrToDate(string,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -236,14 +238,14 @@ end;
 procedure GenSec_libs_dateutils_5;
 begin
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @StrToDateDef is the first overload, not the one StrToDateDef declares'); {$ENDIF} T('f.StrToDateDef(string,TDateTime)', 'var p0: string; p1: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 45351.5;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDateDef is the first overload, not the one StrToDateDef declares'); {$ENDIF} T('f.StrToDateDef(string,TDateTime)', 'var p0: string; p1: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 45351.5;' + #10 +
     'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := ''x''; p1 := 36526.75;' + #10 + 'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29''; p1 := -1.5;' + #10 +
     'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15''; p1 := 45657.75;' + #10 + 'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''12:30''; p1 := 0.25;' + #10 + 'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''12:30:15''; p1 := 2958465.5;' + #10 +
     'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 45351.5;' + #10 + 'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := ''1''; p1 := 0;' + #10 + 'try res := StrToDateDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351,0,36526.75,-1.5,45657.75,0.25,2958465.5,45351.5,0');
-  {$IFDEF LIBG_14344584}K('overload: @StrToDateDef is the first overload, not the one StrToDateDefS declares'); {$ENDIF} T('f.StrToDateDefS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDateDef is the first overload, not the one StrToDateDefS declares'); {$ENDIF} T('f.StrToDateDefS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -258,7 +260,7 @@ begin
     'try res := StrToDateDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 45351.5; InitFS(p2);' + #10 +
     'try res := StrToDateDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 + 'try res := StrToDateDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' +
     #10 + 'LibFmtOff;' + #10 + 'end.', '45351.5,0,36526.75,-1.5,45657.75,0.25,2958465.5,45351.5,0');
-  {$IFDEF LIBG_14344584}K('overload: @StrToDateDef is the first overload, not the one StrToDateDef declares'); {$ENDIF} T('f.StrToDateDef(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDateDef is the first overload, not the one StrToDateDef declares'); {$ENDIF} T('f.StrToDateDef(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -273,7 +275,7 @@ begin
     'try res := StrToDateDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 45351.5; InitFS(p2);' + #10 +
     'try res := StrToDateDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 + 'try res := StrToDateDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', '45351.5,0,36526.75,-1.5,45657.75,0.25,2958465.5,45351.5,0');
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToDate is the first overload, not the one TryStrToDate declares'); {$ENDIF} T('f.TryStrToDate(string,TDateTime)', 'var p0: string; p1: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 0;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToDate is the first overload, not the one TryStrToDate declares'); {$ENDIF} T('f.TryStrToDate(string,TDateTime)', 'var p0: string; p1: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 0;' + #10 +
     'try res := TryStrToDate(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := TryStrToDate(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 +
     'p0 := ''x''; p1 := 0;' + #10 + 'try res := TryStrToDate(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29''; p1 := 0;' + #10 +
     'try res := TryStrToDate(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15''; p1 := 0;' + #10 +
@@ -286,7 +288,7 @@ end;
 procedure GenSec_libs_dateutils_6;
 begin
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToDate is the first overload, not the one TryStrToDateS declares'); {$ENDIF} T('f.TryStrToDateS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToDate is the first overload, not the one TryStrToDateS declares'); {$ENDIF} T('f.TryStrToDateS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -302,7 +304,7 @@ begin
     'try res := TryStrToDateS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToDateS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToDateS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,0,F,0,F,0,F,0,F,0,F,0,F,0,F,0,F,0');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.TryStrToDate(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -320,7 +322,7 @@ begin
     'try res := TryStrToDate(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToDate(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,0,F,0,F,0,F,0,F,0,F,0,F,0,F,0,F,0');
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @StrToTime is the first overload, not the one StrToTime declares'); {$ENDIF} T('f.StrToTime(string)', 'var p0: string; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29'';' + #10 + 'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToTime is the first overload, not the one StrToTime declares'); {$ENDIF} T('f.StrToTime(string)', 'var p0: string; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29'';' + #10 + 'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 +
     'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''x'';' + #10 + 'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29'';' + #10 +
     'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15'';' + #10 + 'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''12:30'';' +
     #10 + 'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''12:30:15'';' + #10 + 'try res := StrToTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00'';' + #10 +
@@ -356,7 +358,7 @@ begin
     'p0 := ''12:30:15''; InitFS(p1);' + #10 + 'try res := StrToTime(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; InitFS(p1);' + #10 +
     'try res := StrToTime(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; InitFS(p1);' + #10 + 'try res := StrToTime(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', 'exc,exc,exc,exc,exc,exc,exc,exc,0.0416666666666667');
-  {$IFDEF LIBG_14344584}K('overload: @StrToTimeDef is the first overload, not the one StrToTimeDef declares'); {$ENDIF} T('f.StrToTimeDef(string,TDateTime)', 'var p0: string; p1: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 45351.5;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToTimeDef is the first overload, not the one StrToTimeDef declares'); {$ENDIF} T('f.StrToTimeDef(string,TDateTime)', 'var p0: string; p1: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 45351.5;' + #10 +
     'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := ''x''; p1 := 36526.75;' + #10 + 'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29''; p1 := -1.5;' + #10 +
     'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15''; p1 := 45657.75;' + #10 + 'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' +
@@ -396,7 +398,7 @@ begin
     'try res := StrToTimeDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 45351.5; InitFS(p2);' + #10 +
     'try res := StrToTimeDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 + 'try res := StrToTimeDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', '45351.5,0,36526.75,-1.5,45657.75,0.25,2958465.5,45351.5,0.0416666666666667');
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToTime is the first overload, not the one TryStrToTime declares'); {$ENDIF} T('f.TryStrToTime(string,TDateTime)', 'var p0: string; p1: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 0;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToTime is the first overload, not the one TryStrToTime declares'); {$ENDIF} T('f.TryStrToTime(string,TDateTime)', 'var p0: string; p1: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 0;' + #10 +
     'try res := TryStrToTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := TryStrToTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 +
     'p0 := ''x''; p1 := 0;' + #10 + 'try res := TryStrToTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29''; p1 := 0;' + #10 +
     'try res := TryStrToTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15''; p1 := 0;' + #10 +
@@ -409,7 +411,7 @@ end;
 procedure GenSec_libs_dateutils_9;
 begin
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToTime is the first overload, not the one TryStrToTimeS declares'); {$ENDIF} T('f.TryStrToTimeS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToTime is the first overload, not the one TryStrToTimeS declares'); {$ENDIF} T('f.TryStrToTimeS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -425,7 +427,7 @@ begin
     'try res := TryStrToTimeS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToTimeS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToTimeS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,0,F,0,F,0,F,0,F,0,F,0.5,F,0.5,F,0,T,0.0416666666666667');
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToTime is the first overload, not the one TryStrToTime declares'); {$ENDIF} T('f.TryStrToTime(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToTime is the first overload, not the one TryStrToTime declares'); {$ENDIF} T('f.TryStrToTime(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -441,7 +443,7 @@ begin
     'try res := TryStrToTime(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToTime(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToTime(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,0,F,0,F,0,F,0,F,0,F,0.5,F,0.5,F,0,T,0.0416666666666667');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.StrToDateTime(string)', 'var p0: string; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29'';' + #10 + 'try res := StrToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 +
     'try res := StrToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''x'';' + #10 + 'try res := StrToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29'';' + #10 +
     'try res := StrToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15'';' + #10 + 'try res := StrToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 +
@@ -454,7 +456,7 @@ end;
 procedure GenSec_libs_dateutils_10;
 begin
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @StrToDateTime is the first overload, not the one StrToDateTimeS declares'); {$ENDIF} T('f.StrToDateTimeS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDateTime is the first overload, not the one StrToDateTimeS declares'); {$ENDIF} T('f.StrToDateTimeS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -467,7 +469,7 @@ begin
     'p0 := ''12:30:15''; InitFS(p1);' + #10 + 'try res := StrToDateTimeS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; InitFS(p1);' + #10 +
     'try res := StrToDateTimeS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; InitFS(p1);' + #10 + 'try res := StrToDateTimeS(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', 'exc,exc,exc,exc,exc,exc,exc,exc,0.0416666666666667');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.StrToDateTime(string,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -482,7 +484,7 @@ begin
     'try res := StrToDateTime(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; InitFS(p1);' + #10 + 'try res := StrToDateTime(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' +
     #10 + 'end.', 'exc,exc,exc,exc,exc,exc,exc,exc,0.0416666666666667');
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @StrToDateTimeDef is the first overload, not the one StrToDateTimeDef declares'); {$ENDIF} T('f.StrToDateTimeDef(string,TDateTime)', 'var p0: string; p1: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 45351.5;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDateTimeDef is the first overload, not the one StrToDateTimeDef declares'); {$ENDIF} T('f.StrToDateTimeDef(string,TDateTime)', 'var p0: string; p1: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 45351.5;' + #10 +
     'try res := StrToDateTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := StrToDateTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := ''x''; p1 := 36526.75;' + #10 + 'try res := StrToDateTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29''; p1 := -1.5;' + #10 +
     'try res := StrToDateTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15''; p1 := 45657.75;' + #10 +
@@ -495,7 +497,7 @@ end;
 procedure GenSec_libs_dateutils_11;
 begin
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @StrToDateTimeDef is the first overload, not the one StrToDateTimeDefS declares'); {$ENDIF} T('f.StrToDateTimeDefS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @StrToDateTimeDef is the first overload, not the one StrToDateTimeDefS declares'); {$ENDIF} T('f.StrToDateTimeDefS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -511,7 +513,7 @@ begin
     'try res := StrToDateTimeDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 45351.5; InitFS(p2);' + #10 +
     'try res := StrToDateTimeDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 +
     'try res := StrToDateTimeDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351.5,0,36526.75,-1.5,45657.75,0.25,2958465.5,45351.5,0.0416666666666667');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.StrToDateTimeDef(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -529,7 +531,7 @@ begin
     'try res := StrToDateTimeDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 +
     'try res := StrToDateTimeDef(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351.5,0,36526.75,-1.5,45657.75,0.25,2958465.5,45351.5,0.0416666666666667');
 {$ENDIF}
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToDateTime is the first overload, not the one TryStrToDateTime declares'); {$ENDIF} T('f.TryStrToDateTime(string,TDateTime)', 'var p0: string; p1: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 0;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToDateTime is the first overload, not the one TryStrToDateTime declares'); {$ENDIF} T('f.TryStrToDateTime(string,TDateTime)', 'var p0: string; p1: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := 0;' + #10 +
     'try res := TryStrToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := TryStrToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' +
     #10 + 'p0 := ''x''; p1 := 0;' + #10 + 'try res := TryStrToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29''; p1 := 0;' + #10 +
     'try res := TryStrToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''2024-02-29 12:30:15''; p1 := 0;' + #10 +
@@ -541,7 +543,7 @@ begin
 end;
 procedure GenSec_libs_dateutils_12;
 begin
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToDateTime is the first overload, not the one TryStrToDateTimeS declares'); {$ENDIF} T('f.TryStrToDateTimeS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToDateTime is the first overload, not the one TryStrToDateTimeS declares'); {$ENDIF} T('f.TryStrToDateTimeS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -557,7 +559,7 @@ begin
     'try res := TryStrToDateTimeS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToDateTimeS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToDateTimeS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,0,F,0,F,0,F,0,F,0,F,0.5,F,0.5,F,0,T,0.0416666666666667');
-  {$IFDEF LIBG_14344584}K('overload: @TryStrToDateTime is the first overload, not the one TryStrToDateTime declares'); {$ENDIF} T('f.TryStrToDateTime(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToDateTime is the first overload, not the one TryStrToDateTime declares'); {$ENDIF} T('f.TryStrToDateTime(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
     '  f.TimeAMString := ''vm''; f.TimePMString := ''nm''; f.ShortTimeFormat := ''hh:nn''; f.LongTimeFormat := ''hh:nn:ss'';' + #10 + '  f.TwoDigitYearCenturyWindow := 30;' + #10 +
@@ -621,7 +623,7 @@ begin
     'try res := FormatDateTime(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''''x''''yy''; p1 := 36526.75; InitFS(p2);' + #10 +
     'try res := FormatDateTime(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''ampm''; p1 := -1.5; InitFS(p2);' + #10 +
     'try res := FormatDateTime(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2024-02-29 12-00-00.000,30.12.1899,01.01.2000 18-00-00,29.12.1899,Day3 31 Month12 2024,06-00,12-00-00,pm 12,Day7 Month12 30,x00,nm');
-{$IFNDEF LIBG_8c5bb77e}
+{$IFNDEF LIBG_5a742da7}
   T('f.DateTimeToString(string,string,TDateTime)', 'var p0: string; p1: string; p2: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := ''yyyy-mm-dd hh:nn:ss.zzz''; p2 := 45351.5;' + #10 +
     'try DateTimeToString(p0, p1, p2); RS(p0); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''''; p2 := 0;' + #10 + 'try DateTimeToString(p0, p1, p2); RS(p0); except RN(''exc''); end;' + #10 +
     'p0 := ''x''; p1 := ''c''; p2 := 36526.75;' + #10 + 'try DateTimeToString(p0, p1, p2); RS(p0); except RN(''exc''); end;' + #10 + 'p0 := ''2023-02-29''; p1 := ''ddddd''; p2 := -1.5;' + #10 +
@@ -676,7 +678,7 @@ begin
   T('f.FloatToDateTime', 'var p0: Extended; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := FloatToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := FloatToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1E20;' + #10 + 'try res := FloatToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1E20;' + #10 +
     'try res := FloatToDateTime(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351.5,0,exc,exc');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.TryFloatToDateTime', 'var p0: Extended; p1: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 +
     'try res := TryFloatToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := TryFloatToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' +
     #10 + 'p0 := 1E20; p1 := 0;' + #10 + 'try res := TryFloatToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := -1E20; p1 := 0;' + #10 +
@@ -767,7 +769,7 @@ begin
     'try res := DaysInMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := DaysInMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := DaysInMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := DaysInMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := DaysInMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := DaysInMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '29,31,31,31,31,31,31');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.DaysInAMonth', 'var p0: Word; p1: Word; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2024; p1 := 2;' + #10 + 'try res := DaysInAMonth(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 2023; p1 := 12;' + #10 + 'try res := DaysInAMonth(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1;' + #10 +
     'try res := DaysInAMonth(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 9999; p1 := 13;' + #10 + 'try res := DaysInAMonth(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -867,7 +869,7 @@ begin
     'try res := StartOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := StartOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := StartOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := StartOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '45348,-5,36521,-5,45656,-5,2958461');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.EndOfTheWeek', 'var p0: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := EndOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := EndOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := EndOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := EndOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := EndOfTheWeek(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
@@ -919,26 +921,26 @@ begin
     'try res := WeekOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := WeekOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := WeekOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := WeekOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := WeekOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := WeekOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '9,52,52,52,1,52,52');
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.DayOfTheYear', 'var p0: TDateTime; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '60,364,1,363,366,364,365');
 {$ENDIF}
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.HourOfTheYear', 'var p0: TDateTime; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1428,8712,18,8700,8778,8718,8748');
 {$ENDIF}
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.MinuteOfTheYear', 'var p0: TDateTime; res: Cardinal;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := MinuteOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := MinuteOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := MinuteOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := MinuteOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := MinuteOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := MinuteOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := MinuteOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '85680,522720,1080,522000,526680,523080,524880');
 {$ENDIF}
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.SecondOfTheYear', 'var p0: TDateTime; res: Cardinal;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := SecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := SecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := SecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := SecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := SecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
@@ -948,7 +950,7 @@ begin
 end;
 procedure GenSec_libs_dateutils_20;
 begin
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.MilliSecondOfTheYear', 'var p0: TDateTime; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := MilliSecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := MilliSecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := MilliSecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' +
     #10 + 'try res := MilliSecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := MilliSecondOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 +
@@ -1171,7 +1173,7 @@ begin
     'try res := DaysBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := DaysBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := DaysBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351,36526,36527,45658,45657,2958465,2913114,0');
 {$ENDIF}
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.HoursBetween', 'var p0: TDateTime; p1: TDateTime; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := HoursBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := HoursBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := HoursBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := HoursBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -1179,7 +1181,7 @@ begin
     'try res := HoursBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := HoursBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := HoursBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1088436,876642,876654,1095798,1095780,71003166,69914736,0');
 {$ENDIF}
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.MinutesBetween', 'var p0: TDateTime; p1: TDateTime; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -1187,7 +1189,7 @@ begin
     'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '65306160,52598520,52599240,65747880,65746800,4260189960,4194884160,0');
 {$ENDIF}
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.SecondsBetween', 'var p0: TDateTime; p1: TDateTime; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -1195,7 +1197,7 @@ begin
     'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3918369600,3155911200,3155954400,3944872800,3944808000,255611397600,251693049600,0');
 {$ENDIF}
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.MilliSecondsBetween', 'var p0: TDateTime; p1: TDateTime; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := MilliSecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' +
     #10 + 'p0 := 0; p1 := 36526.75;' + #10 + 'try res := MilliSecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := MilliSecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := MilliSecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -1243,7 +1245,7 @@ begin
     'try res := TimeInRange(p0, p1, p2, p3); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,F,F,F,T,T');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.YearSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := YearSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := YearSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := YearSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := YearSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1251,7 +1253,7 @@ begin
     'try res := YearSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := YearSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := YearSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '124.165639972621,100.004791238877,100.008898015058,125.008213552361,125.003422313484,8099.83641341547,7975.67145790554,0');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.MonthSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := MonthSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := MonthSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := MonthSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := MonthSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1259,7 +1261,7 @@ begin
     'try res := MonthSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := MonthSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := MonthSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1489.98767967146,1200.05749486653,1200.1067761807,1500.09856262834,1500.04106776181,97198.0369609856,95708.0574948665,0');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.WeekSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := WeekSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := WeekSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := WeekSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := WeekSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1272,7 +1274,7 @@ end;
 procedure GenSec_libs_dateutils_26;
 begin
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.DaySpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := DaySpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := DaySpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := DaySpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := DaySpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1280,7 +1282,7 @@ begin
     'try res := DaySpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := DaySpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := DaySpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351.5,36526.75,36528.25,45659.25,45657.5,2958465.25,2913114,0');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.HourSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1288,7 +1290,7 @@ begin
     'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1088436,876642,876678,1095822,1095780,71003166,69914736,0');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.MinuteSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1296,7 +1298,7 @@ begin
     'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '65306160,52598520,52600680,65749320,65746800,4260189960,4194884160,0');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.SecondSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := SecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := SecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := SecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := SecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1304,7 +1306,7 @@ begin
     'try res := SecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := SecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := SecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3918369600,3155911200,3156040800,3944959200,3944808000,255611397600,251693049600,0');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.MilliSecondSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := MilliSecondSpan(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := 0; p1 := 36526.75;' + #10 + 'try res := MilliSecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
     'try res := MilliSecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 + 'try res := MilliSecondSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1409,7 +1411,7 @@ begin
     'try res := EncodeDateDay(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 9999; p1 := 367;' + #10 + 'try res := EncodeDateDay(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0;' + #10 + 'try res := EncodeDateDay(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 10000; p1 := 60;' + #10 +
     'try res := EncodeDateDay(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351,exc,-693593,exc,exc,exc');
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.DecodeDateDay', 'var p0: TDateTime; p1: Word; p2: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0; p2 := 0;' + #10 + 'try DecodeDateDay(p0, p1, p2); RI(p1); RI(p2); except RN(''exc''); end;' +
     #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try DecodeDateDay(p0, p1, p2); RI(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := 0; p2 := 0;' + #10 +
     'try DecodeDateDay(p0, p1, p2); RI(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 0; p2 := 0;' + #10 + 'try DecodeDateDay(p0, p1, p2); RI(p1); RI(p2); except RN(''exc''); end;' + #10 +
@@ -1452,7 +1454,7 @@ begin
     'try res := TryEncodeDateWeek(p0, p1, p2, p3); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0; p3 := 0;' + #10 +
     'try res := TryEncodeDateWeek(p0, p1, p2, p3); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 10000; p1 := 9; p2 := 0; p3 := 4;' + #10 +
     'try res := TryEncodeDateWeek(p0, p1, p2, p3); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,45351,T,45291,T,-693593,F,0,F,0,F,0');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.TryEncodeDateDay', 'var p0: Word; p1: Word; p2: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2024; p1 := 60; p2 := 0;' + #10 +
     'try res := TryEncodeDateDay(p0, p1, p2); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 2023; p1 := 366; p2 := 0;' + #10 +
     'try res := TryEncodeDateDay(p0, p1, p2); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1; p2 := 0;' + #10 +
@@ -1512,7 +1514,7 @@ begin
     'p0 := 45657.75; p1 := 30;' + #10 + 'try res := RecodeSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25; p1 := 59;' + #10 +
     'try res := RecodeSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 0;' + #10 + 'try res := RecodeSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' +
     #10 + 'end.', '45351.5003472222,0.00068287037037037,36526.75,exc,45657.7503472222,0.25068287037037,2958465.5');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.RecodeMilliSecond', 'var p0: TDateTime; p1: Word; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 500;' + #10 + 'try res := RecodeMilliSecond(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := 0; p1 := 999;' + #10 + 'try res := RecodeMilliSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := 0;' + #10 +
     'try res := RecodeMilliSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 1000;' + #10 + 'try res := RecodeMilliSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1668,7 +1670,7 @@ begin
     'try InvalidDayOfWeekInMonthError(p0, p1, p2, p3);  except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0; p3 := 0;' + #10 +
     'try InvalidDayOfWeekInMonthError(p0, p1, p2, p3);  except RN(''exc''); end;' + #10 + 'p0 := 10000; p1 := 2; p2 := 2; p3 := 4;' + #10 +
     'try InvalidDayOfWeekInMonthError(p0, p1, p2, p3);  except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'exc,exc,exc,exc,exc,exc');
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.DateTimeToJulianDate', 'var p0: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := DateTimeToJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := DateTimeToJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := DateTimeToJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' +
     #10 + 'try res := DateTimeToJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := DateTimeToJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 +
@@ -1690,7 +1692,7 @@ begin
     'try res := TryJulianDateToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0;' + #10 +
     'try res := TryJulianDateToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := 5373484.5; p1 := 0;' + #10 +
     'try res := TryJulianDateToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,44982,F,0,F,0,F,0,F,0');
-{$IFNDEF LIBG_0413907c}
+{$IFNDEF LIBG_1c984234}
   T('f.DateTimeToModifiedJulianDate', 'var p0: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := DateTimeToModifiedJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' +
     #10 + 'try res := DateTimeToModifiedJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := DateTimeToModifiedJulianDate(p0); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := -1.5;' + #10 + 'try res := DateTimeToModifiedJulianDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 +
@@ -1749,13 +1751,17 @@ begin
 {$IFDEF LIB_CV24}
   T('f.TryISO8601ToDate', 'var d: TDateTime;' + #10 + 'begin' + #10 + 'RB(TryISO8601ToDate(''2024-02-29T12:00:00.000Z'', d, True)); RF(d); RB(TryISO8601ToDate(''x'', d, True));' + #10 + 'end.', 'T,45351.5,F');
 {$ENDIF}
+{$IFNDEF LIBG_8b1185f8}
   T('f.DateTimeToFileDate', 'var d: TDateTime;' + #10 + 'begin' + #10 + 'd := 45351.5; RI(DateTimeToFileDate(d)); d := EncodeDate(1980, 1, 1); RI(DateTimeToFileDate(d)); d := 0; RI(DateTimeToFileDate(d));' + #10 + 'end.', '1482514432,2162688,0');
+{$ENDIF}
+{$IFNDEF LIBG_8b1185f8}
   T('f.FileDateToDateTime', 'var i: LongInt;' + #10 + 'begin' + #10 + 'i := 1482293248; RF(FileDateToDateTime(i)); i := 0; try RF(FileDateToDateTime(i)); except RN(''exc''); end;' + #10 + 'end.', '45348,exc');
-{$IFNDEF LIBG_0413907c}
+{$ENDIF}
+{$IFNDEF LIBG_1c984234}
   T('f.MSecsToTimeStamp', 'var t: TTimeStamp;' + #10 + 'begin' + #10 +
     't := MSecsToTimeStamp(86400000); RI(t.Time); RI(t.Date); t := MSecsToTimeStamp(1); RI(t.Time); RI(t.Date); try t := MSecsToTimeStamp(0); RI(t.Date); except RN(''exc''); end;' + #10 + 'end.', '0,1,1,0,exc');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.TimeStampToDateTime', 'var t: TTimeStamp;' + #10 + 'begin' + #10 +
     't.Date := 693596; t.Time := 43200000; RF(TimeStampToDateTime(t)); t.Date := 739000; t.Time := 0; RF(TimeStampToDateTime(t)); t.Date := 0; try RF(TimeStampToDateTime(t)); except RN(' + '''exc''); end;' +
     #10 + 'end.', '2.5,45406,exc');
@@ -1765,7 +1771,7 @@ end;
 procedure GenSec_libs_dateutils_35;
 begin
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('f.TimeStampToMSecs', 'var t: TTimeStamp;' + #10 + 'begin' + #10 + 't.Date := 1; t.Time := 5; RF(TimeStampToMSecs(t)); t.Date := 0; t.Time := 0; try RF(TimeStampToMSecs(t)); except RN(''exc''); end;' + #10 + 'end.', '86400005,exc');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
@@ -1849,7 +1855,7 @@ begin
 {$IFDEF LIB_CV28}
   T('c.MonthDecember', 'begin' + #10 + 'RI(MonthDecember);' + #10 + 'end.', '12');
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('c.MinDateTime', 'begin' + #10 + 'RF(MinDateTime);' + #10 + 'end.', '-657434');
 {$ENDIF}
 {$IFNDEF LIBG_47aee12a}
@@ -1857,7 +1863,7 @@ begin
 {$ENDIF}
   T('c.OneHour', 'begin' + #10 + 'RF(OneHour);' + #10 + 'end.', '0.0416666666666667');
   T('c.OneMinute', 'begin' + #10 + 'RF(OneMinute);' + #10 + 'end.', '0.000694444444444444');
-{$IFNDEF LIBG_14344584}
+{$IFNDEF LIBG_e3d5723c}
   T('c.OneSecond', 'begin' + #10 + 'RF(OneSecond);' + #10 + 'end.', '1.15740740740741E-5');
 {$ENDIF}
   T('c.OneMillisecond', 'begin' + #10 + 'RF(OneMillisecond);' + #10 + 'end.', '1.15740740740741E-8');

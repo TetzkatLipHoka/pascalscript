@@ -9,13 +9,15 @@ unit MegaLibs0;
 interface
 
 uses
-  SysUtils, Classes, Types, Math, Windows;
+  SysUtils, Classes, Types, Math{$IFDEF MSWINDOWS}, Windows{$ENDIF};
 
 type
   TStringDynArray = Types.TStringDynArray;
+  {$IFDEF MSWINDOWS} { the Windows routines of the libraries are not declared elsewhere }
   TSystemTime = Windows.TSystemTime;
-  TRect = Types.TRect;
   TWin32FindData = Windows.TWin32FindData;
+  {$ENDIF}
+  TRect = Types.TRect;
   {$IFDEF FPC}
   TLibFloats = array of Extended;
   {$ELSE}

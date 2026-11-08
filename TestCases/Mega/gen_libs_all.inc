@@ -4,7 +4,7 @@ begin
   Section('libs_all', CompAll, ExecAll);
   T('empty script', 'begin' + #10 + 'end.', '');
   T('empty script, comment', '{ nothing }' + #10 + 'begin' + #10 + 'end.', '');
-  {$IFDEF LIBG_14344584}K('overload: on FPC @ExtractFileExt is the UnicodeString form, the script passes 8 bits'); {$ENDIF} T('one call each', 'var sl: TStringList; c: TComponent;' + #10 + 'begin' + #10 + 'RS(ExtractFileExt(''a.txt'')); RI(DaysInAMonth(2024, 2)); RF(ArcCos(1)); RS(DupeString(''a'', 2));' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: on FPC @ExtractFileExt is the UnicodeString form, the script passes 8 bits'); {$ENDIF} T('one call each', 'var sl: TStringList; c: TComponent;' + #10 + 'begin' + #10 + 'RS(ExtractFileExt(''a.txt'')); RI(DaysInAMonth(2024, 2)); RF(ArcCos(1)); RS(DupeString(''a'', 2));' + #10 +
     'sl := TStringList.Create; sl.Add(''a''); RI(sl.Count); sl.Free; c := TComponent.Create(nil); RI(c.ComponentCount); c.Free;' + #10 + 'end.', '.txt,29,0,aa,1,0');
 {$IFDEF MSWINDOWS}
   T('dll', 'function MulDiv(a, b, c: Integer): Integer; external ''MulDiv@kernel32.dll stdcall'';' + #10 + #10 + 'begin' + #10 + 'RI(MulDiv(6, 7, 2));' + #10 + 'end.', '21');

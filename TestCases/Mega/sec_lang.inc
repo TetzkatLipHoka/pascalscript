@@ -79,17 +79,19 @@ begin
   { an event of a script routine holds a record the run time never frees, on purpose: native code can outlive the
     script (uPSRuntime PFree), so these would count as leaks; RN instead of RI: the object is reached from native code }
   GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; o.OnChange := @Changed; o.Add(''a''); o.Free; end.';
-  { Free Pascal has no handler for such a method on Win64: the run time refuses it }
-  P('method event from a script routine', LangObserve, {$IFDEF FPC}{$IFDEF CPUX64}'#R:erException'{$ELSE}'1'{$ENDIF}{$ELSE}'1'{$ENDIF});
+  { Free Pascal has no handler for such a method on Win64: the run time refuses it (Linux has x64sysvhandler.inc) }
+  P('method event from a script routine', LangObserve, {$IF defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)}'#R:erException'{$ELSE}'1'{$IFEND});
   GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin end; begin o := TStringList.Create; RB(Assigned(o.OnChange)); o.OnChange := @Changed; RB(Assigned(o.OnChange)); o.OnChange := nil; RB(Assigned(o.OnChange)); o.Free; end.';
-  P('method event read back', LangObserve, {$IFDEF FPC}{$IFDEF CPUX64}'F#R:erException'{$ELSE}'F,T,F'{$ENDIF}{$ELSE}'F,T,F'{$ENDIF});
+  P('method event read back', LangObserve, {$IF defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)}'F#R:erException'{$ELSE}'F,T,F'{$IFEND});
   GLangSrc := 'var o: TStringList; e: TNotifyEvent; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; e := @Changed; o.OnChange := e; o.Add(''a''); e(nil); o.Free; end.';
-  P('method event through a variable', LangObserve, {$IFDEF FPC}{$IFDEF CPUX64}'#R:erException'{$ELSE}'1,1'{$ENDIF}{$ELSE}'1,1'{$ENDIF});
+  P('method event through a variable', LangObserve, {$IF defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)}'#R:erException'{$ELSE}'1,1'{$IFEND});
   { what fails here takes its compile state with it: P does not count that }
   GLangSrc := 'type TR = record a: Integer; end; function F(x: Integer): TR; begin Result.a := x + 1; end; begin RI(F(F(1).a).a); end.';
   P('a field of a result, in a call read by field', LangObserve, '3');
   GLangSrc := 'var v: Variant; begin v := 1; try v[0].x; except RN(''x''); end; end.';
+  {$IFDEF MSWINDOWS} { a member of a Variant is IDispatch's, which only Windows has }
   P('a member behind an index of a variant', LangObserve, 'x');
+  {$ENDIF}
 end;
 
 { ---- options of the compiler --------------------------------------------------------------------------------------- }
@@ -822,8 +824,8 @@ begin
   GLangKind := 13;
   T('AddType of an AnsiString', 'var x: X; begin x := ''a''; RA(x); end.', 'a:a');
   GLangKind := 11;
-  { in Free Pascal for Win64 a Comp is of the kind of an Int64 }
-  T('AddType of a Comp', 'begin end.', {$IFDEF FPC}{$IFDEF CPUX64}''{$ELSE}'#C:ecCustomError@1:1'{$ENDIF}{$ELSE}'#C:ecCustomError@1:1'{$ENDIF});
+  { in Free Pascal for Win64 a Comp is of the kind of an Int64; on Linux x86_64 it is the x87 one, as on Win32 }
+  T('AddType of a Comp', 'begin end.', {$IF defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)}''{$ELSE}'#C:ecCustomError@1:1'{$IFEND});
   GLangKind := 12;
   T('AddType of an interface', 'begin end.', '#C:ecCustomError@1:1');
   GLangKind := 0;

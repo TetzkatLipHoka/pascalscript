@@ -39,6 +39,11 @@ begin
 {$IFDEF UNICODE}
   T('cast ShortInt of AnsiChar', 'begin' + #10 + 'RI(ShortInt(AnsiChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_1;
+begin
+{$ENDIF}
   T('cast ShortInt of WideChar', 'begin' + #10 + 'RI(ShortInt(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('cast ShortInt of Single', 'begin' + #10 + 'RI(ShortInt(Single(1.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('cast ShortInt of Double', 'begin' + #10 + 'RI(ShortInt(Double(1.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
@@ -70,6 +75,11 @@ begin
   T('cast SmallInt of Word', 'begin' + #10 + 'RI(SmallInt(Word(65)));' + #10 + 'end.', '65');
   T('cast SmallInt of SmallInt', 'begin' + #10 + 'RI(SmallInt(SmallInt(65)));' + #10 + 'end.', '65');
   T('cast SmallInt of Cardinal', 'begin' + #10 + 'RI(SmallInt(Cardinal(65)));' + #10 + 'end.', '65');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_2;
+begin
+{$ENDIF}
   T('cast SmallInt of Integer', 'begin' + #10 + 'RI(SmallInt(Integer(65)));' + #10 + 'end.', '65');
   T('cast SmallInt of Int64', 'begin' + #10 + 'RI(SmallInt(Int64(65)));' + #10 + 'end.', '65');
 {$IFNDEF VER150}
@@ -107,6 +117,11 @@ begin
   T('cast Cardinal of Double', 'begin' + #10 + 'RI(Cardinal(Double(1.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('cast Cardinal of Extended', 'begin' + #10 + 'RI(Cardinal(Extended(1.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('cast Cardinal of Currency', 'begin' + #10 + 'RI(Cardinal(Currency(1.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_3;
+begin
+{$ENDIF}
   T('cast Integer of Byte', 'begin' + #10 + 'RI(Integer(Byte(65)));' + #10 + 'end.', '65');
   T('cast Integer of ShortInt', 'begin' + #10 + 'RI(Integer(ShortInt(65)));' + #10 + 'end.', '65');
   T('cast Integer of Word', 'begin' + #10 + 'RI(Integer(Word(65)));' + #10 + 'end.', '65');
@@ -144,11 +159,9 @@ begin
 {$IFDEF UNICODE}
   T('cast Int64 of AnsiChar', 'begin' + #10 + 'RI(Int64(AnsiChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:23');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_lang_const_100;
+procedure GenSec_lang_const_4;
 begin
-{$ENDIF}
   T('cast Int64 of WideChar', 'begin' + #10 + 'RI(Int64(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:23');
   T('cast Int64 of Single', 'begin' + #10 + 'RI(Int64(Single(1.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:21');
   T('cast Int64 of Double', 'begin' + #10 + 'RI(Int64(Double(1.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:21');
@@ -236,6 +249,11 @@ begin
   T('cast Char of Word', 'begin' + #10 + 'RI(Ord(Char(Word(65))));' + #10 + 'end.', '65');
   T('cast Char of SmallInt', 'begin' + #10 + 'RI(Ord(Char(SmallInt(65))));' + #10 + 'end.', '65');
   T('cast Char of Cardinal', 'begin' + #10 + 'RI(Ord(Char(Cardinal(65))));' + #10 + 'end.', '65');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_5;
+begin
+{$ENDIF}
   T('cast Char of Integer', 'begin' + #10 + 'RI(Ord(Char(Integer(65))));' + #10 + 'end.', '65');
   T('cast Char of Int64', 'begin' + #10 + 'RI(Ord(Char(Int64(65))));' + #10 + 'end.', '65');
 {$IFNDEF VER150}
@@ -301,6 +319,11 @@ begin
 {$IFDEF UNICODE}
   T('cast AnsiChar of Currency', 'begin' + #10 + 'RI(Ord(AnsiChar(Currency(1.5))));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_6;
+begin
+{$ENDIF}
   T('cast WideChar of Byte', 'begin' + #10 + 'RI(Ord(WideChar(Byte(65))));' + #10 + 'end.', '65');
   T('cast WideChar of ShortInt', 'begin' + #10 + 'RI(Ord(WideChar(ShortInt(65))));' + #10 + 'end.', '65');
   T('cast WideChar of Word', 'begin' + #10 + 'RI(Ord(WideChar(Word(65))));' + #10 + 'end.', '65');
@@ -338,6 +361,11 @@ begin
 {$IFDEF UNICODE}
   T('cast Single of AnsiChar', 'begin' + #10 + 'RF(Single(AnsiChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_7;
+begin
+{$ENDIF}
   T('cast Single of WideChar', 'begin' + #10 + 'RF(Single(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('cast Single of Single', 'begin' + #10 + 'RF(Single(Single(1.5)));' + #10 + 'end.', '1.5');
   T('cast Single of Double', 'begin' + #10 + 'RF(Single(Double(1.5)));' + #10 + 'end.', '1.5');
@@ -369,11 +397,9 @@ begin
   T('cast Extended of Word', 'begin' + #10 + 'RF(Extended(Word(65)));' + #10 + 'end.', '65');
   T('cast Extended of SmallInt', 'begin' + #10 + 'RF(Extended(SmallInt(65)));' + #10 + 'end.', '65');
   T('cast Extended of Cardinal', 'begin' + #10 + 'RF(Extended(Cardinal(65)));' + #10 + 'end.', '65');
-{$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_lang_const_200;
+procedure GenSec_lang_const_8;
 begin
-{$ENDIF}
   T('cast Extended of Integer', 'begin' + #10 + 'RF(Extended(Integer(65)));' + #10 + 'end.', '65');
   T('cast Extended of Int64', 'begin' + #10 + 'RF(Extended(Int64(65)));' + #10 + 'end.', '65');
 {$IFNDEF VER150}
@@ -411,6 +437,11 @@ begin
   T('cast Currency of Double', 'begin' + #10 + 'RF(Currency(Double(1.5)));' + #10 + 'end.', '1.5');
   T('cast Currency of Extended', 'begin' + #10 + 'RF(Currency(Extended(1.5)));' + #10 + 'end.', '1.5');
   T('cast Currency of Currency', 'begin' + #10 + 'RF(Currency(Currency(1.5)));' + #10 + 'end.', '1.5');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_9;
+begin
+{$ENDIF}
   T('cast Boolean of Byte', 'begin' + #10 + 'RB(Boolean(Byte(65)));' + #10 + 'end.', 'T');
   T('cast Boolean of ShortInt', 'begin' + #10 + 'RB(Boolean(ShortInt(65)));' + #10 + 'end.', 'T');
   T('cast Boolean of Word', 'begin' + #10 + 'RB(Boolean(Word(65)));' + #10 + 'end.', 'T');
@@ -442,6 +473,11 @@ begin
   T('cast SmallInt truncates a variable', 'var x: Int64;' + #10 + 'begin' + #10 + 'x := 40000; RI(SmallInt(x));' + #10 + 'end.', '-25536');
   T('cast Cardinal truncates', 'begin' + #10 + 'RI(Cardinal(5000000000));' + #10 + 'end.', '705032704');
   T('cast Cardinal truncates a variable', 'var x: Int64;' + #10 + 'begin' + #10 + 'x := 5000000000; RI(Cardinal(x));' + #10 + 'end.', '705032704');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_10;
+begin
+{$ENDIF}
   T('cast Integer truncates', 'begin' + #10 + 'RI(Integer(3000000000));' + #10 + 'end.', '-1294967296');
   T('cast Integer truncates a variable', 'var x: Int64;' + #10 + 'begin' + #10 + 'x := 3000000000; RI(Integer(x));' + #10 + 'end.', '-1294967296');
   T('cast Integer of negative to Cardinal', 'begin' + #10 + 'RI(Cardinal(-1));' + #10 + 'end.', '4294967295');
@@ -475,6 +511,11 @@ begin
   T('not of SmallInt', 'begin' + #10 + 'RI(not SmallInt(1));' + #10 + 'end.', '-2');
   T('minus of SmallInt', 'begin' + #10 + 'RI(-SmallInt(1));' + #10 + 'end.', '-1');
   T('not of a SmallInt variable', 'var x: SmallInt;' + #10 + 'begin' + #10 + 'x := 1; RI(not x);' + #10 + 'end.', '-2');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_11;
+begin
+{$ENDIF}
   T('minus of a SmallInt variable', 'var x: SmallInt;' + #10 + 'begin' + #10 + 'x := 1; RI(-x);' + #10 + 'end.', '-1');
   T('plus of a SmallInt variable', 'var x: SmallInt;' + #10 + 'begin' + #10 + 'x := 1; RI(+x);' + #10 + 'end.', '1');
   T('not of Cardinal', 'begin' + #10 + 'RI(not Cardinal(1));' + #10 + 'end.', '4294967294');
@@ -508,11 +549,9 @@ begin
   T('minus of Single', 'begin' + #10 + 'RF(-Single(1.5));' + #10 + 'end.', '-1.5');
   T('minus of a Single variable', 'var x: Single;' + #10 + 'begin' + #10 + 'x := 1.5; RF(-x);' + #10 + 'end.', '-1.5');
   T('minus of Double', 'begin' + #10 + 'RF(-Double(1.5));' + #10 + 'end.', '-1.5');
-{$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_lang_const_300;
+procedure GenSec_lang_const_12;
 begin
-{$ENDIF}
   T('minus of a Double variable', 'var x: Double;' + #10 + 'begin' + #10 + 'x := 1.5; RF(-x);' + #10 + 'end.', '-1.5');
   T('minus of Extended', 'begin' + #10 + 'RF(-Extended(1.5));' + #10 + 'end.', '-1.5');
   T('minus of a Extended variable', 'var x: Extended;' + #10 + 'begin' + #10 + 'x := 1.5; RF(-x);' + #10 + 'end.', '-1.5');
@@ -542,6 +581,11 @@ begin
   T('an uint64 past currency into a currency', 'var c: Currency;' + #10 + 'begin' + #10 + 'c := 18446744073709551615; RF(c);' + #10 + 'end.', '#C:ecCustomError@3:26');
 {$ENDIF}
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_13;
+begin
+{$ENDIF}
   T('an int64 into a currency', 'var c: Currency;' + #10 + 'begin' + #10 + 'c := 5000000000; RF(c);' + #10 + 'end.', '5000000000');
   T('an uint64 into a currency', 'var c: Currency;' + #10 + 'begin' + #10 + 'c := UInt64(5000000000); RF(c);' + #10 + 'end.', '5000000000');
   T('a single into a currency', 'var c: Currency;' + #10 + 'begin' + #10 + 'c := Single(1.5); RF(c);' + #10 + 'end.', '1.5');
@@ -567,6 +611,11 @@ begin
   T('array literal of singles', 'type TA = array of Single;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a := [1.5, 2.5]; RF(a[1]);' + #10 + 'end.', '2.5');
   T('array literal of currencies', 'type TA = array of Currency;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a := [1.5, 2.5]; RF(a[1]);' + #10 + 'end.', '2.5');
   T('array literal of currency past range', 'type TA = array of Currency;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a := [1e300];' + #10 + 'end.', '#C:ecCustomError@4:13');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_14;
+begin
+{$ENDIF}
   T('array literal of sets', 'type TS = set of Byte;' + #10 + '  TA = array of TS;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a := [[1], [2, 3]]; RB(3 in a[1]);' + #10 + 'end.', 'T');
   T('array literal of arrays', 'type TB = array of Integer;' + #10 + '  TA = array of TB;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a := [[1], [2, 3]]; RI(a[1][1]);' + #10 + 'end.', '3');
   T('array literal of static arrays', 'type TB = array[0..1] of Integer;' + #10 + '  TA = array of TB;' + #10 + 'var a: TA;' + #10 + 'begin' + #10 + 'a := [[1, 2]];' + #10 + 'end.', '#C:ecTypeMismatch@5:14');
@@ -592,10 +641,23 @@ begin
   T('nil as a statement', 'begin' + #10 + 'nil;' + #10 + 'end.', '#C:ecIdentifierExpected@2:1');
   T('string index of a variant', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := ''abc''; try RS(v[1]); except RN(''x''); end;' + #10 + 'end.', 'x');
   T('variant array element', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := VarArrayCreate([0, 1], varVariant); v[0] := 5; RI(v[0]);' + #10 + 'end.', '#C:ecUnknownIdentifier@3:6');
+{$IFDEF MSWINDOWS}
   T('variant, a field', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; try v.x := 1; except RN(''x''); end;' + #10 + 'end.', 'x');
+{$ENDIF}
+{$IFDEF MSWINDOWS}
   T('variant, a method', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; try v.x; except RN(''x''); end;' + #10 + 'end.', 'x');
+{$ENDIF}
+{$IFDEF MSWINDOWS}
   T('variant, a keyword as a method', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; try v.begin; except RN(''x''); end;' + #10 + 'end.', 'x');
+{$ENDIF}
+{$IFDEF MSWINDOWS}
   T('variant, a number after the period', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; v.1;' + #10 + 'end.', '#C:ecIdentifierExpected@3:11');
+{$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_15;
+begin
+{$ENDIF}
   T('char from an ansistring', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''ab''; RC(Char(s[2]));' + #10 + 'end.', 'c:b');
   T('char from a widestring', 'var s: WideString;' + #10 + 'begin' + #10 + 's := ''ab''; RC(Char(s[2]));' + #10 + 'end.', 'c:b');
   T('char from a unicodestring', 'var s: UnicodeString;' + #10 + 'begin' + #10 + 's := ''ab''; RC(Char(s[2]));' + #10 + 'end.', 'c:b');
@@ -624,7 +686,7 @@ begin
   T('Boolean 0 or Boolean 0', 'var a: Boolean; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(0); b := Boolean(0); c := a or b; RB(c);' + #10 + 'end.', 'F');
   T('Boolean 0 xor Boolean 0', 'var a: Boolean; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(0); b := Boolean(0); c := a xor b; RB(c);' + #10 + 'end.', 'F');
 end;
-procedure GenSec_lang_const_400;
+procedure GenSec_lang_const_16;
 begin
   T('Boolean 0 = Boolean 0', 'var a: Boolean; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(0); b := Boolean(0); c := a = b; RB(c);' + #10 + 'end.', 'T');
   T('Boolean 0 <> Boolean 0', 'var a: Boolean; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(0); b := Boolean(0); c := a <> b; RB(c);' + #10 + 'end.', 'F');
@@ -651,6 +713,11 @@ begin
   T('Boolean 1 <> ByteBool 1', 'var a: Boolean; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := ByteBool(1); c := a <> b; RB(c);' + #10 + 'end.', 'F');
   T('ByteBool into Boolean', 'var a: Boolean; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'b := ByteBool(1); a := b; if a then RI(1) else RI(0); b := ByteBool(0); a := b; if a then RI(1) else RI(0);' + #10 + 'end.', '1,0');
   T('Boolean 1 and WordBool 0', 'var a: Boolean; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := WordBool(0); c := a and b; RB(c);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_17;
+begin
+{$ENDIF}
   T('Boolean 1 or WordBool 0', 'var a: Boolean; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := WordBool(0); c := a or b; RB(c);' + #10 + 'end.', 'T');
   T('Boolean 1 xor WordBool 0', 'var a: Boolean; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := WordBool(0); c := a xor b; RB(c);' + #10 + 'end.', 'T');
   T('Boolean 1 = WordBool 0', 'var a: Boolean; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := WordBool(0); c := a = b; RB(c);' + #10 + 'end.', 'F');
@@ -676,6 +743,11 @@ begin
   T('Boolean 0 xor LongBool 0', 'var a: Boolean; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(0); b := LongBool(0); c := a xor b; RB(c);' + #10 + 'end.', 'F');
   T('Boolean 0 = LongBool 0', 'var a: Boolean; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(0); b := LongBool(0); c := a = b; RB(c);' + #10 + 'end.', 'T');
   T('Boolean 0 <> LongBool 0', 'var a: Boolean; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(0); b := LongBool(0); c := a <> b; RB(c);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_18;
+begin
+{$ENDIF}
   T('Boolean 1 and LongBool 1', 'var a: Boolean; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := LongBool(1); c := a and b; RB(c);' + #10 + 'end.', 'T');
   T('Boolean 1 or LongBool 1', 'var a: Boolean; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := LongBool(1); c := a or b; RB(c);' + #10 + 'end.', 'T');
   T('Boolean 1 xor LongBool 1', 'var a: Boolean; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := LongBool(1); c := a xor b; RB(c);' + #10 + 'end.', 'F');
@@ -701,6 +773,11 @@ begin
   T('ByteBool 1 and ByteBool 0', 'var a: ByteBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := ByteBool(0); c := a and b; RB(c);' + #10 + 'end.', 'F');
   T('ByteBool 1 or ByteBool 0', 'var a: ByteBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := ByteBool(0); c := a or b; RB(c);' + #10 + 'end.', 'T');
   T('ByteBool 1 xor ByteBool 0', 'var a: ByteBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := ByteBool(0); c := a xor b; RB(c);' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_19;
+begin
+{$ENDIF}
   T('ByteBool 1 = ByteBool 0', 'var a: ByteBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := ByteBool(0); c := a = b; RB(c);' + #10 + 'end.', 'F');
   T('ByteBool 1 <> ByteBool 0', 'var a: ByteBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := ByteBool(0); c := a <> b; RB(c);' + #10 + 'end.', 'T');
   T('ByteBool 0 and ByteBool 0', 'var a: ByteBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(0); b := ByteBool(0); c := a and b; RB(c);' + #10 + 'end.', 'F');
@@ -726,11 +803,9 @@ begin
   T('ByteBool 0 <> WordBool 0', 'var a: ByteBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(0); b := WordBool(0); c := a <> b; RB(c);' + #10 + 'end.', 'F');
   T('ByteBool 1 and WordBool 1', 'var a: ByteBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := WordBool(1); c := a and b; RB(c);' + #10 + 'end.', 'T');
   T('ByteBool 1 or WordBool 1', 'var a: ByteBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := WordBool(1); c := a or b; RB(c);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_lang_const_500;
+procedure GenSec_lang_const_20;
 begin
-{$ENDIF}
   T('ByteBool 1 xor WordBool 1', 'var a: ByteBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := WordBool(1); c := a xor b; RB(c);' + #10 + 'end.', 'F');
   T('ByteBool 1 = WordBool 1', 'var a: ByteBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := WordBool(1); c := a = b; RB(c);' + #10 + 'end.', 'T');
   T('ByteBool 1 <> WordBool 1', 'var a: ByteBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := ByteBool(1); b := WordBool(1); c := a <> b; RB(c);' + #10 + 'end.', 'F');
@@ -756,6 +831,11 @@ begin
   T('WordBool 1 xor Boolean 0', 'var a: WordBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := Boolean(0); c := a xor b; RB(c);' + #10 + 'end.', 'T');
   T('WordBool 1 = Boolean 0', 'var a: WordBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := Boolean(0); c := a = b; RB(c);' + #10 + 'end.', 'F');
   T('WordBool 1 <> Boolean 0', 'var a: WordBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := Boolean(0); c := a <> b; RB(c);' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_21;
+begin
+{$ENDIF}
   T('WordBool 0 and Boolean 0', 'var a: WordBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := Boolean(0); c := a and b; RB(c);' + #10 + 'end.', 'F');
   T('WordBool 0 or Boolean 0', 'var a: WordBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := Boolean(0); c := a or b; RB(c);' + #10 + 'end.', 'F');
   T('WordBool 0 xor Boolean 0', 'var a: WordBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := Boolean(0); c := a xor b; RB(c);' + #10 + 'end.', 'F');
@@ -781,6 +861,11 @@ begin
   T('WordBool 1 or ByteBool 1', 'var a: WordBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := ByteBool(1); c := a or b; RB(c);' + #10 + 'end.', 'T');
   T('WordBool 1 xor ByteBool 1', 'var a: WordBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := ByteBool(1); c := a xor b; RB(c);' + #10 + 'end.', 'F');
   T('WordBool 1 = ByteBool 1', 'var a: WordBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := ByteBool(1); c := a = b; RB(c);' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_22;
+begin
+{$ENDIF}
   T('WordBool 1 <> ByteBool 1', 'var a: WordBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := ByteBool(1); c := a <> b; RB(c);' + #10 + 'end.', 'F');
   T('ByteBool into WordBool', 'var a: WordBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'b := ByteBool(1); a := b; if a then RI(1) else RI(0); b := ByteBool(0); a := b; if a then RI(1) else RI(0);' + #10 + 'end.', '1,0');
   T('WordBool 1 and WordBool 0', 'var a: WordBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := WordBool(0); c := a and b; RB(c);' + #10 + 'end.', 'F');
@@ -806,6 +891,11 @@ begin
   T('WordBool 1 <> LongBool 0', 'var a: WordBool; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(1); b := LongBool(0); c := a <> b; RB(c);' + #10 + 'end.', 'T');
   T('WordBool 0 and LongBool 0', 'var a: WordBool; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := LongBool(0); c := a and b; RB(c);' + #10 + 'end.', 'F');
   T('WordBool 0 or LongBool 0', 'var a: WordBool; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := LongBool(0); c := a or b; RB(c);' + #10 + 'end.', 'F');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_23;
+begin
+{$ENDIF}
   T('WordBool 0 xor LongBool 0', 'var a: WordBool; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := LongBool(0); c := a xor b; RB(c);' + #10 + 'end.', 'F');
   T('WordBool 0 = LongBool 0', 'var a: WordBool; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := LongBool(0); c := a = b; RB(c);' + #10 + 'end.', 'T');
   T('WordBool 0 <> LongBool 0', 'var a: WordBool; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := WordBool(0); b := LongBool(0); c := a <> b; RB(c);' + #10 + 'end.', 'F');
@@ -831,11 +921,9 @@ begin
   T('LongBool 1 = Boolean 1', 'var a: LongBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(1); b := Boolean(1); c := a = b; RB(c);' + #10 + 'end.', 'T');
   T('LongBool 1 <> Boolean 1', 'var a: LongBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(1); b := Boolean(1); c := a <> b; RB(c);' + #10 + 'end.', 'F');
   T('Boolean into LongBool', 'var a: LongBool; b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'b := Boolean(1); a := b; if a then RI(1) else RI(0); b := Boolean(0); a := b; if a then RI(1) else RI(0);' + #10 + 'end.', '1,0');
-{$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_lang_const_600;
+procedure GenSec_lang_const_24;
 begin
-{$ENDIF}
   T('LongBool 1 and ByteBool 0', 'var a: LongBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(1); b := ByteBool(0); c := a and b; RB(c);' + #10 + 'end.', 'F');
   T('LongBool 1 or ByteBool 0', 'var a: LongBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(1); b := ByteBool(0); c := a or b; RB(c);' + #10 + 'end.', 'T');
   T('LongBool 1 xor ByteBool 0', 'var a: LongBool; b: ByteBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(1); b := ByteBool(0); c := a xor b; RB(c);' + #10 + 'end.', 'T');
@@ -861,6 +949,11 @@ begin
   T('LongBool 0 or WordBool 0', 'var a: LongBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(0); b := WordBool(0); c := a or b; RB(c);' + #10 + 'end.', 'F');
   T('LongBool 0 xor WordBool 0', 'var a: LongBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(0); b := WordBool(0); c := a xor b; RB(c);' + #10 + 'end.', 'F');
   T('LongBool 0 = WordBool 0', 'var a: LongBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(0); b := WordBool(0); c := a = b; RB(c);' + #10 + 'end.', 'T');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_25;
+begin
+{$ENDIF}
   T('LongBool 0 <> WordBool 0', 'var a: LongBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(0); b := WordBool(0); c := a <> b; RB(c);' + #10 + 'end.', 'F');
   T('LongBool 1 and WordBool 1', 'var a: LongBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(1); b := WordBool(1); c := a and b; RB(c);' + #10 + 'end.', 'T');
   T('LongBool 1 or WordBool 1', 'var a: LongBool; b: WordBool; c: Boolean;' + #10 + 'begin' + #10 + 'a := LongBool(1); b := WordBool(1); c := a or b; RB(c);' + #10 + 'end.', 'T');
@@ -886,6 +979,11 @@ begin
   T('LongBool into LongBool', 'var a: LongBool; b: LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'b := LongBool(1); a := b; if a then RI(1) else RI(0); b := LongBool(0); a := b; if a then RI(1) else RI(0);' + #10 + 'end.', '1,0');
   T('not Boolean', 'var a, b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); c := not a; RB(c); a := Boolean(0); c := not a; RB(c);' + #10 + 'end.', 'F,T');
   T('not Boolean, into itself', 'var a, b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := Boolean(1); b := not a; if b then RI(1) else RI(0);' + #10 + 'end.', '0');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_26;
+begin
+{$ENDIF}
   T('Boolean from a comparison', 'var a, b: Boolean; c: Boolean;' + #10 + 'begin' + #10 + 'a := 1 < 2; if a then RI(1) else RI(0);' + #10 + 'end.', '1');
   T('Boolean as a parameter', 'var a, b: Boolean; c: Boolean;' + #10 + 'procedure P(x: Boolean);' + #10 + 'begin' + #10 + '  if x then RI(1) else RI(0);' + #10 + 'end;' + #10 + 'begin' + #10 + 'a := Boolean(1); P(a);' + #10 + 'end.', '1');
   T('Boolean to a Boolean parameter', 'var a, b: Boolean; c: Boolean;' + #10 + 'procedure P(x: Boolean);' + #10 + 'begin' + #10 + '  RB(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'a := Boolean(1); P(a);' + #10 + 'end.', 'T');
@@ -914,6 +1012,11 @@ begin
     'end.', '1');
   T('LongBool to a Boolean parameter', 'var a, b: LongBool; c: Boolean;' + #10 + 'procedure P(x: Boolean);' + #10 + 'begin' + #10 + '  RB(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'a := LongBool(1); P(a);' + #10 + 'end.', 'T');
   T('LongBool in a record', 'type TR = record a: LongBool; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := LongBool(1); if r.a then RI(1) else RI(0); r.a := not r.a; if r.a then RI(1) else RI(0);' + #10 + 'end.', '1,0');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_const_27;
+begin
+{$ENDIF}
   T('LongBool element', 'var x: array[0..1] of LongBool; c: Boolean;' + #10 + 'begin' + #10 + 'x[0] := LongBool(1); c := x[0]; RB(c);' + #10 + 'end.', 'T');
   T('wide truth into a Boolean array element', 'var x: array[0..1] of Boolean; w: WordBool;' + #10 + 'begin' + #10 + 'w := WordBool(256); x[0] := w; RB(x[0]);' + #10 + 'end.', 'T');
   T('a Boolean into a wide element', 'var x: array[0..1] of WordBool; b: Boolean;' + #10 + 'begin' + #10 + 'b := True; x[0] := b; if x[0] then RI(1);' + #10 + 'end.', '1');
@@ -947,11 +1050,9 @@ begin
   T('uppercase of a WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''a''; RS(UpperCase(c));' + #10 + 'end.', 'A');
   T('trim of a WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''a''; RS(Trim(c));' + #10 + 'end.', 'a');
   T('length of a WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''a''; RI(Length(c));' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_lang_const_700;
+procedure GenSec_lang_const_28;
 begin
-{$ENDIF}
   T('string of WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''a''; RS(StringOfChar(c, 2));' + #10 + 'end.', 'aa');
   T('copy of a pchar', 'var s: string; p: PChar;' + #10 + 'begin' + #10 + 's := ''abc''; p := PChar(s); RS(Copy(p, 1, 1));' + #10 + 'end.', 'a');
   T('stringofchar of a string', 'begin' + #10 + 'RS(StringOfChar(''ab'', 2));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
@@ -985,11 +1086,32 @@ end;
 procedure GenSec_lang_const;
 begin
   GenSec_lang_const_0;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_const_100;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_const_200;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_const_300;{$ENDIF}
-  GenSec_lang_const_400;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_const_500;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_const_600;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_const_700;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_1;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_2;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_3;{$ENDIF}
+  GenSec_lang_const_4;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_5;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_6;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_7;{$ENDIF}
+  GenSec_lang_const_8;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_9;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_10;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_11;{$ENDIF}
+  GenSec_lang_const_12;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_13;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_14;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_15;{$ENDIF}
+  GenSec_lang_const_16;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_17;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_18;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_19;{$ENDIF}
+  GenSec_lang_const_20;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_21;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_22;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_23;{$ENDIF}
+  GenSec_lang_const_24;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_25;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_26;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_lang_const_27;{$ENDIF}
+  GenSec_lang_const_28;
 end;

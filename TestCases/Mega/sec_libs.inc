@@ -385,7 +385,7 @@ begin
   P('TStringList.OnChange', LibP_OnChange, 'T,T,T,T,T');
   P('TStringList.OnChanging', LibP_OnChanging, 'T,T,T');
   {$ENDIF}
-  P('TStrings.GetText', LibP_GetText, 'a\0D\0Ab\0D\0A,');
+  P('TStrings.GetText', LibP_GetText, {$IFDEF MSWINDOWS}'a\0D\0Ab\0D\0A,'{$ELSE}'a\0Ab\0A,'{$ENDIF}); { a line break of the platform }
   Section('libs_register');
   P('std alone', LibP_Std, '');
   P('std and classes', LibP_StdClasses, '');
