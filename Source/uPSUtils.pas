@@ -667,6 +667,8 @@ type
     FToken: TbtString;
     FOriginalToken: TbtString;
     FTokenRow, FTokenLineStart: Cardinal;
+    FScopedEnums: Boolean;
+    FMinEnumSize: Byte;
   end;
 
   TPSPascalParser = class
@@ -682,13 +684,22 @@ type
     FParserError: TPSParserErrorEvent;
     FEnableComments: Boolean;
     FEnableWhitespaces: Boolean;
+    FScopedEnums: Boolean;
+    FMinEnumSize: Byte;
     function GetCol: Cardinal;
+    procedure ReadDirective;
     // only applicable when Token in [CSTI_Identifier, CSTI_Integer, CSTI_Real, CSTI_String, CSTI_Char, CSTI_HexInt]
   public
     procedure StateSave(out AState: TPSPascalParserStateData; ALevel: TPSPascalParserStateLevel);
     procedure StateRestore(var AState: TPSPascalParserStateData);
 
     property EnableComments: Boolean read FEnableComments write FEnableComments;
+
+    { what the directives read so far ask of an enumeration declared now, as Delphi has them:
+      $SCOPEDENUMS ON its members are named only through the type, $Z2, $Z4 or
+      $MINENUMSIZE 2/4 its least size in bytes (1 for $Z1, and before any) }
+    property ScopedEnums: Boolean read FScopedEnums;
+    property MinEnumSize: Byte read FMinEnumSize;
 
     property EnableWhitespaces: Boolean read FEnableWhitespaces write FEnableWhitespaces;
 
@@ -1459,6 +1470,8 @@ begin
   // pslMini
   AState.FRealPosition := FRealPosition;
   AState.FTokenLength := FTokenLength;
+  AState.FScopedEnums := FScopedEnums;
+  AState.FMinEnumSize := FMinEnumSize;
   if ALevel > pslMini then begin
     //
     // pslFull
@@ -1478,6 +1491,8 @@ begin
   // pslMini
   FRealPosition := AState.FRealPosition;
   FTokenLength := AState.FTokenLength;
+  FScopedEnums := AState.FScopedEnums;
+  FMinEnumSize := AState.FMinEnumSize;
   if AState.FLevel > pslMini then
   begin
     //
@@ -1996,11 +2011,16 @@ begin
     end;
 
     case FTokenID of
-      CSTIINT_Comment: if not FEnableComments then Continue else
+      CSTIINT_Comment:
         begin
-          SetLength(FOriginalToken, FTokenLength);
-          Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength*SizeOf( TbtChar ));
-          FToken := FOriginalToken;
+          if (FTokenLength > 3) and (FText[CurrTokenPos] = '{') and (FText[CurrTokenPos + 1] = '$') then
+            ReadDirective;
+          if not FEnableComments then Continue else
+          begin
+            SetLength(FOriginalToken, FTokenLength);
+            Move(FText[CurrTokenPos], FOriginalToken[1], FTokenLength*SizeOf( TbtChar ));
+            FToken := FOriginalToken;
+          end;
         end;
       CSTIINT_WhiteSpace: if not FEnableWhitespaces then Continue else
         begin
@@ -2036,9 +2056,26 @@ begin
   until False;
 end;
 
+procedure TPSPascalParser.ReadDirective;
+var
+  s: TbtString;
+begin
+  s := FastUpperCase(Copy(FData, CurrTokenPos + 3, FTokenLength - 3));
+  if (s = 'SCOPEDENUMS ON') or (s = 'SCOPEDENUMS OFF') then
+    FScopedEnums := s = 'SCOPEDENUMS ON'
+  else if (s = 'Z1') or (s = 'MINENUMSIZE 1') then
+    FMinEnumSize := 1
+  else if (s = 'Z2') or (s = 'MINENUMSIZE 2') then
+    FMinEnumSize := 2
+  else if (s = 'Z4') or (s = 'MINENUMSIZE 4') then
+    FMinEnumSize := 4;
+end;
+
 procedure TPSPascalParser.SetText(const Data: TbtString);
 begin
   FData := Data;
+  FScopedEnums := False;
+  FMinEnumSize := 1;
   FText := Pointer(FData);
   FTokenLength := 0;
   FRealPosition := 0;

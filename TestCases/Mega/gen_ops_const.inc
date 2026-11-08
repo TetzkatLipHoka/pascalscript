@@ -6073,7 +6073,7 @@ begin
   T('kinds decl 1.5 > oa', 'const C = 1.5 > oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl 1.5 >= oa', 'const C = 1.5 >= oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl True + 2', 'const C = True + 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '3');
-  T('kinds decl True - 2', 'const C = True - 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '4294967295');
+  T('kinds decl True - 2', 'const C = True - 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '-1');
   T('kinds decl True * 2', 'const C = True * 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl True / 2', 'const C = True / 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl True div 2', 'const C = True div 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
@@ -6095,7 +6095,7 @@ begin
   T('kinds decl True > 2', 'const C = True > 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl True >= 2', 'const C = True >= 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl True + ''b''', 'const C = True + ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '99');
-  T('kinds decl True - ''b''', 'const C = True - ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '4294967199');
+  T('kinds decl True - ''b''', 'const C = True - ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '-97');
   T('kinds decl True * ''b''', 'const C = True * ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl True / ''b''', 'const C = True / ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl True div ''b''', 'const C = True div ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -6176,7 +6176,7 @@ end;
 procedure GenSec_ops_const_194;
 begin
 {$ENDIF}
-  T('kinds decl HIntE - 2', 'const C = HIntE - 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '4294967295');
+  T('kinds decl HIntE - 2', 'const C = HIntE - 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '-1');
   T('kinds decl HIntE * 2', 'const C = HIntE * 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl HIntE / 2', 'const C = HIntE / 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl HIntE div 2', 'const C = HIntE div 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
@@ -6193,7 +6193,7 @@ begin
   T('kinds decl HIntE > 2', 'const C = HIntE > 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl HIntE >= 2', 'const C = HIntE >= 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl HIntE + ''b''', 'const C = HIntE + ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '99');
-  T('kinds decl HIntE - ''b''', 'const C = HIntE - ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '4294967199');
+  T('kinds decl HIntE - ''b''', 'const C = HIntE - ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '-97');
   T('kinds decl HIntE * ''b''', 'const C = HIntE * ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl HIntE / ''b''', 'const C = HIntE / ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl HIntE div ''b''', 'const C = HIntE div ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');

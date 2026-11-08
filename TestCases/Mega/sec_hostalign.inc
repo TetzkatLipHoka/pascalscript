@@ -6,6 +6,13 @@ type
   THAlign = record a: Byte; d: Double; c: Word; s: string; e: Byte; end;
   THAlignP = packed record a: Byte; i: Integer; w: Word; end;
   THAlignN = record b: Byte; r: THAlign; p: THAlignP; z: Byte; end;
+  { an enumeration of four bytes ($Z4, MinEnumSize on the host's side) and a signed one with values: a field
+    of either takes the size and the alignment Delphi gives it }
+  {$Z4}
+  THAZ4 = (hz0, hz1, hz2);
+  {$Z1}
+  THASigned = (hsm2 = -2, hs1 = 1);
+  THAEnRec = record a: Byte; z: THAZ4; s: THASigned; b: Byte; end;
   {$IFDEF HOST2010UP}
   { registered from its RTTI: gaps after a and w }
   THAlignR = record a: Byte; i: Int64; w: Word; end;
@@ -41,6 +48,17 @@ begin
   Result := IntToStr(r.b) + '|' + HA_Read(r.r) + '|' + HA_ReadP(r.p) + '|' + IntToStr(r.z);
 end;
 
+procedure HA_FillE(var r: THAEnRec);
+begin
+  r.a := 1; r.z := hz2; r.s := hsm2; r.b := 9;
+end;
+
+function HA_ReadE(const r: THAEnRec): string;
+begin
+  Result := IntToStr(r.a) + '/' + IntToStr(Ord(r.z)) + '/' + IntToStr(Ord(r.s)) + '/' + IntToStr(r.b) + '/' +
+    IntToStr(SizeOf(THAEnRec));
+end;
+
 function HA_Size: string;
 begin
   Result := IntToStr(SizeOf(THAlign)) + '/' + IntToStr(SizeOf(THAlignP)) + '/' + IntToStr(SizeOf(THAlignN));
@@ -71,6 +89,16 @@ begin
   Sender.AddDelphiFunction('procedure HA_FillN(var r: THAlignN)');
   Sender.AddDelphiFunction('function HA_ReadN(const r: THAlignN): string');
   Sender.AddDelphiFunction('function HA_Size: string');
+  Sender.MinEnumSize := 4;
+  Sender.AddTypeS('THAZ4', '(hz0, hz1, hz2)');
+  Sender.MinEnumSize := 1;
+  Sender.AddTypeS('THASIGNED', '(hsm2 = -2, hs1 = 1)');
+  Sender.AddTypeS('THAENREC', 'record a: Byte; z: THAZ4; s: THASigned; b: Byte; end');
+  Sender.AddDelphiFunction('procedure HA_FillE(var r: THAEnRec)');
+  Sender.AddDelphiFunction('function HA_ReadE(const r: THAEnRec): string');
+  Sender.ScopedEnums := True;
+  Sender.AddTypeS('THASCOPED', '(Left, Right)');
+  Sender.ScopedEnums := False;
   {$IFDEF HOST2010UP}
   Sender.AddType(TypeInfo(THAlignR));
   Sender.AddDelphiFunction('procedure HA_FillR(var r: THAlignR)');
@@ -88,6 +116,8 @@ begin
   Exec.RegisterDelphiFunction(@HA_FillN, 'HA_FILLN', cdRegister);
   Exec.RegisterDelphiFunction(@HA_ReadN, 'HA_READN', cdRegister);
   Exec.RegisterDelphiFunction(@HA_Size, 'HA_SIZE', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_FillE, 'HA_FILLE', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_ReadE, 'HA_READE', cdRegister);
   {$IFDEF HOST2010UP}
   Exec.RegisterDelphiFunction(@HA_FillR, 'HA_FILLR', cdRegister);
   Exec.RegisterDelphiFunction(@HA_ReadR, 'HA_READR', cdRegister);
@@ -110,6 +140,12 @@ begin
     '1,2.5,host,9,70000,2');
   T('nested records to the host', 'var n: THAlignN; begin n.b := 8; n.r.a := 1; n.r.d := 0.25; n.r.c := 2; n.r.s := ''y''; n.r.e := 3;' +
     ' n.p.a := 4; n.p.i := 5; n.p.w := 6; n.z := 9; RS(HA_ReadN(n)); end.', '8|1/25/2/y/3|4/5/6|9');
+  T('enumerations of four bytes and signed from the host', 'var r: THAEnRec; begin HA_FillE(r); RI(r.a); RI(Ord(r.z));' +
+    ' RI(Ord(r.s)); RI(r.b); RI(SizeOf(r)); end.', '1,2,-2,9,12');
+  T('enumerations of four bytes and signed to the host', 'var r: THAEnRec; begin r.a := 3; r.z := hz1; r.s := hs1; r.b := 4;' +
+    ' RS(HA_ReadE(r)); r.s := hsm2; RS(HA_ReadE(r)); end.', '3/1/1/4/12,3/1/-2/4/12');
+  T('a scoped enumeration of the host', 'var x: THAScoped; begin x := THAScoped.Right; RI(Ord(x)); end.', '1');
+  T('a scoped member of the host alone', 'begin RI(Ord(Right)); end.', '#C:ecUnknownIdentifier@1:14');
   {$IFDEF HOST2010UP}
   T('record from RTTI', 'var r: THAlignR; begin HA_FillR(r); RI(r.a); RS(IntToStr(r.i)); RI(r.w); r.w := r.w + 1; RS(HA_ReadR(r));' +
     ' RI(SizeOf(r)); end.', '5,5000000000,700,5/5000000000/701,24');

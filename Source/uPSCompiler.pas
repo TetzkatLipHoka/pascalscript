@@ -406,10 +406,22 @@ type
   private
     FHighValue: Cardinal;
     FEnumSize: TKMPSEnumSize;
+    FLowValue: Longint;
+    FMinSize: Byte;
     procedure SetHighValue(const aHighValue: Cardinal);
   public
     property EnumSize: TKMPSEnumSize read FEnumSize write FEnumSize;
+    { the greatest member; a Longint where LowValue is below 0: HighOrd }
     property HighValue: Cardinal read FHighValue write SetHighValue;
+    { the least member, 0 but where a declaration gives values (a = -1) }
+    property LowValue: Longint read FLowValue write FLowValue;
+    { the least size in bytes ($Z, $MINENUMSIZE): 1, 2 or 4 }
+    property MinSize: Byte read FMinSize write FMinSize;
+    function HighOrd: Longint;
+    { the integer type the run time keeps it in, sized as Delphi sizes it: the least of
+      U8, U16, U32 (S8, S16, S32 below 0) that holds LowValue..HighOrd and MinSize }
+    function OrdBaseType: TPSBaseType;
+    function OrdSize: Cardinal;
   end;
 
 
@@ -1051,6 +1063,9 @@ type
     FAllowUnit: Boolean;
     FAllowDuplicateRegister : Boolean;
     FBooleanShortCircuit: Boolean;
+    FScopedEnums: Boolean;
+    FMinEnumSize: Byte;
+    FInEnumValue: Boolean;
     FStrictPropertyRegistration: Boolean;
     FDebugOutput: tbtString;
     FOnExternalProc: TPSOnExternalProc;
@@ -1403,6 +1418,11 @@ type
     property AllowDuplicateRegister : Boolean read FAllowDuplicateRegister write FAllowDuplicateRegister;
 
     property BooleanShortCircuit: Boolean read FBooleanShortCircuit write FBooleanShortCircuit;
+    { an enumeration a host declares (AddTypeS) while it is set: its members are named only
+      through the type, TE.x, as under Delphi's $SCOPEDENUMS ON; and its least size, as $Z.
+      A script sets them with those directives }
+    property ScopedEnums: Boolean read FScopedEnums write FScopedEnums;
+    property MinEnumSize: Byte read FMinEnumSize write FMinEnumSize;
     {Let RegisterProperty raise when a property's type is not registered, instead of
      dropping the property. For checking a host's own registrations: enable it around
      those calls only, the stock import units rely on dropping (see RegisterProperty)}
@@ -2257,19 +2277,8 @@ begin
         BlockWriteData(BlockInfo, TbtAnsiString(p^.tstring)[1], Length(TbtAnsiString(p^.tstring)));
     end;
      btenum:
-     begin
-       if TPSEnumType(p^.FType).HighValue <=255 then
-      begin
-        du8 := tbtu8(p^.tu32);
-        BlockWriteData(BlockInfo, du8, 1)
-      end
-       else if TPSEnumType(p^.FType).HighValue <=65535 then
-      begin
-        du16 := tbtu16(p^.tu32);
-        BlockWriteData(BlockInfo, du16, 2)
-      end else
-        BlockWriteData(BlockInfo, p^.tu32, 4);
-	end;
+       { its low bytes, in the size of its type }
+       BlockWriteData(BlockInfo, p^.tu32, TPSEnumType(p^.FType).OrdSize);
 
   bts8,btu8: BlockWriteData(BlockInfo, p^.tu8, SizeOf(tbtu8));
   bts16,btu16: BlockWriteData(BlockInfo, p^.tu16, SizeOf(tbtu16));
@@ -5431,7 +5440,7 @@ begin
             {$IFNDEF PS_NOUINT64}btU64: b := var1^.tu64 >= GetUInt64(Var2, Result); {$ENDIF}
             btEnum:
               if var1.FType = var2.FType then
-                b := var1^.tu32 >= GetUint(Var2, Result)
+                b := var1^.ts32 >= Getint(Var2, Result)
               else
                 Result := False;
             btSingle: b := var1^.tsingle >= GetReal( Var2, Result);
@@ -5472,7 +5481,7 @@ begin
             {$IFNDEF PS_NOUINT64}btU64: b := var1^.tu64 <= GetUInt64(Var2, Result); {$ENDIF}
             btEnum:
               if var1.FType = var2.FType then
-                b := var1^.tu32 <= GetUint(Var2, Result)
+                b := var1^.ts32 <= Getint(Var2, Result)
               else
                 Result := False;
             btSingle: b := var1^.tsingle <= GetReal( Var2, Result);
@@ -5513,7 +5522,7 @@ begin
             {$IFNDEF PS_NOUINT64}btU64: b := var1^.tu64 > GetUInt64(Var2, Result); {$ENDIF}
             btEnum:
               if var1.FType = var2.FType then
-                b := var1^.tu32 > GetUint(Var2, Result)
+                b := var1^.ts32 > Getint(Var2, Result)
               else
                 Result := False;
             btSingle: b := var1^.tsingle > GetReal( Var2, Result);
@@ -5547,7 +5556,7 @@ begin
             {$IFNDEF PS_NOUINT64}btU64: b := var1^.tu64 < GetUInt64(Var2, Result); {$ENDIF}
             btEnum:
               if var1.FType = var2.FType then
-                b := var1^.tu32 < GetUint(Var2, Result)
+                b := var1^.ts32 < Getint(Var2, Result)
               else
                 Result := False;
             btSingle: b := var1^.tsingle < GetReal( Var2, Result);
@@ -6233,6 +6242,42 @@ end; {ReadTypeAddProcedure}
 
 { A static array's bound as the run time keeps it, a Longint: False for a value
   of no integer type, or outside a Longint's range }
+{ the enumeration Low or High is asked about: the one a type literal names (Low(TE)), or the type of the
+  value; nil for anything else, and for ByteBool, WordBool and LongBool, enumerations here whose
+  HighValue only sets their size }
+function _LowHighEnum(aValType: TPSType; aVal: TPSValue): TPSEnumType;
+var
+  lType: TPSType;
+begin
+  Result := nil;
+  lType := aValType;
+  if (lType <> nil) and (lType.BaseType = btType) and (aVal is TPSValueData) and (TPSValueData(aVal).Data <> nil) then
+    lType := TPSValueData(aVal).Data.ttype;
+  if lType = nil then
+    Exit;
+  if lType.BaseType = btTypeCopy then
+    lType := TPSTypeLink(lType).LinkTypeNo;
+  if (lType is TPSEnumType) and (lType.Name <> 'BYTEBOOL') and (lType.Name <> 'WORDBOOL') and (lType.Name <> 'LONGBOOL') then
+    Result := TPSEnumType(lType);
+end;
+
+{ the member aName of enumeration aEnum: the constant aName of that type, or TE.aName of a scoped one }
+function _EnumMember(aSelf: TPSPascalCompiler; aEnum: TPSType; const aName: tbtString): TPSConstant;
+var
+  i: Longint;
+  lName, lScoped: tbtString;
+begin
+  lName := FastUpperCase(aName);
+  lScoped := aEnum.Name + '.' + lName;
+  for i := Longint(aSelf.FConstants.Count) - 1 downto 0 do
+  begin
+    Result := TPSConstant(aSelf.FConstants[i]);
+    if (Result.Value <> nil) and (Result.Value.FType = aEnum) and ((Result.Name = lName) or (Result.Name = lScoped)) then
+      Exit;
+  end;
+  Result := nil;
+end;
+
 function _StaticArrayBound(aValue: PIfRVariant; out aBound: Longint): Boolean;
 begin
   Result := True;
@@ -6254,13 +6299,7 @@ begin
     btS32:
       aBound := aValue.ts32;
     btEnum:
-      case TPSEnumType(aValue.FType).EnumSize of
-        es8Bit:  aBound := aValue.ts8;
-        es16bit: aBound := aValue.ts16;
-        es32bit: aBound := aValue.ts32;
-      else
-        raise Exception.Create('Unexpected EnumSize');
-      end;
+      aBound := aValue.ts32;
     {$IFNDEF PS_NOINT64}
     btS64:
       if (aValue.ts64 >= Low(Longint)) and (aValue.ts64 <= High(Longint)) then
@@ -6292,8 +6331,8 @@ var
       Exit;
       end;
 
-    FArrayStart := 0;
-    FArrayLength := TPSEnumType(VarType).HighValue + 1;
+    FArrayStart := TPSEnumType(VarType).LowValue;
+    FArrayLength := TPSEnumType(VarType).HighOrd - TPSEnumType(VarType).LowValue + 1;
     Result := True;
   end;
 
@@ -6308,6 +6347,11 @@ var
   rvv: PIFPSRecordFieldTypeDef;
   p, p2: TPSType;
   tempf: PIfRVariant;
+  lNext: Int64;
+  lValue, lLow, lHigh: Longint;
+  lScoped: Boolean;
+  lMemberName: tbtString;
+  lPos, lRow, lCol: Cardinal;
 {$IFNDEF PS_NOINTERFACES}
   InheritedFrom: tbtString;
   Guid: TGUID;
@@ -6361,6 +6405,17 @@ begin
       Result := nil;
       exit;
     end;
+    if (TypeNo.BaseType = btEnum) and (GetTypeCopyLink(TypeNo) is TPSEnumType) and
+      ((TPSEnumType(GetTypeCopyLink(TypeNo)).LowValue < 0) or (TPSEnumType(GetTypeCopyLink(TypeNo)).HighOrd > 255) or
+       (TPSEnumType(GetTypeCopyLink(TypeNo)).LowValue >= 8)) then
+    begin
+      { Delphi: E2028, at most 256 elements, each 0..255; a Low from 8 on Delphi lays out from
+        byte Low div 8, which a set here cannot }
+      if NOT Silent then
+        MakeError('', ecTypeMismatch, '');
+      Result := nil;
+      exit;
+    end;
     if (TypeNo.BaseType = btEnum) or (TypeNo.BaseType = btChar) or (TypeNo.BaseType = btAnsiChar) or (TypeNo.BaseType = btU8) then
     begin
       FParser.Next;
@@ -6389,8 +6444,19 @@ begin
   end else if FParser.CurrTokenId = CSTI_OpenRound then
   begin
     FParser.Next;
-    L := 0;
+    { a member without a value is the one before plus 1, the first 0; a value is a constant
+      expression of Integer range, members before it included, and may repeat one, as in
+      Delphi.  Under $SCOPEDENUMS ON (or ScopedEnums of a host) a member is the constant
+      TE.x only }
+    lNext := 0;
+    lLow := High(Longint);
+    lHigh := Low(Longint);
+    lScoped := (FScopedEnums or FParser.ScopedEnums) and (Name <> '');
     P2 := TPSEnumType.Create;
+    if FParser.MinEnumSize > FMinEnumSize then
+      TPSEnumType(p2).MinSize := FParser.MinEnumSize
+    else
+      TPSEnumType(p2).MinSize := FMinEnumSize;
     P2.Name := FastUppercase(Name);
     p2.OriginalName := Name;
     p2.BaseType := btEnum;
@@ -6417,29 +6483,82 @@ begin
         where a constant, a variable or a routine of that module -- a member
         before it included -- has the name; a name of another module, the
         host's included, may be declared again, and a host's own declaration
-        keeps the types-only check }
-      if IsDuplicate(FastUppercase(s), [dcTypes]) or
-        ((FParser = Self.FParser) and
-         {$IFDEF PS_USESSUPPORT}_DeclaredInModule(Self, FastUppercase(s), fModule)
-         {$ELSE}IsDuplicate(FastUppercase(s), [dcVars, dcProcs, dcConsts]){$ENDIF}) then
+        keeps the types-only check.  A scoped one only clashes with a member
+        of its own type }
+      if lScoped then
+      begin
+        lMemberName := Name + '.' + s;
+        if _EnumMember(Self, p2, s) <> nil then
+        begin
+          if ( FParser = Self.FParser ) AND NOT Silent then
+          MakeError('', ecDuplicateIdentifier, s);
+          Result := nil;
+          Exit;
+        end;
+      end else
+      begin
+        lMemberName := s;
+        if IsDuplicate(FastUppercase(s), [dcTypes]) or
+          ((FParser = Self.FParser) and
+           {$IFDEF PS_USESSUPPORT}_DeclaredInModule(Self, FastUppercase(s), fModule)
+           {$ELSE}IsDuplicate(FastUppercase(s), [dcVars, dcProcs, dcConsts]){$ENDIF}) then
+        begin
+          if ( FParser = Self.FParser ) AND NOT Silent then
+          MakeError('', ecDuplicateIdentifier, s);
+          Result := nil;
+          Exit;
+        end;
+      end;
+      lPos := FParser.CurrTokenPos;
+      lRow := FParser.Row;
+      lCol := FParser.Col;
+      FParser.Next;
+      if FParser.CurrTokenId = CSTI_Equal then
+      begin
+        FParser.Next;
+        FInEnumValue := True;
+        try
+          tempf := ReadConstant(FParser, CSTI_Comma);
+        finally
+          FInEnumValue := False;
+        end;
+        if tempf = nil then
+        begin
+          Result := nil;
+          exit;
+        end;
+        if not _StaticArrayBound(tempf, lValue) then
+        begin
+          DisposeVariant(tempf);
+          if ( FParser = Self.FParser ) AND NOT Silent then
+            MakeError('', ecTypeMismatch, '');
+          Result := nil;
+          exit;
+        end;
+        DisposeVariant(tempf);
+        lNext := lValue;
+      end else if lNext > High(Longint) then
       begin
         if ( FParser = Self.FParser ) AND NOT Silent then
-        MakeError('', ecDuplicateIdentifier, s);
+          MakeError('', ecTypeMismatch, '');
         Result := nil;
-        Exit;
+        exit;
       end;
-      with AddConstant(s, p2) do
+      with AddConstant(lMemberName, p2) do
       begin
-        FValue.tu32 := L;
+        FValue.ts32 := Longint(lNext);
         {$IFDEF PS_USESSUPPORT}
         DeclareUnit:=fModule;
         {$ENDIF}
-        DeclarePos:=FParser.CurrTokenPos;
-        DeclareRow:=FParser.Row;
-        DeclareCol:=FParser.Col;
+        DeclarePos:=lPos;
+        DeclareRow:=lRow;
+        DeclareCol:=lCol;
       end;
-      Inc(L);
-      FParser.Next;
+      if lNext < lLow then
+        lLow := lNext;
+      if lNext > lHigh then
+        lHigh := lNext;
+      Inc(lNext);
       if FParser.CurrTokenId = CSTI_CloseRound then
         Break
       else if FParser.CurrTokenId <> CSTI_Comma then
@@ -6452,7 +6571,8 @@ begin
       FParser.Next;
     until False;
     FParser.Next;
-    TPSEnumType(p2).HighValue := L-1;
+    TPSEnumType(p2).LowValue := lLow;
+    TPSEnumType(p2).HighValue := Cardinal(lHigh);
     Result := p2;
     exit;
   end else
@@ -11258,6 +11378,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
 
     function CheckClassType(TypeNo: TPSType; const ParserPos: Cardinal): TPSValue;
     var
+      lMember: TPSConstant;
       FType2: TPSType;
       ProcNo: Cardinal;
       Idx: IPointer;
@@ -11368,6 +11489,26 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         TPSValueData(Result).Data := dta;
         InitializeVariant(dta, at2ut(FindBaseType(btType)));
         dta.ttype := at2ut(TypeNo);
+        Exit;
+      end;
+      { a member through its type, TE.x, as Delphi has it since 2009, and a scoped one only so }
+      if (TypeNo.BaseType = btEnum) and (GetTypeCopyLink(TypeNo) is TPSEnumType) then
+      begin
+        FParser.Next;
+        lMember := nil;
+        if FParser.CurrTokenId = CSTI_Identifier then
+          lMember := _EnumMember(Self, GetTypeCopyLink(TypeNo), FParser.OriginalToken);
+        if lMember = nil then
+        begin
+          Result := nil;
+          MakeError('', ecUnknownIdentifier, FParser.OriginalToken);
+          Exit;
+        end;
+        Result := TPSValueData.Create;
+        Result.SetParserPos(FParser);
+        TPSValueData(Result).Data := NewVariant(lMember.Value.FType);
+        CopyVariantContents(lMember.Value, TPSValueData(Result).Data);
+        FParser.Next;
         Exit;
       end;
       if TypeNo.BaseType <> btClass then
@@ -13069,7 +13210,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.tu8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13096,7 +13238,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.ts8 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13121,7 +13264,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13148,7 +13292,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.ts16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tu16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.ts16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.ts16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.ts16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.ts16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.ts16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.ts16 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13175,7 +13320,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.tu32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13203,7 +13349,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.ts32 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13232,7 +13379,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         btS64: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
                         btU64: TPSValueData(preplace).Data.ts64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu64;
@@ -13258,7 +13406,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         btS64: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
                         btU64: TPSValueData(preplace).Data.tu64 := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu64;
@@ -13283,7 +13432,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8);
                         btU16: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16);
                         btS16: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16);
-                        btEnum, btU32: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32);
+                        btU32: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32);
+                        btEnum: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32);
                         btS32: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32);
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.tchar := tbtchar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64);
@@ -13310,7 +13460,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8);
                         btU16: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16);
                         btS16: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16);
-                        btEnum, btU32: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32);
+                        btU32: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32);
+                        btEnum: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32);
                         btS32: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32);
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.twidechar := tbtwidechar(TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64);
@@ -13337,7 +13488,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.tsingle := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13365,7 +13517,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.tdouble := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13393,7 +13546,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64: TPSValueData(preplace).Data.textended := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts64;
@@ -13423,7 +13577,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                         btS8: TPSValueData(preplace).Data.tcurrency := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS8;
                         btU16: TPSValueData(preplace).Data.tcurrency := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tu16;
                         btS16: TPSValueData(preplace).Data.tcurrency := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS16;
-                        btEnum, btU32: TPSValueData(preplace).Data.tcurrency := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btU32: TPSValueData(preplace).Data.tcurrency := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tU32;
+                        btEnum: TPSValueData(preplace).Data.tcurrency := TPSValueData(TPSUnValueOp(p).FVal1).Data^.ts32;
                         btS32: TPSValueData(preplace).Data.tcurrency := TPSValueData(TPSUnValueOp(p).FVal1).Data^.tS32;
                         {$IFNDEF PS_NOINT64}
                         btS64:
@@ -13474,10 +13629,12 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
                 if (TPSUnValueOp(p).FType.BaseType = btEnum) and
                   (GetTypeCopyLink(TPSUnValueOp(p).FType) is TPSEnumType) then
                 begin
-                  if TPSEnumType(GetTypeCopyLink(TPSUnValueOp(p).FType)).HighValue <= 255 then
-                    TPSValueData(preplace).Data.tu32 := TPSValueData(preplace).Data.tu32 and $FF
-                  else if TPSEnumType(GetTypeCopyLink(TPSUnValueOp(p).FType)).HighValue <= 65535 then
-                    TPSValueData(preplace).Data.tu32 := TPSValueData(preplace).Data.tu32 and $FFFF;
+                  case TPSEnumType(GetTypeCopyLink(TPSUnValueOp(p).FType)).OrdBaseType of
+                    btU8: TPSValueData(preplace).Data.tu32 := TPSValueData(preplace).Data.tu32 and $FF;
+                    btS8: TPSValueData(preplace).Data.ts32 := ShortInt(TPSValueData(preplace).Data.tu32 and $FF);
+                    btU16: TPSValueData(preplace).Data.tu32 := TPSValueData(preplace).Data.tu32 and $FFFF;
+                    btS16: TPSValueData(preplace).Data.ts32 := SmallInt(TPSValueData(preplace).Data.tu32 and $FFFF);
+                  end;
                 end;
                 { a cast to a Boolean type is the truth, as in Delphi, not the low bytes: Boolean(256) is True }
                 if IsBoolean(GetTypeCopyLink(TPSUnValueOp(p).FType)) and
@@ -14050,6 +14207,19 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         TPSValueProcNo(Result).ResultType := at2ut(FindBaseType(btU64));
     end;
     {$ENDIF}
+    { and of an enumeration, of the type itself or of a value of it, they are a member of it, as in
+      Delphi: for e := Low(TE) to High(TE) }
+    if (TObject(FProcs[ProcNo]) is TPSExternalProcedure) and
+      ((TPSExternalProcedure(FProcs[ProcNo]).RegProc = FHighProc) or
+      (TPSExternalProcedure(FProcs[ProcNo]).RegProc = FLowProc)) and
+      (TPSValueProcNo(Result).Parameters.Count = 1) and (TPSValueProcNo(Result).Parameters[0].Val <> nil) and
+      (_LowHighEnum(GetTypeNo(BlockInfo, TPSValueProcNo(Result).Parameters[0].Val), TPSValueProcNo(Result).Parameters[0].Val) <> nil) then
+    begin
+      TPSValueProcNo(Result).ResultType := at2ut(_LowHighEnum(GetTypeNo(BlockInfo, TPSValueProcNo(Result).Parameters[0].Val),
+        TPSValueProcNo(Result).Parameters[0].Val));
+    end;
+    {$IFNDEF PS_NOINT64}
+    {$ENDIF}
     { a Char goes into a set of a character type only, as in Delphi: the run time tells the sets apart by
       size alone, so Include and Exclude took it into a set of Byte or of an enumeration of 256 members }
     if (TObject(FProcs[ProcNo]) is TPSExternalProcedure) and
@@ -14435,6 +14605,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     l: Longint;
     lOpenTemps: array of TPSValue;
     lHigh: TPSValueData;
+    lBound: Longint;
 
     { the copies var open array parameters are passed through (below): pushed ahead of the result and the
       parameters, so released after them, the last pushed first }
@@ -14491,13 +14662,9 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     if (ProcCall is TPSValueProcNo) and (ProcCall.Parameters.Count = 1) and
       (TObject(FProcs[TPSValueProcNo(ProcCall).ProcNo]) is TPSExternalProcedure) and
       { the built-in itself -- not a routine of that name a host declares, whatever its parameters }
-      (TPSExternalProcedure(FProcs[TPSValueProcNo(ProcCall).ProcNo]).RegProc = FHighProc) and
-      (GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val) <> nil) and
-      (GetTypeCopyLink(GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val)) is TPSEnumType) and
-      { ByteBool, WordBool and LongBool are enumerations here whose HighValue only sets their size }
-      (FastUpperCase(GetTypeCopyLink(GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val)).Name) <> 'BYTEBOOL') and
-      (FastUpperCase(GetTypeCopyLink(GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val)).Name) <> 'WORDBOOL') and
-      (FastUpperCase(GetTypeCopyLink(GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val)).Name) <> 'LONGBOOL') then
+      ((TPSExternalProcedure(FProcs[TPSValueProcNo(ProcCall).ProcNo]).RegProc = FHighProc) or
+       (TPSExternalProcedure(FProcs[TPSValueProcNo(ProcCall).ProcNo]).RegProc = FLowProc)) and
+      (_LowHighEnum(GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val), ProcCall.Parameters[0].Val) <> nil) then
     begin
       Result := True;
       if ResultRegister <> nil then
@@ -14505,12 +14672,14 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         lHigh := TPSValueData.Create;
         try
           lHigh.Data := NewVariant(ProcCall.ResultType);
+          if TPSExternalProcedure(FProcs[TPSValueProcNo(ProcCall).ProcNo]).RegProc = FLowProc then
+            lBound := _LowHighEnum(GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val), ProcCall.Parameters[0].Val).LowValue
+          else
+            lBound := _LowHighEnum(GetTypeNo(BlockInfo, ProcCall.Parameters[0].Val), ProcCall.Parameters[0].Val).HighOrd;
           {$IFNDEF PS_NOINT64}if ProcCall.ResultType.BaseType = btS64 then
-            lHigh.Data.ts64 := TPSEnumType(GetTypeCopyLink(GetTypeNo(BlockInfo,
-              ProcCall.Parameters[0].Val))).HighValue
+            lHigh.Data.ts64 := lBound
           else{$ENDIF}
-            lHigh.Data.ts32 := Longint(TPSEnumType(GetTypeCopyLink(GetTypeNo(BlockInfo,
-              ProcCall.Parameters[0].Val))).HighValue);
+            lHigh.Data.ts32 := lBound;
           Result := WriteCalculation(lHigh, ResultRegister);
         finally
           lHigh.Free;
@@ -14814,9 +14983,9 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       case CounterType.BaseType of
         btEnum:
           if Backwards then
-            TPSValueData(Result).Data^.tu32 := 0
+            TPSValueData(Result).Data^.ts32 := TPSEnumType(CounterType).LowValue
           else
-            TPSValueData(Result).Data^.tu32 := TPSEnumType(CounterType).HighValue;
+            TPSValueData(Result).Data^.ts32 := TPSEnumType(CounterType).HighOrd;
         btU8:
           if Backwards then
             TPSValueData(Result).Data^.tu8 := Low(tbtU8)
@@ -16885,14 +17054,7 @@ var
           WriteData(TbtAnsiString(p^.tstring)[1], Length(TbtAnsiString(p^.tstring)));
         end;
       btenum:
-        begin
-          if TPSEnumType(p^.FType).HighValue <=255 then
-            WriteData( p^.tu32, 1)
-          else if TPSEnumType(p^.FType).HighValue <=65535 then
-            WriteData(p^.tu32, 2)
-          else
-            WriteData(p^.tu32, 4);
-        end;
+        WriteData(p^.tu32, TPSEnumType(p^.FType).OrdSize);
       bts8,btu8: WriteData(p^.tu8, SizeOf(tbtu8));
       bts16,btu16: WriteData(p^.tu16, SizeOf(tbtu16));
       bts32,btu32,btProcPtr: WriteData(p^.tu32, SizeOf(tbtu32));
@@ -16971,14 +17133,8 @@ var
           begin
             bt := btU32;
           end else
-          if (x.BaseType = btEnum) then begin
-            if TPSEnumType(x).HighValue <= 255 then
-              bt := btU8
-            else if TPSEnumType(x).HighValue <= 65535 then
-              bt := btU16
-            else
-              bt := btU32;
-          end;
+          if (x.BaseType = btEnum) then
+            bt := TPSEnumType(x).OrdBaseType;
           if FExportName <> '' then
           begin
             WriteByte(bt + 128);
@@ -18519,8 +18675,16 @@ function TPSPascalCompiler.ReadConstant(FParser: TPSPascalParser; StopOn: TPSPas
          not _LocalOrParamNamed(FDeclaringProc, FParser.GetToken) then
       begin
         New(Result);
-        InitializeVariant(Result, p.Value.FType);
-        CopyVariantContents(P.Value, Result);
+        if FInEnumValue and (p.Value.FType.BaseType = btEnum) then
+        begin
+          { the value of a member: one before it is its ordinal, as in Delphi (xC = xB * 2) }
+          InitializeVariant(Result, FindBaseType(btS32));
+          Result.ts32 := p.Value.ts32;
+        end else
+        begin
+          InitializeVariant(Result, p.Value.FType);
+          CopyVariantContents(P.Value, Result);
+        end;
         TConstData(NewVar).FRealText := _ConstantRealText(p);
         FParser.Next;
         exit;
@@ -20211,6 +20375,39 @@ begin
   FUsed := True;
 end;
 
+function TPSEnumType.HighOrd: Longint;
+begin
+  Result := Longint(FHighValue);
+end;
+
+function TPSEnumType.OrdBaseType: TPSBaseType;
+begin
+  if FLowValue < 0 then
+  begin
+    if (FMinSize <= 1) and (FLowValue >= -128) and (HighOrd <= 127) then
+      Result := btS8
+    else if (FMinSize <= 2) and (FLowValue >= -32768) and (HighOrd <= 32767) then
+      Result := btS16
+    else
+      Result := btS32;
+  end else if (FMinSize <= 1) and (FHighValue <= 255) then
+    Result := btU8
+  else if (FMinSize <= 2) and (FHighValue <= 65535) then
+    Result := btU16
+  else
+    Result := btU32;
+end;
+
+function TPSEnumType.OrdSize: Cardinal;
+begin
+  case OrdBaseType of
+    btU8, btS8: Result := 1;
+    btU16, btS16: Result := 2;
+  else
+    Result := 4;
+  end;
+end;
+
 procedure TPSEnumType.SetHighValue(const aHighValue: Cardinal);
 begin
   FHighValue := aHighValue;
@@ -21576,7 +21773,7 @@ end;
 function TPSSetType.GetBitSize: Longint;
 begin
   case SetType.BaseType of
-    btEnum: begin Result := TPSEnumType(setType).HighValue+1; end;
+    btEnum: begin Result := TPSEnumType(setType).HighOrd + 1; end;
     btChar, btAnsiChar, btU8: Result := 256;
   else
     Result := 0;

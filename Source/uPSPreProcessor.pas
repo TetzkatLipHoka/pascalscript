@@ -933,6 +933,8 @@ var
   lName: tbtstring;
   lIsMain: Boolean;
   lLineCommentEnds: Boolean;
+  { a directive the compiler reads itself: written through, not blanked }
+  lPass: Boolean;
 begin
   if Level > MaxLevel then raise EPSPreProcessor.CreateFmt(RPS_TooManyNestedInclude, [FileName, OrgFileName]);
   Parser := TPSPascalPreProcessorParser.Create;
@@ -970,6 +972,7 @@ begin
         end a string or a comment written out would run on into the including
         text -- refused, as in Delphi -- and a // comment ends with the include }
       lLineCommentEnds := False;
+      lPass := False;
       if Parser.FEndsInside then
       begin
         if Parser.TokenId = ptDefine then
@@ -1149,8 +1152,12 @@ begin
                 ds.DoWrite := lVerdict = ivHolds;
             end;
 
+          { the compiler's own: how an enumeration declared after it is named and sized }
+          end else if (Name = 'SCOPEDENUMS') or (Name = 'MINENUMSIZE') or (Name = 'Z1') or (Name = 'Z2') or (Name = 'Z4') then
+            lPass := True
+
           // Compatibility Dummys
-          end else if (Name = 'UNSAFE_TYPE') OR (Name = 'UNSAFE_CODE') OR (Name = 'UNSAFE_CAST') OR (Name = 'SYMBOL_PLATFORM') OR
+          else if (Name = 'UNSAFE_TYPE') OR (Name = 'UNSAFE_CODE') OR (Name = 'UNSAFE_CAST') OR (Name = 'SYMBOL_PLATFORM') OR
                       (Name = 'GARBAGE') OR (Name = 'WARN') OR (Name = 'RANGECHECKS') OR (Name = 'WEAKPACKAGEUNIT') OR
                       (Name = 'EXTERNALSYM') or (Name = 'NODEFINE') or (Name = 'APPTYPE') then
             begin
@@ -1171,7 +1178,9 @@ begin
           end;
       end;
 
-      if (not FDefineState.DoWrite) or (Parser.TokenId = ptDefine) or lLineCommentEnds then
+      if lPass and FDefineState.DoWrite then
+        s := Parser.Token
+      else if (not FDefineState.DoWrite) or (Parser.TokenId = ptDefine) or lLineCommentEnds then
       begin
         SetLength(s, Length(Parser.Token));
         for i := length(s) downto 1 do

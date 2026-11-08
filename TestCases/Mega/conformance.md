@@ -222,7 +222,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_type
 
-### Delphi nimmt an, Script lehnt ab (73)
+### Delphi nimmt an, Script lehnt ab (72)
 
 - `record function result deep field`: `RI(F.i.a);`: #C:ecVariableExpected@8:8
 - `record function result static element`: `RI(F.v[1]);`: #C:ecSemicolonExpected@7:7
@@ -255,13 +255,12 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `set an inline enum set`: `s := [b]; RB(b in s);`: #C:ecIdentifierExpected@1:15
 - `set of a subrange`: `s := [1]; RB(1 in s);`: #C:ecIdentifierExpected@1:18
 - `set range too long`: `s := [0..256];`: #C:ecTypeMismatch@4:13
-- `names low and high`: `RI(Ord(Low(TE))); RI(Ord(High(TE)));`: #C:ecTypeMismatch@5:17
-- `names boolean high and low`: `RB(Low(Boolean)); RB(High(Boolean));`: #C:ecTypeMismatch@2:17
 - `names variable hides a host constant`: `erCustomError := 1; RI(erCustomError);`: #C:ecDuplicateIdentifier@1:5
 - `names const hides a host constant`: `RI(erCustomError);`: #C:ecDuplicateIdentifier@1:7
 - `names type hides a host type`: `x := 1; RI(x);`: #C:ecDuplicateIdentifier@1:6
+- `names value from Ord in an expression`: `RI(Ord(xB));`: #C:ecSyntaxError@1:25
+- `names value in a set from 8`: `RI(1);`: #C:ecTypeMismatch@2:15
 - `names member as a type`: `RI(1);`: #C:ecDuplicateIdentifier@1:12
-- `names member with a value`: `RI(Ord(b));`: #C:ecCloseRoundExpected@1:14
 - `names local as its routine`: `P;`: #C:ecDuplicateIdentifier@3:3
 - `names local as another routine`: `P;`: #C:ecDuplicateIdentifier@6:3
 - `names local as a constant`: `P;`: #C:ecDuplicateIdentifier@4:3
@@ -1545,7 +1544,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## ops_mix
 
-### Delphi nimmt an, Script lehnt ab (28)
+### Delphi nimmt an, Script lehnt ab (27)
 
 - `PChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
 - `PChar = Pointer`: `a := 'Ab'; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
@@ -1569,14 +1568,13 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `Pointer = TA`: `a := nil; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
 - `TA = Pointer`: `SetLength(a, 1); a[0] := 5; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:37
 - `TA + TA`: `SetLength(a, 1); a[0] := 5; SetLength(b, 1); b[0] := 5; try d := a + b; RS(d); except RN('`: #C:ecTypeMismatch@3:71
-- `Low High enum`: `RI(Ord(Low(TE))); RI(Ord(High(TE)));`: #C:ecTypeMismatch@3:17
 - `array nil`: `RB(a = nil); SetLength(a, 1); RB(a = nil); a := nil; RI(Length(a));`: #C:ecTypeMismatch@3:11
 - `pointer nil`: `p := nil; RB(p = nil); RB(p <> nil); RB(nil = p);`: #C:ecTypeMismatch@3:9
 - `pointer to int`: `p := nil; i := Integer(p); RI(i);`: #C:ecTypeMismatch@3:9
 - `pointer from int`: `i := 0; p := Pointer(i); RB(p = nil);`: #C:ecTypeMismatch@3:36
 - `nil = nil`: `RB(nil = nil);`: #C:ecTypeMismatch@2:13
 
-### Script nimmt an, Delphi lehnt ab (262)
+### Script nimmt an, Delphi lehnt ab (263)
 
 - `Byte + Boolean`: `a := 7; b := True; try d := a + b; RS(d); except RN('err'); end;`: E2008 Incompatible types
 - `Byte - Boolean`: `a := 7; b := True; try d := a - b; RS(d); except RN('err'); end;`: E2015 Operator not applicable to this operand type
@@ -1829,6 +1827,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `enum const minus`: `f := e2 - 1; RI(Ord(f));`: E2015 Operator not applicable to this operand type
 - `enum to int`: `e := e1; i := e; RI(i);`: E2010 Incompatible types: 'Integer' and 'TE'
 - `int to enum`: `i := 1; e := i; RI(Ord(e));`: E2010 Incompatible types: 'TE' and 'Integer'
+- `big enum plus`: `e := x200; f := e + 1; RI(Ord(f)); f := e - 1; RI(Ord(f)); RB(e > f); RB(e = x200); RI(Ord`: E2008 Incompatible types
 - `record equal`: `a.x := 1; b.x := 1; RB(a = b);`: E2015 Operator not applicable to this operand type
 - `array other`: `SetLength(a, 1); a[0] := 7; b := a; RI(b[0]);`: E2010 Incompatible types: 'TB' and 'TA'
 - `array of other element`: `SetLength(a, 1); b := a;`: E2010 Incompatible types: 'array of Int64' and 'array of Integer'

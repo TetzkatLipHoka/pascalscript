@@ -344,6 +344,57 @@ for name, body, decl, *k in [
 ]:
     add(A('names ' + name, body, decl))
 
+# enumerations with values, measured with Delphi 13.2: a member without one is the one before plus 1, a for
+# runs over every ordinal value between Low and High, Succ gives the next one; the size is the least of 1, 2
+# and 4 bytes that holds Low..High, signed below 0, at least what $Z or $MINENUMSIZE asks
+TG = 'type TG = (gA = 1, gB = 5, gC, gD = 10);\nvar g: TG; n: Integer;\n'
+for name, body, decl in [
+    ('with gaps', 'RI(Ord(gA)); RI(Ord(gB)); RI(Ord(gC)); RI(Ord(gD)); RI(Ord(Low(TG))); RI(Ord(High(TG)));', TG),
+    ('a for over the gaps', 'n := 0; for g := Low(TG) to High(TG) do Inc(n); RI(n);', TG),
+    ('a downto over the gaps', 'n := 0; for g := High(TG) downto Low(TG) do Inc(n); RI(n);', TG),
+    ('succ and pred over a gap', 'g := gA; g := Succ(g); RI(Ord(g)); g := Pred(gA); RI(Ord(g)); g := gB; Inc(g); RI(Ord(g));', TG),
+    ('low and high of a variable', 'RI(Ord(Low(g))); RI(Ord(High(g)));', TG),
+    ('negative', 'e := cm1; RI(Ord(e)); RB(e < c1); RI(Ord(Low(TM))); RI(Ord(High(TM)));', 'type TM = (cm1 = -1, c1 = 1);\nvar e: TM;'),
+    ('all negative', 'RI(Ord(Low(TN))); RI(Ord(High(TN))); e := nb; RI(Ord(e)); RI(SizeOf(e));', 'type TN = (na = -5, nb = -2);\nvar e: TN;'),
+    ('size 0..255', 'RI(SizeOf(x));', 'type TA = (a0 = 0, a1 = 255);\nvar x: TA;'),
+    ('size 0..256', 'RI(SizeOf(x));', 'type TA = (a0 = 0, a1 = 256);\nvar x: TA;'),
+    ('size -1..1', 'RI(SizeOf(x));', 'type TA = (a0 = -1, a1 = 1);\nvar x: TA;'),
+    ('size -128..127', 'RI(SizeOf(x));', 'type TA = (a0 = -128, a1 = 127);\nvar x: TA;'),
+    ('size -129..0', 'RI(SizeOf(x));', 'type TA = (a0 = -129, a1 = 0);\nvar x: TA;'),
+    ('size 0..65535', 'RI(SizeOf(x));', 'type TA = (a0 = 0, a1 = 65535);\nvar x: TA;'),
+    ('size 0..65536', 'RI(SizeOf(x));', 'type TA = (a0 = 0, a1 = 65536);\nvar x: TA;'),
+    ('size -32768..0', 'RI(SizeOf(x));', 'type TA = (a0 = -32768, a1 = 0);\nvar x: TA;'),
+    ('size -32769..0', 'RI(SizeOf(x));', 'type TA = (a0 = -32769, a1 = 0);\nvar x: TA;'),
+    ('size of the extremes', 'x := a1; RI(Ord(x)); x := a0; RI(Ord(x)); RI(SizeOf(x));', 'type TA = (a0 = -2147483648, a1 = 2147483647);\nvar x: TA;'),
+    ('duplicates', 'RI(Ord(dX)); RI(Ord(dY)); RI(Ord(dZ)); RB(dX = dY);', 'type TD = (dX = 1, dY = 1, dZ);'),
+    ('from an expression', 'RI(Ord(xB)); RI(Ord(xC));', 'type TX = (xA = 3, xB = xA + 2, xC = xB * 2);'),
+    ('from Ord in an expression', 'RI(Ord(xB));', 'type TX = (xA = 3, xB = Ord(xA) * 2);'),
+    ('from a constant', 'RI(Ord(xA));', 'const C = 7;\ntype TX = (xA = C, xB);'),
+    ('out of order', 'RI(Ord(Low(TX))); RI(Ord(High(TX))); RI(Ord(xA));', 'type TX = (xA = 5, xB = 1);'),
+    ('a real value', 'RI(1);', 'type TX = (xA = 1.5, xB);'),
+    ('a string value', 'RI(1);', "type TX = (xA = 'a', xB);"),
+    ('in an array', 'RI(Length(a)); RI(Ord(Low(a))); RI(Ord(High(a))); a[gB] := 7; RI(a[gB]);', 'type TG = (gA = 1, gB = 5);\nvar a: array[TG] of Byte;'),
+    ('in a set', 's := [gA, gB]; RB(gB in s); RB(gC in s); Include(s, gC); RB(gC in s); RI(SizeOf(s));', 'type TG = (gA = 1, gB = 5, gC);\n  TS = set of TG;\nvar s: TS;'),
+    ('in a set from 8', 'RI(1);', 'type TG = (gA = 8, gB);\n  TS = set of TG;'),
+    ('in a set below 0', 'RI(1);', 'type TG = (gA = -1, gB);\n  TS = set of TG;'),
+    ('in a set past 255', 'RI(1);', 'type TG = (gA = 0, gB = 256);\n  TS = set of TG;'),
+    ('in a case', 'e := b; case e of a: RI(1); b: RI(2); end; e := a; case e of a: RI(1); b: RI(2); end;', 'type TE = (a = -5, b = 7);\nvar e: TE;'),
+    ('cast', 'e := TM(-1); RI(Ord(e)); e := TM(255); RI(Ord(e)); e := TM(1); RI(Ord(e));', 'type TM = (m = -2, n = 2);\nvar e: TM;'),
+    ('as a parameter', 'P(cm1); P(c1);', 'type TM = (cm1 = -1, c1 = 1);\nprocedure P(x: TM);\nbegin\n  RI(Ord(x));\nend;'),
+    ('as a constant', 'RI(Ord(C));', 'type TM = (cm1 = -1, c1 = 1);\nconst C = cm1;'),
+    ('qualified', 'e := TE.e1; RI(Ord(e)); RB(e = TE.e1);', E3),
+    ('qualified unknown', 'e := TE.e9;', E3),
+    ('scoped', 'a := T1.Center; b := T2.L2; RI(Ord(a)); RI(Ord(b));', '{$SCOPEDENUMS ON}\ntype T1 = (Center, L1);\n  T2 = (Center, L2);\n{$SCOPEDENUMS OFF}\nvar a: T1; b: T2;'),
+    ('scoped member alone', 'RI(Ord(Center));', '{$SCOPEDENUMS ON}\ntype T1 = (Center, L1);\n{$SCOPEDENUMS OFF}'),
+    ('scoped beside a variable', 'Center := 1; RI(Center); RI(Ord(T1.Center));', '{$SCOPEDENUMS ON}\ntype T1 = (Center, L1);\n{$SCOPEDENUMS OFF}\nvar Center: Integer;'),
+    ('scoped off again', 'RI(Ord(c));', '{$SCOPEDENUMS ON}\ntype T1 = (a, b);\n{$SCOPEDENUMS OFF}\ntype T2 = (c, d);'),
+    ('scoped with values', 'RI(Ord(T1.b));', '{$SCOPEDENUMS ON}\ntype T1 = (a = 3, b = 7);\n{$SCOPEDENUMS OFF}'),
+    ('min size 4', 'RI(SizeOf(x)); RI(SizeOf(y));', '{$Z4}\ntype TE = (a, b);\n{$Z1}\ntype TF = (c, d);\nvar x: TE; y: TF;'),
+    ('min size 2', 'RI(SizeOf(x));', '{$MINENUMSIZE 2}\ntype TE = (a, b);\n{$MINENUMSIZE 1}\nvar x: TE;'),
+    ('min size 4 below 0', 'RI(SizeOf(x));', '{$Z4}\ntype TE = (a = -1, b);\n{$Z1}\nvar x: TE;'),
+]:
+    add(A('names value ' + name, body, decl))
+
 for name, body, decl, *k in [
     ('integer to enum', 'e := 1;', E3),
     ('enum to integer', 'i := e1; RI(i);', E3 + 'var i: Integer;'),

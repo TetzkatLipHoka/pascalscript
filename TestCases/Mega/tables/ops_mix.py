@@ -45,7 +45,7 @@ for lt in ALLT:
             body = f"{fill(lt, 'a')} {fill(rt, 'b')} try d := a {op} b; RS(d); except RN('err'); end;"
             TESTS.append(A(f'{lt} {op} {rt}', body, decl))
 # an enumeration's arithmetic, with its width, and a big enumeration
-BIG = ', '.join(f'x{i}' for i in range(300))
+BIG = (',' + chr(10)).join(f'x{i}' for i in range(300))  # a line each: Delphi takes no line past 1023 characters
 TESTS += [
     A('enum plus', 'e := e1; f := e + 1; RI(Ord(f)); f := 1 + e; RI(Ord(f));', 'type TE = (e0, e1, e2); var e, f: TE;'),
     A('enum minus', 'e := e2; f := e - 1; RI(Ord(f)); i := e - 1; RI(i);', 'type TE = (e0, e1, e2); var e, f: TE; i: Integer;'),
