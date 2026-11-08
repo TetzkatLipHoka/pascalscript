@@ -3,6 +3,7 @@
 usage: python TestCases/tools/megarun.py <MegaSuite executable> [its switches]
 Exit code 0 only when nothing failed. Prints the suite's FAIL, XFAIL, XPASS and LEAK lines and the same Total line.
 """
+import vclatoms
 import re
 import subprocess
 import sys
@@ -28,6 +29,7 @@ while True:
     last = None
     done = False
     timer = None
+    atoms = []
 
     def arm():
         global timer
@@ -41,6 +43,9 @@ while True:
     for raw in p.stdout:
         arm()
         line = raw.decode('latin1', 'replace').rstrip()
+        if line.startswith('ATOMS '):
+            atoms = line.split()[1:]
+            continue
         m = re.match(r'RUN (\d+) (.*?)( ~known)?$', line)
         if m:
             last = (int(m.group(1)), m.group(2), bool(m.group(3)))
@@ -62,6 +67,7 @@ while True:
     timer.cancel()
     if done:
         break
+    vclatoms.drop(atoms)
     if last is None:
         print(f'FAIL: no test ran [exit code {rc}]', flush=True)
         fails += 1

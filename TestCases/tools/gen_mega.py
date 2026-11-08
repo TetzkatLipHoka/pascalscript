@@ -22,6 +22,7 @@ H(name, src, want='?')  a whole script text, compiled only: all messages with ki
 Every kind takes guard='UNICODE' or guard='!FPC' (a define the compiler must have or lack, also a list) and
 known='reason'. Writes conformance.md beside the sections: where the script language differs from Delphi.
 """
+import vclatoms
 import importlib
 import os
 import re
@@ -280,6 +281,7 @@ def engine_observations(bits):
         o = p.stdout.decode('latin1', 'replace')
         if 'Total:' in o:
             break
+        vclatoms.drop(vclatoms.named(o))
         runs = re.findall(r'(?m)^RUN (\d+) (.*?)(?: ~known)?\s*$', o)
         if not runs:
             sys.exit(f'MegaSuite ran no test (exit {p.returncode}):\n{o[-800:]}')

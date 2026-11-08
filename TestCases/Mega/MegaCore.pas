@@ -26,6 +26,10 @@ interface
 uses
   SysUtils, Classes, TypInfo, uPSUtils, uPSCompiler, uPSRuntime, PSDirtyHeap, MegaSink;
 
+{$IFDEF MSWINDOWS}
+function GetCurrentProcessId: Cardinal; stdcall; external 'kernel32.dll';
+{$ENDIF}
+
 type
   TCompHook = procedure(Sender: TPSPascalCompiler);
   TExecHook = procedure(Exec: TPSExec);
@@ -446,6 +450,17 @@ begin
     end;
     Inc(i);
   end;
+  {$IFDEF MSWINDOWS}
+  { the global atoms the VCL adds for this process and deletes in its
+    finalization, which a crash skips: megarun.py deletes them then, the
+    table of the session holds 16384 }
+  if GSupervised then
+  begin
+    WriteLn(Format('ATOMS Delphi%.8X ControlOfs%.8X%.8X WndProcPtr%.8X%.8X',
+      [GetCurrentProcessId, HInstance, MainThreadID, HInstance, MainThreadID]));
+    Flush(Output);
+  end;
+  {$ENDIF}
   Run();
   if GDumping then
     CloseFile(GDumpFile);
