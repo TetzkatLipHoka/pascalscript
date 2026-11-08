@@ -291,12 +291,10 @@ begin
   { a feature request: no for-in, pinned }
   T('i52 for in', 'var s: string; sl: TStringList; begin sl := TStringList.Create; sl.Add(''A''); for s in sl do RS(s); sl.Free; end.',
     '#C:ecTypeMismatch@1:84');
-  K('a class and an integer pass for each other as arguments');
   T('i71 an object where an integer is wanted', 'procedure HChk(f: Longint); begin RI(f); end; var o: TObject; begin o := TObject.Create; HChk(o); o.Free; end.',
-    '#C:ecTypeMismatch@1:95');
-  K('a class and an integer pass for each other as arguments');
+    '#C:ecTypeMismatch@1:97');
   T('i71 an integer where an object is wanted', 'procedure CChk(f: TObject); begin RB(f = nil); end; begin CChk(5); end.',
-    '#C:ecTypeMismatch@1:64');
+    '#C:ecTypeMismatch@1:66');
   K('no const section inside a routine');
   T('i74 local constants', 'procedure X; const C = 5; S = ''abc''; begin RI(C); RS(S); end; function F: Integer; const D = 7; begin Result := D * 2; end;' +
     ' begin X; RI(F); end.', '5,abc,14');

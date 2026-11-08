@@ -1679,6 +1679,18 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 - `Pchar = nil`: `s := ''; RB(s = nil);`: Script T / T, Delphi F / F
 
+## ops_obj
+
+### Script nimmt an, Delphi lehnt ab (3)
+
+- `object from Variant`: `v := 0; o := v; RB(o = nil);`: E2010 Incompatible types: 'TObject' and 'Variant'
+- `object cast from Variant`: `v := 0; o := TObject(v); RB(o = nil);`: E2089 Invalid typecast
+- `interface from nil object`: `o := nil; i := o; RB(i = nil);`: E2010 Incompatible types: 'IInterface' and 'TObject'
+
+### Wert weicht ab (1)
+
+- `interface to dispatch nil`: `i := nil; d := i as IDispatch;`: Script #R:ErTypeMismatch / #R:ErTypeMismatch, Delphi  /
+
 ## ops_str
 
 ### Delphi nimmt an, Script lehnt ab (28)

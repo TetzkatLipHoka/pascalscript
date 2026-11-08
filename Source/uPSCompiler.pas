@@ -4108,14 +4108,15 @@ begin
     Result := True
   else begin
     // nx change start - allow casting class -> nativeint and vice versa
+    // only in a cast, as in Delphi: an object as an integer argument or the other way round is a type mismatch
     {$IF NOT Defined( PS_NOINT64 ) AND NOT Defined( PS_NOUINT64 )} if FExecIs64Bit then
       ClassAsIntTypes := [btU64, btS64]
     else {$IFEND}
       ClassAsIntTypes := [btU32, btS32];
     if p1.BaseType = btclass then
-      Result := TPSClassType(p1).cl.IsCompatibleWith(p2) or (p2.BaseType in ClassAsIntTypes)
+      Result := TPSClassType(p1).cl.IsCompatibleWith(p2) or (Cast and (p2.BaseType in ClassAsIntTypes))
     else if (p1.BaseType in ClassAsIntTypes) then
-      Result := (p2.BaseType = btClass)
+      Result := Cast and (p2.BaseType = btClass)
     // nx change end
 {$IFNDEF PS_NOINTERFACES}
     else if p1.BaseType = btInterface then

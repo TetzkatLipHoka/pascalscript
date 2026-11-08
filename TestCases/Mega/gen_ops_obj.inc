@@ -7,8 +7,8 @@ begin
   T('object differs', 'var o, p: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; p := TObject.Create; RB(o = p); RB(o <> p); o.Free; p.Free;' + #10 + 'end.', 'F,T');
   T('object nil as int', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; RI(NativeInt(o));' + #10 + 'end.', '0');
   T('int nil as object', 'var o: TObject; i: NativeInt;' + #10 + 'begin' + #10 + 'i := 0; o := TObject(i); RB(o = nil);' + #10 + 'end.', 'T');
-  T('object to int', 'var o: TObject; i: NativeInt;' + #10 + 'begin' + #10 + 'o := nil; i := o; RI(i);' + #10 + 'end.', '0');
-  T('int to object', 'var o: TObject; i: NativeInt;' + #10 + 'begin' + #10 + 'i := 0; o := i; RB(o = nil);' + #10 + 'end.', 'T');
+  T('object to int', 'var o: TObject; i: NativeInt;' + #10 + 'begin' + #10 + 'o := nil; i := o; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('int to object', 'var o: TObject; i: NativeInt;' + #10 + 'begin' + #10 + 'i := 0; o := i; RB(o = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('object as int back', 'var o, p: TObject; i: NativeInt;' + #10 + 'begin' + #10 + 'o := TObject.Create; i := NativeInt(o); p := TObject(i); RB(o = p); o.Free;' + #10 + 'end.', 'T');
   T('object in Variant', 'var o: TObject; v: Variant;' + #10 + 'begin' + #10 + 'o := nil; v := NativeInt(o); RI(v);' + #10 + 'end.', '0');
   T('object from Variant', 'var o: TObject; v: Variant;' + #10 + 'begin' + #10 + 'v := 0; o := v; RB(o = nil);' + #10 + 'end.', 'T');
@@ -30,7 +30,7 @@ begin
   T('as wrong', 'var o: TObject; l: TStringList;' + #10 + 'begin' + #10 + 'o := TObject.Create; try l := o as TStringList; except RN(''err''); end; o.Free;' + #10 + 'end.', 'err');
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_ops_obj_25;
+procedure GenSec_ops_obj_1;
 begin
 {$ENDIF}
   T('unrelated', 'var l: TStringList; o: TComponent;' + #10 + 'begin' + #10 + 'o := nil; l := o;' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
@@ -53,5 +53,5 @@ end;
 procedure GenSec_ops_obj;
 begin
   GenSec_ops_obj_0;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_obj_25;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_ops_obj_1;{$ENDIF}
 end;

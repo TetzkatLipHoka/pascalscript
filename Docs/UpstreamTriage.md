@@ -85,7 +85,7 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 | #88 | TFileStream not useable in FPC | 2014 | behoben | `upstream.i88` auf fpc-w32/w64 und Linux x86_64, `libs_classes.TFileStream.Create` | – |
 | #85 | 'Unable to register type TDrawItemEvent' | 2014 | behoben | `uPSC_stdctrls` registriert `TDrawItemEvent` mit `TOwnerDrawState`; `hostvcl.TListBox.OnDrawItem`, `hostvcl.TComboBox.OnDrawItem` | – |
 | #74 | Support for local constants | 2014 | Feature-Wunsch, besteht | `upstream.i74`, known; `lang_rout.local const` in `conformance.md` | – |
-| #71 | Unicode version: Code type check bug | 2013 | besteht | `upstream.i71` ×2, known: Objekt an Integer-Parameter und Integer an Objekt-Parameter kompilieren. Gleiche Lockerheit bei der Zuweisung (`ops_obj.object to int`). Verschärfen ändert das Verhalten bestehender Scripts, also Sache des Users | – |
+| #71 | Unicode version: Code type check bug | 2013 | behoben | `IsCompatibleType` ließ Klasse und Integer der Zeigerbreite füreinander durch, auch ohne Cast. Jetzt nur im Cast (`Integer(o)`, `TObject(i)`), wie Delphi: `upstream.i71` ×2, `ops_obj.object to int`, `ops_obj.int to object` | – |
 | #59 | Clean up (PascalScriptFCL.lpk) | 2013 | außer Reichweite | keine Lazarus-Pakete in unserem Baum | – |
 | #57 | FCL(runtime) package fix | 2013 | außer Reichweite | Patch nicht mehr abrufbar, keine `.lpk` bei uns | – |
 | #54 | Demos and Lazarus | 2013 | außer Reichweite | keine Samples in unserem Baum | – |
@@ -114,10 +114,10 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 
 | Urteil | Anzahl | Issues |
 |---|---|---|
-| behoben | 28 | #296, #286, #255, #198, #154, #150, #145, #143, #136, #132, #120, #112, #110, #88, #85, #35, #33, #27, #21, #20, #19, #15, #14, #13, #12, #9, #8, #6 |
+| behoben | 29 | #296, #286, #255, #198, #154, #150, #145, #143, #136, #132, #120, #112, #110, #88, #85, #71, #35, #33, #27, #21, #20, #19, #15, #14, #13, #12, #9, #8, #6 |
 | behoben bis auf einen Feature-Wunsch | 1 | #246 (`packed` ja, `bitpacked` nein) |
 | teilweise behoben | 2 | #100; #121 (Windows ja, außerhalb nein) |
-| besteht | 4 | #2, #16, #71, #275 |
+| besteht | 3 | #2, #16, #275 |
 | nicht reproduzierbar | 0 | |
 | Feature-Wunsch | 6 | #52, #74, #109, #131, #148, #276 |
 | alter Importer | 2 | #17, #279 |
@@ -128,12 +128,11 @@ Urteile: **behoben** (mit Beleg), **besteht** (mit Repro), **nicht reproduzierba
 1. **#275, dynamische Methoden:** `RegisterVirtualMethod` (oder ein neues `RegisterDynamicMethod`) sucht in der DMT, ruft über den Selektor. Nur `uPSRuntime`, etwa 50 Zeilen, testbar auf allen Delphi.
 2. **#16, goto aus case/for:** Der Sprung muss die Temporären des Blocks abräumen wie `Break`. Compiler, nach der Overload-Arbeit nebenan.
 3. **#2, `/` gegen `div` bei Variants:** eigener Opcode, mit Bytecode-Build 24 (Block B).
-4. **#71:** Klasse ↔ Integer bei Argumenten und Zuweisungen verschärfen? Entscheidung des Users, bricht womöglich alte Scripts.
-5. **#100:** Die Meldung beim fehlenden DLL-Import lesbar machen (Name und DLL statt Rohdeklaration), und ob `TPSScript.Compile` einen `LoadData`-Fehler als Meldung aufnimmt.
-6. **#121 außerhalb Windows:** `CheckIntf` nur im Variant-Zweig an `PS_NOIDISPATCH` binden (`uPSCompiler`, klein, nach der Overload-Arbeit).
-7. **Linux, Rest des SysV-Pfads:** Extended im Bytecode unter Linux, Method als Ergebnis einer nativen Routine; MEMORY-Records als Wert mit dem const-Flag (Block B); die volle MegaSuite unter Linux (`gen_ops_arith.inc`).
-8. **`FPC_UNICODE`:** `uPSR_SysUtils` und `uPSR_dateutils` ohne `var string`/`PChar` an die RTL (oder gleich vom Generator), dann ein Matrix-Eintrag für `FPC_UNICODE`.
-9. **#208, Delphi POSIX64:** `empty_methods_handler` und `InvokeCall.inc` für x86_64 ohne Windows, `LongInt`-Breite; braucht die Linux64-RTL.
+4. **#100:** Die Meldung beim fehlenden DLL-Import lesbar machen (Name und DLL statt Rohdeklaration), und ob `TPSScript.Compile` einen `LoadData`-Fehler als Meldung aufnimmt.
+5. **#121 außerhalb Windows:** `CheckIntf` nur im Variant-Zweig an `PS_NOIDISPATCH` binden (`uPSCompiler`, klein, nach der Overload-Arbeit).
+6. **Linux, Rest des SysV-Pfads:** Extended im Bytecode unter Linux, Method als Ergebnis einer nativen Routine; MEMORY-Records als Wert mit dem const-Flag (Block B); die volle MegaSuite unter Linux (`gen_ops_arith.inc`).
+7. **`FPC_UNICODE`:** `uPSR_SysUtils` und `uPSR_dateutils` ohne `var string`/`PChar` an die RTL (oder gleich vom Generator), dann ein Matrix-Eintrag für `FPC_UNICODE`.
+8. **#208, Delphi POSIX64:** `empty_methods_handler` und `InvokeCall.inc` für x86_64 ohne Windows, `LongInt`-Breite; braucht die Linux64-RTL.
 
 ## Nebenfund
 
