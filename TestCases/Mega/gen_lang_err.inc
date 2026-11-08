@@ -1117,26 +1117,21 @@ begin
   T('UnexpectedEndOfFile: begin try RI(1); finally', 'begin' + #10 + '  try' + #10 + '    RI(1);' + #10 + '  finally', '#C:ecUnexpectedEndOfFile@4:10');
   T('UnexpectedEndOfFile: begin try RI(1); except finally', 'begin' + #10 + '  try' + #10 + '    RI(1);' + #10 + '  except' + #10 + '  finally', '#C:ecUnexpectedEndOfFile@5:10');
   T('UnexpectedEndOfFile: begin try RI(1); finally except', 'begin' + #10 + '  try' + #10 + '    RI(1);' + #10 + '  finally' + #10 + '  except', '#C:ecUnexpectedEndOfFile@5:9');
-  T('InvalidJump: label L; var i: Integer; begin for i := 1 to 2 do goto L; L: end.', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 1 to 2 do' + #10 + '    goto L;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@5:11');
-  T('InvalidJump: label L; begin while True do goto L; L: end.', 'label L;' + #10 + 'begin' + #10 + '  while True do' + #10 + '    goto L;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@4:11');
-  T('InvalidJump: label L; begin repeat goto L; until True; L: end.', 'label L;' + #10 + 'begin' + #10 + '  repeat' + #10 + '    goto L;' + #10 + '  until True;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@5:13');
-  T('InvalidJump: label L; var i: Integer; begin case i of 1: goto L; end; L: end.', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  case i of' + #10 + '    1: goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@6:6');
+  T('InvalidJump: label L; begin try goto L; finally end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '    goto L;' + #10 + '  finally' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@5:3');
+  T('InvalidJump: label L; begin try except goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  except' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@6:3');
+  T('InvalidJump: label L; begin try finally goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  finally' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@6:3');
+  T('InvalidJump: label L; begin try except finally goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  except' + #10 + '  finally' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@7:3');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_37;
 begin
 {$ENDIF}
-  T('InvalidJump: label L; var r: record a: Integer; end; begin with r do goto L; L: end', 'label L;' + #10 + 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r do' + #10 + '    goto L;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@5:11');
-  T('InvalidJump: label L; begin try goto L; finally end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '    goto L;' + #10 + '  finally' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@5:3');
-  T('InvalidJump: label L; begin try except goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  except' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@6:3');
-  T('InvalidJump: label L; begin try finally goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  finally' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@6:3');
-  T('InvalidJump: label L; begin try except finally goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  except' + #10 + '  finally' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@7:3');
   T('InvalidJump: label L; begin try finally except goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  finally' + #10 + '  except' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@7:3');
-  T('InvalidJump: label L; var i: Integer; begin goto L; for i := 1 to 2 do begin L: RI(', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  for i := 1 to 2 do' + #10 + '  begin' + #10 + '    L: RI(i);' + #10 + '  end;' + #10 + 'end.', '#C:ecInvalidJump@8:6');
-  T('InvalidJump: label L; begin goto L; while True do begin L: RI(1); end; end.', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  while True do' + #10 + '  begin' + #10 + '    L: RI(1);' + #10 + '  end;' + #10 + 'end.', '#C:ecInvalidJump@7:6');
+  T('InvalidJump: label L; var i: Integer; begin goto L; for i := 1 to 2 do begin L: RI(', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  for i := 1 to 2 do' + #10 + '  begin' + #10 + '    L: RI(i);' + #10 + '  end;' + #10 + 'end.', '#C:ecInvalidJump@7:5');
+  T('InvalidJump: label L; begin goto L; while True do begin L: RI(1); end; end.', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  while True do' + #10 + '  begin' + #10 + '    L: RI(1);' + #10 + '  end;' + #10 + 'end.', '#C:ecInvalidJump@6:5');
   T('SemicolonExpected: a label ends a one-line statement', 'label L;' + #10 + 'begin' + #10 + '  if True then' + #10 + '    L: RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@4:8');
   T('SemicolonExpected: a label ends a loop body', 'label L;' + #10 + 'begin' + #10 + '  while False do' + #10 + '    L: RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@4:8');
-  T('InvalidJump: label L; begin goto L; repeat L: RI(1); until True; end.', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  repeat' + #10 + '    L: RI(1);' + #10 + '  until True;' + #10 + 'end.', '#C:ecInvalidJump@6:13');
+  T('InvalidJump: label L; begin goto L; repeat L: RI(1); until True; end.', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  repeat' + #10 + '    L: RI(1);' + #10 + '  until True;' + #10 + 'end.', '#C:ecInvalidJump@5:5');
   T('InvalidJump: label L; begin goto L; try L: RI(1); finally end; end.', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  try' + #10 + '    L: RI(1);' + #10 + '  finally' + #10 + '  end;' + #10 + 'end.', '#C:ecInvalidJump@6:3');
   T('CommentError: begin { never closed end.', 'begin' + #10 + '  { never closed' + #10 + 'end.', '#C:ecCommentError@2:3');
   T('CommentError: begin (* never closed end.', 'begin' + #10 + '  (* never closed' + #10 + 'end.', '#C:ecCommentError@2:3');
@@ -1151,16 +1146,16 @@ begin
   T('StringError: ''', '''', '#C:ecStringError@1:1');
   T('StringError: begin RS(''a'' + ''b ''); end.', 'begin' + #10 + '  RS(''a'' + ''b' + #10 + '  '');' + #10 + 'end.', '#C:ecStringError@2:12');
   T('StringError: begin RS(''it''''s); end.', 'begin' + #10 + '  RS(''it''''s);' + #10 + 'end.', '#C:ecStringError@2:6');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_err_38;
-begin
-{$ENDIF}
   T('CharError: begin RC(#); end.', 'begin' + #10 + '  RC(#);' + #10 + 'end.', '#C:ecCharError@2:6');
   T('CharError: begin RC(#$); end.', 'begin' + #10 + '  RC(#$);' + #10 + 'end.', '#C:ecCharError@2:6');
   T('CharError: begin RC(#65a); end.', 'begin' + #10 + '  RC(#65a);' + #10 + 'end.', '#C:ecCharError@2:6');
   T('CharError: begin RC(#x); end.', 'begin' + #10 + '  RC(#x);' + #10 + 'end.', '#C:ecCharError@2:6');
   T('SyntaxError: character 33', 'begin' + #10 + '  !' + #10 + 'end.', '#C:ecSyntaxError@2:3');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_err_38;
+begin
+{$ENDIF}
   T('SyntaxError: character 33 first', '!', '#C:ecSyntaxError@1:1');
   T('SyntaxError: character 34', 'begin' + #10 + '  "' + #10 + 'end.', '#C:ecSyntaxError@2:3');
   T('SyntaxError: character 34 first', '"', '#C:ecSyntaxError@1:1');
@@ -1181,16 +1176,16 @@ begin
   T('UnknownIdentifier: CR LF', 'begin' + #13 + #10 + '  x;' + #13 + #10 + 'end.', '#C:ecUnknownIdentifier@2:3');
   T('UnknownIdentifier: CR', 'begin' + #13 + '  x;' + #13 + 'end.', '#C:ecUnknownIdentifier@2:3');
   T('UnknownIdentifier: LF', 'begin' + #10 + '  x;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:3');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_err_39;
-begin
-{$ENDIF}
   T('UnknownIdentifier: LF CR', 'begin' + #10 + #13 + '  x;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:3');
   T('UnknownIdentifier: after a comment over lines', '{ a' + #10 + 'b }' + #10 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: after a comment over lines, CR LF', '{ a' + #13 + #10 + 'b }' + #13 + #10 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: after a comment over lines, CR', '{ a' + #13 + 'b }' + #13 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: after a star comment over lines', '(* a' + #10 + 'b *)' + #10 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_err_39;
+begin
+{$ENDIF}
   T('UnknownIdentifier: after a star comment over lines, CR LF', '(* a' + #13 + #10 + 'b *)' + #13 + #10 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: after a star comment over lines, CR', '(* a' + #13 + 'b *)' + #13 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: behind a comment over lines', '{ a' + #10 + 'b } begin x; end.', '#C:ecUnknownIdentifier@2:11');
@@ -1211,14 +1206,14 @@ begin
   T('DivideByZero: const c = 1 div 0; begin end.', 'const c = 1 div 0;' + #10 + 'begin end.', '#C:ecDivideByZero@1:18');
   T('DivideByZero: const c = 1 mod 0; begin end.', 'const c = 1 mod 0;' + #10 + 'begin end.', '#C:ecDivideByZero@1:18');
   T('DuplicateIdentifier: procedure P(b: Integer); var c: Integer; label d, c; begin end;', 'procedure P(b: Integer);' + #10 + 'var c: Integer;' + #10 + 'label d, c;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@3:10');
-end;
-procedure GenSec_lang_err_40;
-begin
   T('DuplicateIdentifier: procedure P(b: Integer); var c: Integer; label d, e, d; begin end;', 'procedure P(b: Integer);' + #10 + 'var c: Integer;' + #10 + 'label d, e, d;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@3:13');
   T('DuplicateIdentifier: procedure P(b: Integer); label d; var c, d: Integer; begin end;', 'procedure P(b: Integer);' + #10 + 'label d;' + #10 + 'var c, d: Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@3:8');
   T('DuplicateIdentifier: procedure Q; begin RI(1); end; procedure P; var RI: Integer; begin end', 'procedure Q;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'var RI: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '#C:ecDuplicateIdentifier@6:5');
   T('DuplicateIdentifier: procedure Q; begin RI(1); end; var RI: Integer; begin end.', 'procedure Q;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'var RI: Integer;' + #10 + 'begin end.', '#C:ecDuplicateIdentifier@5:5');
   T('IdentifierExpected: unit U; interface procedure 1;', 'unit U;' + #10 + 'interface' + #10 + 'procedure 1;', '#C:ecIdentifierExpected@3:11');
+end;
+procedure GenSec_lang_err_40;
+begin
   T('BeginExpected: unit U; interface procedure P; procedure P;', 'unit U;' + #10 + 'interface' + #10 + 'procedure P;' + #10 + 'procedure P;', '#C:ecBeginExpected@4:13');
   T('SemicolonExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #7', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; safecall 1; end;', '#C:ecSemicolonExpected@1:95');
   T('CustomError: method: a number behind one', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; 1; end;', '#C:ecCustomError@1:95');
@@ -1239,16 +1234,16 @@ begin
   M('messages unused global', 'var x: Integer;' + #10 + 'begin end.', 'ehVariableNotUsed@1:5');
   M('messages used global', 'var x: Integer;' + #10 + 'begin x := 1; end.', '');
   M('messages two unused globals', 'var x: Integer;' + #10 + '  y: Integer;' + #10 + 'begin end.', 'ehVariableNotUsed@1:5,ehVariableNotUsed@2:3');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_err_41;
-begin
-{$ENDIF}
   M('messages unused globals in one list', 'var x, y: Integer;' + #10 + 'begin end.', 'ehVariableNotUsed@1:5,ehVariableNotUsed@1:5');
   M('messages unused local', 'procedure P;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', 'ehVariableNotUsed@2:5');
   M('messages used local', 'procedure P;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + '  x := 1;' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused result', 'function F: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', 'ehVariableNotUsed@1:10');
   M('messages used result', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin end.', '');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_err_41;
+begin
+{$ENDIF}
   M('messages unused parameter is no hint', 'procedure P(x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused routine', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused local and result', 'function F: Integer;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', 'ehVariableNotUsed@2:5,ehVariableNotUsed@1:10');
@@ -1269,11 +1264,6 @@ begin
   M('messages constant in True or a', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := True or a;' + #10 + '  b := b;' + #10 + 'end.', 'ewCalculationAlwaysEvaluatesTo@4:13');
   M('messages constant in a or False', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := a or False;' + #10 + '  b := b;' + #10 + 'end.', 'ewIsNotNeeded@4:18');
   M('messages constant in False or a', 'var a, b: Boolean;' + #10 + 'begin' + #10 + '  a := True;' + #10 + '  b := False or a;' + #10 + '  b := b;' + #10 + 'end.', 'ewIsNotNeeded@4:14');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_err_42;
-begin
-{$ENDIF}
   M('messages abstract class', 'var o: TStrings;' + #10 + 'begin' + #10 + '  o := TStrings.Create;' + #10 + 'end.', 'ewAbstractClass@3:23');
 end;
 procedure GenSec_lang_err;
@@ -1320,5 +1310,4 @@ begin
   {$IFNDEF MEGA_MERGE}GenSec_lang_err_39;{$ENDIF}
   GenSec_lang_err_40;
   {$IFNDEF MEGA_MERGE}GenSec_lang_err_41;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_42;{$ENDIF}
 end;

@@ -279,7 +279,6 @@ begin
   GUsesHook := UpUses;
   T('i13 label and goto behind uses', 'uses Classes; label A; var i: Integer; begin i := 0; A: i := i + 1; if i < 3 then goto A; RI(i); end.', '3');
   GUsesHook := nil;
-  K('the compiler counts a jump out of a case branch to a label of the enclosing block as an invalid jump');
   T('i16 goto out of a case', 'label L1; var i: Integer; begin i := 1; case i of 0: begin end; 1: begin goto L1; end; end; Exit;' +
     ' L1: RN(''Label L1''); end.', 'Label L1');
   T('i21 Int64 to its limit', 'const MAXInt64 = $7FFFFFFFFFFFFFFF; var xxl: Int64; i: Integer; begin xxl := 2;' +

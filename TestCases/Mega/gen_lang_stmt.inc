@@ -849,24 +849,30 @@ begin
   T('goto as an else branch', 'label L;' + #10 + 'begin' + #10 + 'if 1 > 2 then RI(0) else goto L; RI(1); L: RI(2);' + #10 + 'end.', '2');
   T('goto inside a begin', 'label L;' + #10 + 'begin' + #10 + 'begin goto L; RI(1); L: RI(2); end; RI(3);' + #10 + 'end.', '2,3');
   T('goto out of a begin', 'label L;' + #10 + 'begin' + #10 + 'begin goto L; RI(1); end; RI(2); L: RI(3);' + #10 + 'end.', '3');
-  T('goto out of a for', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do begin RI(i); goto L; end; RI(8); L: RI(9);' + #10 + 'end.', '#C:ecInvalidJump@4:44');
-  T('goto out of a while', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; while True do begin i := i + 1; if i = 2 then goto L; end; RI(8); L: RI(i);' + #10 + 'end.', '#C:ecInvalidJump@4:66');
-  T('goto out of a repeat', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; repeat i := i + 1; if i = 2 then goto L; until False; RI(8); L: RI(i);' + #10 + 'end.', '#C:ecInvalidJump@4:61');
+  T('goto out of nested statements in a routine', 'type TR = record a: Integer; end;' + #10 + 'procedure P(var c: Integer);' + #10 + 'label L;' + #10 + 'var i, j: Integer; r: TR;' + #10 + 'begin' + #10 +
+    '  for i := 1 to 3 do case i of 2: with r do begin for j := 1 to 2 do goto L; end; end;' + #10 + '  L: c := c + 1;' + #10 + 'end;' + #10 + 'var c, k: Integer;' + #10 + 'begin' + #10 +
+    'c := 0; for k := 1 to 1000 do P(c); RI(c);' + #10 + 'end.', '1000');
+  T('goto back out of a for', 'label L;' + #10 + 'var i, n: Integer;' + #10 + 'begin' + #10 + 'n := 0; L: n := n + 1; for i := 1 to 3 do if n < 5 then goto L; RI(n);' + #10 + 'end.', '5');
+  T('goto back out of a case and a for', 'label L;' + #10 + 'var i, n: Integer; s: string;' + #10 + 'begin' + #10 + 'n := 0; L: n := n + 1; case n of 1, 2, 3: for i := 1 to 3 do begin s := IntToStr(i); goto L; end; end; RI(n); RS(s);' + #10 +
+    'end.', '4,1');
+  T('goto out of a for', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do begin RI(i); goto L; end; RI(8); L: RI(9);' + #10 + 'end.', '1,9');
+  T('goto out of a while', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; while True do begin i := i + 1; if i = 2 then goto L; end; RI(8); L: RI(i);' + #10 + 'end.', '2');
+  T('goto out of a repeat', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; repeat i := i + 1; if i = 2 then goto L; until False; RI(8); L: RI(i);' + #10 + 'end.', '2');
   T('goto into a begin', 'label L;' + #10 + 'begin' + #10 + 'goto L; begin RI(1); L: RI(2); end;' + #10 + 'end.', '2');
-  T('goto into a case arm', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 2; goto L; case i of 1: begin L: RI(1); end; end;' + #10 + 'end.', '#C:ecInvalidJump@4:54');
-  T('goto as a case arm', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; case i of 1: goto L; end; RI(1); L: RI(2);' + #10 + 'end.', '#C:ecInvalidJump@4:33');
-  T('goto out of a case arm', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; case i of 1: begin goto L; end; end; RI(8); L: RI(9);' + #10 + 'end.', '#C:ecInvalidJump@4:44');
-  T('goto out of a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin a := 1; goto L; end; RI(8); L: RI(r.a);' + #10 + 'end.', '#C:ecInvalidJump@5:36');
-  T('goto into a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'goto L; with r do begin L: a := 1; end; RI(r.a);' + #10 + 'end.', '#C:ecInvalidJump@5:39');
+  T('goto into a case arm', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 2; goto L; case i of 1: begin L: RI(1); end; end;' + #10 + 'end.', '#C:ecInvalidJump@4:36');
+  T('goto as a case arm', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; case i of 1: goto L; end; RI(1); L: RI(2);' + #10 + 'end.', '2');
+  T('goto out of a case arm', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; case i of 1: begin goto L; end; end; RI(8); L: RI(9);' + #10 + 'end.', '9');
+  T('goto out of a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin a := 1; goto L; end; RI(8); L: RI(r.a);' + #10 + 'end.', '1');
+  T('goto into a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'goto L; with r do begin L: a := 1; end; RI(r.a);' + #10 + 'end.', '#C:ecInvalidJump@5:25');
   T('goto inside a for', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 2 do begin goto L; RI(9); L: RI(i); end;' + #10 + 'end.', '1,2');
   T('goto inside a while', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; while i < 2 do begin i := i + 1; goto L; RI(9); L: RI(i); end;' + #10 + 'end.', '1,2');
   T('goto inside a repeat', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; repeat i := i + 1; goto L; RI(9); L: RI(i); until i = 2;' + #10 + 'end.', '1,2');
-  T('goto inside a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin goto L; a := 9; L: a := 1; end; RI(r.a);' + #10 + 'end.', '1');
-  T('goto numeric label', 'label 1;' + #10 + 'begin' + #10 + 'goto 1; RI(1); 1: RI(2);' + #10 + 'end.', '#C:ecIdentifierExpected@1:7');
-  T('goto unknown label', 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:6');
 end;
 procedure GenSec_lang_stmt_24;
 begin
+  T('goto inside a with', 'label L;' + #10 + 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin goto L; a := 9; L: a := 1; end; RI(r.a);' + #10 + 'end.', '1');
+  T('goto numeric label', 'label 1;' + #10 + 'begin' + #10 + 'goto 1; RI(1); 1: RI(2);' + #10 + 'end.', '#C:ecIdentifierExpected@1:7');
+  T('goto unknown label', 'begin' + #10 + 'goto L; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:6');
   T('goto variable as a label', 'var i: Integer;' + #10 + 'begin' + #10 + 'goto i; RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@3:6');
   T('goto label twice in a list', 'label L, L;' + #10 + 'begin' + #10 + 'goto L; L: RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:10');
   T('goto label set twice', 'label L;' + #10 + 'begin' + #10 + 'goto L; L: RI(1); L: RI(2);' + #10 + 'end.', '2');
@@ -894,23 +900,23 @@ begin
   T('goto label like a variable, 8 bits', 'label L;' + #10 + 'var L: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnSetLabel@5:5');
 {$ENDIF}
   T('goto into an if', 'label L;' + #10 + 'begin' + #10 + 'goto L; if 1 > 2 then begin L: RI(1); end;' + #10 + 'end.', '1');
-  T('goto into a for', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'goto L; for i := 1 to 2 do begin L: RI(i); end;' + #10 + 'end.', '#C:ecInvalidJump@4:47');
-  T('goto into a while', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; goto L; while i < 2 do begin L: i := i + 1; end; RI(i);' + #10 + 'end.', '#C:ecInvalidJump@4:56');
-  T('goto into a repeat', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; goto L; repeat i := i + 1; L: until i > 0; RI(i);' + #10 + 'end.', '#C:ecInvalidJump@4:50');
+  T('goto into a for', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'goto L; for i := 1 to 2 do begin L: RI(i); end;' + #10 + 'end.', '#C:ecInvalidJump@4:34');
+  T('goto into a while', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; goto L; while i < 2 do begin L: i := i + 1; end; RI(i);' + #10 + 'end.', '#C:ecInvalidJump@4:38');
+  T('goto into a repeat', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0; goto L; repeat i := i + 1; L: until i > 0; RI(i);' + #10 + 'end.', '#C:ecInvalidJump@4:36');
   T('with assigns', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin a := 1; b := 2; end; RI(r.a); RI(r.b);' + #10 + 'end.', '1,2');
   T('with reads', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; r.b := 2; with r do RI(a + b);' + #10 + 'end.', '3');
   T('with field hides a variable', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR; a: Integer;' + #10 + 'begin' + #10 + 'a := 5; r.a := 1; with r do RI(a); RI(a);' + #10 + 'end.', '1,5');
   T('with variable still seen', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR; c: Integer;' + #10 + 'begin' + #10 + 'c := 5; r.a := 1; with r do RI(a + c);' + #10 + 'end.', '6');
-  T('with routine still seen', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 +
-    'r.a := 1; with r do RI(F(a));' + #10 + 'end.', '2');
-  T('with field hides a routine', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'function a: Integer;' + #10 + 'begin' + #10 + '  Result := 9;' + #10 + 'end;' + #10 + 'begin' + #10 + 'r.a := 1; with r do RI(a);' +
-    #10 + 'end.', '1');
-  T('with field hides a constant', 'type TR = record a, b: Integer; end;' + #10 + 'const a = 9;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; with r do RI(a); RI(a);' + #10 + 'end.', '1,9');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_stmt_25;
 begin
 {$ENDIF}
+  T('with routine still seen', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 +
+    'r.a := 1; with r do RI(F(a));' + #10 + 'end.', '2');
+  T('with field hides a routine', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'function a: Integer;' + #10 + 'begin' + #10 + '  Result := 9;' + #10 + 'end;' + #10 + 'begin' + #10 + 'r.a := 1; with r do RI(a);' +
+    #10 + 'end.', '1');
+  T('with field hides a constant', 'type TR = record a, b: Integer; end;' + #10 + 'const a = 9;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; with r do RI(a); RI(a);' + #10 + 'end.', '1,9');
   T('with nested', 'type TR = record a, b: Integer; end;' + #10 + 'var r, s: TR;' + #10 + 'begin' + #10 +
     'r.a := 0; r.b := 0; s.a := 0; s.b := 0; with r do with s do begin a := 1; b := 2; end; RI(r.a); RI(s.a); RI(r.b); RI(s.b);' + #10 + 'end.', '0,1,0,2');
   T('with two subjects', 'type TR = record a, b: Integer; end;' + #10 + 'var r, s: TR;' + #10 + 'begin' + #10 +
@@ -950,15 +956,15 @@ begin
   T('with result', 'type TR = record a, b: Integer; end;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  with Result do' + #10 + '  begin' + #10 + '    a := 7;' + #10 + '    b := 8;' + #10 + '  end;' + #10 + 'end;' +
     #10 + 'begin' + #10 + 'RI(F.a);' + #10 + 'end.', '7');
   T('with in a loop, break', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do with r do begin a := i; if i = 2 then Break; end; RI(r.a);' + #10 + 'end.', '2');
-  T('with in a loop, continue', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do with r do begin if i = 2 then Continue; a := i; end; RI(r.a);' + #10 + 'end.', '3');
-  T('with loop in it', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a := 0; with r do for i := 1 to 3 do a := a + i; RI(r.a);' + #10 + 'end.', '6');
-  T('with call in it', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 +
-    'with r do begin a := 1; P(a); b := a; end; RI(r.b);' + #10 + 'end.', '2');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_stmt_26;
 begin
 {$ENDIF}
+  T('with in a loop, continue', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'for i := 1 to 3 do with r do begin if i = 2 then Continue; a := i; end; RI(r.a);' + #10 + 'end.', '3');
+  T('with loop in it', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a := 0; with r do for i := 1 to 3 do a := a + i; RI(r.a);' + #10 + 'end.', '6');
+  T('with call in it', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 +
+    'with r do begin a := 1; P(a); b := a; end; RI(r.b);' + #10 + 'end.', '2');
   T('with exit in it', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + '  with r do' + #10 + '  begin' + #10 + '    a := 1;' + #10 + '    Exit;' + #10 + '  end;' + #10 +
     'end;' + #10 + 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P; RI(r.a); RI(F(1));' + #10 + 'end.', '1,2');
   T('with try in it', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do try a := 1; raise Exception.Create(''x''); except b := 2; end; RI(r.a + r.b);' + #10 + 'end.', '3');
@@ -985,14 +991,14 @@ begin
   T('with type', 'type TR = record a, b: Integer; end;' + #10 + #10 + 'begin' + #10 + 'with TR do RI(1);' + #10 + 'end.', '#C:ecClassTypeExpected@4:9');
   T('with no do', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r RI(1);' + #10 + 'end.', '#C:ecDoExpected@4:8');
   T('with field unknown', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do z := 1;' + #10 + 'end.', '#C:ecUnknownIdentifier@4:11');
-  T('with host constant', 'const C = 1;' + #10 + 'begin' + #10 + 'with C do RI(a);' + #10 + 'end.', '#C:ecClassTypeExpected@3:8');
-  T('with empty list', 'begin' + #10 + 'with do RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:6');
-  T('with comma then do', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r, do RI(1);' + #10 + 'end.', '#C:ecDoExpected@4:12');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_stmt_27;
 begin
 {$ENDIF}
+  T('with host constant', 'const C = 1;' + #10 + 'begin' + #10 + 'with C do RI(a);' + #10 + 'end.', '#C:ecClassTypeExpected@3:8');
+  T('with empty list', 'begin' + #10 + 'with do RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:6');
+  T('with comma then do', 'type TR = record a, b: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r, do RI(1);' + #10 + 'end.', '#C:ecDoExpected@4:12');
   T('assign static in record in array', 'type TI = record v: array[0..2] of Integer; s: string; end;' + #10 + '  TW = record i: TI; d: array of TI; end;' + #10 + 'var o: array[1..2] of TW; n: Integer; m: array of array of TW;' + #10 +
     'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + '  x := 9;' + #10 + 'end;' + #10 +
     'procedure Q(var x: TI);' + #10 + 'begin' + #10 + '  x.v[2] := 9;' + #10 + 'end;' + #10 + 'begin' + #10 +
@@ -1040,12 +1046,12 @@ begin
     'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + '  x := 9;' + #10 + 'end;' + #10 +
     'procedure Q(var x: TI);' + #10 + 'begin' + #10 + '  x.v[2] := 9;' + #10 + 'end;' + #10 + 'begin' + #10 + 'o[1].i.v[0] := 1; o[2] := o[1]; o[2].i.v[0] := 2; RI(o[1].i.v[0]); RI(o[2].i.v[0]);' + #10 +
     'end.', '1,2');
-  T('assign field from a function', 'type TI = record v: array[0..2] of Integer; s: string; end;' + #10 + '  TW = record i: TI; d: array of TI; end;' + #10 + 'var o: array[1..2] of TW; n: Integer; m: array of array of TW;' + #10 +
-    'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + '  x := 9;' + #10 + 'end;' + #10 +
-    'procedure Q(var x: TI);' + #10 + 'begin' + #10 + '  x.v[2] := 9;' + #10 + 'end;' + #10 + 'begin' + #10 + 'o[1].i.v[0] := F(1); RI(o[1].i.v[0]);' + #10 + 'end.', '2');
 end;
 procedure GenSec_lang_stmt_28;
 begin
+  T('assign field from a function', 'type TI = record v: array[0..2] of Integer; s: string; end;' + #10 + '  TW = record i: TI; d: array of TI; end;' + #10 + 'var o: array[1..2] of TW; n: Integer; m: array of array of TW;' + #10 +
+    'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + '  x := 9;' + #10 + 'end;' + #10 +
+    'procedure Q(var x: TI);' + #10 + 'begin' + #10 + '  x.v[2] := 9;' + #10 + 'end;' + #10 + 'begin' + #10 + 'o[1].i.v[0] := F(1); RI(o[1].i.v[0]);' + #10 + 'end.', '2');
   T('assign field to a var parameter', 'type TI = record v: array[0..2] of Integer; s: string; end;' + #10 + '  TW = record i: TI; d: array of TI; end;' + #10 + 'var o: array[1..2] of TW; n: Integer; m: array of array of TW;' + #10 +
     'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 1;' + #10 + 'end;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + '  x := 9;' + #10 + 'end;' + #10 +
     'procedure Q(var x: TI);' + #10 + 'begin' + #10 + '  x.v[2] := 9;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(o[1].i.v[2]); RI(o[1].i.v[2]);' + #10 + 'end.', '9');
@@ -1078,12 +1084,12 @@ begin
   T('assign char to string', 'var c: Char; s: string;' + #10 + 'begin' + #10 + 'c := ''a''; s := c; RS(s);' + #10 + 'end.', 'a');
   T('assign nil to string', 'var s: string;' + #10 + 'begin' + #10 + 's := ''a''; s := ''''; RI(Length(s));' + #10 + 'end.', '0');
   T('assign enum', 'type TE = (e0, e1);' + #10 + 'var e: TE;' + #10 + 'begin' + #10 + 'e := e1; RI(Ord(e));' + #10 + 'end.', '1');
-  T('assign set', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [1, 2]; if 2 in s then RI(1);' + #10 + 'end.', '1');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_stmt_29;
 begin
 {$ENDIF}
+  T('assign set', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [1, 2]; if 2 in s then RI(1);' + #10 + 'end.', '1');
   T('assign variant', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RI(v); v := 2; RI(v);' + #10 + 'end.', '1,2');
   T('assign parenthesized source', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := (1 + 2) * 3; RI(i);' + #10 + 'end.', '9');
   T('assign element of function result', 'type TA = array of Integer;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + '  SetLength(Result, 2);' + #10 + '  Result[1] := 5;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F[1]);' + #10 + 'end.', '#C:ecSemicolonExpected@8:5');
@@ -1110,12 +1116,12 @@ begin
   T('assign no value', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := ;' + #10 + 'end.', '#C:ecSyntaxError@3:6');
   T('assign wrong operator', 'var i: Integer;' + #10 + 'begin' + #10 + 'i = 1;' + #10 + 'end.', '#C:ecVariableExpected@3:6');
   T('assign compare alone', 'var i: Integer;' + #10 + 'begin' + #10 + 'i;' + #10 + 'end.', '#C:ecAssignmentExpected@3:2');
-  T('assign literal alone', 'begin' + #10 + '1;' + #10 + 'end.', '#C:ecIdentifierExpected@2:1');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_stmt_30;
 begin
 {$ENDIF}
+  T('assign literal alone', 'begin' + #10 + '1;' + #10 + 'end.', '#C:ecIdentifierExpected@2:1');
   T('assign parenthesized literal alone', 'begin' + #10 + '(1);' + #10 + 'end.', '#C:ecVariableExpected@2:4');
   T('assign string to integer', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := ''x''; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('assign integer to string', 'var s: string;' + #10 + 'begin' + #10 + 's := 1; RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:7');
@@ -1140,12 +1146,12 @@ begin
   T('assign char from an integer into a string', 'var s: string;' + #10 + 'begin' + #10 + 's[1] := 65;' + #10 + 'end.', '#C:ecTypeMismatch@3:11');
   T('assign unclosed index', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + 'a[0 := 1;' + #10 + 'end.', '#C:ecCloseBlockExpected@3:5');
   T('assign unclosed string index', 'var s: string;' + #10 + 'begin' + #10 + 's[1 := #65;' + #10 + 'end.', '#C:ecIdentifierExpected@3:8');
-  T('assign index on a function result of integer', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F[0]);' + #10 + 'end.', '#C:ecSemicolonExpected@6:5');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_stmt_31;
 begin
 {$ENDIF}
+  T('assign index on a function result of integer', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F[0]);' + #10 + 'end.', '#C:ecSemicolonExpected@6:5');
   T('assign field on a function result of integer', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F.a);' + #10 + 'end.', '#C:ecSemicolonExpected@6:6');
   T('assign element, unknown left', 'begin' + #10 + 'x[0] := 1;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:1');
   T('assign variable as a call', 'var i: Integer;' + #10 + 'begin' + #10 + 'i(1);' + #10 + 'end.', '#C:ecTypeMismatch@3:2');

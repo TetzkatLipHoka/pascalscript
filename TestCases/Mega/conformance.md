@@ -150,7 +150,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_stmt
 
-### Delphi nimmt an, Script lehnt ab (27)
+### Delphi nimmt an, Script lehnt ab (21)
 
 - `for char`: `for c := 'a' to 'c' do RC(c);`: #C:ecTypeMismatch@3:7
 - `for char down`: `for c := 'c' downto 'a' do RC(c);`: #C:ecTypeMismatch@3:7
@@ -163,14 +163,8 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `exit with a value`: `RI(F);`: #C:ecSemicolonExpected@3:7
 - `exit with empty parentheses`: `RI(1); Exit(); RI(2);`: #C:ecSemicolonExpected@2:12
 - `exit as a variable`: `Exit := 1; RI(Exit);`: #C:ecIdentifierExpected@1:5
-- `goto out of a for`: `for i := 1 to 3 do begin RI(i); goto L; end; RI(8); L: RI(9);`: #C:ecInvalidJump@4:44
-- `goto out of a while`: `i := 0; while True do begin i := i + 1; if i = 2 then goto L; end; RI(8); L: RI(i);`: #C:ecInvalidJump@4:66
-- `goto out of a repeat`: `i := 0; repeat i := i + 1; if i = 2 then goto L; until False; RI(8); L: RI(i);`: #C:ecInvalidJump@4:61
-- `goto into a case arm`: `i := 2; goto L; case i of 1: begin L: RI(1); end; end;`: #C:ecInvalidJump@4:54
-- `goto as a case arm`: `i := 1; case i of 1: goto L; end; RI(1); L: RI(2);`: #C:ecInvalidJump@4:33
-- `goto out of a case arm`: `i := 1; case i of 1: begin goto L; end; end; RI(8); L: RI(9);`: #C:ecInvalidJump@4:44
-- `goto out of a with`: `with r do begin a := 1; goto L; end; RI(8); L: RI(r.a);`: #C:ecInvalidJump@5:36
-- `goto into a with`: `goto L; with r do begin L: a := 1; end; RI(r.a);`: #C:ecInvalidJump@5:39
+- `goto into a case arm`: `i := 2; goto L; case i of 1: begin L: RI(1); end; end;`: #C:ecInvalidJump@4:36
+- `goto into a with`: `goto L; with r do begin L: a := 1; end; RI(r.a);`: #C:ecInvalidJump@5:25
 - `goto numeric label`: `goto 1; RI(1); 1: RI(2);`: #C:ecIdentifierExpected@1:7
 - `goto unset label`: `RI(1);`: #C:ecUnSetLabel@4:5
 - `with subject in a subject`: `with r, i do begin a := 1; x := 2; y := 3; end; RI(r.a); RI(r.i.x); RI(r.i.y);`: #C:ecUnknownIdentifier@5:9

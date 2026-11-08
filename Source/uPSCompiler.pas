@@ -630,6 +630,9 @@ type
     FResultUsed: Boolean;
     FLabels: TIfStringList;
     FGotos: TIfStringList;
+    { the stack depth (ProcVars.Count) where each label is set, by its index in
+      FLabels: what a goto out of a for, while, repeat, case or with pops }
+    FLabelDepths: array of Longint;
     FDeclareRow: Cardinal;
     {$IFDEF PS_USESSUPPORT}
     FDeclareUnit: tbtString;
@@ -14717,7 +14720,10 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     Result := True;
   end; {ProcessVarFunction}
 
-  function HasInvalidJumps(StartPos, EndPos: Cardinal): Boolean;
+  { a goto from outside to a label in StartPos..EndPos, and with aOut False one
+    from inside to a label outside, as for a try statement (Delphi: E2127); a
+    goto out of a loop, a case or a with pops what they pushed (issue #16) }
+  function HasInvalidJumps(StartPos, EndPos: Cardinal; aOut: Boolean): Boolean;
   var
     I, J: Longint;
     Ok: LongBool;
@@ -14751,7 +14757,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
             Break;
           end;
         end;
-        if not Ok then
+        if not Ok and not aOut then
         begin
           MakeError('', ecInvalidJump, '');
           Result := True;
@@ -15234,7 +15240,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
 		lInitTemp.Free;
 		InitVal.Free;
 		VariableVar.Free;
-		if HasInvalidJumps(RPos, Length(BlockInfo.Proc.Data)) then
+		if HasInvalidJumps(RPos, Length(BlockInfo.Proc.Data), True) then
     begin
       Result := False;
       exit;
@@ -15360,7 +15366,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     FExceptFinallyCount := iOldExFnlCount;
 
     vin.Free;
-		if HasInvalidJumps(RPos, Length(BlockInfo.Proc.Data)) then
+		if HasInvalidJumps(RPos, Length(BlockInfo.Proc.Data), True) then
     begin
       Result := False;
       exit;
@@ -15493,7 +15499,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     FExceptFinallyCount := iOldExFnlCount;
 
     vin.Free;
-    if HasInvalidJumps(SPos, Length(BlockInfo. Proc.Data)) then
+    if HasInvalidJumps(SPos, Length(BlockInfo. Proc.Data), True) then
     begin
       Result := False;
       exit;
@@ -15574,7 +15580,8 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
 
   function _ProcessLabel: Longint; {0 = failed; 1 = successful; 2 = no label}
   var
-    I, H: Longint;
+    I, H, J, K: Longint;
+    lPops: Longint;
     s: tbtString;
   begin
     h := MakeHash(FParser.GetToken);
@@ -15590,6 +15597,25 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
           s := BlockInfo.Proc.FLabels[I];
           Cardinal((@s[1])^) := Length(BlockInfo.Proc.Data);
           BlockInfo.Proc.FLabels[i] := s;
+          if Length(BlockInfo.Proc.FLabelDepths) < Longint(BlockInfo.Proc.FLabels.Count) then
+            SetLength(BlockInfo.Proc.FLabelDepths, BlockInfo.Proc.FLabels.Count);
+          BlockInfo.Proc.FLabelDepths[I] := BlockInfo.Proc.ProcVars.Count;
+          { the gotos before it: of their nops, those for what the jump leaves become pops }
+          for J := 0 to Longint(BlockInfo.Proc.FGotos.Count) - 1 do
+          begin
+            s := BlockInfo.Proc.FGotos[J];
+            if Longint((@s[5])^) <> I then
+              Continue;
+            lPops := Longint((@s[9])^) - BlockInfo.Proc.ProcVars.Count;
+            if (lPops < 0) or (lPops > Longint((@s[13])^)) then
+            begin
+              MakeError('', ecInvalidJump, '');
+              Result := 0;
+              Exit;
+            end;
+            for K := 0 to lPops - 1 do
+              BlockInfo.Proc.FData[Longint((@s[1])^) - 4 - Longint((@s[13])^) + K] := TbtAnsiChar(cm_po);
+          end;
           FParser.Next;
           if fParser.CurrTokenId = CSTI_Colon then
           begin
@@ -15984,7 +16010,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     EndReloc.Free;
     { a Break or Continue in an arm pops the selector and condition itself, with every other value pushed
       since its loop's body began }
-    if HasInvalidJumps(SPos, Length(BlockInfo.Proc.Data)) then
+    if HasInvalidJumps(SPos, Length(BlockInfo.Proc.Data), True) then
     begin
       Result := False;
       exit;
@@ -15993,7 +16019,8 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
   end; {ProcessCase}
   function ProcessGoto: Boolean;
   var
-    I, H: Longint;
+    I, H, J: Longint;
+    lDepth, lPops, lReserve: Longint;
     s: tbtString;
   begin
     Debug_WriteLine(BlockInfo);
@@ -16009,9 +16036,35 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         if s = FParser.GetToken then
         begin
           FParser.Next;
+          { a label already set is no deeper than the goto: the jump pops the
+            difference; before a label not yet set go as many nops as there are
+            temporaries on the stack, and setting the label turns those its
+            jump leaves into pops.  Each goto: its end, the label, its depth
+            and its nops. }
+          lDepth := BlockInfo.Proc.ProcVars.Count;
+          lPops := 0;
+          lReserve := 0;
+          s := BlockInfo.Proc.FLabels[I];
+          if Longint((@s[1])^) <> -1 then
+          begin
+            lPops := lDepth - BlockInfo.Proc.FLabelDepths[I];
+            if lPops < 0 then
+            begin
+              MakeError('', ecInvalidJump, '');
+              Result := False;
+              Exit;
+            end;
+          end else
+            for J := 0 to lDepth - 1 do
+              if TPSProcVar(BlockInfo.Proc.ProcVars[J]).Name = '' then
+                Inc(lReserve);
+          for J := 1 to lPops do
+            BlockWriteByte(BlockInfo, cm_po);
+          for J := 1 to lReserve do
+            BlockWriteByte(BlockInfo, cm_nop);
           BlockWriteByte(BlockInfo, Cm_G);
           BlockWriteLong(BlockInfo, $12345678);
-          BlockInfo.Proc.FGotos.Add(PS_mi2s(length(BlockInfo.Proc.Data))+PS_mi2s(i));
+          BlockInfo.Proc.FGotos.Add(PS_mi2s(length(BlockInfo.Proc.Data))+PS_mi2s(i)+PS_mi2s(lDepth)+PS_mi2s(lReserve));
           Result := True;
           exit;
         end;
@@ -16129,7 +16182,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
 
     iStartOffset := Length(Block.Proc.Data);
 
-    if not (ProcessSub(Block) and (not HasInvalidJumps(iStartOffset,Length(BlockInfo.Proc.Data) + 1)) )  then
+    if not (ProcessSub(Block) and (not HasInvalidJumps(iStartOffset,Length(BlockInfo.Proc.Data) + 1, True)) )  then
     begin
       ReleasePrepared;
       Block.Free;
@@ -16163,7 +16216,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     if (FTryCount = 0) and (FExceptFinallyCount = 0) then
       FLoopTryDepth := BlockInfo.Proc.ProcVars.Count;
     inc(FTryCount);
-    if ProcessSub(Block) and (not HasInvalidJumps(FStartOffset,Length(BlockInfo.Proc.Data) + 1))  then
+    if ProcessSub(Block) and (not HasInvalidJumps(FStartOffset,Length(BlockInfo.Proc.Data) + 1, False))  then
     begin
       dec(FTryCount);
       Block.Free;
@@ -16177,7 +16230,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         Block := TPSBlockInfo.Create(BlockInfo);
         Block.SubType := tTryEnd;
         inc(FExceptFinallyCount);
-        if ProcessSub(Block) and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1))  then
+        if ProcessSub(Block) and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1, False))  then
         begin
           dec(FExceptFinallyCount);
           Block.Free;
@@ -16191,7 +16244,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
             Block.SubType := tTryEnd;
             FParser.Next;
            inc(FExceptFinallyCount);
-            if ProcessSub(Block)  and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1))  then
+            if ProcessSub(Block)  and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1, False))  then
             begin
               dec(FExceptFinallyCount);
               Block.Free;
@@ -16229,7 +16282,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         Block := TPSBlockInfo.Create(BlockInfo);
         Block.SubType := tTryEnd;
         inc(FExceptFinallyCount);
-        if ProcessSub(Block)  and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1)) then
+        if ProcessSub(Block)  and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1, False)) then
         begin
           dec(FExceptFinallyCount);
           Block.Free;
@@ -16243,7 +16296,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
             Block := TPSBlockInfo.Create(BlockInfo);
             Block.SubType := tTryEnd;
             inc(FExceptFinallyCount);
-            if ProcessSub(Block) and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1)) then
+            if ProcessSub(Block) and (not HasInvalidJumps(iBlockStartOffset,Length(BlockInfo.Proc.Data) + 1, False)) then
             begin
               dec(FExceptFinallyCount);
               Block.Free;

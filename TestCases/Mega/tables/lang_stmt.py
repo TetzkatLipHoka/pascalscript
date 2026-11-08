@@ -477,6 +477,13 @@ for name, body, decl in [
     ('as an else branch', 'if 1 > 2 then RI(0) else goto L; RI(1); L: RI(2);', 'label L;'),
     ('inside a begin', 'begin goto L; RI(1); L: RI(2); end; RI(3);', 'label L;'),
     ('out of a begin', 'begin goto L; RI(1); end; RI(2); L: RI(3);', 'label L;'),
+    # what the jump leaves is popped: a thousand calls keep the stack as it was
+    ('out of nested statements in a routine', 'c := 0; for k := 1 to 1000 do P(c); RI(c);',
+     'type TR = record a: Integer; end;\nprocedure P(var c: Integer);\nlabel L;\nvar i, j: Integer; r: TR;\nbegin\n'
+     '  for i := 1 to 3 do case i of 2: with r do begin for j := 1 to 2 do goto L; end; end;\n  L: c := c + 1;\nend;\nvar c, k: Integer;'),
+    ('back out of a for', 'n := 0; L: n := n + 1; for i := 1 to 3 do if n < 5 then goto L; RI(n);', 'label L;\nvar i, n: Integer;'),
+    ('back out of a case and a for', 'n := 0; L: n := n + 1; case n of 1, 2, 3: for i := 1 to 3 do begin s := IntToStr(i); goto L; end; end; RI(n); RS(s);',
+     'label L;\nvar i, n: Integer; s: string;'),
 ]:
     add(N('goto ' + name, body, decl))
 
