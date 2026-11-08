@@ -15542,9 +15542,6 @@ begin
     '      TPanel(o).Caption := ''abc''; RI(o.GetTextLen);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TControl.Perform()', HVP_839, 'var o: TControl; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      RI(o.Perform(0, 0, 0));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  {$IFNDEF HOST2009UP}
-K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
-{$ENDIF}
   B('TControl.GetTextBuf()', HVP_840, 'var o: TControl;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TPanel.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      TPanel(o).Caption := ''abc''; s := ''xxxxxxxxxx'' + TPanel(o).Caption; RI(o.GetTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
@@ -15614,9 +15611,6 @@ begin
     'end.');
   B('TCustomEdit.Clear()', HVP_867, 'var o: TCustomEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.Text := ''abc''; o.Clear; RS(o.Text);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  {$IFNDEF HOST2009UP}
-K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
-{$ENDIF}
   B('TCustomEdit.GetSelTextBuf()', HVP_868, 'var o: TCustomEdit;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.Text := ''abcdef''; o.SelStart := 1; o.SelLength := 3; s := ''xxxxxxxxxx'' + o.Text; RI(o.GetSelTextBuf(PChar(s), 10)); RS(Copy(s, 1, 3));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
@@ -15736,13 +15730,7 @@ begin
 {$IFDEF HOST2010UP}
   T('TCustomLinkLabel.Alignment out of range', 'var o: TCustomLinkLabel; f: TForm; begin f := TForm.CreateNew(nil, 0); o := TLinkLabel.Create(f); try o.Alignment := TAlignment(7); RN(''set''); except RN(''!''); end; f.Free; end.', '!');
 {$ENDIF}
-  {$IFNDEF HOST2009UP}
-K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
-{$ENDIF}
   T('PChar(s): a host writes to the script''s string', 'var s, t: string; begin t := ''a''; s := ''xxxxx'' + t; HVPoke(PChar(s), 5); RS(Copy(s, 1, 3)); end.', 'xyz');
-  {$IFNDEF HOST2009UP}
-K('BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s');
-{$ENDIF}
   T('PChar(s) of a string that begins with #0', 'var s, t: string; begin t := ''a''; s := ''xxxxx'' + t; s[1] := #0; HVPoke(PChar(s), 5); RS(Copy(s, 1, 3)); end.', 'xyz');
   T('TForm.ShowModal reaches an override', 'var o: TForm; begin o := HVModal; RI(o.ShowModal); o.Free; end.', '42');
   T('TCollection.Create refused', 'var o: TCollection; begin try o := TCollection.Create; RN(''made''); o.Free; except RN(''!''); end; end.', '!');

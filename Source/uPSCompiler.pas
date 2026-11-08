@@ -13925,13 +13925,9 @@ begin
           Cleanup;
           exit;
         end;
-        if Tmp.ExpectedType.BaseType = btPChar then
-        begin
-          Tmp.TempVar := AllocStackReg(at2ut(FindBaseType(btstring)))
-        end else
-        begin
+        { a P-char slot owns its text: PChar(s) stays s's own buffer, which the
+          callee may write to, as in Delphi }
         Tmp.TempVar := AllocStackReg(Tmp.ExpectedType);
-        end;
         if not WriteCalculation(Tmp.Val, Tmp.TempVar) then
         begin
           Cleanup;

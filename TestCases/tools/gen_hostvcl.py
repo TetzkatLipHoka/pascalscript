@@ -314,12 +314,6 @@ KNOWN = {
     'TMenuItem.GetImageList': DROPPED + 'TCustomImageList, uPSC_menus.pas',
 }
 
-PCHAR_COPY = 'BUG: on Delphi 7 a parameter of type PChar is pushed as a string, so PChar(s) reaches the host as a copy read up to its #0: what the host writes does not reach s'
-KNOWN['PChar(s) of a string that begins with #0'] = PCHAR_COPY
-KNOWN["PChar(s): a host writes to the script's string"] = PCHAR_COPY
-KNOWN['TControl.GetTextBuf'] = PCHAR_COPY
-KNOWN['TCustomEdit.GetSelTextBuf'] = PCHAR_COPY
-
 # the methods: class, name of the test, statements (| separates extra declarations), guard
 METHODS = [
     # TCanvas: draw into a bitmap, read a pixel
@@ -1394,9 +1388,7 @@ def db_stmts(prop, typ, access, types, known_classes):
 
 
 # known only on the compilers that have the fault
-KNOWN_ONLY_IF = {'PChar(s) of a string that begins with #0': '!HOST2009UP', "PChar(s): a host writes to the script's string": '!HOST2009UP',
-                 'TControl.GetTextBuf()': '!HOST2009UP', 'TCustomEdit.GetSelTextBuf()': '!HOST2009UP',
-                 'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',}
+KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',}
 
 # what does not build on an old compiler: Delphi's class lacks the member there, measured
 AUTO_GUARD = {

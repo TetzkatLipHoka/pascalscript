@@ -1151,32 +1151,32 @@ begin
   T('f.IsAssembly', 'var p0: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''C:\nonexistent_megalib.dll'';' + #10 + 'try res := IsAssembly(p0); RB(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', 'F');
 {$ENDIF}
-  {$IFDEF LIBG_4e3b596c}K('overload: @StrLen is the first overload, not the one StrLen declares'); {$ENDIF} T('f.StrLen', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RI(StrLen(p)); p := ''''; RI(StrLen(p));' + #10 + 'end.', '3,0');
-  {$IFDEF LIBG_4e3b596c}K('overload: @StrEnd is the first overload, not the one StrEnd declares'); {$ENDIF} T('f.StrEnd', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; q := StrEnd(p); RS(q); RI(StrLen(q));' + #10 + 'end.', '0');
-  K('overload: @StrMove is the first overload, not the one StrMove declares'); T('f.StrMove', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abcdef''; StrMove(p, q, 3); RS(Copy(s, 1, 3));' + #10 + 'end.', 'abc');
-  K('overload: @StrCopy is the first overload, not the one StrCopy declares'); T('f.StrCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abc''; RS(StrCopy(p, q)); RS(p); q := ''''; RS(StrCopy(p, q));' + #10 + 'end.', 'abc,abc,');
-  K('overload: @StrECopy is the first overload, not the one StrECopy declares'); T('f.StrECopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abc''; q := StrECopy(p, q); RS(p); RI(StrLen(q));' + #10 + 'end.', 'abc,0');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrLen is the first overload, not the one StrLen declares'); {$ENDIF} T('f.StrLen', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RI(StrLen(p)); p := ''''; RI(StrLen(p));' + #10 + 'end.', '3,0');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrEnd is the first overload, not the one StrEnd declares'); {$ENDIF} T('f.StrEnd', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; q := StrEnd(p); RS(q); RI(StrLen(q));' + #10 + 'end.', '0');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrMove is the first overload, not the one StrMove declares'); {$ENDIF} T('f.StrMove', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abcdef''; StrMove(p, q, 3); RS(Copy(s, 1, 3));' + #10 + 'end.', 'abc');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrCopy is the first overload, not the one StrCopy declares'); {$ENDIF} T('f.StrCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abc''; RS(StrCopy(p, q)); RS(p); q := ''''; RS(StrCopy(p, q));' + #10 + 'end.', 'abc,abc,');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrECopy is the first overload, not the one StrECopy declares'); {$ENDIF} T('f.StrECopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abc''; q := StrECopy(p, q); RS(p); RI(StrLen(q));' + #10 + 'end.', 'abc,0');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_22;
 begin
 {$ENDIF}
-  K('overload: @StrLCopy is the first overload, not the one StrLCopy declares'); T('f.StrLCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abcdef''; RS(StrLCopy(p, q, 3)); RS(StrLCopy(p, q, 0)); RS(StrLCopy(p, q, 100));' + #10 +
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrLCopy is the first overload, not the one StrLCopy declares'); {$ENDIF} T('f.StrLCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abcdef''; RS(StrLCopy(p, q, 3)); RS(StrLCopy(p, q, 0)); RS(StrLCopy(p, q, 100));' + #10 +
     'end.', 'abc,,abcdef');
-  K('overload: @StrPCopy is the first overload, not the one StrPCopy declares'); T('f.StrPCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); s2 := ''abc''; RS(StrPCopy(p, s2)); s2 := ''''; RS(StrPCopy(p, s2));' + #10 + 'end.', 'abc,');
-  K('overload: @StrPLCopy is the first overload, not the one StrPLCopy declares'); T('f.StrPLCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); s2 := ''abcdef''; RS(StrPLCopy(p, s2, 3)); RS(StrPLCopy(p, s2, 0));' + #10 + 'end.', 'abc,');
-  K('overload: @StrCat is the first overload, not the one StrCat declares'); T('f.StrCat', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ab''; StrCopy(p, q); q := ''cd''; RS(StrCat(p, q));' + #10 + 'end.', 'abcd');
-  K('overload: @StrLCat is the first overload, not the one StrLCat declares'); T('f.StrLCat', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ab''; StrCopy(p, q); q := ''cdef''; RS(StrLCat(p, q, 4)); RS(StrLCat(p, q, 2));' + #10 +
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrPCopy is the first overload, not the one StrPCopy declares'); {$ENDIF} T('f.StrPCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); s2 := ''abc''; RS(StrPCopy(p, s2)); s2 := ''''; RS(StrPCopy(p, s2));' + #10 + 'end.', 'abc,');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrPLCopy is the first overload, not the one StrPLCopy declares'); {$ENDIF} T('f.StrPLCopy', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); s2 := ''abcdef''; RS(StrPLCopy(p, s2, 3)); RS(StrPLCopy(p, s2, 0));' + #10 + 'end.', 'abc,');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrCat is the first overload, not the one StrCat declares'); {$ENDIF} T('f.StrCat', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ab''; StrCopy(p, q); q := ''cd''; RS(StrCat(p, q));' + #10 + 'end.', 'abcd');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrLCat is the first overload, not the one StrLCat declares'); {$ENDIF} T('f.StrLCat', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ab''; StrCopy(p, q); q := ''cdef''; RS(StrLCat(p, q, 4)); RS(StrLCat(p, q, 2));' + #10 +
     'end.', 'abcd,abcd');
-  K('overload: @StrComp is the first overload, not the one StrComp declares'); T('f.StrComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrComp is the first overload, not the one StrComp declares'); {$ENDIF} T('f.StrComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
     'p := ''abc''; q := ''abc''; RI(StrComp(p, q)); q := ''ABC''; RB(StrComp(p, q) = 0); q := ''abd''; RB(StrComp(p, q) < 0); RB(StrComp(q, p) > 0); q := ''''; RB(StrComp(p, q) > 0);' + #10 + 'end.', '0,F,T,T,T');
-  K('overload: @StrIComp is the first overload, not the one StrIComp declares'); T('f.StrIComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrIComp is the first overload, not the one StrIComp declares'); {$ENDIF} T('f.StrIComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
     'p := ''abc''; q := ''abc''; RI(StrIComp(p, q)); q := ''ABC''; RB(StrIComp(p, q) = 0); q := ''abd''; RB(StrIComp(p, q) < 0); RB(StrIComp(q, p) > 0); q := ''''; RB(StrIComp(p, q) > 0' + ');' + #10 +
     'end.', '0,T,T,T,T');
-  K('overload: @AnsiStrComp is the first overload, not the one AnsiStrComp declares'); T('f.AnsiStrComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
+  {$IFDEF LIBG_2d1b7e89}K('overload: @AnsiStrComp is the first overload, not the one AnsiStrComp declares'); {$ENDIF} T('f.AnsiStrComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
     'p := ''abc''; q := ''abc''; RI(AnsiStrComp(p, q)); q := ''ABC''; RB(AnsiStrComp(p, q) = 0); q := ''abd''; RB(AnsiStrComp(p, q) < 0); RB(AnsiStrComp(q, p) > 0); q := ''''; RB(AnsiSt' +
     'rComp(p, q) > 0);' + #10 + 'end.', '0,F,T,T,T');
-  K('overload: @AnsiStrIComp is the first overload, not the one AnsiStrIComp declares'); T('f.AnsiStrIComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
+  {$IFDEF LIBG_2d1b7e89}K('overload: @AnsiStrIComp is the first overload, not the one AnsiStrIComp declares'); {$ENDIF} T('f.AnsiStrIComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
     'p := ''abc''; q := ''abc''; RI(AnsiStrIComp(p, q)); q := ''ABC''; RB(AnsiStrIComp(p, q) = 0); q := ''abd''; RB(AnsiStrIComp(p, q) < 0); RB(AnsiStrIComp(q, p) > 0); q := ''''; RB(An' +
     'siStrIComp(p, q) > 0);' + #10 + 'end.', '0,T,T,T,T');
   {$IFDEF LIBG_2d1b7e89}K('overload: @StrLComp is the first overload, not the one StrLComp declares'); {$ENDIF} T('f.StrLComp', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
@@ -1191,21 +1191,21 @@ begin
   {$IFDEF LIBG_2d1b7e89}K('overload: @StrRScan is the first overload, not the one StrRScan declares'); {$ENDIF} T('f.StrRScan', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abcb''; RS(StrRScan(p, ''b'')); RS(StrRScan(p, ''x''));' + #10 + 'end.', 'b,');
   {$IFDEF LIBG_2d1b7e89}K('overload: @StrPos is the first overload, not the one StrPos declares'); {$ENDIF} T('f.StrPos', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abcd''; q := ''bc''; RS(StrPos(p, q)); q := ''x''; RS(StrPos(p, q)); q := ''''; RS(StrPos(p, q));' + #10 + 'end.', 'bcd,,');
   {$IFDEF LIBG_2d1b7e89}K('overload: @AnsiStrPos is the first overload, not the one AnsiStrPos declares'); {$ENDIF} T('f.AnsiStrPos', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abcd''; q := ''bc''; RS(AnsiStrPos(p, q)); q := ''x''; RS(AnsiStrPos(p, q));' + #10 + 'end.', 'bcd,');
-  K('overload: @StrUpper is the first overload, not the one StrUpper declares'); T('f.StrUpper', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abC''; StrCopy(p, q); RS(StrUpper(p)); RS(p);' + #10 + 'end.', 'ABC,ABC');
-  K('overload: @StrLower is the first overload, not the one StrLower declares'); T('f.StrLower', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ABc''; StrCopy(p, q); RS(StrLower(p)); RS(p);' + #10 + 'end.', 'abc,abc');
-  K('overload: @AnsiStrUpper is the first overload, not the one AnsiStrUpper declares'); T('f.AnsiStrUpper', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abC''; StrCopy(p, q); RS(AnsiStrUpper(p)); RS(p);' + #10 + 'end.', 'ABC,ABC');
-  K('overload: @AnsiStrLower is the first overload, not the one AnsiStrLower declares'); T('f.AnsiStrLower', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ABc''; StrCopy(p, q); RS(AnsiStrLower(p)); RS(p);' + #10 + 'end.', 'abc,abc');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrUpper is the first overload, not the one StrUpper declares'); {$ENDIF} T('f.StrUpper', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abC''; StrCopy(p, q); RS(StrUpper(p)); RS(p);' + #10 + 'end.', 'ABC,ABC');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrLower is the first overload, not the one StrLower declares'); {$ENDIF} T('f.StrLower', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ABc''; StrCopy(p, q); RS(StrLower(p)); RS(p);' + #10 + 'end.', 'abc,abc');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @AnsiStrUpper is the first overload, not the one AnsiStrUpper declares'); {$ENDIF} T('f.AnsiStrUpper', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abC''; StrCopy(p, q); RS(AnsiStrUpper(p)); RS(p);' + #10 + 'end.', 'ABC,ABC');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @AnsiStrLower is the first overload, not the one AnsiStrLower declares'); {$ENDIF} T('f.AnsiStrLower', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ABc''; StrCopy(p, q); RS(AnsiStrLower(p)); RS(p);' + #10 + 'end.', 'abc,abc');
   {$IFDEF LIBG_2d1b7e89}K('overload: @StrPas is the first overload, not the one StrPas declares'); {$ENDIF} T('f.StrPas', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(StrPas(p)); p := ''''; RS(StrPas(p));' + #10 + 'end.', 'abc,');
-  K('overload: @StrBufSize and @StrDispose are the first overloads, for PAnsiChar'); T('f.StrAlloc', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(16); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '16');
-  K('overload: @StrBufSize and @StrDispose are the first overloads, for PAnsiChar'); T('f.StrBufSize', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(1); RI(StrBufSize(p)); StrDispose(p); p := StrAlloc(100); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '1,100');
-  K('overload: @StrBufSize and @StrDispose are the first overloads, for PAnsiChar'); T('f.StrNew', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'q := ''abc''; p := StrNew(q); RS(p); StrDispose(p); q := ''''; p := StrNew(q); RS(p); StrDispose(p);' + #10 + 'end.', 'abc,');
+  K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrAlloc', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(16); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '16');
+  K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrBufSize', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(1); RI(StrBufSize(p)); StrDispose(p); p := StrAlloc(100); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '1,100');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_23;
 begin
 {$ENDIF}
+  K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrNew', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'q := ''abc''; p := StrNew(q); RS(p); StrDispose(p); q := ''''; p := StrNew(q); RS(p); StrDispose(p);' + #10 + 'end.', 'abc,');
 {$IFNDEF LIBG_8c5bb77e}
-  {$IFDEF LIBG_4e3b596c}K('overload: @StrBufSize and @StrDispose are the first overloads, for PAnsiChar'); {$ENDIF} T('f.StrDispose', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(4); StrDispose(p); RN(''ok'');' + #10 + 'end.', 'ok');
+  K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrDispose', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(4); StrDispose(p); RN(''ok'');' + #10 + 'end.', 'ok');
 {$ENDIF}
   {$IFDEF LIBG_e9d5d5a5}K('overload: @AnsiLastChar is the first overload, not the one AnsiLastChar declares'); {$ENDIF} T('f.AnsiLastChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 's := ''abc''; RS(AnsiLastChar(s)); s := ''''; RS(AnsiLastChar(s));' + #10 + 'end.', 'c,');
   K('overload: @AnsiStrLastChar is the first overload, not the one AnsiStrLastChar declares'); T('f.AnsiStrLastChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(AnsiStrLastChar(p)); p := ''''; RS(AnsiStrLastChar(p));' + #10 + 'end.', 'c,');
@@ -1217,10 +1217,10 @@ begin
   K('overload: @StrCharLength is the first overload, not the one StrCharLength declares'); T('f.StrCharLength', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RI(StrCharLength(p)); p := ''''; RI(StrCharLength(p));' + #10 + 'end.', '2,2');
 {$ENDIF}
 {$IFNDEF LIBG_14344584}
-  K('overload: @StrNextChar is the first overload, not the one StrNextChar declares'); T('f.StrNextChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(StrNextChar(p)); p := ''''; RS(StrNextChar(p));' + #10 + 'end.', 'bc,');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrNextChar is the first overload, not the one StrNextChar declares'); {$ENDIF} T('f.StrNextChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(StrNextChar(p)); p := ''''; RS(StrNextChar(p));' + #10 + 'end.', 'bc,');
 {$ENDIF}
-  K('overload: @StrFmt is the first overload, not the one StrFmt declares'); T('f.StrFmt', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn; SetLength(s, 32); p := PChar(s); q := ''%d-%s''; RS(StrFmt(p, q, [1, ''a''])); RS(p); LibFmtOff;' + #10 + 'end.', '1-a,1-a');
-  K('overload: @StrLFmt is the first overload, not the one StrLFmt declares'); T('f.StrLFmt', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrFmt is the first overload, not the one StrFmt declares'); {$ENDIF} T('f.StrFmt', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn; SetLength(s, 32); p := PChar(s); q := ''%d-%s''; RS(StrFmt(p, q, [1, ''a''])); RS(p); LibFmtOff;' + #10 + 'end.', '1-a,1-a');
+  {$IFDEF LIBG_2d1b7e89}K('overload: @StrLFmt is the first overload, not the one StrLFmt declares'); {$ENDIF} T('f.StrLFmt', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
     'LibFmtOn; SetLength(s, 32); p := PChar(s); q := ''%d-%s''; RS(StrLFmt(p, 2, q, [1, ''a''])); RS(StrLFmt(p, 30, q, [1, ''a''])); LibFmtOff;' + #10 + 'end.', '1-,1-a');
   K('two TFormatSettings: uPSC_dateutils and uPSC_SysUtils each add their own type, this declaration takes the other one'); T('f.StrFmtS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -1262,12 +1262,12 @@ begin
   T('f.CreateDir', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     's := LibTemp(''d1''); RB(CreateDir(s)); RB(LibDirExists(s)); RB(CreateDir(s)); RB(RemoveDir(s)); RB(RemoveDir(s)); LibTempDel;' + #10 + 'end.', 'T,T,F,T,F');
   T('f.RemoveDir', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 + 's := LibTemp(''d2''); RB(RemoveDir(s)); LibTempDel;' + #10 + 'end.', 'F');
-  T('f.ForceDirectories', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
-    's := LibTemp(''d3\e\f''); RB(ForceDirectories(s)); RB(LibDirExists(s)); RB(ForceDirectories(s)); RemoveDir(s); RemoveDir(LibTemp(''d3\e'')); RemoveDir(LibTemp(''d3'')); try RB(Forc' +
-    'eDirectories('''')); except RN(''exc''); end; LibTempDel;' + #10 + 'end.', 'T,T,T,exc');
 end;
 procedure GenSec_libs_sysutils_24;
 begin
+  T('f.ForceDirectories', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
+    's := LibTemp(''d3\e\f''); RB(ForceDirectories(s)); RB(LibDirExists(s)); RB(ForceDirectories(s)); RemoveDir(s); RemoveDir(LibTemp(''d3\e'')); RemoveDir(LibTemp(''d3'')); try RB(Forc' +
+    'eDirectories('''')); except RN(''exc''); end; LibTempDel;' + #10 + 'end.', 'T,T,T,exc');
   {$IFDEF LIBG_14344584}K('overload: @SetCurrentDir is the first overload, not the one SetCurrentDir declares'); {$ENDIF} T('f.SetCurrentDir', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     's := GetCurrentDir; RB(SetCurrentDir(LibTemp(''''))); RB(SameText(IncludeTrailingPathDelimiter(GetCurrentDir), LibTemp(''''))); RB(SetCurrentDir(LibTemp(''none''))); RB(SetCurrentD' +
     'ir(s)); LibTempDel;' + #10 + 'end.', 'T,T,F,T');
@@ -1332,14 +1332,14 @@ begin
   T('f.FindNext', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     'LibTouch(''r.txt'', 0); RI(FindFirst(LibTemp(''r.txt''), faAnyFile, sr)); RB(FindNext(sr) <> 0); FindClose(sr); DeleteFile(LibTemp(''r.txt'')); LibTempDel;' + #10 + 'end.', '0,T');
 {$ENDIF}
-{$IFNDEF FPC}
-  T('f.FindClose', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
-    'LibTouch(''s.txt'', 0); RI(FindFirst(LibTemp(''s.txt''), faAnyFile, sr)); FindClose(sr); RN(''ok''); DeleteFile(LibTemp(''s.txt'')); LibTempDel;' + #10 + 'end.', '0,ok');
-{$ENDIF}
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_25;
 begin
+{$ENDIF}
+{$IFNDEF FPC}
+  T('f.FindClose', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
+    'LibTouch(''s.txt'', 0); RI(FindFirst(LibTemp(''s.txt''), faAnyFile, sr)); FindClose(sr); RN(''ok''); DeleteFile(LibTemp(''s.txt'')); LibTempDel;' + #10 + 'end.', '0,ok');
 {$ENDIF}
   {$IFDEF LIBG_14344584}K('overload: @ExtractShortPathName is the first overload, not the one ExtractShortPathName declares'); {$ENDIF} T('f.ExtractShortPathName', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     'LibTouch(''t.txt'', 0); RB(Length(ExtractShortPathName(LibTemp(''t.txt''))) > 0); RS(ExtractShortPathName(''C:\nonexistent_megalib.txt'')); DeleteFile(LibTemp(''t.txt'')); LibTempD' + 'el;' + #10 +
@@ -1404,12 +1404,12 @@ begin
   T('c.faInvalid', 'begin' + #10 + 'RI(faInvalid);' + #10 + 'end.', '-1');
 {$ENDIF}
   T('c.faReadOnly', 'begin' + #10 + 'RI(faReadOnly);' + #10 + 'end.', '1');
-  T('c.faHidden', 'begin' + #10 + 'RI(faHidden);' + #10 + 'end.', '2');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_26;
 begin
 {$ENDIF}
+  T('c.faHidden', 'begin' + #10 + 'RI(faHidden);' + #10 + 'end.', '2');
   T('c.faSysFile', 'begin' + #10 + 'RI(faSysFile);' + #10 + 'end.', '4');
   T('c.faVolumeID', 'begin' + #10 + 'RI(faVolumeID);' + #10 + 'end.', '8');
   T('c.faDirectory', 'begin' + #10 + 'RI(faDirectory);' + #10 + 'end.', '16');
@@ -1458,12 +1458,12 @@ begin
   T('t.TByteArray', 'var a: TByteArray;' + #10 + 'begin' + #10 + 'a[0] := 1; a[32767] := 255; RI(a[0]); RI(a[32767]);' + #10 + 'end.', '1,255');
   T('t.TWordArray', 'var a: TWordArray;' + #10 + 'begin' + #10 + 'a[0] := 1; a[16383] := 65535; RI(a[0]); RI(a[16383]);' + #10 + 'end.', '1,65535');
   {$IFDEF LIBG_14344584}K('overload: on FPC @ExtractFileExt is the UnicodeString form, the script passes 8 bits'); {$ENDIF} T('t.TFileName', 'var f: TFileName;' + #10 + 'begin' + #10 + 'f := ''x.txt''; RS(f); RS(ExtractFileExt(f));' + #10 + 'end.', 'x.txt,.txt');
-  T('t.TFloatValue', 'var v: TFloatValue;' + #10 + 'begin' + #10 + 'v := fvCurrency; RI(Ord(v)); v := fvExtended; RI(Ord(v));' + #10 + 'end.', '1,0');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_27;
 begin
 {$ENDIF}
+  T('t.TFloatValue', 'var v: TFloatValue;' + #10 + 'begin' + #10 + 'v := fvCurrency; RI(Ord(v)); v := fvExtended; RI(Ord(v));' + #10 + 'end.', '1,0');
   T('t.TFloatFormat', 'var f: TFloatFormat;' + #10 + 'begin' + #10 + 'f := ffCurrency; RI(Ord(f)); f := ffGeneral; RI(Ord(f)); f := ffExponent; RI(Ord(f)); f := ffFixed; RI(Ord(f)); f := ffNumber; RI(Ord(f));' + #10 + 'end.', '4,0,1,2,3');
   T('t.TFloatRec', 'var r: TFloatRec;' + #10 + 'begin' + #10 + 'r.Exponent := -3; r.Negative := True; r.Digits[0] := 7; r.Digits[20] := 8; RI(r.Exponent); RB(r.Negative); RI(r.Digits[0]); RI(r.Digits[20]);' + #10 + 'end.', '-3,T,7,8');
   T('t.TTimeStamp', 'var r: TTimeStamp;' + #10 + 'begin' + #10 + 'r.Time := 1; r.Date := 2; RI(r.Time); RI(r.Date);' + #10 + 'end.', '1,2');
