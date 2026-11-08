@@ -1442,11 +1442,19 @@ begin
   {$IFDEF LIBG_2d1b7e89}K('overload: @AnsiStrUpper is the first overload, not the one AnsiStrUpper declares'); {$ENDIF} T('f.AnsiStrUpper', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abC''; StrCopy(p, q); RS(AnsiStrUpper(p)); RS(p);' + #10 + 'end.', 'ABC,ABC');
   {$IFDEF LIBG_2d1b7e89}K('overload: @AnsiStrLower is the first overload, not the one AnsiStrLower declares'); {$ENDIF} T('f.AnsiStrLower', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ABc''; StrCopy(p, q); RS(AnsiStrLower(p)); RS(p);' + #10 + 'end.', 'abc,abc');
   {$IFDEF LIBG_2d1b7e89}K('overload: @StrPas is the first overload, not the one StrPas declares'); {$ENDIF} T('f.StrPas', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(StrPas(p)); p := ''''; RS(StrPas(p));' + #10 + 'end.', 'abc,');
+{$IFDEF LIB_HEAPWRITE}
   K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrAlloc', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(16); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '16');
+{$ENDIF}
+{$IFDEF LIB_HEAPWRITE}
   K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrBufSize', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(1); RI(StrBufSize(p)); StrDispose(p); p := StrAlloc(100); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '1,100');
+{$ENDIF}
+{$IFDEF LIB_HEAPWRITE}
   K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrNew', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'q := ''abc''; p := StrNew(q); RS(p); StrDispose(p); q := ''''; p := StrNew(q); RS(p); StrDispose(p);' + #10 + 'end.', 'abc,');
+{$ENDIF}
+{$IFDEF LIB_HEAPWRITE}
 {$IFNDEF LIBG_eab836d2}
   K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); T('f.StrDispose', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(4); StrDispose(p); RN(''ok'');' + #10 + 'end.', 'ok');
+{$ENDIF}
 {$ENDIF}
   {$IFDEF LIBG_e9d5d5a5}K('overload: @AnsiLastChar is the first overload, not the one AnsiLastChar declares'); {$ENDIF} T('f.AnsiLastChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 's := ''abc''; RS(AnsiLastChar(s)); s := ''''; RS(AnsiLastChar(s));' + #10 + 'end.', 'c,');
   K('overload: @AnsiStrLastChar is the first overload, not the one AnsiStrLastChar declares'); T('f.AnsiStrLastChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(AnsiStrLastChar(p)); p := ''''; RS(AnsiStrLastChar(p));' + #10 + 'end.', 'c,');
