@@ -2533,7 +2533,7 @@ begin
   T('expr real 7 + 2', 'const C = 7 + 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '9');
   T('expr real 7 - 2', 'const C = 7 - 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '5');
   T('expr real 7 * 2', 'const C = 7 * 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '14');
-  K('QUIRK: / of two integers divides as integers without PS_DELPHIDIV, in a constant too'); T('expr real 7 / 2', 'const C = 7 / 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '3.5');
+  T('expr real 7 / 2', 'const C = 7 / 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '3.5');
   T('expr real 7 = 2', 'const C = 7 = 2;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr real 7 <> 2', 'const C = 7 <> 2;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr real 7 < 2', 'const C = 7 < 2;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2705,14 +2705,14 @@ begin
   T('expr real + string', 'const C = 1.5 + ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('expr bool + int', 'const C = True + 1;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '2');
   T('expr int and bool', 'const C = 1 and True;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
-  T('expr real div', 'const C = 7.5 div 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '3.75');
+  T('expr real div', 'const C = 7.5 div 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('expr real mod', 'const C = 7.5 mod 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('expr real and', 'const C = 7.5 and 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('expr real shl', 'const C = 7.5 shl 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('expr shl real', 'const C = 7 shl 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('expr div 0', 'const C = 1 div 0;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecDivideByZero@1:18');
   T('expr mod 0', 'const C = 1 mod 0;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecDivideByZero@1:18');
-  T('expr / 0', 'const C = 1 / 0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecDivideByZero@1:16');
+  T('expr / 0', 'const C = 1 / 0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', 'INF');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_79;
@@ -5978,7 +5978,7 @@ begin
   T('kinds decl 1.5 - 2', 'const C = 1.5 - 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('kinds decl 1.5 * 2', 'const C = 1.5 * 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('kinds decl 1.5 / 2', 'const C = 1.5 / 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('kinds decl 1.5 div 2', 'const C = 1.5 div 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('kinds decl 1.5 div 2', 'const C = 1.5 div 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl 1.5 mod 2', 'const C = 1.5 mod 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl 1.5 and 2', 'const C = 1.5 and 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl 1.5 or 2', 'const C = 1.5 or 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
@@ -5998,7 +5998,7 @@ begin
 end;
 procedure GenSec_ops_const_188;
 begin
-  T('kinds decl 1.5 div ''b''', 'const C = 1.5 div ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('kinds decl 1.5 div ''b''', 'const C = 1.5 div ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 mod ''b''', 'const C = 1.5 mod ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 and ''b''', 'const C = 1.5 and ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 or ''b''', 'const C = 1.5 or ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
@@ -6015,7 +6015,7 @@ begin
   T('kinds decl 1.5 - 2.5', 'const C = 1.5 - 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('kinds decl 1.5 * 2.5', 'const C = 1.5 * 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('kinds decl 1.5 / 2.5', 'const C = 1.5 / 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('kinds decl 1.5 div 2.5', 'const C = 1.5 div 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('kinds decl 1.5 div 2.5', 'const C = 1.5 div 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 mod 2.5', 'const C = 1.5 mod 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 and 2.5', 'const C = 1.5 and 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 or 2.5', 'const C = 1.5 or 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');

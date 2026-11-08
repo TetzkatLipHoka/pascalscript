@@ -432,63 +432,54 @@ begin
   T('Byte mod 0 caught', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Byte div 0', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Byte mod 0', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('Byte / 0', 'var a, b: Byte;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Byte div 0 const', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('ShortInt div 0 caught', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('ShortInt mod 0 caught', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('ShortInt div 0', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('ShortInt mod 0', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('ShortInt / 0', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('ShortInt div 0 const', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Word div 0 caught', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Word mod 0 caught', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Word div 0', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Word mod 0', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('Word / 0', 'var a, b: Word;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Word div 0 const', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('SmallInt div 0 caught', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
+  T('SmallInt mod 0 caught', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
+  T('SmallInt div 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
+  T('SmallInt mod 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_float_7;
 begin
 {$ENDIF}
-  T('SmallInt mod 0 caught', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
-  T('SmallInt div 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('SmallInt mod 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('SmallInt / 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('SmallInt div 0 const', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Cardinal div 0 caught', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Cardinal mod 0 caught', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Cardinal div 0', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Cardinal mod 0', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('Cardinal / 0', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Cardinal div 0 const', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Integer div 0 caught', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Integer mod 0 caught', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Integer div 0', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Integer mod 0', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('Integer / 0', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Integer div 0 const', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Int64 div 0 caught', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Int64 mod 0 caught', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Int64 div 0', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Int64 mod 0', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('Int64 / 0', 'var a, b: Int64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Int64 div 0 const', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('UInt64 div 0 caught', 'var a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('UInt64 mod 0 caught', 'var a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
-end;
-procedure GenSec_ops_float_8;
-begin
   T('UInt64 div 0', 'var a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('UInt64 mod 0', 'var a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('UInt64 / 0', 'var a, b: UInt64;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('UInt64 div 0 const', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('NativeInt div 0 caught', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('NativeInt mod 0 caught', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('NativeInt div 0', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('NativeInt mod 0', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-  T('NativeInt / 0', 'var a, b: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a / b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
+end;
+procedure GenSec_ops_float_8;
+begin
   T('NativeInt div 0 const', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
 {$IFNDEF FPC}
   T('Integer low div -1 caught', 'var a, b: Integer;' + #10 + 'begin' + #10 + 'a := -2147483648; b := -1; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');

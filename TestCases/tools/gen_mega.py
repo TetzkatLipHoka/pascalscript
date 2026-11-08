@@ -245,7 +245,9 @@ def write_table(name, mod, tests):
                     else:
                         call = '{$IFDEF ' + t.known_if + '}' + call + '{$ENDIF} '
             fn = 'M' if t.kind == 'H' else 'T'
-            x87 = bool(X87.search(script_text(t))) and not SSE.search(script_text(t))
+            x87 = getattr(t, 'x87', None)  # a table may know it better than the text
+            if x87 is None:
+                x87 = bool(X87.search(script_text(t))) and not SSE.search(script_text(t))
             call += f'{fn}({pas_str(t.name)}, {pas_str(script_text(t))}, {variant(t.want32, t.want64, x87, getattr(t, "unix", None), sec.startswith("libs_"))});'
             out.append(wrap_guard(t, '  ' + call))
         out.append('end;')

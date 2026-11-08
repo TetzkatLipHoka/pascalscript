@@ -6214,7 +6214,7 @@ begin
   T('Cardinal / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '33333.3333333333');
-  {$IFDEF FPC}K('Free Pascal''s Variant RTL: VarToStr writes 0.00003 for 3E-5'); {$ENDIF} T('var / Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var / Cardinal', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Cardinal; a: Variant;' + #10 + 'begin' + #10 +
     'x := 100000; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '3E-5');
   T('Cardinal / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -6399,7 +6399,7 @@ begin
   T('Integer / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '-33333.3333333333');
-  {$IFDEF FPC}K('Free Pascal''s Variant RTL: VarToStr writes 0.00003 for 3E-5'); {$ENDIF} T('var / Integer', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var / Integer', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: Integer; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '-3E-5');
   T('Integer / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -6922,7 +6922,7 @@ begin
   T('NativeInt / var', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(x / a); except RN(''err''); end;' + #10 + 'end.', '-33333.3333333333');
-  {$IFDEF FPC}K('Free Pascal''s Variant RTL: VarToStr writes 0.00003 for 3E-5'); {$ENDIF} T('var / NativeInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
+  T('var / NativeInt', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var x: NativeInt; a: Variant;' + #10 + 'begin' + #10 +
     'x := -100000; a := 3; try RV(a / x); except RN(''err''); end;' + #10 + 'end.', '-3E-5');
   T('NativeInt / var text', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +

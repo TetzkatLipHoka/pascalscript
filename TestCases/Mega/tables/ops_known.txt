@@ -1357,7 +1357,6 @@ guard:!VER200	ops_variant.minus text
 guard:!VER200	ops_variant.not text
 guard:!VER200	ops_variant.uncaught minus text
 guard:!VER200	ops_variant.uncaught not text
-int-slash	ops_const.expr real 7 / 2
 cur-prec	ops_arith.prec const Currency + Single
 cur-prec	ops_arith.cur + real lit inexact
 pchar-empty	ops_mix.Pchar = nil

@@ -12420,10 +12420,6 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
               (isIntRealType(t2.BaseType))) then
             begin
               Result := t1;
-{$IFDEF PS_DELPHIDIV}
-              if Cmd = otDiv then
-                result := FindBaseType(btExtended);
-{$ENDIF}
             end
             else if ((t1.BaseType = btSet) and (t2.BaseType = btSet)) and (t1 = t2) and ((cmd = otSub) or (cmd = otMul))  then
               Result := t1
@@ -12437,10 +12433,6 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
               (isIntRealType(t1.BaseType))) then
             begin
               Result := t2;
-{$IFDEF PS_DELPHIDIV}
-              if Cmd = otDiv then
-                result := FindBaseType(btExtended);
-{$ENDIF}
             end
             else if IsIntType(t1.BaseType) and IsIntType(t2.BaseType) then begin
               Result := IntResultType(t1, t2, p1, p2, Cmd);

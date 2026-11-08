@@ -54,14 +54,8 @@ for lt in NUMS:
         decl = f'var a: {lt}; b: {rt};'
         for op in OPS:
             s = sink(lt, rt, op)
-            int_slash = op == '/' and lt in INTS and rt in INTS
             vv = ' '.join(f'a := {x}; b := {y}; {s}(a {op} b);' for x, y in pairs(lt, rt, op))
             g = huge(HI[lt], HI[rt])
-            if int_slash:
-                # no PS_DELPHIDIV: the script divides integers; the same as its div
-                check = ' '.join(f'a := {x}; b := {y}; RB((a / b) = (a div b));' for x, y in pairs(lt, rt, op))
-                TESTS.append(S(f'int slash {lt} {rt}', check, decl, want=','.join('T' * len(pairs(lt, rt, op))), guard=g))
-                continue
             TESTS.append(A(f'vv {lt} {op} {rt}', vv, decl, guard=g))
             if 'NativeInt' in (lt, rt):
                 continue  # at a variable it is the Integer or the Int64 of the platform, folded the same as they
@@ -208,3 +202,14 @@ for t in TESTS:
     if t.name in ('vc UInt64 * ShortInt', 'vc UInt64 * SmallInt', 'vc UInt64 * Integer', 'cv ShortInt * UInt64', 'cv SmallInt * UInt64', 'cv Integer * UInt64', 'vc UInt64 * Int64', 'cv Int64 * UInt64'):
         t.guard = ['!CPUX64', '!VER150', '!VER200']  # Delphi's own Win32 and Win64 differ: -300 against 300, see gen_intops.py
 apply_known(SECTION, TESTS)
+# / of two integers is an Extended: computed on the x87 where Extended is its type (Win32, Linux), whatever the text says
+for t in TESTS:
+    w = t.name.split()
+    if len(w) == 4 and w[2] == '/' and w[1] in INTS and w[3] in INTS:
+        t.x87 = True
+# the oracle's digits: Delphi 13.2 Win64 writes the Double $41C249249236DB6E as 613566756.428572, a digit off;
+# Win32 and Free Pascal Win64 write 613566756.428571 (measured)
+for t in TESTS:
+    if t.name in ('vv Cardinal / Byte', 'cc1 Cardinal / Byte'):
+        t.known = "Delphi Win64's FloatToStrF writes 4294967295 / 7 as 613566756.428572, Free Pascal the right 613566756.428571"
+        t.known_if = 'defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)'

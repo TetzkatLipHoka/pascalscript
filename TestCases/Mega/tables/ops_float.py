@@ -105,7 +105,6 @@ for t in INTS:
     # the reason for S: in Delphi this is an EDivByZero, here the engine's error code
     TESTS.append(S(f'{t} div 0', "a := 1; b := 0; RI(a div b); RN('after');", f'var a, b: {t};', want='#R:ErDivideByZero'))
     TESTS.append(S(f'{t} mod 0', "a := 1; b := 0; RI(a mod b); RN('after');", f'var a, b: {t};', want='#R:ErDivideByZero'))
-    TESTS.append(S(f'{t} / 0', "a := 1; b := 0; RI(a / b); RN('after');", f'var a, b: {t};', want='#R:ErDivideByZero'))
     TESTS.append(S(f'{t} div 0 const', "a := 1; RI(a div 0); RN('after');", f'var a: {t};'))
 for t in ('Integer', 'Int64'):
     lo = '-2147483648' if t == 'Integer' else '-9223372036854775808'

@@ -1201,7 +1201,6 @@ begin
   T('CommentError: not closed star, behind one over lines', '(* a' + #10 + 'b *)' + #10 + '  (* c' + #10 + 'd' + #10, '#C:ecCommentError@3:3');
   T('DivideByZero: begin RI(1 div 0); end.', 'begin' + #10 + '  RI(1 div 0);' + #10 + 'end.', '#C:ecDivideByZero@2:13');
   T('DivideByZero: begin RI(1 mod 0); end.', 'begin' + #10 + '  RI(1 mod 0);' + #10 + 'end.', '#C:ecDivideByZero@2:13');
-  T('DivideByZero: begin RF(1 / 0); end.', 'begin' + #10 + '  RF(1 / 0);' + #10 + 'end.', '#C:ecDivideByZero@2:11');
   T('DivideByZero: var i: Integer; begin i := 5 div (2 - 2); end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 5 div (2 - 2);' + #10 + 'end.', '#C:ecDivideByZero@3:21');
   T('DivideByZero: const c = 1 div 0; begin end.', 'const c = 1 div 0;' + #10 + 'begin end.', '#C:ecDivideByZero@1:18');
   T('DivideByZero: const c = 1 mod 0; begin end.', 'const c = 1 mod 0;' + #10 + 'begin end.', '#C:ecDivideByZero@1:18');
@@ -1211,10 +1210,10 @@ begin
   T('DuplicateIdentifier: procedure Q; begin RI(1); end; procedure P; var RI: Integer; begin end', 'procedure Q;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'var RI: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '#C:ecDuplicateIdentifier@6:5');
   T('DuplicateIdentifier: procedure Q; begin RI(1); end; var RI: Integer; begin end.', 'procedure Q;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'var RI: Integer;' + #10 + 'begin end.', '#C:ecDuplicateIdentifier@5:5');
   T('IdentifierExpected: unit U; interface procedure 1;', 'unit U;' + #10 + 'interface' + #10 + 'procedure 1;', '#C:ecIdentifierExpected@3:11');
+  T('BeginExpected: unit U; interface procedure P; procedure P;', 'unit U;' + #10 + 'interface' + #10 + 'procedure P;' + #10 + 'procedure P;', '#C:ecBeginExpected@4:13');
 end;
 procedure GenSec_lang_err_40;
 begin
-  T('BeginExpected: unit U; interface procedure P; procedure P;', 'unit U;' + #10 + 'interface' + #10 + 'procedure P;' + #10 + 'procedure P;', '#C:ecBeginExpected@4:13');
   T('SemicolonExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #7', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; safecall 1; end;', '#C:ecSemicolonExpected@1:95');
   T('CustomError: method: a number behind one', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; 1; end;', '#C:ecCustomError@1:95');
   T('TypeMismatch: procedure P; begin end; var i: Integer; begin i := -P; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := -P;' + #10 + 'end.', '#C:ecTypeMismatch@6:10');
@@ -1239,12 +1238,12 @@ begin
   M('messages used local', 'procedure P;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + '  x := 1;' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused result', 'function F: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', 'ehVariableNotUsed@1:10');
   M('messages used result', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin end.', '');
+  M('messages unused parameter is no hint', 'procedure P(x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_41;
 begin
 {$ENDIF}
-  M('messages unused parameter is no hint', 'procedure P(x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused routine', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused local and result', 'function F: Integer;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', 'ehVariableNotUsed@2:5,ehVariableNotUsed@1:10');
   M('messages hints, then an error', 'procedure P;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin x; end.', 'ehVariableNotUsed@2:5,ecUnknownIdentifier@5:7');

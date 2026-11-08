@@ -59,7 +59,8 @@ Defines:
   PS_NOWIDESTRING
   PS_NOINT64
   PS_NOUINT64
-  PS_DELPHIDIV
+  PS_DELPHIDIV      - / of two integers is a real and div of a real an error, as in
+                      Delphi; without it / divides integers as div does
   PS_USECLASSICINVOKE
   PS_USESSUPPORT
   PS_NATIVESTRINGS  - Char/PChar/string (and TbtChar/TbtPChar/TbtString) follow the
@@ -68,6 +69,7 @@ Defines:
 }
 
 {$DEFINE PS_NATIVESTRINGS} { optional: default: defined }
+{$DEFINE PS_DELPHIDIV}     { optional: default: defined }
 {$DEFINE PS_USESSUPPORT}   { optional: default: defined }
 
 {$UNDEF DEBUG}

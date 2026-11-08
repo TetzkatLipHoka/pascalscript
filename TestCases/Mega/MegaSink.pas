@@ -62,9 +62,18 @@ begin
 end;
 
 procedure RF(v: Extended);
+var
+  t: string;
 begin
   { locale independent, and rounded where the platforms' Extended differ least; Free Pascal writes +Inf and Nan }
-  Add(UpperCase(StringReplace(StringReplace(FloatToStrF(v, ffGeneral, 15, 0), ',', '.', []), '+Inf', 'INF', [])));
+  t := StringReplace(FloatToStrF(v, ffGeneral, 15, 0), ',', '.', []);
+  {$IFDEF FPC}
+  { from 1E-5 up to 1E-4 Free Pascal writes no exponent (0.00001, measured with 3.2.2), Delphi
+    one (1E-5): as Delphi }
+  if ((Pos('0.0000', t) = 1) or (Pos('-0.0000', t) = 1)) and (Pos('E', UpperCase(t)) = 0) then
+    t := StringReplace(FloatToStrF(v * 1E5, ffGeneral, 15, 0), ',', '.', []) + 'E-5';
+  {$ENDIF}
+  Add(UpperCase(StringReplace(t, '+Inf', 'INF', [])));
 end;
 
 procedure RS(const s: string);

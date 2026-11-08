@@ -112,8 +112,6 @@ FPC_RTL = {
     'vv int / bool': 'a Boolean divisor raises', 'vv neg / bool': 'a Boolean divisor raises', 'vv str / bool': 'a Boolean divisor raises',
     'vv bool / bool': 'a Boolean divisor raises', 'vv bool / str': 'a Boolean dividend raises',
     'vv real div big': 'the real is narrowed to an Int64 without the range check',
-    'var / Cardinal': 'VarToStr writes 0.00003 for 3E-5', 'var / Integer': 'VarToStr writes 0.00003 for 3E-5',
-    'var / NativeInt': 'VarToStr writes 0.00003 for 3E-5',
 }
 for t in TESTS:
     if t.name in FPC_RTL:

@@ -899,7 +899,6 @@ C('ecCommentError', '(* a\nb *)\n  ~(* c\nd\n', 'not closed star, behind one ove
 # constant arithmetic
 C('ecDivideByZero', 'begin\n  RI(1 div 0~);\nend.')
 C('ecDivideByZero', 'begin\n  RI(1 mod 0~);\nend.')
-C('ecDivideByZero', 'begin\n  RF(1 / 0~);\nend.')
 C('ecDivideByZero', 'var i: Integer;\nbegin\n  i := 5 div (2 - 2)~;\nend.')
 C('ecDivideByZero', 'const c = 1 div 0~;\nbegin end.')
 C('ecDivideByZero', 'const c = 1 mod 0~;\nbegin end.')
