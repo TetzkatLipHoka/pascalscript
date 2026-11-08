@@ -5,7 +5,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_rout
 
-### Delphi nimmt an, Script lehnt ab (26)
+### Delphi nimmt an, Script lehnt ab (25)
 
 - `set of char`: `x := ['a']; RB('a' in x);`: #C:ecTypeMismatch@1:18
 - `result element`: `RI(F[1]);`: #C:ecSemicolonExpected@7:5
@@ -21,7 +21,6 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `a label named as its function`: `P;`: #C:ecDuplicateIdentifier@3:3
 - `forward, body with fewer`: `RI(1);`: #C:ecForwardParameterMismatch@3:1
 - `forward, no list in the body`: `P(2);`: #C:ecForwardParameterMismatch@3:1
-- `overload`: `P(1);`: #C:ecBeginExpected@1:26
 - `stdcall`: `P;`: #C:ecBeginExpected@1:14
 - `inline`: `P;`: #C:ecBeginExpected@1:14
 - `nested routine`: `P;`: #C:ecBeginExpected@2:3
@@ -46,6 +45,10 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `open array result`: `F;`: E2029 Identifier expected but 'ARRAY' found
 - `setlength of open array`: `P([1]);`: E2008 Incompatible types
 - `assign to an element of a const open array`: `P([1]);`: E2064 Left side cannot be assigned to
+
+### Wert weicht ab (1)
+
+- `overload: @P into a procedural type`: `q := @P; q(1); r := @P; r('a');`: Script I,S / I,S, Delphi I,I / I,I
 
 ## ops_arith
 

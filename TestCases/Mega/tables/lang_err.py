@@ -439,7 +439,6 @@ for kw in ['procedure', 'function']:
     C('ecBeginExpected', f'{kw} P{r}; ~type T = Integer;\nbegin\nend;')
     C('ecBeginExpected', f'{kw} P{r}; ~procedure Q;\nbegin\nend;')
     C('ecBeginExpected', f'{kw} P{r}; ~stdcall;\nbegin\nend;')
-    C('ecBeginExpected', f'{kw} P{r}; ~overload;\nbegin\nend;')
     C('ecBeginExpected', f'{kw} P{r}; var x: Integer; ~1')
     C('ecBeginExpected', f'{kw} P{r}; label L; ~1')
     C('ecForwardParameterMismatch', f'{kw} P(a: Integer){r}; forward;\n{kw} P(a: Byte){r};\n~begin\nend;')

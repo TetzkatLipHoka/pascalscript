@@ -398,3 +398,40 @@ for name, body, decl in [
     ('default: too many arguments still', 'P(1, 2);', 'procedure P(a: Integer = 1);\nbegin\nend;'),
 ]:
     add(A(name, body, decl))
+
+# ---- a script's own overloads, against Delphi -----------------------------------------------------------------------
+
+I = "procedure P(a: Integer); overload;\nbegin\n  RS('I');\nend;\n"
+S = "procedure P(a: string); overload;\nbegin\n  RS('S');\nend;\n"
+for name, body, decl in [
+    ('overload: by the type', "RS(F(1)); RS(F('a')); RS(F(1.5));", "function F(a: Integer): string; overload;\nbegin\n  Result := 'I';\nend;\nfunction F(a: string): string; overload;\nbegin\n  Result := 'S';\nend;\nfunction F(a: Double): string; overload;\nbegin\n  Result := 'D';\nend;"),
+    ('overload: by the number of parameters', 'P; P(1); P(1, 2);', "procedure P; overload;\nbegin\n  RS('0');\nend;\nprocedure P(a: Integer); overload;\nbegin\n  RS('1');\nend;\nprocedure P(a, b: Integer); overload;\nbegin\n  RS('2');\nend;"),
+    ('overload: Byte or Integer', 'P(1); P(300); P(-1);', "procedure P(a: Byte); overload;\nbegin\n  RS('B');\nend;\n" + I),
+    ('overload: Integer or Int64', 'P(1); P(5000000000);', I + "procedure P(a: Int64); overload;\nbegin\n  RS('L');\nend;"),
+    ('overload: Single or Double', 'P(1.5); P(1);', "procedure P(a: Single); overload;\nbegin\n  RS('S');\nend;\nprocedure P(a: Double); overload;\nbegin\n  RS('D');\nend;"),
+    ('overload: Char or string', "P('a'); P('ab');", "procedure P(a: Char); overload;\nbegin\n  RS('C');\nend;\n" + S),
+    ('overload: a variable of its type', "i := 1; b := 2; P(i); P(b);", "var i: Integer; b: Byte;\nprocedure P(a: Integer); overload;\nbegin\n  RS('I');\nend;\nprocedure P(a: Double); overload;\nbegin\n  RS('D');\nend;"),
+    ('overload: a var parameter', "i := 1; P(i); RI(i); P('s');", "var i: Integer;\nprocedure P(var a: Integer); overload;\nbegin\n  a := a + 1;\n  RS('V');\nend;\n" + S),
+    ('overload: a call in a call', "RS(F(F(1)));", "function F(a: Integer): string; overload;\nbegin\n  Result := 'I';\nend;\nfunction F(a: string): string; overload;\nbegin\n  Result := 'S' + a;\nend;"),
+    ('overload: one calls the other', "P(3);", "procedure P(a: string); overload;\nbegin\n  RS(a);\nend;\nprocedure P(a: Integer); overload;\nbegin\n  P(IntToStr(a + 1));\nend;"),
+    ('overload: recursion', "RI(F(4));", "function F(a: Integer): Integer; overload;\nbegin\n  if a <= 1 then\n    Result := 1\n  else\n    Result := a * F(a - 1);\nend;\nfunction F(a: string): Integer; overload;\nbegin\n  Result := 0;\nend;"),
+    ('overload: forward', "P(1); P('a');", "procedure P(a: Integer); overload; forward;\nprocedure P(a: string); overload; forward;\nprocedure P(a: Integer);\nbegin\n  RS('I');\nend;\nprocedure P(a: string);\nbegin\n  RS('S');\nend;"),
+    ('overload: forward, then one more', "P(1); P('a');", "procedure P(a: Integer); overload; forward;\n" + S + "procedure P(a: Integer);\nbegin\n  RS('I');\nend;"),
+    ('overload: with a default the call is ambiguous', 'P(1);', I + "procedure P(a: Integer; b: string = 'x'); overload;\nbegin\n  RS(b);\nend;"),
+    ('overload: with a default, all arguments', "P(1, 'y');", I + "procedure P(a: Integer; b: string = 'x'); overload;\nbegin\n  RS(b);\nend;"),
+    ('overload: none takes the arguments', 'P(1.5);', I + S),
+    ('overload: the second not marked', 'RI(1);', I + "procedure P(a: string);\nbegin\nend;"),
+    ('overload: the first not marked', 'RI(1);', "procedure P(a: Integer);\nbegin\nend;\n" + S),
+    ('overload: the same parameters', 'RI(1);', I + "procedure P(b: Integer); overload;\nbegin\nend;"),
+    ('overload: only the result differs', 'RI(1);', "function P(a: Integer): Integer; overload;\nbegin\n  Result := 1;\nend;\nfunction P(a: Integer): string; overload;\nbegin\n  Result := '';\nend;"),
+    ('overload: a var and a value parameter', 'RI(1);', I + "procedure P(var a: Integer); overload;\nbegin\nend;"),
+    ('overload: of a variable name', 'RI(1);', "var P: Integer;\n" + I),
+    ('overload: alone', 'P(2);', I),
+]:
+    add(A(name, body, decl))
+
+# @P of an overloaded routine is the overload that fits the procedural type; Delphi takes the first one whatever the
+# type, and r('a') runs P(Integer) with a string
+add(A('overload: @P into a procedural type', "q := @P; q(1); r := @P; r('a');",
+      "type\n  TQ = procedure(a: Integer);\n  TR = procedure(a: string);\nvar\n  q: TQ;\n  r: TR;\n" + I + S,
+      known='by intent: @P of an overloaded routine is the overload that fits the procedural type, Delphi takes the first one'))

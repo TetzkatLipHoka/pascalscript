@@ -33,9 +33,49 @@ function HO_DEF(a: Integer; const b: string): string; begin Result := IntToStr(a
 function HO_DEFR(a: Double; b: Integer): string; begin Result := IntToStr(Round(a * 10)) + '/' + IntToStr(b); end;
 function HO_NIL(o: TObject): Boolean; begin Result := o = nil; end;
 
+{ a host class with overloaded methods and constructors, and a descendant that adds one }
+type
+  THOv = class(TObject)
+  public
+    V: string;
+    constructor Create;
+    constructor CreateI(a: Integer);
+    function MI(a: Integer): string;
+    function MS(const a: string): string;
+    function MD(a: Double): string;
+    function N(a: Integer; const b: string): string;
+    function GetV: string;
+  end;
+
+  THOv2 = class(THOv)
+  public
+    function MB(a: Boolean): string;
+  end;
+
+constructor THOv.Create; begin inherited Create; V := 'c'; end;
+constructor THOv.CreateI(a: Integer); begin inherited Create; V := 'c' + IntToStr(a); end;
+function THOv.MI(a: Integer): string; begin Result := 'I' + IntToStr(a); end;
+function THOv.MS(const a: string): string; begin Result := 'S' + a; end;
+function THOv.MD(a: Double): string; begin Result := 'D'; end;
+function THOv.N(a: Integer; const b: string): string; begin Result := IntToStr(a) + b; end;
+function THOv.GetV: string; begin Result := V; end;
+function THOv2.MB(a: Boolean): string; begin Result := 'B'; end;
+
 procedure HO_Comp(Sender: TPSPascalCompiler);
 begin
   CompLibs(Sender);
+  with Sender.AddClassN(Sender.FindClass('TOBJECT'), 'THOV') do
+  begin
+    RegisterMethod('constructor Create; overload');
+    RegisterMethod('constructor Create(a: Integer); overload', 'CREATEI');
+    RegisterMethod('function M(a: Integer): string; overload', 'MI');
+    RegisterMethod('function M(const a: string): string; overload', 'MS');
+    RegisterMethod('function M(a: Double): string; overload', 'MD');
+    RegisterMethod('function N(a: Integer; const b: string = ''z''): string');
+    RegisterMethod('function GetV: string');
+  end;
+  with Sender.AddClassN(Sender.FindClass('THOV'), 'THOV2') do
+    RegisterMethod('function M(a: Boolean): string; overload', 'MB');
   Sender.AddDelphiFunction('function HOBI(a: Byte): string; overload').ImportName := 'HO_BI_B';
   Sender.AddDelphiFunction('function HOBI(a: Integer): string; overload').ImportName := 'HO_BI_I';
   Sender.AddDelphiFunction('function HOID(a: Integer): string; overload').ImportName := 'HO_ID_I';
@@ -75,6 +115,20 @@ end;
 procedure HO_Exec(Exec: TPSExec);
 begin
   ExecLibs(Exec);
+  if GRuntimeClasses.FindClass('THOV') = nil then
+  begin
+    with GRuntimeClasses.Add(THOv) do
+    begin
+      RegisterConstructor(@THOv.Create, 'CREATE');
+      RegisterConstructor(@THOv.CreateI, 'CREATEI');
+      RegisterMethod(@THOv.MI, 'MI');
+      RegisterMethod(@THOv.MS, 'MS');
+      RegisterMethod(@THOv.MD, 'MD');
+      RegisterMethod(@THOv.N, 'N');
+      RegisterMethod(@THOv.GetV, 'GETV');
+    end;
+    GRuntimeClasses.Add(THOv2).RegisterMethod(@THOv2.MB, 'MB');
+  end;
   Exec.RegisterDelphiFunction(@HO_BI_B, 'HO_BI_B', cdRegister);
   Exec.RegisterDelphiFunction(@HO_BI_I, 'HO_BI_I', cdRegister);
   Exec.RegisterDelphiFunction(@HO_ID_I, 'HO_ID_I', cdRegister);
@@ -142,5 +196,15 @@ begin
   T('default: left out', 'begin RS(HODEF(1)); RS(HODEF(2, ''y'')); end.', '1x,2y');
   T('default: all left out', 'begin RS(HODEFR); RS(HODEFR(2.5)); RS(HODEFR(3, 4)); end.', '15/2,25/2,30/4');
   T('default: nil', 'begin RB(HONIL); RB(HONIL(nil)); end.', 'T,T');
+  { methods and constructors of a host class }
+  T('method overload: by the argument', 'var o: THOv; begin o := THOv.Create; RS(o.M(1)); RS(o.M(''a'')); RS(o.M(1.5)); o.Free; end.',
+    'I1,Sa,D');
+  T('method overload: constructors', 'var o: THOv; begin o := THOv.Create(5); RS(o.GetV); o.Free; o := THOv.Create; RS(o.GetV); o.Free; end.',
+    'c5,c');
+  T('method overload: with the ancestor''s', 'var o: THOv2; begin o := THOv2.Create(3); RS(o.M(True)); RS(o.M(2)); RS(o.GetV); o.Free; end.',
+    'B,I2,c3');
+  T('method overload: the ancestor does not see the descendant''s', 'var o: THOv; begin o := THOv2.Create; RS(o.M(True)); o.Free; end.',
+    '#C:ecCustomError@1:51');
+  T('method default: left out', 'var o: THOv; begin o := THOv.Create; RS(o.N(1)); RS(o.N(2, ''y'')); o.Free; end.', '1z,2y');
   T('default: too few still', 'begin RS(HODEF); end.', '#C:ecInvalidnumberOfParameters@1:15');
 end;

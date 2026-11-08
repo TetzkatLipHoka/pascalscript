@@ -135,6 +135,7 @@ type
     FImportDecl: tbtString;
     FOrgName: tbtString;
     FImportName: tbtString;
+    FMethodItem: TObject;
     {$IFDEF PS_USESSUPPORT}
     FDeclareUnit: tbtString;
     {$ENDIF}
@@ -142,6 +143,9 @@ type
     function GetImportName: tbtString;
     procedure SetImportName(const Value: tbtString);
   public
+
+    { the method or constructor of a host class this routine calls, or nil }
+    property MethodItem: TObject read FMethodItem write FMethodItem;
 
     { the name the run time binds the routine by: Name, or for an overload
       after the first one Name$n, unless the host gives another (in upper case) }
@@ -1709,7 +1713,9 @@ type
 
     property ClassInheritsFrom: TPSCompileTimeClass read FInheritsFrom write FInheritsFrom;
 
-    function RegisterMethod(const Decl: tbtString): Boolean;
+    { ImportName: what the run time registers an overload by (RegisterMethod or
+      RegisterConstructor of TPSRuntimeClass), in upper case }
+    function RegisterMethod(const Decl: tbtString; const ImportName: tbtString = ''): Boolean;
 
     procedure RegisterProperty(const PropertyName, PropertyType: tbtString; PropAC: TPSPropType);
 
@@ -1781,9 +1787,15 @@ type
   TPSDelphiClassItemMethod = class(TPSDelphiClassItem)
   private
     FMethodNo: Cardinal;
+    FImportName: tbtString;
+    function GetImportName: tbtString;
   public
 
     property MethodNo: Cardinal read FMethodNo write FMethodNo;
+
+    { the name the run time binds the method by: Name, or for an overload after
+      the first one of its class Name$n, unless the host gives another }
+    property ImportName: tbtString read GetImportName write FImportName;
   end;
 
   TPSDelphiClassItemProperty = class(TPSDelphiClassItem)
@@ -7389,8 +7401,68 @@ var
   Block: TPSBlockInfo;
   lMessages, lMsgIdx: Cardinal;
   lFirstParam: Longint;
+  lOverloadable: Boolean;
+
+  { every routine of the name is the script's own and declared overload, and
+    no type, variable, constant or host routine has the name }
+  function ScriptOverloadsOnly(const aName: tbtString): Boolean;
+  var
+    l: Longint;
+    x: TPSProcedure;
+  begin
+    Result := False;
+    if IsDuplicate(aName, [dcTypes, dcVars, dcConsts]) then
+      exit;
+    for l := 0 to FRegProcs.Count - 1 do
+      if TPSRegProc(FRegProcs[l]).Name = aName then
+        exit;
+    for l := 0 to FProcs.Count - 1 do
+    begin
+      x := FProcs[l];
+      if x.ClassType <> TPSInternalProcedure then
+      begin
+        if TPSExternalProcedure(x).RegProc.Name = aName then
+        begin
+          Result := False;
+          exit;
+        end;
+      end else if TPSInternalProcedure(x).Name = aName then
+      begin
+        if not TPSInternalProcedure(x).Decl.Overload then
+        begin
+          Result := False;
+          exit;
+        end;
+        Result := True;
+      end;
+    end;
+  end;
+
+  { the parameters' types alike, whatever their modes and the results: two
+    overloads that tell apart by these alone are one, as in Delphi }
+  function SameTypes(a, b: TPSParametersDecl): Boolean;
+  var
+    l: Longint;
+  begin
+    Result := a.ParamCount = b.ParamCount;
+    l := 0;
+    while Result and (l < a.ParamCount) do
+    begin
+      Result := (a.Params[l].aType = b.Params[l].aType) or ((a.Params[l].aType <> nil) and (b.Params[l].aType <> nil) and
+        (GetTypeCopyLink(a.Params[l].aType) = GetTypeCopyLink(b.Params[l].aType)));
+      Inc(l);
+    end;
+  end;
+
+  procedure Duplicate;
+  begin
+    with MakeError('', ecDuplicateIdentifier, FunctionName) do
+      SetCustomPos(EPos, ERow, ECol);
+  end;
+
 begin
   Result := False;
+  lOverloadable := False;
 
   if att = nil then
   begin
@@ -7437,9 +7509,14 @@ begin
   end;
   if (Func = nil) and IsDuplicate(FunctionName, [dcTypes, dcProcs, dcVars, dcConsts]) then
   begin
-    att.free;
-    MakeError('', ecDuplicateIdentifier, FunctionName);
-    exit;
+    { the name of the script's overloads: this may be another, its directives tell }
+    lOverloadable := ScriptOverloadsOnly(FunctionName);
+    if not lOverloadable then
+    begin
+      att.free;
+      MakeError('', ecDuplicateIdentifier, FunctionName);
+      exit;
+    end;
   end;
   FParser.Next;
   FunctionDecl := TPSParametersDecl.Create;
@@ -7575,6 +7652,64 @@ begin
       exit;
     end;
     FParser.Next;
+    if (FParser.CurrTokenId = CSTI_Identifier) and (FParser.GetToken = 'OVERLOAD') then
+    begin
+      FunctionDecl.Overload := True;
+      FParser.Next;
+      if FParser.CurrTokenId <> CSTI_Semicolon then
+      begin
+        MakeError('', ecSemicolonExpected, '');
+        exit;
+      end;
+      FParser.Next;
+      if FParser.CurrTokenID = CSTII_External then
+      begin
+        MakeError('', ecCustomError, 'An external routine cannot be overloaded');
+        exit;
+      end;
+    end;
+    if lOverloadable and not FunctionDecl.Overload then
+    begin
+      Duplicate;
+      exit;
+    end;
+    { a forward declaration of an overloaded name: the one of these
+      parameters, or none, and this is another overload }
+    if (Func <> nil) and Func.Decl.Overload and
+      not (FunctionDecl.Same(Func.Decl) and _SameParamNames(FunctionDecl, Func.Decl)) then
+    begin
+      Func := nil;
+      FuncNo := -1;
+      for i := 0 to FProcs.Count - 1 do
+      begin
+        f2 := FProcs[i];
+        if (f2.ClassType = TPSInternalProcedure) and (TPSInternalProcedure(f2).Name = FunctionName) and
+          TPSInternalProcedure(f2).Forwarded and FunctionDecl.Same(TPSInternalProcedure(f2).Decl) and
+          _SameParamNames(FunctionDecl, TPSInternalProcedure(f2).Decl) then
+        begin
+          Func := TPSInternalProcedure(f2);
+          FuncNo := i;
+          Break;
+        end;
+      end;
+      if (Func = nil) and not (FunctionDecl.Overload and ScriptOverloadsOnly(FunctionName)) then
+      begin
+        Duplicate;
+        exit;
+      end;
+    end;
+    { an overload of the parameter types of another one }
+    if FunctionDecl.Overload and (Func = nil) then
+      for i := 0 to FProcs.Count - 1 do
+      begin
+        f2 := FProcs[i];
+        if (f2.ClassType = TPSInternalProcedure) and (TPSInternalProcedure(f2).Name = FunctionName) and
+          SameTypes(FunctionDecl, TPSInternalProcedure(f2).Decl) then
+        begin
+          Duplicate;
+          exit;
+        end;
+      end;
     if (Func = nil) and (FParser.CurrTokenID = CSTII_External) then
     begin
       FParser.Next;
@@ -8819,6 +8954,28 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
   function WriteOutRec(x: TPSValue; AllowData: Boolean): Boolean; forward;
   procedure AfterWriteOutRec(var x: TPSValue); forward;
 
+  { @P of a script's overload into a procedural type: the overload that fits it }
+  function FitProcPtr(aType: TPSType; aVal: TPSValueProcPtr): Boolean;
+  var
+    l: Longint;
+    lProc: TPSInternalProcedure;
+  begin
+    Result := CheckCompatProc(aType, aVal.ProcPtr);
+    if Result or (TPSProcedure(FProcs[aVal.ProcPtr]).ClassType <> TPSInternalProcedure) then
+      exit;
+    lProc := FProcs[aVal.ProcPtr];
+    if not lProc.Decl.Overload then
+      exit;
+    for l := 0 to FProcs.Count - 1 do
+      if (TPSProcedure(FProcs[l]).ClassType = TPSInternalProcedure) and (TPSInternalProcedure(FProcs[l]).Name = lProc.Name) and
+        TPSInternalProcedure(FProcs[l]).Decl.Overload and CheckCompatProc(aType, l) then
+      begin
+        aVal.ProcPtr := l;
+        Result := True;
+        exit;
+      end;
+  end;
+
   function CheckCompatType(V1, v2: TPSValue; aEnumAsInt: Boolean = False): Boolean;
   var
     p1, P2: TPSType;
@@ -8847,11 +9004,11 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       end else
       if (v1.ClassType = TPSValueProcPtr) and (p2 <> nil) and (p2.BaseType = btProcPtr) then
       begin
-        Result := CheckCompatProc(p2, TPSValueProcPtr(v1).ProcPtr);
+        Result := FitProcPtr(p2, TPSValueProcPtr(v1));
         exit;
       end else if (v2.ClassType = TPSValueProcPtr) and (p1 <> nil) and (p1.BaseType = btProcPtr) then
       begin
-        Result := CheckCompatProc(p1, TPSValueProcPtr(v2).ProcPtr);
+        Result := FitProcPtr(p1, TPSValueProcPtr(v2));
         exit;
       end;
       Result := False;
@@ -13577,61 +13734,142 @@ begin
       end;
     end;
 
+    function DeclOf(aCand: TObject): TPSParametersDecl;
+    begin
+      if aCand is TPSRegProc then
+        Result := TPSRegProc(aCand).Decl
+      else if aCand is TPSDelphiClassItem then
+        Result := TPSDelphiClassItem(aCand).Decl
+      else
+        Result := TPSInternalProcedure(aCand).Decl;
+    end;
+
+    { the candidate the arguments call; nil and True where there is but one, so
+      that the call is read as ever; False, with an error, where none or a tie }
+    function PickOverload(aCands: TPSList; const aName: tbtString; out aPick: TObject): Boolean;
+    var
+      lIdx, lCost, lBestCost: Longint;
+      lTie: Boolean;
+    begin
+      aPick := nil;
+      Result := True;
+      if aCands.Count < 2 then
+        exit;
+      lBestCost := cNone;
+      lTie := False;
+      for lIdx := 0 to aCands.Count - 1 do
+      begin
+        lCost := CallCost(DeclOf(aCands[lIdx]));
+        if lCost = cNone then
+          Continue;
+        if (aPick = nil) or (lCost < lBestCost) then
+        begin
+          aPick := aCands[lIdx];
+          lBestCost := lCost;
+          lTie := False;
+        end else if lCost = lBestCost then
+          lTie := True;
+      end;
+      Result := False;
+      if aPick = nil then
+        MakeError('', ecCustomError, 'There is no overloaded version of ''' + aName +
+          ''' that can be called with these arguments')
+      else if lTie then
+        MakeError('', ecCustomError, 'Ambiguous overloaded call to ''' + aName + '''')
+      else
+        Result := True;
+    end;
+
+    { the overloads of a host class's method or constructor: its own class's and
+      its ancestors', up to one not declared overload, which hides the rest }
+    procedure MethodGroup(aItem: TPSDelphiClassItem; aList: TPSList);
+    var
+      lCls: TPSCompileTimeClass;
+      lIdx: Longint;
+      lC: TPSDelphiClassItem;
+    begin
+      lCls := aItem.Owner;
+      while lCls <> nil do
+      begin
+        for lIdx := lCls.Count - 1 downto 0 do
+        begin
+          lC := lCls.Items[lIdx];
+          if (lC.ClassType = aItem.ClassType) and (lC.NameHash = aItem.NameHash) and (lC.Name = aItem.Name) then
+          begin
+            if not lC.Decl.Overload then
+              exit;
+            aList.Add(lC);
+          end;
+        end;
+        lCls := lCls.ClassInheritsFrom;
+      end;
+    end;
+
   var
-    lReg, lCand, lBest: TPSRegProc;
-    lIdx, lCost, lBestCost, lCount: Longint;
-    lTie: Boolean;
+    lReg: TPSRegProc;
+    lInt: TPSInternalProcedure;
+    lCands: TPSList;
+    lPick: TObject;
+    lIdx: Longint;
+    lName: tbtString;
   begin
     Result := aProcNo;
-    lReg := TPSExternalProcedure(FProcs[aProcNo]).RegProc;
-    lBest := nil;
-    lBestCost := cNone;
-    lTie := False;
-    lCount := 0;
-    for lIdx := 0 to FRegProcs.Count - 1 do
-    begin
-      lCand := FRegProcs[lIdx];
-      if (lCand.NameHash <> lReg.NameHash) or (lCand.Name <> lReg.Name) or not lCand.Decl.Overload
-        {$IFDEF PS_USESSUPPORT} or (lCand.DeclareUnit <> lReg.DeclareUnit){$ENDIF} then
-        Continue;
-      Inc(lCount);
-      lCost := CallCost(lCand.Decl);
-      if lCost = cNone then
-        Continue;
-      if (lBest = nil) or (lCost < lBestCost) then
+    lCands := TPSList.Create;
+    try
+      if TPSProcedure(FProcs[aProcNo]).ClassType = TPSInternalProcedure then
       begin
-        lBest := lCand;
-        lBestCost := lCost;
-        lTie := False;
-      end else if lCost = lBestCost then
-        lTie := True;
-    end;
-    { alone: the call is read as ever }
-    if lCount < 2 then
-      exit;
-    if lBest = nil then
-    begin
-      MakeError('', ecCustomError, 'There is no overloaded version of ''' + lReg.OrgName +
-        ''' that can be called with these arguments');
-      Result := InvalidVal;
-      exit;
-    end;
-    if lTie then
-    begin
-      MakeError('', ecCustomError, 'Ambiguous overloaded call to ''' + lReg.OrgName + '''');
-      Result := InvalidVal;
-      exit;
-    end;
-    if lBest = lReg then
-      exit;
-    for lIdx := 0 to FProcs.Count - 1 do
-      if (TPSProcedure(FProcs[lIdx]).ClassType = TPSExternalProcedure) and
-        (TPSExternalProcedure(FProcs[lIdx]).RegProc = lBest) then
+        { a script's routines of the name, declared overload }
+        lInt := FProcs[aProcNo];
+        lName := lInt.OriginalName;
+        for lIdx := 0 to FProcs.Count - 1 do
+          if (TPSProcedure(FProcs[lIdx]).ClassType = TPSInternalProcedure) and
+            (TPSInternalProcedure(FProcs[lIdx]).Name = lInt.Name) and TPSInternalProcedure(FProcs[lIdx]).Decl.Overload
+            {$IFDEF PS_USESSUPPORT} and (TPSInternalProcedure(FProcs[lIdx]).DeclareUnit = lInt.DeclareUnit){$ENDIF} then
+            lCands.Add(FProcs[lIdx]);
+      end else
       begin
-        Result := lIdx;
+        lReg := TPSExternalProcedure(FProcs[aProcNo]).RegProc;
+        if lReg.MethodItem <> nil then
+        begin
+          lName := TPSDelphiClassItem(lReg.MethodItem).OrgName;
+          MethodGroup(TPSDelphiClassItem(lReg.MethodItem), lCands);
+        end else
+        begin
+          lName := lReg.OrgName;
+          for lIdx := 0 to FRegProcs.Count - 1 do
+            if (TPSRegProc(FRegProcs[lIdx]).NameHash = lReg.NameHash) and (TPSRegProc(FRegProcs[lIdx]).Name = lReg.Name) and
+              TPSRegProc(FRegProcs[lIdx]).Decl.Overload
+              {$IFDEF PS_USESSUPPORT} and (TPSRegProc(FRegProcs[lIdx]).DeclareUnit = lReg.DeclareUnit){$ENDIF} then
+              lCands.Add(FRegProcs[lIdx]);
+        end;
+      end;
+      if not PickOverload(lCands, lName, lPick) then
+      begin
+        Result := InvalidVal;
         exit;
       end;
-    Result := UseRegProc(lBest);
+    finally
+      lCands.Free;
+    end;
+    if lPick = nil then
+      exit;
+    if lPick is TPSInternalProcedure then
+      Result := Cardinal(FProcs.IndexOf(lPick))
+    else if lPick is TPSDelphiClassItemConstructor then
+      TPSDelphiClassItem(lPick).Owner.ClassFunc_Call(IPointer(lPick), Result)
+    else if lPick is TPSDelphiClassItem then
+      TPSDelphiClassItem(lPick).Owner.Func_Call(TPSDelphiClassItem(lPick), Result)
+    else if lPick <> lReg then
+    begin
+      for lIdx := 0 to FProcs.Count - 1 do
+        if (TPSProcedure(FProcs[lIdx]).ClassType = TPSExternalProcedure) and
+          (TPSExternalProcedure(FProcs[lIdx]).RegProc = lPick) then
+        begin
+          Result := lIdx;
+          exit;
+        end;
+      Result := UseRegProc(TPSRegProc(lPick));
+    end;
   end;
 
   function ReadProcParameters(ProcNo: Cardinal; FSelf: TPSValue): TPSValue;
@@ -13663,18 +13901,21 @@ begin
       Result := nil;
       exit;
     end;
-    { an overloaded host routine: the one the arguments call }
-    if (FSelf = nil) and (TPSProcedure(FProcs[ProcNo]).ClassType = TPSExternalProcedure) and
-      TPSExternalProcedure(FProcs[ProcNo]).RegProc.Decl.Overload then
+    { an overloaded routine, method or constructor: the one the arguments call }
+    if Decl.Overload then
     begin
       ProcNo := ChooseOverload(ProcNo, TPSValueProc(Result).Parameters);
       if ProcNo = InvalidVal then
       begin
+        FSelf.Free;
         Result.Free;
         Result := nil;
         exit;
       end;
-      Decl := TPSExternalProcedure(FProcs[ProcNo]).RegProc.Decl;
+      if TPSProcedure(FProcs[ProcNo]).ClassType = TPSInternalProcedure then
+        Decl := TPSInternalProcedure(FProcs[ProcNo]).Decl
+      else
+        Decl := TPSExternalProcedure(FProcs[ProcNo]).RegProc.Decl;
       UseProc(Decl);
       TPSValueProcNo(Result).ProcNo := ProcNo;
       TPSValueProcNo(Result).ResultType := Decl.Result;
@@ -16668,7 +16909,7 @@ var
 
     function WriteProcs: Boolean;
     var
-      l: Longint;
+      l, k, n: Longint;
       xp: TPSProcedure;
       xo: TPSInternalProcedure;
       xe: TPSExternalProcedure;
@@ -16687,8 +16928,21 @@ var
           WriteByte(att or 2); // exported
           WriteLong(0); // offset is unknown at this time
           WriteLong(0); // length is also unknown at this time
-          WriteLong(Length(xo.Name));
-          WriteData( xo.Name[1], length(xo.Name)*SizeOf(TbtChar));
+          { an overload after the first is exported as Name$n: a host finds the
+            first by the name, as ever }
+          s := xo.Name;
+          if xo.Decl.Overload then
+          begin
+            n := 1;
+            for k := 0 to l - 1 do
+              if (TPSProcedure(FProcs[k]).ClassType = TPSInternalProcedure) and
+                (TPSInternalProcedure(FProcs[k]).Name = xo.Name) then
+                Inc(n);
+            if n > 1 then
+              s := s + '$' + IntToStr(n);
+          end;
+          WriteLong(Length(s));
+          WriteData( s[1], length(s)*SizeOf(TbtChar));
           s := MakeExportDecl(xo.Decl);
           WriteLong(Length(s));
           WriteData( s[1], length(S)*SizeOf(TbtChar));
@@ -20668,7 +20922,8 @@ begin
     P.RegProc := FOwner.AddFunction(ProcHDR);
     P.RegProc.Name := '';
     P.RegProc.Decl.Assign(c.Decl);
-    s := 'class:' + C.Owner.FClassName + '|' + C.Name + '|'+ chr(0);
+    P.RegProc.MethodItem := C;
+    s := 'class:' + C.Owner.FClassName + '|' + C.ImportName + '|'+ chr(0);
     if c.Decl.Result = nil then
       s := s + #0
     else
@@ -20763,7 +21018,8 @@ begin
     P.RegProc := FOwner.AddFunction(ProcHDR);
     P.RegProc.Name := '';
     p.RegProc.Decl.Assign(c.Decl);
-    s := 'class:' + C.Owner.FClassName + '|' + C.Name + '|'+ chr(0);
+    P.RegProc.MethodItem := C;
+    s := 'class:' + C.Owner.FClassName + '|' + C.ImportName + '|'+ chr(0);
     if c.Decl.Result = nil then
       s := s + #0
     else
@@ -20950,12 +21206,13 @@ begin
   end;
 end;
 
-function TPSCompileTimeClass.RegisterMethod(const Decl: tbtString): Boolean;
+function TPSCompileTimeClass.RegisterMethod(const Decl: tbtString; const ImportName: tbtString): Boolean;
 var
   DOrgName: tbtString;
   DDecl: TPSParametersDecl;
   FT: TPMFuncType;
   p: TPSDelphiClassItemMethod;
+  i, lOverloads: Longint;
 begin
   DDecl := TPSParametersDecl.Create;
   try
@@ -20972,10 +21229,31 @@ begin
     p.OrgName := DOrgName;
     p.Decl.Assign(DDecl);
     p.MethodNo := InvalidVal;
+    { an overload after the first of its class is bound by a name of its own }
+    if ImportName <> '' then
+      p.ImportName := FastUppercase(ImportName)
+    else if DDecl.Overload then
+    begin
+      lOverloads := 0;
+      for i := 0 to FClassItems.Count - 1 do
+        if (TPSDelphiClassItem(FClassItems[i]).ClassType = p.ClassType) and
+          (TPSDelphiClassItem(FClassItems[i]).Name = p.Name) and TPSDelphiClassItem(FClassItems[i]).Decl.Overload then
+          Inc(lOverloads);
+      if lOverloads > 0 then
+        p.ImportName := p.Name + '$' + IntToStr(lOverloads + 1);
+    end;
     FClassItems.Add(p);
   finally
     DDecl.Free;
   end;
+end;
+
+function TPSDelphiClassItemMethod.GetImportName: tbtString;
+begin
+  if FImportName <> '' then
+    Result := FImportName
+  else
+    Result := Name;
 end;
 
 procedure TPSCompileTimeClass.RegisterProperty(const PropertyName,
