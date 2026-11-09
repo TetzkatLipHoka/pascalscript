@@ -31,6 +31,24 @@ A snapshot is the unit's interface as normalized Pascal: one declaration per lin
 conditional compilation resolved, switches that shape a type (`{$SCOPEDENUMS}`, `{$MINENUMSIZE}`, `{$ALIGN}`)
 written where they change. Diffing two spaces' snapshots shows how an API changed between versions.
 
+## The import units
+
+| Tool | Does |
+|---|---|
+| `emit.py [Unit ...]` | writes `../uPSC_<x>.pas` and `../uPSR_<x>.pas` of a library from its merged model; `emitted/<Unit>.txt` lists what it imported (for the tests), `loss/<Unit>.txt` what it left out and why |
+| `pshost/psaccept.dpr` | a host that runs registrations on one PascalScript compiler and says which it refuses: the emitter leaves those out (build it with 13.2 dcc32, `-DPS_NATIVESTRINGS`) |
+| `build.py <Unit> [space ...]` | builds the generated units in each space, registers both sides, compiles a script that calls every overload the space has, and loads it: each ImportName must be one the run time side registered |
+| `legacy.py` | the run time names the hand-written units used (`legacy/*.txt`, read from commit 3a34da5): an overload keeps its old name (`MinF`, `Hypot_`), so bytecode compiled with those units still loads |
+
+A routine is bound through a typed procedural constant per overload, `const B1: function(const X: Double): Double
+= ArcCos;`: only the exact overload compiles there, and `@B1` is its address in Delphi 7 to 13.2 and FPC
+(measured). A type the library's routines need is registered where it is declared (guarded by `FindType` when it
+belongs to another unit); a subrange as the ordinal type Delphi lays it out as. `FIXES` in `emit.py` binds an
+overload whose RTL code is wrong through a bridge that does it right, where it is wrong.
+
+The tests (`TestCases/Mega/tables/libs_*.py`) read a generated library's routines from `emitted/`, not from the
+unit's text, each under the guard of the spaces it is in.
+
 ## A new compiler
 
 Add its space to `spaces.py`, then `predef.py <space>`, `snapshot.py <space>`, `roundtrip.py <space>`,

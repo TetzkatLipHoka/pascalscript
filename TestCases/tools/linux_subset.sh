@@ -18,7 +18,8 @@ M="$T/TestCases/Mega"
 UNITS=$(dirname "$(dirname "$FPC")")/lib/fpc/$("$FPC" -iV)/units/$("$FPC" -iTP)-$("$FPC" -iTO)
 [ $# -gt 0 ] && {
   echo '{$I hosts.inc}'
-  for f in "$@"; do echo "{\$I $f}"; done
+  # the call matrix is MegaCalls.pas, the program only calls its sections
+  for f in "$@"; do [[ $f == sec_calls* ]] || echo "{\$I $f}"; done
   echo 'procedure RunAll;'
   echo 'begin'
   for f in "$@"; do

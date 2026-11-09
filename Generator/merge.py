@@ -112,7 +112,11 @@ def text(d):
         return 'var %s: %s' % (d.name, norm(d.type))
     if d.kind in ('record', 'object', 'class', 'interface', 'helper'):
         return header(d)
-    return pasread.render_typedecl(d, '')
+    hints = d.get('hints')
+    d.hints = []
+    t = pasread.render_typedecl(d, '')
+    d.hints = hints
+    return t
 
 
 def show(d):
@@ -239,11 +243,12 @@ def _cv_runs(present, plat, universe):
         i = [s.name for s in vers].index(b)
         lo = None if vers[0].name == a else sa.cv
         hi = vers[i + 1].cv if i + 1 < len(vers) else None
+        # each comparison in parentheses: in Pascal, and and or bind before >= and <
         c = []
         if lo is not None:
-            c.append('CompilerVersion >= %g' % lo)
+            c.append('(CompilerVersion >= %g)' % lo)
         if hi is not None:
-            c.append('CompilerVersion < %g' % hi)
+            c.append('(CompilerVersion < %g)' % hi)
         parts.append(' and '.join(c) if c else 'True')
     return ' or '.join('(%s)' % p if ' and ' in p and len(parts) > 1 else p for p in parts)
 

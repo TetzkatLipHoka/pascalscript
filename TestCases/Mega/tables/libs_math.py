@@ -1,6 +1,6 @@
 """uPSC_Math, uPSR_Math: every routine and constant against Delphi."""
 from megagen import N
-from libsig import finish, routines, samples, test
+from libsig import finish, members, routines, samples, test, unique_names
 
 SECTION = 'libs_math'
 COMP = 'CompMathT'
@@ -39,11 +39,21 @@ ARRAYS_I = [['1', '2', '3'], [], ['-5', '5'], ['2147483647', '1'], ['7']]
 
 def choose(p):
     n = p.name.lower()
-    t = p.typ.lower()
-    if t.startswith('array of integer'):
+    t = getattr(p, 'base', p.typ).lower()
+    raw = p.typ.lower()
+    if raw.startswith(('array of integer', 'array of int64')):
         return ARRAYS_I
-    if t.startswith('array of'):
+    if raw.startswith('array of'):
         return ARRAYS_F
+    if t == 'enum':
+        return members(p.typ)[:3]
+    if t.startswith('set of '):
+        m = members(p.typ)
+        return ['[]'] + ['[' + x + ']' for x in m[:2]]
+    if t == 'uint64':
+        return ['1', '0', '18446744073709551615', '4294967296']
+    if t in ('nativeint', 'longint'):
+        return ['1', '0', '-1', '7']
     if n == 'exponent':  # IntPower's and Frexp's are integers
         return ['2', '0', '-1', '16'] if t == 'integer' else ['2', '0', '-1', '0.5', '16']
     if n in BY_NAME and not (n == 'avalue' and t != 'boolean'):
@@ -64,12 +74,30 @@ def choose(p):
         return FLOAT
     if t in ('single',):
         return ['0.5', '0', '-1.5']
+    # the further types of the generated unit's overloads
+    more = {'byte': ['1', '0', '255'], 'smallint': ['5', '0', '-32768'], 'nativeuint': ['1', '0', '4294967295'],
+            'longword': ['17', '0', '4294967295'], 'currency': ['1.5', '0', '-2.25']}
+    if t in more:
+        return more[t]
     raise ValueError(f'no values for {p.name}: {p.typ}')
 
 
+# what changes the FPU's state for every test after it is not called by a generated test
+FPU_STATE = {'SetRoundMode', 'SetPrecisionMode', 'SetExceptionMask', 'SetFPURoundMode', 'SetFPUPrecisionMode',
+             'SetFPUExceptionMask', 'SetSSERoundMode', 'SetSSEExceptionMask', 'ClearExceptions', 'RaiseExceptions',
+             'ClearFPUExceptions', 'ClearSSEExceptions', 'SetMXCSR', 'SetMXCSRExceptionFlags', 'SetExceptionFlags',
+             'SetFPUExceptionFlags', 'SetSSEExceptionFlags'}
+
 # random numbers are only called and checked for their range
 TESTS = []
-for r in ROUTINES:
+RANDOM_DONE = set()
+for name, r in unique_names(ROUTINES):
+    if r.name in FPU_STATE:
+        continue
+    if r.name in ('RandG', 'RandomRange', 'RandomFrom'):
+        if r.name in RANDOM_DONE:
+            continue                   # one range check per random routine, its first overload's
+        RANDOM_DONE.add(r.name)
     if r.name == 'RandG':
         TESTS.append(N('f.RandG', "p0 := 0; p1 := 1; res := RandG(p0, p1); RB(res = res);", 'var p0, p1, res: Extended;'))
     elif r.name == 'RandomRange':
@@ -79,7 +107,7 @@ for r in ROUTINES:
         TESTS.append(N('f.RandomFrom', "SetLength(p0, 2); p0[0] := 1.5; p0[1] := 2.5; res := RandomFrom(p0); RB((res = 1.5) or (res = 2.5));",
                        'var p0: TLibFloats; res: Extended;'))
     else:
-        TESTS.append(test(r, samples(r.params, choose), name='f.' + r.name, fmt=True))
+        TESTS.append(test(r, samples(r.params, choose), name='f.' + name, fmt=True))
 
 FLOAT_CONSTS = ['MinSingle', 'MaxSingle', 'MinDouble', 'MaxDouble', 'MinExtended', 'MaxExtended', 'MinComp', 'MaxComp', 'NaN',
                 'Infinity', 'NegInfinity']

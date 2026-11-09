@@ -126,36 +126,18 @@ begin
   PInt64(@C('HCurMin', 'Currency').Value^.tcurrency)^ := Low(Int64);
 end;
 
-{ SetExceptionMask, the same statement as in the oracle program: the default differs between the compilers }
-{$IF Declared(TArithmeticExceptionMask)}
-type
-  TOpsMask = TArithmeticExceptionMask;
-{$ELSE}
-type
-  TOpsMask = TFPUExceptionMask;
-{$IFEND}
-
-function OpsSetMask(Mask: Byte): Byte;
-var
-  lNew, lOld: TOpsMask;
-begin
-  FillChar(lNew, SizeOf(lNew), 0);
-  Move(Mask, lNew, 1);
-  lOld := SetExceptionMask(lNew);
-  Move(lOld, Result, 1);
-end;
-
+{ SetExceptionMask, the same statement as in the oracle program (the default differs between the compilers):
+  Math's own, which the generated import unit binds }
 procedure CompOpsFloat(Sender: TPSPascalCompiler);
 begin
-  Sender.AddTypeS('TArithmeticException', '(exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision)');
-  Sender.AddTypeS('TArithmeticExceptionMask', 'set of TArithmeticException');
-  Sender.AddDelphiFunction('function SetExceptionMask(Mask: TArithmeticExceptionMask): TArithmeticExceptionMask');
   CompLibs(Sender);
+  { the tests name the mask as Delphi 10 and later do; Delphi 7, 2009 and FPC call it TFPUExceptionMask }
+  if Sender.FindType('TArithmeticExceptionMask') = nil then
+    Sender.AddTypeS('TArithmeticExceptionMask', 'TFPUExceptionMask');
 end;
 
 procedure ExecOpsFloat(Exec: TPSExec);
 begin
-  Exec.RegisterDelphiFunction(@OpsSetMask, 'SetExceptionMask', cdRegister);
   ExecLibs(Exec);
 end;
 

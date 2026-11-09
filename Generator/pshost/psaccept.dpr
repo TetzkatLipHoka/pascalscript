@@ -1,0 +1,147 @@
+{ psaccept: which registrations does the PascalScript compiler take?
+
+  Reads commands, one per line, and runs them in order on one compiler, while it asks for the unit SYSTEM;
+  writes, per command, OK or FAIL with the compiler's message:
+
+    T Name|Decl                 AddTypeS(Name, Decl)
+    F Decl|ImportName           AddDelphiFunction(Decl), ImportName set when given
+    C Name|TypeName             AddConstantN(Name, TypeName)
+    K Class|Parent              AddClassN(FindClass(Parent), Class)
+    M Class|Decl                RegisterMethod(Decl) of Class
+    P Class|Name|Type|Access    RegisterProperty(Name, Type, Access) of Class (Access: R, W, RW)
+    L Std|Classes|DateUtils|SysUtils|Math|StrUtils   the library's present compile side (a prelude)
+    # ...                       a comment, echoed
+
+    psaccept <commands file>
+}
+program psaccept;
+
+{$APPTYPE CONSOLE}
+
+uses
+  SysUtils, Classes, uPSUtils, uPSCompiler, uPSC_std, uPSC_classes, uPSC_dateutils, uPSC_SysUtils, uPSC_Math,
+  uPSC_StrUtils;
+
+var
+  GLines: TStringList;
+  GOut: TStringList;
+
+function Field(const S: string; N: Integer): string;
+var
+  i, k: Integer;
+begin
+  Result := '';
+  k := 0;
+  for i := 1 to Length(S) do
+    if S[i] = '|' then
+    begin
+      Inc(k);
+      if k > N then
+        Exit;
+    end
+    else if k = N then
+      Result := Result + S[i];
+end;
+
+function LastMsg(C: TPSPascalCompiler): string;
+begin
+  if C.MsgCount > 0 then
+    Result := string(C.Msg[C.MsgCount - 1].MessageToString)
+  else
+    Result := '';
+end;
+
+procedure Run(C: TPSPascalCompiler; const Cmd: string);
+var
+  k: Char;
+  a: string;
+  r: TPSRegProc;
+  cl: TPSCompileTimeClass;
+  n0: Cardinal;
+begin
+  k := Cmd[1];
+  a := Copy(Cmd, 3, MaxInt);
+  n0 := C.MsgCount;
+  try
+    case k of
+      'T': C.AddTypeS(tbtString(Field(a, 0)), tbtString(Field(a, 1)));
+      'F':
+        begin
+          r := C.AddDelphiFunction(tbtString(Field(a, 0)));
+          if Field(a, 1) <> '' then
+            r.ImportName := tbtString(Field(a, 1));
+        end;
+      'C': C.AddConstantN(tbtString(Field(a, 0)), tbtString(Field(a, 1)));
+      'K': C.AddClassN(C.FindClass(tbtString(Field(a, 1))), tbtString(Field(a, 0)));
+      'M':
+        begin
+          cl := C.FindClass(tbtString(Field(a, 0)));
+          if cl = nil then
+            raise Exception.Create('no class ' + Field(a, 0));
+          if not cl.RegisterMethod(tbtString(Field(a, 1))) then
+            raise Exception.Create('RegisterMethod refused');
+        end;
+      'P':
+        begin
+          cl := C.FindClass(tbtString(Field(a, 0)));
+          if cl = nil then
+            raise Exception.Create('no class ' + Field(a, 0));
+          if Field(a, 3) = 'R' then
+            cl.RegisterProperty(tbtString(Field(a, 1)), tbtString(Field(a, 2)), iptR)
+          else if Field(a, 3) = 'W' then
+            cl.RegisterProperty(tbtString(Field(a, 1)), tbtString(Field(a, 2)), iptW)
+          else
+            cl.RegisterProperty(tbtString(Field(a, 1)), tbtString(Field(a, 2)), iptRW);
+        end;
+      'L':
+        if a = 'Std' then SIRegister_Std(C)
+        else if a = 'Classes' then SIRegister_Classes(C, True)
+        else if a = 'DateUtils' then RegisterDateTimeLibrary_C(C)
+        else if a = 'SysUtils' then RegisterSysUtilsLibrary_C(C)
+        else if a = 'Math' then RegisterMathLibrary_C(C)
+        else if a = 'StrUtils' then RegisterStrUtilsLibrary_C(C)
+        else raise Exception.Create('no library ' + a);
+    else
+      begin
+        GOut.Add(Cmd);
+        Exit;
+      end;
+    end;
+    if C.MsgCount > n0 then
+      GOut.Add('FAIL ' + LastMsg(C))
+    else
+      GOut.Add('OK');
+  except
+    on E: Exception do
+      GOut.Add('FAIL ' + E.Message + ' / ' + LastMsg(C));
+  end;
+end;
+
+function OnUses(Sender: TPSPascalCompiler; const Name: tbtString): Boolean;
+var
+  i: Integer;
+begin
+  Result := Name = 'SYSTEM';
+  if not Result then
+    Exit;
+  for i := 0 to GLines.Count - 1 do
+    if Trim(GLines[i]) <> '' then
+      Run(Sender, GLines[i]);
+end;
+
+var
+  C: TPSPascalCompiler;
+begin
+  GLines := TStringList.Create;
+  GOut := TStringList.Create;
+  GLines.LoadFromFile(ParamStr(1), TEncoding.UTF8);
+  C := TPSPascalCompiler.Create;
+  try
+    C.OnUses := OnUses;
+    C.Compile('begin end.');
+  finally
+    C.Free;
+  end;
+  GOut.WriteBOM := False;
+  GOut.SaveToFile(ChangeFileExt(ParamStr(1), '.out'), TEncoding.UTF8);
+end.

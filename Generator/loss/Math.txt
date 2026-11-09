@@ -1,0 +1,119 @@
+# what of Math is not imported, and why
+const DefaultExceptionFlags
+    a constant of a set, record or call is not imported yet: []
+const LegacyExceptionFlags
+    a constant of a set, record or call is not imported yet: [TArithmeticException.exInvalidOp, TArithmeticException.exZeroDivide, TArithmeticException.exOverflow]
+const exAllArithmeticExceptions
+    a constant of a set, record or call is not imported yet: [TArithmeticException.exInvalidOp, TArithmeticException.exDenormalized, TArithmeticException.exZeroDivide, TArithmeticException.exOverflow, TArithmeticException.exUnderflow, TArithmeticException.exPrecision]
+function MaxValue(const data: PDouble; const N: Integer): Double;
+    PascalScript refuses function MaxValue(const data: PDouble; const N: Integer): Double; overload;
+function MaxValue(const data: PExtended; const N: Integer): Extended;
+    a type not imported: PExtended
+function MaxValue(const data: PInteger; const N: Integer): Integer;
+    PascalScript refuses function MaxValue(const data: PInteger; const N: Integer): Integer; overload;
+function MaxValue(const data: PSingle; const N: Integer): Single;
+    a type not imported: PSingle
+function Mean(const data: PDouble; const N: longint): float;
+    PascalScript refuses function Mean(const data: PDouble; const N: longint): float; overload;
+function Mean(const data: PExtended; const N: longint): float;
+    a type not imported: PExtended
+function Mean(const data: PInt64; const N: Longint): Float;
+    a type not imported: PInt64
+function Mean(const data: PInteger; const N: Longint): Float;
+    PascalScript refuses function Mean(const data: PInteger; const N: Longint): Float; overload;
+function Mean(const data: PSingle; const N: longint): float;
+    a type not imported: PSingle
+function MinValue(const Data: PInteger; const N: Integer): Integer;
+    PascalScript refuses function MinValue(const Data: PInteger; const N: Integer): Integer; overload;
+function MinValue(const data: PDouble; const N: Integer): Double;
+    PascalScript refuses function MinValue(const data: PDouble; const N: Integer): Double; overload;
+function MinValue(const data: PExtended; const N: Integer): Extended;
+    a type not imported: PExtended
+function MinValue(const data: PSingle; const N: Integer): Single;
+    a type not imported: PSingle
+function Norm(const data: PDouble; const N: Integer): float;
+    PascalScript refuses function Norm(const data: PDouble; const N: Integer): float; overload;
+function Norm(const data: PExtended; const N: Integer): float;
+    a type not imported: PExtended
+function Norm(const data: PSingle; const N: Integer): float;
+    a type not imported: PSingle
+function PopnStdDev(const data: PDouble; const N: Integer): float;
+    PascalScript refuses function PopnStdDev(const data: PDouble; const N: Integer): float; overload;
+function PopnStdDev(const data: PExtended; const N: Integer): float;
+    a type not imported: PExtended
+function PopnStdDev(const data: PSingle; const N: Integer): float;
+    a type not imported: PSingle
+function PopnVariance(const data: PDouble; const N: Integer): float;
+    PascalScript refuses function PopnVariance(const data: PDouble; const N: Integer): float; overload;
+function PopnVariance(const data: PExtended; const N: Integer): float;
+    a type not imported: PExtended
+function PopnVariance(const data: PSingle; const N: Integer): float;
+    a type not imported: PSingle
+function RandomFrom<T>(const AValues: array of T): T;
+    no routine a script can call
+function StdDev(const data: PDouble; const N: Integer): float;
+    PascalScript refuses function StdDev(const data: PDouble; const N: Integer): float; overload;
+function StdDev(const data: PExtended; const N: Integer): float;
+    a type not imported: PExtended
+function StdDev(const data: PSingle; const N: Integer): float;
+    a type not imported: PSingle
+function Sum(const data: PDouble; const N: Longint): float;
+    PascalScript refuses function Sum(const data: PDouble; const N: Longint): float; overload;
+function Sum(const data: PExtended; const N: Longint): float;
+    a type not imported: PExtended
+function Sum(const data: PSingle; const N: Longint): float;
+    a type not imported: PSingle
+function SumInt(const data: PInt64; const N: longint): Int64;
+    a type not imported: PInt64
+function SumInt(const data: PInteger; const N: longint): Int64;
+    PascalScript refuses function SumInt(const data: PInteger; const N: longint): Int64; overload;
+function SumOfSquares(const data: PDouble; const N: Integer): float;
+    PascalScript refuses function SumOfSquares(const data: PDouble; const N: Integer): float; overload;
+function SumOfSquares(const data: PExtended; const N: Integer): float;
+    a type not imported: PExtended
+function SumOfSquares(const data: PSingle; const N: Integer): float;
+    a type not imported: PSingle
+function TotalVariance(const data: PDouble; const N: Integer): float;
+    PascalScript refuses function TotalVariance(const data: PDouble; const N: Integer): float; overload;
+function TotalVariance(const data: PExtended; const N: Integer): float;
+    a type not imported: PExtended
+function TotalVariance(const data: PSingle; const N: Integer): float;
+    a type not imported: PSingle
+function Variance(const data: PDouble; const N: Integer): float;
+    PascalScript refuses function Variance(const data: PDouble; const N: Integer): float; overload;
+function Variance(const data: PExtended; const N: Integer): float;
+    a type not imported: PExtended
+function Variance(const data: PSingle; const N: Integer): float;
+    a type not imported: PSingle
+procedure ClearExceptions(RaisePending: Boolean = True; ExceptionFlags: TArithmeticExceptions = DefaultExceptionFlags);
+    PascalScript refuses procedure ClearExceptions(RaisePending: Boolean = True; ExceptionFlags: TArithmeticExceptions = []); overload;
+procedure MeanAndStdDev(const data: PDouble; const N: Longint; var mean: float; var stddev: float);
+    PascalScript refuses procedure MeanAndStdDev(const data: PDouble; const N: Longint; var mean: float; var stddev: float); overload;
+procedure MeanAndStdDev(const data: PExtended; const N: Longint; var mean: float; var stddev: float);
+    a type not imported: PExtended
+procedure MeanAndStdDev(const data: PSingle; const N: Longint; var mean: float; var stddev: float);
+    a type not imported: PSingle
+procedure MomentSkewKurtosis(const data: PDouble; const N: Integer; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float);
+    PascalScript refuses procedure MomentSkewKurtosis(const data: PDouble; const N: Integer; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float); overload;
+procedure MomentSkewKurtosis(const data: PExtended; const N: Integer; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float);
+    a type not imported: PExtended
+procedure MomentSkewKurtosis(const data: PSingle; const N: Integer; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float);
+    a type not imported: PSingle
+procedure RaiseExceptions(const ExceptionFlags: TArithmeticExceptions = DefaultExceptionFlags);
+    PascalScript refuses procedure RaiseExceptions(const ExceptionFlags: TArithmeticExceptions = []);
+procedure SumsAndSquares(const data: PDouble; const N: Integer; var sum: float; var sumofsquares: float);
+    PascalScript refuses procedure SumsAndSquares(const data: PDouble; const N: Integer; var sum: float; var sumofsquares: float); overload;
+procedure SumsAndSquares(const data: PExtended; const N: Integer; var sum: float; var sumofsquares: float);
+    a type not imported: PExtended
+procedure SumsAndSquares(const data: PSingle; const N: Integer; var sum: float; var sumofsquares: float);
+    a type not imported: PSingle
+type PDouble
+    a pointer type is not imported yet
+type PExtended
+    a pointer type is not imported yet
+type PInt64
+    a pointer type is not imported yet
+type PInteger
+    a pointer type is not imported yet
+type PSingle
+    a pointer type is not imported yet

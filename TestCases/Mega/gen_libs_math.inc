@@ -2,418 +2,357 @@
 procedure GenSec_libs_math_0;
 begin
   Section('libs_math', CompMathT, ExecMathT);
-{$IFNDEF LIBG_14344584}
-  T('f.ArcCos', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IF not defined(FPC)}
+  T('f.ArcCos(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.0471975511966,1.5707963267949,0,NAN,NAN,NAN,1.56979632662823,3.14159265358979');
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  T('f.ArcSin', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcSin(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.523598775598299,0,1.5707963267949,NAN,NAN,NAN,0.00100000016666674,-1.5707963267949');
-{$ENDIF}
-  T('f.ArcTan2', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcTan2(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 +
     'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0.001; p1 := -1;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.5707963267949,0,2.55359005004223,-0.540419500270584,2.49999999999479E-6,1.5707963257949,3.14059265392313,-1.10714871779409,0.785398163397448');
-  {$IFDEF LIBG_31ca2703}K('overload: @SinCos is the first overload, not the one SinCos declares'); {$ENDIF} T('f.SinCos', 'var p0: Extended; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
-    #10 + 'p0 := 0; p1 := 0; p2 := 1;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := 1; p2 := -1.5;' + #10 +
-    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := 1000000; p2 := 0.001;' + #10 +
-    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.001; p2 := -1;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := -1; p2 := 0.5;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 +
-    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582' +
-    '561890373,0,1,0.479425538604203,0.877582561890373');
-{$IFNDEF LIBG_c00d50fd}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Tan is the first overload, not the one Tan declares'); {$ENDIF} T('f.Tan', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Tan(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.54630248984379,0,1.5574077246549,-14.1014199471717,-0.74702229723866,-0.373624453987599,0.00100000033333347,-1.5574077246549'{$ELSE}'0.546302489843791,0,1.5574077246549,-14.1014199471717,-0.74702229723866,-0.373624453987598,0.00100000033333347,-1.5574077246549'{$IFEND});
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Cotan is the first overload, not the one Cotan declares'); {$ENDIF} T('f.Cotan', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Cotan(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.83048772171245,INF,0.642092615934331,-0.0709148443026525,-1.33864812830415,-2.67648433962835,999.999666666644,-0.642092615934331'{$ELSE}'1.83048772171245,INF,0.642092615934331,-0.0709148443026524,-1.33864812830415,-2.67648433962836,999.999666666644,-0.642092615934331'{$IFEND});
-{$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Secant is the first overload, not the one Secant declares'); {$ENDIF} T('f.Secant', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Secant(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.13949392732455,1,1.85081571768093,14.1368329029699,-1.24821565146882,1.0675182586811,1.00000050000021,1.85081571768093');
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Cosecant is the first overload, not the one Cosecant declares'); {$ENDIF} T('f.Cosecant', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Cosecant(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.85719590162729,1000.00016666669,-1.18839510577812'{$ELSE}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.8571959016273,1000.00016666669,-1.18839510577812'{$IFEND});
-{$ENDIF}
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_1;
-begin
-{$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Hypot is the first overload, not the one Hypot declares'); {$ENDIF} T('f.Hypot', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_e312d8d4}
+  T('f.Hypot(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
     'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
     'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.5,1,1.80277563773199,2.91547594742265,1000000.00000312,1000000,1.00000049999988,1.11803398874989,0.707106781186548'{$ELSE}'0.5,1,1.80277563773199,2.91547594742265,1000000.00000313,1000000,1.00000049999988,1.11803398874989,0.707106781186548'{$IFEND});
-  K('overload: @Hypot is the first overload, not the one Hypot_ declares'); T('f.Hypot_', 'var p0: Extended; p1: Extended; p2: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
-    'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 1; p1 := -1.5; p2 := 2.5;' + #10 + 'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 1000000;' + #10 +
-    'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 1000000; p1 := 0.001; p2 := -1;' + #10 + 'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0.5;' + #10 +
-    'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0;' + #10 + 'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := Hypot_(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.11803398874989,1.80277563773199,3.08220700148449,1000000.00000425,1000000.00000312,1000000.0000005,1.1180344359634,1.11803398874989,0.866025403784439'{$ELSE}'1.11803398874989,1.80277563773199,3.08220700148449,1000000.00000425,1000000.00000313,1000000.0000005,1.1180344359634,1.11803398874989,0.866025403784439'{$IFEND});
-  {$IFDEF LIBG_2db7dc8b}K('overload: @RadToDeg is the first overload, not the one RadToDeg declares'); {$ENDIF} T('f.RadToDeg', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.RadToDeg(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '28.6478897565412,0,57.2957795130823,-85.9436692696235,143.239448782706,57295779.5130823,0.0572957795130823,-57.2957795130823');
-  {$IFDEF LIBG_2db7dc8b}K('overload: @RadToGrad is the first overload, not the one RadToGrad declares'); {$ENDIF} T('f.RadToGrad', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_1;
+begin
+{$ENDIF}
+{$IF not defined(FPC)}
+  T('f.RadToGrad(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '31.8309886183791,0,63.6619772367581,-95.4929658551372,159.154943091895,63661977.2367581,0.0636619772367581,-63.6619772367581');
-  {$IFDEF LIBG_2db7dc8b}K('overload: @RadToCycle is the first overload, not the one RadToCycle declares'); {$ENDIF} T('f.RadToCycle', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.RadToCycle(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.0795774715459477,0,0.159154943091895,-0.238732414637843,0.397887357729738,159154.943091895,0.000159154943091895,-0.159154943091895');
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @DegToRad is the first overload, not the one DegToRad declares'); {$ENDIF} T('f.DegToRad', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.DegToRad(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00872664625997165,0,0.0174532925199433,-0.0261799387799149,0.0436332312998582,17453.2925199433,1.74532925199433E-5,-0.0174532925199433');
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @DegToGrad is the first overload, not the one DegToGrad declares'); {$ENDIF} T('f.DegToGrad', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.DegToGrad(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.555555555555556,0,1.11111111111111,-1.66666666666667,2.77777777777778,1111111.11111111,0.00111111111111111,-1.11111111111111');
-{$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.DegToCycle(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00138888888888889,0,0.00277777777777778,-0.00416666666666667,0.00694444444444444,2777.77777777778,2.77777777777778E-6,-0.00277777777777778');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.GradToRad(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00785398163397448,0,0.015707963267949,-0.0235619449019234,0.0392699081698724,15707.963267949,1.5707963267949E-5,-0.015707963267949');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.GradToDeg(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.45,0,0.9,-1.35,2.25,900000,0.0009,-0.9');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.GradToCycle(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00125,0,0.0025,-0.00375,0.00625,2500,2.5E-6,-0.0025');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.CycleToRad(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.14159265358979,0,6.28318530717959,-9.42477796076938,15.707963267949,6283185.30717959,0.00628318530717959,-6.28318530717959');
+{$IFEND}
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_2;
 begin
 {$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @DegToCycle is the first overload, not the one DegToCycle declares'); {$ENDIF} T('f.DegToCycle', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
-    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
-    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
-    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
-    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00138888888888889,0,0.00277777777777778,-0.00416666666666667,0.00694444444444444,2777.77777777778,2.77777777777778E-6,-0.00277777777777778');
-{$ENDIF}
-{$IFDEF LIB_CV23}
-  {$IFDEF LIBG_31ca2703}K('overload: @DegNormalize is the first overload, not the one DegNormalize declares'); {$ENDIF} T('f.DegNormalize', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
-    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
-    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
-    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
-    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,1,358.5,2.5,280,0.001,359');
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @GradToRad is the first overload, not the one GradToRad declares'); {$ENDIF} T('f.GradToRad', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
-    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
-    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
-    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
-    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00785398163397448,0,0.015707963267949,-0.0235619449019234,0.0392699081698724,15707.963267949,1.5707963267949E-5,-0.015707963267949');
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @GradToDeg is the first overload, not the one GradToDeg declares'); {$ENDIF} T('f.GradToDeg', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
-    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
-    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
-    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
-    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.45,0,0.9,-1.35,2.25,900000,0.0009,-0.9');
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @GradToCycle is the first overload, not the one GradToCycle declares'); {$ENDIF} T('f.GradToCycle', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
-    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
-    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
-    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
-    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00125,0,0.0025,-0.00375,0.00625,2500,2.5E-6,-0.0025');
-{$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @CycleToRad is the first overload, not the one CycleToRad declares'); {$ENDIF} T('f.CycleToRad', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
-    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
-    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
-    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
-    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.14159265358979,0,6.28318530717959,-9.42477796076938,15.707963267949,6283185.30717959,0.00628318530717959,-6.28318530717959');
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @CycleToDeg is the first overload, not the one CycleToDeg declares'); {$ENDIF} T('f.CycleToDeg', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IF not defined(FPC)}
+  T('f.CycleToDeg(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '180,0,360,-540,900,360000000,0.36,-360');
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @CycleToGrad is the first overload, not the one CycleToGrad declares'); {$ENDIF} T('f.CycleToGrad', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.CycleToGrad(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '200,0,400,-600,1000,400000000,0.4,-400');
-{$ENDIF}
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_3;
-begin
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Cot is the first overload, not the one Cot declares'); {$ENDIF} T('f.Cot', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Cot(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.83048772171245,INF,0.642092615934331,-0.0709148443026525,-1.33864812830415,-2.67648433962835,999.999666666644,-0.642092615934331'{$ELSE}'1.83048772171245,INF,0.642092615934331,-0.0709148443026524,-1.33864812830415,-2.67648433962836,999.999666666644,-0.642092615934331'{$IFEND});
-{$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Sec is the first overload, not the one Sec declares'); {$ENDIF} T('f.Sec', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Sec(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.13949392732455,1,1.85081571768093,14.1368329029699,-1.24821565146882,1.0675182586811,1.00000050000021,1.85081571768093');
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Csc is the first overload, not the one Csc declares'); {$ENDIF} T('f.Csc', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Csc(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.85719590162729,1000.00016666669,-1.18839510577812'{$ELSE}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.8571959016273,1000.00016666669,-1.18839510577812'{$IFEND});
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Cosh is the first overload, not the one Cosh declares'); {$ENDIF} T('f.Cosh', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Cosh(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.12762596520638,1,1.54308063481524,2.35240961524325,6.13228947966369,INF,1.00000050000004,1.54308063481524');
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Sinh is the first overload, not the one Sinh declares'); {$ENDIF} T('f.Sinh', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Sinh(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.521095305493747,0,1.1752011936438,-2.12927945509482,6.05020448103979,INF,0.00100000016666668,-1.1752011936438');
-{$ENDIF}
-{$IFNDEF LIBG_9b616f2f}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Tanh is the first overload, not the one Tanh declares'); {$ENDIF} T('f.Tanh', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_50c38b25}
+  T('f.Tanh(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.46211715726001,0,0.761594155955765,-0.905148253644866,0.98661429815143,1,0.0009999996666668,-0.761594155955765');
 {$ENDIF}
-{$IFNDEF LIBG_1c984234}
-  K('overload: @CotH is the first overload, not the one CotH declares'); T('f.CotH', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_50c38b25}
+  T('f.CotH(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.16395341373865,INF,1.31303528549933,-1.10479139298251,1.01356730981261,1,1000.00033333331,-1.31303528549933');
 {$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @SecH is the first overload, not the one SecH declares'); {$ENDIF} T('f.SecH', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.SecH(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.886818883970074,1,0.648054273663885,0.425096034942281,0.163071231929978,0,0.999999500000208,0.648054273663885'{$ELSE}'0.886818883970074,1,0.648054273663885,0.42509603494228,0.163071231929978,0,0.999999500000208,0.648054273663885'{$IFEND});
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_3;
+begin
 {$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @CscH is the first overload, not the one CscH declares'); {$ENDIF} T('f.CscH', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_e312d8d4}
+  T('f.CscH(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.91903475133494,INF,0.850918128239322,-0.469642440595225,0.165283669855096,0,999.999833333346,-0.850918128239322'{$ELSE}'1.91903475133494,INF,0.850918128239322,-0.469642440595225,0.165283669855096,0,999.999833333353,-0.850918128239322'{$IFEND});
 {$ENDIF}
-end;
-procedure GenSec_libs_math_4;
-begin
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcCot is the first overload, not the one ArcCot declares'); {$ENDIF} T('f.ArcCot', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcCot(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.10714871779409,1.5707963267949,0.785398163397448,-0.588002603547567,0.380506377112365,9.99999999999667E-7,1.56979632712823,-0.785398163397448'{$ELSE}'1.10714871779409,1.5707963267949,0.785398163397448,-0.588002603547568,0.380506377112365,9.99999999999667E-7,1.56979632712823,-0.785398163397448'{$IFEND});
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcSec is the first overload, not the one ArcSec declares'); {$ENDIF} T('f.ArcSec', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcSec(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,INF,0,2.30052398302186,1.15927948072741,1.5707953267949,NAN,3.14159265358979');
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcCsc is the first overload, not the one ArcCsc declares'); {$ENDIF} T('f.ArcCsc', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcCsc(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,INF,1.5707963267949,-0.729727656226966,0.411516846067488,1.00000000000017E-6,NAN,-1.5707963267949');
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcCosh is the first overload, not the one ArcCosh declares'); {$ENDIF} T('f.ArcCosh', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcCosh(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,NAN,0,NAN,1.56679923697241,14.508657738524,NAN,NAN');
-{$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcSinh is the first overload, not the one ArcSinh declares'); {$ENDIF} T('f.ArcSinh', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_e312d8d4}
+  T('f.ArcSinh(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.481211825059603,0,0.881373587019543,-1.19476321728711,1.6472311463711,14.5086577385245,0.000999999833333357,-0.881373587019543'{$ELSE}'0.481211825059603,0,0.881373587019543,-1.19476321728711,1.6472311463711,14.5086577385245,0.000999999833333408,-0.881373587019543'{$IFEND});
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcTanh is the first overload, not the one ArcTanh declares'); {$ENDIF} T('f.ArcTanh', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcTanh(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.549306144334055,0,INF,NAN,NAN,NAN,0.00100000033333351,-INF'{$ELSE}'0.549306144334055,0,INF,NAN,NAN,NAN,0.00100000033333353,-INF'{$IFEND});
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcCotH is the first overload, not the one ArcCotH declares'); {$ENDIF} T('f.ArcCotH', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcCotH(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'NAN,NAN,INF,-0.80471895621705,0.423648930193602,1.00000000000597E-6,NAN,-INF'{$ELSE}'NAN,NAN,INF,-0.80471895621705,0.423648930193602,1.00000000000033E-6,NAN,-INF'{$IFEND});
-{$ENDIF}
-{$IFNDEF LIBG_e3d5723c}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @ArcSecH is the first overload, not the one ArcSecH declares'); {$ENDIF} T('f.ArcSecH', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ArcSecH(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.31695789692482,INF,0,NAN,NAN,NAN,7.60090220954199,NAN');
-{$ENDIF}
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_5;
-begin
-{$ENDIF}
-{$IFNDEF LIBG_1c984234}
-  K('overload: @ArcCscH is the first overload, not the one ArcCscH declares'); T('f.ArcCscH', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_50c38b25}
+  T('f.ArcCscH(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.44363547517881,INF,0.881373587019543,-0.625145117250417,0.390035319770715,9.99999999962017E-7,7.60090270954199,-0.881373587019543'{$ELSE}'1.44363547517881,INF,0.881373587019543,-0.625145117250417,0.390035319770715,9.99999999999856E-7,7.60090270954199,-0.881373587019543'{$IFEND});
 {$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @LnXP1 is the first overload, not the one LnXP1 declares'); {$ENDIF} T('f.LnXP1', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+end;
+procedure GenSec_libs_math_4;
+begin
+{$IF not defined(FPC)}
+  T('f.LnXP1(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.405465108108164,0,0.693147180559945,NAN,1.25276296849537,13.8155115579638,0.000999500333083533,-INF');
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Log10 is the first overload, not the one Log10 declares'); {$ENDIF} T('f.Log10', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Log10(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-0.301029995663981,-INF,0,NAN,0.397940008672038,6,-3,NAN');
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Log2 is the first overload, not the one Log2 declares'); {$ENDIF} T('f.Log2', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Log2(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,-INF,0,NAN,1.32192809488736,19.9315685693242,-9.96578428466209,NAN');
-{$ENDIF}
-{$IFNDEF LIBG_14344584}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @LogN is the first overload, not the one LogN declares'); {$ENDIF} T('f.LogN', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.LogN(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
     'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
     'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'INF,0,NAN,NAN,15.0776495683924,-0.5,NAN,NAN,1');
-{$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @IntPower is the first overload, not the one IntPower declares'); {$ENDIF} T('f.IntPower', 'var p0: Extended; p1: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 0;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1.5; p1 := 16;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 2;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' +
-    #10 + 'p0 := 1000000; p1 := 0;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
-    'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 16;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.25,1,1,656.840835571289,6.25,1,1000,1');
-{$IFNDEF LIBG_70ba303f}
-  T('f.Power', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_0cde9b51}
+  T('f.Power(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := 0.5;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 16;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 1000000; p1 := 2;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1; p1 := -1;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.25,1,1,NAN,2328306.4365387,1000000000000,1,-1');
 {$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Frexp is the first overload, not the one Frexp declares'); {$ENDIF} T('f.Frexp', 'var p0: Extended; p1: Extended; p2: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 2;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 1; p2 := 0;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5; p2 := -1;' + #10 +
-    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
-    'p0 := 2.5; p1 := 1000000; p2 := 2;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 0.001; p2 := 0;' + #10 +
-    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := -1;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
-    'p0 := -1; p1 := 0.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 2;' + #10 +
-    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,0,0,0.5,1,-0.75,1,0.625,2,0.95367431640625,20,0.512,-9,-0.5,1,0.5,0');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_6;
-begin
-{$ENDIF}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Ldexp is the first overload, not the one Ldexp declares'); {$ENDIF} T('f.Ldexp', 'var p0: Extended; p1: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1.5; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 1000000; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' +
-    #10 + 'p0 := -1; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,0.5,-1.90147590034234E30,5,1000000,0.0005,-1.26765060022823E30');
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Ceil is the first overload, not the one Ceil declares'); {$ENDIF} T('f.Ceil', 'var p0: Extended; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Ceil(Extended)', 'var p0: Extended; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,1,-1,3,1000000,1,-1');
-  {$IFDEF LIBG_2db7dc8b}K('overload: @Floor is the first overload, not the one Floor declares'); {$ENDIF} T('f.Floor', 'var p0: Extended; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Floor(Extended)', 'var p0: Extended; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,1,-2,2,1000000,0,-1');
-{$IFNDEF LIBG_e3d5723c}
-  K('overload: @Poly is the first overload, not the one Poly declares'); T('f.Poly', 'var p0: Extended; p1: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
-    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 1; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; SetLength(p1, 1); p1[0] := 7.5;' + #10 +
-    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; SetLength(p1, 3); p1[0] := 0; p1[1] := 0; p1[2] := 0;' + #10 +
-    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
-    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.5,exc,0,7.5,0,3000002500001.5,exc,-2');
-{$ENDIF}
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @Mean is the first overload, not the one Mean declares'); T('f.Mean', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
-    #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333333333333,NAN,0,7.5,0');
-{$ENDIF}
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @Sum is the first overload, not the one Sum declares'); T('f.Sum', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
-    #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,0,0,7.5,0');
-{$ENDIF}
-{$IFNDEF LIBG_50c38b25}
-  {$IFDEF LIBG_e3d5723c}K('overload: @SumInt is the first overload, not the one SumInt declares'); {$ENDIF} T('f.SumInt', 'var p0: array of Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1; p0[1] := 2; p0[2] := 3;' + #10 +
-    'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 2); p0[0] := -5; p0[1] := 5;' + #10 + 'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := 2147483647; p0[1] := 1;' + #10 +
-    'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7;' + #10 + 'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '6,0,0,exc,7');
-{$ENDIF}
-  {$IFDEF LIBG_31ca2703}K('overload: @SumOfSquares is the first overload, not the one SumOfSquares declares'); {$ENDIF} T('f.SumOfSquares', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
-    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' +
-    #10 + 'LibFmtOff;' + #10 + 'end.', '17.5,0,2,56.25,0');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_7;
-begin
-{$ENDIF}
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @SumsAndSquares is the first overload, not the one SumsAndSquares declares'); T('f.SumsAndSquares', 'var p0: TLibFloats; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
-    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
-    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := 1; p2 := -1.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 1); p0[0] := 7.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 1000000; p2 := 0.001;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 0); p1 := 0.001; p2 := -1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1; p2 := 0.5;' +
-    #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
-    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,17.5,0,0,0,2,7.5,56.25,0,0,7,17.5,0,0,0,2,7,17.5');
-{$ENDIF}
-  {$IFDEF LIBG_31ca2703}K('overload: @MinValue is the first overload, not the one MinValue declares'); {$ENDIF} T('f.MinValue', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+{$IFEND}
+  T('f.MinValue(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
     'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 +
     'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
     'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 +
@@ -423,18 +362,46 @@ begin
     'SetLength(p0, 2); p0[0] := -5; p0[1] := 5;' + #10 + 'try res := MinIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := 2147483647; p0[1] := 1;' + #10 +
     'try res := MinIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7;' + #10 + 'try res := MinIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '1,exc,-5,1,7');
-  K('overload: @Min is the first overload, not the one Min declares'); T('f.Min', 'var p0: Int64; p1: Int64; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' +
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_5;
+begin
+{$ENDIF}
+{$IF not defined(FPC)}
+  T('f.Min(Integer,Integer)', 'var p0: Integer; p1: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 7; p1 := 7;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2147483647; p1 := 2147483647;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -2147483647; p1 := -2147483647;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-1,7,2147483647,-2147483647');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Min(Int64,Int64)', 'var p0: Int64; p1: Int64; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' +
     #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 9223372036854775807; p1 := 9223372036854775807;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -9223372036854775807; p1 := -9223372036854775807;' + #10 +
     'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '1,-1,0,9223372036854775807,-9223372036854775807,4294967296');
-  K('overload: @Min is the first overload, not the one MinF declares'); T('f.MinF', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 1;' + #10 + 'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' +
-    #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
-    'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
-    'try res := MinF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,-1.5,-1.5,2.5,0.001,-1,-1,0.5');
-  {$IFDEF LIBG_31ca2703}K('overload: @MaxValue is the first overload, not the one MaxValue declares'); {$ENDIF} T('f.MaxValue', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Min(Single,Single)', 'var p0: Single; p1: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.5,0,-1.5');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Min(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0,0,-1.5,-1.5,2.5,0.001,-1,-1,0.5');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Min(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0,0,-1.5,-1.5,2.5,0.001,-1,-1,0.5');
+{$IFEND}
+  T('f.MaxValue(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
     'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 +
     'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
     'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 +
@@ -444,73 +411,46 @@ begin
     'SetLength(p0, 2); p0[0] := -5; p0[1] := 5;' + #10 + 'try res := MaxIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := 2147483647; p0[1] := 1;' + #10 +
     'try res := MaxIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7;' + #10 + 'try res := MaxIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '3,exc,5,2147483647,7');
-  K('overload: @Max is the first overload, not the one Max declares'); T('f.Max', 'var p0: Int64; p1: Int64; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' +
+{$IF not defined(FPC)}
+  T('f.Max(Integer,Integer)', 'var p0: Integer; p1: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 7; p1 := 7;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2147483647; p1 := 2147483647;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -2147483647; p1 := -2147483647;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-1,7,2147483647,-2147483647');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Max(Int64,Int64)', 'var p0: Int64; p1: Int64; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' +
     #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 9223372036854775807; p1 := 9223372036854775807;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -9223372036854775807; p1 := -9223372036854775807;' + #10 +
     'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '1,-1,0,9223372036854775807,-9223372036854775807,4294967296');
-end;
-procedure GenSec_libs_math_8;
-begin
-  K('overload: @Max is the first overload, not the one MaxF declares'); T('f.MaxF', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 1;' + #10 + 'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' +
-    #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
-    'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
-    'try res := MaxF(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,1000000,1000000,0.001,0.5,0.5');
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @StdDev is the first overload, not the one StdDev declares'); T('f.StdDev', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
-    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', '0.763762615825973,exc,1.4142135623731,INF,0');
-{$ENDIF}
-  {$IFDEF LIBG_31ca2703}K('overload: @MeanAndStdDev is the first overload, not the one MeanAndStdDev declares'); {$ENDIF} T('f.MeanAndStdDev', 'var p0: TLibFloats; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
-    'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
-    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := 1; p2 := -1.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 1); p0[0] := 7.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 1000000; p2 := 0.001;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 0); p1 := 0.001; p2 := -1;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1; p2 := 0.5;' +
-    #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
-    'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333333333333,0.763762615825973,exc,0,1.4142135623731,7.5,7.5,0,0,2.33333333333333,0.763762615825973,exc,0,1.4142135623731,2.33333333333333,0.763762615825973');
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @PopnStdDev is the first overload, not the one PopnStdDev declares'); T('f.PopnStdDev', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
-    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.623609564462323,exc,1,2.73861278752583,0'{$ELSE}'0.623609564462324,exc,1,2.73861278752583,0'{$IFEND});
-{$ENDIF}
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @Variance is the first overload, not the one Variance declares'); T('f.Variance', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
-    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', '0.583333333333333,exc,2,INF,0');
-{$ENDIF}
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @PopnVariance is the first overload, not the one PopnVariance declares'); T('f.PopnVariance', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
-    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' +
-    #10 + 'LibFmtOff;' + #10 + 'end.', '0.388888888888889,exc,1,7.5,0');
-{$ENDIF}
-{$IFNDEF LIBG_50c38b25}
-  K('overload: @TotalVariance is the first overload, not the one TotalVariance declares'); T('f.TotalVariance', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
-    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' +
-    #10 + 'LibFmtOff;' + #10 + 'end.', '1.16666666666667,exc,2,7.5,0');
-{$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Max(Single,Single)', 'var p0: Single; p1: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.5,0,-1.5');
+{$IFEND}
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_libs_math_9;
+procedure GenSec_libs_math_6;
 begin
 {$ENDIF}
-  {$IFDEF LIBG_31ca2703}K('overload: @Norm is the first overload, not the one Norm declares'); {$ENDIF} T('f.Norm', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
-    'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
-    #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 +
-    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '4.18330013267038,0,1.4142135623731,7.5,0');
+{$IF not defined(FPC)}
+  T('f.Max(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,1000000,1000000,0.001,0.5,0.5');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.Max(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,1000000,1000000,0.001,0.5,0.5');
+{$IFEND}
+{$IF not defined(FPC)}
   {$IFDEF LIBG_e3d5723c}K('overload: @MomentSkewKurtosis is the first overload, not the one MomentSkewKurtosis declares'); {$ENDIF} T('f.MomentSkewKurtosis', 'var p0: array of Double; p1: Extended; p2: Extended; p3: Extended; p4: Extended; p5: Extended; p6: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
     'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0; p3 := 1; p4 := -1.5; p5 := 2.5; p6 := 1000000;' + #10 +
     'try MomentSkewKurtosis(p0, p1, p2, p3, p4, p5, p6); RF(p1); RF(p2); RF(p3); RF(p4); RF(p5); RF(p6); except RN(''exc''); end;' + #10 +
@@ -534,129 +474,219 @@ begin
     '5925925925988,0.226851851851862,-0.38180177416063,1.50000000000006'{$ELSE}'2.33333333333333,0.388888888888889,-0.0925925925925926,0.226851851851852,-0.381801774160606,1.5,NAN,NAN,NAN,NAN,NAN,NAN,0,1,0,1,0,1,7.5,0,0,0,0,NAN,0,0,0,0,0,NAN,2.33333333333333,0' +
     '.388888888888889,-0.0925925925925926,0.226851851851852,-0.381801774160606,1.5,NAN,NAN,NAN,NAN,NAN,NAN,0,1,0,1,0,1,2.33333333333333,0.388888888888889,-0.0925925925925926,0.226851851' +
     '851852,-0.381801774160606,1.5'{$ENDIF});
-  {$IFDEF LIBG_0621167b}K('overload: @RandG is the first overload, not the one RandG declares'); {$ENDIF} T('f.RandG', 'var p0, p1, res: Extended;' + #10 + 'begin' + #10 + 'p0 := 0; p1 := 1; res := RandG(p0, p1); RB(res = res);' + #10 + 'end.', 'T');
-  {$IFDEF LIBG_9093f806}K('overload: @IsNan is the first overload, not the one IsNan declares'); {$ENDIF} T('f.IsNan', 'var p0: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+{$IFEND}
+  T('f.RandG', 'var p0, p1, res: Extended;' + #10 + 'begin' + #10 + 'p0 := 0; p1 := 1; res := RandG(p0, p1); RB(res = res);' + #10 + 'end.', 'T');
+  T('f.IsNan(Double)', 'var p0: Double; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F');
-  {$IFDEF LIBG_ed72cd14}K('overload: @IsInfinite is the first overload, not the one IsInfinite declares'); {$ENDIF} T('f.IsInfinite', 'var p0: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+  T('f.IsNan(Single)', 'var p0: Single; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F');
+{$IF not defined(FPC) or (defined(LINUX) or defined(WIN32))}
+  T('f.IsNan(Extended)', 'var p0: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_7;
+begin
+{$ENDIF}
+  T('f.IsInfinite(Double)', 'var p0: Double; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F');
-  K('overload: @Sign is the first overload, not the one Sign declares'); T('f.Sign', 'var p0: Extended; res: ShortInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+  T('f.Sign(Integer)', 'var p0: Integer; res: TValueSign;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 7;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2147483647;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -2147483647;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-1,1,1,-1');
+  T('f.Sign(Int64)', 'var p0: Int64; res: TValueSign;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 9223372036854775807;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -9223372036854775807;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,0,1,-1,1');
+  T('f.Sign(Double)', 'var p0: Double; res: TValueSign;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,1,-1,1,1,1,-1');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_10;
-begin
-{$ENDIF}
-  {$IFDEF LIBG_e3d5723c}K('overload: @CompareValue is the first overload, not the one CompareValueF declares'); {$ENDIF} T('f.CompareValueF', 'var p0: Extended; p1: Extended; p2: Extended; res: ShortInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 0;' + #10 +
-    'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0.01;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
-    'p0 := 1; p1 := -1.5; p2 := 0;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 0.01;' + #10 +
-    'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' +
-    #10 + 'p0 := 1000000; p1 := 0.001; p2 := 0.01;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0;' + #10 +
-    'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0.01;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' +
-    #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try res := CompareValueF(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,1,-1,-1,1,1,-1,0');
-{$IFNDEF LIBG_ed72cd14}
-  {$IFDEF LIBG_f80ffdf7}K('overload: @CompareValue is the first overload, not the one CompareValue declares'); {$ENDIF} T('f.CompareValue', 'var p0: Int64; p1: Int64; res: ShortInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+{$IF not defined(FPC)}
+  T('f.CompareValue(Extended,Extended,Extended)', 'var p0: Extended; p1: Extended; p2: Extended; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 0;' + #10 +
+    'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0.01;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; p1 := -1.5; p2 := 0;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 0.01;' + #10 +
+    'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0.001; p2 := 0.01;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0;' + #10 +
+    'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0.01;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,1,-1,-1,1,1,-1,0');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.CompareValue(Double,Double,Double)', 'var p0: Double; p1: Double; p2: Double; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 0;' + #10 +
+    'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0.01;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; p1 := -1.5; p2 := 0;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 0.01;' + #10 +
+    'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0.001; p2 := 0.01;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0;' + #10 +
+    'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0.01;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,1,-1,-1,1,1,-1,0');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.CompareValue(Single,Single,Single)', 'var p0: Single; p1: Single; p2: Single; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 +
+    'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0.01;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := -1.5; p2 := 0;' + #10 + 'try res := CompareValue(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,0');
+{$IFEND}
+  T('f.CompareValue(Integer,Integer)', 'var p0: Integer; p1: Integer; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 7; p1 := 7;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2147483647; p1 := 2147483647;' + #10 +
+    'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -2147483647; p1 := -2147483647;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0,0,0,0,0,0');
+  T('f.CompareValue(Int64,Int64)', 'var p0: Int64; p1: Int64; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := -1; p1 := -1;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' +
     #10 + 'p0 := 9223372036854775807; p1 := 9223372036854775807;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := -9223372036854775807; p1 := -9223372036854775807;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 +
     'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,0,0,0,0');
-{$ENDIF}
-  {$IFDEF LIBG_8c5bb77e}K('overload: @SameValue is the first overload, not the one SameValueF declares'); {$ENDIF} T('f.SameValueF', 'var p0: Extended; p1: Extended; p2: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 0;' + #10 +
-    'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0.01;' + #10 + 'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := 1; p1 := -1.5; p2 := 0;' + #10 + 'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 0.01;' + #10 +
-    'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0;' + #10 + 'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := 1000000; p1 := 0.001; p2 := 0.01;' + #10 + 'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0;' + #10 +
-    'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0.01;' + #10 + 'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try res := SameValueF(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F,T');
-{$IFNDEF LIBG_ed72cd14}
-  {$IFDEF LIBG_fbb11d24}K('overload: @SameValue is the first overload, not the one SameValue declares'); {$ENDIF} T('f.SameValue', 'var p0: Int64; p1: Int64; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := SameValue(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1; p1 := -1;' + #10 + 'try res := SameValue(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := SameValue(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := 9223372036854775807; p1 := 9223372036854775807;' + #10 + 'try res := SameValue(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -9223372036854775807; p1 := -9223372036854775807;' + #10 +
-    'try res := SameValue(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 + 'try res := SameValue(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', 'T,T,T,T,T,T');
-{$ENDIF}
-  {$IFDEF LIBG_e3d5723c}K('overload: @IsZero is the first overload, not the one IsZero declares'); {$ENDIF} T('f.IsZero', 'var p0: Extended; p1: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+end;
+procedure GenSec_libs_math_8;
+begin
+{$IF not defined(FPC)}
+  T('f.SameValue(Extended,Extended,Extended)', 'var p0: Extended; p1: Extended; p2: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 0;' + #10 +
+    'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0.01;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; p1 := -1.5; p2 := 0;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 0.01;' + #10 +
+    'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001; p2 := 0.01;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0;' + #10 +
+    'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0.01;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F,T');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.SameValue(Double,Double,Double)', 'var p0: Double; p1: Double; p2: Double; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 0;' + #10 +
+    'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0.01;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; p1 := -1.5; p2 := 0;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 0.01;' + #10 +
+    'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001; p2 := 0.01;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0;' + #10 +
+    'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0.01;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F,T');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.SameValue(Single,Single,Single)', 'var p0: Single; p1: Single; p2: Single; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 +
+    'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0.01;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := -1.5; p2 := 0;' + #10 + 'try res := SameValue(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.IsZero(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := 1000000; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' +
     #10 + 'p0 := -1; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,T,F,F,F,F,F,F');
-  K('overload: @IfThen is the first overload, not the one IfThen declares'); T('f.IfThen', 'var p0: Boolean; p1: Extended; p2: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 0.5; p2 := 0;' + #10 +
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.IsZero(Double,Double)', 'var p0: Double; p1: Double; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,T,F,F,F,F,F,F');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.IsZero(Single,Single)', 'var p0: Single; p1: Single; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0.01;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 0;' + #10 + 'try res := IsZero(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', 'F,T,F');
+{$IFEND}
+  T('f.IfThen(Boolean,Integer,Integer)', 'var p0: Boolean; p1: Integer; p2: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 1; p2 := 1;' + #10 +
+    'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 0; p2 := 0;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := True; p1 := -1; p2 := -1;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 7; p2 := 7;' + #10 +
+    'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := 2147483647; p2 := 2147483647;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := False; p1 := -2147483647; p2 := -2147483647;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-1,7,2147483647,-2147483647');
+  T('f.IfThen(Boolean,Int64,Int64)', 'var p0: Boolean; p1: Int64; p2: Int64; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 1; p2 := 1;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := False; p1 := -1; p2 := -1;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := 0; p2 := 0;' + #10 +
+    'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 9223372036854775807; p2 := 9223372036854775807;' + #10 +
+    'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := -9223372036854775807; p2 := -9223372036854775807;' + #10 +
+    'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 4294967296; p2 := 4294967296;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,0,9223372036854775807,-9223372036854775807,4294967296');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_9;
+begin
+{$ENDIF}
+  T('f.IfThen(Boolean,Double,Double)', 'var p0: Boolean; p1: Double; p2: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 0.5; p2 := 0;' + #10 +
     'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 0; p2 := 1;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := True; p1 := 1; p2 := -1.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := -1.5; p2 := 2.5;' + #10 +
     'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := 2.5; p2 := 1000000;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := False; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := 0.001; p2 := -1;' + #10 +
     'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := -1; p2 := 0.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := True; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,2.5,0.001,0.001,0.5,0.5');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_11;
-begin
-{$ENDIF}
-{$IFDEF LIB_CV23}
-  {$IFDEF LIBG_31ca2703}K('overload: @FMod is the first overload, not the one FMod declares'); {$ENDIF} T('f.FMod', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 1;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' +
-    #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
-    'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
-    'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.5,0,1,-1.5,2.5,0,0.001,0,0'{$ELSE}'0.5,0,1,-1.5,2.5,5.6843418860808E-14,0.001,0,0'{$IFEND});
-{$ENDIF}
   T('f.RandomRange', 'var p0, p1, res: Integer;' + #10 + 'begin' + #10 + 'p0 := 5; p1 := 10; res := RandomRange(p0, p1); RB((res >= 5) and (res < 10));' + #10 + 'p0 := 3; p1 := 3; res := RandomRange(p0, p1); RI(res);' + #10 +
     'end.', 'T,3');
-  {$IFDEF LIBG_06ff7f9c}K('overload: @RandomFrom is the first overload, not the one RandomFrom declares'); {$ENDIF} T('f.RandomFrom', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'SetLength(p0, 2); p0[0] := 1.5; p0[1] := 2.5; res := RandomFrom(p0); RB((res = 1.5) or (res = 2.5));' + #10 + 'end.', 'T');
-  K('overload: @InRange is the first overload, not the one InRange declares'); T('f.InRange', 'var p0: Extended; p1: Extended; p2: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
+  {$IFDEF LIBG_e3d5723c}K('overload: @RandomFrom is the first overload, not the one RandomFrom declares'); {$ENDIF} T('f.RandomFrom', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'SetLength(p0, 2); p0[0] := 1.5; p0[1] := 2.5; res := RandomFrom(p0); RB((res = 1.5) or (res = 2.5));' + #10 + 'end.', 'T');
+  T('f.InRange(Integer,Integer,Integer)', 'var p0: Integer; p1: Integer; p2: Integer; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1; p2 := 1;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1; p1 := -1; p2 := -1;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 7; p1 := 7; p2 := 7;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2147483647; p1 := 2147483647; p2 := 2147483647;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -2147483647; p1 := -2147483647; p2 := -2147483647;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,T,T,T');
+  T('f.InRange(Int64,Int64,Int64)', 'var p0: Int64; p1: Int64; p2: Int64; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1; p2 := 1;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := -1; p2 := -1;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 9223372036854775807; p1 := 9223372036854775807; p2 := 9223372036854775807;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -9223372036854775807; p1 := -9223372036854775807; p2 := -9223372036854775807;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296; p2 := 4294967296;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,T,T,T');
+  T('f.InRange(Double,Double,Double)', 'var p0: Double; p1: Double; p2: Double; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
     'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := 1; p1 := -1.5; p2 := 2.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 1000000;' + #10 +
     'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := 1000000; p1 := 0.001; p2 := -1;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0.5;' + #10 +
     'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,F,T,F,F,F,T,F,T');
-  K('overload: @EnsureRange is the first overload, not the one EnsureRange declares'); T('f.EnsureRange', 'var p0: Extended; p1: Extended; p2: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
+  T('f.EnsureRange(Integer,Integer,Integer)', 'var p0: Integer; p1: Integer; p2: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1; p2 := 1;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1; p1 := -1; p2 := -1;' + #10 + 'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 7; p1 := 7; p2 := 7;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2147483647; p1 := 2147483647; p2 := 2147483647;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -2147483647; p1 := -2147483647; p2 := -2147483647;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-1,7,2147483647,-2147483647');
+  T('f.EnsureRange(Int64,Int64,Int64)', 'var p0: Int64; p1: Int64; p2: Int64; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1; p2 := 1;' + #10 + 'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := -1; p2 := -1;' + #10 + 'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 9223372036854775807; p1 := 9223372036854775807; p2 := 9223372036854775807;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -9223372036854775807; p1 := -9223372036854775807; p2 := -9223372036854775807;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296; p2 := 4294967296;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,0,9223372036854775807,-9223372036854775807,4294967296');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_10;
+begin
+{$ENDIF}
+{$IFNDEF LIBG_1c984234}
+  T('f.EnsureRange(Double,Double,Double)', 'var p0: Double; p1: Double; p2: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
     'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 1; p1 := -1.5; p2 := 2.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 1000000;' + #10 +
     'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := 1000000; p1 := 0.001; p2 := -1;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0.5;' + #10 +
     'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,1000000,-1,0.001,0.5,0.5');
-  T('f.DivMod', 'var p0: Cardinal; p1: Word; p2: Word; p3: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 17; p1 := 5; p2 := 5; p3 := 5;' + #10 +
-    'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 1; p3 := 1;' + #10 + 'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 +
-    'p0 := 65536; p1 := 0; p2 := 0; p3 := 0;' + #10 + 'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 + 'p0 := 100000; p1 := 65535; p2 := 65535; p3 := 65535;' + #10 +
-    'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3,2,0,0,exc,1,34465');
-{$IFNDEF LIBG_c00d50fd}
-  {$IFDEF LIBG_31db981b}K('overload: @RoundTo is the first overload, not the one RoundTo declares'); {$ENDIF} T('f.RoundTo', 'var p0: Extended; p1: ShortInt; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := 0; p1 := 0;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
-    'p0 := -1.5; p1 := -20;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 20;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' +
-    #10 + 'p0 := 1000000; p1 := 2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' + #10 +
-    'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,1,-1.5,0,1000000,0,-1');
 {$ENDIF}
+{$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
 {$IFNDEF LIBG_94f5a64e}
-  K('overload: @SimpleRoundTo is the first overload, not the one SimpleRoundTo declares'); T('f.SimpleRoundTo', 'var p0: Extended; p1: ShortInt; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+  T('f.SimpleRoundTo(Double,TRoundToRange)', 'var p0: Double; p1: TRoundToRange; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -2;' + #10 +
     'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -20;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 2.5; p1 := 20;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 2;' + #10 +
     'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1; p1 := -2;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,1,-1.5,0,1000000,0,-1');
 {$ENDIF}
-end;
-procedure GenSec_libs_math_12;
-begin
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.DoubleDecliningBalance', 'var p0: Extended; p1: Extended; p2: Integer; p3: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1000; p1 := 100; p2 := 5; p3 := 1;' + #10 +
     'try res := DoubleDecliningBalance(p0, p1, p2, p3); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 1; p3 := 2;' + #10 +
     'try res := DoubleDecliningBalance(p0, p1, p2, p3); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 10; p2 := 0; p3 := 6;' + #10 +
     'try res := DoubleDecliningBalance(p0, p1, p2, p3); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '400,0,0');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
   T('f.FutureValue', 'var p0: Extended; p1: Integer; p2: Extended; p3: Extended; p4: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
     'p0 := 0.05; p1 := 10; p2 := 100; p3 := 1000; p4 := ptEndOfPeriod;' + #10 + 'try res := FutureValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1; p2 := 0; p3 := 0; p4 := ptStartOfPeriod;' + #10 + 'try res := FutureValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -0.1; p1 := 0; p2 := -50; p3 := -500; p4 := ptEndOfPeriod;' + #10 + 'try res := FutureValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-2886.68388033232,0,500');
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.InterestPayment', 'var p0: Extended; p1: Integer; p2: Integer; p3: Extended; p4: Extended; p5: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
     'p0 := 0.05; p1 := 1; p2 := 10; p3 := 1000; p4 := 0; p5 := ptEndOfPeriod;' + #10 + 'try res := InterestPayment(p0, p1, p2, p3, p4, p5); RF(res); except RN(''exc''); end;' + #10 +
@@ -664,12 +694,16 @@ begin
     'p0 := -0.1; p1 := 6; p2 := 0; p3 := -500; p4 := 0; p5 := ptEndOfPeriod;' + #10 + 'try res := InterestPayment(p0, p1, p2, p3, p4, p5); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '-50,exc,exc');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.InterestRate', 'var p0: Integer; p1: Extended; p2: Extended; p3: Extended; p4: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 10; p1 := 100; p2 := 1000; p3 := 0; p4 := ptEndOfPeriod;' +
     #10 + 'try res := InterestRate(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 0; p2 := 0; p3 := 1000; p4 := ptStartOfPeriod;' + #10 +
     'try res := InterestRate(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := -50; p2 := -500; p3 := 0; p4 := ptEndOfPeriod;' + #10 +
     'try res := InterestRate(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'exc,exc,exc');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.InternalRateOfReturn', 'var p0: Extended; p1: array of Double; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.1; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
     'try res := InternalRateOfReturn(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.1; SetLength(p1, 0);' + #10 + 'try res := InternalRateOfReturn(p0, p1); RF(res); except RN(''exc''); end;' +
@@ -677,12 +711,21 @@ begin
     #10 + 'try res := InternalRateOfReturn(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.1; SetLength(p1, 3); p1[0] := 0; p1[1] := 0; p1[2] := 0;' + #10 +
     'try res := InternalRateOfReturn(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,exc,0,-1,exc');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.NumberOfPeriods', 'var p0: Extended; p1: Extended; p2: Extended; p3: Extended; p4: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
     'p0 := 0.05; p1 := 100; p2 := 1000; p3 := 0; p4 := ptEndOfPeriod;' + #10 + 'try res := NumberOfPeriods(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0; p2 := 0; p3 := 1000; p4 := ptStartOfPeriod;' + #10 + 'try res := NumberOfPeriods(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -0.1; p1 := -50; p2 := -500; p3 := 0; p4 := ptEndOfPeriod;' + #10 + 'try res := NumberOfPeriods(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-8.31038622252057,exc,exc');
 {$ENDIF}
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_11;
+begin
+{$ENDIF}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.NetPresentValue', 'var p0: Extended; p1: array of Double; p2: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
     'p0 := 0.05; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3; p2 := ptEndOfPeriod;' + #10 + 'try res := NetPresentValue(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
@@ -692,38 +735,1328 @@ begin
     'p0 := 0; SetLength(p1, 3); p1[0] := 0; p1[1] := 0; p1[2] := 0; p2 := ptEndOfPeriod;' + #10 + 'try res := NetPresentValue(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '6.28765792031098,0,0.123456790123457,7.5,0');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_14344584}
   T('f.Payment', 'var p0: Extended; p1: Integer; p2: Extended; p3: Extended; p4: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.05; p1 := 10; p2 := 1000; p3 := 0; p4 := ptEndOfPeriod;' +
     #10 + 'try res := Payment(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0; p3 := 1000; p4 := ptStartOfPeriod;' + #10 +
     'try res := Payment(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -0.1; p1 := 0; p2 := -500; p3 := 0; p4 := ptEndOfPeriod;' + #10 +
     'try res := Payment(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-129.504574965457,-1000,-INF');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.PeriodPayment', 'var p0: Extended; p1: Integer; p2: Integer; p3: Extended; p4: Extended; p5: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
     'p0 := 0.05; p1 := 1; p2 := 10; p3 := 1000; p4 := 0; p5 := ptEndOfPeriod;' + #10 + 'try res := PeriodPayment(p0, p1, p2, p3, p4, p5); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 2; p2 := 1; p3 := 0; p4 := 1000; p5 := ptStartOfPeriod;' + #10 + 'try res := PeriodPayment(p0, p1, p2, p3, p4, p5); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -0.1; p1 := 6; p2 := 0; p3 := -500; p4 := 0; p5 := ptEndOfPeriod;' + #10 + 'try res := PeriodPayment(p0, p1, p2, p3, p4, p5); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-79.5045749654567,exc,exc');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
   T('f.PresentValue', 'var p0: Extended; p1: Integer; p2: Extended; p3: Extended; p4: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.05; p1 := 10; p2 := 100; p3 := 0; p4 := ptEndOfPeriod;' +
     #10 + 'try res := PresentValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 0; p3 := 1000; p4 := ptStartOfPeriod;' + #10 +
     'try res := PresentValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -0.1; p1 := 0; p2 := -50; p3 := 0; p4 := ptEndOfPeriod;' + #10 +
     'try res := PresentValue(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-772.173492918481,-1000,0');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_math_13;
-begin
-{$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.SLNDepreciation', 'var p0: Extended; p1: Extended; p2: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1000; p1 := 100; p2 := 5;' + #10 +
     'try res := SLNDepreciation(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 1;' + #10 + 'try res := SLNDepreciation(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 1; p1 := 10; p2 := 0;' + #10 + 'try res := SLNDepreciation(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '180,0,exc');
 {$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.SYDDepreciation', 'var p0: Extended; p1: Extended; p2: Integer; p3: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1000; p1 := 100; p2 := 5; p3 := 1;' + #10 +
     'try res := SYDDepreciation(p0, p1, p2, p3); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 1; p3 := 2;' + #10 +
     'try res := SYDDepreciation(p0, p1, p2, p3); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 10; p2 := 0; p3 := 6;' + #10 +
     'try res := SYDDepreciation(p0, p1, p2, p3); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '300,0,0');
 {$ENDIF}
+{$IFEND}
+{$IFNDEF LIBG_b792ea78}
+  T('f.GetPrecisionMode', 'var res: TFPUPrecisionMode;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'try res := GetPrecisionMode; RI(Ord(res)); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'2'{$ELSE}'3'{$ENDIF});
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.ArcCos(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.0471975511966,1.5707963267949,0,NAN,NAN,NAN,1.56979632662823,3.14159265358979');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.ArcCos(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcCos(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.04719758033752,1.57079637050629,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.ArcSin(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.523598775598299,0,1.5707963267949,NAN,NAN,NAN,0.00100000016666674,-1.5707963267949');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.ArcSin(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcSin(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.523598790168762,0,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+{$IFNDEF LIBG_0cde9b51}
+  T('f.Power(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 0.5;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 16;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 2;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1; p1 := -1;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.25,1,1,NAN,2328306.4365387,1000000000000,1,-1');
+{$ENDIF}
+{$IFEND}
+end;
+procedure GenSec_libs_math_12;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.Power(Single,Single)', 'var p0: Single; p1: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 16;' + #10 + 'try res := Power(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.25,1,-0.666666686534882,0.70710676908493,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.DivMod(Cardinal,Word,Word,Word)', 'var p0: Cardinal; p1: Word; p2: Word; p3: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 17; p1 := 5; p2 := 5; p3 := 5;' + #10 +
+    'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := 1; p3 := 1;' + #10 + 'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 +
+    'p0 := 65536; p1 := 0; p2 := 0; p3 := 0;' + #10 + 'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 + 'p0 := 100000; p1 := 65535; p2 := 65535; p3 := 65535;' + #10 +
+    'try DivMod(p0, p1, p2, p3); RI(p2); RI(p3); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3,2,0,0,exc,1,34465');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+{$IFNDEF LIBG_c00d50fd}
+  {$IFDEF LIBG_31db981b}K('overload: @RoundTo is the first overload, not the one RoundTo declares'); {$ENDIF} T('f.RoundTo', 'var p0: Extended; p1: TRoundToEXRangeExtended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1.5; p1 := -20;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 20;' + #10 +
+    'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' +
+    #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -2;' + #10 + 'try res := RoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
+    'end.', '0,0,1,-1.5,0,1000000,0,-1');
+{$ENDIF}
+{$IFEND}
+{$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 20)))}
+{$IFNDEF LIBG_4dc0310c}
+  T('f.SimpleRoundTo(Extended,TRoundToRange)', 'var p0: Extended; p1: TRoundToRange; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -2;' + #10 +
+    'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -20;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 2.5; p1 := 20;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 2;' + #10 +
+    'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := 0;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1; p1 := -2;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,1,-1.5,0,1000000,0,-1');
+{$ENDIF}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcTan2(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 +
+    'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.001; p1 := -1;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.5707963267949,0,2.55359005004223,-0.540419500270584,2.49999999999479E-6,1.5707963257949,3.14059265392313,-1.10714871779409,0.785398163397448');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcTan2(Single,Single)', 'var p0: Single; p1: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := ArcTan2(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.785398185253143,0,-2.35619449615479');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SinCos(Single,Single,Single)', 'var p0: Single; p1: Single; p2: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := -1.5; p2 := -1.5;' + #10 +
+    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.479425549507141,0.877582550048828,0,1,0.997494995594025,0.0707371979951859');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SinCos(Double,Double,Double)', 'var p0: Double; p1: Double; p2: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0; p2 := 1;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := 1; p2 := -1.5;' + #10 +
+    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := 1000000; p2 := 0.001;' + #10 +
+    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.001; p2 := -1;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := -1; p2 := 0.5;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582' +
+    '561890373,0,1,0.479425538604203,0.877582561890373');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SinCos(Extended,Extended,Extended)', 'var p0: Extended; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
+    #10 + 'p0 := 0; p1 := 0; p2 := 1;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := 1; p2 := -1.5;' + #10 +
+    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := 1000000; p2 := 0.001;' + #10 +
+    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.001; p2 := -1;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := -1; p2 := 0.5;' + #10 + 'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582' +
+    '561890373,0,1,0.479425538604203,0.877582561890373');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_13;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Tan(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.546302497386932,0,-14.1014204025269');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Tan(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.54630248984379,0,1.5574077246549,-14.1014199471717,-0.74702229723866,-0.373624453987599,0.00100000033333347,-1.5574077246549'{$ELSE}'0.54630248984379,0,1.5574077246549,-14.1014199471717,-0.74702229723866,-0.373624453987598,0.00100000033333347,-1.5574077246549'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cotan(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.8304877281189,INF,-0.0709148421883583');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cotan(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Cotan(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'1.83048772171245,INF,0.642092615934331,-0.0709148443026525,-1.33864812830415,-2.67648433962835,999.999666666644,-0.642092615934331'{$ELSE}'1.83048772171245,INF,0.642092615934331,-0.0709148443026524,-1.33864812830415,-2.67648433962836,999.999666666644,-0.642092615934331'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Secant(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.13949394226074,1,14.136833190918');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Secant(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Secant(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.13949392732455,1,1.85081571768093,14.1368329029699,-1.24821565146882,1.0675182586811,1.00000050000021,1.85081571768093');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cosecant(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.08582973480225,INF,-1.00251126289368');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cosecant(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Cosecant(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.85719590162729,1000.00016666669,-1.18839510577812'{$ELSE}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.8571959016273,1000.00016666669,-1.18839510577812'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Hypot(Single,Single)', 'var p0: Single; p1: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.70710676908493,0,2.12132024765015');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFNDEF LIBG_e312d8d4}
+  T('f.Hypot(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
+    'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
+    'try res := Hypot(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.5,1,1.80277563773199,2.91547594742265,1000000.00000312,1000000,1.00000049999988,1.11803398874989,0.707106781186548'{$ELSE}'0.5,1,1.80277563773199,2.91547594742265,1000000.00000313,1000000,1.00000049999988,1.11803398874989,0.707106781186548'{$ENDIF});
+{$ENDIF}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.RadToDeg(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '28.6478900909424,0,-85.9436721801758');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.RadToDeg(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '28.6478897565412,0,57.2957795130823,-85.9436692696235,143.239448782706,57295779.5130823,0.0572957795130823,-57.2957795130823');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.RadToGrad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'31.8309879302978,0,-95.4929656982422'{$ELSE}'31.8309879302979,0,-95.4929656982422'{$ENDIF});
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_14;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.RadToGrad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '31.8309886183791,0,63.6619772367581,-95.4929658551372,159.154943091895,63661977.2367581,0.0636619772367581,-63.6619772367581');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.RadToCycle(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.0795774683356285,0,-0.238732412457466');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.RadToCycle(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := RadToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.0795774715459477,0,0.159154943091895,-0.238732414637843,0.397887357729738,159154.943091895,0.000159154943091895,-0.159154943091895');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegToRad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00872664619237185,0,-0.0261799395084381');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegToRad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := DegToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00872664625997165,0,0.0174532925199433,-0.0261799387799149,0.0436332312998582,17453.2925199433,1.74532925199433E-5,-0.0174532925199433');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegToGrad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.555555522441864,0,-1.66666674613953');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegToGrad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := DegToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.555555555555556,0,1.11111111111111,-1.66666666666667,2.77777777777778,1111111.11111111,0.00111111111111111,-1.11111111111111');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegToCycle(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00138888892251998,0,-0.00416666688397527');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegToCycle(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := DegToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00138888888888889,0,0.00277777777777778,-0.00416666666666667,0.00694444444444444,2777.77777777778,2.77777777777778E-6,-0.00277777777777778');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegNormalize(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,358.5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegNormalize(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,1,358.5,2.5,280,0.001,359');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DegNormalize(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := DegNormalize(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,1,358.5,2.5,280,0.001,359');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GradToRad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00785398203879595,0,-0.0235619451850653');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_15;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GradToRad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.00785398163397448,0,0.015707963267949,-0.0235619449019234,0.0392699081698724,15707.963267949,1.5707963267949E-5,-0.015707963267949'{$ELSE}'0.00785398163397448,0,0.015707963267949,-0.0235619449019235,0.0392699081698724,15707.963267949,1.5707963267949E-5,-0.015707963267949'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GradToDeg(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.450000017881393,0,-1.35000002384186');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GradToDeg(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := GradToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.45,0,0.9,-1.35,2.25,900000,0.0009,-0.9');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GradToCycle(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00125000008847564,0,-0.00375000014901161');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GradToCycle(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := GradToCycle(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00125,0,0.0025,-0.00375,0.00625,2500,2.5E-6,-0.0025');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CycleToRad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.14159274101257,0,-9.42477798461914');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CycleToRad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.14159265358979,0,6.28318530717959,-9.42477796076938,15.707963267949,6283185.30717959,0.00628318530717959,-6.28318530717959');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CycleToDeg(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '180,0,-540');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CycleToDeg(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '180,0,360,-540,900,360000000,0.36,-360');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CycleToGrad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '200,0,-600');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CycleToGrad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := CycleToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '200,0,400,-600,1000,400000000,0.4,-400');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cot(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.8304877281189,INF,-0.0709148421883583');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cot(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Cot(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'1.83048772171245,INF,0.642092615934331,-0.0709148443026525,-1.33864812830415,-2.67648433962835,999.999666666644,-0.642092615934331'{$ELSE}'1.83048772171245,INF,0.642092615934331,-0.0709148443026524,-1.33864812830415,-2.67648433962836,999.999666666644,-0.642092615934331'{$ENDIF});
+{$IFEND}
+end;
+procedure GenSec_libs_math_16;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sec(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.13949394226074,1,14.136833190918');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sec(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Sec(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.13949392732455,1,1.85081571768093,14.1368329029699,-1.24821565146882,1.0675182586811,1.00000050000021,1.85081571768093');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Csc(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.08582973480225,INF,-1.00251126289368');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Csc(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Csc(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.85719590162729,1000.00016666669,-1.18839510577812'{$ELSE}'2.08582964293349,INF,1.18839510577812,-1.00251130424672,1.67092154555868,-2.8571959016273,1000.00016666669,-1.18839510577812'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cosh(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.12762594223022,1,2.35240960121155');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Cosh(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Cosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.12762596520638,1,1.54308063481524,2.35240961524325,6.13228947966369,INF,1.00000050000004,1.54308063481524');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sinh(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.521095275878906,0,-2.12927937507629');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sinh(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Sinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.521095305493747,0,1.1752011936438,-2.12927945509482,6.05020448103979,INF,0.00100000016666668,-1.1752011936438');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Tanh(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.462117165327072,0,-0.905148267745972');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Tanh(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Tanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.46211715726001,0,0.761594155955765,-0.905148253644866,0.98661429815143,1,0.0009999996666668,-0.761594155955765');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CotH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.16395330429077,INF,-1.10479140281677');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CotH(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := CotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.16395341373865,INF,1.31303528549933,-1.10479139298251,1.01356730981261,1,1000.00033333331,-1.31303528549933');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SecH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.886818885803223,1,0.425096035003662');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SecH(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.886818883970074,1,0.648054273663885,0.425096034942281,0.163071231929978,0,0.999999500000208,0.648054273663885'{$ELSE}'0.886818883970074,1,0.648054273663885,0.42509603494228,0.163071231929978,0,0.999999500000208,0.648054273663885'{$ENDIF});
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_17;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CscH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.91903483867645,INF,-0.469642460346222');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFNDEF LIBG_e312d8d4}
+  T('f.CscH(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'1.91903475133494,INF,0.850918128239322,-0.469642440595225,0.165283669855096,0,999.999833333346,-0.850918128239322'{$ELSE}'1.91903475133494,INF,0.850918128239322,-0.469642440595225,0.165283669855096,0,999.999833333353,-0.850918128239322'{$ENDIF});
+{$ENDIF}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCot(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.10714876651764,1.57079637050629,-0.588002622127533');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCot(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcCot(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'1.10714871779409,1.5707963267949,0.785398163397448,-0.588002603547567,0.380506377112365,9.99999999999667E-7,1.56979632712823,-0.785398163397448'{$ELSE}'1.10714871779409,1.5707963267949,0.785398163397448,-0.588002603547568,0.380506377112365,9.99999999999667E-7,1.56979632712823,-0.785398163397448'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcSec(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,INF,2.30052399635315');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcSec(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcSec(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,INF,0,2.30052398302186,1.15927948072741,1.5707953267949,NAN,3.14159265358979');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCsc(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,INF,-0.729727685451508');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCsc(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcCsc(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,INF,1.5707963267949,-0.729727656226966,0.411516846067488,1.00000000000017E-6,NAN,-1.5707963267949');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCosh(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,NAN,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCosh(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcCosh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,NAN,0,NAN,1.56679923697241,14.508657738524,NAN,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcSinh(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.481211811304092,0,-1.19476318359375');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFNDEF LIBG_e312d8d4}
+  T('f.ArcSinh(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcSinh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.481211825059603,0,0.881373587019543,-1.19476321728711,1.6472311463711,14.5086577385245,0.000999999833333357,-0.881373587019543'{$ELSE}'0.481211825059603,0,0.881373587019543,-1.19476321728711,1.6472311463711,14.5086577385245,0.000999999833333408,-0.881373587019543'{$ENDIF});
+{$ENDIF}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcTanh(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.549306154251099,0,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcTanh(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.549306144334055,0,INF,NAN,NAN,NAN,0.00100000033333351,-INF'{$ELSE}'0.549306144334055,0,INF,NAN,NAN,NAN,0.00100000033333353,-INF'{$ENDIF});
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_18;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCotH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,NAN,-0.804718971252441');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCotH(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'NAN,NAN,INF,-0.80471895621705,0.423648930193602,1.00000000000597E-6,NAN,-INF'{$ELSE}'NAN,NAN,INF,-0.80471895621705,0.423648930193602,1.00000000000033E-6,NAN,-INF'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcSecH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.31695795059204,INF,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcSecH(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcSecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.31695789692482,INF,0,NAN,NAN,NAN,7.60090220954199,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCscH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.4436354637146,INF,-0.625145137310028');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ArcCscH(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := ArcCscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'1.44363547517881,INF,0.881373587019543,-0.625145117250417,0.390035319770715,9.99999999962017E-7,7.60090270954199,-0.881373587019543'{$ELSE}'1.44363547517881,INF,0.881373587019543,-0.625145117250417,0.390035319770715,9.99999999999856E-7,7.60090270954199,-0.881373587019543'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.LnXP1(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.405465096235275,0,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.LnXP1(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := LnXP1(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.405465108108164,0,0.693147180559945,NAN,1.25276296849537,13.8155115579638,0.000999500333083533,-INF');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Log10(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-0.30103000998497,-INF,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Log10(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Log10(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-0.301029995663981,-INF,0,NAN,0.397940008672038,6,-3,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Log2(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,-INF,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Log2(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Log2(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,-INF,0,NAN,1.32192809488736,19.9315685693242,-9.96578428466209,NAN');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.LogN(Single,Single)', 'var p0: Single; p1: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '1,NAN,NAN');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_19;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.LogN(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
+    'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
+    'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'INF,0,NAN,NAN,15.0776495683924,-0.5,NAN,NAN,1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IntPower(Single,Integer)', 'var p0: Single; p1: Integer; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 16;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.25,1,-0.666666686534882,1.52587890625E-5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IntPower(Double,Integer)', 'var p0: Double; p1: Integer; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 16;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 2;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
+    'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 16;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.25,1,1,656.840835571289,6.25,1,1000,1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IntPower(Extended,Integer)', 'var p0: Extended; p1: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 16;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 2;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
+    'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 16;' + #10 + 'try res := IntPower(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.25,1,1,656.840835571289,6.25,1,1000,1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Frexp(Single,Single,Integer)', 'var p0: Single; p1: Single; p2: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 2;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5; p2 := -1;' + #10 +
+    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' +
+    #10 + 'end.', '0.5,0,0,0,-0.75,1,0.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Frexp(Double,Double,Integer)', 'var p0: Double; p1: Double; p2: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 2;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1; p2 := 0;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5; p2 := -1;' + #10 +
+    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 2.5; p1 := 1000000; p2 := 2;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 0.001; p2 := 0;' + #10 +
+    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := -1;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
+    'p0 := -1; p1 := 0.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 2;' + #10 +
+    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,0,0,0.5,1,-0.75,1,0.625,2,0.95367431640625,20,0.512,-9,-0.5,1,0.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Frexp(Extended,Extended,Integer)', 'var p0: Extended; p1: Extended; p2: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 2;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1; p2 := 0;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5; p2 := -1;' + #10 +
+    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
+    'p0 := 2.5; p1 := 1000000; p2 := 2;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 0.001; p2 := 0;' + #10 +
+    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := -1;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 +
+    'p0 := -1; p1 := 0.5; p2 := 16;' + #10 + 'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 2;' + #10 +
+    'try Frexp(p0, p1, p2); RF(p1); RI(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,0,0,0.5,1,-0.75,1,0.625,2,0.95367431640625,20,0.512,-9,-0.5,1,0.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Ldexp(Single,Integer)', 'var p0: Single; p1: Integer; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-0.75,6.33825300114115E29');
+{$IFEND}
+end;
+procedure GenSec_libs_math_20;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Ldexp(Double,Integer)', 'var p0: Double; p1: Integer; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,0.5,-1.90147590034234E30,5,1000000,0.0005,-1.26765060022823E30');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Ldexp(Extended,Integer)', 'var p0: Extended; p1: Integer; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := -1; p1 := 100;' + #10 + 'try res := Ldexp(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,0.5,-1.90147590034234E30,5,1000000,0.0005,-1.26765060022823E30');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Ceil(Single)', 'var p0: Single; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Ceil(Double)', 'var p0: Double; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Ceil(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,1,-1,3,1000000,1,-1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Floor(Single)', 'var p0: Single; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,-2');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Floor(Double)', 'var p0: Double; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Floor(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,1,-2,2,1000000,0,-1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Poly(Single,array of Single)', 'var p0: Single; p1: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; SetLength(p1, 1); p1[0] := 7.5;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; SetLength(p1, 3); p1[0] := 0; p1[1] := 0; p1[2] := 0;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '3.5,exc,-2.5,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Poly(Double,array of Double)', 'var p0: Double; p1: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; SetLength(p1, 1); p1[0] := 7.5;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; SetLength(p1, 3); p1[0] := 0; p1[1] := 0; p1[2] := 0;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.5,exc,0,7.5,0,3000002500001.5,exc,-2');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Poly(Extended,array of Extended)', 'var p0: Extended; p1: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; SetLength(p1, 1); p1[0] := 7.5;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; SetLength(p1, 3); p1[0] := 0; p1[1] := 0; p1[2] := 0;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; SetLength(p1, 3); p1[0] := 1.5; p1[1] := 2.5; p1[2] := 3;' + #10 +
+    'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.5,exc,0,7.5,0,3000002500001.5,exc,-2');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_21;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Mean(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333325386047,NAN,0,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Mean(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333333333333,NAN,0,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Mean(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333333333333,NAN,0,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sum(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,0,0,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sum(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,0,0,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sum(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Sum(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,0,0,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFNDEF LIBG_50c38b25}
+  {$IFDEF LIBG_e3d5723c}K('overload: @SumInt is the first overload, not the one SumInt declares'); {$ENDIF} T('f.SumInt', 'var p0: array of Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1; p0[1] := 2; p0[2] := 3;' + #10 +
+    'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -5; p0[1] := 5;' + #10 + 'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := 2147483647; p0[1] := 1;' + #10 +
+    'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7;' + #10 + 'try res := SumInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '6,0,0,exc,7');
+{$ENDIF}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SumOfSquares(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '17.5,0,2,56.25,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SumOfSquares(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '17.5,0,2,56.25,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SumOfSquares(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '17.5,0,2,56.25,0');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_22;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SumsAndSquares(array of Single,Extended,Extended)', 'var p0: array of Single; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
+    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
+    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := 1; p2 := -1.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 1); p0[0] := 7.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 1000000; p2 := 0.001;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 0); p1 := 0.001; p2 := -1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1; p2 := 0.5;' +
+    #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,17.5,0,0,0,2,7.5,56.25,0,0,7,17.5,0,0,0,2,7,17.5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SumsAndSquares(array of Double,Extended,Extended)', 'var p0: array of Double; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
+    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
+    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := 1; p2 := -1.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 1); p0[0] := 7.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 1000000; p2 := 0.001;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 0); p1 := 0.001; p2 := -1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1; p2 := 0.5;' +
+    #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,17.5,0,0,0,2,7.5,56.25,0,0,7,17.5,0,0,0,2,7,17.5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SumsAndSquares(array of Extended,Extended,Extended)', 'var p0: TLibFloats; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
+    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
+    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := 1; p2 := -1.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 1); p0[0] := 7.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 1000000; p2 := 0.001;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 0); p1 := 0.001; p2 := -1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1; p2 := 0.5;' +
+    #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '7,17.5,0,0,0,2,7.5,56.25,0,0,7,17.5,0,0,0,2,7,17.5');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+  T('f.MinValue(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '1.5,exc,-1,7.5,0');
+{$IFEND}
+{$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.MinValue(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := MinValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '1.5,exc,-1,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Min(UInt64,UInt64)', 'var p0: UInt64; p1: UInt64; res: UInt64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Min(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' +
+    #10 + 'try res := Min(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := 18446744073709551615; p1 := 18446744073709551615;' + #10 + 'try res := Min(p0, p1); RU(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 + 'try res := Min(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,18446744073709551615,4294967296');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_23;
+begin
+{$ENDIF}
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+  T('f.MaxValue(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '3,exc,1,7.5,0');
+{$IFEND}
+{$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.MaxValue(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '3,exc,1,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Max(UInt64,UInt64)', 'var p0: UInt64; p1: UInt64; res: UInt64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Max(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' +
+    #10 + 'try res := Max(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := 18446744073709551615; p1 := 18446744073709551615;' + #10 + 'try res := Max(p0, p1); RU(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 + 'try res := Max(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,18446744073709551615,4294967296');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.StdDev(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.763762593269348,exc,1.41421353816986,INF,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.StdDev(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.763762615825973,exc,1.4142135623731,INF,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.StdDev(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := StdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.763762615825973,exc,1.4142135623731,INF,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.MeanAndStdDev(array of Single,Single,Single)', 'var p0: array of Single; p1: Single; p2: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 0;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
+    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1.5; p2 := -1.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 1); p0[0] := 7.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 0; p2 := 0;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333325386047,0.763762593269348,exc,0,1.41421353816986,7.5,7.5,0,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.MeanAndStdDev(array of Double,Double,Double)', 'var p0: array of Double; p1: Double; p2: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
+    'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
+    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := 1; p2 := -1.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 1); p0[0] := 7.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 1000000; p2 := 0.001;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 0); p1 := 0.001; p2 := -1;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1; p2 := 0.5;' +
+    #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333333333333,0.763762615825973,exc,0,1.4142135623731,7.5,7.5,0,0,2.33333333333333,0.763762615825973,exc,0,1.4142135623731,2.33333333333333,0.763762615825973');
+{$IFEND}
+end;
+procedure GenSec_libs_math_24;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.MeanAndStdDev(array of Extended,Extended,Extended)', 'var p0: TLibFloats; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
+    'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
+    #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := 1; p2 := -1.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 1); p0[0] := 7.5; p1 := -1.5; p2 := 2.5;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0; p1 := 2.5; p2 := 1000000;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 1000000; p2 := 0.001;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 0); p1 := 0.001; p2 := -1;' + #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1; p1 := -1; p2 := 0.5;' +
+    #10 + 'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try MeanAndStdDev(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2.33333333333333,0.763762615825973,exc,0,1.4142135623731,7.5,7.5,0,0,2.33333333333333,0.763762615825973,exc,0,1.4142135623731,2.33333333333333,0.763762615825973');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.PopnStdDev(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.62360954284668,exc,1,2.73861289024353,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.PopnStdDev(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.623609564462323,exc,1,2.73861278752583,0'{$ELSE}'0.623609564462324,exc,1,2.73861278752583,0'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.PopnStdDev(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnStdDev(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.623609564462323,exc,1,2.73861278752583,0'{$ELSE}'0.623609564462324,exc,1,2.73861278752583,0'{$IFEND});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Variance(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.583333313465118,exc,2,INF,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Variance(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.583333333333333,exc,2,INF,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Variance(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Variance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0.583333333333333,exc,2,INF,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.PopnVariance(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '0.388888865709305,exc,1,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.PopnVariance(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '0.388888888888889,exc,1,7.5,0');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_25;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.PopnVariance(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '0.388888888888889,exc,1,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.TotalVariance(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '1.16666662693024,exc,2,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.TotalVariance(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '1.16666666666667,exc,2,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.TotalVariance(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 +
+    'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := TotalVariance(p0); RF(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '1.16666666666667,exc,2,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Norm(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '4.18330001831055,0,1.41421353816986,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Norm(array of Double)', 'var p0: array of Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '4.18330013267038,0,1.4142135623731,7.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Norm(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
+    'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
+    #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7.5;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 +
+    'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := Norm(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '4.18330013267038,0,1.4142135623731,7.5,0');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+  T('f.IsInfinite(Single)', 'var p0: Single; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F');
+{$IFEND}
+{$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IsInfinite(Extended)', 'var p0: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+  T('f.Sign(Single)', 'var p0: Single; res: TValueSign;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,-1');
+{$IFEND}
+{$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Sign(Extended)', 'var p0: Extended; res: TValueSign;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
+    'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,1,-1,1,1,1,-1');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_26;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CompareValue(UInt64,UInt64)', 'var p0: UInt64; p1: UInt64; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 18446744073709551615; p1 := 18446744073709551615;' + #10 +
+    'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0,0,0,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IfThen(Boolean,UInt64,UInt64)', 'var p0: Boolean; p1: UInt64; p2: UInt64; res: UInt64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 1; p2 := 1;' + #10 +
+    'try res := IfThen(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 0; p2 := 0;' + #10 + 'try res := IfThen(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 +
+    'p0 := True; p1 := 18446744073709551615; p2 := 18446744073709551615;' + #10 + 'try res := IfThen(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 4294967296; p2 := 4294967296;' +
+    #10 + 'try res := IfThen(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,18446744073709551615,4294967296');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IfThen(Boolean,Single,Single)', 'var p0: Boolean; p1: Single; p2: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 0; p2 := 0;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := True; p1 := -1.5; p2 := -1.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,-1.5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IfThen(Boolean,Extended,Extended)', 'var p0: Boolean; p1: Extended; p2: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 0.5; p2 := 0;' + #10 +
+    'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 0; p2 := 1;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := True; p1 := 1; p2 := -1.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := -1.5; p2 := 2.5;' + #10 +
+    'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := 2.5; p2 := 1000000;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := False; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := 0.001; p2 := -1;' + #10 +
+    'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := -1; p2 := 0.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := True; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,2.5,0.001,0.001,0.5,0.5');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IFNDEF LIBG_e3d5723c}
+  T('f.FMod(Single,Single)', 'var p0: Single; p1: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '0,0,0');
+{$ENDIF}
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IFNDEF LIBG_c91f0ee6}
+  T('f.FMod(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
+    'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
+    'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.5,0,1,-1.5,2.5,0,0.001,0,0'{$ELSE}'0.5,0,1,-1.5,2.5,0.000999999931082129,0.001,0,0'{$ENDIF});
+{$ENDIF}
+{$IFEND}
+{$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFNDEF LIBG_5a742da7}
+  T('f.FMod(Extended,Extended)', 'var p0: Extended; p1: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 1;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := 2.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0.001;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1;' + #10 +
+    'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5;' + #10 + 'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5;' + #10 +
+    'try res := FMod(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.5,0,1,-1.5,2.5,0,0.001,0,0'{$ELSE}'0.5,0,1,-1.5,2.5,5.6843418860808E-14,0.001,0,0'{$IFEND});
+{$ENDIF}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.InRange(UInt64,UInt64,UInt64)', 'var p0: UInt64; p1: UInt64; p2: UInt64; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1; p2 := 1;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 18446744073709551615; p1 := 18446744073709551615; p2 := 18446744073709551615;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 4294967296; p1 := 4294967296; p2 := 4294967296;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.InRange(Single,Single,Single)', 'var p0: Single; p1: Single; p2: Single; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := -1.5; p2 := -1.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_27;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.InRange(Extended,Extended,Extended)', 'var p0: Extended; p1: Extended; p2: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; p1 := -1.5; p2 := 2.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 1000000;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001; p2 := -1;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0.5;' + #10 +
+    'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,F,T,F,F,F,T,F,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.EnsureRange(UInt64,UInt64,UInt64)', 'var p0: UInt64; p1: UInt64; p2: UInt64; res: UInt64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1; p2 := 1;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := EnsureRange(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 +
+    'p0 := 18446744073709551615; p1 := 18446744073709551615; p2 := 18446744073709551615;' + #10 + 'try res := EnsureRange(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 +
+    'p0 := 4294967296; p1 := 4294967296; p2 := 4294967296;' + #10 + 'try res := EnsureRange(p0, p1, p2); RU(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,18446744073709551615,4294967296');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.EnsureRange(Single,Single,Single)', 'var p0: Single; p1: Single; p2: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := -1.5; p2 := -1.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,0,-1.5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.EnsureRange(Extended,Extended,Extended)', 'var p0: Extended; p1: Extended; p2: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; p1 := -1.5; p2 := 2.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 1000000;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 1000000; p1 := 0.001; p2 := -1;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0.5;' + #10 +
+    'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,1,1,2.5,1000000,-1,0.001,0.5,0.5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.DivMod(UInt64,UInt64,UInt64,UInt64)', 'var p0: UInt64; p1: UInt64; p2: UInt64; p3: UInt64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1; p2 := 1; p3 := 1;' + #10 +
+    'try DivMod(p0, p1, p2, p3); RU(p2); RU(p3); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0; p3 := 0;' + #10 + 'try DivMod(p0, p1, p2, p3); RU(p2); RU(p3); except RN(''exc''); end;' + #10 +
+    'p0 := 18446744073709551615; p1 := 18446744073709551615; p2 := 18446744073709551615; p3 := 18446744073709551615;' + #10 + 'try DivMod(p0, p1, p2, p3); RU(p2); RU(p3); except RN(''exc''); end;' + #10 +
+    'p0 := 4294967296; p1 := 4294967296; p2 := 4294967296; p3 := 4294967296;' + #10 + 'try DivMod(p0, p1, p2, p3); RU(p2); RU(p3); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,exc,1,0,1,0');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+  T('f.SimpleRoundTo(Single,TRoundToRange)', 'var p0: Single; p1: TRoundToRange; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 2;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -2;' + #10 +
+    'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := -20;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 20;' + #10 + 'try res := SimpleRoundTo(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,-1.5,0.5,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetFPURoundMode', 'var res: TFPURoundingMode;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'try res := GetFPURoundMode; RI(Ord(res)); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetSSERoundMode', 'var res: TSSERoundingMode;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'try res := GetSSERoundMode; RI(Ord(res)); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetRoundMode', 'var res: TRoundingMode;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'try res := GetRoundMode; RI(Ord(res)); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetFPUExceptionMask', 'var res: TFPUExceptionMask;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
+    'try res := GetFPUExceptionMask; RB(exInvalidOp in res); RB(exDenormalized in res); RB(exZeroDivide in res); RB(exOverflow in res); RB(exUnderflow in res); RB(exPrecision in res); e' +
+    'xcept RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,T,T,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetSSEExceptionMask', 'var res: TSSEExceptionMask;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
+    'try res := GetSSEExceptionMask; RB(exInvalidOp in res); RB(exDenormalized in res); RB(exZeroDivide in res); RB(exOverflow in res); RB(exUnderflow in res); RB(exPrecision in res); e' +
+    'xcept RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,T,T,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetExceptionMask', 'var res: TArithmeticExceptionMask;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
+    'try res := GetExceptionMask; RB(exInvalidOp in res); RB(exDenormalized in res); RB(exZeroDivide in res); RB(exOverflow in res); RB(exUnderflow in res); RB(exPrecision in res); exce' +
+    'pt RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,T,T,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetExceptions', 'var res: TArithmeticExceptions;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
+    'try res := GetExceptions; RB(exInvalidOp in res); RB(exDenormalized in res); RB(exZeroDivide in res); RB(exOverflow in res); RB(exUnderflow in res); RB(exPrecision in res); except ' +
+    'RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F');
+{$IFEND}
+end;
+procedure GenSec_libs_math_28;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.SetExceptions', 'var p0: TArithmeticExceptions; res: TArithmeticExceptions;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := [];' + #10 +
+    'try res := SetExceptions(p0); RB(exInvalidOp in res); RB(exDenormalized in res); RB(exZeroDivide in res); RB(exOverflow in res); RB(exUnderflow in res); RB(exPrecision in res); exc' +
+    'ept RN(''exc''); end;' + #10 + 'p0 := [exInvalidOp];' + #10 +
+    'try res := SetExceptions(p0); RB(exInvalidOp in res); RB(exDenormalized in res); RB(exZeroDivide in res); RB(exOverflow in res); RB(exUnderflow in res); RB(exPrecision in res); exc' +
+    'ept RN(''exc''); end;' + #10 + 'p0 := [exDenormalized];' + #10 +
+    'try res := SetExceptions(p0); RB(exInvalidOp in res); RB(exDenormalized in res); RB(exZeroDivide in res); RB(exOverflow in res); RB(exUnderflow in res); RB(exPrecision in res); exc' +
+    'ept RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F,F,F,F,F,T,F,F,F,F,F');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  T('f.Hypot(Single,Single,Single)', 'var p0: Single; p1: Single; p2: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1.5; p1 := -1.5; p2 := -1.5;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.866025388240814,0,2.5980761051178');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  T('f.Hypot(Double,Double,Double)', 'var p0: Double; p1: Double; p2: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' +
+    #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5; p2 := 2.5;' + #10 +
+    'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 1000000;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 2.5; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000; p1 := 0.001; p2 := -1;' + #10 +
+    'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0.5;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := -1; p1 := 0.5; p2 := 0;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 +
+    'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'1.11803398874989,1.80277563773199,3.08220700148449,1000000.00000425,1000000.00000312,1000000.0000005,1.1180344359634,1.11803398874989,0.866025403784439'{$ELSE}'1.11803398874989,1.80277563773199,3.08220700148449,1000000.00000425,1000000.00000313,1000000.0000005,1.1180344359634,1.11803398874989,0.866025403784439'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  T('f.Hypot(Extended,Extended,Extended)', 'var p0: Extended; p1: Extended; p2: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
+    'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1; p1 := -1.5; p2 := 2.5;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 2.5; p2 := 1000000;' + #10 +
+    'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5; p1 := 1000000; p2 := 0.001;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 1000000; p1 := 0.001; p2 := -1;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; p1 := -1; p2 := 0.5;' + #10 +
+    'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := 0.5; p2 := 0;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0.5; p1 := 0.5; p2 := 0.5;' + #10 + 'try res := Hypot(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.11803398874989,1.80277563773199,3.08220700148449,1000000.00000425,1000000.00000312,1000000.0000005,1.1180344359634,1.11803398874989,0.866025403784439'{$ELSE}'1.11803398874989,1.80277563773199,3.08220700148449,1000000.00000425,1000000.00000313,1000000.0000005,1.1180344359634,1.11803398874989,0.866025403784439'{$IFEND});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Min(ShortInt,ShortInt)', 'var p0: ShortInt; p1: ShortInt; res: ShortInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2; p1 := 2;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -2; p1 := -2;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '2,0,-2');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Min(Byte,Byte)', 'var p0: Byte; p1: Byte; res: Byte;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 +
+    'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 255; p1 := 255;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,255');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Min(SmallInt,SmallInt)', 'var p0: SmallInt; p1: SmallInt; res: SmallInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 5; p1 := 5;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -32768; p1 := -32768;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '5,0,-32768');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Min(Word,Word)', 'var p0: Word; p1: Word; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 5; p1 := 5;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1;' + #10 +
+    'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 65535; p1 := 65535;' + #10 +
+    'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '5,1,0,65535');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Min(Cardinal,Cardinal)', 'var p0: Cardinal; p1: Cardinal; res: Cardinal;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 17; p1 := 17;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967295; p1 := 4294967295;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '17,0,4294967295');
+{$IFEND}
+{$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
+  T('f.Min(Currency,Currency)', 'var p0: Currency; p1: Currency; res: Currency;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1.5; p1 := 1.5;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -2.25; p1 := -2.25;' + #10 + 'try res := Min(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '1.5,0,-2.25');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Max(ShortInt,ShortInt)', 'var p0: ShortInt; p1: ShortInt; res: ShortInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2; p1 := 2;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -2; p1 := -2;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '2,0,-2');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Max(Byte,Byte)', 'var p0: Byte; p1: Byte; res: Byte;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 +
+    'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 255; p1 := 255;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,255');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Max(SmallInt,SmallInt)', 'var p0: SmallInt; p1: SmallInt; res: SmallInt;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 5; p1 := 5;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -32768; p1 := -32768;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '5,0,-32768');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_math_29;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Max(Word,Word)', 'var p0: Word; p1: Word; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 5; p1 := 5;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1;' + #10 +
+    'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 65535; p1 := 65535;' + #10 +
+    'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '5,1,0,65535');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  T('f.Max(Cardinal,Cardinal)', 'var p0: Cardinal; p1: Cardinal; res: Cardinal;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 17; p1 := 17;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967295; p1 := 4294967295;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '17,0,4294967295');
+{$IFEND}
+{$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
+  T('f.Max(Currency,Currency)', 'var p0: Currency; p1: Currency; res: Currency;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1.5; p1 := 1.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -2.25; p1 := -2.25;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '1.5,0,-2.25');
+{$IFEND}
 {$IFNDEF LIBG_db74d708}
   T('c.MinSingle', 'begin' + #10 + 'LibFmtOn; RF(MinSingle); LibFmtOff;' + #10 + 'end.', '1.17549435082229E-38');
 {$ENDIF}
@@ -784,18 +2117,18 @@ begin
 {$IFDEF LIB_CV24}
   T('c.seAESNI', 'begin' + #10 + 'RI(seAESNI);' + #10 + 'end.', '128');
 {$ENDIF}
-{$IFDEF LIB_CV24}
-  T('c.sePCLMULQDQ', 'begin' + #10 + 'RI(sePCLMULQDQ);' + #10 + 'end.', '256');
-{$ENDIF}
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_libs_math_14;
+procedure GenSec_libs_math_30;
 begin
+{$ENDIF}
+{$IFDEF LIB_CV24}
+  T('c.sePCLMULQDQ', 'begin' + #10 + 'RI(sePCLMULQDQ);' + #10 + 'end.', '256');
 {$ENDIF}
   T('t.TPaymentTime', 'var p: TPaymentTime;' + #10 + 'begin' + #10 + 'p := ptStartOfPeriod; RI(Ord(p)); p := ptEndOfPeriod; RI(Ord(p));' + #10 + 'end.', '1,0');
   T('lit.MaxIntValue', 'begin' + #10 + 'RI(MaxIntValue([1, 5, 3]));' + #10 + 'end.', '5');
   T('lit.MinIntValue', 'begin' + #10 + 'RI(MinIntValue([1, -5, 3]));' + #10 + 'end.', '-5');
-  {$IFDEF LIBG_e3d5723c}K('overload: on FPC @SumInt is the first overload'); {$ENDIF} T('lit.SumInt', 'begin' + #10 + 'RI(SumInt([1, 2, 3]));' + #10 + 'end.', '6');
+  T('lit.SumInt', 'begin' + #10 + 'RI(SumInt([1, 2, 3]));' + #10 + 'end.', '6');
 end;
 procedure GenSec_libs_math;
 begin
@@ -814,4 +2147,20 @@ begin
   GenSec_libs_math_12;
   {$IFNDEF MEGA_MERGE}GenSec_libs_math_13;{$ENDIF}
   {$IFNDEF MEGA_MERGE}GenSec_libs_math_14;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_15;{$ENDIF}
+  GenSec_libs_math_16;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_17;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_18;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_19;{$ENDIF}
+  GenSec_libs_math_20;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_21;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_22;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_23;{$ENDIF}
+  GenSec_libs_math_24;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_25;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_26;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_27;{$ENDIF}
+  GenSec_libs_math_28;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_29;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_math_30;{$ENDIF}
 end;

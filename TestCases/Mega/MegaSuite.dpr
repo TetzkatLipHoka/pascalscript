@@ -73,6 +73,7 @@ uses
   MegaSink,
   MegaCallTypes,
   MegaCore,
+  MegaCalls, // the call matrix, a unit of its own: see gen_mega.write_calls_unit
   uPSCompiler,
   uPSRuntime,
   uPSDisassembly,

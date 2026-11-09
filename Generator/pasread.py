@@ -437,30 +437,11 @@ class _Expr:
         k, v = self.peek()
         return k == 'i' and v.lower() == w
 
-    # a name the compiler would not know is UNKNOWN: or and and decide without it where the other side does,
+    # Pascal's precedence: not and the signs first, then * / div mod and shl shr, then + - or xor, then the
+    # comparisons: CompilerVersion >= 20 and CompilerVersion < 30 is no valid condition, as in the compilers.
+    # A name the compiler would not know is UNKNOWN: or and and decide without it where the other side does,
     # as the compilers do (FPC: defined(FPC) or (CompilerVersion >= 30)); anything else of it is an error
     def or_(self):
-        v = self.and_()
-        while self.kw('or') or self.kw('xor'):
-            op = self.take()[1].lower()
-            r = self.and_()
-            if op == 'or':
-                v = True if (v is not UNKNOWN and v) or (r is not UNKNOWN and r) else \
-                    (UNKNOWN if v is UNKNOWN or r is UNKNOWN else False)
-            else:
-                v = UNKNOWN if UNKNOWN in (v, r) else bool(v) != bool(r)
-        return v
-
-    def and_(self):
-        v = self.rel()
-        while self.kw('and'):
-            self.take()
-            r = self.rel()
-            v = False if (v is not UNKNOWN and not v) or (r is not UNKNOWN and not r) else \
-                (UNKNOWN if v is UNKNOWN or r is UNKNOWN else True)
-        return v
-
-    def rel(self):
         v = self.add()
         k, o = self.peek()
         if k == 'o' and o in ('=', '<>', '<', '>', '<=', '>='):
@@ -468,23 +449,51 @@ class _Expr:
             r = self.add()
             if UNKNOWN in (v, r):
                 return UNKNOWN
+            if isinstance(v, bool) != isinstance(r, bool) and not (isinstance(v, bool) and isinstance(r, bool)):
+                raise ValueError('comparison of a Boolean with a number')
             return {'=': v == r, '<>': v != r, '<': v < r, '>': v > r, '<=': v <= r, '>=': v >= r}[o]
         return v
 
+    @staticmethod
+    def _or(v, r):
+        if isinstance(v, bool) or isinstance(r, bool) or UNKNOWN in (v, r):
+            if (v is not UNKNOWN and v is True) or (r is not UNKNOWN and r is True):
+                return True
+            return UNKNOWN if UNKNOWN in (v, r) else False
+        return v | r
+
+    @staticmethod
+    def _and(v, r):
+        if isinstance(v, bool) or isinstance(r, bool) or UNKNOWN in (v, r):
+            if (v is not UNKNOWN and v is False) or (r is not UNKNOWN and r is False):
+                return False
+            return UNKNOWN if UNKNOWN in (v, r) else True
+        return v & r
+
     def add(self):
         v = self.mul()
-        while self.peek() in (('o', '+'), ('o', '-')):
-            o = self.take()[1]
+        while self.peek() in (('o', '+'), ('o', '-')) or self.kw('or') or self.kw('xor'):
+            o = self.take()[1].lower()
             r = self.mul()
-            v = UNKNOWN if UNKNOWN in (v, r) else (v + r if o == '+' else v - r)
+            if o == 'or':
+                v = self._or(v, r)
+            elif UNKNOWN in (v, r):
+                v = UNKNOWN
+            elif o == 'xor':
+                v = (v != r) if isinstance(v, bool) else v ^ r
+            else:
+                v = v + r if o == '+' else v - r
         return v
 
     def mul(self):
         v = self.unary()
         while self.peek() in (('o', '*'), ('o', '/')) or self.kw('div') or self.kw('mod') or self.kw('shl') or \
-                self.kw('shr'):
+                self.kw('shr') or self.kw('and'):
             o = self.take()[1].lower()
             r = self.unary()
+            if o == 'and':
+                v = self._and(v, r)
+                continue
             if UNKNOWN in (v, r):
                 v = UNKNOWN
                 continue
@@ -953,7 +962,8 @@ class Parser:
             r.params = self.params(')')
             self.expect(')')
         if self.accept(':'):
-            r.result = self.type_ref((';', '=', 'deprecated'))
+            # D7's Math: function IntPower(...): Extended register; a calling convention needs no ; before it
+            r.result = self.type_ref((';', '=', 'deprecated') + tuple(CALLCONV))
         self.routine_tail(r, member)
         return r
 
