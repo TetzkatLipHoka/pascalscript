@@ -18,6 +18,15 @@ and Win64, FPC 3.2.2 on Win32, Win64 and Linux x86_64. Sources: `C:\Delphi\<vers
 | `roundtrip.py [space ...]` | every snapshot reads back without an error and renders to the same text |
 | `probe.py [space ...] [-u Unit,...]` | compiles, per unit, a program that binds every routine to a typed procedural constant, every method to a method pointer of its type, asserts every enum value and simple constant, and reads (and writes) every property: what the snapshot says must be exactly what the compiler sees |
 
+| `merge.py [Unit ...]` | joins a unit's snapshots: each declaration (kind, name, signature) with its variants and the spaces each is in; derives the `{$IF}` guard of each variant and checks that it holds, with each space's measured symbols, in exactly its spaces; writes `api/merged/<Unit>.api`, the union with a `{ }` note of where a declaration is not everywhere |
+
+A guard is one condition for both compilers, e.g. `{$IF defined(FPC) or (CompilerVersion >= 32)}`: FPC
+does not trip over `CompilerVersion` behind a decided `defined(FPC)`, Delphi 7 neither (measured). Where a
+declaration first appears in Delphi 10, its guard is `>= 30`, though it may be older: 2010 to XE8 are not
+installed here, so the guard errs on the narrow side. Variants differ only in what a generated unit depends
+on: modes and types of parameters, defaults, result, calling convention, `static`; not parameter names, hints,
+`overload` or `virtual`, nor a constant's literal (a generated unit takes the value from the host's constant).
+
 A snapshot is the unit's interface as normalized Pascal: one declaration per line, parameters one by one,
 conditional compilation resolved, switches that shape a type (`{$SCOPEDENUMS}`, `{$MINENUMSIZE}`, `{$ALIGN}`)
 written where they change. Diffing two spaces' snapshots shows how an API changed between versions.

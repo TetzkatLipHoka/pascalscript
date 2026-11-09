@@ -377,6 +377,14 @@ class Lexer:
         return bool(v)
 
 
+class _Unknown:
+    def __repr__(self):
+        return 'UNKNOWN'
+
+
+UNKNOWN = _Unknown()
+
+
 class _Expr:
     TOK = re.compile(r"\s*(?:(\$[0-9A-Fa-f]+|\d+\.\d+(?:[eE][+-]?\d+)?|\d+)|([A-Za-z_][\w.]*)|('(?:[^']|'')*')|"
                      r"(<>|<=|>=|[-+*/=<>()]))")
@@ -414,24 +422,33 @@ class _Expr:
         return x
 
     def run(self):
+        self.unknown = None
         v = self.or_()
         while self.p < len(self.t) and self.t[self.p] == ('o', ')'):
             self.lx.note(self.line, 'a ) too many in {$IF}, ignored as the compiler does')
             self.p += 1
         if self.p != len(self.t):
             raise ValueError('trailing %r' % (self.t[self.p:],))
+        if v is UNKNOWN:
+            raise ValueError('unknown name %s' % self.unknown)
         return v
 
     def kw(self, w):
         k, v = self.peek()
         return k == 'i' and v.lower() == w
 
+    # a name the compiler would not know is UNKNOWN: or and and decide without it where the other side does,
+    # as the compilers do (FPC: defined(FPC) or (CompilerVersion >= 30)); anything else of it is an error
     def or_(self):
         v = self.and_()
         while self.kw('or') or self.kw('xor'):
             op = self.take()[1].lower()
             r = self.and_()
-            v = (bool(v) or bool(r)) if op == 'or' else (bool(v) != bool(r))
+            if op == 'or':
+                v = True if (v is not UNKNOWN and v) or (r is not UNKNOWN and r) else \
+                    (UNKNOWN if v is UNKNOWN or r is UNKNOWN else False)
+            else:
+                v = UNKNOWN if UNKNOWN in (v, r) else bool(v) != bool(r)
         return v
 
     def and_(self):
@@ -439,7 +456,8 @@ class _Expr:
         while self.kw('and'):
             self.take()
             r = self.rel()
-            v = bool(v) and bool(r)
+            v = False if (v is not UNKNOWN and not v) or (r is not UNKNOWN and not r) else \
+                (UNKNOWN if v is UNKNOWN or r is UNKNOWN else True)
         return v
 
     def rel(self):
@@ -448,6 +466,8 @@ class _Expr:
         if k == 'o' and o in ('=', '<>', '<', '>', '<=', '>='):
             self.take()
             r = self.add()
+            if UNKNOWN in (v, r):
+                return UNKNOWN
             return {'=': v == r, '<>': v != r, '<': v < r, '>': v > r, '<=': v <= r, '>=': v >= r}[o]
         return v
 
@@ -456,7 +476,7 @@ class _Expr:
         while self.peek() in (('o', '+'), ('o', '-')):
             o = self.take()[1]
             r = self.mul()
-            v = v + r if o == '+' else v - r
+            v = UNKNOWN if UNKNOWN in (v, r) else (v + r if o == '+' else v - r)
         return v
 
     def mul(self):
@@ -465,6 +485,9 @@ class _Expr:
                 self.kw('shr'):
             o = self.take()[1].lower()
             r = self.unary()
+            if UNKNOWN in (v, r):
+                v = UNKNOWN
+                continue
             v = {'*': lambda: v * r, '/': lambda: v / r, 'div': lambda: v // r, 'mod': lambda: v % r,
                  'shl': lambda: v << r, 'shr': lambda: v >> r}[o]()
         return v
@@ -472,7 +495,8 @@ class _Expr:
     def unary(self):
         if self.kw('not'):
             self.take()
-            return not self.unary()
+            x = self.unary()
+            return UNKNOWN if x is UNKNOWN else not x
         if self.peek() == ('o', '-'):
             self.take()
             return -self.unary()
@@ -527,7 +551,8 @@ class _Expr:
         u = v.upper()
         if u in lx.consts:
             return lx.consts[u]
-        raise ValueError('unknown name %s' % v)
+        self.unknown = v
+        return UNKNOWN
 
     def size(self, a):
         lx = self.lx
