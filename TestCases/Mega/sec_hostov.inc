@@ -32,6 +32,13 @@ function HO_ONE(a: Integer): string; begin Result := 'one'; end;
 function HO_DEF(a: Integer; const b: string): string; begin Result := IntToStr(a) + b; end;
 function HO_DEFR(a: Double; b: Integer): string; begin Result := IntToStr(Round(a * 10)) + '/' + IntToStr(b); end;
 function HO_NIL(o: TObject): Boolean; begin Result := o = nil; end;
+{ open arrays: the element type tells the overloads apart }
+function HO_AR_I(const a: array of Integer): string; begin Result := 'I' + IntToStr(Length(a)); end;
+function HO_AR_D(const a: array of Double): string; begin Result := 'D' + IntToStr(Length(a)); end;
+function HO_AR_E(const a: array of Extended): string; begin Result := 'E' + IntToStr(Length(a)); end;
+function HO_AR_S(const a: array of string): string; begin Result := 'S' + IntToStr(Length(a)); end;
+function HO_AF_F(const a: array of Single): string; begin Result := 'F'; end;
+function HO_AF_D(const a: array of Double): string; begin Result := 'D'; end;
 
 { a host class with overloaded methods and constructors, and a descendant that adds one }
 type
@@ -110,6 +117,12 @@ begin
   Sender.AddDelphiFunction('function HODEF(a: Integer; const b: string = ''x''): string');
   Sender.AddDelphiFunction('function HODEFR(a: Double = 1.5; b: Integer = 2): string');
   Sender.AddDelphiFunction('function HONIL(o: TObject = nil): Boolean');
+  Sender.AddDelphiFunction('function HOAR(const a: array of Integer): string; overload').ImportName := 'HO_AR_I';
+  Sender.AddDelphiFunction('function HOAR(const a: array of Double): string; overload').ImportName := 'HO_AR_D';
+  Sender.AddDelphiFunction('function HOAR(const a: array of Extended): string; overload').ImportName := 'HO_AR_E';
+  Sender.AddDelphiFunction('function HOAR(const a: array of string): string; overload').ImportName := 'HO_AR_S';
+  Sender.AddDelphiFunction('function HOAF(const a: array of Single): string; overload').ImportName := 'HO_AF_F';
+  Sender.AddDelphiFunction('function HOAF(const a: array of Double): string; overload').ImportName := 'HO_AF_D';
 end;
 
 procedure HO_Exec(Exec: TPSExec);
@@ -159,6 +172,12 @@ begin
   Exec.RegisterDelphiFunction(@HO_DEF, 'HODEF', cdRegister);
   Exec.RegisterDelphiFunction(@HO_DEFR, 'HODEFR', cdRegister);
   Exec.RegisterDelphiFunction(@HO_NIL, 'HONIL', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_AR_I, 'HO_AR_I', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_AR_D, 'HO_AR_D', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_AR_E, 'HO_AR_E', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_AR_S, 'HO_AR_S', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_AF_F, 'HO_AF_F', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_AF_D, 'HO_AF_D', cdRegister);
 end;
 
 procedure Sec_hostov;
@@ -192,6 +211,13 @@ begin
     '#C:ecCustomError@1:19');
   T('overload: a constant for a var parameter', 'begin RS(HOVAR(5)); end.',
     '#C:ecCustomError@1:18');
+  { open arrays, as Delphi 13.2 chooses (Delphi 7 finds several of these ambiguous): an array's element type
+    exactly; a constructor by its elements, a real among integers making them reals, a real the wider type }
+  T('overload: open arrays of variables', 'var di: array of Integer; dd: array of Double; de: array of Extended; ' +
+    'ds: array of string; sd: array[0..1] of Double; begin SetLength(dd, 2); RS(HOAR(di)); RS(HOAR(dd)); ' +
+    'RS(HOAR(de)); RS(HOAR(ds)); RS(HOAR(sd)); end.', 'I0,D2,E0,S0,D2');
+  T('overload: open arrays of constructors', 'begin RS(HOAR([1, 2])); RS(HOAR([1.5])); RS(HOAR([''a'', ''b'', ''c''])); ' +
+    'RS(HOAR([1, 2.5])); RS(HOAF([1.5])); RS(HOAF([1])); end.', 'I2,E1,S3,E2,D,F');
   { default values in a host's declaration }
   T('default: left out', 'begin RS(HODEF(1)); RS(HODEF(2, ''y'')); end.', '1x,2y');
   T('default: all left out', 'begin RS(HODEFR); RS(HODEFR(2.5)); RS(HODEFR(3, 4)); end.', '15/2,25/2,30/4');

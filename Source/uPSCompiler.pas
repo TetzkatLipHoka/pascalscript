@@ -14417,12 +14417,60 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         end;
     end;
 
+    function ValCost(lTo: TPSType; aVal: TPSValue): Longint; forward;
+
+    { the element type of an array type; nil for array of const and for no array }
+    function ElemOf(aType: TPSType): TPSType;
+    begin
+      Result := nil;
+      if (aType is TPSArrayType) and (TPSArrayType(aType).ArrayTypeNo <> nil) then
+        Result := GetTypeCopyLink(TPSArrayType(aType).ArrayTypeNo);
+    end;
+
+    { an array constructor into an open array parameter costs what its dearest element does into the element
+      type, as Delphi chooses: MinValue([1.0, 2.0]) is the Extended overload's, MinValue([1, 2]) the Integer's;
+      with a real among them, an integer constant counts as a real too: [1, 2.5] is Extended's, as in Delphi }
+    function ArrayCost(aTo: TPSType; aVal: TPSValueArray): Longint;
+    var
+      lElem, lT: TPSType;
+      i: Cardinal;
+      lCost: Longint;
+      lReal: Boolean;
+    begin
+      Result := 10;
+      lElem := ElemOf(aTo);
+      if (lElem = nil) or (lElem.BaseType in [btVariant, btNotificationVariant]) or (aVal.Count = 0) then
+        exit;
+      lReal := False;
+      for i := 0 to aVal.Count - 1 do
+        if aVal.Item[i] is TPSValueData then
+        begin
+          lT := GetTypeNo(BlockInfo, aVal.Item[i]);
+          if (lT <> nil) and IsRealType(lT.BaseType) then
+            lReal := True;
+        end;
+      for i := 0 to aVal.Count - 1 do
+      begin
+        lT := nil;
+        if aVal.Item[i] is TPSValueData then
+          lT := GetTypeNo(BlockInfo, aVal.Item[i]);
+        if lReal and (lT <> nil) and IsIntType(lT.BaseType) and IsRealType(lElem.BaseType) then
+          lCost := 11 - NumSize(lElem.BaseType)
+        else
+          lCost := ValCost(lElem, aVal.Item[i]);
+        if lCost = cNone then
+        begin
+          Result := cNone;
+          exit;
+        end;
+        if 10 + lCost > Result then
+          Result := 10 + lCost;
+      end;
+    end;
+
     function ArgCost(aParam: TPSParameterDecl; aVal: TPSValue): Longint;
     var
       lTo, lFrom: TPSType;
-      lToB, lFromB: TPSBaseType;
-      lValue: Int64;
-      lHuge: Boolean;
     begin
       Result := cNone;
       lTo := aParam.aType;
@@ -14437,6 +14485,17 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         end;
         exit;
       end;
+      Result := ValCost(lTo, aVal);
+    end;
+
+    function ValCost(lTo: TPSType; aVal: TPSValue): Longint;
+    var
+      lFrom, lElemTo, lElemFrom: TPSType;
+      lToB, lFromB: TPSBaseType;
+      lValue: Int64;
+      lHuge: Boolean;
+    begin
+      Result := cNone;
       if lTo = nil then
       begin
         Result := 40;
@@ -14454,8 +14513,10 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       { an array constructor goes into an array or a set, @P into a procedural type }
       if aVal is TPSValueArray then
       begin
-        if lToB in [btArray, btSet] then
-          Result := 10;
+        if lToB = btSet then
+          Result := 10
+        else if lToB = btArray then
+          Result := ArrayCost(lTo, TPSValueArray(aVal));
         exit;
       end;
       if aVal is TPSValueProcPtr then
@@ -14469,6 +14530,17 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         exit;
       lFrom := GetTypeCopyLink(lFrom);
       lFromB := lFrom.BaseType;
+      { an array into an open array: its elements' type decides, an exact one first, as in Delphi }
+      if (lToB = btArray) and (lFromB in [btArray, btStaticArray]) and not IsSameScriptType(lFrom, lTo) then
+      begin
+        lElemTo := ElemOf(lTo);
+        lElemFrom := ElemOf(lFrom);
+        if (lElemTo <> nil) and (lElemFrom <> nil) and ((lElemTo = lElemFrom) or IsSameScriptType(lElemTo, lElemFrom)) then
+          Result := 1
+        else if IsCompatibleType(lTo, lFrom, False) then
+          Result := 30;
+        exit;
+      end;
       { an integer constant has no type of its own here: it is told below }
       if ((lFrom = lTo) or IsSameScriptType(lFrom, lTo)) and not ((aVal is TPSValueData) and IsIntType(lFromB)) then
         Result := 0
