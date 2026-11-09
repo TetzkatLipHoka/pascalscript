@@ -131,6 +131,20 @@ begin
   T('through nil', 'var o: THSt; begin o := nil; RI(o.Twice(5)); end.', '10');
   T('through a descendant', 'var b: THSt2; begin RI(THSt2.Twice(6)); b := nil; RI(b.Twice(7)); end.', '12,14');
   T('through with', 'var o: THSt; begin o := THSt.New; with o do RI(Twice(10)); o.Free; end.', '20');
+  T('with the class type', 'begin THSt.Count := 0; with THSt do begin Bump; RI(Twice(10)); Count := Count + 5; RI(Count);' +
+    ' RS(Join(''a'', ''b'')); end; end.', '20,6,a+b');
+  T('with a descendant class type', 'begin with THSt2 do begin Tag := ''d''; RS(Tag); RI(Twice(2)); end; RS(THSt.Tag); end.',
+    'd,4,d');
+  T('with a class type hides a local', 'var Count, x: Integer; begin Count := 99; x := 4; THSt.Count := 3;' +
+    ' with THSt do begin RI(Count); RI(x); end; RI(Count); end.', '3,4,99');
+  T('with a class type and a value', 'var r: THStRec; begin r.a := 6; with THSt, r do begin RI(a); RI(Twice(a)); end;' +
+    ' with THSt do with r do RI(Twice(a + 1)); with r, THSt do RI(Make(Twice(a)).a); end.', '6,12,14,12');
+  T('with a class type, a call on', 'var o: THSt; begin with THSt do begin o := New; RI(o.Twice(3)); New.Free; end; o.Free; end.',
+    '6');
+  T('with a class type: a constructor', 'begin with THSt do Create; end.', '#C:ecCustomError@1:20');
+  T('with a class type: an instance member', 'begin with THSt do Free; end.', '#C:ecCustomError@1:20');
+  T('with a class type: a for counter', 'begin with THSt do for Count := 1 to 2 do ; end.', '#C:ecVariableExpected@1:24');
+  T('with a record type', 'begin with THStRec do Make(1); end.', '#C:ecClassTypeExpected@1:20');
   T('a class property', 'var o: THSt; begin THSt.Count := 5; RI(THSt.Count); o := nil; o.Count := 6; RI(o.Count);' +
     ' RI(THSt2.Count); THSt2.Count := 7; RI(THSt.Count); end.', '5,6,6,7');
   T('a class property of a string', 'begin THSt.Tag := ''x''; THSt.Tag := THSt.Tag + ''y''; RS(THSt.Tag); end.', 'xy');
@@ -150,5 +164,6 @@ begin
   {$IFDEF HST_NATIVE}
   T('static methods of the class itself', 'begin RI(THStNative.Twice(21)); RS(THStNative.Join(''p'', ''q''));' +
     ' THStNative.N := 4; RI(THStNative.N); RI(THStRecN.Make(8).a); end.', '42,p+q,4,8');
+  T('with the class type itself', 'begin with THStNative do begin N := 5; RI(N); RI(Twice(N)); end; end.', '5,10');
   {$ENDIF}
 end;

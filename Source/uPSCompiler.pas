@@ -12026,6 +12026,37 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       end;
     end;
 
+  { aName (upper case, the parser at it) in a with of the class type aType, with TFoo do: a class function,
+    class property or class var, read as TFoo.aName reads it. A constructor or an instance member is found but
+    refused, as Delphi refuses it (E2124), so it hides a name outside. False where aType has no member of the
+    name; aValue nil where one fails }
+  function WithClassMember(aType: TPSType; const aName: tbtString; aFType: Byte; out aValue: TPSValue): Boolean;
+  var
+    lName: tbtString;
+    lSelfType: TPSType;
+    lIdx: IPointer;
+    lItem: TPSDelphiClassItem;
+    lCl: TPSCompileTimeClass;
+  begin
+    aValue := nil;
+    lName := _TypeMember(Self, aType, aName, lSelfType);
+    Result := lName <> '';
+    if Result and (lSelfType = nil) then
+    begin
+      { a for's counter is a variable of the routine's own: Delphi's E1019 }
+      if aFType = 1 then
+        MakeError('', ecVariableExpected, aName)
+      else
+        aValue := ReadTypeMember(lName, nil);
+      Exit;
+    end;
+    lCl := TPSClassType(aType).Cl;
+    if not Result then
+      Result := lCl.ClassFunc_Find(aName, lIdx) or lCl.Func_Find(aName, lItem) or lCl.Property_Find(aName, lItem);
+    if Result then
+      MakeError('', ecCustomError, 'Instance member ''' + FParser.OriginalToken + ''' inaccessible here');
+  end;
+
   function GetIdentifier(const FType: Byte): TPSValue;
     {
       FType:
@@ -12057,6 +12088,27 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     begin
       for l := bi.WithList.Count -1 downto 0 do
       begin
+        if TPSValueReplace(bi.WithList[l]).NewValue = nil then
+        begin
+          if WithClassMember(TPSValueData(TPSValueReplace(bi.WithList[l]).OldValue).Data.ttype, s, FType, Result) then
+          begin
+            vt := ivtGlobal;
+            vno := InvalidVal;
+            if Result <> nil then
+              repeat
+                Temp := Result;
+                if Result <> nil then CheckFurther(Result, False);
+                if Result <> nil then CheckClass(Result, vt, vno, False);
+                if Result <> nil then CheckExtClass(Result, vt, vno, False);
+                if Result <> nil then CheckIntf(Result, vt, vno, False);
+                if Result <> nil then CheckProcCall(Result);
+                if Result <> nil then CheckClassArrayProperty(Result, vt, vno);
+                vno := InvalidVal;
+              until (Result = nil) or (Temp = Result);
+            Exit;
+          end;
+          Continue;
+        end;
         TWith := TPSValueAllocatedStackVar.Create;
         TPSValueAllocatedStackVar(TWith).LocalVarNo := TPSValueAllocatedStackVar(TPSValueReplace(bi.WithList[l]).NewValue).LocalVarNo;
         Temp := TWith;
@@ -16793,6 +16845,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     Block.SubType := tOneLiner;
 
     FParser.Next;
+    tmp := nil;
     repeat
       aVar := GetIdentifier(0);
       if aVar = nil then
@@ -16801,54 +16854,63 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         block.Free;
         exit;
       end;
-      AType := GetTypeNo(BlockInfo, aVar);
-      if (AType = nil) or ((aType.BaseType <> btRecord) and (aType.BaseType <> btClass)) then
+      { a class type, with TFoo do: its class members, as Delphi opens them, through no value and no code
+        (WithClassMember) }
+      if (aVar is TPSValueData) and (TPSValueData(aVar).Data.FType.BaseType = btType) and
+        (TPSValueData(aVar).Data.ttype is TPSClassType) then
       begin
-        MakeError('', ecClassTypeExpected, '');
-        ReleasePrepared;
-        aVar.Free;
-        Block.Free;
-        exit;
-      end;
-
-      aReplace := TPSValueReplace.Create;
-      aReplace.SetParserPos(FParser);
-      TPSValueReplace(aReplace).FreeOldValue := True;
-      TPSValueReplace(aReplace).FreeNewValue := True;
-      TPSValueReplace(aReplace).OldValue := aVar;
-
-      //if aVar.InheritsFrom(TPSVar) then TPSVar(aVar).Use;
-      tmp := AllocPointer(GetTypeNo(BlockInfo, aVar));
-      TPSProcVar(BlockInfo.Proc.ProcVars[TPSValueAllocatedStackVar(tmp).LocalVarNo]).Use;
-      { a subject that fails to compile stops the statement: its error was recorded, the compile went on and
-        emitted an instruction without its operand }
-      if not (PreWriteOutRec(tmp, GetTypeNo(BlockInfo, tmp)) and PreWriteOutRec(aVar, GetTypeNo(BlockInfo, aVar))) then
+        aReplace := TPSValueReplace.Create;
+        aReplace.SetParserPos(FParser);
+        TPSValueReplace(aReplace).FreeOldValue := True;
+        TPSValueReplace(aReplace).OldValue := aVar;
+      end else
       begin
-        ReleasePrepared;
-        tmp.Free;
-        aReplace.Free;
-        Block.Free;
-        Result := False;
-        exit;
+        AType := GetTypeNo(BlockInfo, aVar);
+        if (AType = nil) or ((aType.BaseType <> btRecord) and (aType.BaseType <> btClass)) then
+        begin
+          MakeError('', ecClassTypeExpected, '');
+          ReleasePrepared;
+          aVar.Free;
+          Block.Free;
+          exit;
+        end;
+
+        aReplace := TPSValueReplace.Create;
+        aReplace.SetParserPos(FParser);
+        TPSValueReplace(aReplace).FreeOldValue := True;
+        TPSValueReplace(aReplace).FreeNewValue := True;
+        TPSValueReplace(aReplace).OldValue := aVar;
+
+        //if aVar.InheritsFrom(TPSVar) then TPSVar(aVar).Use;
+        tmp := AllocPointer(GetTypeNo(BlockInfo, aVar));
+        TPSProcVar(BlockInfo.Proc.ProcVars[TPSValueAllocatedStackVar(tmp).LocalVarNo]).Use;
+        { a subject that fails to compile stops the statement: its error was recorded, the compile went on and
+          emitted an instruction without its operand }
+        if not (PreWriteOutRec(tmp, GetTypeNo(BlockInfo, tmp)) and PreWriteOutRec(aVar, GetTypeNo(BlockInfo, aVar))) then
+        begin
+          ReleasePrepared;
+          tmp.Free;
+          aReplace.Free;
+          Block.Free;
+          Result := False;
+          exit;
+        end;
+        SetLength(lPrepared, Length(lPrepared) + 1);
+        lPrepared[High(lPrepared)] := aVar;
+        BlockWriteByte(BlockInfo, cm_sp);
+        if not (WriteOutRec(tmp, false) and WriteOutRec(aVar, false)) then
+        begin
+          { a constant -- a host's of a record or class type -- has no address }
+          MakeError('', ecVariableExpected, '');
+          ReleasePrepared;
+          tmp.Free;
+          aReplace.Free;
+          Block.Free;
+          Result := False;
+          exit;
+        end;
+        TPSValueReplace(aReplace).NewValue := tmp;
       end;
-      SetLength(lPrepared, Length(lPrepared) + 1);
-      lPrepared[High(lPrepared)] := aVar;
-      BlockWriteByte(BlockInfo, cm_sp);
-      if not (WriteOutRec(tmp, false) and WriteOutRec(aVar, false)) then
-      begin
-        { a constant -- a host's of a record or class type -- has no address }
-        MakeError('', ecVariableExpected, '');
-        ReleasePrepared;
-        tmp.Free;
-        aReplace.Free;
-        Block.Free;
-        Result := False;
-        exit;
-      end;
-      TPSValueReplace(aReplace).NewValue := tmp;
-
-
-
       Block.WithList.Add(aReplace);
 
       if FParser.CurrTokenID = CSTII_do then
@@ -16877,7 +16939,8 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     end;
 
     ReleasePrepared;
-    AfterWriteOutRec(tmp);
+    if tmp <> nil then
+      AfterWriteOutRec(tmp);
     Block.Free;
     Result := True;
   end;
