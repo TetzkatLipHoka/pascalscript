@@ -1,0 +1,144 @@
+"""Write the API snapshot of every space: the target units and, for their types, the units they use.
+
+    python snapshot.py [space ...]      # all spaces when none named
+
+Writes api/<space>/<Unit>.api (a unit's interface as the reader understood it, normalized) and prints, per
+space, the units read and the declarations the reader could not read (errors) or had to guess at (notes).
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pasread  # noqa: E402
+import spaces  # noqa: E402
+
+TARGETS = ['System', 'Types', 'SysUtils', 'Classes', 'Math', 'StrUtils', 'DateUtils', 'Graphics', 'Controls',
+           'StdCtrls', 'ExtCtrls', 'Buttons', 'Forms', 'Menus', 'Grids', 'DB', 'ComObj']
+# units no target of the VCL needs on Linux, nor FPC's sources have
+DELPHI_ONLY = {'Graphics', 'Controls', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Forms', 'Menus', 'Grids'}
+
+
+def targets(sp):
+    out = []
+    for t in TARGETS:
+        if sp.family == 'fpc' and t in DELPHI_ONLY:
+            continue
+        if sp.plat == 'lx64' and t == 'ComObj':
+            continue
+        out.append(t)
+    return out
+
+
+def closure(sp, names):
+    """read names and every unit their interfaces use that the space has sources of"""
+    seen = {}
+    todo = list(names)
+    while todo:
+        n = todo.pop(0)
+        key = spaces.short(n).lower()
+        if key in seen:
+            continue
+        path = sp.find_unit(n)
+        if path is None:
+            seen[key] = None
+            continue
+        u = pasread.read_file(path, sp)
+        u.path = path
+        seen[key] = u
+        todo += u.uses
+    return {k: v for k, v in seen.items() if v is not None}
+
+
+NAME_RE = re.compile(r"'(?:[^']|'')*'|[A-Za-z_&][\w]*")
+SKIP_VIS = {'private', 'strict private'}
+
+
+def refs(node, out):
+    """the names a declaration's public face refers to (types, constants, enum members), upper case"""
+    if isinstance(node, str):
+        for m in NAME_RE.finditer(node):
+            w = m.group(0)
+            if w[0] != "'" and w.lower() not in pasread._KEYWORDS:
+                out.add(w.upper().lstrip('&'))
+        return
+    if isinstance(node, (list, tuple)):
+        for x in node:
+            refs(x, out)
+        return
+    if not isinstance(node, pasread.Node):
+        return
+    if node.get('vis') in SKIP_VIS:
+        return
+    for k, v in node.__dict__.items():
+        if k in ('name', 'line', 'kind', 'vis', 'rkind', 'hints', 'dirs', 'errors', 'log', 'read', 'write', 'stored'):
+            continue
+        refs(v, out)
+
+
+def prune(units, keep):
+    """the declarations of the units outside keep that those in keep need, transitively"""
+    index = {}
+    for key, u in units.items():
+        if key in keep:
+            continue
+        for d in u.decls:
+            if d.name:
+                index.setdefault(d.name.upper(), (key, d))
+            if d.kind == 'enum':
+                for n, _ in d.items:
+                    index.setdefault(n.upper(), (key, d))
+    todo = set()
+    for key in keep:
+        if key in units:
+            refs(units[key].decls, todo)
+    kept = set()
+    while todo:
+        n = todo.pop()
+        hit = index.get(n)
+        if hit is None or id(hit[1]) in kept:
+            continue
+        kept.add(id(hit[1]))
+        refs(hit[1], todo)
+    for key, u in units.items():
+        if key not in keep:
+            u.decls = [d for d in u.decls if id(d) in kept]
+            u.pruned = True
+    return {k: u for k, u in units.items() if k in keep or u.decls}
+
+
+def write(sp, units):
+    d = os.path.join(spaces.HERE, 'api', sp.name)
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        if f.endswith('.api'):
+            os.remove(os.path.join(d, f))
+    for key, u in sorted(units.items()):
+        src = os.path.relpath(u.path, spaces.FPC_SRC if sp.family == 'fpc' else os.path.join(spaces.DELPHI, sp.ver))
+        note = '%s %s%s' % (sp.name, src.replace('\\', '/'),
+                            '; only what the imported units use' if u.get('pruned') else '')
+        text = pasread.render_unit(u, note)
+        with open(os.path.join(d, spaces.short(u.name) + '.api'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+
+
+def main(names):
+    total = 0
+    for s in names:
+        sp = spaces.BY_NAME[s]
+        units = closure(sp, targets(sp))
+        errs = [(u.name, e) for u in units.values() for e in u.errors]
+        notes = [(u.name, e) for u in units.values() for e in u.log if not e[2].startswith('Declared(')]
+        units = prune(units, {t.lower() for t in targets(sp)})
+        write(sp, units)
+        total += len(errs)
+        print('%-12s %3d units, %4d errors, %3d notes' % (sp, len(units), len(errs), len(notes)), flush=True)
+        for un, (f, line, msg) in errs[:12]:
+            print('   E %s:%d %s' % (os.path.basename(f), line, msg))
+        for un, (f, line, msg) in notes[:6]:
+            print('   n %s:%d %s' % (os.path.basename(f), line, msg))
+    return total
+
+
+if __name__ == '__main__':
+    sys.exit(1 if main(sys.argv[1:] or [x.name for x in spaces.SPACES]) else 0)

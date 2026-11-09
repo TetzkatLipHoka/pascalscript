@@ -1,0 +1,125 @@
+"""The version spaces of the import model: one compiler, one platform, its sources.
+
+A space is what one build of a host sees: Delphi 7 ... 13.2 on Win32 and, from XE2 on, Win64; FPC 3.2.2 on
+Win32, Win64 and Linux x86_64. Each has its own predefined symbols (measured by predef.py into
+predef/<space>.txt), its CompilerVersion and the folders its units' sources are in.
+"""
+import glob
+import os
+
+DELPHI = 'C:/Delphi'
+FPC_SRC = 'C:/FPC/3.2.2/src/fpc-3.2.2'
+FPC_BIN = 'C:/FPC/3.2.2/bin/i386-Win32/fpc.exe'
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# the namespaces a unit's short name is found under (System.SysUtils is SysUtils)
+PREFIXES = ('System.Win.', 'System.', 'Winapi.', 'Vcl.', 'Data.', 'Soap.', 'Xml.', 'Web.')
+
+
+class Space:
+    def __init__(self, name, family, ver, cv, plat):
+        self.name = name          # d13.2-w64, fpc-lx64
+        self.family = family      # delphi | fpc
+        self.ver = ver            # 13.2, 3.2.2
+        self.cv = cv              # CompilerVersion (FPC: None)
+        self.plat = plat          # w32 | w64 | lx64
+        self._files = None
+
+    def __repr__(self):
+        return self.name
+
+    # --- sources
+    def roots(self):
+        if self.family == 'fpc':
+            r = FPC_SRC
+            osdir = {'w32': ['win', 'win32', 'win/wininc'], 'w64': ['win', 'win64', 'win/wininc'],
+                     'lx64': ['unix', 'linux', 'linux/x86_64']}[self.plat]
+            cpu = {'w32': 'i386', 'w64': 'x86_64', 'lx64': 'x86_64'}[self.plat]
+            dirs = ['rtl/' + d for d in osdir] + ['rtl/' + cpu, 'rtl/inc', 'rtl/objpas', 'rtl/objpas/sysutils',
+                                                   'rtl/objpas/classes', 'rtl/' + cpu.replace('i386', 'x86'),
+                                                   'packages/rtl-objpas/src/inc', 'packages/fcl-base/src',
+                                                   'packages/fcl-db/src/base', 'packages/rtl-extra/src/inc']
+            if self.plat != 'lx64':
+                dirs += ['packages/winunits-base/src', 'packages/rtl-objpas/src/win']
+            else:
+                dirs += ['packages/rtl-objpas/src/unix']
+            return [os.path.join(r, d) for d in dirs]
+        r = os.path.join(DELPHI, self.ver, 'source')
+        if self.ver == '7':
+            subs = ['RTL/Win', 'RTL/Sys', 'RTL/Common', 'VCL']
+        elif self.ver == '2009':
+            subs = ['Win32/rtl/win', 'Win32/rtl/sys', 'Win32/rtl/common', 'Win32/vcl', 'Win32/db']
+        else:
+            subs = ['rtl/win', 'rtl/sys', 'rtl/common', 'vcl', 'data']
+        return [os.path.join(r, s) for s in subs]
+
+    def files(self):
+        """short unit name (lower case) -> path; the first root wins, so a platform's folder before common."""
+        if self._files is None:
+            self._files = {}
+            for d in self.roots():
+                for f in sorted(glob.glob(os.path.join(d, '*.pas')) + glob.glob(os.path.join(d, '*.pp'))):
+                    self._files.setdefault(short(os.path.splitext(os.path.basename(f))[0]).lower(), f)
+        return self._files
+
+    def find_unit(self, name):
+        return self.files().get(short(name).lower())
+
+    def find_include(self, name, here):
+        """{$I name} from the file in folder here: that folder first, then the space's folders."""
+        cands = [name] if os.path.splitext(name)[1] else [name, name + '.inc', name + '.pp', name + '.pas']
+        for d in [here] + self.roots():
+            for c in cands:
+                p = os.path.join(d, c)
+                if os.path.isfile(p):
+                    return p
+                # FPC's includes are lower case, Delphi's sources mixed
+                if os.path.isdir(d):
+                    for e in os.listdir(d):
+                        if e.lower() == c.lower():
+                            return os.path.join(d, e)
+        return None
+
+    # --- predefined symbols, measured
+    def predef_path(self):
+        return os.path.join(HERE, 'predef', self.name + '.txt')
+
+    def predefined(self):
+        """(defined symbols, names System declares, {type: SizeOf}, {IFOPT letter: on}), all upper case, as
+        predef.py measured them"""
+        defs, decl, sizes, opts = set(), set(), {}, {}
+        for line in open(self.predef_path(), encoding='utf-8'):
+            w = line.split()
+            if not w:
+                continue
+            if w[0] == 'opt':
+                opts[w[1][0]] = w[1][1] == '+'
+            elif w[0] == 'declared':
+                decl.add(w[1])
+            elif w[0] == 'size':
+                sizes[w[1]] = int(w[2])
+            else:
+                defs.add(w[0])
+        return defs, decl, sizes, opts
+
+
+def short(name):
+    for p in PREFIXES:
+        if name.lower().startswith(p.lower()):
+            return name[len(p):]
+    return name
+
+
+def _all():
+    out = [Space('d7-w32', 'delphi', '7', 15.0, 'w32'), Space('d2009-w32', 'delphi', '2009', 20.0, 'w32')]
+    for ver, cv in [('10', 30.0), ('10.1', 31.0), ('10.2', 32.0), ('10.3', 33.0), ('10.4', 34.0),
+                    ('11.3', 35.0), ('12.3', 36.0), ('13.2', 37.0)]:
+        for plat in ('w32', 'w64'):
+            out.append(Space('d%s-%s' % (ver, plat), 'delphi', ver, cv, plat))
+    for plat in ('w32', 'w64', 'lx64'):
+        out.append(Space('fpc-' + plat, 'fpc', '3.2.2', None, plat))
+    return out
+
+
+SPACES = _all()
+BY_NAME = {s.name: s for s in SPACES}

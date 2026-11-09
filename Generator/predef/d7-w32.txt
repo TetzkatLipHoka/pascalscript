@@ -1,0 +1,25 @@
+CONDITIONALEXPRESSIONS
+MSWINDOWS
+VER150
+opt A-
+opt B-
+opt C+
+opt D+
+opt E-
+opt G+
+opt H+
+opt I+
+opt J-
+opt L+
+opt M-
+opt O+
+opt P+
+opt Q-
+opt R-
+opt T-
+opt U-
+opt V+
+opt W-
+opt X+
+opt Y+
+opt Z+
