@@ -55,7 +55,7 @@ begin
   T('record field in another case', 'type TR = record a: Integer; A: Byte; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:30');
   T('record field named as a type', 'type TR = record Integer: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.Integer := 1; RI(r.Integer);' + #10 + 'end.', '1');
   T('record field named as a keyword', 'type TR = record begin: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
-  T('record variant part', 'type TR = record case Integer of 0: (a: Integer); 1: (b: Integer); end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; RI(r.b);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
+  T('record variant part', 'type TR = record case Integer of 0: (a: Integer); 1: (b: Integer); end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; RI(r.b);' + #10 + 'end.', '1');
   T('record method', 'type TR = record procedure P; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('record compare', 'type TR = record a: Integer; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'RB(r = q);' + #10 + 'end.', 'T');
   T('record add', 'type TR = record a: Integer; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r := r + q;' + #10 + 'end.', '#C:ecTypeMismatch@4:11');
@@ -471,6 +471,94 @@ begin
   T('names value min size 4', '{$Z4}' + #10 + 'type TE = (a, b);' + #10 + '{$Z1}' + #10 + 'type TF = (c, d);' + #10 + 'var x: TE; y: TF;' + #10 + 'begin' + #10 + 'RI(SizeOf(x)); RI(SizeOf(y));' + #10 + 'end.', '4,1');
   T('names value min size 2', '{$MINENUMSIZE 2}' + #10 + 'type TE = (a, b);' + #10 + '{$MINENUMSIZE 1}' + #10 + 'var x: TE;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '2');
   T('names value min size 4 below 0', '{$Z4}' + #10 + 'type TE = (a = -1, b);' + #10 + '{$Z1}' + #10 + 'var x: TE;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
+  {$IFDEF VER150}K('Delphi 7 lays a variant part out on 4, the arms right after the tag'); {$ENDIF} T('variant after a byte', 'type TI = record b: Byte; case Integer of 0: (w: Word); 1: (d: Double) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.w := 1; RI(FirstNZ); Clear; v.r.d := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,8,14,16');
+  {$IFDEF VER150}K('Delphi 7 lays a variant part out on 4, the arms right after the tag'); {$ENDIF} T('variant of a later field', 'type TI = record b: Byte; case Integer of 0: (c: Byte; i: Int64); 1: (f: Byte) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.c := 1; RI(FirstNZ); Clear; v.r.i := 1; RI(FirstNZ); Clear; v.r.f := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '8,16,8,24');
+  {$IF defined(VER150) or defined(FPC)}K('Delphi 7 lays a variant part out on 4, the arms right after the tag; Free Pascal aligns a variant part to the fields of its nested parts too'); {$IFEND} T('variant nested', 'type TI = record a: Byte; case Integer of 0: (b: Byte; case Integer of 0: (c: Word); 1: (e: Double)); 1: (f: Byte) end;' + #10 +
+    '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 + 'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' +
+    #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 +
+    '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 + 'end;' + #10 + 'begin' + #10 +
+    'Clear; v.r.a := 1; RI(FirstNZ); Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.c := 1; RI(FirstNZ); Clear; v.r.e := 1; RI(FirstNZ); Clear; v.r.f := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,1,8,14,1,16');
+  {$IF defined(VER150) or defined(VER200)}K('Delphi 7 lays a variant part out on 4, the arms right after the tag; Delphi 2009 aligns the tag to the arms, which follow it unaligned'); {$IFEND} T('variant with a tag', 'type TI = record b: Byte; case t: Word of 0: (c: Byte); 1: (i: Integer) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.t := 1; RI(FirstNZ); Clear; v.r.c := 1; RI(FirstNZ); Clear; v.r.i := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,2,4,4,8');
+  {$IF defined(VER150) or defined(VER200)}K('Delphi 7 lays a variant part out on 4, the arms right after the tag; Delphi 2009 aligns the tag to the arms, which follow it unaligned'); {$IFEND} T('variant with a tag before a double', 'type TI = record b: Byte; case t: Byte of 0: (c: Byte); 1: (d: Double) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.t := 1; RI(FirstNZ); Clear; v.r.c := 1; RI(FirstNZ); Clear; v.r.d := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,1,8,14,16');
+  {$IF defined(VER150) or defined(VER200)}K('Delphi 7 lays a variant part out on 4, the arms right after the tag; Delphi 2009 aligns the tag to the arms, which follow it unaligned'); {$IFEND} T('variant with a tag first', 'type TI = record case t: Byte of 0: (x: Integer); 1: (y: Word) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 + 'procedure Clear;' +
+    #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 +
+    '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 + 'end;' + #10 +
+    'begin' + #10 + 'Clear; v.r.t := 1; RI(FirstNZ); Clear; v.r.x := 1; RI(FirstNZ); Clear; v.r.y := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,4,4,8');
+  {$IF defined(VER150) or defined(VER200) or defined(FPC)}K('Delphi 7 lays a variant part out on 4, the arms right after the tag; Delphi 2009 aligns the tag to the arms, which follow it unaligned; Free Pascal aligns a variant part to the fie' +
+    'lds of its nested parts too'); {$IFEND} T('variant nested with tags', 'type TI = record b: Byte; case t: Byte of 0: (c: Byte; case u: Byte of 0: (d: Double)) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' +
+    #10 + 'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' +
+    #10 + 'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 +
+    'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.t := 1; RI(FirstNZ); Clear; v.r.c := 1; RI(FirstNZ); Clear; v.r.u := 1; RI(FirstNZ); Clear; v.r.d := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,1,2,3,14,16');
+  T('variant packed', 'type TI = packed record b: Byte; case Integer of 0: (w: Word); 1: (d: Double) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.w := 1; RI(FirstNZ); Clear; v.r.d := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,1,7,9');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_14;
+begin
+{$ENDIF}
+  {$IFDEF VER150}K('Delphi 7 lays a variant part out on 4, the arms right after the tag'); {$ENDIF} T('variant small', 'type TI = record b: Byte; case Integer of 0: (b2: Byte); 1: (w: Word) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.b2 := 1; RI(FirstNZ); Clear; v.r.w := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,2,2,4');
+  {$IFDEF VER150}K('Delphi 7 lays a variant part out on 4, the arms right after the tag'); {$ENDIF} T('variant a single arm', 'type TI = record b: Byte; case Integer of 0: (c: Byte; w: Word) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.c := 1; RI(FirstNZ); Clear; v.r.w := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,2,4,6');
+  T('variant an empty arm', 'type TI = record b: Byte; case Integer of 0: (); 1: (i: Integer) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.i := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,4,8');
+  {$IFDEF VER150}K('Delphi 7 lays a variant part out on 4, the arms right after the tag'); {$ENDIF} T('variant arms of two lists', 'type TI = record b: Byte; case Integer of 0: (x, y: Word); 1: (i: Int64) end;' + #10 + '  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;' + #10 + 'var v: TV;' + #10 +
+    'procedure Clear;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 0 to 31 do' + #10 + '    v.x[i] := 0;' + #10 + 'end;' + #10 + 'function FirstNZ: Integer;' + #10 + 'var i: Integer;' + #10 +
+    'begin' + #10 + '  Result := -1;' + #10 + '  for i := 0 to 31 do' + #10 + '    if v.x[i] <> 0 then' + #10 + '    begin' + #10 + '      Result := i;' + #10 + '      Exit;' + #10 + '    end;' + #10 +
+    'end;' + #10 + 'begin' + #10 + 'Clear; v.r.b := 1; RI(FirstNZ); Clear; v.r.x := 1; RI(FirstNZ); Clear; v.r.y := 1; RI(FirstNZ); Clear; v.r.i := 1; RI(FirstNZ); RI(SizeOf(v.r));' + #10 + 'end.', '0,8,10,8,16');
+  T('variant overlay', 'type TR = record case Integer of 0: (i: Integer); 1: (b: array[0..3] of Byte) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.i := $01020304; RI(r.b[0]); RI(r.b[3]); r.b[1] := 0; RI(r.i);' + #10 +
+    'end.', '4,1,16908292');
+  T('variant of records', 'type TP = record x, y: Integer; end;' + #10 + '  TR = record case Integer of 0: (Left, Top, Right, Bottom: Integer); 1: (TopLeft, BottomRight: TP) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 +
+    'r.Left := 1; r.Top := 2; r.Right := 3; r.Bottom := 4; RI(r.TopLeft.y); RI(r.BottomRight.x); RI(SizeOf(r));' + #10 + 'end.', '2,3,16');
+  T('variant a Boolean tag', 'type TR = record case Boolean of False: (s: Single); True: (c: array[0..3] of Byte) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.s := 1; RI(r.c[3]); RI(SizeOf(r));' + #10 + 'end.', '63,4');
+  T('variant an enumeration tag', 'type TE = (ea, eb);' + #10 + '  TR = record case k: TE of ea: (a: Integer); eb: (b: Byte) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.k := eb; RI(Ord(r.k)); r.b := 7; RI(r.b); RI(SizeOf(r));' +
+    #10 + 'end.', '1,7,8');
+  T('variant a character tag', 'type TR = record case Char of ''a'': (a: Integer); ''b'': (b: Byte) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 5; RI(r.b); RI(SizeOf(r));' + #10 + 'end.', '5,4');
+  T('variant labels', 'type TR = record case Integer of 0, 1: (a: Integer); 2, 3, 4: (b: Byte); end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; RI(r.b); RI(SizeOf(r));' + #10 + 'end.', '1,4');
+  T('variant a string before it', 'type TR = record s: string; case Integer of 0: (i: Integer); 1: (b: Byte) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.s := ''ab''; r.i := 3; RS(r.s); RI(r.b);' + #10 + 'end.', 'ab,3');
+  T('variant an object', 'type TR = record case Integer of 0: (o: TObject); 1: (p: NativeInt) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.o := nil; RB(r.p = 0);' + #10 + 'end.', 'T');
+  T('variant assigned', 'type TR = record case Integer of 0: (d: Double); 1: (i: array[0..1] of Integer) end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.d := 2.5; q := r; RI(q.i[1]); RB(q.d = 2.5);' + #10 + 'end.', '1074003968,T');
+  T('variant as a parameter', 'type TR = record case Integer of 0: (i: Integer); 1: (b: Byte) end;' + #10 + 'var r: TR;' + #10 + 'procedure P(var x: TR);' + #10 + 'begin' + #10 + '  RI(x.b);' + #10 + '  x.b := 1;' + #10 + 'end;' +
+    #10 + 'begin' + #10 + 'r.i := 9; P(r); RI(r.i);' + #10 + 'end.', '9,1');
+  T('variant in an array', 'type TR = record case Integer of 0: (i: Integer); 1: (b: Byte) end;' + #10 + 'var a: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].i := 258; RI(a[1].b);' + #10 + 'end.', '2');
+  T('variant with', 'type TR = record case Integer of 0: (i: Integer); 1: (b: Byte) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin i := 260; RI(b); end;' + #10 + 'end.', '4');
+  T('variant with a string', 'type TR = record case Integer of 0: (s: string); 1: (i: Integer) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecCustomError@1:47');
+  T('variant with a Variant', 'type TR = record case Integer of 0: (v: Variant); 1: (i: Integer) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecCustomError@1:48');
+  T('variant with a dynamic array', 'type TR = record case Integer of 0: (a: array of Integer); 1: (i: Integer) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecCustomError@1:57');
+  T('variant with a pointer', 'type TR = record case Integer of 0: (p: Pointer); 1: (i: NativeInt) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'RI(SizeOf(r));' + #10 + 'end.', {$IFDEF CPUX64}'8'{$ELSE}'4'{$ENDIF});
+  T('variant with a PChar', 'type TR = record case Integer of 0: (p: PChar); 1: (i: NativeInt) end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'RI(SizeOf(r));' + #10 + 'end.', '#C:ecCustomError@1:46');
+  T('variant with a duplicate label', 'type TR = record case Integer of 0, 1: (a: Integer); 0: (b: Byte) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecCustomError@1:55');
+  T('variant with a label of another type', 'type TR = record case Integer of ''x'': (a: Integer) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:37');
+  T('variant with a field twice', 'type TR = record case Integer of 0: (a: Integer); 1: (a: Byte) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:55');
+  T('variant with a range label', 'type TR = record case Integer of 0..3: (a: Integer) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecColonExpected@1:35');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_15;
+begin
+{$ENDIF}
+  T('variant with a real tag', 'type TR = record case Double of 0: (a: Integer) end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecCustomError@1:30');
+  T('variant not last', 'type TR = record case Integer of 0: (a: Integer); b: Byte end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@1:51');
   T('names integer to enum', 'type TE = (e0, e1, e2);' + #10 + 'var e, f: TE;' + #10 + #10 + 'begin' + #10 + 'e := 1;' + #10 + 'end.', '?');
   T('names enum to integer', 'type TE = (e0, e1, e2);' + #10 + 'var e, f: TE;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + 'i := e1; RI(i);' + #10 + 'end.', '1');
   T('names other enum', 'type TE = (e0, e1, e2);' + #10 + 'var e, f: TE;' + #10 + 'type TF = (f0, f1);' + #10 + 'begin' + #10 + 'e := f0;' + #10 + 'end.', '#C:ecTypeMismatch@5:8');
@@ -492,13 +580,11 @@ begin
   T('names set before', 'type TE = set;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecOfExpected@1:14');
   T('names type twice', 'type T = Integer;' + #10 + '  T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:3');
   T('names type in another block twice', 'type T = Integer;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:6');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_14;
-begin
-{$ENDIF}
   T('names type as a variable', 'var T: Integer;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:6');
   T('names type as a constant', 'const T = 1;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:6');
+end;
+procedure GenSec_lang_type_16;
+begin
   T('names type as a routine', 'procedure T;' + #10 + 'begin' + #10 + 'end;' + #10 + 'type T = Byte;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@4:6');
   T('names variable as a type', 'type T = Byte;' + #10 + 'var T: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
   T('names constant as a type', 'type T = Byte;' + #10 + 'const T = 1;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:7');
@@ -523,13 +609,13 @@ begin
   T('names local as a host routine', 'procedure P;' + #10 + 'var' + #10 + '  RI: Integer;' + #10 + 'begin' + #10 + '  RI := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '');
   T('names local as a host constant', 'procedure P;' + #10 + 'var' + #10 + '  erCustomError: Integer;' + #10 + 'begin' + #10 + '  erCustomError := 1;' + #10 + '  RI(erCustomError);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@3:3');
   T('names local as a type', 'procedure P;' + #10 + 'var' + #10 + '  Integer: Byte;' + #10 + 'begin' + #10 + '  Integer := 1;' + #10 + '  RI(Integer);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_15;
-begin
-{$ENDIF}
   T('names label as a global', 'var x: Integer;' + #10 + 'procedure P;' + #10 + 'label' + #10 + '  x;' + #10 + 'begin' + #10 + '  goto x;' + #10 + '  x:' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@4:3');
   T('names label as a parameter', 'procedure P(x: Integer);' + #10 + 'label' + #10 + '  x;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@3:3');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_17;
+begin
+{$ENDIF}
   T('names label as a local', 'procedure P;' + #10 + 'var' + #10 + '  x: Integer;' + #10 + 'label' + #10 + '  x;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@5:3');
   T('names label as a constant', 'const x = 1;' + #10 + 'procedure P;' + #10 + 'label' + #10 + '  x;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@4:3');
   T('names label as a routine', 'procedure x;' + #10 + 'begin' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'label' + #10 + '  x;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@6:3');
@@ -553,11 +639,13 @@ begin
   T('names pred as a variable', 'var Pred: Integer;' + #10 + 'begin' + #10 + 'Pred := 1; RI(Pred);' + #10 + 'end.', '1');
   T('names assigned as a variable', 'var Assigned: Integer;' + #10 + 'begin' + #10 + 'Assigned := 1; RI(Assigned);' + #10 + 'end.', '1');
   T('names succ as a function', 'function Succ(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x + 10;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(Succ(1));' + #10 + 'end.', '11');
-end;
-procedure GenSec_lang_type_16;
-begin
   T('names pred as a local', 'procedure P;' + #10 + 'var' + #10 + '  Pred: Integer;' + #10 + 'begin' + #10 + '  Pred := 1;' + #10 + '  RI(Pred);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '1');
   T('names assigned as a parameter', 'procedure P(Assigned: Integer);' + #10 + 'begin' + #10 + '  RI(Assigned);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(1);' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_18;
+begin
+{$ENDIF}
   T('names raise as a variable', 'var Raise: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '1');
   T('names ord as a variable', 'var Ord: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('names chr as a variable', 'var Chr: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
@@ -578,16 +666,16 @@ begin
   T('reserved begin as a variable', 'var begin: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved begin as a field', 'type TR = record begin: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved case as a variable', 'var case: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
-  T('reserved case as a field', 'type TR = record case: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
+  T('reserved case as a field', 'type TR = record case: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:22');
   T('reserved chr as a variable', 'var chr: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved chr as a field', 'type TR = record chr: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_17;
-begin
-{$ENDIF}
   T('reserved const as a variable', 'var const: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved const as a field', 'type TR = record const: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_19;
+begin
+{$ENDIF}
   T('reserved div as a variable', 'var div: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved div as a field', 'type TR = record div: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved do as a variable', 'var do: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
@@ -611,13 +699,11 @@ begin
   T('reserved finally as a variable', 'var finally: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved finally as a field', 'type TR = record finally: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved for as a variable', 'var for: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_18;
-begin
-{$ENDIF}
   T('reserved for as a field', 'type TR = record for: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved forward as a variable', 'var forward: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
+end;
+procedure GenSec_lang_type_20;
+begin
   T('reserved forward as a field', 'type TR = record forward: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved function as a variable', 'var function: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved function as a field', 'type TR = record function: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
@@ -641,13 +727,13 @@ begin
   T('reserved mod as a field', 'type TR = record mod: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved nil as a variable', 'var nil: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved nil as a field', 'type TR = record nil: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_19;
-begin
-{$ENDIF}
   T('reserved not as a variable', 'var not: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved not as a field', 'type TR = record not: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_21;
+begin
+{$ENDIF}
   T('reserved of as a variable', 'var of: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved of as a field', 'type TR = record of: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved or as a variable', 'var or: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
@@ -671,11 +757,13 @@ begin
   T('reserved shr as a variable', 'var shr: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved shr as a field', 'type TR = record shr: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved then as a variable', 'var then: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
-end;
-procedure GenSec_lang_type_20;
-begin
   T('reserved then as a field', 'type TR = record then: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved to as a variable', 'var to: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_22;
+begin
+{$ENDIF}
   T('reserved to as a field', 'type TR = record to: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('reserved try as a variable', 'var try: Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('reserved try as a field', 'type TR = record try: Integer; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
@@ -699,13 +787,13 @@ begin
   T('word abstract as a variable', 'var abstract: Integer;' + #10 + 'begin' + #10 + 'abstract := 1; RI(abstract);' + #10 + 'end.', '1');
   T('word assembler as a variable', 'var assembler: Integer;' + #10 + 'begin' + #10 + 'assembler := 1; RI(assembler);' + #10 + 'end.', '1');
   T('word at as a variable', 'var at: Integer;' + #10 + 'begin' + #10 + 'at := 1; RI(at);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_21;
-begin
-{$ENDIF}
   T('word automated as a variable', 'var automated: Integer;' + #10 + 'begin' + #10 + 'automated := 1; RI(automated);' + #10 + 'end.', '1');
   T('word cdecl as a variable', 'var cdecl: Integer;' + #10 + 'begin' + #10 + 'cdecl := 1; RI(cdecl);' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_23;
+begin
+{$ENDIF}
   T('word class as a variable', 'var class: Integer;' + #10 + 'begin' + #10 + 'class := 1; RI(class);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('word constructor as a variable', 'var constructor: Integer;' + #10 + 'begin' + #10 + 'constructor := 1; RI(constructor);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
   T('word contains as a variable', 'var contains: Integer;' + #10 + 'begin' + #10 + 'contains := 1; RI(contains);' + #10 + 'end.', '1');
@@ -729,13 +817,11 @@ begin
   T('word name as a variable', 'var name: Integer;' + #10 + 'begin' + #10 + 'name := 1; RI(name);' + #10 + 'end.', '1');
   T('word near as a variable', 'var near: Integer;' + #10 + 'begin' + #10 + 'near := 1; RI(near);' + #10 + 'end.', '1');
   T('word nodefault as a variable', 'var nodefault: Integer;' + #10 + 'begin' + #10 + 'nodefault := 1; RI(nodefault);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_22;
-begin
-{$ENDIF}
   T('word object as a variable', 'var object: Integer;' + #10 + 'begin' + #10 + 'object := 1; RI(object);' + #10 + 'end.', '1');
   T('word on as a variable', 'var on: Integer;' + #10 + 'begin' + #10 + 'on := 1; RI(on);' + #10 + 'end.', '1');
+end;
+procedure GenSec_lang_type_24;
+begin
   T('word operator as a variable', 'var operator: Integer;' + #10 + 'begin' + #10 + 'operator := 1; RI(operator);' + #10 + 'end.', '1');
   T('word overload as a variable', 'var overload: Integer;' + #10 + 'begin' + #10 + 'overload := 1; RI(overload);' + #10 + 'end.', '1');
   T('word override as a variable', 'var override: Integer;' + #10 + 'begin' + #10 + 'override := 1; RI(override);' + #10 + 'end.', '#C:ecIdentifierExpected@1:5');
@@ -759,13 +845,13 @@ begin
   T('word sealed as a variable', 'var sealed: Integer;' + #10 + 'begin' + #10 + 'sealed := 1; RI(sealed);' + #10 + 'end.', '1');
   T('word static as a variable', 'var static: Integer;' + #10 + 'begin' + #10 + 'static := 1; RI(static);' + #10 + 'end.', '1');
   T('word stdcall as a variable', 'var stdcall: Integer;' + #10 + 'begin' + #10 + 'stdcall := 1; RI(stdcall);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_23;
-begin
-{$ENDIF}
   T('word stored as a variable', 'var stored: Integer;' + #10 + 'begin' + #10 + 'stored := 1; RI(stored);' + #10 + 'end.', '1');
   T('word strict as a variable', 'var strict: Integer;' + #10 + 'begin' + #10 + 'strict := 1; RI(strict);' + #10 + 'end.', '1');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_25;
+begin
+{$ENDIF}
   T('word threadvar as a variable', 'var threadvar: Integer;' + #10 + 'begin' + #10 + 'threadvar := 1; RI(threadvar);' + #10 + 'end.', '1');
   T('word unsafe as a variable', 'var unsafe: Integer;' + #10 + 'begin' + #10 + 'unsafe := 1; RI(unsafe);' + #10 + 'end.', '1');
   T('word varargs as a variable', 'var varargs: Integer;' + #10 + 'begin' + #10 + 'varargs := 1; RI(varargs);' + #10 + 'end.', '1');
@@ -789,11 +875,13 @@ begin
   T('class compare base and derived', 'var o: TObject; s: TStringList;' + #10 + 'begin' + #10 + 's := TStringList.Create; o := s; RB(o = s); RB(s = o); s.Free;' + #10 + 'end.', 'T,T');
   T('class assigned', 'var o: TObject;' + #10 + 'begin' + #10 + 'RB(Assigned(o)); o := TObject.Create; RB(Assigned(o)); o.Free;' + #10 + 'end.', 'F,T');
   T('class nil assigned', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o.Free; o := nil; RB(Assigned(o));' + #10 + 'end.', 'F');
-end;
-procedure GenSec_lang_type_24;
-begin
   T('class nil argument', 'procedure P(x: TObject);' + #10 + 'begin' + #10 + '  RB(x = nil);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(nil);' + #10 + 'end.', 'T');
   T('class nil to a var argument', 'procedure P(var x: TObject);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(nil);' + #10 + 'end.', '#C:ecVariableExpected@5:6');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_26;
+begin
+{$ENDIF}
   T('class derived to a base parameter', 'var s: TStringList;' + #10 + 'procedure P(x: TObject);' + #10 + 'begin' + #10 + '  RB(x is TStringList);' + #10 + 'end;' + #10 + 'begin' + #10 + 's := TStringList.Create; P(s); s.Free;' + #10 + 'end.', 'T');
   T('class base to a derived parameter', 'var o: TObject;' + #10 + 'procedure P(x: TStringList);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'o := nil; P(o);' + #10 + 'end.', '#C:ecTypeMismatch@6:15');
   T('class derived to a base var', 'var s: TStringList;' + #10 + 'procedure P(var x: TObject);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 's := TStringList.Create; P(s); s.Free;' + #10 + 'end.', '#C:ecTypeMismatch@6:30');
@@ -818,13 +906,13 @@ begin
   T('class an index on a class without a default', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; o[0];' + #10 + 'end.', '#C:ecPeriodExpected@3:12');
   T('class class name as a value', 'begin' + #10 + 'RI(TObject);' + #10 + 'end.', '#C:ecTypeMismatch@2:12');
   T('class class name then nothing', 'begin' + #10 + 'TObject;' + #10 + 'end.', '#C:ecVariableExpected@2:8');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_25;
-begin
-{$ENDIF}
   T('class class name then a period and nothing', 'begin' + #10 + 'TObject.;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:9');
   T('class a type with a period', 'begin' + #10 + 'Integer.Create;' + #10 + 'end.', '#C:ecClassTypeExpected@2:8');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_27;
+begin
+{$ENDIF}
   T('class is with a variable right', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; RB(o is o);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('class is with a non-class right', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := nil; RB(o is Integer);' + #10 + 'end.', '#R:ErTypeMismatch');
   T('class is with a non-class left', 'begin' + #10 + 'RB(1 is TObject);' + #10 + 'end.', '#C:ecTypeMismatch@2:16');
@@ -850,13 +938,11 @@ begin
   T('class an out parameter object', 'var o: TStringList;' + #10 + 'procedure P(out x: TStringList);' + #10 + 'begin' + #10 + '  x := TStringList.Create;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(o); RI(o.Count); o.Free;' + #10 + 'end.', '0');
   T('class a result object in with', 'function F: TStringList;' + #10 + 'begin' + #10 + '  Result := TStringList.Create;' + #10 + 'end;' + #10 + 'begin' + #10 + 'with F do begin Add(''a''); RI(Count); Free; end;' + #10 + 'end.', '1');
   T('interface nil', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_26;
-begin
-{$ENDIF}
   T('interface assigned', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'RB(Assigned(i));' + #10 + 'end.', 'F');
   T('interface compare two', 'var i, j: IUnknown;' + #10 + 'begin' + #10 + 'RB(i = j);' + #10 + 'end.', 'T');
+end;
+procedure GenSec_lang_type_28;
+begin
   T('interface declared', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure Bar; stdcall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
   T('interface method types', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; function B: Integer; stdcall; procedure C(x: Integer; var y: string; const z: Dou' +
     'ble; out w: Byte); cdecl; function D(a, b: Integer): string; pascal; procedure E; register; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
@@ -890,14 +976,14 @@ begin
   T('interface integer to it', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'i := 1;' + #10 + 'end.', '#C:ecTypeMismatch@3:7');
   T('interface it to integer', 'var i: IUnknown; x: Integer;' + #10 + 'begin' + #10 + 'x := i;' + #10 + 'end.', '#C:ecTypeMismatch@3:7');
   T('interface unknown method', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'i.Nothing;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:3');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_type_27;
-begin
-{$ENDIF}
   T('interface no member', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'i.;' + #10 + 'end.', '#C:ecIdentifierExpected@3:3');
   T('interface method with a wrong argument', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure Bar(x: Integer); stdcall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'try i.Bar(''a''); except end;' +
     #10 + 'end.', '#C:ecTypeMismatch@4:15');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_type_29;
+begin
+{$ENDIF}
   T('interface method without an argument', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure Bar(x: Integer); stdcall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 + 'try i.Bar; except end;' + #10 +
     'end.', '#C:ecInvalidnumberOfParameters@4:10');
   T('interface with on an interface', 'var i: IUnknown;' + #10 + 'begin' + #10 + 'with i do RI(1);' + #10 + 'end.', '#C:ecClassTypeExpected@3:8');
@@ -949,4 +1035,6 @@ begin
   {$IFNDEF MEGA_MERGE}GenSec_lang_type_25;{$ENDIF}
   {$IFNDEF MEGA_MERGE}GenSec_lang_type_26;{$ENDIF}
   {$IFNDEF MEGA_MERGE}GenSec_lang_type_27;{$ENDIF}
+  GenSec_lang_type_28;
+  {$IFNDEF MEGA_MERGE}GenSec_lang_type_29;{$ENDIF}
 end;

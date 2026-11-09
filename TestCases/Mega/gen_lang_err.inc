@@ -176,7 +176,7 @@ begin
   T('IdentifierExpected: type R = record a: Integer; 1: Integer; end;', 'type R = record a: Integer; 1: Integer; end;', '#C:ecIdentifierExpected@1:29');
   T('IdentifierExpected: type R = record a, 1: Integer; end;', 'type R = record a, 1: Integer; end;', '#C:ecIdentifierExpected@1:20');
   T('IdentifierExpected: type R = record a, : Integer; end;', 'type R = record a, : Integer; end;', '#C:ecIdentifierExpected@1:20');
-  T('IdentifierExpected: type R = record case Integer of end;', 'type R = record case Integer of end;', '#C:ecIdentifierExpected@1:17');
+  T('IdentifierExpected: type R = record case Integer of end;', 'type R = record case Integer of end;', '#C:ecIdentifierExpected@1:33');
   T('DuplicateIdentifier: type R = record a, a: Integer; end;', 'type R = record a, a: Integer; end;', '#C:ecDuplicateIdentifier@1:20');
   T('DuplicateIdentifier: type R = record a: Integer; a: Integer; end;', 'type R = record a: Integer; a: Integer; end;', '#C:ecDuplicateIdentifier@1:29');
   T('DuplicateIdentifier: type R = record a: Integer; b, a: Integer; end;', 'type R = record a: Integer; b, a: Integer; end;', '#C:ecDuplicateIdentifier@1:32');

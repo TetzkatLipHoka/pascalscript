@@ -229,7 +229,6 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `record function result dynamic element`: `RI(F.d[0]);`: #C:ecSemicolonExpected@8:7
 - `record empty`: `RI(1);`: #C:ecIdentifierExpected@1:18
 - `record last field without semicolon`: `r.a := 1; RI(r.a);`: #C:ecSemicolonExpected@1:29
-- `record variant part`: `r.a := 1; RI(r.b);`: #C:ecIdentifierExpected@1:18
 - `record const with a record value`: `RI(C.a);`: #C:ecIsExpected@2:8
 - `record typed constant`: `RI(C);`: #C:ecIsExpected@1:8
 - `record pointer type`: `RI(1);`: #C:ecIdentifierExpected@1:11
@@ -260,6 +259,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `names type hides a host type`: `x := 1; RI(x);`: #C:ecDuplicateIdentifier@1:6
 - `names value from Ord in an expression`: `RI(Ord(xB));`: #C:ecSyntaxError@1:25
 - `names value in a set from 8`: `RI(1);`: #C:ecTypeMismatch@2:15
+- `variant with a PChar`: `RI(SizeOf(r));`: #C:ecCustomError@1:46
 - `names member as a type`: `RI(1);`: #C:ecDuplicateIdentifier@1:12
 - `names local as its routine`: `P;`: #C:ecDuplicateIdentifier@3:3
 - `names local as another routine`: `P;`: #C:ecDuplicateIdentifier@6:3

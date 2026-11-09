@@ -395,6 +395,82 @@ for name, body, decl in [
 ]:
     add(A('names value ' + name, body, decl))
 
+# variant records, measured with Delphi 13.2 and 12.3, 10 to 10.3, 2009 and 7 and FPC 3.2.2: Delphi from 10 on puts the
+# tag on its own alignment and the arms after it on the largest alignment of their own fields; 2009 that alignment
+# for the tag, the arms right after it; 7 the part on 4; FPC counts the fields of nested parts too. The run time
+# lays a record out as its own compiler does, which a host's records need: those compilers differ here, known
+VWHERE = ('  TV = record case Integer of 0: (r: TI); 1: (x: array[0..31] of Byte) end;\nvar v: TV;\n'
+          'procedure Clear;\nvar i: Integer;\nbegin\n  for i := 0 to 31 do\n    v.x[i] := 0;\nend;\n'
+          'function FirstNZ: Integer;\nvar i: Integer;\nbegin\n  Result := -1;\n  for i := 0 to 31 do\n'
+          '    if v.x[i] <> 0 then\n    begin\n      Result := i;\n      Exit;\n    end;\nend;')
+# a test's variables are Delphi's locals, not cleared: Clear clears the bytes through TV's other arm
+VD7 = 'Delphi 7 lays a variant part out on 4, the arms right after the tag'
+V2009 = 'Delphi 2009 aligns the tag to the arms, which follow it unaligned'
+VFPC = 'Free Pascal aligns a variant part to the fields of its nested parts too'
+for name, ti, fields, kif in [
+    ('after a byte', 'record b: Byte; case Integer of 0: (w: Word); 1: (d: Double) end', 'b w d', 'VER150'),
+    ('of a later field', 'record b: Byte; case Integer of 0: (c: Byte; i: Int64); 1: (f: Byte) end', 'c i f', 'VER150'),
+    ('nested', 'record a: Byte; case Integer of 0: (b: Byte; case Integer of 0: (c: Word); 1: (e: Double)); 1: (f: Byte) end',
+     'a b c e f', 'defined(VER150) or defined(FPC)'),
+    ('with a tag', 'record b: Byte; case t: Word of 0: (c: Byte); 1: (i: Integer) end', 'b t c i', 'defined(VER150) or defined(VER200)'),
+    ('with a tag before a double', 'record b: Byte; case t: Byte of 0: (c: Byte); 1: (d: Double) end', 'b t c d',
+     'defined(VER150) or defined(VER200)'),
+    ('with a tag first', 'record case t: Byte of 0: (x: Integer); 1: (y: Word) end', 't x y', 'defined(VER150) or defined(VER200)'),
+    ('nested with tags', 'record b: Byte; case t: Byte of 0: (c: Byte; case u: Byte of 0: (d: Double)) end', 'b t c u d',
+     'defined(VER150) or defined(VER200) or defined(FPC)'),
+    ('packed', 'packed record b: Byte; case Integer of 0: (w: Word); 1: (d: Double) end', 'b w d', None),
+    ('small', 'record b: Byte; case Integer of 0: (b2: Byte); 1: (w: Word) end', 'b b2 w', 'VER150'),
+    ('a single arm', 'record b: Byte; case Integer of 0: (c: Byte; w: Word) end', 'b c w', 'VER150'),
+    ('an empty arm', 'record b: Byte; case Integer of 0: (); 1: (i: Integer) end', 'b i', None),
+    ('arms of two lists', 'record b: Byte; case Integer of 0: (x, y: Word); 1: (i: Int64) end', 'b x y i', 'VER150'),
+]:
+    body = ''.join(f'Clear; v.r.{f} := 1; RI(FirstNZ); ' for f in fields.split()) + 'RI(SizeOf(v.r));'
+    t = A('variant ' + name, body, f'type TI = {ti};\n' + VWHERE,
+          known=None if kif is None else '; '.join(w for d, w in (('VER150', VD7), ('VER200', V2009), ('FPC', VFPC)) if d in kif))
+    if kif:
+        t.known_if = kif
+    add(t)
+
+TP = 'type TP = record x, y: Integer; end;\n'
+for name, body, decl in [
+    ('overlay', 'r.i := $01020304; RI(r.b[0]); RI(r.b[3]); r.b[1] := 0; RI(r.i);',
+     'type TR = record case Integer of 0: (i: Integer); 1: (b: array[0..3] of Byte) end;\nvar r: TR;'),
+    ('of records', 'r.Left := 1; r.Top := 2; r.Right := 3; r.Bottom := 4; RI(r.TopLeft.y); RI(r.BottomRight.x); RI(SizeOf(r));',
+     TP + '  TR = record case Integer of 0: (Left, Top, Right, Bottom: Integer); 1: (TopLeft, BottomRight: TP) end;\nvar r: TR;'),
+    ('a Boolean tag', 'r.s := 1; RI(r.c[3]); RI(SizeOf(r));',
+     'type TR = record case Boolean of False: (s: Single); True: (c: array[0..3] of Byte) end;\nvar r: TR;'),
+    ('an enumeration tag', 'r.k := eb; RI(Ord(r.k)); r.b := 7; RI(r.b); RI(SizeOf(r));',
+     'type TE = (ea, eb);\n  TR = record case k: TE of ea: (a: Integer); eb: (b: Byte) end;\nvar r: TR;'),
+    ('a character tag', "r.a := 5; RI(r.b); RI(SizeOf(r));",
+     "type TR = record case Char of 'a': (a: Integer); 'b': (b: Byte) end;\nvar r: TR;"),
+    ('labels', 'r.a := 1; RI(r.b); RI(SizeOf(r));',
+     'type TR = record case Integer of 0, 1: (a: Integer); 2, 3, 4: (b: Byte); end;\nvar r: TR;'),
+    ('a string before it', "r.s := 'ab'; r.i := 3; RS(r.s); RI(r.b);",
+     'type TR = record s: string; case Integer of 0: (i: Integer); 1: (b: Byte) end;\nvar r: TR;'),
+    ('an object', 'r.o := nil; RB(r.p = 0);',
+     'type TR = record case Integer of 0: (o: TObject); 1: (p: NativeInt) end;\nvar r: TR;'),
+    ('assigned', 'r.d := 2.5; q := r; RI(q.i[1]); RB(q.d = 2.5);',
+     'type TR = record case Integer of 0: (d: Double); 1: (i: array[0..1] of Integer) end;\nvar r, q: TR;'),
+    ('as a parameter', 'r.i := 9; P(r); RI(r.i);',
+     'type TR = record case Integer of 0: (i: Integer); 1: (b: Byte) end;\nvar r: TR;\nprocedure P(var x: TR);\nbegin\n  RI(x.b);\n  x.b := 1;\nend;'),
+    ('in an array', 'SetLength(a, 2); a[1].i := 258; RI(a[1].b);',
+     'type TR = record case Integer of 0: (i: Integer); 1: (b: Byte) end;\nvar a: array of TR;'),
+    ('with', 'with r do begin i := 260; RI(b); end;',
+     'type TR = record case Integer of 0: (i: Integer); 1: (b: Byte) end;\nvar r: TR;'),
+    ('with a string', 'RI(1);', 'type TR = record case Integer of 0: (s: string); 1: (i: Integer) end;'),
+    ('with a Variant', 'RI(1);', 'type TR = record case Integer of 0: (v: Variant); 1: (i: Integer) end;'),
+    ('with a dynamic array', 'RI(1);', 'type TR = record case Integer of 0: (a: array of Integer); 1: (i: Integer) end;'),
+    ('with a pointer', 'RI(SizeOf(r));', 'type TR = record case Integer of 0: (p: Pointer); 1: (i: NativeInt) end;\nvar r: TR;'),
+    ('with a PChar', 'RI(SizeOf(r));', 'type TR = record case Integer of 0: (p: PChar); 1: (i: NativeInt) end;\nvar r: TR;'),
+    ('with a duplicate label', 'RI(1);', 'type TR = record case Integer of 0, 1: (a: Integer); 0: (b: Byte) end;'),
+    ('with a label of another type', 'RI(1);', "type TR = record case Integer of 'x': (a: Integer) end;"),
+    ('with a field twice', 'RI(1);', 'type TR = record case Integer of 0: (a: Integer); 1: (a: Byte) end;'),
+    ('with a range label', 'RI(1);', 'type TR = record case Integer of 0..3: (a: Integer) end;'),
+    ('with a real tag', 'RI(1);', 'type TR = record case Double of 0: (a: Integer) end;'),
+    ('not last', 'RI(1);', 'type TR = record case Integer of 0: (a: Integer); b: Byte end;'),
+]:
+    add(A('variant ' + name, body, decl))
+
 for name, body, decl, *k in [
     ('integer to enum', 'e := 1;', E3),
     ('enum to integer', 'i := e1; RI(i);', E3 + 'var i: Integer;'),

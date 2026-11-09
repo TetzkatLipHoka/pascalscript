@@ -248,7 +248,16 @@ type
     FFieldTypes: TPSList;
     FRealFieldOffsets: TPSList;
     FAlign: Cardinal;
+    FVariants: array of Longint;
+    FUnionFirst: Longint;
+    FUnionStart, FUnionEnd: Cardinal;
   public
+
+    { of a variant record: the first field of its variant part's arms, the fields after the tag, and the
+      bytes the arms take; -1 for any other record. The arms hold nothing to finalize: a copy moves them }
+    property UnionFirst: Longint read FUnionFirst;
+    property UnionStart: Cardinal read FUnionStart;
+    property UnionEnd: Cardinal read FUnionEnd;
 
     property FieldTypes: TPSList read FFieldTypes;
 
@@ -2808,11 +2817,65 @@ end;
 { TPSTypeRec_Record }
 
 procedure TPSTypeRec_Record.CalcSize;
+var
+  i: Longint;
+  lEnd: Cardinal;
 begin
   inherited;
-  FrealSize := TPSTypeRec(FFieldTypes[FFieldTypes.Count-1]).RealSize +
-    IPointer(RealFieldOffsets[RealFieldOffsets.Count -1]);
+  { the end of the field that ends last: of a variant record it need not be the last field }
+  FrealSize := 0;
+  for i := 0 to FFieldTypes.Count - 1 do
+  begin
+    lEnd := TPSTypeRec(FFieldTypes[i]).RealSize + Cardinal(IPointer(RealFieldOffsets[i]));
+    if lEnd > FrealSize then
+      FrealSize := lEnd;
+  end;
   FrealSize := (FrealSize + FAlign - 1) div FAlign * FAlign;
+end;
+
+type
+  { how the compiler of this unit lays out a variant part, told by the two records below (Delphi 13.2, 12.3,
+    10 to 10.3, 2009 and 7, FPC 3.2.2 measured): vrModern, Delphi from 10 on, the tag on its own alignment
+    and the arms after it on the largest alignment of their own fields; vr2009 that alignment for the tag, or
+    for the arms where there is none, and the arms right after the tag, each field on its own; vrD7 the part
+    on 4 and the arms right after the tag; vrFpc as vrModern, the fields of the arms' parts counted too }
+  TPSVariantRule = (vrUnknown, vrModern, vr2009, vrD7, vrFpc);
+  TPSVariantProbe1 = record
+    a: Byte;
+    case Integer of
+      0: (b: Byte; case Integer of 0: (c: Word); 1: (e: Double));
+      1: (f: Byte);
+  end;
+  TPSVariantProbe2 = record
+    b: Byte;
+    case t: Byte of
+      0: (c: Byte);
+      1: (d: Double);
+  end;
+
+var
+  GVariantRule: TPSVariantRule = vrUnknown;
+
+function PSVariantRule: TPSVariantRule;
+var
+  p1: TPSVariantProbe1;
+  p2: TPSVariantProbe2;
+  b, t: IPointer;
+begin
+  if GVariantRule = vrUnknown then
+  begin
+    b := IPointer(@p1.b) - IPointer(@p1);
+    t := IPointer(@p2.t) - IPointer(@p2);
+    if (b = 1) and (t = 1) then
+      GVariantRule := vrModern
+    else if (b = 1) and (t = 8) then
+      GVariantRule := vr2009
+    else if (b = 4) and (t = 4) then
+      GVariantRule := vrD7
+    else if (b = 8) and (t = 1) then
+      GVariantRule := vrFpc;
+  end;
+  Result := GVariantRule;
 end;
 
 { The alignment the compiler that built this unit gives a field of each type
@@ -2876,6 +2939,7 @@ begin
   inherited Create(Owner);
   FAlign := 1;
   FRealFieldOffsets := TPSList.Create;
+  FUnionFirst := -1;
   FFieldTypes := TPSList.Create;
 end;
 
@@ -3499,6 +3563,14 @@ begin
     btRecord:
       for i := 0 to TPSTypeRec_Record(aType).FieldTypes.Count - 1 do
       begin
+        { a variant part's arms, which hold nothing the script owns differently: by Move (CopyRecordContents) }
+        if i = TPSTypeRec_Record(aType).UnionFirst then
+        begin
+          Move(Pointer(IPointer(Src) + TPSTypeRec_Record(aType).UnionStart)^,
+            Pointer(IPointer(Dest) + TPSTypeRec_Record(aType).UnionStart)^,
+            TPSTypeRec_Record(aType).UnionEnd - TPSTypeRec_Record(aType).UnionStart);
+          Break;
+        end;
         Result := PSCopyFromNative(Pointer(IPointer(Dest) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])),
           Pointer(IPointer(Src) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])),
           TPSTypeRec_Record(aType).FieldTypes[i]);
@@ -4055,6 +4127,176 @@ var
       end;
       Result := (offs + Dta.FAlign - 1) div Dta.FAlign * Dta.FAlign <= High(Longint);
     end;
+
+    { the offsets of a variant record's fields, laid out as the compiler of this unit lays one out
+      (PSVariantRule); Dta.FVariants is its structure (TPSRecordType.Variants of the compiler). False for a
+      structure that does not fit the fields, a compiler whose rule is unknown or a record past a Longint }
+    function resolveVariant(Dta: TPSTypeRec_Record; aPacked: Boolean): Boolean;
+    var
+      lRule: TPSVariantRule;
+      lPos, lField, lDepth: Longint;
+      offs: Int64;
+
+      function Get(aAt: Longint; out aValue: Longint): Boolean;
+      begin
+        Result := (aAt >= 0) and (aAt < Length(Dta.FVariants)) and (Dta.FVariants[aAt] >= 0);
+        if Result then
+          aValue := Dta.FVariants[aAt];
+      end;
+
+      function FieldAlign(aField: Longint): Cardinal;
+      begin
+        if aPacked then
+          Result := 1
+        else
+          Result := PSFieldAlign(TPSTypeRec(Dta.FieldTypes[aField]));
+      end;
+
+      function AlignUp(aOffs: Int64; aAlign: Cardinal): Int64;
+      begin
+        Result := (aOffs + aAlign - 1) div aAlign * aAlign;
+      end;
+
+      { the largest alignment of the field list at aAt (its own fields, with aAll those of its parts too);
+        aAt and aField go past it }
+      function Measure(var aAt, aField: Longint; aAll: Boolean; var aAlign: Cardinal): Boolean;
+      var
+        n, lPart, lTag, lArms, i: Longint;
+        lInner: Cardinal;
+      begin
+        Result := False;
+        if not (Get(aAt, n) and Get(aAt + 1, lPart)) or (aField + n > Dta.FieldTypes.Count) then
+          Exit;
+        Inc(aAt, 2);
+        for i := 0 to n - 1 do
+        begin
+          if FieldAlign(aField) > aAlign then
+            aAlign := FieldAlign(aField);
+          Inc(aField);
+        end;
+        if lPart <> 0 then
+        begin
+          if not (Get(aAt, lTag) and Get(aAt + 1, lArms)) or (aField + lTag > Dta.FieldTypes.Count) then
+            Exit;
+          Inc(aAt, 2);
+          lInner := 1;
+          if (lTag <> 0) and (FieldAlign(aField) > lInner) then
+            lInner := FieldAlign(aField);
+          Inc(aField, lTag);
+          for i := 1 to lArms do
+            if not Measure(aAt, aField, aAll, lInner) then
+              Exit;
+          if aAll and (lInner > aAlign) then
+            aAlign := lInner;
+        end;
+        Result := True;
+      end;
+
+      procedure Place(var aOffs: Int64);
+      begin
+        if FieldAlign(lField) > Dta.FAlign then
+          Dta.FAlign := FieldAlign(lField);
+        aOffs := AlignUp(aOffs, FieldAlign(lField));
+        Dta.RealFieldOffsets.Add(Pointer(IPointer(aOffs)));
+        aOffs := aOffs + TPSTypeRec(Dta.FieldTypes[lField]).RealSize;
+        Inc(lField);
+      end;
+
+      function Layout(var aOffs: Int64): Boolean;
+      var
+        n, lPart, lTag, lArms, i, lAt, lAtField: Longint;
+        lU, lTagAlign: Cardinal;
+        lStart, lEnd, o: Int64;
+      begin
+        Result := False;
+        Inc(lDepth);
+        if lDepth > 64 then
+          Exit;
+        if not (Get(lPos, n) and Get(lPos + 1, lPart)) or (lField + n > Dta.FieldTypes.Count) then
+          Exit;
+        Inc(lPos, 2);
+        for i := 1 to n do
+          Place(aOffs);
+        if lPart <> 0 then
+        begin
+          if not (Get(lPos, lTag) and Get(lPos + 1, lArms)) or (lTag > 1) or (lField + lTag > Dta.FieldTypes.Count) then
+            Exit;
+          Inc(lPos, 2);
+          { the alignment of the arms: the largest of their own fields, with Free Pascal of their parts' too }
+          lAt := lPos;
+          lAtField := lField + lTag;
+          lU := 1;
+          for i := 1 to lArms do
+            if not Measure(lAt, lAtField, lRule = vrFpc, lU) then
+              Exit;
+          lTagAlign := 1;
+          if lTag <> 0 then
+            lTagAlign := FieldAlign(lField);
+          case lRule of
+            vrModern, vrFpc:
+              begin
+                if lTag <> 0 then
+                  Place(aOffs);
+                aOffs := AlignUp(aOffs, lU);
+              end;
+            vr2009:
+              begin
+                if lTagAlign > lU then
+                  lU := lTagAlign;
+                aOffs := AlignUp(aOffs, lU);
+                if lTag <> 0 then
+                  Place(aOffs);
+              end;
+            vrD7:
+              begin
+                if not aPacked then
+                  aOffs := AlignUp(aOffs, 4);
+                if lTag <> 0 then
+                  Place(aOffs);
+              end;
+          else
+            Exit;
+          end;
+          lStart := aOffs;
+          lEnd := aOffs;
+          if lDepth = 1 then
+            Dta.FUnionFirst := lField;
+          for i := 1 to lArms do
+          begin
+            o := lStart;
+            if not Layout(o) then
+              Exit;
+            if o > lEnd then
+              lEnd := o;
+          end;
+          aOffs := lEnd;
+          if lDepth = 1 then
+          begin
+            Dta.FUnionStart := Cardinal(lStart);
+            Dta.FUnionEnd := Cardinal(lEnd);
+            if Dta.FUnionFirst >= lField then
+              Dta.FUnionFirst := -1; { its arms have no field }
+          end;
+        end;
+        Dec(lDepth);
+        Result := True;
+      end;
+
+    begin
+      Result := False;
+      lRule := PSVariantRule;
+      if lRule = vrUnknown then
+        Exit;
+      Dta.FAlign := 1;
+      lPos := 0;
+      lField := 0;
+      lDepth := 0;
+      offs := 0;
+      if not Layout(offs) or (lPos <> Length(Dta.FVariants)) or (lField <> Dta.FieldTypes.Count) then
+        Exit;
+      Result := (offs + Dta.FAlign - 1) div Dta.FAlign * Dta.FAlign <= High(Longint);
+    end;
+
   begin
     LoadTypes := True;
     for l := 0 to HDR.TypeCount - 1 do begin
@@ -4254,7 +4496,8 @@ var
               TPSTypeRec_Record(curR).FFieldTypes.Add(FTypes[l2]);
               Dec(D);
             end;
-            { since build 24 the layout: 0 aligned, 1 packed }
+            { since build 24 the layout: 0 aligned, 1 packed, 2 and 3 a variant record so, the structure of
+              its variant parts after }
             d := 1;
             if (HDR.PSBuildNo >= 24) and not Read(d, 4) then
             begin
@@ -4263,7 +4506,26 @@ var
               LoadTypes := false;
               exit;
             end;
-            if (d > 1) or not resolve(TPSTypeRec_Record(curr), d = 1) then
+            if (d = 2) or (d = 3) then
+            begin
+              if not Read(l2, 4) or (l2 < 2) or (l2 > 1048576) then
+              begin
+                curr.Free;
+                cmd_err(erInvalidType);
+                LoadTypes := False;
+                exit;
+              end;
+              SetLength(TPSTypeRec_Record(curr).FVariants, l2);
+              if not Read(TPSTypeRec_Record(curr).FVariants[0], 4 * l2) then
+              begin
+                curr.Free;
+                cmd_err(erUnexpectedEof);
+                LoadTypes := false;
+                exit;
+              end;
+            end;
+            if (d > 3) or ((d >= 2) and not resolveVariant(TPSTypeRec_Record(curr), d = 3)) or
+              ((d <= 1) and not resolve(TPSTypeRec_Record(curr), d = 1)) then
             begin
               curr.Free;
               cmd_err(erInvalidType);
@@ -5790,10 +6052,19 @@ end;
 
 function CopyRecordContents(dest, src: Pointer; aType: TPSTypeRec_Record): Boolean;
 var
-  i: Longint;
+  i, n: Longint;
   o: Cardinal;
 begin
-  for i := 0 to aType.FieldTypes.Count -1 do
+  { a variant part's arms overlap and hold nothing to finalize: they are moved, so that no bytes go through a
+    field's type, a Double's through the FPU }
+  n := aType.FieldTypes.Count;
+  if aType.UnionFirst >= 0 then
+  begin
+    n := aType.UnionFirst;
+    Move(Pointer(IPointer(Src) + aType.UnionStart)^, Pointer(IPointer(Dest) + aType.UnionStart)^,
+      aType.UnionEnd - aType.UnionStart);
+  end;
+  for i := 0 to n - 1 do
   begin
     o := Cardinal(atype.RealFieldOffsets[i]);
     if not CopyArrayContents(Pointer(IPointer(Dest)+o), Pointer(IPointer(Src)+o), 1, aType.FieldTypes[i]) then begin result := false; exit; end;

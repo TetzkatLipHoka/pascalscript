@@ -13,6 +13,13 @@ type
   {$Z1}
   THASigned = (hsm2 = -2, hs1 = 1);
   THAEnRec = record a: Byte; z: THAZ4; s: THASigned; b: Byte; end;
+  { variant records: the run time lays them out as the host's compiler does, which differ (a nested part, a tag) }
+  THAPt = record x, y: Integer; end;
+  THAVar = record case Integer of 0: (Left, Top, Right, Bottom: Integer); 1: (TopLeft, BottomRight: THAPt) end;
+  THASNaN = record case Integer of 0: (d: Double); 1: (i: Int64) end;
+  THAVarR = record case Integer of 0: (Left, Top, Right, Bottom: Integer); 1: (TopLeft, BottomRight: THAPt) end;
+  THANest = record b: Byte; case t: Byte of 0: (c: Byte; case u: Byte of 0: (d: Double)) end;
+  THAMix = record b: Byte; case t: Word of 0: (c: Byte); 1: (i: Integer) end;
   {$IFDEF HOST2010UP}
   { registered from its RTTI: gaps after a and w }
   THAlignR = record a: Byte; i: Int64; w: Word; end;
@@ -59,6 +66,62 @@ begin
     IntToStr(SizeOf(THAEnRec));
 end;
 
+procedure HA_FillV(var r: THAVar);
+begin
+  r.TopLeft.x := 1; r.TopLeft.y := 2; r.BottomRight.x := 3; r.BottomRight.y := 4;
+end;
+
+function HA_ReadV(const r: THAVar): string;
+begin
+  Result := IntToStr(r.Left) + '/' + IntToStr(r.Top) + '/' + IntToStr(r.Right) + '/' + IntToStr(r.Bottom) + '/' +
+    IntToStr(SizeOf(THAVar));
+end;
+
+function HA_ReadSNaN(const r: THASNaN): string;
+begin
+  Result := IntToHex(r.i, 16);
+end;
+
+procedure HA_FillNV(var r: THANest);
+begin
+  r.b := 1; r.t := 2; r.c := 3; r.u := 4; r.d := 5.5;
+end;
+
+function HA_ReadNV(const r: THANest): string;
+begin
+  Result := IntToStr(r.b) + '/' + IntToStr(r.t) + '/' + IntToStr(r.c) + '/' + IntToStr(r.u) + '/' + IntToStr(Round(r.d * 10)) +
+    '/' + IntToStr(SizeOf(THANest));
+end;
+
+procedure HA_FillM(var r: THAMix);
+begin
+  r.b := 1; r.t := 515; r.i := 70000;
+end;
+
+function HA_ReadM(const r: THAMix): string;
+begin
+  Result := IntToStr(r.b) + '/' + IntToStr(r.t) + '/' + IntToStr(r.c) + '/' + IntToStr(r.i) + '/' + IntToStr(SizeOf(THAMix));
+end;
+
+{ what the script's steps give in the host's own layout, where c may or may not lie in i }
+function HA_ExpectM: string;
+var
+  r: THAMix;
+begin
+  FillChar(r, SizeOf(r), 0);
+  HA_FillM(r);
+  r.c := 2;
+  Result := HA_ReadM(r);
+end;
+
+var
+  GHAVarRtti: string;
+
+function HA_VarRtti: string;
+begin
+  Result := GHAVarRtti;
+end;
+
 function HA_Size: string;
 begin
   Result := IntToStr(SizeOf(THAlign)) + '/' + IntToStr(SizeOf(THAlignP)) + '/' + IntToStr(SizeOf(THAlignN));
@@ -99,6 +162,29 @@ begin
   Sender.ScopedEnums := True;
   Sender.AddTypeS('THASCOPED', '(Left, Right)');
   Sender.ScopedEnums := False;
+  Sender.AddTypeS('THAPT', 'record x, y: Integer; end');
+  Sender.AddTypeS('THAVAR', 'record case Integer of 0: (Left, Top, Right, Bottom: Integer); 1: (TopLeft, BottomRight: THAPt) end');
+  Sender.AddTypeS('THASNAN', 'record case Integer of 0: (d: Double); 1: (i: Int64) end');
+  Sender.AddTypeS('THANEST', 'record b: Byte; case t: Byte of 0: (c: Byte; case u: Byte of 0: (d: Double)) end');
+  Sender.AddTypeS('THAMIX', 'record b: Byte; case t: Word of 0: (c: Byte); 1: (i: Integer) end');
+  Sender.AddDelphiFunction('procedure HA_FillV(var r: THAVar)');
+  Sender.AddDelphiFunction('function HA_ReadV(const r: THAVar): string');
+  Sender.AddDelphiFunction('function HA_ReadSNaN(const r: THASNaN): string');
+  Sender.AddDelphiFunction('procedure HA_FillNV(var r: THANest)');
+  Sender.AddDelphiFunction('function HA_ReadNV(const r: THANest): string');
+  Sender.AddDelphiFunction('procedure HA_FillM(var r: THAMix)');
+  Sender.AddDelphiFunction('function HA_ReadM(const r: THAMix): string');
+  Sender.AddDelphiFunction('function HA_VarRtti: string');
+  GHAVarRtti := 'none';
+  {$IFDEF HOST2010UP}
+  { a variant record from RTTI: its fields overlap, its arms RTTI does not tell; refused }
+  try
+    Sender.AddType(TypeInfo(THAVarR));
+    GHAVarRtti := 'accepted';
+  except
+    GHAVarRtti := 'refused';
+  end;
+  {$ENDIF}
   {$IFDEF HOST2010UP}
   Sender.AddType(TypeInfo(THAlignR));
   Sender.AddDelphiFunction('procedure HA_FillR(var r: THAlignR)');
@@ -118,6 +204,14 @@ begin
   Exec.RegisterDelphiFunction(@HA_Size, 'HA_SIZE', cdRegister);
   Exec.RegisterDelphiFunction(@HA_FillE, 'HA_FILLE', cdRegister);
   Exec.RegisterDelphiFunction(@HA_ReadE, 'HA_READE', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_FillV, 'HA_FILLV', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_ReadV, 'HA_READV', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_ReadSNaN, 'HA_READSNAN', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_FillNV, 'HA_FILLNV', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_ReadNV, 'HA_READNV', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_FillM, 'HA_FILLM', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_ReadM, 'HA_READM', cdRegister);
+  Exec.RegisterDelphiFunction(@HA_VarRtti, 'HA_VARRTTI', cdRegister);
   {$IFDEF HOST2010UP}
   Exec.RegisterDelphiFunction(@HA_FillR, 'HA_FILLR', cdRegister);
   Exec.RegisterDelphiFunction(@HA_ReadR, 'HA_READR', cdRegister);
@@ -146,6 +240,19 @@ begin
     ' RS(HA_ReadE(r)); r.s := hsm2; RS(HA_ReadE(r)); end.', '3/1/1/4/12,3/1/-2/4/12');
   T('a scoped enumeration of the host', 'var x: THAScoped; begin x := THAScoped.Right; RI(Ord(x)); end.', '1');
   T('a scoped member of the host alone', 'begin RI(Ord(Right)); end.', '#C:ecUnknownIdentifier@1:14');
+  T('a variant record from the host', 'var r: THAVar; begin HA_FillV(r); RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);' +
+    ' RI(SizeOf(r)); end.', '1,2,3,4,16');
+  T('a variant record to the host', 'var r: THAVar; begin r.TopLeft.x := 5; r.TopLeft.y := 6; r.BottomRight.x := 7;' +
+    ' r.BottomRight.y := 8; RS(HA_ReadV(r)); end.', '5/6/7/8/16');
+  T('nested variant parts from the host', 'var r: THANest; begin HA_FillNV(r); RI(r.b); RI(r.t); RI(r.c); RI(r.u);' +
+    ' RI(Round(r.d * 10)); RI(SizeOf(r)); end.', '1,2,3,4,55,' + IntToStr(SizeOf(THANest)));
+  T('nested variant parts to the host', 'var r: THANest; begin r.b := 9; r.t := 8; r.c := 7; r.u := 6; r.d := 0.5;' +
+    ' RS(HA_ReadNV(r)); end.', '9/8/7/6/5/' + IntToStr(SizeOf(THANest)));
+  T('a variant part after a tag of Word', 'var r: THAMix; begin HA_FillM(r); RI(r.b); RI(r.t); RI(r.i); r.c := 2;' +
+    ' RS(HA_ReadM(r)); end.', '1,515,70000,' + HA_ExpectM);
+  T('a signaling NaN through a copy of a variant record', 'var r, q: THASNaN; begin r.i := $7FF0000000000001; q := r;' +
+    ' RS(HA_ReadSNaN(q)); end.', '7FF0000000000001');
+  T('a variant record from RTTI', 'begin RS(HA_VarRtti); end.', {$IFDEF HOST2010UP}'refused'{$ELSE}'none'{$ENDIF});
   {$IFDEF HOST2010UP}
   T('record from RTTI', 'var r: THAlignR; begin HA_FillR(r); RI(r.a); RS(IntToStr(r.i)); RI(r.w); r.w := r.w + 1; RS(HA_ReadR(r));' +
     ' RI(SizeOf(r)); end.', '5,5000000000,700,5/5000000000/701,24');

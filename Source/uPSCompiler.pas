@@ -305,11 +305,19 @@ type
   end;
 
 
+  TPSRecordVariants = array of Longint;
+
   TPSRecordType = class(TPSType)
   private
     FRecordSubVals: TPSList;
     FPacked: Boolean;
+    FVariants: TPSRecordVariants;
   public
+
+    { a variant record's structure, which the run time lays it out by; empty for any other. A field list is
+      its count of fields and 0, or 1 for a variant part after them; a part is 0, or 1 for a tag, its count
+      of arms and each arm, a field list. The fields are the record's, in their order }
+    property Variants: TPSRecordVariants read FVariants write FVariants;
 
     { declared packed: no gaps between the fields, the run time aligns
       them otherwise }
@@ -3341,6 +3349,10 @@ begin
       ft := fields[i].FieldType;
       if ft = nil then // anonymous types (e.g. 'array[0..7] of X' inline) have no RTTI
         raise EPSCompilerException.CreateFmt(RPS_RecordFieldNoRTTI, [TypeName, TbtString(fields[i].Name)]);
+      { a variant part: its fields overlap, and RTTI does not tell its arms apart; the host declares it with
+        AddTypeS }
+      if fields[i].Offset < PackedOfs then
+        raise EPSCompilerException.CreateFmt(RPS_UnableToRegisterType, [TypeName]);
       if fields[i].Offset <> PackedOfs then
         lGaps := True;
       Decl := Decl + TbtString(fields[i].Name) + ': ' + RttiFieldTypeDecl(ft) + '; ';
@@ -6474,12 +6486,283 @@ var
   lScoped: Boolean;
   lMemberName: tbtString;
   lPos, lRow, lCol: Cardinal;
+  lDesc: TPSRecordVariants;
+  lVariant: Boolean;
+  lState: TPSPascalParserStateData;
 {$IFNDEF PS_NOINTERFACES}
   InheritedFrom: tbtString;
   Guid: TGUID;
   Intf: TPSInterface;
   lGuidRefused: Boolean;
 {$ENDIF}
+
+  procedure Emit(aValue: Longint);
+  begin
+    SetLength(lDesc, Length(lDesc) + 1);
+    lDesc[High(lDesc)] := aValue;
+  end;
+
+  procedure Refuse(aError: TPSPascalCompilerErrorType; const aParam: tbtString);
+  begin
+    if (FParser = Self.FParser) and not Silent then
+      MakeError('', aError, aParam);
+  end;
+
+  { a field of a variant part holds nothing the run time finalizes, as Delphi refuses it (E2154): no string,
+    Variant, dynamic array or interface; here no PChar either, which owns its text, no Pointer and no
+    procedural type, which are no plain addresses }
+  function VariantSafe(aType: TPSType): Boolean;
+  var
+    i: Longint;
+  begin
+    Result := True;
+    aType := GetTypeCopyLink(aType);
+    case aType.BaseType of
+      btU8, btS8, btU16, btS16, btU32, btS32, btSingle, btDouble, btExtended, btCurrency, btChar, btAnsiChar,
+      btEnum, btSet, btClass{$IFNDEF PS_NOINT64}, btS64{$ENDIF}{$IFNDEF PS_NOUINT64}, btU64{$ENDIF}
+      {$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}: ;
+      btStaticArray:
+        Result := VariantSafe(TPSArrayType(aType).ArrayTypeNo);
+      btRecord:
+        for i := 0 to TPSRecordType(aType).RecValCount - 1 do
+          if not VariantSafe(TPSRecordType(aType).RecVal(i).FType) then
+          begin
+            Result := False;
+            Exit;
+          end;
+    else
+      Result := False;
+    end;
+  end;
+
+  { the field name at the parser is not one of the record's yet, also of another arm (Delphi: E2004); else
+    refused at the name }
+  function NameFree: Boolean;
+  var
+    i, lHash: Longint;
+  begin
+    Result := False;
+    lHash := MakeHash(FParser.GetToken);
+    for i := 0 to RecSubVals.Count - 1 do
+      if (PIFPSRecordFieldTypeDef(RecSubVals[i]).FieldNameHash = lHash) and
+        (PIFPSRecordFieldTypeDef(RecSubVals[i]).FieldName = FParser.GetToken) then
+      begin
+        Refuse(ecDuplicateIdentifier, FParser.OriginalToken);
+        Exit;
+      end;
+    Result := True;
+  end;
+
+  procedure AddField(const aOrgName: tbtString; aType: TPSType);
+  var
+    lField: PIFPSRecordFieldTypeDef;
+  begin
+    lField := TPSRecordFieldTypeDef.Create;
+    lField.FieldOrgName := aOrgName;
+    lField.FType := aType;
+    RecSubVals.Add(lField);
+  end;
+
+  { a field list, Name[, Name]: Type; ..., up to the record's end or, in an arm of a variant part (aArm), up
+    to its closing parenthesis; a variant part may end it, case [Tag:] Type of Label[, Label]: (field list);
+    ... . Its structure goes to lDesc (TPSRecordType.Variants) }
+  function ReadFieldList(aArm: Boolean): Boolean;
+  var
+    lAt, lCount, lArmsAt, lArms, lOrd: Longint;
+    lNames, lOrg, lTypeName, lLabels: tbtString;
+    lType, lTag: TPSType;
+    lLabel: PIfRVariant;
+    lEnd: TPSPasToken;
+  begin
+    Result := False;
+    if aArm then
+      lEnd := CSTI_CloseRound
+    else
+      lEnd := CSTII_End;
+    lAt := Length(lDesc);
+    Emit(0);
+    Emit(0);
+    lCount := 0;
+    while FParser.CurrTokenId <> lEnd do
+    begin
+      if FParser.CurrTokenId = CSTII_Case then
+      begin
+        lVariant := True;
+        lDesc[lAt + 1] := 1;
+        FParser.Next;
+        if FParser.CurrTokenId <> CSTI_Identifier then
+        begin
+          Refuse(ecIdentifierExpected, '');
+          Exit;
+        end;
+        { a tag is a field of its own, before the arms }
+        lOrg := '';
+        lTypeName := FParser.GetToken;
+        FParser.StateSave(lState, pslFull);
+        FParser.Next;
+        if FParser.CurrTokenId = CSTI_Colon then
+        begin
+          FParser.StateRestore(lState);
+          if not NameFree then
+            Exit;
+          lOrg := FParser.OriginalToken;
+          FParser.Next;
+          FParser.Next;
+          if FParser.CurrTokenId <> CSTI_Identifier then
+          begin
+            Refuse(ecIdentifierExpected, '');
+            Exit;
+          end;
+          lTypeName := FParser.GetToken;
+          FParser.Next;
+        end;
+        lTag := FindType(lTypeName);
+        if lTag = nil then
+        begin
+          Refuse(ecUnknownType, lTypeName);
+          Exit;
+        end;
+        lTag := GetTypeCopyLink(lTag);
+        if not (IsIntType(lTag.BaseType) or IsCharType(lTag.BaseType) or (lTag.BaseType = btEnum)) then
+        begin
+          Refuse(ecCustomError, 'Ordinal type required');
+          Exit;
+        end;
+        if lOrg <> '' then
+        begin
+          AddField(lOrg, lTag);
+          Emit(1);
+        end else
+          Emit(0);
+        if FParser.CurrTokenId <> CSTII_Of then
+        begin
+          Refuse(ecOfExpected, '');
+          Exit;
+        end;
+        FParser.Next;
+        lArmsAt := Length(lDesc);
+        Emit(0);
+        lArms := 0;
+        lLabels := '|';
+        while FParser.CurrTokenId <> lEnd do
+        begin
+          { the labels: constants of the tag's type, each once (Delphi: E2027) }
+          repeat
+            lLabel := ReadConstant(FParser, CSTI_Colon);
+            if lLabel = nil then
+              Exit;
+            if not ((IsIntType(lTag.BaseType) and IsIntType(lLabel.FType.BaseType)) or
+              (IsCharType(lTag.BaseType) and IsCharType(lLabel.FType.BaseType)) or
+              ((lTag.BaseType = btEnum) and (GetTypeCopyLink(lLabel.FType) = lTag))) then
+            begin
+              DisposeVariant(lLabel);
+              Refuse(ecTypeMismatch, '');
+              Exit;
+            end;
+            if _StaticArrayBound(lLabel, lOrd) then
+            begin
+              if Pos('|' + IntToStr(lOrd) + '|', lLabels) > 0 then
+              begin
+                DisposeVariant(lLabel);
+                Refuse(ecCustomError, 'Duplicate tag value');
+                Exit;
+              end;
+              lLabels := lLabels + IntToStr(lOrd) + '|';
+            end;
+            DisposeVariant(lLabel);
+            if FParser.CurrTokenId <> CSTI_Comma then
+              Break;
+            FParser.Next;
+          until False;
+          if FParser.CurrTokenId <> CSTI_Colon then
+          begin
+            Refuse(ecColonExpected, '');
+            Exit;
+          end;
+          FParser.Next;
+          if FParser.CurrTokenId <> CSTI_OpenRound then
+          begin
+            Refuse(ecOpenRoundExpected, '');
+            Exit;
+          end;
+          FParser.Next;
+          if not ReadFieldList(True) then
+            Exit;
+          FParser.Next; { its closing parenthesis }
+          Inc(lArms);
+          if FParser.CurrTokenId = CSTI_Semicolon then
+            FParser.Next
+          else if FParser.CurrTokenId <> lEnd then
+          begin
+            Refuse(ecSemicolonExpected, '');
+            Exit;
+          end;
+        end;
+        lDesc[lArmsAt] := lArms;
+        Break;
+      end;
+      { Name[, Name]: Type; a name repeated in its own list is refused, as one repeated from a list before it
+        is, both at the name, which the message names }
+      lNames := '';
+      repeat
+        if FParser.CurrTokenId <> CSTI_Identifier then
+        begin
+          Refuse(ecIdentifierExpected, '');
+          Exit;
+        end;
+        if _NameInList(FParser.GetToken, lNames) then
+        begin
+          Refuse(ecDuplicateIdentifier, FParser.OriginalToken);
+          Exit;
+        end;
+        if not NameFree then
+          Exit;
+        lNames := lNames + FParser.OriginalToken + '|';
+        FParser.Next;
+        if FParser.CurrTokenID = CSTI_Colon then
+          Break;
+        if FParser.CurrTokenID <> CSTI_Comma then
+        begin
+          Refuse(ecColonExpected, '');
+          Exit;
+        end;
+        FParser.Next;
+      until False;
+      FParser.Next;
+      lType := ReadType('', FParser);
+      if lType = nil then
+        Exit;
+      lType := GetTypeCopyLink(lType);
+      if aArm and not VariantSafe(lType) then
+      begin
+        Refuse(ecCustomError, 'Type ''' + lType.OriginalName + ''' needs finalization - not allowed in variant record');
+        Exit;
+      end;
+      { in an arm the last field needs no semicolon, (a: Integer) }
+      if FParser.CurrTokenId = CSTI_Semicolon then
+        FParser.Next
+      else if not aArm or (FParser.CurrTokenId <> lEnd) then
+      begin
+        Refuse(ecSemicolonExpected, '');
+        Exit;
+      end;
+      while Pos(tbtchar('|'), lNames) > 0 do
+      begin
+        AddField(Copy(lNames, 1, Pos(tbtchar('|'), lNames) - 1), lType);
+        Delete(lNames, 1, Pos(tbtchar('|'), lNames));
+        Inc(lCount);
+      end;
+    end;
+    { a record without fields is refused, as ever }
+    if not aArm and (RecSubVals.Count = 0) then
+    begin
+      Refuse(ecIdentifierExpected, '');
+      Exit;
+    end;
+    lDesc[lAt] := lCount;
+    Result := True;
+  end;
+
 begin
   { issue #246: Delphi's 'packed' before structured type declarations. A
     record lays its fields out one after the other then, otherwise each on
@@ -6848,84 +7131,19 @@ begin
   begin
     FParser.Next;
     RecSubVals := TPSList.Create;
-    repeat
-      repeat
-        if FParser.CurrTokenId <> CSTI_Identifier then
-        begin
-          ClearRecSubVals(RecSubVals);
-          if ( FParser = Self.FParser ) AND NOT Silent then
-          MakeError('', ecIdentifierExpected, '');
-          Result := nil;
-          exit;
-        end;
-        FieldName := FParser.GetToken;
-        { a name repeated in its own list is refused, as one repeated from a list
-          before it is; both at the name, which the message names }
-        if _NameInList(FieldName, s) then
-        begin
-          if ( FParser = Self.FParser ) AND NOT Silent then
-            MakeError('', ecDuplicateIdentifier, FParser.OriginalToken);
-          ClearRecSubVals(RecSubVals);
-          Result := nil;
-          exit;
-        end;
-        h := MakeHash(FieldName);
-        for l := 0 to RecSubVals.Count - 1 do
-        begin
-          if (PIFPSRecordFieldTypeDef(RecSubVals[l]).FieldNameHash = h) and
-            (PIFPSRecordFieldTypeDef(RecSubVals[l]).FieldName = FieldName) then
-          begin
-            if ( FParser = Self.FParser ) AND NOT Silent then
-              MakeError('', ecDuplicateIdentifier, FParser.OriginalToken);
-            ClearRecSubVals(RecSubVals);
-            Result := nil;
-            exit;
-          end;
-        end;
-        s := S+FParser.OriginalToken+'|';
-        FParser.Next;
-        if FParser.CurrTokenID = CSTI_Colon then Break else
-        if FParser.CurrTokenID <> CSTI_Comma then
-        begin
-          if ( FParser = Self.FParser ) AND NOT Silent then
-            MakeError('', ecColonExpected, '');
-          ClearRecSubVals(RecSubVals);
-          Result := nil;
-          exit;
-        end;
-        FParser.Next;
-      until False;
-      FParser.Next;
-      p := ReadType('', FParser);
-      if p = nil then
-      begin
-        ClearRecSubVals(RecSubVals);
-        Result := nil;
-        exit;
-      end;
-      p := GetTypeCopyLink(p);
-      if FParser.CurrTokenId <> CSTI_Semicolon then
-      begin
-        ClearRecSubVals(RecSubVals);
-        if ( FParser = Self.FParser ) AND NOT Silent then
-        MakeError('', ecSemicolonExpected, '');
-        Result := nil;
-        exit;
-      end; {if}
-      FParser.Next;
-      while Pos(tbtchar('|'), s) > 0 do
-      begin
-        fieldorgname := copy(s, 1, Pos(tbtchar('|'), s)-1);
-        Delete(s, 1, length(FieldOrgName)+1);
-        rvv := TPSRecordFieldTypeDef.Create;
-        rvv.FieldOrgName := fieldorgname;
-        rvv.FType := p;
-        RecSubVals.Add(rvv);
-      end;
-    until FParser.CurrTokenId = CSTII_End;
+    lDesc := nil;
+    lVariant := False;
+    if not ReadFieldList(False) then
+    begin
+      ClearRecSubVals(RecSubVals);
+      Result := nil;
+      exit;
+    end;
     FParser.Next; // skip CSTII_End
     P := TPSRecordType.Create;
     TPSRecordType(p).IsPacked := lPacked;
+    if lVariant then
+      TPSRecordType(p).Variants := lDesc;
     p.Name := FastUppercase(Name);
     p.OriginalName := Name;
     p.BaseType := btRecord;
@@ -17477,7 +17695,16 @@ var
             WriteData( n, 4);
             for n := 0 to TPSRecordType(x).RecValCount - 1 do
               WriteTypeNo(TPSRecordType(x).RecVal(n).FType.FinalTypeNo);
-            WriteLong(Ord(TPSRecordType(x).IsPacked)); // build 24: 0 aligned, 1 packed
+            if Length(TPSRecordType(x).Variants) = 0 then
+              WriteLong(Ord(TPSRecordType(x).IsPacked)) // build 24: 0 aligned, 1 packed
+            else
+            begin
+              { 2 or 3: a variant record, aligned or packed, the structure of its variant parts after }
+              WriteLong(2 + Ord(TPSRecordType(x).IsPacked));
+              WriteLong(Length(TPSRecordType(x).Variants));
+              for n := 0 to High(TPSRecordType(x).Variants) do
+                WriteLong(TPSRecordType(x).Variants[n]);
+            end;
           end;
           if FExportName <> '' then
           begin
