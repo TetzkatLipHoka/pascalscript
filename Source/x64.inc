@@ -1096,9 +1096,10 @@ _XMM0: Double;
             begin
               { class MEMORY: a const one by reference, a value one a copy on the
                 stack, in whole eightbytes; Free Pascal takes a const one as a
-                copy too under safecall. A managed one alike: the routine adds
-                its own references to the copy and releases them (measured) }
-              if fVar^.ConstParam and (CallingConv <> cdSafeCall) then
+                copy too under cdecl, as C does, and under safecall. A managed
+                one alike: the routine adds its own references to the copy and
+                releases them (measured) }
+              if fVar^.ConstParam and not (CallingConv in [cdCdecl, cdSafeCall]) then
                 StoreReg(IPointer(fVar.Dta))
               else
                 StoreStackCopy(fvar.Dta, fvar^.aType.RealSize);

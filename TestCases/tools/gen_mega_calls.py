@@ -612,8 +612,6 @@ W_WITHI = 'LIMIT: the compiler refuses an interface in a with statement, Delphi 
 W_TSTR = 'BUG: an open array parameter of tbtString is declared as array of string, and a variable array of tbtString, which the compiler lets through, stops at run time with erTypeMismatch'
 W_RTTIRES = 'LIMIT: InvokeCall.inc finds a record or static array result type by name through System.Rtti: a type without export name, or not in a unit, refuses the call with erCouldNotCallProc'
 W_P64 = 'LIMIT: on Win64 x64.inc and System.Rtti.Invoke take at most 64 parameters: an exception, no call'
-W_SYSVC = ('BUG: x64.inc, System V: a const record of class MEMORY (above 16 bytes, or a field off its alignment) goes by reference under cdecl, '
-           'where Free Pascal Linux x86_64 copies it to the stack, as C does')
 W_NOTV = 'BUG: RegisterVirtualMethod of a routine not in the VMT stores nil, the index of the first virtual method: the wrong method is called, no error'
 
 WHY = [  # (regex on the test name, the configurations it speaks of, reason): the first that matches
@@ -656,7 +654,6 @@ WHY = [  # (regex on the test name, the configurations it speaks of, reason): th
     (in_mode(ALLREC, 'val|const|lit'), RTTI, W_RTTI),
     (r'^prop\.\w+\.(' + ALLREC + r')$', RTTI, W_RTTI),
     (in_mode(MGD_B, 'val'), CL32D, W_MGD),
-    (r'\.cde\.(' + ALLREC + r')\.const$', LX64, W_SYSVC),
 ]
 
 

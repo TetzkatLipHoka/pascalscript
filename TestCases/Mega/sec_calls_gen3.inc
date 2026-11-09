@@ -23201,7 +23201,7 @@ begin
     'w:rone');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S11}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW9);{$ENDIF}
   CaGo('event.pwch.var', 1, cfEvent,
     'procedure(var a0: PWideChar)',
     @CaFire15904, cdRegister,
@@ -27701,7 +27701,7 @@ begin
     'w:ra0');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S11}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW9);{$ENDIF}
   CaGo('event.rr.var', 43, cfEvent,
     'procedure(var a0: TCaRcrr)',
     @CaFire16549, cdRegister,
@@ -30270,7 +30270,7 @@ begin
     'pb0,pb1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret', 67, cfEvent,
     'function: TCaArap2',
     @CaFire16911, cdRegister,
@@ -30295,7 +30295,7 @@ begin
     '101,102,pa0,pa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret.p2', 67, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaArap2',
     @CaFire16914, cdRegister,
@@ -30310,7 +30310,7 @@ begin
     '101,102,103,pa0,pa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret.p3', 67, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArap2',
     @CaFire16916, cdRegister,
@@ -30325,7 +30325,7 @@ begin
     '101,102,103,104,pa0,pa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret.p4', 67, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArap2',
     @CaFire16918, cdRegister,
@@ -30347,7 +30347,7 @@ begin
     'pa0,pa1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGoN('named.ap2.ret', 67, @CaFireN16921,
     'function Ev: TCaArap2; begin Result[0] := ''pb0''; Result[1] := ''pb1''; end; begin Fire; end.',
     'pb0,pb1');
@@ -30381,7 +30381,7 @@ begin
     'a:qb0,a:qb1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret', 68, cfEvent,
     'function: TCaAraq2',
     @CaFire16926, cdRegister,
@@ -30403,7 +30403,7 @@ begin
     '101,102,a:qa0,a:qa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret.p2', 68, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaAraq2',
     @CaFire16929, cdRegister,
@@ -30418,7 +30418,7 @@ begin
     '101,102,103,a:qa0,a:qa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret.p3', 68, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaAraq2',
     @CaFire16931, cdRegister,
@@ -30433,7 +30433,7 @@ begin
     '101,102,103,104,a:qa0,a:qa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret.p4', 68, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaAraq2',
     @CaFire16933, cdRegister,
@@ -30455,7 +30455,7 @@ begin
     'a:qa0,a:qa1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGoN('named.aq2.ret', 68, @CaFireN16936,
     'function Ev: TCaAraq2; begin Result[0] := ''qb0''; Result[1] := ''qb1''; end; begin Fire; end.',
     'a:qb0,a:qb1');
@@ -30475,7 +30475,7 @@ begin
     'w:ra0,w:ra1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S11}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.var', 69, cfEvent,
     'procedure(var a0: TCaArar2)',
     @CaFire16939, cdRegister,
@@ -30490,7 +30490,7 @@ begin
     'w:rb0,w:rb1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret', 69, cfEvent,
     'function: TCaArar2',
     @CaFire16941, cdRegister,
@@ -30512,7 +30512,7 @@ begin
     '101,102,w:ra0,w:ra1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret.p2', 69, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaArar2',
     @CaFire16944, cdRegister,
@@ -30527,7 +30527,7 @@ begin
     '101,102,103,w:ra0,w:ra1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret.p3', 69, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArar2',
     @CaFire16946, cdRegister,
@@ -30542,7 +30542,7 @@ begin
     '101,102,103,104,w:ra0,w:ra1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret.p4', 69, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArar2',
     @CaFire16948, cdRegister,
@@ -30564,7 +30564,7 @@ begin
     'w:ra0,w:ra1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGoN('named.ar2.ret', 69, @CaFireN16951,
     'function Ev: TCaArar2; begin Result[0] := ''rb0''; Result[1] := ''rb1''; end; begin Fire; end.',
     'w:rb0,w:rb1');
@@ -30707,7 +30707,7 @@ begin
     '41,42,43,44,pb4,pb5');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret', 71, cfEvent,
     'function: TCaRarr',
     @CaFire16971, cdRegister,
@@ -30730,7 +30730,7 @@ begin
     '101,102,11,12,13,14,pa4,pa5,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret.p2', 71, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaRarr',
     @CaFire16974, cdRegister,
@@ -30747,7 +30747,7 @@ begin
     '101,102,103,11,12,13,14,pa4,pa5,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret.p3', 71, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRarr',
     @CaFire16976, cdRegister,
@@ -30764,7 +30764,7 @@ begin
     '101,102,103,104,11,12,13,14,pa4,pa5,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S2}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret.p4', 71, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRarr',
     @CaFire16978, cdRegister,
@@ -30786,7 +30786,7 @@ begin
     '11,12,13,14,pa4,pa5');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW10);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGoN('named.rarr.ret', 71, @CaFireN16981,
     'function Ev: TCaRarr; begin Result.b := 41; Result.a[0] := 42; Result.a[1] := 43; Result.a[2] := 44; Result.p[0] := ''pb4''; Result.p[1] := ''pb5''; end; begin Fire; end.',
     '41,42,43,44,pb4,pb5');

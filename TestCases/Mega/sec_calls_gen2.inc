@@ -29377,7 +29377,6 @@ begin
     @TCaObj.X12155, cdPascal,
     'var v0: TCaRcr7;  begin  v0.f0 := 110000; v0.f1 := 12; v0.f2 := 1102; H(v0);  end.',
     '77,110000,12,1102');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.r7.const', 107, cfDMethod,
     'procedure H(const a0: TCaRcr7)',
     @TCaObj.X12156, cdCdecl,
@@ -31188,7 +31187,6 @@ begin
     @TCaObj.X12471, cdPascal,
     'var v0: TCaRcr32;  begin  v0.f0 := 110000; v0.f1 := 110001; v0.f2 := 110002; v0.f3 := 110003; v0.f4 := 110004; v0.f5 := 110005; v0.f6 := 110006; v0.f7 := 110007; H(v0);  end.',
     '77,110000,110001,110002,110003,110004,110005,110006,110007');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.r32.const', 112, cfDMethod,
     'procedure H(const a0: TCaRcr32)',
     @TCaObj.X12472, cdCdecl,
@@ -32347,7 +32345,6 @@ begin
     @TCaObj.X12657, cdPascal,
     'var v0: TCaRcrfd;  begin  v0.f0 := 2.5; v0.f1 := 2.5; H(v0);  end.',
     '77,2.5,2.5');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.rfd.const', 116, cfDMethod,
     'procedure H(const a0: TCaRcrfd)',
     @TCaObj.X12658, cdCdecl,
@@ -33027,13 +33024,13 @@ begin
     1, CaMk12774, cdPascal,
     'var r: TCaRcrms; var o: ICaI; begin o := CaI();  r := o.H(); RS(r.f0); end.',
     '79,sb0');
-{$IFDEF CA_S9}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S8}CaK(CaW7);{$ENDIF}
   CaGoI('iface.rms.ret.cde', 32,
     'function H: TCaRcrms',
     2, CaMk12774, cdCdecl,
     'var r: TCaRcrms; var o: ICaI; begin o := CaI();  r := o.H(); RS(r.f0); end.',
     '79,sb0');
-{$IFDEF CA_S9}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S8}CaK(CaW7);{$ENDIF}
   CaGoI('iface.rms.ret.std', 32,
     'function H: TCaRcrms',
     3, CaMk12774, cdStdCall,
@@ -33117,21 +33114,21 @@ begin
     @TCaObj.X12788, cdPascal,
     'var v0: TCaRcrmsb;  begin  v0.f0 := ''sa0''; v0.f1 := 12; H(v0);  end.',
     '77,sa0,12');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.cde.rmsb.val', 118, cfDMethod,
     'procedure H(a0: TCaRcrmsb)',
     @TCaObj.X12789, cdCdecl,
     'var v0: TCaRcrmsb;  begin  v0.f0 := ''sa0''; v0.f1 := 12; H(v0);  end.',
     '77,sa0,12');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsb.val', 118, cfDMethod,
     'procedure H(a0: TCaRcrmsb)',
     @TCaObj.X12790, cdStdCall,
     'var v0: TCaRcrmsb;  begin  v0.f0 := ''sa0''; v0.f1 := 12; H(v0);  end.',
     '77,sa0,12');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.saf.rmsb.val', 118, cfDMethod,
     'procedure H(a0: TCaRcrmsb)',
     @TCaObj.X12791, cdSafeCall,
@@ -33271,7 +33268,7 @@ begin
 end;
 procedure CaB_gen2_4080;
 begin
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsb.val.p1', 118, cfDMethod,
     'procedure H(a0: Integer; a1: TCaRcrmsb; a2: Integer)',
     @TCaObj.X12818, cdStdCall,
@@ -33293,7 +33290,7 @@ begin
     @TCaObj.M12821, cdRegister,
     'var v2: TCaRcrmsb; var o: TCaObj; begin o := CaHost(); v2.f0 := ''sa0''; v2.f1 := 12; o.H(101, 102, v2, 151);  end.',
     '77,101,102,sa0,12,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsb.val.p2', 118, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsb; a3: Integer)',
     @TCaObj.X12822, cdStdCall,
@@ -33315,7 +33312,7 @@ begin
     @TCaObj.M12825, cdRegister,
     'var v3: TCaRcrmsb; var o: TCaObj; begin o := CaHost(); v3.f0 := ''sa0''; v3.f1 := 12; o.H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,sa0,12,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsb.val.p3', 118, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsb; a4: Integer)',
     @TCaObj.X12826, cdStdCall,
@@ -33342,21 +33339,21 @@ begin
     @TCaObj.X12830, cdPascal,
     'var v0: TCaRcrmbs;  begin  v0.f0 := 11; v0.f1 := ''sa1''; H(v0);  end.',
     '77,11,sa1');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.cde.rmbs.val', 119, cfDMethod,
     'procedure H(a0: TCaRcrmbs)',
     @TCaObj.X12831, cdCdecl,
     'var v0: TCaRcrmbs;  begin  v0.f0 := 11; v0.f1 := ''sa1''; H(v0);  end.',
     '77,11,sa1');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmbs.val', 119, cfDMethod,
     'procedure H(a0: TCaRcrmbs)',
     @TCaObj.X12832, cdStdCall,
     'var v0: TCaRcrmbs;  begin  v0.f0 := 11; v0.f1 := ''sa1''; H(v0);  end.',
     '77,11,sa1');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.saf.rmbs.val', 119, cfDMethod,
     'procedure H(a0: TCaRcrmbs)',
     @TCaObj.X12833, cdSafeCall,
@@ -33378,7 +33375,6 @@ begin
     @TCaObj.X12836, cdPascal,
     'var v0: TCaRcrmbs;  begin  v0.f0 := 11; v0.f1 := ''sa1''; H(v0);  end.',
     '77,11,sa1');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.rmbs.const', 119, cfDMethod,
     'procedure H(const a0: TCaRcrmbs)',
     @TCaObj.X12837, cdCdecl,
@@ -33497,7 +33493,7 @@ begin
     @TCaObj.M12859, cdRegister,
     'var v1: TCaRcrmbs; var o: TCaObj; begin o := CaHost(); v1.f0 := 11; v1.f1 := ''sa1''; o.H(101, v1, 151);  end.',
     '77,101,11,sa1,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmbs.val.p1', 119, cfDMethod,
     'procedure H(a0: Integer; a1: TCaRcrmbs; a2: Integer)',
     @TCaObj.X12860, cdStdCall,
@@ -33519,7 +33515,7 @@ begin
     @TCaObj.M12863, cdRegister,
     'var v2: TCaRcrmbs; var o: TCaObj; begin o := CaHost(); v2.f0 := 11; v2.f1 := ''sa1''; o.H(101, 102, v2, 151);  end.',
     '77,101,102,11,sa1,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmbs.val.p2', 119, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmbs; a3: Integer)',
     @TCaObj.X12864, cdStdCall,
@@ -33541,7 +33537,7 @@ begin
     @TCaObj.M12867, cdRegister,
     'var v3: TCaRcrmbs; var o: TCaObj; begin o := CaHost(); v3.f0 := 11; v3.f1 := ''sa1''; o.H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,11,sa1,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmbs.val.p3', 119, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmbs; a4: Integer)',
     @TCaObj.X12868, cdStdCall,
@@ -33568,21 +33564,21 @@ begin
     @TCaObj.X12872, cdPascal,
     'var v0: TCaRcrmsi;  begin  v0.f0 := ''sa0''; v0.f1 := 110001; H(v0);  end.',
     '77,sa0,110001');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.cde.rmsi.val', 120, cfDMethod,
     'procedure H(a0: TCaRcrmsi)',
     @TCaObj.X12873, cdCdecl,
     'var v0: TCaRcrmsi;  begin  v0.f0 := ''sa0''; v0.f1 := 110001; H(v0);  end.',
     '77,sa0,110001');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsi.val', 120, cfDMethod,
     'procedure H(a0: TCaRcrmsi)',
     @TCaObj.X12874, cdStdCall,
     'var v0: TCaRcrmsi;  begin  v0.f0 := ''sa0''; v0.f1 := 110001; H(v0);  end.',
     '77,sa0,110001');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.saf.rmsi.val', 120, cfDMethod,
     'procedure H(a0: TCaRcrmsi)',
     @TCaObj.X12875, cdSafeCall,
@@ -33604,21 +33600,21 @@ begin
     1, CaMk12877, cdPascal,
     'var v0: TCaRcrmsi; var o: ICaI; begin o := CaI(); v0.f0 := ''sa0''; v0.f1 := 110001; o.H(v0);  end.',
     '79,sa0,110001');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGoI('iface.rmsi.val.cde', 35,
     'procedure H(a0: TCaRcrmsi)',
     2, CaMk12877, cdCdecl,
     'var v0: TCaRcrmsi; var o: ICaI; begin o := CaI(); v0.f0 := ''sa0''; v0.f1 := 110001; o.H(v0);  end.',
     '79,sa0,110001');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGoI('iface.rmsi.val.std', 35,
     'procedure H(a0: TCaRcrmsi)',
     3, CaMk12877, cdStdCall,
     'var v0: TCaRcrmsi; var o: ICaI; begin o := CaI(); v0.f0 := ''sa0''; v0.f1 := 110001; o.H(v0);  end.',
     '79,sa0,110001');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGoI('iface.rmsi.val.saf', 35,
     'procedure H(a0: TCaRcrmsi)',
     4, CaMk12877, cdSafeCall,
@@ -33873,7 +33869,7 @@ begin
     @TCaObj.M12910, cdRegister,
     'var v1: TCaRcrmsi; var o: TCaObj; begin o := CaHost(); v1.f0 := ''sa0''; v1.f1 := 110001; o.H(101, v1, 151);  end.',
     '77,101,sa0,110001,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsi.val.p1', 120, cfDMethod,
     'procedure H(a0: Integer; a1: TCaRcrmsi; a2: Integer)',
     @TCaObj.X12911, cdStdCall,
@@ -33895,7 +33891,7 @@ begin
     @TCaObj.M12914, cdRegister,
     'var v2: TCaRcrmsi; var o: TCaObj; begin o := CaHost(); v2.f0 := ''sa0''; v2.f1 := 110001; o.H(101, 102, v2, 151);  end.',
     '77,101,102,sa0,110001,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsi.val.p2', 120, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsi; a3: Integer)',
     @TCaObj.X12915, cdStdCall,
@@ -33920,7 +33916,7 @@ begin
     @TCaObj.M12918, cdRegister,
     'var v3: TCaRcrmsi; var o: TCaObj; begin o := CaHost(); v3.f0 := ''sa0''; v3.f1 := 110001; o.H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,sa0,110001,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsi.val.p3', 120, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsi; a4: Integer)',
     @TCaObj.X12919, cdStdCall,
@@ -33947,21 +33943,21 @@ begin
     @TCaObj.X12923, cdPascal,
     'var v0: TCaRcrmsss;  begin  v0.f0 := ''sa0''; v0.f1 := ''sa1''; v0.f2 := ''sa2''; H(v0);  end.',
     '77,sa0,sa1,sa2');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.cde.rmsss.val', 121, cfDMethod,
     'procedure H(a0: TCaRcrmsss)',
     @TCaObj.X12924, cdCdecl,
     'var v0: TCaRcrmsss;  begin  v0.f0 := ''sa0''; v0.f1 := ''sa1''; v0.f2 := ''sa2''; H(v0);  end.',
     '77,sa0,sa1,sa2');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsss.val', 121, cfDMethod,
     'procedure H(a0: TCaRcrmsss)',
     @TCaObj.X12925, cdStdCall,
     'var v0: TCaRcrmsss;  begin  v0.f0 := ''sa0''; v0.f1 := ''sa1''; v0.f2 := ''sa2''; H(v0);  end.',
     '77,sa0,sa1,sa2');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.saf.rmsss.val', 121, cfDMethod,
     'procedure H(a0: TCaRcrmsss)',
     @TCaObj.X12926, cdSafeCall,
@@ -33983,7 +33979,6 @@ begin
     @TCaObj.X12929, cdPascal,
     'var v0: TCaRcrmsss;  begin  v0.f0 := ''sa0''; v0.f1 := ''sa1''; v0.f2 := ''sa2''; H(v0);  end.',
     '77,sa0,sa1,sa2');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.rmsss.const', 121, cfDMethod,
     'procedure H(const a0: TCaRcrmsss)',
     @TCaObj.X12930, cdCdecl,
@@ -34099,7 +34094,7 @@ begin
     @TCaObj.M12952, cdRegister,
     'var v1: TCaRcrmsss; var o: TCaObj; begin o := CaHost(); v1.f0 := ''sa0''; v1.f1 := ''sa1''; v1.f2 := ''sa2''; o.H(101, v1, 151);  end.',
     '77,101,sa0,sa1,sa2,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsss.val.p1', 121, cfDMethod,
     'procedure H(a0: Integer; a1: TCaRcrmsss; a2: Integer)',
     @TCaObj.X12953, cdStdCall,
@@ -34121,7 +34116,7 @@ begin
     @TCaObj.M12956, cdRegister,
     'var v2: TCaRcrmsss; var o: TCaObj; begin o := CaHost(); v2.f0 := ''sa0''; v2.f1 := ''sa1''; v2.f2 := ''sa2''; o.H(101, 102, v2, 151);  end.',
     '77,101,102,sa0,sa1,sa2,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsss.val.p2', 121, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsss; a3: Integer)',
     @TCaObj.X12957, cdStdCall,
@@ -34146,7 +34141,7 @@ begin
     @TCaObj.M12960, cdRegister,
     'var v3: TCaRcrmsss; var o: TCaObj; begin o := CaHost(); v3.f0 := ''sa0''; v3.f1 := ''sa1''; v3.f2 := ''sa2''; o.H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,sa0,sa1,sa2,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsss.val.p3', 121, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsss; a4: Integer)',
     @TCaObj.X12961, cdStdCall,
@@ -34173,21 +34168,21 @@ begin
     @TCaObj.X12965, cdPascal,
     'var v0: TCaRcrmsiii;  begin  v0.f0 := ''sa0''; v0.f1 := 110001; v0.f2 := 110002; v0.f3 := 110003; H(v0);  end.',
     '77,sa0,110001,110002,110003');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.cde.rmsiii.val', 122, cfDMethod,
     'procedure H(a0: TCaRcrmsiii)',
     @TCaObj.X12966, cdCdecl,
     'var v0: TCaRcrmsiii;  begin  v0.f0 := ''sa0''; v0.f1 := 110001; v0.f2 := 110002; v0.f3 := 110003; H(v0);  end.',
     '77,sa0,110001,110002,110003');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsiii.val', 122, cfDMethod,
     'procedure H(a0: TCaRcrmsiii)',
     @TCaObj.X12967, cdStdCall,
     'var v0: TCaRcrmsiii;  begin  v0.f0 := ''sa0''; v0.f1 := 110001; v0.f2 := 110002; v0.f3 := 110003; H(v0);  end.',
     '77,sa0,110001,110002,110003');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.saf.rmsiii.val', 122, cfDMethod,
     'procedure H(a0: TCaRcrmsiii)',
     @TCaObj.X12968, cdSafeCall,
@@ -34209,7 +34204,6 @@ begin
     @TCaObj.X12971, cdPascal,
     'var v0: TCaRcrmsiii;  begin  v0.f0 := ''sa0''; v0.f1 := 110001; v0.f2 := 110002; v0.f3 := 110003; H(v0);  end.',
     '77,sa0,110001,110002,110003');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.rmsiii.const', 122, cfDMethod,
     'procedure H(const a0: TCaRcrmsiii)',
     @TCaObj.X12972, cdCdecl,
@@ -34325,7 +34319,7 @@ begin
     @TCaObj.M12994, cdRegister,
     'var v1: TCaRcrmsiii; var o: TCaObj; begin o := CaHost(); v1.f0 := ''sa0''; v1.f1 := 110001; v1.f2 := 110002; v1.f3 := 110003; o.H(101, v1, 151);  end.',
     '77,101,sa0,110001,110002,110003,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsiii.val.p1', 122, cfDMethod,
     'procedure H(a0: Integer; a1: TCaRcrmsiii; a2: Integer)',
     @TCaObj.X12995, cdStdCall,
@@ -34350,7 +34344,7 @@ begin
     @TCaObj.M12998, cdRegister,
     'var v2: TCaRcrmsiii; var o: TCaObj; begin o := CaHost(); v2.f0 := ''sa0''; v2.f1 := 110001; v2.f2 := 110002; v2.f3 := 110003; o.H(101, 102, v2, 151);  end.',
     '77,101,102,sa0,110001,110002,110003,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsiii.val.p2', 122, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmsiii; a3: Integer)',
     @TCaObj.X12999, cdStdCall,
@@ -34372,7 +34366,7 @@ begin
     @TCaObj.M13002, cdRegister,
     'var v3: TCaRcrmsiii; var o: TCaObj; begin o := CaHost(); v3.f0 := ''sa0''; v3.f1 := 110001; v3.f2 := 110002; v3.f3 := 110003; o.H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,sa0,110001,110002,110003,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmsiii.val.p3', 122, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmsiii; a4: Integer)',
     @TCaObj.X13003, cdStdCall,
@@ -34672,13 +34666,13 @@ begin
     1, CaMk13044, cdPascal,
     'var r: TCaRcrma; var o: ICaI; begin o := CaI();  r := o.H(); RA(r.f0); end.',
     '79,a:tb0');
-{$IFDEF CA_S9}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S8}CaK(CaW7);{$ENDIF}
   CaGoI('iface.rma.ret.cde', 38,
     'function H: TCaRcrma',
     2, CaMk13044, cdCdecl,
     'var r: TCaRcrma; var o: ICaI; begin o := CaI();  r := o.H(); RA(r.f0); end.',
     '79,a:tb0');
-{$IFDEF CA_S9}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S8}CaK(CaW7);{$ENDIF}
   CaGoI('iface.rma.ret.std', 38,
     'function H: TCaRcrma',
     3, CaMk13044, cdStdCall,
@@ -34975,21 +34969,21 @@ begin
     @TCaObj.X13100, cdPascal,
     'var v0: TCaRcrmv;  begin  v0.f0 := ''va0''; H(v0);  end.',
     '77,va0');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.cde.rmv.val', 125, cfDMethod,
     'procedure H(a0: TCaRcrmv)',
     @TCaObj.X13101, cdCdecl,
     'var v0: TCaRcrmv;  begin  v0.f0 := ''va0''; H(v0);  end.',
     '77,va0');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmv.val', 125, cfDMethod,
     'procedure H(a0: TCaRcrmv)',
     @TCaObj.X13102, cdStdCall,
     'var v0: TCaRcrmv;  begin  v0.f0 := ''va0''; H(v0);  end.',
     '77,va0');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.saf.rmv.val', 125, cfDMethod,
     'procedure H(a0: TCaRcrmv)',
     @TCaObj.X13103, cdSafeCall,
@@ -35011,7 +35005,6 @@ begin
     @TCaObj.X13106, cdPascal,
     'var v0: TCaRcrmv;  begin  v0.f0 := ''va0''; H(v0);  end.',
     '77,va0');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.rmv.const', 125, cfDMethod,
     'procedure H(const a0: TCaRcrmv)',
     @TCaObj.X13107, cdCdecl,
@@ -35127,7 +35120,7 @@ begin
     @TCaObj.M13129, cdRegister,
     'var v1: TCaRcrmv; var o: TCaObj; begin o := CaHost(); v1.f0 := ''va0''; o.H(101, v1, 151);  end.',
     '77,101,va0,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmv.val.p1', 125, cfDMethod,
     'procedure H(a0: Integer; a1: TCaRcrmv; a2: Integer)',
     @TCaObj.X13130, cdStdCall,
@@ -35149,7 +35142,7 @@ begin
     @TCaObj.M13133, cdRegister,
     'var v2: TCaRcrmv; var o: TCaObj; begin o := CaHost(); v2.f0 := ''va0''; o.H(101, 102, v2, 151);  end.',
     '77,101,102,va0,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmv.val.p2', 125, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrmv; a3: Integer)',
     @TCaObj.X13134, cdStdCall,
@@ -35174,7 +35167,7 @@ begin
 end;
 procedure CaB_gen2_4440;
 begin
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rmv.val.p3', 125, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrmv; a4: Integer)',
     @TCaObj.X13138, cdStdCall,
@@ -36905,21 +36898,21 @@ begin
     @TCaObj.X13478, cdPascal,
     'var v0: TCaRcrabs;  begin  v0.f0 := 11; v0.f1 := ''sa1''; H(v0);  end.',
     '77,11,sa1');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.cde.rabs.val', 134, cfDMethod,
     'procedure H(a0: TCaRcrabs)',
     @TCaObj.X13479, cdCdecl,
     'var v0: TCaRcrabs;  begin  v0.f0 := 11; v0.f1 := ''sa1''; H(v0);  end.',
     '77,11,sa1');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rabs.val', 134, cfDMethod,
     'procedure H(a0: TCaRcrabs)',
     @TCaObj.X13480, cdStdCall,
     'var v0: TCaRcrabs;  begin  v0.f0 := 11; v0.f1 := ''sa1''; H(v0);  end.',
     '77,11,sa1');
 {$ENDIF}
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.saf.rabs.val', 134, cfDMethod,
     'procedure H(a0: TCaRcrabs)',
     @TCaObj.X13481, cdSafeCall,
@@ -37059,7 +37052,7 @@ begin
     @TCaObj.M13507, cdRegister,
     'var v1: TCaRcrabs; var o: TCaObj; begin o := CaHost(); v1.f0 := 11; v1.f1 := ''sa1''; o.H(101, v1, 151);  end.',
     '77,101,11,sa1,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rabs.val.p1', 134, cfDMethod,
     'procedure H(a0: Integer; a1: TCaRcrabs; a2: Integer)',
     @TCaObj.X13508, cdStdCall,
@@ -37081,7 +37074,7 @@ begin
     @TCaObj.M13511, cdRegister,
     'var v2: TCaRcrabs; var o: TCaObj; begin o := CaHost(); v2.f0 := 11; v2.f1 := ''sa1''; o.H(101, 102, v2, 151);  end.',
     '77,101,102,11,sa1,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rabs.val.p2', 134, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: TCaRcrabs; a3: Integer)',
     @TCaObj.X13512, cdStdCall,
@@ -37103,7 +37096,7 @@ begin
     @TCaObj.M13515, cdRegister,
     'var v3: TCaRcrabs; var o: TCaObj; begin o := CaHost(); v3.f0 := 11; v3.f1 := ''sa1''; o.H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,11,sa1,151');
-{$IFNDEF CA_S3}
+{$IFNDEF CA_S2}
   CaGo('dm.std.rabs.val.p3', 134, cfDMethod,
     'procedure H(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrabs; a4: Integer)',
     @TCaObj.X13516, cdStdCall,
@@ -40640,25 +40633,25 @@ begin
     @TCaObj.K14123, cdRegister,
     'var o: TCaObj; var v0: TCaArams1; begin  o := TCaObj.H(v0); RS(v0[0]); RI(o.Tag2); o.Free; end.',
     '78,sb0,78');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.reg.ams1.ret', 148, cfDMethod,
     'function H: TCaArams1',
     @TCaObj.X14124, cdRegister,
     'var r: TCaArams1;  begin   r := H(); RS(r[0]); end.',
     '77,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.pas.ams1.ret', 148, cfDMethod,
     'function H: TCaArams1',
     @TCaObj.X14125, cdPascal,
     'var r: TCaArams1;  begin   r := H(); RS(r[0]); end.',
     '77,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.ams1.ret', 148, cfDMethod,
     'function H: TCaArams1',
     @TCaObj.X14126, cdCdecl,
     'var r: TCaArams1;  begin   r := H(); RS(r[0]); end.',
     '77,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ams1.ret', 148, cfDMethod,
     'function H: TCaArams1',
     @TCaObj.X14127, cdStdCall,
@@ -40669,33 +40662,33 @@ begin
     @TCaObj.X14128, cdSafeCall,
     'var r: TCaArams1;  begin   r := H(); RS(r[0]); end.',
     '77,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ams1.ret', 148, cfMethod,
     'function H: TCaArams1',
     @TCaObj.M14129, cdRegister,
     'var r: TCaArams1; var o: TCaObj; begin o := CaHost();  r := o.H(); RS(r[0]); end.',
     '77,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGoI('iface.ams1.ret.reg', 63,
     'function H: TCaArams1',
     0, CaMk14130, cdRegister,
     'var r: TCaArams1; var o: ICaI; begin o := CaI();  r := o.H(); RS(r[0]); end.',
     '79,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGoI('iface.ams1.ret.pas', 63,
     'function H: TCaArams1',
     1, CaMk14130, cdPascal,
     'var r: TCaArams1; var o: ICaI; begin o := CaI();  r := o.H(); RS(r[0]); end.',
     '79,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
-{$IFDEF CA_S9}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
+{$IFDEF CA_S8}CaK(CaW7);{$ENDIF}
   CaGoI('iface.ams1.ret.cde', 63,
     'function H: TCaArams1',
     2, CaMk14130, cdCdecl,
     'var r: TCaArams1; var o: ICaI; begin o := CaI();  r := o.H(); RS(r[0]); end.',
     '79,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
-{$IFDEF CA_S9}CaK(CaW8);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
+{$IFDEF CA_S8}CaK(CaW7);{$ENDIF}
   CaGoI('iface.ams1.ret.std', 63,
     'function H: TCaArams1',
     3, CaMk14130, cdStdCall,
@@ -40716,13 +40709,13 @@ begin
     @TCaObj.X14132, cdStdCall,
     'var v1: TCaArams1;  begin  v1[0] := ''sa0''; H(101, v1, 151);  end.',
     '77,101,sa0,151');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ams1.ret.p1', 148, cfMethod,
     'function H(a0: Integer; a1: Integer): TCaArams1',
     @TCaObj.M14133, cdRegister,
     'var r: TCaArams1; var o: TCaObj; begin o := CaHost();  r := o.H(101, 151); RS(r[0]); end.',
     '77,101,151,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ams1.ret.p1', 148, cfDMethod,
     'function H(a0: Integer; a1: Integer): TCaArams1',
     @TCaObj.X14134, cdStdCall,
@@ -40738,7 +40731,7 @@ begin
     @TCaObj.X14136, cdStdCall,
     'var v2: TCaArams1;  begin  v2[0] := ''sa0''; H(101, 102, v2, 151);  end.',
     '77,101,102,sa0,151');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ams1.ret.p2', 148, cfMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArams1',
     @TCaObj.M14137, cdRegister,
@@ -40747,7 +40740,7 @@ begin
 end;
 procedure CaB_gen2_5520;
 begin
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ams1.ret.p2', 148, cfDMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArams1',
     @TCaObj.X14138, cdStdCall,
@@ -40763,13 +40756,13 @@ begin
     @TCaObj.X14140, cdStdCall,
     'var v3: TCaArams1;  begin  v3[0] := ''sa0''; H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,sa0,151');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ams1.ret.p3', 148, cfMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArams1',
     @TCaObj.M14141, cdRegister,
     'var r: TCaArams1; var o: TCaObj; begin o := CaHost();  r := o.H(101, 102, 103, 151); RS(r[0]); end.',
     '77,101,102,103,151,sb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ams1.ret.p3', 148, cfDMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArams1',
     @TCaObj.X14142, cdStdCall,
@@ -41108,25 +41101,25 @@ begin
     @TCaObj.M14208, cdRegister,
     'var v0: TCaArama1; var o: TCaObj; begin o := CaHost();  o.H(v0); RA(v0[0]); end.',
     '77,a:tb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.reg.ama1.ret', 150, cfDMethod,
     'function H: TCaArama1',
     @TCaObj.X14209, cdRegister,
     'var r: TCaArama1;  begin   r := H(); RA(r[0]); end.',
     '77,a:tb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.pas.ama1.ret', 150, cfDMethod,
     'function H: TCaArama1',
     @TCaObj.X14210, cdPascal,
     'var r: TCaArama1;  begin   r := H(); RA(r[0]); end.',
     '77,a:tb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.ama1.ret', 150, cfDMethod,
     'function H: TCaArama1',
     @TCaObj.X14211, cdCdecl,
     'var r: TCaArama1;  begin   r := H(); RA(r[0]); end.',
     '77,a:tb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ama1.ret', 150, cfDMethod,
     'function H: TCaArama1',
     @TCaObj.X14212, cdStdCall,
@@ -41137,7 +41130,7 @@ begin
     @TCaObj.X14213, cdSafeCall,
     'var r: TCaArama1;  begin   r := H(); RA(r[0]); end.',
     '77,a:tb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ama1.ret', 150, cfMethod,
     'function H: TCaArama1',
     @TCaObj.M14214, cdRegister,
@@ -41153,7 +41146,7 @@ begin
     @TCaObj.X14216, cdStdCall,
     'var v1: TCaArama1;  begin  v1[0] := ''ta0''; H(101, v1, 151);  end.',
     '77,101,a:ta0,151');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ama1.ret.p1', 150, cfMethod,
     'function H(a0: Integer; a1: Integer): TCaArama1',
     @TCaObj.M14217, cdRegister,
@@ -41162,7 +41155,7 @@ begin
 end;
 procedure CaB_gen2_5600;
 begin
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ama1.ret.p1', 150, cfDMethod,
     'function H(a0: Integer; a1: Integer): TCaArama1',
     @TCaObj.X14218, cdStdCall,
@@ -41178,13 +41171,13 @@ begin
     @TCaObj.X14220, cdStdCall,
     'var v2: TCaArama1;  begin  v2[0] := ''ta0''; H(101, 102, v2, 151);  end.',
     '77,101,102,a:ta0,151');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ama1.ret.p2', 150, cfMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArama1',
     @TCaObj.M14221, cdRegister,
     'var r: TCaArama1; var o: TCaObj; begin o := CaHost();  r := o.H(101, 102, 151); RA(r[0]); end.',
     '77,101,102,151,a:tb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ama1.ret.p2', 150, cfDMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer): TCaArama1',
     @TCaObj.X14222, cdStdCall,
@@ -41200,13 +41193,13 @@ begin
     @TCaObj.X14224, cdStdCall,
     'var v3: TCaArama1;  begin  v3[0] := ''ta0''; H(101, 102, 103, v3, 151);  end.',
     '77,101,102,103,a:ta0,151');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('method.ama1.ret.p3', 150, cfMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArama1',
     @TCaObj.M14225, cdRegister,
     'var r: TCaArama1; var o: TCaObj; begin o := CaHost();  r := o.H(101, 102, 103, 151); RA(r[0]); end.',
     '77,101,102,103,151,a:tb0');
-{$IFDEF CA_S4}CaK(CaW3);{$ENDIF}
+{$IFDEF CA_S3}CaK(CaW2);{$ENDIF}
   CaGo('dm.std.ama1.ret.p3', 150, cfDMethod,
     'function H(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArama1',
     @TCaObj.X14226, cdStdCall,
@@ -42403,7 +42396,6 @@ begin
     @TCaObj.X14444, cdPascal,
     'var v0: TCaRarr;  begin  v0.b := 11; v0.a[0] := 12; v0.a[1] := 13; v0.a[2] := 14; v0.p[0] := ''pa4''; v0.p[1] := ''pa5''; H(v0);  end.',
     '77,11,12,13,14,pa4,pa5');
-{$IFDEF CA_S2}CaK(CaW2);{$ENDIF}
   CaGo('dm.cde.rarr.const', 156, cfDMethod,
     'procedure H(const a0: TCaRarr)',
     @TCaObj.X14445, cdCdecl,
@@ -48108,7 +48100,7 @@ begin
   CaGoPub('published.i64', 171, 'P15490',
     ' var o: TCaPub; v, r: Int64; begin o := CaPub(); v := -5000000000; o.P15490 := v; r := o.P15490; RI(r); end.',
     '-5000000000,7777777777');
-{$IFDEF CA_S10}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S9}CaK(CaW8);{$ENDIF}
   CaGoPub('published.u64', 171, 'P15491',
     ' var o: TCaPub; v, r: UInt64; begin o := CaPub(); v := 6000000000; o.P15491 := v; r := o.P15491; RU(r); end.',
     '6000000000,7777777777');
