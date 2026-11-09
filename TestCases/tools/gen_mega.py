@@ -28,13 +28,15 @@ import os
 import re
 import subprocess
 import sys
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 MEGA = os.path.join(ROOT, 'TestCases', 'Mega')
 TABLES = os.path.join(MEGA, 'tables')
 sys.path.insert(0, TABLES)
-WORK = os.environ.get('MEGA_WORK') or os.path.join(os.environ.get('TEMP', '/tmp'), 'mega_gen_' + str(abs(hash(ROOT)) % 100000))
+# one folder per work tree: crc32, not hash(), which Python seeds anew in every process
+WORK = os.environ.get('MEGA_WORK') or os.path.join(os.environ.get('TEMP', '/tmp'), 'mega_gen_' + str(zlib.crc32(ROOT.encode()) % 100000))
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 BATCH = 300
 SUITE_BATCH = 25  # Delphi 7 and 2009: too many local constants in a procedure of 300; FPC for Win64 cannot link one of 50 long tests

@@ -68,7 +68,8 @@ def refs(node, out):
         return
     if not isinstance(node, pasread.Node):
         return
-    if node.get('vis') in SKIP_VIS:
+    # a private field is part of its record's layout: its type is kept, a private method is not
+    if node.get('vis') in SKIP_VIS and node.kind != 'field':
         return
     for k, v in node.__dict__.items():
         if k in ('name', 'line', 'kind', 'vis', 'rkind', 'hints', 'dirs', 'errors', 'log', 'read', 'write', 'stored'):
@@ -78,16 +79,17 @@ def refs(node, out):
 
 def prune(units, keep):
     """the declarations of the units outside keep that those in keep need, transitively"""
+    # a name keeps every unit's declaration of it: Unix' TMode = UnixType.TMode needs UnixType's own
     index = {}
     for key, u in units.items():
         if key in keep:
             continue
         for d in u.decls:
             if d.name:
-                index.setdefault(d.name.upper(), (key, d))
+                index.setdefault(d.name.upper(), []).append(d)
             if d.kind == 'enum':
                 for n, _ in d.items:
-                    index.setdefault(n.upper(), (key, d))
+                    index.setdefault(n.upper(), []).append(d)
     todo = set()
     for key in keep:
         if key in units:
@@ -95,11 +97,10 @@ def prune(units, keep):
     kept = set()
     while todo:
         n = todo.pop()
-        hit = index.get(n)
-        if hit is None or id(hit[1]) in kept:
-            continue
-        kept.add(id(hit[1]))
-        refs(hit[1], todo)
+        for d in index.get(n, []):
+            if id(d) not in kept:
+                kept.add(id(d))
+                refs(d, todo)
     for key, u in units.items():
         if key not in keep:
             u.decls = [d for d in u.decls if id(d) in kept]

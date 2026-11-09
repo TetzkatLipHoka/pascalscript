@@ -167,6 +167,10 @@ begin
   Result := FPos;
 end;
 
+{ the import has each compiler's own forms: Delphi 7 and 2009 have no UTC parameter }
+const
+  cUTC = {$IF defined(FPC) or (CompilerVersion >= 30)}', True'{$ELSE}''{$IFEND};
+
 procedure Report(Ok: Boolean; const Title: string; const Extra: string = '');
 begin
   if Ok then
@@ -584,9 +588,9 @@ begin
     'var c: TCollection; ok: Boolean; begin ok := False; try c := TCollection.Create; except ok := True; end; ' +
     'Check(ok, ''TCollection.Create refuses, it cannot pass an item class''); end.');
   Run('date of a negative TDateTime',
-    'var d: TDateTime; begin Check(DateTimeToUnix(25569.5, True) = 43200, ''DateTimeToUnix after 1899''); ' +
-    'Check(DateTimeToUnix(-1.5, True) = -2209204800, ''DateTimeToUnix before 30 December 1899''); ' +
-    'd := UnixToDateTime(-2209204800, True); Check(Abs(d + 1.5) < 0.000001, ''UnixToDateTime before 30 December 1899''); end.');
+    'var d: TDateTime; begin Check(DateTimeToUnix(25569.5' + cUTC + ') = 43200, ''DateTimeToUnix after 1899''); ' +
+    'Check(DateTimeToUnix(-1.5' + cUTC + ') = -2209204800, ''DateTimeToUnix before 30 December 1899''); ' +
+    'd := UnixToDateTime(-2209204800' + cUTC + '); Check(Abs(d + 1.5) < 0.000001, ''UnixToDateTime before 30 December 1899''); end.');
 end;
 
 function NoStreamUses(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;

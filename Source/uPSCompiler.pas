@@ -8428,9 +8428,9 @@ end;
 
 { the default value of the parameters aDecl took last, from aFirst on, where
   the token after their type is "=": of one parameter, by value or const, a
-  constant of its type or nil, as in Delphi; a parameter after one with a
-  default needs one too. aReport False: a host's declaration, refused with no
-  message }
+  constant of its type, a set constant of its set type ([a, c..d], []) or nil,
+  as in Delphi; a parameter after one with a default needs one too. aReport
+  False: a host's declaration, refused with no message }
 function TPSPascalCompiler.ReadParamDefault(aParser: TPSPascalParser; aDecl: TPSParametersDecl; aFirst: Longint;
   aReport: Boolean): Boolean;
 
@@ -8439,6 +8439,70 @@ function TPSPascalCompiler.ReadParamDefault(aParser: TPSPascalParser; aDecl: TPS
     if aReport then
       MakeError('', aError, aText);
     Result := False;
+  end;
+
+  { [a, b, c..d]: each member a constant of the set's base type; nil where one
+    is not, the parser behind the bracket otherwise }
+  function ReadSetDefault(aSet: TPSSetType): PIfRVariant;
+
+    function Member(aValue: PIfRVariant; var aOrd: Longint): Boolean;
+    var
+      lBase: TPSType;
+    begin
+      lBase := GetTypeCopyLink(aSet.SetType);
+      Result := (aValue <> nil) and ((GetTypeCopyLink(aValue.FType) = lBase) or
+        (IsIntType(aValue.FType.BaseType) and IsIntType(lBase.BaseType)) or
+        (IsCharType(aValue.FType.BaseType) and IsCharType(lBase.BaseType)));
+      if Result then
+      begin
+        aOrd := GetInt(aValue, Result);
+        Result := Result and (aOrd >= 0) and (aOrd < aSet.BitSize);
+      end;
+    end;
+
+  var
+    lLow, lHigh: PIfRVariant;
+    lFrom, lTo, i: Longint;
+    lOk: Boolean;
+    lOld: TPSPascalParser;
+  begin
+    Result := NewVariant(aSet);
+    lOld := FParser;
+    FParser := aParser;
+    try
+      aParser.Next;
+      while aParser.CurrTokenId <> CSTI_CloseBlock do
+      begin
+        lLow := ReadConstant(aParser, CSTI_CloseBlock);
+        lHigh := nil;
+        lFrom := 0;
+        lOk := Member(lLow, lFrom);
+        lTo := lFrom;
+        if lOk and (aParser.CurrTokenId = CSTI_TwoDots) then
+        begin
+          aParser.Next;
+          lHigh := ReadConstant(aParser, CSTI_CloseBlock);
+          lOk := Member(lHigh, lTo);
+        end;
+        if lLow <> nil then
+          DisposeVariant(lLow);
+        if lHigh <> nil then
+          DisposeVariant(lHigh);
+        if not lOk or not (aParser.CurrTokenId in [CSTI_Comma, CSTI_CloseBlock]) then
+        begin
+          DisposeVariant(Result);
+          Result := nil;
+          exit;
+        end;
+        for i := lFrom to lTo do
+          Set_MakeMember(i, Result.tstring);
+        if aParser.CurrTokenId = CSTI_Comma then
+          aParser.Next;
+      end;
+      aParser.Next;
+    finally
+      FParser := lOld;
+    end;
   end;
 
 var
@@ -8475,6 +8539,16 @@ begin
       exit;
     end;
     aParser.Next;
+  end else
+  if (aParser.CurrTokenId = CSTI_OpenBlock) and (GetTypeCopyLink(lParam.aType).BaseType = btSet) then
+  begin
+    lValue := ReadSetDefault(TPSSetType(GetTypeCopyLink(lParam.aType)));
+    if lValue = nil then
+    begin
+      Result := Refuse(ecTypeMismatch, '');
+      exit;
+    end;
+    lParam.DefaultValue := lValue;
   end else
   begin
     { a host's declaration has a parser of its own, which a string constant
@@ -14364,6 +14438,34 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       Result := b in [btChar, btAnsiChar{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}];
     end;
 
+    { the bytes of a character of a character or string type: the native ones
+      are those of the compiler's Char }
+    function CharWidth(b: TPSBaseType): Longint;
+    begin
+      case b of
+        btAnsiChar, btAnsiString, btPAnsiChar: Result := 1;
+        {$IFNDEF PS_NOWIDESTRING}
+        btWideChar, btWideString, btUnicodeString, btPWideChar: Result := 2;
+        {$ENDIF}
+      else
+        Result := SizeOf(tbtChar);
+      end;
+    end;
+
+    { a character or string into another string type, as Delphi 13.2 and FPC
+      choose (measured): one of its own width first, a UnicodeString before a
+      WideString, a string of the other width last }
+    function StrRank(aFrom, aTo: TPSBaseType): Longint;
+    begin
+      Result := 0;
+      if CharWidth(aFrom) <> CharWidth(aTo) then
+        Inc(Result, 3);
+      {$IFNDEF PS_NOWIDESTRING}
+      if aTo = btWideString then
+        Inc(Result);
+      {$ENDIF}
+    end;
+
     { every value of aFrom is one of aTo, both integer types }
     function Widens(aFrom, aTo: TPSBaseType): Boolean;
     begin
@@ -14572,9 +14674,9 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       else if IsChar(lFromB) and IsChar(lToB) then
         Result := 2
       else if IsChar(lFromB) and IsStringType(lToB) then
-        Result := 5
+        Result := 5 + StrRank(lFromB, lToB)
       else if IsStringType(lFromB) and IsStringType(lToB) then
-        Result := 2
+        Result := 2 + StrRank(lFromB, lToB)
       else if IsStringType(lFromB) and IsChar(lToB) then
         Result := cNone
       else if IsCompatibleType(lTo, lFrom, False) then

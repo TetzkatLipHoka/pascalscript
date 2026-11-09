@@ -107,7 +107,13 @@ for name, r in unique_names(ROUTINES):
         TESTS.append(N('f.RandomFrom', "SetLength(p0, 2); p0[0] := 1.5; p0[1] := 2.5; res := RandomFrom(p0); RB((res = 1.5) or (res = 2.5));",
                        'var p0: TLibFloats; res: Extended;'))
     else:
-        TESTS.append(test(r, samples(r.params, choose), name='f.' + name, fmt=True))
+        t = test(r, samples(r.params, choose), name='f.' + name, fmt=True)
+        if r.name == 'LnXP1' and r.params[0].typ.lower() in ('single', 'double'):
+            # by intent: Delphi Win32 reads the exponent of a Single or a Double at X+8, past the value, so its answer
+            # follows the stack; the import binds the Extended form there (Generator/emit.py FIXES). Delphi is no
+            # judge: the engine's value is pinned
+            t.kind, t.want = 'S', '?'
+        TESTS.append(t)
 
 FLOAT_CONSTS = ['MinSingle', 'MaxSingle', 'MinDouble', 'MaxDouble', 'MinExtended', 'MaxExtended', 'MinComp', 'MaxComp', 'NaN',
                 'Infinity', 'NegInfinity']

@@ -11,6 +11,8 @@
 
 {$IF defined(CPUX64) or defined(CPUX86_64)}{$DEFINE LIB_64}{$IFEND}
 {$IF defined(LIB_64) or defined(FPC)}{$DEFINE LIB_SLEEPSAFE}{$IFEND}
+{ DateTimeToUnix and UnixToDateTime with a second parameter for UTC: not in Delphi 7 and 2009 }
+{$IF defined(LIB_CV24) or defined(FPC)}{$DEFINE LIB_UTCARG}{$IFEND}
 { what a wrong overload can do on the stack of a Unicode Delphi on Win32: it can end the program, not always }
 {$IF defined(UNICODE) and not defined(LIB_64) and not defined(FPC)}{$DEFINE LIB_U32}{$IFEND}
 {$I libs_groups.inc}
@@ -393,8 +395,9 @@ begin
   P('classes without std', LibP_Classes, '#C:ecCustomError@1:1'); { "Register STD first", says its header }
   P('dateutils alone', LibP_Date, '');
   P('dateutils twice', LibP_DateTwice, '');
-  { "register the date/time library first", says uPSStdLib: from XE7, where TEraInfo needs TDate }
-  P('sysutils alone', LibP_SysUtils, {$IFDEF LIB_CV28}'#C:ecCustomError@1:1'{$ELSE}''{$ENDIF});
+  { the generated SysUtils registers the date types it needs itself (TDate of TEraInfo): the hand-written one
+    needed the date/time library first from XE7 on }
+  P('sysutils alone', LibP_SysUtils, '');
   P('sysutils twice', LibP_SysTwice, '');
   P('math alone', LibP_Math, '');
   P('math twice', LibP_MathTwice, '');

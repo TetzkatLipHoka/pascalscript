@@ -1,0 +1,24 @@
+# the constants uPSC_Math.pas registered at 3a34da5
+Infinity
+MaxComp
+MaxDouble
+MaxExtended
+MaxSingle
+MinComp
+MinDouble
+MinExtended
+MinSingle
+NaN
+NegativeValue
+NegInfinity
+PositiveValue
+seAESNI
+sePCLMULQDQ
+sePOPCNT
+seSSE
+seSSE2
+seSSE3
+seSSE41
+seSSE42
+seSSSE3
+ZeroValue

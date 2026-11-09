@@ -4,6 +4,7 @@
   writes, per command, OK or FAIL with the compiler's message:
 
     T Name|Decl                 AddTypeS(Name, Decl)
+    B Name|btDouble|btS64       AddType(Name, the base type), its name exported (TDateTime, Comp)
     F Decl|ImportName           AddDelphiFunction(Decl), ImportName set when given
     C Name|TypeName             AddConstantN(Name, TypeName)
     K Class|Parent              AddClassN(FindClass(Parent), Class)
@@ -65,6 +66,13 @@ begin
   try
     case k of
       'T': C.AddTypeS(tbtString(Field(a, 0)), tbtString(Field(a, 1)));
+      'B':
+        if Field(a, 1) = 'btDouble' then
+          C.AddType(tbtString(Field(a, 0)), btDouble).ExportName := True
+        else if Field(a, 1) = 'btS64' then
+          C.AddType(tbtString(Field(a, 0)), btS64).ExportName := True
+        else
+          raise Exception.Create('no base type ' + Field(a, 1));
       'F':
         begin
           r := C.AddDelphiFunction(tbtString(Field(a, 0)));

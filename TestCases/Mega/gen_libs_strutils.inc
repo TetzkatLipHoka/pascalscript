@@ -2,63 +2,24 @@
 procedure GenSec_libs_strutils_0;
 begin
   Section('libs_strutils', CompStrUtilsT, ExecStrUtilsT);
-{$IFDEF UNICODE}
-  T('f.ResemblesText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
-    'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
-    'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
-    'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
-{$ENDIF}
   T('f.AnsiResemblesText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''World'';' + #10 + 'try res := AnsiResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
     'try res := AnsiResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := AnsiResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := AnsiResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := AnsiResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
-{$IFDEF UNICODE}
-  T('f.ContainsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
-    'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
-    'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
-    'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,F,F,F,F,F,T');
-{$ENDIF}
   T('f.AnsiContainsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''World'';' + #10 + 'try res := AnsiContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
     'try res := AnsiContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := AnsiContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := AnsiContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := AnsiContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,F,F,F,F,F,T');
-{$IFDEF UNICODE}
-  T('f.StartsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
-    'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
-    'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
-    'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
-{$ENDIF}
   T('f.AnsiStartsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiStartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiStartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''World'';' + #10 + 'try res := AnsiStartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
     'try res := AnsiStartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := AnsiStartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := AnsiStartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := AnsiStartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
-{$IFDEF UNICODE}
-{$IFNDEF LIBG_ff809ea2}
-  T('f.EndsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' +
-    #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World'';' + #10 +
-    'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 +
-    'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
-{$ENDIF}
-{$ENDIF}
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_strutils_1;
-begin
-{$ENDIF}
 {$IFNDEF LIBG_570407de}
   T('f.AnsiEndsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
@@ -66,16 +27,6 @@ begin
     'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
-{$ENDIF}
-{$IFDEF UNICODE}
-  T('f.ReplaceText', 'var p0: string; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := '''';' + #10 +
-    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := ''World'';' + #10 +
-    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World''; p2 := ''lo'';' + #10 +
-    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo''; p2 := ''aXbXc'';' + #10 +
-    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc''; p2 := ''Hello World'';' + #10 +
-    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := ''hello'';' + #10 +
-    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
-    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', ' World,hello,,World,lo,aXbXc,Hello World');
 {$ENDIF}
   T('f.AnsiReplaceText', 'var p0: string; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := '''';' + #10 +
     'try res := AnsiReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := ''World'';' + #10 +
@@ -85,28 +36,12 @@ begin
     'try res := AnsiReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := ''hello'';' + #10 +
     'try res := AnsiReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
     'try res := AnsiReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', ' World,hello,,World,lo,aXbXc,Hello World');
-{$IFDEF UNICODE}
-  T('f.MatchText', 'var p0: string; p1: array of string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
-    'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
-    #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F');
-{$ENDIF}
   T('f.AnsiMatchText', 'var p0: string; p1: array of string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
     'try res := AnsiMatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := AnsiMatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := AnsiMatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := AnsiMatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 + 'try res := AnsiMatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 +
     'try res := AnsiMatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F');
-{$IFDEF UNICODE}
-  T('f.IndexText', 'var p0: string; p1: array of string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
-    'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
-    #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', '-1,-1,2,-1,-1,-1');
-{$ENDIF}
   T('f.AnsiIndexText', 'var p0: string; p1: array of string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
     'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -115,16 +50,8 @@ begin
     'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,-1,2,-1,-1,-1');
 {$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_libs_strutils_2;
+procedure GenSec_libs_strutils_1;
 begin
-{$ENDIF}
-{$IFDEF UNICODE}
-  T('f.ContainsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
-    'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
-    'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
-    'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
 {$ENDIF}
   T('f.AnsiContainsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
@@ -132,30 +59,12 @@ begin
     'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
-{$IFDEF UNICODE}
-  T('f.StartsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' +
-    #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World'';' + #10 +
-    'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 +
-    'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
-{$ENDIF}
   T('f.AnsiStartsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiStartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiStartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''World'';' + #10 + 'try res := AnsiStartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
     'try res := AnsiStartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := AnsiStartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := AnsiStartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := AnsiStartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
-{$IFDEF UNICODE}
-{$IFNDEF LIBG_ff809ea2}
-  T('f.EndsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' +
-    #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World'';' + #10 +
-    'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 +
-    'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
-{$ENDIF}
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.AnsiEndsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
@@ -163,20 +72,6 @@ begin
     'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := AnsiEndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
-{$ENDIF}
-{$IFDEF UNICODE}
-  T('f.ReplaceStr', 'var p0: string; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := '''';' + #10 +
-    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := ''World'';' + #10 +
-    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World''; p2 := ''lo'';' + #10 + 'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' +
-    #10 + 'p0 := ''World''; p1 := ''lo''; p2 := ''aXbXc'';' + #10 + 'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc''; p2 := ''Hello World'';' +
-    #10 + 'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := ''hello'';' + #10 +
-    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
-    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'Hello World,hello,,World,lo,aXbXc,Hello World');
-{$ENDIF}
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_strutils_3;
-begin
 {$ENDIF}
   T('f.AnsiReplaceStr', 'var p0: string; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := '''';' + #10 +
     'try res := AnsiReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := ''World'';' + #10 +
@@ -186,28 +81,12 @@ begin
     'try res := AnsiReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := ''hello'';' + #10 +
     'try res := AnsiReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
     'try res := AnsiReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'Hello World,hello,,World,lo,aXbXc,Hello World');
-{$IFDEF UNICODE}
-  T('f.MatchStr', 'var p0: string; p1: array of string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
-    'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
-    #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F');
-{$ENDIF}
   T('f.AnsiMatchStr', 'var p0: string; p1: array of string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
     'try res := AnsiMatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := AnsiMatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := AnsiMatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := AnsiMatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
     #10 + 'try res := AnsiMatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := AnsiMatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F');
-{$IFDEF UNICODE}
-  T('f.IndexStr', 'var p0: string; p1: array of string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
-    'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
-    #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
-    'LibFmtOff;' + #10 + 'end.', '-1,-1,2,-1,-1,-1');
-{$ENDIF}
   T('f.AnsiIndexStr', 'var p0: string; p1: array of string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
     'try res := AnsiIndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := AnsiIndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := AnsiIndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -219,19 +98,15 @@ begin
     'try res := DupeString(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 3;' + #10 + 'try res := DupeString(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; p1 := 2;' + #10 + 'try res := DupeString(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 0;' + #10 +
     'try res := DupeString(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'Hello WorldHello World,,,WorldWorldWorld,lolo,');
-{$IFDEF UNICODE}
   T('f.ReverseString', 'var p0: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World'';' + #10 + 'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello'';' +
     #10 + 'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World'';' + #10 +
     'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo'';' + #10 + 'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc'';' + #10 +
     'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'dlroW olleH,olleh,,dlroW,ol,cXbXa');
-{$ENDIF}
-  T('f.AnsiReverseString', 'var p0: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''hello'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''World'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' +
-    #10 + 'p0 := ''aXbXc'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'dlroW olleH,olleh,,dlroW,ol,cXbXa');
+{$IFNDEF MEGA_MERGE}
 end;
-procedure GenSec_libs_strutils_4;
+procedure GenSec_libs_strutils_2;
 begin
+{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.StuffString', 'var p0: string; p1: Cardinal; p2: Cardinal; p3: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 1; p3 := ''hello'';' + #10 +
     'try res := StuffString(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0; p3 := '''';' + #10 +
@@ -242,76 +117,424 @@ begin
     'try res := StuffString(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 1; p3 := ''Hello World'';' + #10 +
     'try res := StuffString(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'helloello World,hello,World,Worldlo,aXbXco,Hello WorldaXbXc,Hello Worldello World');
 {$ENDIF}
+{$IF not defined(FPC)}
   T('f.IfThen', 'var p0: Boolean; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := ''Hello World''; p2 := ''hello'';' + #10 +
     'try res := IfThen(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := ''hello''; p2 := '''';' + #10 + 'try res := IfThen(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := True; p1 := ''''; p2 := ''World'';' + #10 + 'try res := IfThen(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := ''World''; p2 := ''lo'';' + #10 +
     'try res := IfThen(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := ''lo''; p2 := ''aXbXc'';' + #10 + 'try res := IfThen(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := False; p1 := ''aXbXc''; p2 := ''Hello World'';' + #10 + 'try res := IfThen(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
     'try res := IfThen(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'Hello World,,,lo,lo,Hello World,Hello World');
-{$IFDEF UNICODE}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @LeftStr is the first overload, not the one LeftStr declares'); {$ENDIF} T('f.LeftStr', 'var p0: string; p1: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''hello''; p1 := 0;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' +
-    #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 5;' + #10 +
-    'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
-    'end.', 'He,,,World,lo,aX');
-{$ENDIF}
-{$IFDEF UNICODE}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @RightStr is the first overload, not the one RightStr declares'); {$ENDIF} T('f.RightStr', 'var p0: string; p1: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''hello''; p1 := 0;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
-    'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''lo''; p1 := 5;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
-    'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'ld,,,World,lo,Xc');
-{$ENDIF}
-{$IFDEF UNICODE}
-  {$IFDEF LIBG_2db7dc8b}K('overload: @MidStr is the first overload, not the one MidStr declares'); {$ENDIF} T('f.MidStr', 'var p0: string; p1: Integer; p2: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 2;' + #10 +
-    'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''''; p1 := -1; p2 := -1;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100; p2 := 100;' + #10 +
-    'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 3; p2 := 5;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
-    'p0 := ''aXbXc''; p1 := 1; p2 := 2;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'He,,,,,aX');
-{$ENDIF}
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.LeftStr(AnsiString,Integer)', 'var p0: AnsiString; p1: Integer; res: AnsiString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := LeftStr(p0, p1); RA(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''hello''; p1 := 0;' + #10 + 'try res := LeftStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
+    'try res := LeftStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := LeftStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''lo''; p1 := 5;' + #10 + 'try res := LeftStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
+    'try res := LeftStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:He,a:,a:,a:World,a:lo,a:aX');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.RightStr(AnsiString,Integer)', 'var p0: AnsiString; p1: Integer; res: AnsiString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := RightStr(p0, p1); RA(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''hello''; p1 := 0;' + #10 + 'try res := RightStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
+    'try res := RightStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := RightStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''lo''; p1 := 5;' + #10 + 'try res := RightStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
+    'try res := RightStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:ld,a:,a:,a:World,a:lo,a:Xc');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.MidStr(AnsiString,Integer,Integer)', 'var p0: AnsiString; p1: Integer; p2: Integer; res: AnsiString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 2;' + #10 +
+    'try res := MidStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0;' + #10 + 'try res := MidStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := -1; p2 := -1;' + #10 + 'try res := MidStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100; p2 := 100;' + #10 +
+    'try res := MidStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 3; p2 := 5;' + #10 + 'try res := MidStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := 1; p2 := 2;' + #10 + 'try res := MidStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:He,a:,a:,a:,a:,a:aX');
+{$IFEND}
+{$IF not defined(FPC)}
   T('f.LeftBStr', 'var p0: AnsiString; p1: Integer; res: AnsiString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := LeftBStr(p0, p1); RA(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''hello''; p1 := 0;' + #10 + 'try res := LeftBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
     'try res := LeftBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := LeftBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; p1 := 5;' + #10 + 'try res := LeftBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
     'try res := LeftBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:He,a:,a:,a:World,a:lo,a:aX');
+{$IFEND}
+{$IF not defined(FPC)}
   T('f.RightBStr', 'var p0: AnsiString; p1: Integer; res: AnsiString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := RightBStr(p0, p1); RA(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''hello''; p1 := 0;' + #10 + 'try res := RightBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
     'try res := RightBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := RightBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; p1 := 5;' + #10 + 'try res := RightBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
     'try res := RightBStr(p0, p1); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:ld,a:,a:,a:World,a:lo,a:Xc');
+{$IFEND}
+{$IF not defined(FPC)}
   T('f.MidBStr', 'var p0: AnsiString; p1: Integer; p2: Integer; res: AnsiString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 2;' + #10 +
     'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := -1; p2 := -1;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100; p2 := 100;' + #10 +
     'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 3; p2 := 5;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := 1; p2 := 2;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:He,a:,a:,a:,a:,a:aX');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_strutils_3;
+begin
+{$ENDIF}
+{$IF not defined(FPC)}
+  T('f.Soundex', 'var p0: string; p1: TSoundexLength; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 4;' + #10 + 'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''hello''; p1 := 1;' + #10 + 'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 8;' + #10 +
+    'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 4;' + #10 + 'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''lo''; p1 := 1;' + #10 + 'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 8;' + #10 +
+    'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'H464,H4,,W643,L,A2120000');
+{$IFEND}
+{$IF not defined(FPC)}
+{$IFNDEF LIBG_94f5a64e}
+  T('f.SoundexInt', 'var p0: string; p1: TSoundexIntLength; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 4;' + #10 +
+    'try res := SoundexInt(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 1;' + #10 + 'try res := SoundexInt(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := 8;' + #10 + 'try res := SoundexInt(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 4;' + #10 +
+    'try res := SoundexInt(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 1;' + #10 + 'try res := SoundexInt(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := 8;' + #10 + 'try res := SoundexInt(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '82444,64,0,255181,100,2312171');
+{$ENDIF}
+{$IFEND}
+{$IFNDEF LIBG_e3d5723c}
+  T('f.DecodeSoundexInt', 'var p0: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0;' + #10 + 'try res := DecodeSoundexInt(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 1234;' + #10 +
+    'try res := DecodeSoundexInt(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 + 'try res := DecodeSoundexInt(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 30000;' + #10 +
+    'try res := DecodeSoundexInt(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'A,F,A,S81');
+{$ENDIF}
+{$IFNDEF LIBG_e3d5723c}
+  T('f.SoundexWord', 'var p0: string; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World'';' + #10 + 'try res := SoundexWord(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello'';' + #10 +
+    'try res := SoundexWord(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := SoundexWord(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''World'';' + #10 +
+    'try res := SoundexWord(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo'';' + #10 + 'try res := SoundexWord(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc'';' + #10 +
+    'try res := SoundexWord(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '9160,9114,exc,28353,14014,107');
+{$ENDIF}
+{$IFNDEF LIBG_e3d5723c}
+  {$IFDEF LIBG_8480f709}K('by intent: Delphi''s DecodeSoundexWord prepends to Result without clearing it, so a variable the result is assigned to again keeps its old text in front; a script''s result is fres' + 'h'); {$ENDIF} T('f.DecodeSoundexWord', 'var p0: Word; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0;' + #10 + 'try res := DecodeSoundexWord(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 1234;' + #10 +
+    'try res := DecodeSoundexWord(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 65535;' + #10 + 'try res := DecodeSoundexWord(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
+    'end.', 'A000,A2512A000,t1131A2512A000');
+{$ENDIF}
+{$IF not defined(FPC)}
+  T('f.SoundexSimilar', 'var p0: string; p1: string; p2: TSoundexLength; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := 4;' + #10 +
+    'try res := SoundexSimilar(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := 1;' + #10 +
+    'try res := SoundexSimilar(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World''; p2 := 8;' + #10 +
+    'try res := SoundexSimilar(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo''; p2 := 4;' + #10 +
+    'try res := SoundexSimilar(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc''; p2 := 1;' + #10 +
+    'try res := SoundexSimilar(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := 8;' + #10 +
+    'try res := SoundexSimilar(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := 4;' + #10 +
+    'try res := SoundexSimilar(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.SoundexCompare', 'var p0: string; p1: string; p2: TSoundexLength; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := 4;' + #10 +
+    'try res := SoundexCompare(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := 1;' + #10 +
+    'try res := SoundexCompare(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World''; p2 := 8;' + #10 +
+    'try res := SoundexCompare(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo''; p2 := 4;' + #10 +
+    'try res := SoundexCompare(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc''; p2 := 1;' + #10 +
+    'try res := SoundexCompare(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := 8;' + #10 +
+    'try res := SoundexCompare(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := 4;' + #10 +
+    'try res := SoundexCompare(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,1,-1,1,1,-1,0');
+{$IFEND}
+  T('f.SoundexProc', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
+    'try res := SoundexProc(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := SoundexProc(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := SoundexProc(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
+    'try res := SoundexProc(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := SoundexProc(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := SoundexProc(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
+    'try res := SoundexProc(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.ResemblesText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
+    'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
+    'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
+    'try res := ResemblesText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
+{$IFEND}
+end;
+procedure GenSec_libs_strutils_4;
+begin
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.ContainsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
+    'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
+    'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
+    'try res := ContainsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,F,F,F,F,F,T');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.StartsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
+    'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
+    'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
+    'try res := StartsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IFNDEF LIBG_ff809ea2}
+  T('f.EndsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World'';' + #10 +
+    'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 +
+    'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 + 'try res := EndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
+{$ENDIF}
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.ReplaceText', 'var p0: string; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := '''';' + #10 +
+    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := ''World'';' + #10 +
+    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World''; p2 := ''lo'';' + #10 +
+    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo''; p2 := ''aXbXc'';' + #10 +
+    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc''; p2 := ''Hello World'';' + #10 +
+    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := ''hello'';' + #10 +
+    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
+    'try res := ReplaceText(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', ' World,hello,,World,lo,aXbXc,Hello World');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.MatchText', 'var p0: string; p1: array of string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
+    'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
+    #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := MatchText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.IndexText', 'var p0: string; p1: array of string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
+    'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
+    #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := IndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '-1,-1,2,-1,-1,-1');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.ContainsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
+    'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := ''World'';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
+    'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
+    'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
+{$IFEND}
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_5;
 begin
 {$ENDIF}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.StartsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World'';' + #10 +
+    'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 +
+    'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IFNDEF LIBG_4c8c138a}
+  T('f.EndsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World'';' + #10 +
+    'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''lo''; p1 := ''aXbXc'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 +
+    'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 + 'try res := EndsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
+{$ENDIF}
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.ReplaceStr', 'var p0: string; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := '''';' + #10 +
+    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := ''World'';' + #10 +
+    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World''; p2 := ''lo'';' + #10 + 'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''World''; p1 := ''lo''; p2 := ''aXbXc'';' + #10 + 'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc''; p2 := ''Hello World'';' +
+    #10 + 'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := ''hello'';' + #10 +
+    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
+    'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'Hello World,hello,,World,lo,aXbXc,Hello World');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.MatchStr', 'var p0: string; p1: array of string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
+    'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
+    #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := MatchStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F');
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  T('f.IndexStr', 'var p0: string; p1: array of string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 +
+    'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; SetLength(p1, 0);' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; SetLength(p1, 3); p1[0] := ''hello''; p1[1] := ''Hello World''; p1[2] := '''';' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' +
+    #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 + 'try res := IndexStr(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'LibFmtOff;' + #10 + 'end.', '-1,-1,2,-1,-1,-1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.AnsiReverseString', 'var p0: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''hello'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''World'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''aXbXc'';' + #10 + 'try res := AnsiReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'dlroW olleH,olleh,,dlroW,ol,cXbXa');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   T('f.AnsiLeftStr', 'var p0: string; p1: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''hello''; p1 := 0;' + #10 + 'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
     'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; p1 := 5;' + #10 + 'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
     'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'He,,,World,lo,aX');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   T('f.AnsiRightStr', 'var p0: string; p1: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''hello''; p1 := 0;' + #10 + 'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
     'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; p1 := 5;' + #10 + 'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
     'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'ld,,,World,lo,Xc');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_strutils_6;
+begin
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   T('f.AnsiMidStr', 'var p0: string; p1: Integer; p2: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 2;' + #10 +
     'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0;' + #10 + 'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := -1; p2 := -1;' + #10 + 'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100; p2 := 100;' + #10 +
     'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 3; p2 := 5;' + #10 + 'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := 1; p2 := 2;' + #10 + 'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'He,,,,,aX');
-{$IFDEF UNICODE}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   T('f.PosEx', 'var p0: string; p1: string; p2: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := 1;' + #10 +
     'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := 0;' + #10 + 'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''World''; p2 := -1;' + #10 + 'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo''; p2 := 100;' + #10 +
     'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := ''aXbXc''; p2 := 3;' + #10 + 'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := ''Hello World''; p2 := 1;' + #10 + 'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := 1;' + #10 +
     'try res := PosEx(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0,0,0,0,0,0,1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.LeftStr(string,Integer)', 'var p0: string; p1: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''hello''; p1 := 0;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' +
+    #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 5;' + #10 +
+    'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 + 'try res := LeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
+    'end.', 'He,,,World,lo,aX');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.RightStr(string,Integer)', 'var p0: string; p1: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''hello''; p1 := 0;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
+    'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''lo''; p1 := 5;' + #10 + 'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
+    'try res := RightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'ld,,,World,lo,Xc');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.MidStr(string,Integer,Integer)', 'var p0: string; p1: Integer; p2: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 2;' + #10 +
+    'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''''; p1 := -1; p2 := -1;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100; p2 := 100;' + #10 +
+    'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 3; p2 := 5;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''aXbXc''; p1 := 1; p2 := 2;' + #10 + 'try res := MidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'He,,,,,aX');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.TryLiteralToInt', 'var p0: string; p1: Integer; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := 0;' + #10 + 'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
+    #10 + 'p0 := ''$1F''; p1 := 0;' + #10 + 'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := 0;' + #10 + 'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
+    #10 + 'p0 := ''-5''; p1 := 0;' + #10 + 'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
+    #10 + 'p0 := ''4294967295''; p1 := 0;' + #10 + 'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,123,T,31,T,31,F,0,T,-5,F,0,F,0,F,429496729,F,922337203,F,1844674407');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToInt', 'var p0: string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123'';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''$1F'';' + #10 +
+    'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F'';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101'';' + #10 +
+    'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''-5'';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc'';' + #10 +
+    'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''4294967295'';' + #10 +
+    'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807'';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''18446744073709551615'';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,exc,-5,exc,exc,exc,exc,exc');
+{$IFEND}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_strutils_7;
+begin
 {$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToIntDef', 'var p0: string; p1: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := -1;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''$1F''; p1 := 0;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := 7;' + #10 +
+    'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := -1;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''-5''; p1 := 0;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := 7;' + #10 +
+    'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''4294967295''; p1 := 0;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := 7;' + #10 +
+    'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := -1;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' +
+    #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,-1,-5,7,-1,0,7,-1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.TryLiteralToUInt', 'var p0: string; p1: Cardinal; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''$1F''; p1 := 0;' + #10 + 'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
+    #10 + 'p0 := ''0x1F''; p1 := 0;' + #10 + 'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''-5''; p1 := 0;' + #10 + 'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
+    #10 + 'p0 := ''abc''; p1 := 0;' + #10 + 'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''4294967295''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,123,T,31,T,31,F,0,F,5,F,0,F,0,T,4294967295,F,922337203,F,1844674407');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToUInt', 'var p0: string; res: Cardinal;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123'';' + #10 + 'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''$1F'';' + #10 +
+    'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F'';' + #10 + 'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101'';' + #10 +
+    'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''-5'';' + #10 + 'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc'';' + #10 +
+    'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''4294967295'';' + #10 +
+    'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807'';' + #10 + 'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''18446744073709551615'';' + #10 + 'try res := LiteralToUInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,exc,exc,exc,exc,4294967295,exc,exc');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToUIntDef', 'var p0: string; p1: Cardinal; res: Cardinal;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := 7;' + #10 + 'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''$1F''; p1 := 0;' + #10 + 'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := 7;' + #10 +
+    'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := 0;' + #10 + 'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''-5''; p1 := 7;' + #10 + 'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := 0;' + #10 +
+    'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 7;' + #10 + 'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''4294967295''; p1 := 0;' + #10 + 'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := 7;' + #10 +
+    'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := 0;' + #10 +
+    'try res := LiteralToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,0,7,0,7,4294967295,7,0');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.TryLiteralToInt64', 'var p0: string; p1: Int64; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := 0;' + #10 + 'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
+    #10 + 'p0 := ''$1F''; p1 := 0;' + #10 + 'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''-5''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 + 'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
+    #10 + 'p0 := ''4294967295''; p1 := 0;' + #10 + 'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := 0;' + #10 +
+    'try res := TryLiteralToInt64(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,123,T,31,T,31,F,0,T,-5,F,0,F,0,T,4294967295,T,9223372036854775807,F,1844674407370955161');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToInt64', 'var p0: string; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123'';' + #10 + 'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''$1F'';' + #10 +
+    'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F'';' + #10 + 'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101'';' + #10 +
+    'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''-5'';' + #10 + 'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc'';' + #10 +
+    'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''4294967295'';' + #10 +
+    'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807'';' + #10 + 'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''18446744073709551615'';' + #10 + 'try res := LiteralToInt64(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,exc,-5,exc,exc,4294967295,9223372036854775807,exc');
+{$IFEND}
+end;
+procedure GenSec_libs_strutils_8;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToInt64Def', 'var p0: string; p1: Int64; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := -1;' + #10 + 'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''$1F''; p1 := 7;' + #10 + 'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := -1;' + #10 +
+    'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := 7;' + #10 + 'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''-5''; p1 := -1;' + #10 + 'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := 7;' + #10 +
+    'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 + 'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''4294967295''; p1 := 7;' + #10 + 'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := -1;' + #10 +
+    'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := 7;' + #10 +
+    'try res := LiteralToInt64Def(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,7,-5,7,-1,4294967295,9223372036854775807,7');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.TryLiteralToUInt64', 'var p0: string; p1: UInt64; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''$1F''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''-5''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''4294967295''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := 0;' + #10 +
+    'try res := TryLiteralToUInt64(p0, p1); RB(res); RU(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,123,T,31,T,31,F,0,F,5,F,0,F,0,T,4294967295,T,9223372036854775807,T,18446744073709551615');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToUInt64', 'var p0: string; res: UInt64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123'';' + #10 + 'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''$1F'';' + #10 +
+    'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F'';' + #10 + 'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101'';' + #10 +
+    'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''-5'';' + #10 + 'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc'';' + #10 +
+    'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''4294967295'';' + #10 +
+    'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807'';' + #10 + 'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''18446744073709551615'';' + #10 + 'try res := LiteralToUInt64(p0); RU(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,exc,exc,exc,exc,4294967295,9223372036854775807,18446744073709551615');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+  T('f.LiteralToUInt64Def', 'var p0: string; p1: UInt64; res: UInt64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := 7;' + #10 + 'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''$1F''; p1 := 0;' + #10 + 'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := 7;' + #10 +
+    'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''0b101''; p1 := 0;' + #10 + 'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''-5''; p1 := 7;' + #10 + 'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := 0;' + #10 +
+    'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 7;' + #10 + 'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 +
+    'p0 := ''4294967295''; p1 := 0;' + #10 + 'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807''; p1 := 7;' + #10 +
+    'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := ''18446744073709551615''; p1 := 0;' + #10 +
+    'try res := LiteralToUInt64Def(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,0,7,0,7,4294967295,9223372036854775807,18446744073709551615');
+{$IFEND}
 {$IFNDEF LIBG_e3d5723c}
   T('f.RandomFrom', 'var a: array of string; s: string;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := ''x''; a[1] := ''y''; s := RandomFrom(a); RB((s = ''x'') or (s = ''y''));' + #10 +
     'try SetLength(a, 0); s := RandomFrom(a); RN(''none''); except RN(''exc''); end;' + #10 + 'end.', 'T,exc');
@@ -320,10 +543,10 @@ begin
   T('f.SplitString', 'var a: TStringDynArray;' + #10 + 'begin' + #10 + 'a := SplitString(''a,b;c'', '',;''); RI(Length(a)); RS(a[0]); RS(a[2]);' + #10 +
     'a := SplitString('''', '',''); RI(Length(a)); a := SplitString(''abc'', ''''); RI(Length(a)); RS(a[0]); a := SplitString(''a,,b'', '',''); RI(Length(a)); RS(a[1]);' + #10 + 'end.', '3,a,c,0,1,abc,3,');
 {$ENDIF}
-  {$IFDEF LIBG_2d1b7e89}K('overload: @SearchBuf is the first overload, not the one SearchBuf declares'); {$ENDIF} T('f.SearchBuf', 'var s: string; p, q: PChar;' + #10 + 'begin' + #10 + 's := ''Hello World hello''; p := PChar(s);' + #10 + 'q := SearchBuf(p, Length(s), 0, 0, ''hello'', [soDown]); RB(q <> nil); RS(q);' + #10 +
+  T('f.SearchBuf', 'var s: string; p, q: PChar;' + #10 + 'begin' + #10 + 's := ''Hello World hello''; p := PChar(s);' + #10 + 'q := SearchBuf(p, Length(s), 0, 0, ''hello'', [soDown]); RB(q <> nil); RS(q);' + #10 +
     'q := SearchBuf(p, Length(s), 0, 0, ''hello'', [soDown, soMatchCase]); RS(q);' + #10 + 'q := SearchBuf(p, Length(s), 0, 0, ''World'', [soDown, soWholeWord]); RS(q);' + #10 +
     'q := SearchBuf(p, Length(s), 0, 0, ''Wor'', [soDown, soWholeWord]); RB(q = nil);' + #10 + 'q := SearchBuf(p, Length(s), Length(s), 0, ''hello'', []); RS(q);' + #10 +
-    'q := SearchBuf(p, 0, 0, 0, ''hello'', [soDown]); RB(q = nil);' + #10 + 'end.', 'T,Hello World hello,hello,World hello,T,hello,T');
+    'q := SearchBuf(p, 0, 0, 0, ''hello'', [soDown]); RB(q = nil);' + #10 + 'q := SearchBuf(p, Length(s), 0, 0, ''World''); RS(q);' + #10 + 'end.', 'T,Hello World hello,hello,World hello,T,hello,T,World hello');
   T('t.TStringSeachOption', 'var o: TStringSeachOption;' + #10 + 'begin' + #10 + 'o := soWholeWord; RI(Ord(o)); o := soDown; RI(Ord(o)); o := soMatchCase; RI(Ord(o));' + #10 + 'end.', '2,0,1');
   T('t.TStringSearchOptions', 'var o: TStringSearchOptions;' + #10 + 'begin' + #10 + 'o := [soDown, soWholeWord]; RB(soDown in o); RB(soMatchCase in o); o := []; RB(soDown in o);' + #10 + 'end.', 'T,F,F');
   T('t.TStringDynArray', 'var a: TStringDynArray;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := ''x''; RI(Length(a)); RS(a[1]);' + #10 + 'end.', '2,x');
@@ -340,6 +563,11 @@ begin
 {$IFDEF UNICODE}
   T('lit.IndexStr', 'begin' + #10 + 'RI(IndexStr(''b'', [''a'', ''B'', ''b''])); RI(IndexStr(''x'', [''a'']));' + #10 + 'end.', '2,-1');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_strutils_9;
+begin
+{$ENDIF}
 {$IFDEF UNICODE}
   T('lit.IndexText', 'begin' + #10 + 'RI(IndexText(''b'', [''a'', ''B'', ''b''])); RI(IndexText(''x'', [''a'']));' + #10 + 'end.', '1,-1');
 {$ENDIF}
@@ -352,4 +580,8 @@ begin
   {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_3;{$ENDIF}
   GenSec_libs_strutils_4;
   {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_5;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_6;{$ENDIF}
+  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_7;{$ENDIF}
+  GenSec_libs_strutils_8;
+  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_9;{$ENDIF}
 end;

@@ -21,16 +21,25 @@ implementation
 
 procedure SIRegister_ComObj(cl: TPSPascalCompiler);
 begin
-  cl.AddTypeS('HResult', 'LongInt');
-  cl.AddTypeS('TGUID', 'record D1: LongWord; D2: Word; D3: Word; D4: array[0..7] of Byte; end;');
-  cl.AddTypeS('TCLSID', 'TGUID');
-  cl.AddTypeS('TIID', 'TGUID');
-  cl.AddTypeS('TOleEnum', 'LongWord');
+  { the generated SysUtils library has these types and the GUID routines already, as Delphi's SysUtils does }
+  if cl.FindType('HResult') = nil then
+    cl.AddTypeS('HResult', 'LongInt');
+  if cl.FindType('TGUID') = nil then
+    cl.AddTypeS('TGUID', 'record D1: LongWord; D2: Word; D3: Word; D4: array[0..7] of Byte; end;');
+  if cl.FindType('TCLSID') = nil then
+    cl.AddTypeS('TCLSID', 'TGUID');
+  if cl.FindType('TIID') = nil then
+    cl.AddTypeS('TIID', 'TGUID');
+  if cl.FindType('TOleEnum') = nil then
+    cl.AddTypeS('TOleEnum', 'LongWord');
 {$if (defined(DELPHI3UP) or defined(FPC)) AND NOT Defined(PS_NOINTERFACES)}
-  cl.AddDelphiFunction('function CreateGUID(var Guid: TGUID): HRESULT;');
-  cl.AddDelphiFunction('function StringToGUID(const S: string): TGUID;');
-  cl.AddDelphiFunction('function GUIDToString(const GUID: TGUID): string;');
-  cl.AddDelphiFunction('function IsEqualGUID(const guid1, guid2: TGUID): Boolean;');
+  if cl.GetConstant('!LIB_SYSUTILS') = nil then
+  begin
+    cl.AddDelphiFunction('function CreateGUID(var Guid: TGUID): HRESULT;');
+    cl.AddDelphiFunction('function StringToGUID(const S: string): TGUID;');
+    cl.AddDelphiFunction('function GUIDToString(const GUID: TGUID): string;');
+    cl.AddDelphiFunction('function IsEqualGUID(const guid1, guid2: TGUID): Boolean;');
+  end;
 {$ifend}
 {$IFDEF FPC}
     {$IFDEF PS_FPC_HAS_COM}

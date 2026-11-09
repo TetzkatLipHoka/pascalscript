@@ -54,6 +54,22 @@ def extract(fn):
     return rows
 
 
+def extract_consts(fn):
+    text = subprocess.run(['git', 'show', '%s:%s' % (BASE, fn)], cwd=os.path.dirname(spaces.HERE),
+                          capture_output=True, check=True).stdout.decode('latin-1')
+    text = re.sub(r'\(\*.*?\*\)', '', text, flags=re.S)
+    text = '\n'.join(x for x in text.splitlines() if not x.strip().startswith('//'))
+    return sorted({m for m in re.findall(r"AddConstant\w*\(\s*'(\w+)'", text, re.I)}, key=str.upper)
+
+
+def load_consts(fn):
+    """the upper-case names of the constants hand-written compile side fn registered"""
+    p = os.path.join(spaces.HERE, 'legacy', os.path.splitext(fn)[0] + '.const.txt')
+    if not os.path.isfile(p):
+        return set()
+    return {x.strip().upper() for x in open(p, encoding='utf-8') if x.strip() and not x.startswith('#')}
+
+
 def load(fn):
     p = os.path.join(spaces.HERE, 'legacy', os.path.splitext(fn)[0] + '.txt')
     out = []
@@ -74,4 +90,8 @@ if __name__ == '__main__':
             f.write('# script name, run time name, parameter types of %s at %s\n' % (fn, BASE))
             for name, imp, types in rows:
                 f.write('%s\t%s\t%s\n' % (name, imp, ','.join(types)))
-        print('%-20s %4d routines' % (fn, len(rows)))
+        cs = extract_consts(fn)
+        with open(os.path.join(d, os.path.splitext(fn)[0] + '.const.txt'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('# the constants %s registered at %s\n' % (fn, BASE))
+            f.write(''.join(c + '\n' for c in cs))
+        print('%-20s %4d routines, %3d constants' % (fn, len(rows), len(cs)))

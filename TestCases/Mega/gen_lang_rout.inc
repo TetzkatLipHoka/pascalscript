@@ -1154,6 +1154,21 @@ begin
   T('default: nil for an integer', 'procedure P(a: Integer = nil);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:26');
   T('default: no constant', 'var v: Integer;' + #10 + 'procedure P(a: Integer = v);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:26');
   T('default: too many arguments still', 'procedure P(a: Integer = 1);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(1, 2);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@5:8');
+  T('default: a set', 'type TE = (e1, e2, e3, e4);' + #10 + '  TS = set of TE;' + #10 + 'procedure P(a: TS = [e2, e4]);' + #10 + 'begin' + #10 + '  RB(e1 in a); RB(e2 in a); RB(e3 in a); RB(e4 in a);' + #10 + 'end;' + #10 +
+    'begin' + #10 + 'P; P([e1]);' + #10 + 'end.', 'F,T,F,T,T,F,F,F');
+  T('default: the empty set', 'type TE = (e1, e2);' + #10 + '  TS = set of TE;' + #10 + 'procedure P(a: TS = []);' + #10 + 'begin' + #10 + '  RB(e1 in a); RB(a = []);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'F,T');
+  T('default: a set of a range', 'type TE = (e1, e2, e3, e4);' + #10 + '  TS = set of TE;' + #10 + 'procedure P(a: TS = [e2..e4]);' + #10 + 'begin' + #10 + '  RB(e1 in a); RB(e3 in a); RB(e4 in a);' + #10 + 'end;' + #10 + 'begin' + #10 +
+    'P;' + #10 + 'end.', 'F,T,T');
+  T('default: a set of bytes', 'type TS = set of Byte;' + #10 + 'procedure P(a: TS = [1, 3..5, 200]);' + #10 + 'begin' + #10 + '  RB(1 in a); RB(2 in a); RB(4 in a); RB(200 in a);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 +
+    'end.', 'T,F,T,T');
+  T('default: a set of characters', 'type TS = set of AnsiChar;' + #10 + 'procedure P(a: TS = [''a'', ''c''..''e'']);' + #10 + 'begin' + #10 + '  RB(''a'' in a); RB(''b'' in a); RB(''d'' in a);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' +
+    #10 + 'end.', 'T,F,T');
+  T('default: a set of constants', 'type TE = (e1, e2, e3);' + #10 + '  TS = set of TE;' + #10 + 'const C = e3;' + #10 + 'procedure P(a: TS = [C]);' + #10 + 'begin' + #10 + '  RB(e3 in a); RB(e1 in a);' + #10 + 'end;' + #10 + 'begin' +
+    #10 + 'P;' + #10 + 'end.', 'T,F');
+  T('default: a set of the wrong type', 'type TE = (e1, e2);' + #10 + '  TF = (f1, f2);' + #10 + '  TS = set of TE;' + #10 + 'procedure P(a: TS = [f1]);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@4:24');
+  T('default: a set for an integer', 'type TE = (e1, e2);' + #10 + 'procedure P(a: Integer = [e1]);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecSyntaxError@2:26');
+  T('default: a set of a variable', 'type TE = (e1, e2);' + #10 + '  TS = set of TE;' + #10 + 'var v: TE;' + #10 + 'procedure P(a: TS = [v]);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@4:22');
+  T('default: a set, by const', 'type TE = (e1, e2);' + #10 + '  TS = set of TE;' + #10 + 'procedure P(const a: TS = [e2]);' + #10 + 'begin' + #10 + '  RB(e2 in a);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'T');
   T('overload: by the type', 'function F(a: Integer): string; overload;' + #10 + 'begin' + #10 + '  Result := ''I'';' + #10 + 'end;' + #10 + 'function F(a: string): string; overload;' + #10 + 'begin' + #10 + '  Result := ''S'';' +
     #10 + 'end;' + #10 + 'function F(a: Double): string; overload;' + #10 + 'begin' + #10 + '  Result := ''D'';' + #10 + 'end;' + #10 + 'begin' + #10 + 'RS(F(1)); RS(F(''a'')); RS(F(1.5));' + #10 + 'end.', 'I,S,D');
   T('overload: by the number of parameters', 'procedure P; overload;' + #10 + 'begin' + #10 + '  RS(''0'');' + #10 + 'end;' + #10 + 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''1'');' + #10 + 'end;' + #10 +
@@ -1178,6 +1193,11 @@ begin
     'function F(a: string): Integer; overload;' + #10 + 'begin' + #10 + '  Result := 0;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(4));' + #10 + 'end.', '24');
   T('overload: forward', 'procedure P(a: Integer); overload; forward;' + #10 + 'procedure P(a: string); overload; forward;' + #10 + 'procedure P(a: Integer);' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 +
     'procedure P(a: string);' + #10 + 'begin' + #10 + '  RS(''S'');' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(1); P(''a'');' + #10 + 'end.', 'I,S');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_lang_rout_25;
+begin
+{$ENDIF}
   T('overload: forward, then one more', 'procedure P(a: Integer); overload; forward;' + #10 + 'procedure P(a: string); overload;' + #10 + 'begin' + #10 + '  RS(''S'');' + #10 + 'end;' + #10 + 'procedure P(a: Integer);' + #10 + 'begin' + #10 +
     '  RS(''I'');' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(1); P(''a'');' + #10 + 'end.', 'I,S');
   T('overload: with a default the call is ambiguous', 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + 'procedure P(a: Integer; b: string = ''x''); overload;' + #10 + 'begin' + #10 + '  RS(b);' + #10 +
@@ -1196,11 +1216,6 @@ begin
   T('overload: a var and a value parameter', 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + 'procedure P(var a: Integer); overload;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' +
     #10 + 'end.', '#C:ecDuplicateIdentifier@5:11');
   T('overload: of a variable name', 'var P: Integer;' + #10 + 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:11');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_lang_rout_25;
-begin
-{$ENDIF}
   T('overload: alone', 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P(2);' + #10 + 'end.', 'I');
   K('by intent: @P of an overloaded routine is the overload that fits the procedural type, Delphi takes the first one'); T('overload: @P into a procedural type', 'type' + #10 + '  TQ = procedure(a: Integer);' + #10 + '  TR = procedure(a: string);' + #10 + 'var' + #10 + '  q: TQ;' + #10 + '  r: TR;' + #10 + 'procedure P(a: Integer); overload;' + #10 + 'begin' +
     #10 + '  RS(''I'');' + #10 + 'end;' + #10 + 'procedure P(a: string); overload;' + #10 + 'begin' + #10 + '  RS(''S'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'q := @P; q(1); r := @P; r(''a'');' +

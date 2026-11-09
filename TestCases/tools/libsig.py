@@ -74,9 +74,11 @@ TYPEMAP = {}          # a generated unit's type name (lower case) -> its declara
 
 def emitted(unit):
     """the list Generator/emit.py writes of what a generated unit imports: (kind, guard, text, spaces)"""
-    lib = {'upsc_math.pas': 'Math'}[unit.lower()]
+    d = os.path.join(ROOT, 'Generator', 'emitted')
+    want = unit.lower()[len('upsc_'):-len('.pas')]
+    lib = [f for f in os.listdir(d) if f.lower() == want + '.txt'][0]
     out = []
-    for line in open(os.path.join(ROOT, 'Generator', 'emitted', lib + '.txt'), encoding='utf-8'):
+    for line in open(os.path.join(d, lib), encoding='utf-8'):
         if line.startswith('#') or not line.strip():
             continue
         kind, cond, text, imp, sp = line.rstrip('\n').split('\t')
@@ -163,6 +165,8 @@ REPORT = {
     'extended': 'RF', 'double': 'RF', 'single': 'RF', 'currency': 'RF', 'tdatetime': 'RF', 'tdate': 'RF', 'ttime': 'RF',
     'comp': 'RF', 'string': 'RS', 'tfilename': 'RS', 'pchar': 'RS', 'pansichar': 'RS', 'ansistring': 'RA',
     'widestring': 'RW', 'boolean': 'RB', 'char': 'RC',
+    # the further types of the generated units' routines
+    'unicodestring': 'RS', 'rawbytestring': 'RA', 'widechar': 'RC', 'ansichar': 'RC', 'nativeint': 'RI', 'pwidechar': 'RS',
 }
 ENUMS = {'tfilenamecasematch', 'tfloatformat', 'tlocaleoptions', 'tpaymenttime', 'tfloatvalue', 'tmbcsbytetype'}
 RECORDS = {
@@ -191,7 +195,8 @@ def report(typ, var):
         return f'RI(Ord({var}));'
     if base(t).startswith('set of ') and members(typ):
         return ' '.join(f'RB({m} in {var});' for m in members(typ))
-    t = base(t)
+    if t not in RECORDS:
+        t = base(t)
     if t in RECORDS:
         return ' '.join(f'RI({var}.{f});' for f in RECORDS[t])
     if t in ENUMS:

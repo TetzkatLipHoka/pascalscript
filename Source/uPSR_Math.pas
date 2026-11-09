@@ -14,663 +14,663 @@ procedure RegisterMathLibrary_R(S: TPSExec);
 implementation
 
 uses
-  Math
-  , SysUtils
-  {$IFNDEF FPC}, Types{$ENDIF};
+  SysUtils,
+  {$IFNDEF FPC}Types,{$ENDIF}
+  Math;
 
 { one typed constant per overload: it binds that overload and no other }
 
 {$IFNDEF FPC}
-const B1: function(const X: Extended): Extended = ArcCos;
+const B1: function(const X: Extended): Extended = Math.ArcCos;
 {$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B2: function(const X: Double): Double = ArcCos_;
+const B2: function(const X: Double): Double = Math.ArcCos_;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B3: function(const X: Single): Single = ArcCos_;
+const B3: function(const X: Single): Single = Math.ArcCos_;
 {$IFEND}
 {$IFNDEF FPC}
-const B4: function(const X: Extended): Extended = ArcSin;
+const B4: function(const X: Extended): Extended = Math.ArcSin;
 {$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B5: function(const X: Double): Double = ArcSin_;
+const B5: function(const X: Double): Double = Math.ArcSin_;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B6: function(const X: Single): Single = ArcSin_;
+const B6: function(const X: Single): Single = Math.ArcSin_;
 {$IFEND}
 {$IFNDEF FPC}
-const B7: function(const Y: Extended; const X: Extended): Extended = ArcTan2;
+const B7: function(const Y: Extended; const X: Extended): Extended = Math.ArcTan2;
 {$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B8: procedure(const Theta: Extended; var Sin: Extended; var Cos: Extended); register = SinCos;
+const B8: procedure(const Theta: Extended; var Sin: Extended; var Cos: Extended); register = Math.SinCos;
 {$IFEND}
 {$IFNDEF FPC}
-const B9: function(const X: Extended): Extended = Tan;
+const B9: function(const X: Extended): Extended = Math.Tan;
 {$ENDIF}
 {$IFNDEF FPC}
-const B10: function(const X: Extended): Extended = Cotan;
+const B10: function(const X: Extended): Extended = Math.Cotan;
 {$ENDIF}
 {$IFNDEF FPC}
-const B11: function(const X: Extended): Extended = Secant;
+const B11: function(const X: Extended): Extended = Math.Secant;
 {$ENDIF}
 {$IFNDEF FPC}
-const B12: function(const X: Extended): Extended = Cosecant;
+const B12: function(const X: Extended): Extended = Math.Cosecant;
 {$ENDIF}
 {$IFNDEF FPC}
-const B13: function(const X: Extended; const Y: Extended): Extended = Hypot;
+const B13: function(const X: Extended; const Y: Extended): Extended = Math.Hypot;
 {$ENDIF}
 {$IFNDEF FPC}
-const B14: function(const Radians: Extended): Extended = RadToDeg;
+const B14: function(const Radians: Extended): Extended = Math.RadToDeg;
 {$ENDIF}
 {$IFNDEF FPC}
-const B15: function(const Radians: Extended): Extended = RadToGrad;
+const B15: function(const Radians: Extended): Extended = Math.RadToGrad;
 {$ENDIF}
 {$IFNDEF FPC}
-const B16: function(const Radians: Extended): Extended = RadToCycle;
+const B16: function(const Radians: Extended): Extended = Math.RadToCycle;
 {$ENDIF}
 {$IFNDEF FPC}
-const B17: function(const Degrees: Extended): Extended = DegToRad;
+const B17: function(const Degrees: Extended): Extended = Math.DegToRad;
 {$ENDIF}
 {$IFNDEF FPC}
-const B18: function(const Degrees: Extended): Extended = DegToGrad;
+const B18: function(const Degrees: Extended): Extended = Math.DegToGrad;
 {$ENDIF}
 {$IFNDEF FPC}
-const B19: function(const Degrees: Extended): Extended = DegToCycle;
+const B19: function(const Degrees: Extended): Extended = Math.DegToCycle;
 {$ENDIF}
 {$IFNDEF FPC}
-const B20: function(const Grads: Extended): Extended = GradToRad;
+const B20: function(const Grads: Extended): Extended = Math.GradToRad;
 {$ENDIF}
 {$IFNDEF FPC}
-const B21: function(const Grads: Extended): Extended = GradToDeg;
+const B21: function(const Grads: Extended): Extended = Math.GradToDeg;
 {$ENDIF}
 {$IFNDEF FPC}
-const B22: function(const Grads: Extended): Extended = GradToCycle;
+const B22: function(const Grads: Extended): Extended = Math.GradToCycle;
 {$ENDIF}
 {$IFNDEF FPC}
-const B23: function(const Cycles: Extended): Extended = CycleToRad;
+const B23: function(const Cycles: Extended): Extended = Math.CycleToRad;
 {$ENDIF}
 {$IFNDEF FPC}
-const B24: function(const Cycles: Extended): Extended = CycleToDeg;
+const B24: function(const Cycles: Extended): Extended = Math.CycleToDeg;
 {$ENDIF}
 {$IFNDEF FPC}
-const B25: function(const Cycles: Extended): Extended = CycleToGrad;
+const B25: function(const Cycles: Extended): Extended = Math.CycleToGrad;
 {$ENDIF}
 {$IFNDEF FPC}
-const B26: function(const X: Extended): Extended = Cot;
+const B26: function(const X: Extended): Extended = Math.Cot;
 {$ENDIF}
 {$IFNDEF FPC}
-const B27: function(const X: Extended): Extended = Sec;
+const B27: function(const X: Extended): Extended = Math.Sec;
 {$ENDIF}
 {$IFNDEF FPC}
-const B28: function(const X: Extended): Extended = Csc;
+const B28: function(const X: Extended): Extended = Math.Csc;
 {$ENDIF}
 {$IFNDEF FPC}
-const B29: function(const X: Extended): Extended = Cosh;
+const B29: function(const X: Extended): Extended = Math.Cosh;
 {$ENDIF}
 {$IFNDEF FPC}
-const B30: function(const X: Extended): Extended = Sinh;
+const B30: function(const X: Extended): Extended = Math.Sinh;
 {$ENDIF}
 {$IFNDEF FPC}
-const B31: function(const X: Extended): Extended = Tanh;
+const B31: function(const X: Extended): Extended = Math.Tanh;
 {$ENDIF}
 {$IFNDEF FPC}
-const B32: function(const X: Extended): Extended = CotH;
+const B32: function(const X: Extended): Extended = Math.CotH;
 {$ENDIF}
 {$IFNDEF FPC}
-const B33: function(const X: Extended): Extended = SecH;
+const B33: function(const X: Extended): Extended = Math.SecH;
 {$ENDIF}
 {$IFNDEF FPC}
-const B34: function(const X: Extended): Extended = CscH;
+const B34: function(const X: Extended): Extended = Math.CscH;
 {$ENDIF}
 {$IFNDEF FPC}
-const B35: function(const X: Extended): Extended = ArcCot;
+const B35: function(const X: Extended): Extended = Math.ArcCot;
 {$ENDIF}
 {$IFNDEF FPC}
-const B36: function(const X: Extended): Extended = ArcSec;
+const B36: function(const X: Extended): Extended = Math.ArcSec;
 {$ENDIF}
 {$IFNDEF FPC}
-const B37: function(const X: Extended): Extended = ArcCsc;
+const B37: function(const X: Extended): Extended = Math.ArcCsc;
 {$ENDIF}
 {$IFNDEF FPC}
-const B38: function(const X: Extended): Extended = ArcCosh;
+const B38: function(const X: Extended): Extended = Math.ArcCosh;
 {$ENDIF}
 {$IFNDEF FPC}
-const B39: function(const X: Extended): Extended = ArcSinh;
+const B39: function(const X: Extended): Extended = Math.ArcSinh;
 {$ENDIF}
 {$IFNDEF FPC}
-const B40: function(const X: Extended): Extended = ArcTanh;
+const B40: function(const X: Extended): Extended = Math.ArcTanh;
 {$ENDIF}
 {$IFNDEF FPC}
-const B41: function(const X: Extended): Extended = ArcCotH;
+const B41: function(const X: Extended): Extended = Math.ArcCotH;
 {$ENDIF}
 {$IFNDEF FPC}
-const B42: function(const X: Extended): Extended = ArcSecH;
+const B42: function(const X: Extended): Extended = Math.ArcSecH;
 {$ENDIF}
 {$IFNDEF FPC}
-const B43: function(const X: Extended): Extended = ArcCscH;
+const B43: function(const X: Extended): Extended = Math.ArcCscH;
 {$ENDIF}
 {$IFNDEF FPC}
-const B44: function(const X: Extended): Extended = LnXP1;
+const B44: function(const X: Extended): Extended = Math.LnXP1;
 {$ENDIF}
 {$IFNDEF FPC}
-const B45: function(const X: Extended): Extended = Log10;
+const B45: function(const X: Extended): Extended = Math.Log10;
 {$ENDIF}
 {$IFNDEF FPC}
-const B46: function(const X: Extended): Extended = Log2;
+const B46: function(const X: Extended): Extended = Math.Log2;
 {$ENDIF}
 {$IFNDEF FPC}
-const B47: function(const Base: Extended; const X: Extended): Extended = LogN;
+const B47: function(const Base: Extended; const X: Extended): Extended = Math.LogN;
 {$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B48: function(const Base: Extended; const Exponent: Integer): Extended; register = IntPower;
+const B48: function(const Base: Extended; const Exponent: Integer): Extended; register = Math.IntPower;
 {$IFEND}
 {$IFNDEF FPC}
-const B49: function(const Base: Extended; const Exponent: Extended): Extended = Power;
+const B49: function(const Base: Extended; const Exponent: Extended): Extended = Math.Power;
 {$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B50: function(const Base: Double; const Exponent: Double): Double = Power_;
+const B50: function(const Base: Double; const Exponent: Double): Double = Math.Power_;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B51: function(const Base: Single; const Exponent: Single): Single = Power_;
+const B51: function(const Base: Single; const Exponent: Single): Single = Math.Power_;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B52: procedure(const X: Extended; var Mantissa: Extended; var Exponent: Integer); register = Frexp;
+const B52: procedure(const X: Extended; var Mantissa: Extended; var Exponent: Integer); register = Math.Frexp;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B53: function(const X: Extended; const P: Integer): Extended; register = Ldexp;
+const B53: function(const X: Extended; const P: Integer): Extended; register = Math.Ldexp;
 {$IFEND}
 {$IFNDEF FPC}
-const B54: function(const X: Extended): Integer = Ceil;
+const B54: function(const X: Extended): Integer = Math.Ceil;
 {$ENDIF}
 {$IFNDEF FPC}
-const B55: function(const X: Extended): Integer = Floor;
+const B55: function(const X: Extended): Integer = Math.Floor;
 {$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B56: function(const X: Extended; const Coefficients: array of Double): Extended = Poly;
+const B56: function(const X: Extended; const Coefficients: array of Double): Extended = Math.Poly;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B57: function(const Data: array of Double): Extended = Mean;
+const B57: function(const Data: array of Double): Extended = Math.Mean;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B58: function(const Data: array of Double): Extended; register = Sum;
+const B58: function(const Data: array of Double): Extended; register = Math.Sum;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B59: function(const Data: array of Integer): Integer; register = SumInt;
+const B59: function(const Data: array of Integer): Integer; register = Math.SumInt;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B60: function(const Data: array of Double): Extended = SumOfSquares;
+const B60: function(const Data: array of Double): Extended = Math.SumOfSquares;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B61: procedure(const Data: array of Double; var Sum: Extended; var SumOfSquares: Extended); register = SumsAndSquares;
+const B61: procedure(const Data: array of Double; var Sum: Extended; var SumOfSquares: Extended); register = Math.SumsAndSquares;
 {$IFEND}
-const B62: function(const Data: array of Double): Double = MinValue;
-const B63: function(const Data: array of Integer): Integer = MinIntValue;
+const B62: function(const Data: array of Double): Double = Math.MinValue;
+const B63: function(const Data: array of Integer): Integer = Math.MinIntValue;
 {$IFNDEF FPC}
-const B64: function(const A: Integer; const B: Integer): Integer = Min;
-{$ENDIF}
-{$IFNDEF FPC}
-const B65: function(const A: Int64; const B: Int64): Int64 = Min;
+const B64: function(const A: Integer; const B: Integer): Integer = Math.Min;
 {$ENDIF}
 {$IFNDEF FPC}
-const B66: function(const A: Single; const B: Single): Single = Min;
+const B65: function(const A: Int64; const B: Int64): Int64 = Math.Min;
 {$ENDIF}
 {$IFNDEF FPC}
-const B67: function(const A: Double; const B: Double): Double = Min;
+const B66: function(const A: Single; const B: Single): Single = Math.Min;
 {$ENDIF}
 {$IFNDEF FPC}
-const B68: function(const A: Extended; const B: Extended): Extended = Min;
-{$ENDIF}
-const B69: function(const Data: array of Double): Double = MaxValue;
-const B70: function(const Data: array of Integer): Integer = MaxIntValue;
-{$IFNDEF FPC}
-const B71: function(const A: Integer; const B: Integer): Integer = Max;
+const B67: function(const A: Double; const B: Double): Double = Math.Min;
 {$ENDIF}
 {$IFNDEF FPC}
-const B72: function(const A: Int64; const B: Int64): Int64 = Max;
+const B68: function(const A: Extended; const B: Extended): Extended = Math.Min;
+{$ENDIF}
+const B69: function(const Data: array of Double): Double = Math.MaxValue;
+const B70: function(const Data: array of Integer): Integer = Math.MaxIntValue;
+{$IFNDEF FPC}
+const B71: function(const A: Integer; const B: Integer): Integer = Math.Max;
 {$ENDIF}
 {$IFNDEF FPC}
-const B73: function(const A: Single; const B: Single): Single = Max;
+const B72: function(const A: Int64; const B: Int64): Int64 = Math.Max;
 {$ENDIF}
 {$IFNDEF FPC}
-const B74: function(const A: Double; const B: Double): Double = Max;
+const B73: function(const A: Single; const B: Single): Single = Math.Max;
 {$ENDIF}
 {$IFNDEF FPC}
-const B75: function(const A: Extended; const B: Extended): Extended = Max;
+const B74: function(const A: Double; const B: Double): Double = Math.Max;
+{$ENDIF}
+{$IFNDEF FPC}
+const B75: function(const A: Extended; const B: Extended): Extended = Math.Max;
 {$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B76: function(const Data: array of Double): Extended = StdDev;
+const B76: function(const Data: array of Double): Extended = Math.StdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B77: procedure(const Data: array of Double; var Mean: Extended; var StdDev: Extended) = MeanAndStdDev;
+const B77: procedure(const Data: array of Double; var Mean: Extended; var StdDev: Extended) = Math.MeanAndStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B78: function(const Data: array of Double): Extended = PopnStdDev;
+const B78: function(const Data: array of Double): Extended = Math.PopnStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B79: function(const Data: array of Double): Extended = Variance;
+const B79: function(const Data: array of Double): Extended = Math.Variance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B80: function(const Data: array of Double): Extended = PopnVariance;
+const B80: function(const Data: array of Double): Extended = Math.PopnVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B81: function(const Data: array of Double): Extended = TotalVariance;
+const B81: function(const Data: array of Double): Extended = Math.TotalVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-const B82: function(const Data: array of Double): Extended = Norm;
+const B82: function(const Data: array of Double): Extended = Math.Norm;
 {$IFEND}
 {$IFNDEF FPC}
-const B83: procedure(const Data: array of Double; var M1: Extended; var M2: Extended; var M3: Extended; var M4: Extended; var Skew: Extended; var Kurtosis: Extended) = MomentSkewKurtosis;
+const B83: procedure(const Data: array of Double; var M1: Extended; var M2: Extended; var M3: Extended; var M4: Extended; var Skew: Extended; var Kurtosis: Extended) = Math.MomentSkewKurtosis;
 {$ENDIF}
 {$IFNDEF FPC}
-const B84: function(Mean: Extended; StdDev: Extended): Extended = RandG;
+const B84: function(Mean: Extended; StdDev: Extended): Extended = Math.RandG;
 {$ENDIF}
-const B85: function(const AValue: Double): Boolean = IsNan;
-const B86: function(const AValue: Single): Boolean = IsNan;
+const B85: function(const AValue: Double): Boolean = Math.IsNan;
+const B86: function(const AValue: Single): Boolean = Math.IsNan;
 {$IF not defined(FPC) or (defined(LINUX) or defined(WIN32))}
-const B87: function(const AValue: Extended): Boolean = IsNan;
+const B87: function(const AValue: Extended): Boolean = Math.IsNan;
 {$IFEND}
-const B88: function(const AValue: Double): Boolean = IsInfinite;
-const B89: function(const AValue: Integer): TValueSign = Sign;
-const B90: function(const AValue: Int64): TValueSign = Sign;
-const B91: function(const AValue: Double): TValueSign = Sign;
+const B88: function(const AValue: Double): Boolean = Math.IsInfinite;
+const B89: function(const AValue: Integer): TValueSign = Math.Sign;
+const B90: function(const AValue: Int64): TValueSign = Math.Sign;
+const B91: function(const AValue: Double): TValueSign = Math.Sign;
 {$IFNDEF FPC}
-const B92: function(const A: Extended; const B: Extended; Epsilon: Extended): TValueRelationship = CompareValue;
+const B92: function(const A: Extended; const B: Extended; Epsilon: Extended): TValueRelationship = Math.CompareValue;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B93: function(const A: Extended; const B: Extended; delta: Extended): TValueRelationship = CompareValue;
+const B93: function(const A: Extended; const B: Extended; delta: Extended): TValueRelationship = Math.CompareValue;
 {$IFEND}
 {$IFNDEF FPC}
-const B94: function(const A: Double; const B: Double; Epsilon: Double): TValueRelationship = CompareValue;
+const B94: function(const A: Double; const B: Double; Epsilon: Double): TValueRelationship = Math.CompareValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B95: function(const A: Double; const B: Double; delta: Double): TValueRelationship = CompareValue;
+const B95: function(const A: Double; const B: Double; delta: Double): TValueRelationship = Math.CompareValue;
 {$ENDIF}
 {$IFNDEF FPC}
-const B96: function(const A: Single; const B: Single; Epsilon: Single): TValueRelationship = CompareValue;
+const B96: function(const A: Single; const B: Single; Epsilon: Single): TValueRelationship = Math.CompareValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B97: function(const A: Single; const B: Single; delta: Single): TValueRelationship = CompareValue;
+const B97: function(const A: Single; const B: Single; delta: Single): TValueRelationship = Math.CompareValue;
 {$ENDIF}
-const B98: function(const A: Integer; const B: Integer): TValueRelationship = CompareValue;
-const B99: function(const A: Int64; const B: Int64): TValueRelationship = CompareValue;
+const B98: function(const A: Integer; const B: Integer): TValueRelationship = Math.CompareValue;
+const B99: function(const A: Int64; const B: Int64): TValueRelationship = Math.CompareValue;
 {$IFNDEF FPC}
-const B100: function(const A: Extended; const B: Extended; Epsilon: Extended): Boolean = SameValue;
+const B100: function(const A: Extended; const B: Extended; Epsilon: Extended): Boolean = Math.SameValue;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B101: function(const A: Extended; const B: Extended; Epsilon: Extended): Boolean = SameValue;
+const B101: function(const A: Extended; const B: Extended; Epsilon: Extended): Boolean = Math.SameValue;
 {$IFEND}
 {$IFNDEF FPC}
-const B102: function(const A: Double; const B: Double; Epsilon: Double): Boolean = SameValue;
+const B102: function(const A: Double; const B: Double; Epsilon: Double): Boolean = Math.SameValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B103: function(const A: Double; const B: Double; Epsilon: Double): Boolean = SameValue;
+const B103: function(const A: Double; const B: Double; Epsilon: Double): Boolean = Math.SameValue;
 {$ENDIF}
 {$IFNDEF FPC}
-const B104: function(const A: Single; const B: Single; Epsilon: Single): Boolean = SameValue;
+const B104: function(const A: Single; const B: Single; Epsilon: Single): Boolean = Math.SameValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B105: function(const A: Single; const B: Single; Epsilon: Single): Boolean = SameValue;
+const B105: function(const A: Single; const B: Single; Epsilon: Single): Boolean = Math.SameValue;
 {$ENDIF}
 {$IFNDEF FPC}
-const B106: function(const A: Extended; Epsilon: Extended): Boolean = IsZero;
+const B106: function(const A: Extended; Epsilon: Extended): Boolean = Math.IsZero;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B107: function(const A: Extended; Epsilon: Extended): Boolean = IsZero;
+const B107: function(const A: Extended; Epsilon: Extended): Boolean = Math.IsZero;
 {$IFEND}
 {$IFNDEF FPC}
-const B108: function(const A: Double; Epsilon: Double): Boolean = IsZero;
+const B108: function(const A: Double; Epsilon: Double): Boolean = Math.IsZero;
 {$ENDIF}
 {$IFDEF FPC}
-const B109: function(const A: Double; Epsilon: Double): Boolean = IsZero;
+const B109: function(const A: Double; Epsilon: Double): Boolean = Math.IsZero;
 {$ENDIF}
 {$IFNDEF FPC}
-const B110: function(const A: Single; Epsilon: Single): Boolean = IsZero;
+const B110: function(const A: Single; Epsilon: Single): Boolean = Math.IsZero;
 {$ENDIF}
 {$IFDEF FPC}
-const B111: function(const A: Single; Epsilon: Single): Boolean = IsZero;
+const B111: function(const A: Single; Epsilon: Single): Boolean = Math.IsZero;
 {$ENDIF}
-const B112: function(AValue: Boolean; const ATrue: Integer; const AFalse: Integer): Integer = IfThen;
-const B113: function(AValue: Boolean; const ATrue: Int64; const AFalse: Int64): Int64 = IfThen;
-const B114: function(AValue: Boolean; const ATrue: Double; const AFalse: Double): Double = IfThen;
-const B115: function(const AFrom: Integer; const ATo: Integer): Integer = RandomRange;
-const B116: function(const AValues: array of Integer): Integer = RandomFrom;
-const B117: function(const AValues: array of Int64): Int64 = RandomFrom;
-const B118: function(const AValues: array of Double): Double = RandomFrom;
-const B119: function(const AValue: Integer; const AMin: Integer; const AMax: Integer): Boolean = InRange;
-const B120: function(const AValue: Int64; const AMin: Int64; const AMax: Int64): Boolean = InRange;
-const B121: function(const AValue: Double; const AMin: Double; const AMax: Double): Boolean = InRange;
-const B122: function(const AValue: Integer; const AMin: Integer; const AMax: Integer): Integer = EnsureRange;
-const B123: function(const AValue: Int64; const AMin: Int64; const AMax: Int64): Int64 = EnsureRange;
-const B124: function(const AValue: Double; const AMin: Double; const AMax: Double): Double = EnsureRange;
+const B112: function(AValue: Boolean; const ATrue: Integer; const AFalse: Integer): Integer = Math.IfThen;
+const B113: function(AValue: Boolean; const ATrue: Int64; const AFalse: Int64): Int64 = Math.IfThen;
+const B114: function(AValue: Boolean; const ATrue: Double; const AFalse: Double): Double = Math.IfThen;
+const B115: function(const AFrom: Integer; const ATo: Integer): Integer = Math.RandomRange;
+const B116: function(const AValues: array of Integer): Integer = Math.RandomFrom;
+const B117: function(const AValues: array of Int64): Int64 = Math.RandomFrom;
+const B118: function(const AValues: array of Double): Double = Math.RandomFrom;
+const B119: function(const AValue: Integer; const AMin: Integer; const AMax: Integer): Boolean = Math.InRange;
+const B120: function(const AValue: Int64; const AMin: Int64; const AMax: Int64): Boolean = Math.InRange;
+const B121: function(const AValue: Double; const AMin: Double; const AMax: Double): Boolean = Math.InRange;
+const B122: function(const AValue: Integer; const AMin: Integer; const AMax: Integer): Integer = Math.EnsureRange;
+const B123: function(const AValue: Int64; const AMin: Int64; const AMax: Int64): Int64 = Math.EnsureRange;
+const B124: function(const AValue: Double; const AMin: Double; const AMax: Double): Double = Math.EnsureRange;
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B125: procedure(Dividend: Integer; Divisor: Word; var Result: Word; var Remainder: Word) = DivMod;
+const B125: procedure(Dividend: Integer; Divisor: Word; var Result: Word; var Remainder: Word) = Math.DivMod;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion < 20))}
-const B126: function(const AValue: Double; const ADigit: TRoundToRange): Double = RoundTo;
+const B126: function(const AValue: Double; const ADigit: TRoundToRange): Double = Math.RoundTo;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
-const B127: function(const AValue: Double; const ADigit: TRoundToRange): Double = SimpleRoundTo;
+const B127: function(const AValue: Double; const ADigit: TRoundToRange): Double = Math.SimpleRoundTo;
 {$IFEND}
 {$IFNDEF FPC}
-const B128: function(const Cost: Extended; const Salvage: Extended; Life: Integer; Period: Integer): Extended = DoubleDecliningBalance;
+const B128: function(const Cost: Extended; const Salvage: Extended; Life: Integer; Period: Integer): Extended = Math.DoubleDecliningBalance;
 {$ENDIF}
 {$IFNDEF FPC}
-const B129: function(const Rate: Extended; NPeriods: Integer; const Payment: Extended; const PresentValue: Extended; PaymentTime: TPaymentTime): Extended = FutureValue;
+const B129: function(const Rate: Extended; NPeriods: Integer; const Payment: Extended; const PresentValue: Extended; PaymentTime: TPaymentTime): Extended = Math.FutureValue;
 {$ENDIF}
 {$IFNDEF FPC}
-const B130: function(const Rate: Extended; Period: Integer; NPeriods: Integer; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = InterestPayment;
+const B130: function(const Rate: Extended; Period: Integer; NPeriods: Integer; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = Math.InterestPayment;
 {$ENDIF}
 {$IFNDEF FPC}
-const B131: function(NPeriods: Integer; const Payment: Extended; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = InterestRate;
+const B131: function(NPeriods: Integer; const Payment: Extended; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = Math.InterestRate;
 {$ENDIF}
 {$IFNDEF FPC}
-const B132: function(const Guess: Extended; const CashFlows: array of Double): Extended = InternalRateOfReturn;
+const B132: function(const Guess: Extended; const CashFlows: array of Double): Extended = Math.InternalRateOfReturn;
 {$ENDIF}
 {$IFNDEF FPC}
-const B133: function(const Rate: Extended; Payment: Extended; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = NumberOfPeriods;
+const B133: function(const Rate: Extended; Payment: Extended; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = Math.NumberOfPeriods;
 {$ENDIF}
 {$IFNDEF FPC}
-const B134: function(const Rate: Extended; const CashFlows: array of Double; PaymentTime: TPaymentTime): Extended = NetPresentValue;
+const B134: function(const Rate: Extended; const CashFlows: array of Double; PaymentTime: TPaymentTime): Extended = Math.NetPresentValue;
 {$ENDIF}
 {$IFNDEF FPC}
-const B135: function(Rate: Extended; NPeriods: Integer; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = Payment;
+const B135: function(Rate: Extended; NPeriods: Integer; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = Math.Payment;
 {$ENDIF}
 {$IFNDEF FPC}
-const B136: function(const Rate: Extended; Period: Integer; NPeriods: Integer; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = PeriodPayment;
+const B136: function(const Rate: Extended; Period: Integer; NPeriods: Integer; const PresentValue: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = Math.PeriodPayment;
 {$ENDIF}
 {$IFNDEF FPC}
-const B137: function(const Rate: Extended; NPeriods: Integer; const Payment: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = PresentValue;
+const B137: function(const Rate: Extended; NPeriods: Integer; const Payment: Extended; const FutureValue: Extended; PaymentTime: TPaymentTime): Extended = Math.PresentValue;
 {$ENDIF}
 {$IFNDEF FPC}
-const B138: function(const Cost: Extended; const Salvage: Extended; Life: Integer): Extended = SLNDepreciation;
+const B138: function(const Cost: Extended; const Salvage: Extended; Life: Integer): Extended = Math.SLNDepreciation;
 {$ENDIF}
 {$IFNDEF FPC}
-const B139: function(const Cost: Extended; const Salvage: Extended; Life: Integer; Period: Integer): Extended = SYDDepreciation;
+const B139: function(const Cost: Extended; const Salvage: Extended; Life: Integer; Period: Integer): Extended = Math.SYDDepreciation;
 {$ENDIF}
 {$IF defined(FPC) or ((CompilerVersion < 30))}
-const B140: function: TFPURoundingMode = GetRoundMode;
+const B140: function: Math.TFPURoundingMode = Math.GetRoundMode;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion < 30))}
-const B141: function(const RoundMode: TFPURoundingMode): TFPURoundingMode = SetRoundMode;
+const B141: function(const RoundMode: Math.TFPURoundingMode): Math.TFPURoundingMode = Math.SetRoundMode;
 {$IFEND}
-const B142: function: TFPUPrecisionMode = GetPrecisionMode;
-const B143: function(const Precision: TFPUPrecisionMode): TFPUPrecisionMode = SetPrecisionMode;
+const B142: function: Math.TFPUPrecisionMode = Math.GetPrecisionMode;
+const B143: function(const Precision: Math.TFPUPrecisionMode): Math.TFPUPrecisionMode = Math.SetPrecisionMode;
 {$IF defined(FPC) or ((CompilerVersion < 30))}
-const B144: function: TFPUExceptionMask = GetExceptionMask;
-{$IFEND}
-{$IF defined(FPC) or ((CompilerVersion < 30))}
-const B145: function(const Mask: TFPUExceptionMask): TFPUExceptionMask = SetExceptionMask;
+const B144: function: Math.TFPUExceptionMask = Math.GetExceptionMask;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion < 30))}
-const B146: procedure(RaisePending: Boolean) = ClearExceptions;
+const B145: function(const Mask: Math.TFPUExceptionMask): Math.TFPUExceptionMask = Math.SetExceptionMask;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B146: procedure(RaisePending: Boolean) = Math.ClearExceptions;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B147: function(const X: Double): Double = ArcCos;
+const B147: function(const X: Double): Double = Math.ArcCos;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B148: function(const X: Single): Single = ArcCos;
+const B148: function(const X: Single): Single = Math.ArcCos;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B149: function(const X: Double): Double = ArcSin;
+const B149: function(const X: Double): Double = Math.ArcSin;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B150: function(const X: Single): Single = ArcSin;
+const B150: function(const X: Single): Single = Math.ArcSin;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B151: function(const Base: Double; const Exponent: Double): Double = Power;
+const B151: function(const Base: Double; const Exponent: Double): Double = Math.Power;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B152: function(const Base: Single; const Exponent: Single): Single = Power;
+const B152: function(const Base: Single; const Exponent: Single): Single = Math.Power;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B153: procedure(Dividend: Cardinal; Divisor: Word; var Result: Word; var Remainder: Word) = DivMod;
+const B153: procedure(Dividend: Cardinal; Divisor: Word; var Result: Word; var Remainder: Word) = Math.DivMod;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B154: function(const AValue: Extended; const ADigit: TRoundToEXRangeExtended): Extended = RoundTo;
+const B154: function(const AValue: Extended; const ADigit: TRoundToEXRangeExtended): Extended = Math.RoundTo;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B155: function(const AValue: Extended; const ADigit: TRoundToRange): Extended = SimpleRoundTo;
+const B155: function(const AValue: Extended; const ADigit: TRoundToRange): Extended = Math.SimpleRoundTo;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B156: function(const Y: Double; const X: Double): Double = ArcTan2;
+const B156: function(const Y: Double; const X: Double): Double = Math.ArcTan2;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B157: function(const Y: Single; const X: Single): Single = ArcTan2;
+const B157: function(const Y: Single; const X: Single): Single = Math.ArcTan2;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B158: procedure(const Theta: Single; var Sin: Single; var Cos: Single) = SinCos;
+const B158: procedure(const Theta: Single; var Sin: Single; var Cos: Single) = Math.SinCos;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B159: procedure(const Theta: Double; var Sin: Double; var Cos: Double) = SinCos;
+const B159: procedure(const Theta: Double; var Sin: Double; var Cos: Double) = Math.SinCos;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B160: procedure(const Theta: Extended; var Sin: Extended; var Cos: Extended) = SinCos;
+const B160: procedure(const Theta: Extended; var Sin: Extended; var Cos: Extended) = Math.SinCos;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B161: function(const X: Single): Single = Tan;
+const B161: function(const X: Single): Single = Math.Tan;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B162: function(const X: Double): Double = Tan;
+const B162: function(const X: Double): Double = Math.Tan;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B163: function(const X: Single): Single = Cotan;
+const B163: function(const X: Single): Single = Math.Cotan;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B164: function(const X: Double): Double = Cotan;
+const B164: function(const X: Double): Double = Math.Cotan;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B165: function(const X: Single): Single = Secant;
+const B165: function(const X: Single): Single = Math.Secant;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B166: function(const X: Double): Double = Secant;
+const B166: function(const X: Double): Double = Math.Secant;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B167: function(const X: Single): Single = Cosecant;
+const B167: function(const X: Single): Single = Math.Cosecant;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B168: function(const X: Double): Double = Cosecant;
+const B168: function(const X: Double): Double = Math.Cosecant;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B169: function(const X: Single; const Y: Single): Single = Hypot;
+const B169: function(const X: Single; const Y: Single): Single = Math.Hypot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B170: function(const X: Double; const Y: Double): Double = Hypot;
+const B170: function(const X: Double; const Y: Double): Double = Math.Hypot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B171: function(const Radians: Single): Single = RadToDeg;
+const B171: function(const Radians: Single): Single = Math.RadToDeg;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B172: function(const Radians: Double): Double = RadToDeg;
+const B172: function(const Radians: Double): Double = Math.RadToDeg;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B173: function(const Radians: Single): Single = RadToGrad;
+const B173: function(const Radians: Single): Single = Math.RadToGrad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B174: function(const Radians: Double): Double = RadToGrad;
+const B174: function(const Radians: Double): Double = Math.RadToGrad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B175: function(const Radians: Single): Single = RadToCycle;
+const B175: function(const Radians: Single): Single = Math.RadToCycle;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B176: function(const Radians: Double): Double = RadToCycle;
+const B176: function(const Radians: Double): Double = Math.RadToCycle;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B177: function(const Degrees: Single): Single = DegToRad;
+const B177: function(const Degrees: Single): Single = Math.DegToRad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B178: function(const Degrees: Double): Double = DegToRad;
+const B178: function(const Degrees: Double): Double = Math.DegToRad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B179: function(const Degrees: Single): Single = DegToGrad;
+const B179: function(const Degrees: Single): Single = Math.DegToGrad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B180: function(const Degrees: Double): Double = DegToGrad;
+const B180: function(const Degrees: Double): Double = Math.DegToGrad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B181: function(const Degrees: Single): Single = DegToCycle;
+const B181: function(const Degrees: Single): Single = Math.DegToCycle;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B182: function(const Degrees: Double): Double = DegToCycle;
+const B182: function(const Degrees: Double): Double = Math.DegToCycle;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B183: function(const Degrees: Single): Single = DegNormalize;
+const B183: function(const Degrees: Single): Single = Math.DegNormalize;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B184: function(const Degrees: Double): Double = DegNormalize;
+const B184: function(const Degrees: Double): Double = Math.DegNormalize;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B185: function(const Degrees: Extended): Extended = DegNormalize;
+const B185: function(const Degrees: Extended): Extended = Math.DegNormalize;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B186: function(const Grads: Single): Single = GradToRad;
+const B186: function(const Grads: Single): Single = Math.GradToRad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B187: function(const Grads: Double): Double = GradToRad;
+const B187: function(const Grads: Double): Double = Math.GradToRad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B188: function(const Grads: Single): Single = GradToDeg;
+const B188: function(const Grads: Single): Single = Math.GradToDeg;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B189: function(const Grads: Double): Double = GradToDeg;
+const B189: function(const Grads: Double): Double = Math.GradToDeg;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B190: function(const Grads: Single): Single = GradToCycle;
+const B190: function(const Grads: Single): Single = Math.GradToCycle;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B191: function(const Grads: Double): Double = GradToCycle;
+const B191: function(const Grads: Double): Double = Math.GradToCycle;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B192: function(const Cycles: Single): Single = CycleToRad;
+const B192: function(const Cycles: Single): Single = Math.CycleToRad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B193: function(const Cycles: Double): Double = CycleToRad;
+const B193: function(const Cycles: Double): Double = Math.CycleToRad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B194: function(const Cycles: Single): Single = CycleToDeg;
+const B194: function(const Cycles: Single): Single = Math.CycleToDeg;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B195: function(const Cycles: Double): Double = CycleToDeg;
+const B195: function(const Cycles: Double): Double = Math.CycleToDeg;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B196: function(const Cycles: Single): Single = CycleToGrad;
+const B196: function(const Cycles: Single): Single = Math.CycleToGrad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B197: function(const Cycles: Double): Double = CycleToGrad;
+const B197: function(const Cycles: Double): Double = Math.CycleToGrad;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B198: function(const X: Single): Single = Cot;
+const B198: function(const X: Single): Single = Math.Cot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B199: function(const X: Double): Double = Cot;
+const B199: function(const X: Double): Double = Math.Cot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B200: function(const X: Single): Single = Sec;
+const B200: function(const X: Single): Single = Math.Sec;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B201: function(const X: Double): Double = Sec;
+const B201: function(const X: Double): Double = Math.Sec;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B202: function(const X: Single): Single = Csc;
+const B202: function(const X: Single): Single = Math.Csc;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B203: function(const X: Double): Double = Csc;
+const B203: function(const X: Double): Double = Math.Csc;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B204: function(const X: Single): Single = Cosh;
+const B204: function(const X: Single): Single = Math.Cosh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B205: function(const X: Double): Double = Cosh;
+const B205: function(const X: Double): Double = Math.Cosh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B206: function(const X: Single): Single = Sinh;
+const B206: function(const X: Single): Single = Math.Sinh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B207: function(const X: Double): Double = Sinh;
+const B207: function(const X: Double): Double = Math.Sinh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B208: function(const X: Single): Single = Tanh;
+const B208: function(const X: Single): Single = Math.Tanh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B209: function(const X: Double): Double = Tanh;
+const B209: function(const X: Double): Double = Math.Tanh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B210: function(const X: Single): Single = CotH;
+const B210: function(const X: Single): Single = Math.CotH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B211: function(const X: Double): Double = CotH;
+const B211: function(const X: Double): Double = Math.CotH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B212: function(const X: Single): Single = SecH;
+const B212: function(const X: Single): Single = Math.SecH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B213: function(const X: Double): Double = SecH;
+const B213: function(const X: Double): Double = Math.SecH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B214: function(const X: Single): Single = CscH;
+const B214: function(const X: Single): Single = Math.CscH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B215: function(const X: Double): Double = CscH;
+const B215: function(const X: Double): Double = Math.CscH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B216: function(const X: Single): Single = ArcCot;
+const B216: function(const X: Single): Single = Math.ArcCot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B217: function(const X: Double): Double = ArcCot;
+const B217: function(const X: Double): Double = Math.ArcCot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B218: function(const X: Single): Single = ArcSec;
+const B218: function(const X: Single): Single = Math.ArcSec;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B219: function(const X: Double): Double = ArcSec;
+const B219: function(const X: Double): Double = Math.ArcSec;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B220: function(const X: Single): Single = ArcCsc;
+const B220: function(const X: Single): Single = Math.ArcCsc;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B221: function(const X: Double): Double = ArcCsc;
+const B221: function(const X: Double): Double = Math.ArcCsc;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B222: function(const X: Single): Single = ArcCosh;
+const B222: function(const X: Single): Single = Math.ArcCosh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B223: function(const X: Double): Double = ArcCosh;
+const B223: function(const X: Double): Double = Math.ArcCosh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B224: function(const X: Single): Single = ArcSinh;
+const B224: function(const X: Single): Single = Math.ArcSinh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B225: function(const X: Double): Double = ArcSinh;
+const B225: function(const X: Double): Double = Math.ArcSinh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B226: function(const X: Single): Single = ArcTanh;
+const B226: function(const X: Single): Single = Math.ArcTanh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B227: function(const X: Double): Double = ArcTanh;
+const B227: function(const X: Double): Double = Math.ArcTanh;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B228: function(const X: Single): Single = ArcCotH;
+const B228: function(const X: Single): Single = Math.ArcCotH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B229: function(const X: Double): Double = ArcCotH;
+const B229: function(const X: Double): Double = Math.ArcCotH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B230: function(const X: Single): Single = ArcSecH;
+const B230: function(const X: Single): Single = Math.ArcSecH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B231: function(const X: Double): Double = ArcSecH;
+const B231: function(const X: Double): Double = Math.ArcSecH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B232: function(const X: Single): Single = ArcCscH;
+const B232: function(const X: Single): Single = Math.ArcCscH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B233: function(const X: Double): Double = ArcCscH;
+const B233: function(const X: Double): Double = Math.ArcCscH;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 { Delphi Win32 reads the exponent of a Single at X+8, past the value, as its Extended form does: there a bridge to the Extended form }
 {$IF not defined(FPC) and defined(CPUX86)}
 function B234(const X: Single): Single; var E: Extended; begin E := X; Result := LnXP1(E); end;
 {$ELSE}
-const B234: function(const X: Single): Single = LnXP1;
+const B234: function(const X: Single): Single = Math.LnXP1;
 {$IFEND}
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
@@ -678,737 +678,743 @@ const B234: function(const X: Single): Single = LnXP1;
 {$IF not defined(FPC) and defined(CPUX86)}
 function B235(const X: Double): Double; var E: Extended; begin E := X; Result := LnXP1(E); end;
 {$ELSE}
-const B235: function(const X: Double): Double = LnXP1;
+const B235: function(const X: Double): Double = Math.LnXP1;
 {$IFEND}
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B236: function(const X: Single): Single = Log10;
+const B236: function(const X: Single): Single = Math.Log10;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B237: function(const X: Double): Double = Log10;
+const B237: function(const X: Double): Double = Math.Log10;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B238: function(const X: Single): Single = Log2;
+const B238: function(const X: Single): Single = Math.Log2;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B239: function(const X: Double): Double = Log2;
+const B239: function(const X: Double): Double = Math.Log2;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B240: function(const Base: Single; const X: Single): Single = LogN;
+const B240: function(const Base: Single; const X: Single): Single = Math.LogN;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B241: function(const Base: Double; const X: Double): Double = LogN;
+const B241: function(const Base: Double; const X: Double): Double = Math.LogN;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B242: function(const Base: Single; const Exponent: Integer): Single = IntPower;
+const B242: function(const Base: Single; const Exponent: Integer): Single = Math.IntPower;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B243: function(const Base: Double; const Exponent: Integer): Double = IntPower;
+const B243: function(const Base: Double; const Exponent: Integer): Double = Math.IntPower;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B244: function(const Base: Extended; const Exponent: Integer): Extended = IntPower;
+const B244: function(const Base: Extended; const Exponent: Integer): Extended = Math.IntPower;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B245: procedure(const X: Single; var Mantissa: Single; var Exponent: Integer) = Frexp;
+const B245: procedure(const X: Single; var Mantissa: Single; var Exponent: Integer) = Math.Frexp;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B246: procedure(const X: Double; var Mantissa: Double; var Exponent: Integer) = Frexp;
+const B246: procedure(const X: Double; var Mantissa: Double; var Exponent: Integer) = Math.Frexp;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B247: procedure(const X: Extended; var Mantissa: Extended; var Exponent: Integer) = Frexp;
+const B247: procedure(const X: Extended; var Mantissa: Extended; var Exponent: Integer) = Math.Frexp;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B248: function(const X: Single; const P: Integer): Single = Ldexp;
+const B248: function(const X: Single; const P: Integer): Single = Math.Ldexp;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B249: function(const X: Double; const P: Integer): Double = Ldexp;
+const B249: function(const X: Double; const P: Integer): Double = Math.Ldexp;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B250: function(const X: Extended; const P: Integer): Extended = Ldexp;
+const B250: function(const X: Extended; const P: Integer): Extended = Math.Ldexp;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B251: function(const X: Single): Integer = Ceil;
+const B251: function(const X: Single): Integer = Math.Ceil;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B252: function(const X: Double): Integer = Ceil;
+const B252: function(const X: Double): Integer = Math.Ceil;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B253: function(const X: Single): Integer = Floor;
+const B253: function(const X: Single): Integer = Math.Floor;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B254: function(const X: Double): Integer = Floor;
+const B254: function(const X: Double): Integer = Math.Floor;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B255: function(const X: Single; const Coefficients: array of Single): Single = Poly;
+const B255: function(const X: Single; const Coefficients: array of Single): Single = Math.Poly;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B256: function(const X: Double; const Coefficients: array of Double): Double = Poly;
+const B256: function(const X: Double; const Coefficients: array of Double): Double = Math.Poly;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B257: function(const X: Extended; const Coefficients: array of Extended): Extended = Poly;
+const B257: function(const X: Extended; const Coefficients: array of Extended): Extended = Math.Poly;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B258: function(const Data: array of Single): Single = Mean;
+const B258: function(const Data: array of Single): Single = Math.Mean;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B259: function(const Data: array of Double): Double = Mean;
+const B259: function(const Data: array of Double): Double = Math.Mean;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B260: function(const Data: array of Extended): Extended = Mean;
+const B260: function(const Data: array of Extended): Extended = Math.Mean;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B261: function(const Data: array of Single): Single = Sum;
+const B261: function(const Data: array of Single): Single = Math.Sum;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B262: function(const Data: array of Double): Double = Sum;
+const B262: function(const Data: array of Double): Double = Math.Sum;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B263: function(const Data: array of Extended): Extended = Sum;
+const B263: function(const Data: array of Extended): Extended = Math.Sum;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B264: function(const Data: array of Integer): Integer = SumInt;
+const B264: function(const Data: array of Integer): Integer = Math.SumInt;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B265: function(const Data: array of Single): Single = SumOfSquares;
+const B265: function(const Data: array of Single): Single = Math.SumOfSquares;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B266: function(const Data: array of Double): Double = SumOfSquares;
+const B266: function(const Data: array of Double): Double = Math.SumOfSquares;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B267: function(const Data: array of Extended): Extended = SumOfSquares;
+const B267: function(const Data: array of Extended): Extended = Math.SumOfSquares;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B268: procedure(const Data: array of Single; var Sum: Extended; var SumOfSquares: Extended) = SumsAndSquares;
+const B268: procedure(const Data: array of Single; var Sum: Extended; var SumOfSquares: Extended) = Math.SumsAndSquares;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B269: procedure(const Data: array of Double; var Sum: Extended; var SumOfSquares: Extended) = SumsAndSquares;
+const B269: procedure(const Data: array of Double; var Sum: Extended; var SumOfSquares: Extended) = Math.SumsAndSquares;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B270: procedure(const Data: array of Extended; var Sum: Extended; var SumOfSquares: Extended) = SumsAndSquares;
+const B270: procedure(const Data: array of Extended; var Sum: Extended; var SumOfSquares: Extended) = Math.SumsAndSquares;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
-const B271: function(const Data: array of Single): Single = MinValue;
+const B271: function(const Data: array of Single): Single = Math.MinValue;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B272: function(const Data: array of Extended): Extended = MinValue;
+const B272: function(const Data: array of Extended): Extended = Math.MinValue;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B273: function(const A: UInt64; const B: UInt64): UInt64 = Min;
+const B273: function(const A: UInt64; const B: UInt64): UInt64 = Math.Min;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
-const B274: function(const Data: array of Single): Single = MaxValue;
+const B274: function(const Data: array of Single): Single = Math.MaxValue;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B275: function(const Data: array of Extended): Extended = MaxValue;
+const B275: function(const Data: array of Extended): Extended = Math.MaxValue;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B276: function(const A: UInt64; const B: UInt64): UInt64 = Max;
+const B276: function(const A: UInt64; const B: UInt64): UInt64 = Math.Max;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B277: function(const Data: array of Single): Single = StdDev;
+const B277: function(const Data: array of Single): Single = Math.StdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B278: function(const Data: array of Double): Double = StdDev;
+const B278: function(const Data: array of Double): Double = Math.StdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B279: function(const Data: array of Extended): Extended = StdDev;
+const B279: function(const Data: array of Extended): Extended = Math.StdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B280: procedure(const Data: array of Single; var Mean: Single; var StdDev: Single) = MeanAndStdDev;
+const B280: procedure(const Data: array of Single; var Mean: Single; var StdDev: Single) = Math.MeanAndStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B281: procedure(const Data: array of Double; var Mean: Double; var StdDev: Double) = MeanAndStdDev;
+const B281: procedure(const Data: array of Double; var Mean: Double; var StdDev: Double) = Math.MeanAndStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B282: procedure(const Data: array of Extended; var Mean: Extended; var StdDev: Extended) = MeanAndStdDev;
+const B282: procedure(const Data: array of Extended; var Mean: Extended; var StdDev: Extended) = Math.MeanAndStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B283: function(const Data: array of Single): Single = PopnStdDev;
+const B283: function(const Data: array of Single): Single = Math.PopnStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B284: function(const Data: array of Double): Double = PopnStdDev;
+const B284: function(const Data: array of Double): Double = Math.PopnStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B285: function(const Data: array of Extended): Extended = PopnStdDev;
+const B285: function(const Data: array of Extended): Extended = Math.PopnStdDev;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B286: function(const Data: array of Single): Single = Variance;
+const B286: function(const Data: array of Single): Single = Math.Variance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B287: function(const Data: array of Double): Double = Variance;
+const B287: function(const Data: array of Double): Double = Math.Variance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B288: function(const Data: array of Extended): Extended = Variance;
+const B288: function(const Data: array of Extended): Extended = Math.Variance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B289: function(const Data: array of Single): Single = PopnVariance;
+const B289: function(const Data: array of Single): Single = Math.PopnVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B290: function(const Data: array of Double): Double = PopnVariance;
+const B290: function(const Data: array of Double): Double = Math.PopnVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B291: function(const Data: array of Extended): Extended = PopnVariance;
+const B291: function(const Data: array of Extended): Extended = Math.PopnVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B292: function(const Data: array of Single): Single = TotalVariance;
+const B292: function(const Data: array of Single): Single = Math.TotalVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B293: function(const Data: array of Double): Double = TotalVariance;
+const B293: function(const Data: array of Double): Double = Math.TotalVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B294: function(const Data: array of Extended): Extended = TotalVariance;
+const B294: function(const Data: array of Extended): Extended = Math.TotalVariance;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B295: function(const Data: array of Single): Single = Norm;
+const B295: function(const Data: array of Single): Single = Math.Norm;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B296: function(const Data: array of Double): Double = Norm;
+const B296: function(const Data: array of Double): Double = Math.Norm;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B297: function(const Data: array of Extended): Extended = Norm;
+const B297: function(const Data: array of Extended): Extended = Math.Norm;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B298: function(Mean: Single; StdDev: Single): Single = RandG;
+const B298: function(Mean: Single; StdDev: Single): Single = Math.RandG;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B299: function(Mean: Double; StdDev: Double): Double = RandG;
+const B299: function(Mean: Double; StdDev: Double): Double = Math.RandG;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
-const B300: function(const AValue: Single): Boolean = IsInfinite;
+const B300: function(const AValue: Single): Boolean = Math.IsInfinite;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B301: function(const AValue: Extended): Boolean = IsInfinite;
+const B301: function(const AValue: Extended): Boolean = Math.IsInfinite;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
-const B302: function(const AValue: Single): TValueSign = Sign;
+const B302: function(const AValue: Single): TValueSign = Math.Sign;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B303: function(const AValue: Extended): TValueSign = Sign;
+const B303: function(const AValue: Extended): TValueSign = Math.Sign;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B304: function(const A: UInt64; const B: UInt64): TValueRelationship = CompareValue;
+const B304: function(const A: UInt64; const B: UInt64): TValueRelationship = Math.CompareValue;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B305: function(AValue: Boolean; const ATrue: UInt64; const AFalse: UInt64): UInt64 = IfThen;
+const B305: function(AValue: Boolean; const ATrue: UInt64; const AFalse: UInt64): UInt64 = Math.IfThen;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B306: function(AValue: Boolean; const ATrue: Single; const AFalse: Single): Single = IfThen;
+const B306: function(AValue: Boolean; const ATrue: Single; const AFalse: Single): Single = Math.IfThen;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B307: function(AValue: Boolean; const ATrue: Extended; const AFalse: Extended): Extended = IfThen;
+const B307: function(AValue: Boolean; const ATrue: Extended; const AFalse: Extended): Extended = Math.IfThen;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
-const B308: function(const ANumerator: Single; const ADenominator: Single): Single = FMod;
+const B308: function(const ANumerator: Single; const ADenominator: Single): Single = Math.FMod;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
-const B309: function(const ANumerator: Double; const ADenominator: Double): Double = FMod;
+const B309: function(const ANumerator: Double; const ADenominator: Double): Double = Math.FMod;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B310: function(const ANumerator: Extended; const ADenominator: Extended): Extended = FMod;
+const B310: function(const ANumerator: Extended; const ADenominator: Extended): Extended = Math.FMod;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B311: function(const AValues: array of UInt64): UInt64 = RandomFrom;
+const B311: function(const AValues: array of UInt64): UInt64 = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B312: function(const AValues: array of Single): Single = RandomFrom;
+const B312: function(const AValues: array of Single): Single = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B313: function(const AValues: array of Extended): Extended = RandomFrom;
+const B313: function(const AValues: array of Extended): Extended = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B314: function(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): Boolean = InRange;
+const B314: function(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): Boolean = Math.InRange;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B315: function(const AValue: Single; const AMin: Single; const AMax: Single): Boolean = InRange;
+const B315: function(const AValue: Single; const AMin: Single; const AMax: Single): Boolean = Math.InRange;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B316: function(const AValue: Extended; const AMin: Extended; const AMax: Extended): Boolean = InRange;
+const B316: function(const AValue: Extended; const AMin: Extended; const AMax: Extended): Boolean = Math.InRange;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B317: function(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): UInt64 = EnsureRange;
+const B317: function(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): UInt64 = Math.EnsureRange;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B318: function(const AValue: Single; const AMin: Single; const AMax: Single): Single = EnsureRange;
+const B318: function(const AValue: Single; const AMin: Single; const AMax: Single): Single = Math.EnsureRange;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B319: function(const AValue: Extended; const AMin: Extended; const AMax: Extended): Extended = EnsureRange;
+const B319: function(const AValue: Extended; const AMin: Extended; const AMax: Extended): Extended = Math.EnsureRange;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B320: procedure(Dividend: UInt64; Divisor: UInt64; var Result: UInt64; var Remainder: UInt64) = DivMod;
+const B320: procedure(Dividend: UInt64; Divisor: UInt64; var Result: UInt64; var Remainder: UInt64) = Math.DivMod;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
-const B321: function(const AValue: Single; const ADigit: TRoundToRange): Single = SimpleRoundTo;
+const B321: function(const AValue: Single; const ADigit: TRoundToRange): Single = Math.SimpleRoundTo;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B322: function: TFPURoundingMode = GetFPURoundMode;
+const B322: function: TFPURoundingMode = Math.GetFPURoundMode;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B323: function: TSSERoundingMode = GetSSERoundMode;
+const B323: function: TSSERoundingMode = Math.GetSSERoundMode;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B324: function: TRoundingMode = GetRoundMode;
+const B324: function: TRoundingMode = Math.GetRoundMode;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B325: function(const RoundMode: TFPURoundingMode): TFPURoundingMode = SetFPURoundMode;
+const B325: function(const RoundMode: TFPURoundingMode): TFPURoundingMode = Math.SetFPURoundMode;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B326: function(const RoundMode: TSSERoundingMode): TSSERoundingMode = SetSSERoundMode;
+const B326: function(const RoundMode: TSSERoundingMode): TSSERoundingMode = Math.SetSSERoundMode;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B327: function(const RoundMode: TRoundingMode): TRoundingMode = SetRoundMode;
+const B327: function(const RoundMode: TRoundingMode): TRoundingMode = Math.SetRoundMode;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B328: function: TFPUExceptionMask = GetFPUExceptionMask;
+const B328: function: TFPUExceptionMask = Math.GetFPUExceptionMask;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B329: function: TSSEExceptionMask = GetSSEExceptionMask;
+const B329: function: TSSEExceptionMask = Math.GetSSEExceptionMask;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B330: function: TArithmeticExceptionMask = GetExceptionMask;
+const B330: function: TArithmeticExceptionMask = Math.GetExceptionMask;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B331: function(const Mask: TFPUExceptionMask): TFPUExceptionMask = SetFPUExceptionMask;
+const B331: function(const Mask: TFPUExceptionMask): TFPUExceptionMask = Math.SetFPUExceptionMask;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B332: function(const Mask: TSSEExceptionMask): TSSEExceptionMask = SetSSEExceptionMask;
+const B332: function(const Mask: TSSEExceptionMask): TSSEExceptionMask = Math.SetSSEExceptionMask;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B333: function(const Mask: TArithmeticExceptionMask): TArithmeticExceptionMask = SetExceptionMask;
+const B333: function(const Mask: TArithmeticExceptionMask): TArithmeticExceptionMask = Math.SetExceptionMask;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B334: procedure(RaisePending: Boolean) = ClearFPUExceptions;
+const B334: procedure(RaisePending: Boolean) = Math.ClearFPUExceptions;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B335: procedure(RaisePending: Boolean) = ClearSSEExceptions;
+const B335: procedure(RaisePending: Boolean) = Math.ClearSSEExceptions;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B336: function: TArithmeticExceptions = GetExceptions;
+const B336: procedure(RaisePending: Boolean; ExceptionFlags: TArithmeticExceptions) = Math.ClearExceptions;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B337: function(const Exceptions: TArithmeticExceptions): TArithmeticExceptions = SetExceptions;
+const B337: function: TArithmeticExceptions = Math.GetExceptions;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B338: function(const Exceptions: TArithmeticExceptions): TArithmeticExceptions = Math.SetExceptions;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B339: procedure(const ExceptionFlags: TArithmeticExceptions) = Math.RaiseExceptions;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-const B338: function(const X: Single; const Y: Single; const Z: Single): Single = Hypot;
+const B340: function(const X: Single; const Y: Single; const Z: Single): Single = Math.Hypot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-const B339: function(const X: Double; const Y: Double; const Z: Double): Double = Hypot;
+const B341: function(const X: Double; const Y: Double; const Z: Double): Double = Math.Hypot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-const B340: function(const X: Extended; const Y: Extended; const Z: Extended): Extended = Hypot;
+const B342: function(const X: Extended; const Y: Extended; const Z: Extended): Extended = Math.Hypot;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B341: function(const A: ShortInt; const B: ShortInt): ShortInt = Min;
+const B343: function(const A: ShortInt; const B: ShortInt): ShortInt = Math.Min;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B342: function(const A: Byte; const B: Byte): Byte = Min;
+const B344: function(const A: Byte; const B: Byte): Byte = Math.Min;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B343: function(const A: SmallInt; const B: SmallInt): SmallInt = Min;
+const B345: function(const A: SmallInt; const B: SmallInt): SmallInt = Math.Min;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B344: function(const A: Word; const B: Word): Word = Min;
+const B346: function(const A: Word; const B: Word): Word = Math.Min;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B345: function(const A: Cardinal; const B: Cardinal): Cardinal = Min;
+const B347: function(const A: Cardinal; const B: Cardinal): Cardinal = Math.Min;
 {$IFEND}
 {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
-const B346: function(const A: Currency; const B: Currency): Currency = Min;
+const B348: function(const A: Currency; const B: Currency): Currency = Math.Min;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B347: function(const A: ShortInt; const B: ShortInt): ShortInt = Max;
+const B349: function(const A: ShortInt; const B: ShortInt): ShortInt = Math.Max;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B348: function(const A: Byte; const B: Byte): Byte = Max;
+const B350: function(const A: Byte; const B: Byte): Byte = Math.Max;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B349: function(const A: SmallInt; const B: SmallInt): SmallInt = Max;
+const B351: function(const A: SmallInt; const B: SmallInt): SmallInt = Math.Max;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B350: function(const A: Word; const B: Word): Word = Max;
+const B352: function(const A: Word; const B: Word): Word = Math.Max;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B351: function(const A: Cardinal; const B: Cardinal): Cardinal = Max;
+const B353: function(const A: Cardinal; const B: Cardinal): Cardinal = Math.Max;
 {$IFEND}
 {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
-const B352: function(const A: Currency; const B: Currency): Currency = Max;
+const B354: function(const A: Currency; const B: Currency): Currency = Math.Max;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B353: function(const AValues: array of ShortInt): ShortInt = RandomFrom;
+const B355: function(const AValues: array of ShortInt): ShortInt = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B354: function(const AValues: array of SmallInt): SmallInt = RandomFrom;
+const B356: function(const AValues: array of SmallInt): SmallInt = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B355: function(const AValues: array of Byte): Byte = RandomFrom;
+const B357: function(const AValues: array of Byte): Byte = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B356: function(const AValues: array of Word): Word = RandomFrom;
+const B358: function(const AValues: array of Word): Word = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B357: function(const AValues: array of Cardinal): Cardinal = RandomFrom;
+const B359: function(const AValues: array of Cardinal): Cardinal = Math.RandomFrom;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-const B358: function(const AValues: array of Boolean): Boolean = RandomFrom;
+const B360: function(const AValues: array of Boolean): Boolean = Math.RandomFrom;
 {$IFEND}
 {$IFDEF FPC}
-const B359: function(a: Integer; b: Integer): Integer = Min;
+const B361: function(a: Integer; b: Integer): Integer = Math.Min;
 {$ENDIF}
 {$IFDEF FPC}
-const B360: function(a: Integer; b: Integer): Integer = Max;
+const B362: function(a: Integer; b: Integer): Integer = Math.Max;
 {$ENDIF}
 {$IFDEF FPC}
-const B361: function(a: Int64; b: Int64): Int64 = Min;
+const B363: function(a: Int64; b: Int64): Int64 = Math.Min;
 {$ENDIF}
 {$IFDEF FPC}
-const B362: function(a: Int64; b: Int64): Int64 = Max;
+const B364: function(a: Int64; b: Int64): Int64 = Math.Max;
 {$ENDIF}
 {$IFDEF FPC}
-const B363: function(a: QWord; b: QWord): QWord = Min;
+const B365: function(a: QWord; b: QWord): QWord = Math.Min;
 {$ENDIF}
 {$IFDEF FPC}
-const B364: function(a: QWord; b: QWord): QWord = Max;
+const B366: function(a: QWord; b: QWord): QWord = Math.Max;
 {$ENDIF}
 {$IFDEF FPC}
-const B365: function(a: Single; b: Single): Single = Min;
+const B367: function(a: Single; b: Single): Single = Math.Min;
 {$ENDIF}
 {$IFDEF FPC}
-const B366: function(a: Single; b: Single): Single = Max;
+const B368: function(a: Single; b: Single): Single = Math.Max;
 {$ENDIF}
 {$IFDEF FPC}
-const B367: function(a: Double; b: Double): Double = Min;
+const B369: function(a: Double; b: Double): Double = Math.Min;
 {$ENDIF}
 {$IFDEF FPC}
-const B368: function(a: Double; b: Double): Double = Max;
+const B370: function(a: Double; b: Double): Double = Math.Max;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B369: function(a: Extended; b: Extended): Extended = Min;
+const B371: function(a: Extended; b: Extended): Extended = Math.Min;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B370: function(a: Extended; b: Extended): Extended = Max;
+const B372: function(a: Extended; b: Extended): Extended = Math.Max;
 {$IFEND}
 {$IFDEF FPC}
-const B371: procedure(Dividend: LongInt; Divisor: Word; var Result: Word; var Remainder: Word) = DivMod;
+const B373: procedure(Dividend: LongInt; Divisor: Word; var Result: Word; var Remainder: Word) = Math.DivMod;
 {$ENDIF}
 {$IFDEF FPC}
-const B372: procedure(Dividend: LongInt; Divisor: Word; var Result: SmallInt; var Remainder: SmallInt) = DivMod;
+const B374: procedure(Dividend: LongInt; Divisor: Word; var Result: SmallInt; var Remainder: SmallInt) = Math.DivMod;
 {$ENDIF}
 {$IFDEF FPC}
-const B373: procedure(Dividend: DWord; Divisor: DWord; var Result: DWord; var Remainder: DWord) = DivMod;
+const B375: procedure(Dividend: DWord; Divisor: DWord; var Result: DWord; var Remainder: DWord) = Math.DivMod;
 {$ENDIF}
 {$IFDEF FPC}
-const B374: procedure(Dividend: LongInt; Divisor: LongInt; var Result: LongInt; var Remainder: LongInt) = DivMod;
+const B376: procedure(Dividend: LongInt; Divisor: LongInt; var Result: LongInt; var Remainder: LongInt) = Math.DivMod;
 {$ENDIF}
 {$IFDEF FPC}
-const B375: function(const A: Single): Boolean = IsZero;
+const B377: function(const A: Single): Boolean = Math.IsZero;
 {$ENDIF}
 {$IFDEF FPC}
-const B376: function(const A: Double): Boolean = IsZero;
+const B378: function(const A: Double): Boolean = Math.IsZero;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B377: function(const A: Extended): Boolean = IsZero;
+const B379: function(const A: Extended): Boolean = Math.IsZero;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B378: function(const A: Extended; const B: Extended): Boolean = SameValue;
+const B380: function(const A: Extended; const B: Extended): Boolean = Math.SameValue;
 {$IFEND}
 {$IFDEF FPC}
-const B379: function(const A: Double; const B: Double): Boolean = SameValue;
+const B381: function(const A: Double; const B: Double): Boolean = Math.SameValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B380: function(const A: Single; const B: Single): Boolean = SameValue;
+const B382: function(const A: Single; const B: Single): Boolean = Math.SameValue;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B381: function(const AVAlue: Extended; const Digits: TRoundToRange): Extended = RoundTo;
+const B383: function(const AVAlue: Extended; const Digits: TRoundToRange): Extended = Math.RoundTo;
 {$IFEND}
 {$IFDEF FPC}
-const B382: function(const AValue: Single; const Digits: TRoundToRange): Single = RoundTo;
+const B384: function(const AValue: Single; const Digits: TRoundToRange): Single = Math.RoundTo;
 {$ENDIF}
 {$IFDEF FPC}
-const B383: function(deg: float): float = DegToRad;
+const B385: function(deg: float): float = Math.DegToRad;
 {$ENDIF}
 {$IFDEF FPC}
-const B384: function(rad: float): float = RadToDeg;
+const B386: function(rad: float): float = Math.RadToDeg;
 {$ENDIF}
 {$IFDEF FPC}
-const B385: function(grad: float): float = GradToRad;
+const B387: function(grad: float): float = Math.GradToRad;
 {$ENDIF}
 {$IFDEF FPC}
-const B386: function(rad: float): float = RadToGrad;
+const B388: function(rad: float): float = Math.RadToGrad;
 {$ENDIF}
 {$IFDEF FPC}
-const B387: function(deg: float): float = DegToGrad;
+const B389: function(deg: float): float = Math.DegToGrad;
 {$ENDIF}
 {$IFDEF FPC}
-const B388: function(grad: float): float = GradToDeg;
+const B390: function(grad: float): float = Math.GradToDeg;
 {$ENDIF}
 {$IFDEF FPC}
-const B389: function(cycle: float): float = CycleToRad;
+const B391: function(cycle: float): float = Math.CycleToRad;
 {$ENDIF}
 {$IFDEF FPC}
-const B390: function(rad: float): float = RadToCycle;
+const B392: function(rad: float): float = Math.RadToCycle;
 {$ENDIF}
 {$IFDEF FPC}
-const B391: function(deg: single): single = DegNormalize;
+const B393: function(deg: single): single = Math.DegNormalize;
 {$ENDIF}
 {$IFDEF FPC}
-const B392: function(deg: double): double = DegNormalize;
+const B394: function(deg: double): double = Math.DegNormalize;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B393: function(deg: extended): extended = DegNormalize;
+const B395: function(deg: extended): extended = Math.DegNormalize;
 {$IFEND}
 {$IFDEF FPC}
-const B394: function(x: float): float = Tan;
+const B396: function(x: float): float = Math.Tan;
 {$ENDIF}
 {$IFDEF FPC}
-const B395: function(x: float): float = Cotan;
+const B397: function(x: float): float = Math.Cotan;
 {$ENDIF}
 {$IFDEF FPC}
-const B396: function(x: float): float = Cot;
+const B398: function(x: float): float = Math.Cot;
 {$ENDIF}
 {$IFDEF FPC}
-const B397: procedure(theta: single; out sinus: single; out cosinus: single) = SinCos;
+const B399: procedure(theta: single; out sinus: single; out cosinus: single) = Math.SinCos;
 {$ENDIF}
 {$IFDEF FPC}
-const B398: procedure(theta: double; out sinus: double; out cosinus: double) = SinCos;
+const B400: procedure(theta: double; out sinus: double; out cosinus: double) = Math.SinCos;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B399: procedure(theta: extended; out sinus: extended; out cosinus: extended) = SinCos;
+const B401: procedure(theta: extended; out sinus: extended; out cosinus: extended) = Math.SinCos;
 {$IFEND}
 {$IFDEF FPC}
-const B400: function(x: float): float = Secant;
+const B402: function(x: float): float = Math.Secant;
 {$ENDIF}
 {$IFDEF FPC}
-const B401: function(x: float): float = Cosecant;
+const B403: function(x: float): float = Math.Cosecant;
 {$ENDIF}
 {$IFDEF FPC}
-const B402: function(x: float): float = Sec;
+const B404: function(x: float): float = Math.Sec;
 {$ENDIF}
 {$IFDEF FPC}
-const B403: function(x: float): float = Csc;
+const B405: function(x: float): float = Math.Csc;
 {$ENDIF}
 {$IFDEF FPC}
-const B404: function(x: float): float = ArcCos;
+const B406: function(x: float): float = Math.ArcCos;
 {$ENDIF}
 {$IFDEF FPC}
-const B405: function(x: float): float = ArcSin;
+const B407: function(x: float): float = Math.ArcSin;
 {$ENDIF}
 {$IFDEF FPC}
-const B406: function(y: float; x: float): float = ArcTan2;
+const B408: function(y: float; x: float): float = Math.ArcTan2;
 {$ENDIF}
 {$IFDEF FPC}
-const B407: function(x: float): float = CosH;
+const B409: function(x: float): float = Math.CosH;
 {$ENDIF}
 {$IFDEF FPC}
-const B408: function(x: float): float = SinH;
+const B410: function(x: float): float = Math.SinH;
 {$ENDIF}
 {$IFDEF FPC}
-const B409: function(x: float): float = TanH;
+const B411: function(x: float): float = Math.TanH;
 {$ENDIF}
 {$IFDEF FPC}
-const B410: function(x: float): float = ArcCosH;
+const B412: function(x: float): float = Math.ArcCosH;
 {$ENDIF}
 {$IFDEF FPC}
-const B411: function(x: float): float = ArcSinH;
+const B413: function(x: float): float = Math.ArcSinH;
 {$ENDIF}
 {$IFDEF FPC}
-const B412: function(x: float): float = ArcTanH;
+const B414: function(x: float): float = Math.ArcTanH;
 {$ENDIF}
 {$IFDEF FPC}
-const B413: function(x: float): float = ArCosH;
+const B415: function(x: float): float = Math.ArCosH;
 {$ENDIF}
 {$IFDEF FPC}
-const B414: function(x: float): float = ArSinH;
+const B416: function(x: float): float = Math.ArSinH;
 {$ENDIF}
 {$IFDEF FPC}
-const B415: function(x: float): float = ArTanH;
+const B417: function(x: float): float = Math.ArTanH;
 {$ENDIF}
 {$IFDEF FPC}
-const B416: function(x: float; y: float): float = Hypot;
+const B418: function(x: float; y: float): float = Math.Hypot;
 {$ENDIF}
 {$IFDEF FPC}
-const B417: function(x: float): float = Log10;
+const B419: function(x: float): float = Math.Log10;
 {$ENDIF}
 {$IFDEF FPC}
-const B418: function(x: float): float = Log2;
+const B420: function(x: float): float = Math.Log2;
 {$ENDIF}
 {$IFDEF FPC}
-const B419: function(n: float; x: float): float = LogN;
+const B421: function(n: float; x: float): float = Math.LogN;
 {$ENDIF}
 {$IFDEF FPC}
-const B420: function(x: float): float = LnXP1;
+const B422: function(x: float): float = Math.LnXP1;
 {$ENDIF}
 {$IFDEF FPC}
-const B421: function(base: float; exponent: float): float = Power;
+const B423: function(base: float; exponent: float): float = Math.Power;
 {$ENDIF}
 {$IFDEF FPC}
-const B422: function(base: float; const exponent: Integer): float = IntPower;
+const B424: function(base: float; const exponent: Integer): float = Math.IntPower;
 {$ENDIF}
 {$IFDEF FPC}
-const B423: function(x: float): Integer = Ceil;
+const B425: function(x: float): Integer = Math.Ceil;
 {$ENDIF}
 {$IFDEF FPC}
-const B424: function(x: float): Int64 = Ceil64;
+const B426: function(x: float): Int64 = Math.Ceil64;
 {$ENDIF}
 {$IFDEF FPC}
-const B425: function(x: float): Integer = Floor;
+const B427: function(x: float): Integer = Math.Floor;
 {$ENDIF}
 {$IFDEF FPC}
-const B426: function(x: float): Int64 = Floor64;
+const B428: function(x: float): Int64 = Math.Floor64;
 {$ENDIF}
 {$IFDEF FPC}
-const B427: procedure(X: float; var Mantissa: float; var Exponent: integer) = Frexp;
+const B429: procedure(X: float; var Mantissa: float; var Exponent: integer) = Math.Frexp;
 {$ENDIF}
 {$IFDEF FPC}
-const B428: function(x: float; const p: Integer): float = Ldexp;
+const B430: function(x: float; const p: Integer): float = Math.Ldexp;
 {$ENDIF}
 {$IFDEF FPC}
-const B429: function(const data: array of Single): float = Mean;
+const B431: function(const data: array of Single): float = Math.Mean;
 {$ENDIF}
 {$IFDEF FPC}
-const B430: function(const data: array of Single): float = Sum;
+const B432: function(const data: array of Single): float = Math.Sum;
 {$ENDIF}
 {$IFDEF FPC}
-const B431: function(const data: array of double): float = Mean;
+const B433: function(const data: array of double): float = Math.Mean;
 {$ENDIF}
 {$IFDEF FPC}
-const B432: function(const data: array of double): float = Sum;
+const B434: function(const data: array of double): float = Math.Sum;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B433: function(const data: array of Extended): float = Mean;
+const B435: function(const data: array of Extended): float = Math.Mean;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B434: function(const data: array of Extended): float = Sum;
+const B436: function(const data: array of Extended): float = Math.Sum;
 {$IFEND}
 {$IFDEF FPC}
-const B435: function(const data: array of Int64): Int64 = SumInt;
+const B437: function(const data: array of Int64): Int64 = Math.SumInt;
 {$ENDIF}
 {$IFDEF FPC}
-const B436: function(const data: array of Int64): Float = Mean;
+const B438: function(const data: array of Int64): Float = Math.Mean;
 {$ENDIF}
 {$IFDEF FPC}
-const B437: function(const data: array of Integer): Int64 = SumInt;
+const B439: function(const data: array of Integer): Int64 = Math.SumInt;
 {$ENDIF}
 {$IFDEF FPC}
-const B438: function(const data: array of Integer): Float = Mean;
+const B440: function(const data: array of Integer): Float = Math.Mean;
 {$ENDIF}
 {$IFDEF FPC}
-const B439: function(const data: array of Single): float = SumOfSquares;
+const B441: function(const data: array of Single): float = Math.SumOfSquares;
 {$ENDIF}
 {$IFDEF FPC}
-const B440: procedure(const data: array of Single; var sum: float; var sumofsquares: float) = SumsAndSquares;
+const B442: procedure(const data: array of Single; var sum: float; var sumofsquares: float) = Math.SumsAndSquares;
 {$ENDIF}
 {$IFDEF FPC}
-const B441: function(const data: array of double): float = SumOfSquares;
+const B443: function(const data: array of double): float = Math.SumOfSquares;
 {$ENDIF}
 {$IFDEF FPC}
-const B442: procedure(const data: array of Double; var sum: float; var sumofsquares: float) = SumsAndSquares;
+const B444: procedure(const data: array of Double; var sum: float; var sumofsquares: float) = Math.SumsAndSquares;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B443: function(const data: array of Extended): float = SumOfSquares;
+const B445: function(const data: array of Extended): float = Math.SumOfSquares;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B444: procedure(const data: array of Extended; var sum: float; var sumofsquares: float) = SumsAndSquares;
+const B446: procedure(const data: array of Extended; var sum: float; var sumofsquares: float) = Math.SumsAndSquares;
 {$IFEND}
 {$IFDEF FPC}
-const B445: function(const data: array of integer): Integer = MinValue;
+const B447: function(const data: array of integer): Integer = Math.MinValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B446: function(const data: array of integer): Integer = MaxValue;
+const B448: function(const data: array of integer): Integer = Math.MaxValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B447: function(mean: float; stddev: float): float = RandG;
+const B449: function(mean: float; stddev: float): float = Math.RandG;
 {$ENDIF}
 {$IFDEF FPC}
-const B448: function(const aFrom: Int64; const aTo: Int64): Int64 = RandomRange;
+const B450: function(const aFrom: Int64; const aTo: Int64): Int64 = Math.RandomRange;
 {$ENDIF}
 {$IFDEF FPC}
-const B449: function(const data: array of Single): float = StdDev;
+const B451: function(const data: array of Single): float = Math.StdDev;
 {$ENDIF}
 {$IFDEF FPC}
-const B450: procedure(const data: array of Single; var mean: float; var stddev: float) = MeanAndStdDev;
+const B452: procedure(const data: array of Single; var mean: float; var stddev: float) = Math.MeanAndStdDev;
 {$ENDIF}
 {$IFDEF FPC}
-const B451: function(const data: array of Single): float = Variance;
+const B453: function(const data: array of Single): float = Math.Variance;
 {$ENDIF}
 {$IFDEF FPC}
-const B452: function(const data: array of Single): float = TotalVariance;
+const B454: function(const data: array of Single): float = Math.TotalVariance;
 {$ENDIF}
 {$IFDEF FPC}
-const B453: function(const data: array of Single): float = PopnStdDev;
+const B455: function(const data: array of Single): float = Math.PopnStdDev;
 {$ENDIF}
 {$IFDEF FPC}
-const B454: function(const data: array of Single): float = PopnVariance;
+const B456: function(const data: array of Single): float = Math.PopnVariance;
 {$ENDIF}
 {$IFDEF FPC}
-const B455: procedure(const data: array of Single; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float) = MomentSkewKurtosis;
+const B457: procedure(const data: array of Single; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float) = Math.MomentSkewKurtosis;
 {$ENDIF}
 {$IFDEF FPC}
-const B456: function(const data: array of Single): float = Norm;
+const B458: function(const data: array of Single): float = Math.Norm;
 {$ENDIF}
 {$IFDEF FPC}
-const B457: function(const data: array of Double): float = StdDev;
+const B459: function(const data: array of Double): float = Math.StdDev;
 {$ENDIF}
 {$IFDEF FPC}
-const B458: procedure(const data: array of Double; var mean: float; var stddev: float) = MeanAndStdDev;
+const B460: procedure(const data: array of Double; var mean: float; var stddev: float) = Math.MeanAndStdDev;
 {$ENDIF}
 {$IFDEF FPC}
-const B459: function(const data: array of Double): float = Variance;
+const B461: function(const data: array of Double): float = Math.Variance;
 {$ENDIF}
 {$IFDEF FPC}
-const B460: function(const data: array of Double): float = TotalVariance;
+const B462: function(const data: array of Double): float = Math.TotalVariance;
 {$ENDIF}
 {$IFDEF FPC}
-const B461: function(const data: array of Double): float = PopnStdDev;
+const B463: function(const data: array of Double): float = Math.PopnStdDev;
 {$ENDIF}
 {$IFDEF FPC}
-const B462: function(const data: array of Double): float = PopnVariance;
+const B464: function(const data: array of Double): float = Math.PopnVariance;
 {$ENDIF}
 {$IFDEF FPC}
-const B463: procedure(const data: array of Double; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float) = MomentSkewKurtosis;
+const B465: procedure(const data: array of Double; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float) = Math.MomentSkewKurtosis;
 {$ENDIF}
 {$IFDEF FPC}
-const B464: function(const data: array of double): float = Norm;
+const B466: function(const data: array of double): float = Math.Norm;
 {$ENDIF}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B465: function(const data: array of Extended): float = StdDev;
+const B467: function(const data: array of Extended): float = Math.StdDev;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B466: procedure(const data: array of Extended; var mean: float; var stddev: float) = MeanAndStdDev;
+const B468: procedure(const data: array of Extended; var mean: float; var stddev: float) = Math.MeanAndStdDev;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B467: function(const data: array of Extended): float = Variance;
+const B469: function(const data: array of Extended): float = Math.Variance;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B468: function(const data: array of Extended): float = TotalVariance;
+const B470: function(const data: array of Extended): float = Math.TotalVariance;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B469: function(const data: array of Extended): float = PopnStdDev;
+const B471: function(const data: array of Extended): float = Math.PopnStdDev;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B470: function(const data: array of Extended): float = PopnVariance;
+const B472: function(const data: array of Extended): float = Math.PopnVariance;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B471: procedure(const data: array of Extended; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float) = MomentSkewKurtosis;
+const B473: procedure(const data: array of Extended; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float) = Math.MomentSkewKurtosis;
 {$IFEND}
 {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-const B472: function(const data: array of Extended): float = Norm;
+const B474: function(const data: array of Extended): float = Math.Norm;
 {$IFEND}
 {$IFDEF FPC}
-const B473: function(ARate: Float; NPeriods: Integer; APayment: Float; APresentValue: Float; APaymentTime: TPaymentTime): Float = FutureValue;
+const B475: function(ARate: Float; NPeriods: Integer; APayment: Float; APresentValue: Float; APaymentTime: TPaymentTime): Float = Math.FutureValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B474: function(NPeriods: Integer; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = InterestRate;
+const B476: function(NPeriods: Integer; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = Math.InterestRate;
 {$ENDIF}
 {$IFDEF FPC}
-const B475: function(ARate: Float; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = NumberOfPeriods;
+const B477: function(ARate: Float; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = Math.NumberOfPeriods;
 {$ENDIF}
 {$IFDEF FPC}
-const B476: function(ARate: Float; NPeriods: Integer; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = Payment;
+const B478: function(ARate: Float; NPeriods: Integer; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = Math.Payment;
 {$ENDIF}
 {$IFDEF FPC}
-const B477: function(ARate: Float; NPeriods: Integer; APayment: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = PresentValue;
+const B479: function(ARate: Float; NPeriods: Integer; APayment: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float = Math.PresentValue;
 {$ENDIF}
 {$IFDEF FPC}
-const B478: function(const A: QWord; const B: QWord): TValueRelationship = CompareValue;
+const B480: function(const A: QWord; const B: QWord): TValueRelationship = Math.CompareValue;
 {$ENDIF}
 
 procedure RegisterMathLibrary_R(S: TPSExec);
@@ -1417,19 +1423,19 @@ begin
   S.RegisterDelphiFunction(@B1, 'ArcCos', cdRegister);
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B2, 'ARCCOS_', cdRegister);
+  S.RegisterDelphiFunction(@B2, 'Math.ARCCOS_', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B3, 'ARCCOS_$2', cdRegister);
+  S.RegisterDelphiFunction(@B3, 'Math.ARCCOS_$2', cdRegister);
   {$IFEND}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B4, 'ArcSin', cdRegister);
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B5, 'ARCSIN_', cdRegister);
+  S.RegisterDelphiFunction(@B5, 'Math.ARCSIN_', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B6, 'ARCSIN_$2', cdRegister);
+  S.RegisterDelphiFunction(@B6, 'Math.ARCSIN_$2', cdRegister);
   {$IFEND}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B7, 'ArcTan2', cdRegister);
@@ -1561,10 +1567,10 @@ begin
   S.RegisterDelphiFunction(@B49, 'Power', cdRegister);
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B50, 'POWER_', cdRegister);
+  S.RegisterDelphiFunction(@B50, 'Math.POWER_', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B51, 'POWER_$2', cdRegister);
+  S.RegisterDelphiFunction(@B51, 'Math.POWER_$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.RegisterDelphiFunction(@B52, 'Frexp', cdRegister);
@@ -1579,7 +1585,7 @@ begin
   S.RegisterDelphiFunction(@B55, 'Floor', cdRegister);
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.RegisterDelphiFunction(@B56, 'POLY$2', cdRegister);
+  S.RegisterDelphiFunction(@B56, 'Math.POLY', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.RegisterDelphiFunction(@B57, 'Mean', cdRegister);
@@ -1599,16 +1605,16 @@ begin
   S.RegisterDelphiFunction(@B62, 'MinValue', cdRegister);
   S.RegisterDelphiFunction(@B63, 'MinIntValue', cdRegister);
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B64, 'MIN$3', cdRegister);
+  S.RegisterDelphiFunction(@B64, 'Math.MIN$3', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B65, 'Min', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B66, 'MIN$4', cdRegister);
+  S.RegisterDelphiFunction(@B66, 'Math.MIN$4', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B67, 'MIN$2', cdRegister);
+  S.RegisterDelphiFunction(@B67, 'Math.MIN$2', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B68, 'MinF', cdRegister);
@@ -1616,16 +1622,16 @@ begin
   S.RegisterDelphiFunction(@B69, 'MaxValue', cdRegister);
   S.RegisterDelphiFunction(@B70, 'MaxIntValue', cdRegister);
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B71, 'MAX$3', cdRegister);
+  S.RegisterDelphiFunction(@B71, 'Math.MAX$3', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B72, 'Max', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B73, 'MAX$4', cdRegister);
+  S.RegisterDelphiFunction(@B73, 'Math.MAX$4', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B74, 'MAX$2', cdRegister);
+  S.RegisterDelphiFunction(@B74, 'Math.MAX$2', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B75, 'MaxF', cdRegister);
@@ -1657,14 +1663,14 @@ begin
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B84, 'RandG', cdRegister);
   {$ENDIF}
-  S.RegisterDelphiFunction(@B85, 'ISNAN$2', cdRegister);
-  S.RegisterDelphiFunction(@B86, 'ISNAN$3', cdRegister);
+  S.RegisterDelphiFunction(@B85, 'Math.ISNAN$2', cdRegister);
+  S.RegisterDelphiFunction(@B86, 'Math.ISNAN$3', cdRegister);
   {$IF not defined(FPC) or (defined(LINUX) or defined(WIN32))}
   S.RegisterDelphiFunction(@B87, 'IsNan', cdRegister);
   {$IFEND}
   S.RegisterDelphiFunction(@B88, 'IsInfinite', cdRegister);
-  S.RegisterDelphiFunction(@B89, 'SIGN$3', cdRegister);
-  S.RegisterDelphiFunction(@B90, 'SIGN$2', cdRegister);
+  S.RegisterDelphiFunction(@B89, 'Math.SIGN$3', cdRegister);
+  S.RegisterDelphiFunction(@B90, 'Math.SIGN$2', cdRegister);
   S.RegisterDelphiFunction(@B91, 'Sign', cdRegister);
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B92, 'CompareValueF', cdRegister);
@@ -1673,18 +1679,18 @@ begin
   S.RegisterDelphiFunction(@B93, 'CompareValueF', cdRegister);
   {$IFEND}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B94, 'COMPAREVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B94, 'Math.COMPAREVALUE$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B95, 'COMPAREVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B95, 'Math.COMPAREVALUE$2', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B96, 'COMPAREVALUE$4', cdRegister);
+  S.RegisterDelphiFunction(@B96, 'Math.COMPAREVALUE$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B97, 'COMPAREVALUE$4', cdRegister);
+  S.RegisterDelphiFunction(@B97, 'Math.COMPAREVALUE$4', cdRegister);
   {$ENDIF}
-  S.RegisterDelphiFunction(@B98, 'COMPAREVALUE$3', cdRegister);
+  S.RegisterDelphiFunction(@B98, 'Math.COMPAREVALUE$3', cdRegister);
   S.RegisterDelphiFunction(@B99, 'CompareValue', cdRegister);
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B100, 'SameValueF', cdRegister);
@@ -1693,16 +1699,16 @@ begin
   S.RegisterDelphiFunction(@B101, 'SameValueF', cdRegister);
   {$IFEND}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B102, 'SAMEVALUE', cdRegister);
+  S.RegisterDelphiFunction(@B102, 'Math.SAMEVALUE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B103, 'SAMEVALUE', cdRegister);
+  S.RegisterDelphiFunction(@B103, 'Math.SAMEVALUE', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B104, 'SAMEVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B104, 'Math.SAMEVALUE$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B105, 'SAMEVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B105, 'Math.SAMEVALUE$2', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B106, 'IsZero', cdRegister);
@@ -1711,38 +1717,39 @@ begin
   S.RegisterDelphiFunction(@B107, 'IsZero', cdRegister);
   {$IFEND}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B108, 'ISZERO$2', cdRegister);
+  S.RegisterDelphiFunction(@B108, 'Math.ISZERO$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B109, 'ISZERO$2', cdRegister);
+  S.RegisterDelphiFunction(@B109, 'Math.ISZERO$2', cdRegister);
   {$ENDIF}
   {$IFNDEF FPC}
-  S.RegisterDelphiFunction(@B110, 'ISZERO$3', cdRegister);
+  S.RegisterDelphiFunction(@B110, 'Math.ISZERO$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B111, 'ISZERO$3', cdRegister);
+  S.RegisterDelphiFunction(@B111, 'Math.ISZERO$3', cdRegister);
   {$ENDIF}
-  S.RegisterDelphiFunction(@B112, 'IFTHEN$4', cdRegister);
-  S.RegisterDelphiFunction(@B113, 'IFTHEN$3', cdRegister);
-  S.RegisterDelphiFunction(@B114, 'IFTHEN$2', cdRegister);
+  S.RegisterDelphiFunction(@B112, 'Math.IFTHEN$4', cdRegister);
+  S.RegisterDelphiFunction(@B113, 'Math.IFTHEN$3', cdRegister);
+  S.RegisterDelphiFunction(@B114, 'Math.IFTHEN$2', cdRegister);
   S.RegisterDelphiFunction(@B115, 'RandomRange', cdRegister);
-  S.RegisterDelphiFunction(@B116, 'RANDOMFROM$3', cdRegister);
-  S.RegisterDelphiFunction(@B117, 'RANDOMFROM$2', cdRegister);
-  S.RegisterDelphiFunction(@B118, 'RandomFrom', cdRegister);
-  S.RegisterDelphiFunction(@B119, 'INRANGE$3', cdRegister);
-  S.RegisterDelphiFunction(@B120, 'INRANGE$2', cdRegister);
+  S.RegisterDelphiFunction(@B116, 'Math.RANDOMFROM$3', cdRegister);
+  S.RegisterDelphiFunction(@B117, 'Math.RANDOMFROM$2', cdRegister);
+  S.RegisterDelphiFunction(@B118, 'Math.RandomFrom', cdRegister);
+  S.RegisterDelphiFunction(@B118, 'RandomFrom', cdRegister); { the hand-written unit's name }
+  S.RegisterDelphiFunction(@B119, 'Math.INRANGE$3', cdRegister);
+  S.RegisterDelphiFunction(@B120, 'Math.INRANGE$2', cdRegister);
   S.RegisterDelphiFunction(@B121, 'InRange', cdRegister);
-  S.RegisterDelphiFunction(@B122, 'ENSURERANGE$3', cdRegister);
-  S.RegisterDelphiFunction(@B123, 'ENSURERANGE$2', cdRegister);
+  S.RegisterDelphiFunction(@B122, 'Math.ENSURERANGE$3', cdRegister);
+  S.RegisterDelphiFunction(@B123, 'Math.ENSURERANGE$2', cdRegister);
   S.RegisterDelphiFunction(@B124, 'EnsureRange', cdRegister);
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   S.RegisterDelphiFunction(@B125, 'DivMod', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 20))}
-  S.RegisterDelphiFunction(@B126, 'ROUNDTO', cdRegister);
+  S.RegisterDelphiFunction(@B126, 'Math.ROUNDTO', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B127, 'SIMPLEROUNDTO', cdRegister);
+  S.RegisterDelphiFunction(@B127, 'Math.SIMPLEROUNDTO', cdRegister);
   {$IFEND}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B128, 'DoubleDecliningBalance', cdRegister);
@@ -1781,1017 +1788,1024 @@ begin
   S.RegisterDelphiFunction(@B139, 'SYDDepreciation', cdRegister);
   {$ENDIF}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.RegisterDelphiFunction(@B140, 'GETROUNDMODE', cdRegister);
+  S.RegisterDelphiFunction(@B140, 'Math.GETROUNDMODE', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.RegisterDelphiFunction(@B141, 'SETROUNDMODE', cdRegister);
+  S.RegisterDelphiFunction(@B141, 'Math.SETROUNDMODE', cdRegister);
   {$IFEND}
-  S.RegisterDelphiFunction(@B142, 'GETPRECISIONMODE', cdRegister);
-  S.RegisterDelphiFunction(@B143, 'SETPRECISIONMODE', cdRegister);
+  S.RegisterDelphiFunction(@B142, 'Math.GETPRECISIONMODE', cdRegister);
+  S.RegisterDelphiFunction(@B143, 'Math.SETPRECISIONMODE', cdRegister);
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.RegisterDelphiFunction(@B144, 'GETEXCEPTIONMASK', cdRegister);
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.RegisterDelphiFunction(@B145, 'SETEXCEPTIONMASK', cdRegister);
+  S.RegisterDelphiFunction(@B144, 'Math.GETEXCEPTIONMASK', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.RegisterDelphiFunction(@B146, 'CLEAREXCEPTIONS', cdRegister);
+  S.RegisterDelphiFunction(@B145, 'Math.SETEXCEPTIONMASK', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B146, 'Math.CLEAREXCEPTIONS', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B147, 'ARCCOS$2', cdRegister);
+  S.RegisterDelphiFunction(@B147, 'Math.ARCCOS$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B148, 'ARCCOS$3', cdRegister);
+  S.RegisterDelphiFunction(@B148, 'Math.ARCCOS$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B149, 'ARCSIN$2', cdRegister);
+  S.RegisterDelphiFunction(@B149, 'Math.ARCSIN$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B150, 'ARCSIN$3', cdRegister);
+  S.RegisterDelphiFunction(@B150, 'Math.ARCSIN$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B151, 'POWER$2', cdRegister);
+  S.RegisterDelphiFunction(@B151, 'Math.POWER$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B152, 'POWER$3', cdRegister);
+  S.RegisterDelphiFunction(@B152, 'Math.POWER$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B153, 'DIVMOD$2', cdRegister);
+  S.RegisterDelphiFunction(@B153, 'DivMod', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B154, 'ROUNDTO$2', cdRegister);
+  S.RegisterDelphiFunction(@B154, 'Math.ROUNDTO', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B155, 'SIMPLEROUNDTO$2', cdRegister);
+  S.RegisterDelphiFunction(@B155, 'Math.SIMPLEROUNDTO$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B156, 'ARCTAN2$2', cdRegister);
+  S.RegisterDelphiFunction(@B156, 'Math.ARCTAN2$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B157, 'ARCTAN2$3', cdRegister);
+  S.RegisterDelphiFunction(@B157, 'Math.ARCTAN2$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B158, 'SINCOS$4', cdRegister);
+  S.RegisterDelphiFunction(@B158, 'Math.SINCOS$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B159, 'SINCOS$2', cdRegister);
+  S.RegisterDelphiFunction(@B159, 'Math.SINCOS$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B160, 'SINCOS$3', cdRegister);
+  S.RegisterDelphiFunction(@B160, 'SinCos', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B161, 'TAN$3', cdRegister);
+  S.RegisterDelphiFunction(@B161, 'Math.TAN$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B162, 'TAN$2', cdRegister);
+  S.RegisterDelphiFunction(@B162, 'Math.TAN$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B163, 'COTAN$3', cdRegister);
+  S.RegisterDelphiFunction(@B163, 'Math.COTAN$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B164, 'COTAN$2', cdRegister);
+  S.RegisterDelphiFunction(@B164, 'Math.COTAN$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B165, 'SECANT$3', cdRegister);
+  S.RegisterDelphiFunction(@B165, 'Math.SECANT$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B166, 'SECANT$2', cdRegister);
+  S.RegisterDelphiFunction(@B166, 'Math.SECANT$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B167, 'COSECANT$3', cdRegister);
+  S.RegisterDelphiFunction(@B167, 'Math.COSECANT$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B168, 'COSECANT$2', cdRegister);
+  S.RegisterDelphiFunction(@B168, 'Math.COSECANT$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B169, 'HYPOT$3', cdRegister);
+  S.RegisterDelphiFunction(@B169, 'Math.HYPOT$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B170, 'HYPOT$2', cdRegister);
+  S.RegisterDelphiFunction(@B170, 'Math.HYPOT$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B171, 'RADTODEG$3', cdRegister);
+  S.RegisterDelphiFunction(@B171, 'Math.RADTODEG$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B172, 'RADTODEG$2', cdRegister);
+  S.RegisterDelphiFunction(@B172, 'Math.RADTODEG$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B173, 'RADTOGRAD$3', cdRegister);
+  S.RegisterDelphiFunction(@B173, 'Math.RADTOGRAD$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B174, 'RADTOGRAD$2', cdRegister);
+  S.RegisterDelphiFunction(@B174, 'Math.RADTOGRAD$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B175, 'RADTOCYCLE$3', cdRegister);
+  S.RegisterDelphiFunction(@B175, 'Math.RADTOCYCLE$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B176, 'RADTOCYCLE$2', cdRegister);
+  S.RegisterDelphiFunction(@B176, 'Math.RADTOCYCLE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B177, 'DEGTORAD$3', cdRegister);
+  S.RegisterDelphiFunction(@B177, 'Math.DEGTORAD$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B178, 'DEGTORAD$2', cdRegister);
+  S.RegisterDelphiFunction(@B178, 'Math.DEGTORAD$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B179, 'DEGTOGRAD$3', cdRegister);
+  S.RegisterDelphiFunction(@B179, 'Math.DEGTOGRAD$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B180, 'DEGTOGRAD$2', cdRegister);
+  S.RegisterDelphiFunction(@B180, 'Math.DEGTOGRAD$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B181, 'DEGTOCYCLE$3', cdRegister);
+  S.RegisterDelphiFunction(@B181, 'Math.DEGTOCYCLE$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B182, 'DEGTOCYCLE$2', cdRegister);
+  S.RegisterDelphiFunction(@B182, 'Math.DEGTOCYCLE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B183, 'DEGNORMALIZE$3', cdRegister);
+  S.RegisterDelphiFunction(@B183, 'Math.DEGNORMALIZE$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B184, 'DEGNORMALIZE$2', cdRegister);
+  S.RegisterDelphiFunction(@B184, 'Math.DEGNORMALIZE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.RegisterDelphiFunction(@B185, 'DegNormalize', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B186, 'GRADTORAD$3', cdRegister);
+  S.RegisterDelphiFunction(@B186, 'Math.GRADTORAD$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B187, 'GRADTORAD$2', cdRegister);
+  S.RegisterDelphiFunction(@B187, 'Math.GRADTORAD$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B188, 'GRADTODEG$3', cdRegister);
+  S.RegisterDelphiFunction(@B188, 'Math.GRADTODEG$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B189, 'GRADTODEG$2', cdRegister);
+  S.RegisterDelphiFunction(@B189, 'Math.GRADTODEG$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B190, 'GRADTOCYCLE$3', cdRegister);
+  S.RegisterDelphiFunction(@B190, 'Math.GRADTOCYCLE$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B191, 'GRADTOCYCLE$2', cdRegister);
+  S.RegisterDelphiFunction(@B191, 'Math.GRADTOCYCLE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B192, 'CYCLETORAD$3', cdRegister);
+  S.RegisterDelphiFunction(@B192, 'Math.CYCLETORAD$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B193, 'CYCLETORAD$2', cdRegister);
+  S.RegisterDelphiFunction(@B193, 'Math.CYCLETORAD$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B194, 'CYCLETODEG$3', cdRegister);
+  S.RegisterDelphiFunction(@B194, 'Math.CYCLETODEG$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B195, 'CYCLETODEG$2', cdRegister);
+  S.RegisterDelphiFunction(@B195, 'Math.CYCLETODEG$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B196, 'CYCLETOGRAD$3', cdRegister);
+  S.RegisterDelphiFunction(@B196, 'Math.CYCLETOGRAD$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B197, 'CYCLETOGRAD$2', cdRegister);
+  S.RegisterDelphiFunction(@B197, 'Math.CYCLETOGRAD$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B198, 'COT$3', cdRegister);
+  S.RegisterDelphiFunction(@B198, 'Math.COT$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B199, 'COT$2', cdRegister);
+  S.RegisterDelphiFunction(@B199, 'Math.COT$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B200, 'SEC$3', cdRegister);
+  S.RegisterDelphiFunction(@B200, 'Math.SEC$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B201, 'SEC$2', cdRegister);
+  S.RegisterDelphiFunction(@B201, 'Math.SEC$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B202, 'CSC$3', cdRegister);
+  S.RegisterDelphiFunction(@B202, 'Math.CSC$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B203, 'CSC$2', cdRegister);
+  S.RegisterDelphiFunction(@B203, 'Math.CSC$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B204, 'COSH$3', cdRegister);
+  S.RegisterDelphiFunction(@B204, 'Math.COSH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B205, 'COSH$2', cdRegister);
+  S.RegisterDelphiFunction(@B205, 'Math.COSH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B206, 'SINH$3', cdRegister);
+  S.RegisterDelphiFunction(@B206, 'Math.SINH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B207, 'SINH$2', cdRegister);
+  S.RegisterDelphiFunction(@B207, 'Math.SINH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B208, 'TANH$3', cdRegister);
+  S.RegisterDelphiFunction(@B208, 'Math.TANH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B209, 'TANH$2', cdRegister);
+  S.RegisterDelphiFunction(@B209, 'Math.TANH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B210, 'COTH$3', cdRegister);
+  S.RegisterDelphiFunction(@B210, 'Math.COTH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B211, 'COTH$2', cdRegister);
+  S.RegisterDelphiFunction(@B211, 'Math.COTH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B212, 'SECH$3', cdRegister);
+  S.RegisterDelphiFunction(@B212, 'Math.SECH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B213, 'SECH$2', cdRegister);
+  S.RegisterDelphiFunction(@B213, 'Math.SECH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B214, 'CSCH$3', cdRegister);
+  S.RegisterDelphiFunction(@B214, 'Math.CSCH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B215, 'CSCH$2', cdRegister);
+  S.RegisterDelphiFunction(@B215, 'Math.CSCH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B216, 'ARCCOT$3', cdRegister);
+  S.RegisterDelphiFunction(@B216, 'Math.ARCCOT$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B217, 'ARCCOT$2', cdRegister);
+  S.RegisterDelphiFunction(@B217, 'Math.ARCCOT$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B218, 'ARCSEC$3', cdRegister);
+  S.RegisterDelphiFunction(@B218, 'Math.ARCSEC$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B219, 'ARCSEC$2', cdRegister);
+  S.RegisterDelphiFunction(@B219, 'Math.ARCSEC$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B220, 'ARCCSC$3', cdRegister);
+  S.RegisterDelphiFunction(@B220, 'Math.ARCCSC$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B221, 'ARCCSC$2', cdRegister);
+  S.RegisterDelphiFunction(@B221, 'Math.ARCCSC$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B222, 'ARCCOSH$3', cdRegister);
+  S.RegisterDelphiFunction(@B222, 'Math.ARCCOSH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B223, 'ARCCOSH$2', cdRegister);
+  S.RegisterDelphiFunction(@B223, 'Math.ARCCOSH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B224, 'ARCSINH$3', cdRegister);
+  S.RegisterDelphiFunction(@B224, 'Math.ARCSINH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B225, 'ARCSINH$2', cdRegister);
+  S.RegisterDelphiFunction(@B225, 'Math.ARCSINH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B226, 'ARCTANH$3', cdRegister);
+  S.RegisterDelphiFunction(@B226, 'Math.ARCTANH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B227, 'ARCTANH$2', cdRegister);
+  S.RegisterDelphiFunction(@B227, 'Math.ARCTANH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B228, 'ARCCOTH$3', cdRegister);
+  S.RegisterDelphiFunction(@B228, 'Math.ARCCOTH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B229, 'ARCCOTH$2', cdRegister);
+  S.RegisterDelphiFunction(@B229, 'Math.ARCCOTH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B230, 'ARCSECH$3', cdRegister);
+  S.RegisterDelphiFunction(@B230, 'Math.ARCSECH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B231, 'ARCSECH$2', cdRegister);
+  S.RegisterDelphiFunction(@B231, 'Math.ARCSECH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B232, 'ARCCSCH$3', cdRegister);
+  S.RegisterDelphiFunction(@B232, 'Math.ARCCSCH$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B233, 'ARCCSCH$2', cdRegister);
+  S.RegisterDelphiFunction(@B233, 'Math.ARCCSCH$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B234, 'LNXP1$3', cdRegister);
+  S.RegisterDelphiFunction(@B234, 'Math.LNXP1$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B235, 'LNXP1$2', cdRegister);
+  S.RegisterDelphiFunction(@B235, 'Math.LNXP1$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B236, 'LOG10$3', cdRegister);
+  S.RegisterDelphiFunction(@B236, 'Math.LOG10$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B237, 'LOG10$2', cdRegister);
+  S.RegisterDelphiFunction(@B237, 'Math.LOG10$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B238, 'LOG2$3', cdRegister);
+  S.RegisterDelphiFunction(@B238, 'Math.LOG2$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B239, 'LOG2$2', cdRegister);
+  S.RegisterDelphiFunction(@B239, 'Math.LOG2$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B240, 'LOGN$3', cdRegister);
+  S.RegisterDelphiFunction(@B240, 'Math.LOGN$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B241, 'LOGN$2', cdRegister);
+  S.RegisterDelphiFunction(@B241, 'Math.LOGN$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B242, 'INTPOWER$4', cdRegister);
+  S.RegisterDelphiFunction(@B242, 'Math.INTPOWER$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B243, 'INTPOWER$2', cdRegister);
+  S.RegisterDelphiFunction(@B243, 'Math.INTPOWER$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B244, 'INTPOWER$3', cdRegister);
+  S.RegisterDelphiFunction(@B244, 'IntPower', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B245, 'FREXP$4', cdRegister);
+  S.RegisterDelphiFunction(@B245, 'Math.FREXP$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B246, 'FREXP$2', cdRegister);
+  S.RegisterDelphiFunction(@B246, 'Math.FREXP$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B247, 'FREXP$3', cdRegister);
+  S.RegisterDelphiFunction(@B247, 'Frexp', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B248, 'LDEXP$4', cdRegister);
+  S.RegisterDelphiFunction(@B248, 'Math.LDEXP$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B249, 'LDEXP$2', cdRegister);
+  S.RegisterDelphiFunction(@B249, 'Math.LDEXP$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B250, 'LDEXP$3', cdRegister);
+  S.RegisterDelphiFunction(@B250, 'Ldexp', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B251, 'CEIL$3', cdRegister);
+  S.RegisterDelphiFunction(@B251, 'Math.CEIL$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B252, 'CEIL$2', cdRegister);
+  S.RegisterDelphiFunction(@B252, 'Math.CEIL$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B253, 'FLOOR$3', cdRegister);
+  S.RegisterDelphiFunction(@B253, 'Math.FLOOR$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B254, 'FLOOR$2', cdRegister);
+  S.RegisterDelphiFunction(@B254, 'Math.FLOOR$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B255, 'POLY$4', cdRegister);
+  S.RegisterDelphiFunction(@B255, 'Math.POLY$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B256, 'POLY$3', cdRegister);
+  S.RegisterDelphiFunction(@B256, 'Math.POLY$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.RegisterDelphiFunction(@B257, 'Poly', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B258, 'MEAN$4', cdRegister);
+  S.RegisterDelphiFunction(@B258, 'Math.MEAN$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B259, 'MEAN$2', cdRegister);
+  S.RegisterDelphiFunction(@B259, 'Mean', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B260, 'MEAN$3', cdRegister);
+  S.RegisterDelphiFunction(@B260, 'Math.MEAN$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B261, 'SUM$4', cdRegister);
+  S.RegisterDelphiFunction(@B261, 'Math.SUM$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B262, 'SUM$2', cdRegister);
+  S.RegisterDelphiFunction(@B262, 'Sum', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B263, 'SUM$3', cdRegister);
+  S.RegisterDelphiFunction(@B263, 'Math.SUM$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B264, 'SUMINT$2', cdRegister);
+  S.RegisterDelphiFunction(@B264, 'SumInt', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B265, 'SUMOFSQUARES$4', cdRegister);
+  S.RegisterDelphiFunction(@B265, 'Math.SUMOFSQUARES$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B266, 'SUMOFSQUARES$2', cdRegister);
+  S.RegisterDelphiFunction(@B266, 'SumOfSquares', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B267, 'SUMOFSQUARES$3', cdRegister);
+  S.RegisterDelphiFunction(@B267, 'Math.SUMOFSQUARES$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B268, 'SUMSANDSQUARES$4', cdRegister);
+  S.RegisterDelphiFunction(@B268, 'Math.SUMSANDSQUARES$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B269, 'SUMSANDSQUARES$2', cdRegister);
+  S.RegisterDelphiFunction(@B269, 'SumsAndSquares', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B270, 'SUMSANDSQUARES$3', cdRegister);
+  S.RegisterDelphiFunction(@B270, 'Math.SUMSANDSQUARES$2', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B271, 'MINVALUE$3', cdRegister);
+  S.RegisterDelphiFunction(@B271, 'Math.MINVALUE$3', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B272, 'MINVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B272, 'Math.MINVALUE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B273, 'MIN$5', cdRegister);
+  S.RegisterDelphiFunction(@B273, 'Math.MIN$5', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B274, 'MAXVALUE$3', cdRegister);
+  S.RegisterDelphiFunction(@B274, 'Math.MAXVALUE$3', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B275, 'MAXVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B275, 'Math.MAXVALUE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B276, 'MAX$5', cdRegister);
+  S.RegisterDelphiFunction(@B276, 'Math.MAX$5', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B277, 'STDDEV$4', cdRegister);
+  S.RegisterDelphiFunction(@B277, 'Math.STDDEV$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B278, 'STDDEV$2', cdRegister);
+  S.RegisterDelphiFunction(@B278, 'StdDev', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B279, 'STDDEV$3', cdRegister);
+  S.RegisterDelphiFunction(@B279, 'Math.STDDEV$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B280, 'MEANANDSTDDEV$4', cdRegister);
+  S.RegisterDelphiFunction(@B280, 'Math.MEANANDSTDDEV$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B281, 'MEANANDSTDDEV$2', cdRegister);
+  S.RegisterDelphiFunction(@B281, 'Math.MEANANDSTDDEV$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B282, 'MEANANDSTDDEV$3', cdRegister);
+  S.RegisterDelphiFunction(@B282, 'MeanAndStdDev', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B283, 'POPNSTDDEV$4', cdRegister);
+  S.RegisterDelphiFunction(@B283, 'Math.POPNSTDDEV$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B284, 'POPNSTDDEV$2', cdRegister);
+  S.RegisterDelphiFunction(@B284, 'PopnStdDev', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B285, 'POPNSTDDEV$3', cdRegister);
+  S.RegisterDelphiFunction(@B285, 'Math.POPNSTDDEV$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B286, 'VARIANCE$4', cdRegister);
+  S.RegisterDelphiFunction(@B286, 'Math.VARIANCE$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B287, 'VARIANCE$2', cdRegister);
+  S.RegisterDelphiFunction(@B287, 'Variance', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B288, 'VARIANCE$3', cdRegister);
+  S.RegisterDelphiFunction(@B288, 'Math.VARIANCE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B289, 'POPNVARIANCE$4', cdRegister);
+  S.RegisterDelphiFunction(@B289, 'Math.POPNVARIANCE$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B290, 'POPNVARIANCE$2', cdRegister);
+  S.RegisterDelphiFunction(@B290, 'PopnVariance', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B291, 'POPNVARIANCE$3', cdRegister);
+  S.RegisterDelphiFunction(@B291, 'Math.POPNVARIANCE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B292, 'TOTALVARIANCE$4', cdRegister);
+  S.RegisterDelphiFunction(@B292, 'Math.TOTALVARIANCE$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B293, 'TOTALVARIANCE$2', cdRegister);
+  S.RegisterDelphiFunction(@B293, 'TotalVariance', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B294, 'TOTALVARIANCE$3', cdRegister);
+  S.RegisterDelphiFunction(@B294, 'Math.TOTALVARIANCE$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B295, 'NORM$4', cdRegister);
+  S.RegisterDelphiFunction(@B295, 'Math.NORM$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B296, 'NORM$2', cdRegister);
+  S.RegisterDelphiFunction(@B296, 'Norm', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B297, 'NORM$3', cdRegister);
+  S.RegisterDelphiFunction(@B297, 'Math.NORM$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B298, 'RANDG$3', cdRegister);
+  S.RegisterDelphiFunction(@B298, 'Math.RANDG$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B299, 'RANDG$2', cdRegister);
+  S.RegisterDelphiFunction(@B299, 'Math.RANDG$2', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B300, 'ISINFINITE$3', cdRegister);
+  S.RegisterDelphiFunction(@B300, 'Math.ISINFINITE$3', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B301, 'ISINFINITE$2', cdRegister);
+  S.RegisterDelphiFunction(@B301, 'Math.ISINFINITE$2', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B302, 'SIGN$5', cdRegister);
+  S.RegisterDelphiFunction(@B302, 'Math.SIGN$5', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B303, 'SIGN$4', cdRegister);
+  S.RegisterDelphiFunction(@B303, 'Math.SIGN$4', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B304, 'COMPAREVALUE$5', cdRegister);
+  S.RegisterDelphiFunction(@B304, 'Math.COMPAREVALUE$5', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B305, 'IFTHEN$6', cdRegister);
+  S.RegisterDelphiFunction(@B305, 'Math.IFTHEN$6', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B306, 'IFTHEN$5', cdRegister);
+  S.RegisterDelphiFunction(@B306, 'Math.IFTHEN$5', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B307, 'IfThen', cdRegister);
+  S.RegisterDelphiFunction(@B307, 'Math.IfThen', cdRegister);
+  S.RegisterDelphiFunction(@B307, 'IfThen', cdRegister); { the hand-written unit's name }
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B308, 'FMOD$3', cdRegister);
+  S.RegisterDelphiFunction(@B308, 'Math.FMOD$3', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B309, 'FMOD$2', cdRegister);
+  S.RegisterDelphiFunction(@B309, 'Math.FMOD$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.RegisterDelphiFunction(@B310, 'FMod', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B311, 'RANDOMFROM$6', cdRegister);
+  S.RegisterDelphiFunction(@B311, 'Math.RANDOMFROM$6', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B312, 'RANDOMFROM$5', cdRegister);
+  S.RegisterDelphiFunction(@B312, 'Math.RANDOMFROM$5', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B313, 'RANDOMFROM$4', cdRegister);
+  S.RegisterDelphiFunction(@B313, 'Math.RANDOMFROM$4', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B314, 'INRANGE$6', cdRegister);
+  S.RegisterDelphiFunction(@B314, 'Math.INRANGE$6', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B315, 'INRANGE$5', cdRegister);
+  S.RegisterDelphiFunction(@B315, 'Math.INRANGE$5', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B316, 'INRANGE$4', cdRegister);
+  S.RegisterDelphiFunction(@B316, 'Math.INRANGE$4', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B317, 'ENSURERANGE$6', cdRegister);
+  S.RegisterDelphiFunction(@B317, 'Math.ENSURERANGE$6', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B318, 'ENSURERANGE$5', cdRegister);
+  S.RegisterDelphiFunction(@B318, 'Math.ENSURERANGE$5', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B319, 'ENSURERANGE$4', cdRegister);
+  S.RegisterDelphiFunction(@B319, 'Math.ENSURERANGE$4', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B320, 'DIVMOD$3', cdRegister);
+  S.RegisterDelphiFunction(@B320, 'Math.DIVMOD$2', cdRegister);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.RegisterDelphiFunction(@B321, 'SIMPLEROUNDTO$3', cdRegister);
+  S.RegisterDelphiFunction(@B321, 'Math.SIMPLEROUNDTO$3', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B322, 'GETFPUROUNDMODE', cdRegister);
+  S.RegisterDelphiFunction(@B322, 'Math.GETFPUROUNDMODE', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B323, 'GETSSEROUNDMODE', cdRegister);
+  S.RegisterDelphiFunction(@B323, 'Math.GETSSEROUNDMODE', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B324, 'GETROUNDMODE$2', cdRegister);
+  S.RegisterDelphiFunction(@B324, 'Math.GETROUNDMODE', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B325, 'SETFPUROUNDMODE', cdRegister);
+  S.RegisterDelphiFunction(@B325, 'Math.SETFPUROUNDMODE', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B326, 'SETSSEROUNDMODE', cdRegister);
+  S.RegisterDelphiFunction(@B326, 'Math.SETSSEROUNDMODE', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B327, 'SETROUNDMODE$2', cdRegister);
+  S.RegisterDelphiFunction(@B327, 'Math.SETROUNDMODE', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B328, 'GETFPUEXCEPTIONMASK', cdRegister);
+  S.RegisterDelphiFunction(@B328, 'Math.GETFPUEXCEPTIONMASK', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B329, 'GETSSEEXCEPTIONMASK', cdRegister);
+  S.RegisterDelphiFunction(@B329, 'Math.GETSSEEXCEPTIONMASK', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B330, 'GETEXCEPTIONMASK$2', cdRegister);
+  S.RegisterDelphiFunction(@B330, 'Math.GETEXCEPTIONMASK', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B331, 'SETFPUEXCEPTIONMASK', cdRegister);
+  S.RegisterDelphiFunction(@B331, 'Math.SETFPUEXCEPTIONMASK', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B332, 'SETSSEEXCEPTIONMASK', cdRegister);
+  S.RegisterDelphiFunction(@B332, 'Math.SETSSEEXCEPTIONMASK', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B333, 'SETEXCEPTIONMASK$2', cdRegister);
+  S.RegisterDelphiFunction(@B333, 'Math.SETEXCEPTIONMASK', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B334, 'CLEARFPUEXCEPTIONS', cdRegister);
+  S.RegisterDelphiFunction(@B334, 'Math.CLEARFPUEXCEPTIONS', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B335, 'CLEARSSEEXCEPTIONS', cdRegister);
+  S.RegisterDelphiFunction(@B335, 'Math.CLEARSSEEXCEPTIONS', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B336, 'GETEXCEPTIONS', cdRegister);
+  S.RegisterDelphiFunction(@B336, 'Math.CLEAREXCEPTIONS', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.RegisterDelphiFunction(@B337, 'SETEXCEPTIONS', cdRegister);
+  S.RegisterDelphiFunction(@B337, 'Math.GETEXCEPTIONS', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B338, 'Math.SETEXCEPTIONS', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B339, 'Math.RAISEEXCEPTIONS', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-  S.RegisterDelphiFunction(@B338, 'HYPOT$5', cdRegister);
+  S.RegisterDelphiFunction(@B340, 'Math.HYPOT$5', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-  S.RegisterDelphiFunction(@B339, 'HYPOT$4', cdRegister);
+  S.RegisterDelphiFunction(@B341, 'Math.HYPOT$4', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-  S.RegisterDelphiFunction(@B340, 'Hypot_', cdRegister);
+  S.RegisterDelphiFunction(@B342, 'Hypot_', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B341, 'MIN$9', cdRegister);
+  S.RegisterDelphiFunction(@B343, 'Math.MIN$9', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B342, 'MIN$6', cdRegister);
+  S.RegisterDelphiFunction(@B344, 'Math.MIN$6', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B343, 'MIN$10', cdRegister);
+  S.RegisterDelphiFunction(@B345, 'Math.MIN$10', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B344, 'MIN$11', cdRegister);
+  S.RegisterDelphiFunction(@B346, 'Math.MIN$11', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B345, 'MIN$7', cdRegister);
+  S.RegisterDelphiFunction(@B347, 'Math.MIN$7', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
-  S.RegisterDelphiFunction(@B346, 'MIN$8', cdRegister);
+  S.RegisterDelphiFunction(@B348, 'Math.MIN$8', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B347, 'MAX$9', cdRegister);
+  S.RegisterDelphiFunction(@B349, 'Math.MAX$9', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B348, 'MAX$6', cdRegister);
+  S.RegisterDelphiFunction(@B350, 'Math.MAX$6', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B349, 'MAX$10', cdRegister);
+  S.RegisterDelphiFunction(@B351, 'Math.MAX$10', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B350, 'MAX$11', cdRegister);
+  S.RegisterDelphiFunction(@B352, 'Math.MAX$11', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B351, 'MAX$7', cdRegister);
+  S.RegisterDelphiFunction(@B353, 'Math.MAX$7', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
-  S.RegisterDelphiFunction(@B352, 'MAX$8', cdRegister);
+  S.RegisterDelphiFunction(@B354, 'Math.MAX$8', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B353, 'RANDOMFROM$10', cdRegister);
+  S.RegisterDelphiFunction(@B355, 'Math.RANDOMFROM$10', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B354, 'RANDOMFROM$11', cdRegister);
+  S.RegisterDelphiFunction(@B356, 'Math.RANDOMFROM$11', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B355, 'RANDOMFROM$8', cdRegister);
+  S.RegisterDelphiFunction(@B357, 'Math.RANDOMFROM$8', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B356, 'RANDOMFROM$12', cdRegister);
+  S.RegisterDelphiFunction(@B358, 'Math.RANDOMFROM$12', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B357, 'RANDOMFROM$9', cdRegister);
+  S.RegisterDelphiFunction(@B359, 'Math.RANDOMFROM$9', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.RegisterDelphiFunction(@B358, 'RANDOMFROM$7', cdRegister);
+  S.RegisterDelphiFunction(@B360, 'Math.RANDOMFROM$7', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B359, 'MIN$15', cdRegister);
+  S.RegisterDelphiFunction(@B361, 'Math.MIN$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B360, 'MAX$15', cdRegister);
+  S.RegisterDelphiFunction(@B362, 'Math.MAX$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B361, 'MIN$14', cdRegister);
+  S.RegisterDelphiFunction(@B363, 'Min', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B362, 'MAX$14', cdRegister);
+  S.RegisterDelphiFunction(@B364, 'Max', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B363, 'MIN$16', cdRegister);
+  S.RegisterDelphiFunction(@B365, 'Math.MIN$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B364, 'MAX$16', cdRegister);
+  S.RegisterDelphiFunction(@B366, 'Math.MAX$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B365, 'MIN$17', cdRegister);
+  S.RegisterDelphiFunction(@B367, 'Math.MIN$5', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B366, 'MAX$17', cdRegister);
+  S.RegisterDelphiFunction(@B368, 'Math.MAX$5', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B367, 'MIN$12', cdRegister);
+  S.RegisterDelphiFunction(@B369, 'Math.MIN$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B368, 'MAX$12', cdRegister);
+  S.RegisterDelphiFunction(@B370, 'Math.MAX$2', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B369, 'MIN$13', cdRegister);
+  S.RegisterDelphiFunction(@B371, 'MinF', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B370, 'MAX$13', cdRegister);
+  S.RegisterDelphiFunction(@B372, 'MaxF', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B371, 'DIVMOD$7', cdRegister);
+  S.RegisterDelphiFunction(@B373, 'Math.DIVMOD$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B372, 'DIVMOD$6', cdRegister);
+  S.RegisterDelphiFunction(@B374, 'Math.DIVMOD$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B373, 'DIVMOD$4', cdRegister);
+  S.RegisterDelphiFunction(@B375, 'Math.DIVMOD', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B374, 'DIVMOD$5', cdRegister);
+  S.RegisterDelphiFunction(@B376, 'Math.DIVMOD$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B375, 'ISZERO$6', cdRegister);
+  S.RegisterDelphiFunction(@B377, 'Math.ISZERO$6', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B376, 'ISZERO$4', cdRegister);
+  S.RegisterDelphiFunction(@B378, 'Math.ISZERO$4', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B377, 'ISZERO$5', cdRegister);
+  S.RegisterDelphiFunction(@B379, 'Math.ISZERO$5', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B378, 'SAMEVALUE$4', cdRegister);
+  S.RegisterDelphiFunction(@B380, 'Math.SAMEVALUE$4', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B379, 'SAMEVALUE$3', cdRegister);
+  S.RegisterDelphiFunction(@B381, 'Math.SAMEVALUE$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B380, 'SAMEVALUE$5', cdRegister);
+  S.RegisterDelphiFunction(@B382, 'Math.SAMEVALUE$5', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B381, 'ROUNDTO$3', cdRegister);
+  S.RegisterDelphiFunction(@B383, 'Math.ROUNDTO$2', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B382, 'ROUNDTO$4', cdRegister);
+  S.RegisterDelphiFunction(@B384, 'Math.ROUNDTO$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B383, 'DEGTORAD$4', cdRegister);
+  S.RegisterDelphiFunction(@B385, 'Math.DEGTORAD', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B384, 'RADTODEG$4', cdRegister);
+  S.RegisterDelphiFunction(@B386, 'Math.RADTODEG', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B385, 'GRADTORAD$4', cdRegister);
+  S.RegisterDelphiFunction(@B387, 'Math.GRADTORAD', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B386, 'RADTOGRAD$4', cdRegister);
+  S.RegisterDelphiFunction(@B388, 'Math.RADTOGRAD', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B387, 'DEGTOGRAD$4', cdRegister);
+  S.RegisterDelphiFunction(@B389, 'Math.DEGTOGRAD', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B388, 'GRADTODEG$4', cdRegister);
+  S.RegisterDelphiFunction(@B390, 'Math.GRADTODEG', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B389, 'CYCLETORAD$4', cdRegister);
+  S.RegisterDelphiFunction(@B391, 'Math.CYCLETORAD', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B390, 'RADTOCYCLE$4', cdRegister);
+  S.RegisterDelphiFunction(@B392, 'Math.RADTOCYCLE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B391, 'DEGNORMALIZE$6', cdRegister);
+  S.RegisterDelphiFunction(@B393, 'Math.DEGNORMALIZE$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B392, 'DEGNORMALIZE$4', cdRegister);
+  S.RegisterDelphiFunction(@B394, 'Math.DEGNORMALIZE$2', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B393, 'DEGNORMALIZE$5', cdRegister);
+  S.RegisterDelphiFunction(@B395, 'DegNormalize', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B394, 'TAN$4', cdRegister);
+  S.RegisterDelphiFunction(@B396, 'Math.TAN', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B395, 'COTAN$4', cdRegister);
+  S.RegisterDelphiFunction(@B397, 'Math.COTAN', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B396, 'COT$4', cdRegister);
+  S.RegisterDelphiFunction(@B398, 'Math.COT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B397, 'SINCOS$7', cdRegister);
+  S.RegisterDelphiFunction(@B399, 'Math.SINCOS$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B398, 'SINCOS$5', cdRegister);
+  S.RegisterDelphiFunction(@B400, 'Math.SINCOS$2', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B399, 'SINCOS$6', cdRegister);
+  S.RegisterDelphiFunction(@B401, 'SinCos', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B400, 'SECANT$4', cdRegister);
+  S.RegisterDelphiFunction(@B402, 'Math.SECANT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B401, 'COSECANT$4', cdRegister);
+  S.RegisterDelphiFunction(@B403, 'Math.COSECANT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B402, 'SEC$4', cdRegister);
+  S.RegisterDelphiFunction(@B404, 'Math.SEC', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B403, 'CSC$4', cdRegister);
+  S.RegisterDelphiFunction(@B405, 'Math.CSC', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B404, 'ARCCOS$4', cdRegister);
+  S.RegisterDelphiFunction(@B406, 'Math.ARCCOS', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B405, 'ARCSIN$4', cdRegister);
+  S.RegisterDelphiFunction(@B407, 'Math.ARCSIN', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B406, 'ARCTAN2$4', cdRegister);
+  S.RegisterDelphiFunction(@B408, 'Math.ARCTAN2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B407, 'COSH$4', cdRegister);
+  S.RegisterDelphiFunction(@B409, 'Math.COSH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B408, 'SINH$4', cdRegister);
+  S.RegisterDelphiFunction(@B410, 'Math.SINH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B409, 'TANH$4', cdRegister);
+  S.RegisterDelphiFunction(@B411, 'Math.TANH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B410, 'ARCCOSH$4', cdRegister);
+  S.RegisterDelphiFunction(@B412, 'Math.ARCCOSH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B411, 'ARCSINH$4', cdRegister);
+  S.RegisterDelphiFunction(@B413, 'Math.ARCSINH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B412, 'ARCTANH$4', cdRegister);
+  S.RegisterDelphiFunction(@B414, 'Math.ARCTANH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B413, 'ARCOSH', cdRegister);
+  S.RegisterDelphiFunction(@B415, 'Math.ARCOSH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B414, 'ARSINH', cdRegister);
+  S.RegisterDelphiFunction(@B416, 'Math.ARSINH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B415, 'ARTANH', cdRegister);
+  S.RegisterDelphiFunction(@B417, 'Math.ARTANH', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B416, 'HYPOT$6', cdRegister);
+  S.RegisterDelphiFunction(@B418, 'Math.HYPOT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B417, 'LOG10$4', cdRegister);
+  S.RegisterDelphiFunction(@B419, 'Math.LOG10', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B418, 'LOG2$4', cdRegister);
+  S.RegisterDelphiFunction(@B420, 'Math.LOG2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B419, 'LOGN$4', cdRegister);
+  S.RegisterDelphiFunction(@B421, 'Math.LOGN', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B420, 'LNXP1$4', cdRegister);
+  S.RegisterDelphiFunction(@B422, 'Math.LNXP1', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B421, 'POWER$4', cdRegister);
+  S.RegisterDelphiFunction(@B423, 'Math.POWER', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B422, 'INTPOWER$5', cdRegister);
+  S.RegisterDelphiFunction(@B424, 'Math.INTPOWER', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B423, 'CEIL$4', cdRegister);
+  S.RegisterDelphiFunction(@B425, 'Math.CEIL', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B424, 'CEIL64', cdRegister);
+  S.RegisterDelphiFunction(@B426, 'Math.CEIL64', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B425, 'FLOOR$4', cdRegister);
+  S.RegisterDelphiFunction(@B427, 'Math.FLOOR', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B426, 'FLOOR64', cdRegister);
+  S.RegisterDelphiFunction(@B428, 'Math.FLOOR64', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B427, 'FREXP$5', cdRegister);
+  S.RegisterDelphiFunction(@B429, 'Math.FREXP', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B428, 'LDEXP$5', cdRegister);
+  S.RegisterDelphiFunction(@B430, 'Math.LDEXP', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B429, 'MEAN$9', cdRegister);
+  S.RegisterDelphiFunction(@B431, 'Math.MEAN$5', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B430, 'SUM$7', cdRegister);
+  S.RegisterDelphiFunction(@B432, 'Math.SUM$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B431, 'MEAN$5', cdRegister);
+  S.RegisterDelphiFunction(@B433, 'Mean', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B432, 'SUM$5', cdRegister);
+  S.RegisterDelphiFunction(@B434, 'Sum', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B433, 'MEAN$6', cdRegister);
+  S.RegisterDelphiFunction(@B435, 'Math.MEAN$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B434, 'SUM$6', cdRegister);
+  S.RegisterDelphiFunction(@B436, 'Math.SUM$2', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B435, 'SUMINT$3', cdRegister);
+  S.RegisterDelphiFunction(@B437, 'Math.SUMINT$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B436, 'MEAN$7', cdRegister);
+  S.RegisterDelphiFunction(@B438, 'Math.MEAN$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B437, 'SUMINT$4', cdRegister);
+  S.RegisterDelphiFunction(@B439, 'SumInt', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B438, 'MEAN$8', cdRegister);
+  S.RegisterDelphiFunction(@B440, 'Math.MEAN$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B439, 'SUMOFSQUARES$7', cdRegister);
+  S.RegisterDelphiFunction(@B441, 'Math.SUMOFSQUARES$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B440, 'SUMSANDSQUARES$7', cdRegister);
+  S.RegisterDelphiFunction(@B442, 'Math.SUMSANDSQUARES$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B441, 'SUMOFSQUARES$5', cdRegister);
+  S.RegisterDelphiFunction(@B443, 'SumOfSquares', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B442, 'SUMSANDSQUARES$5', cdRegister);
+  S.RegisterDelphiFunction(@B444, 'Math.SUMSANDSQUARES', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B443, 'SUMOFSQUARES$6', cdRegister);
+  S.RegisterDelphiFunction(@B445, 'Math.SUMOFSQUARES$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B444, 'SUMSANDSQUARES$6', cdRegister);
+  S.RegisterDelphiFunction(@B446, 'Math.SUMSANDSQUARES$2', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B445, 'MINVALUE$4', cdRegister);
+  S.RegisterDelphiFunction(@B447, 'Math.MINVALUE$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B446, 'MAXVALUE$4', cdRegister);
+  S.RegisterDelphiFunction(@B448, 'Math.MAXVALUE$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B447, 'RANDG$4', cdRegister);
+  S.RegisterDelphiFunction(@B449, 'Math.RANDG', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B448, 'RANDOMRANGE$2', cdRegister);
+  S.RegisterDelphiFunction(@B450, 'Math.RANDOMRANGE$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B449, 'STDDEV$7', cdRegister);
+  S.RegisterDelphiFunction(@B451, 'Math.STDDEV$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B450, 'MEANANDSTDDEV$7', cdRegister);
+  S.RegisterDelphiFunction(@B452, 'Math.MEANANDSTDDEV$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B451, 'VARIANCE$7', cdRegister);
+  S.RegisterDelphiFunction(@B453, 'Math.VARIANCE$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B452, 'TOTALVARIANCE$7', cdRegister);
+  S.RegisterDelphiFunction(@B454, 'Math.TOTALVARIANCE$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B453, 'POPNSTDDEV$7', cdRegister);
+  S.RegisterDelphiFunction(@B455, 'Math.POPNSTDDEV$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B454, 'POPNVARIANCE$7', cdRegister);
+  S.RegisterDelphiFunction(@B456, 'Math.POPNVARIANCE$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B455, 'MOMENTSKEWKURTOSIS$4', cdRegister);
+  S.RegisterDelphiFunction(@B457, 'Math.MOMENTSKEWKURTOSIS$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B456, 'NORM$7', cdRegister);
+  S.RegisterDelphiFunction(@B458, 'Math.NORM$3', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B457, 'STDDEV$5', cdRegister);
+  S.RegisterDelphiFunction(@B459, 'StdDev', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B458, 'MEANANDSTDDEV$5', cdRegister);
+  S.RegisterDelphiFunction(@B460, 'Math.MEANANDSTDDEV', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B459, 'VARIANCE$5', cdRegister);
+  S.RegisterDelphiFunction(@B461, 'Variance', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B460, 'TOTALVARIANCE$5', cdRegister);
+  S.RegisterDelphiFunction(@B462, 'TotalVariance', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B461, 'POPNSTDDEV$5', cdRegister);
+  S.RegisterDelphiFunction(@B463, 'PopnStdDev', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B462, 'POPNVARIANCE$5', cdRegister);
+  S.RegisterDelphiFunction(@B464, 'PopnVariance', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B463, 'MOMENTSKEWKURTOSIS$2', cdRegister);
+  S.RegisterDelphiFunction(@B465, 'Math.MOMENTSKEWKURTOSIS', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B464, 'NORM$5', cdRegister);
+  S.RegisterDelphiFunction(@B466, 'Norm', cdRegister);
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B465, 'STDDEV$6', cdRegister);
+  S.RegisterDelphiFunction(@B467, 'Math.STDDEV$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B466, 'MEANANDSTDDEV$6', cdRegister);
+  S.RegisterDelphiFunction(@B468, 'Math.MEANANDSTDDEV$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B467, 'VARIANCE$6', cdRegister);
+  S.RegisterDelphiFunction(@B469, 'Math.VARIANCE$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B468, 'TOTALVARIANCE$6', cdRegister);
+  S.RegisterDelphiFunction(@B470, 'Math.TOTALVARIANCE$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B469, 'POPNSTDDEV$6', cdRegister);
+  S.RegisterDelphiFunction(@B471, 'Math.POPNSTDDEV$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B470, 'POPNVARIANCE$6', cdRegister);
+  S.RegisterDelphiFunction(@B472, 'Math.POPNVARIANCE$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B471, 'MOMENTSKEWKURTOSIS$3', cdRegister);
+  S.RegisterDelphiFunction(@B473, 'Math.MOMENTSKEWKURTOSIS$2', cdRegister);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.RegisterDelphiFunction(@B472, 'NORM$6', cdRegister);
+  S.RegisterDelphiFunction(@B474, 'Math.NORM$2', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B473, 'FUTUREVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B475, 'Math.FUTUREVALUE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B474, 'INTERESTRATE$2', cdRegister);
+  S.RegisterDelphiFunction(@B476, 'Math.INTERESTRATE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B475, 'NUMBEROFPERIODS$2', cdRegister);
+  S.RegisterDelphiFunction(@B477, 'Math.NUMBEROFPERIODS', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B476, 'PAYMENT$2', cdRegister);
+  S.RegisterDelphiFunction(@B478, 'Math.PAYMENT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B477, 'PRESENTVALUE$2', cdRegister);
+  S.RegisterDelphiFunction(@B479, 'Math.PRESENTVALUE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B478, 'COMPAREVALUE$6', cdRegister);
+  S.RegisterDelphiFunction(@B480, 'Math.COMPAREVALUE$5', cdRegister);
   {$ENDIF}
 end;
 

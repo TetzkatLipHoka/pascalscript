@@ -14,24 +14,18 @@ procedure RegisterMathLibrary_C(S: TPSPascalCompiler);
 implementation
 
 uses
+  SysUtils,
+  {$IFNDEF FPC}Types,{$ENDIF}
   Math;
 
-procedure RegisterMathLibrary_C(S: TPSPascalCompiler);
+procedure Register1(S: TPSPascalCompiler);
 begin
-  if S.GetConstant('MinSingle') <> nil then
-    Exit;
   S.AddTypeS('TValueSign', 'ShortInt');
   if S.FindType('TValueRelationship') = nil then S.AddTypeS('TValueRelationship', 'ShortInt');
-  {$IFDEF FPC}
-  S.AddTypeS('TValueRelationship', 'ShortInt');
-  {$ENDIF}
   S.AddTypeS('TRoundToRange', 'ShortInt');
   S.AddTypeS('TPaymentTime', '(ptEndOfPeriod, ptStartOfPeriod)');
-  {$IFDEF FPC}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
   if S.FindType('TFPURoundingMode') = nil then S.AddTypeS('TFPURoundingMode', '(rmNearest, rmDown, rmUp, rmTruncate)');
-  {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.AddTypeS('TFPURoundingMode', '(rmNearest, rmDown, rmUp, rmTruncate)');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddTypeS('TRoundingMode', '(rmNearest, rmDown, rmUp, rmTruncate)');
@@ -39,17 +33,9 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddTypeS('TFPURoundingMode', 'TRoundingMode');
   {$IFEND}
-  {$IFDEF FPC}
   if S.FindType('TFPUPrecisionMode') = nil then S.AddTypeS('TFPUPrecisionMode', '(pmSingle, pmReserved, pmDouble, pmExtended)');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  S.AddTypeS('TFPUPrecisionMode', '(pmSingle, pmReserved, pmDouble, pmExtended)');
-  {$ENDIF}
-  {$IFDEF FPC}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
   if S.FindType('TFPUException') = nil then S.AddTypeS('TFPUException', '(exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision)');
-  {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.AddTypeS('TFPUException', '(exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision)');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddTypeS('TArithmeticException', '(exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision)');
@@ -57,12 +43,7 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddTypeS('TFPUException', 'TArithmeticException');
   {$IFEND}
-  {$IFDEF FPC}
   if S.FindType('TFPUExceptionMask') = nil then S.AddTypeS('TFPUExceptionMask', 'set of TFPUException');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  S.AddTypeS('TFPUExceptionMask', 'set of TFPUException');
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   S.AddTypeS('TRoundToEXRangeExtended', 'ShortInt');
   {$IFEND}
@@ -91,7 +72,7 @@ begin
   {$IFDEF FPC}
   if S.FindType('DWord') = nil then S.AddTypeS('DWord', 'LongWord');
   {$ENDIF}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   if S.FindType('DWORD') = nil then S.AddTypeS('DWORD', 'LongWord');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
@@ -100,60 +81,60 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('DWORD') = nil then S.AddTypeS('DWORD', 'FixedUInt');
   {$IFEND}
-  S.AddConstant('MinSingle', MinSingle);
-  S.AddConstant('MaxSingle', MaxSingle);
-  S.AddConstant('MinDouble', MinDouble);
-  S.AddConstant('MaxDouble', MaxDouble);
+  S.AddConstant('MinSingle', Math.MinSingle);
+  S.AddConstant('MaxSingle', Math.MaxSingle);
+  S.AddConstant('MinDouble', Math.MinDouble);
+  S.AddConstant('MaxDouble', Math.MaxDouble);
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion < 32))))}
-  S.AddConstant('MinExtended', MinExtended);
+  S.AddConstant('MinExtended', Math.MinExtended);
   {$IFEND}
   {$IF (not defined(FPC) and (defined(CPUX64)))}
-  S.AddConstant('MinExtended', MinExtended);
+  S.AddConstant('MinExtended', Math.MinExtended);
   {$IFEND}
   {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 32))))}
-  S.AddConstant('MinExtended', MinExtended);
+  S.AddConstant('MinExtended', Math.MinExtended);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion < 32))))}
-  S.AddConstant('MaxExtended', MaxExtended);
+  S.AddConstant('MaxExtended', Math.MaxExtended);
   {$IFEND}
   {$IF (not defined(FPC) and (defined(CPUX64)))}
-  S.AddConstant('MaxExtended', MaxExtended);
+  S.AddConstant('MaxExtended', Math.MaxExtended);
   {$IFEND}
   {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 32))))}
-  S.AddConstant('MaxExtended', MaxExtended);
+  S.AddConstant('MaxExtended', Math.MaxExtended);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.AddConstant('MinComp', MinComp);
+  S.AddConstant('MinComp', Math.MinComp);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('MinComp', MinComp);
+  S.AddConstant('MinComp', Math.MinComp);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.AddConstant('MaxComp', MaxComp);
+  S.AddConstant('MaxComp', Math.MaxComp);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('MaxComp', MaxComp);
+  S.AddConstant('MaxComp', Math.MaxComp);
   {$IFEND}
-  S.AddConstant('NaN', NaN);
-  S.AddConstant('Infinity', Infinity);
-  S.AddConstant('NegInfinity', NegInfinity);
+  S.AddConstant('NaN', Math.NaN);
+  S.AddConstant('Infinity', Math.Infinity);
+  S.AddConstant('NegInfinity', Math.NegInfinity);
   {$IFNDEF FPC}
   S.AddDelphiFunction('function ArcCos(const X: Extended): Extended; overload;').ImportName := 'ArcCos';
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.AddDelphiFunction('function ArcCos_(const X: Double): Double; overload;').ImportName := 'ARCCOS_';
+  S.AddDelphiFunction('function ArcCos_(const X: Double): Double; overload;').ImportName := 'Math.ARCCOS_';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.AddDelphiFunction('function ArcCos_(const X: Single): Single; overload;').ImportName := 'ARCCOS_$2';
+  S.AddDelphiFunction('function ArcCos_(const X: Single): Single; overload;').ImportName := 'Math.ARCCOS_$2';
   {$IFEND}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function ArcSin(const X: Extended): Extended; overload;').ImportName := 'ArcSin';
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.AddDelphiFunction('function ArcSin_(const X: Double): Double; overload;').ImportName := 'ARCSIN_';
+  S.AddDelphiFunction('function ArcSin_(const X: Double): Double; overload;').ImportName := 'Math.ARCSIN_';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.AddDelphiFunction('function ArcSin_(const X: Single): Single; overload;').ImportName := 'ARCSIN_$2';
+  S.AddDelphiFunction('function ArcSin_(const X: Single): Single; overload;').ImportName := 'Math.ARCSIN_$2';
   {$IFEND}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function ArcTan2(const Y: Extended; const X: Extended): Extended; overload;').ImportName := 'ArcTan2';
@@ -285,10 +266,10 @@ begin
   S.AddDelphiFunction('function Power(const Base: Extended; const Exponent: Extended): Extended; overload;').ImportName := 'Power';
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.AddDelphiFunction('function Power_(const Base: Double; const Exponent: Double): Double; overload;').ImportName := 'POWER_';
+  S.AddDelphiFunction('function Power_(const Base: Double; const Exponent: Double): Double; overload;').ImportName := 'Math.POWER_';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.AddDelphiFunction('function Power_(const Base: Single; const Exponent: Single): Single; overload;').ImportName := 'POWER_$2';
+  S.AddDelphiFunction('function Power_(const Base: Single; const Exponent: Single): Single; overload;').ImportName := 'Math.POWER_$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddDelphiFunction('procedure Frexp(const X: Extended; var Mantissa: Extended; var Exponent: Integer); overload;').ImportName := 'Frexp';
@@ -303,7 +284,7 @@ begin
   S.AddDelphiFunction('function Floor(const X: Extended): Integer; overload;').ImportName := 'Floor';
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.AddDelphiFunction('function Poly(const X: Extended; const Coefficients: array of Double): Extended; overload;').ImportName := 'POLY$2';
+  S.AddDelphiFunction('function Poly(const X: Extended; const Coefficients: array of Double): Extended; overload;').ImportName := 'Math.POLY';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddDelphiFunction('function Mean(const Data: array of Double): Extended; overload;').ImportName := 'Mean';
@@ -323,16 +304,16 @@ begin
   S.AddDelphiFunction('function MinValue(const Data: array of Double): Double; overload;').ImportName := 'MinValue';
   S.AddDelphiFunction('function MinIntValue(const Data: array of Integer): Integer;').ImportName := 'MinIntValue';
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function Min(const A: Integer; const B: Integer): Integer; overload;').ImportName := 'MIN$3';
+  S.AddDelphiFunction('function Min(const A: Integer; const B: Integer): Integer; overload;').ImportName := 'Math.MIN$3';
   {$ENDIF}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function Min(const A: Int64; const B: Int64): Int64; overload;').ImportName := 'Min';
   {$ENDIF}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function Min(const A: Single; const B: Single): Single; overload;').ImportName := 'MIN$4';
+  S.AddDelphiFunction('function Min(const A: Single; const B: Single): Single; overload;').ImportName := 'Math.MIN$4';
   {$ENDIF}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function Min(const A: Double; const B: Double): Double; overload;').ImportName := 'MIN$2';
+  S.AddDelphiFunction('function Min(const A: Double; const B: Double): Double; overload;').ImportName := 'Math.MIN$2';
   {$ENDIF}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function Min(const A: Extended; const B: Extended): Extended; overload;').ImportName := 'MinF';
@@ -340,16 +321,16 @@ begin
   S.AddDelphiFunction('function MaxValue(const Data: array of Double): Double; overload;').ImportName := 'MaxValue';
   S.AddDelphiFunction('function MaxIntValue(const Data: array of Integer): Integer;').ImportName := 'MaxIntValue';
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function Max(const A: Integer; const B: Integer): Integer; overload;').ImportName := 'MAX$3';
+  S.AddDelphiFunction('function Max(const A: Integer; const B: Integer): Integer; overload;').ImportName := 'Math.MAX$3';
   {$ENDIF}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function Max(const A: Int64; const B: Int64): Int64; overload;').ImportName := 'Max';
   {$ENDIF}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function Max(const A: Single; const B: Single): Single; overload;').ImportName := 'MAX$4';
+  S.AddDelphiFunction('function Max(const A: Single; const B: Single): Single; overload;').ImportName := 'Math.MAX$4';
   {$ENDIF}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function Max(const A: Double; const B: Double): Double; overload;').ImportName := 'MAX$2';
+  S.AddDelphiFunction('function Max(const A: Double; const B: Double): Double; overload;').ImportName := 'Math.MAX$2';
   {$ENDIF}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function Max(const A: Extended; const B: Extended): Extended; overload;').ImportName := 'MaxF';
@@ -363,6 +344,10 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddDelphiFunction('function PopnStdDev(const Data: array of Double): Extended; overload;').ImportName := 'PopnStdDev';
   {$IFEND}
+end;
+
+procedure Register2(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddDelphiFunction('function Variance(const Data: array of Double): Extended; overload;').ImportName := 'Variance';
   {$IFEND}
@@ -381,17 +366,17 @@ begin
   {$IFNDEF FPC}
   S.AddDelphiFunction('function RandG(Mean: Extended; StdDev: Extended): Extended; overload;').ImportName := 'RandG';
   {$ENDIF}
-  S.AddDelphiFunction('function IsNan(const AValue: Double): Boolean; overload;').ImportName := 'ISNAN$2';
-  S.AddDelphiFunction('function IsNan(const AValue: Single): Boolean; overload;').ImportName := 'ISNAN$3';
+  S.AddDelphiFunction('function IsNan(const AValue: Double): Boolean; overload;').ImportName := 'Math.ISNAN$2';
+  S.AddDelphiFunction('function IsNan(const AValue: Single): Boolean; overload;').ImportName := 'Math.ISNAN$3';
   {$IF not defined(FPC) or (defined(LINUX) or defined(WIN32))}
   S.AddDelphiFunction('function IsNan(const AValue: Extended): Boolean; overload;').ImportName := 'IsNan';
   {$IFEND}
   S.AddDelphiFunction('function IsInfinite(const AValue: Double): Boolean; overload;').ImportName := 'IsInfinite';
-  S.AddConstant('NegativeValue', NegativeValue);
-  S.AddConstant('ZeroValue', ZeroValue);
-  S.AddConstant('PositiveValue', PositiveValue);
-  S.AddDelphiFunction('function Sign(const AValue: Integer): TValueSign; overload;').ImportName := 'SIGN$3';
-  S.AddDelphiFunction('function Sign(const AValue: Int64): TValueSign; overload;').ImportName := 'SIGN$2';
+  S.AddConstant('NegativeValue', Math.NegativeValue);
+  S.AddConstant('ZeroValue', Math.ZeroValue);
+  S.AddConstant('PositiveValue', Math.PositiveValue);
+  S.AddDelphiFunction('function Sign(const AValue: Integer): TValueSign; overload;').ImportName := 'Math.SIGN$3';
+  S.AddDelphiFunction('function Sign(const AValue: Int64): TValueSign; overload;').ImportName := 'Math.SIGN$2';
   S.AddDelphiFunction('function Sign(const AValue: Double): TValueSign; overload;').ImportName := 'Sign';
   {$IFNDEF FPC}
   S.AddDelphiFunction('function CompareValue(const A: Extended; const B: Extended; Epsilon: Extended = 0): TValueRelationship; overload;').ImportName := 'CompareValueF';
@@ -400,18 +385,18 @@ begin
   S.AddDelphiFunction('function CompareValue(const A: Extended; const B: Extended; delta: Extended = 0.0): TValueRelationship; overload;').ImportName := 'CompareValueF';
   {$IFEND}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function CompareValue(const A: Double; const B: Double; Epsilon: Double = 0): TValueRelationship; overload;').ImportName := 'COMPAREVALUE$2';
+  S.AddDelphiFunction('function CompareValue(const A: Double; const B: Double; Epsilon: Double = 0): TValueRelationship; overload;').ImportName := 'Math.COMPAREVALUE$2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function CompareValue(const A: Double; const B: Double; delta: Double = 0.0): TValueRelationship; overload;').ImportName := 'COMPAREVALUE$2';
+  S.AddDelphiFunction('function CompareValue(const A: Double; const B: Double; delta: Double = 0.0): TValueRelationship; overload;').ImportName := 'Math.COMPAREVALUE$2';
   {$ENDIF}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function CompareValue(const A: Single; const B: Single; Epsilon: Single = 0): TValueRelationship; overload;').ImportName := 'COMPAREVALUE$4';
+  S.AddDelphiFunction('function CompareValue(const A: Single; const B: Single; Epsilon: Single = 0): TValueRelationship; overload;').ImportName := 'Math.COMPAREVALUE$4';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function CompareValue(const A: Single; const B: Single; delta: Single = 0.0): TValueRelationship; overload;').ImportName := 'COMPAREVALUE$4';
+  S.AddDelphiFunction('function CompareValue(const A: Single; const B: Single; delta: Single = 0.0): TValueRelationship; overload;').ImportName := 'Math.COMPAREVALUE$4';
   {$ENDIF}
-  S.AddDelphiFunction('function CompareValue(const A: Integer; const B: Integer): TValueRelationship; overload;').ImportName := 'COMPAREVALUE$3';
+  S.AddDelphiFunction('function CompareValue(const A: Integer; const B: Integer): TValueRelationship; overload;').ImportName := 'Math.COMPAREVALUE$3';
   S.AddDelphiFunction('function CompareValue(const A: Int64; const B: Int64): TValueRelationship; overload;').ImportName := 'CompareValue';
   {$IFNDEF FPC}
   S.AddDelphiFunction('function SameValue(const A: Extended; const B: Extended; Epsilon: Extended = 0): Boolean; overload;').ImportName := 'SameValueF';
@@ -420,16 +405,16 @@ begin
   S.AddDelphiFunction('function SameValue(const A: Extended; const B: Extended; Epsilon: Extended): Boolean; overload;').ImportName := 'SameValueF';
   {$IFEND}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function SameValue(const A: Double; const B: Double; Epsilon: Double = 0): Boolean; overload;').ImportName := 'SAMEVALUE';
+  S.AddDelphiFunction('function SameValue(const A: Double; const B: Double; Epsilon: Double = 0): Boolean; overload;').ImportName := 'Math.SAMEVALUE';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SameValue(const A: Double; const B: Double; Epsilon: Double): Boolean; overload;').ImportName := 'SAMEVALUE';
+  S.AddDelphiFunction('function SameValue(const A: Double; const B: Double; Epsilon: Double): Boolean; overload;').ImportName := 'Math.SAMEVALUE';
   {$ENDIF}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function SameValue(const A: Single; const B: Single; Epsilon: Single = 0): Boolean; overload;').ImportName := 'SAMEVALUE$2';
+  S.AddDelphiFunction('function SameValue(const A: Single; const B: Single; Epsilon: Single = 0): Boolean; overload;').ImportName := 'Math.SAMEVALUE$2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SameValue(const A: Single; const B: Single; Epsilon: Single): Boolean; overload;').ImportName := 'SAMEVALUE$2';
+  S.AddDelphiFunction('function SameValue(const A: Single; const B: Single; Epsilon: Single): Boolean; overload;').ImportName := 'Math.SAMEVALUE$2';
   {$ENDIF}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function IsZero(const A: Extended; Epsilon: Extended = 0): Boolean; overload;').ImportName := 'IsZero';
@@ -438,38 +423,38 @@ begin
   S.AddDelphiFunction('function IsZero(const A: Extended; Epsilon: Extended): Boolean; overload;').ImportName := 'IsZero';
   {$IFEND}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function IsZero(const A: Double; Epsilon: Double = 0): Boolean; overload;').ImportName := 'ISZERO$2';
+  S.AddDelphiFunction('function IsZero(const A: Double; Epsilon: Double = 0): Boolean; overload;').ImportName := 'Math.ISZERO$2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function IsZero(const A: Double; Epsilon: Double): Boolean; overload;').ImportName := 'ISZERO$2';
+  S.AddDelphiFunction('function IsZero(const A: Double; Epsilon: Double): Boolean; overload;').ImportName := 'Math.ISZERO$2';
   {$ENDIF}
   {$IFNDEF FPC}
-  S.AddDelphiFunction('function IsZero(const A: Single; Epsilon: Single = 0): Boolean; overload;').ImportName := 'ISZERO$3';
+  S.AddDelphiFunction('function IsZero(const A: Single; Epsilon: Single = 0): Boolean; overload;').ImportName := 'Math.ISZERO$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function IsZero(const A: Single; Epsilon: Single): Boolean; overload;').ImportName := 'ISZERO$3';
+  S.AddDelphiFunction('function IsZero(const A: Single; Epsilon: Single): Boolean; overload;').ImportName := 'Math.ISZERO$3';
   {$ENDIF}
-  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Integer; const AFalse: Integer = 0): Integer; overload;').ImportName := 'IFTHEN$4';
-  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Int64; const AFalse: Int64 = 0): Int64; overload;').ImportName := 'IFTHEN$3';
-  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Double; const AFalse: Double = 0.0): Double; overload;').ImportName := 'IFTHEN$2';
+  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Integer; const AFalse: Integer = 0): Integer; overload;').ImportName := 'Math.IFTHEN$4';
+  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Int64; const AFalse: Int64 = 0): Int64; overload;').ImportName := 'Math.IFTHEN$3';
+  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Double; const AFalse: Double = 0.0): Double; overload;').ImportName := 'Math.IFTHEN$2';
   S.AddDelphiFunction('function RandomRange(const AFrom: Integer; const ATo: Integer): Integer; overload;').ImportName := 'RandomRange';
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Integer): Integer; overload;').ImportName := 'RANDOMFROM$3';
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Int64): Int64; overload;').ImportName := 'RANDOMFROM$2';
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Double): Double; overload;').ImportName := 'RandomFrom';
-  S.AddDelphiFunction('function InRange(const AValue: Integer; const AMin: Integer; const AMax: Integer): Boolean; overload;').ImportName := 'INRANGE$3';
-  S.AddDelphiFunction('function InRange(const AValue: Int64; const AMin: Int64; const AMax: Int64): Boolean; overload;').ImportName := 'INRANGE$2';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Integer): Integer; overload;').ImportName := 'Math.RANDOMFROM$3';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Int64): Int64; overload;').ImportName := 'Math.RANDOMFROM$2';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Double): Double; overload;').ImportName := 'Math.RandomFrom';
+  S.AddDelphiFunction('function InRange(const AValue: Integer; const AMin: Integer; const AMax: Integer): Boolean; overload;').ImportName := 'Math.INRANGE$3';
+  S.AddDelphiFunction('function InRange(const AValue: Int64; const AMin: Int64; const AMax: Int64): Boolean; overload;').ImportName := 'Math.INRANGE$2';
   S.AddDelphiFunction('function InRange(const AValue: Double; const AMin: Double; const AMax: Double): Boolean; overload;').ImportName := 'InRange';
-  S.AddDelphiFunction('function EnsureRange(const AValue: Integer; const AMin: Integer; const AMax: Integer): Integer; overload;').ImportName := 'ENSURERANGE$3';
-  S.AddDelphiFunction('function EnsureRange(const AValue: Int64; const AMin: Int64; const AMax: Int64): Int64; overload;').ImportName := 'ENSURERANGE$2';
+  S.AddDelphiFunction('function EnsureRange(const AValue: Integer; const AMin: Integer; const AMax: Integer): Integer; overload;').ImportName := 'Math.ENSURERANGE$3';
+  S.AddDelphiFunction('function EnsureRange(const AValue: Int64; const AMin: Int64; const AMax: Int64): Int64; overload;').ImportName := 'Math.ENSURERANGE$2';
   S.AddDelphiFunction('function EnsureRange(const AValue: Double; const AMin: Double; const AMax: Double): Double; overload;').ImportName := 'EnsureRange';
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   S.AddDelphiFunction('procedure DivMod(Dividend: Integer; Divisor: Word; var Result: Word; var Remainder: Word); overload;').ImportName := 'DivMod';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 20))}
-  S.AddDelphiFunction('function RoundTo(const AValue: Double; const ADigit: TRoundToRange): Double; overload;').ImportName := 'ROUNDTO';
+  S.AddDelphiFunction('function RoundTo(const AValue: Double; const ADigit: TRoundToRange): Double; overload;').ImportName := 'Math.ROUNDTO';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
-  S.AddDelphiFunction('function SimpleRoundTo(const AValue: Double; const ADigit: TRoundToRange = -2): Double; overload;').ImportName := 'SIMPLEROUNDTO';
+  S.AddDelphiFunction('function SimpleRoundTo(const AValue: Double; const ADigit: TRoundToRange = -2): Double; overload;').ImportName := 'Math.SIMPLEROUNDTO';
   {$IFEND}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function DoubleDecliningBalance(const Cost: Extended; const Salvage: Extended; Life: Integer; Period: Integer): Extended;').ImportName := 'DoubleDecliningBalance';
@@ -508,1087 +493,1117 @@ begin
   S.AddDelphiFunction('function SYDDepreciation(const Cost: Extended; const Salvage: Extended; Life: Integer; Period: Integer): Extended;').ImportName := 'SYDDepreciation';
   {$ENDIF}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.AddDelphiFunction('function GetRoundMode: TFPURoundingMode; overload;').ImportName := 'GETROUNDMODE';
+  S.AddDelphiFunction('function GetRoundMode: TFPURoundingMode; overload;').ImportName := 'Math.GETROUNDMODE';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.AddDelphiFunction('function SetRoundMode(const RoundMode: TFPURoundingMode): TFPURoundingMode; overload;').ImportName := 'SETROUNDMODE';
+  S.AddDelphiFunction('function SetRoundMode(const RoundMode: TFPURoundingMode): TFPURoundingMode; overload;').ImportName := 'Math.SETROUNDMODE';
   {$IFEND}
-  S.AddDelphiFunction('function GetPrecisionMode: TFPUPrecisionMode;').ImportName := 'GETPRECISIONMODE';
-  S.AddDelphiFunction('function SetPrecisionMode(const Precision: TFPUPrecisionMode): TFPUPrecisionMode;').ImportName := 'SETPRECISIONMODE';
+  S.AddDelphiFunction('function GetPrecisionMode: TFPUPrecisionMode;').ImportName := 'Math.GETPRECISIONMODE';
+  S.AddDelphiFunction('function SetPrecisionMode(const Precision: TFPUPrecisionMode): TFPUPrecisionMode;').ImportName := 'Math.SETPRECISIONMODE';
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.AddDelphiFunction('function GetExceptionMask: TFPUExceptionMask; overload;').ImportName := 'GETEXCEPTIONMASK';
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.AddDelphiFunction('function SetExceptionMask(const Mask: TFPUExceptionMask): TFPUExceptionMask; overload;').ImportName := 'SETEXCEPTIONMASK';
+  S.AddDelphiFunction('function GetExceptionMask: TFPUExceptionMask; overload;').ImportName := 'Math.GETEXCEPTIONMASK';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.AddDelphiFunction('procedure ClearExceptions(RaisePending: Boolean = True); overload;').ImportName := 'CLEAREXCEPTIONS';
+  S.AddDelphiFunction('function SetExceptionMask(const Mask: TFPUExceptionMask): TFPUExceptionMask; overload;').ImportName := 'Math.SETEXCEPTIONMASK';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('procedure ClearExceptions(RaisePending: Boolean = True); overload;').ImportName := 'Math.CLEAREXCEPTIONS';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function ArcCos(const X: Double): Double; overload;').ImportName := 'ARCCOS$2';
+  S.AddDelphiFunction('function ArcCos(const X: Double): Double; overload;').ImportName := 'Math.ARCCOS$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function ArcCos(const X: Single): Single; overload;').ImportName := 'ARCCOS$3';
+  S.AddDelphiFunction('function ArcCos(const X: Single): Single; overload;').ImportName := 'Math.ARCCOS$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function ArcSin(const X: Double): Double; overload;').ImportName := 'ARCSIN$2';
+  S.AddDelphiFunction('function ArcSin(const X: Double): Double; overload;').ImportName := 'Math.ARCSIN$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function ArcSin(const X: Single): Single; overload;').ImportName := 'ARCSIN$3';
+  S.AddDelphiFunction('function ArcSin(const X: Single): Single; overload;').ImportName := 'Math.ARCSIN$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function Power(const Base: Double; const Exponent: Double): Double; overload;').ImportName := 'POWER$2';
+  S.AddDelphiFunction('function Power(const Base: Double; const Exponent: Double): Double; overload;').ImportName := 'Math.POWER$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function Power(const Base: Single; const Exponent: Single): Single; overload;').ImportName := 'POWER$3';
+  S.AddDelphiFunction('function Power(const Base: Single; const Exponent: Single): Single; overload;').ImportName := 'Math.POWER$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('procedure DivMod(Dividend: Cardinal; Divisor: Word; var Result: Word; var Remainder: Word); overload;').ImportName := 'DIVMOD$2';
+  S.AddDelphiFunction('procedure DivMod(Dividend: Cardinal; Divisor: Word; var Result: Word; var Remainder: Word); overload;').ImportName := 'DivMod';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function RoundTo(const AValue: Extended; const ADigit: TRoundToEXRangeExtended): Extended; overload;').ImportName := 'ROUNDTO$2';
+  S.AddDelphiFunction('function RoundTo(const AValue: Extended; const ADigit: TRoundToEXRangeExtended): Extended; overload;').ImportName := 'Math.ROUNDTO';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddDelphiFunction('function SimpleRoundTo(const AValue: Extended; const ADigit: TRoundToRange = -2): Extended; overload;').ImportName := 'SIMPLEROUNDTO$2';
+  S.AddDelphiFunction('function SimpleRoundTo(const AValue: Extended; const ADigit: TRoundToRange = -2): Extended; overload;').ImportName := 'Math.SIMPLEROUNDTO$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcTan2(const Y: Double; const X: Double): Double; overload;').ImportName := 'ARCTAN2$2';
+  S.AddDelphiFunction('function ArcTan2(const Y: Double; const X: Double): Double; overload;').ImportName := 'Math.ARCTAN2$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcTan2(const Y: Single; const X: Single): Single; overload;').ImportName := 'ARCTAN2$3';
+  S.AddDelphiFunction('function ArcTan2(const Y: Single; const X: Single): Single; overload;').ImportName := 'Math.ARCTAN2$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure SinCos(const Theta: Single; var Sin: Single; var Cos: Single); overload;').ImportName := 'SINCOS$4';
+  S.AddDelphiFunction('procedure SinCos(const Theta: Single; var Sin: Single; var Cos: Single); overload;').ImportName := 'Math.SINCOS$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure SinCos(const Theta: Double; var Sin: Double; var Cos: Double); overload;').ImportName := 'SINCOS$2';
+  S.AddDelphiFunction('procedure SinCos(const Theta: Double; var Sin: Double; var Cos: Double); overload;').ImportName := 'Math.SINCOS$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure SinCos(const Theta: Extended; var Sin: Extended; var Cos: Extended); overload;').ImportName := 'SINCOS$3';
+  S.AddDelphiFunction('procedure SinCos(const Theta: Extended; var Sin: Extended; var Cos: Extended); overload;').ImportName := 'SinCos';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Tan(const X: Single): Single; overload;').ImportName := 'TAN$3';
+  S.AddDelphiFunction('function Tan(const X: Single): Single; overload;').ImportName := 'Math.TAN$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Tan(const X: Double): Double; overload;').ImportName := 'TAN$2';
+  S.AddDelphiFunction('function Tan(const X: Double): Double; overload;').ImportName := 'Math.TAN$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cotan(const X: Single): Single; overload;').ImportName := 'COTAN$3';
+  S.AddDelphiFunction('function Cotan(const X: Single): Single; overload;').ImportName := 'Math.COTAN$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cotan(const X: Double): Double; overload;').ImportName := 'COTAN$2';
+  S.AddDelphiFunction('function Cotan(const X: Double): Double; overload;').ImportName := 'Math.COTAN$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Secant(const X: Single): Single; overload;').ImportName := 'SECANT$3';
+  S.AddDelphiFunction('function Secant(const X: Single): Single; overload;').ImportName := 'Math.SECANT$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Secant(const X: Double): Double; overload;').ImportName := 'SECANT$2';
+  S.AddDelphiFunction('function Secant(const X: Double): Double; overload;').ImportName := 'Math.SECANT$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cosecant(const X: Single): Single; overload;').ImportName := 'COSECANT$3';
+  S.AddDelphiFunction('function Cosecant(const X: Single): Single; overload;').ImportName := 'Math.COSECANT$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cosecant(const X: Double): Double; overload;').ImportName := 'COSECANT$2';
+  S.AddDelphiFunction('function Cosecant(const X: Double): Double; overload;').ImportName := 'Math.COSECANT$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Hypot(const X: Single; const Y: Single): Single; overload;').ImportName := 'HYPOT$3';
+  S.AddDelphiFunction('function Hypot(const X: Single; const Y: Single): Single; overload;').ImportName := 'Math.HYPOT$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Hypot(const X: Double; const Y: Double): Double; overload;').ImportName := 'HYPOT$2';
+  S.AddDelphiFunction('function Hypot(const X: Double; const Y: Double): Double; overload;').ImportName := 'Math.HYPOT$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RadToDeg(const Radians: Single): Single; overload;').ImportName := 'RADTODEG$3';
+  S.AddDelphiFunction('function RadToDeg(const Radians: Single): Single; overload;').ImportName := 'Math.RADTODEG$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RadToDeg(const Radians: Double): Double; overload;').ImportName := 'RADTODEG$2';
+  S.AddDelphiFunction('function RadToDeg(const Radians: Double): Double; overload;').ImportName := 'Math.RADTODEG$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RadToGrad(const Radians: Single): Single; overload;').ImportName := 'RADTOGRAD$3';
+  S.AddDelphiFunction('function RadToGrad(const Radians: Single): Single; overload;').ImportName := 'Math.RADTOGRAD$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RadToGrad(const Radians: Double): Double; overload;').ImportName := 'RADTOGRAD$2';
+  S.AddDelphiFunction('function RadToGrad(const Radians: Double): Double; overload;').ImportName := 'Math.RADTOGRAD$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RadToCycle(const Radians: Single): Single; overload;').ImportName := 'RADTOCYCLE$3';
+  S.AddDelphiFunction('function RadToCycle(const Radians: Single): Single; overload;').ImportName := 'Math.RADTOCYCLE$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RadToCycle(const Radians: Double): Double; overload;').ImportName := 'RADTOCYCLE$2';
+  S.AddDelphiFunction('function RadToCycle(const Radians: Double): Double; overload;').ImportName := 'Math.RADTOCYCLE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegToRad(const Degrees: Single): Single; overload;').ImportName := 'DEGTORAD$3';
+  S.AddDelphiFunction('function DegToRad(const Degrees: Single): Single; overload;').ImportName := 'Math.DEGTORAD$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegToRad(const Degrees: Double): Double; overload;').ImportName := 'DEGTORAD$2';
+  S.AddDelphiFunction('function DegToRad(const Degrees: Double): Double; overload;').ImportName := 'Math.DEGTORAD$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegToGrad(const Degrees: Single): Single; overload;').ImportName := 'DEGTOGRAD$3';
+  S.AddDelphiFunction('function DegToGrad(const Degrees: Single): Single; overload;').ImportName := 'Math.DEGTOGRAD$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegToGrad(const Degrees: Double): Double; overload;').ImportName := 'DEGTOGRAD$2';
+  S.AddDelphiFunction('function DegToGrad(const Degrees: Double): Double; overload;').ImportName := 'Math.DEGTOGRAD$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegToCycle(const Degrees: Single): Single; overload;').ImportName := 'DEGTOCYCLE$3';
+  S.AddDelphiFunction('function DegToCycle(const Degrees: Single): Single; overload;').ImportName := 'Math.DEGTOCYCLE$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegToCycle(const Degrees: Double): Double; overload;').ImportName := 'DEGTOCYCLE$2';
+  S.AddDelphiFunction('function DegToCycle(const Degrees: Double): Double; overload;').ImportName := 'Math.DEGTOCYCLE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegNormalize(const Degrees: Single): Single; overload;').ImportName := 'DEGNORMALIZE$3';
+  S.AddDelphiFunction('function DegNormalize(const Degrees: Single): Single; overload;').ImportName := 'Math.DEGNORMALIZE$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function DegNormalize(const Degrees: Double): Double; overload;').ImportName := 'DEGNORMALIZE$2';
+  S.AddDelphiFunction('function DegNormalize(const Degrees: Double): Double; overload;').ImportName := 'Math.DEGNORMALIZE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddDelphiFunction('function DegNormalize(const Degrees: Extended): Extended; overload;').ImportName := 'DegNormalize';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GradToRad(const Grads: Single): Single; overload;').ImportName := 'GRADTORAD$3';
+  S.AddDelphiFunction('function GradToRad(const Grads: Single): Single; overload;').ImportName := 'Math.GRADTORAD$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GradToRad(const Grads: Double): Double; overload;').ImportName := 'GRADTORAD$2';
+  S.AddDelphiFunction('function GradToRad(const Grads: Double): Double; overload;').ImportName := 'Math.GRADTORAD$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GradToDeg(const Grads: Single): Single; overload;').ImportName := 'GRADTODEG$3';
+  S.AddDelphiFunction('function GradToDeg(const Grads: Single): Single; overload;').ImportName := 'Math.GRADTODEG$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GradToDeg(const Grads: Double): Double; overload;').ImportName := 'GRADTODEG$2';
+  S.AddDelphiFunction('function GradToDeg(const Grads: Double): Double; overload;').ImportName := 'Math.GRADTODEG$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GradToCycle(const Grads: Single): Single; overload;').ImportName := 'GRADTOCYCLE$3';
+  S.AddDelphiFunction('function GradToCycle(const Grads: Single): Single; overload;').ImportName := 'Math.GRADTOCYCLE$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GradToCycle(const Grads: Double): Double; overload;').ImportName := 'GRADTOCYCLE$2';
+  S.AddDelphiFunction('function GradToCycle(const Grads: Double): Double; overload;').ImportName := 'Math.GRADTOCYCLE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CycleToRad(const Cycles: Single): Single; overload;').ImportName := 'CYCLETORAD$3';
+  S.AddDelphiFunction('function CycleToRad(const Cycles: Single): Single; overload;').ImportName := 'Math.CYCLETORAD$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CycleToRad(const Cycles: Double): Double; overload;').ImportName := 'CYCLETORAD$2';
+  S.AddDelphiFunction('function CycleToRad(const Cycles: Double): Double; overload;').ImportName := 'Math.CYCLETORAD$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CycleToDeg(const Cycles: Single): Single; overload;').ImportName := 'CYCLETODEG$3';
+  S.AddDelphiFunction('function CycleToDeg(const Cycles: Single): Single; overload;').ImportName := 'Math.CYCLETODEG$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CycleToDeg(const Cycles: Double): Double; overload;').ImportName := 'CYCLETODEG$2';
+  S.AddDelphiFunction('function CycleToDeg(const Cycles: Double): Double; overload;').ImportName := 'Math.CYCLETODEG$2';
   {$IFEND}
+end;
+
+procedure Register3(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CycleToGrad(const Cycles: Single): Single; overload;').ImportName := 'CYCLETOGRAD$3';
+  S.AddDelphiFunction('function CycleToGrad(const Cycles: Single): Single; overload;').ImportName := 'Math.CYCLETOGRAD$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CycleToGrad(const Cycles: Double): Double; overload;').ImportName := 'CYCLETOGRAD$2';
+  S.AddDelphiFunction('function CycleToGrad(const Cycles: Double): Double; overload;').ImportName := 'Math.CYCLETOGRAD$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cot(const X: Single): Single; overload;').ImportName := 'COT$3';
+  S.AddDelphiFunction('function Cot(const X: Single): Single; overload;').ImportName := 'Math.COT$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cot(const X: Double): Double; overload;').ImportName := 'COT$2';
+  S.AddDelphiFunction('function Cot(const X: Double): Double; overload;').ImportName := 'Math.COT$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sec(const X: Single): Single; overload;').ImportName := 'SEC$3';
+  S.AddDelphiFunction('function Sec(const X: Single): Single; overload;').ImportName := 'Math.SEC$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sec(const X: Double): Double; overload;').ImportName := 'SEC$2';
+  S.AddDelphiFunction('function Sec(const X: Double): Double; overload;').ImportName := 'Math.SEC$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Csc(const X: Single): Single; overload;').ImportName := 'CSC$3';
+  S.AddDelphiFunction('function Csc(const X: Single): Single; overload;').ImportName := 'Math.CSC$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Csc(const X: Double): Double; overload;').ImportName := 'CSC$2';
+  S.AddDelphiFunction('function Csc(const X: Double): Double; overload;').ImportName := 'Math.CSC$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cosh(const X: Single): Single; overload;').ImportName := 'COSH$3';
+  S.AddDelphiFunction('function Cosh(const X: Single): Single; overload;').ImportName := 'Math.COSH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Cosh(const X: Double): Double; overload;').ImportName := 'COSH$2';
+  S.AddDelphiFunction('function Cosh(const X: Double): Double; overload;').ImportName := 'Math.COSH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sinh(const X: Single): Single; overload;').ImportName := 'SINH$3';
+  S.AddDelphiFunction('function Sinh(const X: Single): Single; overload;').ImportName := 'Math.SINH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sinh(const X: Double): Double; overload;').ImportName := 'SINH$2';
+  S.AddDelphiFunction('function Sinh(const X: Double): Double; overload;').ImportName := 'Math.SINH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Tanh(const X: Single): Single; overload;').ImportName := 'TANH$3';
+  S.AddDelphiFunction('function Tanh(const X: Single): Single; overload;').ImportName := 'Math.TANH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Tanh(const X: Double): Double; overload;').ImportName := 'TANH$2';
+  S.AddDelphiFunction('function Tanh(const X: Double): Double; overload;').ImportName := 'Math.TANH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CotH(const X: Single): Single; overload;').ImportName := 'COTH$3';
+  S.AddDelphiFunction('function CotH(const X: Single): Single; overload;').ImportName := 'Math.COTH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CotH(const X: Double): Double; overload;').ImportName := 'COTH$2';
+  S.AddDelphiFunction('function CotH(const X: Double): Double; overload;').ImportName := 'Math.COTH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SecH(const X: Single): Single; overload;').ImportName := 'SECH$3';
+  S.AddDelphiFunction('function SecH(const X: Single): Single; overload;').ImportName := 'Math.SECH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SecH(const X: Double): Double; overload;').ImportName := 'SECH$2';
+  S.AddDelphiFunction('function SecH(const X: Double): Double; overload;').ImportName := 'Math.SECH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CscH(const X: Single): Single; overload;').ImportName := 'CSCH$3';
+  S.AddDelphiFunction('function CscH(const X: Single): Single; overload;').ImportName := 'Math.CSCH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CscH(const X: Double): Double; overload;').ImportName := 'CSCH$2';
+  S.AddDelphiFunction('function CscH(const X: Double): Double; overload;').ImportName := 'Math.CSCH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCot(const X: Single): Single; overload;').ImportName := 'ARCCOT$3';
+  S.AddDelphiFunction('function ArcCot(const X: Single): Single; overload;').ImportName := 'Math.ARCCOT$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCot(const X: Double): Double; overload;').ImportName := 'ARCCOT$2';
+  S.AddDelphiFunction('function ArcCot(const X: Double): Double; overload;').ImportName := 'Math.ARCCOT$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcSec(const X: Single): Single; overload;').ImportName := 'ARCSEC$3';
+  S.AddDelphiFunction('function ArcSec(const X: Single): Single; overload;').ImportName := 'Math.ARCSEC$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcSec(const X: Double): Double; overload;').ImportName := 'ARCSEC$2';
+  S.AddDelphiFunction('function ArcSec(const X: Double): Double; overload;').ImportName := 'Math.ARCSEC$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCsc(const X: Single): Single; overload;').ImportName := 'ARCCSC$3';
+  S.AddDelphiFunction('function ArcCsc(const X: Single): Single; overload;').ImportName := 'Math.ARCCSC$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCsc(const X: Double): Double; overload;').ImportName := 'ARCCSC$2';
+  S.AddDelphiFunction('function ArcCsc(const X: Double): Double; overload;').ImportName := 'Math.ARCCSC$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCosh(const X: Single): Single; overload;').ImportName := 'ARCCOSH$3';
+  S.AddDelphiFunction('function ArcCosh(const X: Single): Single; overload;').ImportName := 'Math.ARCCOSH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCosh(const X: Double): Double; overload;').ImportName := 'ARCCOSH$2';
+  S.AddDelphiFunction('function ArcCosh(const X: Double): Double; overload;').ImportName := 'Math.ARCCOSH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcSinh(const X: Single): Single; overload;').ImportName := 'ARCSINH$3';
+  S.AddDelphiFunction('function ArcSinh(const X: Single): Single; overload;').ImportName := 'Math.ARCSINH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcSinh(const X: Double): Double; overload;').ImportName := 'ARCSINH$2';
+  S.AddDelphiFunction('function ArcSinh(const X: Double): Double; overload;').ImportName := 'Math.ARCSINH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcTanh(const X: Single): Single; overload;').ImportName := 'ARCTANH$3';
+  S.AddDelphiFunction('function ArcTanh(const X: Single): Single; overload;').ImportName := 'Math.ARCTANH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcTanh(const X: Double): Double; overload;').ImportName := 'ARCTANH$2';
+  S.AddDelphiFunction('function ArcTanh(const X: Double): Double; overload;').ImportName := 'Math.ARCTANH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCotH(const X: Single): Single; overload;').ImportName := 'ARCCOTH$3';
+  S.AddDelphiFunction('function ArcCotH(const X: Single): Single; overload;').ImportName := 'Math.ARCCOTH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCotH(const X: Double): Double; overload;').ImportName := 'ARCCOTH$2';
+  S.AddDelphiFunction('function ArcCotH(const X: Double): Double; overload;').ImportName := 'Math.ARCCOTH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcSecH(const X: Single): Single; overload;').ImportName := 'ARCSECH$3';
+  S.AddDelphiFunction('function ArcSecH(const X: Single): Single; overload;').ImportName := 'Math.ARCSECH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcSecH(const X: Double): Double; overload;').ImportName := 'ARCSECH$2';
+  S.AddDelphiFunction('function ArcSecH(const X: Double): Double; overload;').ImportName := 'Math.ARCSECH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCscH(const X: Single): Single; overload;').ImportName := 'ARCCSCH$3';
+  S.AddDelphiFunction('function ArcCscH(const X: Single): Single; overload;').ImportName := 'Math.ARCCSCH$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function ArcCscH(const X: Double): Double; overload;').ImportName := 'ARCCSCH$2';
+  S.AddDelphiFunction('function ArcCscH(const X: Double): Double; overload;').ImportName := 'Math.ARCCSCH$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function LnXP1(const X: Single): Single; overload;').ImportName := 'LNXP1$3';
+  S.AddDelphiFunction('function LnXP1(const X: Single): Single; overload;').ImportName := 'Math.LNXP1$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function LnXP1(const X: Double): Double; overload;').ImportName := 'LNXP1$2';
+  S.AddDelphiFunction('function LnXP1(const X: Double): Double; overload;').ImportName := 'Math.LNXP1$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Log10(const X: Single): Single; overload;').ImportName := 'LOG10$3';
+  S.AddDelphiFunction('function Log10(const X: Single): Single; overload;').ImportName := 'Math.LOG10$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Log10(const X: Double): Double; overload;').ImportName := 'LOG10$2';
+  S.AddDelphiFunction('function Log10(const X: Double): Double; overload;').ImportName := 'Math.LOG10$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Log2(const X: Single): Single; overload;').ImportName := 'LOG2$3';
+  S.AddDelphiFunction('function Log2(const X: Single): Single; overload;').ImportName := 'Math.LOG2$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Log2(const X: Double): Double; overload;').ImportName := 'LOG2$2';
+  S.AddDelphiFunction('function Log2(const X: Double): Double; overload;').ImportName := 'Math.LOG2$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function LogN(const Base: Single; const X: Single): Single; overload;').ImportName := 'LOGN$3';
+  S.AddDelphiFunction('function LogN(const Base: Single; const X: Single): Single; overload;').ImportName := 'Math.LOGN$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function LogN(const Base: Double; const X: Double): Double; overload;').ImportName := 'LOGN$2';
+  S.AddDelphiFunction('function LogN(const Base: Double; const X: Double): Double; overload;').ImportName := 'Math.LOGN$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function IntPower(const Base: Single; const Exponent: Integer): Single; overload;').ImportName := 'INTPOWER$4';
+  S.AddDelphiFunction('function IntPower(const Base: Single; const Exponent: Integer): Single; overload;').ImportName := 'Math.INTPOWER$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function IntPower(const Base: Double; const Exponent: Integer): Double; overload;').ImportName := 'INTPOWER$2';
+  S.AddDelphiFunction('function IntPower(const Base: Double; const Exponent: Integer): Double; overload;').ImportName := 'Math.INTPOWER$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function IntPower(const Base: Extended; const Exponent: Integer): Extended; overload;').ImportName := 'INTPOWER$3';
+  S.AddDelphiFunction('function IntPower(const Base: Extended; const Exponent: Integer): Extended; overload;').ImportName := 'IntPower';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure Frexp(const X: Single; var Mantissa: Single; var Exponent: Integer); overload;').ImportName := 'FREXP$4';
+  S.AddDelphiFunction('procedure Frexp(const X: Single; var Mantissa: Single; var Exponent: Integer); overload;').ImportName := 'Math.FREXP$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure Frexp(const X: Double; var Mantissa: Double; var Exponent: Integer); overload;').ImportName := 'FREXP$2';
+  S.AddDelphiFunction('procedure Frexp(const X: Double; var Mantissa: Double; var Exponent: Integer); overload;').ImportName := 'Math.FREXP$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure Frexp(const X: Extended; var Mantissa: Extended; var Exponent: Integer); overload;').ImportName := 'FREXP$3';
+  S.AddDelphiFunction('procedure Frexp(const X: Extended; var Mantissa: Extended; var Exponent: Integer); overload;').ImportName := 'Frexp';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Ldexp(const X: Single; const P: Integer): Single; overload;').ImportName := 'LDEXP$4';
+  S.AddDelphiFunction('function Ldexp(const X: Single; const P: Integer): Single; overload;').ImportName := 'Math.LDEXP$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Ldexp(const X: Double; const P: Integer): Double; overload;').ImportName := 'LDEXP$2';
+  S.AddDelphiFunction('function Ldexp(const X: Double; const P: Integer): Double; overload;').ImportName := 'Math.LDEXP$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Ldexp(const X: Extended; const P: Integer): Extended; overload;').ImportName := 'LDEXP$3';
+  S.AddDelphiFunction('function Ldexp(const X: Extended; const P: Integer): Extended; overload;').ImportName := 'Ldexp';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Ceil(const X: Single): Integer; overload;').ImportName := 'CEIL$3';
+  S.AddDelphiFunction('function Ceil(const X: Single): Integer; overload;').ImportName := 'Math.CEIL$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Ceil(const X: Double): Integer; overload;').ImportName := 'CEIL$2';
+  S.AddDelphiFunction('function Ceil(const X: Double): Integer; overload;').ImportName := 'Math.CEIL$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Floor(const X: Single): Integer; overload;').ImportName := 'FLOOR$3';
+  S.AddDelphiFunction('function Floor(const X: Single): Integer; overload;').ImportName := 'Math.FLOOR$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Floor(const X: Double): Integer; overload;').ImportName := 'FLOOR$2';
+  S.AddDelphiFunction('function Floor(const X: Double): Integer; overload;').ImportName := 'Math.FLOOR$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Poly(const X: Single; const Coefficients: array of Single): Single; overload;').ImportName := 'POLY$4';
+  S.AddDelphiFunction('function Poly(const X: Single; const Coefficients: array of Single): Single; overload;').ImportName := 'Math.POLY$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Poly(const X: Double; const Coefficients: array of Double): Double; overload;').ImportName := 'POLY$3';
+  S.AddDelphiFunction('function Poly(const X: Double; const Coefficients: array of Double): Double; overload;').ImportName := 'Math.POLY$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddDelphiFunction('function Poly(const X: Extended; const Coefficients: array of Extended): Extended; overload;').ImportName := 'Poly';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Mean(const Data: array of Single): Single; overload;').ImportName := 'MEAN$4';
+  S.AddDelphiFunction('function Mean(const Data: array of Single): Single; overload;').ImportName := 'Math.MEAN$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Mean(const Data: array of Double): Double; overload;').ImportName := 'MEAN$2';
+  S.AddDelphiFunction('function Mean(const Data: array of Double): Double; overload;').ImportName := 'Mean';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Mean(const Data: array of Extended): Extended; overload;').ImportName := 'MEAN$3';
+  S.AddDelphiFunction('function Mean(const Data: array of Extended): Extended; overload;').ImportName := 'Math.MEAN$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sum(const Data: array of Single): Single; overload;').ImportName := 'SUM$4';
+  S.AddDelphiFunction('function Sum(const Data: array of Single): Single; overload;').ImportName := 'Math.SUM$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sum(const Data: array of Double): Double; overload;').ImportName := 'SUM$2';
+  S.AddDelphiFunction('function Sum(const Data: array of Double): Double; overload;').ImportName := 'Sum';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sum(const Data: array of Extended): Extended; overload;').ImportName := 'SUM$3';
+  S.AddDelphiFunction('function Sum(const Data: array of Extended): Extended; overload;').ImportName := 'Math.SUM$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SumInt(const Data: array of Integer): Integer; overload;').ImportName := 'SUMINT$2';
+  S.AddDelphiFunction('function SumInt(const Data: array of Integer): Integer; overload;').ImportName := 'SumInt';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SumOfSquares(const Data: array of Single): Single; overload;').ImportName := 'SUMOFSQUARES$4';
+  S.AddDelphiFunction('function SumOfSquares(const Data: array of Single): Single; overload;').ImportName := 'Math.SUMOFSQUARES$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SumOfSquares(const Data: array of Double): Double; overload;').ImportName := 'SUMOFSQUARES$2';
+  S.AddDelphiFunction('function SumOfSquares(const Data: array of Double): Double; overload;').ImportName := 'SumOfSquares';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SumOfSquares(const Data: array of Extended): Extended; overload;').ImportName := 'SUMOFSQUARES$3';
+  S.AddDelphiFunction('function SumOfSquares(const Data: array of Extended): Extended; overload;').ImportName := 'Math.SUMOFSQUARES$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure SumsAndSquares(const Data: array of Single; var Sum: Extended; var SumOfSquares: Extended); overload;').ImportName := 'SUMSANDSQUARES$4';
+  S.AddDelphiFunction('procedure SumsAndSquares(const Data: array of Single; var Sum: Extended; var SumOfSquares: Extended); overload;').ImportName := 'Math.SUMSANDSQUARES$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure SumsAndSquares(const Data: array of Double; var Sum: Extended; var SumOfSquares: Extended); overload;').ImportName := 'SUMSANDSQUARES$2';
+  S.AddDelphiFunction('procedure SumsAndSquares(const Data: array of Double; var Sum: Extended; var SumOfSquares: Extended); overload;').ImportName := 'SumsAndSquares';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure SumsAndSquares(const Data: array of Extended; var Sum: Extended; var SumOfSquares: Extended); overload;').ImportName := 'SUMSANDSQUARES$3';
+  S.AddDelphiFunction('procedure SumsAndSquares(const Data: array of Extended; var Sum: Extended; var SumOfSquares: Extended); overload;').ImportName := 'Math.SUMSANDSQUARES$2';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.AddDelphiFunction('function MinValue(const Data: array of Single): Single; overload;').ImportName := 'MINVALUE$3';
+  S.AddDelphiFunction('function MinValue(const Data: array of Single): Single; overload;').ImportName := 'Math.MINVALUE$3';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function MinValue(const Data: array of Extended): Extended; overload;').ImportName := 'MINVALUE$2';
+  S.AddDelphiFunction('function MinValue(const Data: array of Extended): Extended; overload;').ImportName := 'Math.MINVALUE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Min(const A: UInt64; const B: UInt64): UInt64; overload;').ImportName := 'MIN$5';
+  S.AddDelphiFunction('function Min(const A: UInt64; const B: UInt64): UInt64; overload;').ImportName := 'Math.MIN$5';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.AddDelphiFunction('function MaxValue(const Data: array of Single): Single; overload;').ImportName := 'MAXVALUE$3';
+  S.AddDelphiFunction('function MaxValue(const Data: array of Single): Single; overload;').ImportName := 'Math.MAXVALUE$3';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function MaxValue(const Data: array of Extended): Extended; overload;').ImportName := 'MAXVALUE$2';
+  S.AddDelphiFunction('function MaxValue(const Data: array of Extended): Extended; overload;').ImportName := 'Math.MAXVALUE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Max(const A: UInt64; const B: UInt64): UInt64; overload;').ImportName := 'MAX$5';
+  S.AddDelphiFunction('function Max(const A: UInt64; const B: UInt64): UInt64; overload;').ImportName := 'Math.MAX$5';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function StdDev(const Data: array of Single): Single; overload;').ImportName := 'STDDEV$4';
+  S.AddDelphiFunction('function StdDev(const Data: array of Single): Single; overload;').ImportName := 'Math.STDDEV$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function StdDev(const Data: array of Double): Double; overload;').ImportName := 'STDDEV$2';
+  S.AddDelphiFunction('function StdDev(const Data: array of Double): Double; overload;').ImportName := 'StdDev';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function StdDev(const Data: array of Extended): Extended; overload;').ImportName := 'STDDEV$3';
+  S.AddDelphiFunction('function StdDev(const Data: array of Extended): Extended; overload;').ImportName := 'Math.STDDEV$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure MeanAndStdDev(const Data: array of Single; var Mean: Single; var StdDev: Single); overload;').ImportName := 'MEANANDSTDDEV$4';
+  S.AddDelphiFunction('procedure MeanAndStdDev(const Data: array of Single; var Mean: Single; var StdDev: Single); overload;').ImportName := 'Math.MEANANDSTDDEV$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure MeanAndStdDev(const Data: array of Double; var Mean: Double; var StdDev: Double); overload;').ImportName := 'MEANANDSTDDEV$2';
+  S.AddDelphiFunction('procedure MeanAndStdDev(const Data: array of Double; var Mean: Double; var StdDev: Double); overload;').ImportName := 'Math.MEANANDSTDDEV$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure MeanAndStdDev(const Data: array of Extended; var Mean: Extended; var StdDev: Extended); overload;').ImportName := 'MEANANDSTDDEV$3';
+  S.AddDelphiFunction('procedure MeanAndStdDev(const Data: array of Extended; var Mean: Extended; var StdDev: Extended); overload;').ImportName := 'MeanAndStdDev';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function PopnStdDev(const Data: array of Single): Single; overload;').ImportName := 'POPNSTDDEV$4';
+  S.AddDelphiFunction('function PopnStdDev(const Data: array of Single): Single; overload;').ImportName := 'Math.POPNSTDDEV$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function PopnStdDev(const Data: array of Double): Double; overload;').ImportName := 'POPNSTDDEV$2';
+  S.AddDelphiFunction('function PopnStdDev(const Data: array of Double): Double; overload;').ImportName := 'PopnStdDev';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function PopnStdDev(const Data: array of Extended): Extended; overload;').ImportName := 'POPNSTDDEV$3';
+  S.AddDelphiFunction('function PopnStdDev(const Data: array of Extended): Extended; overload;').ImportName := 'Math.POPNSTDDEV$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Variance(const Data: array of Single): Single; overload;').ImportName := 'VARIANCE$4';
+  S.AddDelphiFunction('function Variance(const Data: array of Single): Single; overload;').ImportName := 'Math.VARIANCE$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Variance(const Data: array of Double): Double; overload;').ImportName := 'VARIANCE$2';
+  S.AddDelphiFunction('function Variance(const Data: array of Double): Double; overload;').ImportName := 'Variance';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Variance(const Data: array of Extended): Extended; overload;').ImportName := 'VARIANCE$3';
+  S.AddDelphiFunction('function Variance(const Data: array of Extended): Extended; overload;').ImportName := 'Math.VARIANCE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function PopnVariance(const Data: array of Single): Single; overload;').ImportName := 'POPNVARIANCE$4';
+  S.AddDelphiFunction('function PopnVariance(const Data: array of Single): Single; overload;').ImportName := 'Math.POPNVARIANCE$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function PopnVariance(const Data: array of Double): Double; overload;').ImportName := 'POPNVARIANCE$2';
+  S.AddDelphiFunction('function PopnVariance(const Data: array of Double): Double; overload;').ImportName := 'PopnVariance';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function PopnVariance(const Data: array of Extended): Extended; overload;').ImportName := 'POPNVARIANCE$3';
+  S.AddDelphiFunction('function PopnVariance(const Data: array of Extended): Extended; overload;').ImportName := 'Math.POPNVARIANCE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function TotalVariance(const Data: array of Single): Single; overload;').ImportName := 'TOTALVARIANCE$4';
+  S.AddDelphiFunction('function TotalVariance(const Data: array of Single): Single; overload;').ImportName := 'Math.TOTALVARIANCE$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function TotalVariance(const Data: array of Double): Double; overload;').ImportName := 'TOTALVARIANCE$2';
+  S.AddDelphiFunction('function TotalVariance(const Data: array of Double): Double; overload;').ImportName := 'TotalVariance';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function TotalVariance(const Data: array of Extended): Extended; overload;').ImportName := 'TOTALVARIANCE$3';
+  S.AddDelphiFunction('function TotalVariance(const Data: array of Extended): Extended; overload;').ImportName := 'Math.TOTALVARIANCE$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Norm(const Data: array of Single): Single; overload;').ImportName := 'NORM$4';
+  S.AddDelphiFunction('function Norm(const Data: array of Single): Single; overload;').ImportName := 'Math.NORM$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Norm(const Data: array of Double): Double; overload;').ImportName := 'NORM$2';
+  S.AddDelphiFunction('function Norm(const Data: array of Double): Double; overload;').ImportName := 'Norm';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Norm(const Data: array of Extended): Extended; overload;').ImportName := 'NORM$3';
+  S.AddDelphiFunction('function Norm(const Data: array of Extended): Extended; overload;').ImportName := 'Math.NORM$2';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RandG(Mean: Single; StdDev: Single): Single; overload;').ImportName := 'RANDG$3';
+  S.AddDelphiFunction('function RandG(Mean: Single; StdDev: Single): Single; overload;').ImportName := 'Math.RANDG$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RandG(Mean: Double; StdDev: Double): Double; overload;').ImportName := 'RANDG$2';
+  S.AddDelphiFunction('function RandG(Mean: Double; StdDev: Double): Double; overload;').ImportName := 'Math.RANDG$2';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.AddDelphiFunction('function IsInfinite(const AValue: Single): Boolean; overload;').ImportName := 'ISINFINITE$3';
+  S.AddDelphiFunction('function IsInfinite(const AValue: Single): Boolean; overload;').ImportName := 'Math.ISINFINITE$3';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function IsInfinite(const AValue: Extended): Boolean; overload;').ImportName := 'ISINFINITE$2';
+  S.AddDelphiFunction('function IsInfinite(const AValue: Extended): Boolean; overload;').ImportName := 'Math.ISINFINITE$2';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.AddDelphiFunction('function Sign(const AValue: Single): TValueSign; overload;').ImportName := 'SIGN$5';
+  S.AddDelphiFunction('function Sign(const AValue: Single): TValueSign; overload;').ImportName := 'Math.SIGN$5';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function Sign(const AValue: Extended): TValueSign; overload;').ImportName := 'SIGN$4';
+  S.AddDelphiFunction('function Sign(const AValue: Extended): TValueSign; overload;').ImportName := 'Math.SIGN$4';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function CompareValue(const A: UInt64; const B: UInt64): TValueRelationship; overload;').ImportName := 'COMPAREVALUE$5';
+  S.AddDelphiFunction('function CompareValue(const A: UInt64; const B: UInt64): TValueRelationship; overload;').ImportName := 'Math.COMPAREVALUE$5';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: UInt64; const AFalse: UInt64 = 0): UInt64; overload;').ImportName := 'IFTHEN$6';
+  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: UInt64; const AFalse: UInt64 = 0): UInt64; overload;').ImportName := 'Math.IFTHEN$6';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Single; const AFalse: Single = 0.0): Single; overload;').ImportName := 'IFTHEN$5';
+  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Single; const AFalse: Single = 0.0): Single; overload;').ImportName := 'Math.IFTHEN$5';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Extended; const AFalse: Extended = 0.0): Extended; overload;').ImportName := 'IfThen';
+  S.AddDelphiFunction('function IfThen(AValue: Boolean; const ATrue: Extended; const AFalse: Extended = 0.0): Extended; overload;').ImportName := 'Math.IfThen';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.AddDelphiFunction('function FMod(const ANumerator: Single; const ADenominator: Single): Single; overload;').ImportName := 'FMOD$3';
+  S.AddDelphiFunction('function FMod(const ANumerator: Single; const ADenominator: Single): Single; overload;').ImportName := 'Math.FMOD$3';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.AddDelphiFunction('function FMod(const ANumerator: Double; const ADenominator: Double): Double; overload;').ImportName := 'FMOD$2';
+  S.AddDelphiFunction('function FMod(const ANumerator: Double; const ADenominator: Double): Double; overload;').ImportName := 'Math.FMOD$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddDelphiFunction('function FMod(const ANumerator: Extended; const ADenominator: Extended): Extended; overload;').ImportName := 'FMod';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of UInt64): UInt64; overload;').ImportName := 'RANDOMFROM$6';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of UInt64): UInt64; overload;').ImportName := 'Math.RANDOMFROM$6';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Single): Single; overload;').ImportName := 'RANDOMFROM$5';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Single): Single; overload;').ImportName := 'Math.RANDOMFROM$5';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Extended): Extended; overload;').ImportName := 'RANDOMFROM$4';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Extended): Extended; overload;').ImportName := 'Math.RANDOMFROM$4';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function InRange(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): Boolean; overload;').ImportName := 'INRANGE$6';
+  S.AddDelphiFunction('function InRange(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): Boolean; overload;').ImportName := 'Math.INRANGE$6';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function InRange(const AValue: Single; const AMin: Single; const AMax: Single): Boolean; overload;').ImportName := 'INRANGE$5';
+  S.AddDelphiFunction('function InRange(const AValue: Single; const AMin: Single; const AMax: Single): Boolean; overload;').ImportName := 'Math.INRANGE$5';
+  {$IFEND}
+end;
+
+procedure Register4(S: TPSPascalCompiler);
+begin
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function InRange(const AValue: Extended; const AMin: Extended; const AMax: Extended): Boolean; overload;').ImportName := 'Math.INRANGE$4';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function InRange(const AValue: Extended; const AMin: Extended; const AMax: Extended): Boolean; overload;').ImportName := 'INRANGE$4';
+  S.AddDelphiFunction('function EnsureRange(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): UInt64; overload;').ImportName := 'Math.ENSURERANGE$6';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function EnsureRange(const AValue: UInt64; const AMin: UInt64; const AMax: UInt64): UInt64; overload;').ImportName := 'ENSURERANGE$6';
+  S.AddDelphiFunction('function EnsureRange(const AValue: Single; const AMin: Single; const AMax: Single): Single; overload;').ImportName := 'Math.ENSURERANGE$5';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function EnsureRange(const AValue: Single; const AMin: Single; const AMax: Single): Single; overload;').ImportName := 'ENSURERANGE$5';
+  S.AddDelphiFunction('function EnsureRange(const AValue: Extended; const AMin: Extended; const AMax: Extended): Extended; overload;').ImportName := 'Math.ENSURERANGE$4';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function EnsureRange(const AValue: Extended; const AMin: Extended; const AMax: Extended): Extended; overload;').ImportName := 'ENSURERANGE$4';
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure DivMod(Dividend: UInt64; Divisor: UInt64; var Result: UInt64; var Remainder: UInt64); overload;').ImportName := 'DIVMOD$3';
+  S.AddDelphiFunction('procedure DivMod(Dividend: UInt64; Divisor: UInt64; var Result: UInt64; var Remainder: UInt64); overload;').ImportName := 'Math.DIVMOD$2';
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  S.AddDelphiFunction('function SimpleRoundTo(const AValue: Single; const ADigit: TRoundToRange = -2): Single; overload;').ImportName := 'SIMPLEROUNDTO$3';
+  S.AddDelphiFunction('function SimpleRoundTo(const AValue: Single; const ADigit: TRoundToRange = -2): Single; overload;').ImportName := 'Math.SIMPLEROUNDTO$3';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GetFPURoundMode: TFPURoundingMode;').ImportName := 'GETFPUROUNDMODE';
+  S.AddDelphiFunction('function GetFPURoundMode: TFPURoundingMode;').ImportName := 'Math.GETFPUROUNDMODE';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GetSSERoundMode: TSSERoundingMode;').ImportName := 'GETSSEROUNDMODE';
+  S.AddDelphiFunction('function GetSSERoundMode: TSSERoundingMode;').ImportName := 'Math.GETSSEROUNDMODE';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GetRoundMode: TRoundingMode; overload;').ImportName := 'GETROUNDMODE$2';
+  S.AddDelphiFunction('function GetRoundMode: TRoundingMode; overload;').ImportName := 'Math.GETROUNDMODE';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SetFPURoundMode(const RoundMode: TFPURoundingMode): TFPURoundingMode;').ImportName := 'SETFPUROUNDMODE';
+  S.AddDelphiFunction('function SetFPURoundMode(const RoundMode: TFPURoundingMode): TFPURoundingMode;').ImportName := 'Math.SETFPUROUNDMODE';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SetSSERoundMode(const RoundMode: TSSERoundingMode): TSSERoundingMode;').ImportName := 'SETSSEROUNDMODE';
+  S.AddDelphiFunction('function SetSSERoundMode(const RoundMode: TSSERoundingMode): TSSERoundingMode;').ImportName := 'Math.SETSSEROUNDMODE';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SetRoundMode(const RoundMode: TRoundingMode): TRoundingMode; overload;').ImportName := 'SETROUNDMODE$2';
+  S.AddDelphiFunction('function SetRoundMode(const RoundMode: TRoundingMode): TRoundingMode; overload;').ImportName := 'Math.SETROUNDMODE';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GetFPUExceptionMask: TFPUExceptionMask;').ImportName := 'GETFPUEXCEPTIONMASK';
+  S.AddDelphiFunction('function GetFPUExceptionMask: TFPUExceptionMask;').ImportName := 'Math.GETFPUEXCEPTIONMASK';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GetSSEExceptionMask: TSSEExceptionMask;').ImportName := 'GETSSEEXCEPTIONMASK';
+  S.AddDelphiFunction('function GetSSEExceptionMask: TSSEExceptionMask;').ImportName := 'Math.GETSSEEXCEPTIONMASK';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GetExceptionMask: TArithmeticExceptionMask; overload;').ImportName := 'GETEXCEPTIONMASK$2';
+  S.AddDelphiFunction('function GetExceptionMask: TArithmeticExceptionMask; overload;').ImportName := 'Math.GETEXCEPTIONMASK';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SetFPUExceptionMask(const Mask: TFPUExceptionMask): TFPUExceptionMask;').ImportName := 'SETFPUEXCEPTIONMASK';
+  S.AddDelphiFunction('function SetFPUExceptionMask(const Mask: TFPUExceptionMask): TFPUExceptionMask;').ImportName := 'Math.SETFPUEXCEPTIONMASK';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SetSSEExceptionMask(const Mask: TSSEExceptionMask): TSSEExceptionMask;').ImportName := 'SETSSEEXCEPTIONMASK';
+  S.AddDelphiFunction('function SetSSEExceptionMask(const Mask: TSSEExceptionMask): TSSEExceptionMask;').ImportName := 'Math.SETSSEEXCEPTIONMASK';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SetExceptionMask(const Mask: TArithmeticExceptionMask): TArithmeticExceptionMask; overload;').ImportName := 'SETEXCEPTIONMASK$2';
+  S.AddDelphiFunction('function SetExceptionMask(const Mask: TArithmeticExceptionMask): TArithmeticExceptionMask; overload;').ImportName := 'Math.SETEXCEPTIONMASK';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure ClearFPUExceptions(RaisePending: Boolean = True);').ImportName := 'CLEARFPUEXCEPTIONS';
+  S.AddDelphiFunction('procedure ClearFPUExceptions(RaisePending: Boolean = True);').ImportName := 'Math.CLEARFPUEXCEPTIONS';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('procedure ClearSSEExceptions(RaisePending: Boolean = True);').ImportName := 'CLEARSSEEXCEPTIONS';
+  S.AddDelphiFunction('procedure ClearSSEExceptions(RaisePending: Boolean = True);').ImportName := 'Math.CLEARSSEEXCEPTIONS';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function GetExceptions: TArithmeticExceptions;').ImportName := 'GETEXCEPTIONS';
+  S.AddDelphiFunction('procedure ClearExceptions(RaisePending: Boolean = True; ExceptionFlags: TArithmeticExceptions = []); overload;').ImportName := 'Math.CLEAREXCEPTIONS';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddDelphiFunction('function SetExceptions(const Exceptions: TArithmeticExceptions): TArithmeticExceptions;').ImportName := 'SETEXCEPTIONS';
+  S.AddDelphiFunction('function GetExceptions: TArithmeticExceptions;').ImportName := 'Math.GETEXCEPTIONS';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('seSSE', seSSE);
+  S.AddDelphiFunction('function SetExceptions(const Exceptions: TArithmeticExceptions): TArithmeticExceptions;').ImportName := 'Math.SETEXCEPTIONS';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('seSSE2', seSSE2);
+  S.AddDelphiFunction('procedure RaiseExceptions(const ExceptionFlags: TArithmeticExceptions = []);').ImportName := 'Math.RAISEEXCEPTIONS';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('seSSE3', seSSE3);
+  S.AddConstant('seSSE', Math.seSSE);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('seSSSE3', seSSSE3);
+  S.AddConstant('seSSE2', Math.seSSE2);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('seSSE41', seSSE41);
+  S.AddConstant('seSSE3', Math.seSSE3);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('seSSE42', seSSE42);
+  S.AddConstant('seSSSE3', Math.seSSSE3);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('sePOPCNT', sePOPCNT);
+  S.AddConstant('seSSE41', Math.seSSE41);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('seAESNI', seAESNI);
+  S.AddConstant('seSSE42', Math.seSSE42);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('sePCLMULQDQ', sePCLMULQDQ);
+  S.AddConstant('sePOPCNT', Math.sePOPCNT);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddConstant('seAESNI', Math.seAESNI);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddConstant('sePCLMULQDQ', Math.sePCLMULQDQ);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
-  S.AddConstant('MinSingleDenormal', MinSingleDenormal);
+  S.AddConstant('MinSingleDenormal', Math.MinSingleDenormal);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
-  S.AddConstant('MinDoubleDenormal', MinDoubleDenormal);
+  S.AddConstant('MinDoubleDenormal', Math.MinDoubleDenormal);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
-  S.AddConstant('MinExtended80', MinExtended80);
+  S.AddConstant('MinExtended80', Math.MinExtended80);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
-  S.AddConstant('MinExtended80Denormal', MinExtended80Denormal);
+  S.AddConstant('MinExtended80Denormal', Math.MinExtended80Denormal);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
-  S.AddConstant('MaxExtended80', MaxExtended80);
+  S.AddConstant('MaxExtended80', Math.MaxExtended80);
   {$IFEND}
   {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 32))))}
-  S.AddConstant('MinExtendedDenormal', MinExtendedDenormal);
+  S.AddConstant('MinExtendedDenormal', Math.MinExtendedDenormal);
   {$IFEND}
   {$IF (not defined(FPC) and (defined(CPUX64) and ((CompilerVersion >= 32))))}
-  S.AddConstant('MinExtendedDenormal', MinExtendedDenormal);
+  S.AddConstant('MinExtendedDenormal', Math.MinExtendedDenormal);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-  S.AddDelphiFunction('function Hypot(const X: Single; const Y: Single; const Z: Single): Single; overload;').ImportName := 'HYPOT$5';
+  S.AddDelphiFunction('function Hypot(const X: Single; const Y: Single; const Z: Single): Single; overload;').ImportName := 'Math.HYPOT$5';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
-  S.AddDelphiFunction('function Hypot(const X: Double; const Y: Double; const Z: Double): Double; overload;').ImportName := 'HYPOT$4';
+  S.AddDelphiFunction('function Hypot(const X: Double; const Y: Double; const Z: Double): Double; overload;').ImportName := 'Math.HYPOT$4';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
   S.AddDelphiFunction('function Hypot(const X: Extended; const Y: Extended; const Z: Extended): Extended; overload;').ImportName := 'Hypot_';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Min(const A: ShortInt; const B: ShortInt): ShortInt; overload;').ImportName := 'MIN$9';
+  S.AddDelphiFunction('function Min(const A: ShortInt; const B: ShortInt): ShortInt; overload;').ImportName := 'Math.MIN$9';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Min(const A: Byte; const B: Byte): Byte; overload;').ImportName := 'MIN$6';
+  S.AddDelphiFunction('function Min(const A: Byte; const B: Byte): Byte; overload;').ImportName := 'Math.MIN$6';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Min(const A: SmallInt; const B: SmallInt): SmallInt; overload;').ImportName := 'MIN$10';
+  S.AddDelphiFunction('function Min(const A: SmallInt; const B: SmallInt): SmallInt; overload;').ImportName := 'Math.MIN$10';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Min(const A: Word; const B: Word): Word; overload;').ImportName := 'MIN$11';
+  S.AddDelphiFunction('function Min(const A: Word; const B: Word): Word; overload;').ImportName := 'Math.MIN$11';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Min(const A: Cardinal; const B: Cardinal): Cardinal; overload;').ImportName := 'MIN$7';
+  S.AddDelphiFunction('function Min(const A: Cardinal; const B: Cardinal): Cardinal; overload;').ImportName := 'Math.MIN$7';
   {$IFEND}
   {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
-  S.AddDelphiFunction('function Min(const A: Currency; const B: Currency): Currency; overload;').ImportName := 'MIN$8';
+  S.AddDelphiFunction('function Min(const A: Currency; const B: Currency): Currency; overload;').ImportName := 'Math.MIN$8';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Max(const A: ShortInt; const B: ShortInt): ShortInt; overload;').ImportName := 'MAX$9';
+  S.AddDelphiFunction('function Max(const A: ShortInt; const B: ShortInt): ShortInt; overload;').ImportName := 'Math.MAX$9';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Max(const A: Byte; const B: Byte): Byte; overload;').ImportName := 'MAX$6';
+  S.AddDelphiFunction('function Max(const A: Byte; const B: Byte): Byte; overload;').ImportName := 'Math.MAX$6';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Max(const A: SmallInt; const B: SmallInt): SmallInt; overload;').ImportName := 'MAX$10';
+  S.AddDelphiFunction('function Max(const A: SmallInt; const B: SmallInt): SmallInt; overload;').ImportName := 'Math.MAX$10';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Max(const A: Word; const B: Word): Word; overload;').ImportName := 'MAX$11';
+  S.AddDelphiFunction('function Max(const A: Word; const B: Word): Word; overload;').ImportName := 'Math.MAX$11';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function Max(const A: Cardinal; const B: Cardinal): Cardinal; overload;').ImportName := 'MAX$7';
+  S.AddDelphiFunction('function Max(const A: Cardinal; const B: Cardinal): Cardinal; overload;').ImportName := 'Math.MAX$7';
   {$IFEND}
   {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 36))))}
-  S.AddDelphiFunction('function Max(const A: Currency; const B: Currency): Currency; overload;').ImportName := 'MAX$8';
+  S.AddDelphiFunction('function Max(const A: Currency; const B: Currency): Currency; overload;').ImportName := 'Math.MAX$8';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of ShortInt): ShortInt; overload;').ImportName := 'RANDOMFROM$10';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of ShortInt): ShortInt; overload;').ImportName := 'Math.RANDOMFROM$10';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of SmallInt): SmallInt; overload;').ImportName := 'RANDOMFROM$11';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of SmallInt): SmallInt; overload;').ImportName := 'Math.RANDOMFROM$11';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Byte): Byte; overload;').ImportName := 'RANDOMFROM$8';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Byte): Byte; overload;').ImportName := 'Math.RANDOMFROM$8';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Word): Word; overload;').ImportName := 'RANDOMFROM$12';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Word): Word; overload;').ImportName := 'Math.RANDOMFROM$12';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Cardinal): Cardinal; overload;').ImportName := 'RANDOMFROM$9';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Cardinal): Cardinal; overload;').ImportName := 'Math.RANDOMFROM$9';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
-  S.AddDelphiFunction('function RandomFrom(const AValues: array of Boolean): Boolean; overload;').ImportName := 'RANDOMFROM$7';
+  S.AddDelphiFunction('function RandomFrom(const AValues: array of Boolean): Boolean; overload;').ImportName := 'Math.RANDOMFROM$7';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddConstant('MinFloat', MinFloat);
+  S.AddConstant('MinFloat', Math.MinFloat);
   {$IFEND}
   {$IF (defined(FPC) and (defined(WIN64)))}
-  S.AddConstant('MinFloat', MinFloat);
+  S.AddConstant('MinFloat', Math.MinFloat);
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddConstant('MaxFloat', MaxFloat);
+  S.AddConstant('MaxFloat', Math.MaxFloat);
   {$IFEND}
   {$IF (defined(FPC) and (defined(WIN64)))}
-  S.AddConstant('MaxFloat', MaxFloat);
+  S.AddConstant('MaxFloat', Math.MaxFloat);
   {$IFEND}
   {$IFDEF FPC}
-  S.AddConstant('EqualsValue', EqualsValue);
+  S.AddConstant('EqualsValue', Math.EqualsValue);
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddConstant('LessThanValue', LessThanValue);
+  S.AddConstant('LessThanValue', Math.LessThanValue);
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddConstant('GreaterThanValue', GreaterThanValue);
+  S.AddConstant('GreaterThanValue', Math.GreaterThanValue);
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Min(a: Integer; b: Integer): Integer; overload;').ImportName := 'MIN$15';
+  S.AddDelphiFunction('function Min(a: Integer; b: Integer): Integer; overload;').ImportName := 'Math.MIN$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Max(a: Integer; b: Integer): Integer; overload;').ImportName := 'MAX$15';
+  S.AddDelphiFunction('function Max(a: Integer; b: Integer): Integer; overload;').ImportName := 'Math.MAX$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Min(a: Int64; b: Int64): Int64; overload;').ImportName := 'MIN$14';
+  S.AddDelphiFunction('function Min(a: Int64; b: Int64): Int64; overload;').ImportName := 'Min';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Max(a: Int64; b: Int64): Int64; overload;').ImportName := 'MAX$14';
+  S.AddDelphiFunction('function Max(a: Int64; b: Int64): Int64; overload;').ImportName := 'Max';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Min(a: QWord; b: QWord): QWord; overload;').ImportName := 'MIN$16';
+  S.AddDelphiFunction('function Min(a: QWord; b: QWord): QWord; overload;').ImportName := 'Math.MIN$4';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Max(a: QWord; b: QWord): QWord; overload;').ImportName := 'MAX$16';
+  S.AddDelphiFunction('function Max(a: QWord; b: QWord): QWord; overload;').ImportName := 'Math.MAX$4';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Min(a: Single; b: Single): Single; overload;').ImportName := 'MIN$17';
+  S.AddDelphiFunction('function Min(a: Single; b: Single): Single; overload;').ImportName := 'Math.MIN$5';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Max(a: Single; b: Single): Single; overload;').ImportName := 'MAX$17';
+  S.AddDelphiFunction('function Max(a: Single; b: Single): Single; overload;').ImportName := 'Math.MAX$5';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Min(a: Double; b: Double): Double; overload;').ImportName := 'MIN$12';
+  S.AddDelphiFunction('function Min(a: Double; b: Double): Double; overload;').ImportName := 'Math.MIN$2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Max(a: Double; b: Double): Double; overload;').ImportName := 'MAX$12';
+  S.AddDelphiFunction('function Max(a: Double; b: Double): Double; overload;').ImportName := 'Math.MAX$2';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function Min(a: Extended; b: Extended): Extended; overload;').ImportName := 'MIN$13';
+  S.AddDelphiFunction('function Min(a: Extended; b: Extended): Extended; overload;').ImportName := 'MinF';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function Max(a: Extended; b: Extended): Extended; overload;').ImportName := 'MAX$13';
+  S.AddDelphiFunction('function Max(a: Extended; b: Extended): Extended; overload;').ImportName := 'MaxF';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure DivMod(Dividend: LongInt; Divisor: Word; var Result: Word; var Remainder: Word); overload;').ImportName := 'DIVMOD$7';
+  S.AddDelphiFunction('procedure DivMod(Dividend: LongInt; Divisor: Word; var Result: Word; var Remainder: Word); overload;').ImportName := 'Math.DIVMOD$4';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure DivMod(Dividend: LongInt; Divisor: Word; var Result: SmallInt; var Remainder: SmallInt); overload;').ImportName := 'DIVMOD$6';
+  S.AddDelphiFunction('procedure DivMod(Dividend: LongInt; Divisor: Word; var Result: SmallInt; var Remainder: SmallInt); overload;').ImportName := 'Math.DIVMOD$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure DivMod(Dividend: DWord; Divisor: DWord; var Result: DWord; var Remainder: DWord); overload;').ImportName := 'DIVMOD$4';
+  S.AddDelphiFunction('procedure DivMod(Dividend: DWord; Divisor: DWord; var Result: DWord; var Remainder: DWord); overload;').ImportName := 'Math.DIVMOD';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure DivMod(Dividend: LongInt; Divisor: LongInt; var Result: LongInt; var Remainder: LongInt); overload;').ImportName := 'DIVMOD$5';
+  S.AddDelphiFunction('procedure DivMod(Dividend: LongInt; Divisor: LongInt; var Result: LongInt; var Remainder: LongInt); overload;').ImportName := 'Math.DIVMOD$2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function IsZero(const A: Single): Boolean; overload;').ImportName := 'ISZERO$6';
+  S.AddDelphiFunction('function IsZero(const A: Single): Boolean; overload;').ImportName := 'Math.ISZERO$6';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function IsZero(const A: Double): Boolean; overload;').ImportName := 'ISZERO$4';
+  S.AddDelphiFunction('function IsZero(const A: Double): Boolean; overload;').ImportName := 'Math.ISZERO$4';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function IsZero(const A: Extended): Boolean; overload;').ImportName := 'ISZERO$5';
+  S.AddDelphiFunction('function IsZero(const A: Extended): Boolean; overload;').ImportName := 'Math.ISZERO$5';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function SameValue(const A: Extended; const B: Extended): Boolean; overload;').ImportName := 'SAMEVALUE$4';
+  S.AddDelphiFunction('function SameValue(const A: Extended; const B: Extended): Boolean; overload;').ImportName := 'Math.SAMEVALUE$4';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SameValue(const A: Double; const B: Double): Boolean; overload;').ImportName := 'SAMEVALUE$3';
+  S.AddDelphiFunction('function SameValue(const A: Double; const B: Double): Boolean; overload;').ImportName := 'Math.SAMEVALUE$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SameValue(const A: Single; const B: Single): Boolean; overload;').ImportName := 'SAMEVALUE$5';
+  S.AddDelphiFunction('function SameValue(const A: Single; const B: Single): Boolean; overload;').ImportName := 'Math.SAMEVALUE$5';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function RoundTo(const AVAlue: Extended; const Digits: TRoundToRange): Extended; overload;').ImportName := 'ROUNDTO$3';
+  S.AddDelphiFunction('function RoundTo(const AVAlue: Extended; const Digits: TRoundToRange): Extended; overload;').ImportName := 'Math.ROUNDTO$2';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function RoundTo(const AValue: Single; const Digits: TRoundToRange): Single; overload;').ImportName := 'ROUNDTO$4';
+  S.AddDelphiFunction('function RoundTo(const AValue: Single; const Digits: TRoundToRange): Single; overload;').ImportName := 'Math.ROUNDTO$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function DegToRad(deg: float): float; overload;').ImportName := 'DEGTORAD$4';
+  S.AddDelphiFunction('function DegToRad(deg: float): float; overload;').ImportName := 'Math.DEGTORAD';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function RadToDeg(rad: float): float; overload;').ImportName := 'RADTODEG$4';
+  S.AddDelphiFunction('function RadToDeg(rad: float): float; overload;').ImportName := 'Math.RADTODEG';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function GradToRad(grad: float): float; overload;').ImportName := 'GRADTORAD$4';
+  S.AddDelphiFunction('function GradToRad(grad: float): float; overload;').ImportName := 'Math.GRADTORAD';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function RadToGrad(rad: float): float; overload;').ImportName := 'RADTOGRAD$4';
+  S.AddDelphiFunction('function RadToGrad(rad: float): float; overload;').ImportName := 'Math.RADTOGRAD';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function DegToGrad(deg: float): float; overload;').ImportName := 'DEGTOGRAD$4';
+  S.AddDelphiFunction('function DegToGrad(deg: float): float; overload;').ImportName := 'Math.DEGTOGRAD';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function GradToDeg(grad: float): float; overload;').ImportName := 'GRADTODEG$4';
+  S.AddDelphiFunction('function GradToDeg(grad: float): float; overload;').ImportName := 'Math.GRADTODEG';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function CycleToRad(cycle: float): float; overload;').ImportName := 'CYCLETORAD$4';
+  S.AddDelphiFunction('function CycleToRad(cycle: float): float; overload;').ImportName := 'Math.CYCLETORAD';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function RadToCycle(rad: float): float; overload;').ImportName := 'RADTOCYCLE$4';
+  S.AddDelphiFunction('function RadToCycle(rad: float): float; overload;').ImportName := 'Math.RADTOCYCLE';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function DegNormalize(deg: single): single; overload;').ImportName := 'DEGNORMALIZE$6';
+  S.AddDelphiFunction('function DegNormalize(deg: single): single; overload;').ImportName := 'Math.DEGNORMALIZE$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function DegNormalize(deg: double): double; overload;').ImportName := 'DEGNORMALIZE$4';
+  S.AddDelphiFunction('function DegNormalize(deg: double): double; overload;').ImportName := 'Math.DEGNORMALIZE$2';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function DegNormalize(deg: extended): extended; overload;').ImportName := 'DEGNORMALIZE$5';
+  S.AddDelphiFunction('function DegNormalize(deg: extended): extended; overload;').ImportName := 'DegNormalize';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Tan(x: float): float; overload;').ImportName := 'TAN$4';
+  S.AddDelphiFunction('function Tan(x: float): float; overload;').ImportName := 'Math.TAN';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Cotan(x: float): float; overload;').ImportName := 'COTAN$4';
+  S.AddDelphiFunction('function Cotan(x: float): float; overload;').ImportName := 'Math.COTAN';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Cot(x: float): float; overload;').ImportName := 'COT$4';
+  S.AddDelphiFunction('function Cot(x: float): float; overload;').ImportName := 'Math.COT';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure SinCos(theta: single; out sinus: single; out cosinus: single); overload;').ImportName := 'SINCOS$7';
+  S.AddDelphiFunction('procedure SinCos(theta: single; out sinus: single; out cosinus: single); overload;').ImportName := 'Math.SINCOS$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure SinCos(theta: double; out sinus: double; out cosinus: double); overload;').ImportName := 'SINCOS$5';
+  S.AddDelphiFunction('procedure SinCos(theta: double; out sinus: double; out cosinus: double); overload;').ImportName := 'Math.SINCOS$2';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('procedure SinCos(theta: extended; out sinus: extended; out cosinus: extended); overload;').ImportName := 'SINCOS$6';
+  S.AddDelphiFunction('procedure SinCos(theta: extended; out sinus: extended; out cosinus: extended); overload;').ImportName := 'SinCos';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Secant(x: float): float; overload;').ImportName := 'SECANT$4';
+  S.AddDelphiFunction('function Secant(x: float): float; overload;').ImportName := 'Math.SECANT';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Cosecant(x: float): float; overload;').ImportName := 'COSECANT$4';
+  S.AddDelphiFunction('function Cosecant(x: float): float; overload;').ImportName := 'Math.COSECANT';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Sec(x: float): float; overload;').ImportName := 'SEC$4';
+  S.AddDelphiFunction('function Sec(x: float): float; overload;').ImportName := 'Math.SEC';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Csc(x: float): float; overload;').ImportName := 'CSC$4';
+  S.AddDelphiFunction('function Csc(x: float): float; overload;').ImportName := 'Math.CSC';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArcCos(x: float): float; overload;').ImportName := 'ARCCOS$4';
+  S.AddDelphiFunction('function ArcCos(x: float): float; overload;').ImportName := 'Math.ARCCOS';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArcSin(x: float): float; overload;').ImportName := 'ARCSIN$4';
+  S.AddDelphiFunction('function ArcSin(x: float): float; overload;').ImportName := 'Math.ARCSIN';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArcTan2(y: float; x: float): float; overload;').ImportName := 'ARCTAN2$4';
+  S.AddDelphiFunction('function ArcTan2(y: float; x: float): float; overload;').ImportName := 'Math.ARCTAN2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function CosH(x: float): float; overload;').ImportName := 'COSH$4';
+  S.AddDelphiFunction('function CosH(x: float): float; overload;').ImportName := 'Math.COSH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SinH(x: float): float; overload;').ImportName := 'SINH$4';
+  S.AddDelphiFunction('function SinH(x: float): float; overload;').ImportName := 'Math.SINH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function TanH(x: float): float; overload;').ImportName := 'TANH$4';
+  S.AddDelphiFunction('function TanH(x: float): float; overload;').ImportName := 'Math.TANH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArcCosH(x: float): float; overload;').ImportName := 'ARCCOSH$4';
+  S.AddDelphiFunction('function ArcCosH(x: float): float; overload;').ImportName := 'Math.ARCCOSH';
+  {$ENDIF}
+end;
+
+procedure Register5(S: TPSPascalCompiler);
+begin
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function ArcSinH(x: float): float; overload;').ImportName := 'Math.ARCSINH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArcSinH(x: float): float; overload;').ImportName := 'ARCSINH$4';
+  S.AddDelphiFunction('function ArcTanH(x: float): float; overload;').ImportName := 'Math.ARCTANH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArcTanH(x: float): float; overload;').ImportName := 'ARCTANH$4';
+  S.AddDelphiFunction('function ArCosH(x: float): float;').ImportName := 'Math.ARCOSH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArCosH(x: float): float;').ImportName := 'ARCOSH';
+  S.AddDelphiFunction('function ArSinH(x: float): float;').ImportName := 'Math.ARSINH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArSinH(x: float): float;').ImportName := 'ARSINH';
+  S.AddDelphiFunction('function ArTanH(x: float): float;').ImportName := 'Math.ARTANH';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function ArTanH(x: float): float;').ImportName := 'ARTANH';
+  S.AddDelphiFunction('function Hypot(x: float; y: float): float; overload;').ImportName := 'Math.HYPOT';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Hypot(x: float; y: float): float; overload;').ImportName := 'HYPOT$6';
+  S.AddDelphiFunction('function Log10(x: float): float; overload;').ImportName := 'Math.LOG10';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Log10(x: float): float; overload;').ImportName := 'LOG10$4';
+  S.AddDelphiFunction('function Log2(x: float): float; overload;').ImportName := 'Math.LOG2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Log2(x: float): float; overload;').ImportName := 'LOG2$4';
+  S.AddDelphiFunction('function LogN(n: float; x: float): float; overload;').ImportName := 'Math.LOGN';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function LogN(n: float; x: float): float; overload;').ImportName := 'LOGN$4';
+  S.AddDelphiFunction('function LnXP1(x: float): float; overload;').ImportName := 'Math.LNXP1';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function LnXP1(x: float): float; overload;').ImportName := 'LNXP1$4';
+  S.AddDelphiFunction('function Power(base: float; exponent: float): float; overload;').ImportName := 'Math.POWER';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Power(base: float; exponent: float): float; overload;').ImportName := 'POWER$4';
+  S.AddDelphiFunction('function IntPower(base: float; const exponent: Integer): float; overload;').ImportName := 'Math.INTPOWER';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function IntPower(base: float; const exponent: Integer): float; overload;').ImportName := 'INTPOWER$5';
+  S.AddDelphiFunction('function Ceil(x: float): Integer; overload;').ImportName := 'Math.CEIL';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Ceil(x: float): Integer; overload;').ImportName := 'CEIL$4';
+  S.AddDelphiFunction('function Ceil64(x: float): Int64;').ImportName := 'Math.CEIL64';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Ceil64(x: float): Int64;').ImportName := 'CEIL64';
+  S.AddDelphiFunction('function Floor(x: float): Integer; overload;').ImportName := 'Math.FLOOR';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Floor(x: float): Integer; overload;').ImportName := 'FLOOR$4';
+  S.AddDelphiFunction('function Floor64(x: float): Int64;').ImportName := 'Math.FLOOR64';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Floor64(x: float): Int64;').ImportName := 'FLOOR64';
+  S.AddDelphiFunction('procedure Frexp(X: float; var Mantissa: float; var Exponent: integer); overload;').ImportName := 'Math.FREXP';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure Frexp(X: float; var Mantissa: float; var Exponent: integer); overload;').ImportName := 'FREXP$5';
+  S.AddDelphiFunction('function Ldexp(x: float; const p: Integer): float; overload;').ImportName := 'Math.LDEXP';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Ldexp(x: float; const p: Integer): float; overload;').ImportName := 'LDEXP$5';
+  S.AddDelphiFunction('function Mean(const data: array of Single): float; overload;').ImportName := 'Math.MEAN$5';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Mean(const data: array of Single): float; overload;').ImportName := 'MEAN$9';
+  S.AddDelphiFunction('function Sum(const data: array of Single): float; overload;').ImportName := 'Math.SUM$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Sum(const data: array of Single): float; overload;').ImportName := 'SUM$7';
+  S.AddDelphiFunction('function Mean(const data: array of double): float; overload;').ImportName := 'Mean';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Mean(const data: array of double): float; overload;').ImportName := 'MEAN$5';
-  {$ENDIF}
-  {$IFDEF FPC}
-  S.AddDelphiFunction('function Sum(const data: array of double): float; overload;').ImportName := 'SUM$5';
+  S.AddDelphiFunction('function Sum(const data: array of double): float; overload;').ImportName := 'Sum';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function Mean(const data: array of Extended): float; overload;').ImportName := 'MEAN$6';
+  S.AddDelphiFunction('function Mean(const data: array of Extended): float; overload;').ImportName := 'Math.MEAN$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function Sum(const data: array of Extended): float; overload;').ImportName := 'SUM$6';
+  S.AddDelphiFunction('function Sum(const data: array of Extended): float; overload;').ImportName := 'Math.SUM$2';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SumInt(const data: array of Int64): Int64; overload;').ImportName := 'SUMINT$3';
+  S.AddDelphiFunction('function SumInt(const data: array of Int64): Int64; overload;').ImportName := 'Math.SUMINT$2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Mean(const data: array of Int64): Float; overload;').ImportName := 'MEAN$7';
+  S.AddDelphiFunction('function Mean(const data: array of Int64): Float; overload;').ImportName := 'Math.MEAN$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SumInt(const data: array of Integer): Int64; overload;').ImportName := 'SUMINT$4';
+  S.AddDelphiFunction('function SumInt(const data: array of Integer): Int64; overload;').ImportName := 'SumInt';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Mean(const data: array of Integer): Float; overload;').ImportName := 'MEAN$8';
+  S.AddDelphiFunction('function Mean(const data: array of Integer): Float; overload;').ImportName := 'Math.MEAN$4';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SumOfSquares(const data: array of Single): float; overload;').ImportName := 'SUMOFSQUARES$7';
+  S.AddDelphiFunction('function SumOfSquares(const data: array of Single): float; overload;').ImportName := 'Math.SUMOFSQUARES$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure SumsAndSquares(const data: array of Single; var sum: float; var sumofsquares: float); overload;').ImportName := 'SUMSANDSQUARES$7';
+  S.AddDelphiFunction('procedure SumsAndSquares(const data: array of Single; var sum: float; var sumofsquares: float); overload;').ImportName := 'Math.SUMSANDSQUARES$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function SumOfSquares(const data: array of double): float; overload;').ImportName := 'SUMOFSQUARES$5';
+  S.AddDelphiFunction('function SumOfSquares(const data: array of double): float; overload;').ImportName := 'SumOfSquares';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure SumsAndSquares(const data: array of Double; var sum: float; var sumofsquares: float); overload;').ImportName := 'SUMSANDSQUARES$5';
+  S.AddDelphiFunction('procedure SumsAndSquares(const data: array of Double; var sum: float; var sumofsquares: float); overload;').ImportName := 'Math.SUMSANDSQUARES';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function SumOfSquares(const data: array of Extended): float; overload;').ImportName := 'SUMOFSQUARES$6';
+  S.AddDelphiFunction('function SumOfSquares(const data: array of Extended): float; overload;').ImportName := 'Math.SUMOFSQUARES$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('procedure SumsAndSquares(const data: array of Extended; var sum: float; var sumofsquares: float); overload;').ImportName := 'SUMSANDSQUARES$6';
+  S.AddDelphiFunction('procedure SumsAndSquares(const data: array of Extended; var sum: float; var sumofsquares: float); overload;').ImportName := 'Math.SUMSANDSQUARES$2';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function MinValue(const data: array of integer): Integer; overload;').ImportName := 'MINVALUE$4';
+  S.AddDelphiFunction('function MinValue(const data: array of integer): Integer; overload;').ImportName := 'Math.MINVALUE$4';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function MaxValue(const data: array of integer): Integer; overload;').ImportName := 'MAXVALUE$4';
+  S.AddDelphiFunction('function MaxValue(const data: array of integer): Integer; overload;').ImportName := 'Math.MAXVALUE$4';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function RandG(mean: float; stddev: float): float; overload;').ImportName := 'RANDG$4';
+  S.AddDelphiFunction('function RandG(mean: float; stddev: float): float; overload;').ImportName := 'Math.RANDG';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function RandomRange(const aFrom: Int64; const aTo: Int64): Int64; overload;').ImportName := 'RANDOMRANGE$2';
+  S.AddDelphiFunction('function RandomRange(const aFrom: Int64; const aTo: Int64): Int64; overload;').ImportName := 'Math.RANDOMRANGE$2';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function StdDev(const data: array of Single): float; overload;').ImportName := 'STDDEV$7';
+  S.AddDelphiFunction('function StdDev(const data: array of Single): float; overload;').ImportName := 'Math.STDDEV$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure MeanAndStdDev(const data: array of Single; var mean: float; var stddev: float); overload;').ImportName := 'MEANANDSTDDEV$7';
+  S.AddDelphiFunction('procedure MeanAndStdDev(const data: array of Single; var mean: float; var stddev: float); overload;').ImportName := 'Math.MEANANDSTDDEV$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Variance(const data: array of Single): float; overload;').ImportName := 'VARIANCE$7';
+  S.AddDelphiFunction('function Variance(const data: array of Single): float; overload;').ImportName := 'Math.VARIANCE$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function TotalVariance(const data: array of Single): float; overload;').ImportName := 'TOTALVARIANCE$7';
+  S.AddDelphiFunction('function TotalVariance(const data: array of Single): float; overload;').ImportName := 'Math.TOTALVARIANCE$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function PopnStdDev(const data: array of Single): float; overload;').ImportName := 'POPNSTDDEV$7';
+  S.AddDelphiFunction('function PopnStdDev(const data: array of Single): float; overload;').ImportName := 'Math.POPNSTDDEV$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function PopnVariance(const data: array of Single): float; overload;').ImportName := 'POPNVARIANCE$7';
+  S.AddDelphiFunction('function PopnVariance(const data: array of Single): float; overload;').ImportName := 'Math.POPNVARIANCE$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure MomentSkewKurtosis(const data: array of Single; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float); overload;').ImportName := 'MOMENTSKEWKURTOSIS$4';
+  S.AddDelphiFunction('procedure MomentSkewKurtosis(const data: array of Single; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float); overload;').ImportName := 'Math.MOMENTSKEWKURTOSIS$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Norm(const data: array of Single): float; overload;').ImportName := 'NORM$7';
+  S.AddDelphiFunction('function Norm(const data: array of Single): float; overload;').ImportName := 'Math.NORM$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function StdDev(const data: array of Double): float; overload;').ImportName := 'STDDEV$5';
+  S.AddDelphiFunction('function StdDev(const data: array of Double): float; overload;').ImportName := 'StdDev';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure MeanAndStdDev(const data: array of Double; var mean: float; var stddev: float); overload;').ImportName := 'MEANANDSTDDEV$5';
+  S.AddDelphiFunction('procedure MeanAndStdDev(const data: array of Double; var mean: float; var stddev: float); overload;').ImportName := 'Math.MEANANDSTDDEV';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Variance(const data: array of Double): float; overload;').ImportName := 'VARIANCE$5';
+  S.AddDelphiFunction('function Variance(const data: array of Double): float; overload;').ImportName := 'Variance';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function TotalVariance(const data: array of Double): float; overload;').ImportName := 'TOTALVARIANCE$5';
+  S.AddDelphiFunction('function TotalVariance(const data: array of Double): float; overload;').ImportName := 'TotalVariance';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function PopnStdDev(const data: array of Double): float; overload;').ImportName := 'POPNSTDDEV$5';
+  S.AddDelphiFunction('function PopnStdDev(const data: array of Double): float; overload;').ImportName := 'PopnStdDev';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function PopnVariance(const data: array of Double): float; overload;').ImportName := 'POPNVARIANCE$5';
+  S.AddDelphiFunction('function PopnVariance(const data: array of Double): float; overload;').ImportName := 'PopnVariance';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('procedure MomentSkewKurtosis(const data: array of Double; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float); overload;').ImportName := 'MOMENTSKEWKURTOSIS$2';
+  S.AddDelphiFunction('procedure MomentSkewKurtosis(const data: array of Double; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float); overload;').ImportName := 'Math.MOMENTSKEWKURTOSIS';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Norm(const data: array of double): float; overload;').ImportName := 'NORM$5';
+  S.AddDelphiFunction('function Norm(const data: array of double): float; overload;').ImportName := 'Norm';
   {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function StdDev(const data: array of Extended): float; overload;').ImportName := 'STDDEV$6';
+  S.AddDelphiFunction('function StdDev(const data: array of Extended): float; overload;').ImportName := 'Math.STDDEV$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('procedure MeanAndStdDev(const data: array of Extended; var mean: float; var stddev: float); overload;').ImportName := 'MEANANDSTDDEV$6';
+  S.AddDelphiFunction('procedure MeanAndStdDev(const data: array of Extended; var mean: float; var stddev: float); overload;').ImportName := 'Math.MEANANDSTDDEV$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function Variance(const data: array of Extended): float; overload;').ImportName := 'VARIANCE$6';
+  S.AddDelphiFunction('function Variance(const data: array of Extended): float; overload;').ImportName := 'Math.VARIANCE$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function TotalVariance(const data: array of Extended): float; overload;').ImportName := 'TOTALVARIANCE$6';
+  S.AddDelphiFunction('function TotalVariance(const data: array of Extended): float; overload;').ImportName := 'Math.TOTALVARIANCE$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function PopnStdDev(const data: array of Extended): float; overload;').ImportName := 'POPNSTDDEV$6';
+  S.AddDelphiFunction('function PopnStdDev(const data: array of Extended): float; overload;').ImportName := 'Math.POPNSTDDEV$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function PopnVariance(const data: array of Extended): float; overload;').ImportName := 'POPNVARIANCE$6';
+  S.AddDelphiFunction('function PopnVariance(const data: array of Extended): float; overload;').ImportName := 'Math.POPNVARIANCE$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('procedure MomentSkewKurtosis(const data: array of Extended; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float); overload;').ImportName := 'MOMENTSKEWKURTOSIS$3';
+  S.AddDelphiFunction('procedure MomentSkewKurtosis(const data: array of Extended; out m1: float; out m2: float; out m3: float; out m4: float; out skew: float; out kurtosis: float); overload;').ImportName := 'Math.MOMENTSKEWKURTOSIS$2';
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN32)))}
-  S.AddDelphiFunction('function Norm(const data: array of Extended): float; overload;').ImportName := 'NORM$6';
+  S.AddDelphiFunction('function Norm(const data: array of Extended): float; overload;').ImportName := 'Math.NORM$2';
   {$IFEND}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function FutureValue(ARate: Float; NPeriods: Integer; APayment: Float; APresentValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'FUTUREVALUE$2';
+  S.AddDelphiFunction('function FutureValue(ARate: Float; NPeriods: Integer; APayment: Float; APresentValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'Math.FUTUREVALUE';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function InterestRate(NPeriods: Integer; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'INTERESTRATE$2';
+  S.AddDelphiFunction('function InterestRate(NPeriods: Integer; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'Math.INTERESTRATE';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function NumberOfPeriods(ARate: Float; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'NUMBEROFPERIODS$2';
+  S.AddDelphiFunction('function NumberOfPeriods(ARate: Float; APayment: Float; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'Math.NUMBEROFPERIODS';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function Payment(ARate: Float; NPeriods: Integer; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'PAYMENT$2';
+  S.AddDelphiFunction('function Payment(ARate: Float; NPeriods: Integer; APresentValue: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'Math.PAYMENT';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function PresentValue(ARate: Float; NPeriods: Integer; APayment: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'PRESENTVALUE$2';
+  S.AddDelphiFunction('function PresentValue(ARate: Float; NPeriods: Integer; APayment: Float; AFutureValue: Float; APaymentTime: TPaymentTime): Float; overload;').ImportName := 'Math.PRESENTVALUE';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function CompareValue(const A: QWord; const B: QWord): TValueRelationship; overload;').ImportName := 'COMPAREVALUE$6';
+  S.AddDelphiFunction('function CompareValue(const A: QWord; const B: QWord): TValueRelationship; overload;').ImportName := 'Math.COMPAREVALUE$5';
   {$ENDIF}
+end;
+
+procedure RegisterMathLibrary_C(S: TPSPascalCompiler);
+begin
+  if S.GetConstant('!LIB_MATH') <> nil then
+    Exit;
+  S.AddConstant('!LIB_MATH', 1);
+  Register1(S);
+  Register2(S);
+  Register3(S);
+  Register4(S);
+  Register5(S);
 end;
 
 end.

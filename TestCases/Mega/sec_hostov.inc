@@ -39,6 +39,12 @@ function HO_AR_E(const a: array of Extended): string; begin Result := 'E' + IntT
 function HO_AR_S(const a: array of string): string; begin Result := 'S' + IntToStr(Length(a)); end;
 function HO_AF_F(const a: array of Single): string; begin Result := 'F'; end;
 function HO_AF_D(const a: array of Double): string; begin Result := 'D'; end;
+{$IF defined(UNICODE) or defined(FPC)}
+{ strings: a character or string of its own width first, a UnicodeString before a WideString }
+function HO_ST_A(const s: AnsiString): string; begin Result := 'A'; end;
+function HO_ST_U(const s: UnicodeString): string; begin Result := 'U'; end;
+function HO_ST_W(const s: WideString): string; begin Result := 'W'; end;
+{$IFEND}
 
 { a host class with overloaded methods and constructors, and a descendant that adds one }
 type
@@ -123,6 +129,15 @@ begin
   Sender.AddDelphiFunction('function HOAR(const a: array of string): string; overload').ImportName := 'HO_AR_S';
   Sender.AddDelphiFunction('function HOAF(const a: array of Single): string; overload').ImportName := 'HO_AF_F';
   Sender.AddDelphiFunction('function HOAF(const a: array of Double): string; overload').ImportName := 'HO_AF_D';
+  {$IF defined(UNICODE) or defined(FPC)}
+  Sender.AddDelphiFunction('function HOST(const s: AnsiString): string; overload').ImportName := 'HO_ST_A';
+  Sender.AddDelphiFunction('function HOST(const s: UnicodeString): string; overload').ImportName := 'HO_ST_U';
+  Sender.AddDelphiFunction('function HOST(const s: WideString): string; overload').ImportName := 'HO_ST_W';
+  Sender.AddDelphiFunction('function HOSQ(const s: AnsiString): string; overload').ImportName := 'HO_ST_A';
+  Sender.AddDelphiFunction('function HOSQ(const s: UnicodeString): string; overload').ImportName := 'HO_ST_U';
+  Sender.AddDelphiFunction('function HOSR(const s: AnsiString): string; overload').ImportName := 'HO_ST_A';
+  Sender.AddDelphiFunction('function HOSR(const s: WideString): string; overload').ImportName := 'HO_ST_W';
+  {$IFEND}
 end;
 
 procedure HO_Exec(Exec: TPSExec);
@@ -178,6 +193,11 @@ begin
   Exec.RegisterDelphiFunction(@HO_AR_S, 'HO_AR_S', cdRegister);
   Exec.RegisterDelphiFunction(@HO_AF_F, 'HO_AF_F', cdRegister);
   Exec.RegisterDelphiFunction(@HO_AF_D, 'HO_AF_D', cdRegister);
+  {$IF defined(UNICODE) or defined(FPC)}
+  Exec.RegisterDelphiFunction(@HO_ST_A, 'HO_ST_A', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_ST_U, 'HO_ST_U', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_ST_W, 'HO_ST_W', cdRegister);
+  {$IFEND}
 end;
 
 procedure Sec_hostov;
@@ -218,6 +238,22 @@ begin
     'RS(HOAR(de)); RS(HOAR(ds)); RS(HOAR(sd)); end.', 'I0,D2,E0,S0,D2');
   T('overload: open arrays of constructors', 'begin RS(HOAR([1, 2])); RS(HOAR([1.5])); RS(HOAR([''a'', ''b'', ''c''])); ' +
     'RS(HOAR([1, 2.5])); RS(HOAF([1.5])); RS(HOAF([1])); end.', 'I2,E1,S3,E2,D,F');
+  {$IF defined(UNICODE) or defined(FPC)}
+  { strings, as Delphi 13.2 and FPC choose (measured): a character or string of one byte into the AnsiString,
+    one of two bytes into the UnicodeString, then the WideString; a literal is the compiler's own Char and string }
+  { where Free Pascal's WideString is its UnicodeString (Linux) the two forms are one: there a call is ambiguous }
+  {$IFNDEF FPC_WIDESTRING_EQUAL_UNICODESTRING}
+  T('overload: strings', 'var ac: AnsiChar; wc: WideChar; c: Char; a: AnsiString; u: UnicodeString; w: WideString; ' +
+    'begin ac := ''a''; wc := ''a''; c := ''a''; RS(HOST(ac)); RS(HOST(wc)); RS(HOST(c)); RS(HOST(a)); RS(HOST(u)); ' +
+    'RS(HOST(w)); RS(HOST(''a'')); RS(HOST(''abc'')); end.', {$IFDEF UNICODE}'A,U,U,A,U,W,U,U'{$ELSE}'A,U,A,A,U,W,A,A'{$ENDIF});
+  {$ENDIF}
+  T('overload: strings, Ansi or Unicode', 'var ac: AnsiChar; wc: WideChar; c: Char; w: WideString; ' +
+    'begin ac := ''a''; wc := ''a''; c := ''a''; RS(HOSQ(ac)); RS(HOSQ(wc)); RS(HOSQ(c)); RS(HOSQ(w)); ' +
+    'RS(HOSQ(''a'')); RS(HOSQ(''abc'')); end.', {$IFDEF UNICODE}'A,U,U,U,U,U'{$ELSE}'A,U,A,U,A,A'{$ENDIF});
+  T('overload: strings, Ansi or Wide', 'var ac: AnsiChar; wc: WideChar; c: Char; u: UnicodeString; ' +
+    'begin ac := ''a''; wc := ''a''; c := ''a''; RS(HOSR(ac)); RS(HOSR(wc)); RS(HOSR(c)); RS(HOSR(u)); ' +
+    'RS(HOSR(''a'')); RS(HOSR(''abc'')); end.', {$IFDEF UNICODE}'A,W,W,W,W,W'{$ELSE}'A,W,A,W,A,A'{$ENDIF});
+  {$IFEND}
   { default values in a host's declaration }
   T('default: left out', 'begin RS(HODEF(1)); RS(HODEF(2, ''y'')); end.', '1x,2y');
   T('default: all left out', 'begin RS(HODEFR); RS(HODEFR(2.5)); RS(HODEFR(3, 4)); end.', '15/2,25/2,30/4');

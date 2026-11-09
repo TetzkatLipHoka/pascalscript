@@ -20,12 +20,10 @@ TESTS = [
     S('const record of 4 bytes', 'r.a := 7; RI(LibRec4(r));', 'var r: TLibRec4;', want='7'),
     S('const record of 8 bytes', 'r.a := 6; r.b := 7; RI(LibRec8(r));', 'var r: TLibRec8;', want='7'),
     S('const record of 16 bytes', 'r.a := 6; r.d := 7; RI(LibRec16(r));', 'var r: TLibRec16;', want='7'),
-    # the same name in two libraries: a script has no overloads, one of them is gone without a word
-    N('IfThen of Math beside StrUtils', 'x := 1.5; y := 2.5; RF(IfThen(True, x, y));', 'var x, y: Extended;',
-      known='BUG: IfThen is registered by uPSC_Math and uPSC_StrUtils, the compiler finds only the later one, Math\'s cannot be called beside StrUtils'),
+    # the same name in two libraries: overloads of each other, as in Delphi with both units used
+    N('IfThen of Math beside StrUtils', 'x := 1.5; y := 2.5; RF(IfThen(True, x, y));', 'var x, y: Extended;'),
     N('IfThen of StrUtils beside Math', "RS(IfThen(True, 'a', 'b'));"),
-    N('RandomFrom of Math beside StrUtils', 'SetLength(a, 1); a[0] := 1.5; RF(RandomFrom(a));', 'var a: TLibFloats;',
-      known='BUG: RandomFrom is registered by uPSC_Math and uPSC_StrUtils, the compiler finds only the later one, Math\'s cannot be called beside StrUtils'),
+    N('RandomFrom of Math beside StrUtils', 'SetLength(a, 1); a[0] := 1.5; RF(RandomFrom(a));', 'var a: TLibFloats;'),
     N('RandomFrom of StrUtils beside Math', "SetLength(a, 1); a[0] := 'x'; RS(RandomFrom(a));", 'var a: array of string;'),
 ]
 

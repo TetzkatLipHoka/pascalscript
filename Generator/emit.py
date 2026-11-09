@@ -37,45 +37,249 @@ PS_TYPES = {x.upper() for x in '''Byte UCHAR Boolean LongBool WordBool ByteBool 
 FIXES = {
     ('Math', 'LNXP1', ('single',)): (
         'not defined(FPC) and defined(CPUX86)', 'var E: Extended; begin E := X; Result := LnXP1(E); end;',
-        'Delphi Win32 reads the exponent of a Single at X+8, past the value, as its Extended form does'),
+        'Delphi Win32 reads the exponent of a Single at X+8, past the value, as its Extended form does: there a '
+        'bridge to the Extended form'),
     ('Math', 'LNXP1', ('double',)): (
         'not defined(FPC) and defined(CPUX86)', 'var E: Extended; begin E := X; Result := LnXP1(E); end;',
-        'Delphi Win32 reads the exponent of a Double at X+8, past the value, as its Extended form does'),
+        'Delphi Win32 reads the exponent of a Double at X+8, past the value, as its Extended form does: there a '
+        'bridge to the Extended form'),
+    # Delphi 7 and 2009 count the time of a day before 30 December 1899 backwards (noon of the 29th is -1.5):
+    # these count it forwards, as Delphi does from 10 on
+    ('DateUtils', 'DATETIMETOUNIX', ('tdatetime',)): (
+        None, 'var lDays: Double; begin if AValue < 0 then lDays := Int(AValue) - Frac(AValue) else lDays := AValue; '
+              'Result := Round((lDays - 25569) * 86400); end;',
+        'a time of day before 1899-12-30 counts backwards in this RTL (noon of the 29th is -1.5): forwards here, '
+        'as from Delphi 10 on'),
+    ('DateUtils', 'UNIXTODATETIME', ('int64',)): (
+        None, 'var lDays, lDay: Double; begin lDays := AValue / 86400 + 25569; if lDays < 0 then begin '
+              'lDay := Int(lDays); if lDay <> lDays then lDay := lDay - 1; Result := lDay - (lDays - lDay); end '
+              'else Result := lDays; end;',
+        'a time of day before 1899-12-30 counts backwards in this RTL (noon of the 29th is -1.5): forwards here, '
+        'as from Delphi 10 on'),
 }
+
+# the types of a typed constant that is imported as its value
+SIMPLE_TYPED = {'TDATETIME', 'INTEGER', 'CARDINAL', 'DOUBLE', 'EXTENDED', 'SINGLE', 'BYTE', 'WORD', 'INT64', 'CURRENCY'}
 
 # types a compiler knows without declaring them, and what PascalScript calls them
 INTRINSIC = {'QWORD': 'UInt64'}
 
 
 class Lib:
-    """a function library: one Delphi unit, its two import units and their entry points"""
+    """a function library: Delphi units or a part of one (parts: [(unit, which of its declarations)], the first
+    unit names it), its two import units and their entry points"""
 
-    def __init__(self, unit, cfile, rfile, centry, rentry, uses):
+    def __init__(self, unit, cfile, rfile, centry, rentry, uses, parts=None):
         self.unit, self.cfile, self.rfile, self.centry, self.rentry, self.uses = unit, cfile, rfile, centry, rentry, uses
+        self.parts = parts or [(unit, None)]
+
+
+DATE_TYPES = re.compile(r'(?i)\b(TDateTime|TDate|TTime|TTimeStamp|TSystemTime)\b')
+
+
+def date_part(g):
+    """a declaration of SysUtils that belongs to the date and time library, as the hand-written units split them:
+    a routine uPSC_dateutils had, or one neither it nor uPSC_SysUtils had with a date or a time in its signature;
+    a constant uPSC_dateutils had. Types come where a declaration needs them."""
+    if g.key[0] == 'R':
+        if g.key[1] in legacy_names('uPSC_dateutils.pas'):
+            return True
+        if g.key[1] in legacy_names('uPSC_SysUtils.pas'):
+            return False
+        for t, sset, d in g.variants:
+            if DATE_TYPES.search(' '.join(x for x in [p.type for p in d.params] + [d.result] if isinstance(x, str))):
+                return True
+        return False
+    if g.key[0] == 'C':
+        return g.key[1] in legacy.load_consts('uPSC_dateutils.pas')
+    return False
 
 
 LIBS = {
     'Math': Lib('Math', 'uPSC_Math', 'uPSR_Math', 'RegisterMathLibrary_C', 'RegisterMathLibrary_R', ['Math']),
+    'StrUtils': Lib('StrUtils', 'uPSC_StrUtils', 'uPSR_StrUtils', 'RegisterStrUtilsLibrary_C',
+                    'RegisterStrUtilsLibrary_R', ['StrUtils']),
+    # SysUtils without its date and time
+    'SysUtils': Lib('SysUtils', 'uPSC_SysUtils', 'uPSR_SysUtils', 'RegisterSysUtilsLibrary_C',
+                    'RegisterSysUtilsLibrary_R', ['SysUtils'], parts=[('SysUtils', lambda g: not date_part(g))]),
+    # the date and time library: DateUtils and the date and time of SysUtils, as the hand-written unit had them
+    'DateUtils': Lib('DateUtils', 'uPSC_dateutils', 'uPSR_dateutils', 'RegisterDateTimeLibrary_C',
+                     'RegisterDateTimeLibrary_R', ['SysUtils', 'DateUtils'],
+                     parts=[('DateUtils', None), ('SysUtils', date_part)]),
 }
 
+
+for _k, _l in LIBS.items():
+    _l.name = _k
 
 # ------------------------------------------------------------------ the model of all target units
 
 
+_LEGACY = None
+_NAMES = {}
+_LEGACY_NAMES = {}
+
+
+def legacy_names(fn):
+    """the upper-case script names of the routines of hand-written compile side fn"""
+    if fn not in _LEGACY_NAMES:
+        _LEGACY_NAMES[fn] = {r[0].upper() for r in legacy.load(fn)}
+    return _LEGACY_NAMES[fn]
+
+
+def lib_routines(name):
+    """the upper-case names of the routines library name declares (its model's, before acceptance)"""
+    if name not in _NAMES:
+        _NAMES[name] = {g.key[1] for g in Emitter(LIBS[name]).groups if g.key[0] == 'R'}
+    return _NAMES[name]
+
+
+def legacy_owners():
+    """upper-case run time name -> the hand-written compile sides that bound a routine under it"""
+    global _LEGACY
+    if _LEGACY is None:
+        _LEGACY = {}
+        for fn in legacy.FILES:
+            for sname, imp, types in legacy.load(fn):
+                _LEGACY.setdefault(imp.upper(), set()).add(fn)
+    return _LEGACY
+
+
+# where the RTL is not Unicode (Delphi 7, FPC) Char, string and PChar are the Ansi ones, in the script too; the
+# acceptance host is Delphi 13.2, so what it checks for those spaces is spelt so
+_ANSI = {'char': 'AnsiChar', 'string': 'AnsiString', 'pchar': 'PAnsiChar'}
+
+
+def ansi(text):
+    return re.sub(r'(?i)\b(Char|string|PChar)\b', lambda m: _ANSI[m.group(1).lower()], text)
+
+
+def unicode_in(sset):
+    return any(spaces.BY_NAME[n].family == 'delphi' and spaces.BY_NAME[n].cv >= 20 for n in sset)
+
+
+# System's constants a bound may name
+SYSTEM_CONSTS = {'MAXINT': 2147483647, 'MAXLONGINT': 2147483647, 'MAXWORD': 65535, 'MAXBYTE': 255,
+                 'MAXSMALLINT': 32767, 'MAXSHORTINT': 127, 'MAXCARDINAL': 4294967295}
+
+# parameter names PascalScript reads as its own (Chr(...)): a script's declaration calls them A<name>
+PS_RESERVED_PARAMS = {'chr', 'ord'}
+
+
 _INDEX = None
+_CONSTS = None
+_UNITS = {}                      # unit -> {space: its model}, of the index
 
 
-def type_index():
-    """upper-case type name -> [(unit, Group, the unit's spaces)], every target unit that declares it"""
-    global _INDEX
+def all_units():
+    """every unit of the snapshots: the target units first (their declaration wins where another unit of the
+    closure has one of the same name), then the rest of the closure"""
+    seen = {t.lower(): t for t in snapshot.TARGETS}
+    for sp in spaces.SPACES:
+        d = os.path.join(spaces.HERE, 'api', sp.name)
+        if os.path.isdir(d):
+            for f in os.listdir(d):
+                if f.endswith('.api'):
+                    seen.setdefault(f[:-4].lower(), f[:-4])      # one unit, whatever its file's case
+    return list(snapshot.TARGETS) + sorted(v for k, v in seen.items() if v not in snapshot.TARGETS)
+
+
+def _index():
+    global _INDEX, _CONSTS
     if _INDEX is None:
-        _INDEX = {}
-        for u in snapshot.TARGETS:
+        _INDEX, _CONSTS = {}, {}
+        for u in all_units():
             units, groups = merge.merge(u)
+            _UNITS[u] = units
             for g in groups:
                 if g.key[0] == 'T' and g.key[1]:
                     _INDEX.setdefault(g.key[1], []).append((u, g, set(units)))
+                elif g.key[0] == 'C':
+                    for t, sset, d in g.variants:
+                        if d.get('value') is not None and d.get('type') is None:
+                            for sp in sset:
+                                _CONSTS.setdefault(g.key[1], {}).setdefault(sp, d.value)
+
+
+_NODES = {}
+
+
+def node_in(u, sp, name):
+    """unit u's own declaration of type name in space sp (a merged group keeps one space's node only)"""
+    key = (u, sp)
+    if key not in _NODES:
+        _index()
+        um = _UNITS.get(u, {}).get(sp)
+        _NODES[key] = {} if um is None else {(x.name or '').upper(): x for x in um.decls
+                                             if x.kind not in ('routine', 'const', 'var', 'property', 'field')}
+    return _NODES[key].get(name.upper())
+
+
+def type_index():
+    """upper-case type name -> [(unit, Group, the unit's spaces)], every unit that declares it"""
+    _index()
     return _INDEX
+
+
+def const_index():
+    """upper-case constant name -> {space: its value's text}, the untyped constants of every unit"""
+    _index()
+    return _CONSTS
+
+
+def const_eval(text, sp, depth=0):
+    """the integer value of a constant expression in space sp (MAX_PATH - 1), or None"""
+    if depth > 12:
+        return None
+    expr = re.sub(r'\$([0-9A-Fa-f]+)', lambda m: str(int(m.group(1), 16)), text)
+    ops = {'DIV': '//', 'MOD': '%', 'SHL': '<<', 'SHR': '>>', 'AND': '&', 'OR': '|', 'XOR': '^', 'NOT': '~'}
+
+    def sub(m):
+        w = m.group(0)
+        u = bare(w).upper()
+        if u in ops:
+            return ' %s ' % ops[u]
+        if u in SYSTEM_CONSTS:
+            return str(SYSTEM_CONSTS[u])
+        v = const_index().get(u, {}).get(sp)
+        r = None if v is None else const_eval(v, sp, depth + 1)
+        if r is None:
+            raise KeyError(w)
+        return '(%d)' % r
+    try:
+        expr = re.sub(r'[A-Za-z_][\w.]*', sub, expr)
+        v = eval(expr, {'__builtins__': {}})
+    except Exception:  # noqa: BLE001
+        return None
+    return v if isinstance(v, int) else None
+
+
+def lit(text, width=200):
+    """a Pascal string literal of text, in pieces Delphi 7 takes (at most 255 characters each)"""
+    chunks = [text[i:i + width] for i in range(0, len(text), width)] or ['']
+    return ' +\n      '.join("'%s'" % c.replace("'", "''") for c in chunks)
+
+
+# types a script's engine treats by name (a TDateTime goes into a Variant as a date): registered as its base type
+# with the name exported, as the hand-written units did
+SPECIAL = {'TDATETIME': ('TDateTime', 'btDouble'), 'TDATE': ('TDate', 'btDouble'), 'TTIME': ('TTime', 'btDouble'),
+           'COMP': ('Comp', 'btS64')}
+
+
+def split_top(text):
+    """a list's items at the top level of brackets: '1..12, TFoo' into two"""
+    out, depth, cur = [], 0, ''
+    for ch in text:
+        if ch in '([':
+            depth += 1
+        elif ch in ')]':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    return out + [cur]
 
 
 def bare(t):
@@ -103,15 +307,33 @@ def names_in(text):
 class Emitter:
     def __init__(self, lib):
         self.lib = lib
-        self.units, self.groups = merge.merge(lib.unit)
+        self.units, self.groups, self.part_units = None, [], []
+        for unit, which in lib.parts:
+            units, groups = merge.merge(unit)
+            self.part_units.append((unit, units))
+            if self.units is None:
+                self.units = units
+            for g in groups:
+                if which is None or which(g):
+                    g.unit = unit
+                    self.groups.append(g)
         self.universe = set(self.units)
+        self.nesting = {}        # (nested type, spaces) -> registered (True while it is being made)
         self.types = []          # [(name, ps decl, spaces, flags)] in registration order
         self.typed = {}          # upper name -> True when registered (or being), False when it cannot be
         self.loss = []           # (what, why)
         self.items = []          # ('C'|'F', ...) see below
+        self.proc_types = set()  # upper names of the procedural types: no parameter of a routine bound here
 
     def lose(self, what, why):
         self.loss.append((what, why))
+
+    def foreign(self, u):
+        """a type of unit u is registered only where the compiler has none of that name yet: u is not this
+        library's, or another library's too (SysUtils', which the date and time library shares)"""
+        if u not in [p[0] for p in self.lib.parts]:
+            return True
+        return any(u in [p[0] for p in o.parts] for k, o in LIBS.items() if k != self.lib.name)
 
     # a type name a declaration uses: True where PascalScript has it or it gets registered here
     def need(self, name, owner_spaces):
@@ -120,6 +342,13 @@ class Emitter:
             return True
         if n in self.typed:
             return self.typed[n]
+        if n in SPECIAL:
+            self.typed[n] = True
+            name, bt = SPECIAL[n]
+            hit = type_index().get(n)
+            sset = set(s.name for s in spaces.SPACES) if not hit else set().union(*[set(g.spaces()) for u, g, _ in hit])
+            self.types.append((name, 'Int64' if bt == 'btS64' else 'Double', sset, {'base': bt}, True, sset))
+            return True
         if n in INTRINSIC:
             self.typed[n] = True
             self.types.append((bare(name), INTRINSIC[n], set(s.name for s in spaces.SPACES), {}, True,
@@ -131,44 +360,94 @@ class Emitter:
             return False
         self.typed[n] = True             # a recursion through itself is fine
         ok_any = False
+        covered = set()                  # a space takes the first unit's declaration of the name
         for u, g, uni in hit:
-            ok_any = self.need_group(n, u, g, uni) or ok_any
+            ok_any = self.need_group(n, u, g, uni, covered) or ok_any
         self.typed[n] = ok_any
         return ok_any
 
-    def need_group(self, n, u, g, uni):
+    def need_group(self, n, u, g, uni, covered=None):
+        covered = set() if covered is None else covered
         ok_any = False
         for t, sset, d in g.variants:
-            if d.kind in ('alias', 'strong') and bare(d.target).upper() == n:
-                ok_any = True                # TFPUPrecisionMode = System.TFPUPrecisionMode
+            sset = sset - covered
+            if not sset:
                 continue
-            decl, flags = self.ps_type(d)
+            if d.kind in ('alias', 'strong') and bare(d.target).upper() == n:
+                # TFPUPrecisionMode = System.TFPUPrecisionMode: the other unit's declaration is registered for
+                # these spaces, or the name is not
+                continue
+            if d.kind == 'record':
+                done = self.need_record(n, u, sset, uni)
+                covered |= done
+                ok_any = ok_any or bool(done)
+                continue
+            decl, flags = self.ps_type(d, sset)
             if decl is None:
                 self.lose('type ' + d.name, flags)
                 continue
-            # the types it is made of: an enum has none, an array's bounds are constants
-            deps = [] if d.kind == 'enum' else names_in(d.of if d.kind == 'array' else decl)
+            if d.kind == 'set' and d.of.strip().startswith('('):
+                # a script's set needs a named enum: TReplaceFlags = set of (rfReplaceAll, rfIgnoreCase) gets
+                # TReplaceFlag, as Delphi 12 and the hand-written unit call it
+                en = d.name[:-1] if d.name.endswith('s') else d.name + 'Item'
+                if en.upper() in type_index():
+                    self.need(en, sset)
+                self.typed.setdefault(en.upper(), True)
+                self.add_type(en, d.of.strip(), sset, {}, self.foreign(u), uni)
+                decl = 'set of ' + en
+            # the types it is made of: an enum has none, an array's bounds are constants, a procedural
+            # type's parameter names are none
+            if d.kind in ('enum', 'record') or d.kind == 'set' and d.of.strip().startswith('('):
+                deps = []                    # a record's field types are registered as it is made
+            elif d.kind == 'proc':
+                deps = [n for x in [p.type for p in d.params] + [d.result or ''] for n in names_in(x)]
+            else:
+                deps = names_in(d.of if d.kind == 'array' else decl)
             if not all(self.need(x, sset) for x in deps if x.upper() != n):
                 self.lose('type ' + d.name, 'uses a type not imported: ' + decl)
                 continue
-            self.types.append((d.name, decl, sset, flags, u != self.lib.unit, uni))
+            if d.kind == 'proc':
+                self.proc_types.add(n)
+            self.add_type(d.name, decl, sset, flags, self.foreign(u), uni)
+            covered |= sset
             ok_any = True
         return ok_any
 
-    def ps_type(self, d):
-        """(the declaration PascalScript takes for type d, flags) or (None, why)"""
+    def add_type(self, name, decl, sset, flags, foreign, uni):
+        # one registration for the variants a script sees alike (TStringDynArray of Types and of SysUtils)
+        for i, t in enumerate(self.types):
+            if t[0] == name and t[1] == decl and t[3] == flags:
+                self.types[i] = (name, decl, t[2] | sset, flags, foreign or t[4], t[5] | uni)
+                return
+        self.types.append((name, decl, sset, flags, foreign, uni))
+
+    def ps_type(self, d, sset=None):
+        """(the declaration PascalScript takes for type d in spaces sset, flags) or (None, why)"""
         k = d.kind
         flags = {}
+        sset = sset or self.universe
+        if k == 'record':
+            return self.record_decl(d, sset or self.universe)
         if k == 'enum':
             flags = {'scoped': d.scoped, 'minenum': d.minenum}
             return pasread.render_type_inline(d), flags
         if k in ('alias', 'strong'):
             t = d.target
+            m = re.fullmatch(r'(?:System\.)?TArray<\s*([\w.]+)\s*>', t)
+            if m:
+                return 'array of ' + bare(m.group(1)), flags
             if re.search(r'[<>^]|\bstring\s*\[', t):
                 return None, 'no such type in a script: ' + t
             return bare(t) if re.fullmatch(r'[\w.]+', t) else t, flags
         if k == 'set':
-            return 'set of ' + bare(d.of), flags
+            of = d.of.strip()
+            return 'set of ' + (of if of.startswith('(') else bare(of)), flags
+        if k == 'proc':
+            if d.reference or d.ofobject:
+                return None, 'a method or reference type is not imported yet'
+            if any(not isinstance(p.type, str) for p in d.params) or not isinstance(d.result, (str, type(None))):
+                return None, 'an inline type in a procedural type'
+            return pasread.render_type_inline(d), flags
         if k == 'subrange':
             base = self.subrange_base(d)
             if base is None:
@@ -177,19 +456,170 @@ class Emitter:
         if k == 'array':
             if not d.dims:
                 return 'array of ' + bare(d.of), flags
-            return 'array[%s] of %s' % (', '.join(d.dims), bare(d.of)), flags
+            dims = [self.dim(x, sset) for x in d.dims]
+            if None in dims:
+                return None, 'an array of bounds not known: [%s]' % ', '.join(d.dims)
+            return 'array[%s] of %s' % (', '.join(dims), bare(d.of)), flags
         return None, 'a %s type is not imported yet' % k
+
+    # ------------------------------------------------------------------ records
+
+    def need_record(self, n, u, sset, uni):
+        """record n of unit u, made from each space's own declaration (the merge keeps the fields apart, D7's
+        TFormatSettings has another order than 13.2's); the spaces that got it"""
+        by, bad = {}, {}
+        for sp in sorted(sset):
+            node = node_in(u, sp, n)
+            if node is None or node.kind != 'record':
+                continue
+            decl, why = self.record_decl(node, {sp})
+            if decl is None:
+                bad.setdefault(why, []).append(sp)
+                continue
+            by.setdefault(decl, set()).add(sp)
+            name = node.name
+        for why, sps in bad.items():
+            self.lose('type %s (%s)' % (n, ', '.join(sps)), why)
+        for decl, ss in by.items():
+            self.add_type(name, decl, ss, {}, self.foreign(u), uni)
+        return set().union(*by.values()) if by else set()
+
+    def record_decl(self, d, sset):
+        """the script's record d: every field in its order, the private ones too (they are its layout), the
+        variant part; the types they name registered first, a nested one under its own name (TFormatSettings'
+        TEraInfo). A script lays a record out as its compiler does (Build 24), so the declaration needs no
+        padding. Methods and properties are not imported yet."""
+        align = d.get('align') or 8
+        packed = bool(d.get('packed')) or align == 1
+        nested = {m.name.upper(): m for m in d.members
+                  if m.kind not in ('routine', 'property', 'const', 'field', 'var') and m.name}
+        parts = []
+        for f in d.fields:
+            if f.get('cls') or f.get('static'):
+                continue
+            t = self.field_type(f.type, sset, nested)
+            if t is None:
+                return None, 'a field of a type not imported: %s: %s' % (
+                    f.name, f.type if isinstance(f.type, str) else pasread.render_type_inline(f.type))
+            parts.append('%s: %s;' % (f.name, t))
+        if d.get('variant') is not None:
+            v = self.variant_decl(d.variant, sset, nested)
+            if v is None:
+                return None, 'a variant part of a type not imported'
+            parts.append(v)
+        if not packed and align < 8:
+            return None, 'aligned to %d, which a script\'s record is not' % align
+        if not parts:
+            return None, 'a record of no fields'
+
+        if any(m.kind in ('routine', 'property') for m in d.members):
+            self.lose('methods and properties of %s' % d.name, 'not imported yet')
+        return ('packed record ' if packed else 'record ') + ' '.join(parts) + ' end', {}
+
+    def variant_decl(self, v, sset, nested):
+        arms = []
+        for a in v.arms:
+            fs = []
+            for f in a.fields:
+                t = self.field_type(f.type, sset, nested)
+                if t is None:
+                    return None
+                fs.append('%s: %s' % (f.name, t))
+            if a.variant is not None:
+                sub = self.variant_decl(a.variant, sset, nested)
+                if sub is None:
+                    return None
+                fs.append(sub)
+            arms.append('%s: (%s);' % (a.labels.strip(), '; '.join(fs)))
+        tt = self.field_type(v.type, sset, nested)
+        if tt is None:
+            return None
+        return 'case %s%s of %s' % (v.name + ': ' if v.name else '', tt, ' '.join(arms))
+
+    def field_type(self, t, sset, nested):
+        """the script's text of a field's type, its named types registered; None where a script has none"""
+        if not isinstance(t, str):
+            if t.kind == 'record':
+                decl, why = self.record_decl(t, sset)
+                return decl
+            return None
+        tt = t.strip()
+        m = re.fullmatch(r'(packed\s+)?array\s*(?:\[(.*)\])?\s+of\s+(.+)', tt, re.S | re.I)
+        if m:
+            of = self.field_type(m.group(3), sset, nested)
+            if of is None:
+                return None
+            if not m.group(2):
+                return 'array of ' + of
+            dims = [self.dim(x, sset) for x in split_top(m.group(2))]
+            if None in dims:
+                return None
+            return '%sarray[%s] of %s' % ('packed ' if m.group(1) else '', ', '.join(dims), of)
+        m = re.fullmatch(r'set\s+of\s+([\w.]+)', tt, re.I)
+        if m:
+            return 'set of ' + bare(m.group(1)) if self.need(m.group(1), sset) else None
+        if tt.startswith('^'):
+            return 'Pointer'
+        m = re.fullmatch(r'(?:System\.)?TArray<\s*([\w.]+)\s*>', tt)
+        if m:
+            of = self.field_type(m.group(1), sset, nested)
+            return None if of is None else 'array of ' + of
+        if not re.fullmatch(r'[\w.]+', tt):
+            return None
+        n = bare(tt).upper()
+        if n in nested:
+            return bare(tt) if self.need_nested(nested[n], sset) else None
+        if self.need(tt, sset):
+            return bare(tt)
+        # a typed pointer is a Pointer to a script, of its size (PExceptionRecord, and its aliases in other units)
+        kinds = {d.kind for u, g, _ in type_index().get(n, []) for x, ss, d in g.variants}
+        if 'pointer' in kinds and kinds <= {'pointer', 'alias'}:
+            return 'Pointer'
+
+        return None
+
+    def need_nested(self, m, sset):
+        """a type declared in a record: registered under its own name"""
+        key = (m.name.upper(), tuple(sorted(sset)))
+        if key in self.nesting:
+            return self.nesting[key]
+        self.nesting[key] = True
+        decl, flags = self.ps_type(m, sset)
+        if decl is None:
+            self.lose('type ' + m.name, flags)
+            self.nesting[key] = False
+            return False
+        self.add_type(m.name, decl, sset, flags, True, sset)
+        self.typed.setdefault(m.name.upper(), True)
+        return True
+
+    def dim(self, x, sset):
+        """an array's index: an ordinal type, or a range of constants, evaluated (the same in every space)"""
+        x = x.strip()
+        if re.fullmatch(r'[A-Za-z_][\w.]*', x):
+            return bare(x) if self.need(x, sset) else None
+        if '..' not in x:
+            return None
+        out = set()
+        for sp in sset:
+            lo, hi = x.split('..', 1)
+            a, b = const_eval(lo, sp), const_eval(hi, sp)
+            if a is None or b is None:
+                return None
+            out.add('%d..%d' % (a, b))
+        # ponytail: one bound for all of a variant's spaces; a bound that differs between them is not imported
+        return out.pop() if len(out) == 1 else None
 
     def subrange_base(self, d):
         """the ordinal type a subrange is laid out as, Delphi's rule: the smallest that holds both bounds"""
         def val(x):
             x = x.strip()
-            v = pasread.const_value(x, {})
+            v = pasread.const_value(x, SYSTEM_CONSTS)
             if isinstance(v, int):
                 return v
             m = re.fullmatch(r'-\s*(\$?\w+)', x)
             if m:
-                v = pasread.const_value(m.group(1), {})
+                v = pasread.const_value(m.group(1), SYSTEM_CONSTS)
                 return -v if isinstance(v, int) else None
             try:
                 return int(eval(x.replace('$', '0x'), {'__builtins__': {}}))
@@ -207,7 +637,37 @@ class Emitter:
 
     # ------------------------------------------------------------------ items
 
+    def twins(self):
+        """where Free Pascal's WideString is its UnicodeString (Linux), an overload of each is one routine twice,
+        and no procedural constant takes either (measured): those spaces go without both"""
+        eq = [x.name for x in spaces.SPACES if 'FPC_WIDESTRING_EQUAL_UNICODESTRING' in x.predefined()[0]]
+        byname = {}
+        for g in self.groups:
+            if g.key[0] == 'R':
+                for i in range(len(g.variants)):
+                    byname.setdefault(g.key[1], []).append((g, i))
+
+        def norm(t):
+            return merge.norm(t).replace('widestring', 'unicodestring') if isinstance(t, str) else repr(t)
+        for name, entries in byname.items():
+            for sp in eq:
+                seen = {}
+                for g, i in entries:
+                    t, sset, d = g.variants[i]
+                    if sp in sset:
+                        k = (tuple((p.mode or '', norm(p.type)) for p in d.params), norm(d.result or ''))
+                        seen.setdefault(k, []).append((g, i))
+                for k, twins in seen.items():
+                    if len(twins) < 2:
+                        continue
+                    for g, i in twins:
+                        t, sset, d = g.variants[i]
+                        g.variants[i] = (t, sset - {sp}, d)
+                        self.lose('%s (%s)' % (pasread.render_routine(d), sp),
+                                  'WideString is UnicodeString there: the overload of each is one routine twice')
+
     def collect(self):
+        self.twins()
         ordinal = {}                                     # routine name -> its signature groups, oldest first
         for g in self.groups:
             if g.key[0] == 'R':
@@ -224,52 +684,74 @@ class Emitter:
             old.setdefault(tuple(types), []).append((sname.upper(), imp))
         for name, gs in ordinal.items():
             gs.sort(key=lambda g: (first(g), str(g.key)))
-            used = set()
+            used = {}                   # upper name -> the spaces it is bound in: one name per routine there
             for g in gs:
                 types = tuple(t for _, _, t in g.key[2][3])
-                g.import_name = None
+                g.import_name, g.alias = None, None
                 for sname, imp in old.get(types, []):
                     if sname == name or (sname[:-1] == name and sname[-1] in 'FS_DAB'):
-                        if imp.upper() not in used:
-                            g.import_name = imp
-                            used.add(imp.upper())
+                        if not used.get(imp.upper(), set()) & g.spaces():
+                            used.setdefault(imp.upper(), set()).update(g.spaces())
+                            if len(legacy_owners()[imp.upper()]) > 1:
+                                # two hand-written units bound a routine so (IfThen of Math and of StrUtils):
+                                # the run time keeps the old name for each, it loads where one of them is
+                                # registered, and new bytecode names the unit's own
+                                g.import_name, g.alias = '%s.%s' % (g.unit, imp), imp
+                            else:
+                                g.import_name = imp
                             break
-            k = 1
+            # one that had none is named by its unit, so no other library's can be taken for it
             for g in gs:
                 if g.import_name is None:
-                    while (name if k == 1 else '%s$%d' % (name, k)) in used:
+                    k = 1
+                    while used.get(name if k == 1 else '%s$%d' % (name, k), set()) & g.spaces():
                         k += 1
-                    g.import_name = name if k == 1 else '%s$%d' % (name, k)
-                    used.add(g.import_name)
-                g.overloaded = len(gs) > 1
+                    n = name if k == 1 else '%s$%d' % (name, k)
+                    used.setdefault(n, set()).update(g.spaces())
+                    g.import_name = '%s.%s' % (g.unit, n)
+                # an overload too where another library has the name (RandomFrom of Math and of StrUtils): a
+                # routine registered without overload hides those registered before it
+                g.overloaded = len(gs) > 1 or any(name in lib_routines(o) for o in LIBS if o != self.lib.name)
+        consts = legacy.load_consts(self.lib.cfile + '.pas')
         for g in self.groups:
             k = g.key[0]
-            if k == 'C':
+            if k == 'C' or k == 'V' and g.key[1] in consts:
+                # an initialized variable the hand-written unit registered as a constant (Delphi's
+                # ApproxDaysPerMonth: Double = 30.4375 is one, FPC's a typed constant): its value
                 self.const(g)
             elif k == 'R':
                 self.routine(g)
             elif k == 'T':
                 for t, sset, d in g.variants:
-                    if d.kind in ('enum', 'set', 'subrange', 'alias', 'strong', 'array'):
+                    if d.kind in ('enum', 'set', 'subrange', 'alias', 'strong', 'array', 'record', 'proc'):
                         self.need(d.name, None)
 
     def const(self, g):
         for t, sset, d in g.variants:
-            if d.type is not None:
+            if d.get('value') is None:
+                self.lose('const ' + d.name, 'a variable without a value')
+                continue
+            # a typed constant of a simple type is a value too (MinDateTime: TDateTime = -657434.0)
+            if d.type is not None and not (isinstance(d.type, str) and bare(d.type).upper() in SIMPLE_TYPED):
                 self.lose('const ' + d.name, 'a typed constant is not imported yet')
                 continue
             cls = merge.const_class(d.value)
             v = d.value.strip()
-            # an expression the host's compiler evaluates (NaN = 0.0 / 0.0, MaxExtended = MaxDouble) goes
-            # through AddConstant's overload of its type, as a literal does; a set or a record does not
-            if v.startswith(('[', '(')) and not re.match(r'\(\s*-?[\d.]', v) or re.search(r'\w\s*\(', v) and \
-                    not re.match(r'(?i)(low|high|ord|sizeof|chr)\s*\(', v):
-                self.lose('const ' + d.name, 'a constant of a set, record or call is not imported yet: ' + v)
+            # an expression the host's compiler evaluates (NaN = 0.0 / 0.0, OneHour = TDateTime(1) / HoursPerDay)
+            # goes through AddConstant's overload of its type, as a literal does; a set does not
+            if '[' in v:
+                self.lose('const ' + d.name, 'a set constant is not imported yet: ' + v)
                 continue
-            self.items.append(('C', d.name, cls, sset))
+            if re.fullmatch(r'[A-Za-z_][\w.]*', v) and v.lower() not in ('true', 'false') and \
+                    bare(v).upper() not in const_index() and bare(v).upper() not in SYSTEM_CONSTS:
+                self.lose('const ' + d.name, 'a constant of an enumeration is not imported yet: ' + v)
+                continue
+            self.items.append(('C', d.name, cls, sset, g.unit))
 
     def routine(self, g):
         for t, sset, d in g.variants:
+            if not sset:
+                continue
             what = pasread.render_routine(d)
             if d.get('generic') or d.rkind not in ('function', 'procedure') or \
                     any(x in d.dirs for x in ('internproc', 'internconst', 'compilerproc')):
@@ -292,12 +774,18 @@ class Emitter:
                         if not self.need(n, sset):
                             bad = 'a type not imported: ' + n
                             break
+                        if bare(n).upper() in self.proc_types:
+                            bad = 'a procedural parameter: native code cannot call a script routine'
+                            break
                     if bad:
                         break
+            if bad is None and any(merge.norm(p.type) == 'comp' and p.mode in ('var', 'out') for p in d.params):
+                bad = 'a Comp by reference: a script\'s Comp is an Int64'
             if bad:
                 self.lose(what, bad)
                 continue
-            self.items.append(('F', d, sset, g.import_name, g.overloaded))
+            d.home = g.unit
+            self.items.append(('F', d, sset, g.import_name, g.overloaded, g.alias))
 
     # ------------------------------------------------------------------ the declaration a script sees
 
@@ -317,8 +805,9 @@ class Emitter:
     def ps_decl(self, d, overloaded):
         ps = []
         for p in d.params:
-            s = (p.mode + ' ' if p.mode else '') + p.name + ': ' + (bare(p.type) if re.fullmatch(r'[\w.]+', p.type)
-                                                                  else p.type)
+            name = 'A' + p.name if p.name.lower() in PS_RESERVED_PARAMS else p.name
+            s = (p.mode + ' ' if p.mode else '') + name + ': ' + (bare(p.type) if re.fullmatch(r'[\w.]+', p.type)
+                                                                else p.type)
             if p.default is not None:
                 s += ' = ' + self.default(p.default)
             ps.append(s)
@@ -333,16 +822,51 @@ class Emitter:
         return s
 
     @staticmethod
-    def native_type(d):
+    def comp_bridge(d, n, qual):
+        """B<n>: d with an Int64 for each Comp, as a script passes it"""
+        ps, args = [], []
+        for p in d.params:
+            t = 'Int64' if merge.norm(p.type) == 'comp' else p.type
+            ps.append((p.mode + ' ' if p.mode else '') + p.name + ': ' + t)
+            args.append(p.name)
+        call = '%s(%s)' % (qual, ', '.join(args)) if args else qual
+        head = '%s B%d%s' % (d.rkind, n, '(' + '; '.join(ps) + ')' if ps else '')
+        if d.result is None:
+            return '%s; begin %s; end;' % (head, call)
+        if merge.norm(d.result) == 'comp':
+            return '%s: Int64; begin Result := Trunc(%s); end;' % (head, call)
+        return '%s: %s; begin Result := %s; end;' % (head, d.result, call)
+
+    def qualified(self, t, sset):
+        """type name t, qualified by its unit where two units the binding unit uses declare it there (Linux'
+        UnixType has a TTime = Int64 of its own beside System's): the library's own, else System's"""
+        if not re.fullmatch(r'[A-Za-z_]\w*', t):
+            return t
+        if not hasattr(self, '_used'):
+            self._used = self.uses()
+        hits = type_index().get(t.upper(), [])
+        per = []                              # for each space: the used units that declare t there
+        for sp in sset:
+            used = {n.lower() for n, ss in self._used if sp in ss} | {'system'}
+            per.append({u for u, g, _ in hits if u.lower() in used and sp in g.spaces()})
+        if all(len(x) < 2 for x in per):
+            return t
+        both = set.intersection(*per)
+        if not both:
+            return t                          # ponytail: no unit has it in every space of the variant
+        pref = [p[0] for p in self.lib.parts] + ['System'] + list(snapshot.TARGETS)
+        return '%s.%s' % (min(both, key=lambda u: pref.index(u) if u in pref else len(pref)), t)
+
+    def native_type(self, d, sset):
         """the procedural type of d's own signature, for the typed constant that binds it"""
         ps = []
         for p in d.params:
-            ps.append((p.mode + ' ' if p.mode else '') + p.name + ': ' + p.type)
+            ps.append((p.mode + ' ' if p.mode else '') + p.name + ': ' + self.qualified(p.type, sset))
         s = d.rkind
         if ps:
             s += '(' + '; '.join(ps) + ')'
         if d.result is not None:
-            s += ': ' + d.result
+            s += ': ' + self.qualified(d.result, sset)
         cc = [x for x in d.dirs if x in pasread.CALLCONV]
         if cc:
             s += '; ' + cc[0]
@@ -351,49 +875,57 @@ class Emitter:
     # ------------------------------------------------------------------ acceptance
 
     def accept(self):
-        """run every candidate through psaccept; drop what PascalScript refuses"""
+        """run the candidates through psaccept, once per space with what that space has (the variants of other
+        spaces may clash with them: SearchBuf's default against Free Pascal's form without it); a space that
+        refuses one goes without it"""
         build_accept()
-        cmds, refs = [], []
-        for name, decl, sset, flags, foreign, uni in self.types:
-            if flags.get('scoped') or flags.get('minenum', 1) != 1:
-                cmds.append('# a scoped or sized enum')
-            cmds.append('T %s|%s' % (name, decl))
-            refs.append(('T', name, decl))
-        for it in self.items:
-            if it[0] == 'F':
-                cmds.append('F %s|%s' % (self.ps_decl(it[1], it[4]), it[3]))
-                refs.append(it)
-            else:
-                refs.append(None)
-                cmds.append('# const %s' % it[1])
-        p = os.path.join(spaces.HERE, 'loss', self.lib.unit + '.cmd')
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, 'w', encoding='utf-8', newline='\n') as f:
-            f.write('\n'.join(c for c in cmds) + '\n')
-        subprocess.run([ACCEPT, p], check=True, timeout=300)
-        out = open(p[:-4] + '.out', encoding='utf-8').read().splitlines()
-        res = [x for x in out if not x.startswith('#')]
-        cmd_real = [c for c in cmds if not c.startswith('#')]
-        assert len(res) == len(cmd_real), (len(res), len(cmd_real))
-        verdict = dict(zip(range(len(cmd_real)), res))
-        keep_types, keep_items = [], []
-        i = 0
-        for t in self.types:
-            if verdict[i] == 'OK':
-                keep_types.append(t)
-            else:
-                self.lose('type ' + t[0], 'PascalScript refuses ' + t[1])
-            i += 1
-        for it in self.items:
-            if it[0] == 'F':
-                if verdict[i] == 'OK':
-                    keep_items.append(it)
+        refused = {}                                 # ('T'|'F', index) -> {space: message}
+        d = os.path.join(spaces.HERE, 'loss')
+        os.makedirs(d, exist_ok=True)
+        for sp in sorted(self.universe):
+            uni = unicode_in({sp})
+            cmds, refs = [], []
+            for i, (name, decl, sset, flags, foreign, u) in enumerate(self.types):
+                if sp not in sset:
+                    continue
+                if flags.get('base'):
+                    cmds.append('B %s|%s' % (name, flags['base']))
                 else:
-                    self.lose(pasread.render_routine(it[1]), 'PascalScript refuses ' + self.ps_decl(it[1], it[4]))
-                i += 1
-            else:
-                keep_items.append(it)
-        self.types, self.items = keep_types, keep_items
+                    cmds.append('T %s|%s' % (name, decl if uni else ansi(decl)))
+                refs.append(('T', i))
+            for i, it in enumerate(self.items):
+                if it[0] == 'F' and sp in it[2]:
+                    decl = self.ps_decl(it[1], it[4])
+                    cmds.append('F %s|%s' % (decl if uni else ansi(decl), it[3]))
+                    refs.append(('F', i))
+            p = os.path.join(d, '%s.%s.cmd' % (self.lib.name, sp))
+            with open(p, 'w', encoding='utf-8', newline='\n') as f:
+                f.write('\n'.join(cmds) + '\n')
+            subprocess.run([ACCEPT, p], check=True, timeout=300)
+            res = [x for x in open(p[:-4] + '.out', encoding='utf-8').read().splitlines() if not x.startswith('#')]
+            assert len(res) == len(refs), (sp, len(res), len(refs))
+            for ref, r in zip(refs, res):
+                if r != 'OK':
+                    refused.setdefault(ref, {})[sp] = r
+        types, items = [], []
+        for i, t in enumerate(self.types):
+            bad = refused.get(('T', i), {})
+            if bad:
+                self.lose('type %s (%s)' % (t[0], ', '.join(sorted(bad))), 'PascalScript refuses %s: %s'
+                          % (t[1], sorted(bad.values())[0]))
+            if t[2] - set(bad):
+                types.append((t[0], t[1], t[2] - set(bad)) + t[3:])
+        for i, it in enumerate(self.items):
+            if it[0] != 'F':
+                items.append(it)
+                continue
+            bad = refused.get(('F', i), {})
+            if bad:
+                self.lose('%s (%s)' % (pasread.render_routine(it[1]), ', '.join(sorted(bad))),
+                          'PascalScript refuses %s: %s' % (self.ps_decl(it[1], it[4]), sorted(bad.values())[0]))
+            if it[2] - set(bad):
+                items.append(it[:2] + (it[2] - set(bad),) + it[3:])
+        self.types, self.items = types, items
 
     # ------------------------------------------------------------------ the units
 
@@ -401,24 +933,34 @@ class Emitter:
         """the units the binding constants need: the library's unit and those its interface uses, each with
         the spaces it is used in"""
         have = {}
-        for sn, u in self.units.items():
-            for n in [self.lib.unit] + [spaces.short(x) for x in u.uses]:
-                have.setdefault(n.lower(), [n, set()])[1].add(sn)
+        for unit, units in self.part_units:
+            for sn, u in units.items():
+                for n in [unit] + [spaces.short(x) for x in u.uses]:
+                    have.setdefault(n.lower(), [n, set()])[1].add(sn)
         out = []
-        for key, (n, sset) in have.items():
+        # the library's own units last: a name they declare wins over another unit's (Linux' UnixType has a
+        # TTime = Int64 of its own)
+        own = [p[0].lower() for p in self.lib.parts][::-1]
+        for key, (n, sset) in sorted(have.items(), key=lambda kv: own.index(kv[0]) + 1 if kv[0] in own else 0):
             if key in ('system', 'sysinit'):
                 continue
             out.append((n, sset))
         return out
 
     def uses_lines(self):
+        """the uses clause: each unit under the guard of its spaces, its comma inside the guard; the library's
+        own units last, which every space has"""
         lines = ['uses']
-        first = True
-        for n, sset in self.uses():
+        us = self.uses()
+        own = {p[0].lower() for p in self.lib.parts}
+        last = [n for n, sset in us if n.lower() in own and sset >= self.universe]
+        assert last, 'no unit of the library in every space'
+        for n, sset in us:
+            if n in last:
+                continue
             o, c = merge.directives(sset, self.universe)
-            lines.append('  %s%s%s%s' % (o, '' if first else ', ', n, c))
-            first = False
-        lines[-1] += ';'
+            lines.append('  %s%s,%s' % (o, n, c))
+        lines.append('  %s;' % ', '.join(last))
         return lines
 
     def guarded(self, out, sset, uni, body, ind='  '):
@@ -435,19 +977,23 @@ class Emitter:
                 % lib.unit, '  do not edit: change the generator and run it again }']
         c = head + ['unit %s;' % lib.cfile, '', '{$I PascalScript.inc}', '', 'interface', '', 'uses',
                     '  uPSCompiler, uPSUtils;', '', 'procedure %s(S: TPSPascalCompiler);' % lib.centry, '',
-                    'implementation', '', 'uses', '  ' + ', '.join(lib.uses) + ';', '',
-                    'procedure %s(S: TPSPascalCompiler);' % lib.centry, 'begin']
-        consts = [it for it in self.items if it[0] == 'C']
-        if consts:
-            c.append("  if S.GetConstant('%s') <> nil then" % consts[0][1])
-            c.append('    Exit;')
+                    'implementation', ''] + self.uses_lines() + ['']
+        entry = ['procedure %s(S: TPSPascalCompiler);' % lib.centry, 'begin']
+        blocks = []                    # the registrations, one list of lines each, in order
+        # registered twice, the second does nothing: the mark is a constant of its own, which no script can name
+        # (a type or constant of the library may come from another one: Classes registers fmOpenRead too)
+        mark = '!LIB_' + lib.name.upper()
+        entry += ["  if S.GetConstant('%s') <> nil then" % mark, '    Exit;', "  S.AddConstant('%s', 1);" % mark]
         for name, decl, sset, flags, foreign, uni in self.types:
             body = []
             if flags.get('scoped'):
                 body.append('S.ScopedEnums := True;')
             if flags.get('minenum', 1) != 1:
                 body.append('S.MinEnumSize := %d;' % flags['minenum'])
-            line = "S.AddTypeS('%s', '%s');" % (name, decl.replace("'", "''"))
+            if flags.get('base'):
+                line = "S.AddType('%s', %s).ExportName := True;" % (name, flags['base'])
+            else:
+                line = "S.AddTypeS('%s', %s);" % (name, lit(decl))
             if foreign:
                 line = "if S.FindType('%s') = nil then %s" % (name, line)
             body.append(line)
@@ -455,21 +1001,39 @@ class Emitter:
                 body.append('S.ScopedEnums := False;')
             if flags.get('minenum', 1) != 1:
                 body.append('S.MinEnumSize := 1;')
-            self.guarded(c, sset, self.universe, body)
+            blocks.append([])
+            self.guarded(blocks[-1], sset, self.universe, body)
         for it in self.items:
             if it[0] == 'C':
-                _, name, cls, sset = it
+                _, name, cls, sset, unit = it
                 if cls == 'bool':
-                    body = ["S.AddConstantN('%s', 'Boolean').Value.tu8 := Ord(%s);" % (name, name)]
+                    body = ["S.AddConstantN('%s', 'Boolean').Value.tu8 := Ord(%s.%s);" % (name, unit, name)]
+                elif cls.startswith('expr') and re.search(r'(?i)\b(trunc|round)\s*\(', cls):
+                    # Free Pascal finds no AddConstant for a constant Trunc(UnixEpoch): its ordinal fits several
+                    # (and Delphi 7 and FPC have no Int64 one)
+                    body = ["S.AddConstant('%s', Integer(%s.%s));" % (name, unit, name)]
+                elif cls in ('char', 'string'):
+                    # a character or a text fits several overloads in Delphi 7: PascalScript's own type
+                    body = ["S.AddConstant('%s', %s(%s.%s));" % (name, 'tbtChar' if cls == 'char' else 'tbtString',
+                                                                 unit, name)]
                 else:
-                    body = ["S.AddConstant('%s', %s);" % (name, name)]
-                self.guarded(c, sset, self.universe, body)
+                    body = ["S.AddConstant('%s', %s.%s);" % (name, unit, name)]
+                blocks.append([])
+                self.guarded(blocks[-1], sset, self.universe, body)
             else:
-                _, d, sset, imp, ov = it
-                body = ["S.AddDelphiFunction('%s').ImportName := '%s';" % (self.ps_decl(d, ov).replace("'", "''"),
-                                                                         imp)]
-                self.guarded(c, sset, self.universe, body)
-        c += ['end;', '', 'end.', '']
+                _, d, sset, imp, ov, alias = it
+                body = ["S.AddDelphiFunction(%s).ImportName := '%s';" % (lit(self.ps_decl(d, ov)), imp)]
+                blocks.append([])
+                self.guarded(blocks[-1], sset, self.universe, body)
+        # ponytail: a fixed count of registrations per procedure, far below what Delphi 2009 counts as too many
+        per = 120
+        for k in range(0, len(blocks), per):
+            c += ['procedure Register%d(S: TPSPascalCompiler);' % (k // per + 1), 'begin']
+            for b in blocks[k:k + per]:
+                c += b
+            c += ['end;', '']
+            entry.append('  Register%d(S);' % (k // per + 1))
+        c += entry + ['end;', '', 'end.', '']
 
         r = head + ['unit %s;' % lib.rfile, '', '{$I PascalScript.inc}', '', 'interface', '', 'uses',
                     '  uPSRuntime, uPSUtils;', '', 'procedure %s(S: TPSExec);' % lib.rentry, '',
@@ -480,21 +1044,34 @@ class Emitter:
         for it in self.items:
             if it[0] != 'F':
                 continue
-            _, d, sset, imp, ov = it
+            _, d, sset, imp, ov, alias = it
             n += 1
-            pt, cc = self.native_type(d)
-            fix = FIXES.get((lib.unit, d.name.upper(), tuple(merge.norm(p.type) for p in d.params)))
+            pt, cc = self.native_type(d, sset)
+            # qualified: Free Pascal takes the first unit's routine of that name for a procedural constant, not
+            # the overload of another unit (StrUtils.StringReplace, not SysUtils')
+            qual = '%s.%s' % (d.home, d.name)
+            fix = FIXES.get((d.home, d.name.upper(), tuple(merge.norm(p.type) for p in d.params)))
+            comp = any(merge.norm(x) == 'comp' for x in [p.type for p in d.params] + [d.result or ''])
             if fix:
                 where, body, why = fix
-                head = pt.replace(d.rkind, '%s B%d' % (d.rkind, n), 1)
-                self.guarded(r, sset, self.universe, [
-                    '{ %s: there a bridge to the Extended form }' % why, '{$IF %s}' % where,
-                    '%s; %s' % (head, body), '{$ELSE}', 'const B%d: %s = %s;' % (n, pt, d.name),
-                    '{$IFEND}'], ind='')
+                fhead = pt.replace(d.rkind, '%s B%d' % (d.rkind, n), 1)
+                if where is None:
+                    self.guarded(r, sset, self.universe, ['{ %s }' % why, '%s; %s' % (fhead, body)], ind='')
+                else:
+                    self.guarded(r, sset, self.universe, [
+                        '{ %s }' % why, '{$IF %s}' % where, '%s; %s' % (fhead, body), '{$ELSE}',
+                        'const B%d: %s = %s;' % (n, pt, qual), '{$IFEND}'], ind='')
+            elif comp:
+                # a Comp goes in and comes back on the FPU stack, where a script's Comp is an Int64
+                self.guarded(r, sset, self.universe, [self.comp_bridge(d, n, qual)], ind='')
+                cc = 'register'
             else:
-                self.guarded(r, sset, self.universe, ['const B%d: %s = %s;' % (n, pt, d.name)], ind='')
-            self.guarded(reg, sset, self.universe,
-                         ["S.RegisterDelphiFunction(@B%d, '%s', cd%s);" % (n, imp, cc.capitalize())])
+                self.guarded(r, sset, self.universe, ['const B%d: %s = %s;' % (n, pt, qual)], ind='')
+            body = ["S.RegisterDelphiFunction(@B%d, '%s', cd%s);" % (n, imp, cc.capitalize())]
+            if alias:
+                body.append("S.RegisterDelphiFunction(@B%d, '%s', cd%s); { the hand-written unit's name }"
+                            % (n, alias, cc.capitalize()))
+            self.guarded(reg, sset, self.universe, body)
         r += ['', 'procedure %s(S: TPSExec);' % lib.rentry, 'begin'] + reg + ['end;', '', 'end.', '']
 
         for name, text in ((lib.cfile, c), (lib.rfile, r)):
@@ -510,7 +1087,7 @@ class Emitter:
                 lines.append('C\t%s\t%s: %s\t\t%s' % (merge.guard(it[3], self.universe) or '', it[1], it[2],
                                                        ','.join(sorted(it[3]))))
             else:
-                _, d, sset, imp, ov = it
+                _, d, sset, imp, ov, alias = it
                 lines.append('F\t%s\t%s\t%s\t%s' % (merge.guard(sset, self.universe) or '', self.ps_decl(d, ov),
                                                      imp, ','.join(sorted(sset))))
         os.makedirs(os.path.join(spaces.HERE, 'emitted'), exist_ok=True)
@@ -524,9 +1101,10 @@ class Emitter:
 
 
 def build_accept():
-    """pshost/psaccept.exe, built with Delphi 13.2 Win32 where it is missing or older than the compiler's source"""
-    src = os.path.join(ROOT, 'uPSCompiler.pas')
-    if os.path.isfile(ACCEPT) and os.path.getmtime(ACCEPT) > os.path.getmtime(src):
+    """pshost/psaccept.exe, built with Delphi 13.2 Win32 where it is missing or older than its or the compiler's
+    source"""
+    srcs = [os.path.join(ROOT, 'uPSCompiler.pas'), ACCEPT[:-4] + '.dpr']
+    if os.path.isfile(ACCEPT) and os.path.getmtime(ACCEPT) > max(os.path.getmtime(x) for x in srcs):
         return
     import tempfile
     lib = 'C:/Delphi/13.2/lib/win32/release'

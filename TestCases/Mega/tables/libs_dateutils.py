@@ -1,6 +1,6 @@
 """uPSC_dateutils, uPSR_dateutils: every routine, constant and type against Delphi, on fixed moments."""
 from megagen import N
-from libsig import finish, routines, samples, test, unique_names
+from libsig import finish, members, routines, samples, test, unique_names
 
 SECTION = 'libs_dateutils'
 COMP = 'CompLibsT'
@@ -27,7 +27,7 @@ INTS = ['1', '-1', '0', '12', '1000', '100000']
 BIGS = ['1', '-1', '0', '100000', '9000000000']
 UNIX = ['0', '86400', '-86400', '1709208000', '253402300799']
 JULIAN = ['2460000.5', '0', '60000.25', '-1', '5373484.5']
-NOW = {'Date', 'Time', 'Now', 'CurrentYear', 'Today', 'Yesterday', 'Tomorrow'}
+NOW = {'Date', 'Time', 'Now', 'CurrentYear', 'Today', 'Yesterday', 'Tomorrow', 'GetTime'}
 CUSTOM = NOW | {'DateTimeToFileDate', 'FileDateToDateTime', 'MSecsToTimeStamp', 'TimeStampToDateTime', 'TimeStampToMSecs',
                 'SystemTimeToDateTime', 'TrySystemTimeToDateTime', 'DateTimeToUnix', 'UnixToDateTime', 'ISO8601ToDate', 'TryISO8601ToDate', 'DateToISO8601',
                 'IsToday'}
@@ -37,8 +37,13 @@ def choose_for(r):
     def choose(p):
         n = p.name.lower()
         t = p.typ.lower()
+        b = getattr(p, 'base', t).lower()
         if t == 'tsystemtime':
             return [None]
+        if b == 'enum':
+            return members(p.typ)[:3]
+        if b.startswith('set of '):
+            return ['[]'] + ['[' + x + ']' for x in members(p.typ)[:2]]
         if p.mode == 'out' or (p.mode == 'var' and r.name.startswith(('Decode', 'Try'))):
             return ["' '"] if t == 'char' else ['0']
         if t in ('tdatetime', 'tdate', 'ttime', 'double') and not (r.name.endswith('JulianDateToDateTime')):
@@ -91,8 +96,11 @@ C('Tomorrow', 'RB(Tomorrow > Today);')
 C('CurrentYear', 'RB(CurrentYear >= 2024);')
 C('IsToday', 'RB(IsToday(Now)); RB(IsToday(0));')
 # the local time zone must not show: only the UTC forms are compared
-C('DateTimeToUnix', 'd := 45351.5; RI(DateTimeToUnix(d, True)); d := 0; RI(DateTimeToUnix(d, True)); d := 25569; RI(DateTimeToUnix(d, True)); d := -1.5; RI(DateTimeToUnix(d, True)); d := 45351.5; RB(DateTimeToUnix(d, False) <> 0);', 'var d: TDateTime;')
-C('UnixToDateTime', 'i := 0; RF(UnixToDateTime(i, True)); i := 86400; RF(UnixToDateTime(i, True)); i := -86400; RF(UnixToDateTime(i, True)); i := 1709208000; RF(UnixToDateTime(i, True)); i := -3000000000; RF(UnixToDateTime(i, True)); i := -2209161600; RF(UnixToDateTime(i, True)); i := 1709208000; RB(UnixToDateTime(i, False) > 0);', 'var i: Int64;')
+# the forms of one parameter count in UTC everywhere; the second parameter came after Delphi 2009
+C('DateTimeToUnix', 'd := 45351.5; RI(DateTimeToUnix(d)); d := 0; RI(DateTimeToUnix(d)); d := 25569; RI(DateTimeToUnix(d)); d := -1.5; RI(DateTimeToUnix(d));', 'var d: TDateTime;')
+C('DateTimeToUnix(UTC)', 'd := 45351.5; RI(DateTimeToUnix(d, True)); RB(DateTimeToUnix(d, False) <> 0);', 'var d: TDateTime;', guard='LIB_UTCARG')
+C('UnixToDateTime', 'i := 0; RF(UnixToDateTime(i)); i := 86400; RF(UnixToDateTime(i)); i := -86400; RF(UnixToDateTime(i)); i := 1709208000; RF(UnixToDateTime(i)); i := -3000000000; RF(UnixToDateTime(i)); i := -2209161600; RF(UnixToDateTime(i));', 'var i: Int64;')
+C('UnixToDateTime(UTC)', 'i := -86400; RF(UnixToDateTime(i, True)); i := 1709208000; RF(UnixToDateTime(i, True)); i := 1709208000; RB(UnixToDateTime(i, False) > 0);', 'var i: Int64;', guard='LIB_UTCARG')
 C('DateToISO8601', 'd := 45351.5; RS(DateToISO8601(d, True)); d := 0; RS(DateToISO8601(d, True)); d := 45351.5; RB(Length(DateToISO8601(d, False)) > 0);', 'var d: TDateTime;', guard='LIB_CV24')
 C('ISO8601ToDate', "try RF(ISO8601ToDate('2024-02-29T12:00:00.000Z', True)); RF(ISO8601ToDate('2000-01-01T00:00:00Z', True)); except RN('exc'); end; try RF(ISO8601ToDate('x', True)); except RN('exc'); end; RB(ISO8601ToDate('2024-02-29T12:00:00.000Z', False) > 0);", guard='LIB_CV24')
 C('TryISO8601ToDate', "RB(TryISO8601ToDate('2024-02-29T12:00:00.000Z', d, True)); RF(d); RB(TryISO8601ToDate('x', d, True));", 'var d: TDateTime;', guard='LIB_CV24')

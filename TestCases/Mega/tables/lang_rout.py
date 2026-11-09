@@ -399,6 +399,22 @@ for name, body, decl in [
 ]:
     add(A(name, body, decl))
 
+# a set constant as the default
+SETP = 'type TE = (e1, e2, e3, e4);\n  TS = set of TE;\nprocedure P(a: TS = [e2, e4]);\nbegin\n  RB(e1 in a); RB(e2 in a); RB(e3 in a); RB(e4 in a);\nend;'
+for name, body, decl in [
+    ('default: a set', 'P; P([e1]);', SETP),
+    ('default: the empty set', 'P;', 'type TE = (e1, e2);\n  TS = set of TE;\nprocedure P(a: TS = []);\nbegin\n  RB(e1 in a); RB(a = []);\nend;'),
+    ('default: a set of a range', 'P;', 'type TE = (e1, e2, e3, e4);\n  TS = set of TE;\nprocedure P(a: TS = [e2..e4]);\nbegin\n  RB(e1 in a); RB(e3 in a); RB(e4 in a);\nend;'),
+    ('default: a set of bytes', 'P;', 'type TS = set of Byte;\nprocedure P(a: TS = [1, 3..5, 200]);\nbegin\n  RB(1 in a); RB(2 in a); RB(4 in a); RB(200 in a);\nend;'),
+    ('default: a set of characters', 'P;', "type TS = set of AnsiChar;\nprocedure P(a: TS = ['a', 'c'..'e']);\nbegin\n  RB('a' in a); RB('b' in a); RB('d' in a);\nend;"),
+    ('default: a set of constants', 'P;', 'type TE = (e1, e2, e3);\n  TS = set of TE;\nconst C = e3;\nprocedure P(a: TS = [C]);\nbegin\n  RB(e3 in a); RB(e1 in a);\nend;'),
+    ('default: a set of the wrong type', 'RI(1);', 'type TE = (e1, e2);\n  TF = (f1, f2);\n  TS = set of TE;\nprocedure P(a: TS = [f1]);\nbegin\nend;'),
+    ('default: a set for an integer', 'RI(1);', 'type TE = (e1, e2);\nprocedure P(a: Integer = [e1]);\nbegin\nend;'),
+    ('default: a set of a variable', 'RI(1);', 'type TE = (e1, e2);\n  TS = set of TE;\nvar v: TE;\nprocedure P(a: TS = [v]);\nbegin\nend;'),
+    ('default: a set, by const', 'P;', 'type TE = (e1, e2);\n  TS = set of TE;\nprocedure P(const a: TS = [e2]);\nbegin\n  RB(e2 in a);\nend;'),
+]:
+    add(A(name, body, decl))
+
 # ---- a script's own overloads, against Delphi -----------------------------------------------------------------------
 
 I = "procedure P(a: Integer); overload;\nbegin\n  RS('I');\nend;\n"

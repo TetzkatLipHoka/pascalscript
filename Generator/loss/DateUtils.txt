@@ -1,0 +1,39 @@
+# what of DateUtils is not imported, and why
+const DaysPerYear
+    a typed constant is not imported yet
+function StrToDate(const S: ShortString): TDateTime; inline;
+    a type not imported: ShortString
+function StrToDate(const S: ShortString; const useformat: string; separator: char = #0): TDateTime; inline;
+    a type not imported: ShortString
+function StrToDate(const S: ShortString; separator: char): TDateTime; inline;
+    a type not imported: ShortString
+function StrToDateDef(const S: ShortString; const Defvalue: TDateTime): TDateTime; inline;
+    a type not imported: ShortString
+function StrToDateDef(const S: ShortString; const Defvalue: TDateTime; separator: char): TDateTime; inline;
+    a type not imported: ShortString
+function StrToDateTime(const s: ShortString; const FormatSettings: TFormatSettings): TDateTime;
+    a type not imported: ShortString
+function StrToDateTimeDef(const S: ShortString; const Defvalue: TDateTime): TDateTime; inline;
+    a type not imported: ShortString
+function StrToTime(const S: ShortString; separator: char): TDateTime; inline;
+    a type not imported: ShortString
+function StrToTime(const S: Shortstring): TDateTime; inline;
+    a type not imported: Shortstring
+function StrToTimeDef(const S: ShortString; const Defvalue: TDateTime): TDateTime; inline;
+    a type not imported: ShortString
+function StrToTimeDef(const S: ShortString; const Defvalue: TDateTime; separator: char): TDateTime; inline;
+    a type not imported: ShortString
+function TryStrToDate(const S: ShortString; out Value: TDateTime): Boolean; inline;
+    a type not imported: ShortString
+function TryStrToDate(const S: ShortString; out Value: TDateTime; const useformat: string; separator: char = #0): Boolean;
+    a type not imported: ShortString
+function TryStrToDate(const S: ShortString; out Value: TDateTime; separator: char): Boolean;
+    a type not imported: ShortString
+function TryStrToDateTime(const S: ShortString; out Value: TDateTime): Boolean;
+    a type not imported: ShortString
+function TryStrToTime(const S: ShortString; out Value: TDateTime): Boolean; inline;
+    a type not imported: ShortString
+function TryStrToTime(const S: ShortString; out Value: TDateTime; separator: char): Boolean;
+    a type not imported: ShortString
+methods and properties of TFormatSettings
+    not imported yet

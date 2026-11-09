@@ -1,0 +1,317 @@
+# what of SysUtils is not imported, and why
+const CPUEndian
+    a constant of an enumeration is not imported yet: TEndian.Little
+const ConfigExtension
+    a typed constant is not imported yet
+const EmptyStr
+    a typed constant is not imported yet
+const EmptyWideStr
+    a typed constant is not imported yet
+const GUID_NULL
+    a typed constant is not imported yet
+const HexDisplayPrefix
+    a typed constant is not imported yet
+const LeadBytes
+    a typed constant is not imported yet
+const MonthDays
+    a typed constant is not imported yet
+const NullStr
+    a typed constant is not imported yet
+const SwitchChars
+    a set constant is not imported yet: ['/', '-']
+const SysConfigDir
+    a typed constant is not imported yet
+const clstValueNextParamForce
+    a typed constant is not imported yet
+function ExceptFrames: PCodePointer;
+    a type not imported: PCodePointer
+function ExceptObject: TObject;
+    a type not imported: TObject
+function ExceptionErrorMessage(ExceptObject: TObject; ExceptAddr: Pointer; Buffer: PChar; Size: Integer): Integer;
+    a type not imported: TObject
+function FileRead(Handle: Integer; var Buffer; Count: LongWord): Integer;
+    an untyped parameter: Buffer
+function FileRead(Handle: THandle; out Buffer; Count: longint): Longint;
+    an untyped parameter: Buffer
+function FileRead(Handle: THandle; var Buffer; Count: LongWord): Integer; overload;
+    an untyped parameter: Buffer
+function FileWrite(Handle: Integer; const Buffer; Count: LongWord): Integer;
+    an untyped parameter: Buffer
+function FileWrite(Handle: THandle; const Buffer; Count: LongWord): Integer; overload;
+    an untyped parameter: Buffer
+function FileWrite(Handle: THandle; const Buffer; Count: Longint): Longint;
+    an untyped parameter: Buffer
+function FloatToText(BufferArg: PAnsiChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer): Integer; overload; inline; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Value
+function FloatToText(BufferArg: PAnsiChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer; const AFormatSettings: TFormatSettings): Integer; overload; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Value
+function FloatToText(BufferArg: PChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer): Integer; overload;
+    an untyped parameter: Value
+function FloatToText(BufferArg: PChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer; const FormatSettings: TFormatSettings): Integer; overload;
+    an untyped parameter: Value
+function FloatToText(BufferArg: PWideChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer): Integer; overload; inline;
+    an untyped parameter: Value
+function FloatToText(BufferArg: PWideChar; const Value; ValueType: TFloatValue; Format: TFloatFormat; Precision: Integer; Digits: Integer; const AFormatSettings: TFormatSettings): Integer; overload;
+    an untyped parameter: Value
+function FloatToTextFmt(Buf: PAnsiChar; const Value; ValueType: TFloatValue; Format: PAnsiChar): Integer; overload; inline; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Value
+function FloatToTextFmt(Buf: PAnsiChar; const Value; ValueType: TFloatValue; Format: PAnsiChar; const AFormatSettings: TFormatSettings): Integer; overload; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Value
+function FloatToTextFmt(Buf: PChar; const Value; ValueType: TFloatValue; Format: PChar): Integer; overload;
+    an untyped parameter: Value
+function FloatToTextFmt(Buf: PChar; const Value; ValueType: TFloatValue; Format: PChar; const FormatSettings: TFormatSettings): Integer; overload;
+    an untyped parameter: Value
+function FloatToTextFmt(Buf: PWideChar; const Value; ValueType: TFloatValue; Format: PWideChar): Integer; overload; inline;
+    an untyped parameter: Value
+function FloatToTextFmt(Buf: PWideChar; const Value; ValueType: TFloatValue; Format: PWideChar; const AFormatSettings: TFormatSettings): Integer; overload;
+    an untyped parameter: Value
+function FormatBuf(Buffer: PWideChar; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const): Cardinal; overload;
+    an untyped parameter: Format
+function FormatBuf(Buffer: PWideChar; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const; const AFormatSettings: TFormatSettings): Cardinal; overload;
+    an untyped parameter: Format
+function FormatBuf(var Buffer: UnicodeString; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const): Cardinal; overload;
+    an untyped parameter: Format
+function FormatBuf(var Buffer: UnicodeString; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const; const AFormatSettings: TFormatSettings): Cardinal; overload;
+    an untyped parameter: Format
+function FormatBuf(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const): Cardinal; overload; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Buffer
+function FormatBuf(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const; const AFormatSettings: TFormatSettings): Cardinal; overload; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Buffer
+function GetDirs(var DirName: UnicodeString; var Dirs: array of PUnicodeChar): Longint; rtlproc;
+    a type not imported: PUnicodeChar
+function GetEncodingMIMEName(const Encoding: TEncoding): string;
+    a type not imported: TEncoding
+function GetFileAsString(const aFileName: RawByteString; aEncoding: TEncoding): RawByteString;
+    a type not imported: TEncoding
+function GetFileAsString(const aFileName: UnicodeString; aEncoding: TEncoding): UnicodeString;
+    a type not imported: TEncoding
+function GetFileHandle(var f: Text): THandle;
+    a type not imported: Text
+function GetFileHandle(var f: file): THandle; (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses function GetFileHandle(var f: file): THandle; overload;: FAIL Unable to register function function GetFileHandle(var f: file): THandle; overload; / 
+function IfThen<T>(val: boolean; const iftrue: T; const iffalse: T): T; inline; overload;
+    no routine a script can call
+function Languages: TLanguages;
+    a type not imported: TLanguages
+function ListIndexErrorMsg(AIndex: NativeInt; AMaxIndex: NativeInt; AListObj: TObject): string; overload;
+    a type not imported: TObject
+function LoadPackage(const Name: string; AValidatePackage: TValidatePackageProc): HMODULE; overload;
+    a procedural parameter: native code cannot call a script routine
+function NewStr(const S: AnsiString): PAnsiString; deprecated;
+    a type not imported: PAnsiString
+function NewStr(const S: string): PString; deprecated;
+    a type not imported: PString
+function PreferredUILanguageList: ILanguageEnumerable;
+    a type not imported: ILanguageEnumerable
+function SafeLoadLibrary(const FileName: AnsiString; ErrorMode: DWord = SEM_NOOPENFILEERRORBOX): HMODULE; (fpc-w32, fpc-w64)
+    PascalScript refuses function SafeLoadLibrary(const FileName: AnsiString; ErrorMode: DWord = SEM_NOOPENFILEERRORBOX): HMODULE; overload;: FAIL Unable to register function function SafeLoadLibrary(const FileName: AnsiString; ErrorMode: DWord = SEM_NOOPENFILEERRORBOX): HMODULE; overload; / [Error] System(1:73): Unknown identifier 'SEM_NOOPENFILEERRORBOX'
+function SafeLoadLibrary(const FileName: string; ErrorMode: UINT = SEM_NOOPENFILEERRORBOX): HMODULE; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32, d7-w32)
+    PascalScript refuses function SafeLoadLibrary(const FileName: string; ErrorMode: UINT = SEM_NOOPENFILEERRORBOX): HMODULE; overload;: FAIL Unable to register function function SafeLoadLibrary(const FileName: AnsiString; ErrorMode: UINT = SEM_NOOPENFILEERRORBOX): HMODULE; overload; / [Error] System(1:72): Unknown identifier 'SEM_NOOPENFILEERRORBOX'
+function SetGrowCollectionFunc(Func: TGrowCollectionFunc): TGrowCollectionFunc;
+    a procedural parameter: native code cannot call a script routine
+function Supports(const AClass: TClass; const IID: Shortstring): Boolean; overload;
+    a type not imported: TClass
+function Supports(const AClass: TClass; const IID: TGUID): Boolean; overload;
+    a type not imported: TClass
+function Supports(const Instance: IInterface; const AClass: TClass): Boolean; overload;
+    a type not imported: TClass
+function Supports(const Instance: IInterface; const AClass: TClass; out Obj): Boolean; overload;
+    an untyped parameter: Obj
+function Supports(const Instance: IInterface; const IID: TGUID; out Intf): Boolean; overload;
+    an untyped parameter: Intf
+function Supports(const Instance: TObject; const IID: Shortstring): Boolean; overload;
+    a type not imported: TObject
+function Supports(const Instance: TObject; const IID: Shortstring; out Intf): Boolean; overload;
+    an untyped parameter: Intf
+function Supports(const Instance: TObject; const IID: TGUID): Boolean; overload;
+    a type not imported: TObject
+function Supports(const Instance: TObject; const IID: TGUID; out Intf): Boolean; overload;
+    an untyped parameter: Intf
+function TextToFloat(Buffer: PAnsiChar; var Value; ValueType: TFloatValue): Boolean; overload; inline; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Value
+function TextToFloat(Buffer: PAnsiChar; var Value; ValueType: TFloatValue; const AFormatSettings: TFormatSettings): Boolean; overload; deprecated 'Moved to the AnsiStrings unit';
+    an untyped parameter: Value
+function TextToFloat(Buffer: PChar; out Value; ValueType: TFloatValue): Boolean;
+    an untyped parameter: Value
+function TextToFloat(Buffer: PChar; out Value; ValueType: TFloatValue; const FormatSettings: TFormatSettings): Boolean;
+    an untyped parameter: Value
+function TextToFloat(Buffer: PChar; var Value; ValueType: TFloatValue): Boolean; overload;
+    an untyped parameter: Value
+function TextToFloat(Buffer: PChar; var Value; ValueType: TFloatValue; const FormatSettings: TFormatSettings): Boolean; overload;
+    an untyped parameter: Value
+function TextToFloat(Buffer: PWideChar; var Value; ValueType: TFloatValue): Boolean; overload; inline;
+    an untyped parameter: Value
+function TextToFloat(Buffer: PWideChar; var Value; ValueType: TFloatValue; const AFormatSettings: TFormatSettings): Boolean; overload;
+    an untyped parameter: Value
+function Trim(const S: WideString): WideString; overload; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function Trim(const S: unicodestring): unicodestring; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function TrimLeft(const S: WideString): WideString; overload; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function TrimLeft(const S: unicodestring): unicodestring; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function TrimRight(const S: WideString): WideString; overload; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function TrimRight(const S: unicodestring): unicodestring; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function UnicodeFormatBuf(var Buffer; BufLen: Cardinal; const Fmt; fmtLen: Cardinal; const Args: array of const): Cardinal;
+    an untyped parameter: Buffer
+function UnicodeFormatBuf(var Buffer; BufLen: Cardinal; const Fmt; fmtLen: Cardinal; const Args: array of const; const FormatSettings: TFormatSettings): Cardinal;
+    an untyped parameter: Buffer
+function WideFormatBuf(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const): Cardinal; overload;
+    an untyped parameter: Buffer
+function WideFormatBuf(var Buffer; BufLen: Cardinal; const Format; FmtLen: Cardinal; const Args: array of const; const AFormatSettings: TFormatSettings): Cardinal; overload;
+    an untyped parameter: Buffer
+methods and properties of TDateTimeInfoRec
+    not imported yet
+methods and properties of TFormatSettings
+    not imported yet
+methods and properties of TGUID
+    not imported yet
+methods and properties of TRawbyteSearchRec
+    not imported yet
+methods and properties of TRawbyteSymLinkRec
+    not imported yet
+methods and properties of TSearchRec
+    not imported yet
+methods and properties of TSymLinkRec
+    not imported yet
+methods and properties of TUnicodeSearchRec
+    not imported yet
+methods and properties of TUnicodeSymLinkRec
+    not imported yet
+procedure AddExitProc(Proc: TProcedure);
+    a procedural parameter: native code cannot call a script routine
+procedure AddTerminateProc(TermProc: TTerminateProc);
+    a procedural parameter: native code cannot call a script routine
+procedure AssignStr(var P: PAnsiString; const S: AnsiString); deprecated;
+    a type not imported: PAnsiString
+procedure AssignStr(var P: PString; const S: string); deprecated;
+    a type not imported: PString
+procedure CPPFreeAndNil(var Obj: TObject);
+    a type not imported: TObject
+procedure DisposeStr(P: PAnsiString); deprecated;
+    a type not imported: PAnsiString
+procedure DisposeStr(P: PString); deprecated;
+    a type not imported: PString
+procedure DisposeStr(S: PShortString); overload;
+    a type not imported: PShortString
+procedure FloatToDecimal(out Result: TFloatRec; const Value; ValueType: TFloatValue; Precision: integer; Decimals: integer);
+    an untyped parameter: Value
+procedure FloatToDecimal(var Result: TFloatRec; const Value; ValueType: TFloatValue; Precision: Integer; Decimals: Integer);
+    an untyped parameter: Value
+procedure FreeAndNil(const [ref] Obj: TObject); inline;
+    a [ref] parameter: Obj
+procedure FreeAndNil(var Obj); inline;
+    an untyped parameter: Obj
+procedure FreeMemAndNil(var p);
+    an untyped parameter: p
+procedure GetPackageInfo(Module: HMODULE; Param: Pointer; var Flags: Integer; InfoProc: TPackageInfoProc);
+    a procedural parameter: native code cannot call a script routine
+procedure InitializePackage(Module: HMODULE; AValidatePackage: TValidatePackageProc); overload;
+    a procedural parameter: native code cannot call a script routine
+procedure ListIndexError(AIndex: Integer; AMaxIndex: Integer; AListObj: TObject);
+    a type not imported: TObject
+procedure ListIndexError(AIndex: NativeInt; AMaxIndex: NativeInt; AListObj: TObject); noreturn;
+    a type not imported: TObject
+procedure RangeIndexError(AIndex: Integer; AMaxIndex: Integer; AListObj: TObject);
+    a type not imported: TObject
+procedure RangeIndexError(AIndex: NativeInt; AMaxIndex: NativeInt; AListObj: TObject); noreturn;
+    a type not imported: TObject
+procedure ShowException(ExceptObject: TObject; ExceptAddr: Pointer);
+    a type not imported: TObject
+type EHeapException
+    a class type is not imported yet
+type EHeapException
+    uses a type not imported: EHeapMemoryError
+type EHeapMemoryError
+    a class type is not imported yet
+type FILEREC (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: _private: array[1..3 * SizeOf(SizeInt) + 5 * SizeOf(pointer)] of byte
+type IDisposer
+    a interface type is not imported yet
+type IInterface
+    a interface type is not imported yet
+type ILanguageEnumerable
+    a interface type is not imported yet
+type IUnknown
+    a forward type is not imported yet
+type IUnknown
+    a interface type is not imported yet
+type PAnsiString
+    a pointer type is not imported yet
+type PCodePointer
+    a pointer type is not imported yet
+type PEXCEPTIONRECORD
+    a pointer type is not imported yet
+type PExceptionRecord
+    a pointer type is not imported yet
+type PShortString
+    a pointer type is not imported yet
+type PString
+    uses a type not imported: PAnsiString
+type PString
+    uses a type not imported: PUnicodeString
+type PThreadInfo
+    a pointer type is not imported yet
+type PUnicodeChar
+    a pointer type is not imported yet
+type PUnicodeString
+    a pointer type is not imported yet
+type TAnsiStringBuilder
+    a class type is not imported yet
+type TArchitectures
+    uses a type not imported: set of TArchitecture
+type TArray
+    a class type is not imported yet
+type TArray
+    uses a type not imported: array of T
+type TClass
+    a classref type is not imported yet
+type TEXTREC (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: LineEnd: TLineEndStr
+type TEncoding
+    a class type is not imported yet
+type TFileRec
+    uses a type not imported: FileRec
+type TFileRec (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64)
+    PascalScript refuses packed record Handle: NativeInt; Mode: Word; Flags: Word; case Byte of 0: (RecSize: Cardinal); 1: (BufSize: Cardinal; BufPos: Cardinal; BufEnd: Cardinal; BufPtr: _PAnsiChr; OpenFunc: Pointer; InOutFunc: Pointer; FlushFunc: Pointer; CloseFunc: Pointer; UserData: array[1..32] of Byte; Name: array[0..259] of WideChar); end: FAIL Unable to register type TFileRec / 
+type TFileRec (d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses packed record Handle: THandle; Mode: Word; Flags: Word; case Byte of 0: (RecSize: Cardinal); 1: (BufSize: Cardinal; BufPos: Cardinal; BufEnd: Cardinal; BufPtr: _PAnsiChr; OpenFunc: Pointer; InOutFunc: Pointer; FlushFunc: Pointer; CloseFunc: Pointer; UserData: array[1..32] of Byte; Name: array[0..259] of WideChar); end: FAIL Unable to register type TFileRec / 
+type TFileRec (d2009-w32)
+    PascalScript refuses packed record Handle: Integer; Mode: Word; Flags: Word; case Byte of 0: (RecSize: Cardinal); 1: (BufSize: Cardinal; BufPos: Cardinal; BufEnd: Cardinal; BufPtr: PAnsiChar; OpenFunc: Pointer; InOutFunc: Pointer; FlushFunc: Pointer; CloseFunc: Pointer; UserData: array[1..32] of Byte; Name: array[0..259] of WideChar); end: FAIL Unable to register type TFileRec / 
+type TFileRec (d7-w32)
+    PascalScript refuses packed record Handle: Integer; Mode: Word; Flags: Word; case Byte of 0: (RecSize: Cardinal); 1: (BufSize: Cardinal; BufPos: Cardinal; BufEnd: Cardinal; BufPtr: PChar; OpenFunc: Pointer; InOutFunc: Pointer; FlushFunc: Pointer; CloseFunc: Pointer; UserData: array[1..32] of Byte; Name: array[0..259] of Char); end: FAIL Unable to register type TFileRec / 
+type TFunc
+    a method or reference type is not imported yet
+type TIntegerSet
+    uses a type not imported: set of 0..SizeOf(Integer) * 8 - 1
+type TLanguages
+    a class type is not imported yet
+type TLineEndStr
+    uses a type not imported: ShortString[3]
+type TMARSHALLER (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    a field of a type not imported: FDisposer: IDisposer
+type TMREWSync
+    uses a type not imported: TMultiReadExclusiveWriteSynchronizer
+type TMultiReadExclusiveWriteSynchronizer
+    a class type is not imported yet
+type TOSVERSION (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    a record of no fields
+type TObject
+    a class type is not imported yet
+type TObject
+    a forward type is not imported yet
+type TPlatforms
+    uses a type not imported: set of TPlatform
+type TPredicate
+    a method or reference type is not imported yet
+type TProc
+    a method or reference type is not imported yet
+type TStringBuilder
+    a class type is not imported yet
+type TStringBuilder
+    uses a type not imported: TAnsiStringBuilder
+type TTextRec
+    uses a type not imported: TextRec

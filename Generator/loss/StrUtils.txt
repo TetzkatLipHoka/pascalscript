@@ -1,0 +1,31 @@
+# what of StrUtils is not imported, and why
+const AnsiResemblesProc
+    a typed constant is not imported yet
+const Brackets
+    a set constant is not imported yet: ['(', ')', '[', ']', '{', '}']
+const DigitChars
+    a set constant is not imported yet: ['0'..'9']
+const ResemblesProc
+    a typed constant is not imported yet
+const StdSwitchChars
+    a set constant is not imported yet: ['-', '/']
+const StdWordDelims
+    a set constant is not imported yet: [#0..' ', ',', '.', ';', '/', '\', ':', '''', '"', '`'] + Brackets
+const WordDelimiters
+    a typed constant is not imported yet
+function StringReplace(const S: unicodestring; const OldPattern: unicodestring; const NewPattern: unicodestring; Flags: TReplaceFlags): unicodestring; overload; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function StringReplace(const S: widestring; const OldPattern: widestring; const NewPattern: widestring; Flags: TReplaceFlags): widestring; overload; (fpc-lx64)
+    WideString is UnicodeString there: the overload of each is one routine twice
+function TryLiteralToInt(const S: string; const MaxValue: Cardinal; var Value): Boolean; overload;
+    an untyped parameter: Value
+function TryLiteralToInt64(const S: string; const MaxValue: UInt64; Lim10Value: UInt64; var Value): Boolean; overload;
+    an untyped parameter: Value
+function TryLiteralToInt64(const S: string; const MaxValue: UInt64; var Value): Boolean; overload;
+    an untyped parameter: Value
+function XorString(const Key: ShortString; const Src: ShortString): ShortString;
+    a type not imported: ShortString
+procedure BinToHex(const BinValue; HexValue: PAnsiChar; BinBufSize: Integer); overload;
+    an untyped parameter: BinValue
+procedure BinToHex(const BinValue; HexValue: PWideChar; BinBufSize: Integer); overload;
+    an untyped parameter: BinValue

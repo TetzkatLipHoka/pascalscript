@@ -1,6 +1,6 @@
 """uPSC_SysUtils, uPSR_SysUtils: every routine, constant and type against Delphi."""
 from megagen import N
-from libsig import finish, routines, samples, test, unique_names
+from libsig import finish, members, report, routines, samples, test, unique_names
 
 SECTION = 'libs_sysutils'
 COMP = 'CompLibsT'
@@ -98,31 +98,63 @@ FORMAT_ROUTINES = {'Format', 'FormatS', 'FmtStr', 'FmtStrS', 'WideFormat', 'Wide
 SIGNED = {'AnsiCompareStr', 'AnsiCompareText', 'WideCompareStr', 'WideCompareText', 'AnsiCompareFileName', 'CompareStrS', 'CompareTextS'}
 
 
+STRINGS = ('string', 'widestring', 'unicodestring', 'ansistring', 'rawbytestring', 'tfilename')
+CHARS = ('char', 'widechar', 'ansichar')
+INTEGERS = ('integer', 'cardinal', 'longword', 'word', 'byte', 'int64', 'uint64', 'shortint', 'smallint', 'nativeint',
+            'nativeuint', 'longint', 'longbool')
+# what a generated test cannot give a value of: a buffer, a handle, a record other than TFormatSettings, an interface;
+# those routines are tested by hand below, or not
+UNTESTABLE = ('pchar', 'pansichar', 'pwidechar', 'pointer', 'thandle', 'tbytes', 'iinterface', 'array of const')
+
+
+def testable(r):
+    if r.ret:
+        try:
+            report(r.ret, 'x')
+        except ValueError:
+            return False                      # a result no test can show: a record, a buffer
+    for p in r.params:
+        b = getattr(p, 'base', p.typ).lower()
+        if b in UNTESTABLE and not (b == 'array of const' and r.name in FORMAT_ROUTINES) or \
+                b.startswith('record') and p.typ.lower() != 'tformatsettings':
+            return False
+    return True
+
+
 def values(r):
     spec = BY_ROUTINE.get(r.name, {})
 
     def choose(p):
         if p.name in spec:
             return spec[p.name]
-        t = p.typ.lower()
+        t = getattr(p, 'base', p.typ).lower()
         if p.mode in ('out',):
             if t == 'boolean':
                 return ['False']
-            if t == 'string':
+            if t in STRINGS:
                 return ["''"]
+            if t in CHARS:
+                return ["' '"]
             return ['0']
-        if t in ('string', 'widestring'):
+        if t in STRINGS:
             return TEXT
-        if t == 'char':
+        if t in CHARS:
             return ["'a'", "''''"]
         if t == 'boolean':
             return ['True', 'False']
-        if t in ('integer', 'cardinal', 'longword', 'word', 'byte', 'int64', 'uint64'):
+        if t in INTEGERS:
             return ['1', '0', '7']
         if t in ('extended', 'double', 'single', 'currency'):
             return ['1.5', '0', '-1.25']
-        if t == 'tformatsettings':
+        if p.typ.lower() == 'tformatsettings':
             return ['fs']
+        if t == 'enum':
+            return members(p.typ)[:3]
+        if t in ('set of ansichar', 'set of char'):
+            return ['[]', "['a']", "['a', ' ']"]
+        if t.startswith('set of '):
+            m = members(p.typ)
+            return ['[]'] + ['[' + x + ']' for x in m[:2]]
         raise ValueError(f'{r.name}: no values for {p.name}: {p.typ}')
     return samples(r.params, choose)
 
@@ -156,22 +188,17 @@ CUSTOM = {
     'GetHomePath', 'ExtractShortPathName', 'FileSearch', 'DiskFree', 'DiskSize', 'LoadStr', 'FmtLoadStr', 'FileCreate', 'FileCreateA',
     'FileRead', 'FileWrite', 'FileSeek', 'FileClose', 'FileSetAttr', 'FileCreateSymLink', 'FileGetSymLinkTarget', 'FileSystemAttributes',
     'FileGetDateTimeInfo', 'GetLocaleFormatSettings', 'Sleep',
+    'LCIDToCodePage',            # its LCID is Windows', which the oracle does not use
+    'WideStrAlloc', 'AnsiStrAlloc',  # a buffer of garbage, as StrAlloc's
+    'GetLocaleFile', 'GetLocaleDirectory',  # they look in the current folder
 }
 
 TESTS = []
 for name, r in unique_names(ROUTINES):
-    if r.name in CUSTOM:
+    if r.name in CUSTOM or not testable(r):
         continue
     if r.name in FORMAT_ROUTINES:
         TESTS.append(test(r, format_rows(r), name='f.' + name, fmt=True))
-    elif name == 'AnsiCompareFileName':
-        # the first overload ends the program on Win32 now and then
-        TESTS.append(test(r, values(r), name='f.' + name, fmt=True, sign=True, guard='!LIB_U32'))
-        TESTS.append(test(r, values(r), name='f.AnsiCompareFileName(Win32)', fmt=True, sign=True, guard=['LIB_U32', 'LIB_HEAPWRITE'],
-                          known='overload: @AnsiCompareFileName is the first overload, it can end the program'))
-    elif name == 'TryStrToFloat(string,Single)':
-        # @TryStrToFloat takes Extended first, and writes ten bytes into a Single on the script's stack
-        TESTS.append(test(r, values(r), name='f.' + name, fmt=True, guard='LIB_HEAPWRITE', known='overload: @TryStrToFloat is the first overload, it writes ten bytes into a Single'))
     else:
         TESTS.append(test(r, values(r), name='f.' + name, fmt=True, sign=r.name in SIGNED, vars_if_true=r.name.startswith('TextTo')))
 
@@ -220,8 +247,9 @@ C('StrFmt', "LibFmtOn; " + BUF + " q := '%d-%s'; RS(StrFmt(p, q, [1, 'a'])); RS(
 C('StrLFmt', "LibFmtOn; " + BUF + " q := '%d-%s'; RS(StrLFmt(p, 2, q, [1, 'a'])); RS(StrLFmt(p, 30, q, [1, 'a'])); LibFmtOff;", PC)
 FSV = 'var p, q: PChar; s: string; fs: TFormatSettings;'
 from libsig import FS_DECL  # noqa: E402
-C('StrFmtS', "InitFS(fs); " + BUF + " q := '%5.2f'; RS(StrFmtS(p, q, [1.5], fs));", FS_DECL + FSV)
-C('StrLFmtS', "InitFS(fs); " + BUF + " q := '%5.2f'; RS(StrLFmtS(p, 30, q, [1.5], fs));", FS_DECL + FSV)
+# the forms with settings, under their Delphi name (the hand-written unit called them StrFmtS and StrLFmtS)
+C('StrFmt(fs)', "InitFS(fs); " + BUF + " q := '%5.2f'; RS(StrFmt(p, q, [1.5], fs));", FS_DECL + FSV)
+C('StrLFmt(fs)', "InitFS(fs); " + BUF + " q := '%5.2f'; RS(StrLFmt(p, 30, q, [1.5], fs));", FS_DECL + FSV)
 C('GetLocaleFormatSettings', "GetLocaleFormatSettings(1033, fs); RS(fs.DecimalSeparator); RS(fs.ThousandSeparator); RS(fs.LongMonthNames[1]);", 'var fs: TFormatSettings;')
 C('CompareMem', "s := 'abcd'; s2 := 'abxx'; RB(CompareMem(LibPtr(s), LibPtr(s2), 2)); RB(CompareMem(LibPtr(s), LibPtr(s2), 6)); RB(CompareMem(LibPtr(s), LibPtr(s2), 0));", PC)
 
@@ -245,9 +273,10 @@ C('ForceDirectories', "s := LibTemp('d3\\e\\f'); RB(ForceDirectories(s)); RB(Lib
 C('SetCurrentDir', "s := GetCurrentDir; RB(SetCurrentDir(LibTemp(''))); RB(SameText(IncludeTrailingPathDelimiter(GetCurrentDir), LibTemp(''))); RB(SetCurrentDir(LibTemp('none'))); RB(SetCurrentDir(s)); LibTempDel;", FV)
 C('DeleteFile', "s := LibTouch('a.txt', 0); RB(DeleteFile(s)); RB(LibExists(s)); RB(DeleteFile(s)); LibTempDel;", FV)
 C('RenameFile', "s := LibTouch('b.txt', 0); s2 := LibTemp('c.txt'); RB(RenameFile(s, s2)); RB(LibExists(s)); RB(LibExists(s2)); RB(RenameFile(s, s2)); DeleteFile(s2); LibTempDel;", FV)
-C('FileCreate', "s := LibTemp('d.txt'); h := FileCreate(s); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(LibExists(s)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28', known='BUG: uPSC_SysUtils declares FileCreate twice, the later form with three parameters hides this one')
+C('FileCreate', "s := LibTemp('d.txt'); h := FileCreate(s); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(LibExists(s)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
 C('FileCreate(mode)', "s := LibTemp('e.txt'); h := FileCreate(s, fmOpenReadWrite, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
-C('FileCreateA', "s := LibTemp('f.txt'); h := FileCreateA(s, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(LibExists(s)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
+# FileCreate with rights, which the hand-written unit called FileCreateA
+C('FileCreate(rights)', "s := LibTemp('f.txt'); h := FileCreate(s, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(LibExists(s)); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
 C('FileWrite', "s := LibTouch('g.txt', 0); h := FileOpen(s, fmOpenReadWrite); SetLength(b, 4); b[0] := 1; b[1] := 2; b[2] := 3; b[3] := 4; RI(FileWrite(h, b, 1, 2)); RI(FileSeek(h, 0, 2)); FileClose(h); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
 C('FileRead', "s := LibTouch('h.txt', 0); h := FileOpen(s, fmOpenReadWrite); SetLength(b, 3); b[0] := 7; b[1] := 8; b[2] := 9; FileWrite(h, b, 0, 3); FileClose(h);\n"
               "h := FileOpen(s, fmOpenRead); SetLength(b, 5); b[0] := 0; b[1] := 0; b[2] := 0; RI(FileRead(h, b, 1, 2)); RI(b[1]); RI(b[2]); RI(b[0]); FileClose(h); DeleteFile(s); LibTempDel;", FV, guard='LIB_CV28')
@@ -301,7 +330,8 @@ T('TWordArray', 'a[0] := 1; a[16383] := 65535; RI(a[0]); RI(a[16383]);', 'var a:
 T('TFileName', "f := 'x.txt'; RS(f); RS(ExtractFileExt(f));", 'var f: TFileName;')
 T('TFloatValue', 'v := fvCurrency; RI(Ord(v)); v := fvExtended; RI(Ord(v));', 'var v: TFloatValue;')
 T('TFloatFormat', 'f := ffCurrency; RI(Ord(f)); f := ffGeneral; RI(Ord(f)); f := ffExponent; RI(Ord(f)); f := ffFixed; RI(Ord(f)); f := ffNumber; RI(Ord(f));', 'var f: TFloatFormat;')
-T('TFloatRec', 'r.Exponent := -3; r.Negative := True; r.Digits[0] := 7; r.Digits[20] := 8; RI(r.Exponent); RB(r.Negative); RI(r.Digits[0]); RI(r.Digits[20]);', 'var r: TFloatRec;')
+# Digits holds Char before Delphi 10 and in FPC (19 of them there), Byte after
+T('TFloatRec', 'r.Exponent := -3; r.Negative := True; r.Digits[0] := r.Digits[1]; RI(r.Exponent); RB(r.Negative); RI(Low(r.Digits));', 'var r: TFloatRec;')
 T('TTimeStamp', 'r.Time := 1; r.Date := 2; RI(r.Time); RI(r.Date);', 'var r: TTimeStamp;')
 T('TMbcsByteType', 'm := mbTrailByte; RI(Ord(m)); m := mbLeadByte; RI(Ord(m)); m := mbSingleByte; RI(Ord(m));', 'var m: TMbcsByteType;')
 T('TBytes', 'SetLength(b, 2); b[0] := 7; b[1] := 255; RI(Length(b)); RI(b[1]); SetLength(b, 0); RI(Length(b));', 'var b: TBytes;')

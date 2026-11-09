@@ -134,7 +134,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 ### Script nimmt an, Delphi lehnt ab (10)
 
 - `host function as a statement`: `Length('a'); RI(1);`: E2014 Statement expected, but expression of type 'Integer' found
-- `other array to var`: `P(q);`: E2033 Types of actual and formal var parameters must be identical: MegaOracle.N2387.TR and MegaOracle.N2387.TQ
+- `other array to var`: `P(q);`: E2033 Types of actual and formal var parameters must be identical: MegaOracle.N1386.TR and MegaOracle.N1386.TQ
 - `inline array parameter`: `P(a);`: E2029 'OF' expected but '[' found
 - `inline enum parameter`: `P(b);`: E2029 Identifier expected but '(' found
 - `inline set result`: `F;`: E2029 Identifier expected but 'SET' found

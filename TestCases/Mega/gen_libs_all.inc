@@ -4,7 +4,7 @@ begin
   Section('libs_all', CompAll, ExecAll);
   T('empty script', 'begin' + #10 + 'end.', '');
   T('empty script, comment', '{ nothing }' + #10 + 'begin' + #10 + 'end.', '');
-  {$IFDEF LIBG_e3d5723c}K('overload: on FPC @ExtractFileExt is the UnicodeString form, the script passes 8 bits'); {$ENDIF} T('one call each', 'var sl: TStringList; c: TComponent;' + #10 + 'begin' + #10 + 'RS(ExtractFileExt(''a.txt'')); RI(DaysInAMonth(2024, 2)); RF(ArcCos(1)); RS(DupeString(''a'', 2));' + #10 +
+  T('one call each', 'var sl: TStringList; c: TComponent;' + #10 + 'begin' + #10 + 'RS(ExtractFileExt(''a.txt'')); RI(DaysInAMonth(2024, 2)); RF(ArcCos(1)); RS(DupeString(''a'', 2));' + #10 +
     'sl := TStringList.Create; sl.Add(''a''); RI(sl.Count); sl.Free; c := TComponent.Create(nil); RI(c.ComponentCount); c.Free;' + #10 + 'end.', '.txt,29,0,aa,1,0');
 {$IFDEF MSWINDOWS}
   T('dll', 'function MulDiv(a, b, c: Integer): Integer; external ''MulDiv@kernel32.dll stdcall'';' + #10 + #10 + 'begin' + #10 + 'RI(MulDiv(6, 7, 2));' + #10 + 'end.', '21');
@@ -19,9 +19,9 @@ begin
   T('const record of 4 bytes', 'var r: TLibRec4;' + #10 + 'begin' + #10 + 'r.a := 7; RI(LibRec4(r));' + #10 + 'end.', '7');
   T('const record of 8 bytes', 'var r: TLibRec8;' + #10 + 'begin' + #10 + 'r.a := 6; r.b := 7; RI(LibRec8(r));' + #10 + 'end.', '7');
   T('const record of 16 bytes', 'var r: TLibRec16;' + #10 + 'begin' + #10 + 'r.a := 6; r.d := 7; RI(LibRec16(r));' + #10 + 'end.', '7');
-  K('BUG: IfThen is registered by uPSC_Math and uPSC_StrUtils, the compiler finds only the later one, Math''s cannot be called beside StrUtils'); T('IfThen of Math beside StrUtils', 'var x, y: Extended;' + #10 + 'begin' + #10 + 'x := 1.5; y := 2.5; RF(IfThen(True, x, y));' + #10 + 'end.', '1.5');
+  T('IfThen of Math beside StrUtils', 'var x, y: Extended;' + #10 + 'begin' + #10 + 'x := 1.5; y := 2.5; RF(IfThen(True, x, y));' + #10 + 'end.', '1.5');
   T('IfThen of StrUtils beside Math', 'begin' + #10 + 'RS(IfThen(True, ''a'', ''b''));' + #10 + 'end.', 'a');
-  K('BUG: RandomFrom is registered by uPSC_Math and uPSC_StrUtils, the compiler finds only the later one, Math''s cannot be called beside StrUtils'); T('RandomFrom of Math beside StrUtils', 'var a: TLibFloats;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 1.5; RF(RandomFrom(a));' + #10 + 'end.', '1.5');
+  {$IFDEF LIBG_e3d5723c}K('BUG: uPSC_Math and uPSC_StrUtils both register this name, the compiler finds only the later one: Math''s cannot be called beside StrUtils'); {$ENDIF} T('RandomFrom of Math beside StrUtils', 'var a: TLibFloats;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 1.5; RF(RandomFrom(a));' + #10 + 'end.', '1.5');
   T('RandomFrom of StrUtils beside Math', 'var a: array of string;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := ''x''; RS(RandomFrom(a));' + #10 + 'end.', 'x');
 end;
 procedure GenSec_libs_all;

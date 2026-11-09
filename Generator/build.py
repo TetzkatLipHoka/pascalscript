@@ -152,7 +152,8 @@ def main(argv):
         print('%-12s %-8s %4d calls  %s' % (sp, unit, n, 'ok' if ok else 'FAILED'), flush=True)
         if not ok:
             bad += 1
-            lines = [x for x in out.splitlines() if 'rror' in x or 'COMPILE' in x or 'LOAD' in x or 'Fatal' in x]
+            lines = [x for x in out.splitlines() if 'rror' in x or 'Fehler' in x or 'COMPILE' in x or 'LOAD' in x or
+                     'Fatal' in x]
             print('\n'.join('    ' + x for x in (lines or out.splitlines())[:12]))
     return bad
 
