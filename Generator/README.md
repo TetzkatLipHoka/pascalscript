@@ -65,6 +65,40 @@ of Delphi 7 and 2009). Defaults are kept as declared, a set too (`Options: TStri
 The tests (`TestCases/Mega/tables/libs_*.py`) read a generated library's routines from `emitted/`, not from the
 unit's text, each under the guard of the spaces it is in.
 
+## Class libraries
+
+`Std` (TObject, TPersistent, TComponent, as `uPSC_std` had them) and `Classes` (the rest of the unit) are class
+libraries: a `TPSRuntimeClassImporter` registers their run time side, the old entry points stay
+(`SIRegister_Classes(Cl, Streams)`, `SIRegisterTStrings(Cl, Streams)`, `RIRegisterTComponent(Cl)` ...).
+
+- A class is imported in each space whose declaration has a parent imported there (Exception's descendants are
+  not: SysUtils' Exception is no script class); generic and sealed ones are not.
+- Its members are the public and published methods and properties it declares itself; an override of a public
+  ancestor's method, or a property an ancestor has alike, is bound where it is declared first; a redeclared
+  property (`property Foo;`) takes its type from the ancestor.
+- Every member goes through a wrapper of a subclass, `TStrings_PS = class(TStrings)`, which calls it as Delphi code
+  does: `function PS_Add_1(const PSA1: string): Integer; begin Result := Add(PSA1); end;` binds the exact overload,
+  calls through the VMT where the method is virtual or abstract, and a wrapper constructor called with a
+  descendant's class builds that class and runs its override of a virtual constructor once (measured: Delphi 7,
+  2009, 13.2 Win32/Win64, FPC Win32/Win64). A class method becomes an instance method of the script (ClassName);
+  TObject.Free keeps its address (the run time knows Free on nil by it); TObject.Destroy is a procedure.
+- Property helpers (`PS_Count_R(var T: Integer)`, `PS_Strings_W(const T: string; const PSA1: Integer)`) for every
+  property, RegisterEventPropertyHelper for one of a method type (`TNotifyEvent`, registered without `of object`).
+- An untyped buffer with a count (`TStream.Read(var Buffer; Count)`) is a script's `AnyString`, the wrapper passes
+  the string's characters, as the hand-written unit had it. A ShortString is a string to a script.
+- Trailing parameters a script cannot pass, or whose default it cannot read (a cast, another unit's variable), all
+  with defaults, are left out: the wrapper leaves them to Delphi's defaults (`TParser.Create(Stream)`).
+- Overloads a script cannot tell apart keep one (a script's Pointer is an unsigned integer of its size:
+  `ReadData(Buffer: Pointer; ...)` beside `ReadData(var Buffer: UInt32; ...)`).
+- A class that declares constructors of which a script can call none gets a `Create` that refuses (Delphi would not
+  take TObject.Create there): TCollection, whose item class a script cannot pass.
+- A class is abstract (`IsAbstract`, a warning where a script creates it) where an abstract method of its chain is
+  not overridden. A stream class, or one made only from a stream (TParser), is registered with `Streams` only.
+- Unicode Delphi: a script declaration names WideChar and PWideChar where Delphi has Char and PChar, so that a
+  script compiled without native strings converts (strings convert in the call already).
+- What they need and Classes does not declare, a class library registers itself under FindType (TRect, TPoint of
+  Std). Routines of Classes are not imported yet: the run time entry has no TPSExec to register them with.
+
 ## A new compiler
 
 Add its space to `spaces.py`, then `predef.py <space>`, `snapshot.py <space>`, `roundtrip.py <space>`,

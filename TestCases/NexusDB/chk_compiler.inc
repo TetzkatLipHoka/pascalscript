@@ -572,7 +572,8 @@ begin
   // "so "a := Chr(w)" with w: Word and a: AnsiString stops with Type Mismatch"
   R('Chr(Word) into an AnsiString', 'var w: Word; a: AnsiString; begin w := 65; a := Chr(w); RS(a); end.', 'A');
   // "A constant expression ... took the LAST registered constant of a name while an ordinary expression takes the FIRST"
-  RH('const expression and plain expression read one constant', 'const C = KDUP; begin RI(C); RI(KDUP); end.', '1,1', CH_ConstTwice, nil);
+  // both read one now, the later one: as a later unit's in Delphi, and as a host routine registered twice
+  RH('const expression and plain expression read one constant', 'const C = KDUP; begin RI(C); RI(KDUP); end.', '2,2', CH_ConstTwice, nil);
   // "The compiler declares IUnknown and IInterface as two separate script interfaces"
   RH('IUnknown takes an IInterface descendant', 'var f: IFromIntf; u: IUnknown; begin u := f; RI(1); end.', '1', CH_Intf, nil);
   RH('IInterface takes an IUnknown descendant', 'var f: IFromUnk; u: IInterface; begin u := f; RI(1); end.', '1', CH_Intf, nil);

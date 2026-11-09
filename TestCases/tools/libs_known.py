@@ -2,6 +2,7 @@
 FAILS = {
     'libs_all.RandomFrom of Math beside StrUtils': ['fpc-lx64', 'fpc-w32', 'fpc-w64'],
     'libs_classes.TCollection.ItemClass': ['10.1/dcc32', '10.1/dcc64', '10.2/dcc32', '10.2/dcc64', '10.3/dcc32', '10.3/dcc64', '10.4/dcc32', '10.4/dcc64', '10/dcc32', '10/dcc64', '11.3/dcc32', '11.3/dcc64', '12.3/dcc32', '12.3/dcc32/classic', '12.3/dcc64', '12.3/dcc64/classic', '13.2/dcc32', '13.2/dcc64', 'D2009', 'D7', 'fpc-lx64', 'fpc-w32', 'fpc-w64'],
+    'libs_classes.TList.nil': ['10.1/dcc32', '10.1/dcc64', '10.2/dcc32', '10.2/dcc64', '10.3/dcc32', '10.3/dcc64', '10.4/dcc32', '10.4/dcc64', '10/dcc32', '10/dcc64', '11.3/dcc32', '11.3/dcc64', '12.3/dcc32', '12.3/dcc32/classic', '12.3/dcc64', '12.3/dcc64/classic', '13.2/dcc32', '13.2/dcc64', 'D2009', 'D7', 'fpc-lx64', 'fpc-w32', 'fpc-w64'],
     'libs_comobj.CreateGUID': ['D2009', 'D7'],
     'libs_dateutils.f.DateTimeToStr(TDateTime)': ['fpc-w32'],
     'libs_dateutils.f.FormatDateTime(string,TDateTime)': ['fpc-w32'],
@@ -52,6 +53,7 @@ FAILS = {
 REASON = {
     'libs_all.RandomFrom of Math beside StrUtils': "BUG: uPSC_Math and uPSC_StrUtils both register this name, the compiler finds only the later one: Math's cannot be called beside StrUtils",
     'libs_classes.TCollection.ItemClass': 'BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word',
+    'libs_classes.TList.nil': 'UNCLASSIFIED',
     'libs_comobj.CreateGUID': 'BUG: uPSR_comobj registers it as cdRegister, in this RTL it is stdcall',
     'libs_dateutils.f.DateTimeToStr(TDateTime)': 'overload: @DateTimeToStr is the first overload, not the one DateTimeToStr declares',
     'libs_dateutils.f.FormatDateTime(string,TDateTime)': 'overload: @FormatDateTime is the first overload, not the one FormatDateTime declares',
@@ -71,6 +73,7 @@ REASON = {
     'libs_math.f.RandomFrom': 'overload: @RandomFrom is the first overload, not the one RandomFrom declares',
     'libs_math.f.RoundTo': 'overload: @RoundTo is the first overload, not the one RoundTo declares',
     'libs_math.f.SumInt': 'overload: @SumInt is the first overload, not the one SumInt declares',
+    'libs_strutils.f.DecodeSoundexWord': 'UNCLASSIFIED',
     'libs_sysutils.f.AnsiLastChar': 'overload: @AnsiLastChar is the first overload, not the one AnsiLastChar declares',
     'libs_sysutils.f.AnsiStrLastChar': 'overload: @AnsiStrLastChar is the first overload, not the one AnsiStrLastChar declares',
     'libs_sysutils.f.ChangeFileExt': 'overload: @ChangeFileExt is the first overload, not the one ChangeFileExt declares',

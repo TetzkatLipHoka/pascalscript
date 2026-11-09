@@ -15,7 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spaces  # noqa: E402
 
 BASE = '3a34da5'
-FILES = ['uPSC_Math.pas', 'uPSC_SysUtils.pas', 'uPSC_dateutils.pas', 'uPSC_StrUtils.pas']
+FILES = ['uPSC_Math.pas', 'uPSC_SysUtils.pas', 'uPSC_dateutils.pas', 'uPSC_StrUtils.pas', 'uPSC_std.pas',
+         'uPSC_classes.pas']
 CALL = re.compile(r"AddDelphiFunction\(\s*'(.*)'\s*\)(?:\.ImportName\s*:=\s*'(\w+)')?\s*;", re.I)
 
 

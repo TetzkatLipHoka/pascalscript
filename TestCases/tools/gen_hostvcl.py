@@ -307,8 +307,6 @@ KNOWN = {
     'TForm.Icon': DROPPED + 'TIcon, uPSC_forms.pas:178',
     'TApplication.Icon': DROPPED + 'TIcon, uPSC_forms.pas:260',
     'TMenu.Images': DROPPED + 'TCustomImageList, uPSC_menus.pas:106',
-    'TMenu.BiDiMode': DROPPED + 'TBiDiMode, uPSC_menus.pas:112',
-    'TMenuItem.Action': DROPPED + 'TBasicAction, uPSC_menus.pas:153',
     'TMenuItem.SubMenuImages': DROPPED + 'TCustomImageList, uPSC_menus.pas:160',
     'TMenuItem.ImageIndex': DROPPED + 'TImageIndex, uPSC_menus.pas:166',
     'TMenuItem.GetImageList': DROPPED + 'TCustomImageList, uPSC_menus.pas',

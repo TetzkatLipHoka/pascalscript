@@ -8,9 +8,9 @@
     F Decl|ImportName           AddDelphiFunction(Decl), ImportName set when given
     C Name|TypeName             AddConstantN(Name, TypeName)
     K Class|Parent              AddClassN(FindClass(Parent), Class)
-    M Class|Decl                RegisterMethod(Decl) of Class
+    M Class|Decl|ImportName     RegisterMethod(Decl, ImportName) of Class
     P Class|Name|Type|Access    RegisterProperty(Name, Type, Access) of Class (Access: R, W, RW)
-    L Std|Classes|DateUtils|SysUtils|Math|StrUtils   the library's present compile side (a prelude)
+    L DateUtils|SysUtils|Math|StrUtils   the library's present compile side (a prelude)
     # ...                       a comment, echoed
 
     psaccept <commands file>
@@ -20,8 +20,8 @@ program psaccept;
 {$APPTYPE CONSOLE}
 
 uses
-  SysUtils, Classes, uPSUtils, uPSCompiler, uPSC_std, uPSC_classes, uPSC_dateutils, uPSC_SysUtils, uPSC_Math,
-  uPSC_StrUtils;
+  { not uPSC_std nor uPSC_classes: the emitter writes them, with this host's answers }
+  SysUtils, Classes, uPSUtils, uPSCompiler, uPSC_dateutils, uPSC_SysUtils, uPSC_Math, uPSC_StrUtils;
 
 var
   GLines: TStringList;
@@ -86,7 +86,7 @@ begin
           cl := C.FindClass(tbtString(Field(a, 0)));
           if cl = nil then
             raise Exception.Create('no class ' + Field(a, 0));
-          if not cl.RegisterMethod(tbtString(Field(a, 1))) then
+          if not cl.RegisterMethod(tbtString(Field(a, 1)), tbtString(Field(a, 2))) then
             raise Exception.Create('RegisterMethod refused');
         end;
       'P':
@@ -102,9 +102,7 @@ begin
             cl.RegisterProperty(tbtString(Field(a, 1)), tbtString(Field(a, 2)), iptRW);
         end;
       'L':
-        if a = 'Std' then SIRegister_Std(C)
-        else if a = 'Classes' then SIRegister_Classes(C, True)
-        else if a = 'DateUtils' then RegisterDateTimeLibrary_C(C)
+        if a = 'DateUtils' then RegisterDateTimeLibrary_C(C)
         else if a = 'SysUtils' then RegisterSysUtilsLibrary_C(C)
         else if a = 'Math' then RegisterMathLibrary_C(C)
         else if a = 'StrUtils' then RegisterStrUtilsLibrary_C(C)
@@ -146,6 +144,8 @@ begin
   C := TPSPascalCompiler.Create;
   try
     C.OnUses := OnUses;
+    { a property of a type the compiler does not know is refused, not left out without a word }
+    C.StrictPropertyRegistration := True;
     C.Compile('begin end.');
   finally
     C.Free;

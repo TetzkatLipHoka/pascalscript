@@ -1,0 +1,21 @@
+# the constants uPSC_classes.pas registered at 3a34da5
+DateDelta
+fmCreate
+fmOpenRead
+fmOpenReadWrite
+fmOpenWrite
+fmShareCompat
+fmShareDenyNone
+fmShareDenyRead
+fmShareDenyWrite
+fmShareExclusive
+MSecPerDay
+SecsPerDay
+soFromBeginning
+soFromCurrent
+soFromEnd
+toEOF
+toFloat
+ToInteger
+toString
+toSymbol

@@ -140,6 +140,9 @@ end;
 
 procedure SIRegister_Controls_TypesAndConsts(Cl: TPSPascalCompiler);
 begin
+  { uPSC_classes has TShiftState, as Delphi's Classes declares it: one type and one ssShift }
+  if Cl.FindType('TShiftState') = nil then
+  begin
 {$IFNDEF FPC}
   {$IFDEF DELPHI2010UP}
   Cl.addTypeS('TEShiftState','(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble, ssTouch, ssPen)');
@@ -153,6 +156,7 @@ begin
   + ')');
   {$ENDIF}
   Cl.addTypeS('TShiftState','set of TEShiftState');
+  end;
   cl.AddTypeS('TMouseButton', '(mbLeft, mbRight, mbMiddle)');
   cl.AddTypeS('TDragMode', '(dmManual, dmAutomatic)');
   cl.AddTypeS('TDragState', '(dsDragEnter, dsDragLeave, dsDragMove)');
@@ -197,7 +201,8 @@ begin
   {$ENDIF}
   cl.AddTypeS('TModalResult', 'Integer');
   cl.AddTypeS('TCursor', 'Integer');
-  cl.AddTypeS('TPoint', 'record X,Y: LongInt; end;');
+  if cl.FindType('TPoint') = nil then { uPSC_std has it, with TRect }
+    cl.AddTypeS('TPoint', 'record X,Y: LongInt; end;');
 
   cl.AddConstantN('mrNone', 'Integer').Value.ts32 := 0;
   cl.AddConstantN('mrOk', 'Integer').Value.ts32 := 1;

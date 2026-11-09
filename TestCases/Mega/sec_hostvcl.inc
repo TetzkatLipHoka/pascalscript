@@ -15146,7 +15146,7 @@ begin
   B('TMenu.AutoLineReduction', HVP_709, 'var o: TMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 +
     '      o.AutoLineReduction := maManual; RI(Ord(o.AutoLineReduction)); o.AutoLineReduction := maAutomatic; RI(Ord(o.AutoLineReduction));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
     #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBiDiMode, uPSC_menus.pas:112'); B('TMenu.BiDiMode', HVP_710, 'var o: TMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 +
+  B('TMenu.BiDiMode', HVP_710, 'var o: TMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 +
     '      o.BiDiMode := bdRightToLeft; RI(Ord(o.BiDiMode));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TMenu.Handle', HVP_711, 'var o: TMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 + '      RB(o.Handle <> 0);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
@@ -15177,7 +15177,7 @@ begin
   B('TMenuItem.Parent', HVP_721, 'var o: TMenuItem;  x: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.Parent = nil); x := TMenuItem.Create(f); o.Add(x); RB(x.Parent = o);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
     '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBasicAction, uPSC_menus.pas:153'); B('TMenuItem.Action', HVP_722, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
+  B('TMenuItem.Action', HVP_722, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.Action = nil); o.Action := nil; RB(o.Action = nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
     'end.');
   B('TMenuItem.AutoHotkeys', HVP_723, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +

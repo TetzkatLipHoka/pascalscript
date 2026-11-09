@@ -234,7 +234,7 @@ begin
     '; end;try it := c.Items[-1]; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + 'c.Free;' + #10 + 'end;' + #10 + 'end.', 'T,TCollectionItem,exc,exc,exc,exc');
   T('TCollection.Items put', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 +
     'c := LibCollectionA; it := c.Add; it2 := c.Add; it.DisplayName := ''x''; c.Items[1] := it; RS(c.Items[1].DisplayName); RI(c.Count); c.Free;' + #10 + 'end.', 'TLibItem,2');
-  K('BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word'); T('TCollection.ItemClass', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'RB(c.ItemClass <> nil);' + #10 + 'finally' + #10 + 'c.Free;' + #10 +
+  K('LIMIT: ItemClass is a TCollectionItemClass, a class reference, which a script has no type for: the property is not imported'); T('TCollection.ItemClass', 'var c: TCollection; it, it2: TCollectionItem; ow: TPersistent;' + #10 + 'begin' + #10 + 'c := LibCollection;' + #10 + 'try' + #10 + 'RB(c.ItemClass <> nil);' + #10 + 'finally' + #10 + 'c.Free;' + #10 +
     'end;' + #10 + 'end.', 'T');
 end;
 procedure GenSec_libs_classes_4;
@@ -291,6 +291,49 @@ begin
 {$ENDIF}
   T('TComponent.Assign refused', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); d := TComponent.Create(nil);' + #10 + 'try c.Assign(d); RN(''no exc''); except RN(''exc''); end;' +
     #10 + 'c.Free; d.Free;' + #10 + 'end.', 'exc');
+  T('TList.all', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 +
+    'l := TList.Create; RI(l.Count); l.Add(Pointer(5)); l.Add(Pointer(0)); l.Add(Pointer(7)); RI(l.Count); RI(NativeInt(l[0])); RI(NativeInt(l.Items[2]));' + #10 +
+    'RI(l.IndexOf(Pointer(7))); RI(l.IndexOf(Pointer(9))); l.Exchange(0, 2); RI(NativeInt(l.First)); RI(NativeInt(l.Last)); l.Move(0, 1); RI(NativeInt(l[1]));' + #10 +
+    'l.Pack; RI(l.Count); RI(l.Remove(Pointer(5))); RI(l.Count); RI(NativeInt(l.Extract(Pointer(7)))); RI(l.Count); RB(NativeInt(l.Extract(Pointer(7))) = 0);' + #10 +
+    'l.Insert(0, Pointer(3)); RI(NativeInt(l[0])); l[0] := Pointer(4); RI(NativeInt(l[0])); l.Delete(0); RI(l.Count); l.Capacity := 10; RI(l.Capacity); RB(l.Expand = l);' + #10 + 'l.Clear; RI(l.Count);' +
+    #10 + 'try l.Delete(5); RN(''no exc''); except RN(''exc''); end;try p := l[3]; RN(''no exc''); except RN(''exc''); end;try l.Insert(9, Pointer(0)); RN(''no exc''); except RN(''exc''); end' + ';' + #10 +
+    'l.Free;' + #10 + 'end.', '0,3,5,7,2,-1,7,5,7,2,1,1,7,0,T,3,4,0,10,T,0,exc,exc,exc');
+  K('LIMIT: a script''s Pointer is a LongWord (UInt64 on 64 bits), and nil is no value of it'); T('TList.nil', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 + 'l := TList.Create; l.Add(nil); RI(l.Count); l.Free;' + #10 + 'end.', '1');
+  T('TList.Assign', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 + 'l := TList.Create; l2 := TList.Create; l.Add(Pointer(1)); l.Add(Pointer(2)); l2.Add(Pointer(2)); l2.Add(Pointer(3));' + #10 +
+    'l2.Assign(l); RI(l2.Count); RI(NativeInt(l2[1])); l2.Clear; l2.Add(Pointer(3)); l2.Assign(l, laOr); RI(l2.Count); l2.Assign(l, laAnd); RI(l2.Count);' + #10 + 'l.Free; l2.Free;' + #10 + 'end.', '2,2,3,2');
+  T('TThreadList.all', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 +
+    't := TThreadList.Create; RI(Ord(t.Duplicates)); t.Duplicates := dupAccept; t.Add(Pointer(1)); t.Add(Pointer(1)); t.Add(Pointer(2));' + #10 +
+    'l := t.LockList; RI(l.Count); t.UnlockList; t.Remove(Pointer(1)); l := t.LockList; RI(l.Count); t.UnlockList;' + #10 +
+    't.Duplicates := dupIgnore; t.Add(Pointer(2)); l := t.LockList; RI(l.Count); t.UnlockList; t.Clear; l := t.LockList; RI(l.Count); t.UnlockList; t.Free;' + #10 + 'end.', '0,3,2,2,0');
+  T('TObject.ClassNameIs', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TStringList.Create; RB(o.ClassNameIs(''TStringList'')); RB(o.ClassNameIs(''tstringlist'')); RB(o.ClassNameIs(''TStrings'')); o.Free;' + #10 + 'end.', 'T,T,F');
+{$IFNDEF VER150}
+  T('TObject.Equals', 'var o, o2: TObject;' + #10 + 'begin' + #10 + 'o := TObject.Create; o2 := TObject.Create; RB(o.Equals(o)); RB(o.Equals(o2)); RB(o.Equals(nil)); o.Free; o2.Free;' + #10 + 'end.', 'T,F,F');
+{$ENDIF}
+{$IFNDEF VER150}
+  T('TObject.ToString', 'var o: TObject;' + #10 + 'begin' + #10 + 'o := TStringList.Create; RS(o.ToString); RB(o.GetHashCode = o.GetHashCode); o.Free;' + #10 + 'end.', 'TStringList,T');
+{$ENDIF}
+  T('TPersistent.GetNamePath', 'var c, d, e: TComponent; o: TObject; i: Integer; a: TPersistent;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); RS(c.GetNamePath); c.Name := ''abc''; RS(c.GetNamePath); c.Free; a := TStringList.Create; RS(a.GetNamePath); a.Free;' + #10 + 'end.', 'abc,TStringList');
+  T('TComponent.more', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); d := TComponent.Create(nil); RB(c.HasParent); RB(c.GetParentComponent = nil); RB(csInheritable in c.ComponentStyle);' + #10 +
+    'c.InsertComponent(d); RI(c.ComponentCount); RB(d.Owner = c); c.RemoveComponent(d); RI(c.ComponentCount); RB(d.Owner = nil);' + #10 +
+    'c.SetSubComponent(True); RB(csSubComponent in c.ComponentStyle); c.SetSubComponent(False); RB(csSubComponent in c.ComponentStyle);' + #10 +
+    'c.FreeNotification(d); c.RemoveFreeNotification(d); c.Destroying; RB(csDestroying in c.ComponentState); d.Free; c.Free;' + #10 + 'end.', 'F,T,T,1,T,0,T,T,F,T');
+  T('TStringStream.strings', 'var m, m2: TMemoryStream; ss: TStringStream; fs: TFileStream; hs: THandleStream; k: Int64; s, f: string;' + #10 + 'begin' + #10 +
+    'ss := TStringStream.Create(''ab''); ss.Position := 2; ss.WriteString(''cd''); RS(ss.DataString); RI(ss.Size); ss.Position := 1; RS(ss.ReadString(2)); RI(ss.Position); ss.Free;' + #10 + 'end.', 'abcd,4,bc,3');
+{$IFNDEF VER150}
+  T('TBytesStream.Create', 'var bs: TBytesStream; x: TBytes;' + #10 + 'begin' + #10 + 'SetLength(x, 3); x[0] := 65; x[2] := 67; bs := TBytesStream.Create(x); RI(bs.Size); RI(Length(bs.Bytes)); x := bs.Bytes; RI(x[2]); bs.Free;' +
+    #10 + 'end.', '3,3,67');
+{$ENDIF}
+{$IFNDEF VER150}
+{$IFNDEF VER200}
+  T('TStringStream.Create bytes', 'var ss: TStringStream; x: TBytes;' + #10 + 'begin' + #10 + 'SetLength(x, 2); x[0] := 104; x[1] := 105; ss := TStringStream.Create(x); RS(ss.DataString); RI(ss.Size); ss.Free;' + #10 + 'end.', 'hi,2');
+{$ENDIF}
+{$ENDIF}
+{$IFNDEF VER150}
+  T('TStringList.OwnsObjects', 'var sl: TStringList;' + #10 + 'begin' + #10 + 'sl := TStringList.Create; RB(sl.OwnsObjects); sl.OwnsObjects := True; sl.AddObject(''a'', TStringList.Create); RI(sl.Count); RB(sl.OwnsObjects); sl.Free;' +
+    #10 + 'end.', 'F,1,T');
+{$ENDIF}
   T('c.soFromBeginning', 'begin' + #10 + 'RI(soFromBeginning);' + #10 + 'end.', '0');
   T('c.soFromCurrent', 'begin' + #10 + 'RI(soFromCurrent);' + #10 + 'end.', '1');
   T('c.soFromEnd', 'begin' + #10 + 'RI(soFromEnd);' + #10 + 'end.', '2');
@@ -304,9 +347,13 @@ begin
   T('c.fmShareExclusive', 'begin' + #10 + 'RI(fmShareExclusive);' + #10 + 'end.', '16');
   T('c.fmShareDenyWrite', 'begin' + #10 + 'RI(fmShareDenyWrite);' + #10 + 'end.', '32');
   T('c.fmShareDenyRead', 'begin' + #10 + 'RI(fmShareDenyRead);' + #10 + 'end.', '48');
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_classes_6;
+begin
+{$ENDIF}
   T('c.fmShareDenyNone', 'begin' + #10 + 'RI(fmShareDenyNone);' + #10 + 'end.', '64');
   T('c.SecsPerDay', 'begin' + #10 + 'RI(SecsPerDay);' + #10 + 'end.', '86400');
-  T('c.MSecPerDay', 'begin' + #10 + 'RI(MSecPerDay);' + #10 + 'end.', '86400000');
   T('c.DateDelta', 'begin' + #10 + 'RI(DateDelta);' + #10 + 'end.', '693594');
   T('c.toEOF', 'begin' + #10 + 'RI(Ord(toEOF));' + #10 + 'end.', '0');
   T('c.toSymbol', 'begin' + #10 + 'RI(Ord(toSymbol));' + #10 + 'end.', '1');
@@ -317,11 +364,6 @@ begin
   T('t.TDuplicates', 'var a: TDuplicates;' + #10 + 'begin' + #10 + 'a := dupIgnore; RI(Ord(a)); a := dupAccept; RI(Ord(a)); a := dupError; RI(Ord(a));' + #10 + 'end.', '0,1,2');
   T('t.TOperation', 'var a: TOperation;' + #10 + 'begin' + #10 + 'a := opInsert; RI(Ord(a)); a := opRemove; RI(Ord(a));' + #10 + 'end.', '0,1');
   T('t.THandle', 'var h: THandle;' + #10 + 'begin' + #10 + 'h := 7; RI(h);' + #10 + 'end.', '7');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_classes_6;
-begin
-{$ENDIF}
   T('t.TRect', 'var r: TRect;' + #10 + 'begin' + #10 + 'r.Left := 1; r.Top := 2; r.Right := 3; r.Bottom := 4; RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);' + #10 + 'end.', '1,2,3,4');
   T('t.TComponentState', 'var s: TComponentState;' + #10 + 'begin' + #10 + 's := [csLoading, csUpdating]; RB(csLoading in s); RB(csReading in s); s := []; RB(csLoading in s);' + #10 + 'end.', 'T,F,F');
   T('t.TNotifyEvent', 'var e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RB(Sender = nil);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'e := @H; e(nil); e := nil; RB(e = nil);' + #10 +

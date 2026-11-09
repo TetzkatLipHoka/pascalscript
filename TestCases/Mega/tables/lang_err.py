@@ -609,8 +609,9 @@ C('ecInvalidnumberOfParameters', 'procedure Q;\nbegin\nend;\nbegin\n  Q(1)~;\nen
 C('ecInvalidnumberOfParameters', 'begin\n  RI~;\nend.')
 C('ecInvalidnumberOfParameters', 'begin\n  RI(1, 2)~;\nend.')
 C('ecInvalidnumberOfParameters', 'function F(a: Integer): Integer;\nbegin\n  Result := a;\nend;\nvar i: Integer;\nbegin\n  i := F~;\nend.')
-C('ecInvalidnumberOfParameters', 'var o: TStringList;\nbegin\n  o.Add()~;\nend.')
-C('ecInvalidnumberOfParameters', "var o: TStringList;\nbegin\n  o.Add('a', 'b')~;\nend.")
+# Free Pascal's TStrings.Add is overloaded (Add(Fmt, Args)): there the error is an overload's, as Delphi's is
+C('ecInvalidnumberOfParameters', 'var o: TStringList;\nbegin\n  o.Add()~;\nend.', guard='!FPC')
+C('ecInvalidnumberOfParameters', "var o: TStringList;\nbegin\n  o.Add('a', 'b')~;\nend.", guard='!FPC')
 C('ecInvalidnumberOfParameters', 'type TP = procedure(a: Integer);\nvar p: TP;\nbegin\n  p(1, 2)~;\nend.')
 C('ecInvalidnumberOfParameters', 'type TP = procedure(a: Integer);\nvar p: TP;\nbegin\n  p()~;\nend.')
 C('ecVariableExpected', 'procedure Q(var a: Integer);\nbegin\nend;\nbegin\n  Q(1~);\nend.')
@@ -789,7 +790,7 @@ C('ecUnknownIdentifier', 'var r: record a: Integer; end;\nbegin\n  with r, ~x do
 C('ecUnknownIdentifier', 'var r: record a: Integer; end;\nbegin\n  with r do ~x;\nend.')
 C('ecUnknownIdentifier', 'var r: record a: Integer; end;\nbegin\n  with r do r.~x := 1;\nend.')
 C('ecSemicolonExpected', 'var r: record a: Integer; end;\nbegin\n  with r do a := 1 ~a := 2;\nend.')
-C('ecInvalidnumberOfParameters', 'var r: TStringList;\nbegin\n  with r do Add~;\nend.')
+C('ecInvalidnumberOfParameters', 'var r: TStringList;\nbegin\n  with r do Add~;\nend.', guard='!FPC')
 
 # raise
 C('ecIdentifierExpected', 'begin\n  raise ~1;\nend.')

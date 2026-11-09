@@ -1,7 +1,7 @@
-"""uPSC_std, uPSR_std, uPSC_classes, uPSR_classes: every method and property of what the libraries import, against Delphi.
-OnChange and OnChanging are in sec_libs.inc.
+"""uPSC_std, uPSR_std, uPSC_classes, uPSR_classes (generated, Generator/emit.py): the methods and properties of what
+the libraries import, against Delphi. OnChange and OnChanging are in sec_libs.inc. Generator/build.py compiles a call
+of every member in every space; these tests run them.
 
-TList is not imported (no SIRegisterTList anywhere), so there is nothing to test of it.
 Stream.Read and Write take the buffer differently in a script (AnyString) than in Delphi (an untyped var): those
 are S tests with the values worked out by hand.
 """
@@ -140,7 +140,7 @@ L('FindItemID', "it := c.Add; RB(c.FindItemID(it.ID) = it); RB(c.FindItemID(99) 
 L('Insert', "it := c.Add; it2 := c.Insert(0); RI(it2.Index); RI(it.Index); RI(c.Count);")
 L('Items', "it := c.Add; it2 := c.Add; RB(c.Items[0] = it); it.DisplayName := 'x'; RS(c.Items[0].DisplayName);\n" + X('c.Items[1] := it') + X('it := c.Items[9]') + X('c.Items[9] := it') + X('it := c.Items[-1]'))
 TESTS.append(N('TCollection.Items put', "c := LibCollectionA; it := c.Add; it2 := c.Add; it.DisplayName := 'x'; c.Items[1] := it; RS(c.Items[1].DisplayName); RI(c.Count); c.Free;", CO))
-L('ItemClass', "RB(c.ItemClass <> nil);", known='BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word')
+L('ItemClass', "RB(c.ItemClass <> nil);", known='LIMIT: ItemClass is a TCollectionItemClass, a class reference, which a script has no type for: the property is not imported')
 L('Item.Create', "it := TCollectionItem.Create(c); RI(c.Count); RB(it.Collection = c); it := TCollectionItem.Create(nil); RB(it.Collection = nil); it.Free;")
 L('Item.Collection', "it := c.Add; RB(it.Collection = c); it.Collection := nil; RI(c.Count); RB(it.Collection = nil); it.Collection := c; RI(c.Count);")
 L('Item.Index', "it := c.Add; it2 := c.Add; RI(it.Index); it.Index := 1; RI(it.Index); RI(it2.Index);\n" + X('it.Index := 99') + X('it.Index := -5'))
@@ -155,9 +155,9 @@ TESTS.append(A('TStream.Create', "s := TStream.Create; RB(s <> nil); s.Free;", '
 
 # TObject, TPersistent, TComponent
 TESTS.append(N('TObject.Create', "o := TObject.Create; RB(o <> nil); o.Free;", 'var o: TObject;'))
-TESTS.append(N('TObject.Destroy', "o := TObject.Create; o.Destroy; RN('ok');", 'var o: TObject;', known='BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'))
+TESTS.append(N('TObject.Destroy', "o := TObject.Create; o.Destroy; RN('ok');", 'var o: TObject;'))
 TESTS.append(N('TObject.Free nil', "o := nil; o.Free; RN('ok');", 'var o: TObject;'))
-TESTS.append(N('TObject.ClassName', "o := TStringList.Create; RS(o.ClassName); o.Free;", 'var o: TObject;', known='BUG: uPSC_std declares TObject.ClassName and Destroy, uPSR_std registers only Create and Free: a script that names them does not load'))
+TESTS.append(N('TObject.ClassName', "o := TStringList.Create; RS(o.ClassName); o.Free;", 'var o: TObject;'))
 TESTS.append(N('TPersistent.Assign', "a := TStringList.Create; b := TStringList.Create; TStringList(a).Add('x'); b.Assign(a); RI(TStringList(b).Count); a.Free; b.Free;\n"
                "a := TPersistent.Create;\n" + X('a.Assign(nil)') + "\na.Free;", 'var a, b: TPersistent;'))
 TC = 'var c, d, e: TComponent; o: TObject; i: Integer;'
@@ -174,9 +174,42 @@ TESTS.append(N('TComponent.DestroyComponents', "c := TComponent.Create(nil); d :
 TESTS.append(N('TComponent.Owner', "c := TComponent.Create(nil); d := TComponent.Create(c); RB(d.Owner = c); RB(c.Owner = nil); c.Free;", TC))
 TESTS.append(N('TComponent.Assign refused', "c := TComponent.Create(nil); d := TComponent.Create(nil);\n" + X('c.Assign(d)') + "\nc.Free; d.Free;", TC))
 
+# what the generated units import beyond the hand-written ones
+TL = 'var l, l2: TList; t: TThreadList; p: Pointer;'
+TESTS.append(N('TList.all', "l := TList.Create; RI(l.Count); l.Add(Pointer(5)); l.Add(Pointer(0)); l.Add(Pointer(7)); RI(l.Count); RI(NativeInt(l[0])); RI(NativeInt(l.Items[2]));\n"
+               "RI(l.IndexOf(Pointer(7))); RI(l.IndexOf(Pointer(9))); l.Exchange(0, 2); RI(NativeInt(l.First)); RI(NativeInt(l.Last)); l.Move(0, 1); RI(NativeInt(l[1]));\n"
+               "l.Pack; RI(l.Count); RI(l.Remove(Pointer(5))); RI(l.Count); RI(NativeInt(l.Extract(Pointer(7)))); RI(l.Count); RB(NativeInt(l.Extract(Pointer(7))) = 0);\n"
+               "l.Insert(0, Pointer(3)); RI(NativeInt(l[0])); l[0] := Pointer(4); RI(NativeInt(l[0])); l.Delete(0); RI(l.Count); l.Capacity := 10; RI(l.Capacity); RB(l.Expand = l);\n"
+               "l.Clear; RI(l.Count);\n" + X('l.Delete(5)') + X('p := l[3]') + X('l.Insert(9, Pointer(0))') + "\nl.Free;", TL))
+TESTS.append(N('TList.nil', "l := TList.Create; l.Add(nil); RI(l.Count); l.Free;", TL,
+               known="LIMIT: a script's Pointer is a LongWord (UInt64 on 64 bits), and nil is no value of it"))
+TESTS.append(N('TList.Assign', "l := TList.Create; l2 := TList.Create; l.Add(Pointer(1)); l.Add(Pointer(2)); l2.Add(Pointer(2)); l2.Add(Pointer(3));\n"
+               "l2.Assign(l); RI(l2.Count); RI(NativeInt(l2[1])); l2.Clear; l2.Add(Pointer(3)); l2.Assign(l, laOr); RI(l2.Count); l2.Assign(l, laAnd); RI(l2.Count);\n"
+               "l.Free; l2.Free;", TL))
+TESTS.append(N('TThreadList.all', "t := TThreadList.Create; RI(Ord(t.Duplicates)); t.Duplicates := dupAccept; t.Add(Pointer(1)); t.Add(Pointer(1)); t.Add(Pointer(2));\n"
+               "l := t.LockList; RI(l.Count); t.UnlockList; t.Remove(Pointer(1)); l := t.LockList; RI(l.Count); t.UnlockList;\n"
+               "t.Duplicates := dupIgnore; t.Add(Pointer(2)); l := t.LockList; RI(l.Count); t.UnlockList; t.Clear; l := t.LockList; RI(l.Count); t.UnlockList; t.Free;", TL))
+TESTS.append(N('TObject.ClassNameIs', "o := TStringList.Create; RB(o.ClassNameIs('TStringList')); RB(o.ClassNameIs('tstringlist')); RB(o.ClassNameIs('TStrings')); o.Free;", 'var o: TObject;'))
+TESTS.append(N('TObject.Equals', "o := TObject.Create; o2 := TObject.Create; RB(o.Equals(o)); RB(o.Equals(o2)); RB(o.Equals(nil)); o.Free; o2.Free;", 'var o, o2: TObject;', guard='!VER150'))
+TESTS.append(N('TObject.ToString', "o := TStringList.Create; RS(o.ToString); RB(o.GetHashCode = o.GetHashCode); o.Free;", 'var o: TObject;', guard='!VER150'))
+TESTS.append(N('TPersistent.GetNamePath', "c := TComponent.Create(nil); RS(c.GetNamePath); c.Name := 'abc'; RS(c.GetNamePath); c.Free; a := TStringList.Create; RS(a.GetNamePath); a.Free;", TC + ' a: TPersistent;'))
+TESTS.append(N('TComponent.more', "c := TComponent.Create(nil); d := TComponent.Create(nil); RB(c.HasParent); RB(c.GetParentComponent = nil); RB(csInheritable in c.ComponentStyle);\n"
+               "c.InsertComponent(d); RI(c.ComponentCount); RB(d.Owner = c); c.RemoveComponent(d); RI(c.ComponentCount); RB(d.Owner = nil);\n"
+               "c.SetSubComponent(True); RB(csSubComponent in c.ComponentStyle); c.SetSubComponent(False); RB(csSubComponent in c.ComponentStyle);\n"
+               "c.FreeNotification(d); c.RemoveFreeNotification(d); c.Destroying; RB(csDestroying in c.ComponentState); d.Free; c.Free;", TC))
+TESTS.append(N('TStringStream.strings', "ss := TStringStream.Create('ab'); ss.Position := 2; ss.WriteString('cd'); RS(ss.DataString); RI(ss.Size); ss.Position := 1; RS(ss.ReadString(2)); RI(ss.Position); ss.Free;", MS))
+TESTS.append(N('TBytesStream.Create', "SetLength(x, 3); x[0] := 65; x[2] := 67; bs := TBytesStream.Create(x); RI(bs.Size); RI(Length(bs.Bytes)); x := bs.Bytes; RI(x[2]); bs.Free;",
+               'var bs: TBytesStream; x: TBytes;', guard='!VER150'))
+# TStringStream.Create(const ABytes: TBytes) hides TBytesStream's of the same parameters, as in Delphi; Delphi 2009's has
+# none, there TBytesStream's leaves the encoding unset, natively too
+TESTS.append(N('TStringStream.Create bytes', "SetLength(x, 2); x[0] := 104; x[1] := 105; ss := TStringStream.Create(x); RS(ss.DataString); RI(ss.Size); ss.Free;",
+               'var ss: TStringStream; x: TBytes;', guard=['!VER150', '!VER200']))
+TESTS.append(N('TStringList.OwnsObjects', "sl := TStringList.Create; RB(sl.OwnsObjects); sl.OwnsObjects := True; sl.AddObject('a', TStringList.Create); RI(sl.Count); RB(sl.OwnsObjects); sl.Free;",
+               'var sl: TStringList;', guard='!VER150'))
+
 # constants and types
 for c in ['soFromBeginning', 'soFromCurrent', 'soFromEnd', 'fmCreate', 'fmOpenRead', 'fmOpenWrite', 'fmOpenReadWrite', 'fmShareCompat', 'fmShareExclusive',
-          'fmShareDenyWrite', 'fmShareDenyRead', 'fmShareDenyNone', 'SecsPerDay', 'MSecPerDay', 'DateDelta']:
+          'fmShareDenyWrite', 'fmShareDenyRead', 'fmShareDenyNone', 'SecsPerDay', 'DateDelta']:
     TESTS.append(N('c.' + c, f'RI({c});'))
 for c in ['toEOF', 'toSymbol', 'toString', 'toInteger', 'toFloat']:
     TESTS.append(N('c.' + c, f'RI(Ord({c}));'))

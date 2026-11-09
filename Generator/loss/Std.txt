@@ -1,0 +1,135 @@
+# what of Std is not imported, and why
+TComponent.function BeginInvoke(const AFunc: TAsyncConstArrayFunctionEvent; const Params: array of const; const AContext: TObject = nil): IAsyncResult; overload;
+    a type not imported: TAsyncConstArrayFunctionEvent
+TComponent.function BeginInvoke(const AFunc: TAsyncFunctionEvent; const AContext: TObject = nil): IAsyncResult; overload;
+    a type not imported: TAsyncFunctionEvent
+TComponent.function BeginInvoke(const AProc: TASyncProcedureEvent; const AContext: TObject = nil): IAsyncResult; overload;
+    a type not imported: TASyncProcedureEvent
+TComponent.function BeginInvoke(const AProc: TAsyncConstArrayProc; const Params: array of const; const AContext: TObject = nil): IAsyncResult; overload;
+    a type not imported: TAsyncConstArrayProc
+TComponent.function BeginInvoke(const AProc: TAsyncConstArrayProcedureEvent; const Params: array of const; const AContext: TObject = nil): IAsyncResult; overload;
+    a type not imported: TAsyncConstArrayProcedureEvent
+TComponent.function BeginInvoke(const AProc: TProc; const AContext: TObject = nil): IAsyncResult; overload;
+    a type not imported: TProc
+TComponent.function BeginInvoke<TResult>(const AFunc: TAsyncConstArrayFunc<TResult>; const Params: array of const; const AContext: TObject = nil): IAsyncResult; overload;
+    no method a script can call
+TComponent.function BeginInvoke<TResult>(const AFunc: TFunc<TResult>; const AContext: TObject = nil): IAsyncResult; overload;
+    no method a script can call
+TComponent.function EndFunctionInvoke(const AsyncResult: IAsyncResult): TObject;
+    a type not imported: IAsyncResult
+TComponent.function EndInvoke<TResult>(const AsyncResult: IAsyncResult): TResult; overload;
+    no method a script can call
+TComponent.function ExecuteAction(Action: TBasicAction): Boolean; dynamic;
+    a type not imported: TBasicAction
+TComponent.function GetEnumerator: TComponentEnumerator; inline;
+    a type not imported: TComponentEnumerator
+TComponent.function UpdateAction(Action: TBasicAction): Boolean; virtual;
+    a type not imported: TBasicAction
+TComponent.procedure EndInvoke(const ASyncResult: IAsyncResult); overload;
+    a type not imported: IAsyncResult
+TComponent.procedure WriteState(Writer: TWriter); virtual;
+    a type not imported: TWriter
+TObject.class function ClassParent: TClass; inline;
+    a type not imported: TClass
+TObject.class function ClassType: tclass; inline;
+    a type not imported: tclass
+TObject.class function GetInterfaceEntry(const IID: TGUID): PInterfaceEntry;
+    a type not imported: PInterfaceEntry
+TObject.class function GetInterfaceEntryByStr(const iidstr: shortstring): pinterfaceentry;
+    a type not imported: pinterfaceentry
+TObject.class function GetInterfaceTable: PInterfaceTable; inline;
+    a type not imported: PInterfaceTable
+TObject.class function InheritsFrom(AClass: TClass): Boolean;
+    a type not imported: TClass
+TObject.class function InitInstance(Instance: Pointer): TObject;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+TObject.class function MethodAddress(const Name: _ShortStr): Pointer; overload;
+    a type not imported: _ShortStr
+TObject.class function MethodAddress(const Name: string): Pointer; overload; (d2009-w32)
+    one call to a script with class function MethodAddress(const Name: ShortString): Pointer; overload;: a Pointer is an unsigned integer of its size there
+TObject.class function NewInstance: TObject; virtual;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+TObject.class function StringMessageTable: pstringmessagetable;
+    a type not imported: pstringmessagetable
+TObject.class function newinstance: tobject; virtual;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+TObject.function ClassType: TClass; inline;
+    a type not imported: TClass
+TObject.function FieldAddress(const Name: _ShortStr): Pointer; overload;
+    a type not imported: _ShortStr
+TObject.function FieldAddress(const Name: string): Pointer; overload; (d2009-w32)
+    one call to a script with function FieldAddress(const Name: ShortString): Pointer; overload;: a Pointer is an unsigned integer of its size there
+TObject.function GetInterface(const IID: TGUID; out Obj): Boolean;
+    an untyped parameter: Obj
+TObject.function GetInterface(const iidstr: shortstring; out obj): boolean;
+    an untyped parameter: obj
+TObject.function GetInterfaceByStr(const iidstr: shortstring; out obj): boolean;
+    an untyped parameter: obj
+TObject.function GetInterfaceWeak(const iid: tguid; out obj): boolean;
+    an untyped parameter: obj
+TObject.procedure CPP_ABI_1; virtual;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+TObject.procedure CPP_ABI_2; virtual;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+TObject.procedure CPP_ABI_3; virtual;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+TObject.procedure CleanupInstance;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+TObject.procedure DefaultHandler(var Message); virtual;
+    an untyped parameter: Message
+TObject.procedure DefaultHandlerStr(var message); virtual;
+    an untyped parameter: message
+TObject.procedure Dispatch(var Message); virtual;
+    an untyped parameter: Message
+TObject.procedure DispatchStr(var message); virtual;
+    an untyped parameter: message
+TObject.procedure FreeInstance; virtual;
+    the run time's own: a script that calls it breaks the heap or the C++ ABI
+methods and properties of TGUID
+    not imported yet
+methods and properties of TPoint
+    not imported yet
+methods and properties of TRect
+    not imported yet
+property TComponent.Observers
+    a type not imported: TObservers
+type IAsyncResult
+    a interface type is not imported yet
+type PInterfaceEntry
+    a pointer type is not imported yet
+type PInterfaceTable
+    a pointer type is not imported yet
+type TAsyncConstArrayFunctionEvent
+    uses a type not imported: procedure(const ASyncResult: IAsyncResult; out Result: TObject; const Params: array of const)
+type TAsyncConstArrayProc
+    a method or reference type is not imported yet
+type TAsyncConstArrayProcedureEvent
+    uses a type not imported: procedure(const ASyncResult: IAsyncResult; const Params: array of const)
+type TAsyncFunctionEvent
+    uses a type not imported: procedure(const ASyncResult: IAsyncResult; out Result: TObject)
+type TAsyncProcedureEvent
+    uses a type not imported: procedure(const ASyncResult: IAsyncResult)
+type TBasicAction
+    a class type is not imported yet
+type TBasicAction
+    a forward type is not imported yet
+type TClass
+    a classref type is not imported yet
+type TComponentEnumerator
+    a class type is not imported yet
+type TObservers
+    a class type is not imported yet
+type TProc
+    a method or reference type is not imported yet
+type TWriter
+    a class type is not imported yet
+type TWriter
+    a forward type is not imported yet
+type _ShortStr
+    uses a type not imported: ShortString
+type pinterfaceentry
+    a pointer type is not imported yet
+type pinterfacetable
+    a pointer type is not imported yet
+type pstringmessagetable
+    a pointer type is not imported yet

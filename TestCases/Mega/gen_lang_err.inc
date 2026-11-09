@@ -857,8 +857,12 @@ end;
 procedure GenSec_lang_err_28;
 begin
   T('InvalidnumberOfParameters: function F(a: Integer): Integer; begin Result := a; end; var i: Intege', 'function F(a: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := a;' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := F;' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@7:9');
+{$IFNDEF FPC}
   T('InvalidnumberOfParameters: var o: TStringList; begin o.Add(); end.', 'var o: TStringList;' + #10 + 'begin' + #10 + '  o.Add();' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:10');
+{$ENDIF}
+{$IFNDEF FPC}
   T('InvalidnumberOfParameters: var o: TStringList; begin o.Add(''a'', ''b''); end.', 'var o: TStringList;' + #10 + 'begin' + #10 + '  o.Add(''a'', ''b'');' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:18');
+{$ENDIF}
   T('InvalidnumberOfParameters: type TP = procedure(a: Integer); var p: TP; begin p(1, 2); end.', 'type TP = procedure(a: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + '  p(1, 2);' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@4:10');
   T('InvalidnumberOfParameters: type TP = procedure(a: Integer); var p: TP; begin p(); end.', 'type TP = procedure(a: Integer);' + #10 + 'var p: TP;' + #10 + 'begin' + #10 + '  p();' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@4:6');
   T('VariableExpected: procedure Q(var a: Integer); begin end; begin Q(1); end.', 'procedure Q(var a: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  Q(1);' + #10 + 'end.', '#C:ecVariableExpected@5:6');
@@ -1072,7 +1076,9 @@ begin
   T('UnknownIdentifier: var r: record a: Integer; end; begin with r do x; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r do x;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:13');
   T('UnknownIdentifier: var r: record a: Integer; end; begin with r do r.x := 1; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r do r.x := 1;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:15');
   T('SemicolonExpected: var r: record a: Integer; end; begin with r do a := 1 a := 2; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r do a := 1 a := 2;' + #10 + 'end.', '#C:ecSemicolonExpected@3:20');
+{$IFNDEF FPC}
   T('InvalidnumberOfParameters: var r: TStringList; begin with r do Add; end.', 'var r: TStringList;' + #10 + 'begin' + #10 + '  with r do Add;' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:16');
+{$ENDIF}
   T('IdentifierExpected: begin raise 1; end.', 'begin' + #10 + '  raise 1;' + #10 + 'end.', '#C:ecIdentifierExpected@2:9');
   T('IdentifierExpected: begin raise ''a''; end.', 'begin' + #10 + '  raise ''a'';' + #10 + 'end.', '#C:ecIdentifierExpected@2:9');
   T('IdentifierExpected: begin raise (1); end.', 'begin' + #10 + '  raise (1);' + #10 + 'end.', '#C:ecIdentifierExpected@2:9');

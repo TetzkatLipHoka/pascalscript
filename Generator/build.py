@@ -15,6 +15,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import emit  # noqa: E402
+import merge  # noqa: E402
 import spaces  # noqa: E402
 
 ROOT = emit.ROOT
@@ -67,6 +68,107 @@ end.
 '''
 
 
+CHOST = r'''program ck;
+{$APPTYPE CONSOLE}
+uses
+  SysUtils, Classes, uPSUtils, uPSCompiler, uPSRuntime, %(units)s;
+
+function OnUses(Sender: TPSPascalCompiler; const Name: tbtString): Boolean;
+begin
+  Result := Name = 'SYSTEM';
+  if Result then
+  begin
+%(centries)s
+  end;
+end;
+
+var
+  C: TPSPascalCompiler;
+  X: TPSExec;
+  I: TPSRuntimeClassImporter;
+  D: TbtAnsiString;
+  L: TStringList;
+  k: Integer;
+begin
+  L := TStringList.Create;
+  L.LoadFromFile('ck.ps');
+  C := TPSPascalCompiler.Create;
+  C.OnUses := OnUses;
+  if not C.Compile(tbtString(L.Text)) then
+  begin
+    for k := 0 to C.MsgCount - 1 do
+      WriteLn('COMPILE ', C.Msg[k].MessageToString);
+    Halt(1);
+  end;
+  C.GetOutput(D);
+  X := TPSExec.Create;
+  I := TPSRuntimeClassImporter.Create;
+%(rentries)s
+  RegisterClassLibraryRuntime(X, I);
+  if not X.LoadData(D) then
+  begin
+    WriteLn('LOAD ', TIFErrorToString(X.ExceptionCode, X.ExceptionString));
+    Halt(2);
+  end;
+  if not X.RunScript then
+  begin
+    WriteLn('RUN ', TIFErrorToString(X.ExceptionCode, X.ExceptionString));
+    Halt(3);
+  end;
+  WriteLn('OK');
+end.
+'''
+
+
+def class_script(e, sp):
+    """per class of the space a variable, and each member used once: a constructor called, a method called with a
+    variable of each parameter's type, a property read and written"""
+    uni = emit.unicode_in({sp.name})
+    vars_, lines, n = {}, [], 0
+
+    def var(t):
+        return vars_.setdefault(t, 'v%d' % (len(vars_) + 1))
+    for c in e.classes:
+        if sp.name not in c.sset:
+            continue
+        o = var(c.name)
+        for m in c.methods + c.props:
+            if sp.name not in m.sset:
+                continue
+            d = m.d
+            n += 1
+            if m.kind == 'P':
+                sub = '[%s]' % ', '.join(var(emit.script_type(p.type, uni)) for p in d.params) if d.params else ''
+                t = var(emit.script_type(d.type, uni))
+                if d.get('read'):
+                    lines.append('    %s := %s.%s%s;' % (t, o, d.name, sub))
+                if d.get('write'):
+                    lines.append('    %s.%s%s := %s;' % (o, d.name, sub, t))
+                continue
+            args = []
+            for p in d.params:
+                if p.type is None:
+                    args.append(var('string'))
+                elif merge.norm(p.type) == 'arrayofconst':
+                    args.append('[]')
+                else:
+                    args.append(var(emit.script_type(p.type, uni)))
+            call = '%s%s' % (d.name, '(' + ', '.join(args) + ')' if args else '')
+            if d.rkind == 'constructor':
+                lines.append('    %s := %s.%s;' % (o, c.name, call))
+            else:
+                lines.append('    %s.%s;' % (o, call))
+        if sp.name in c.stubs:
+            n += 1
+            lines.append('    %s := %s.Create;' % (o, c.name))
+    out = []
+    if vars_:
+        out.append('var')
+        out += ['  %s: %s;' % (v, t) for t, v in vars_.items()]
+    out += ['begin', '  if False then', '  begin'] + lines + ['  end;', 'end.']
+    return '\n'.join(out) + '\n', n
+
+
 def script(e, sp):
     """a call of each routine of the space, with a variable of each parameter's type"""
     vars_, calls = {}, []
@@ -99,10 +201,19 @@ def run(cmd, cwd, timeout=900):
 def build(e, sp):
     lib = e.lib
     d = tempfile.mkdtemp(prefix='ck_%s_%s_' % (lib.unit, sp.name.replace('.', '_')))
-    src, n = script(e, sp)
+    if lib.kind == 'classes':
+        src, n = class_script(e, sp)
+        libs = [emit.LIBS[x] for x in lib.deps] + [lib]
+        host = CHOST % {'units': ', '.join(x.cfile + ', ' + x.rfile for x in libs),
+                        'centries': '\n'.join('    %s(Sender%s);' % (x.centry, ', True' if x.name == 'Classes' else '')
+                                              for x in libs),
+                        'rentries': '\n'.join('  %s(I%s);' % (x.rentry, ', True' if x.name == 'Classes' else '')
+                                              for x in libs)}
+    else:
+        src, n = script(e, sp)
+        host = HOST % {'c': lib.cfile, 'r': lib.rfile, 'centry': lib.centry, 'rentry': lib.rentry}
     open(os.path.join(d, 'ck.ps'), 'w', encoding='utf-8').write(src)
-    open(os.path.join(d, 'ck.dpr'), 'w').write(HOST % {'c': lib.cfile, 'r': lib.rfile, 'centry': lib.centry,
-                                                         'rentry': lib.rentry})
+    open(os.path.join(d, 'ck.dpr'), 'w').write(host)
     exe = os.path.join(d, 'ck.exe')
     if sp.family == 'delphi':
         if sp.ver in ('7', '2009'):
@@ -142,7 +253,7 @@ def build(e, sp):
 def main(argv):
     unit = argv[0]
     names = argv[1:] or [s.name for s in spaces.SPACES]
-    e = emit.Emitter(emit.LIBS[unit])
+    e = emit.emitter(unit)
     e.collect()
     e.accept()
     bad = 0

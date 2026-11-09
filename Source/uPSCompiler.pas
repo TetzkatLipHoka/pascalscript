@@ -3124,6 +3124,11 @@ begin
     tkWChar: Result := AddTypeCopyN(TypeName, 'WideChar');
     {$ENDIF}
     tkEnumeration:
+      if (Name <> '') and (FindType(FastUppercase(TypeInfoName(TypeInfo))) is TPSEnumType) then
+        { a second name of a registered enumeration is that type, as T19 = TLangSub is in Delphi: no second set
+          of its members }
+        Result := AddTypeCopyN(TypeName, TypeInfoName(TypeInfo))
+      else
       begin
         s := '(';
         for i := TypeData^.MinValue to TypeData^.MaxValue do
@@ -5986,7 +5991,10 @@ begin
     if (lConst.NameHash = lHash) and (lConst.Name = aName)
        {$IFDEF PS_USESSUPPORT} and aCompiler.IsInLocalUnitList(lConst.DeclareUnit){$ENDIF} then begin
       lRank := {$IFDEF PS_USESSUPPORT}_ScopeRank(aCompiler, lConst.DeclareUnit){$ELSE}0{$ENDIF};
-      if lRank > aRank then begin
+      { of two of one rank the one registered later, as a unit later in Delphi's uses hides an earlier one's
+        (StdCtrls' ssHorizontal of TScrollStyle after Classes' of TShiftStateItem), and as a host routine
+        registered twice is its later declaration }
+      if lRank >= aRank then begin
         Result := lConst;
         aRank := lRank;
       end;
@@ -14768,13 +14776,32 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         Result := True;
     end;
 
+    { the parameters of a and b alike: their modes and their types one script type each }
+    function SameParams(a, b: TPSParametersDecl): Boolean;
+    var
+      i: Longint;
+    begin
+      Result := a.ParamCount = b.ParamCount;
+      if Result then
+        for i := 0 to a.ParamCount - 1 do
+          if (a.Params[i].Mode <> b.Params[i].Mode) or
+            not IsSameScriptType(GetTypeCopyLink(a.Params[i].aType), GetTypeCopyLink(b.Params[i].aType)) then
+          begin
+            Result := False;
+            exit;
+          end;
+    end;
+
     { the overloads of a host class's method or constructor: its own class's and
-      its ancestors', up to one not declared overload, which hides the rest }
+      its ancestors', up to one not declared overload, which hides the rest; an
+      ancestor's of the parameters of a nearer one is hidden by it, as in Delphi
+      (TStringStream.Create(const ABytes: TBytes) hides TBytesStream's) }
     procedure MethodGroup(aItem: TPSDelphiClassItem; aList: TPSList);
     var
       lCls: TPSCompileTimeClass;
-      lIdx: Longint;
+      lIdx, lK: Longint;
       lC: TPSDelphiClassItem;
+      lHidden: Boolean;
     begin
       lCls := aItem.Owner;
       while lCls <> nil do
@@ -14786,7 +14813,16 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
           begin
             if not lC.Decl.Overload then
               exit;
-            aList.Add(lC);
+            lHidden := False;
+            for lK := 0 to aList.Count - 1 do
+              if (TPSDelphiClassItem(aList[lK]).Owner <> lCls) and
+                SameParams(TPSDelphiClassItem(aList[lK]).Decl, lC.Decl) then
+              begin
+                lHidden := True;
+                break;
+              end;
+            if not lHidden then
+              aList.Add(lC);
           end;
         end;
         lCls := lCls.ClassInheritsFrom;
@@ -18945,15 +18981,6 @@ begin
       TPSProcedure(FProcs[I]).Free;
     FProcs.Free;
     FProcs := nil;
-    //reverse free types: a custom type's attribute value type may point to a base type
-    for I := FTypes.Count - 1 downto 0 do
-    begin
-      PT := FTypes[I];
-      pt.Free;
-    end;
-    FTypes.Free;
-    FTypes := nil;
-
 {$IFNDEF PS_NOINTERFACES}
     for i := FInterfaces.Count -1 downto 0 do
       TPSInterface(FInterfaces[i]).Free;
@@ -18967,6 +18994,17 @@ begin
     end;
     FClasses.Free;
     FClasses := nil;
+    { the types after the classes and interfaces: a default of a method's parameter is a value of its type,
+      which DisposeVariant reads (a class's Assign(...; AOperator: TListAssignOp = laCopy) read a freed type,
+      and Delphi 7's heap had used its memory again) }
+    //reverse free types: a custom type's attribute value type may point to a base type
+    for I := FTypes.Count - 1 downto 0 do
+    begin
+      PT := FTypes[I];
+      pt.Free;
+    end;
+    FTypes.Free;
+    FTypes := nil;
     for i := FAttributeTypes.Count -1 downto 0 do
     begin
       TPSAttributeType(FAttributeTypes[i]).Free;
