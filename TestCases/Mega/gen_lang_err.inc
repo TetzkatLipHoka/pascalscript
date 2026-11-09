@@ -27,11 +27,9 @@ begin
   T('BeginExpected: end.', 'end.', '#C:ecBeginExpected@1:1');
   T('BeginExpected: x := 1;', 'x := 1;', '#C:ecBeginExpected@1:1');
   T('BeginExpected: program p; program q; begin end.', 'program p; program q; begin end.', '#C:ecBeginExpected@1:12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_1;
 begin
-{$ENDIF}
   T('BeginExpected: uses System; uses System; begin end.', 'uses System; uses System; begin end.', '#C:ecBeginExpected@1:14');
   T('BeginExpected: var x: Integer; uses System; begin end.', 'var x: Integer; uses System; begin end.', '#C:ecBeginExpected@1:17');
   T('BeginExpected: implementation begin end.', 'implementation begin end.', '#C:ecBeginExpected@1:1');
@@ -57,11 +55,9 @@ begin
   T('IdentifierExpected: type T = set of ;', 'type T = set of ;', '#C:ecIdentifierExpected@1:17');
   T('UnknownIdentifier: type T = set of TNothing;', 'type T = set of TNothing;', '#C:ecUnknownIdentifier@1:17');
   T('TypeMismatch: type T = set of Integer;', 'type T = set of Integer;', '#C:ecTypeMismatch@1:17');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_2;
 begin
-{$ENDIF}
   T('TypeMismatch: type T = set of Word;', 'type T = set of Word;', '#C:ecTypeMismatch@1:17');
   T('TypeMismatch: type T = set of string;', 'type T = set of string;', '#C:ecTypeMismatch@1:17');
   T('TypeMismatch: type T = set of Double;', 'type T = set of Double;', '#C:ecTypeMismatch@1:17');
@@ -87,11 +83,9 @@ begin
   T('CloseRoundExpected: type T = (a b);', 'type T = (a b);', '#C:ecCloseRoundExpected@1:13');
   T('CloseRoundExpected: type T = (a;', 'type T = (a;', '#C:ecCloseRoundExpected@1:12');
   T('CloseRoundExpected: type T = (a, b;', 'type T = (a, b;', '#C:ecCloseRoundExpected@1:15');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_3;
 begin
-{$ENDIF}
   T('CloseRoundExpected: var x: (a 1);', 'var x: (a 1);', '#C:ecCloseRoundExpected@1:11');
   T('TypeMismatch: var a: array[1.5..2] of Integer;', 'var a: array[1.5..2] of Integer;', '#C:ecTypeMismatch@1:17');
   T('TypeMismatch: var a: array[''x''..1] of Integer;', 'var a: array[''x''..1] of Integer;', '#C:ecTypeMismatch@1:17');
@@ -153,11 +147,9 @@ begin
   T('UnknownIdentifier: silent enum no comma', 'var a: array[(a b)] of Integer;', '#C:ecUnknownIdentifier@1:17');
   T('PeriodExpected: silent enum twice', 'var a: array[(a, a)] of Integer;', '#C:ecPeriodExpected@1:19');
   T('PeriodExpected: silent array', 'var a: array[array 1] of Integer;', '#C:ecPeriodExpected@1:21');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_5;
 begin
-{$ENDIF}
   T('SyntaxError: silent array in array', 'var a: array[array[] of Integer] of Integer;', '#C:ecSyntaxError@1:20');
   T('PeriodExpected: silent array no of', 'var a: array[array[0..1] 1] of Integer;', '#C:ecPeriodExpected@1:27');
   T('SyntaxError: silent array float', 'var a: array[array[1.5..2] of Integer] of Integer;', '#C:ecSyntaxError@1:23');
@@ -183,11 +175,9 @@ begin
   T('DuplicateIdentifier: type R = record aB: Integer; Ab: Integer; end;', 'type R = record aB: Integer; Ab: Integer; end;', '#C:ecDuplicateIdentifier@1:30');
   T('ColonExpected: type R = record a; end;', 'type R = record a; end;', '#C:ecColonExpected@1:18');
   T('ColonExpected: type R = record a b: Integer; end;', 'type R = record a b: Integer; end;', '#C:ecColonExpected@1:19');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_6;
 begin
-{$ENDIF}
   T('ColonExpected: type R = record a, b; end;', 'type R = record a, b; end;', '#C:ecColonExpected@1:21');
   T('ColonExpected: type R = record a = 1; end;', 'type R = record a = 1; end;', '#C:ecColonExpected@1:19');
   T('UnknownType: type R = record a: TNothing; end;', 'type R = record a: TNothing; end;', '#C:ecUnknownType@1:20');
@@ -213,11 +203,9 @@ begin
   T('CustomError: bad guid', 'type I = interface(IUnknown) [''x''];', '#C:ecCustomError@1:31');
   T('CustomError: empty guid', 'type I = interface(IUnknown) [''''];', '#C:ecCustomError@1:31');
   T('CustomError: guid with a bad digit', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEZ}''];', '#C:ecCustomError@1:31');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_7;
 begin
-{$ENDIF}
   T('CloseBlockExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' 1];', '#C:ecCloseBlockExpected@1:72');
   T('CloseBlockExpected: type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'' #2', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}'';', '#C:ecCloseBlockExpected@1:71');
   T('CustomError: method: no routine', 'type I = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] 1; end;', '#C:ecCustomError@1:73');
@@ -271,11 +259,9 @@ begin
   T('IdentifierExpected: procedure P(x: 1); begin end;', 'procedure P(x: 1);' + #10 + 'begin' + #10 + 'end;', '#C:ecIdentifierExpected@1:16');
   T('IdentifierExpected: function P: 1; begin end;', 'function P: 1;' + #10 + 'begin' + #10 + 'end;', '#C:ecIdentifierExpected@1:13');
   T('IdentifierExpected: type T = procedure(1: Integer);', 'type T = procedure(1: Integer);', '#C:ecIdentifierExpected@1:20');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_9;
 begin
-{$ENDIF}
   T('IdentifierExpected: type T = procedure(var 1: Integer);', 'type T = procedure(var 1: Integer);', '#C:ecIdentifierExpected@1:24');
   T('IdentifierExpected: type T = procedure(const 1: Integer);', 'type T = procedure(const 1: Integer);', '#C:ecIdentifierExpected@1:26');
   T('IdentifierExpected: type T = procedure(out 1: Integer);', 'type T = procedure(out 1: Integer);', '#C:ecIdentifierExpected@1:24');
@@ -301,11 +287,9 @@ begin
   T('IdentifierExpected: type 1 = Integer;', 'type 1 = Integer;', '#C:ecIdentifierExpected@1:6');
   T('IdentifierExpected: type ;', 'type ;', '#C:ecIdentifierExpected@1:6');
   T('IdentifierExpected: type begin end.', 'type begin end.', '#C:ecIdentifierExpected@1:6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_10;
 begin
-{$ENDIF}
   T('DuplicateIdentifier: type Integer = Byte;', 'type Integer = Byte;', '#C:ecDuplicateIdentifier@1:6');
   T('DuplicateIdentifier: type T = Integer; T = Byte;', 'type T = Integer;' + #10 + '  T = Byte;', '#C:ecDuplicateIdentifier@2:3');
   T('DuplicateIdentifier: var x: Integer; type x = Byte;', 'var x: Integer;' + #10 + 'type x = Byte;', '#C:ecDuplicateIdentifier@2:6');
@@ -331,11 +315,9 @@ begin
   T('DuplicateIdentifier: var a: Integer; var a: Integer;', 'var a: Integer;' + #10 + 'var a: Integer;', '#C:ecDuplicateIdentifier@2:5');
   T('DuplicateIdentifier: var a: Integer; b, a: Integer;', 'var a: Integer;' + #10 + '  b, a: Integer;', '#C:ecDuplicateIdentifier@2:6');
   T('ColonExpected: var a;', 'var a;', '#C:ecColonExpected@1:6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_11;
 begin
-{$ENDIF}
   T('ColonExpected: var a b: Integer;', 'var a b: Integer;', '#C:ecColonExpected@1:7');
   T('ColonExpected: var a, b = 1;', 'var a, b = 1;', '#C:ecColonExpected@1:10');
   T('ColonExpected: var a, b 1: Integer;', 'var a, b 1: Integer;', '#C:ecColonExpected@1:10');
@@ -389,11 +371,9 @@ begin
   T('SyntaxError: const a = begin', 'const a = begin', '#C:ecSyntaxError@1:11');
   T('UnknownIdentifier: const a = b;', 'const a = b;', '#C:ecUnknownIdentifier@1:11');
   T('UnknownIdentifier: const a = 1 + b;', 'const a = 1 + b;', '#C:ecUnknownIdentifier@1:15');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_13;
 begin
-{$ENDIF}
   T('SyntaxError: const a = 1 + ;', 'const a = 1 + ;', '#C:ecSyntaxError@1:15');
   T('SyntaxError: const a = (;', 'const a = (;', '#C:ecSyntaxError@1:12');
   T('CloseRoundExpected: const a = (1 2);', 'const a = (1 2);', '#C:ecCloseRoundExpected@1:14');
@@ -419,11 +399,9 @@ begin
   T('DuplicateIdentifier: procedure P; label Result; begin end;', 'procedure P;' + #10 + 'label Result;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@2:7');
   T('CommaExpected: procedure P; label a b; begin end;', 'procedure P;' + #10 + 'label a b;' + #10 + 'begin' + #10 + 'end;', '#C:ecCommaExpected@2:9');
   T('CommaExpected: procedure P; label a 1; begin end;', 'procedure P;' + #10 + 'label a 1;' + #10 + 'begin' + #10 + 'end;', '#C:ecCommaExpected@2:9');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_14;
 begin
-{$ENDIF}
   T('CommaExpected: procedure P; label a begin end;', 'procedure P;' + #10 + 'label a' + #10 + 'begin' + #10 + 'end;', '#C:ecCommaExpected@3:1');
   T('DuplicateIdentifier: procedure P; label P; begin end;', 'procedure P;' + #10 + 'label P;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@2:7');
   T('DuplicateIdentifier: procedure P(a: Integer); label a; begin end;', 'procedure P(a: Integer);' + #10 + 'label a;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@2:7');
@@ -469,11 +447,9 @@ begin
   T('IdentifierExpected: procedure ;', 'procedure ;', '#C:ecIdentifierExpected@1:11');
   T('IdentifierExpected: procedure begin', 'procedure begin', '#C:ecIdentifierExpected@1:11');
   T('DuplicateIdentifier: var a: Integer; procedure a;', 'var a: Integer;' + #10 + 'procedure a;', '#C:ecDuplicateIdentifier@2:11');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_15;
 begin
-{$ENDIF}
   T('DuplicateIdentifier: const a = 1; procedure a;', 'const a = 1;' + #10 + 'procedure a;', '#C:ecDuplicateIdentifier@2:11');
   T('DuplicateIdentifier: type a = Integer; procedure a;', 'type a = Integer;' + #10 + 'procedure a;', '#C:ecDuplicateIdentifier@2:11');
   T('DuplicateIdentifier: procedure a; begin end; procedure a;', 'procedure a;' + #10 + 'begin' + #10 + 'end;' + #10 + 'procedure a;', '#C:ecDuplicateIdentifier@4:11');
@@ -527,11 +503,9 @@ begin
   T('ForwardParameterMismatch: procedure P(a: Integer); forward; procedure P(a: Byte); begin end;', 'procedure P(a: Integer); forward;' + #10 + 'procedure P(a: Byte);' + #10 + 'begin' + #10 + 'end;', '#C:ecForwardParameterMismatch@3:1');
   T('ForwardParameterMismatch: procedure P(a: Integer); forward; procedure P(b: Integer); begin end;', 'procedure P(a: Integer); forward;' + #10 + 'procedure P(b: Integer);' + #10 + 'begin' + #10 + 'end;', '#C:ecForwardParameterMismatch@3:1');
   T('ForwardParameterMismatch: procedure P(a: Integer); forward; procedure P; begin end;', 'procedure P(a: Integer); forward;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + 'end;', '#C:ecForwardParameterMismatch@3:1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_17;
 begin
-{$ENDIF}
   T('ForwardParameterMismatch: procedure P; forward; procedure P(a: Integer); begin end;', 'procedure P; forward;' + #10 + 'procedure P(a: Integer);' + #10 + 'begin' + #10 + 'end;', '#C:ecForwardParameterMismatch@3:1');
   T('ForwardParameterMismatch: procedure P(a: Integer); forward; procedure P(var a: Integer); begin e', 'procedure P(a: Integer); forward;' + #10 + 'procedure P(var a: Integer);' + #10 + 'begin' + #10 + 'end;', '#C:ecForwardParameterMismatch@3:1');
   T('ForwardParameterMismatch: procedure P(a, b: Integer); forward; procedure P(b, a: Integer); begin', 'procedure P(a, b: Integer); forward;' + #10 + 'procedure P(b, a: Integer);' + #10 + 'begin' + #10 + 'end;', '#C:ecForwardParameterMismatch@3:1');
@@ -557,11 +531,9 @@ begin
   T('IdentifierExpected: function P(a: Integer; 1: Integer): Integer; begin end;', 'function P(a: Integer; 1: Integer): Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecIdentifierExpected@1:24');
   T('IdentifierExpected: function P(a: Integer; ): Integer; begin end;', 'function P(a: Integer; ): Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecIdentifierExpected@1:24');
   T('IdentifierExpected: function P(a, 1: Integer): Integer; begin end;', 'function P(a, 1: Integer): Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecIdentifierExpected@1:15');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_18;
 begin
-{$ENDIF}
   T('DuplicateIdentifier: function P(P: Integer): Integer; begin end;', 'function P(P: Integer): Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@1:12');
   T('DuplicateIdentifier: function P(a, P: Integer): Integer; begin end;', 'function P(a, P: Integer): Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@1:15');
   T('DuplicateIdentifier: function P(Result: Integer): Integer; begin end;', 'function P(Result: Integer): Integer;' + #10 + 'begin' + #10 + 'end;', '#C:ecDuplicateIdentifier@1:12');
@@ -587,11 +559,9 @@ begin
   T('CustomError: external without a handler: function', 'function P: Integer; external ''x'';', '#C:ecCustomError@1:35');
   T('SemicolonExpected: function P: Integer; forward begin end;', 'function P: Integer; forward begin end;', '#C:ecSemicolonExpected@1:30');
   T('SemicolonExpected: function P: Integer; forward', 'function P: Integer; forward', '#C:ecSemicolonExpected@1:29');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_19;
 begin
-{$ENDIF}
   T('BeginExpected: function P: Integer; forward; function P: Integer; forward;', 'function P: Integer; forward;' + #10 + 'function P: Integer; forward;', '#C:ecBeginExpected@2:22');
   T('SemicolonExpected: function P: Integer; export begin end;', 'function P: Integer; export begin end;', '#C:ecSemicolonExpected@1:29');
   T('BeginExpected: function P: Integer; 1', 'function P: Integer; 1', '#C:ecBeginExpected@1:22');
@@ -645,11 +615,9 @@ begin
   T('IdentifierExpected: begin := end.', 'begin' + #10 + '  :=' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin , end.', 'begin' + #10 + '  ,' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin . end.', 'begin' + #10 + '  .' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_21;
 begin
-{$ENDIF}
   T('IdentifierExpected: begin .. end.', 'begin' + #10 + '  ..' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin [ end.', 'begin' + #10 + '  [' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin ] end.', 'begin' + #10 + '  ]' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
@@ -675,11 +643,9 @@ begin
   T('IdentifierExpected: begin then end.', 'begin' + #10 + '  then' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin var end.', 'begin' + #10 + '  var' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin const end.', 'begin' + #10 + '  const' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_22;
 begin
-{$ENDIF}
   T('IdentifierExpected: begin type end.', 'begin' + #10 + '  type' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin label end.', 'begin' + #10 + '  label' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin procedure end.', 'begin' + #10 + '  procedure' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
@@ -705,11 +671,9 @@ begin
   T('EndExpected: begin if 1 < 2 then except end.', 'begin' + #10 + '  if 1 < 2 then' + #10 + '    except' + #10 + 'end.', '#C:ecEndExpected@3:5');
   T('IdentifierExpected: begin until 1 < 2; end.', 'begin' + #10 + '  until 1 < 2;' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin if 1 < 2 then until 1 < 2; end.', 'begin' + #10 + '  if 1 < 2 then' + #10 + '    until 1 < 2;' + #10 + 'end.', '#C:ecIdentifierExpected@3:5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_23;
 begin
-{$ENDIF}
   T('IdentifierExpected: begin else end.', 'begin' + #10 + '  else' + #10 + 'end.', '#C:ecIdentifierExpected@2:3');
   T('IdentifierExpected: begin while 1 < 2 do else end.', 'begin' + #10 + '  while 1 < 2 do' + #10 + '    else' + #10 + 'end.', '#C:ecIdentifierExpected@3:5');
   T('IdentifierExpected: begin if 1 < 2 then RI(1); else RI(2); end.', 'begin' + #10 + '  if 1 < 2 then' + #10 + '    RI(1);' + #10 + '  else' + #10 + '    RI(2);' + #10 + 'end.', '#C:ecIdentifierExpected@4:3');
@@ -763,11 +727,9 @@ begin
   T('VariableExpected: type TR = record a: Integer; end; var r: TR; begin with r do for a := ', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + '  with r do' + #10 + '    for a := 1 to 2 do;' + #10 + 'end.', '#C:ecVariableExpected@5:11');
   T('TypeMismatch: var d: Double; begin for d := 1 to 2 do; end.', 'var d: Double;' + #10 + 'begin' + #10 + '  for d := 1 to 2 do;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('TypeMismatch: var s: string; begin for s := 1 to 2 do; end.', 'var s: string;' + #10 + 'begin' + #10 + '  for s := 1 to 2 do;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_25;
 begin
-{$ENDIF}
   T('TypeMismatch: var c: Char; begin for c := 1 to 2 do; end.', 'var c: Char;' + #10 + 'begin' + #10 + '  for c := 1 to 2 do;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('TypeMismatch: var f: Single; begin for f := 1 to 2 do; end.', 'var f: Single;' + #10 + 'begin' + #10 + '  for f := 1 to 2 do;' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('TypeMismatch: type TR = record a: Integer; end; var r: TR; begin for r := 1 to 2 do;', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + '  for r := 1 to 2 do;' + #10 + 'end.', '#C:ecTypeMismatch@4:9');
@@ -793,11 +755,9 @@ begin
   T('TypeMismatch: var i: Integer; begin for i := 1 to 2.5 do; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 1 to 2.5 do;' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('TypeMismatch: var i: Integer; begin for i := 1 to ''a'' do; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 1 to ''a'' do;' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('TypeMismatch: procedure P; begin end; var i: Integer; begin for i := 1 to P do; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 1 to P do;' + #10 + 'end.', '#C:ecTypeMismatch@6:19');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_26;
 begin
-{$ENDIF}
   T('TypeMismatch: var i: Integer; begin for i := 1 to nil do; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  for i := 1 to nil do;' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('TypeMismatch: var i: Integer; r: record a: Integer; end; begin for i := 1 to r do; e', 'var i: Integer;' + #10 + '  r: record a: Integer; end;' + #10 + 'begin' + #10 + '  for i := 1 to r do;' + #10 + 'end.', '#C:ecTypeMismatch@4:19');
   T('NotInLoop: begin Break; end.', 'begin' + #10 + '  Break;' + #10 + 'end.', '#C:ecNotInLoop@2:3');
@@ -823,11 +783,9 @@ begin
   T('AssignmentExpected: type TR = record a: Integer; end; var r: TR; begin r.a; end.', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + '  r.a;' + #10 + 'end.', '#C:ecAssignmentExpected@4:6');
   T('AssignmentExpected: var a: array[0..1] of Integer; begin a[0]; end.', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + '  a[0];' + #10 + 'end.', '#C:ecAssignmentExpected@3:7');
   T('VariableExpected: const c = 1; begin c := 1; end.', 'const c = 1;' + #10 + 'begin' + #10 + '  c := 1;' + #10 + 'end.', '#C:ecVariableExpected@3:5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_27;
 begin
-{$ENDIF}
   T('VariableExpected: begin (1); end.', 'begin' + #10 + '  (1);' + #10 + 'end.', '#C:ecVariableExpected@2:6');
   T('VariableExpected: begin (''a''); end.', 'begin' + #10 + '  (''a'');' + #10 + 'end.', '#C:ecVariableExpected@2:8');
   T('VariableExpected: begin erCustomError; end.', 'begin' + #10 + '  erCustomError;' + #10 + 'end.', '#C:ecVariableExpected@2:16');
@@ -881,11 +839,9 @@ begin
   T('SyntaxError: var i: Integer; begin i := ) end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := )' + #10 + 'end.', '#C:ecSyntaxError@3:8');
   T('SyntaxError: var i: Integer; begin i := begin end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := begin' + #10 + 'end.', '#C:ecSyntaxError@3:8');
   T('SyntaxError: var i: Integer; begin i := end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := end.', '#C:ecSyntaxError@3:8');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_29;
 begin
-{$ENDIF}
   T('SyntaxError: var b: Boolean; begin b := 1 < ; end.', 'var b: Boolean;' + #10 + 'begin' + #10 + '  b := 1 < ;' + #10 + 'end.', '#C:ecSyntaxError@3:12');
   T('SyntaxError: var b: Boolean; begin b := not ; end.', 'var b: Boolean;' + #10 + 'begin' + #10 + '  b := not ;' + #10 + 'end.', '#C:ecSyntaxError@3:12');
   T('SyntaxError: var i: Integer; begin i := - ; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := - ;' + #10 + 'end.', '#C:ecSyntaxError@3:10');
@@ -911,11 +867,9 @@ begin
   T('TypeMismatch: var i: Integer; begin i := Succ(1.5); end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Succ(1.5);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
   T('TypeMismatch: procedure P; begin end; var i: Integer; begin i := Succ(P); end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Succ(P);' + #10 + 'end.', '#C:ecTypeMismatch@6:14');
   T('SyntaxError: var i: Integer; begin i := Succ(); end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Succ();' + #10 + 'end.', '#C:ecSyntaxError@3:13');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_30;
 begin
-{$ENDIF}
   T('OpenRoundExpected: var i: Integer; begin i := Pred 1; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Pred 1;' + #10 + 'end.', '#C:ecOpenRoundExpected@3:13');
   T('OpenRoundExpected: var i: Integer; begin i := Pred; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Pred;' + #10 + 'end.', '#C:ecOpenRoundExpected@3:12');
   T('CloseRoundExpected: var i: Integer; begin i := Pred(1 1); end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := Pred(1 1);' + #10 + 'end.', '#C:ecCloseRoundExpected@3:15');
@@ -941,11 +895,9 @@ begin
   T('TypeMismatch: var a: array[0..1] of Integer; begin a[''x''] := 1; end.', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + '  a[''x''] := 1;' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('TypeMismatch: var a: array[0..1] of Integer; begin a[1.5] := 1; end.', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + '  a[1.5] := 1;' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('TypeMismatch: procedure P; begin end; var a: array[0..1] of Integer; begin a[P] := 1', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + '  a[P] := 1;' + #10 + 'end.', '#C:ecTypeMismatch@6:6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_31;
 begin
-{$ENDIF}
   T('TypeMismatch: var s: string; begin s[1.5] := #65; end.', 'var s: string;' + #10 + 'begin' + #10 + '  s[1.5] := #65;' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('TypeMismatch: var s: string; begin s[''a''] := #65; end.', 'var s: string;' + #10 + 'begin' + #10 + '  s[''a''] := #65;' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('TypeMismatch: procedure P; begin end; var s: string; begin s[P] := #65; end.', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var s: string;' + #10 + 'begin' + #10 + '  s[P] := #65;' + #10 + 'end.', '#C:ecTypeMismatch@6:6');
@@ -1003,11 +955,9 @@ begin
   T('TypeMismatch: var o: TObject; var s: TStringList; begin s := o; end.', 'var o: TObject;' + #10 + 'var s: TStringList;' + #10 + 'begin' + #10 + '  s := o;' + #10 + 'end.', '#C:ecTypeMismatch@4:9');
   T('CloseBlockExpected: type TS = set of Byte; var s: TS; begin s := [1 2]; end.', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + '  s := [1 2];' + #10 + 'end.', '#C:ecCloseBlockExpected@4:11');
   T('CloseBlockExpected: type TS = set of Byte; var s: TS; begin s := [1; end.', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + '  s := [1;' + #10 + 'end.', '#C:ecCloseBlockExpected@4:10');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_33;
 begin
-{$ENDIF}
   T('SyntaxError: type TS = set of Byte; var s: TS; begin s := [; end.', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + '  s := [;' + #10 + 'end.', '#C:ecSyntaxError@4:9');
   T('SyntaxError: type TS = set of Byte; var s: TS; begin s := [1, ]; end.', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + '  s := [1, ];' + #10 + 'end.', '#C:ecSyntaxError@4:12');
   T('SyntaxError: type TS = set of Byte; var s: TS; begin s := [1..]; end.', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + '  s := [1..];' + #10 + 'end.', '#C:ecSyntaxError@4:12');
@@ -1033,11 +983,9 @@ begin
   T('SyntaxError: var i: Integer; begin case i of end; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i of end;' + #10 + 'end.', '#C:ecSyntaxError@3:13');
   T('SyntaxError: var i: Integer; begin case i of 1..: RI(1); end; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i of 1..: RI(1); end;' + #10 + 'end.', '#C:ecSyntaxError@3:16');
   T('SyntaxError: var i: Integer; begin case i of : RI(1); end; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i of : RI(1); end;' + #10 + 'end.', '#C:ecSyntaxError@3:13');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_34;
 begin
-{$ENDIF}
   T('SyntaxError: var i: Integer; begin case i of 1, : RI(1); end; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i of 1, : RI(1); end;' + #10 + 'end.', '#C:ecSyntaxError@3:16');
   T('UnknownIdentifier: var i: Integer; begin case i of x: RI(1); end; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i of x: RI(1); end;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:13');
   T('UnknownIdentifier: var i: Integer; begin case i of 1..x: RI(1); end; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  case i of 1..x: RI(1); end;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:16');
@@ -1063,11 +1011,9 @@ begin
   T('DoExpected: var r: record a: Integer; end; begin with r 1; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r 1;' + #10 + 'end.', '#C:ecDoExpected@3:10');
   T('DoExpected: var r: record a: Integer; end; begin with r; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r;' + #10 + 'end.', '#C:ecDoExpected@3:9');
   T('DoExpected: var r: record a: Integer; end; begin with r, r 1; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r, r 1;' + #10 + 'end.', '#C:ecDoExpected@3:13');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_35;
 begin
-{$ENDIF}
   T('UnknownIdentifier: var r: record a: Integer; end; begin with r, x do; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r, x do;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:11');
   T('UnknownIdentifier: var r: record a: Integer; end; begin with r do x; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r do x;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:13');
   T('UnknownIdentifier: var r: record a: Integer; end; begin with r do r.x := 1; end.', 'var r: record a: Integer; end;' + #10 + 'begin' + #10 + '  with r do r.x := 1;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:15');
@@ -1121,11 +1067,9 @@ begin
   T('InvalidJump: label L; begin try except goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  except' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@6:3');
   T('InvalidJump: label L; begin try finally goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  finally' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@6:3');
   T('InvalidJump: label L; begin try except finally goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  except' + #10 + '  finally' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@7:3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_37;
 begin
-{$ENDIF}
   T('InvalidJump: label L; begin try finally except goto L; end; L: end.', 'label L;' + #10 + 'begin' + #10 + '  try' + #10 + '  finally' + #10 + '  except' + #10 + '    goto L;' + #10 + '  end;' + #10 + '  L:' + #10 + 'end.', '#C:ecInvalidJump@7:3');
   T('InvalidJump: label L; var i: Integer; begin goto L; for i := 1 to 2 do begin L: RI(', 'label L;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  for i := 1 to 2 do' + #10 + '  begin' + #10 + '    L: RI(i);' + #10 + '  end;' + #10 + 'end.', '#C:ecInvalidJump@7:5');
   T('InvalidJump: label L; begin goto L; while True do begin L: RI(1); end; end.', 'label L;' + #10 + 'begin' + #10 + '  goto L;' + #10 + '  while True do' + #10 + '  begin' + #10 + '    L: RI(1);' + #10 + '  end;' + #10 + 'end.', '#C:ecInvalidJump@6:5');
@@ -1151,11 +1095,9 @@ begin
   T('CharError: begin RC(#65a); end.', 'begin' + #10 + '  RC(#65a);' + #10 + 'end.', '#C:ecCharError@2:6');
   T('CharError: begin RC(#x); end.', 'begin' + #10 + '  RC(#x);' + #10 + 'end.', '#C:ecCharError@2:6');
   T('SyntaxError: character 33', 'begin' + #10 + '  !' + #10 + 'end.', '#C:ecSyntaxError@2:3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_38;
 begin
-{$ENDIF}
   T('SyntaxError: character 33 first', '!', '#C:ecSyntaxError@1:1');
   T('SyntaxError: character 34', 'begin' + #10 + '  "' + #10 + 'end.', '#C:ecSyntaxError@2:3');
   T('SyntaxError: character 34 first', '"', '#C:ecSyntaxError@1:1');
@@ -1181,11 +1123,9 @@ begin
   T('UnknownIdentifier: after a comment over lines, CR LF', '{ a' + #13 + #10 + 'b }' + #13 + #10 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: after a comment over lines, CR', '{ a' + #13 + 'b }' + #13 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: after a star comment over lines', '(* a' + #10 + 'b *)' + #10 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_39;
 begin
-{$ENDIF}
   T('UnknownIdentifier: after a star comment over lines, CR LF', '(* a' + #13 + #10 + 'b *)' + #13 + #10 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: after a star comment over lines, CR', '(* a' + #13 + 'b *)' + #13 + 'begin x; end.', '#C:ecUnknownIdentifier@3:7');
   T('UnknownIdentifier: behind a comment over lines', '{ a' + #10 + 'b } begin x; end.', '#C:ecUnknownIdentifier@2:11');
@@ -1239,11 +1179,9 @@ begin
   M('messages unused result', 'function F: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', 'ehVariableNotUsed@1:10');
   M('messages used result', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused parameter is no hint', 'procedure P(x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_err_41;
 begin
-{$ENDIF}
   M('messages unused routine', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', '');
   M('messages unused local and result', 'function F: Integer;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin end.', 'ehVariableNotUsed@2:5,ehVariableNotUsed@1:10');
   M('messages hints, then an error', 'procedure P;' + #10 + 'var x: Integer;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin x; end.', 'ehVariableNotUsed@2:5,ecUnknownIdentifier@5:7');
@@ -1268,45 +1206,45 @@ end;
 procedure GenSec_lang_err;
 begin
   GenSec_lang_err_0;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_3;{$ENDIF}
+  GenSec_lang_err_1;
+  GenSec_lang_err_2;
+  GenSec_lang_err_3;
   GenSec_lang_err_4;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_7;{$ENDIF}
+  GenSec_lang_err_5;
+  GenSec_lang_err_6;
+  GenSec_lang_err_7;
   GenSec_lang_err_8;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_11;{$ENDIF}
+  GenSec_lang_err_9;
+  GenSec_lang_err_10;
+  GenSec_lang_err_11;
   GenSec_lang_err_12;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_15;{$ENDIF}
+  GenSec_lang_err_13;
+  GenSec_lang_err_14;
+  GenSec_lang_err_15;
   GenSec_lang_err_16;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_19;{$ENDIF}
+  GenSec_lang_err_17;
+  GenSec_lang_err_18;
+  GenSec_lang_err_19;
   GenSec_lang_err_20;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_23;{$ENDIF}
+  GenSec_lang_err_21;
+  GenSec_lang_err_22;
+  GenSec_lang_err_23;
   GenSec_lang_err_24;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_27;{$ENDIF}
+  GenSec_lang_err_25;
+  GenSec_lang_err_26;
+  GenSec_lang_err_27;
   GenSec_lang_err_28;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_31;{$ENDIF}
+  GenSec_lang_err_29;
+  GenSec_lang_err_30;
+  GenSec_lang_err_31;
   GenSec_lang_err_32;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_33;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_34;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_35;{$ENDIF}
+  GenSec_lang_err_33;
+  GenSec_lang_err_34;
+  GenSec_lang_err_35;
   GenSec_lang_err_36;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_37;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_38;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_39;{$ENDIF}
+  GenSec_lang_err_37;
+  GenSec_lang_err_38;
+  GenSec_lang_err_39;
   GenSec_lang_err_40;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_err_41;{$ENDIF}
+  GenSec_lang_err_41;
 end;

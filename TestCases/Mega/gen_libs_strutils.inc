@@ -54,11 +54,9 @@ begin
     'LibFmtOff;' + #10 + 'end.', 'F,F,T,F,F,F,T');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_1;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_570407de}
   T('f.AnsiEndsText', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiEndsText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
@@ -113,11 +111,9 @@ begin
     'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 + 'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 +
     'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,-1,2,-1,-1,-1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_2;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('f.ContainsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
@@ -173,11 +169,9 @@ begin
     'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World''; p2 := ''Hello World'';' + #10 +
     'try res := ReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'Hello World,hello,,World,lo,aXbXc,Hello World');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_3;
 begin
-{$ENDIF}
   T('f.AnsiReplaceStr', 'var p0: string; p1: string; p2: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello''; p2 := '''';' + #10 +
     'try res := AnsiReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := ''''; p2 := ''World'';' + #10 +
     'try res := AnsiReplaceStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World''; p2 := ''lo'';' + #10 +
@@ -284,11 +278,9 @@ begin
     'p0 := ''''; p1 := -1; p2 := -1;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100; p2 := 100;' + #10 +
     'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 3; p2 := 5;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := 1; p2 := 2;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:He,a:,a:,a:,a:,a:aX');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_5;
 begin
-{$ENDIF}
   T('f.AnsiLeftStr', 'var p0: string; p1: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 2;' + #10 + 'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''hello''; p1 := 0;' + #10 + 'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := -1;' + #10 +
     'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := 100;' + #10 + 'try res := AnsiLeftStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
@@ -347,9 +339,9 @@ end;
 procedure GenSec_libs_strutils;
 begin
   GenSec_libs_strutils_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_3;{$ENDIF}
+  GenSec_libs_strutils_1;
+  GenSec_libs_strutils_2;
+  GenSec_libs_strutils_3;
   GenSec_libs_strutils_4;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_5;{$ENDIF}
+  GenSec_libs_strutils_5;
 end;

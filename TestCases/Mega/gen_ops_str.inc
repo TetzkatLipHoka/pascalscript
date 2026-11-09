@@ -27,11 +27,9 @@ begin
   T('concat wide Char + WideChar', 'var a: Char; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:ac');
   T('concat store Char + WideChar', 'var a: Char; b: WideChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''c''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'ac,w:ca');
   T('cmp Char = WideChar', 'var a: Char; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a = b); a := ''a''; b := ''a''; RB(a = b); a := ''b''; b := ''a''; RB(a = b); ' + #10 + 'end.', 'T,T,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_1;
 begin
-{$ENDIF}
   T('cmp Char <> WideChar', 'var a: Char; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a <> b); a := ''a''; b := ''a''; RB(a <> b); a := ''b''; b := ''a''; RB(a <> b); ' + #10 + 'end.', 'F,F,T');
   T('cmp Char < WideChar', 'var a: Char; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a < b); a := ''a''; b := ''a''; RB(a < b); a := ''b''; b := ''a''; RB(a < b); ' + #10 + 'end.', 'F,F,F');
   T('cmp Char <= WideChar', 'var a: Char; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a <= b); a := ''a''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -57,11 +55,9 @@ begin
   T('cmp Char <= AnsiString', 'var a: Char; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <= b); a := ''a''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
   T('cmp Char > AnsiString', 'var a: Char; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a > b); a := ''a''; b := ''ac''; RB(a > b); a := ''b''; b := ''ab''; RB(a > b); ' + #10 + 'end.', 'F,F,T');
   T('cmp Char >= AnsiString', 'var a: Char; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a >= b); a := ''a''; b := ''ac''; RB(a >= b); a := ''b''; b := ''ab''; RB(a >= b); ' + #10 + 'end.', 'F,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_2;
 begin
-{$ENDIF}
   T('concat Char + WideString', 'var a: Char; b: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'acd');
   T('concat ansi Char + WideString', 'var a: Char; b: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:acd');
   T('concat wide Char + WideString', 'var a: Char; b: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:acd');
@@ -87,11 +83,9 @@ begin
   T('concat wide Char + PChar', 'var a: Char; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:acd');
   T('concat store Char + PChar', 'var a: Char; b: PChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'acd,w:cda');
   T('cmp Char = PChar', 'var a: Char; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a = b); a := ''a''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_3;
 begin
-{$ENDIF}
   T('cmp Char <> PChar', 'var a: Char; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <> b); a := ''a''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp Char < PChar', 'var a: Char; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a < b); a := ''a''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'T,T,F');
   T('cmp Char <= PChar', 'var a: Char; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <= b); a := ''a''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -145,11 +139,9 @@ begin
   T('cmp Char <= ''c''', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a <= ''c'');' + #10 + 'end.', 'T');
   T('cmp ''c'' <= Char', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(''c'' <= a);' + #10 + 'end.', 'F');
   T('cmp Char > ''c''', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a > ''c'');' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_5;
 begin
-{$ENDIF}
   T('cmp ''c'' > Char', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(''c'' > a);' + #10 + 'end.', 'T');
   T('cmp Char >= ''c''', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a >= ''c'');' + #10 + 'end.', 'F');
   T('cmp ''c'' >= Char', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(''c'' >= a);' + #10 + 'end.', 'T');
@@ -175,11 +167,9 @@ begin
   T('cmp '''' <> Char', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB('''' <> a);' + #10 + 'end.', 'T');
   T('cmp Char < ''''', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a < '''');' + #10 + 'end.', 'F');
   T('cmp '''' < Char', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB('''' < a);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_6;
 begin
-{$ENDIF}
   T('cmp Char <= ''''', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a <= '''');' + #10 + 'end.', 'F');
   T('cmp '''' <= Char', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB('''' <= a);' + #10 + 'end.', 'T');
   T('cmp Char > ''''', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a > '''');' + #10 + 'end.', 'T');
@@ -209,11 +199,9 @@ begin
   T('Char + Double', 'var a: Char; b: Double;' + #10 + 'begin' + #10 + 'a := ''a''; b := 1.5; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('Double + Char', 'var a: Char; b: Double;' + #10 + 'begin' + #10 + 'a := ''a''; b := 1.5; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('Char = Double', 'var a: Char; b: Double;' + #10 + 'begin' + #10 + 'a := ''a''; b := 1.5; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_7;
 begin
-{$ENDIF}
   T('Char + Boolean', 'var a: Char; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''a''; b := True; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('Boolean + Char', 'var a: Char; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''a''; b := True; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('Char = Boolean', 'var a: Char; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''a''; b := True; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -267,11 +255,9 @@ begin
   T('concat wide AnsiChar + AnsiString', 'var a: AnsiChar; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:acd');
   T('concat store AnsiChar + AnsiString', 'var a: AnsiChar; b: AnsiString; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'acd,w:cda');
   T('cmp AnsiChar = AnsiString', 'var a: AnsiChar; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a = b); a := ''a''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_9;
 begin
-{$ENDIF}
   T('cmp AnsiChar <> AnsiString', 'var a: AnsiChar; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <> b); a := ''a''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp AnsiChar < AnsiString', 'var a: AnsiChar; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a < b); a := ''a''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'T,T,F');
   T('cmp AnsiChar <= AnsiString', 'var a: AnsiChar; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <= b); a := ''a''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -297,11 +283,9 @@ begin
   T('cmp AnsiChar <= UnicodeString', 'var a: AnsiChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <= b); a := ''a''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
   T('cmp AnsiChar > UnicodeString', 'var a: AnsiChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a > b); a := ''a''; b := ''ac''; RB(a > b); a := ''b''; b := ''ab''; RB(a > b); ' + #10 + 'end.', 'F,F,T');
   T('cmp AnsiChar >= UnicodeString', 'var a: AnsiChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a >= b); a := ''a''; b := ''ac''; RB(a >= b); a := ''b''; b := ''ab''; RB(a >= b); ' + #10 + 'end.', 'F,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_10;
 begin
-{$ENDIF}
   T('concat AnsiChar + PChar', 'var a: AnsiChar; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'acd');
   T('concat ansi AnsiChar + PChar', 'var a: AnsiChar; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:acd');
   T('concat wide AnsiChar + PChar', 'var a: AnsiChar; b: PChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:acd');
@@ -327,11 +311,9 @@ begin
   T('concat wide AnsiChar + PWideChar', 'var a: AnsiChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:acd');
   T('concat store AnsiChar + PWideChar', 'var a: AnsiChar; b: PWideChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'acd,w:cda');
   T('cmp AnsiChar = PWideChar', 'var a: AnsiChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a = b); a := ''a''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_11;
 begin
-{$ENDIF}
   T('cmp AnsiChar <> PWideChar', 'var a: AnsiChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <> b); a := ''a''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp AnsiChar < PWideChar', 'var a: AnsiChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a < b); a := ''a''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'T,T,F');
   T('cmp AnsiChar <= PWideChar', 'var a: AnsiChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <= b); a := ''a''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -385,11 +367,9 @@ begin
   T('concat AnsiChar + ''''', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a + ''''); RW(a + '''');' + #10 + 'end.', 'a,w:a');
   T('concat '''' + AnsiChar', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS('''' + a); RA('''' + a);' + #10 + 'end.', 'a,a:a');
   T('cmp AnsiChar = ''''', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a = '''');' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_13;
 begin
-{$ENDIF}
   T('cmp '''' = AnsiChar', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB('''' = a);' + #10 + 'end.', 'F');
   T('cmp AnsiChar <> ''''', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a <> '''');' + #10 + 'end.', 'T');
   T('cmp '''' <> AnsiChar', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB('''' <> a);' + #10 + 'end.', 'T');
@@ -415,11 +395,9 @@ begin
   T('Integer + AnsiChar', 'var a: AnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('AnsiChar = Integer', 'var a: AnsiChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('AnsiChar + Int64', 'var a: AnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(a + b);' + #10 + 'end.', 'aA');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_14;
 begin
-{$ENDIF}
   T('Int64 + AnsiChar', 'var a: AnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('AnsiChar = Int64', 'var a: AnsiChar; b: Int64;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('AnsiChar + Double', 'var a: AnsiChar; b: Double;' + #10 + 'begin' + #10 + 'a := ''a''; b := 1.5; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -445,11 +423,9 @@ begin
   T('concat wide WideChar + AnsiChar', 'var a: WideChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:ac');
   T('concat store WideChar + AnsiChar', 'var a: WideChar; b: AnsiChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''c''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'ac,w:ca');
   T('cmp WideChar = AnsiChar', 'var a: WideChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a = b); a := ''a''; b := ''a''; RB(a = b); a := ''b''; b := ''a''; RB(a = b); ' + #10 + 'end.', 'T,T,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_15;
 begin
-{$ENDIF}
   T('cmp WideChar <> AnsiChar', 'var a: WideChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a <> b); a := ''a''; b := ''a''; RB(a <> b); a := ''b''; b := ''a''; RB(a <> b); ' + #10 + 'end.', 'F,F,T');
   T('cmp WideChar < AnsiChar', 'var a: WideChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a < b); a := ''a''; b := ''a''; RB(a < b); a := ''b''; b := ''a''; RB(a < b); ' + #10 + 'end.', 'F,F,F');
   T('cmp WideChar <= AnsiChar', 'var a: WideChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''a''; RB(a <= b); a := ''a''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -503,11 +479,9 @@ begin
   T('concat wide WideChar + UnicodeString', 'var a: WideChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:acd');
   T('concat store WideChar + UnicodeString', 'var a: WideChar; b: UnicodeString; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'acd,w:cda');
   T('cmp WideChar = UnicodeString', 'var a: WideChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a = b); a := ''a''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_17;
 begin
-{$ENDIF}
   T('cmp WideChar <> UnicodeString', 'var a: WideChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <> b); a := ''a''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp WideChar < UnicodeString', 'var a: WideChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a < b); a := ''a''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'T,T,F');
   T('cmp WideChar <= UnicodeString', 'var a: WideChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <= b); a := ''a''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -533,11 +507,9 @@ begin
   T('cmp WideChar <= PAnsiChar', 'var a: WideChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a <= b); a := ''a''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
   T('cmp WideChar > PAnsiChar', 'var a: WideChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a > b); a := ''a''; b := ''ac''; RB(a > b); a := ''b''; b := ''ab''; RB(a > b); ' + #10 + 'end.', 'F,F,T');
   T('cmp WideChar >= PAnsiChar', 'var a: WideChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''ab''; RB(a >= b); a := ''a''; b := ''ac''; RB(a >= b); a := ''b''; b := ''ab''; RB(a >= b); ' + #10 + 'end.', 'F,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_18;
 begin
-{$ENDIF}
   T('concat WideChar + PWideChar', 'var a: WideChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'acd');
   T('concat ansi WideChar + PWideChar', 'var a: WideChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:acd');
   T('concat wide WideChar + PWideChar', 'var a: WideChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''a''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:acd');
@@ -563,11 +535,9 @@ begin
   T('cmp WideChar >= ''cd''', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a >= ''cd'');' + #10 + 'end.', 'F');
   T('cmp ''cd'' >= WideChar', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB(''cd'' >= a);' + #10 + 'end.', 'T');
   T('concat WideChar + ''c''', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a + ''c''); RW(a + ''c'');' + #10 + 'end.', 'ac,w:ac');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_19;
 begin
-{$ENDIF}
   T('concat ''c'' + WideChar', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(''c'' + a); RA(''c'' + a);' + #10 + 'end.', 'ca,a:ca');
   T('cmp WideChar = ''c''', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB(a = ''c'');' + #10 + 'end.', 'F');
   T('cmp ''c'' = WideChar', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RB(''c'' = a);' + #10 + 'end.', 'F');
@@ -621,11 +591,9 @@ begin
   T('WideChar or self', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a or a);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('WideChar xor self', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a xor a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('WideChar shl self', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a shl a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_21;
 begin
-{$ENDIF}
   T('WideChar shr self', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''a''; RS(a shr a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('WideChar + Integer', 'var a: WideChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(a + b);' + #10 + 'end.', 'aA');
   T('Integer + WideChar', 'var a: WideChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''a''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
@@ -651,11 +619,9 @@ begin
   T('cmp string <= Char', 'var a: string; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
   T('cmp string > Char', 'var a: string; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a > b); a := ''ab''; b := ''a''; RB(a > b); a := ''b''; b := ''a''; RB(a > b); ' + #10 + 'end.', 'T,T,T');
   T('cmp string >= Char', 'var a: string; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a >= b); a := ''ab''; b := ''a''; RB(a >= b); a := ''b''; b := ''a''; RB(a >= b); ' + #10 + 'end.', 'T,T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_22;
 begin
-{$ENDIF}
   T('concat string + AnsiChar', 'var a: string; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RS(a + b);' + #10 + 'end.', 'abc');
   T('concat ansi string + AnsiChar', 'var a: string; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RA(a + b);' + #10 + 'end.', 'a:abc');
   T('concat wide string + AnsiChar', 'var a: string; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:abc');
@@ -681,11 +647,9 @@ begin
   T('concat wide string + string', 'var a: string; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store string + string', 'var a: string; b: string; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp string = string', 'var a: string; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_23;
 begin
-{$ENDIF}
   T('cmp string <> string', 'var a: string; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp string < string', 'var a: string; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp string <= string', 'var a: string; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -739,11 +703,9 @@ begin
   T('concat wide string + PAnsiChar', 'var a: string; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store string + PAnsiChar', 'var a: string; b: PAnsiChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp string = PAnsiChar', 'var a: string; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_25;
 begin
-{$ENDIF}
   T('cmp string <> PAnsiChar', 'var a: string; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp string < PAnsiChar', 'var a: string; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp string <= PAnsiChar', 'var a: string; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -769,11 +731,9 @@ begin
   T('cmp ''cd'' < string', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' < a);' + #10 + 'end.', 'F');
   T('cmp string <= ''cd''', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <= ''cd'');' + #10 + 'end.', 'T');
   T('cmp ''cd'' <= string', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' <= a);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_26;
 begin
-{$ENDIF}
   T('cmp string > ''cd''', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a > ''cd'');' + #10 + 'end.', 'F');
   T('cmp ''cd'' > string', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' > a);' + #10 + 'end.', 'T');
   T('cmp string >= ''cd''', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a >= ''cd'');' + #10 + 'end.', 'F');
@@ -799,11 +759,9 @@ begin
   T('cmp string <> #65', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <> #65);' + #10 + 'end.', 'T');
   T('cmp #65 <> string', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 <> a);' + #10 + 'end.', 'T');
   T('cmp string < #65', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a < #65);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_27;
 begin
-{$ENDIF}
   T('cmp #65 < string', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 < a);' + #10 + 'end.', 'T');
   T('cmp string <= #65', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <= #65);' + #10 + 'end.', 'F');
   T('cmp #65 <= string', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 <= a);' + #10 + 'end.', 'T');
@@ -861,11 +819,9 @@ begin
   T('concat wide AnsiString + Char', 'var a: AnsiString; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:abc');
   T('concat store AnsiString + Char', 'var a: AnsiString; b: Char; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abc,w:cab');
   T('cmp AnsiString = Char', 'var a: AnsiString; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a = b); a := ''ab''; b := ''a''; RB(a = b); a := ''b''; b := ''a''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_29;
 begin
-{$ENDIF}
   T('cmp AnsiString <> Char', 'var a: AnsiString; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <> b); a := ''ab''; b := ''a''; RB(a <> b); a := ''b''; b := ''a''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp AnsiString < Char', 'var a: AnsiString; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a < b); a := ''ab''; b := ''a''; RB(a < b); a := ''b''; b := ''a''; RB(a < b); ' + #10 + 'end.', 'F,F,F');
   T('cmp AnsiString <= Char', 'var a: AnsiString; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
@@ -891,11 +847,9 @@ begin
   T('cmp AnsiString <= WideChar', 'var a: AnsiString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
   T('cmp AnsiString > WideChar', 'var a: AnsiString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a > b); a := ''ab''; b := ''a''; RB(a > b); a := ''b''; b := ''a''; RB(a > b); ' + #10 + 'end.', 'T,T,T');
   T('cmp AnsiString >= WideChar', 'var a: AnsiString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a >= b); a := ''ab''; b := ''a''; RB(a >= b); a := ''b''; b := ''a''; RB(a >= b); ' + #10 + 'end.', 'T,T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_30;
 begin
-{$ENDIF}
   T('concat AnsiString + string', 'var a: AnsiString; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'abcd');
   T('concat ansi AnsiString + string', 'var a: AnsiString; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:abcd');
   T('concat wide AnsiString + string', 'var a: AnsiString; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
@@ -921,11 +875,9 @@ begin
   T('concat wide AnsiString + WideString', 'var a: AnsiString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store AnsiString + WideString', 'var a: AnsiString; b: WideString; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp AnsiString = WideString', 'var a: AnsiString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_31;
 begin
-{$ENDIF}
   T('cmp AnsiString <> WideString', 'var a: AnsiString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp AnsiString < WideString', 'var a: AnsiString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp AnsiString <= WideString', 'var a: AnsiString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -979,11 +931,9 @@ begin
   T('cmp AnsiString = ''cd''', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a = ''cd'');' + #10 + 'end.', 'F');
   T('cmp ''cd'' = AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' = a);' + #10 + 'end.', 'F');
   T('cmp AnsiString <> ''cd''', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <> ''cd'');' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_33;
 begin
-{$ENDIF}
   T('cmp ''cd'' <> AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' <> a);' + #10 + 'end.', 'T');
   T('cmp AnsiString < ''cd''', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a < ''cd'');' + #10 + 'end.', 'T');
   T('cmp ''cd'' < AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' < a);' + #10 + 'end.', 'F');
@@ -1009,11 +959,9 @@ begin
   T('cmp ''c'' >= AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''c'' >= a);' + #10 + 'end.', 'T');
   T('concat AnsiString + #65', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a + #65); RW(a + #65);' + #10 + 'end.', 'abA,w:abA');
   T('concat #65 + AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(#65 + a); RA(#65 + a);' + #10 + 'end.', 'Aab,a:Aab');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_34;
 begin
-{$ENDIF}
   T('cmp AnsiString = #65', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a = #65);' + #10 + 'end.', 'F');
   T('cmp #65 = AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 = a);' + #10 + 'end.', 'F');
   T('cmp AnsiString <> #65', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <> #65);' + #10 + 'end.', 'T');
@@ -1039,11 +987,9 @@ begin
   T('cmp AnsiString > ''''', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a > '''');' + #10 + 'end.', 'T');
   T('cmp '''' > AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' > a);' + #10 + 'end.', 'F');
   T('cmp AnsiString >= ''''', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a >= '''');' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_35;
 begin
-{$ENDIF}
   T('cmp '''' >= AnsiString', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' >= a);' + #10 + 'end.', 'F');
   T('AnsiString - self', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a - a);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('AnsiString * self', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a * a);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -1097,11 +1043,9 @@ begin
   T('concat wide WideString + WideChar', 'var a: WideString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:abc');
   T('concat store WideString + WideChar', 'var a: WideString; b: WideChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abc,w:cab');
   T('cmp WideString = WideChar', 'var a: WideString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a = b); a := ''ab''; b := ''a''; RB(a = b); a := ''b''; b := ''a''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_37;
 begin
-{$ENDIF}
   T('cmp WideString <> WideChar', 'var a: WideString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <> b); a := ''ab''; b := ''a''; RB(a <> b); a := ''b''; b := ''a''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp WideString < WideChar', 'var a: WideString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a < b); a := ''ab''; b := ''a''; RB(a < b); a := ''b''; b := ''a''; RB(a < b); ' + #10 + 'end.', 'F,F,F');
   T('cmp WideString <= WideChar', 'var a: WideString; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
@@ -1127,11 +1071,9 @@ begin
   T('cmp WideString <= AnsiString', 'var a: WideString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
   T('cmp WideString > AnsiString', 'var a: WideString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a > b); a := ''ab''; b := ''ac''; RB(a > b); a := ''b''; b := ''ab''; RB(a > b); ' + #10 + 'end.', 'F,F,T');
   T('cmp WideString >= AnsiString', 'var a: WideString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a >= b); a := ''ab''; b := ''ac''; RB(a >= b); a := ''b''; b := ''ab''; RB(a >= b); ' + #10 + 'end.', 'T,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_38;
 begin
-{$ENDIF}
   T('concat WideString + WideString', 'var a: WideString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'abcd');
   T('concat ansi WideString + WideString', 'var a: WideString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:abcd');
   T('concat wide WideString + WideString', 'var a: WideString; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
@@ -1157,11 +1099,9 @@ begin
   T('concat wide WideString + PChar', 'var a: WideString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store WideString + PChar', 'var a: WideString; b: PChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp WideString = PChar', 'var a: WideString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_39;
 begin
-{$ENDIF}
   T('cmp WideString <> PChar', 'var a: WideString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp WideString < PChar', 'var a: WideString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp WideString <= PChar', 'var a: WideString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -1215,11 +1155,9 @@ begin
   T('cmp WideString <= ''c''', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <= ''c'');' + #10 + 'end.', 'T');
   T('cmp ''c'' <= WideString', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''c'' <= a);' + #10 + 'end.', 'F');
   T('cmp WideString > ''c''', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a > ''c'');' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_41;
 begin
-{$ENDIF}
   T('cmp ''c'' > WideString', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''c'' > a);' + #10 + 'end.', 'T');
   T('cmp WideString >= ''c''', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a >= ''c'');' + #10 + 'end.', 'F');
   T('cmp ''c'' >= WideString', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''c'' >= a);' + #10 + 'end.', 'T');
@@ -1245,11 +1183,9 @@ begin
   T('cmp '''' <> WideString', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' <> a);' + #10 + 'end.', 'T');
   T('cmp WideString < ''''', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a < '''');' + #10 + 'end.', 'F');
   T('cmp '''' < WideString', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' < a);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_42;
 begin
-{$ENDIF}
   T('cmp WideString <= ''''', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <= '''');' + #10 + 'end.', 'F');
   T('cmp '''' <= WideString', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' <= a);' + #10 + 'end.', 'T');
   T('cmp WideString > ''''', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a > '''');' + #10 + 'end.', 'T');
@@ -1275,11 +1211,9 @@ begin
   T('WideString + Double', 'var a: WideString; b: Double;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 1.5; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('Double + WideString', 'var a: WideString; b: Double;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 1.5; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
   T('WideString = Double', 'var a: WideString; b: Double;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 1.5; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_43;
 begin
-{$ENDIF}
   T('WideString + Boolean', 'var a: WideString; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''ab''; b := True; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('Boolean + WideString', 'var a: WideString; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''ab''; b := True; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
   T('WideString = Boolean', 'var a: WideString; b: Boolean;' + #10 + 'begin' + #10 + 'a := ''ab''; b := True; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:31');
@@ -1333,11 +1267,9 @@ begin
   T('concat wide UnicodeString + AnsiString', 'var a: UnicodeString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store UnicodeString + AnsiString', 'var a: UnicodeString; b: AnsiString; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp UnicodeString = AnsiString', 'var a: UnicodeString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_45;
 begin
-{$ENDIF}
   T('cmp UnicodeString <> AnsiString', 'var a: UnicodeString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp UnicodeString < AnsiString', 'var a: UnicodeString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp UnicodeString <= AnsiString', 'var a: UnicodeString; b: AnsiString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -1363,11 +1295,9 @@ begin
   T('cmp UnicodeString <= UnicodeString', 'var a: UnicodeString; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
   T('cmp UnicodeString > UnicodeString', 'var a: UnicodeString; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a > b); a := ''ab''; b := ''ac''; RB(a > b); a := ''b''; b := ''ab''; RB(a > b); ' + #10 + 'end.', 'F,F,T');
   T('cmp UnicodeString >= UnicodeString', 'var a: UnicodeString; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a >= b); a := ''ab''; b := ''ac''; RB(a >= b); a := ''b''; b := ''ab''; RB(a >= b); ' + #10 + 'end.', 'T,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_46;
 begin
-{$ENDIF}
   T('concat UnicodeString + PChar', 'var a: UnicodeString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'abcd');
   T('concat ansi UnicodeString + PChar', 'var a: UnicodeString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:abcd');
   T('concat wide UnicodeString + PChar', 'var a: UnicodeString; b: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
@@ -1393,11 +1323,9 @@ begin
   T('concat wide UnicodeString + PWideChar', 'var a: UnicodeString; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store UnicodeString + PWideChar', 'var a: UnicodeString; b: PWideChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp UnicodeString = PWideChar', 'var a: UnicodeString; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_47;
 begin
-{$ENDIF}
   T('cmp UnicodeString <> PWideChar', 'var a: UnicodeString; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp UnicodeString < PWideChar', 'var a: UnicodeString; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp UnicodeString <= PWideChar', 'var a: UnicodeString; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -1451,11 +1379,9 @@ begin
   T('concat UnicodeString + ''''', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a + ''''); RW(a + '''');' + #10 + 'end.', 'ab,w:ab');
   T('concat '''' + UnicodeString', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; RS('''' + a); RA('''' + a);' + #10 + 'end.', 'ab,a:ab');
   T('cmp UnicodeString = ''''', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a = '''');' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_49;
 begin
-{$ENDIF}
   T('cmp '''' = UnicodeString', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' = a);' + #10 + 'end.', 'F');
   T('cmp UnicodeString <> ''''', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <> '''');' + #10 + 'end.', 'T');
   T('cmp '''' <> UnicodeString', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' <> a);' + #10 + 'end.', 'T');
@@ -1481,11 +1407,9 @@ begin
   T('Integer + UnicodeString', 'var a: UnicodeString; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('UnicodeString = Integer', 'var a: UnicodeString; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('UnicodeString + Int64', 'var a: UnicodeString; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', 'abA');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_50;
 begin
-{$ENDIF}
   T('Int64 + UnicodeString', 'var a: UnicodeString; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(b + a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('UnicodeString = Int64', 'var a: UnicodeString; b: Int64;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RB(a = b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('UnicodeString + Double', 'var a: UnicodeString; b: Double;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 1.5; RS(a + b);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
@@ -1511,11 +1435,9 @@ begin
   T('concat wide PChar + AnsiChar', 'var a: PChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:abc');
   T('concat store PChar + AnsiChar', 'var a: PChar; b: AnsiChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abc,w:cab');
   T('cmp PChar = AnsiChar', 'var a: PChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a = b); a := ''ab''; b := ''a''; RB(a = b); a := ''b''; b := ''a''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_51;
 begin
-{$ENDIF}
   T('cmp PChar <> AnsiChar', 'var a: PChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <> b); a := ''ab''; b := ''a''; RB(a <> b); a := ''b''; b := ''a''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp PChar < AnsiChar', 'var a: PChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a < b); a := ''ab''; b := ''a''; RB(a < b); a := ''b''; b := ''a''; RB(a < b); ' + #10 + 'end.', 'F,F,F');
   T('cmp PChar <= AnsiChar', 'var a: PChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
@@ -1569,11 +1491,9 @@ begin
   T('concat wide PChar + UnicodeString', 'var a: PChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store PChar + UnicodeString', 'var a: PChar; b: UnicodeString; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp PChar = UnicodeString', 'var a: PChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_53;
 begin
-{$ENDIF}
   T('cmp PChar <> UnicodeString', 'var a: PChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp PChar < UnicodeString', 'var a: PChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp PChar <= UnicodeString', 'var a: PChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -1599,11 +1519,9 @@ begin
   T('cmp PChar <= PAnsiChar', 'var a: PChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
   T('cmp PChar > PAnsiChar', 'var a: PChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a > b); a := ''ab''; b := ''ac''; RB(a > b); a := ''b''; b := ''ab''; RB(a > b); ' + #10 + 'end.', 'F,F,T');
   T('cmp PChar >= PAnsiChar', 'var a: PChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a >= b); a := ''ab''; b := ''ac''; RB(a >= b); a := ''b''; b := ''ab''; RB(a >= b); ' + #10 + 'end.', 'T,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_54;
 begin
-{$ENDIF}
   T('concat PChar + PWideChar', 'var a: PChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'abcd');
   T('concat ansi PChar + PWideChar', 'var a: PChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:abcd');
   T('concat wide PChar + PWideChar', 'var a: PChar; b: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
@@ -1629,11 +1547,9 @@ begin
   T('cmp PChar >= ''cd''', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a >= ''cd'');' + #10 + 'end.', 'F');
   T('cmp ''cd'' >= PChar', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' >= a);' + #10 + 'end.', 'T');
   T('concat PChar + ''c''', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a + ''c''); RW(a + ''c'');' + #10 + 'end.', 'abc,w:abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_55;
 begin
-{$ENDIF}
   T('concat ''c'' + PChar', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(''c'' + a); RA(''c'' + a);' + #10 + 'end.', 'cab,a:cab');
   T('cmp PChar = ''c''', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a = ''c'');' + #10 + 'end.', 'F');
   T('cmp ''c'' = PChar', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''c'' = a);' + #10 + 'end.', 'F');
@@ -1687,11 +1603,9 @@ begin
   T('PChar or self', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a or a);' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('PChar xor self', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a xor a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('PChar shl self', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a shl a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_57;
 begin
-{$ENDIF}
   T('PChar shr self', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a shr a);' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
 {$IFDEF UNICODE}
   T('PChar + Integer', 'var a: PChar; b: Integer;' + #10 + 'begin' + #10 + 'a := ''ab''; b := 65; RS(a + b);' + #10 + 'end.', 'abA');
@@ -1721,11 +1635,9 @@ begin
   T('cmp PAnsiChar <= Char', 'var a: PAnsiChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
   T('cmp PAnsiChar > Char', 'var a: PAnsiChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a > b); a := ''ab''; b := ''a''; RB(a > b); a := ''b''; b := ''a''; RB(a > b); ' + #10 + 'end.', 'T,T,T');
   T('cmp PAnsiChar >= Char', 'var a: PAnsiChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a >= b); a := ''ab''; b := ''a''; RB(a >= b); a := ''b''; b := ''a''; RB(a >= b); ' + #10 + 'end.', 'T,T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_58;
 begin
-{$ENDIF}
   T('concat PAnsiChar + AnsiChar', 'var a: PAnsiChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RS(a + b);' + #10 + 'end.', 'abc');
   T('concat ansi PAnsiChar + AnsiChar', 'var a: PAnsiChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RA(a + b);' + #10 + 'end.', 'a:abc');
   T('concat wide PAnsiChar + AnsiChar', 'var a: PAnsiChar; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:abc');
@@ -1751,11 +1663,9 @@ begin
   T('concat wide PAnsiChar + string', 'var a: PAnsiChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store PAnsiChar + string', 'var a: PAnsiChar; b: string; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp PAnsiChar = string', 'var a: PAnsiChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_59;
 begin
-{$ENDIF}
   T('cmp PAnsiChar <> string', 'var a: PAnsiChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp PAnsiChar < string', 'var a: PAnsiChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp PAnsiChar <= string', 'var a: PAnsiChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -1809,11 +1719,9 @@ begin
   T('concat wide PAnsiChar + PAnsiChar', 'var a: PAnsiChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store PAnsiChar + PAnsiChar', 'var a: PAnsiChar; b: PAnsiChar; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp PAnsiChar = PAnsiChar', 'var a: PAnsiChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_61;
 begin
-{$ENDIF}
   T('cmp PAnsiChar <> PAnsiChar', 'var a: PAnsiChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp PAnsiChar < PAnsiChar', 'var a: PAnsiChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp PAnsiChar <= PAnsiChar', 'var a: PAnsiChar; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -1839,11 +1747,9 @@ begin
   T('cmp ''cd'' < PAnsiChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' < a);' + #10 + 'end.', 'F');
   T('cmp PAnsiChar <= ''cd''', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <= ''cd'');' + #10 + 'end.', 'T');
   T('cmp ''cd'' <= PAnsiChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' <= a);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_62;
 begin
-{$ENDIF}
   T('cmp PAnsiChar > ''cd''', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a > ''cd'');' + #10 + 'end.', 'F');
   T('cmp ''cd'' > PAnsiChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' > a);' + #10 + 'end.', 'T');
   T('cmp PAnsiChar >= ''cd''', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a >= ''cd'');' + #10 + 'end.', 'F');
@@ -1869,11 +1775,9 @@ begin
   T('cmp PAnsiChar <> #65', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <> #65);' + #10 + 'end.', 'T');
   T('cmp #65 <> PAnsiChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 <> a);' + #10 + 'end.', 'T');
   T('cmp PAnsiChar < #65', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a < #65);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_63;
 begin
-{$ENDIF}
   T('cmp #65 < PAnsiChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 < a);' + #10 + 'end.', 'T');
   T('cmp PAnsiChar <= #65', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <= #65);' + #10 + 'end.', 'F');
   T('cmp #65 <= PAnsiChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 <= a);' + #10 + 'end.', 'T');
@@ -1927,11 +1831,9 @@ begin
   T('concat wide PWideChar + Char', 'var a: PWideChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; RW(a + b);' + #10 + 'end.', 'w:abc');
   T('concat store PWideChar + Char', 'var a: PWideChar; b: Char; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''c''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abc,w:cab');
   T('cmp PWideChar = Char', 'var a: PWideChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a = b); a := ''ab''; b := ''a''; RB(a = b); a := ''b''; b := ''a''; RB(a = b); ' + #10 + 'end.', 'F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_65;
 begin
-{$ENDIF}
   T('cmp PWideChar <> Char', 'var a: PWideChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <> b); a := ''ab''; b := ''a''; RB(a <> b); a := ''b''; b := ''a''; RB(a <> b); ' + #10 + 'end.', 'T,T,T');
   T('cmp PWideChar < Char', 'var a: PWideChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a < b); a := ''ab''; b := ''a''; RB(a < b); a := ''b''; b := ''a''; RB(a < b); ' + #10 + 'end.', 'F,F,F');
   T('cmp PWideChar <= Char', 'var a: PWideChar; b: Char;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
@@ -1957,11 +1859,9 @@ begin
   T('cmp PWideChar <= WideChar', 'var a: PWideChar; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a <= b); a := ''ab''; b := ''a''; RB(a <= b); a := ''b''; b := ''a''; RB(a <= b); ' + #10 + 'end.', 'F,F,F');
   T('cmp PWideChar > WideChar', 'var a: PWideChar; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a > b); a := ''ab''; b := ''a''; RB(a > b); a := ''b''; b := ''a''; RB(a > b); ' + #10 + 'end.', 'T,T,T');
   T('cmp PWideChar >= WideChar', 'var a: PWideChar; b: WideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''a''; RB(a >= b); a := ''ab''; b := ''a''; RB(a >= b); a := ''b''; b := ''a''; RB(a >= b); ' + #10 + 'end.', 'T,T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_66;
 begin
-{$ENDIF}
   T('concat PWideChar + string', 'var a: PWideChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RS(a + b);' + #10 + 'end.', 'abcd');
   T('concat ansi PWideChar + string', 'var a: PWideChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RA(a + b);' + #10 + 'end.', 'a:abcd');
   T('concat wide PWideChar + string', 'var a: PWideChar; b: string;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
@@ -1987,11 +1887,9 @@ begin
   T('concat wide PWideChar + WideString', 'var a: PWideChar; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; RW(a + b);' + #10 + 'end.', 'w:abcd');
   T('concat store PWideChar + WideString', 'var a: PWideChar; b: WideString; s: string; t: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''cd''; s := a + b; RS(s); t := b + a; RW(t);' + #10 + 'end.', 'abcd,w:cdab');
   T('cmp PWideChar = WideString', 'var a: PWideChar; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a = b); a := ''ab''; b := ''ac''; RB(a = b); a := ''b''; b := ''ab''; RB(a = b); ' + #10 + 'end.', 'T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_67;
 begin
-{$ENDIF}
   T('cmp PWideChar <> WideString', 'var a: PWideChar; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <> b); a := ''ab''; b := ''ac''; RB(a <> b); a := ''b''; b := ''ab''; RB(a <> b); ' + #10 + 'end.', 'F,T,T');
   T('cmp PWideChar < WideString', 'var a: PWideChar; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a < b); a := ''ab''; b := ''ac''; RB(a < b); a := ''b''; b := ''ab''; RB(a < b); ' + #10 + 'end.', 'F,T,F');
   T('cmp PWideChar <= WideString', 'var a: PWideChar; b: WideString;' + #10 + 'begin' + #10 + 'a := ''ab''; b := ''ab''; RB(a <= b); a := ''ab''; b := ''ac''; RB(a <= b); a := ''b''; b := ''ab''; RB(a <= b); ' + #10 + 'end.', 'T,T,F');
@@ -2045,11 +1943,9 @@ begin
   T('cmp PWideChar = ''cd''', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a = ''cd'');' + #10 + 'end.', 'F');
   T('cmp ''cd'' = PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' = a);' + #10 + 'end.', 'F');
   T('cmp PWideChar <> ''cd''', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <> ''cd'');' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_69;
 begin
-{$ENDIF}
   T('cmp ''cd'' <> PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' <> a);' + #10 + 'end.', 'T');
   T('cmp PWideChar < ''cd''', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a < ''cd'');' + #10 + 'end.', 'T');
   T('cmp ''cd'' < PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''cd'' < a);' + #10 + 'end.', 'F');
@@ -2075,11 +1971,9 @@ begin
   T('cmp ''c'' >= PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(''c'' >= a);' + #10 + 'end.', 'T');
   T('concat PWideChar + #65', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a + #65); RW(a + #65);' + #10 + 'end.', 'abA,w:abA');
   T('concat #65 + PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(#65 + a); RA(#65 + a);' + #10 + 'end.', 'Aab,a:Aab');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_70;
 begin
-{$ENDIF}
   T('cmp PWideChar = #65', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a = #65);' + #10 + 'end.', 'F');
   T('cmp #65 = PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(#65 = a);' + #10 + 'end.', 'F');
   T('cmp PWideChar <> #65', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a <> #65);' + #10 + 'end.', 'T');
@@ -2105,11 +1999,9 @@ begin
   T('cmp PWideChar > ''''', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a > '''');' + #10 + 'end.', 'T');
   T('cmp '''' > PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' > a);' + #10 + 'end.', 'F');
   T('cmp PWideChar >= ''''', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB(a >= '''');' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_71;
 begin
-{$ENDIF}
   T('cmp '''' >= PWideChar', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RB('''' >= a);' + #10 + 'end.', 'F');
   T('PWideChar - self', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a - a);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('PWideChar * self', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''ab''; RS(a * a);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -2163,11 +2055,9 @@ begin
   T('fold ''ab'' = #65', 'begin' + #10 + 'RB(''ab'' = #65);' + #10 + 'end.', 'F');
   T('fold ''ab'' <> #65', 'begin' + #10 + 'RB(''ab'' <> #65);' + #10 + 'end.', 'T');
   T('fold ''ab'' < #65', 'begin' + #10 + 'RB(''ab'' < #65);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_73;
 begin
-{$ENDIF}
   T('fold ''ab'' <= #65', 'begin' + #10 + 'RB(''ab'' <= #65);' + #10 + 'end.', 'F');
   T('fold ''ab'' > #65', 'begin' + #10 + 'RB(''ab'' > #65);' + #10 + 'end.', 'T');
   T('fold ''ab'' >= #65', 'begin' + #10 + 'RB(''ab'' >= #65);' + #10 + 'end.', 'T');
@@ -2217,11 +2107,9 @@ begin
   T('fold ''ab'' > ''''', 'begin' + #10 + 'RB(''ab'' > '''');' + #10 + 'end.', 'T');
   T('fold ''ab'' >= ''''', 'begin' + #10 + 'RB(''ab'' >= '''');' + #10 + 'end.', 'T');
   T('fold ''ab'' + ''a''#$20AC', 'var C: WideString;' + #10 + 'begin' + #10 + 'C := ''ab'' + ''a''#$20AC; RI(Length(C)); RI(Ord(C[1]));' + #10 + 'end.', '4,97');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_74;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold ''ab'' = ''a''#$20AC', 'begin' + #10 + 'RB(''ab'' = ''a''#$20AC);' + #10 + 'end.', 'F');
 {$ENDIF}
@@ -2259,11 +2147,9 @@ begin
   T('fold ''ac'' <> ''b''', 'begin' + #10 + 'RB(''ac'' <> ''b'');' + #10 + 'end.', 'T');
   T('fold ''ac'' < ''b''', 'begin' + #10 + 'RB(''ac'' < ''b'');' + #10 + 'end.', 'T');
   T('fold ''ac'' <= ''b''', 'begin' + #10 + 'RB(''ac'' <= ''b'');' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_75;
 begin
-{$ENDIF}
   T('fold ''ac'' > ''b''', 'begin' + #10 + 'RB(''ac'' > ''b'');' + #10 + 'end.', 'F');
   T('fold ''ac'' >= ''b''', 'begin' + #10 + 'RB(''ac'' >= ''b'');' + #10 + 'end.', 'F');
   T('fold ''ac'' + #65', 'var C: WideString;' + #10 + 'begin' + #10 + 'C := ''ac'' + #65; RI(Length(C)); RI(Ord(C[1]));' + #10 + 'end.', '3,97');
@@ -2353,11 +2239,9 @@ begin
   T('fold ''b'' < ''ac''', 'begin' + #10 + 'RB(''b'' < ''ac'');' + #10 + 'end.', 'F');
   T('fold ''b'' <= ''ac''', 'begin' + #10 + 'RB(''b'' <= ''ac'');' + #10 + 'end.', 'F');
   T('fold ''b'' > ''ac''', 'begin' + #10 + 'RB(''b'' > ''ac'');' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_77;
 begin
-{$ENDIF}
   T('fold ''b'' >= ''ac''', 'begin' + #10 + 'RB(''b'' >= ''ac'');' + #10 + 'end.', 'T');
   T('fold ''b'' + ''b''', 'var C: WideString;' + #10 + 'begin' + #10 + 'C := ''b'' + ''b''; RI(Length(C)); RI(Ord(C[1]));' + #10 + 'end.', '2,98');
   T('fold ''b'' = ''b''', 'begin' + #10 + 'RB(''b'' = ''b'');' + #10 + 'end.', 'T');
@@ -2399,11 +2283,9 @@ begin
 {$IFDEF UNICODE}
   T('fold ''b'' <> #$20AC#$20AD', 'begin' + #10 + 'RB(''b'' <> #$20AC#$20AD);' + #10 + 'end.', 'T');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_78;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold ''b'' < #$20AC#$20AD', 'begin' + #10 + 'RB(''b'' < #$20AC#$20AD);' + #10 + 'end.', 'T');
 {$ENDIF}
@@ -2449,11 +2331,9 @@ begin
   T('fold #65 <= ''ab''', 'begin' + #10 + 'RB(#65 <= ''ab'');' + #10 + 'end.', 'T');
   T('fold #65 > ''ab''', 'begin' + #10 + 'RB(#65 > ''ab'');' + #10 + 'end.', 'F');
   T('fold #65 >= ''ab''', 'begin' + #10 + 'RB(#65 >= ''ab'');' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_79;
 begin
-{$ENDIF}
   T('fold #65 + ''ac''', 'var C: WideString;' + #10 + 'begin' + #10 + 'C := #65 + ''ac''; RI(Length(C)); RI(Ord(C[1]));' + #10 + 'end.', '3,65');
   T('fold #65 = ''ac''', 'begin' + #10 + 'RB(#65 = ''ac'');' + #10 + 'end.', 'F');
   T('fold #65 <> ''ac''', 'begin' + #10 + 'RB(#65 <> ''ac'');' + #10 + 'end.', 'T');
@@ -2543,11 +2423,9 @@ begin
   T('fold #65 >= ''a''#$20AC', 'begin' + #10 + 'RB(#65 >= ''a''#$20AC);' + #10 + 'end.', 'F');
 {$ENDIF}
   T('fold #$20AC + ''ab''', 'var C: WideString;' + #10 + 'begin' + #10 + 'C := #$20AC + ''ab''; RI(Length(C)); RI(Ord(C[1]));' + #10 + 'end.', '3,8364');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_81;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold #$20AC = ''ab''', 'begin' + #10 + 'RB(#$20AC = ''ab'');' + #10 + 'end.', 'F');
 {$ENDIF}
@@ -2617,11 +2495,9 @@ begin
 {$IFDEF UNICODE}
   T('fold #$20AC <= #65', 'begin' + #10 + 'RB(#$20AC <= #65);' + #10 + 'end.', 'F');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_82;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold #$20AC > #65', 'begin' + #10 + 'RB(#$20AC > #65);' + #10 + 'end.', 'T');
 {$ENDIF}
@@ -2689,11 +2565,9 @@ begin
 {$IFDEF UNICODE}
   T('fold #$20AC = ''a''#$20AC', 'begin' + #10 + 'RB(#$20AC = ''a''#$20AC);' + #10 + 'end.', 'F');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_83;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold #$20AC <> ''a''#$20AC', 'begin' + #10 + 'RB(#$20AC <> ''a''#$20AC);' + #10 + 'end.', 'T');
 {$ENDIF}
@@ -2833,11 +2707,9 @@ begin
 {$IFDEF UNICODE}
   T('fold #$20AC#$20AD <> ''''', 'begin' + #10 + 'RB(#$20AC#$20AD <> '''');' + #10 + 'end.', 'T');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_85;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold #$20AC#$20AD < ''''', 'begin' + #10 + 'RB(#$20AC#$20AD < '''');' + #10 + 'end.', 'F');
 {$ENDIF}
@@ -2883,11 +2755,9 @@ begin
   T('fold '''' <= ''ac''', 'begin' + #10 + 'RB('''' <= ''ac'');' + #10 + 'end.', 'T');
   T('fold '''' > ''ac''', 'begin' + #10 + 'RB('''' > ''ac'');' + #10 + 'end.', 'F');
   T('fold '''' >= ''ac''', 'begin' + #10 + 'RB('''' >= ''ac'');' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_86;
 begin
-{$ENDIF}
   T('fold '''' + ''b''', 'var C: WideString;' + #10 + 'begin' + #10 + 'C := '''' + ''b''; RI(Length(C)); RI(Ord(C[1]));' + #10 + 'end.', '1,98');
   T('fold '''' = ''b''', 'begin' + #10 + 'RB('''' = ''b'');' + #10 + 'end.', 'F');
   T('fold '''' <> ''b''', 'begin' + #10 + 'RB('''' <> ''b'');' + #10 + 'end.', 'T');
@@ -2931,11 +2801,9 @@ begin
 {$IFDEF UNICODE}
   T('fold '''' < #$20AC#$20AD', 'begin' + #10 + 'RB('''' < #$20AC#$20AD);' + #10 + 'end.', 'T');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_87;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold '''' <= #$20AC#$20AD', 'begin' + #10 + 'RB('''' <= #$20AC#$20AD);' + #10 + 'end.', 'T');
 {$ENDIF}
@@ -3063,11 +2931,9 @@ begin
 {$IFDEF UNICODE}
   T('fold ''a''#$20AC <= #$20AC', 'begin' + #10 + 'RB(''a''#$20AC <= #$20AC);' + #10 + 'end.', 'T');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_89;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('fold ''a''#$20AC > #$20AC', 'begin' + #10 + 'RB(''a''#$20AC > #$20AC);' + #10 + 'end.', 'F');
 {$ENDIF}
@@ -3133,11 +2999,9 @@ begin
 {$ENDIF}
   T('wide WideChar + WideChar', 'var a: WideChar; b: WideChar; s: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; s := a + b; RI(Length(s)); RI(Ord(s[1])); RI(Ord(s[2]));' + #10 + 'end.', '2,8364,8365');
   T('wide cmp WideChar WideChar', 'var a: WideChar; b: WideChar;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; RB(a = b); RB(a < b); RB(a > b); RB(a <> b);' + #10 + 'end.', 'F,T,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_90;
 begin
-{$ENDIF}
   T('wide WideChar + WideString', 'var a: WideChar; b: WideString; s: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; s := a + b; RI(Length(s)); RI(Ord(s[1])); RI(Ord(s[2]));' + #10 + 'end.', '2,8364,8365');
   T('wide cmp WideChar WideString', 'var a: WideChar; b: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; RB(a = b); RB(a < b); RB(a > b); RB(a <> b);' + #10 + 'end.', 'F,T,F,T');
   T('wide WideChar + UnicodeString', 'var a: WideChar; b: UnicodeString; s: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; s := a + b; RI(Length(s)); RI(Ord(s[1])); RI(Ord(s[2]));' + #10 + 'end.', '2,8364,8365');
@@ -3163,11 +3027,9 @@ begin
   T('wide PWideChar + WideChar', 'var a: PWideChar; b: WideChar; s: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; s := a + b; RI(Length(s)); RI(Ord(s[1])); RI(Ord(s[2]));' + #10 + 'end.', '2,8364,8365');
   T('wide cmp PWideChar WideChar', 'var a: PWideChar; b: WideChar;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; RB(a = b); RB(a < b); RB(a > b); RB(a <> b);' + #10 + 'end.', 'F,T,F,T');
   T('wide PWideChar + WideString', 'var a: PWideChar; b: WideString; s: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; s := a + b; RI(Length(s)); RI(Ord(s[1])); RI(Ord(s[2]));' + #10 + 'end.', '2,8364,8365');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_91;
 begin
-{$ENDIF}
   T('wide cmp PWideChar WideString', 'var a: PWideChar; b: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; RB(a = b); RB(a < b); RB(a > b); RB(a <> b);' + #10 + 'end.', 'F,T,F,T');
   T('wide PWideChar + UnicodeString', 'var a: PWideChar; b: UnicodeString; s: WideString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; s := a + b; RI(Length(s)); RI(Ord(s[1])); RI(Ord(s[2]));' + #10 + 'end.', '2,8364,8365');
   T('wide cmp PWideChar UnicodeString', 'var a: PWideChar; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := #$20AC; b := #$20AD; RB(a = b); RB(a < b); RB(a > b); RB(a <> b);' + #10 + 'end.', 'F,T,F,T');
@@ -3247,11 +3109,9 @@ begin
   T('index write AnsiString', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''abc''; s[2] := ''x''; RI(Length(s)); RI(Ord(s[2])); RI(Ord(s[3]));' + #10 + 'end.', '3,120,99');
   T('index copy on write AnsiString', 'var s, c: AnsiString;' + #10 + 'begin' + #10 + 's := ''abc''; c := s; s[2] := ''x''; RI(Ord(c[2])); RI(Ord(s[2]));' + #10 + 'end.', '98,120');
   T('index in compare AnsiString', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''abc''; RB(s[1] = ''a''); RB(s[1] < ''b''); RB(s[1] = s[2]);' + #10 + 'end.', 'T,T,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_93;
 begin
-{$ENDIF}
   T('index in concat AnsiString', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''abc''; RS(s[1] + s[2]); RS(s[1] + ''x''); RS(''x'' + s[1]);' + #10 + 'end.', 'ab,ax,xa');
   T('index var param AnsiString', 'procedure P(var q: AnsiString); begin q[1] := ''z''; RI(Ord(q[1])); end; var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''abc''; P(s); RI(Ord(s[1]));' + #10 + 'end.', '122,122');
   T('index const param AnsiString', 'procedure P(const q: AnsiString); begin RI(Ord(q[2])); end; var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''abc''; P(s);' + #10 + 'end.', '98');
@@ -3279,11 +3139,9 @@ begin
   T('index AnsiString by Int64', 'var s: AnsiString; k: Int64;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
   T('index AnsiString by UInt64', 'var s: AnsiString; k: UInt64;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
   T('index AnsiString by NativeInt', 'var s: AnsiString; k: NativeInt;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_94;
 begin
-{$ENDIF}
   T('index read WideString', 'var s: WideString;' + #10 + 'begin' + #10 + 's := ''abc''; RI(Ord(s[1])); RI(Ord(s[3]));' + #10 + 'end.', '97,99');
   T('index write WideString', 'var s: WideString;' + #10 + 'begin' + #10 + 's := ''abc''; s[2] := ''x''; RI(Length(s)); RI(Ord(s[2])); RI(Ord(s[3]));' + #10 + 'end.', '3,120,99');
   T('index copy on write WideString', 'var s, c: WideString;' + #10 + 'begin' + #10 + 's := ''abc''; c := s; s[2] := ''x''; RI(Ord(c[2])); RI(Ord(s[2]));' + #10 + 'end.', '98,120');
@@ -3311,11 +3169,9 @@ begin
   T('index WideString by Word', 'var s: WideString; k: Word;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
   T('index WideString by SmallInt', 'var s: WideString; k: SmallInt;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
   T('index WideString by Cardinal', 'var s: WideString; k: Cardinal;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_95;
 begin
-{$ENDIF}
   T('index WideString by Integer', 'var s: WideString; k: Integer;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
   T('index WideString by Int64', 'var s: WideString; k: Int64;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
   T('index WideString by UInt64', 'var s: WideString; k: UInt64;' + #10 + 'begin' + #10 + 's := ''abc''; k := 2; RI(Ord(s[k])); s[k] := ''x''; RI(Ord(s[k]));' + #10 + 'end.', '98,120');
@@ -3377,11 +3233,9 @@ begin
   T('plus int PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := ''abc''; RS(s + 1);' + #10 + 'end.', 'abc\01');
   T('nil PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := nil; RB(s = nil); RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   K('LIMIT: a script PChar owns its text in a string, so empty and nil are one; Delphi asks whether the pointer is nil'); T('empty is PWideChar', 'var s: PWideChar;' + #10 + 'begin' + #10 + 's := ''''; RB(s = nil); RS(s);' + #10 + 'end.', 'F,');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_97;
 begin
-{$ENDIF}
   T('from string PWideChar', 'var s: PWideChar; x: WideString;' + #10 + 'begin' + #10 + 'x := ''abc''; s := PWideChar(x); RS(s); x := ''def''; RS(x);' + #10 + 'end.', 'abc,def');
   T('char arith Char', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''A''; RI(Ord(c) + 1); c := Chr(Ord(c) + 1); RI(Ord(c));' + #10 + 'end.', '66,66');
   T('char succ Char', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''A''; c := Succ(c); RI(Ord(c)); c := Pred(c); RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
@@ -3411,11 +3265,9 @@ begin
   T('char param AnsiChar', 'function F(x: AnsiChar): Integer; begin Result := Ord(x); end; var c: AnsiChar;' + #10 + 'begin' + #10 + 'RI(F(''A'')); c := ''B''; RI(F(c));' + #10 + 'end.', '65,66');
   T('char arith WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''A''; RI(Ord(c) + 1); c := Chr(Ord(c) + 1); RI(Ord(c));' + #10 + 'end.', '66,66');
   T('char succ WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''A''; c := Succ(c); RI(Ord(c)); c := Pred(c); RI(Ord(c));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_98;
 begin
-{$ENDIF}
   T('char inc WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := ''A''; Inc(c); RI(Ord(c)); Dec(c); RI(Ord(c));' + #10 + 'end.', '66,65');
   T('char from int WideChar', 'var c: WideChar; i: Integer;' + #10 + 'begin' + #10 + 'i := 65; c := i; RI(Ord(c));' + #10 + 'end.', '65');
   T('char from lit int WideChar', 'var c: WideChar;' + #10 + 'begin' + #10 + 'c := 65; RI(Ord(c));' + #10 + 'end.', '65');
@@ -3453,11 +3305,9 @@ begin
   T('char <> Byte', 'var a: Byte; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s <> a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('Byte < text', 'var a: Byte; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a < s);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('text < Byte', 'var a: Byte; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s < a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_99;
 begin
-{$ENDIF}
   T('Byte < char', 'var a: Byte; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a < s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('char < Byte', 'var a: Byte; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s < a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('Byte <= text', 'var a: Byte; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
@@ -3511,11 +3361,9 @@ begin
   T('text < Word', 'var a: Word; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s < a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('Word < char', 'var a: Word; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a < s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('char < Word', 'var a: Word; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s < a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_101;
 begin
-{$ENDIF}
   T('Word <= text', 'var a: Word; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('text <= Word', 'var a: Word; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('Word <= char', 'var a: Word; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -3541,11 +3389,9 @@ begin
   T('SmallInt < char', 'var a: SmallInt; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a < s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('char < SmallInt', 'var a: SmallInt; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s < a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('SmallInt <= text', 'var a: SmallInt; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_102;
 begin
-{$ENDIF}
   T('text <= SmallInt', 'var a: SmallInt; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('SmallInt <= char', 'var a: SmallInt; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('char <= SmallInt', 'var a: SmallInt; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -3571,11 +3417,9 @@ begin
   T('char < Cardinal', 'var a: Cardinal; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s < a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('Cardinal <= text', 'var a: Cardinal; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('text <= Cardinal', 'var a: Cardinal; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_103;
 begin
-{$ENDIF}
   T('Cardinal <= char', 'var a: Cardinal; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('char <= Cardinal', 'var a: Cardinal; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('Cardinal > text', 'var a: Cardinal; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
@@ -3629,11 +3473,9 @@ begin
   T('text <= Int64', 'var a: Int64; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('Int64 <= char', 'var a: Int64; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('char <= Int64', 'var a: Int64; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_105;
 begin
-{$ENDIF}
   T('Int64 > text', 'var a: Int64; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('text > Int64', 'var a: Int64; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('Int64 > char', 'var a: Int64; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
@@ -3659,11 +3501,9 @@ begin
   T('UInt64 <= char', 'var a: UInt64; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a <= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('char <= UInt64', 'var a: UInt64; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('UInt64 > text', 'var a: UInt64; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_106;
 begin
-{$ENDIF}
   T('text > UInt64', 'var a: UInt64; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('UInt64 > char', 'var a: UInt64; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('char > UInt64', 'var a: UInt64; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
@@ -3689,11 +3529,9 @@ begin
   T('char <= NativeInt', 'var a: NativeInt; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s <= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('NativeInt > text', 'var a: NativeInt; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('text > NativeInt', 'var a: NativeInt; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_107;
 begin
-{$ENDIF}
   T('NativeInt > char', 'var a: NativeInt; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('char > NativeInt', 'var a: NativeInt; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('NativeInt >= text', 'var a: NativeInt; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a >= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
@@ -3747,11 +3585,9 @@ begin
   T('text > Double', 'var a: Double; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('Double > char', 'var a: Double; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('char > Double', 'var a: Double; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_109;
 begin
-{$ENDIF}
   T('Double >= text', 'var a: Double; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a >= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('text >= Double', 'var a: Double; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s >= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('Double >= char', 'var a: Double; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a >= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -3777,11 +3613,9 @@ begin
   T('Currency > char', 'var a: Currency; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a > s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('char > Currency', 'var a: Currency; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s > a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('Currency >= text', 'var a: Currency; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(a >= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_110;
 begin
-{$ENDIF}
   T('text >= Currency', 'var a: Currency; s: string;' + #10 + 'begin' + #10 + 'a := 7; s := ''7''; RB(s >= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('Currency >= char', 'var a: Currency; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(a >= s);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('char >= Currency', 'var a: Currency; s: Char;' + #10 + 'begin' + #10 + 'a := 65; s := ''A''; RB(s >= a);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -3807,11 +3641,9 @@ begin
   T('lit ansi ''a''''b''', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''a''''b''; RA(s); RI(Length(s));' + #10 + 'end.', 'a:a''b,3');
   T('lit wide ''a''''b''', 'var s: WideString;' + #10 + 'begin' + #10 + 's := ''a''''b''; RW(s); RI(Length(s));' + #10 + 'end.', 'w:a''b,3');
   T('lit param ''a''''b''', 'begin' + #10 + 'RS(''a''''b'');' + #10 + 'end.', 'a''b');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_111;
 begin
-{$ENDIF}
   T('lit decl ''a''''b''', 'const C = ''a''''b'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'a''b');
   T('lit concat ''a''''b''', 'begin' + #10 + 'RS(''<'' + ''a''''b'' + ''>'');' + #10 + 'end.', '<a''b>');
   T('lit ''''''''''''', 'var s: string;' + #10 + 'begin' + #10 + 's := ''''''''''''; RS(s); RI(Length(s));' + #10 + 'end.', ''''',2');
@@ -3865,11 +3697,9 @@ begin
   T('lit param ''a''#66', 'begin' + #10 + 'RS(''a''#66);' + #10 + 'end.', 'aB');
   T('lit decl ''a''#66', 'const C = ''a''#66;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'aB');
   T('lit concat ''a''#66', 'begin' + #10 + 'RS(''<'' + ''a''#66 + ''>'');' + #10 + 'end.', '<aB>');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_113;
 begin
-{$ENDIF}
   T('lit #65''b''', 'var s: string;' + #10 + 'begin' + #10 + 's := #65''b''; RS(s); RI(Length(s));' + #10 + 'end.', 'Ab,2');
   T('lit ansi #65''b''', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := #65''b''; RA(s); RI(Length(s));' + #10 + 'end.', 'a:Ab,2');
   T('lit wide #65''b''', 'var s: WideString;' + #10 + 'begin' + #10 + 's := #65''b''; RW(s); RI(Length(s));' + #10 + 'end.', 'w:Ab,2');
@@ -3895,11 +3725,9 @@ begin
   T('lit decl ''a''#13#10''b''', 'const C = ''a''#13#10''b'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'a\0D\0Ab');
   T('lit concat ''a''#13#10''b''', 'begin' + #10 + 'RS(''<'' + ''a''#13#10''b'' + ''>'');' + #10 + 'end.', '<a\0D\0Ab>');
   T('lit #13#10', 'var s: string;' + #10 + 'begin' + #10 + 's := #13#10; RS(s); RI(Length(s));' + #10 + 'end.', '\0D\0A,2');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_114;
 begin
-{$ENDIF}
   T('lit ansi #13#10', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := #13#10; RA(s); RI(Length(s));' + #10 + 'end.', 'a:\0D\0A,2');
   T('lit wide #13#10', 'var s: WideString;' + #10 + 'begin' + #10 + 's := #13#10; RW(s); RI(Length(s));' + #10 + 'end.', 'w:\0D\0A,2');
   T('lit param #13#10', 'begin' + #10 + 'RS(#13#10);' + #10 + 'end.', '\0D\0A');
@@ -3925,11 +3753,9 @@ begin
   T('lit concat ''a''#39''b''', 'begin' + #10 + 'RS(''<'' + ''a''#39''b'' + ''>'');' + #10 + 'end.', '<a''b>');
   T('lit #$41#$42', 'var s: string;' + #10 + 'begin' + #10 + 's := #$41#$42; RS(s); RI(Length(s));' + #10 + 'end.', 'AB,2');
   T('lit ansi #$41#$42', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := #$41#$42; RA(s); RI(Length(s));' + #10 + 'end.', 'a:AB,2');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_115;
 begin
-{$ENDIF}
   T('lit wide #$41#$42', 'var s: WideString;' + #10 + 'begin' + #10 + 's := #$41#$42; RW(s); RI(Length(s));' + #10 + 'end.', 'w:AB,2');
   T('lit param #$41#$42', 'begin' + #10 + 'RS(#$41#$42);' + #10 + 'end.', 'AB');
   T('lit decl #$41#$42', 'const C = #$41#$42;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'AB');
@@ -3983,11 +3809,9 @@ begin
   T('lit ansi ''{not a comment}''', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''{not a comment}''; RA(s); RI(Length(s));' + #10 + 'end.', 'a:{not a comment},15');
   T('lit wide ''{not a comment}''', 'var s: WideString;' + #10 + 'begin' + #10 + 's := ''{not a comment}''; RW(s); RI(Length(s));' + #10 + 'end.', 'w:{not a comment},15');
   T('lit param ''{not a comment}''', 'begin' + #10 + 'RS(''{not a comment}'');' + #10 + 'end.', '{not a comment}');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_117;
 begin
-{$ENDIF}
   T('lit decl ''{not a comment}''', 'const C = ''{not a comment}'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '{not a comment}');
   T('lit concat ''{not a comment}''', 'begin' + #10 + 'RS(''<'' + ''{not a comment}'' + ''>'');' + #10 + 'end.', '<{not a comment}>');
   T('lit ''(* no comment *)''', 'var s: string;' + #10 + 'begin' + #10 + 's := ''(* no comment *)''; RS(s); RI(Length(s));' + #10 + 'end.', '(* no comment *),16');
@@ -4013,11 +3837,9 @@ begin
   T('lit wide ''1''', 'var s: WideString;' + #10 + 'begin' + #10 + 's := ''1''; RW(s); RI(Length(s));' + #10 + 'end.', 'w:1,1');
   T('lit param ''1''', 'begin' + #10 + 'RS(''1'');' + #10 + 'end.', '1');
   T('lit decl ''1''', 'const C = ''1'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_118;
 begin
-{$ENDIF}
   T('lit concat ''1''', 'begin' + #10 + 'RS(''<'' + ''1'' + ''>'');' + #10 + 'end.', '<1>');
   T('lit ''-1''', 'var s: string;' + #10 + 'begin' + #10 + 's := ''-1''; RS(s); RI(Length(s));' + #10 + 'end.', '-1,2');
   T('lit ansi ''-1''', 'var s: AnsiString;' + #10 + 'begin' + #10 + 's := ''-1''; RA(s); RI(Length(s));' + #10 + 'end.', 'a:-1,2');
@@ -4043,11 +3865,9 @@ begin
   T('lit param ''a\b''', 'begin' + #10 + 'RS(''a\b'');' + #10 + 'end.', 'a\5Cb');
   T('lit decl ''a\b''', 'const C = ''a\b'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'a\5Cb');
   T('lit concat ''a\b''', 'begin' + #10 + 'RS(''<'' + ''a\b'' + ''>'');' + #10 + 'end.', '<a\5Cb>');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_119;
 begin
-{$ENDIF}
   T('wide lit #$20AC', 'var s: WideString;' + #10 + 'begin' + #10 + 's := #$20AC; RI(Length(s)); RI(Ord(s[1]));' + #10 + 'end.', '1,8364');
   T('unicode lit #$20AC', 'var s: UnicodeString;' + #10 + 'begin' + #10 + 's := #$20AC; RI(Length(s)); RI(Ord(s[1]));' + #10 + 'end.', '1,8364');
 {$IFDEF UNICODE}
@@ -4131,11 +3951,9 @@ begin
   T('bad lit #$FFFFFFFF', 'var s: string;' + #10 + 'begin' + #10 + 's := #$FFFFFFFF; RS(s);' + #10 + 'end.', '#C:ecCharError@3:6');
   T('bad lit #99999999999', 'var s: string;' + #10 + 'begin' + #10 + 's := #99999999999; RS(s);' + #10 + 'end.', '#C:ecCharError@3:6');
   T('bad lit #$', 'var s: string;' + #10 + 'begin' + #10 + 's := #$; RS(s);' + #10 + 'end.', '#C:ecCharError@3:6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_121;
 begin
-{$ENDIF}
   T('bad lit #', 'var s: string;' + #10 + 'begin' + #10 + 's := #; RS(s);' + #10 + 'end.', '#C:ecCharError@3:6');
   T('bad lit #x', 'var s: string;' + #10 + 'begin' + #10 + 's := #x; RS(s);' + #10 + 'end.', '#C:ecCharError@3:6');
   T('bad lit #$G', 'var s: string;' + #10 + 'begin' + #10 + 's := #$G; RS(s);' + #10 + 'end.', '#C:ecCharError@3:6');
@@ -4175,11 +3993,9 @@ begin
   T('lit to bool', 'var b: Boolean;' + #10 + 'begin' + #10 + 'b := ''x''; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('int to string', 'var s: string;' + #10 + 'begin' + #10 + 's := 65; RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('real to string', 'var s: string;' + #10 + 'begin' + #10 + 's := 1.5; RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_str_122;
 begin
-{$ENDIF}
   T('bool to string', 'var s: string;' + #10 + 'begin' + #10 + 's := True; RS(s);' + #10 + 'end.', '#C:ecTypeMismatch@3:10');
   T('string empty compare', 'var s: string;' + #10 + 'begin' + #10 + 's := ''''; RB(s = ''''); RB(s <> ''''); RB(s < ''a''); RB(''a'' > s); RB(s <= ''''); RB(s >= '''');' + #10 + 'end.', 'T,F,T,T,T,T');
   T('string empty const compare', 'begin' + #10 + 'RB('''' = ''''); RB('''' < ''a''); RB(''a'' > ''''); RB('''' <> '''');' + #10 + 'end.', 'T,T,T,F');
@@ -4202,126 +4018,126 @@ end;
 procedure GenSec_ops_str;
 begin
   GenSec_ops_str_0;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_3;{$ENDIF}
+  GenSec_ops_str_1;
+  GenSec_ops_str_2;
+  GenSec_ops_str_3;
   GenSec_ops_str_4;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_7;{$ENDIF}
+  GenSec_ops_str_5;
+  GenSec_ops_str_6;
+  GenSec_ops_str_7;
   GenSec_ops_str_8;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_11;{$ENDIF}
+  GenSec_ops_str_9;
+  GenSec_ops_str_10;
+  GenSec_ops_str_11;
   GenSec_ops_str_12;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_15;{$ENDIF}
+  GenSec_ops_str_13;
+  GenSec_ops_str_14;
+  GenSec_ops_str_15;
   GenSec_ops_str_16;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_19;{$ENDIF}
+  GenSec_ops_str_17;
+  GenSec_ops_str_18;
+  GenSec_ops_str_19;
   GenSec_ops_str_20;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_23;{$ENDIF}
+  GenSec_ops_str_21;
+  GenSec_ops_str_22;
+  GenSec_ops_str_23;
   GenSec_ops_str_24;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_27;{$ENDIF}
+  GenSec_ops_str_25;
+  GenSec_ops_str_26;
+  GenSec_ops_str_27;
   GenSec_ops_str_28;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_31;{$ENDIF}
+  GenSec_ops_str_29;
+  GenSec_ops_str_30;
+  GenSec_ops_str_31;
   GenSec_ops_str_32;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_33;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_34;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_35;{$ENDIF}
+  GenSec_ops_str_33;
+  GenSec_ops_str_34;
+  GenSec_ops_str_35;
   GenSec_ops_str_36;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_37;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_38;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_39;{$ENDIF}
+  GenSec_ops_str_37;
+  GenSec_ops_str_38;
+  GenSec_ops_str_39;
   GenSec_ops_str_40;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_41;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_42;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_43;{$ENDIF}
+  GenSec_ops_str_41;
+  GenSec_ops_str_42;
+  GenSec_ops_str_43;
   GenSec_ops_str_44;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_45;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_46;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_47;{$ENDIF}
+  GenSec_ops_str_45;
+  GenSec_ops_str_46;
+  GenSec_ops_str_47;
   GenSec_ops_str_48;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_49;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_50;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_51;{$ENDIF}
+  GenSec_ops_str_49;
+  GenSec_ops_str_50;
+  GenSec_ops_str_51;
   GenSec_ops_str_52;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_53;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_54;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_55;{$ENDIF}
+  GenSec_ops_str_53;
+  GenSec_ops_str_54;
+  GenSec_ops_str_55;
   GenSec_ops_str_56;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_57;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_58;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_59;{$ENDIF}
+  GenSec_ops_str_57;
+  GenSec_ops_str_58;
+  GenSec_ops_str_59;
   GenSec_ops_str_60;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_61;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_62;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_63;{$ENDIF}
+  GenSec_ops_str_61;
+  GenSec_ops_str_62;
+  GenSec_ops_str_63;
   GenSec_ops_str_64;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_65;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_66;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_67;{$ENDIF}
+  GenSec_ops_str_65;
+  GenSec_ops_str_66;
+  GenSec_ops_str_67;
   GenSec_ops_str_68;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_69;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_70;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_71;{$ENDIF}
+  GenSec_ops_str_69;
+  GenSec_ops_str_70;
+  GenSec_ops_str_71;
   GenSec_ops_str_72;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_73;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_74;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_75;{$ENDIF}
+  GenSec_ops_str_73;
+  GenSec_ops_str_74;
+  GenSec_ops_str_75;
   GenSec_ops_str_76;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_77;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_78;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_79;{$ENDIF}
+  GenSec_ops_str_77;
+  GenSec_ops_str_78;
+  GenSec_ops_str_79;
   GenSec_ops_str_80;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_81;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_82;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_83;{$ENDIF}
+  GenSec_ops_str_81;
+  GenSec_ops_str_82;
+  GenSec_ops_str_83;
   GenSec_ops_str_84;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_85;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_86;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_87;{$ENDIF}
+  GenSec_ops_str_85;
+  GenSec_ops_str_86;
+  GenSec_ops_str_87;
   GenSec_ops_str_88;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_89;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_90;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_91;{$ENDIF}
+  GenSec_ops_str_89;
+  GenSec_ops_str_90;
+  GenSec_ops_str_91;
   GenSec_ops_str_92;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_93;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_94;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_95;{$ENDIF}
+  GenSec_ops_str_93;
+  GenSec_ops_str_94;
+  GenSec_ops_str_95;
   GenSec_ops_str_96;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_97;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_98;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_99;{$ENDIF}
+  GenSec_ops_str_97;
+  GenSec_ops_str_98;
+  GenSec_ops_str_99;
   GenSec_ops_str_100;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_101;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_102;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_103;{$ENDIF}
+  GenSec_ops_str_101;
+  GenSec_ops_str_102;
+  GenSec_ops_str_103;
   GenSec_ops_str_104;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_105;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_106;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_107;{$ENDIF}
+  GenSec_ops_str_105;
+  GenSec_ops_str_106;
+  GenSec_ops_str_107;
   GenSec_ops_str_108;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_109;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_110;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_111;{$ENDIF}
+  GenSec_ops_str_109;
+  GenSec_ops_str_110;
+  GenSec_ops_str_111;
   GenSec_ops_str_112;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_113;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_114;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_115;{$ENDIF}
+  GenSec_ops_str_113;
+  GenSec_ops_str_114;
+  GenSec_ops_str_115;
   GenSec_ops_str_116;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_117;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_118;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_119;{$ENDIF}
+  GenSec_ops_str_117;
+  GenSec_ops_str_118;
+  GenSec_ops_str_119;
   GenSec_ops_str_120;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_121;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_str_122;{$ENDIF}
+  GenSec_ops_str_121;
+  GenSec_ops_str_122;
 end;

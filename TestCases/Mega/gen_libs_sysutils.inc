@@ -61,11 +61,9 @@ begin
     'try res := CompareText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := ''abc'';' + #10 + 'try res := CompareText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', '3,-11,40,-33,-8,8,0');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_1;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV28}
   T('f.CompareTextS', 'function Sg(i: Integer): Integer;' + #10 + 'begin' + #10 + '  if i < 0 then Result := -1 else if i > 0 then Result := 1 else Result := 0;' + #10 + 'end;' + #10 +
     'var p0: string; p1: string; p2: TLocaleOptions; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''abc''; p1 := ''''; p2 := loInvariantLocale;' + #10 +
@@ -119,11 +117,9 @@ begin
     'p0 := ''ABC''; p1 := ''it''''s'';' + #10 + 'try res := AnsiSameText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''it''''s''; p1 := ''abc'';' + #10 +
     'try res := AnsiSameText(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''abc''; p1 := ''abc'';' + #10 + 'try res := AnsiSameText(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_2;
 begin
-{$ENDIF}
   T('f.WideUpperCase', 'var p0: WideString; res: WideString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''abc'';' + #10 + 'try res := WideUpperCase(p0); RW(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 +
     'try res := WideUpperCase(p0); RW(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World'';' + #10 + 'try res := WideUpperCase(p0); RW(res); except RN(''exc''); end;' + #10 + 'p0 := '' x '';' + #10 +
     'try res := WideUpperCase(p0); RW(res); except RN(''exc''); end;' + #10 + 'p0 := ''ABC'';' + #10 + 'try res := WideUpperCase(p0); RW(res); except RN(''exc''); end;' + #10 + 'p0 := ''it''''s'';' + #10 +
@@ -171,11 +167,9 @@ begin
     'try res := QuotedStr(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World'';' + #10 + 'try res := QuotedStr(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := '' x '';' + #10 +
     'try res := QuotedStr(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''ABC'';' + #10 + 'try res := QuotedStr(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''it''''s'';' + #10 +
     'try res := QuotedStr(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '''abc'','''',''Hello World'','' x '',''ABC'',''it''''s''');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_3;
 begin
-{$ENDIF}
   T('f.AnsiQuotedStr', 'var p0: string; p1: Char; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''abc''; p1 := '''''''';' + #10 + 'try res := AnsiQuotedStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''"'';' + #10 + 'try res := AnsiQuotedStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := '''''''';' + #10 +
     'try res := AnsiQuotedStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := '' x ''; p1 := ''"'';' + #10 + 'try res := AnsiQuotedStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
@@ -262,11 +256,9 @@ begin
     'try FmtStr(p0, p1, [''abcdef'']); RS(p0); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''%08.3f'';' + #10 + 'try FmtStr(p0, p1, [-1.5]); RS(p0); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''%z'';' + #10 + 'try FmtStr(p0, p1, [1]); RS(p0); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1 a, 1.50,FF,exc,exc,,%,1.50000000000000E+000,1.5,1\2C234.50,$1.50,4294967295,a    |,  5,b a,exc,9223372036854775807,,abc,  -1.500,exc');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_5;
 begin
-{$ENDIF}
   {$IFDEF LIBG_e3d5723c}K('two TFormatSettings: uPSC_dateutils and uPSC_SysUtils each add their own type, this declaration takes the other one'); {$ENDIF} T('f.FmtStrS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -313,11 +305,9 @@ begin
     'p0 := ''''; p1 := ''%08.3f''; InitFS(p3);' + #10 + 'try FmtStr(p0, p1, [-1.5], p3); RS(p0); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''%z''; InitFS(p3);' + #10 +
     'try FmtStr(p0, p1, [1], p3); RS(p0); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1 a, 1\2C50,FF,exc,exc,,%,1\2C50000000000000E+000,1\2C5,1.234\2C50,1\2C500 EUR,4294967295,a    |,  5,b a,exc,9223372036854775807,,abc,  -1\2C500,exc');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_6;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.WideFormat(WideString,array of const)', 'var p0: WideString; res: WideString;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''%d %s'';' + #10 + 'try res := WideFormat(p0, [1, ''a'']); RW(res); except RN(''exc''); end;' + #10 +
     'p0 := ''%5.2f'';' + #10 + 'try res := WideFormat(p0, [1.5]); RW(res); except RN(''exc''); end;' + #10 + 'p0 := ''%x'';' + #10 + 'try res := WideFormat(p0, [255]); RW(res); except RN(''exc''); end;' +
@@ -355,11 +345,9 @@ begin
     'try res := WideFormatS(p0, [''''], p2); RW(res); except RN(''exc''); end;' + #10 + 'p0 := ''%.3s''; InitFS(p2);' + #10 + 'try res := WideFormatS(p0, [''abcdef''], p2); RW(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''%08.3f''; InitFS(p2);' + #10 + 'try res := WideFormatS(p0, [-1.5], p2); RW(res); except RN(''exc''); end;' + #10 + 'p0 := ''%z''; InitFS(p2);' + #10 +
     'try res := WideFormatS(p0, [1], p2); RW(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'w:1 a,w: 1\2C50,w:FF,exc,exc,w:,w:%,w:1\2C50000000000000E+000,w:1\2C5,w:1.234\2C50,w:1\2C500 EUR,w:4294967295,w:a    |,w:  5,w:b a,exc,w:9223372036854775807,w:,w:abc,w:  -1\2C500,e' + 'xc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_7;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.WideFormat(WideString,array of const,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -427,11 +415,9 @@ begin
     'try WideFmtStrS(p0, p1, [''abcdef''], p3); RW(p0); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''%08.3f''; InitFS(p3);' + #10 +
     'try WideFmtStrS(p0, p1, [-1.5], p3); RW(p0); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''%z''; InitFS(p3);' + #10 + 'try WideFmtStrS(p0, p1, [1], p3); RW(p0); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', 'w:1 a,w: 1\2C50,w:FF,exc,exc,w:,w:%,w:1\2C50000000000000E+000,w:1\2C5,w:1.234\2C50,w:1\2C500 EUR,w:4294967295,w:a    |,w:  5,w:b a,exc,w:9223372036854775807,w:,w:abc,w:  -1\2C500,e' + 'xc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_9;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.WideFmtStr(WideString,WideString,array of const,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -489,11 +475,9 @@ begin
   T('f.CharLength', 'var p0: String; p1: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''abc''; p1 := 1;' + #10 + 'try res := CharLength(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''a''; p1 := 2;' + #10 + 'try res := CharLength(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2,2');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_10;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.NextCharIndex', 'var p0: String; p1: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''abc''; p1 := 1;' + #10 + 'try res := NextCharIndex(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''a''; p1 := 2;' + #10 + 'try res := NextCharIndex(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2,3');
@@ -533,11 +517,9 @@ begin
   T('f.LastDelimiter', 'var p0: string; p1: string; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''.\''; p1 := ''a.b\c'';' + #10 + 'try res := LastDelimiter(p0, p1); RI(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''''; p1 := '''';' + #10 + 'try res := LastDelimiter(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''x''; p1 := ''abc'';' + #10 +
     'try res := LastDelimiter(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '4,0,0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_11;
 begin
-{$ENDIF}
 {$IFNDEF LIB_U32}
 {$IFNDEF LIBG_e74bc572}
   {$IFDEF LIBG_bcd90ced}K('overload: @AnsiCompareFileName is the first overload, not the one AnsiCompareFileName declares'); {$ENDIF} T('f.AnsiCompareFileName', 'function Sg(i: Integer): Integer;' + #10 + 'begin' + #10 + '  if i < 0 then Result := -1 else if i > 0 then Result := 1 else Result := 0;' + #10 + 'end;' + #10 +
@@ -647,11 +629,9 @@ begin
   {$IFDEF LIBG_8b1185f8}K('overload: @ExpandUNCFileName is the first overload, not the one ExpandUNCFileName declares'); {$ENDIF} T('f.ExpandUNCFileName', 'var p0: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''C:\a\..\b.txt'';' + #10 + 'try res := ExpandUNCFileName(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' +
     #10 + 'end.', 'C:\5Cb.txt');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_13;
 begin
-{$ENDIF}
   {$IFDEF LIBG_e3d5723c}K('overload: @ExtractRelativePath is the first overload, not the one ExtractRelativePath declares'); {$ENDIF} T('f.ExtractRelativePath', 'var p0: string; p1: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''C:\a\b\''; p1 := ''C:\a\c\d.txt'';' + #10 +
     'try res := ExtractRelativePath(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''C:\a\''; p1 := ''C:\a\d.txt'';' + #10 +
     'try res := ExtractRelativePath(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''C:\e.txt'';' + #10 + 'try res := ExtractRelativePath(p0, p1); RS(res); except RN(''exc''); end;' +
@@ -706,11 +686,9 @@ begin
     'p0 := False; p1 := False;' + #10 + 'try res := BoolToStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := True;' + #10 +
     'try res := BoolToStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := True;' + #10 + 'try res := BoolToStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '-1,0,True,False');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_14;
 begin
-{$ENDIF}
   T('f.FloatToStrS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -758,11 +736,9 @@ begin
     'try res := FloatToStrF(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 1.5; p1 := ffCurrency; p2 := 1; p3 := -1;' + #10 +
     'try res := FloatToStrF(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1234.5678,0.0000E+0,-0.5000,1E20,$0.'{$ELSE}'1234.5678,0.0000E+0,-0.5000,1E20,$0.000000000000000000'{$IFEND});
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_15;
 begin
-{$ENDIF}
   {$IFDEF LIBG_e3d5723c}K('two TFormatSettings: uPSC_dateutils and uPSC_SysUtils each add their own type, this declaration takes the other one'); {$ENDIF} T('f.FloatToStrFS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -859,11 +835,9 @@ begin
     'p0 := ''"x"0''; p1 := 0;' + #10 + 'try res := FormatCurr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''0;(0);zero''; p1 := -1.5;' + #10 +
     'try res := FormatCurr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1234.50,0.0,-1.5,1.234E+03,x0,(2)');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_17;
 begin
-{$ENDIF}
   {$IFDEF LIBG_e3d5723c}K('two TFormatSettings: uPSC_dateutils and uPSC_SysUtils each add their own type, this declaration takes the other one'); {$ENDIF} T('f.FormatCurrS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -910,11 +884,9 @@ begin
     'p0 := ''NAN''; p1 := -1;' + #10 + 'try res := StrToFloatDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1e400''; p1 := 0.5;' + #10 +
     'try res := StrToFloatDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1.5,-1,0.5,-225,0.5,3,INF,NAN,0.5'{$ELSE}'1.5,-1,0.5,-225,0.5,3,INF,NAN,1E400'{$IFEND});
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_18;
 begin
-{$ENDIF}
   {$IFDEF LIBG_f465bb9e}K('two TFormatSettings: uPSC_dateutils and uPSC_SysUtils each add their own type, this declaration takes the other one'); {$ENDIF} T('f.StrToFloatDefS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -952,11 +924,9 @@ begin
     'try res := TryStrToFloat(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''INF''; p1 := 0;' + #10 + 'try res := TryStrToFloat(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 +
     'p0 := ''NAN''; p1 := 0;' + #10 + 'try res := TryStrToFloat(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1e400''; p1 := 0;' + #10 +
     'try res := TryStrToFloat(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'T,1.5,F,0,F,0,T,-225,F,0,T,3,T,INF,T,NAN,F,INF'{$ELSE}'T,1.5,F,0,F,0,T,-225,F,0,T,3,T,INF,T,NAN,T,1E400'{$IFEND});
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_19;
 begin
-{$ENDIF}
   K('duplicate: uPSC_* declares TryStrToFloatS more than once, the compiler finds only one of them'); T('f.TryStrToFloatS(string,Extended,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -1044,11 +1014,9 @@ begin
     'p0 := ''INF''; InitFS(p1);' + #10 + 'try res := StrToCurrS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''NAN''; InitFS(p1);' + #10 +
     'try res := StrToCurrS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1e400''; InitFS(p1);' + #10 + 'try res := StrToCurrS(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' +
     #10 + 'end.', 'exc,exc,exc,exc,1.5,3,exc,exc,exc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_21;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_5a742da7}
   T('f.StrToCurr(string,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -1086,11 +1054,9 @@ begin
     #10 + 'p0 := '' 3 ''; p1 := -1; InitFS(p2);' + #10 + 'try res := StrToCurrDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''INF''; p1 := 0.5; InitFS(p2);' + #10 +
     'try res := StrToCurrDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''NAN''; p1 := -1; InitFS(p2);' + #10 + 'try res := StrToCurrDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''1e400''; p1 := 0.5; InitFS(p2);' + #10 + 'try res := StrToCurrDefS(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.5,-1,0.5,-1,1.5,3,0.5,-1,0.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_22;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_5a742da7}
   T('f.StrToCurrDef(string,Currency,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -1131,11 +1097,9 @@ begin
     'try res := TryStrToCurrS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''NAN''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToCurrS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1e400''; p1 := 0; InitFS(p2);' + #10 +
     'try res := TryStrToCurrS(p0, p1, p2); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'F,0,F,0,F,0,F,0,T,1.5,T,3,F,0,F,0,F,0'{$ELSE}'F,0,F,0,F,0,F,0,T,1.5,T,3,F,0,F,0,F,-922337203685478'{$IFEND});
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_23;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_5a742da7}
   T('f.TryStrToCurr(string,Currency,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -1229,11 +1193,9 @@ begin
     'try res := TextToCurrency(p0, p1); RB(res); if res then RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1e400''; p1 := -1.25;' + #10 +
     'try res := TextToCurrency(p0, p1); RB(res); if res then RF(p1); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,1.5,F,F,T,-225,F,T,3,F,F,F');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_25;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV28}
   T('f.TextToCurrencyS', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -1285,11 +1247,9 @@ begin
     'try res := FileGetAttr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''C:\nonexistent_megalib.txt''; p1 := False;' + #10 +
     'try res := FileGetAttr(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,-1');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_26;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV28}
   {$IFDEF LIBG_fd18144c}K('overload: @IntToHex is the first overload, not the one ShortIntToHex declares'); {$ENDIF} T('f.ShortIntToHex', 'var p0: ShortInt; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1;' + #10 + 'try res := ShortIntToHex(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ShortIntToHex(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 + 'try res := ShortIntToHex(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 127;' + #10 +
@@ -1352,11 +1312,9 @@ begin
     'p0 := ''x''; p1 := 0;' + #10 + 'try res := StrToUIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '12,0,7,4294967295,7,0,7,0');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_27;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV28}
 {$IFNDEF LIBG_fd18144c}
   T('f.TryStrToUInt', 'var p0: string; p1: Cardinal; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''12''; p1 := 0;' + #10 + 'try res := TryStrToUInt(p0, p1); RB(res); RI(p1); except RN(''exc''); end;' +
@@ -1467,11 +1425,9 @@ begin
 {$IFNDEF LIBG_53d3beae}
   K('overload: @StrCharLength is the first overload, not the one StrCharLength declares'); T('f.StrCharLength', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RI(StrCharLength(p)); p := ''''; RI(StrCharLength(p));' + #10 + 'end.', '2,2');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_29;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   {$IFDEF LIBG_2d1b7e89}K('overload: @StrNextChar is the first overload, not the one StrNextChar declares'); {$ENDIF} T('f.StrNextChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(StrNextChar(p)); p := ''''; RS(StrNextChar(p));' + #10 + 'end.', 'bc,');
 {$ENDIF}
@@ -1538,11 +1494,9 @@ begin
   T('f.FileCreate(mode)', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     's := LibTemp(''e.txt''); h := FileCreate(s, fmOpenReadWrite, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); DeleteFile(s); LibTempDel;' + #10 + 'end.', 'T');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_30;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV28}
   T('f.FileCreateA', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     's := LibTemp(''f.txt''); h := FileCreateA(s, 0); RB(h <> INVALID_HANDLE_VALUE); FileClose(h); RB(LibExists(s)); DeleteFile(s); LibTempDel;' + #10 + 'end.', 'T,T');
@@ -1618,11 +1572,9 @@ begin
   T('f.FileSystemAttributes', 'var fa: TFileSystemAttributes;' + #10 + 'begin' + #10 +
     'fa := FileSystemAttributes(''C:\''); RB(fsLocal in fa); try fa := FileSystemAttributes(''Q:\nonexistent''); RB(fsRemovable in fa); except RN(''exc''); end;' + #10 + 'end.', 'T,exc');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_31;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV28}
   T('f.FileGetDateTimeInfo', 'var fi: TDateTimeInfoRec; s: string;' + #10 + 'begin' + #10 +
     'RB(FileGetDateTimeInfo(''C:\nonexistent_megalib'', fi, True)); s := LibTouch(''w.txt'', 0); RB(FileGetDateTimeInfo(s, fi, True)); DeleteFile(s); LibTempDel;' + #10 + 'end.', 'F,T');
@@ -1733,11 +1685,9 @@ begin
   T('t.TMbcsByteType', 'var m: TMbcsByteType;' + #10 + 'begin' + #10 + 'm := mbTrailByte; RI(Ord(m)); m := mbLeadByte; RI(Ord(m)); m := mbSingleByte; RI(Ord(m));' + #10 + 'end.', '2,1,0');
   T('t.TBytes', 'var b: TBytes;' + #10 + 'begin' + #10 + 'SetLength(b, 2); b[0] := 7; b[1] := 255; RI(Length(b)); RI(b[1]); SetLength(b, 0); RI(Length(b));' + #10 + 'end.', '2,255,0');
   T('t.HMODULE', 'var h: HMODULE;' + #10 + 'begin' + #10 + 'h := 5; RI(h);' + #10 + 'end.', '5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_33;
 begin
-{$ENDIF}
   T('t.TReplaceFlags', 'var f: TReplaceFlags;' + #10 + 'begin' + #10 + 'f := [rfIgnoreCase]; RB(rfReplaceAll in f); RB(rfIgnoreCase in f); f := f + [rfReplaceAll]; RB(rfReplaceAll in f);' + #10 + 'end.', 'F,T,T');
   T('t.TFilenameCaseMatch', 'var m: TFilenameCaseMatch;' + #10 + 'begin' + #10 + 'm := mkAmbiguous; RI(Ord(m)); m := mkNone; RI(Ord(m)); m := mkExactMatch; RI(Ord(m)); m := mkSingleMatch; RI(Ord(m));' + #10 + 'end.', '3,0,1,2');
 {$IFDEF LIB_CV28}
@@ -1772,37 +1722,37 @@ end;
 procedure GenSec_libs_sysutils;
 begin
   GenSec_libs_sysutils_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_3;{$ENDIF}
+  GenSec_libs_sysutils_1;
+  GenSec_libs_sysutils_2;
+  GenSec_libs_sysutils_3;
   GenSec_libs_sysutils_4;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_7;{$ENDIF}
+  GenSec_libs_sysutils_5;
+  GenSec_libs_sysutils_6;
+  GenSec_libs_sysutils_7;
   GenSec_libs_sysutils_8;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_11;{$ENDIF}
+  GenSec_libs_sysutils_9;
+  GenSec_libs_sysutils_10;
+  GenSec_libs_sysutils_11;
   GenSec_libs_sysutils_12;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_15;{$ENDIF}
+  GenSec_libs_sysutils_13;
+  GenSec_libs_sysutils_14;
+  GenSec_libs_sysutils_15;
   GenSec_libs_sysutils_16;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_19;{$ENDIF}
+  GenSec_libs_sysutils_17;
+  GenSec_libs_sysutils_18;
+  GenSec_libs_sysutils_19;
   GenSec_libs_sysutils_20;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_23;{$ENDIF}
+  GenSec_libs_sysutils_21;
+  GenSec_libs_sysutils_22;
+  GenSec_libs_sysutils_23;
   GenSec_libs_sysutils_24;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_27;{$ENDIF}
+  GenSec_libs_sysutils_25;
+  GenSec_libs_sysutils_26;
+  GenSec_libs_sysutils_27;
   GenSec_libs_sysutils_28;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_31;{$ENDIF}
+  GenSec_libs_sysutils_29;
+  GenSec_libs_sysutils_30;
+  GenSec_libs_sysutils_31;
   GenSec_libs_sysutils_32;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_sysutils_33;{$ENDIF}
+  GenSec_libs_sysutils_33;
 end;

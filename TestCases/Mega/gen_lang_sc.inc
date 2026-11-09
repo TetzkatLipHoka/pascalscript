@@ -50,11 +50,9 @@ begin
     'i := 0; while (i < 2) and F(i, True) do i := i + 1;' + #10 + 'end.', '0,1');
   T('in a repeat', 'var i: Integer;' + #10 + 'function F(x: Integer; r: Boolean): Boolean;' + #10 + 'begin' + #10 + '  RI(x);' + #10 + '  Result := r;' + #10 + 'end;' + #10 + 'begin' + #10 +
     'i := 0; repeat i := i + 1; until (i > 1) or F(i, False);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_sc_1;
 begin
-{$ENDIF}
   T('xor evaluates both', 'function F(x: Integer; r: Boolean): Boolean;' + #10 + 'begin' + #10 + '  RI(x);' + #10 + '  Result := r;' + #10 + 'end;' + #10 + 'begin' + #10 + 'if F(1, True) xor F(2, True) then RI(9) else RI(8);' +
     #10 + 'end.', '1,2,8');
   T('integers are not short', 'var i, j: Integer;' + #10 + 'begin' + #10 + 'i := 0; j := 3; RI(i and j); RI(i or j);' + #10 + 'end.', '0,3');
@@ -67,5 +65,5 @@ end;
 procedure GenSec_lang_sc;
 begin
   GenSec_lang_sc_0;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_sc_1;{$ENDIF}
+  GenSec_lang_sc_1;
 end;

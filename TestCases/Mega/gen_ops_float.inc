@@ -61,11 +61,9 @@ begin
     'tExceptionMask(old); end;' + #10 + 'end.', 'INF');
   T('int / 0 Double raised', 'var old: TArithmeticExceptionMask; a: Integer; b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := 1; b := 0; RF(a / b); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_float_1;
 begin
-{$ENDIF}
   T('int / 0 Double masked', 'var old: TArithmeticExceptionMask; a: Integer; b: Double;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := 1; b := 0; RF(a / b); except RN(''err''); end; finally SetE' +
     'xceptionMask(old); end;' + #10 + 'end.', 'INF');
@@ -129,11 +127,9 @@ begin
   T('Extended goes on after', 'var old: TArithmeticExceptionMask; a, b: Extended;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try a := 1.5; b := 0; try RF(a / b); except RN(''err''); end; a := 1.5; b := 2; RF(a / b); RF(a * b); RF(a + b)' +
     '; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err,0.75,3,3.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_float_2;
 begin
-{$ENDIF}
   T('Extended to Single exact', 'var a: Extended; b: Single;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Extended to Double exact', 'var a: Extended; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
   T('Extended to Extended exact', 'var a: Extended; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := a; RF(b); a := -2.25; b := a; RF(b);' + #10 + 'end.', '1.5,-2.25');
@@ -195,11 +191,9 @@ begin
     'ceptionMask(old); end;' + #10 + 'end.', '-922337203685478');
   T('Double past cur negative raised', 'var old: TArithmeticExceptionMask; a: Double; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try a := -1e15; c := a; RF(c); except RN(''err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', 'err');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_float_3;
 begin
-{$ENDIF}
   T('Double past cur negative masked', 'var old: TArithmeticExceptionMask; a: Double; c: Currency;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try a := -1e15; c := a; RF(c); except RN(''err''); end; finally SetE' +
     'xceptionMask(old); end;' + #10 + 'end.', '-922337203685478');
@@ -357,11 +351,9 @@ begin
     'old := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]); try try c := 2; i := 9223372036854775807; c := c + i; RF(c); except RN(''err''); end; finally SetExceptionMask(' + 'old); end;' + #10 +
     'end.', {$IF SizeOf(Extended) = 8}'1'{$ELSE}'err'{$IFEND});
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_float_5;
 begin
-{$ENDIF}
   T('Currency add Int64 past masked', 'var old: TArithmeticExceptionMask; c: Currency; i: Int64;' + #10 + 'begin' + #10 +
     'old := SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]); try try c := 2; i := 9223372036854775807; c := c + i; RF(c); except RN(''' +
     'err''); end; finally SetExceptionMask(old); end;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'1'{$ELSE}'-922337203685478'{$IFEND});
@@ -411,11 +403,9 @@ begin
   T('single keeps', 'var s: Single;' + #10 + 'begin' + #10 + 's := 16777217; RF(s);' + #10 + 'end.', '16777216');
   T('double keeps', 'var s: Double;' + #10 + 'begin' + #10 + 's := 9007199254740993.0; RF(s);' + #10 + 'end.', '9.00719925474099E15');
   T('real compare', 'var a, b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := 2.5; RB(a < b); RB(a > b); RB(a = b); RB(a <> b); RB(a <= b); RB(a >= b); RB(a = 1.5); RB(1.5 = a);' + #10 + 'end.', 'T,F,F,T,T,F,T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_float_6;
 begin
-{$ENDIF}
   T('real compare mixed', 'var a: Single; b: Double;' + #10 + 'begin' + #10 + 'a := 1.5; b := 1.5; RB(a = b); RB(a <> b); RB(a < b);' + #10 + 'end.', 'T,F,F');
   T('real compare ext', 'var a: Double; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 1.5; RB(a = b); RB(a <> b); RB(a < b);' + #10 + 'end.', 'T,F,F');
   T('real compare cur', 'var a: Currency; b: Extended;' + #10 + 'begin' + #10 + 'a := 1.5; b := 1.5; RB(a = b); RB(a <> b); RB(a < b); RB(b > a);' + #10 + 'end.', 'T,F,F,F');
@@ -447,11 +437,9 @@ begin
   T('SmallInt mod 0 caught', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('SmallInt div 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a div b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('SmallInt mod 0', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; b := 0; RI(a mod b); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_float_7;
 begin
-{$ENDIF}
   T('SmallInt div 0 const', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a div 0); RN(''after'');' + #10 + 'end.', '#R:ErDivideByZero');
   T('Cardinal div 0 caught', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a div b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('Cardinal mod 0 caught', 'var a, b: Cardinal;' + #10 + 'begin' + #10 + 'a := 1; b := 0; try RI(a mod b); except RN(''err''); end;' + #10 + 'end.', 'err');
@@ -493,12 +481,12 @@ end;
 procedure GenSec_ops_float;
 begin
   GenSec_ops_float_0;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_float_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_float_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_float_3;{$ENDIF}
+  GenSec_ops_float_1;
+  GenSec_ops_float_2;
+  GenSec_ops_float_3;
   GenSec_ops_float_4;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_float_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_float_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_float_7;{$ENDIF}
+  GenSec_ops_float_5;
+  GenSec_ops_float_6;
+  GenSec_ops_float_7;
   GenSec_ops_float_8;
 end;

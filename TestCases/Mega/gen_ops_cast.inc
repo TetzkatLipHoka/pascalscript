@@ -27,11 +27,9 @@ begin
   T('const1 Byte as Integer', 'begin' + #10 + 'RI(Integer(Byte(255)));' + #10 + 'end.', '255');
   T('const2 Byte as Integer', 'begin' + #10 + 'RI(Integer(Byte(1)));' + #10 + 'end.', '1');
   T('var Byte as Int64', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 65; RI(Int64(a)); a := 255; RI(Int64(a)); a := 1; RI(Int64(a));' + #10 + 'end.', '65,255,1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_1;
 begin
-{$ENDIF}
   T('const0 Byte as Int64', 'begin' + #10 + 'RI(Int64(Byte(65)));' + #10 + 'end.', '65');
   T('const1 Byte as Int64', 'begin' + #10 + 'RI(Int64(Byte(255)));' + #10 + 'end.', '255');
   T('const2 Byte as Int64', 'begin' + #10 + 'RI(Int64(Byte(1)));' + #10 + 'end.', '1');
@@ -57,11 +55,9 @@ begin
   T('const2 Byte as Extended', 'begin' + #10 + 'RF(Extended(Byte(1)));' + #10 + 'end.', '1');
   T('var Byte as Currency', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 1; RF(Currency(a)); a := 2; RF(Currency(a));' + #10 + 'end.', '1,2');
   T('const0 Byte as Currency', 'begin' + #10 + 'RF(Currency(Byte(1)));' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_2;
 begin
-{$ENDIF}
   T('const1 Byte as Currency', 'begin' + #10 + 'RF(Currency(Byte(2)));' + #10 + 'end.', '2');
   T('var Byte as Boolean', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 65; RB(Boolean(a)); a := 255; RB(Boolean(a)); a := 1; RB(Boolean(a));' + #10 + 'end.', 'T,T,T');
   T('const0 Byte as Boolean', 'begin' + #10 + 'RB(Boolean(Byte(65)));' + #10 + 'end.', 'T');
@@ -93,11 +89,9 @@ begin
 {$IFDEF UNICODE}
   T('const2 Byte as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(Byte(1))));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_3;
 begin
-{$ENDIF}
   T('var Byte as WideChar', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(WideChar(a))); a := 255; RI(Ord(WideChar(a))); a := 1; RI(Ord(WideChar(a)));' + #10 + 'end.', '65,255,1');
   T('const0 Byte as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(Byte(65))));' + #10 + 'end.', '65');
   T('const1 Byte as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(Byte(255))));' + #10 + 'end.', '255');
@@ -156,11 +150,9 @@ begin
   T('var ShortInt as Word', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Word(a)); a := 127; RI(Word(a)); a := -128; RI(Word(a));' + #10 + 'end.', '65,127,65408');
   T('const0 ShortInt as Word', 'begin' + #10 + 'RI(Word(ShortInt(65)));' + #10 + 'end.', '65');
   T('const1 ShortInt as Word', 'begin' + #10 + 'RI(Word(ShortInt(127)));' + #10 + 'end.', '127');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_5;
 begin
-{$ENDIF}
   T('const2 ShortInt as Word', 'begin' + #10 + 'RI(Word(ShortInt(-128)));' + #10 + 'end.', '65408');
   T('var ShortInt as SmallInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RI(SmallInt(a)); a := 127; RI(SmallInt(a)); a := -128; RI(SmallInt(a));' + #10 + 'end.', '65,127,-128');
   T('const0 ShortInt as SmallInt', 'begin' + #10 + 'RI(SmallInt(ShortInt(65)));' + #10 + 'end.', '65');
@@ -190,11 +182,9 @@ begin
   T('const0 ShortInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(ShortInt(65)));' + #10 + 'end.', '65');
   T('const1 ShortInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(ShortInt(127)));' + #10 + 'end.', '127');
   T('const2 ShortInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(ShortInt(-128)));' + #10 + 'end.', '-128');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_6;
 begin
-{$ENDIF}
   T('var ShortInt as Single', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RF(Single(a)); a := 127; RF(Single(a)); a := -128; RF(Single(a));' + #10 + 'end.', '65,127,-128');
   T('const0 ShortInt as Single', 'begin' + #10 + 'RF(Single(ShortInt(65)));' + #10 + 'end.', '65');
   T('const1 ShortInt as Single', 'begin' + #10 + 'RF(Single(ShortInt(127)));' + #10 + 'end.', '127');
@@ -220,11 +210,9 @@ begin
   T('const2 ShortInt as ByteBool', 'begin' + #10 + 'RB(ByteBool(ShortInt(-128)));' + #10 + 'end.', 'T');
   T('var ShortInt as WordBool', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RB(WordBool(a)); a := 127; RB(WordBool(a)); a := -128; RB(WordBool(a));' + #10 + 'end.', 'T,T,T');
   T('const0 ShortInt as WordBool', 'begin' + #10 + 'RB(WordBool(ShortInt(65)));' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_7;
 begin
-{$ENDIF}
   T('const1 ShortInt as WordBool', 'begin' + #10 + 'RB(WordBool(ShortInt(127)));' + #10 + 'end.', 'T');
   T('const2 ShortInt as WordBool', 'begin' + #10 + 'RB(WordBool(ShortInt(-128)));' + #10 + 'end.', 'T');
   T('var ShortInt as LongBool', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 65; RB(LongBool(a)); a := 127; RB(LongBool(a)); a := -128; RB(LongBool(a));' + #10 + 'end.', 'T,T,T');
@@ -293,11 +281,9 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(ShortInt(127)));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
   T('const2 ShortInt as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(ShortInt(-128)));' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_9;
 begin
-{$ENDIF}
   T('var ShortInt as TE', 'type TE = (e0, e1, e2); var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 1; RI(Ord(TE(a))); a := 2; RI(Ord(TE(a)));' + #10 + 'end.', '1,2');
   T('const0 ShortInt as TE', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(Ord(TE(ShortInt(1))));' + #10 + 'end.', '1');
   T('const1 ShortInt as TE', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(Ord(TE(ShortInt(2))));' + #10 + 'end.', '2');
@@ -323,11 +309,9 @@ begin
   T('const2 Word as Cardinal', 'begin' + #10 + 'RI(Cardinal(Word(1)));' + #10 + 'end.', '1');
   T('var Word as Integer', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65; RI(Integer(a)); a := 65535; RI(Integer(a)); a := 1; RI(Integer(a));' + #10 + 'end.', '65,65535,1');
   T('const0 Word as Integer', 'begin' + #10 + 'RI(Integer(Word(65)));' + #10 + 'end.', '65');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_10;
 begin
-{$ENDIF}
   T('const1 Word as Integer', 'begin' + #10 + 'RI(Integer(Word(65535)));' + #10 + 'end.', '65535');
   T('const2 Word as Integer', 'begin' + #10 + 'RI(Integer(Word(1)));' + #10 + 'end.', '1');
   T('var Word as Int64', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65; RI(Int64(a)); a := 65535; RI(Int64(a)); a := 1; RI(Int64(a));' + #10 + 'end.', '65,65535,1');
@@ -353,11 +337,9 @@ begin
   T('var Word as Extended', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65; RF(Extended(a)); a := 65535; RF(Extended(a)); a := 1; RF(Extended(a));' + #10 + 'end.', '65,65535,1');
   T('const0 Word as Extended', 'begin' + #10 + 'RF(Extended(Word(65)));' + #10 + 'end.', '65');
   T('const1 Word as Extended', 'begin' + #10 + 'RF(Extended(Word(65535)));' + #10 + 'end.', '65535');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_11;
 begin
-{$ENDIF}
   T('const2 Word as Extended', 'begin' + #10 + 'RF(Extended(Word(1)));' + #10 + 'end.', '1');
   T('var Word as Currency', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 1; RF(Currency(a)); a := 2; RF(Currency(a));' + #10 + 'end.', '1,2');
   T('const0 Word as Currency', 'begin' + #10 + 'RF(Currency(Word(1)));' + #10 + 'end.', '1');
@@ -421,11 +403,9 @@ begin
   T('const2 Word as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(Word(1)));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('var Word as PChar', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65; RS(PChar(a)); a := 65535; RS(PChar(a)); a := 1; RS(PChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('const0 Word as PChar', 'begin' + #10 + 'RS(PChar(Word(65)));' + #10 + 'end.', '#C:ecTypeMismatch@2:18');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_13;
 begin
-{$ENDIF}
   T('const1 Word as PChar', 'begin' + #10 + 'RS(PChar(Word(65535)));' + #10 + 'end.', '#C:ecTypeMismatch@2:21');
   T('const2 Word as PChar', 'begin' + #10 + 'RS(PChar(Word(1)));' + #10 + 'end.', '#C:ecTypeMismatch@2:17');
   T('var Word as PAnsiChar', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65; RA(PAnsiChar(a)); a := 65535; RA(PAnsiChar(a)); a := 1; RA(PAnsiChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
@@ -456,11 +436,9 @@ begin
   T('const0 SmallInt as ShortInt', 'begin' + #10 + 'RI(ShortInt(SmallInt(65)));' + #10 + 'end.', '65');
   T('const1 SmallInt as ShortInt', 'begin' + #10 + 'RI(ShortInt(SmallInt(32767)));' + #10 + 'end.', '-1');
   T('const2 SmallInt as ShortInt', 'begin' + #10 + 'RI(ShortInt(SmallInt(-32768)));' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_14;
 begin
-{$ENDIF}
   T('var SmallInt as Word', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Word(a)); a := 32767; RI(Word(a)); a := -32768; RI(Word(a));' + #10 + 'end.', '65,32767,32768');
   T('const0 SmallInt as Word', 'begin' + #10 + 'RI(Word(SmallInt(65)));' + #10 + 'end.', '65');
   T('const1 SmallInt as Word', 'begin' + #10 + 'RI(Word(SmallInt(32767)));' + #10 + 'end.', '32767');
@@ -490,11 +468,9 @@ begin
   T('const2 SmallInt as UInt64', 'begin' + #10 + 'RU(UInt64(SmallInt(-32768)));' + #10 + 'end.', '18446744073709518848');
 {$ENDIF}
   T('var SmallInt as NativeInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RI(NativeInt(a)); a := 32767; RI(NativeInt(a)); a := -32768; RI(NativeInt(a));' + #10 + 'end.', '65,32767,-32768');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_15;
 begin
-{$ENDIF}
   T('const0 SmallInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(SmallInt(65)));' + #10 + 'end.', '65');
   T('const1 SmallInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(SmallInt(32767)));' + #10 + 'end.', '32767');
   T('const2 SmallInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(SmallInt(-32768)));' + #10 + 'end.', '-32768');
@@ -560,11 +536,9 @@ begin
   T('const0 SmallInt as string', 'begin' + #10 + 'RS(string(SmallInt(65)));' + #10 + 'end.', '#C:ecTypeMismatch@2:23');
   T('const1 SmallInt as string', 'begin' + #10 + 'RS(string(SmallInt(32767)));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('const2 SmallInt as string', 'begin' + #10 + 'RS(string(SmallInt(-32768)));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_17;
 begin
-{$ENDIF}
   T('var SmallInt as AnsiString', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65; RA(AnsiString(a)); a := 32767; RA(AnsiString(a)); a := -32768; RA(AnsiString(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 SmallInt as AnsiString', 'begin' + #10 + 'RA(AnsiString(SmallInt(65)));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
   T('const1 SmallInt as AnsiString', 'begin' + #10 + 'RA(AnsiString(SmallInt(32767)));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
@@ -592,11 +566,9 @@ begin
   T('var SmallInt as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: SmallInt;' + #10 + 'begin' + #10 +
     'a := 65; RV(Variant(a)); a := 32767; RV(Variant(a)); a := -32768; RV(Variant(a));' + #10 + 'end.', '65,32767,-32768');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_18;
 begin
-{$ENDIF}
   T('const0 SmallInt as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(SmallInt(65)));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const1 SmallInt as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -625,11 +597,9 @@ begin
   T('var Cardinal as Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65; RI(Cardinal(a)); a := 4294967295; RI(Cardinal(a)); a := 1; RI(Cardinal(a));' + #10 + 'end.', '65,4294967295,1');
   T('const0 Cardinal as Cardinal', 'begin' + #10 + 'RI(Cardinal(Cardinal(65)));' + #10 + 'end.', '65');
   T('const1 Cardinal as Cardinal', 'begin' + #10 + 'RI(Cardinal(Cardinal(4294967295)));' + #10 + 'end.', '4294967295');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_19;
 begin
-{$ENDIF}
   T('const2 Cardinal as Cardinal', 'begin' + #10 + 'RI(Cardinal(Cardinal(1)));' + #10 + 'end.', '1');
   T('var Cardinal as Integer', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65; RI(Integer(a)); a := 4294967295; RI(Integer(a)); a := 1; RI(Integer(a));' + #10 + 'end.', '65,-1,1');
   T('const0 Cardinal as Integer', 'begin' + #10 + 'RI(Integer(Cardinal(65)));' + #10 + 'end.', '65');
@@ -685,11 +655,9 @@ begin
   T('var Cardinal as Char', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65; RI(Ord(Char(a))); a := 4294967295; RI(Ord(Char(a))); a := 1; RI(Ord(Char(a)));' + #10 + 'end.', '65,65535,1');
 {$ENDIF}
   T('const0 Cardinal as Char', 'begin' + #10 + 'RI(Ord(Char(Cardinal(65))));' + #10 + 'end.', '65');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_21;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('const1 Cardinal as Char', 'begin' + #10 + 'RI(Ord(Char(Cardinal(4294967295))));' + #10 + 'end.', '65535');
 {$ENDIF}
@@ -723,11 +691,9 @@ begin
   T('var Cardinal as UnicodeString', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65; RS(UnicodeString(a)); a := 4294967295; RS(UnicodeString(a)); a := 1; RS(UnicodeString(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('const0 Cardinal as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(Cardinal(65)));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('const1 Cardinal as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(Cardinal(4294967295)));' + #10 + 'end.', '#C:ecTypeMismatch@2:38');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_22;
 begin
-{$ENDIF}
   T('const2 Cardinal as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(Cardinal(1)));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('var Cardinal as PChar', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65; RS(PChar(a)); a := 4294967295; RS(PChar(a)); a := 1; RS(PChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('const0 Cardinal as PChar', 'begin' + #10 + 'RS(PChar(Cardinal(65)));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
@@ -758,11 +724,9 @@ begin
   T('const1 Integer as Byte', 'begin' + #10 + 'RI(Byte(Integer(2147483647)));' + #10 + 'end.', '255');
   T('const2 Integer as Byte', 'begin' + #10 + 'RI(Byte(Integer(-2147483648)));' + #10 + 'end.', '0');
   T('lit 65 as Byte', 'begin' + #10 + 'RI(Byte(65));' + #10 + 'end.', '65');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_23;
 begin
-{$ENDIF}
   T('var Integer as ShortInt', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RI(ShortInt(a)); a := 2147483647; RI(ShortInt(a)); a := -2147483648; RI(ShortInt(a));' + #10 + 'end.', '65,-1,0');
   T('const0 Integer as ShortInt', 'begin' + #10 + 'RI(ShortInt(Integer(65)));' + #10 + 'end.', '65');
   T('const1 Integer as ShortInt', 'begin' + #10 + 'RI(ShortInt(Integer(2147483647)));' + #10 + 'end.', '-1');
@@ -820,11 +784,9 @@ begin
   T('const1 Integer as Double', 'begin' + #10 + 'RF(Double(Integer(2147483647)));' + #10 + 'end.', '2147483647');
   T('const2 Integer as Double', 'begin' + #10 + 'RF(Double(Integer(-2147483648)));' + #10 + 'end.', '-2147483648');
   T('lit 65 as Double', 'begin' + #10 + 'RF(Double(65));' + #10 + 'end.', '65');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_25;
 begin
-{$ENDIF}
   T('var Integer as Extended', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RF(Extended(a)); a := 2147483647; RF(Extended(a)); a := -2147483648; RF(Extended(a));' + #10 + 'end.', '65,2147483647,-2147483648');
   T('const0 Integer as Extended', 'begin' + #10 + 'RF(Extended(Integer(65)));' + #10 + 'end.', '65');
   T('const1 Integer as Extended', 'begin' + #10 + 'RF(Extended(Integer(2147483647)));' + #10 + 'end.', '2147483647');
@@ -850,11 +812,9 @@ begin
   T('const2 Integer as WordBool', 'begin' + #10 + 'RB(WordBool(Integer(-2147483648)));' + #10 + 'end.', 'T');
   T('lit 65 as WordBool', 'begin' + #10 + 'RB(WordBool(65));' + #10 + 'end.', 'T');
   T('var Integer as LongBool', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RB(LongBool(a)); a := 2147483647; RB(LongBool(a)); a := -2147483648; RB(LongBool(a));' + #10 + 'end.', 'T,T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_26;
 begin
-{$ENDIF}
   T('const0 Integer as LongBool', 'begin' + #10 + 'RB(LongBool(Integer(65)));' + #10 + 'end.', 'T');
   T('const1 Integer as LongBool', 'begin' + #10 + 'RB(LongBool(Integer(2147483647)));' + #10 + 'end.', 'T');
   T('const2 Integer as LongBool', 'begin' + #10 + 'RB(LongBool(Integer(-2147483648)));' + #10 + 'end.', 'T');
@@ -892,11 +852,9 @@ begin
   T('const2 Integer as string', 'begin' + #10 + 'RS(string(Integer(-2147483648)));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('lit 65 as string', 'begin' + #10 + 'RS(string(65));' + #10 + 'end.', '#C:ecTypeMismatch@2:13');
   T('var Integer as AnsiString', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65; RA(AnsiString(a)); a := 2147483647; RA(AnsiString(a)); a := -2147483648; RA(AnsiString(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_27;
 begin
-{$ENDIF}
   T('const0 Integer as AnsiString', 'begin' + #10 + 'RA(AnsiString(Integer(65)));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('const1 Integer as AnsiString', 'begin' + #10 + 'RA(AnsiString(Integer(2147483647)));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('const2 Integer as AnsiString', 'begin' + #10 + 'RA(AnsiString(Integer(-2147483648)));' + #10 + 'end.', '#C:ecTypeMismatch@2:35');
@@ -956,11 +914,9 @@ begin
   T('const0 Int64 as Word', 'begin' + #10 + 'RI(Word(Int64(65)));' + #10 + 'end.', '65');
   T('const1 Int64 as Word', 'begin' + #10 + 'RI(Word(Int64(9223372036854775807)));' + #10 + 'end.', '65535');
   T('const2 Int64 as Word', 'begin' + #10 + 'RI(Word(Int64(-9223372036854775808)));' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_29;
 begin
-{$ENDIF}
   T('var Int64 as SmallInt', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RI(SmallInt(a)); a := 9223372036854775807; RI(SmallInt(a)); a := -9223372036854775808; RI(SmallInt(a));' + #10 + 'end.', '65,-1,0');
   T('const0 Int64 as SmallInt', 'begin' + #10 + 'RI(SmallInt(Int64(65)));' + #10 + 'end.', '65');
   T('const1 Int64 as SmallInt', 'begin' + #10 + 'RI(SmallInt(Int64(9223372036854775807)));' + #10 + 'end.', '-1');
@@ -990,11 +946,9 @@ begin
   T('const1 Int64 as NativeInt', 'begin' + #10 + 'RI(NativeInt(Int64(9223372036854775807)));' + #10 + 'end.', {$IFDEF CPUX64}'9223372036854775807'{$ELSE}'-1'{$ENDIF});
   T('const2 Int64 as NativeInt', 'begin' + #10 + 'RI(NativeInt(Int64(-9223372036854775808)));' + #10 + 'end.', {$IFDEF CPUX64}'-9223372036854775808'{$ELSE}'0'{$ENDIF});
   T('var Int64 as Single', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RF(Single(a)); a := 9223372036854775807; RF(Single(a)); a := -9223372036854775808; RF(Single(a));' + #10 + 'end.', '65,9.22337203685478E18,-9.22337203685478E18');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_30;
 begin
-{$ENDIF}
   T('const0 Int64 as Single', 'begin' + #10 + 'RF(Single(Int64(65)));' + #10 + 'end.', '65');
   T('const1 Int64 as Single', 'begin' + #10 + 'RF(Single(Int64(9223372036854775807)));' + #10 + 'end.', '9.22337203685478E18');
   T('const2 Int64 as Single', 'begin' + #10 + 'RF(Single(Int64(-9223372036854775808)));' + #10 + 'end.', '-9.22337203685478E18');
@@ -1020,11 +974,9 @@ begin
   T('var Int64 as WordBool', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RB(WordBool(a)); a := 9223372036854775807; RB(WordBool(a)); a := -9223372036854775808; RB(WordBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Int64 as WordBool', 'begin' + #10 + 'RB(WordBool(Int64(65)));' + #10 + 'end.', 'T');
   T('const1 Int64 as WordBool', 'begin' + #10 + 'RB(WordBool(Int64(9223372036854775807)));' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_31;
 begin
-{$ENDIF}
   T('const2 Int64 as WordBool', 'begin' + #10 + 'RB(WordBool(Int64(-9223372036854775808)));' + #10 + 'end.', 'T');
   T('var Int64 as LongBool', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65; RB(LongBool(a)); a := 9223372036854775807; RB(LongBool(a)); a := -9223372036854775808; RB(LongBool(a));' + #10 + 'end.', 'T,T,F');
   T('const0 Int64 as LongBool', 'begin' + #10 + 'RB(LongBool(Int64(65)));' + #10 + 'end.', 'T');
@@ -1093,11 +1045,9 @@ begin
   T('const2 Int64 as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(Int64(-9223372036854775808)));' + #10 + 'end.', '#C:ecTypeMismatch@3:40');
   T('var Int64 as TE', 'type TE = (e0, e1, e2); var a: Int64;' + #10 + 'begin' + #10 + 'a := 1; RI(Ord(TE(a))); a := 2; RI(Ord(TE(a)));' + #10 + 'end.', '1,2');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_33;
 begin
-{$ENDIF}
   T('const0 Int64 as TE', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(Ord(TE(Int64(1))));' + #10 + 'end.', '1');
   T('const1 Int64 as TE', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(Ord(TE(Int64(2))));' + #10 + 'end.', '2');
 {$IFNDEF VER150}
@@ -1195,11 +1145,9 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_34;
 begin
-{$ENDIF}
   T('const2 UInt64 as Integer', 'begin' + #10 + 'RI(Integer(UInt64(1)));' + #10 + 'end.', '1');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -1297,11 +1245,9 @@ begin
 {$ENDIF}
 {$ENDIF}
   T('const2 UInt64 as Extended', 'begin' + #10 + 'RF(Extended(UInt64(1)));' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_35;
 begin
-{$ENDIF}
   T('var UInt64 as Currency', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 1; RF(Currency(a)); a := 2; RF(Currency(a));' + #10 + 'end.', '1,2');
   T('const0 UInt64 as Currency', 'begin' + #10 + 'RF(Currency(UInt64(1)));' + #10 + 'end.', '1');
   T('const1 UInt64 as Currency', 'begin' + #10 + 'RF(Currency(UInt64(2)));' + #10 + 'end.', '2');
@@ -1497,11 +1443,9 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_37;
 begin
-{$ENDIF}
   T('const2 UInt64 as PChar', 'begin' + #10 + 'RS(PChar(UInt64(1)));' + #10 + 'end.', '#C:ecTypeMismatch@2:19');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -1564,11 +1508,9 @@ begin
   T('const1 NativeInt as ShortInt', 'begin' + #10 + 'RI(ShortInt(NativeInt(2147483647)));' + #10 + 'end.', '-1');
   T('const2 NativeInt as ShortInt', 'begin' + #10 + 'RI(ShortInt(NativeInt(-2147483648)));' + #10 + 'end.', '0');
   T('var NativeInt as Word', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RI(Word(a)); a := 2147483647; RI(Word(a)); a := -2147483648; RI(Word(a));' + #10 + 'end.', '65,65535,0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_38;
 begin
-{$ENDIF}
   T('const0 NativeInt as Word', 'begin' + #10 + 'RI(Word(NativeInt(65)));' + #10 + 'end.', '65');
   T('const1 NativeInt as Word', 'begin' + #10 + 'RI(Word(NativeInt(2147483647)));' + #10 + 'end.', '65535');
   T('const2 NativeInt as Word', 'begin' + #10 + 'RI(Word(NativeInt(-2147483648)));' + #10 + 'end.', '0');
@@ -1598,11 +1540,9 @@ begin
 {$ENDIF}
   T('var NativeInt as NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RI(NativeInt(a)); a := 2147483647; RI(NativeInt(a)); a := -2147483648; RI(NativeInt(a));' + #10 + 'end.', '65,2147483647,-2147483648');
   T('const0 NativeInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(NativeInt(65)));' + #10 + 'end.', '65');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_39;
 begin
-{$ENDIF}
   T('const1 NativeInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(NativeInt(2147483647)));' + #10 + 'end.', '2147483647');
   T('const2 NativeInt as NativeInt', 'begin' + #10 + 'RI(NativeInt(NativeInt(-2147483648)));' + #10 + 'end.', '-2147483648');
   T('var NativeInt as Single', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RF(Single(a)); a := 2147483647; RF(Single(a)); a := -2147483648; RF(Single(a));' + #10 + 'end.', '65,2147483648,-2147483648');
@@ -1666,11 +1606,9 @@ begin
   T('const1 NativeInt as string', 'begin' + #10 + 'RS(string(NativeInt(2147483647)));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('const2 NativeInt as string', 'begin' + #10 + 'RS(string(NativeInt(-2147483648)));' + #10 + 'end.', '#C:ecTypeMismatch@2:33');
   T('var NativeInt as AnsiString', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 65; RA(AnsiString(a)); a := 2147483647; RA(AnsiString(a)); a := -2147483648; RA(AnsiString(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_41;
 begin
-{$ENDIF}
   T('const0 NativeInt as AnsiString', 'begin' + #10 + 'RA(AnsiString(NativeInt(65)));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('const1 NativeInt as AnsiString', 'begin' + #10 + 'RA(AnsiString(NativeInt(2147483647)));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
   T('const2 NativeInt as AnsiString', 'begin' + #10 + 'RA(AnsiString(NativeInt(-2147483648)));' + #10 + 'end.', '#C:ecTypeMismatch@2:37');
@@ -1699,11 +1637,9 @@ begin
     'a := 65; RV(Variant(a)); a := 2147483647; RV(Variant(a)); a := -2147483648; RV(Variant(a));' + #10 + 'end.', '65,2147483647,-2147483648');
   T('const0 NativeInt as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(NativeInt(65)));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_42;
 begin
-{$ENDIF}
   T('const1 NativeInt as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(NativeInt(2147483647)));' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('const2 NativeInt as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
@@ -1731,11 +1667,9 @@ begin
   T('const0 Single as NativeInt', 'begin' + #10 + 'RI(NativeInt(Single(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('var Single as Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 2.5; RF(Single(a)); a := 65; RF(Single(a));' + #10 + 'end.', '2.5,65');
   T('const0 Single as Single', 'begin' + #10 + 'RF(Single(Single(2.5)));' + #10 + 'end.', '2.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_43;
 begin
-{$ENDIF}
   T('var Single as Double', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 2.5; RF(Double(a)); a := 65; RF(Double(a));' + #10 + 'end.', '2.5,65');
   T('const0 Single as Double', 'begin' + #10 + 'RF(Double(Single(2.5)));' + #10 + 'end.', '2.5');
   T('var Single as Extended', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 2.5; RF(Extended(a)); a := 65; RF(Extended(a));' + #10 + 'end.', '2.5,65');
@@ -1792,11 +1726,9 @@ begin
   T('var Double as SmallInt', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2.5; RI(SmallInt(a)); a := 65; RI(SmallInt(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 Double as SmallInt', 'begin' + #10 + 'RI(SmallInt(Double(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('lit 2.5 as SmallInt', 'begin' + #10 + 'RI(SmallInt(2.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:16');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_45;
 begin
-{$ENDIF}
   T('var Double as Cardinal', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2.5; RI(Cardinal(a)); a := 65; RI(Cardinal(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 Double as Cardinal', 'begin' + #10 + 'RI(Cardinal(Double(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('lit 2.5 as Cardinal', 'begin' + #10 + 'RI(Cardinal(2.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:16');
@@ -1822,11 +1754,9 @@ begin
   T('const0 Double as Extended', 'begin' + #10 + 'RF(Extended(Double(2.5)));' + #10 + 'end.', '2.5');
   T('lit 2.5 as Extended', 'begin' + #10 + 'RF(Extended(2.5));' + #10 + 'end.', '2.5');
   T('var Double as Currency', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2.5; RF(Currency(a)); a := 65; RF(Currency(a));' + #10 + 'end.', '2.5,65');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_46;
 begin
-{$ENDIF}
   T('const0 Double as Currency', 'begin' + #10 + 'RF(Currency(Double(2.5)));' + #10 + 'end.', '2.5');
   T('lit 2.5 as Currency', 'begin' + #10 + 'RF(Currency(2.5));' + #10 + 'end.', '2.5');
   T('var Double as Boolean', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2.5; RB(Boolean(a)); a := 65; RB(Boolean(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
@@ -1852,11 +1782,9 @@ begin
   T('lit 2.5 as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:20');
   T('var Double as string', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2.5; RS(string(a)); a := 65; RS(string(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('const0 Double as string', 'begin' + #10 + 'RS(string(Double(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_47;
 begin
-{$ENDIF}
   T('lit 2.5 as string', 'begin' + #10 + 'RS(string(2.5));' + #10 + 'end.', '#C:ecTypeMismatch@2:14');
   T('var Double as AnsiString', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2.5; RA(AnsiString(a)); a := 65; RA(AnsiString(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
   T('const0 Double as AnsiString', 'begin' + #10 + 'RA(AnsiString(Double(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
@@ -1914,11 +1842,9 @@ begin
   T('var Extended as Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2.5; RF(Extended(a)); a := 65; RF(Extended(a));' + #10 + 'end.', '2.5,65');
   T('const0 Extended as Extended', 'begin' + #10 + 'RF(Extended(Extended(2.5)));' + #10 + 'end.', '2.5');
   T('var Extended as Currency', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2.5; RF(Currency(a)); a := 65; RF(Currency(a));' + #10 + 'end.', '2.5,65');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_49;
 begin
-{$ENDIF}
   T('const0 Extended as Currency', 'begin' + #10 + 'RF(Currency(Extended(2.5)));' + #10 + 'end.', '2.5');
   T('var Extended as Boolean', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2.5; RB(Boolean(a)); a := 65; RB(Boolean(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 Extended as Boolean', 'begin' + #10 + 'RB(Boolean(Extended(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
@@ -1944,11 +1870,9 @@ begin
   T('const0 Extended as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(Extended(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:31');
   T('var Extended as PChar', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2.5; RS(PChar(a)); a := 65; RS(PChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('const0 Extended as PChar', 'begin' + #10 + 'RS(PChar(Extended(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:23');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_50;
 begin
-{$ENDIF}
   T('var Extended as PAnsiChar', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2.5; RA(PAnsiChar(a)); a := 65; RA(PAnsiChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 Extended as PAnsiChar', 'begin' + #10 + 'RA(PAnsiChar(Extended(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
   T('var Extended as PWideChar', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2.5; RW(PWideChar(a)); a := 65; RW(PWideChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
@@ -1977,11 +1901,9 @@ begin
   T('var Currency as UInt64', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 2.5; RU(UInt64(a)); a := 65; RU(UInt64(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('const0 Currency as UInt64', 'begin' + #10 + 'RU(UInt64(Currency(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('var Currency as NativeInt', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 2.5; RI(NativeInt(a)); a := 65; RI(NativeInt(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_51;
 begin
-{$ENDIF}
   T('const0 Currency as NativeInt', 'begin' + #10 + 'RI(NativeInt(Currency(2.5)));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
   T('var Currency as Single', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 2.5; RF(Single(a)); a := 65; RF(Single(a));' + #10 + 'end.', '2.5,65');
   T('const0 Currency as Single', 'begin' + #10 + 'RF(Single(Currency(2.5)));' + #10 + 'end.', '2.5');
@@ -2038,11 +1960,9 @@ begin
   T('var Boolean as Word', 'var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RI(Word(a)); a := False; RI(Word(a));' + #10 + 'end.', '1,0');
   T('const0 Boolean as Word', 'begin' + #10 + 'RI(Word(Boolean(True)));' + #10 + 'end.', '1');
   T('lit True as Word', 'begin' + #10 + 'RI(Word(True));' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_53;
 begin
-{$ENDIF}
   T('var Boolean as SmallInt', 'var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RI(SmallInt(a)); a := False; RI(SmallInt(a));' + #10 + 'end.', '1,0');
   T('const0 Boolean as SmallInt', 'begin' + #10 + 'RI(SmallInt(Boolean(True)));' + #10 + 'end.', '1');
   T('lit True as SmallInt', 'begin' + #10 + 'RI(SmallInt(True));' + #10 + 'end.', '1');
@@ -2068,11 +1988,9 @@ begin
   T('const0 Boolean as Double', 'begin' + #10 + 'RF(Double(Boolean(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('lit True as Double', 'begin' + #10 + 'RF(Double(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:15');
   T('var Boolean as Extended', 'var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RF(Extended(a)); a := False; RF(Extended(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_54;
 begin
-{$ENDIF}
   T('const0 Boolean as Extended', 'begin' + #10 + 'RF(Extended(Boolean(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('lit True as Extended', 'begin' + #10 + 'RF(Extended(True));' + #10 + 'end.', '#C:ecTypeMismatch@2:17');
   T('var Boolean as Currency', 'var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RF(Currency(a)); a := False; RF(Currency(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
@@ -2098,11 +2016,9 @@ begin
   T('lit True as AnsiChar', 'begin' + #10 + 'RI(Ord(AnsiChar(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:21');
   T('var Boolean as WideChar', 'var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RI(Ord(WideChar(a))); a := False; RI(Ord(WideChar(a)));' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('const0 Boolean as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(Boolean(True))));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_55;
 begin
-{$ENDIF}
   T('lit True as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:21');
   T('var Boolean as string', 'var a: Boolean;' + #10 + 'begin' + #10 + 'a := True; RS(string(a)); a := False; RS(string(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 Boolean as string', 'begin' + #10 + 'RS(string(Boolean(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
@@ -2160,11 +2076,9 @@ begin
   T('const0 ByteBool as Single', 'begin' + #10 + 'RF(Single(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('var ByteBool as Double', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RF(Double(a)); a := False; RF(Double(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 ByteBool as Double', 'begin' + #10 + 'RF(Double(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_57;
 begin
-{$ENDIF}
   T('var ByteBool as Extended', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RF(Extended(a)); a := False; RF(Extended(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 ByteBool as Extended', 'begin' + #10 + 'RF(Extended(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
   T('var ByteBool as Currency', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RF(Currency(a)); a := False; RF(Currency(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
@@ -2190,11 +2104,9 @@ begin
   T('var ByteBool as WideString', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RW(WideString(a)); a := False; RW(WideString(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('const0 ByteBool as WideString', 'begin' + #10 + 'RW(WideString(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('var ByteBool as UnicodeString', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RS(UnicodeString(a)); a := False; RS(UnicodeString(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_58;
 begin
-{$ENDIF}
   T('const0 ByteBool as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:32');
   T('var ByteBool as PChar', 'var a: ByteBool;' + #10 + 'begin' + #10 + 'a := True; RS(PChar(a)); a := False; RS(PChar(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('const0 ByteBool as PChar', 'begin' + #10 + 'RS(PChar(ByteBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
@@ -2223,11 +2135,9 @@ begin
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('const0 WordBool as Integer', 'begin' + #10 + 'RI(Integer(WordBool(True)));' + #10 + 'end.', '-1');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('var WordBool as Int64', 'var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RI(Int64(a)); a := False; RI(Int64(a));' + #10 + 'end.', '-1,0');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('const0 WordBool as Int64', 'begin' + #10 + 'RI(Int64(WordBool(True)));' + #10 + 'end.', '-1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_59;
 begin
-{$ENDIF}
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('var WordBool as UInt64', 'var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RU(UInt64(a)); a := False; RU(UInt64(a));' + #10 + 'end.', '18446744073709551615,0');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('const0 WordBool as UInt64', 'begin' + #10 + 'RU(UInt64(WordBool(True)));' + #10 + 'end.', '18446744073709551615');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('var WordBool as NativeInt', 'var a: WordBool;' + #10 + 'begin' + #10 + 'a := True; RI(NativeInt(a)); a := False; RI(NativeInt(a));' + #10 + 'end.', '-1,0');
@@ -2284,11 +2194,9 @@ begin
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('const0 LongBool as ShortInt', 'begin' + #10 + 'RI(ShortInt(LongBool(True)));' + #10 + 'end.', '-1');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('var LongBool as Word', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RI(Word(a)); a := False; RI(Word(a));' + #10 + 'end.', '65535,0');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('const0 LongBool as Word', 'begin' + #10 + 'RI(Word(LongBool(True)));' + #10 + 'end.', '65535');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_61;
 begin
-{$ENDIF}
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('var LongBool as SmallInt', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RI(SmallInt(a)); a := False; RI(SmallInt(a));' + #10 + 'end.', '-1,0');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('const0 LongBool as SmallInt', 'begin' + #10 + 'RI(SmallInt(LongBool(True)));' + #10 + 'end.', '-1');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('var LongBool as Cardinal', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RI(Cardinal(a)); a := False; RI(Cardinal(a));' + #10 + 'end.', '4294967295,0');
@@ -2314,11 +2222,9 @@ begin
   T('var LongBool as ByteBool', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RB(ByteBool(a)); a := False; RB(ByteBool(a));' + #10 + 'end.', 'T,F');
   T('const0 LongBool as ByteBool', 'begin' + #10 + 'RB(ByteBool(LongBool(True)));' + #10 + 'end.', 'T');
   T('var LongBool as WordBool', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RB(WordBool(a)); a := False; RB(WordBool(a));' + #10 + 'end.', 'T,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_62;
 begin
-{$ENDIF}
   T('const0 LongBool as WordBool', 'begin' + #10 + 'RB(WordBool(LongBool(True)));' + #10 + 'end.', 'T');
   T('var LongBool as LongBool', 'var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RB(LongBool(a)); a := False; RB(LongBool(a));' + #10 + 'end.', 'T,F');
   T('const0 LongBool as LongBool', 'begin' + #10 + 'RB(LongBool(LongBool(True)));' + #10 + 'end.', 'T');
@@ -2347,11 +2253,9 @@ begin
     'a := True; RV(Variant(a)); a := False; RV(Variant(a));' + #10 + 'end.', 'T,F');
   T('const0 LongBool as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(LongBool(True)));' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_63;
 begin
-{$ENDIF}
   T('var LongBool as TE', 'type TE = (e0, e1, e2); var a: LongBool;' + #10 + 'begin' + #10 + 'a := True; RI(Ord(TE(a))); a := False; RI(Ord(TE(a)));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 LongBool as TE', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(Ord(TE(LongBool(True))));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('var Char as Byte', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Byte(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
@@ -2405,11 +2309,9 @@ begin
   T('var Char as WordBool', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RB(WordBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 Char as WordBool', 'begin' + #10 + 'RB(WordBool(Char(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
   T('lit ''A'' as WordBool', 'begin' + #10 + 'RB(WordBool(''A''));' + #10 + 'end.', '#C:ecTypeMismatch@2:16');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_65;
 begin
-{$ENDIF}
   T('var Char as LongBool', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RB(LongBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 Char as LongBool', 'begin' + #10 + 'RB(LongBool(Char(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
   T('lit ''A'' as LongBool', 'begin' + #10 + 'RB(LongBool(''A''));' + #10 + 'end.', '#C:ecTypeMismatch@2:16');
@@ -2439,11 +2341,9 @@ begin
   T('const0 Char as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(Char(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('lit ''A'' as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(''A''));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
   T('var Char as PChar', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RS(PChar(a));' + #10 + 'end.', 'A');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_66;
 begin
-{$ENDIF}
   T('const0 Char as PChar', 'begin' + #10 + 'RS(PChar(Char(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:20');
   T('lit ''A'' as PChar', 'begin' + #10 + 'RS(PChar(''A''));' + #10 + 'end.', '#C:ecTypeMismatch@2:14');
   T('var Char as PAnsiChar', 'var a: Char;' + #10 + 'begin' + #10 + 'a := ''A''; RA(PAnsiChar(a));' + #10 + 'end.', 'a:A');
@@ -2472,11 +2372,9 @@ begin
   T('var AnsiChar as Cardinal', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Cardinal(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 AnsiChar as Cardinal', 'begin' + #10 + 'RI(Cardinal(AnsiChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('var AnsiChar as Integer', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Integer(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_67;
 begin
-{$ENDIF}
   T('const0 AnsiChar as Integer', 'begin' + #10 + 'RI(Integer(AnsiChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('var AnsiChar as Int64', 'var a: AnsiChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Int64(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('const0 AnsiChar as Int64', 'begin' + #10 + 'RI(Int64(AnsiChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:23');
@@ -2538,11 +2436,9 @@ begin
   T('var WideChar as Byte', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Byte(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('const0 WideChar as Byte', 'begin' + #10 + 'RI(Byte(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
   T('var WideChar as ShortInt', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(ShortInt(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_69;
 begin
-{$ENDIF}
   T('const0 WideChar as ShortInt', 'begin' + #10 + 'RI(ShortInt(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('var WideChar as Word', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RI(Word(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('const0 WideChar as Word', 'begin' + #10 + 'RI(Word(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:22');
@@ -2568,11 +2464,9 @@ begin
   T('const0 WideChar as Currency', 'begin' + #10 + 'RF(Currency(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('var WideChar as Boolean', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RB(Boolean(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 WideChar as Boolean', 'begin' + #10 + 'RB(Boolean(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_70;
 begin
-{$ENDIF}
   T('var WideChar as ByteBool', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RB(ByteBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 WideChar as ByteBool', 'begin' + #10 + 'RB(ByteBool(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('var WideChar as WordBool', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RB(WordBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
@@ -2600,11 +2494,9 @@ begin
   T('var WideChar as PAnsiChar', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RA(PAnsiChar(a));' + #10 + 'end.', 'a:A');
   T('const0 WideChar as PAnsiChar', 'begin' + #10 + 'RA(PAnsiChar(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('var WideChar as PWideChar', 'var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RW(PWideChar(a));' + #10 + 'end.', 'w:A');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_71;
 begin
-{$ENDIF}
   T('const0 WideChar as PWideChar', 'begin' + #10 + 'RW(PWideChar(WideChar(''A'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('var WideChar as Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: WideChar;' + #10 + 'begin' + #10 + 'a := ''A''; RV(Variant(a));' + #10 + 'end.', 'A');
@@ -2660,11 +2552,9 @@ begin
   T('var string as ByteBool', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(ByteBool(a)); a := ''12''; RB(ByteBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 string as ByteBool', 'begin' + #10 + 'RB(ByteBool(string(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('lit ''Ab'' as ByteBool', 'begin' + #10 + 'RB(ByteBool(''Ab''));' + #10 + 'end.', '#C:ecTypeMismatch@2:17');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_73;
 begin
-{$ENDIF}
   T('var string as WordBool', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(WordBool(a)); a := ''12''; RB(WordBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 string as WordBool', 'begin' + #10 + 'RB(WordBool(string(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('lit ''Ab'' as WordBool', 'begin' + #10 + 'RB(WordBool(''Ab''));' + #10 + 'end.', '#C:ecTypeMismatch@2:17');
@@ -2690,11 +2580,9 @@ begin
   T('const0 string as WideString', 'begin' + #10 + 'RW(WideString(string(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
   T('lit ''Ab'' as WideString', 'begin' + #10 + 'RW(WideString(''Ab''));' + #10 + 'end.', '#C:ecTypeMismatch@2:20');
   T('var string as UnicodeString', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(UnicodeString(a)); a := ''12''; RS(UnicodeString(a));' + #10 + 'end.', 'Ab,12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_74;
 begin
-{$ENDIF}
   T('const0 string as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(string(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('lit ''Ab'' as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(''Ab''));' + #10 + 'end.', '#C:ecTypeMismatch@2:23');
   T('var string as PChar', 'var a: string;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(PChar(a)); a := ''12''; RS(PChar(a));' + #10 + 'end.', 'Ab,12');
@@ -2724,11 +2612,9 @@ begin
   T('const0 AnsiString as Word', 'begin' + #10 + 'RI(Word(AnsiString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('var AnsiString as SmallInt', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(SmallInt(a)); a := ''12''; RI(SmallInt(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 AnsiString as SmallInt', 'begin' + #10 + 'RI(SmallInt(AnsiString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_75;
 begin
-{$ENDIF}
   T('var AnsiString as Cardinal', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Cardinal(a)); a := ''12''; RI(Cardinal(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 AnsiString as Cardinal', 'begin' + #10 + 'RI(Cardinal(AnsiString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('var AnsiString as Integer', 'var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Integer(a)); a := ''12''; RI(Integer(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
@@ -2785,11 +2671,9 @@ begin
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; ' + #10 + 'begin' + #10 + 'RV(Variant(AnsiString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
   T('var AnsiString as TE', 'type TE = (e0, e1, e2); var a: AnsiString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Ord(TE(a))); a := ''12''; RI(Ord(TE(a)));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 AnsiString as TE', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(Ord(TE(AnsiString(''Ab''))));' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_77;
 begin
-{$ENDIF}
   T('var WideString as Byte', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Byte(a)); a := ''12''; RI(Byte(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
   T('const0 WideString as Byte', 'begin' + #10 + 'RI(Byte(WideString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('var WideString as ShortInt', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(ShortInt(a)); a := ''12''; RI(ShortInt(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
@@ -2815,11 +2699,9 @@ begin
   T('var WideString as Extended', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(Extended(a)); a := ''12''; RF(Extended(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 WideString as Extended', 'begin' + #10 + 'RF(Extended(WideString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('var WideString as Currency', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(Currency(a)); a := ''12''; RF(Currency(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_78;
 begin
-{$ENDIF}
   T('const0 WideString as Currency', 'begin' + #10 + 'RF(Currency(WideString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('var WideString as Boolean', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(Boolean(a)); a := ''12''; RB(Boolean(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 WideString as Boolean', 'begin' + #10 + 'RB(Boolean(WideString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
@@ -2845,11 +2727,9 @@ begin
   T('const0 WideString as UnicodeString', 'begin' + #10 + 'RS(UnicodeString(WideString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('var WideString as PChar', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(PChar(a)); a := ''12''; RS(PChar(a));' + #10 + 'end.', 'Ab,12');
   T('const0 WideString as PChar', 'begin' + #10 + 'RS(PChar(WideString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_79;
 begin
-{$ENDIF}
   T('var WideString as PAnsiChar', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RA(PAnsiChar(a)); a := ''12''; RA(PAnsiChar(a));' + #10 + 'end.', 'a:Ab,a:12');
   T('const0 WideString as PAnsiChar', 'begin' + #10 + 'RA(PAnsiChar(WideString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
   T('var WideString as PWideChar', 'var a: WideString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RW(PWideChar(a)); a := ''12''; RW(PWideChar(a));' + #10 + 'end.', 'w:Ab,w:12');
@@ -2910,11 +2790,9 @@ begin
   T('const0 UnicodeString as WideChar', 'begin' + #10 + 'RI(Ord(WideChar(UnicodeString(''Ab''))));' + #10 + 'end.', '#C:ecTypeMismatch@2:36');
   T('var UnicodeString as string', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(string(a)); a := ''12''; RS(string(a));' + #10 + 'end.', 'Ab,12');
   T('const0 UnicodeString as string', 'begin' + #10 + 'RS(string(UnicodeString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:30');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_81;
 begin
-{$ENDIF}
   T('var UnicodeString as AnsiString', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RA(AnsiString(a)); a := ''12''; RA(AnsiString(a));' + #10 + 'end.', 'a:Ab,a:12');
   T('const0 UnicodeString as AnsiString', 'begin' + #10 + 'RA(AnsiString(UnicodeString(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:34');
   T('var UnicodeString as WideString', 'var a: UnicodeString;' + #10 + 'begin' + #10 + 'a := ''Ab''; RW(WideString(a)); a := ''12''; RW(WideString(a));' + #10 + 'end.', 'w:Ab,w:12');
@@ -2943,11 +2821,9 @@ begin
   T('var PChar as SmallInt', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(SmallInt(a)); a := ''12''; RI(SmallInt(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 PChar as SmallInt', 'begin' + #10 + 'RI(SmallInt(PChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('var PChar as Cardinal', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Cardinal(a)); a := ''12''; RI(Cardinal(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_82;
 begin
-{$ENDIF}
   T('const0 PChar as Cardinal', 'begin' + #10 + 'RI(Cardinal(PChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('var PChar as Integer', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Integer(a)); a := ''12''; RI(Integer(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 PChar as Integer', 'begin' + #10 + 'RI(Integer(PChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:23');
@@ -2973,11 +2849,9 @@ begin
   T('const0 PChar as WordBool', 'begin' + #10 + 'RB(WordBool(PChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('var PChar as LongBool', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(LongBool(a)); a := ''12''; RB(LongBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 PChar as LongBool', 'begin' + #10 + 'RB(LongBool(PChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_83;
 begin
-{$ENDIF}
   T('var PChar as Char', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Ord(Char(a))); a := ''12''; RI(Ord(Char(a)));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 PChar as Char', 'begin' + #10 + 'RI(Ord(Char(PChar(''Ab''))));' + #10 + 'end.', '#C:ecTypeMismatch@2:24');
   T('var PChar as AnsiChar', 'var a: PChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(Ord(AnsiChar(a))); a := ''12''; RI(Ord(AnsiChar(a)));' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -3034,11 +2908,9 @@ begin
   T('const0 PAnsiChar as Extended', 'begin' + #10 + 'RF(Extended(PAnsiChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
   T('var PAnsiChar as Currency', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(Currency(a)); a := ''12''; RF(Currency(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('const0 PAnsiChar as Currency', 'begin' + #10 + 'RF(Currency(PAnsiChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:28');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_85;
 begin
-{$ENDIF}
   T('var PAnsiChar as Boolean', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(Boolean(a)); a := ''12''; RB(Boolean(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:24');
   T('const0 PAnsiChar as Boolean', 'begin' + #10 + 'RB(Boolean(PAnsiChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:27');
   T('var PAnsiChar as ByteBool', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RB(ByteBool(a)); a := ''12''; RB(ByteBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
@@ -3064,11 +2936,9 @@ begin
   T('var PAnsiChar as PChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RS(PChar(a)); a := ''12''; RS(PChar(a));' + #10 + 'end.', 'Ab,12');
   T('const0 PAnsiChar as PChar', 'begin' + #10 + 'RS(PChar(PAnsiChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:25');
   T('var PAnsiChar as PAnsiChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RA(PAnsiChar(a)); a := ''12''; RA(PAnsiChar(a));' + #10 + 'end.', 'a:Ab,a:12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_86;
 begin
-{$ENDIF}
   T('const0 PAnsiChar as PAnsiChar', 'begin' + #10 + 'RA(PAnsiChar(PAnsiChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
   T('var PAnsiChar as PWideChar', 'var a: PAnsiChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RW(PWideChar(a)); a := ''12''; RW(PWideChar(a));' + #10 + 'end.', 'w:Ab,w:12');
   T('const0 PAnsiChar as PWideChar', 'begin' + #10 + 'RW(PWideChar(PAnsiChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
@@ -3097,11 +2967,9 @@ begin
   T('const0 PWideChar as UInt64', 'begin' + #10 + 'RU(UInt64(PWideChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('var PWideChar as NativeInt', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RI(NativeInt(a)); a := ''12''; RI(NativeInt(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
   T('const0 PWideChar as NativeInt', 'begin' + #10 + 'RI(NativeInt(PWideChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:29');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_87;
 begin
-{$ENDIF}
   T('var PWideChar as Single', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(Single(a)); a := ''12''; RF(Single(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 PWideChar as Single', 'begin' + #10 + 'RF(Single(PWideChar(''Ab'')));' + #10 + 'end.', '#C:ecTypeMismatch@2:26');
   T('var PWideChar as Double', 'var a: PWideChar;' + #10 + 'begin' + #10 + 'a := ''Ab''; RF(Double(a)); a := ''12''; RF(Double(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
@@ -3158,11 +3026,9 @@ begin
   T('var Variant as UInt64', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RU(UInt64(a)); a := ''12''; RU(UInt64(a));' + #10 + 'end.', '65,12');
   T('var Variant as NativeInt', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RI(NativeInt(a)); a := ''12''; RI(NativeInt(a));' + #10 + 'end.', '65,12');
   T('var Variant as Single', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(Single(a)); a := ''12''; RF(Single(a));' + #10 + 'end.', '65,12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_89;
 begin
-{$ENDIF}
   T('var Variant as Double', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(Double(a)); a := ''12''; RF(Double(a));' + #10 + 'end.', '65,12');
   T('var Variant as Extended', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(Extended(a)); a := ''12''; RF(Extended(a));' + #10 + 'end.', '65,12');
   T('var Variant as Currency', 'var a: Variant;' + #10 + 'begin' + #10 + 'a := 65; RF(Currency(a)); a := ''12''; RF(Currency(a));' + #10 + 'end.', '65,12');
@@ -3190,11 +3056,9 @@ begin
   T('const0 TE as ShortInt', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(ShortInt(TE(e1)));' + #10 + 'end.', '1');
   T('var TE as Word', 'type TE = (e0, e1, e2); var a: TE;' + #10 + 'begin' + #10 + 'a := e1; RI(Word(a)); a := e2; RI(Word(a));' + #10 + 'end.', '1,2');
   T('const0 TE as Word', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(Word(TE(e1)));' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_90;
 begin
-{$ENDIF}
   T('var TE as SmallInt', 'type TE = (e0, e1, e2); var a: TE;' + #10 + 'begin' + #10 + 'a := e1; RI(SmallInt(a)); a := e2; RI(SmallInt(a));' + #10 + 'end.', '1,2');
   T('const0 TE as SmallInt', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RI(SmallInt(TE(e1)));' + #10 + 'end.', '1');
   T('var TE as Cardinal', 'type TE = (e0, e1, e2); var a: TE;' + #10 + 'begin' + #10 + 'a := e1; RI(Cardinal(a)); a := e2; RI(Cardinal(a));' + #10 + 'end.', '1,2');
@@ -3220,11 +3084,9 @@ begin
   T('var TE as ByteBool', 'type TE = (e0, e1, e2); var a: TE;' + #10 + 'begin' + #10 + 'a := e1; RB(ByteBool(a)); a := e2; RB(ByteBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 TE as ByteBool', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RB(ByteBool(TE(e1)));' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('var TE as WordBool', 'type TE = (e0, e1, e2); var a: TE;' + #10 + 'begin' + #10 + 'a := e1; RB(WordBool(a)); a := e2; RB(WordBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_91;
 begin
-{$ENDIF}
   T('const0 TE as WordBool', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RB(WordBool(TE(e1)));' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
   T('var TE as LongBool', 'type TE = (e0, e1, e2); var a: TE;' + #10 + 'begin' + #10 + 'a := e1; RB(LongBool(a)); a := e2; RB(LongBool(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:23');
   T('const0 TE as LongBool', 'type TE = (e0, e1, e2); ' + #10 + 'begin' + #10 + 'RB(LongBool(TE(e1)));' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
@@ -3283,11 +3145,9 @@ begin
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('WordBool normalised', 'var b: WordBool;' + #10 + 'begin' + #10 + 'b := WordBool(256); RB(b); RI(Ord(b)); RI(Word(b));' + #10 + 'end.', 'T,65535,65535');
   K('QUIRK: the True of a ByteBool, WordBool or LongBool is 1 here, all bits in Delphi'); T('LongBool normalised', 'var b: LongBool;' + #10 + 'begin' + #10 + 'b := LongBool(65536); RB(b); RI(Ord(b)); RI(Integer(b));' + #10 + 'end.', 'T,-1,-1');
   T('in Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 3; RB(a in [1, 3]); RB(a in [1, 2]); RB(a in [0..5]); RB(a in [4..5]); RB(not (a in [3]));' + #10 + 'end.', 'T,F,T,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_93;
 begin
-{$ENDIF}
   T('in Byte past', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 100; RB(a in [99..101]); RB(a in [0, 255]);' + #10 + 'end.', 'T,F');
   T('in Byte var set', 'var a: Byte; s: set of Byte;' + #10 + 'begin' + #10 + 'a := 3; s := [1, 3]; RB(a in s); s := []; RB(a in s);' + #10 + 'end.', 'T,F');
   T('in ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 3; RB(a in [1, 3]); RB(a in [1, 2]); RB(a in [0..5]); RB(a in [4..5]); RB(not (a in [3]));' + #10 + 'end.', 'T,F,T,F,F');
@@ -3313,11 +3173,9 @@ begin
   T('in UInt64 var set', 'var a: UInt64; s: set of Byte;' + #10 + 'begin' + #10 + 'a := 3; s := [1, 3]; RB(a in s); s := []; RB(a in s);' + #10 + 'end.', 'T,F');
   T('in NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 3; RB(a in [1, 3]); RB(a in [1, 2]); RB(a in [0..5]); RB(a in [4..5]); RB(not (a in [3]));' + #10 + 'end.', 'T,F,T,F,F');
   T('in NativeInt past', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 100; RB(a in [99..101]); RB(a in [0, 255]);' + #10 + 'end.', 'T,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_94;
 begin
-{$ENDIF}
   T('in NativeInt var set', 'var a: NativeInt; s: set of Byte;' + #10 + 'begin' + #10 + 'a := 3; s := [1, 3]; RB(a in s); s := []; RB(a in s);' + #10 + 'end.', 'T,F');
   T('in enum', 'type TE = (e0, e1, e2); var x: TE;' + #10 + 'begin' + #10 + 'x := e1; RB(x in [e0, e1]); RB(x in [e2]); RB(x in [e0..e1]);' + #10 + 'end.', 'T,F,T');
   T('in enum var', 'type TE = (e0, e1, e2); TS = set of TE; var x: TE; s: TS;' + #10 + 'begin' + #10 + 'x := e1; s := [e1]; RB(x in s); RB(e0 in s); s := s + [e0]; RB(e0 in s);' + #10 + 'end.', 'T,F,T');
@@ -3348,11 +3206,9 @@ begin
   T('set enum small self', 'type TE = (e0, e1, e2); TS = set of TE; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [e0, e1]; a := a + a; RB(e1 in a); a := a - a; RB(e1 in a); a := [e0, e1]; a := a * a; RB(e1 in a);' + #10 +
     'end.', 'T,F,T');
   T('set enum small var elem', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; e: TE;' + #10 + 'begin' + #10 + 'e := e1; a := [e]; RB(e1 in a); RB(e in a);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_95;
 begin
-{$ENDIF}
   T('set enum small param', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; procedure P(var s: TS); begin RB(e1 in s); s := s - [e1]; end;' + #10 + 'begin' + #10 + 'a := [e0, e1]; P(a); RB(e1 in a);' + #10 + 'end.', 'T,F');
   T('set enum small const param', 'type TE = (e0, e1, e2); TS = set of TE; var a: TS; procedure P(const s: TS); begin RB(e1 in s); end;' + #10 + 'begin' + #10 + 'a := [e0, e1]; P(a);' + #10 + 'end.', 'T');
   T('set enum small field', 'type TE = (e0, e1, e2); TS = set of TE; type TR = record s: TS; end; var r: TR;' + #10 + 'begin' + #10 + 'r.s := [e0, e1]; RB(e1 in r.s); r.s := r.s + [e1, e2]; RB(e2 in r.s);' + #10 + 'end.', 'T,T');
@@ -3433,11 +3289,9 @@ begin
     ' b34, b35, b36, b37, b38, b39); TS = set of TE; var d: array of TS;' + #10 + 'begin' + #10 + 'SetLength(d, 1); d[0] := [b00, b39]; RB(b39 in d[0]);' + #10 + 'end.', 'T');
   T('set enum 40 result', 'type TE = (b00, b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33,' +
     ' b34, b35, b36, b37, b38, b39); TS = set of TE; var a: TS; function F: TS; begin Result := [b00, b39]; end;' + #10 + 'begin' + #10 + 'a := F; RB(b39 in a); RB(b20 in F);' + #10 + 'end.', 'T,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_97;
 begin
-{$ENDIF}
   T('set enum 40 int op', 'type TE = (b00, b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33,' +
     ' b34, b35, b36, b37, b38, b39); TS = set of TE; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [b00, b39]; RB(a + 1 = a);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
   T('set enum 40 and', 'type TE = (b00, b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33,' +
@@ -3470,11 +3324,9 @@ begin
   T('set range times', 'type TS = set of 0..15; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [1, 15]; b := [15, 7]; c := a * b; RB(15 in c); RB(7 in c);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('set range compare', 'type TS = set of 0..15; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [1, 15]; b := [15, 7]; RB(a = b); RB(a <> b); RB(a <= b); RB(a >= b); b := a; RB(a = b); RB(a <> b); RB(a <= b); RB(a >= b);' +
     #10 + 'end.', '#C:ecIdentifierExpected@1:18');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_98;
 begin
-{$ENDIF}
   T('set range order', 'type TS = set of 0..15; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [1, 15]; b := [15, 7]; RB(a < b);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('set range order2', 'type TS = set of 0..15; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [1, 15]; b := [15, 7]; RB(a > b);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('set range const', 'type TS = set of 0..15; var a, b, c: TS;' + #10 + 'begin' + #10 + 'c := [1, 15] + [15, 7]; RB(15 in c); c := [1, 15] - [15, 7]; RB(15 in c); c := [1, 15] * [15, 7]; RB(15 in c);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
@@ -3505,11 +3357,9 @@ begin
     'RB([''a'', ''z''] = [''a'', ''z'']); RB([''a'', ''z''] <> [''z'', ''m'']); RB([''a'', ''z''] <= [''a'', ''z'']); RB([''a'', ''z''] >= [''z'', ''m'']);' + #10 + 'end.', '#C:ecTypeMismatch@3:87');
   T('set Char empty', 'type TS = set of AnsiChar; var a, b, c: TS;' + #10 + 'begin' + #10 +
     'a := []; RB(a = []); RB([] = a); RB(''z'' in a); a := a + [''z'']; RB(''z'' in a); a := a - [''z'']; RB(''z'' in a); RB(a <= [''z'']);' + #10 + 'end.', '#C:ecTypeMismatch@3:121');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_cast_99;
 begin
-{$ENDIF}
   T('set Char self', 'type TS = set of AnsiChar; var a, b, c: TS;' + #10 + 'begin' + #10 + 'a := [''a'', ''z'']; a := a + a; RB(''z'' in a); a := a - a; RB(''z'' in a); a := [''a'', ''z'']; a := a * a; RB(''z'' in a);' + #10 +
     'end.', 'T,F,T');
   T('set Char var elem', 'type TS = set of AnsiChar; var a: TS; e: AnsiChar;' + #10 + 'begin' + #10 + 'e := ''z''; a := [e]; RB(''z'' in a); RB(e in a);' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
@@ -3540,103 +3390,103 @@ end;
 procedure GenSec_ops_cast;
 begin
   GenSec_ops_cast_0;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_3;{$ENDIF}
+  GenSec_ops_cast_1;
+  GenSec_ops_cast_2;
+  GenSec_ops_cast_3;
   GenSec_ops_cast_4;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_7;{$ENDIF}
+  GenSec_ops_cast_5;
+  GenSec_ops_cast_6;
+  GenSec_ops_cast_7;
   GenSec_ops_cast_8;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_11;{$ENDIF}
+  GenSec_ops_cast_9;
+  GenSec_ops_cast_10;
+  GenSec_ops_cast_11;
   GenSec_ops_cast_12;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_15;{$ENDIF}
+  GenSec_ops_cast_13;
+  GenSec_ops_cast_14;
+  GenSec_ops_cast_15;
   GenSec_ops_cast_16;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_19;{$ENDIF}
+  GenSec_ops_cast_17;
+  GenSec_ops_cast_18;
+  GenSec_ops_cast_19;
   GenSec_ops_cast_20;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_23;{$ENDIF}
+  GenSec_ops_cast_21;
+  GenSec_ops_cast_22;
+  GenSec_ops_cast_23;
   GenSec_ops_cast_24;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_27;{$ENDIF}
+  GenSec_ops_cast_25;
+  GenSec_ops_cast_26;
+  GenSec_ops_cast_27;
   GenSec_ops_cast_28;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_31;{$ENDIF}
+  GenSec_ops_cast_29;
+  GenSec_ops_cast_30;
+  GenSec_ops_cast_31;
   GenSec_ops_cast_32;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_33;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_34;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_35;{$ENDIF}
+  GenSec_ops_cast_33;
+  GenSec_ops_cast_34;
+  GenSec_ops_cast_35;
   GenSec_ops_cast_36;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_37;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_38;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_39;{$ENDIF}
+  GenSec_ops_cast_37;
+  GenSec_ops_cast_38;
+  GenSec_ops_cast_39;
   GenSec_ops_cast_40;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_41;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_42;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_43;{$ENDIF}
+  GenSec_ops_cast_41;
+  GenSec_ops_cast_42;
+  GenSec_ops_cast_43;
   GenSec_ops_cast_44;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_45;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_46;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_47;{$ENDIF}
+  GenSec_ops_cast_45;
+  GenSec_ops_cast_46;
+  GenSec_ops_cast_47;
   GenSec_ops_cast_48;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_49;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_50;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_51;{$ENDIF}
+  GenSec_ops_cast_49;
+  GenSec_ops_cast_50;
+  GenSec_ops_cast_51;
   GenSec_ops_cast_52;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_53;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_54;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_55;{$ENDIF}
+  GenSec_ops_cast_53;
+  GenSec_ops_cast_54;
+  GenSec_ops_cast_55;
   GenSec_ops_cast_56;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_57;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_58;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_59;{$ENDIF}
+  GenSec_ops_cast_57;
+  GenSec_ops_cast_58;
+  GenSec_ops_cast_59;
   GenSec_ops_cast_60;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_61;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_62;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_63;{$ENDIF}
+  GenSec_ops_cast_61;
+  GenSec_ops_cast_62;
+  GenSec_ops_cast_63;
   GenSec_ops_cast_64;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_65;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_66;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_67;{$ENDIF}
+  GenSec_ops_cast_65;
+  GenSec_ops_cast_66;
+  GenSec_ops_cast_67;
   GenSec_ops_cast_68;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_69;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_70;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_71;{$ENDIF}
+  GenSec_ops_cast_69;
+  GenSec_ops_cast_70;
+  GenSec_ops_cast_71;
   GenSec_ops_cast_72;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_73;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_74;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_75;{$ENDIF}
+  GenSec_ops_cast_73;
+  GenSec_ops_cast_74;
+  GenSec_ops_cast_75;
   GenSec_ops_cast_76;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_77;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_78;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_79;{$ENDIF}
+  GenSec_ops_cast_77;
+  GenSec_ops_cast_78;
+  GenSec_ops_cast_79;
   GenSec_ops_cast_80;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_81;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_82;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_83;{$ENDIF}
+  GenSec_ops_cast_81;
+  GenSec_ops_cast_82;
+  GenSec_ops_cast_83;
   GenSec_ops_cast_84;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_85;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_86;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_87;{$ENDIF}
+  GenSec_ops_cast_85;
+  GenSec_ops_cast_86;
+  GenSec_ops_cast_87;
   GenSec_ops_cast_88;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_89;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_90;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_91;{$ENDIF}
+  GenSec_ops_cast_89;
+  GenSec_ops_cast_90;
+  GenSec_ops_cast_91;
   GenSec_ops_cast_92;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_93;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_94;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_95;{$ENDIF}
+  GenSec_ops_cast_93;
+  GenSec_ops_cast_94;
+  GenSec_ops_cast_95;
   GenSec_ops_cast_96;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_97;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_98;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_cast_99;{$ENDIF}
+  GenSec_ops_cast_97;
+  GenSec_ops_cast_98;
+  GenSec_ops_cast_99;
 end;

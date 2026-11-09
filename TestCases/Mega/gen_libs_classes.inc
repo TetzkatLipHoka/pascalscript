@@ -56,11 +56,9 @@ begin
     'try o := sl.Objects[5]; RN(''no exc''); except RN(''exc''); end;try sl.Objects[5] := nil; RN(''no exc''); except RN(''exc''); end;' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'T,T,exc,exc');
   T('TStrings.BeginUpdate', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl.BeginUpdate; sl.Add(''a''); sl.BeginUpdate; sl.EndUpdate; sl.EndUpdate; RI(sl.Count);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_classes_1;
 begin
-{$ENDIF}
   T('TStrings.Equals', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl2 := TStringList.Create; RB(sl.Equals(sl2)); sl.Add(''a''); RB(sl.Equals(sl2)); sl2.Add(''a''); RB(sl.Equals(sl2)); sl2[0] := ''A''; RB(sl.Equals(sl2)); sl2.Free;' + #10 + 'finally' + #10 +
     '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'T,F,T,F');
@@ -116,11 +114,9 @@ begin
     '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'T,0,F,1,F,2,F,0');
   T('TStringList.Sort', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'sl.Add(''c''); sl.Add(''a''); sl.Add(''b''); sl.Sort; RS(sl.CommaText); sl.Clear; sl.Sort; RI(sl.Count);' + #10 + 'finally' + #10 + '  sl.Free;' + #10 + 'end;' + #10 + 'end.', 'a\2Cb\2Cc,0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_classes_2;
 begin
-{$ENDIF}
   T('TStringList.CaseSensitive', 'var sl, sl2: TStringList; st: TStrings; i: Integer; s: string; o: TObject; p: PChar; ms: TMemoryStream;' + #10 + 'begin' + #10 + 'sl := TStringList.Create;' + #10 + 'try' + #10 +
     'RB(sl.CaseSensitive); sl.Add(''a''); RI(sl.IndexOf(''A'')); sl.CaseSensitive := True; RB(sl.CaseSensitive); RI(sl.IndexOf(''A'')); RI(sl.IndexOf(''a''));' + #10 + 'finally' + #10 + '  sl.Free;' + #10 +
     'end;' + #10 + 'end.', 'F,0,T,-1,0');
@@ -173,11 +169,9 @@ begin
     'try r := TResourceStream.CreateFromID(0, 32000, ''RCDATA''); RN(''no exc''); r.Free; except RN(''exc''); end;' + #10 + 'end.', 'exc,exc');
   T('TStream.Write', 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; a := ''abcdef''; RI(m.Write(a, 3)); RI(m.Position); RI(m.Size); RI(m.Write(a, 0)); RI(m.Size); m.Free;' + #10 + 'end.', '3,3,3,0,3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_classes_3;
 begin
-{$ENDIF}
   T('TStream.Read', 'var m: TMemoryStream; ss: TStringStream; s, r: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
     'm := TMemoryStream.Create; a := ''abcdef''; m.Write(a, 6); m.Position := 1; SetLength(a, 2); RI(m.Read(a, 2)); RA(a); RI(m.Position); m.Position := 5; SetLength(a, 4); RI(m.Read(a,' + ' 4)); m.Free;' +
     #10 + 'end.', '2,a:bc,3,1');
@@ -284,11 +278,9 @@ begin
   T('TComponent.DestroyComponents', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 +
     'c := TComponent.Create(nil); d := TComponent.Create(c); e := TComponent.Create(c); c.DestroyComponents; RI(c.ComponentCount); c.DestroyComponents; c.Free;' + #10 + 'end.', '0');
   T('TComponent.Owner', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); d := TComponent.Create(c); RB(d.Owner = c); RB(c.Owner = nil); c.Free;' + #10 + 'end.', 'T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_classes_5;
 begin
-{$ENDIF}
   T('TComponent.Assign refused', 'var c, d, e: TComponent; o: TObject; i: Integer;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); d := TComponent.Create(nil);' + #10 + 'try c.Assign(d); RN(''no exc''); except RN(''exc''); end;' +
     #10 + 'c.Free; d.Free;' + #10 + 'end.', 'exc');
   T('c.soFromBeginning', 'begin' + #10 + 'RI(soFromBeginning);' + #10 + 'end.', '0');
@@ -317,11 +309,9 @@ begin
   T('t.TDuplicates', 'var a: TDuplicates;' + #10 + 'begin' + #10 + 'a := dupIgnore; RI(Ord(a)); a := dupAccept; RI(Ord(a)); a := dupError; RI(Ord(a));' + #10 + 'end.', '0,1,2');
   T('t.TOperation', 'var a: TOperation;' + #10 + 'begin' + #10 + 'a := opInsert; RI(Ord(a)); a := opRemove; RI(Ord(a));' + #10 + 'end.', '0,1');
   T('t.THandle', 'var h: THandle;' + #10 + 'begin' + #10 + 'h := 7; RI(h);' + #10 + 'end.', '7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_classes_6;
 begin
-{$ENDIF}
   T('t.TRect', 'var r: TRect;' + #10 + 'begin' + #10 + 'r.Left := 1; r.Top := 2; r.Right := 3; r.Bottom := 4; RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);' + #10 + 'end.', '1,2,3,4');
   T('t.TComponentState', 'var s: TComponentState;' + #10 + 'begin' + #10 + 's := [csLoading, csUpdating]; RB(csLoading in s); RB(csReading in s); s := []; RB(csLoading in s);' + #10 + 'end.', 'T,F,F');
   T('t.TNotifyEvent', 'var e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RB(Sender = nil);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'e := @H; e(nil); e := nil; RB(e = nil);' + #10 +
@@ -335,10 +325,10 @@ end;
 procedure GenSec_libs_classes;
 begin
   GenSec_libs_classes_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_classes_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_classes_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_classes_3;{$ENDIF}
+  GenSec_libs_classes_1;
+  GenSec_libs_classes_2;
+  GenSec_libs_classes_3;
   GenSec_libs_classes_4;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_classes_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_classes_6;{$ENDIF}
+  GenSec_libs_classes_5;
+  GenSec_libs_classes_6;
 end;

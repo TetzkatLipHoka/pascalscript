@@ -206,11 +206,13 @@ function CaPA(const s: AnsiString): PAnsiChar;
 function CaPW(const s: WideString): PWideChar;
 { writes over all of that text: what kept a pointer to it instead of a copy shows }
 procedure CaScribble;
+{ the elements of an array of const as text: the kind of each, then its value }
+procedure CaShowVR(const a: array of const);
 
 implementation
 
 uses
-  MegaSink;
+  MegaSink, Variants;
 
 var
   GA, GB: TCaTiny;
@@ -266,6 +268,43 @@ begin
   Result := CaSlot(True);
   if s <> '' then
     Move(s[1], Result^, Length(s) * 2);
+end;
+
+function CaVR(const V: TVarRec): string;
+begin
+  case V.VType of
+    vtInteger: Result := 'i:' + IntToStr(V.VInteger);
+    vtBoolean: if V.VBoolean then Result := 'b:T' else Result := 'b:F';
+    vtChar: Result := 'c:' + IntToStr(Ord(V.VChar));
+    vtExtended: Result := 'e:' + StringReplace(FloatToStrF(V.VExtended^, ffGeneral, 15, 0), ',', '.', []);
+    vtString: Result := 'S:' + string(V.VString^);
+    vtPointer: if V.VPointer = nil then Result := 'P:nil' else Result := 'P:' + IntToStr(NativeInt(V.VPointer));
+    vtPChar: Result := 'p:' + string(AnsiString(V.VPChar));
+    vtObject: if V.VObject = nil then Result := 'o:nil' else Result := 'o:' + V.VObject.ClassName;
+    vtClass: Result := 'C:' + V.VClass.ClassName;
+    vtWideChar: Result := 'C:' + IntToStr(Ord(V.VWideChar));
+    vtPWideChar: Result := 'q:' + string(WideString(V.VPWideChar));
+    vtAnsiString: Result := 'a:' + string(AnsiString(V.VAnsiString));
+    vtCurrency: Result := 'y:' + StringReplace(FloatToStrF(V.VCurrency^, ffGeneral, 15, 0), ',', '.', []);
+    vtVariant: Result := 'v:' + VarToStr(V.VVariant^);
+    vtInterface: if V.VInterface = nil then Result := 'n:nil' else Result := 'n:set';
+    vtWideString: Result := 'w:' + string(WideString(V.VWideString));
+    vtInt64: Result := 'j:' + IntToStr(V.VInt64^);
+    {$IF Declared(vtUnicodeString)}
+    vtUnicodeString: Result := 'u:' + string(UnicodeString(V.VUnicodeString));
+    {$IFEND}
+  else
+    Result := '?' + IntToStr(V.VType);
+  end;
+end;
+
+procedure CaShowVR(const a: array of const);
+var
+  i: Integer;
+begin
+  RI(Integer(High(a)));
+  for i := 0 to High(a) do
+    RN(CaVR(a[i]));
 end;
 
 procedure CaScribble;

@@ -5,69 +5,7 @@
   parameter it received through MegaSink and writes known values to its var and out parameters and its result, which
   the script then reports: each parameter arrives recognizably, and none can make up for another. }
 
-{ the three call layers: Rtti.Invoke is the default from Delphi 10 Seattle on, the rest uses x86.inc and x64.inc }
-{$IFDEF FPC}
-  {$DEFINE CA_CLASSIC}
-  {$IFDEF CPUX64}
-    {$IFDEF MSWINDOWS}
-    {$DEFINE CA_NOHANDLER} { Free Pascal Win64 has no native stub for a script method: empty_methods_handler; Unix has x64sysvhandler.inc }
-    {$DEFINE CA_FPCW64} { Free Pascal Win64 loses the $unwind$ symbol of about the 8192nd routine: some tests stay out there }
-    {$ENDIF}
-    {$DEFINE CA_FPC64}
-  {$ELSE}
-    {$DEFINE CA_FPC32}
-  {$ENDIF}
-  {$IFNDEF MSWINDOWS}
-    {$DEFINE CA_FPCUNIX} { safecall takes no open array there }
-  {$ENDIF}
-{$ELSE}
-  {$IF CompilerVersion < 30}
-    {$DEFINE CA_CLASSIC}
-  {$IFEND}
-  {$IFDEF PS_USECLASSICINVOKE}
-    {$DEFINE CA_CLASSIC}
-  {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_CLASSIC}
-  {$DEFINE CA_RTTI}
-{$ENDIF}
-{$IFNDEF CA_NOHANDLER}
-  {$DEFINE CA_HANDLER}
-{$ENDIF}
-{ E2158 missing @FinalizeArray for a local static array of Variant }
-{$IFDEF VER150}{$DEFINE CA_NOVARSTATIC}{$ENDIF}
-{$IFDEF VER200}{$DEFINE CA_NOVARSTATIC}{$ENDIF}
-{$IFNDEF CPUX64}
-  {$IFDEF VER300}{$DEFINE CA_NOVARSTATIC}{$ENDIF}
-  {$IFDEF VER310}{$DEFINE CA_NOVARSTATIC}{$ENDIF}
-{$ENDIF}
-
-{ this configuration by name: what the matrix measured is looked up by it }
-{$IFDEF FPC}
-  {$IFDEF CPUX64}{$IFDEF MSWINDOWS}{$DEFINE CA_C_fpc64}{$ELSE}{$DEFINE CA_C_lx64}{$ENDIF}{$ELSE}{$DEFINE CA_C_fpc32}{$ENDIF}
-{$ENDIF}
-{$IFDEF VER150}{$DEFINE CA_C_D7}{$ENDIF}
-{$IFDEF VER200}{$DEFINE CA_C_D2009}{$ENDIF}
-{$IFDEF CPUX64}
-  {$IFDEF VER300}{$DEFINE CA_C_10_64}{$ENDIF}
-  {$IFDEF VER310}{$DEFINE CA_C_10_1_64}{$ENDIF}
-  {$IFDEF VER320}{$DEFINE CA_C_10_2_64}{$ENDIF}
-  {$IFDEF VER330}{$DEFINE CA_C_10_3_64}{$ENDIF}
-  {$IFDEF VER340}{$DEFINE CA_C_10_4_64}{$ENDIF}
-  {$IFDEF VER350}{$DEFINE CA_C_11_3_64}{$ENDIF}
-  {$IFDEF VER360}{$IFDEF CA_CLASSIC}{$DEFINE CA_C_12_3c_64}{$ELSE}{$DEFINE CA_C_12_3_64}{$ENDIF}{$ENDIF}
-  {$IFDEF VER370}{$DEFINE CA_C_13_2_64}{$ENDIF}
-{$ELSE}
-  {$IFDEF VER300}{$DEFINE CA_C_10_32}{$ENDIF}
-  {$IFDEF VER310}{$DEFINE CA_C_10_1_32}{$ENDIF}
-  {$IFDEF VER320}{$DEFINE CA_C_10_2_32}{$ENDIF}
-  {$IFDEF VER330}{$DEFINE CA_C_10_3_32}{$ENDIF}
-  {$IFDEF VER340}{$DEFINE CA_C_10_4_32}{$ENDIF}
-  {$IFDEF VER350}{$DEFINE CA_C_11_3_32}{$ENDIF}
-  {$IFDEF VER360}{$IFDEF CA_CLASSIC}{$DEFINE CA_C_12_3c_32}{$ELSE}{$DEFINE CA_C_12_3_32}{$ENDIF}{$ENDIF}
-  {$IFDEF VER370}{$DEFINE CA_C_13_2_32}{$ENDIF}
-{$ENDIF}
-
+{$I calls_defs.inc}
 {$I calls_known.inc}
 
 type
@@ -326,44 +264,6 @@ begin
   CaArm(Group, cfPub, Prop, nil, cdRegister);
   GLeakAllowed := 0;
   T(Name, Src, Want);
-end;
-
-{ the elements of an array of const as text: the kind of each, then its value }
-function CaVR(const V: TVarRec): string;
-begin
-  case V.VType of
-    vtInteger: Result := 'i:' + IntToStr(V.VInteger);
-    vtBoolean: if V.VBoolean then Result := 'b:T' else Result := 'b:F';
-    vtChar: Result := 'c:' + IntToStr(Ord(V.VChar));
-    vtExtended: Result := 'e:' + StringReplace(FloatToStrF(V.VExtended^, ffGeneral, 15, 0), ',', '.', []);
-    vtString: Result := 'S:' + string(V.VString^);
-    vtPointer: if V.VPointer = nil then Result := 'P:nil' else Result := 'P:' + IntToStr(NativeInt(V.VPointer));
-    vtPChar: Result := 'p:' + string(AnsiString(V.VPChar));
-    vtObject: if V.VObject = nil then Result := 'o:nil' else Result := 'o:' + V.VObject.ClassName;
-    vtClass: Result := 'C:' + V.VClass.ClassName;
-    vtWideChar: Result := 'C:' + IntToStr(Ord(V.VWideChar));
-    vtPWideChar: Result := 'q:' + string(WideString(V.VPWideChar));
-    vtAnsiString: Result := 'a:' + string(AnsiString(V.VAnsiString));
-    vtCurrency: Result := 'y:' + StringReplace(FloatToStrF(V.VCurrency^, ffGeneral, 15, 0), ',', '.', []);
-    vtVariant: Result := 'v:' + VarToStr(V.VVariant^);
-    vtInterface: if V.VInterface = nil then Result := 'n:nil' else Result := 'n:set';
-    vtWideString: Result := 'w:' + string(WideString(V.VWideString));
-    vtInt64: Result := 'j:' + IntToStr(V.VInt64^);
-    {$IF Declared(vtUnicodeString)}
-    vtUnicodeString: Result := 'u:' + string(UnicodeString(V.VUnicodeString));
-    {$IFEND}
-  else
-    Result := '?' + IntToStr(V.VType);
-  end;
-end;
-
-procedure CaShowVR(const a: array of const);
-var
-  i: Integer;
-begin
-  RI(Integer(High(a)));
-  for i := 0 to High(a) do
-    RN(CaVR(a[i]));
 end;
 
 { ------------------------------------------------------------------- what the matrix cannot express: one host class }

@@ -69,11 +69,9 @@ begin
     'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := RadToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '28.6478897565412,0,57.2957795130823,-85.9436692696235,143.239448782706,57295779.5130823,0.0572957795130823,-57.2957795130823');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_1;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
   T('f.RadToGrad(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -137,11 +135,9 @@ begin
     'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := CycleToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.14159265358979,0,6.28318530717959,-9.42477796076938,15.707963267949,6283185.30717959,0.00628318530717959,-6.28318530717959');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_2;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
   T('f.CycleToDeg(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := CycleToDeg(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -216,11 +212,9 @@ begin
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0.886818883970074,1,0.648054273663885,0.425096034942281,0.163071231929978,0,0.999999500000208,0.648054273663885'{$ELSE}'0.886818883970074,1,0.648054273663885,0.42509603494228,0.163071231929978,0,0.999999500000208,0.648054273663885'{$IFEND});
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_3;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
 {$IFNDEF LIBG_e312d8d4}
   T('f.CscH(Extended)', 'var p0: Extended; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
@@ -362,11 +356,9 @@ begin
     'SetLength(p0, 2); p0[0] := -5; p0[1] := 5;' + #10 + 'try res := MinIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := 2147483647; p0[1] := 1;' + #10 +
     'try res := MinIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 1); p0[0] := 7;' + #10 + 'try res := MinIntValue(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 +
     'end.', '1,exc,-5,1,7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_5;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
   T('f.Min(Integer,Integer)', 'var p0: Integer; p1: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1; p1 := -1;' + #10 + 'try res := Min(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
@@ -429,11 +421,9 @@ begin
     'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', '0.5,0,-1.5');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_6;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
   T('f.Max(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := Max(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -490,11 +480,9 @@ begin
     'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := IsNan(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,F,F');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_7;
 begin
-{$ENDIF}
   T('f.IsInfinite(Double)', 'var p0: Double; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2.5;' + #10 + 'try res := IsInfinite(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1000000;' + #10 +
@@ -602,11 +590,9 @@ begin
     'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := True; p1 := -9223372036854775807; p2 := -9223372036854775807;' + #10 +
     'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 4294967296; p2 := 4294967296;' + #10 + 'try res := IfThen(p0, p1, p2); RI(res); except RN(''exc''); end;' +
     #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,0,9223372036854775807,-9223372036854775807,4294967296');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_9;
 begin
-{$ENDIF}
   T('f.IfThen(Boolean,Double,Double)', 'var p0: Boolean; p1: Double; p2: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := True; p1 := 0.5; p2 := 0;' + #10 +
     'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := 0; p2 := 1;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := True; p1 := 1; p2 := -1.5;' + #10 + 'try res := IfThen(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := False; p1 := -1.5; p2 := 2.5;' + #10 +
@@ -648,11 +634,9 @@ begin
     'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -9223372036854775807; p1 := -9223372036854775807; p2 := -9223372036854775807;' + #10 +
     'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 4294967296; p1 := 4294967296; p2 := 4294967296;' + #10 +
     'try res := EnsureRange(p0, p1, p2); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,-1,0,9223372036854775807,-9223372036854775807,4294967296');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_10;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_1c984234}
   T('f.EnsureRange(Double,Double,Double)', 'var p0: Double; p1: Double; p2: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
     'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := EnsureRange(p0, p1, p2); RF(res); except RN(''exc''); end;' + #10 +
@@ -720,11 +704,9 @@ begin
     'p0 := -0.1; p1 := -50; p2 := -500; p3 := 0; p4 := ptEndOfPeriod;' + #10 + 'try res := NumberOfPeriods(p0, p1, p2, p3, p4); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-8.31038622252057,exc,exc');
 {$ENDIF}
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_11;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.NetPresentValue', 'var p0: Extended; p1: array of Double; p2: TPaymentTime; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 +
@@ -880,11 +862,9 @@ begin
     'try SinCos(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582561890373,0,1,0.997494986604054,0.0707372016677029,0.479425538604203,0.877582' +
     '561890373,0,1,0.479425538604203,0.877582561890373');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_13;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.Tan(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := Tan(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.546302497386932,0,-14.1014204025269');
@@ -959,11 +939,9 @@ begin
   T('f.RadToGrad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'31.8309879302978,0,-95.4929656982422'{$ELSE}'31.8309879302979,0,-95.4929656982422'{$ENDIF});
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_14;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.RadToGrad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := RadToGrad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -1037,11 +1015,9 @@ begin
   T('f.GradToRad(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '0.00785398203879595,0,-0.0235619451850653');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_15;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.GradToRad(Double)', 'var p0: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1;' + #10 + 'try res := GradToRad(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -1195,11 +1171,9 @@ begin
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := SecH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.886818883970074,1,0.648054273663885,0.425096034942281,0.163071231929978,0,0.999999500000208,0.648054273663885'{$ELSE}'0.886818883970074,1,0.648054273663885,0.42509603494228,0.163071231929978,0,0.999999500000208,0.648054273663885'{$ENDIF});
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_17;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.CscH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := CscH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1.91903483867645,INF,-0.469642460346222');
@@ -1281,11 +1255,9 @@ begin
     'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := ArcTanh(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', {$IFDEF CPUX64}'0.549306144334055,0,INF,NAN,NAN,NAN,0.00100000033333351,-INF'{$ELSE}'0.549306144334055,0,INF,NAN,NAN,NAN,0.00100000033333353,-INF'{$ENDIF});
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_18;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.ArcCotH(Single)', 'var p0: Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 + 'try res := ArcCotH(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'NAN,NAN,-0.804718971252441');
@@ -1357,11 +1329,9 @@ begin
     'p0 := 0; p1 := 0;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := -1.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', '1,NAN,NAN');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_19;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.LogN(Double,Double)', 'var p0: Double; p1: Double; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 1;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := -1.5;' + #10 + 'try res := LogN(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -1482,11 +1452,9 @@ begin
     'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001; SetLength(p1, 0);' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := -1; SetLength(p1, 2); p1[0] := -1; p1[1] := 1;' + #10 + 'try res := Poly(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '3.5,exc,0,7.5,0,3000002500001.5,exc,-2');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_21;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.Mean(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
     'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := Mean(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 2); p0[0] := -1; p0[1] := 1;' +
@@ -1552,11 +1520,9 @@ begin
     'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := SumOfSquares(p0); RF(res); except RN(''exc''); end;' +
     #10 + 'LibFmtOff;' + #10 + 'end.', '17.5,0,2,56.25,0');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_22;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.SumsAndSquares(array of Single,Extended,Extended)', 'var p0: array of Single; p1: Extended; p2: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3; p1 := 0.5; p2 := 0;' + #10 +
     'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0); p1 := 0; p2 := 1;' + #10 + 'try SumsAndSquares(p0, p1, p2); RF(p1); RF(p2); except RN(''exc''); end;' +
@@ -1609,11 +1575,9 @@ begin
     #10 + 'try res := Min(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'p0 := 18446744073709551615; p1 := 18446744073709551615;' + #10 + 'try res := Min(p0, p1); RU(res); except RN(''exc''); end;' +
     #10 + 'p0 := 4294967296; p1 := 4294967296;' + #10 + 'try res := Min(p0, p1); RU(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,18446744073709551615,4294967296');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_23;
 begin
-{$ENDIF}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
   T('f.MaxValue(array of Single)', 'var p0: array of Single; res: Single;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
     'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := MaxValue(p0); RF(res); except RN(''exc''); end;' + #10 +
@@ -1742,11 +1706,9 @@ begin
     'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 3); p0[0] := 0; p0[1] := 0; p0[2] := 0;' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' +
     #10 + 'LibFmtOff;' + #10 + 'end.', '0.388888888888889,exc,1,7.5,0');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_25;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.PopnVariance(array of Extended)', 'var p0: TLibFloats; res: Extended;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'SetLength(p0, 3); p0[0] := 1.5; p0[1] := 2.5; p0[2] := 3;' + #10 +
     'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 + 'SetLength(p0, 0);' + #10 + 'try res := PopnVariance(p0); RF(res); except RN(''exc''); end;' + #10 +
@@ -1815,11 +1777,9 @@ begin
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.001;' + #10 + 'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1;' + #10 +
     'try res := Sign(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1,0,1,-1,1,1,1,-1');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_26;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.CompareValue(UInt64,UInt64)', 'var p0: UInt64; p1: UInt64; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 0;' + #10 + 'try res := CompareValue(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 18446744073709551615; p1 := 18446744073709551615;' + #10 +
@@ -1884,11 +1844,9 @@ begin
     'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := -1.5; p1 := -1.5; p2 := -1.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_27;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   T('f.InRange(Extended,Extended,Extended)', 'var p0: Extended; p1: Extended; p2: Extended; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 0.5; p1 := 0; p2 := 1;' + #10 +
     'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 1; p2 := -1.5;' + #10 + 'try res := InRange(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
@@ -2037,11 +1995,9 @@ begin
     'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -32768; p1 := -32768;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', '5,0,-32768');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_29;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
   T('f.Max(Word,Word)', 'var p0: Word; p1: Word; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 5; p1 := 5;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1;' + #10 +
     'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try res := Max(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 65535; p1 := 65535;' + #10 +
@@ -2117,11 +2073,9 @@ begin
 {$IFDEF LIB_CV24}
   T('c.seAESNI', 'begin' + #10 + 'RI(seAESNI);' + #10 + 'end.', '128');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_math_30;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV24}
   T('c.sePCLMULQDQ', 'begin' + #10 + 'RI(sePCLMULQDQ);' + #10 + 'end.', '256');
 {$ENDIF}
@@ -2133,34 +2087,34 @@ end;
 procedure GenSec_libs_math;
 begin
   GenSec_libs_math_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_3;{$ENDIF}
+  GenSec_libs_math_1;
+  GenSec_libs_math_2;
+  GenSec_libs_math_3;
   GenSec_libs_math_4;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_7;{$ENDIF}
+  GenSec_libs_math_5;
+  GenSec_libs_math_6;
+  GenSec_libs_math_7;
   GenSec_libs_math_8;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_11;{$ENDIF}
+  GenSec_libs_math_9;
+  GenSec_libs_math_10;
+  GenSec_libs_math_11;
   GenSec_libs_math_12;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_15;{$ENDIF}
+  GenSec_libs_math_13;
+  GenSec_libs_math_14;
+  GenSec_libs_math_15;
   GenSec_libs_math_16;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_19;{$ENDIF}
+  GenSec_libs_math_17;
+  GenSec_libs_math_18;
+  GenSec_libs_math_19;
   GenSec_libs_math_20;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_23;{$ENDIF}
+  GenSec_libs_math_21;
+  GenSec_libs_math_22;
+  GenSec_libs_math_23;
   GenSec_libs_math_24;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_27;{$ENDIF}
+  GenSec_libs_math_25;
+  GenSec_libs_math_26;
+  GenSec_libs_math_27;
   GenSec_libs_math_28;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_math_30;{$ENDIF}
+  GenSec_libs_math_29;
+  GenSec_libs_math_30;
 end;

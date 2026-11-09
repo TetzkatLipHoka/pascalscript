@@ -35,11 +35,9 @@ begin
     'begin' + #10 + 'x := 7; P(x); RI(x);' + #10 + 'end.', '60000');
   T('value SmallInt', 'var x: SmallInt;' + #10 + 'procedure P(y: SmallInt);' + #10 + 'begin' + #10 + '  RI(y);' + #10 + '  y := -30000;' + #10 + '  RI(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RI(x);' + #10 +
     'end.', '7,-30000,7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_1;
 begin
-{$ENDIF}
   T('var SmallInt', 'var x: SmallInt;' + #10 + 'procedure P(var y: SmallInt);' + #10 + 'begin' + #10 + '  RI(y);' + #10 + '  y := -30000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RI(x);' + #10 + 'end.', '7,-30000');
   T('out SmallInt', 'var x: SmallInt;' + #10 + 'procedure P(out y: SmallInt);' + #10 + 'begin' + #10 + '  y := -30000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(x); RI(x);' + #10 + 'end.', '-30000');
   T('const SmallInt', 'var x: SmallInt;' + #10 + 'procedure P(const y: SmallInt);' + #10 + 'begin' + #10 + '  RI(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); P(-30000);' + #10 + 'end.', '7,-30000');
@@ -74,11 +72,9 @@ begin
   T('value Integer', 'var x: Integer;' + #10 + 'procedure P(y: Integer);' + #10 + 'begin' + #10 + '  RI(y);' + #10 + '  y := -2000000000;' + #10 + '  RI(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RI(x);' +
     #10 + 'end.', '7,-2000000000,7');
   T('var Integer', 'var x: Integer;' + #10 + 'procedure P(var y: Integer);' + #10 + 'begin' + #10 + '  RI(y);' + #10 + '  y := -2000000000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RI(x);' + #10 + 'end.', '7,-2000000000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_2;
 begin
-{$ENDIF}
   T('out Integer', 'var x: Integer;' + #10 + 'procedure P(out y: Integer);' + #10 + 'begin' + #10 + '  y := -2000000000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(x); RI(x);' + #10 + 'end.', '-2000000000');
   T('const Integer', 'var x: Integer;' + #10 + 'procedure P(const y: Integer);' + #10 + 'begin' + #10 + '  RI(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); P(-2000000000);' + #10 + 'end.', '7,-2000000000');
   T('result Integer', 'var x: Integer;' + #10 + 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := -2000000000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := F; RI(x); RI(F);' + #10 + 'end.', '-2000000000,-2000000000');
@@ -126,11 +122,9 @@ begin
   T('out UInt64', 'var x: UInt64;' + #10 + 'procedure P(out y: UInt64);' + #10 + 'begin' + #10 + '  y := 18000000000000000000;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(x); RU(x);' + #10 + 'end.', '18000000000000000000');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_3;
 begin
-{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('const UInt64', 'var x: UInt64;' + #10 + 'procedure P(const y: UInt64);' + #10 + 'begin' + #10 + '  RU(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); P(18000000000000000000);' + #10 + 'end.', '7,18000000000000000000');
@@ -222,11 +216,9 @@ begin
   T('out Char', 'var x: Char;' + #10 + 'procedure P(out y: Char);' + #10 + 'begin' + #10 + '  y := ''b'';' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(x); RC(x);' + #10 + 'end.', 'c:b');
   T('const Char', 'var x: Char;' + #10 + 'procedure P(const y: Char);' + #10 + 'begin' + #10 + '  RC(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := ''a''; P(x); P(''b'');' + #10 + 'end.', 'c:a,c:b');
   T('result Char', 'var x: Char;' + #10 + 'function F: Char;' + #10 + 'begin' + #10 + '  Result := ''b'';' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := F; RC(x); RC(F);' + #10 + 'end.', 'c:b,c:b');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_5;
 begin
-{$ENDIF}
   T('local Char', 'procedure P;' + #10 + 'var' + #10 + '  x, y: Char;' + #10 + 'begin' + #10 + '  x := ''a'';' + #10 + '  y := x;' + #10 + '  x := ''b'';' + #10 + '  RC(x);' + #10 + '  RC(y);' + #10 + 'end;' + #10 +
     'begin' + #10 + 'P;' + #10 + 'end.', 'c:b,c:a');
   T('two of Char', 'procedure P(x, y: Char);' + #10 + 'begin' + #10 + '  RC(y);' + #10 + '  RC(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(''a'', ''b'');' + #10 + 'end.', 'c:b,c:a');
@@ -264,11 +256,9 @@ begin
   T('result string', 'var x: string;' + #10 + 'function F: string;' + #10 + 'begin' + #10 + '  Result := ''cd'';' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := F; RS(x); RS(F);' + #10 + 'end.', 'cd,cd');
   T('local string', 'procedure P;' + #10 + 'var' + #10 + '  x, y: string;' + #10 + 'begin' + #10 + '  x := ''ab'';' + #10 + '  y := x;' + #10 + '  x := ''cd'';' + #10 + '  RS(x);' + #10 + '  RS(y);' + #10 + 'end;' + #10 +
     'begin' + #10 + 'P;' + #10 + 'end.', 'cd,ab');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_6;
 begin
-{$ENDIF}
   T('two of string', 'procedure P(x, y: string);' + #10 + 'begin' + #10 + '  RS(y);' + #10 + '  RS(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(''ab'', ''cd'');' + #10 + 'end.', 'cd,ab');
   T('var through var string', 'var x: string;' + #10 + 'procedure Q(var z: string);' + #10 + 'begin' + #10 + '  z := ''cd'';' + #10 + 'end;' + #10 + 'procedure P(var y: string);' + #10 + 'begin' + #10 + '  Q(y);' + #10 + 'end;' + #10 +
     'begin' + #10 + 'x := ''ab''; P(x); RS(x);' + #10 + 'end.', 'cd');
@@ -306,11 +296,9 @@ begin
   T('local UnicodeString', 'procedure P;' + #10 + 'var' + #10 + '  x, y: UnicodeString;' + #10 + 'begin' + #10 + '  x := ''ab'';' + #10 + '  y := x;' + #10 + '  x := ''cd'';' + #10 + '  RS(x);' + #10 + '  RS(y);' + #10 + 'end;' +
     #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'cd,ab');
   T('two of UnicodeString', 'procedure P(x, y: UnicodeString);' + #10 + 'begin' + #10 + '  RS(y);' + #10 + '  RS(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(''ab'', ''cd'');' + #10 + 'end.', 'cd,ab');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_7;
 begin
-{$ENDIF}
   T('var through var UnicodeString', 'var x: UnicodeString;' + #10 + 'procedure Q(var z: UnicodeString);' + #10 + 'begin' + #10 + '  z := ''cd'';' + #10 + 'end;' + #10 + 'procedure P(var y: UnicodeString);' + #10 + 'begin' + #10 + '  Q(y);' +
     #10 + 'end;' + #10 + 'begin' + #10 + 'x := ''ab''; P(x); RS(x);' + #10 + 'end.', 'cd');
   T('value Variant', 'var x: Variant;' + #10 + 'procedure P(y: Variant);' + #10 + 'begin' + #10 + '  RS(y);' + #10 + '  y := ''x'';' + #10 + '  RS(y);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 7; P(x); RS(x);' + #10 +
@@ -423,11 +411,9 @@ begin
   T('out dynamic array', 'type TR = record a: Integer; s: string; end;' + #10 + '  TA = array of Integer;' + #10 + '  TF = array[0..2] of Integer;' + #10 + '  TM = array of array of Integer;' + #10 +
     '  TN = record r: TR; f: TF; d: TA; end;' + #10 + 'var r: TR; a: TA; f: TF; m: TM; n: TN;' + #10 + 'procedure P(out y: TA);' + #10 + 'begin' + #10 + '  SetLength(y, 5);' + #10 + '  y[0] := 3;' + #10 +
     'end;' + #10 + 'begin' + #10 + 'P(a); RI(a[0]); RI(Length(a));' + #10 + 'end.', '3,5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_9;
 begin
-{$ENDIF}
   T('const dynamic array', 'type TR = record a: Integer; s: string; end;' + #10 + '  TA = array of Integer;' + #10 + '  TF = array[0..2] of Integer;' + #10 + '  TM = array of array of Integer;' + #10 +
     '  TN = record r: TR; f: TF; d: TA; end;' + #10 + 'var r: TR; a: TA; f: TF; m: TM; n: TN;' + #10 + 'procedure P(const y: TA);' + #10 + 'begin' + #10 + '  RI(y[0]);' + #10 + '  RI(Length(y));' + #10 +
     'end;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 1; P(a);' + #10 + 'end.', '1,2');
@@ -485,11 +471,9 @@ begin
   T('integer to byte parameter', 'type TR = record a: Integer; s: string; end;' + #10 + '  TA = array of Integer;' + #10 + '  TF = array[0..2] of Integer;' + #10 + '  TM = array of array of Integer;' + #10 +
     '  TN = record r: TR; f: TF; d: TA; end;' + #10 + 'var r: TR; a: TA; f: TF; m: TM; n: TN;' + #10 + 'function G(x: Byte): Integer;' + #10 + 'begin' + #10 + '  Result := x;' + #10 + 'end;' + #10 + 'begin' +
     #10 + 'RI(G(257));' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_10;
 begin
-{$ENDIF}
   T('integer to double parameter', 'type TR = record a: Integer; s: string; end;' + #10 + '  TA = array of Integer;' + #10 + '  TF = array[0..2] of Integer;' + #10 + '  TM = array of array of Integer;' + #10 +
     '  TN = record r: TR; f: TF; d: TA; end;' + #10 + 'var r: TR; a: TA; f: TF; m: TM; n: TN;' + #10 + 'function G(x: Double): Double;' + #10 + 'begin' + #10 + '  Result := x / 4;' + #10 + 'end;' + #10 +
     'begin' + #10 + 'RF(G(2));' + #10 + 'end.', '0.5');
@@ -530,11 +514,9 @@ begin
   T('parameter shadows a variable', 'var x: Integer;' + #10 + 'procedure P(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + '  x := 3;' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1; P(2); RI(x);' + #10 + 'end.', '2,1');
   T('local shadows a variable', 'var x: Integer;' + #10 + 'procedure P;' + #10 + 'var' + #10 + '  x: Integer;' + #10 + 'begin' + #10 + '  x := 3;' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'begin' + #10 + 'x := 1; P; RI(x);' + #10 +
     'end.', '3,1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_11;
 begin
-{$ENDIF}
   T('parameter shadows a function', 'function G: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'procedure P(G: Integer);' + #10 + 'begin' + #10 + '  RI(G);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(3);' + #10 +
     'end.', '3');
   T('case differs', 'var x: Integer;' + #10 + 'function F(A: Integer): Integer;' + #10 + 'begin' + #10 + '  result := a + 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(f(1)); RI(F(1)); x := 2; RI(X);' + #10 + 'end.', '2,2,2');
@@ -607,11 +589,9 @@ begin
   T('procedure as a value', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(P);' + #10 + 'end.', '#C:ecTypeMismatch@5:6');
   T('procedure as an argument', 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(P));' + #10 + 'end.', '#C:ecTypeMismatch@9:9');
   T('procedure into a variable', 'var i: Integer;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'i := P;' + #10 + 'end.', '#C:ecTypeMismatch@6:7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_13;
 begin
-{$ENDIF}
   T('literal to var', 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(1);' + #10 + 'end.', '#C:ecVariableExpected@5:4');
   T('expression to var', 'var i: Integer;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'i := 1; P(i + 1);' + #10 + 'end.', '#C:ecVariableExpected@6:16');
   T('call to var', 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'procedure P(var x: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(F);' + #10 + 'end.', '#C:ecVariableExpected@9:4');
@@ -642,11 +622,9 @@ begin
   T('forward twice', 'procedure P; forward;' + #10 + 'procedure P; forward;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecBeginExpected@2:14');
   T('forward, body with another parameter', 'procedure P(a: Integer); forward;' + #10 + 'procedure P(a: Byte);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecForwardParameterMismatch@3:1');
   T('forward, body with another name', 'procedure P(a: Integer); forward;' + #10 + 'procedure P(b: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecForwardParameterMismatch@3:1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_14;
 begin
-{$ENDIF}
   T('forward, body with fewer', 'procedure P(a: Integer); forward;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecForwardParameterMismatch@3:1');
   T('forward, body with more', 'procedure P; forward;' + #10 + 'procedure P(a: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecForwardParameterMismatch@3:1');
   T('forward, body with another mode', 'procedure P(a: Integer); forward;' + #10 + 'procedure P(var a: Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecForwardParameterMismatch@3:1');
@@ -673,11 +651,9 @@ begin
   T('procedural parameter', 'type TP = procedure;' + #10 + 'procedure Q;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'procedure P(x: TP);' + #10 + 'begin' + #10 + '  x;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P(Q);' +
     #10 + 'end.', '#C:ecAssignmentExpected@8:4');
   T('inline set result', 'function F: set of Byte;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'F;' + #10 + 'end.', '?');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_15;
 begin
-{$ENDIF}
   T('statement after a function body', 'procedure P;' + #10 + 'begin' + #10 + 'end' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@4:1');
   T('body end with a period', 'procedure P;' + #10 + 'begin' + #10 + 'end.' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@3:4');
   T('a routine named as a host routine', 'procedure RI(v: Int64);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '');
@@ -774,11 +750,9 @@ begin
     '  RI(High(a));' + #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RF(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([]);' + #10 + 'end.', '0,-1,0');
   T('open array of Single, by value', 'var d: array of Single; s: array[0..1] of Single;' + #10 + 'procedure P(a: array of Single);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 + '  RI(High(a));' +
     #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RF(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([1.5, 2.5]);' + #10 + 'end.', '2,1,0,1.5,2.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_17;
 begin
-{$ENDIF}
   T('open array of Double, literal', 'var d: array of Double; s: array[0..1] of Double;' + #10 + 'procedure P(const a: array of Double);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 +
     '  RI(High(a));' + #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RF(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([1.5, 2.5]);' + #10 + 'end.', '2,1,0,1.5,2.5');
   T('open array of Double, dynamic', 'var d: array of Double; s: array[0..1] of Double;' + #10 + 'procedure P(const a: array of Double);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 +
@@ -829,11 +803,9 @@ begin
     #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RS(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([''a'', ''b'']);' + #10 + 'end.', '2,1,0,a,b');
   T('open array of AnsiString, literal', 'var d: array of AnsiString; s: array[0..1] of AnsiString;' + #10 + 'procedure P(const a: array of AnsiString);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 +
     '  RI(High(a));' + #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RA(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([''a'', ''b'']);' + #10 + 'end.', '2,1,0,a:a,a:b');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_18;
 begin
-{$ENDIF}
   T('open array of AnsiString, dynamic', 'var d: array of AnsiString; s: array[0..1] of AnsiString;' + #10 + 'procedure P(const a: array of AnsiString);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 +
     '  RI(High(a));' + #10 + '  RI(Low(a));' + #10 + '  for i := 0 to High(a) do' + #10 + '    RA(a[i]);' + #10 + 'end;' + #10 + 'begin' + #10 + 'SetLength(d, 2); P(d);' + #10 + 'end.', '2,1,0,a:,a:');
   T('open array of AnsiString, empty', 'var d: array of AnsiString; s: array[0..1] of AnsiString;' + #10 + 'procedure P(const a: array of AnsiString);' + #10 + 'var' + #10 + '  i: Integer;' + #10 + 'begin' + #10 + '  RI(Length(a));' + #10 +
@@ -873,11 +845,9 @@ begin
   T('array literal for a static array', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + 'a := [1, 2]; RI(a[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
   T('array literal for a string', 'var s: string;' + #10 + 'begin' + #10 + 's := [''a''];' + #10 + 'end.', '#C:ecTypeMismatch@3:11');
   T('array literal for a variant', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := [1, 2]; RI(1);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_19;
 begin
-{$ENDIF}
   T('array literal, wrong element', 'procedure P(const x: array of Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([''a'']);' + #10 + 'end.', '#C:ecTypeMismatch@5:9');
   T('array literal, no result element', 'procedure Q;' + #10 + 'begin' + #10 + 'end;' + #10 + 'procedure P(const x: array of Integer);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([Q]);' + #10 + 'end.', '#C:ecTypeMismatch@8:7');
   T('array of const, no result element', 'procedure Q;' + #10 + 'begin' + #10 + 'end;' + #10 + 'procedure P(const x: array of const);' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([Q]);' + #10 + 'end.', '#C:ecIdentifierExpected@4:31');
@@ -988,11 +958,9 @@ begin
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
     'type TQ = procedure;' + #10 + 'var q: TQ;' + #10 + 'procedure Hello;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'begin' + #10 + 'q := @Hello; q();' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_21;
 begin
-{$ENDIF}
   T('procedural function without parameters', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
@@ -1043,11 +1011,9 @@ begin
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
     'type TQ = procedure(v: Int64);' + #10 + 'var p: TQ;' + #10 + 'begin' + #10 + 'p := @RI;' + #10 + 'end.', '#C:ecUnknownIdentifier@24:7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_22;
 begin
-{$ENDIF}
   T('procedural address of a variable', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
@@ -1100,11 +1066,9 @@ begin
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
     'var v: TV;' + #10 + 'begin' + #10 + 'v := @Inc1; v(1);' + #10 + 'end.', '#C:ecVariableExpected@23:16');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_23;
 begin
-{$ENDIF}
   T('procedural dereference of a function result', 'type TP = procedure(x: Integer);' + #10 + '  TF = function(x: Integer): Integer;' + #10 + '  TV = procedure(var x: Integer);' + #10 + '  TS = function(const s: string): string;' + #10 +
     'procedure Show(x: Integer);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + 'end;' + #10 + 'function Twice(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x * 2;' + #10 + 'end;' + #10 +
     'procedure Inc1(var x: Integer);' + #10 + 'begin' + #10 + '  x := x + 1;' + #10 + 'end;' + #10 + 'function Dup(const s: string): string;' + #10 + 'begin' + #10 + '  Result := s + s;' + #10 + 'end;' + #10 +
@@ -1196,11 +1160,9 @@ begin
   T('overload: a var and a value parameter', 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + 'procedure P(var a: Integer); overload;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1);' +
     #10 + 'end.', '#C:ecDuplicateIdentifier@5:11');
   T('overload: of a variable name', 'var P: Integer;' + #10 + 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:11');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_rout_25;
 begin
-{$ENDIF}
   T('overload: alone', 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P(2);' + #10 + 'end.', 'I');
   K('by intent: @P of an overloaded routine is the overload that fits the procedural type, Delphi takes the first one'); T('overload: @P into a procedural type', 'type' + #10 + '  TQ = procedure(a: Integer);' + #10 + '  TR = procedure(a: string);' + #10 + 'var' + #10 + '  q: TQ;' + #10 + '  r: TR;' + #10 + 'procedure P(a: Integer); overload;' + #10 + 'begin' +
     #10 + '  RS(''I'');' + #10 + 'end;' + #10 + 'procedure P(a: string); overload;' + #10 + 'begin' + #10 + '  RS(''S'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'q := @P; q(1); r := @P; r(''a'');' +
@@ -1209,29 +1171,29 @@ end;
 procedure GenSec_lang_rout;
 begin
   GenSec_lang_rout_0;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_3;{$ENDIF}
+  GenSec_lang_rout_1;
+  GenSec_lang_rout_2;
+  GenSec_lang_rout_3;
   GenSec_lang_rout_4;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_7;{$ENDIF}
+  GenSec_lang_rout_5;
+  GenSec_lang_rout_6;
+  GenSec_lang_rout_7;
   GenSec_lang_rout_8;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_11;{$ENDIF}
+  GenSec_lang_rout_9;
+  GenSec_lang_rout_10;
+  GenSec_lang_rout_11;
   GenSec_lang_rout_12;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_15;{$ENDIF}
+  GenSec_lang_rout_13;
+  GenSec_lang_rout_14;
+  GenSec_lang_rout_15;
   GenSec_lang_rout_16;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_19;{$ENDIF}
+  GenSec_lang_rout_17;
+  GenSec_lang_rout_18;
+  GenSec_lang_rout_19;
   GenSec_lang_rout_20;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_23;{$ENDIF}
+  GenSec_lang_rout_21;
+  GenSec_lang_rout_22;
+  GenSec_lang_rout_23;
   GenSec_lang_rout_24;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_rout_25;{$ENDIF}
+  GenSec_lang_rout_25;
 end;
