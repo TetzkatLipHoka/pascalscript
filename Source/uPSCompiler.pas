@@ -141,6 +141,7 @@ type
     FOrgName: tbtString;
     FImportName: tbtString;
     FMethodItem: TObject;
+    FSelfType: TPSType;
     {$IFDEF PS_USESSUPPORT}
     FDeclareUnit: tbtString;
     {$ENDIF}
@@ -151,6 +152,10 @@ type
 
     { the method or constructor of a host class this routine calls, or nil }
     property MethodItem: TObject read FMethodItem write FMethodItem;
+
+    { a member of a value of this type, function TRect.Width: the routine takes the value as Self, by reference,
+      before its parameters; nil for any other routine }
+    property SelfType: TPSType read FSelfType write FSelfType;
 
     { the name the run time binds the routine by: Name, or for an overload
       after the first one Name$n, unless the host gives another (in upper case) }
@@ -1068,8 +1073,9 @@ type
     FScopedEnums: Boolean;
     FMinEnumSize: Byte;
     FInEnumValue: Boolean;
-    { |COMBINE|COUNT|: the members of the static ones registered, class function TPath.Combine }
-    FStaticNames: tbtString;
+    { |COMBINE|WIDTH|: the names of the members of types registered, class function TPath.Combine, function
+      TRect.Width }
+    FMemberNames: tbtString;
     FStrictPropertyRegistration: Boolean;
     FDebugOutput: tbtString;
     FOnExternalProc: TPSOnExternalProc;
@@ -1149,6 +1155,8 @@ type
     function FindBaseType(BaseType: TPSBaseType): TPSType;
 
     function IsIntBoolType(aType: TPSType): Boolean;
+    procedure AddMemberProperty(const TypeName, PropertyName, PropertyType: tbtString; PropAC: TPSPropType;
+      aStatic: Boolean);
     function GetTypeCopyLink(p: TPSType): TPSType;
 
     function at2ut(p: TPSType): TPSType;
@@ -1311,6 +1319,12 @@ type
       RegisterDelphiFunction. A static method is declared with AddDelphiFunction:
       'class function TPath.Combine(const A, B: string): string; static', the routine TPATH.COMBINE }
     procedure AddClassProperty(const TypeName, PropertyName, PropertyType: tbtString; PropAC: TPSPropType);
+    { a property of a value of a type, a record's or a helper's (r.Width, s.Length), declared as the class
+      property is: read through TYPENAME.PROPERTYNAME, written through TYPENAME.PROPERTYNAME@, both taking the
+      value as Self, by reference, before their parameters. A method is declared with AddDelphiFunction:
+      'function TRect.Width: Integer', 'function string.Trim: string', the routine TRECT.WIDTH of
+      (var Self: TRect): Integer; the type must be registered, an alias stands for its original }
+    procedure AddTypeProperty(const TypeName, PropertyName, PropertyType: tbtString; PropAC: TPSPropType);
 
     function AddType(const Name: tbtString; const BaseType: TPSBaseType): TPSType; overload;
 
@@ -1992,6 +2006,7 @@ type
 
   TPMFuncType = (mftProc
   , mftConstructor
+  , mftStatic { class function TPath.Combine(...); static, a host's declaration }
   );
 
 
@@ -2456,13 +2471,9 @@ begin
   end; {if}
   OrgName := Parser.OriginalToken;
   Parser.Next;
-  if lClass then
+  { a member of a type, a host's declaration only: function TRect.Width takes the value as Self }
+  if (Parser.CurrTokenId = CSTI_Period) and (CustomParser = nil) and (FClassName = '') then
   begin
-    if Parser.CurrTokenId <> CSTI_Period then
-    begin
-      Parser.Free;
-      Exit;
-    end;
     Parser.Next;
     if Parser.CurrTokenId <> CSTI_Identifier then
     begin
@@ -2471,6 +2482,10 @@ begin
     end;
     OrgName := OrgName + '.' + Parser.OriginalToken;
     Parser.Next;
+  end else if lClass then
+  begin
+    Parser.Free;
+    Exit;
   end;
   if Parser.CurrTokenId = CSTI_OpenRound then
   begin
@@ -2714,6 +2729,8 @@ begin
 //    Parser.Free;
   if FuncType = 2 then
     Func := mftConstructor
+  else if lClass then
+    Func := mftStatic
   else
     Func := mftProc;
 
@@ -6312,19 +6329,32 @@ begin
   Result := nil;
 end;
 
-{ the static member aName (upper case) of type aType, as a host declares one (AddDelphiFunction's class function
-  TPath.Combine, AddClassProperty): the name of its routine, TPATH.COMBINE, whose setter, if any, is
-  TPATH.COMBINE@; a class's may be an ancestor's. '' where the type has no member of that name }
-function _StaticMember(aSelf: TPSPascalCompiler; aType: TPSType; const aName: tbtString): tbtString;
+{ the host's routine of the name aName (upper case), used or not; nil where there is none }
+function _RegProcOf(aSelf: TPSPascalCompiler; const aName: tbtString): TPSRegProc;
+var
+  lNo: Cardinal;
+begin
+  _LocateProc(aSelf, aName, lNo, Result);
+  if (Result = nil) and (lNo <> InvalidVal) and (TPSProcedure(aSelf.FProcs[lNo]) is TPSExternalProcedure) then
+    Result := TPSExternalProcedure(aSelf.FProcs[lNo]).RegProc;
+end;
+
+{ the member aName (upper case) of type aType, as a host declares one (AddDelphiFunction's class function
+  TPath.Combine and function TRect.Width, AddClassProperty, AddTypeProperty): the name of its routine,
+  TPATH.COMBINE, whose setter, if any, is TPATH.COMBINE@; a class's may be an ancestor's, an alias's is its
+  original's. aSelfType: the type a member of a value takes as Self, nil for a static one. '' where the type
+  has no member of that name }
+function _TypeMember(aSelf: TPSPascalCompiler; aType: TPSType; const aName: tbtString; out aSelfType: TPSType): tbtString;
 var
   lCl: TPSCompileTimeClass;
+  lReg: TPSRegProc;
 begin
   { most names a with's subject is asked about are none: those leave here }
   Result := '';
-  if Pos('|' + aName + '|', aSelf.FStaticNames) = 0 then
+  aSelfType := nil;
+  if (aType = nil) or (Pos('|' + aName + '|', aSelf.FMemberNames) = 0) then
     Exit;
-  if aType.BaseType = btTypeCopy then
-    aType := TPSTypeLink(aType).LinkTypeNo;
+  aType := aSelf.GetTypeCopyLink(aType);
   lCl := nil;
   if aType is TPSClassType then
     lCl := TPSClassType(aType).Cl;
@@ -6333,12 +6363,41 @@ begin
       Result := lCl.FClassName + '.' + aName
     else
       Result := aType.Name + '.' + aName;
-    if _IsRegisteredName(aSelf, Result) or _IsRegisteredName(aSelf, Result + '@') then
+    lReg := _RegProcOf(aSelf, Result);
+    if lReg = nil then
+      lReg := _RegProcOf(aSelf, Result + '@');
+    if lReg <> nil then
+    begin
+      aSelfType := lReg.SelfType;
       Exit;
+    end;
     if lCl <> nil then
       lCl := lCl.FInheritsFrom;
   until lCl = nil;
   Result := '';
+end;
+
+{ the type whose members a value aVal of type aType has: a constant's of a string or a character type are
+  string's or Char's, as Delphi types its literals (one here has the run time's string type) }
+function _MemberType(aSelf: TPSPascalCompiler; aVal: TPSValue; aType: TPSType): TPSType;
+begin
+  Result := nil;
+  if (aVal is TPSValueData) and (aType <> nil) then
+    case aType.BaseType of
+      btString, btAnsiString{$IFNDEF PS_NOWIDESTRING}, btWideString, btUnicodeString{$ENDIF}:
+        Result := aSelf.FindType('STRING');
+      btChar, btAnsiChar{$IFNDEF PS_NOWIDESTRING}, btWideChar{$ENDIF}:
+        Result := aSelf.FindType('CHAR');
+    end;
+  if Result = nil then
+    Result := aType;
+end;
+
+function _HasTypeMember(aSelf: TPSPascalCompiler; aType: TPSType; const aName: tbtString): Boolean;
+var
+  lSelfType: TPSType;
+begin
+  Result := _TypeMember(aSelf, aType, aName, lSelfType) <> '';
 end;
 
 function _StaticArrayBound(aValue: PIfRVariant; out aBound: Longint): Boolean;
@@ -10491,9 +10550,12 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
 
   function calc(endOn: TPSPasToken): TPSValue; forward;
 
-  { a static member of a type, aName its routine (_StaticMember), the parser at the member: a call, a class
-    property or class var read through the routine, or, where := follows, written through aName@ }
-  function ReadStaticMember(const aName: tbtString): TPSValue;
+  { a member of a type, aName its routine (_TypeMember), the parser at the member: a call, a property, class
+    property or class var read through the routine, or, where := follows, written through aName@. aSelf: the
+    value a member of a value takes as Self, by reference, through a temporary where it is no variable, as
+    Delphi calls a method of a function's result too (_ProcessFunction); nil for a static one. The call owns
+    aSelf, a failure frees it }
+  function ReadTypeMember(const aName: tbtString; aSelf: TPSValue): TPSValue;
   var
     lState: TPSPascalParserStateData;
     lProcNo: Cardinal;
@@ -10507,6 +10569,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     begin
       if not _IsRegisteredName(Self, aName + '@') then
       begin
+        aSelf.Free;
         FParser.StateRestore(lState);
         MakeError('', ecReadOnlyProperty, '');
         Exit;
@@ -10516,28 +10579,67 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       FParser.Next;
       lVal := Calc(CSTI_SemiColon);
       if lVal = nil then
+      begin
+        aSelf.Free;
         Exit;
+      end;
       UseProc(lDecl);
       Result := TPSValueProcNo.Create;
       Result.SetParserPos(FParser);
       TPSValueProcNo(Result).ProcNo := lProcNo;
       TPSValueProcNo(Result).ResultType := nil;
       TPSValueProcNo(Result).Parameters := TPSParameters.Create;
+      if aSelf <> nil then
+        TPSValueProcNo(Result).Parameters.Add;
       TPSValueProcNo(Result).Parameters.Add.Val := lVal;
       if not ValidateParameters(BlockInfo, TPSValueProcNo(Result).Parameters, lDecl) then
       begin
+        aSelf.Free;
         Result.Free;
         Result := nil;
+        Exit;
       end;
-      Exit;
-    end;
-    if not _IsRegisteredName(Self, aName) then
+    end else
     begin
-      FParser.StateRestore(lState);
-      MakeError('', ecWriteOnlyProperty, '');
-      Exit;
+      if not _IsRegisteredName(Self, aName) then
+      begin
+        aSelf.Free;
+        FParser.StateRestore(lState);
+        MakeError('', ecWriteOnlyProperty, '');
+        Exit;
+      end;
+      { which frees aSelf where it fails }
+      Result := ReadProcParameters(FindProc(aName), aSelf);
+      if Result = nil then
+        Exit;
     end;
-    Result := ReadProcParameters(FindProc(aName), nil);
+    if aSelf <> nil then
+      with TPSValueProcNo(Result).Parameters[0] do
+      begin
+        Val := aSelf;
+        ExpectedType := TPSExternalProcedure(FProcs[TPSValueProcNo(Result).ProcNo]).RegProc.SelfType;
+        ParamMode := pmInOut;
+      end;
+  end;
+
+  { x.Name, a member of x's type aType (_TypeMember), the parser at the name: one of a value takes x as Self, x
+    goes for a static one; the call is x then. The new value is made before the old one goes, so that a with's
+    check tells them apart by their address }
+  procedure ReadValueMember(var x: TPSValue; aType: TPSType);
+  var
+    lName: tbtString;
+    lSelfType: TPSType;
+    lNew: TPSValue;
+  begin
+    lName := _TypeMember(Self, _MemberType(Self, x, aType), FParser.GetToken, lSelfType);
+    if lSelfType <> nil then
+      x := ReadTypeMember(lName, x)
+    else
+    begin
+      lNew := ReadTypeMember(lName, nil);
+      x.Free;
+      x := lNew;
+    end;
   end;
 
   procedure CheckNotificationVariant(var Val: TPSValue);
@@ -10919,13 +11021,11 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           if u.BaseType = btRecord then
           begin
             t := FindSubR(FParser.GetToken, u);
-            if (t = InvalidVal) and (_StaticMember(Self, u, FParser.GetToken) <> '') then
+            if (t = InvalidVal) and _HasTypeMember(Self, u, FParser.GetToken) then
             begin
-              { a static member through a value of the record, r.Make(4), as in Delphi; the new value first,
-                which a with's check tells from the old one by its address }
-              tmp := ReadStaticMember(_StaticMember(Self, u, FParser.GetToken));
-              x.Free;
-              x := tmp;
+              { a member through a value of the record: a method or property, r.Width, or a static one, r.Make(4),
+                as in Delphi }
+              ReadValueMember(x, u);
               exit;
             end;
             if t = InvalidVal then
@@ -11002,7 +11102,12 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
           {$ELSE}
           ;
           {$ENDIF}
-
+          if _HasTypeMember(Self, _MemberType(Self, x, u), FParser.GetToken) then
+          begin
+            { a member of a helper, s.Trim, i.ToString, or a static one through the value, as in Delphi }
+            ReadValueMember(x, u);
+            exit;
+          end else
           begin
             x.Free;
             MakeError('', ecSemicolonExpected, '');
@@ -11289,13 +11394,11 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
             TPSValueProcNo(p).ResultType := TPSExternalProcedure(FProcs[ProcNo]).RegProc.Decl.Result;
           end; // if FParser.CurrTokenId = CSTI_Assign
           Decl.Free;
-        end else if _StaticMember(Self, FType, s) <> '' then
+        end else if _HasTypeMember(Self, FType, s) then
         begin
-          { a static member through a value of the class, o.Twice(2), of a nil one too, as in Delphi; the new
-            value first, which a with's check tells from the old one by its address }
-          TempP := ReadStaticMember(_StaticMember(Self, FType, s));
-          p.Free;
-          P := TempP;
+          { a static member through a value of the class, o.Twice(2), of a nil one too, as in Delphi, or one of a
+            helper bound by name }
+          ReadValueMember(P, FType);
           if P = nil then
             Exit;
         end else
@@ -11511,6 +11614,8 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     var
       lMember: TPSConstant;
       lState: TPSPascalParserStateData;
+      lName: tbtString;
+      lSelfType: TPSType;
       FType2: TPSType;
       ProcNo: Cardinal;
       Idx: IPointer;
@@ -11643,32 +11748,46 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         FParser.Next;
         Exit;
       end;
+      lName := '';
       if TypeNo.BaseType <> btClass then
       begin
         { a static member of a record or another type, TFormatSettings.Create; else the error at the period }
         FParser.StateSave(lState, pslFull);
         FParser.Next;
-        if (FParser.CurrTokenId = CSTI_Identifier) and (_StaticMember(Self, TypeNo, FParser.GetToken) <> '') then
+        if FParser.CurrTokenId = CSTI_Identifier then
+          lName := _TypeMember(Self, TypeNo, FParser.GetToken, lSelfType);
+        if lName = '' then
         begin
-          Result := ReadStaticMember(_StaticMember(Self, TypeNo, FParser.GetToken));
+          FParser.StateRestore(lState);
+          Result := nil;
+          MakeError('', ecClassTypeExpected, '');
           Exit;
         end;
-        FParser.StateRestore(lState);
-        Result := nil;
-        MakeError('', ecClassTypeExpected, '');
-        Exit;
-      end;
-      FParser.Next;
-      if not TPSClassType(TypeNo).Cl.ClassFunc_Find(FParser.GetToken, Idx) then
+      end else
       begin
-        { a static member, TPath.Combine, a class property or class var, as in Delphi }
-        if _StaticMember(Self, TypeNo, FParser.GetToken) <> '' then
+        FParser.Next;
+        if not TPSClassType(TypeNo).Cl.ClassFunc_Find(FParser.GetToken, Idx) then
         begin
-          Result := ReadStaticMember(_StaticMember(Self, TypeNo, FParser.GetToken));
+          { a static member, TPath.Combine, a class property or class var, as in Delphi }
+          lName := _TypeMember(Self, TypeNo, FParser.GetToken, lSelfType);
+          if lName = '' then
+          begin
+            Result := nil;
+            MakeError('', ecUnknownIdentifier, FParser.OriginalToken);
+            Exit;
+          end;
+        end;
+      end;
+      if lName <> '' then
+      begin
+        { a member of a value, TRect.Width, has a Self the type is not: Delphi's E2076 }
+        if lSelfType <> nil then
+        begin
+          Result := nil;
+          MakeError('', ecCustomError, 'This form of method call only allowed for class methods');
           Exit;
         end;
-        Result := nil;
-        MakeError('', ecUnknownIdentifier, FParser.OriginalToken);
+        Result := ReadTypeMember(lName, nil);
         Exit;
       end;
       FParser.Next;
@@ -12007,6 +12126,9 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
     function ReadFactor: TPSValue;
     var
       NewVar: TPSValue;
+      lPrev: TPSValue;
+      lState: TPSPascalParserStateData;
+      lMember: Boolean;
       NewVarU: TPSUnValueOp;
       Proc: TPSProcedure;
       GetTypeNoValue: TPSType;
@@ -12542,6 +12664,24 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
           exit;
         end;
       end; {case}
+      { a member of a literal's or a parenthesized expression's type, 'ab'.Length, (i + 1).ToString, as in Delphi }
+      while (NewVar <> nil) and (FParser.CurrTokenId = CSTI_Period) do
+      begin
+        { only a member: anything else after the period stays the error it was, [1 . . 2] }
+        FParser.StateSave(lState, pslFull);
+        FParser.Next;
+        lMember := (FParser.CurrTokenId = CSTI_Identifier) and
+          _HasTypeMember(Self, _MemberType(Self, NewVar, GetTypeNo(BlockInfo, NewVar)), FParser.GetToken);
+        FParser.StateRestore(lState);
+        if not lMember then
+          Break;
+        lPrev := NewVar;
+        CheckFurther(NewVar, False);
+        if NewVar <> nil then
+          CheckClass(NewVar, ivtGlobal, InvalidVal, False);
+        if (NewVar = nil) or (NewVar = lPrev) then
+          Break;
+      end;
       Result := NewVar;
     end; // ReadFactor
 
@@ -14882,6 +15022,16 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         WriteOutRec(lOpenTemps[l], False);
         WriteOutRec(Tmp.FValue, False);
         AfterWriteOutRec(Tmp.FValue);
+      end else if (Tmp.ParamMode <> pmIn) and (Tmp.ExpectedType <> nil) and not (Tmp.Val is TPSValueVar) then
+      begin
+        { a var parameter's value that is no variable, a member's Self (ReadTypeMember), goes through a temporary
+          of the parameter's type, which it is written to here, ahead of the result and the parameters }
+        lOpenTemps[l] := AllocStackReg(Tmp.ExpectedType);
+        if not WriteCalculation(Tmp.Val, lOpenTemps[l]) then
+        begin
+          FreeOpenTemps;
+          exit;
+        end;
       end;
     end;
     if (res <> nil)  then
@@ -14913,6 +15063,14 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     for l := ProcCall.Parameters.Count - 1 downto 0 do
     begin
       Tmp := ProcCall.Parameters[l];
+      if (Tmp.ParamMode <> pmIn) and (lOpenTemps[l] <> nil) and (Copy(tmp.ExpectedType.Name, 1, 10) <> '!OPENARRAY') then
+      begin
+        { the temporary of a value that is no variable (above) }
+        tmp.TempVar := AllocPointer(tmp.ExpectedType);
+        BlockWriteByte(BlockInfo, cm_sp);
+        WriteOutRec(tmp.TempVar, False);
+        WriteOutRec(lOpenTemps[l], False);
+      end else
       if (Tmp.ParamMode <> pmIn)  then
       begin
         if IsVarInCompatible(GetTypeNo(BlockInfo, tmp.Val), tmp.ExpectedType) and not
@@ -20105,6 +20263,8 @@ var
   DOrgName: tbtString;
   FT: TPMFuncType;
   i, lOverloads: Longint;
+  lName, lImport: tbtString;
+  lType, lSelfType: TPSType;
 begin
   if FProcs = nil then
     raise EPSCompilerException.Create(RPS_OnUseEventOnly);
@@ -20116,19 +20276,45 @@ begin
     if not ParseMethod(Self, '', Decl, DOrgName, pDecl, FT) then
       Raise EPSCompilerException.CreateFmt(RPS_UnableToRegisterFunction, [Decl]);
 
-    if not(FAllowDuplicateRegister) AND not pDecl.Overload AND _IsRegisteredName(Self, DOrgName) then
+    { a member of a type, function TRect.Width or class function TPath.Combine, is found through the type it
+      names, an alias through its original (Integer's is LongInt's); the run time binds it by the name written }
+    lName := FastUppercase(DOrgName);
+    lImport := lName;
+    lSelfType := nil;
+    i := Pos(tbtChar('.'), lName);
+    if i > 0 then
+    begin
+      lType := FindType(Copy(lName, 1, i - 1));
+      if lType <> nil then
+      begin
+        lType := GetTypeCopyLink(lType);
+        lName := lType.Name + Copy(lName, i, MaxInt);
+      end;
+      { one that is not static takes the value as Self }
+      if FT <> mftStatic then
+      begin
+        if lType = nil then
+          Raise EPSCompilerException.CreateFmt(RPS_UnableToRegisterFunction, [Decl]);
+        lSelfType := lType;
+      end;
+    end;
+
+    if not(FAllowDuplicateRegister) AND not pDecl.Overload AND _IsRegisteredName(Self, lName) then
       Raise EPSCompilerException.CreateFmt(RPS_DuplicateIdent, [Decl]);
 
     p := TPSRegProc.Create;
-    P.Name := FastUppercase(DOrgName);
+    P.Name := lName;
     p.OrgName := DOrgName;
     p.ExportName := True;
-    i := Pos(tbtChar('.'), p.Name);
-    if (i > 0) and (Pos('|' + Copy(p.Name, i + 1, MaxInt) + '|', FStaticNames) = 0) then
+    p.SelfType := lSelfType;
+    if lImport <> lName then
+      p.ImportName := lImport;
+    i := Pos(tbtChar('.'), lName);
+    if (i > 0) and (Pos('|' + Copy(lName, i + 1, MaxInt) + '|', FMemberNames) = 0) then
     begin
-      if FStaticNames = '' then
-        FStaticNames := '|';
-      FStaticNames := FStaticNames + Copy(p.Name, i + 1, MaxInt) + '|';
+      if FMemberNames = '' then
+        FMemberNames := '|';
+      FMemberNames := FMemberNames + Copy(lName, i + 1, MaxInt) + '|';
     end;
     {$IFDEF PS_USESSUPPORT}
     p.DeclareUnit := fModule;
@@ -20143,7 +20329,7 @@ begin
           TPSRegProc(FRegProcs[i]).Decl.Overload then
           Inc(lOverloads);
       if lOverloads > 0 then
-        p.ImportName := p.Name + '$' + IntToStr(lOverloads + 1);
+        p.ImportName := lImport + '$' + IntToStr(lOverloads + 1);
     end;
 
     FRegProcs.Add(p);
@@ -20152,6 +20338,8 @@ begin
     begin
       p.ImportDecl := p.ImportDecl + #0;
     end else
+      p.ImportDecl := p.ImportDecl + #1;
+    if lSelfType <> nil then
       p.ImportDecl := p.ImportDecl + #1;
     for i := 0 to pDecl.ParamCount -1 do
     begin
@@ -20166,20 +20354,41 @@ begin
   Result := p;
 end;
 
-procedure TPSPascalCompiler.AddClassProperty(const TypeName, PropertyName, PropertyType: tbtString; PropAC: TPSPropType);
+procedure TPSPascalCompiler.AddMemberProperty(const TypeName, PropertyName, PropertyType: tbtString;
+  PropAC: TPSPropType; aStatic: Boolean);
 var
   lSetter: TPSRegProc;
+  lImport, lClass, lStatic: tbtString;
 begin
+  lClass := '';
+  lStatic := '';
+  if aStatic then
+  begin
+    lClass := 'class ';
+    lStatic := '; static';
+  end;
   { the setter first, renamed then, so that the getter's name is free }
   if PropAC <> iptR then
   begin
-    lSetter := AddDelphiFunction('class procedure ' + TypeName + '.' + PropertyName + '(const Value: ' + PropertyType +
-      '); static');
+    lSetter := AddDelphiFunction(lClass + 'procedure ' + TypeName + '.' + PropertyName + '(const Value: ' + PropertyType +
+      ')' + lStatic);
+    lImport := lSetter.ImportName;
     lSetter.Name := lSetter.Name + '@';
     lSetter.OrgName := lSetter.OrgName + '@';
+    lSetter.ImportName := lImport + '@';
   end;
   if PropAC <> iptW then
-    AddDelphiFunction('class function ' + TypeName + '.' + PropertyName + ': ' + PropertyType + '; static');
+    AddDelphiFunction(lClass + 'function ' + TypeName + '.' + PropertyName + ': ' + PropertyType + lStatic);
+end;
+
+procedure TPSPascalCompiler.AddClassProperty(const TypeName, PropertyName, PropertyType: tbtString; PropAC: TPSPropType);
+begin
+  AddMemberProperty(TypeName, PropertyName, PropertyType, PropAC, True);
+end;
+
+procedure TPSPascalCompiler.AddTypeProperty(const TypeName, PropertyName, PropertyType: tbtString; PropAC: TPSPropType);
+begin
+  AddMemberProperty(TypeName, PropertyName, PropertyType, PropAC, False);
 end;
 
 {$IFNDEF PS_NOINTERFACES}
