@@ -2937,7 +2937,7 @@ end;
 
 { T: TDataSet.ActiveBuffer() }
 procedure HBP_183;
-var o: TDataSet;  s: string; 
+var o: TDataSet; 
 begin
     try
       o := HVDSOpen;
@@ -4038,7 +4038,7 @@ begin
     '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TDataSet.DefaultFields', HBP_5, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 + '      RB(o.DefaultFields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TDataSetDesigner, uPSC_DB.pas:187'); B('TDataSet.Designer', HBP_6, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 + '      RB(o.Designer = nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+  B('TDataSet.Designer', HBP_6, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 + '      RB(o.Designer = nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TDataSet.EOF', HBP_7, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 + '      RB(o.EOF); o.Last; o.Next; RB(o.EOF);' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4187,7 +4187,7 @@ begin
     '      RB(o.Modified); o.Modified := True; RB(o.Modified); o.Modified := False; RB(o.Modified);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TBlobField.Value', HBP_65, 'var o: TBlobField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBlobField(d.FieldByName(''BLB''));' + #10 + '    try' + #10 +
-    '      RS(o.Value); o.Value := ''blobby''; RS(o.Value); RI(o.BlobSize);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 +
+    '      RS(o.AsString); o.AsString := ''blobby''; RS(o.AsString); RI(o.BlobSize);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 +
     '    end;' + #10 + 'end.');
   B('TBlobField.Transliterate', HBP_66, 'var o: TBlobField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TBlobField(d.FieldByName(''BLB''));' + #10 + '    try' + #10 +
     '      o.Transliterate := True; RB(o.Transliterate); o.Transliterate := False; RB(o.Transliterate);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
@@ -4385,7 +4385,7 @@ begin
   B('TField.DisplayWidth', HBP_138, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RI(o.DisplayWidth); o.DisplayWidth := 7; RI(o.DisplayWidth);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' +
     #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TFieldKind, uPSC_DB.pas:656'); B('TField.FieldKind', HBP_139, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 + '      RI(Ord(o.FieldKind));' + #10 +
+  B('TField.FieldKind', HBP_139, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 + '      RI(Ord(o.FieldKind));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.FieldName', HBP_140, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 + '      RS(o.FieldName);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4418,8 +4418,8 @@ end;
 procedure HBB_150;
 begin
   B('TField.ProviderFlags', HBP_150, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
-    '      o.ProviderFlags := pfInKey; RB((o.ProviderFlags and pfInKey) <> 0); RB((o.ProviderFlags and pfInWhere) <> 0);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
-    '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      o.ProviderFlags := [pfInKey]; RB(pfInKey in o.ProviderFlags); RB(pfInWhere in o.ProviderFlags);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TField.ReadOnly', HBP_151, 'var o: TField; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; d.Edit; o := TField(d.FieldByName(''NAME''));' + #10 + '    try' + #10 +
     '      RB(o.ReadOnly); o.ReadOnly := True; RB(o.ReadOnly); RB(o.CanModify); o.ReadOnly := False;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4461,7 +4461,7 @@ begin
     '      RS(o.Fields); o.Fields := ''abc''; RS(o.Fields); o.Fields := ''''; RS(o.Fields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.Options', HBP_166, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      o.Options := ixUnique; RB((o.Options and ixUnique) <> 0); RB((o.Options and ixPrimary) <> 0);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      o.Options := [ixUnique]; RB(ixUnique in o.Options); RB(ixPrimary in o.Options);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.Source', HBP_167, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
     '      RS(o.Source); o.Source := ''abc''; RS(o.Source); o.Source := ''''; RS(o.Source);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
@@ -4509,8 +4509,13 @@ begin
     '      d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TNamedItem.Name', HBP_182, 'var o: TNamedItem; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; o := d.FieldDefs.Items[1];' + #10 + '    try' + #10 + '      RS(o.Name); o.Name := ''XX''; RS(o.Name);' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 + 'end.');
-  B('TDataSet.ActiveBuffer()', HBP_183, 'var o: TDataSet;  s: string; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 + '      s := o.ActiveBuffer; RB(True);' + #10 + '    except' + #10 +
-    '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
+  {$IFDEF HOST2009UP}
+{$IFNDEF HOST2010UP}
+K('LIMIT: a pointer type is not imported yet: TRecordBuffer of Delphi 2009 is PByte');
+{$ENDIF}
+{$ENDIF}
+  B('TDataSet.ActiveBuffer()', HBP_183, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 + '      o.ActiveBuffer; RB(True);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TDataSet.Append, Post()', HBP_184, 'var o: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := HVDSOpen;' + #10 + '    try' + #10 +
     '      o.Append; RI(Ord(o.State)); o.FieldByName(''ID'').AsInteger := 9; o.Post; RI(o.RecordCount); RI(o.FieldByName(''ID'').AsInteger);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -4673,10 +4678,10 @@ begin
     '      RS(o.Find(''NAME'').Name); RS(o.Find(''NOSUCH'').Name);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      d.Free;' + #10 + '    end;' + #10 +
     'end.');
   B('TIndexDefs.Add, Find, FindIndexForFields, GetIndexForFields()', HBP_242, 'var o: TIndexDefs; d: TDataSet; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; o := TIndexDefs.Create(d);' + #10 + '    try' + #10 +
-    '      o.Add(''I1'', ''ID'', ixUnique); RI(o.Count); RS(o.Find(''I1'').Fields); RS(o.FindIndexForFields(''ID'').Name); RB(o.GetIndexForFields(''NAME'', False) = nil); RS(o.Find(''NO' + 'SUCH'').Name);' +
+    '      o.Add(''I1'', ''ID'', [ixUnique]); RI(o.Count); RS(o.Find(''I1'').Fields); RS(o.FindIndexForFields(''ID'').Name); RB(o.GetIndexForFields(''NAME'', False) = nil); RS(o.Find(''' + 'NOSUCH'').Name);' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TIndexDef.Create in full()', HBP_243, 'var o: TIndexDef; d: TDataSet; x: TIndexDefs; y: TIndexDef; ' + #10 + 'begin' + #10 + '    try' + #10 + '      d := HVDSOpen; x := TIndexDefs.Create(d); o := x.AddIndexDef;' + #10 + '    try' + #10 +
-    '      y := TIndexDef.Create(x, ''I2'', ''ID'', ixUnique); RS(y.Name); RS(y.Fields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
+    '      y := TIndexDef.Create(x, ''I2'', ''ID'', [ixUnique]); RS(y.Name); RS(y.Fields);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      x.Free; d.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TParams.CreateParam, FindParam, ParamByName()', HBP_244, 'var o: TParams;  x: TParam; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TParams.Create;' + #10 + '    try' + #10 +
     '      x := o.CreateParam(ftString, ''P1'', ptInput); RB(o.FindParam(''P1'') = x); RB(o.FindParam(''P2'') = nil); RB(o.ParamByName(''P1'') = x); RB(o.ParamByName(''P2'') = nil);' + #10 + '    except' +
@@ -4781,8 +4786,18 @@ end;
 
 procedure HBB_275;
 begin
+{$IFNDEF HOST2009UP}
   T('TLookupList.Add, ValueOfKey, Clear', 'var o: TLookupList; v: Variant; s: string;' + #10 + 'begin' + #10 + '  o := TLookupList.Create;' + #10 + '  o.Add(''a'', 1);' + #10 + '  o.Add(''b'', 2);' + #10 + '  v := o.ValueOfKey(''b'');' + #10 +
     '  s := v;' + #10 + '  RS(s);' + #10 + '  o.Clear;' + #10 + '  v := o.ValueOfKey(''a'');' + #10 + '  RB(VarIsNull(v));' + #10 + '  o.Free;' + #10 + 'end.', '2,T');
+{$ENDIF}
+{$IFDEF HOST2009UP}
+  T('TDefaultLookupList.Add, ValueOfKey, Clear', 'var o: TLookupList; v: Variant; s: string;' + #10 + 'begin' + #10 + '  o := TDefaultLookupList.Create;' + #10 + '  o.Add(''a'', 1);' + #10 + '  o.Add(''b'', 2);' + #10 + '  v := o.ValueOfKey(''b'');' +
+    #10 + '  s := v;' + #10 + '  RS(s);' + #10 + '  o.Clear;' + #10 + '  v := o.ValueOfKey(''a'');' + #10 + '  RB(VarIsNull(v));' + #10 + '  o.Free;' + #10 + 'end.', '2,T');
+{$ENDIF}
+{$IFDEF HOST2009UP}
+  T('TLookupList is abstract', 'var o: TLookupList;' + #10 + 'begin' + #10 + '  o := TLookupList.Create;' + #10 + '  try' + #10 + '    o.Add(''a'', 1);' + #10 + '    RN(''added'');' + #10 + '  except' + #10 + '    RN(''!'');' + #10 +
+    '  end;' + #10 + '  o.Free;' + #10 + 'end.', '!');
+{$ENDIF}
   TE('TField.OnChange', 'var o: TDataSet; f: TField; e: TFieldNotifyEvent;' + #10 + 'procedure H(Sender: TField);' + #10 + 'begin' + #10 + '  RS(Sender.FieldName);' + #10 + 'end;' + #10 + 'begin' + #10 + '  o := HVDSOpen;' +
     #10 + '  f := o.FieldByName(''NAME'');' + #10 + '  f.OnChange := @H;' + #10 + '  e := f.OnChange;' + #10 + '  f.OnChange := e;' + #10 + '  o.Edit;' + #10 + '  f.AsString := ''x'';' + #10 + '  o.Cancel;' +
     #10 + '  f.OnChange := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'NAME');
@@ -4796,11 +4811,11 @@ begin
   TE('TField.OnSetText', 'var o: TDataSet; f: TField; e: TFieldSetTextEvent;' + #10 + 'procedure H(Sender: TField; const Text: string);' + #10 + 'begin' + #10 + '  Sender.AsString := Text + ''!'';' + #10 + 'end;' + #10 + 'begin' +
     #10 + '  o := HVDSOpen;' + #10 + '  f := o.FieldByName(''NAME'');' + #10 + '  f.OnSetText := @H;' + #10 + '  e := f.OnSetText;' + #10 + '  f.OnSetText := e;' + #10 + '  o.Edit;' + #10 +
     '  f.Text := ''abc'';' + #10 + '  RS(f.AsString);' + #10 + '  o.Cancel;' + #10 + '  f.OnSetText := nil;' + #10 + '  o.Free;' + #10 + 'end.', 'abc!');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TCollectionItemClass, uPSC_classes.pas'); HV_Declared('TCollection.ItemClass', 'var o: TCollection; begin if o.ItemClass = nil then o := nil; end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBCD, uPSC_DB.pas'); HV_Declared('TField.AsBCD', 'var o: TField; begin o.AsBCD := o.AsBCD; end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBCD, uPSC_DB.pas:419'); HV_Declared('TFMTBCDField.Value', 'var o: TFMTBCDField; x: TBCD; begin x := o.Value; end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TBCD, uPSC_DB.pas'); HV_Declared('TParam.AsFMTBCD', 'var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TFieldClass, uPSC_DB.pas'); HV_Declared('TFieldDef.FieldClass', 'var o: TFieldDef; x: TObject; begin if o.FieldClass = nil then x := nil; end.');
+  HV_Declared('TField.AsBCD', 'var o: TField; begin o.AsBCD := o.AsBCD; end.');
+  HV_Declared('TFMTBCDField.Value', 'var o: TFMTBCDField; x: TBCD; begin x := o.Value; end.');
+  HV_Declared('TParam.AsFMTBCD', 'var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end.');
+  K('LIMIT: a class reference type is not imported yet (Generator/loss): TCollectionItemClass'); HV_Declared('TCollection.ItemClass', 'var o: TCollection; begin if o.ItemClass = nil then o := nil; end.');
+  K('LIMIT: a class reference type is not imported yet (Generator/loss): TFieldClass'); HV_Declared('TFieldDef.FieldClass', 'var o: TFieldDef; x: TObject; begin if o.FieldClass = nil then x := nil; end.');
 end;
 
 {$ENDIF}

@@ -1,135 +1,29 @@
 # what of ExtCtrls is not imported, and why
 TEditButton.constructor Create(EditControl: TCustomButtonedEdit; APosition: TButtonPosition); reintroduce; virtual;
     its type TEditButton.TButtonPosition is protected
-TFlowPanelControlList.function IndexOf(AControl: TControl): Integer;
-    a class not imported in its spaces: TControl
-TUNBPages.constructor Create(theNotebook: TNotebook);
-    a class not imported in its spaces: TNotebook
 class EGridPanelException (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
     its parent is not imported: EXCEPTION
-class TBevel (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TGRAPHICCONTROL
-class TBoundLabel (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMLABEL
-class TCheckGroup (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMCHECKGROUP
-class TControlBar (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMCONTROLBAR
 class TCtrlBands (fpc-w32, fpc-w64, fpc-lx64)
     its parent is not imported: TFPGOBJECTLIST
-class TCustomCheckGroup (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMGROUPBOX
-class TCustomControlBar (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMPANEL
-class TCustomFlowPanel (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMPANEL
-class TCustomIdleTimer (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMTIMER
-class TCustomImage (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TGRAPHICCONTROL
-class TCustomLabeledEdit (d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TCUSTOMMASKEDIT
-class TCustomLabeledEdit (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMEDIT
-class TCustomPanel (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMCONTROL
-class TCustomRadioGroup (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMGROUPBOX
-class TCustomShape (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TGRAPHICCONTROL
-class TCustomSplitter (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMCONTROL
-class TCustomTrayIcon (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TLCLCOMPONENT
-class TFlowPanel (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMFLOWPANEL
-class TIdleTimer (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMIDLETIMER
-class TImage (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMIMAGE
-class TLabeledEdit (d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMLABELEDEDIT
-class TLinkLabelStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TSTYLEHOOK
-class TNotebook (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMCONTROL
-class TPage (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMCONTROL
-class TPaintBox (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TGRAPHICCONTROL
-class TPanel (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMPANEL
-class TPanelStyleHook (d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TSTYLEHOOK
-class TRadioGroup (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMRADIOGROUP
-class TShape (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMSHAPE
-class TSplitter (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMSPLITTER
-class TTimer (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMTIMER
-class TTrayIcon (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMTRAYICON
+field TCustomControlBar.FUpdateCount
+    a public field is not imported yet
+field TCustomTrayIcon.Handle
+    a public field is not imported yet
 methods and properties of TPoint
     not imported yet
 methods and properties of TRect
     not imported yet
-procedure Frame3D(ACanvas: TCanvas; var ARect: TRect; TopColor: TColor; BottomColor: TColor; const FrameWidth: integer); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses procedure Frame3D(ACanvas: TCanvas; var ARect: TRect; TopColor: TColor; BottomColor: TColor; const FrameWidth: integer); overload;: FAIL Unable to register function procedure Frame3D(ACanvas: TCanvas; var ARect: TRect; TopColor: TColor; BottomColor: TColor; const FrameWidth: integer); overload; / 
 procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
     Graphics's registers it: one routine to a script
-property TCtrlBand.Control
-    a class not imported in its spaces: TControl
-property TCustomButtonedEdit.Images
-    a type not imported: TCustomImageList
-property TCustomButtonedEdit.Images
-    a type not imported: TImageList
 property TCustomCategoryPanel.HeaderState
     its type TCustomCategoryPanel.THeaderState is strict protected
-property TCustomCategoryPanelGroup.Images
-    a type not imported: TCustomImageList
-property TCustomCategoryPanelGroup.Images
-    a type not imported: TImageList
-property TCustomTrayIcon.Icons
-    a type not imported: TCustomImageList
-property TCustomTrayIcon.Icons
-    a type not imported: TImageList
-property TFlowPanelControl.Control
-    a class not imported in its spaces: TControl
 property TImage.OnFindGraphicClass
     a type not imported: TFindGraphicClassEvent
 property TPanel.DockManager
     a type not imported: IDockManager
 type IDockManager
     a interface type is not imported yet
-type TAlignInsertBeforeEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses function(Sender: TWinControl; Control1: TControl; Control2: TControl): Boolean: FAIL Unable to register type TAlignInsertBeforeEvent / 
-type TAlignPositionEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TWinControl; Control: TControl; var NewLeft: Integer; var NewTop: Integer; var NewWidth: Integer; var NewHeight: Integer; var AlignRect: TRect; AlignInfo: TAlignInfo): FAIL Unable to register type TAlignPositionEvent / 
-type TBandDragEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Control: TControl; var Drag: Boolean): FAIL Unable to register type TBandDragEvent / 
-type TBandInfoEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Control: TControl; var Insets: TRect; var PreferredSize: Integer; var RowCount: Integer): FAIL Unable to register type TBandInfoEvent / 
-type TBandMoveEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Control: TControl; var ARect: TRect): FAIL Unable to register type TBandMoveEvent / 
-type TBandPaintEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Control: TControl; ACanvas: TCanvas; var ARect: TRect; var Options: TBandPaintOptions): FAIL Unable to register type TBandPaintEvent / 
-type TBeforeShowPageEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(ASender: TObject; ANewPage: TPage; ANewIndex: Integer): FAIL Unable to register type TBeforeShowPageEvent / 
-type TCustomImageList
-    a class type is not imported yet
-type TCustomImageList
-    a forward type is not imported yet
 type TFindGraphicClassEvent
     uses a type not imported: procedure(Sender: TObject; const Context: TFindGraphicClassContext; var GraphicClass: TGraphicClass)
-type TGetSiteInfoEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; DockClient: TControl; var InfluenceRect: TRect; MousePos: TPoint; var CanDock: Boolean): FAIL Unable to register type TGetSiteInfoEvent / 
 type TGraphicClass
     a classref type is not imported yet
-type TImageList
-    a class type is not imported yet
-type TImagePaintBackgroundEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(ASender: TObject; ACanvas: TCanvas; ARect: TRect): FAIL Unable to register type TImagePaintBackgroundEvent / 
-type TUnDockEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Client: TControl; NewTarget: TWinControl; var Allow: Boolean): FAIL Unable to register type TUnDockEvent / 

@@ -1661,14 +1661,14 @@ type
     procedure PS_FreeOnTerminate_R(var T: Boolean);
     procedure PS_FreeOnTerminate_W(const T: Boolean);
     {$IFNDEF FPC}
-    procedure PS_Handle_R(var T: System.THandle);
+    procedure PS_Handle_R(var T: Windows.THandle);
     {$ENDIF}
     procedure PS_Priority_R(var T: TThreadPriority);
     procedure PS_Priority_W(const T: TThreadPriority);
     procedure PS_Suspended_R(var T: Boolean);
     procedure PS_Suspended_W(const T: Boolean);
     {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-    procedure PS_ThreadID_R(var T: System.THandle);
+    procedure PS_ThreadID_R(var T: Windows.THandle);
     {$IFEND}
     procedure PS_OnTerminate_R(var T: TNotifyEvent);
     procedure PS_OnTerminate_W(const T: TNotifyEvent);
@@ -2886,10 +2886,10 @@ type
   TResourceStream_PS = class(TResourceStream)
   public
     {$IFNDEF FPC}
-    constructor PS_Create_1(PSA1: System.THandle; const PSA2: string; PSA3: PChar);
+    constructor PS_Create_1(PSA1: Windows.THandle; const PSA2: string; PSA3: PChar);
     {$ENDIF}
     {$IFNDEF FPC}
-    constructor PS_CreateFromID_1(PSA1: System.THandle; PSA2: Integer; PSA3: PChar);
+    constructor PS_CreateFromID_1(PSA1: Windows.THandle; PSA2: Integer; PSA3: PChar);
     {$ENDIF}
     {$IFDEF FPC}
     constructor PS_Create_2(PSA1: TFPResourceHMODULE; const PSA2: string; PSA3: PChar);
@@ -6668,7 +6668,7 @@ begin
 end;
 
 {$IFNDEF FPC}
-procedure TThread_PS.PS_Handle_R(var T: System.THandle);
+procedure TThread_PS.PS_Handle_R(var T: Windows.THandle);
 begin
   T := Handle;
 end;
@@ -6695,7 +6695,7 @@ begin
 end;
 
 {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-procedure TThread_PS.PS_ThreadID_R(var T: System.THandle);
+procedure TThread_PS.PS_ThreadID_R(var T: Windows.THandle);
 begin
   T := ThreadID;
 end;
@@ -9961,14 +9961,14 @@ end;
 {$IFEND}
 
 {$IFNDEF FPC}
-constructor TResourceStream_PS.PS_Create_1(PSA1: System.THandle; const PSA2: string; PSA3: PChar);
+constructor TResourceStream_PS.PS_Create_1(PSA1: Windows.THandle; const PSA2: string; PSA3: PChar);
 begin
   Create(PSA1, PSA2, PSA3);
 end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-constructor TResourceStream_PS.PS_CreateFromID_1(PSA1: System.THandle; PSA2: Integer; PSA3: PChar);
+constructor TResourceStream_PS.PS_CreateFromID_1(PSA1: Windows.THandle; PSA2: Integer; PSA3: PChar);
 begin
   CreateFromID(PSA1, PSA2, PSA3);
 end;

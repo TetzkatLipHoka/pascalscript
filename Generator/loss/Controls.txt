@@ -1,16 +1,8 @@
 # what of Controls is not imported, and why
-TAnchorSide.constructor Create(TheOwner: TControl; TheKind: TAnchorKind);
-    a class not imported in its spaces: TControl
-TAnchorSide.function CheckSidePosition(NewControl: TControl; NewSide: TAnchorSideReference; out ReferenceControl: TControl; out ReferenceSide: TAnchorSideReference; out Position: Integer): Boolean;
-    a class not imported in its spaces: TControl
-TAnchorSide.procedure GetSidePosition(out ReferenceControl: TControl; out ReferenceSide: TAnchorSideReference; out Position: Integer);
-    a class not imported in its spaces: TControl
-TControlBorderSpacing.constructor Create(OwnerControl: TControl; ADefault: PControlBorderSpacingDefault = nil);
-    a class not imported in its spaces: TControl
+TControl.function CheckChildClassAllowed(ChildClass: TClass; ExceptionOnInvalid: Boolean): Boolean;
+    a type not imported: TClass
 TControlBorderSpacing.constructor Create(OwnerControl: TControl; ADefault: PControlBorderSpacingDefault = nil);
     from ADefault on left to the defaults: of a type or a default a script has not
-TControlChildSizing.constructor Create(OwnerControl: TWinControl);
-    a class not imported in its spaces: TWinControl
 TCustomGestureCollection.function FindGesture(AGestureID: TGestureID): TCustomGestureCollectionItem; overload; virtual; abstract;
     a type not imported: TGestureID
 TCustomGestureCollection.function GetUniqueGestureID: TGestureID; virtual; abstract;
@@ -35,88 +27,22 @@ TCustomTouchManager.function SelectGesture(AGestureID: TGestureID): Boolean; ove
     a type not imported: TGestureID
 TCustomTouchManager.procedure UnselectGesture(AGestureID: TGestureID); inline;
     a type not imported: TGestureID
-TDockManager.constructor Create(ADockSite: TWinControl); virtual;
-    a class not imported in its spaces: TWinControl
-TDockManager.function IsEnabledControl(Control: TControl): Boolean; virtual;
-    a class not imported in its spaces: TControl
-TDockManager.procedure GetControlBounds(Control: TControl; out AControlBounds: TRect); virtual; abstract;
-    a class not imported in its spaces: TControl
-TDockManager.procedure InsertControl(Control: TControl; InsertAt: TAlign; DropCtl: TControl); virtual; abstract; overload;
-    a class not imported in its spaces: TControl
-TDockManager.procedure MessageHandler(Sender: TControl; var Message: TLMessage); virtual;
-    a class not imported in its spaces: TControl
-TDockManager.procedure PositionDockRect(Client: TControl; DropCtl: TControl; DropAlign: TAlign; var DockRect: TRect); virtual; abstract; overload;
-    a class not imported in its spaces: TControl
-TDockManager.procedure RemoveControl(Control: TControl); virtual; abstract;
-    a class not imported in its spaces: TControl
-TDockManager.procedure SetReplacingControl(Control: TControl); virtual;
-    a class not imported in its spaces: TControl
-TDockTree.procedure AdjustDockRect(AControl: TControl; var ARect: TRect); virtual;
-    a class not imported in its spaces: TControl
-TDockZone.constructor Create(TheTree: TDockTree; TheChildControl: TControl);
-    a class not imported in its spaces: TControl
 TDockZone.constructor Create(Tree: TDockTree);
     a class not imported in its spaces: TDockTree
-TDockZone.function FindZone(AControl: TControl): TDockZone;
-    a class not imported in its spaces: TControl
-TDragManager.function CanStartDragging(Site: TWinControl; AThreshold: Integer; X: Integer; Y: Integer): Boolean; virtual; abstract;
-    a class not imported in its spaces: TWinControl
-TDragManager.function Dragging(AControl: TControl): Boolean; virtual; abstract;
-    a class not imported in its spaces: TControl
-TDragManager.procedure DragStart(AControl: TControl; AImmediate: Boolean; AThreshold: Integer; StartFromCurrentMouse: Boolean = False); virtual; abstract;
-    a class not imported in its spaces: TControl
-TDragManager.procedure RegisterDockSite(Site: TWinControl; DoRegister: Boolean); virtual; abstract;
-    a class not imported in its spaces: TWinControl
-TDragObject.constructor AutoCreate(AControl: TControl);
-    a class not imported in its spaces: TControl
-TDragObject.constructor Create(AControl: TControl); virtual;
-    a class not imported in its spaces: TControl
-TLazAccessibleObject.constructor Create(AOwner: TControl); virtual;
-    a class not imported in its spaces: TControl
-TLazAccessibleObject.function FindOwnerWinControl: TWinControl;
-    a class not imported in its spaces: TWinControl
-TLazAccessibleObject.function GetEnumerator: TLazAccessibleObjectEnumerator;
-    a class not imported in its spaces: TLazAccessibleObjectEnumerator
+TWinControl.function IntfUTF8KeyPress(var UTF8Key: TUTF8Char; RepeatCount: Integer; SystemKey: Boolean): Boolean; virtual;
+    a type not imported: TUTF8Char
+TWinControl.procedure BroadCast(var ToAllMessage);
+    an untyped parameter: ToAllMessage
 TWinControl.procedure Broadcast(var Message);
     an untyped parameter: Message
 TWinControl.procedure InitMessageHandler(AMessageHandlerClass: TWinControlMessageHandlerClass); virtual;
     a type not imported: TWinControlMessageHandlerClass
-TWinControlEnumerator.constructor Create(Parent: TWinControl; aLowToHigh: Boolean = true);
-    a class not imported in its spaces: TWinControl
 class EGestureException (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
     its parent is not imported: EXCEPTION
 class ELayoutException (fpc-w32, fpc-w64, fpc-lx64)
     its parent is not imported: EXCEPTION
-class TControl (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TLCLCOMPONENT
-class TControlAction (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TCUSTOMCONTROLACTION
-class TControlActionLink (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TACTIONLINK
-class TControlCanvas (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCANVAS
-class TControlPropertyStorage (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMPROPERTYSTORAGE
-class TCustomControl (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TWINCONTROL
-class TCustomControlAction (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TCUSTOMACTION
 class TDockTree (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
     its parent is not imported: TINTERFACEDOBJECT
-class TDragImageList (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMIMAGELIST
-class TDragImageListResolution (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMIMAGELISTRESOLUTION
-class TGraphicControl (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCONTROL
-class TImageList (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TDRAGIMAGELIST
-class TLazAccessibleObjectEnumerator (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TAVLTREENODEENUMERATOR
-class TWinControl (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCONTROL
-class TWinControlActionLink (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TCONTROLACTIONLINK
 const AnchorAlign
     a typed constant is not imported yet
 const AnchorReferenceSide
@@ -155,6 +81,8 @@ const fsSurface
     a value of an enumeration, which its type registers: GraphType.fsSurface
 const ssModifier
     a constant of an enumeration is not imported yet: ssCtrl
+field TControl.FCompStyle
+    a public field is not imported yet
 field TLazAccessibleObject.DataObject
     a public field is not imported yet
 field TLazAccessibleObject.OwnerControl
@@ -163,32 +91,12 @@ field TLazAccessibleObject.Parent
     a public field is not imported yet
 field TLazAccessibleObject.SecondaryHandle
     a public field is not imported yet
-function BidiFlipAnchors(Control: TControl; Flip: Boolean): TAnchors; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function BidiFlipAnchors(Control: TControl; Flip: Boolean): TAnchors;: FAIL Unable to register function function BidiFlipAnchors(Control: TControl; Flip: Boolean): TAnchors; / 
-function CheckMouseButtonDownUp(const AWinHandle: TLCLHandle; const AWinControl: TWinControl; var LastMouse: TLastMouseInfo; const AMousePos: TPoint; const AButton: Byte; const AMouseDown: Boolean): Cardinal; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function CheckMouseButtonDownUp(const AWinHandle: TLCLHandle; const AWinControl: TWinControl; var LastMouse: TLastMouseInfo; const AMousePos: TPoint; const AButton: Byte; const AMouseDown: Boolean): Cardinal;: FAIL Unable to register function function CheckMouseButtonDownUp(const AWinHandle: TLCLHandle; const AWinControl: TWinControl; var LastMouse: TLastMouseInfo; const AMousePos: TPoint; const AButton: Byte; const AMouseDown: Boolean): Cardinal; / 
-function FindControl(Handle: HWND): TWinControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function FindControl(Handle: HWND): TWinControl;: FAIL Unable to register function function FindControl(Handle: HWND): TWinControl; / 
-function FindControlAtPosition(const Position: TPoint; AllowDisabled: Boolean): TControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function FindControlAtPosition(const Position: TPoint; AllowDisabled: Boolean): TControl;: FAIL Unable to register function function FindControlAtPosition(const Position: TPoint; AllowDisabled: Boolean): TControl; / 
-function FindDragTarget(const Pos: TPoint; AllowDisabled: Boolean): TControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function FindDragTarget(const Pos: TPoint; AllowDisabled: Boolean): TControl;: FAIL Unable to register function function FindDragTarget(const Pos: TPoint; AllowDisabled: Boolean): TControl; / 
-function FindLCLControl(const ScreenPos: TPoint): TControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function FindLCLControl(const ScreenPos: TPoint): TControl;: FAIL Unable to register function function FindLCLControl(const ScreenPos: TPoint): TControl; / 
-function FindLCLWindow(const ScreenPos: TPoint; AllowDisabled: Boolean = True): TWinControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function FindLCLWindow(const ScreenPos: TPoint; AllowDisabled: Boolean = True): TWinControl;: FAIL Unable to register function function FindLCLWindow(const ScreenPos: TPoint; AllowDisabled: Boolean = True): TWinControl; / 
-function FindOwnerControl(Handle: HWND): TWinControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function FindOwnerControl(Handle: HWND): TWinControl;: FAIL Unable to register function function FindOwnerControl(Handle: HWND): TWinControl; / 
-function GetCaptureControl: TControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function GetCaptureControl: TControl;: FAIL Unable to register function function GetCaptureControl: TControl; / 
 function Imm32SetCompositionFont(hImc: HIMC; lpLogfont: PLOGFONT): Boolean; overload; deprecated;
     a type not imported: PLOGFONT
 function Imm32SetCompositionFont(hImc: HIMC; lpLogfont: PLOGFONTA): Boolean;
     a type not imported: PLOGFONTA
 function Imm32SetCompositionWindow(hImc: HIMC; lpCompForm: PCOMPOSITIONFORM): Boolean; overload; deprecated;
     a type not imported: PCOMPOSITIONFORM
-function IsColorDefault(AControl: TControl): Boolean; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function IsColorDefault(AControl: TControl): Boolean;: FAIL Unable to register function function IsColorDefault(AControl: TControl): Boolean; / 
 methods and properties of TPoint
     not imported yet
 methods and properties of TRect
@@ -197,58 +105,30 @@ methods and properties of TSize
     not imported yet
 methods and properties of TSmallPoint
     not imported yet
-procedure CheckTransparentWindow(var Handle: TLCLHandle; var AWinControl: TWinControl); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses procedure CheckTransparentWindow(var Handle: TLCLHandle; var AWinControl: TWinControl);: FAIL Unable to register function procedure CheckTransparentWindow(var Handle: TLCLHandle; var AWinControl: TWinControl); / 
 procedure InvalidControlOperation(AMessage: PResStringRec; AControl: TControl);
     a type not imported: PResStringRec
-procedure RecreateWnd(const AWinControl: TWinControl); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses procedure RecreateWnd(const AWinControl: TWinControl);: FAIL Unable to register function procedure RecreateWnd(const AWinControl: TWinControl); / 
 procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
     Graphics's registers it: one routine to a script
-procedure SetCaptureControl(AWinControl: TWinControl; const Position: TPoint); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses procedure SetCaptureControl(AWinControl: TWinControl; const Position: TPoint); overload;: FAIL Unable to register function procedure SetCaptureControl(AWinControl: TWinControl; const Position: TPoint); overload; / 
-procedure SetCaptureControl(Control: TControl); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses procedure SetCaptureControl(Control: TControl); overload;: FAIL Unable to register function procedure SetCaptureControl(Control: TControl); overload; / 
-property TAnchorSide.Control
-    a class not imported in its spaces: TControl
-property TAnchorSide.Owner
-    a class not imported in its spaces: TControl
 property TControl.FloatingDockSiteClass
     a type not imported: TWinControlClass
 property TControl.OnGesture
     a type not imported: TGestureEvent
+property TControl.OnShowHint
+    a type not imported: TControlShowHintEvent
 property TControl.RaiseOnNonMainThreadUsage
     a class property
-property TControlBorderSpacing.Control
-    a class not imported in its spaces: TControl
-property TControlChildSizing.Control
-    a class not imported in its spaces: TWinControl
 property TCustomGestureCollectionItem.GestureID
     a type not imported: TGestureID
 property TCustomGestureEngine.Flags
     its type TCustomGestureEngine.TGestureEngineFlags names a type not imported: TGestureEngineFlag
-property TCustomHint.Images
-    a class not imported in its spaces: TImageList
-property TCustomHint.Images
-    a type not imported: TCustomImageList
-property TDockTree.DockSite
-    a class not imported in its spaces: TWinControl
 property TDockTree.DockZoneClass
     a type not imported: TDockZoneClass
-property TDragDockObject.DropOnControl
-    a class not imported in its spaces: TControl
-property TDragObject.Control
-    a class not imported in its spaces: TControl
-property TDragObject.DragTarget
-    a class not imported in its spaces: TControl
 property TMouse.PanningWindowClass
     a type not imported: TPanningWindowClass
-property TSizeConstraints.Control
-    a class not imported in its spaces: TControl
 property TWinControl.DockManager
     a type not imported: IDockManager
-property TWinControlEnumerator.Current
-    a class not imported in its spaces: TControl
+property TWinControl.OnUTF8KeyPress
+    a type not imported: TUTF8KeyPressEvent
 type IDockManager
     a interface type is not imported yet
 type LOGFONT (fpc-w32, fpc-w64)
@@ -289,36 +169,14 @@ type PPopupFormInfo
     a pointer type is not imported yet
 type PResStringRec
     a pointer type is not imported yet
-type TAlignInsertBeforeEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses function(Sender: TWinControl; Control1: TControl; Control2: TControl): Boolean: FAIL Unable to register type TAlignInsertBeforeEvent / 
-type TAlignPositionEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TWinControl; Control: TControl; var NewLeft: Integer; var NewTop: Integer; var NewWidth: Integer; var NewHeight: Integer; var AlignRect: TRect; AlignInfo: TAlignInfo): FAIL Unable to register type TAlignPositionEvent / 
 type TCMCONTROLCHANGE (fpc-lx64, fpc-w64)
     a field of a type not imported: Inserting: QWordBool
 type TCMCONTROLLISTCHANGE (fpc-lx64, fpc-w64)
     a field of a type not imported: Inserting: QWordBool
-type TCMCancelMode (fpc-lx64, fpc-w64)
-    PascalScript refuses record Msg: Cardinal; UnusedMsg: Cardinal; Unused: PtrInt; Sender: TControl; Result: LRESULT; end: FAIL Unable to register type TCMCancelMode / 
-type TCMCancelMode (fpc-w32)
-    PascalScript refuses record Msg: Cardinal; Unused: PtrInt; Sender: TControl; Result: LRESULT; end: FAIL Unable to register type TCMCancelMode / 
-type TCMChanged (fpc-lx64, fpc-w64)
-    PascalScript refuses record Msg: Cardinal; UnusedMsg: Cardinal; Unused: PtrInt; Child: TControl; Result: LRESULT; end: FAIL Unable to register type TCMChanged / 
-type TCMChanged (fpc-w32)
-    PascalScript refuses record Msg: Cardinal; Unused: PtrInt; Child: TControl; Result: LRESULT; end: FAIL Unable to register type TCMChanged / 
-type TCMChildKey (fpc-lx64, fpc-w64)
-    PascalScript refuses record Msg: Cardinal; UnusedMsg: Cardinal; CharCode: Word; Unused: Word; Unused2: Longint; Sender: TWinControl; Result: LRESULT; end: FAIL Unable to register type TCMChildKey / 
-type TCMChildKey (fpc-w32)
-    PascalScript refuses record Msg: Cardinal; CharCode: Word; Unused: Word; Sender: TWinControl; Result: LRESULT; end: FAIL Unable to register type TCMChildKey / 
-type TCMControlChange (fpc-w32)
-    PascalScript refuses record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: LRESULT; end: FAIL Unable to register type TCMControlChange / 
-type TCMControlListChange (fpc-w32)
-    PascalScript refuses record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: LRESULT; end: FAIL Unable to register type TCMControlListChange / 
+type TClass
+    a classref type is not imported yet
 type TControlShowHintEvent
     uses a type not imported: procedure(Sender: TObject; HintInfo: PHintInfo)
-type TCustomImageList
-    a class type is not imported yet
-type TCustomImageList
-    a forward type is not imported yet
 type TDWORDFILLER (d10-w32, d10.1-w32, d10.2-w32, d10.3-w32, d10.4-w32, d11.3-w32, d12.3-w32, d13.2-w32)
     a record of no fields
 type TDWORDFILLER (fpc-w32)
@@ -331,10 +189,6 @@ type TGestureEvent
     uses a type not imported: procedure(Sender: TObject; const EventInfo: TGestureEventInfo; var Handled: Boolean)
 type TGestureID
     a subrange of no known bounds: rgiFirst..igiLast
-type TGetDockCaptionEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; AControl: TControl; var ACaption: string): FAIL Unable to register type TGetDockCaptionEvent / 
-type TGetSiteInfoEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; DockClient: TControl; var InfluenceRect: TRect; MousePos: TPoint; var CanDock: Boolean): FAIL Unable to register type TGetSiteInfoEvent / 
 type THINTINFO (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32)
     a field of a type not imported: HintWindowClass: THintWindowClass
 type THINTINFO (d7-w32)
@@ -349,8 +203,6 @@ type TUTF8Char
     no such type in a script: string[7]
 type TUTF8KeyPressEvent
     uses a type not imported: procedure(Sender: TObject; var UTF8Key: TUTF8Char)
-type TUnDockEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Client: TControl; NewTarget: TWinControl; var Allow: Boolean): FAIL Unable to register type TUnDockEvent / 
 type TWinControlClass
     a classref type is not imported yet
 type TWinControlMessageHandlerClass

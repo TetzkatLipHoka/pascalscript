@@ -9,17 +9,10 @@ interface
 uses
   uPSRuntime, uPSUtils;
 
-{$IFNDEF FPC}
 procedure RIRegisterTScrollingWinControl(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
 procedure RIRegisterTMonitor(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTControlScrollBar(Cl: TPSRuntimeClassImporter);
-{$IFNDEF FPC}
 procedure RIRegisterTScreen(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
-procedure RIRegisterTApplication(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure RIRegisterTGlassFrame(Cl: TPSRuntimeClassImporter);
 {$IFEND}
@@ -30,6 +23,9 @@ procedure RIRegisterTTitleBar(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTIDesigner(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
 {$IFDEF FPC}
+procedure RIRegisterTCustomHintAction(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
 procedure RIRegisterTWindowMagnetOptions(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
 {$IFDEF FPC}
@@ -38,27 +34,49 @@ procedure RIRegisterTWindowMagnetManager(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTMonitorList(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure RIRegisterTApplicationProperties(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFormPropertyStorage(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTCustomApplication(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTStyleHook(Cl: TPSRuntimeClassImporter);
+{$IFEND}
 procedure RIRegisterTScrollBox(Cl: TPSRuntimeClassImporter);
+procedure RIRegisterTApplication(Cl: TPSRuntimeClassImporter);
+{$IFDEF FPC}
+procedure RIRegisterTCustomDesignControl(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTMouseTrackControlStyleHook(Cl: TPSRuntimeClassImporter);
+{$IFEND}
 procedure RIRegisterTCustomForm(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTCustomFrame(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTScrollingStyleHook(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTFormStyleHook(Cl: TPSRuntimeClassImporter);
+{$IFEND}
 procedure RIRegisterTForm(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTFrame(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
 {$IFNDEF FPC}
 procedure RIRegisterTCustomActiveForm(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTCustomDockForm(Cl: TPSRuntimeClassImporter);
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTScrollBoxStyleHook(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IFDEF FPC}
+procedure RIRegisterTThemeServices(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTTaskbarHandler(Cl: TPSRuntimeClassImporter);
+{$IFEND}
 procedure RIRegister_Forms_Routines(S: TPSExec);
 
 procedure RIRegister_Forms(Cl: TPSRuntimeClassImporter);
@@ -66,6 +84,13 @@ procedure RIRegister_Forms(Cl: TPSRuntimeClassImporter);
 implementation
 
 uses
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}ShlObj,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Taskbar,{$IFEND}
+  {$IFDEF FPC}TmSchema,{$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}GraphUtil,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}CommCtrl,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}UxTheme,{$IFEND}
+  {$IFDEF FPC}singleinstance,{$ENDIF}
   {$IFNDEF FPC}Messages,{$ENDIF}
   {$IFNDEF FPC}Windows,{$ENDIF}
   SysUtils,
@@ -84,7 +109,7 @@ uses
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}TaskbarCore,{$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}ShellScaling,{$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}Messaging,{$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 36)))}Generics.Collections,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Generics.Collections,{$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}WTSApi32,{$IFEND}
   {$IFDEF FPC}Types,{$ENDIF}
   {$IFDEF FPC}TypInfo,{$ENDIF}
@@ -134,31 +159,38 @@ begin
 end;
 
 type
-{$IFNDEF FPC}
   TScrollingWinControl_PS = class(TScrollingWinControl)
   public
+    {$IFNDEF FPC}
     procedure PS_DisableAutoRange_1;
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_EnableAutoRange_1;
+    {$ENDIF}
     procedure PS_ScrollInView_1(PSA1: TControl);
+    {$IFDEF FPC}
+    procedure PS_UpdateScrollbars_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetControlClassDefaultSize_1: TSize;
+    {$ENDIF}
     procedure PS_HorzScrollBar_R(var T: TControlScrollBar);
     procedure PS_HorzScrollBar_W(const T: TControlScrollBar);
     procedure PS_VertScrollBar_R(var T: TControlScrollBar);
     procedure PS_VertScrollBar_W(const T: TControlScrollBar);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnAlignInsertBefore_R(var T: TAlignInsertBeforeEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnAlignInsertBefore_W(const T: TAlignInsertBeforeEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnAlignPosition_R(var T: TAlignPositionEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnAlignPosition_W(const T: TAlignPositionEvent);
     {$IFEND}
   end;
-
-{$ENDIF}
 
   TMonitor_PS = class(TMonitor)
   public
@@ -182,6 +214,9 @@ type
     procedure PS_ChangeBiDiPosition_1;
     {$ENDIF}
     function PS_IsScrollBarVisible_1: Boolean;
+    {$IFDEF FPC}
+    constructor PS_Create_1(PSA1: TWinControl; PSA2: TScrollBarKind);
+    {$ENDIF}
     {$IFDEF FPC}
     function PS_ScrollPos_1: Integer;
     {$ENDIF}
@@ -269,16 +304,149 @@ type
     {$ENDIF}
   end;
 
-{$IFNDEF FPC}
   TScreen_PS = class(TScreen)
   public
+    {$IFNDEF FPC}
     procedure PS_DisableAlign_1;
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_EnableAlign_1;
-    function PS_MonitorFromPoint_1(const PSA1: TPoint; PSA2: TMonitorDefaultTo): Forms.TMonitor;
-    function PS_MonitorFromRect_1(const PSA1: TRect; PSA2: TMonitorDefaultTo): Forms.TMonitor;
-    function PS_MonitorFromWindow_1(const PSA1: System.THandle; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+    {$ENDIF}
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    function PS_MonitorFromPoint_1(const PSA1: TPoint; PSA2: TMonitorDefaultTo): TMonitor;
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    function PS_MonitorFromRect_1(const PSA1: TRect; PSA2: TMonitorDefaultTo): TMonitor;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+    function PS_MonitorFromWindow_1(const PSA1: Windows.THandle; PSA2: TMonitorDefaultTo): TMonitor;
+    {$IFEND}
+    {$IFNDEF FPC}
     procedure PS_Realign_1;
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ResetFonts_1;
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    function PS_MonitorFromPoint_2(const PSA1: TPoint; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    function PS_MonitorFromRect_2(const PSA1: TRect; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    function PS_MonitorFromWindow_2(const PSA1: Windows.THandle; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+    {$IFEND}
+    {$IFDEF FPC}
+    function PS_CustomFormIndex_1(PSA1: TCustomForm): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FormIndex_1(PSA1: TForm): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_CustomFormZIndex_1(PSA1: TCustomForm): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MoveFormToFocusFront_1(PSA1: TCustomForm);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MoveFormToZFront_1(PSA1: TCustomForm);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_NewFormWasCreated_1(PSA1: TCustomForm);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetCurrentModalForm_1: TCustomForm;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetCurrentModalFormZIndex_1: Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_CustomFormBelongsToActiveGroup_1(PSA1: TCustomForm): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FindNonDesignerForm_1(const PSA1: string): TCustomForm;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FindForm_1(const PSA1: string): TCustomForm;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FindNonDesignerDataModule_1(const PSA1: string): TDataModule;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FindDataModule_1(const PSA1: string): TDataModule;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateMonitors_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateScreen_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerNewFormCreated_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerNewFormCreated_1(PSA1: TScreenFormEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerFormAdded_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerFormAdded_1(PSA1: TScreenFormEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerRemoveForm_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerRemoveForm_1(PSA1: TScreenFormEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerActiveControlChanged_1(PSA1: TScreenControlEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerActiveControlChanged_1(PSA1: TScreenControlEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerActiveFormChanged_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerActiveFormChanged_1(PSA1: TScreenFormEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerFormVisibleChanged_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerFormVisibleChanged_1(PSA1: TScreenFormEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_DisableForms_1(PSA1: TCustomForm; PSA2: TList): TList;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EnableForms_1(var PSA1: TList);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_MonitorFromWindow_3(const PSA1: TLCLHandle; PSA2: TMonitorDefaultTo): TMonitor;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BeginTempCursor_1(const PSA1: TCursor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EndTempCursor_1(const PSA1: TCursor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BeginWaitCursor_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EndWaitCursor_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BeginScreenCursor_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EndScreenCursor_1;
+    {$ENDIF}
     procedure PS_ActiveControl_R(var T: TWinControl);
     procedure PS_ActiveCustomForm_R(var T: TCustomForm);
     procedure PS_ActiveForm_R(var T: TForm);
@@ -291,7 +459,9 @@ type
     procedure PS_DataModules_R(var T: TDataModule; const PSA1: Integer);
     procedure PS_DataModuleCount_R(var T: Integer);
     procedure PS_MonitorCount_R(var T: Integer);
-    procedure PS_Monitors_R(var T: Forms.TMonitor; const PSA1: Integer);
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    procedure PS_Monitors_R(var T: TMonitor; const PSA1: Integer);
+    {$IFEND}
     procedure PS_DesktopRect_R(var T: TRect);
     procedure PS_DesktopHeight_R(var T: Integer);
     procedure PS_DesktopLeft_R(var T: Integer);
@@ -311,9 +481,15 @@ type
     procedure PS_Fonts_R(var T: TStrings);
     procedure PS_FormCount_R(var T: Integer);
     procedure PS_Forms_R(var T: TForm; const PSA1: Integer);
+    {$IFNDEF FPC}
     procedure PS_Imes_R(var T: TStrings);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_DefaultIme_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_DefaultKbLayout_R(var T: HKL);
+    {$ENDIF}
     procedure PS_Height_R(var T: Integer);
     procedure PS_PixelsPerInch_R(var T: Integer);
     procedure PS_Width_R(var T: Integer);
@@ -321,261 +497,67 @@ type
     procedure PS_OnActiveControlChange_W(const T: TNotifyEvent);
     procedure PS_OnActiveFormChange_R(var T: TNotifyEvent);
     procedure PS_OnActiveFormChange_W(const T: TNotifyEvent);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_CursorCount_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_FocusedForm_R(var T: TCustomForm);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_FocusedForm_W(const T: TCustomForm);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_SaveFocusedList_R(var T: Classes.TList);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_Monitors_R(var T: Forms.TMonitor; const PSA1: Integer);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_MessageFont_R(var T: TFont);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_MessageFont_W(const T: TFont);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_PrimaryMonitor_R(var T: Forms.TMonitor);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_CaptionFont_R(var T: TFont);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_CaptionFont_W(const T: TFont);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 32))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
     procedure PS_UpdatingAllFonts_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_DefaultPixelsPerInch_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_CursorHeightMargin_R(var T: Integer);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_RealCursor_R(var T: TCursor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CustomFormZOrderCount_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CustomFormsZOrdered_R(var T: TCustomForm; const PSA1: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FocusedForm_R(var T: TCustomForm);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SystemFont_R(var T: TFont);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SystemFont_W(const T: TFont);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PrimaryMonitor_R(var T: TMonitor);
+    {$ENDIF}
   end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
-  TApplication_PS = class(TApplication)
-  public
-    procedure PS_ActivateHint_1(PSA1: TPoint);
-    procedure PS_BringToFront_1;
-    procedure PS_ControlDestroyed_1(PSA1: TControl);
-    procedure PS_CancelHint_1;
-    procedure PS_CreateHandle_1;
-    function PS_ExecuteAction_1(PSA1: TBasicAction): Boolean;
-    procedure PS_HandleException_1(PSA1: TObject);
-    procedure PS_HandleMessage_1;
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
-    function PS_HelpCommand_1(PSA1: Integer; PSA2: Longint): Boolean;
-    {$IFEND}
-    function PS_HelpContext_1(PSA1: THelpContext): Boolean;
-    function PS_HelpJump_1(const PSA1: string): Boolean;
-    function PS_HelpKeyword_1(const PSA1: string): Boolean;
-    procedure PS_HideHint_1;
-    procedure PS_HintMouseMessage_1(PSA1: TControl; var PSA2: Messages.TMessage);
-    procedure PS_HookMainWindow_1(PSA1: TWindowHook);
-    procedure PS_HookSynchronizeWakeup_1;
-    procedure PS_Initialize_1;
-    function PS_IsRightToLeft_1: Boolean;
-    function PS_MessageBox_1(const PSA1: PChar; const PSA2: PChar; PSA3: Longint): Integer;
-    procedure PS_Minimize_1;
-    procedure PS_ModalStarted_1;
-    procedure PS_ModalFinished_1;
-    procedure PS_NormalizeAllTopMosts_1;
-    procedure PS_NormalizeTopMosts_1;
-    procedure PS_ProcessMessages_1;
-    procedure PS_Restore_1;
-    procedure PS_RestoreTopMosts_1;
-    procedure PS_Run_1;
-    procedure PS_Terminate_1;
-    procedure PS_UnhookMainWindow_1(PSA1: TWindowHook);
-    procedure PS_UnhookSynchronizeWakeup_1;
-    function PS_UpdateAction_1(PSA1: TBasicAction): Boolean;
-    function PS_UseRightToLeftAlignment_1: Boolean;
-    function PS_UseRightToLeftReading_1: Boolean;
-    function PS_UseRightToLeftScrollBar_1: Boolean;
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    function PS_AddPopupForm_1(PSA1: TCustomForm): Integer;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_DoApplicationIdle_1;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    function PS_HelpShowTableOfContents_1: Boolean;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_RemovePopupForm_1(PSA1: TCustomForm);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    procedure PS_ApplyBiDiKeyboardLayout_1;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    procedure PS_ApplyNonBiDiKeyboardLayout_1;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    function PS_HelpCommand_2(PSA1: Integer; PSA2: NativeInt): Boolean;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    procedure PS_UseMetropolisUI_1;
-    {$IFEND}
-    procedure PS_Active_R(var T: Boolean);
-    procedure PS_AllowTesting_R(var T: Boolean);
-    procedure PS_AllowTesting_W(const T: Boolean);
-    procedure PS_AutoDragDocking_R(var T: Boolean);
-    procedure PS_AutoDragDocking_W(const T: Boolean);
-    procedure PS_CurrentHelpFile_R(var T: string);
-    procedure PS_DialogHandle_R(var T: HWnd);
-    procedure PS_DialogHandle_W(const T: HWnd);
-    procedure PS_ExeName_R(var T: string);
-    procedure PS_Handle_R(var T: HWnd);
-    procedure PS_Handle_W(const T: HWnd);
-    procedure PS_HelpFile_R(var T: string);
-    procedure PS_HelpFile_W(const T: string);
-    procedure PS_Hint_R(var T: string);
-    procedure PS_Hint_W(const T: string);
-    procedure PS_HintColor_R(var T: Graphics.TColor);
-    procedure PS_HintColor_W(const T: Graphics.TColor);
-    procedure PS_HintHidePause_R(var T: Integer);
-    procedure PS_HintHidePause_W(const T: Integer);
-    procedure PS_HintPause_R(var T: Integer);
-    procedure PS_HintPause_W(const T: Integer);
-    procedure PS_HintShortCuts_R(var T: Boolean);
-    procedure PS_HintShortCuts_W(const T: Boolean);
-    procedure PS_HintShortPause_R(var T: Integer);
-    procedure PS_HintShortPause_W(const T: Integer);
-    procedure PS_Icon_R(var T: TIcon);
-    procedure PS_Icon_W(const T: TIcon);
-    procedure PS_MainForm_R(var T: TForm);
-    procedure PS_BiDiMode_R(var T: TBiDiMode);
-    procedure PS_BiDiMode_W(const T: TBiDiMode);
-    procedure PS_BiDiKeyboard_R(var T: string);
-    procedure PS_BiDiKeyboard_W(const T: string);
-    procedure PS_NonBiDiKeyboard_R(var T: string);
-    procedure PS_NonBiDiKeyboard_W(const T: string);
-    procedure PS_ShowHint_R(var T: Boolean);
-    procedure PS_ShowHint_W(const T: Boolean);
-    procedure PS_ShowMainForm_R(var T: Boolean);
-    procedure PS_ShowMainForm_W(const T: Boolean);
-    procedure PS_Terminated_R(var T: Boolean);
-    procedure PS_Title_R(var T: string);
-    procedure PS_Title_W(const T: string);
-    procedure PS_UpdateFormatSettings_R(var T: Boolean);
-    procedure PS_UpdateFormatSettings_W(const T: Boolean);
-    procedure PS_UpdateMetricSettings_R(var T: Boolean);
-    procedure PS_UpdateMetricSettings_W(const T: Boolean);
-    procedure PS_OnActionExecute_R(var T: TActionEvent);
-    procedure PS_OnActionExecute_W(const T: TActionEvent);
-    procedure PS_OnActionUpdate_R(var T: TActionEvent);
-    procedure PS_OnActionUpdate_W(const T: TActionEvent);
-    procedure PS_OnActivate_R(var T: TNotifyEvent);
-    procedure PS_OnActivate_W(const T: TNotifyEvent);
-    procedure PS_OnDeactivate_R(var T: TNotifyEvent);
-    procedure PS_OnDeactivate_W(const T: TNotifyEvent);
-    procedure PS_OnIdle_R(var T: TIdleEvent);
-    procedure PS_OnIdle_W(const T: TIdleEvent);
-    procedure PS_OnHelp_R(var T: THelpEvent);
-    procedure PS_OnHelp_W(const T: THelpEvent);
-    procedure PS_OnHint_R(var T: TNotifyEvent);
-    procedure PS_OnHint_W(const T: TNotifyEvent);
-    procedure PS_OnMessage_R(var T: TMessageEvent);
-    procedure PS_OnMessage_W(const T: TMessageEvent);
-    procedure PS_OnMinimize_R(var T: TNotifyEvent);
-    procedure PS_OnMinimize_W(const T: TNotifyEvent);
-    procedure PS_OnModalBegin_R(var T: TNotifyEvent);
-    procedure PS_OnModalBegin_W(const T: TNotifyEvent);
-    procedure PS_OnModalEnd_R(var T: TNotifyEvent);
-    procedure PS_OnModalEnd_W(const T: TNotifyEvent);
-    procedure PS_OnRestore_R(var T: TNotifyEvent);
-    procedure PS_OnRestore_W(const T: TNotifyEvent);
-    procedure PS_OnShortCut_R(var T: TShortCutEvent);
-    procedure PS_OnShortCut_W(const T: TShortCutEvent);
-    procedure PS_OnSettingChange_R(var T: TSettingChangeEvent);
-    procedure PS_OnSettingChange_W(const T: TSettingChangeEvent);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_ActionUpdateDelay_R(var T: Integer);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_ActionUpdateDelay_W(const T: Integer);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_ActiveFormHandle_R(var T: HWND);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_DefaultFont_R(var T: TFont);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_DefaultFont_W(const T: TFont);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_EnumAllWindowsOnActivateHint_R(var T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_EnumAllWindowsOnActivateHint_W(const T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_MainFormHandle_R(var T: HWND);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_MainFormOnTaskBar_R(var T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_MainFormOnTaskBar_W(const T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_ModalLevel_R(var T: Integer);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_ModalPopupMode_R(var T: TPopupMode);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_ModalPopupMode_W(const T: TPopupMode);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_OnGetActiveFormHandle_R(var T: TGetHandleEvent);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_OnGetActiveFormHandle_W(const T: TGetHandleEvent);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_OnGetMainFormHandle_R(var T: TGetHandleEvent);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_OnGetMainFormHandle_W(const T: TGetHandleEvent);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_PopupControlWnd_R(var T: HWND);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    procedure PS_IsMetropolisUI_R(var T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
-    procedure PS_InRemoteSession_R(var T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
-    procedure PS_SingleBufferingInRemoteSessions_R(var T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
-    procedure PS_SingleBufferingInRemoteSessions_W(const T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_DefaultRoundedCorners_R(var T: TRoundedCornerType);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_DefaultRoundedCorners_W(const T: TRoundedCornerType);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_HintControl_R(var T: TControl);
-    {$IFEND}
-  end;
-
-{$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   TGlassFrame_PS = class(TGlassFrame)
@@ -670,6 +652,7 @@ type
 {$IFDEF FPC}
   TIDesigner_PS = class(TIDesigner)
   public
+    function PS_IsDesignMsg_1(PSA1: TControl; var PSA2: TLMessage): Boolean;
     procedure PS_Modified_1;
     procedure PS_Notification_1(PSA1: TComponent; PSA2: TOperation);
     procedure PS_PaintGrid_1;
@@ -681,6 +664,15 @@ type
     procedure PS_LookupRoot_R(var T: TComponent);
     procedure PS_DefaultFormBoundsValid_R(var T: Boolean);
     procedure PS_DefaultFormBoundsValid_W(const T: Boolean);
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TCustomHintAction_PS = class(TCustomHintAction)
+  public
+    procedure PS_Hint_R(var T: TTranslateString);
+    procedure PS_Hint_W(const T: TTranslateString);
   end;
 
 {$ENDIF}
@@ -706,6 +698,7 @@ type
   TWindowMagnetManager_PS = class(TWindowMagnetManager)
   public
     constructor PS_Create_1;
+    function PS_SnapForm_1(PSA1: TCustomForm; var PSA2: LMessages.TWindowPos): boolean;
     procedure PS_Enabled_R(var T: boolean);
     procedure PS_Enabled_W(const T: boolean);
   end;
@@ -721,29 +714,146 @@ type
 
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+  TApplicationProperties_PS = class(TApplicationProperties)
+  public
+    procedure PS_CaptureExceptions_R(var T: Boolean);
+    procedure PS_CaptureExceptions_W(const T: Boolean);
+    procedure PS_ExceptionDialog_R(var T: TApplicationExceptionDlg);
+    procedure PS_ExceptionDialog_W(const T: TApplicationExceptionDlg);
+    procedure PS_HelpFile_R(var T: string);
+    procedure PS_HelpFile_W(const T: string);
+    procedure PS_Hint_R(var T: string);
+    procedure PS_Hint_W(const T: string);
+    procedure PS_HintColor_R(var T: TColor);
+    procedure PS_HintColor_W(const T: TColor);
+    procedure PS_HintHidePause_R(var T: Integer);
+    procedure PS_HintHidePause_W(const T: Integer);
+    procedure PS_HintPause_R(var T: Integer);
+    procedure PS_HintPause_W(const T: Integer);
+    procedure PS_HintShortCuts_R(var T: Boolean);
+    procedure PS_HintShortCuts_W(const T: Boolean);
+    procedure PS_HintShortPause_R(var T: Integer);
+    procedure PS_HintShortPause_W(const T: Integer);
+    procedure PS_ShowButtonGlyphs_R(var T: TApplicationShowGlyphs);
+    procedure PS_ShowButtonGlyphs_W(const T: TApplicationShowGlyphs);
+    procedure PS_ShowMenuGlyphs_R(var T: TApplicationShowGlyphs);
+    procedure PS_ShowMenuGlyphs_W(const T: TApplicationShowGlyphs);
+    procedure PS_ShowHint_R(var T: Boolean);
+    procedure PS_ShowHint_W(const T: Boolean);
+    procedure PS_ShowMainForm_R(var T: Boolean);
+    procedure PS_ShowMainForm_W(const T: Boolean);
+    procedure PS_Title_R(var T: string);
+    procedure PS_Title_W(const T: string);
+    procedure PS_OnActivate_R(var T: TNotifyEvent);
+    procedure PS_OnActivate_W(const T: TNotifyEvent);
+    procedure PS_OnDeactivate_R(var T: TNotifyEvent);
+    procedure PS_OnDeactivate_W(const T: TNotifyEvent);
+    procedure PS_OnException_R(var T: Forms.TExceptionEvent);
+    procedure PS_OnException_W(const T: Forms.TExceptionEvent);
+    procedure PS_OnGetMainFormHandle_R(var T: TGetHandleEvent);
+    procedure PS_OnGetMainFormHandle_W(const T: TGetHandleEvent);
+    procedure PS_OnIdle_R(var T: TIdleEvent);
+    procedure PS_OnIdle_W(const T: TIdleEvent);
+    procedure PS_OnIdleEnd_R(var T: TNotifyEvent);
+    procedure PS_OnIdleEnd_W(const T: TNotifyEvent);
+    procedure PS_OnEndSession_R(var T: TNotifyEvent);
+    procedure PS_OnEndSession_W(const T: TNotifyEvent);
+    procedure PS_OnQueryEndSession_R(var T: TQueryEndSessionEvent);
+    procedure PS_OnQueryEndSession_W(const T: TQueryEndSessionEvent);
+    procedure PS_OnMinimize_R(var T: TNotifyEvent);
+    procedure PS_OnMinimize_W(const T: TNotifyEvent);
+    procedure PS_OnModalBegin_R(var T: TNotifyEvent);
+    procedure PS_OnModalBegin_W(const T: TNotifyEvent);
+    procedure PS_OnModalEnd_R(var T: TNotifyEvent);
+    procedure PS_OnModalEnd_W(const T: TNotifyEvent);
+    procedure PS_OnRestore_R(var T: TNotifyEvent);
+    procedure PS_OnRestore_W(const T: TNotifyEvent);
+    procedure PS_OnHelp_R(var T: Forms.THelpEvent);
+    procedure PS_OnHelp_W(const T: Forms.THelpEvent);
+    procedure PS_OnHint_R(var T: TNotifyEvent);
+    procedure PS_OnHint_W(const T: TNotifyEvent);
+    procedure PS_OnUserInput_R(var T: TOnUserInputEvent);
+    procedure PS_OnUserInput_W(const T: TOnUserInputEvent);
+    procedure PS_OnActionExecute_R(var T: TActionEvent);
+    procedure PS_OnActionExecute_W(const T: TActionEvent);
+    procedure PS_OnActionUpdate_R(var T: TActionEvent);
+    procedure PS_OnActionUpdate_W(const T: TActionEvent);
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TFormPropertyStorage_PS = class(TFormPropertyStorage)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TCustomApplication_PS = class(TCustomApplication)
+  public
+  end;
+
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TStyleHook_PS = class(TStyleHook)
+  public
+  end;
+
+{$IFEND}
+
   TScrollBox_PS = class(TScrollBox)
   public
     procedure PS_AutoScroll_R(var T: Boolean);
     procedure PS_AutoScroll_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_AutoSize_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AutoSize_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelEdges_R(var T: TBevelEdges);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelEdges_W(const T: TBevelEdges);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelInner_R(var T: TBevelCut);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelInner_W(const T: TBevelCut);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelOuter_R(var T: TBevelCut);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelOuter_W(const T: TBevelCut);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelKind_R(var T: TBevelKind);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelKind_W(const T: TBevelKind);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelWidth_R(var T: TBevelWidth);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BevelWidth_W(const T: TBevelWidth);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BorderStyle_R(var T: TBorderStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BorderStyle_W(const T: TBorderStyle);
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_DockSite_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_DockSite_W(const T: Boolean);
     {$IFEND}
     procedure PS_DragCursor_R(var T: Controls.TCursor);
@@ -752,40 +862,84 @@ type
     procedure PS_DragKind_W(const T: Controls.TDragKind);
     procedure PS_DragMode_R(var T: Controls.TDragMode);
     procedure PS_DragMode_W(const T: Controls.TDragMode);
+    {$IFNDEF FPC}
     procedure PS_Color_R(var T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Color_W(const T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Ctl3D_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Ctl3D_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Font_R(var T: TFont);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Font_W(const T: TFont);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_W(const T: Boolean);
+    {$ENDIF}
     procedure PS_ParentBackground_R(var T: Boolean);
     procedure PS_ParentBackground_W(const T: Boolean);
     procedure PS_ParentColor_R(var T: Boolean);
     procedure PS_ParentColor_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_ParentCtl3D_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentCtl3D_W(const T: Boolean);
+    {$ENDIF}
     procedure PS_ParentFont_R(var T: Boolean);
     procedure PS_ParentFont_W(const T: Boolean);
     procedure PS_ParentShowHint_R(var T: Boolean);
     procedure PS_ParentShowHint_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_R(var T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_W(const T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCanResize_R(var T: TCanResizeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCanResize_W(const T: TCanResizeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnConstrainedResize_R(var T: TConstrainedResizeEvent);
     procedure PS_OnConstrainedResize_W(const T: TConstrainedResizeEvent);
+    {$IFNDEF FPC}
     procedure PS_OnContextPopup_R(var T: TContextPopupEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnContextPopup_W(const T: TContextPopupEvent);
+    {$ENDIF}
     procedure PS_OnDblClick_R(var T: TNotifyEvent);
     procedure PS_OnDblClick_W(const T: TNotifyEvent);
+    {$IFNDEF FPC}
     procedure PS_OnDockDrop_R(var T: TDockDropEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockDrop_W(const T: TDockDropEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockOver_R(var T: TDockOverEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockOver_W(const T: TDockOverEvent);
+    {$ENDIF}
     procedure PS_OnDragDrop_R(var T: TDragDropEvent);
     procedure PS_OnDragDrop_W(const T: TDragDropEvent);
     procedure PS_OnDragOver_R(var T: TDragOverEvent);
@@ -794,10 +948,18 @@ type
     procedure PS_OnEndDock_W(const T: TEndDragEvent);
     procedure PS_OnEndDrag_R(var T: TEndDragEvent);
     procedure PS_OnEndDrag_W(const T: TEndDragEvent);
+    {$IFNDEF FPC}
     procedure PS_OnEnter_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnEnter_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnExit_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnExit_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnGetSiteInfo_R(var T: TGetSiteInfoEvent);
     procedure PS_OnGetSiteInfo_W(const T: TGetSiteInfoEvent);
     procedure PS_OnMouseDown_R(var T: TMouseEvent);
@@ -812,18 +974,26 @@ type
     procedure PS_OnMouseWheelDown_W(const T: TMouseWheelUpDownEvent);
     procedure PS_OnMouseWheelUp_R(var T: TMouseWheelUpDownEvent);
     procedure PS_OnMouseWheelUp_W(const T: TMouseWheelUpDownEvent);
+    {$IFNDEF FPC}
     procedure PS_OnResize_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnResize_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnStartDock_R(var T: TStartDockEvent);
     procedure PS_OnStartDock_W(const T: TStartDockEvent);
     procedure PS_OnStartDrag_R(var T: TStartDragEvent);
     procedure PS_OnStartDrag_W(const T: TStartDragEvent);
+    {$IFNDEF FPC}
     procedure PS_OnUnDock_R(var T: TUnDockEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnUnDock_W(const T: TUnDockEvent);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_R(var T: TMouseActivateEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_W(const T: TMouseActivateEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -838,17 +1008,765 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnMouseLeave_W(const T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_UseWheelForScrolling_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_UseWheelForScrolling_W(const T: Boolean);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelHorz_R(var T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelHorz_W(const T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelLeft_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelLeft_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelRight_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelRight_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+  end;
+
+  TApplication_PS = class(TApplication)
+  public
+    {$IFNDEF FPC}
+    procedure PS_ActivateHint_1(PSA1: TPoint);
+    {$ENDIF}
+    procedure PS_BringToFront_1;
+    procedure PS_ControlDestroyed_1(PSA1: TControl);
+    procedure PS_CancelHint_1;
+    {$IFNDEF FPC}
+    procedure PS_CreateHandle_1;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_ExecuteAction_1(PSA1: TBasicAction): Boolean;
+    {$ENDIF}
+    procedure PS_HandleException_1(PSA1: TObject);
+    procedure PS_HandleMessage_1;
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    function PS_HelpCommand_1(PSA1: Integer; PSA2: Longint): Boolean;
+    {$IFEND}
+    function PS_HelpContext_1(PSA1: THelpContext): Boolean;
+    {$IFNDEF FPC}
+    function PS_HelpJump_1(const PSA1: string): Boolean;
+    {$ENDIF}
+    function PS_HelpKeyword_1(const PSA1: string): Boolean;
+    procedure PS_HideHint_1;
+    {$IFNDEF FPC}
+    procedure PS_HintMouseMessage_1(PSA1: TControl; var PSA2: Messages.TMessage);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_HookMainWindow_1(PSA1: TWindowHook);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_HookSynchronizeWakeup_1;
+    {$ENDIF}
+    procedure PS_Initialize_1;
+    function PS_IsRightToLeft_1: Boolean;
+    {$IFNDEF FPC}
+    function PS_MessageBox_1(const PSA1: PChar; const PSA2: PChar; PSA3: Longint): Integer;
+    {$ENDIF}
+    procedure PS_Minimize_1;
+    procedure PS_ModalStarted_1;
+    procedure PS_ModalFinished_1;
+    {$IFNDEF FPC}
+    procedure PS_NormalizeAllTopMosts_1;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_NormalizeTopMosts_1;
+    {$ENDIF}
+    procedure PS_ProcessMessages_1;
+    procedure PS_Restore_1;
+    {$IFNDEF FPC}
+    procedure PS_RestoreTopMosts_1;
+    {$ENDIF}
+    procedure PS_Run_1;
+    procedure PS_Terminate_1;
+    {$IFNDEF FPC}
+    procedure PS_UnhookMainWindow_1(PSA1: TWindowHook);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_UnhookSynchronizeWakeup_1;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_UpdateAction_1(PSA1: TBasicAction): Boolean;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_UseRightToLeftAlignment_1: Boolean;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_UseRightToLeftReading_1: Boolean;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_UseRightToLeftScrollBar_1: Boolean;
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    function PS_AddPopupForm_1(PSA1: TCustomForm): Integer;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_DoApplicationIdle_1;
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    function PS_HelpShowTableOfContents_1: Boolean;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_RemovePopupForm_1(PSA1: TCustomForm);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_ApplyBiDiKeyboardLayout_1;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_ApplyNonBiDiKeyboardLayout_1;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    function PS_HelpCommand_2(PSA1: Integer; PSA2: NativeInt): Boolean;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_UseMetropolisUI_1;
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_ActivateHint_2(PSA1: Types.TPoint; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetControlAtMouse_1: TControl;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetControlAtPos_1(PSA1: Types.TPoint): TControl;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_BigIconHandle_1: HIcon;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_SmallIconHandle_1: HIcon;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateMainForm_1(PSA1: TForm);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_QueueAsyncCall_1(const PSA1: TDataEvent; PSA2: PtrInt);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveAsyncCalls_1(const PSA1: TObject);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ReleaseComponent_1(PSA1: TComponent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_HelpCommand_3(PSA1: Word; PSA2: PtrInt): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowHelpForObject_1(PSA1: TObject);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveStayOnTop_1(const PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RestoreStayOnTop_1(const PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsWaiting_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_HintMouseMessage_2(PSA1: TControl; var PSA2: TLMessage);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_MessageBox_2(PSA1: PChar; PSA2: PChar; PSA3: Longint): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Notification_1(PSA1: TComponent; PSA2: TOperation);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Idle_1(PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DisableIdleHandler_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EnableIdleHandler_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_NotifyUserInputHandler_1(PSA1: TObject; PSA2: Cardinal);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_NotifyKeyDownBeforeHandler_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_NotifyKeyDownHandler_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ControlKeyDown_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ControlKeyUp_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnIdleHandler_1(PSA1: TIdleEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnIdleHandler_1(PSA1: TIdleEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnIdleEndHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnIdleEndHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnUserInputHandler_1(PSA1: TOnUserInputEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnUserInputHandler_1(PSA1: TOnUserInputEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnKeyDownBeforeHandler_1(PSA1: TKeyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnKeyDownBeforeHandler_1(PSA1: TKeyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnKeyDownHandler_1(PSA1: TKeyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnKeyDownHandler_1(PSA1: TKeyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnActivateHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnActivateHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnDeactivateHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnDeactivateHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnExceptionHandler_1(PSA1: Forms.TExceptionEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnExceptionHandler_1(PSA1: Forms.TExceptionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnEndSessionHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnEndSessionHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnQueryEndSessionHandler_1(PSA1: TQueryEndSessionEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnQueryEndSessionHandler_1(PSA1: TQueryEndSessionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnMinimizeHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnMinimizeHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnModalBeginHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnModalBeginHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnModalEndHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnModalEndHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnRestoreHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnRestoreHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnHelpHandler_1(PSA1: Forms.THelpEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnHelpHandler_1(PSA1: Forms.THelpEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnHintHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnHintHandler_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnGetMainFormHandleHandler_1(PSA1: TGetHandleEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnGetMainFormHandleHandler_1(PSA1: TGetHandleEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnActionExecuteHandler_1(PSA1: TActionEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnActionExecuteHandler_1(PSA1: TActionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddOnActionUpdateHandler_1(PSA1: TActionEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveOnActionUpdateHandler_1(PSA1: TActionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoBeforeMouseMessage_1(PSA1: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsShortcut_1(var PSA1: TLMKey): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfQueryEndSession_1(var PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfEndSession_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfAppActivate_1(const PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfAppDeactivate_1(const PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfAppMinimize_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfAppRestore_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfDropFiles_1(const PSA1: array of string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfSettingsChange_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfThemeOptionChange_1(PSA1: TThemeServices; PSA2: TThemeOption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsRTLLang_1(const PSA1: string): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Direction_1(const PSA1: string): TBiDiMode;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoArrowKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoTabKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoEscapeKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoReturnKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+    {$ENDIF}
+    procedure PS_Active_R(var T: Boolean);
+    {$IFNDEF FPC}
+    procedure PS_AllowTesting_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AllowTesting_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AutoDragDocking_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AutoDragDocking_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_CurrentHelpFile_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_DialogHandle_R(var T: HWnd);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_DialogHandle_W(const T: HWnd);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_ExeName_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Handle_R(var T: HWnd);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Handle_W(const T: HWnd);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_HelpFile_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_HelpFile_W(const T: string);
+    {$ENDIF}
+    procedure PS_Hint_R(var T: string);
+    procedure PS_Hint_W(const T: string);
+    procedure PS_HintColor_R(var T: Graphics.TColor);
+    procedure PS_HintColor_W(const T: Graphics.TColor);
+    procedure PS_HintHidePause_R(var T: Integer);
+    procedure PS_HintHidePause_W(const T: Integer);
+    procedure PS_HintPause_R(var T: Integer);
+    procedure PS_HintPause_W(const T: Integer);
+    procedure PS_HintShortCuts_R(var T: Boolean);
+    procedure PS_HintShortCuts_W(const T: Boolean);
+    procedure PS_HintShortPause_R(var T: Integer);
+    procedure PS_HintShortPause_W(const T: Integer);
+    procedure PS_Icon_R(var T: TIcon);
+    procedure PS_Icon_W(const T: TIcon);
+    procedure PS_MainForm_R(var T: TForm);
+    {$IFNDEF FPC}
+    procedure PS_BiDiMode_R(var T: TBiDiMode);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_BiDiMode_W(const T: TBiDiMode);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_BiDiKeyboard_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_BiDiKeyboard_W(const T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_NonBiDiKeyboard_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_NonBiDiKeyboard_W(const T: string);
+    {$ENDIF}
+    procedure PS_ShowHint_R(var T: Boolean);
+    procedure PS_ShowHint_W(const T: Boolean);
+    procedure PS_ShowMainForm_R(var T: Boolean);
+    procedure PS_ShowMainForm_W(const T: Boolean);
+    {$IFNDEF FPC}
+    procedure PS_Terminated_R(var T: Boolean);
+    {$ENDIF}
+    procedure PS_Title_R(var T: string);
+    procedure PS_Title_W(const T: string);
+    procedure PS_UpdateFormatSettings_R(var T: Boolean);
+    procedure PS_UpdateFormatSettings_W(const T: Boolean);
+    {$IFNDEF FPC}
+    procedure PS_UpdateMetricSettings_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_UpdateMetricSettings_W(const T: Boolean);
+    {$ENDIF}
+    procedure PS_OnActionExecute_R(var T: TActionEvent);
+    procedure PS_OnActionExecute_W(const T: TActionEvent);
+    procedure PS_OnActionUpdate_R(var T: TActionEvent);
+    procedure PS_OnActionUpdate_W(const T: TActionEvent);
+    procedure PS_OnActivate_R(var T: TNotifyEvent);
+    procedure PS_OnActivate_W(const T: TNotifyEvent);
+    procedure PS_OnDeactivate_R(var T: TNotifyEvent);
+    procedure PS_OnDeactivate_W(const T: TNotifyEvent);
+    {$IFNDEF FPC}
+    procedure PS_OnException_R(var T: TExceptionEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_OnException_W(const T: TExceptionEvent);
+    {$ENDIF}
+    procedure PS_OnIdle_R(var T: TIdleEvent);
+    procedure PS_OnIdle_W(const T: TIdleEvent);
+    {$IFNDEF FPC}
+    procedure PS_OnHelp_R(var T: THelpEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_OnHelp_W(const T: THelpEvent);
+    {$ENDIF}
+    procedure PS_OnHint_R(var T: TNotifyEvent);
+    procedure PS_OnHint_W(const T: TNotifyEvent);
+    {$IFNDEF FPC}
+    procedure PS_OnMessage_R(var T: TMessageEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_OnMessage_W(const T: TMessageEvent);
+    {$ENDIF}
+    procedure PS_OnMinimize_R(var T: TNotifyEvent);
+    procedure PS_OnMinimize_W(const T: TNotifyEvent);
+    procedure PS_OnModalBegin_R(var T: TNotifyEvent);
+    procedure PS_OnModalBegin_W(const T: TNotifyEvent);
+    procedure PS_OnModalEnd_R(var T: TNotifyEvent);
+    procedure PS_OnModalEnd_W(const T: TNotifyEvent);
+    procedure PS_OnRestore_R(var T: TNotifyEvent);
+    procedure PS_OnRestore_W(const T: TNotifyEvent);
+    {$IFNDEF FPC}
+    procedure PS_OnShortCut_R(var T: TShortCutEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_OnShortCut_W(const T: TShortCutEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_OnSettingChange_R(var T: TSettingChangeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_OnSettingChange_W(const T: TSettingChangeEvent);
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_ActionUpdateDelay_R(var T: Integer);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_ActionUpdateDelay_W(const T: Integer);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_ActiveFormHandle_R(var T: HWND);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_DefaultFont_R(var T: TFont);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_DefaultFont_W(const T: TFont);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_EnumAllWindowsOnActivateHint_R(var T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_EnumAllWindowsOnActivateHint_W(const T: Boolean);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_MainFormHandle_R(var T: HWND);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_MainFormOnTaskBar_R(var T: Boolean);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_MainFormOnTaskBar_W(const T: Boolean);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_ModalLevel_R(var T: Integer);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_ModalPopupMode_R(var T: TPopupMode);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_ModalPopupMode_W(const T: TPopupMode);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_OnGetActiveFormHandle_R(var T: TGetHandleEvent);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_OnGetActiveFormHandle_W(const T: TGetHandleEvent);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_OnGetMainFormHandle_R(var T: TGetHandleEvent);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_OnGetMainFormHandle_W(const T: TGetHandleEvent);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_PopupControlWnd_R(var T: HWND);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_IsMetropolisUI_R(var T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+    procedure PS_InRemoteSession_R(var T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+    procedure PS_SingleBufferingInRemoteSessions_R(var T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+    procedure PS_SingleBufferingInRemoteSessions_W(const T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_DefaultRoundedCorners_R(var T: TRoundedCornerType);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_DefaultRoundedCorners_W(const T: TRoundedCornerType);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_HintControl_R(var T: TControl);
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_ApplicationType_R(var T: TApplicationType);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ApplicationType_W(const T: TApplicationType);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_R(var T: TBiDiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_W(const T: TBiDiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CaptureExceptions_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CaptureExceptions_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoubleBuffered_R(var T: TApplicationDoubleBuffered);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoubleBuffered_W(const T: TApplicationDoubleBuffered);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ExtendedKeysSupport_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ExtendedKeysSupport_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ExceptionDialog_R(var T: TApplicationExceptionDlg);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ExceptionDialog_W(const T: TApplicationExceptionDlg);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FindGlobalComponentEnabled_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FindGlobalComponentEnabled_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Flags_R(var T: TApplicationFlags);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Flags_W(const T: TApplicationFlags);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Handle_R(var T: TLCLHandle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Handle_W(const T: TLCLHandle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_HintHidePausePerChar_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_HintHidePausePerChar_W(const T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LayoutAdjustmentPolicy_R(var T: TLayoutAdjustmentPolicy);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LayoutAdjustmentPolicy_W(const T: TLayoutAdjustmentPolicy);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Navigation_R(var T: TApplicationNavigationOptions);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Navigation_W(const T: TApplicationNavigationOptions);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MoveFormFocusToChildren_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MoveFormFocusToChildren_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MouseControl_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_TaskBarBehavior_R(var T: TTaskBarBehavior);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_TaskBarBehavior_W(const T: TTaskBarBehavior);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnIdleEnd_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnIdleEnd_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnEndSession_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnEndSession_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnQueryEndSession_R(var T: TQueryEndSessionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnQueryEndSession_W(const T: TQueryEndSessionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMessageDialogFinished_R(var T: TModalDialogFinished);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMessageDialogFinished_W(const T: TModalDialogFinished);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnHelp_R(var T: Forms.THelpEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnHelp_W(const T: Forms.THelpEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShortcut_R(var T: TShortcutEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShortcut_W(const T: TShortcutEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnUserInput_R(var T: TOnUserInputEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnUserInput_W(const T: TOnUserInputEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDestroy_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDestroy_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnCircularException_R(var T: Forms.TExceptionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnCircularException_W(const T: Forms.TExceptionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowButtonGlyphs_R(var T: TApplicationShowGlyphs);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowButtonGlyphs_W(const T: TApplicationShowGlyphs);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowMenuGlyphs_R(var T: TApplicationShowGlyphs);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowMenuGlyphs_W(const T: TApplicationShowGlyphs);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Scaled_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Scaled_W(const T: Boolean);
+    {$ENDIF}
+  end;
+
+{$IFDEF FPC}
+  TCustomDesignControl_PS = class(TCustomDesignControl)
+  public
+    procedure PS_DesignTimePPI_R(var T: Integer);
+    procedure PS_DesignTimePPI_W(const T: Integer);
+    procedure PS_PixelsPerInch_R(var T: Integer);
+    procedure PS_PixelsPerInch_W(const T: Integer);
+    procedure PS_Scaled_R(var T: Boolean);
+    procedure PS_Scaled_W(const T: Boolean);
   end;
 
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TMouseTrackControlStyleHook_PS = class(TMouseTrackControlStyleHook)
+  public
+  end;
+
+{$IFEND}
+
   TCustomForm_PS = class(TCustomForm)
   public
     constructor PS_CreateNew_1(PSA1: TComponent; PSA2: Integer);
@@ -858,52 +1776,165 @@ type
     procedure PS_FocusControl_1(PSA1: TWinControl);
     function PS_GetFormImage_1: Graphics.TBitmap;
     procedure PS_Hide_1;
+    {$IFNDEF FPC}
     function PS_IsShortCut_1(var PSA1: TWMKey): Boolean;
-    procedure PS_MakeFullyVisible_1(PSA1: Forms.TMonitor);
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+    procedure PS_MakeFullyVisible_1(PSA1: TMonitor);
+    {$IFEND}
+    {$IFNDEF FPC}
     procedure PS_Print_1;
+    {$ENDIF}
     procedure PS_Release_1;
+    {$IFNDEF FPC}
     procedure PS_SendCancelMode_1(PSA1: TControl);
+    {$ENDIF}
     function PS_SetFocusedControl_1(PSA1: TWinControl): Boolean;
     procedure PS_Show_1;
     function PS_ShowModal_1: Integer;
+    {$IFNDEF FPC}
     function PS_WantChildKey_1(PSA1: TControl; var PSA2: Messages.TMessage): Boolean;
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_MakeFullyVisible_2(PSA1: Forms.TMonitor);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_RecreateAsPopup_1(PSA1: HWND);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_set_PopupParent_1(PSA1: TCustomForm);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35) and (CompilerVersion < 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 36)))}
     procedure PS_ScaleForCurrentDPI_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_UpdateDesignerCaption_1(PSA1: Boolean; PSA2: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     constructor PS_CreateScaledNew_1(PSA1: TComponent; PSA2: Integer; PSA3: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_ScaleForCurrentDPI_2(PSA1: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_EnableImmersiveDarkMode_1(PSA1: Boolean);
     {$IFEND}
+    {$IFDEF FPC}
+    function PS_BigIconHandle_1: HICON;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DestroyWnd_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EnsureVisible_1(PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GetFormImage_2(PSA1: TCustomBitmap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetRolesForControl_1(PSA1: TControl): TControlRolesForForm;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetRealPopupParent_1: TCustomForm;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfDropFiles_1(const PSA1: array of string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfHelp_1(PSA1: TComponent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsShortcut_2(var PSA1: TLMKey): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MakeFullyVisible_3(PSA1: TMonitor; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetRestoredBounds_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; const PSA5: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowOnTop_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_SmallIconHandle_1: HICON;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GetChildren_1(PSA1: Controls.TGetChildProc; PSA2: TComponent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_WantChildKey_2(PSA1: TControl; var PSA2: TLMessage): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerFirstShow_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerFirstShow_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerClose_1(PSA1: TCloseEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerClose_1(PSA1: TCloseEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerCreate_1(PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerCreate_1(PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ActiveMDIChild_1: TCustomForm;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetMDIChildren_1(PSA1: Integer): TCustomForm;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_MDIChildCount_1: Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoScale_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateDockCaption_1(PSA1: TControl);
+    {$ENDIF}
     procedure PS_Active_R(var T: Boolean);
     procedure PS_ActiveControl_R(var T: TWinControl);
     procedure PS_ActiveControl_W(const T: TWinControl);
+    {$IFNDEF FPC}
     procedure PS_ActiveOleControl_R(var T: TWinControl);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ActiveOleControl_W(const T: TWinControl);
+    {$ENDIF}
     procedure PS_BorderStyle_R(var T: TFormBorderStyle);
     procedure PS_BorderStyle_W(const T: TFormBorderStyle);
+    {$IFNDEF FPC}
     procedure PS_Canvas_R(var T: TCanvas);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Caption_R(var T: TCaption);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Caption_W(const T: TCaption);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Color_R(var T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Color_W(const T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_DropTarget_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_DropTarget_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Font_R(var T: TFont);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Font_W(const T: TFont);
+    {$ENDIF}
     procedure PS_FormState_R(var T: TFormState);
     procedure PS_HelpFile_R(var T: string);
     procedure PS_HelpFile_W(const T: string);
@@ -911,20 +1942,25 @@ type
     procedure PS_KeyPreview_W(const T: Boolean);
     procedure PS_Menu_R(var T: TMainMenu);
     procedure PS_Menu_W(const T: TMainMenu);
-    procedure PS_ModalResult_R(var T: Controls.TModalResult);
-    procedure PS_ModalResult_W(const T: Controls.TModalResult);
-    procedure PS_Monitor_R(var T: Forms.TMonitor);
+    procedure PS_ModalResult_R(var T: TModalResult);
+    procedure PS_ModalResult_W(const T: TModalResult);
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    procedure PS_Monitor_R(var T: TMonitor);
+    {$IFEND}
     procedure PS_ScreenSnap_R(var T: Boolean);
     procedure PS_ScreenSnap_W(const T: Boolean);
     procedure PS_SnapBuffer_R(var T: Integer);
     procedure PS_SnapBuffer_W(const T: Integer);
     procedure PS_WindowState_R(var T: Forms.TWindowState);
     procedure PS_WindowState_W(const T: Forms.TWindowState);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_GlassFrame_R(var T: TGlassFrame);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_GlassFrame_W(const T: TGlassFrame);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_Monitor_R(var T: Forms.TMonitor);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_PopupMode_R(var T: TPopupMode);
@@ -938,36 +1974,255 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_PopupParent_W(const T: TCustomForm);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_TaskbarHandler_R(var T: TTaskbarHandler);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_TaskbarHandler_W(const T: TTaskbarHandler);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_CustomTitleBar_R(var T: TTitleBar);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_CustomTitleBar_W(const T: TTitleBar);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_Scaled_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_Scaled_W(const T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_RoundedCorners_R(var T: TRoundedCornerType);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_RoundedCorners_W(const T: TRoundedCornerType);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_ActiveDefaultControl_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ActiveDefaultControl_W(const T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AllowDropFiles_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AllowDropFiles_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AlphaBlend_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AlphaBlend_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AlphaBlendValue_R(var T: Byte);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AlphaBlendValue_W(const T: Byte);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoScroll_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoScroll_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BorderIcons_R(var T: TBorderIcons);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BorderIcons_W(const T: TBorderIcons);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CancelControl_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CancelControl_W(const T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DefaultControl_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DefaultControl_W(const T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DefaultMonitor_R(var T: TDefaultMonitor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DefaultMonitor_W(const T: TDefaultMonitor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Designer_R(var T: TIDesigner);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Designer_W(const T: TIDesigner);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EffectiveShowInTaskBar_R(var T: TShowInTaskBar);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FormStyle_R(var T: TFormStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FormStyle_W(const T: TFormStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Icon_R(var T: TIcon);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Icon_W(const T: TIcon);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MDIChildren_R(var T: TCustomForm; const PSA1: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LastActiveControl_R(var T: TWinControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SnapOptions_R(var T: TWindowMagnetOptions);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SnapOptions_W(const T: TWindowMagnetOptions);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnActivate_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnActivate_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnClose_R(var T: TCloseEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnClose_W(const T: TCloseEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnCloseQuery_R(var T: TCloseQueryEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnCloseQuery_W(const T: TCloseQueryEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnCreate_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnCreate_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDeactivate_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDeactivate_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDestroy_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDestroy_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnHelp_R(var T: Forms.THelpEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnHelp_W(const T: Forms.THelpEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnHide_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnHide_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShortcut_R(var T: TShortcutEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShortcut_W(const T: TShortcutEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShow_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShow_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShowModalFinished_R(var T: TModalDialogFinished);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnShowModalFinished_W(const T: TModalDialogFinished);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnWindowStateChange_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnWindowStateChange_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentFont_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentFont_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Position_R(var T: TPosition);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Position_W(const T: TPosition);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RestoredLeft_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RestoredTop_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RestoredWidth_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RestoredHeight_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowInTaskBar_R(var T: TShowInTaskbar);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowInTaskBar_W(const T: TShowInTaskbar);
+    {$ENDIF}
   end;
 
-{$ENDIF}
-
-{$IFNDEF FPC}
   TCustomFrame_PS = class(TCustomFrame)
   public
+    {$IFDEF FPC}
+    procedure PS_GetChildren_1(PSA1: Controls.TGetChildProc; PSA2: TComponent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBackground_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBackground_W(const T: Boolean);
+    {$ENDIF}
   end;
 
-{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TScrollingStyleHook_PS = class(TScrollingStyleHook)
+  public
+    constructor PS_Create_1(PSA1: TWinControl);
+  end;
 
-{$IFNDEF FPC}
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TFormStyleHook_PS = class(TFormStyleHook)
+  public
+    constructor PS_Create_1(PSA1: TWinControl);
+    procedure PS_Invalidate_1;
+    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    function PS_HandleMessage_1(var PSA1: Messages.TMessage): Boolean;
+    {$IFEND}
+    procedure PS_Handle_R(var T: HWND);
+  end;
+
+{$IFEND}
+
   TForm_PS = class(TForm)
   public
     procedure PS_ArrangeIcons_1;
@@ -975,110 +2230,236 @@ type
     procedure PS_Next_1;
     procedure PS_Previous_1;
     procedure PS_Tile_1;
+    {$IFNDEF FPC}
     procedure PS_ActiveMDIChild_R(var T: TForm);
+    {$ENDIF}
     procedure PS_ClientHandle_R(var T: HWND);
+    {$IFNDEF FPC}
     procedure PS_MDIChildCount_R(var T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_MDIChildren_R(var T: TForm; const PSA1: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_TileMode_R(var T: TTileMode);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_TileMode_W(const T: TTileMode);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AlphaBlend_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AlphaBlend_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AlphaBlendValue_R(var T: Byte);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AlphaBlendValue_W(const T: Byte);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AutoScroll_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AutoScroll_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AutoSize_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AutoSize_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BorderIcons_R(var T: Forms.TBorderIcons);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BorderIcons_W(const T: Forms.TBorderIcons);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BorderWidth_R(var T: TBorderWidth);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_BorderWidth_W(const T: TBorderWidth);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_TransparentColor_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_TransparentColor_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_TransparentColorValue_R(var T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_TransparentColorValue_W(const T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Ctl3D_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Ctl3D_W(const T: Boolean);
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_UseDockManager_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_UseDockManager_W(const T: Boolean);
     {$IFEND}
+    {$IFNDEF FPC}
     procedure PS_DefaultMonitor_R(var T: TDefaultMonitor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_DefaultMonitor_W(const T: TDefaultMonitor);
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_DockSite_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_DockSite_W(const T: Boolean);
     {$IFEND}
     procedure PS_DragKind_R(var T: Controls.TDragKind);
     procedure PS_DragKind_W(const T: Controls.TDragKind);
     procedure PS_DragMode_R(var T: Controls.TDragMode);
     procedure PS_DragMode_W(const T: Controls.TDragMode);
+    {$IFNDEF FPC}
     procedure PS_ParentFont_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentFont_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_FormStyle_R(var T: TFormStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_FormStyle_W(const T: TFormStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Icon_R(var T: TIcon);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Icon_W(const T: TIcon);
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_OldCreateOrder_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_OldCreateOrder_W(const T: Boolean);
     {$IFEND}
+    {$IFNDEF FPC}
     procedure PS_ObjectMenuItem_R(var T: TMenuItem);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ObjectMenuItem_W(const T: TMenuItem);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_W(const T: Boolean);
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_PixelsPerInch_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_PixelsPerInch_W(const T: Integer);
     {$IFEND}
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_R(var T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_W(const T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Position_R(var T: TPosition);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Position_W(const T: TPosition);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_PrintScale_R(var T: TPrintScale);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_PrintScale_W(const T: TPrintScale);
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_Scaled_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_Scaled_W(const T: Boolean);
     {$IFEND}
+    {$IFNDEF FPC}
     procedure PS_WindowMenu_R(var T: TMenuItem);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_WindowMenu_W(const T: TMenuItem);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnActivate_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnActivate_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCanResize_R(var T: TCanResizeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCanResize_W(const T: TCanResizeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClose_R(var T: TCloseEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClose_W(const T: TCloseEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCloseQuery_R(var T: TCloseQueryEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCloseQuery_W(const T: TCloseQueryEvent);
+    {$ENDIF}
     procedure PS_OnConstrainedResize_R(var T: TConstrainedResizeEvent);
     procedure PS_OnConstrainedResize_W(const T: TConstrainedResizeEvent);
     procedure PS_OnContextPopup_R(var T: TContextPopupEvent);
     procedure PS_OnContextPopup_W(const T: TContextPopupEvent);
+    {$IFNDEF FPC}
     procedure PS_OnCreate_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCreate_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnDblClick_R(var T: TNotifyEvent);
     procedure PS_OnDblClick_W(const T: TNotifyEvent);
+    {$IFNDEF FPC}
     procedure PS_OnDestroy_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDestroy_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDeactivate_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDeactivate_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockDrop_R(var T: TDockDropEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockDrop_W(const T: TDockDropEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockOver_R(var T: TDockOverEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockOver_W(const T: TDockOverEvent);
+    {$ENDIF}
     procedure PS_OnDragDrop_R(var T: TDragDropEvent);
     procedure PS_OnDragDrop_W(const T: TDragDropEvent);
     procedure PS_OnDragOver_R(var T: TDragOverEvent);
@@ -1087,16 +2468,36 @@ type
     procedure PS_OnEndDock_W(const T: TEndDragEvent);
     procedure PS_OnGetSiteInfo_R(var T: TGetSiteInfoEvent);
     procedure PS_OnGetSiteInfo_W(const T: TGetSiteInfoEvent);
+    {$IFNDEF FPC}
     procedure PS_OnHide_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnHide_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnHelp_R(var T: THelpEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnHelp_W(const T: THelpEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnKeyDown_R(var T: TKeyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnKeyDown_W(const T: TKeyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnKeyPress_R(var T: TKeyPressEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnKeyPress_W(const T: TKeyPressEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnKeyUp_R(var T: TKeyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnKeyUp_W(const T: TKeyEvent);
+    {$ENDIF}
     procedure PS_OnMouseDown_R(var T: TMouseEvent);
     procedure PS_OnMouseDown_W(const T: TMouseEvent);
     procedure PS_OnMouseMove_R(var T: TMouseMoveEvent);
@@ -1109,22 +2510,38 @@ type
     procedure PS_OnMouseWheelDown_W(const T: TMouseWheelUpDownEvent);
     procedure PS_OnMouseWheelUp_R(var T: TMouseWheelUpDownEvent);
     procedure PS_OnMouseWheelUp_W(const T: TMouseWheelUpDownEvent);
+    {$IFNDEF FPC}
     procedure PS_OnPaint_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnPaint_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnResize_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnResize_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnShortCut_R(var T: TShortCutEvent);
     procedure PS_OnShortCut_W(const T: TShortCutEvent);
+    {$IFNDEF FPC}
     procedure PS_OnShow_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnShow_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnStartDock_R(var T: TStartDockEvent);
     procedure PS_OnStartDock_W(const T: TStartDockEvent);
+    {$IFNDEF FPC}
     procedure PS_OnUnDock_R(var T: TUnDockEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnUnDock_W(const T: TUnDockEvent);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_R(var T: TMouseActivateEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_W(const T: TMouseActivateEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1139,45 +2556,76 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnMouseLeave_W(const T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_TipMode_R(var T: TTipMode);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_TipMode_W(const T: TTipMode);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_OnAfterMonitorDpiChanged_R(var T: TMonitorDpiChangedEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_OnAfterMonitorDpiChanged_W(const T: TMonitorDpiChangedEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_OnBeforeMonitorDpiChanged_R(var T: TMonitorDpiChangedEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_OnBeforeMonitorDpiChanged_W(const T: TMonitorDpiChangedEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_ShowInTaskBar_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_ShowInTaskBar_W(const T: Boolean);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_SessionProperties_R(var T: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SessionProperties_W(const T: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LCLVersion_R(var T: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LCLVersion_W(const T: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelHorz_R(var T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelHorz_W(const T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelLeft_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelLeft_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelRight_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelRight_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
   end;
 
-{$ENDIF}
-
-{$IFNDEF FPC}
   TFrame_PS = class(TFrame)
   public
     procedure PS_AutoScroll_R(var T: Boolean);
     procedure PS_AutoScroll_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_AutoSize_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AutoSize_W(const T: Boolean);
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_DockSite_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     procedure PS_DockSite_W(const T: Boolean);
     {$IFEND}
     procedure PS_DragCursor_R(var T: Controls.TCursor);
@@ -1186,40 +2634,84 @@ type
     procedure PS_DragKind_W(const T: Controls.TDragKind);
     procedure PS_DragMode_R(var T: Controls.TDragMode);
     procedure PS_DragMode_W(const T: Controls.TDragMode);
+    {$IFNDEF FPC}
     procedure PS_Color_R(var T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Color_W(const T: Graphics.TColor);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Ctl3D_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Ctl3D_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Font_R(var T: TFont);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Font_W(const T: TFont);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBackground_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBackground_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_W(const T: Boolean);
+    {$ENDIF}
     procedure PS_ParentColor_R(var T: Boolean);
     procedure PS_ParentColor_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_ParentCtl3D_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentCtl3D_W(const T: Boolean);
+    {$ENDIF}
     procedure PS_ParentFont_R(var T: Boolean);
     procedure PS_ParentFont_W(const T: Boolean);
     procedure PS_ParentShowHint_R(var T: Boolean);
     procedure PS_ParentShowHint_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_R(var T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_W(const T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCanResize_R(var T: TCanResizeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnCanResize_W(const T: TCanResizeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnConstrainedResize_R(var T: TConstrainedResizeEvent);
     procedure PS_OnConstrainedResize_W(const T: TConstrainedResizeEvent);
     procedure PS_OnContextPopup_R(var T: TContextPopupEvent);
     procedure PS_OnContextPopup_W(const T: TContextPopupEvent);
     procedure PS_OnDblClick_R(var T: TNotifyEvent);
     procedure PS_OnDblClick_W(const T: TNotifyEvent);
+    {$IFNDEF FPC}
     procedure PS_OnDockDrop_R(var T: TDockDropEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockDrop_W(const T: TDockDropEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockOver_R(var T: TDockOverEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnDockOver_W(const T: TDockOverEvent);
+    {$ENDIF}
     procedure PS_OnDragDrop_R(var T: TDragDropEvent);
     procedure PS_OnDragDrop_W(const T: TDragDropEvent);
     procedure PS_OnDragOver_R(var T: TDragOverEvent);
@@ -1228,10 +2720,18 @@ type
     procedure PS_OnEndDock_W(const T: TEndDragEvent);
     procedure PS_OnEndDrag_R(var T: TEndDragEvent);
     procedure PS_OnEndDrag_W(const T: TEndDragEvent);
+    {$IFNDEF FPC}
     procedure PS_OnEnter_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnEnter_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnExit_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnExit_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnGetSiteInfo_R(var T: TGetSiteInfoEvent);
     procedure PS_OnGetSiteInfo_W(const T: TGetSiteInfoEvent);
     procedure PS_OnMouseDown_R(var T: TMouseEvent);
@@ -1246,18 +2746,26 @@ type
     procedure PS_OnMouseWheelDown_W(const T: TMouseWheelUpDownEvent);
     procedure PS_OnMouseWheelUp_R(var T: TMouseWheelUpDownEvent);
     procedure PS_OnMouseWheelUp_W(const T: TMouseWheelUpDownEvent);
+    {$IFNDEF FPC}
     procedure PS_OnResize_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnResize_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnStartDock_R(var T: TStartDockEvent);
     procedure PS_OnStartDock_W(const T: TStartDockEvent);
     procedure PS_OnStartDrag_R(var T: TStartDragEvent);
     procedure PS_OnStartDrag_W(const T: TStartDragEvent);
+    {$IFNDEF FPC}
     procedure PS_OnUnDock_R(var T: TUnDockEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnUnDock_W(const T: TUnDockEvent);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_R(var T: TMouseActivateEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_W(const T: TMouseActivateEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1272,9 +2780,31 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnMouseLeave_W(const T: TNotifyEvent);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_LCLVersion_R(var T: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LCLVersion_W(const T: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelHorz_R(var T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelHorz_W(const T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelLeft_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelLeft_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelRight_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelRight_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
   end;
-
-{$ENDIF}
 
 {$IFNDEF FPC}
   TCustomActiveForm_PS = class(TCustomActiveForm)
@@ -1375,38 +2905,81 @@ type
 
 {$ENDIF}
 
-{$IFNDEF FPC}
   TCustomDockForm_PS = class(TCustomDockForm)
   public
+    {$IFNDEF FPC}
     procedure PS_AutoScroll_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_AutoScroll_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_FormStyle_R(var T: TFormStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_FormStyle_W(const T: TFormStyle);
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_PixelsPerInch_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     procedure PS_PixelsPerInch_W(const T: Integer);
     {$IFEND}
   end;
 
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TScrollBoxStyleHook_PS = class(TScrollBoxStyleHook)
+  public
+  end;
+
+{$IFEND}
+
+{$IFDEF FPC}
+  TThemeServices_PS = class(TThemeServices)
+  public
+  end;
+
 {$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TTaskbarHandler_PS = class(TTaskbarHandler)
+  public
+  end;
+
+{$IFEND}
 
 {$IFNDEF FPC}
 procedure TScrollingWinControl_PS.PS_DisableAutoRange_1;
 begin
   DisableAutoRange;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollingWinControl_PS.PS_EnableAutoRange_1;
 begin
   EnableAutoRange;
 end;
+{$ENDIF}
 
 procedure TScrollingWinControl_PS.PS_ScrollInView_1(PSA1: TControl);
 begin
   ScrollInView(PSA1);
 end;
+
+{$IFDEF FPC}
+procedure TScrollingWinControl_PS.PS_UpdateScrollbars_1;
+begin
+  UpdateScrollbars;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScrollingWinControl_PS.PS_GetControlClassDefaultSize_1: TSize;
+begin
+  Result := GetControlClassDefaultSize;
+end;
+{$ENDIF}
 
 procedure TScrollingWinControl_PS.PS_HorzScrollBar_R(var T: TControlScrollBar);
 begin
@@ -1428,35 +3001,33 @@ begin
   VertScrollBar := T;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScrollingWinControl_PS.PS_OnAlignInsertBefore_R(var T: TAlignInsertBeforeEvent);
 begin
   T := OnAlignInsertBefore;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScrollingWinControl_PS.PS_OnAlignInsertBefore_W(const T: TAlignInsertBeforeEvent);
 begin
   OnAlignInsertBefore := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScrollingWinControl_PS.PS_OnAlignPosition_R(var T: TAlignPositionEvent);
 begin
   T := OnAlignPosition;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScrollingWinControl_PS.PS_OnAlignPosition_W(const T: TAlignPositionEvent);
 begin
   OnAlignPosition := T;
 end;
 {$IFEND}
-
-{$ENDIF}
 
 procedure TMonitor_PS.PS_Handle_R(var T: HMONITOR);
 begin
@@ -1521,6 +3092,13 @@ function TControlScrollBar_PS.PS_IsScrollBarVisible_1: Boolean;
 begin
   Result := IsScrollBarVisible;
 end;
+
+{$IFDEF FPC}
+constructor TControlScrollBar_PS.PS_Create_1(PSA1: TWinControl; PSA2: TScrollBarKind);
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Create(PSA1, PSA2);
+end;
+{$ENDIF}
 
 {$IFDEF FPC}
 function TControlScrollBar_PS.PS_ScrollPos_1: Integer;
@@ -1760,36 +3338,329 @@ procedure TScreen_PS.PS_DisableAlign_1;
 begin
   DisableAlign;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScreen_PS.PS_EnableAlign_1;
 begin
   EnableAlign;
 end;
+{$ENDIF}
 
-function TScreen_PS.PS_MonitorFromPoint_1(const PSA1: TPoint; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+{$IF defined(FPC) or ((CompilerVersion < 20))}
+function TScreen_PS.PS_MonitorFromPoint_1(const PSA1: TPoint; PSA2: TMonitorDefaultTo): TMonitor;
 begin
   PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := MonitorFromPoint(PSA1, PSA2);
 end;
+{$IFEND}
 
-function TScreen_PS.PS_MonitorFromRect_1(const PSA1: TRect; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+{$IF defined(FPC) or ((CompilerVersion < 20))}
+function TScreen_PS.PS_MonitorFromRect_1(const PSA1: TRect; PSA2: TMonitorDefaultTo): TMonitor;
 begin
   PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := MonitorFromRect(PSA1, PSA2);
 end;
+{$IFEND}
 
-function TScreen_PS.PS_MonitorFromWindow_1(const PSA1: System.THandle; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+function TScreen_PS.PS_MonitorFromWindow_1(const PSA1: Windows.THandle; PSA2: TMonitorDefaultTo): TMonitor;
 begin
   PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := MonitorFromWindow(PSA1, PSA2);
 end;
+{$IFEND}
 
+{$IFNDEF FPC}
 procedure TScreen_PS.PS_Realign_1;
 begin
   Realign;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScreen_PS.PS_ResetFonts_1;
 begin
   ResetFonts;
 end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+function TScreen_PS.PS_MonitorFromPoint_2(const PSA1: TPoint; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := MonitorFromPoint(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+function TScreen_PS.PS_MonitorFromRect_2(const PSA1: TRect; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := MonitorFromRect(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+function TScreen_PS.PS_MonitorFromWindow_2(const PSA1: Windows.THandle; PSA2: TMonitorDefaultTo): Forms.TMonitor;
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := MonitorFromWindow(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_CustomFormIndex_1(PSA1: TCustomForm): Integer;
+begin
+  Result := CustomFormIndex(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_FormIndex_1(PSA1: TForm): Integer;
+begin
+  Result := FormIndex(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_CustomFormZIndex_1(PSA1: TCustomForm): Integer;
+begin
+  Result := CustomFormZIndex(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_MoveFormToFocusFront_1(PSA1: TCustomForm);
+begin
+  MoveFormToFocusFront(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_MoveFormToZFront_1(PSA1: TCustomForm);
+begin
+  MoveFormToZFront(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_NewFormWasCreated_1(PSA1: TCustomForm);
+begin
+  NewFormWasCreated(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_GetCurrentModalForm_1: TCustomForm;
+begin
+  Result := GetCurrentModalForm;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_GetCurrentModalFormZIndex_1: Integer;
+begin
+  Result := GetCurrentModalFormZIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_CustomFormBelongsToActiveGroup_1(PSA1: TCustomForm): Boolean;
+begin
+  Result := CustomFormBelongsToActiveGroup(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_FindNonDesignerForm_1(const PSA1: string): TCustomForm;
+begin
+  Result := FindNonDesignerForm(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_FindForm_1(const PSA1: string): TCustomForm;
+begin
+  Result := FindForm(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_FindNonDesignerDataModule_1(const PSA1: string): TDataModule;
+begin
+  Result := FindNonDesignerDataModule(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_FindDataModule_1(const PSA1: string): TDataModule;
+begin
+  Result := FindDataModule(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_UpdateMonitors_1;
+begin
+  UpdateMonitors;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_UpdateScreen_1;
+begin
+  UpdateScreen;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+begin
+  RemoveAllHandlersOfObject(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_AddHandlerNewFormCreated_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+begin
+  AddHandlerNewFormCreated(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RemoveHandlerNewFormCreated_1(PSA1: TScreenFormEvent);
+begin
+  RemoveHandlerNewFormCreated(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_AddHandlerFormAdded_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+begin
+  AddHandlerFormAdded(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RemoveHandlerFormAdded_1(PSA1: TScreenFormEvent);
+begin
+  RemoveHandlerFormAdded(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_AddHandlerRemoveForm_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+begin
+  AddHandlerRemoveForm(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RemoveHandlerRemoveForm_1(PSA1: TScreenFormEvent);
+begin
+  RemoveHandlerRemoveForm(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_AddHandlerActiveControlChanged_1(PSA1: TScreenControlEvent; PSA2: Boolean);
+begin
+  AddHandlerActiveControlChanged(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RemoveHandlerActiveControlChanged_1(PSA1: TScreenControlEvent);
+begin
+  RemoveHandlerActiveControlChanged(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_AddHandlerActiveFormChanged_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+begin
+  AddHandlerActiveFormChanged(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RemoveHandlerActiveFormChanged_1(PSA1: TScreenFormEvent);
+begin
+  RemoveHandlerActiveFormChanged(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_AddHandlerFormVisibleChanged_1(PSA1: TScreenFormEvent; PSA2: Boolean);
+begin
+  AddHandlerFormVisibleChanged(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RemoveHandlerFormVisibleChanged_1(PSA1: TScreenFormEvent);
+begin
+  RemoveHandlerFormVisibleChanged(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_DisableForms_1(PSA1: TCustomForm; PSA2: TList): TList;
+begin
+  Result := DisableForms(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_EnableForms_1(var PSA1: TList);
+begin
+  EnableForms(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TScreen_PS.PS_MonitorFromWindow_3(const PSA1: TLCLHandle; PSA2: TMonitorDefaultTo): TMonitor;
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := MonitorFromWindow(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_BeginTempCursor_1(const PSA1: TCursor);
+begin
+  BeginTempCursor(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_EndTempCursor_1(const PSA1: TCursor);
+begin
+  EndTempCursor(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_BeginWaitCursor_1;
+begin
+  BeginWaitCursor;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_EndWaitCursor_1;
+begin
+  EndWaitCursor;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_BeginScreenCursor_1;
+begin
+  BeginScreenCursor;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScreen_PS.PS_EndScreenCursor_1;
+begin
+  EndScreenCursor;
+end;
+{$ENDIF}
 
 procedure TScreen_PS.PS_ActiveControl_R(var T: TWinControl);
 begin
@@ -1851,10 +3722,12 @@ begin
   T := MonitorCount;
 end;
 
-procedure TScreen_PS.PS_Monitors_R(var T: Forms.TMonitor; const PSA1: Integer);
+{$IF defined(FPC) or ((CompilerVersion < 20))}
+procedure TScreen_PS.PS_Monitors_R(var T: TMonitor; const PSA1: Integer);
 begin
   T := Monitors[PSA1];
 end;
+{$IFEND}
 
 procedure TScreen_PS.PS_DesktopRect_R(var T: TRect);
 begin
@@ -1951,20 +3824,26 @@ begin
   T := Forms[PSA1];
 end;
 
+{$IFNDEF FPC}
 procedure TScreen_PS.PS_Imes_R(var T: TStrings);
 begin
   T := Imes;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScreen_PS.PS_DefaultIme_R(var T: string);
 begin
   T := DefaultIme;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScreen_PS.PS_DefaultKbLayout_R(var T: HKL);
 begin
   T := DefaultKbLayout;
 end;
+{$ENDIF}
 
 procedure TScreen_PS.PS_Height_R(var T: Integer);
 begin
@@ -2001,866 +3880,144 @@ begin
   OnActiveFormChange := T;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScreen_PS.PS_CursorCount_R(var T: Integer);
 begin
   T := CursorCount;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScreen_PS.PS_FocusedForm_R(var T: TCustomForm);
 begin
   T := FocusedForm;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScreen_PS.PS_FocusedForm_W(const T: TCustomForm);
 begin
   FocusedForm := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScreen_PS.PS_SaveFocusedList_R(var T: Classes.TList);
 begin
   T := SaveFocusedList;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TScreen_PS.PS_Monitors_R(var T: Forms.TMonitor; const PSA1: Integer);
+begin
+  T := Monitors[PSA1];
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScreen_PS.PS_MessageFont_R(var T: TFont);
 begin
   T := MessageFont;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScreen_PS.PS_MessageFont_W(const T: TFont);
 begin
   MessageFont := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScreen_PS.PS_PrimaryMonitor_R(var T: Forms.TMonitor);
 begin
   T := PrimaryMonitor;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TScreen_PS.PS_CaptionFont_R(var T: TFont);
 begin
   T := CaptionFont;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TScreen_PS.PS_CaptionFont_W(const T: TFont);
 begin
   CaptionFont := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 32))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
 procedure TScreen_PS.PS_UpdatingAllFonts_R(var T: Boolean);
 begin
   T := UpdatingAllFonts;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TScreen_PS.PS_DefaultPixelsPerInch_R(var T: Integer);
 begin
   T := DefaultPixelsPerInch;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TScreen_PS.PS_CursorHeightMargin_R(var T: Integer);
 begin
   T := CursorHeightMargin;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TScreen_PS.PS_RealCursor_R(var T: TCursor);
+begin
+  T := RealCursor;
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
-procedure TApplication_PS.PS_ActivateHint_1(PSA1: TPoint);
+{$IFDEF FPC}
+procedure TScreen_PS.PS_CustomFormZOrderCount_R(var T: Integer);
 begin
-  ActivateHint(PSA1);
+  T := CustomFormZOrderCount;
 end;
+{$ENDIF}
 
-procedure TApplication_PS.PS_BringToFront_1;
+{$IFDEF FPC}
+procedure TScreen_PS.PS_CustomFormsZOrdered_R(var T: TCustomForm; const PSA1: Integer);
 begin
-  BringToFront;
+  T := CustomFormsZOrdered[PSA1];
 end;
+{$ENDIF}
 
-procedure TApplication_PS.PS_ControlDestroyed_1(PSA1: TControl);
+{$IFDEF FPC}
+procedure TScreen_PS.PS_FocusedForm_R(var T: TCustomForm);
 begin
-  ControlDestroyed(PSA1);
+  T := FocusedForm;
 end;
+{$ENDIF}
 
-procedure TApplication_PS.PS_CancelHint_1;
+{$IFDEF FPC}
+procedure TScreen_PS.PS_SystemFont_R(var T: TFont);
 begin
-  CancelHint;
+  T := SystemFont;
 end;
+{$ENDIF}
 
-procedure TApplication_PS.PS_CreateHandle_1;
+{$IFDEF FPC}
+procedure TScreen_PS.PS_SystemFont_W(const T: TFont);
 begin
-  CreateHandle;
+  SystemFont := T;
 end;
+{$ENDIF}
 
-function TApplication_PS.PS_ExecuteAction_1(PSA1: TBasicAction): Boolean;
+{$IFDEF FPC}
+procedure TScreen_PS.PS_PrimaryMonitor_R(var T: TMonitor);
 begin
-  Result := ExecuteAction(PSA1);
+  T := PrimaryMonitor;
 end;
-
-procedure TApplication_PS.PS_HandleException_1(PSA1: TObject);
-begin
-  HandleException(PSA1);
-end;
-
-procedure TApplication_PS.PS_HandleMessage_1;
-begin
-  HandleMessage;
-end;
-
-{$IF defined(FPC) or ((CompilerVersion < 30))}
-function TApplication_PS.PS_HelpCommand_1(PSA1: Integer; PSA2: Longint): Boolean;
-begin
-  Result := HelpCommand(PSA1, PSA2);
-end;
-{$IFEND}
-
-function TApplication_PS.PS_HelpContext_1(PSA1: THelpContext): Boolean;
-begin
-  Result := HelpContext(PSA1);
-end;
-
-function TApplication_PS.PS_HelpJump_1(const PSA1: string): Boolean;
-begin
-  Result := HelpJump(PSA1);
-end;
-
-function TApplication_PS.PS_HelpKeyword_1(const PSA1: string): Boolean;
-begin
-  Result := HelpKeyword(PSA1);
-end;
-
-procedure TApplication_PS.PS_HideHint_1;
-begin
-  HideHint;
-end;
-
-procedure TApplication_PS.PS_HintMouseMessage_1(PSA1: TControl; var PSA2: Messages.TMessage);
-begin
-  HintMouseMessage(PSA1, PSA2);
-end;
-
-procedure TApplication_PS.PS_HookMainWindow_1(PSA1: TWindowHook);
-begin
-  HookMainWindow(PSA1);
-end;
-
-procedure TApplication_PS.PS_HookSynchronizeWakeup_1;
-begin
-  HookSynchronizeWakeup;
-end;
-
-procedure TApplication_PS.PS_Initialize_1;
-begin
-  Initialize;
-end;
-
-function TApplication_PS.PS_IsRightToLeft_1: Boolean;
-begin
-  Result := IsRightToLeft;
-end;
-
-function TApplication_PS.PS_MessageBox_1(const PSA1: PChar; const PSA2: PChar; PSA3: Longint): Integer;
-begin
-  Result := MessageBox(PSA1, PSA2, PSA3);
-end;
-
-procedure TApplication_PS.PS_Minimize_1;
-begin
-  Minimize;
-end;
-
-procedure TApplication_PS.PS_ModalStarted_1;
-begin
-  ModalStarted;
-end;
-
-procedure TApplication_PS.PS_ModalFinished_1;
-begin
-  ModalFinished;
-end;
-
-procedure TApplication_PS.PS_NormalizeAllTopMosts_1;
-begin
-  NormalizeAllTopMosts;
-end;
-
-procedure TApplication_PS.PS_NormalizeTopMosts_1;
-begin
-  NormalizeTopMosts;
-end;
-
-procedure TApplication_PS.PS_ProcessMessages_1;
-begin
-  ProcessMessages;
-end;
-
-procedure TApplication_PS.PS_Restore_1;
-begin
-  Restore;
-end;
-
-procedure TApplication_PS.PS_RestoreTopMosts_1;
-begin
-  RestoreTopMosts;
-end;
-
-procedure TApplication_PS.PS_Run_1;
-begin
-  Run;
-end;
-
-procedure TApplication_PS.PS_Terminate_1;
-begin
-  Terminate;
-end;
-
-procedure TApplication_PS.PS_UnhookMainWindow_1(PSA1: TWindowHook);
-begin
-  UnhookMainWindow(PSA1);
-end;
-
-procedure TApplication_PS.PS_UnhookSynchronizeWakeup_1;
-begin
-  UnhookSynchronizeWakeup;
-end;
-
-function TApplication_PS.PS_UpdateAction_1(PSA1: TBasicAction): Boolean;
-begin
-  Result := UpdateAction(PSA1);
-end;
-
-function TApplication_PS.PS_UseRightToLeftAlignment_1: Boolean;
-begin
-  Result := UseRightToLeftAlignment;
-end;
-
-function TApplication_PS.PS_UseRightToLeftReading_1: Boolean;
-begin
-  Result := UseRightToLeftReading;
-end;
-
-function TApplication_PS.PS_UseRightToLeftScrollBar_1: Boolean;
-begin
-  Result := UseRightToLeftScrollBar;
-end;
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-function TApplication_PS.PS_AddPopupForm_1(PSA1: TCustomForm): Integer;
-begin
-  Result := AddPopupForm(PSA1);
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_DoApplicationIdle_1;
-begin
-  DoApplicationIdle;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-function TApplication_PS.PS_HelpShowTableOfContents_1: Boolean;
-begin
-  Result := HelpShowTableOfContents;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_RemovePopupForm_1(PSA1: TCustomForm);
-begin
-  RemovePopupForm(PSA1);
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
-procedure TApplication_PS.PS_ApplyBiDiKeyboardLayout_1;
-begin
-  ApplyBiDiKeyboardLayout;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
-procedure TApplication_PS.PS_ApplyNonBiDiKeyboardLayout_1;
-begin
-  ApplyNonBiDiKeyboardLayout;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
-function TApplication_PS.PS_HelpCommand_2(PSA1: Integer; PSA2: NativeInt): Boolean;
-begin
-  Result := HelpCommand(PSA1, PSA2);
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
-procedure TApplication_PS.PS_UseMetropolisUI_1;
-begin
-  UseMetropolisUI;
-end;
-{$IFEND}
-
-procedure TApplication_PS.PS_Active_R(var T: Boolean);
-begin
-  T := Active;
-end;
-
-procedure TApplication_PS.PS_AllowTesting_R(var T: Boolean);
-begin
-  T := AllowTesting;
-end;
-
-procedure TApplication_PS.PS_AllowTesting_W(const T: Boolean);
-begin
-  AllowTesting := T;
-end;
-
-procedure TApplication_PS.PS_AutoDragDocking_R(var T: Boolean);
-begin
-  T := AutoDragDocking;
-end;
-
-procedure TApplication_PS.PS_AutoDragDocking_W(const T: Boolean);
-begin
-  AutoDragDocking := T;
-end;
-
-procedure TApplication_PS.PS_CurrentHelpFile_R(var T: string);
-begin
-  T := CurrentHelpFile;
-end;
-
-procedure TApplication_PS.PS_DialogHandle_R(var T: HWnd);
-begin
-  T := DialogHandle;
-end;
-
-procedure TApplication_PS.PS_DialogHandle_W(const T: HWnd);
-begin
-  DialogHandle := T;
-end;
-
-procedure TApplication_PS.PS_ExeName_R(var T: string);
-begin
-  T := ExeName;
-end;
-
-procedure TApplication_PS.PS_Handle_R(var T: HWnd);
-begin
-  T := Handle;
-end;
-
-procedure TApplication_PS.PS_Handle_W(const T: HWnd);
-begin
-  Handle := T;
-end;
-
-procedure TApplication_PS.PS_HelpFile_R(var T: string);
-begin
-  T := HelpFile;
-end;
-
-procedure TApplication_PS.PS_HelpFile_W(const T: string);
-begin
-  HelpFile := T;
-end;
-
-procedure TApplication_PS.PS_Hint_R(var T: string);
-begin
-  T := Hint;
-end;
-
-procedure TApplication_PS.PS_Hint_W(const T: string);
-begin
-  Hint := T;
-end;
-
-procedure TApplication_PS.PS_HintColor_R(var T: Graphics.TColor);
-begin
-  T := HintColor;
-end;
-
-procedure TApplication_PS.PS_HintColor_W(const T: Graphics.TColor);
-begin
-  HintColor := T;
-end;
-
-procedure TApplication_PS.PS_HintHidePause_R(var T: Integer);
-begin
-  T := HintHidePause;
-end;
-
-procedure TApplication_PS.PS_HintHidePause_W(const T: Integer);
-begin
-  HintHidePause := T;
-end;
-
-procedure TApplication_PS.PS_HintPause_R(var T: Integer);
-begin
-  T := HintPause;
-end;
-
-procedure TApplication_PS.PS_HintPause_W(const T: Integer);
-begin
-  HintPause := T;
-end;
-
-procedure TApplication_PS.PS_HintShortCuts_R(var T: Boolean);
-begin
-  T := HintShortCuts;
-end;
-
-procedure TApplication_PS.PS_HintShortCuts_W(const T: Boolean);
-begin
-  HintShortCuts := T;
-end;
-
-procedure TApplication_PS.PS_HintShortPause_R(var T: Integer);
-begin
-  T := HintShortPause;
-end;
-
-procedure TApplication_PS.PS_HintShortPause_W(const T: Integer);
-begin
-  HintShortPause := T;
-end;
-
-procedure TApplication_PS.PS_Icon_R(var T: TIcon);
-begin
-  T := Icon;
-end;
-
-procedure TApplication_PS.PS_Icon_W(const T: TIcon);
-begin
-  Icon := T;
-end;
-
-procedure TApplication_PS.PS_MainForm_R(var T: TForm);
-begin
-  T := MainForm;
-end;
-
-procedure TApplication_PS.PS_BiDiMode_R(var T: TBiDiMode);
-begin
-  T := BiDiMode;
-end;
-
-procedure TApplication_PS.PS_BiDiMode_W(const T: TBiDiMode);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BiDiMode := T;
-end;
-
-procedure TApplication_PS.PS_BiDiKeyboard_R(var T: string);
-begin
-  T := BiDiKeyboard;
-end;
-
-procedure TApplication_PS.PS_BiDiKeyboard_W(const T: string);
-begin
-  BiDiKeyboard := T;
-end;
-
-procedure TApplication_PS.PS_NonBiDiKeyboard_R(var T: string);
-begin
-  T := NonBiDiKeyboard;
-end;
-
-procedure TApplication_PS.PS_NonBiDiKeyboard_W(const T: string);
-begin
-  NonBiDiKeyboard := T;
-end;
-
-procedure TApplication_PS.PS_ShowHint_R(var T: Boolean);
-begin
-  T := ShowHint;
-end;
-
-procedure TApplication_PS.PS_ShowHint_W(const T: Boolean);
-begin
-  ShowHint := T;
-end;
-
-procedure TApplication_PS.PS_ShowMainForm_R(var T: Boolean);
-begin
-  T := ShowMainForm;
-end;
-
-procedure TApplication_PS.PS_ShowMainForm_W(const T: Boolean);
-begin
-  ShowMainForm := T;
-end;
-
-procedure TApplication_PS.PS_Terminated_R(var T: Boolean);
-begin
-  T := Terminated;
-end;
-
-procedure TApplication_PS.PS_Title_R(var T: string);
-begin
-  T := Title;
-end;
-
-procedure TApplication_PS.PS_Title_W(const T: string);
-begin
-  Title := T;
-end;
-
-procedure TApplication_PS.PS_UpdateFormatSettings_R(var T: Boolean);
-begin
-  T := UpdateFormatSettings;
-end;
-
-procedure TApplication_PS.PS_UpdateFormatSettings_W(const T: Boolean);
-begin
-  UpdateFormatSettings := T;
-end;
-
-procedure TApplication_PS.PS_UpdateMetricSettings_R(var T: Boolean);
-begin
-  T := UpdateMetricSettings;
-end;
-
-procedure TApplication_PS.PS_UpdateMetricSettings_W(const T: Boolean);
-begin
-  UpdateMetricSettings := T;
-end;
-
-procedure TApplication_PS.PS_OnActionExecute_R(var T: TActionEvent);
-begin
-  T := OnActionExecute;
-end;
-
-procedure TApplication_PS.PS_OnActionExecute_W(const T: TActionEvent);
-begin
-  OnActionExecute := T;
-end;
-
-procedure TApplication_PS.PS_OnActionUpdate_R(var T: TActionEvent);
-begin
-  T := OnActionUpdate;
-end;
-
-procedure TApplication_PS.PS_OnActionUpdate_W(const T: TActionEvent);
-begin
-  OnActionUpdate := T;
-end;
-
-procedure TApplication_PS.PS_OnActivate_R(var T: TNotifyEvent);
-begin
-  T := OnActivate;
-end;
-
-procedure TApplication_PS.PS_OnActivate_W(const T: TNotifyEvent);
-begin
-  OnActivate := T;
-end;
-
-procedure TApplication_PS.PS_OnDeactivate_R(var T: TNotifyEvent);
-begin
-  T := OnDeactivate;
-end;
-
-procedure TApplication_PS.PS_OnDeactivate_W(const T: TNotifyEvent);
-begin
-  OnDeactivate := T;
-end;
-
-procedure TApplication_PS.PS_OnIdle_R(var T: TIdleEvent);
-begin
-  T := OnIdle;
-end;
-
-procedure TApplication_PS.PS_OnIdle_W(const T: TIdleEvent);
-begin
-  OnIdle := T;
-end;
-
-procedure TApplication_PS.PS_OnHelp_R(var T: THelpEvent);
-begin
-  T := OnHelp;
-end;
-
-procedure TApplication_PS.PS_OnHelp_W(const T: THelpEvent);
-begin
-  OnHelp := T;
-end;
-
-procedure TApplication_PS.PS_OnHint_R(var T: TNotifyEvent);
-begin
-  T := OnHint;
-end;
-
-procedure TApplication_PS.PS_OnHint_W(const T: TNotifyEvent);
-begin
-  OnHint := T;
-end;
-
-procedure TApplication_PS.PS_OnMessage_R(var T: TMessageEvent);
-begin
-  T := OnMessage;
-end;
-
-procedure TApplication_PS.PS_OnMessage_W(const T: TMessageEvent);
-begin
-  OnMessage := T;
-end;
-
-procedure TApplication_PS.PS_OnMinimize_R(var T: TNotifyEvent);
-begin
-  T := OnMinimize;
-end;
-
-procedure TApplication_PS.PS_OnMinimize_W(const T: TNotifyEvent);
-begin
-  OnMinimize := T;
-end;
-
-procedure TApplication_PS.PS_OnModalBegin_R(var T: TNotifyEvent);
-begin
-  T := OnModalBegin;
-end;
-
-procedure TApplication_PS.PS_OnModalBegin_W(const T: TNotifyEvent);
-begin
-  OnModalBegin := T;
-end;
-
-procedure TApplication_PS.PS_OnModalEnd_R(var T: TNotifyEvent);
-begin
-  T := OnModalEnd;
-end;
-
-procedure TApplication_PS.PS_OnModalEnd_W(const T: TNotifyEvent);
-begin
-  OnModalEnd := T;
-end;
-
-procedure TApplication_PS.PS_OnRestore_R(var T: TNotifyEvent);
-begin
-  T := OnRestore;
-end;
-
-procedure TApplication_PS.PS_OnRestore_W(const T: TNotifyEvent);
-begin
-  OnRestore := T;
-end;
-
-procedure TApplication_PS.PS_OnShortCut_R(var T: TShortCutEvent);
-begin
-  T := OnShortCut;
-end;
-
-procedure TApplication_PS.PS_OnShortCut_W(const T: TShortCutEvent);
-begin
-  OnShortCut := T;
-end;
-
-procedure TApplication_PS.PS_OnSettingChange_R(var T: TSettingChangeEvent);
-begin
-  T := OnSettingChange;
-end;
-
-procedure TApplication_PS.PS_OnSettingChange_W(const T: TSettingChangeEvent);
-begin
-  OnSettingChange := T;
-end;
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_ActionUpdateDelay_R(var T: Integer);
-begin
-  T := ActionUpdateDelay;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_ActionUpdateDelay_W(const T: Integer);
-begin
-  ActionUpdateDelay := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_ActiveFormHandle_R(var T: HWND);
-begin
-  T := ActiveFormHandle;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_DefaultFont_R(var T: TFont);
-begin
-  T := DefaultFont;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_DefaultFont_W(const T: TFont);
-begin
-  DefaultFont := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_EnumAllWindowsOnActivateHint_R(var T: Boolean);
-begin
-  T := EnumAllWindowsOnActivateHint;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_EnumAllWindowsOnActivateHint_W(const T: Boolean);
-begin
-  EnumAllWindowsOnActivateHint := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_MainFormHandle_R(var T: HWND);
-begin
-  T := MainFormHandle;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_MainFormOnTaskBar_R(var T: Boolean);
-begin
-  T := MainFormOnTaskBar;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_MainFormOnTaskBar_W(const T: Boolean);
-begin
-  MainFormOnTaskBar := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_ModalLevel_R(var T: Integer);
-begin
-  T := ModalLevel;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_ModalPopupMode_R(var T: TPopupMode);
-begin
-  T := ModalPopupMode;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_ModalPopupMode_W(const T: TPopupMode);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ModalPopupMode := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_OnGetActiveFormHandle_R(var T: TGetHandleEvent);
-begin
-  T := OnGetActiveFormHandle;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_OnGetActiveFormHandle_W(const T: TGetHandleEvent);
-begin
-  OnGetActiveFormHandle := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_OnGetMainFormHandle_R(var T: TGetHandleEvent);
-begin
-  T := OnGetMainFormHandle;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_OnGetMainFormHandle_W(const T: TGetHandleEvent);
-begin
-  OnGetMainFormHandle := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TApplication_PS.PS_PopupControlWnd_R(var T: HWND);
-begin
-  T := PopupControlWnd;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
-procedure TApplication_PS.PS_IsMetropolisUI_R(var T: Boolean);
-begin
-  T := IsMetropolisUI;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
-procedure TApplication_PS.PS_InRemoteSession_R(var T: Boolean);
-begin
-  T := InRemoteSession;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
-procedure TApplication_PS.PS_SingleBufferingInRemoteSessions_R(var T: Boolean);
-begin
-  T := SingleBufferingInRemoteSessions;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
-procedure TApplication_PS.PS_SingleBufferingInRemoteSessions_W(const T: Boolean);
-begin
-  SingleBufferingInRemoteSessions := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TApplication_PS.PS_DefaultRoundedCorners_R(var T: TRoundedCornerType);
-begin
-  T := DefaultRoundedCorners;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TApplication_PS.PS_DefaultRoundedCorners_W(const T: TRoundedCornerType);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DefaultRoundedCorners := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TApplication_PS.PS_HintControl_R(var T: TControl);
-begin
-  T := HintControl;
-end;
-{$IFEND}
-
 {$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
@@ -3234,6 +4391,11 @@ end;
 {$IFEND}
 
 {$IFDEF FPC}
+function TIDesigner_PS.PS_IsDesignMsg_1(PSA1: TControl; var PSA2: TLMessage): Boolean;
+begin
+  Result := IsDesignMsg(PSA1, PSA2);
+end;
+
 procedure TIDesigner_PS.PS_Modified_1;
 begin
   Modified;
@@ -3287,6 +4449,19 @@ end;
 procedure TIDesigner_PS.PS_DefaultFormBoundsValid_W(const T: Boolean);
 begin
   DefaultFormBoundsValid := T;
+end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomHintAction_PS.PS_Hint_R(var T: TTranslateString);
+begin
+  T := Hint;
+end;
+
+procedure TCustomHintAction_PS.PS_Hint_W(const T: TTranslateString);
+begin
+  Hint := T;
 end;
 
 {$ENDIF}
@@ -3350,6 +4525,11 @@ begin
   Create;
 end;
 
+function TWindowMagnetManager_PS.PS_SnapForm_1(PSA1: TCustomForm; var PSA2: LMessages.TWindowPos): boolean;
+begin
+  Result := SnapForm(PSA1, PSA2);
+end;
+
 procedure TWindowMagnetManager_PS.PS_Enabled_R(var T: boolean);
 begin
   T := Enabled;
@@ -3375,7 +4555,328 @@ end;
 
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TApplicationProperties_PS.PS_CaptureExceptions_R(var T: Boolean);
+begin
+  T := CaptureExceptions;
+end;
+
+procedure TApplicationProperties_PS.PS_CaptureExceptions_W(const T: Boolean);
+begin
+  CaptureExceptions := T;
+end;
+
+procedure TApplicationProperties_PS.PS_ExceptionDialog_R(var T: TApplicationExceptionDlg);
+begin
+  T := ExceptionDialog;
+end;
+
+procedure TApplicationProperties_PS.PS_ExceptionDialog_W(const T: TApplicationExceptionDlg);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ExceptionDialog := T;
+end;
+
+procedure TApplicationProperties_PS.PS_HelpFile_R(var T: string);
+begin
+  T := HelpFile;
+end;
+
+procedure TApplicationProperties_PS.PS_HelpFile_W(const T: string);
+begin
+  HelpFile := T;
+end;
+
+procedure TApplicationProperties_PS.PS_Hint_R(var T: string);
+begin
+  T := Hint;
+end;
+
+procedure TApplicationProperties_PS.PS_Hint_W(const T: string);
+begin
+  Hint := T;
+end;
+
+procedure TApplicationProperties_PS.PS_HintColor_R(var T: TColor);
+begin
+  T := HintColor;
+end;
+
+procedure TApplicationProperties_PS.PS_HintColor_W(const T: TColor);
+begin
+  HintColor := T;
+end;
+
+procedure TApplicationProperties_PS.PS_HintHidePause_R(var T: Integer);
+begin
+  T := HintHidePause;
+end;
+
+procedure TApplicationProperties_PS.PS_HintHidePause_W(const T: Integer);
+begin
+  HintHidePause := T;
+end;
+
+procedure TApplicationProperties_PS.PS_HintPause_R(var T: Integer);
+begin
+  T := HintPause;
+end;
+
+procedure TApplicationProperties_PS.PS_HintPause_W(const T: Integer);
+begin
+  HintPause := T;
+end;
+
+procedure TApplicationProperties_PS.PS_HintShortCuts_R(var T: Boolean);
+begin
+  T := HintShortCuts;
+end;
+
+procedure TApplicationProperties_PS.PS_HintShortCuts_W(const T: Boolean);
+begin
+  HintShortCuts := T;
+end;
+
+procedure TApplicationProperties_PS.PS_HintShortPause_R(var T: Integer);
+begin
+  T := HintShortPause;
+end;
+
+procedure TApplicationProperties_PS.PS_HintShortPause_W(const T: Integer);
+begin
+  HintShortPause := T;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowButtonGlyphs_R(var T: TApplicationShowGlyphs);
+begin
+  T := ShowButtonGlyphs;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowButtonGlyphs_W(const T: TApplicationShowGlyphs);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ShowButtonGlyphs := T;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowMenuGlyphs_R(var T: TApplicationShowGlyphs);
+begin
+  T := ShowMenuGlyphs;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowMenuGlyphs_W(const T: TApplicationShowGlyphs);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ShowMenuGlyphs := T;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowHint_R(var T: Boolean);
+begin
+  T := ShowHint;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowHint_W(const T: Boolean);
+begin
+  ShowHint := T;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowMainForm_R(var T: Boolean);
+begin
+  T := ShowMainForm;
+end;
+
+procedure TApplicationProperties_PS.PS_ShowMainForm_W(const T: Boolean);
+begin
+  ShowMainForm := T;
+end;
+
+procedure TApplicationProperties_PS.PS_Title_R(var T: string);
+begin
+  T := Title;
+end;
+
+procedure TApplicationProperties_PS.PS_Title_W(const T: string);
+begin
+  Title := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnActivate_R(var T: TNotifyEvent);
+begin
+  T := OnActivate;
+end;
+
+procedure TApplicationProperties_PS.PS_OnActivate_W(const T: TNotifyEvent);
+begin
+  OnActivate := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnDeactivate_R(var T: TNotifyEvent);
+begin
+  T := OnDeactivate;
+end;
+
+procedure TApplicationProperties_PS.PS_OnDeactivate_W(const T: TNotifyEvent);
+begin
+  OnDeactivate := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnException_R(var T: Forms.TExceptionEvent);
+begin
+  T := OnException;
+end;
+
+procedure TApplicationProperties_PS.PS_OnException_W(const T: Forms.TExceptionEvent);
+begin
+  OnException := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnGetMainFormHandle_R(var T: TGetHandleEvent);
+begin
+  T := OnGetMainFormHandle;
+end;
+
+procedure TApplicationProperties_PS.PS_OnGetMainFormHandle_W(const T: TGetHandleEvent);
+begin
+  OnGetMainFormHandle := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnIdle_R(var T: TIdleEvent);
+begin
+  T := OnIdle;
+end;
+
+procedure TApplicationProperties_PS.PS_OnIdle_W(const T: TIdleEvent);
+begin
+  OnIdle := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnIdleEnd_R(var T: TNotifyEvent);
+begin
+  T := OnIdleEnd;
+end;
+
+procedure TApplicationProperties_PS.PS_OnIdleEnd_W(const T: TNotifyEvent);
+begin
+  OnIdleEnd := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnEndSession_R(var T: TNotifyEvent);
+begin
+  T := OnEndSession;
+end;
+
+procedure TApplicationProperties_PS.PS_OnEndSession_W(const T: TNotifyEvent);
+begin
+  OnEndSession := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnQueryEndSession_R(var T: TQueryEndSessionEvent);
+begin
+  T := OnQueryEndSession;
+end;
+
+procedure TApplicationProperties_PS.PS_OnQueryEndSession_W(const T: TQueryEndSessionEvent);
+begin
+  OnQueryEndSession := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnMinimize_R(var T: TNotifyEvent);
+begin
+  T := OnMinimize;
+end;
+
+procedure TApplicationProperties_PS.PS_OnMinimize_W(const T: TNotifyEvent);
+begin
+  OnMinimize := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnModalBegin_R(var T: TNotifyEvent);
+begin
+  T := OnModalBegin;
+end;
+
+procedure TApplicationProperties_PS.PS_OnModalBegin_W(const T: TNotifyEvent);
+begin
+  OnModalBegin := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnModalEnd_R(var T: TNotifyEvent);
+begin
+  T := OnModalEnd;
+end;
+
+procedure TApplicationProperties_PS.PS_OnModalEnd_W(const T: TNotifyEvent);
+begin
+  OnModalEnd := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnRestore_R(var T: TNotifyEvent);
+begin
+  T := OnRestore;
+end;
+
+procedure TApplicationProperties_PS.PS_OnRestore_W(const T: TNotifyEvent);
+begin
+  OnRestore := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnHelp_R(var T: Forms.THelpEvent);
+begin
+  T := OnHelp;
+end;
+
+procedure TApplicationProperties_PS.PS_OnHelp_W(const T: Forms.THelpEvent);
+begin
+  OnHelp := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnHint_R(var T: TNotifyEvent);
+begin
+  T := OnHint;
+end;
+
+procedure TApplicationProperties_PS.PS_OnHint_W(const T: TNotifyEvent);
+begin
+  OnHint := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnUserInput_R(var T: TOnUserInputEvent);
+begin
+  T := OnUserInput;
+end;
+
+procedure TApplicationProperties_PS.PS_OnUserInput_W(const T: TOnUserInputEvent);
+begin
+  OnUserInput := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnActionExecute_R(var T: TActionEvent);
+begin
+  T := OnActionExecute;
+end;
+
+procedure TApplicationProperties_PS.PS_OnActionExecute_W(const T: TActionEvent);
+begin
+  OnActionExecute := T;
+end;
+
+procedure TApplicationProperties_PS.PS_OnActionUpdate_R(var T: TActionEvent);
+begin
+  T := OnActionUpdate;
+end;
+
+procedure TApplicationProperties_PS.PS_OnActionUpdate_W(const T: TActionEvent);
+begin
+  OnActionUpdate := T;
+end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
+
 procedure TScrollBox_PS.PS_AutoScroll_R(var T: Boolean);
 begin
   T := AutoScroll;
@@ -3386,84 +4887,112 @@ begin
   AutoScroll := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_AutoSize_R(var T: Boolean);
 begin
   T := AutoSize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_AutoSize_W(const T: Boolean);
 begin
   AutoSize := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelEdges_R(var T: TBevelEdges);
 begin
   T := BevelEdges;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelEdges_W(const T: TBevelEdges);
 begin
   BevelEdges := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelInner_R(var T: TBevelCut);
 begin
   T := BevelInner;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelInner_W(const T: TBevelCut);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BevelInner := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelOuter_R(var T: TBevelCut);
 begin
   T := BevelOuter;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelOuter_W(const T: TBevelCut);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BevelOuter := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelKind_R(var T: TBevelKind);
 begin
   T := BevelKind;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelKind_W(const T: TBevelKind);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BevelKind := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelWidth_R(var T: TBevelWidth);
 begin
   T := BevelWidth;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BevelWidth_W(const T: TBevelWidth);
 begin
   BevelWidth := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BorderStyle_R(var T: TBorderStyle);
 begin
   T := BorderStyle;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_BorderStyle_W(const T: TBorderStyle);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BorderStyle := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TScrollBox_PS.PS_DockSite_R(var T: Boolean);
 begin
   T := DockSite;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TScrollBox_PS.PS_DockSite_W(const T: Boolean);
 begin
   DockSite := T;
@@ -3500,45 +5029,61 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DragMode := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_Color_R(var T: Graphics.TColor);
 begin
   T := Color;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_Color_W(const T: Graphics.TColor);
 begin
   Color := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_Ctl3D_R(var T: Boolean);
 begin
   T := Ctl3D;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_Ctl3D_W(const T: Boolean);
 begin
   Ctl3D := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_Font_R(var T: TFont);
 begin
   T := Font;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_Font_W(const T: TFont);
 begin
   Font := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_ParentBiDiMode_R(var T: Boolean);
 begin
   T := ParentBiDiMode;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_ParentBiDiMode_W(const T: Boolean);
 begin
   ParentBiDiMode := T;
 end;
+{$ENDIF}
 
 procedure TScrollBox_PS.PS_ParentBackground_R(var T: Boolean);
 begin
@@ -3560,15 +5105,19 @@ begin
   ParentColor := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_ParentCtl3D_R(var T: Boolean);
 begin
   T := ParentCtl3D;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_ParentCtl3D_W(const T: Boolean);
 begin
   ParentCtl3D := T;
 end;
+{$ENDIF}
 
 procedure TScrollBox_PS.PS_ParentFont_R(var T: Boolean);
 begin
@@ -3590,35 +5139,47 @@ begin
   ParentShowHint := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_PopupMenu_R(var T: TPopupMenu);
 begin
   T := PopupMenu;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_PopupMenu_W(const T: TPopupMenu);
 begin
   PopupMenu := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnCanResize_R(var T: TCanResizeEvent);
 begin
   T := OnCanResize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnCanResize_W(const T: TCanResizeEvent);
 begin
   OnCanResize := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnClick_R(var T: TNotifyEvent);
 begin
   T := OnClick;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnClick_W(const T: TNotifyEvent);
 begin
   OnClick := T;
 end;
+{$ENDIF}
 
 procedure TScrollBox_PS.PS_OnConstrainedResize_R(var T: TConstrainedResizeEvent);
 begin
@@ -3630,15 +5191,19 @@ begin
   OnConstrainedResize := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnContextPopup_R(var T: TContextPopupEvent);
 begin
   T := OnContextPopup;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnContextPopup_W(const T: TContextPopupEvent);
 begin
   OnContextPopup := T;
 end;
+{$ENDIF}
 
 procedure TScrollBox_PS.PS_OnDblClick_R(var T: TNotifyEvent);
 begin
@@ -3650,25 +5215,33 @@ begin
   OnDblClick := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnDockDrop_R(var T: TDockDropEvent);
 begin
   T := OnDockDrop;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnDockDrop_W(const T: TDockDropEvent);
 begin
   OnDockDrop := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnDockOver_R(var T: TDockOverEvent);
 begin
   T := OnDockOver;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnDockOver_W(const T: TDockOverEvent);
 begin
   OnDockOver := T;
 end;
+{$ENDIF}
 
 procedure TScrollBox_PS.PS_OnDragDrop_R(var T: TDragDropEvent);
 begin
@@ -3710,25 +5283,33 @@ begin
   OnEndDrag := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnEnter_R(var T: TNotifyEvent);
 begin
   T := OnEnter;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnEnter_W(const T: TNotifyEvent);
 begin
   OnEnter := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnExit_R(var T: TNotifyEvent);
 begin
   T := OnExit;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnExit_W(const T: TNotifyEvent);
 begin
   OnExit := T;
 end;
+{$ENDIF}
 
 procedure TScrollBox_PS.PS_OnGetSiteInfo_R(var T: TGetSiteInfoEvent);
 begin
@@ -3800,15 +5381,19 @@ begin
   OnMouseWheelUp := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnResize_R(var T: TNotifyEvent);
 begin
   T := OnResize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnResize_W(const T: TNotifyEvent);
 begin
   OnResize := T;
 end;
+{$ENDIF}
 
 procedure TScrollBox_PS.PS_OnStartDock_R(var T: TStartDockEvent);
 begin
@@ -3830,24 +5415,28 @@ begin
   OnStartDrag := T;
 end;
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnUnDock_R(var T: TUnDockEvent);
 begin
   T := OnUnDock;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TScrollBox_PS.PS_OnUnDock_W(const T: TUnDockEvent);
 begin
   OnUnDock := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScrollBox_PS.PS_OnMouseActivate_R(var T: TMouseActivateEvent);
 begin
   T := OnMouseActivate;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TScrollBox_PS.PS_OnMouseActivate_W(const T: TMouseActivateEvent);
 begin
   OnMouseActivate := T;
@@ -3882,23 +5471,1915 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TScrollBox_PS.PS_UseWheelForScrolling_R(var T: Boolean);
 begin
   T := UseWheelForScrolling;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TScrollBox_PS.PS_UseWheelForScrolling_W(const T: Boolean);
 begin
   UseWheelForScrolling := T;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TScrollBox_PS.PS_OnMouseWheelHorz_R(var T: TMouseWheelEvent);
+begin
+  T := OnMouseWheelHorz;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScrollBox_PS.PS_OnMouseWheelHorz_W(const T: TMouseWheelEvent);
+begin
+  OnMouseWheelHorz := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScrollBox_PS.PS_OnMouseWheelLeft_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelLeft;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScrollBox_PS.PS_OnMouseWheelLeft_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelLeft := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScrollBox_PS.PS_OnMouseWheelRight_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelRight;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TScrollBox_PS.PS_OnMouseWheelRight_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelRight := T;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
+procedure TApplication_PS.PS_ActivateHint_1(PSA1: TPoint);
+begin
+  ActivateHint(PSA1);
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_BringToFront_1;
+begin
+  BringToFront;
+end;
+
+procedure TApplication_PS.PS_ControlDestroyed_1(PSA1: TControl);
+begin
+  ControlDestroyed(PSA1);
+end;
+
+procedure TApplication_PS.PS_CancelHint_1;
+begin
+  CancelHint;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_CreateHandle_1;
+begin
+  CreateHandle;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+function TApplication_PS.PS_ExecuteAction_1(PSA1: TBasicAction): Boolean;
+begin
+  Result := ExecuteAction(PSA1);
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_HandleException_1(PSA1: TObject);
+begin
+  HandleException(PSA1);
+end;
+
+procedure TApplication_PS.PS_HandleMessage_1;
+begin
+  HandleMessage;
+end;
+
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+function TApplication_PS.PS_HelpCommand_1(PSA1: Integer; PSA2: Longint): Boolean;
+begin
+  Result := HelpCommand(PSA1, PSA2);
+end;
+{$IFEND}
+
+function TApplication_PS.PS_HelpContext_1(PSA1: THelpContext): Boolean;
+begin
+  Result := HelpContext(PSA1);
+end;
+
+{$IFNDEF FPC}
+function TApplication_PS.PS_HelpJump_1(const PSA1: string): Boolean;
+begin
+  Result := HelpJump(PSA1);
+end;
+{$ENDIF}
+
+function TApplication_PS.PS_HelpKeyword_1(const PSA1: string): Boolean;
+begin
+  Result := HelpKeyword(PSA1);
+end;
+
+procedure TApplication_PS.PS_HideHint_1;
+begin
+  HideHint;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_HintMouseMessage_1(PSA1: TControl; var PSA2: Messages.TMessage);
+begin
+  HintMouseMessage(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_HookMainWindow_1(PSA1: TWindowHook);
+begin
+  HookMainWindow(PSA1);
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_HookSynchronizeWakeup_1;
+begin
+  HookSynchronizeWakeup;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_Initialize_1;
+begin
+  Initialize;
+end;
+
+function TApplication_PS.PS_IsRightToLeft_1: Boolean;
+begin
+  Result := IsRightToLeft;
+end;
+
+{$IFNDEF FPC}
+function TApplication_PS.PS_MessageBox_1(const PSA1: PChar; const PSA2: PChar; PSA3: Longint): Integer;
+begin
+  Result := MessageBox(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_Minimize_1;
+begin
+  Minimize;
+end;
+
+procedure TApplication_PS.PS_ModalStarted_1;
+begin
+  ModalStarted;
+end;
+
+procedure TApplication_PS.PS_ModalFinished_1;
+begin
+  ModalFinished;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_NormalizeAllTopMosts_1;
+begin
+  NormalizeAllTopMosts;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_NormalizeTopMosts_1;
+begin
+  NormalizeTopMosts;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_ProcessMessages_1;
+begin
+  ProcessMessages;
+end;
+
+procedure TApplication_PS.PS_Restore_1;
+begin
+  Restore;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_RestoreTopMosts_1;
+begin
+  RestoreTopMosts;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_Run_1;
+begin
+  Run;
+end;
+
+procedure TApplication_PS.PS_Terminate_1;
+begin
+  Terminate;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_UnhookMainWindow_1(PSA1: TWindowHook);
+begin
+  UnhookMainWindow(PSA1);
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_UnhookSynchronizeWakeup_1;
+begin
+  UnhookSynchronizeWakeup;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+function TApplication_PS.PS_UpdateAction_1(PSA1: TBasicAction): Boolean;
+begin
+  Result := UpdateAction(PSA1);
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+function TApplication_PS.PS_UseRightToLeftAlignment_1: Boolean;
+begin
+  Result := UseRightToLeftAlignment;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+function TApplication_PS.PS_UseRightToLeftReading_1: Boolean;
+begin
+  Result := UseRightToLeftReading;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+function TApplication_PS.PS_UseRightToLeftScrollBar_1: Boolean;
+begin
+  Result := UseRightToLeftScrollBar;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+function TApplication_PS.PS_AddPopupForm_1(PSA1: TCustomForm): Integer;
+begin
+  Result := AddPopupForm(PSA1);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_DoApplicationIdle_1;
+begin
+  DoApplicationIdle;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+function TApplication_PS.PS_HelpShowTableOfContents_1: Boolean;
+begin
+  Result := HelpShowTableOfContents;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_RemovePopupForm_1(PSA1: TCustomForm);
+begin
+  RemovePopupForm(PSA1);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TApplication_PS.PS_ApplyBiDiKeyboardLayout_1;
+begin
+  ApplyBiDiKeyboardLayout;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TApplication_PS.PS_ApplyNonBiDiKeyboardLayout_1;
+begin
+  ApplyNonBiDiKeyboardLayout;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+function TApplication_PS.PS_HelpCommand_2(PSA1: Integer; PSA2: NativeInt): Boolean;
+begin
+  Result := HelpCommand(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TApplication_PS.PS_UseMetropolisUI_1;
+begin
+  UseMetropolisUI;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ActivateHint_2(PSA1: Types.TPoint; PSA2: Boolean);
+begin
+  ActivateHint(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_GetControlAtMouse_1: TControl;
+begin
+  Result := GetControlAtMouse;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_GetControlAtPos_1(PSA1: Types.TPoint): TControl;
+begin
+  Result := GetControlAtPos(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_BigIconHandle_1: HIcon;
+begin
+  Result := BigIconHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_SmallIconHandle_1: HIcon;
+begin
+  Result := SmallIconHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_UpdateMainForm_1(PSA1: TForm);
+begin
+  UpdateMainForm(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_QueueAsyncCall_1(const PSA1: TDataEvent; PSA2: PtrInt);
+begin
+  QueueAsyncCall(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveAsyncCalls_1(const PSA1: TObject);
+begin
+  RemoveAsyncCalls(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ReleaseComponent_1(PSA1: TComponent);
+begin
+  ReleaseComponent(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_HelpCommand_3(PSA1: Word; PSA2: PtrInt): Boolean;
+begin
+  Result := HelpCommand(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ShowHelpForObject_1(PSA1: TObject);
+begin
+  ShowHelpForObject(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveStayOnTop_1(const PSA1: Boolean);
+begin
+  RemoveStayOnTop(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RestoreStayOnTop_1(const PSA1: Boolean);
+begin
+  RestoreStayOnTop(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_IsWaiting_1: Boolean;
+begin
+  Result := IsWaiting;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_HintMouseMessage_2(PSA1: TControl; var PSA2: TLMessage);
+begin
+  HintMouseMessage(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_MessageBox_2(PSA1: PChar; PSA2: PChar; PSA3: Longint): Integer;
+begin
+  Result := MessageBox(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Notification_1(PSA1: TComponent; PSA2: TOperation);
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Notification(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Idle_1(PSA1: Boolean);
+begin
+  Idle(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DisableIdleHandler_1;
+begin
+  DisableIdleHandler;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_EnableIdleHandler_1;
+begin
+  EnableIdleHandler;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_NotifyUserInputHandler_1(PSA1: TObject; PSA2: Cardinal);
+begin
+  NotifyUserInputHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_NotifyKeyDownBeforeHandler_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+begin
+  NotifyKeyDownBeforeHandler(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_NotifyKeyDownHandler_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+begin
+  NotifyKeyDownHandler(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ControlKeyDown_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+begin
+  ControlKeyDown(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ControlKeyUp_1(PSA1: TObject; var PSA2: Word; PSA3: TShiftState);
+begin
+  ControlKeyUp(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnIdleHandler_1(PSA1: TIdleEvent; PSA2: Boolean);
+begin
+  AddOnIdleHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnIdleHandler_1(PSA1: TIdleEvent);
+begin
+  RemoveOnIdleHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnIdleEndHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnIdleEndHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnIdleEndHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnIdleEndHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnUserInputHandler_1(PSA1: TOnUserInputEvent; PSA2: Boolean);
+begin
+  AddOnUserInputHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnUserInputHandler_1(PSA1: TOnUserInputEvent);
+begin
+  RemoveOnUserInputHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnKeyDownBeforeHandler_1(PSA1: TKeyEvent; PSA2: Boolean);
+begin
+  AddOnKeyDownBeforeHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnKeyDownBeforeHandler_1(PSA1: TKeyEvent);
+begin
+  RemoveOnKeyDownBeforeHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnKeyDownHandler_1(PSA1: TKeyEvent; PSA2: Boolean);
+begin
+  AddOnKeyDownHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnKeyDownHandler_1(PSA1: TKeyEvent);
+begin
+  RemoveOnKeyDownHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnActivateHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnActivateHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnActivateHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnActivateHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnDeactivateHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnDeactivateHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnDeactivateHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnDeactivateHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnExceptionHandler_1(PSA1: Forms.TExceptionEvent; PSA2: Boolean);
+begin
+  AddOnExceptionHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnExceptionHandler_1(PSA1: Forms.TExceptionEvent);
+begin
+  RemoveOnExceptionHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnEndSessionHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnEndSessionHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnEndSessionHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnEndSessionHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnQueryEndSessionHandler_1(PSA1: TQueryEndSessionEvent; PSA2: Boolean);
+begin
+  AddOnQueryEndSessionHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnQueryEndSessionHandler_1(PSA1: TQueryEndSessionEvent);
+begin
+  RemoveOnQueryEndSessionHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnMinimizeHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnMinimizeHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnMinimizeHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnMinimizeHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnModalBeginHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnModalBeginHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnModalBeginHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnModalBeginHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnModalEndHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnModalEndHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnModalEndHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnModalEndHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnRestoreHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnRestoreHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnRestoreHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnRestoreHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnHelpHandler_1(PSA1: Forms.THelpEvent; PSA2: Boolean);
+begin
+  AddOnHelpHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnHelpHandler_1(PSA1: Forms.THelpEvent);
+begin
+  RemoveOnHelpHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnHintHandler_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddOnHintHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnHintHandler_1(PSA1: TNotifyEvent);
+begin
+  RemoveOnHintHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnGetMainFormHandleHandler_1(PSA1: TGetHandleEvent; PSA2: Boolean);
+begin
+  AddOnGetMainFormHandleHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnGetMainFormHandleHandler_1(PSA1: TGetHandleEvent);
+begin
+  RemoveOnGetMainFormHandleHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnActionExecuteHandler_1(PSA1: TActionEvent; PSA2: Boolean);
+begin
+  AddOnActionExecuteHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnActionExecuteHandler_1(PSA1: TActionEvent);
+begin
+  RemoveOnActionExecuteHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_AddOnActionUpdateHandler_1(PSA1: TActionEvent; PSA2: Boolean);
+begin
+  AddOnActionUpdateHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveOnActionUpdateHandler_1(PSA1: TActionEvent);
+begin
+  RemoveOnActionUpdateHandler(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+begin
+  RemoveAllHandlersOfObject(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DoBeforeMouseMessage_1(PSA1: TControl);
+begin
+  DoBeforeMouseMessage(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_IsShortcut_1(var PSA1: TLMKey): Boolean;
+begin
+  Result := IsShortcut(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfQueryEndSession_1(var PSA1: Boolean);
+begin
+  IntfQueryEndSession(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfEndSession_1;
+begin
+  IntfEndSession;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfAppActivate_1(const PSA1: Boolean);
+begin
+  IntfAppActivate(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfAppDeactivate_1(const PSA1: Boolean);
+begin
+  IntfAppDeactivate(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfAppMinimize_1;
+begin
+  IntfAppMinimize;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfAppRestore_1;
+begin
+  IntfAppRestore;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfDropFiles_1(const PSA1: array of string);
+begin
+  IntfDropFiles(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfSettingsChange_1;
+begin
+  IntfSettingsChange;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_IntfThemeOptionChange_1(PSA1: TThemeServices; PSA2: TThemeOption);
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); IntfThemeOptionChange(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_IsRTLLang_1(const PSA1: string): Boolean;
+begin
+  Result := IsRTLLang(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TApplication_PS.PS_Direction_1(const PSA1: string): TBiDiMode;
+begin
+  Result := Direction(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DoArrowKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+begin
+  DoArrowKey(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DoTabKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+begin
+  DoTabKey(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DoEscapeKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+begin
+  DoEscapeKey(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DoReturnKey_1(PSA1: TWinControl; var PSA2: Word; PSA3: TShiftState);
+begin
+  DoReturnKey(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_Active_R(var T: Boolean);
+begin
+  T := Active;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_AllowTesting_R(var T: Boolean);
+begin
+  T := AllowTesting;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_AllowTesting_W(const T: Boolean);
+begin
+  AllowTesting := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_AutoDragDocking_R(var T: Boolean);
+begin
+  T := AutoDragDocking;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_AutoDragDocking_W(const T: Boolean);
+begin
+  AutoDragDocking := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_CurrentHelpFile_R(var T: string);
+begin
+  T := CurrentHelpFile;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_DialogHandle_R(var T: HWnd);
+begin
+  T := DialogHandle;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_DialogHandle_W(const T: HWnd);
+begin
+  DialogHandle := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_ExeName_R(var T: string);
+begin
+  T := ExeName;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_Handle_R(var T: HWnd);
+begin
+  T := Handle;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_Handle_W(const T: HWnd);
+begin
+  Handle := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_HelpFile_R(var T: string);
+begin
+  T := HelpFile;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_HelpFile_W(const T: string);
+begin
+  HelpFile := T;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_Hint_R(var T: string);
+begin
+  T := Hint;
+end;
+
+procedure TApplication_PS.PS_Hint_W(const T: string);
+begin
+  Hint := T;
+end;
+
+procedure TApplication_PS.PS_HintColor_R(var T: Graphics.TColor);
+begin
+  T := HintColor;
+end;
+
+procedure TApplication_PS.PS_HintColor_W(const T: Graphics.TColor);
+begin
+  HintColor := T;
+end;
+
+procedure TApplication_PS.PS_HintHidePause_R(var T: Integer);
+begin
+  T := HintHidePause;
+end;
+
+procedure TApplication_PS.PS_HintHidePause_W(const T: Integer);
+begin
+  HintHidePause := T;
+end;
+
+procedure TApplication_PS.PS_HintPause_R(var T: Integer);
+begin
+  T := HintPause;
+end;
+
+procedure TApplication_PS.PS_HintPause_W(const T: Integer);
+begin
+  HintPause := T;
+end;
+
+procedure TApplication_PS.PS_HintShortCuts_R(var T: Boolean);
+begin
+  T := HintShortCuts;
+end;
+
+procedure TApplication_PS.PS_HintShortCuts_W(const T: Boolean);
+begin
+  HintShortCuts := T;
+end;
+
+procedure TApplication_PS.PS_HintShortPause_R(var T: Integer);
+begin
+  T := HintShortPause;
+end;
+
+procedure TApplication_PS.PS_HintShortPause_W(const T: Integer);
+begin
+  HintShortPause := T;
+end;
+
+procedure TApplication_PS.PS_Icon_R(var T: TIcon);
+begin
+  T := Icon;
+end;
+
+procedure TApplication_PS.PS_Icon_W(const T: TIcon);
+begin
+  Icon := T;
+end;
+
+procedure TApplication_PS.PS_MainForm_R(var T: TForm);
+begin
+  T := MainForm;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_BiDiMode_R(var T: TBiDiMode);
+begin
+  T := BiDiMode;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_BiDiMode_W(const T: TBiDiMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BiDiMode := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_BiDiKeyboard_R(var T: string);
+begin
+  T := BiDiKeyboard;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_BiDiKeyboard_W(const T: string);
+begin
+  BiDiKeyboard := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_NonBiDiKeyboard_R(var T: string);
+begin
+  T := NonBiDiKeyboard;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_NonBiDiKeyboard_W(const T: string);
+begin
+  NonBiDiKeyboard := T;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_ShowHint_R(var T: Boolean);
+begin
+  T := ShowHint;
+end;
+
+procedure TApplication_PS.PS_ShowHint_W(const T: Boolean);
+begin
+  ShowHint := T;
+end;
+
+procedure TApplication_PS.PS_ShowMainForm_R(var T: Boolean);
+begin
+  T := ShowMainForm;
+end;
+
+procedure TApplication_PS.PS_ShowMainForm_W(const T: Boolean);
+begin
+  ShowMainForm := T;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_Terminated_R(var T: Boolean);
+begin
+  T := Terminated;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_Title_R(var T: string);
+begin
+  T := Title;
+end;
+
+procedure TApplication_PS.PS_Title_W(const T: string);
+begin
+  Title := T;
+end;
+
+procedure TApplication_PS.PS_UpdateFormatSettings_R(var T: Boolean);
+begin
+  T := UpdateFormatSettings;
+end;
+
+procedure TApplication_PS.PS_UpdateFormatSettings_W(const T: Boolean);
+begin
+  UpdateFormatSettings := T;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_UpdateMetricSettings_R(var T: Boolean);
+begin
+  T := UpdateMetricSettings;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_UpdateMetricSettings_W(const T: Boolean);
+begin
+  UpdateMetricSettings := T;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_OnActionExecute_R(var T: TActionEvent);
+begin
+  T := OnActionExecute;
+end;
+
+procedure TApplication_PS.PS_OnActionExecute_W(const T: TActionEvent);
+begin
+  OnActionExecute := T;
+end;
+
+procedure TApplication_PS.PS_OnActionUpdate_R(var T: TActionEvent);
+begin
+  T := OnActionUpdate;
+end;
+
+procedure TApplication_PS.PS_OnActionUpdate_W(const T: TActionEvent);
+begin
+  OnActionUpdate := T;
+end;
+
+procedure TApplication_PS.PS_OnActivate_R(var T: TNotifyEvent);
+begin
+  T := OnActivate;
+end;
+
+procedure TApplication_PS.PS_OnActivate_W(const T: TNotifyEvent);
+begin
+  OnActivate := T;
+end;
+
+procedure TApplication_PS.PS_OnDeactivate_R(var T: TNotifyEvent);
+begin
+  T := OnDeactivate;
+end;
+
+procedure TApplication_PS.PS_OnDeactivate_W(const T: TNotifyEvent);
+begin
+  OnDeactivate := T;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnException_R(var T: TExceptionEvent);
+begin
+  T := OnException;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnException_W(const T: TExceptionEvent);
+begin
+  OnException := T;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_OnIdle_R(var T: TIdleEvent);
+begin
+  T := OnIdle;
+end;
+
+procedure TApplication_PS.PS_OnIdle_W(const T: TIdleEvent);
+begin
+  OnIdle := T;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnHelp_R(var T: THelpEvent);
+begin
+  T := OnHelp;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnHelp_W(const T: THelpEvent);
+begin
+  OnHelp := T;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_OnHint_R(var T: TNotifyEvent);
+begin
+  T := OnHint;
+end;
+
+procedure TApplication_PS.PS_OnHint_W(const T: TNotifyEvent);
+begin
+  OnHint := T;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnMessage_R(var T: TMessageEvent);
+begin
+  T := OnMessage;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnMessage_W(const T: TMessageEvent);
+begin
+  OnMessage := T;
+end;
+{$ENDIF}
+
+procedure TApplication_PS.PS_OnMinimize_R(var T: TNotifyEvent);
+begin
+  T := OnMinimize;
+end;
+
+procedure TApplication_PS.PS_OnMinimize_W(const T: TNotifyEvent);
+begin
+  OnMinimize := T;
+end;
+
+procedure TApplication_PS.PS_OnModalBegin_R(var T: TNotifyEvent);
+begin
+  T := OnModalBegin;
+end;
+
+procedure TApplication_PS.PS_OnModalBegin_W(const T: TNotifyEvent);
+begin
+  OnModalBegin := T;
+end;
+
+procedure TApplication_PS.PS_OnModalEnd_R(var T: TNotifyEvent);
+begin
+  T := OnModalEnd;
+end;
+
+procedure TApplication_PS.PS_OnModalEnd_W(const T: TNotifyEvent);
+begin
+  OnModalEnd := T;
+end;
+
+procedure TApplication_PS.PS_OnRestore_R(var T: TNotifyEvent);
+begin
+  T := OnRestore;
+end;
+
+procedure TApplication_PS.PS_OnRestore_W(const T: TNotifyEvent);
+begin
+  OnRestore := T;
+end;
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnShortCut_R(var T: TShortCutEvent);
+begin
+  T := OnShortCut;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnShortCut_W(const T: TShortCutEvent);
+begin
+  OnShortCut := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnSettingChange_R(var T: TSettingChangeEvent);
+begin
+  T := OnSettingChange;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TApplication_PS.PS_OnSettingChange_W(const T: TSettingChangeEvent);
+begin
+  OnSettingChange := T;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_ActionUpdateDelay_R(var T: Integer);
+begin
+  T := ActionUpdateDelay;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_ActionUpdateDelay_W(const T: Integer);
+begin
+  ActionUpdateDelay := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TApplication_PS.PS_ActiveFormHandle_R(var T: HWND);
+begin
+  T := ActiveFormHandle;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_DefaultFont_R(var T: TFont);
+begin
+  T := DefaultFont;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_DefaultFont_W(const T: TFont);
+begin
+  DefaultFont := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_EnumAllWindowsOnActivateHint_R(var T: Boolean);
+begin
+  T := EnumAllWindowsOnActivateHint;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_EnumAllWindowsOnActivateHint_W(const T: Boolean);
+begin
+  EnumAllWindowsOnActivateHint := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TApplication_PS.PS_MainFormHandle_R(var T: HWND);
+begin
+  T := MainFormHandle;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TApplication_PS.PS_MainFormOnTaskBar_R(var T: Boolean);
+begin
+  T := MainFormOnTaskBar;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TApplication_PS.PS_MainFormOnTaskBar_W(const T: Boolean);
+begin
+  MainFormOnTaskBar := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TApplication_PS.PS_ModalLevel_R(var T: Integer);
+begin
+  T := ModalLevel;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_ModalPopupMode_R(var T: TPopupMode);
+begin
+  T := ModalPopupMode;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_ModalPopupMode_W(const T: TPopupMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ModalPopupMode := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_OnGetActiveFormHandle_R(var T: TGetHandleEvent);
+begin
+  T := OnGetActiveFormHandle;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_OnGetActiveFormHandle_W(const T: TGetHandleEvent);
+begin
+  OnGetActiveFormHandle := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TApplication_PS.PS_OnGetMainFormHandle_R(var T: TGetHandleEvent);
+begin
+  T := OnGetMainFormHandle;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TApplication_PS.PS_OnGetMainFormHandle_W(const T: TGetHandleEvent);
+begin
+  OnGetMainFormHandle := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TApplication_PS.PS_PopupControlWnd_R(var T: HWND);
+begin
+  T := PopupControlWnd;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TApplication_PS.PS_IsMetropolisUI_R(var T: Boolean);
+begin
+  T := IsMetropolisUI;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+procedure TApplication_PS.PS_InRemoteSession_R(var T: Boolean);
+begin
+  T := InRemoteSession;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+procedure TApplication_PS.PS_SingleBufferingInRemoteSessions_R(var T: Boolean);
+begin
+  T := SingleBufferingInRemoteSessions;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+procedure TApplication_PS.PS_SingleBufferingInRemoteSessions_W(const T: Boolean);
+begin
+  SingleBufferingInRemoteSessions := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TApplication_PS.PS_DefaultRoundedCorners_R(var T: TRoundedCornerType);
+begin
+  T := DefaultRoundedCorners;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TApplication_PS.PS_DefaultRoundedCorners_W(const T: TRoundedCornerType);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DefaultRoundedCorners := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TApplication_PS.PS_HintControl_R(var T: TControl);
+begin
+  T := HintControl;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ApplicationType_R(var T: TApplicationType);
+begin
+  T := ApplicationType;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ApplicationType_W(const T: TApplicationType);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ApplicationType := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_BidiMode_R(var T: TBiDiMode);
+begin
+  T := BidiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_BidiMode_W(const T: TBiDiMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BidiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_CaptureExceptions_R(var T: Boolean);
+begin
+  T := CaptureExceptions;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_CaptureExceptions_W(const T: Boolean);
+begin
+  CaptureExceptions := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DoubleBuffered_R(var T: TApplicationDoubleBuffered);
+begin
+  T := DoubleBuffered;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_DoubleBuffered_W(const T: TApplicationDoubleBuffered);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DoubleBuffered := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ExtendedKeysSupport_R(var T: Boolean);
+begin
+  T := ExtendedKeysSupport;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ExtendedKeysSupport_W(const T: Boolean);
+begin
+  ExtendedKeysSupport := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ExceptionDialog_R(var T: TApplicationExceptionDlg);
+begin
+  T := ExceptionDialog;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ExceptionDialog_W(const T: TApplicationExceptionDlg);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ExceptionDialog := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_FindGlobalComponentEnabled_R(var T: Boolean);
+begin
+  T := FindGlobalComponentEnabled;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_FindGlobalComponentEnabled_W(const T: Boolean);
+begin
+  FindGlobalComponentEnabled := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Flags_R(var T: TApplicationFlags);
+begin
+  T := Flags;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Flags_W(const T: TApplicationFlags);
+begin
+  Flags := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Handle_R(var T: TLCLHandle);
+begin
+  T := Handle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Handle_W(const T: TLCLHandle);
+begin
+  Handle := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_HintHidePausePerChar_R(var T: Integer);
+begin
+  T := HintHidePausePerChar;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_HintHidePausePerChar_W(const T: Integer);
+begin
+  HintHidePausePerChar := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_LayoutAdjustmentPolicy_R(var T: TLayoutAdjustmentPolicy);
+begin
+  T := LayoutAdjustmentPolicy;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_LayoutAdjustmentPolicy_W(const T: TLayoutAdjustmentPolicy);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); LayoutAdjustmentPolicy := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Navigation_R(var T: TApplicationNavigationOptions);
+begin
+  T := Navigation;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Navigation_W(const T: TApplicationNavigationOptions);
+begin
+  Navigation := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_MoveFormFocusToChildren_R(var T: Boolean);
+begin
+  T := MoveFormFocusToChildren;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_MoveFormFocusToChildren_W(const T: Boolean);
+begin
+  MoveFormFocusToChildren := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_MouseControl_R(var T: TControl);
+begin
+  T := MouseControl;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_TaskBarBehavior_R(var T: TTaskBarBehavior);
+begin
+  T := TaskBarBehavior;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_TaskBarBehavior_W(const T: TTaskBarBehavior);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); TaskBarBehavior := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnIdleEnd_R(var T: TNotifyEvent);
+begin
+  T := OnIdleEnd;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnIdleEnd_W(const T: TNotifyEvent);
+begin
+  OnIdleEnd := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnEndSession_R(var T: TNotifyEvent);
+begin
+  T := OnEndSession;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnEndSession_W(const T: TNotifyEvent);
+begin
+  OnEndSession := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnQueryEndSession_R(var T: TQueryEndSessionEvent);
+begin
+  T := OnQueryEndSession;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnQueryEndSession_W(const T: TQueryEndSessionEvent);
+begin
+  OnQueryEndSession := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnMessageDialogFinished_R(var T: TModalDialogFinished);
+begin
+  T := OnMessageDialogFinished;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnMessageDialogFinished_W(const T: TModalDialogFinished);
+begin
+  OnMessageDialogFinished := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnHelp_R(var T: Forms.THelpEvent);
+begin
+  T := OnHelp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnHelp_W(const T: Forms.THelpEvent);
+begin
+  OnHelp := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnShortcut_R(var T: TShortcutEvent);
+begin
+  T := OnShortcut;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnShortcut_W(const T: TShortcutEvent);
+begin
+  OnShortcut := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnUserInput_R(var T: TOnUserInputEvent);
+begin
+  T := OnUserInput;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnUserInput_W(const T: TOnUserInputEvent);
+begin
+  OnUserInput := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnDestroy_R(var T: TNotifyEvent);
+begin
+  T := OnDestroy;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnDestroy_W(const T: TNotifyEvent);
+begin
+  OnDestroy := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnCircularException_R(var T: Forms.TExceptionEvent);
+begin
+  T := OnCircularException;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_OnCircularException_W(const T: Forms.TExceptionEvent);
+begin
+  OnCircularException := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ShowButtonGlyphs_R(var T: TApplicationShowGlyphs);
+begin
+  T := ShowButtonGlyphs;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ShowButtonGlyphs_W(const T: TApplicationShowGlyphs);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ShowButtonGlyphs := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ShowMenuGlyphs_R(var T: TApplicationShowGlyphs);
+begin
+  T := ShowMenuGlyphs;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_ShowMenuGlyphs_W(const T: TApplicationShowGlyphs);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ShowMenuGlyphs := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Scaled_R(var T: Boolean);
+begin
+  T := Scaled;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TApplication_PS.PS_Scaled_W(const T: Boolean);
+begin
+  Scaled := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomDesignControl_PS.PS_DesignTimePPI_R(var T: Integer);
+begin
+  T := DesignTimePPI;
+end;
+
+procedure TCustomDesignControl_PS.PS_DesignTimePPI_W(const T: Integer);
+begin
+  DesignTimePPI := T;
+end;
+
+procedure TCustomDesignControl_PS.PS_PixelsPerInch_R(var T: Integer);
+begin
+  T := PixelsPerInch;
+end;
+
+procedure TCustomDesignControl_PS.PS_PixelsPerInch_W(const T: Integer);
+begin
+  PixelsPerInch := T;
+end;
+
+procedure TCustomDesignControl_PS.PS_Scaled_R(var T: Boolean);
+begin
+  T := Scaled;
+end;
+
+procedure TCustomDesignControl_PS.PS_Scaled_W(const T: Boolean);
+begin
+  Scaled := T;
+end;
+
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
+
 constructor TCustomForm_PS.PS_CreateNew_1(PSA1: TComponent; PSA2: Integer);
 begin
   CreateNew(PSA1, PSA2);
@@ -3934,30 +7415,38 @@ begin
   Hide;
 end;
 
+{$IFNDEF FPC}
 function TCustomForm_PS.PS_IsShortCut_1(var PSA1: TWMKey): Boolean;
 begin
   Result := IsShortCut(PSA1);
 end;
+{$ENDIF}
 
-procedure TCustomForm_PS.PS_MakeFullyVisible_1(PSA1: Forms.TMonitor);
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+procedure TCustomForm_PS.PS_MakeFullyVisible_1(PSA1: TMonitor);
 begin
   MakeFullyVisible(PSA1);
 end;
+{$IFEND}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Print_1;
 begin
   Print;
 end;
+{$ENDIF}
 
 procedure TCustomForm_PS.PS_Release_1;
 begin
   Release;
 end;
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_SendCancelMode_1(PSA1: TControl);
 begin
   SendCancelMode(PSA1);
 end;
+{$ENDIF}
 
 function TCustomForm_PS.PS_SetFocusedControl_1(PSA1: TWinControl): Boolean;
 begin
@@ -3974,59 +7463,250 @@ begin
   Result := ShowModal;
 end;
 
+{$IFNDEF FPC}
 function TCustomForm_PS.PS_WantChildKey_1(PSA1: TControl; var PSA2: Messages.TMessage): Boolean;
 begin
   Result := WantChildKey(PSA1, PSA2);
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TCustomForm_PS.PS_MakeFullyVisible_2(PSA1: Forms.TMonitor);
+begin
+  MakeFullyVisible(PSA1);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TCustomForm_PS.PS_RecreateAsPopup_1(PSA1: HWND);
 begin
   RecreateAsPopup(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TCustomForm_PS.PS_set_PopupParent_1(PSA1: TCustomForm);
 begin
   set_PopupParent(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35) and (CompilerVersion < 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 36)))}
 procedure TCustomForm_PS.PS_ScaleForCurrentDPI_1;
 begin
   ScaleForCurrentDPI;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TCustomForm_PS.PS_UpdateDesignerCaption_1(PSA1: Boolean; PSA2: Boolean);
 begin
   UpdateDesignerCaption(PSA1, PSA2);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 constructor TCustomForm_PS.PS_CreateScaledNew_1(PSA1: TComponent; PSA2: Integer; PSA3: Integer);
 begin
   CreateScaledNew(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TCustomForm_PS.PS_ScaleForCurrentDPI_2(PSA1: Boolean);
 begin
   ScaleForCurrentDPI(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TCustomForm_PS.PS_EnableImmersiveDarkMode_1(PSA1: Boolean);
 begin
   EnableImmersiveDarkMode(PSA1);
 end;
 {$IFEND}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_BigIconHandle_1: HICON;
+begin
+  Result := BigIconHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_DestroyWnd_1;
+begin
+  DestroyWnd;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_EnsureVisible_1(PSA1: Boolean);
+begin
+  EnsureVisible(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_GetFormImage_2(PSA1: TCustomBitmap);
+begin
+  GetFormImage(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_GetRolesForControl_1(PSA1: TControl): TControlRolesForForm;
+begin
+  Result := GetRolesForControl(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_GetRealPopupParent_1: TCustomForm;
+begin
+  Result := GetRealPopupParent;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_IntfDropFiles_1(const PSA1: array of string);
+begin
+  IntfDropFiles(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_IntfHelp_1(PSA1: TComponent);
+begin
+  IntfHelp(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_IsShortcut_2(var PSA1: TLMKey): Boolean;
+begin
+  Result := IsShortcut(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_MakeFullyVisible_3(PSA1: TMonitor; PSA2: Boolean);
+begin
+  MakeFullyVisible(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_SetRestoredBounds_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; const PSA5: Boolean);
+begin
+  SetRestoredBounds(PSA1, PSA2, PSA3, PSA4, PSA5);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_ShowOnTop_1;
+begin
+  ShowOnTop;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_SmallIconHandle_1: HICON;
+begin
+  Result := SmallIconHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_GetChildren_1(PSA1: Controls.TGetChildProc; PSA2: TComponent);
+begin
+  GetChildren(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_WantChildKey_2(PSA1: TControl; var PSA2: TLMessage): Boolean;
+begin
+  Result := WantChildKey(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AddHandlerFirstShow_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerFirstShow(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_RemoveHandlerFirstShow_1(PSA1: TNotifyEvent);
+begin
+  RemoveHandlerFirstShow(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AddHandlerClose_1(PSA1: TCloseEvent; PSA2: Boolean);
+begin
+  AddHandlerClose(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_RemoveHandlerClose_1(PSA1: TCloseEvent);
+begin
+  RemoveHandlerClose(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AddHandlerCreate_1(PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerCreate(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_RemoveHandlerCreate_1(PSA1: TNotifyEvent);
+begin
+  RemoveHandlerCreate(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_ActiveMDIChild_1: TCustomForm;
+begin
+  Result := ActiveMDIChild;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_GetMDIChildren_1(PSA1: Integer): TCustomForm;
+begin
+  Result := GetMDIChildren(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCustomForm_PS.PS_MDIChildCount_1: Integer;
+begin
+  Result := MDIChildCount;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AutoScale_1;
+begin
+  AutoScale;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_UpdateDockCaption_1(PSA1: TControl);
+begin
+  UpdateDockCaption(PSA1);
+end;
+{$ENDIF}
 
 procedure TCustomForm_PS.PS_Active_R(var T: Boolean);
 begin
@@ -4043,15 +7723,19 @@ begin
   ActiveControl := T;
 end;
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_ActiveOleControl_R(var T: TWinControl);
 begin
   T := ActiveOleControl;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_ActiveOleControl_W(const T: TWinControl);
 begin
   ActiveOleControl := T;
 end;
+{$ENDIF}
 
 procedure TCustomForm_PS.PS_BorderStyle_R(var T: TFormBorderStyle);
 begin
@@ -4063,50 +7747,68 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BorderStyle := T;
 end;
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Canvas_R(var T: TCanvas);
 begin
   T := Canvas;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Caption_R(var T: TCaption);
 begin
   T := Caption;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Caption_W(const T: TCaption);
 begin
   Caption := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Color_R(var T: Graphics.TColor);
 begin
   T := Color;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Color_W(const T: Graphics.TColor);
 begin
   Color := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_DropTarget_R(var T: Boolean);
 begin
   T := DropTarget;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_DropTarget_W(const T: Boolean);
 begin
   DropTarget := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Font_R(var T: TFont);
 begin
   T := Font;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomForm_PS.PS_Font_W(const T: TFont);
 begin
   Font := T;
 end;
+{$ENDIF}
 
 procedure TCustomForm_PS.PS_FormState_R(var T: TFormState);
 begin
@@ -4143,20 +7845,22 @@ begin
   Menu := T;
 end;
 
-procedure TCustomForm_PS.PS_ModalResult_R(var T: Controls.TModalResult);
+procedure TCustomForm_PS.PS_ModalResult_R(var T: TModalResult);
 begin
   T := ModalResult;
 end;
 
-procedure TCustomForm_PS.PS_ModalResult_W(const T: Controls.TModalResult);
+procedure TCustomForm_PS.PS_ModalResult_W(const T: TModalResult);
 begin
   ModalResult := T;
 end;
 
-procedure TCustomForm_PS.PS_Monitor_R(var T: Forms.TMonitor);
+{$IF defined(FPC) or ((CompilerVersion < 20))}
+procedure TCustomForm_PS.PS_Monitor_R(var T: TMonitor);
 begin
   T := Monitor;
 end;
+{$IFEND}
 
 procedure TCustomForm_PS.PS_ScreenSnap_R(var T: Boolean);
 begin
@@ -4188,17 +7892,24 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); WindowState := T;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TCustomForm_PS.PS_GlassFrame_R(var T: TGlassFrame);
 begin
   T := GlassFrame;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TCustomForm_PS.PS_GlassFrame_W(const T: TGlassFrame);
 begin
   GlassFrame := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TCustomForm_PS.PS_Monitor_R(var T: Forms.TMonitor);
+begin
+  T := Monitor;
 end;
 {$IFEND}
 
@@ -4230,54 +7941,557 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TCustomForm_PS.PS_TaskbarHandler_R(var T: TTaskbarHandler);
+begin
+  T := TaskbarHandler;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TCustomForm_PS.PS_TaskbarHandler_W(const T: TTaskbarHandler);
+begin
+  TaskbarHandler := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TCustomForm_PS.PS_CustomTitleBar_R(var T: TTitleBar);
 begin
   T := CustomTitleBar;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TCustomForm_PS.PS_CustomTitleBar_W(const T: TTitleBar);
 begin
   CustomTitleBar := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TCustomForm_PS.PS_Scaled_R(var T: Boolean);
 begin
   T := Scaled;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TCustomForm_PS.PS_Scaled_W(const T: Boolean);
 begin
   Scaled := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TCustomForm_PS.PS_RoundedCorners_R(var T: TRoundedCornerType);
 begin
   T := RoundedCorners;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TCustomForm_PS.PS_RoundedCorners_W(const T: TRoundedCornerType);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); RoundedCorners := T;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_ActiveDefaultControl_R(var T: TControl);
+begin
+  T := ActiveDefaultControl;
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_ActiveDefaultControl_W(const T: TControl);
+begin
+  ActiveDefaultControl := T;
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AllowDropFiles_R(var T: Boolean);
+begin
+  T := AllowDropFiles;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AllowDropFiles_W(const T: Boolean);
+begin
+  AllowDropFiles := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AlphaBlend_R(var T: Boolean);
+begin
+  T := AlphaBlend;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AlphaBlend_W(const T: Boolean);
+begin
+  AlphaBlend := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AlphaBlendValue_R(var T: Byte);
+begin
+  T := AlphaBlendValue;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AlphaBlendValue_W(const T: Byte);
+begin
+  AlphaBlendValue := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AutoScroll_R(var T: Boolean);
+begin
+  T := AutoScroll;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_AutoScroll_W(const T: Boolean);
+begin
+  AutoScroll := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_BorderIcons_R(var T: TBorderIcons);
+begin
+  T := BorderIcons;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_BorderIcons_W(const T: TBorderIcons);
+begin
+  BorderIcons := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_CancelControl_R(var T: TControl);
+begin
+  T := CancelControl;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_CancelControl_W(const T: TControl);
+begin
+  CancelControl := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_DefaultControl_R(var T: TControl);
+begin
+  T := DefaultControl;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_DefaultControl_W(const T: TControl);
+begin
+  DefaultControl := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_DefaultMonitor_R(var T: TDefaultMonitor);
+begin
+  T := DefaultMonitor;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_DefaultMonitor_W(const T: TDefaultMonitor);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DefaultMonitor := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_Designer_R(var T: TIDesigner);
+begin
+  T := Designer;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_Designer_W(const T: TIDesigner);
+begin
+  Designer := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_EffectiveShowInTaskBar_R(var T: TShowInTaskBar);
+begin
+  T := EffectiveShowInTaskBar;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_FormStyle_R(var T: TFormStyle);
+begin
+  T := FormStyle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_FormStyle_W(const T: TFormStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); FormStyle := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_Icon_R(var T: TIcon);
+begin
+  T := Icon;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_Icon_W(const T: TIcon);
+begin
+  Icon := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_MDIChildren_R(var T: TCustomForm; const PSA1: Integer);
+begin
+  T := MDIChildren[PSA1];
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_LastActiveControl_R(var T: TWinControl);
+begin
+  T := LastActiveControl;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_SnapOptions_R(var T: TWindowMagnetOptions);
+begin
+  T := SnapOptions;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_SnapOptions_W(const T: TWindowMagnetOptions);
+begin
+  SnapOptions := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnActivate_R(var T: TNotifyEvent);
+begin
+  T := OnActivate;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnActivate_W(const T: TNotifyEvent);
+begin
+  OnActivate := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnClose_R(var T: TCloseEvent);
+begin
+  T := OnClose;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnClose_W(const T: TCloseEvent);
+begin
+  OnClose := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnCloseQuery_R(var T: TCloseQueryEvent);
+begin
+  T := OnCloseQuery;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnCloseQuery_W(const T: TCloseQueryEvent);
+begin
+  OnCloseQuery := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnCreate_R(var T: TNotifyEvent);
+begin
+  T := OnCreate;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnCreate_W(const T: TNotifyEvent);
+begin
+  OnCreate := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnDeactivate_R(var T: TNotifyEvent);
+begin
+  T := OnDeactivate;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnDeactivate_W(const T: TNotifyEvent);
+begin
+  OnDeactivate := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnDestroy_R(var T: TNotifyEvent);
+begin
+  T := OnDestroy;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnDestroy_W(const T: TNotifyEvent);
+begin
+  OnDestroy := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnHelp_R(var T: Forms.THelpEvent);
+begin
+  T := OnHelp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnHelp_W(const T: Forms.THelpEvent);
+begin
+  OnHelp := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnHide_R(var T: TNotifyEvent);
+begin
+  T := OnHide;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnHide_W(const T: TNotifyEvent);
+begin
+  OnHide := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnShortcut_R(var T: TShortcutEvent);
+begin
+  T := OnShortcut;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnShortcut_W(const T: TShortcutEvent);
+begin
+  OnShortcut := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnShow_R(var T: TNotifyEvent);
+begin
+  T := OnShow;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnShow_W(const T: TNotifyEvent);
+begin
+  OnShow := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnShowModalFinished_R(var T: TModalDialogFinished);
+begin
+  T := OnShowModalFinished;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnShowModalFinished_W(const T: TModalDialogFinished);
+begin
+  OnShowModalFinished := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnWindowStateChange_R(var T: TNotifyEvent);
+begin
+  T := OnWindowStateChange;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_OnWindowStateChange_W(const T: TNotifyEvent);
+begin
+  OnWindowStateChange := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_ParentFont_R(var T: Boolean);
+begin
+  T := ParentFont;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_ParentFont_W(const T: Boolean);
+begin
+  ParentFont := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_Position_R(var T: TPosition);
+begin
+  T := Position;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_Position_W(const T: TPosition);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Position := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_RestoredLeft_R(var T: Integer);
+begin
+  T := RestoredLeft;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_RestoredTop_R(var T: Integer);
+begin
+  T := RestoredTop;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_RestoredWidth_R(var T: Integer);
+begin
+  T := RestoredWidth;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_RestoredHeight_R(var T: Integer);
+begin
+  T := RestoredHeight;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_ShowInTaskBar_R(var T: TShowInTaskbar);
+begin
+  T := ShowInTaskBar;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomForm_PS.PS_ShowInTaskBar_W(const T: TShowInTaskbar);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ShowInTaskBar := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomFrame_PS.PS_GetChildren_1(PSA1: Controls.TGetChildProc; PSA2: TComponent);
+begin
+  GetChildren(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomFrame_PS.PS_ParentBackground_R(var T: Boolean);
+begin
+  T := ParentBackground;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomFrame_PS.PS_ParentBackground_W(const T: Boolean);
+begin
+  ParentBackground := T;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+constructor TScrollingStyleHook_PS.PS_Create_1(PSA1: TWinControl);
+begin
+  Create(PSA1);
+end;
+
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+constructor TFormStyleHook_PS.PS_Create_1(PSA1: TWinControl);
+begin
+  Create(PSA1);
+end;
+
+procedure TFormStyleHook_PS.PS_Invalidate_1;
+begin
+  Invalidate;
+end;
+
+{$IF defined(FPC) or ((CompilerVersion >= 34))}
+function TFormStyleHook_PS.PS_HandleMessage_1(var PSA1: Messages.TMessage): Boolean;
+begin
+  Result := HandleMessage(PSA1);
+end;
+{$IFEND}
+
+procedure TFormStyleHook_PS.PS_Handle_R(var T: HWND);
+begin
+  T := Handle;
+end;
+
+{$IFEND}
+
 procedure TForm_PS.PS_ArrangeIcons_1;
 begin
   ArrangeIcons;
@@ -4303,158 +8517,208 @@ begin
   Tile;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_ActiveMDIChild_R(var T: TForm);
 begin
   T := ActiveMDIChild;
 end;
+{$ENDIF}
 
 procedure TForm_PS.PS_ClientHandle_R(var T: HWND);
 begin
   T := ClientHandle;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_MDIChildCount_R(var T: Integer);
 begin
   T := MDIChildCount;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_MDIChildren_R(var T: TForm; const PSA1: Integer);
 begin
   T := MDIChildren[PSA1];
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_TileMode_R(var T: TTileMode);
 begin
   T := TileMode;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_TileMode_W(const T: TTileMode);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); TileMode := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AlphaBlend_R(var T: Boolean);
 begin
   T := AlphaBlend;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AlphaBlend_W(const T: Boolean);
 begin
   AlphaBlend := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AlphaBlendValue_R(var T: Byte);
 begin
   T := AlphaBlendValue;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AlphaBlendValue_W(const T: Byte);
 begin
   AlphaBlendValue := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AutoScroll_R(var T: Boolean);
 begin
   T := AutoScroll;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AutoScroll_W(const T: Boolean);
 begin
   AutoScroll := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AutoSize_R(var T: Boolean);
 begin
   T := AutoSize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_AutoSize_W(const T: Boolean);
 begin
   AutoSize := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_BorderIcons_R(var T: Forms.TBorderIcons);
 begin
   T := BorderIcons;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_BorderIcons_W(const T: Forms.TBorderIcons);
 begin
   BorderIcons := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_BorderWidth_R(var T: TBorderWidth);
 begin
   T := BorderWidth;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_BorderWidth_W(const T: TBorderWidth);
 begin
   BorderWidth := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_TransparentColor_R(var T: Boolean);
 begin
   T := TransparentColor;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_TransparentColor_W(const T: Boolean);
 begin
   TransparentColor := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_TransparentColorValue_R(var T: Graphics.TColor);
 begin
   T := TransparentColorValue;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_TransparentColorValue_W(const T: Graphics.TColor);
 begin
   TransparentColorValue := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_Ctl3D_R(var T: Boolean);
 begin
   T := Ctl3D;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_Ctl3D_W(const T: Boolean);
 begin
   Ctl3D := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TForm_PS.PS_UseDockManager_R(var T: Boolean);
 begin
   T := UseDockManager;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TForm_PS.PS_UseDockManager_W(const T: Boolean);
 begin
   UseDockManager := T;
 end;
 {$IFEND}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_DefaultMonitor_R(var T: TDefaultMonitor);
 begin
   T := DefaultMonitor;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_DefaultMonitor_W(const T: TDefaultMonitor);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DefaultMonitor := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TForm_PS.PS_DockSite_R(var T: Boolean);
 begin
   T := DockSite;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TForm_PS.PS_DockSite_W(const T: Boolean);
 begin
   DockSite := T;
@@ -4481,187 +8745,243 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DragMode := T;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_ParentFont_R(var T: Boolean);
 begin
   T := ParentFont;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_ParentFont_W(const T: Boolean);
 begin
   ParentFont := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_FormStyle_R(var T: TFormStyle);
 begin
   T := FormStyle;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_FormStyle_W(const T: TFormStyle);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); FormStyle := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_Icon_R(var T: TIcon);
 begin
   T := Icon;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_Icon_W(const T: TIcon);
 begin
   Icon := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TForm_PS.PS_OldCreateOrder_R(var T: Boolean);
 begin
   T := OldCreateOrder;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TForm_PS.PS_OldCreateOrder_W(const T: Boolean);
 begin
   OldCreateOrder := T;
 end;
 {$IFEND}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_ObjectMenuItem_R(var T: TMenuItem);
 begin
   T := ObjectMenuItem;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_ObjectMenuItem_W(const T: TMenuItem);
 begin
   ObjectMenuItem := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_ParentBiDiMode_R(var T: Boolean);
 begin
   T := ParentBiDiMode;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_ParentBiDiMode_W(const T: Boolean);
 begin
   ParentBiDiMode := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TForm_PS.PS_PixelsPerInch_R(var T: Integer);
 begin
   T := PixelsPerInch;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TForm_PS.PS_PixelsPerInch_W(const T: Integer);
 begin
   PixelsPerInch := T;
 end;
 {$IFEND}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_PopupMenu_R(var T: TPopupMenu);
 begin
   T := PopupMenu;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_PopupMenu_W(const T: TPopupMenu);
 begin
   PopupMenu := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_Position_R(var T: TPosition);
 begin
   T := Position;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_Position_W(const T: TPosition);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Position := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_PrintScale_R(var T: TPrintScale);
 begin
   T := PrintScale;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_PrintScale_W(const T: TPrintScale);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); PrintScale := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TForm_PS.PS_Scaled_R(var T: Boolean);
 begin
   T := Scaled;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TForm_PS.PS_Scaled_W(const T: Boolean);
 begin
   Scaled := T;
 end;
 {$IFEND}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_WindowMenu_R(var T: TMenuItem);
 begin
   T := WindowMenu;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_WindowMenu_W(const T: TMenuItem);
 begin
   WindowMenu := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnActivate_R(var T: TNotifyEvent);
 begin
   T := OnActivate;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnActivate_W(const T: TNotifyEvent);
 begin
   OnActivate := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnCanResize_R(var T: TCanResizeEvent);
 begin
   T := OnCanResize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnCanResize_W(const T: TCanResizeEvent);
 begin
   OnCanResize := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnClick_R(var T: TNotifyEvent);
 begin
   T := OnClick;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnClick_W(const T: TNotifyEvent);
 begin
   OnClick := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnClose_R(var T: TCloseEvent);
 begin
   T := OnClose;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnClose_W(const T: TCloseEvent);
 begin
   OnClose := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnCloseQuery_R(var T: TCloseQueryEvent);
 begin
   T := OnCloseQuery;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnCloseQuery_W(const T: TCloseQueryEvent);
 begin
   OnCloseQuery := T;
 end;
+{$ENDIF}
 
 procedure TForm_PS.PS_OnConstrainedResize_R(var T: TConstrainedResizeEvent);
 begin
@@ -4683,15 +9003,19 @@ begin
   OnContextPopup := T;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnCreate_R(var T: TNotifyEvent);
 begin
   T := OnCreate;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnCreate_W(const T: TNotifyEvent);
 begin
   OnCreate := T;
 end;
+{$ENDIF}
 
 procedure TForm_PS.PS_OnDblClick_R(var T: TNotifyEvent);
 begin
@@ -4703,45 +9027,61 @@ begin
   OnDblClick := T;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDestroy_R(var T: TNotifyEvent);
 begin
   T := OnDestroy;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDestroy_W(const T: TNotifyEvent);
 begin
   OnDestroy := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDeactivate_R(var T: TNotifyEvent);
 begin
   T := OnDeactivate;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDeactivate_W(const T: TNotifyEvent);
 begin
   OnDeactivate := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDockDrop_R(var T: TDockDropEvent);
 begin
   T := OnDockDrop;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDockDrop_W(const T: TDockDropEvent);
 begin
   OnDockDrop := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDockOver_R(var T: TDockOverEvent);
 begin
   T := OnDockOver;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnDockOver_W(const T: TDockOverEvent);
 begin
   OnDockOver := T;
 end;
+{$ENDIF}
 
 procedure TForm_PS.PS_OnDragDrop_R(var T: TDragDropEvent);
 begin
@@ -4783,55 +9123,75 @@ begin
   OnGetSiteInfo := T;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnHide_R(var T: TNotifyEvent);
 begin
   T := OnHide;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnHide_W(const T: TNotifyEvent);
 begin
   OnHide := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnHelp_R(var T: THelpEvent);
 begin
   T := OnHelp;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnHelp_W(const T: THelpEvent);
 begin
   OnHelp := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnKeyDown_R(var T: TKeyEvent);
 begin
   T := OnKeyDown;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnKeyDown_W(const T: TKeyEvent);
 begin
   OnKeyDown := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnKeyPress_R(var T: TKeyPressEvent);
 begin
   T := OnKeyPress;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnKeyPress_W(const T: TKeyPressEvent);
 begin
   OnKeyPress := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnKeyUp_R(var T: TKeyEvent);
 begin
   T := OnKeyUp;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnKeyUp_W(const T: TKeyEvent);
 begin
   OnKeyUp := T;
 end;
+{$ENDIF}
 
 procedure TForm_PS.PS_OnMouseDown_R(var T: TMouseEvent);
 begin
@@ -4893,25 +9253,33 @@ begin
   OnMouseWheelUp := T;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnPaint_R(var T: TNotifyEvent);
 begin
   T := OnPaint;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnPaint_W(const T: TNotifyEvent);
 begin
   OnPaint := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnResize_R(var T: TNotifyEvent);
 begin
   T := OnResize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnResize_W(const T: TNotifyEvent);
 begin
   OnResize := T;
 end;
+{$ENDIF}
 
 procedure TForm_PS.PS_OnShortCut_R(var T: TShortCutEvent);
 begin
@@ -4923,15 +9291,19 @@ begin
   OnShortCut := T;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnShow_R(var T: TNotifyEvent);
 begin
   T := OnShow;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnShow_W(const T: TNotifyEvent);
 begin
   OnShow := T;
 end;
+{$ENDIF}
 
 procedure TForm_PS.PS_OnStartDock_R(var T: TStartDockEvent);
 begin
@@ -4943,24 +9315,28 @@ begin
   OnStartDock := T;
 end;
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnUnDock_R(var T: TUnDockEvent);
 begin
   T := OnUnDock;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TForm_PS.PS_OnUnDock_W(const T: TUnDockEvent);
 begin
   OnUnDock := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TForm_PS.PS_OnMouseActivate_R(var T: TMouseActivateEvent);
 begin
   T := OnMouseActivate;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TForm_PS.PS_OnMouseActivate_W(const T: TMouseActivateEvent);
 begin
   OnMouseActivate := T;
@@ -4995,65 +9371,132 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TForm_PS.PS_TipMode_R(var T: TTipMode);
 begin
   T := TipMode;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TForm_PS.PS_TipMode_W(const T: TTipMode);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); TipMode := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TForm_PS.PS_OnAfterMonitorDpiChanged_R(var T: TMonitorDpiChangedEvent);
 begin
   T := OnAfterMonitorDpiChanged;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TForm_PS.PS_OnAfterMonitorDpiChanged_W(const T: TMonitorDpiChangedEvent);
 begin
   OnAfterMonitorDpiChanged := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TForm_PS.PS_OnBeforeMonitorDpiChanged_R(var T: TMonitorDpiChangedEvent);
 begin
   T := OnBeforeMonitorDpiChanged;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TForm_PS.PS_OnBeforeMonitorDpiChanged_W(const T: TMonitorDpiChangedEvent);
 begin
   OnBeforeMonitorDpiChanged := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TForm_PS.PS_ShowInTaskBar_R(var T: Boolean);
 begin
   T := ShowInTaskBar;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TForm_PS.PS_ShowInTaskBar_W(const T: Boolean);
 begin
   ShowInTaskBar := T;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TForm_PS.PS_SessionProperties_R(var T: string);
+begin
+  T := SessionProperties;
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TForm_PS.PS_SessionProperties_W(const T: string);
+begin
+  SessionProperties := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_LCLVersion_R(var T: string);
+begin
+  T := LCLVersion;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_LCLVersion_W(const T: string);
+begin
+  LCLVersion := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_OnMouseWheelHorz_R(var T: TMouseWheelEvent);
+begin
+  T := OnMouseWheelHorz;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_OnMouseWheelHorz_W(const T: TMouseWheelEvent);
+begin
+  OnMouseWheelHorz := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_OnMouseWheelLeft_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelLeft;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_OnMouseWheelLeft_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelLeft := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_OnMouseWheelRight_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelRight;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TForm_PS.PS_OnMouseWheelRight_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelRight := T;
+end;
+{$ENDIF}
+
 procedure TFrame_PS.PS_AutoScroll_R(var T: Boolean);
 begin
   T := AutoScroll;
@@ -5064,24 +9507,28 @@ begin
   AutoScroll := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_AutoSize_R(var T: Boolean);
 begin
   T := AutoSize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_AutoSize_W(const T: Boolean);
 begin
   AutoSize := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TFrame_PS.PS_DockSite_R(var T: Boolean);
 begin
   T := DockSite;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 procedure TFrame_PS.PS_DockSite_W(const T: Boolean);
 begin
   DockSite := T;
@@ -5118,55 +9565,75 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DragMode := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_Color_R(var T: Graphics.TColor);
 begin
   T := Color;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_Color_W(const T: Graphics.TColor);
 begin
   Color := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_Ctl3D_R(var T: Boolean);
 begin
   T := Ctl3D;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_Ctl3D_W(const T: Boolean);
 begin
   Ctl3D := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_Font_R(var T: TFont);
 begin
   T := Font;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_Font_W(const T: TFont);
 begin
   Font := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_ParentBackground_R(var T: Boolean);
 begin
   T := ParentBackground;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_ParentBackground_W(const T: Boolean);
 begin
   ParentBackground := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_ParentBiDiMode_R(var T: Boolean);
 begin
   T := ParentBiDiMode;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_ParentBiDiMode_W(const T: Boolean);
 begin
   ParentBiDiMode := T;
 end;
+{$ENDIF}
 
 procedure TFrame_PS.PS_ParentColor_R(var T: Boolean);
 begin
@@ -5178,15 +9645,19 @@ begin
   ParentColor := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_ParentCtl3D_R(var T: Boolean);
 begin
   T := ParentCtl3D;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_ParentCtl3D_W(const T: Boolean);
 begin
   ParentCtl3D := T;
 end;
+{$ENDIF}
 
 procedure TFrame_PS.PS_ParentFont_R(var T: Boolean);
 begin
@@ -5208,35 +9679,47 @@ begin
   ParentShowHint := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_PopupMenu_R(var T: TPopupMenu);
 begin
   T := PopupMenu;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_PopupMenu_W(const T: TPopupMenu);
 begin
   PopupMenu := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnCanResize_R(var T: TCanResizeEvent);
 begin
   T := OnCanResize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnCanResize_W(const T: TCanResizeEvent);
 begin
   OnCanResize := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnClick_R(var T: TNotifyEvent);
 begin
   T := OnClick;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnClick_W(const T: TNotifyEvent);
 begin
   OnClick := T;
 end;
+{$ENDIF}
 
 procedure TFrame_PS.PS_OnConstrainedResize_R(var T: TConstrainedResizeEvent);
 begin
@@ -5268,25 +9751,33 @@ begin
   OnDblClick := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnDockDrop_R(var T: TDockDropEvent);
 begin
   T := OnDockDrop;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnDockDrop_W(const T: TDockDropEvent);
 begin
   OnDockDrop := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnDockOver_R(var T: TDockOverEvent);
 begin
   T := OnDockOver;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnDockOver_W(const T: TDockOverEvent);
 begin
   OnDockOver := T;
 end;
+{$ENDIF}
 
 procedure TFrame_PS.PS_OnDragDrop_R(var T: TDragDropEvent);
 begin
@@ -5328,25 +9819,33 @@ begin
   OnEndDrag := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnEnter_R(var T: TNotifyEvent);
 begin
   T := OnEnter;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnEnter_W(const T: TNotifyEvent);
 begin
   OnEnter := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnExit_R(var T: TNotifyEvent);
 begin
   T := OnExit;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnExit_W(const T: TNotifyEvent);
 begin
   OnExit := T;
 end;
+{$ENDIF}
 
 procedure TFrame_PS.PS_OnGetSiteInfo_R(var T: TGetSiteInfoEvent);
 begin
@@ -5418,15 +9917,19 @@ begin
   OnMouseWheelUp := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnResize_R(var T: TNotifyEvent);
 begin
   T := OnResize;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnResize_W(const T: TNotifyEvent);
 begin
   OnResize := T;
 end;
+{$ENDIF}
 
 procedure TFrame_PS.PS_OnStartDock_R(var T: TStartDockEvent);
 begin
@@ -5448,24 +9951,28 @@ begin
   OnStartDrag := T;
 end;
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnUnDock_R(var T: TUnDockEvent);
 begin
   T := OnUnDock;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TFrame_PS.PS_OnUnDock_W(const T: TUnDockEvent);
 begin
   OnUnDock := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TFrame_PS.PS_OnMouseActivate_R(var T: TMouseActivateEvent);
 begin
   T := OnMouseActivate;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TFrame_PS.PS_OnMouseActivate_W(const T: TMouseActivateEvent);
 begin
   OnMouseActivate := T;
@@ -5500,6 +10007,60 @@ begin
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TFrame_PS.PS_LCLVersion_R(var T: string);
+begin
+  T := LCLVersion;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFrame_PS.PS_LCLVersion_W(const T: string);
+begin
+  LCLVersion := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFrame_PS.PS_OnMouseWheelHorz_R(var T: TMouseWheelEvent);
+begin
+  T := OnMouseWheelHorz;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFrame_PS.PS_OnMouseWheelHorz_W(const T: TMouseWheelEvent);
+begin
+  OnMouseWheelHorz := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFrame_PS.PS_OnMouseWheelLeft_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelLeft;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFrame_PS.PS_OnMouseWheelLeft_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelLeft := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFrame_PS.PS_OnMouseWheelRight_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelRight;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFrame_PS.PS_OnMouseWheelRight_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelRight := T;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -5842,57 +10403,79 @@ procedure TCustomDockForm_PS.PS_AutoScroll_R(var T: Boolean);
 begin
   T := AutoScroll;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomDockForm_PS.PS_AutoScroll_W(const T: Boolean);
 begin
   AutoScroll := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomDockForm_PS.PS_FormStyle_R(var T: TFormStyle);
 begin
   T := FormStyle;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TCustomDockForm_PS.PS_FormStyle_W(const T: TFormStyle);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); FormStyle := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TCustomDockForm_PS.PS_PixelsPerInch_R(var T: Integer);
 begin
   T := PixelsPerInch;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 35))}
+{$IF (not defined(FPC) and ((CompilerVersion < 35)))}
 procedure TCustomDockForm_PS.PS_PixelsPerInch_W(const T: Integer);
 begin
   PixelsPerInch := T;
 end;
 {$IFEND}
 
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
+
+{$IFDEF FPC}
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
+
 procedure RIRegisterTScrollingWinControl(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TScrollingWinControl) do
   begin
+    {$IFNDEF FPC}
     RegisterMethod(@TScrollingWinControl_PS.PS_DisableAutoRange_1, 'DISABLEAUTORANGE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterMethod(@TScrollingWinControl_PS.PS_EnableAutoRange_1, 'ENABLEAUTORANGE');
+    {$ENDIF}
     RegisterMethod(@TScrollingWinControl_PS.PS_ScrollInView_1, 'SCROLLINVIEW');
+    {$IFDEF FPC}
+    RegisterMethod(@TScrollingWinControl_PS.PS_UpdateScrollbars_1, 'UPDATESCROLLBARS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScrollingWinControl_PS.PS_GetControlClassDefaultSize_1, 'GETCONTROLCLASSDEFAULTSIZE');
+    {$ENDIF}
     RegisterPropertyHelper(@TScrollingWinControl_PS.PS_HorzScrollBar_R, @TScrollingWinControl_PS.PS_HorzScrollBar_W, 'HORZSCROLLBAR');
     RegisterPropertyHelper(@TScrollingWinControl_PS.PS_VertScrollBar_R, @TScrollingWinControl_PS.PS_VertScrollBar_W, 'VERTSCROLLBAR');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TScrollingWinControl_PS.PS_OnAlignInsertBefore_R, @TScrollingWinControl_PS.PS_OnAlignInsertBefore_W, 'ONALIGNINSERTBEFORE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TScrollingWinControl_PS.PS_OnAlignPosition_R, @TScrollingWinControl_PS.PS_OnAlignPosition_W, 'ONALIGNPOSITION');
     {$IFEND}
   end;
 end;
-{$ENDIF}
 
 procedure RIRegisterTMonitor(Cl: TPSRuntimeClassImporter);
 begin
@@ -5913,12 +10496,6 @@ begin
   end;
 end;
 
-{ TControlScrollBar declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TControlScrollBar(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TControlScrollBar: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTControlScrollBar(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TControlScrollBar) do
@@ -5927,6 +10504,9 @@ begin
     RegisterMethod(@TControlScrollBar_PS.PS_ChangeBiDiPosition_1, 'CHANGEBIDIPOSITION');
     {$ENDIF}
     RegisterMethod(@TControlScrollBar_PS.PS_IsScrollBarVisible_1, 'ISSCROLLBARVISIBLE');
+    {$IFDEF FPC}
+    RegisterConstructor(@TControlScrollBar_PS.PS_Create_1, 'CREATE');
+    {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TControlScrollBar_PS.PS_ScrollPos_1, 'SCROLLPOS');
     {$ENDIF}
@@ -5982,24 +10562,154 @@ begin
     {$IFDEF FPC}
     RegisterPropertyHelper(@TControlScrollBar_PS.PS_Page_R, @TControlScrollBar_PS.PS_Page_W, 'PAGE');
     {$ENDIF}
-    {$IFDEF FPC}
-    RegisterConstructor(@PS_Refuse_TControlScrollBar, 'CREATE');
-    {$ENDIF}
   end;
 end;
 
-{$IFNDEF FPC}
 procedure RIRegisterTScreen(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TScreen) do
   begin
+    {$IFNDEF FPC}
     RegisterMethod(@TScreen_PS.PS_DisableAlign_1, 'DISABLEALIGN');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterMethod(@TScreen_PS.PS_EnableAlign_1, 'ENABLEALIGN');
+    {$ENDIF}
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
     RegisterMethod(@TScreen_PS.PS_MonitorFromPoint_1, 'MONITORFROMPOINT');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
     RegisterMethod(@TScreen_PS.PS_MonitorFromRect_1, 'MONITORFROMRECT');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     RegisterMethod(@TScreen_PS.PS_MonitorFromWindow_1, 'MONITORFROMWINDOW');
+    {$IFEND}
+    {$IFNDEF FPC}
     RegisterMethod(@TScreen_PS.PS_Realign_1, 'REALIGN');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterMethod(@TScreen_PS.PS_ResetFonts_1, 'RESETFONTS');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TScreen_PS.PS_MonitorFromPoint_2, 'MONITORFROMPOINT$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TScreen_PS.PS_MonitorFromRect_2, 'MONITORFROMRECT$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TScreen_PS.PS_MonitorFromWindow_2, 'MONITORFROMWINDOW$2');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_CustomFormIndex_1, 'CUSTOMFORMINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_FormIndex_1, 'FORMINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_CustomFormZIndex_1, 'CUSTOMFORMZINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_MoveFormToFocusFront_1, 'MOVEFORMTOFOCUSFRONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_MoveFormToZFront_1, 'MOVEFORMTOZFRONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_NewFormWasCreated_1, 'NEWFORMWASCREATED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_GetCurrentModalForm_1, 'GETCURRENTMODALFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_GetCurrentModalFormZIndex_1, 'GETCURRENTMODALFORMZINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_CustomFormBelongsToActiveGroup_1, 'CUSTOMFORMBELONGSTOACTIVEGROUP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_FindNonDesignerForm_1, 'FINDNONDESIGNERFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_FindForm_1, 'FINDFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_FindNonDesignerDataModule_1, 'FINDNONDESIGNERDATAMODULE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_FindDataModule_1, 'FINDDATAMODULE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_UpdateMonitors_1, 'UPDATEMONITORS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_UpdateScreen_1, 'UPDATESCREEN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_RemoveAllHandlersOfObject_1, 'REMOVEALLHANDLERSOFOBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_AddHandlerNewFormCreated_1, 'ADDHANDLERNEWFORMCREATED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_RemoveHandlerNewFormCreated_1, 'REMOVEHANDLERNEWFORMCREATED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_AddHandlerFormAdded_1, 'ADDHANDLERFORMADDED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_RemoveHandlerFormAdded_1, 'REMOVEHANDLERFORMADDED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_AddHandlerRemoveForm_1, 'ADDHANDLERREMOVEFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_RemoveHandlerRemoveForm_1, 'REMOVEHANDLERREMOVEFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_AddHandlerActiveControlChanged_1, 'ADDHANDLERACTIVECONTROLCHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_RemoveHandlerActiveControlChanged_1, 'REMOVEHANDLERACTIVECONTROLCHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_AddHandlerActiveFormChanged_1, 'ADDHANDLERACTIVEFORMCHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_RemoveHandlerActiveFormChanged_1, 'REMOVEHANDLERACTIVEFORMCHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_AddHandlerFormVisibleChanged_1, 'ADDHANDLERFORMVISIBLECHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_RemoveHandlerFormVisibleChanged_1, 'REMOVEHANDLERFORMVISIBLECHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_DisableForms_1, 'DISABLEFORMS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_EnableForms_1, 'ENABLEFORMS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_MonitorFromWindow_3, 'MONITORFROMWINDOW$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_BeginTempCursor_1, 'BEGINTEMPCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_EndTempCursor_1, 'ENDTEMPCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_BeginWaitCursor_1, 'BEGINWAITCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_EndWaitCursor_1, 'ENDWAITCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_BeginScreenCursor_1, 'BEGINSCREENCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TScreen_PS.PS_EndScreenCursor_1, 'ENDSCREENCURSOR');
+    {$ENDIF}
     RegisterPropertyHelper(@TScreen_PS.PS_ActiveControl_R, nil, 'ACTIVECONTROL');
     RegisterPropertyHelper(@TScreen_PS.PS_ActiveCustomForm_R, nil, 'ACTIVECUSTOMFORM');
     RegisterPropertyHelper(@TScreen_PS.PS_ActiveForm_R, nil, 'ACTIVEFORM');
@@ -6010,7 +10720,9 @@ begin
     RegisterPropertyHelper(@TScreen_PS.PS_DataModules_R, nil, 'DATAMODULES');
     RegisterPropertyHelper(@TScreen_PS.PS_DataModuleCount_R, nil, 'DATAMODULECOUNT');
     RegisterPropertyHelper(@TScreen_PS.PS_MonitorCount_R, nil, 'MONITORCOUNT');
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
     RegisterPropertyHelper(@TScreen_PS.PS_Monitors_R, nil, 'MONITORS');
+    {$IFEND}
     RegisterPropertyHelper(@TScreen_PS.PS_DesktopRect_R, nil, 'DESKTOPRECT');
     RegisterPropertyHelper(@TScreen_PS.PS_DesktopHeight_R, nil, 'DESKTOPHEIGHT');
     RegisterPropertyHelper(@TScreen_PS.PS_DesktopLeft_R, nil, 'DESKTOPLEFT');
@@ -6027,201 +10739,70 @@ begin
     RegisterPropertyHelper(@TScreen_PS.PS_Fonts_R, nil, 'FONTS');
     RegisterPropertyHelper(@TScreen_PS.PS_FormCount_R, nil, 'FORMCOUNT');
     RegisterPropertyHelper(@TScreen_PS.PS_Forms_R, nil, 'FORMS');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScreen_PS.PS_Imes_R, nil, 'IMES');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScreen_PS.PS_DefaultIme_R, nil, 'DEFAULTIME');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScreen_PS.PS_DefaultKbLayout_R, nil, 'DEFAULTKBLAYOUT');
+    {$ENDIF}
     RegisterPropertyHelper(@TScreen_PS.PS_Height_R, nil, 'HEIGHT');
     RegisterPropertyHelper(@TScreen_PS.PS_PixelsPerInch_R, nil, 'PIXELSPERINCH');
     RegisterPropertyHelper(@TScreen_PS.PS_Width_R, nil, 'WIDTH');
     RegisterEventPropertyHelper(@TScreen_PS.PS_OnActiveControlChange_R, @TScreen_PS.PS_OnActiveControlChange_W, 'ONACTIVECONTROLCHANGE');
     RegisterEventPropertyHelper(@TScreen_PS.PS_OnActiveFormChange_R, @TScreen_PS.PS_OnActiveFormChange_W, 'ONACTIVEFORMCHANGE');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TScreen_PS.PS_CursorCount_R, nil, 'CURSORCOUNT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TScreen_PS.PS_FocusedForm_R, @TScreen_PS.PS_FocusedForm_W, 'FOCUSEDFORM');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TScreen_PS.PS_SaveFocusedList_R, nil, 'SAVEFOCUSEDLIST');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterPropertyHelper(@TScreen_PS.PS_Monitors_R, nil, 'MONITORS');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TScreen_PS.PS_MessageFont_R, @TScreen_PS.PS_MessageFont_W, 'MESSAGEFONT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TScreen_PS.PS_PrimaryMonitor_R, nil, 'PRIMARYMONITOR');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterPropertyHelper(@TScreen_PS.PS_CaptionFont_R, @TScreen_PS.PS_CaptionFont_W, 'CAPTIONFONT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 32))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
     RegisterPropertyHelper(@TScreen_PS.PS_UpdatingAllFonts_R, nil, 'UPDATINGALLFONTS');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TScreen_PS.PS_DefaultPixelsPerInch_R, nil, 'DEFAULTPIXELSPERINCH');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterPropertyHelper(@TScreen_PS.PS_CursorHeightMargin_R, nil, 'CURSORHEIGHTMARGIN');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TScreen_PS.PS_RealCursor_R, nil, 'REALCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TScreen_PS.PS_CustomFormZOrderCount_R, nil, 'CUSTOMFORMZORDERCOUNT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TScreen_PS.PS_CustomFormsZOrdered_R, nil, 'CUSTOMFORMSZORDERED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TScreen_PS.PS_FocusedForm_R, nil, 'FOCUSEDFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TScreen_PS.PS_SystemFont_R, @TScreen_PS.PS_SystemFont_W, 'SYSTEMFONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TScreen_PS.PS_PrimaryMonitor_R, nil, 'PRIMARYMONITOR');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
-
-{$IFNDEF FPC}
-procedure RIRegisterTApplication(Cl: TPSRuntimeClassImporter);
-begin
-  with Cl.Add(TApplication) do
-  begin
-    RegisterMethod(@TApplication_PS.PS_ActivateHint_1, 'ACTIVATEHINT');
-    RegisterMethod(@TApplication_PS.PS_BringToFront_1, 'BRINGTOFRONT');
-    RegisterMethod(@TApplication_PS.PS_ControlDestroyed_1, 'CONTROLDESTROYED');
-    RegisterMethod(@TApplication_PS.PS_CancelHint_1, 'CANCELHINT');
-    RegisterMethod(@TApplication_PS.PS_CreateHandle_1, 'CREATEHANDLE');
-    RegisterMethod(@TApplication_PS.PS_ExecuteAction_1, 'EXECUTEACTION');
-    RegisterMethod(@TApplication_PS.PS_HandleException_1, 'HANDLEEXCEPTION');
-    RegisterMethod(@TApplication_PS.PS_HandleMessage_1, 'HANDLEMESSAGE');
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
-    RegisterMethod(@TApplication_PS.PS_HelpCommand_1, 'HELPCOMMAND');
-    {$IFEND}
-    RegisterMethod(@TApplication_PS.PS_HelpContext_1, 'HELPCONTEXT');
-    RegisterMethod(@TApplication_PS.PS_HelpJump_1, 'HELPJUMP');
-    RegisterMethod(@TApplication_PS.PS_HelpKeyword_1, 'HELPKEYWORD');
-    RegisterMethod(@TApplication_PS.PS_HideHint_1, 'HIDEHINT');
-    RegisterMethod(@TApplication_PS.PS_HintMouseMessage_1, 'HINTMOUSEMESSAGE');
-    RegisterMethod(@TApplication_PS.PS_HookMainWindow_1, 'HOOKMAINWINDOW');
-    RegisterMethod(@TApplication_PS.PS_HookSynchronizeWakeup_1, 'HOOKSYNCHRONIZEWAKEUP');
-    RegisterMethod(@TApplication_PS.PS_Initialize_1, 'INITIALIZE');
-    RegisterMethod(@TApplication_PS.PS_IsRightToLeft_1, 'ISRIGHTTOLEFT');
-    RegisterMethod(@TApplication_PS.PS_MessageBox_1, 'MESSAGEBOX');
-    RegisterMethod(@TApplication_PS.PS_Minimize_1, 'MINIMIZE');
-    RegisterMethod(@TApplication_PS.PS_ModalStarted_1, 'MODALSTARTED');
-    RegisterMethod(@TApplication_PS.PS_ModalFinished_1, 'MODALFINISHED');
-    RegisterMethod(@TApplication_PS.PS_NormalizeAllTopMosts_1, 'NORMALIZEALLTOPMOSTS');
-    RegisterMethod(@TApplication_PS.PS_NormalizeTopMosts_1, 'NORMALIZETOPMOSTS');
-    RegisterMethod(@TApplication_PS.PS_ProcessMessages_1, 'PROCESSMESSAGES');
-    RegisterMethod(@TApplication_PS.PS_Restore_1, 'RESTORE');
-    RegisterMethod(@TApplication_PS.PS_RestoreTopMosts_1, 'RESTORETOPMOSTS');
-    RegisterMethod(@TApplication_PS.PS_Run_1, 'RUN');
-    RegisterMethod(@TApplication_PS.PS_Terminate_1, 'TERMINATE');
-    RegisterMethod(@TApplication_PS.PS_UnhookMainWindow_1, 'UNHOOKMAINWINDOW');
-    RegisterMethod(@TApplication_PS.PS_UnhookSynchronizeWakeup_1, 'UNHOOKSYNCHRONIZEWAKEUP');
-    RegisterMethod(@TApplication_PS.PS_UpdateAction_1, 'UPDATEACTION');
-    RegisterMethod(@TApplication_PS.PS_UseRightToLeftAlignment_1, 'USERIGHTTOLEFTALIGNMENT');
-    RegisterMethod(@TApplication_PS.PS_UseRightToLeftReading_1, 'USERIGHTTOLEFTREADING');
-    RegisterMethod(@TApplication_PS.PS_UseRightToLeftScrollBar_1, 'USERIGHTTOLEFTSCROLLBAR');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TApplication_PS.PS_AddPopupForm_1, 'ADDPOPUPFORM');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TApplication_PS.PS_DoApplicationIdle_1, 'DOAPPLICATIONIDLE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TApplication_PS.PS_HelpShowTableOfContents_1, 'HELPSHOWTABLEOFCONTENTS');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TApplication_PS.PS_RemovePopupForm_1, 'REMOVEPOPUPFORM');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterMethod(@TApplication_PS.PS_ApplyBiDiKeyboardLayout_1, 'APPLYBIDIKEYBOARDLAYOUT');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterMethod(@TApplication_PS.PS_ApplyNonBiDiKeyboardLayout_1, 'APPLYNONBIDIKEYBOARDLAYOUT');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterMethod(@TApplication_PS.PS_HelpCommand_2, 'HELPCOMMAND$2');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterMethod(@TApplication_PS.PS_UseMetropolisUI_1, 'USEMETROPOLISUI');
-    {$IFEND}
-    RegisterPropertyHelper(@TApplication_PS.PS_Active_R, nil, 'ACTIVE');
-    RegisterPropertyHelper(@TApplication_PS.PS_AllowTesting_R, @TApplication_PS.PS_AllowTesting_W, 'ALLOWTESTING');
-    RegisterPropertyHelper(@TApplication_PS.PS_AutoDragDocking_R, @TApplication_PS.PS_AutoDragDocking_W, 'AUTODRAGDOCKING');
-    RegisterPropertyHelper(@TApplication_PS.PS_CurrentHelpFile_R, nil, 'CURRENTHELPFILE');
-    RegisterPropertyHelper(@TApplication_PS.PS_DialogHandle_R, @TApplication_PS.PS_DialogHandle_W, 'DIALOGHANDLE');
-    RegisterPropertyHelper(@TApplication_PS.PS_ExeName_R, nil, 'EXENAME');
-    RegisterPropertyHelper(@TApplication_PS.PS_Handle_R, @TApplication_PS.PS_Handle_W, 'HANDLE');
-    RegisterPropertyHelper(@TApplication_PS.PS_HelpFile_R, @TApplication_PS.PS_HelpFile_W, 'HELPFILE');
-    RegisterPropertyHelper(@TApplication_PS.PS_Hint_R, @TApplication_PS.PS_Hint_W, 'HINT');
-    RegisterPropertyHelper(@TApplication_PS.PS_HintColor_R, @TApplication_PS.PS_HintColor_W, 'HINTCOLOR');
-    RegisterPropertyHelper(@TApplication_PS.PS_HintHidePause_R, @TApplication_PS.PS_HintHidePause_W, 'HINTHIDEPAUSE');
-    RegisterPropertyHelper(@TApplication_PS.PS_HintPause_R, @TApplication_PS.PS_HintPause_W, 'HINTPAUSE');
-    RegisterPropertyHelper(@TApplication_PS.PS_HintShortCuts_R, @TApplication_PS.PS_HintShortCuts_W, 'HINTSHORTCUTS');
-    RegisterPropertyHelper(@TApplication_PS.PS_HintShortPause_R, @TApplication_PS.PS_HintShortPause_W, 'HINTSHORTPAUSE');
-    RegisterPropertyHelper(@TApplication_PS.PS_Icon_R, @TApplication_PS.PS_Icon_W, 'ICON');
-    RegisterPropertyHelper(@TApplication_PS.PS_MainForm_R, nil, 'MAINFORM');
-    RegisterPropertyHelper(@TApplication_PS.PS_BiDiMode_R, @TApplication_PS.PS_BiDiMode_W, 'BIDIMODE');
-    RegisterPropertyHelper(@TApplication_PS.PS_BiDiKeyboard_R, @TApplication_PS.PS_BiDiKeyboard_W, 'BIDIKEYBOARD');
-    RegisterPropertyHelper(@TApplication_PS.PS_NonBiDiKeyboard_R, @TApplication_PS.PS_NonBiDiKeyboard_W, 'NONBIDIKEYBOARD');
-    RegisterPropertyHelper(@TApplication_PS.PS_ShowHint_R, @TApplication_PS.PS_ShowHint_W, 'SHOWHINT');
-    RegisterPropertyHelper(@TApplication_PS.PS_ShowMainForm_R, @TApplication_PS.PS_ShowMainForm_W, 'SHOWMAINFORM');
-    RegisterPropertyHelper(@TApplication_PS.PS_Terminated_R, nil, 'TERMINATED');
-    RegisterPropertyHelper(@TApplication_PS.PS_Title_R, @TApplication_PS.PS_Title_W, 'TITLE');
-    RegisterPropertyHelper(@TApplication_PS.PS_UpdateFormatSettings_R, @TApplication_PS.PS_UpdateFormatSettings_W, 'UPDATEFORMATSETTINGS');
-    RegisterPropertyHelper(@TApplication_PS.PS_UpdateMetricSettings_R, @TApplication_PS.PS_UpdateMetricSettings_W, 'UPDATEMETRICSETTINGS');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnActionExecute_R, @TApplication_PS.PS_OnActionExecute_W, 'ONACTIONEXECUTE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnActionUpdate_R, @TApplication_PS.PS_OnActionUpdate_W, 'ONACTIONUPDATE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnActivate_R, @TApplication_PS.PS_OnActivate_W, 'ONACTIVATE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnDeactivate_R, @TApplication_PS.PS_OnDeactivate_W, 'ONDEACTIVATE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnIdle_R, @TApplication_PS.PS_OnIdle_W, 'ONIDLE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnHelp_R, @TApplication_PS.PS_OnHelp_W, 'ONHELP');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnHint_R, @TApplication_PS.PS_OnHint_W, 'ONHINT');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnMessage_R, @TApplication_PS.PS_OnMessage_W, 'ONMESSAGE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnMinimize_R, @TApplication_PS.PS_OnMinimize_W, 'ONMINIMIZE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnModalBegin_R, @TApplication_PS.PS_OnModalBegin_W, 'ONMODALBEGIN');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnModalEnd_R, @TApplication_PS.PS_OnModalEnd_W, 'ONMODALEND');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnRestore_R, @TApplication_PS.PS_OnRestore_W, 'ONRESTORE');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnShortCut_R, @TApplication_PS.PS_OnShortCut_W, 'ONSHORTCUT');
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnSettingChange_R, @TApplication_PS.PS_OnSettingChange_W, 'ONSETTINGCHANGE');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_ActionUpdateDelay_R, @TApplication_PS.PS_ActionUpdateDelay_W, 'ACTIONUPDATEDELAY');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_ActiveFormHandle_R, nil, 'ACTIVEFORMHANDLE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_DefaultFont_R, @TApplication_PS.PS_DefaultFont_W, 'DEFAULTFONT');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_EnumAllWindowsOnActivateHint_R, @TApplication_PS.PS_EnumAllWindowsOnActivateHint_W, 'ENUMALLWINDOWSONACTIVATEHINT');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_MainFormHandle_R, nil, 'MAINFORMHANDLE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_MainFormOnTaskBar_R, @TApplication_PS.PS_MainFormOnTaskBar_W, 'MAINFORMONTASKBAR');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_ModalLevel_R, nil, 'MODALLEVEL');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_ModalPopupMode_R, @TApplication_PS.PS_ModalPopupMode_W, 'MODALPOPUPMODE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnGetActiveFormHandle_R, @TApplication_PS.PS_OnGetActiveFormHandle_W, 'ONGETACTIVEFORMHANDLE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterEventPropertyHelper(@TApplication_PS.PS_OnGetMainFormHandle_R, @TApplication_PS.PS_OnGetMainFormHandle_W, 'ONGETMAINFORMHANDLE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TApplication_PS.PS_PopupControlWnd_R, nil, 'POPUPCONTROLWND');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterPropertyHelper(@TApplication_PS.PS_IsMetropolisUI_R, nil, 'ISMETROPOLISUI');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
-    RegisterPropertyHelper(@TApplication_PS.PS_InRemoteSession_R, nil, 'INREMOTESESSION');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
-    RegisterPropertyHelper(@TApplication_PS.PS_SingleBufferingInRemoteSessions_R, @TApplication_PS.PS_SingleBufferingInRemoteSessions_W, 'SINGLEBUFFERINGINREMOTESESSIONS');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterPropertyHelper(@TApplication_PS.PS_DefaultRoundedCorners_R, @TApplication_PS.PS_DefaultRoundedCorners_W, 'DEFAULTROUNDEDCORNERS');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterPropertyHelper(@TApplication_PS.PS_HintControl_R, nil, 'HINTCONTROL');
-    {$IFEND}
-  end;
-end;
-{$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure RIRegisterTGlassFrame(Cl: TPSRuntimeClassImporter);
@@ -6290,6 +10871,7 @@ procedure RIRegisterTIDesigner(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TIDesigner) do
   begin
+    RegisterMethod(@TIDesigner_PS.PS_IsDesignMsg_1, 'ISDESIGNMSG');
     RegisterMethod(@TIDesigner_PS.PS_Modified_1, 'MODIFIED');
     RegisterMethod(@TIDesigner_PS.PS_Notification_1, 'NOTIFICATION');
     RegisterMethod(@TIDesigner_PS.PS_PaintGrid_1, 'PAINTGRID');
@@ -6300,6 +10882,16 @@ begin
     RegisterMethod(@TIDesigner_PS.PS_PrepareFreeDesigner_1, 'PREPAREFREEDESIGNER');
     RegisterPropertyHelper(@TIDesigner_PS.PS_LookupRoot_R, nil, 'LOOKUPROOT');
     RegisterPropertyHelper(@TIDesigner_PS.PS_DefaultFormBoundsValid_R, @TIDesigner_PS.PS_DefaultFormBoundsValid_W, 'DEFAULTFORMBOUNDSVALID');
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTCustomHintAction(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomHintAction) do
+  begin
+    RegisterPropertyHelper(@TCustomHintAction_PS.PS_Hint_R, @TCustomHintAction_PS.PS_Hint_W, 'HINT');
   end;
 end;
 {$ENDIF}
@@ -6325,6 +10917,7 @@ begin
   with Cl.Add(TWindowMagnetManager) do
   begin
     RegisterConstructor(@TWindowMagnetManager_PS.PS_Create_1, 'CREATE');
+    RegisterMethod(@TWindowMagnetManager_PS.PS_SnapForm_1, 'SNAPFORM');
     RegisterPropertyHelper(@TWindowMagnetManager_PS.PS_Enabled_R, @TWindowMagnetManager_PS.PS_Enabled_W, 'ENABLED');
   end;
 end;
@@ -6340,48 +10933,154 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure RIRegisterTApplicationProperties(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TApplicationProperties) do
+  begin
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_CaptureExceptions_R, @TApplicationProperties_PS.PS_CaptureExceptions_W, 'CAPTUREEXCEPTIONS');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_ExceptionDialog_R, @TApplicationProperties_PS.PS_ExceptionDialog_W, 'EXCEPTIONDIALOG');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_HelpFile_R, @TApplicationProperties_PS.PS_HelpFile_W, 'HELPFILE');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_Hint_R, @TApplicationProperties_PS.PS_Hint_W, 'HINT');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_HintColor_R, @TApplicationProperties_PS.PS_HintColor_W, 'HINTCOLOR');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_HintHidePause_R, @TApplicationProperties_PS.PS_HintHidePause_W, 'HINTHIDEPAUSE');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_HintPause_R, @TApplicationProperties_PS.PS_HintPause_W, 'HINTPAUSE');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_HintShortCuts_R, @TApplicationProperties_PS.PS_HintShortCuts_W, 'HINTSHORTCUTS');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_HintShortPause_R, @TApplicationProperties_PS.PS_HintShortPause_W, 'HINTSHORTPAUSE');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_ShowButtonGlyphs_R, @TApplicationProperties_PS.PS_ShowButtonGlyphs_W, 'SHOWBUTTONGLYPHS');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_ShowMenuGlyphs_R, @TApplicationProperties_PS.PS_ShowMenuGlyphs_W, 'SHOWMENUGLYPHS');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_ShowHint_R, @TApplicationProperties_PS.PS_ShowHint_W, 'SHOWHINT');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_ShowMainForm_R, @TApplicationProperties_PS.PS_ShowMainForm_W, 'SHOWMAINFORM');
+    RegisterPropertyHelper(@TApplicationProperties_PS.PS_Title_R, @TApplicationProperties_PS.PS_Title_W, 'TITLE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnActivate_R, @TApplicationProperties_PS.PS_OnActivate_W, 'ONACTIVATE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnDeactivate_R, @TApplicationProperties_PS.PS_OnDeactivate_W, 'ONDEACTIVATE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnException_R, @TApplicationProperties_PS.PS_OnException_W, 'ONEXCEPTION');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnGetMainFormHandle_R, @TApplicationProperties_PS.PS_OnGetMainFormHandle_W, 'ONGETMAINFORMHANDLE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnIdle_R, @TApplicationProperties_PS.PS_OnIdle_W, 'ONIDLE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnIdleEnd_R, @TApplicationProperties_PS.PS_OnIdleEnd_W, 'ONIDLEEND');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnEndSession_R, @TApplicationProperties_PS.PS_OnEndSession_W, 'ONENDSESSION');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnQueryEndSession_R, @TApplicationProperties_PS.PS_OnQueryEndSession_W, 'ONQUERYENDSESSION');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnMinimize_R, @TApplicationProperties_PS.PS_OnMinimize_W, 'ONMINIMIZE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnModalBegin_R, @TApplicationProperties_PS.PS_OnModalBegin_W, 'ONMODALBEGIN');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnModalEnd_R, @TApplicationProperties_PS.PS_OnModalEnd_W, 'ONMODALEND');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnRestore_R, @TApplicationProperties_PS.PS_OnRestore_W, 'ONRESTORE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnHelp_R, @TApplicationProperties_PS.PS_OnHelp_W, 'ONHELP');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnHint_R, @TApplicationProperties_PS.PS_OnHint_W, 'ONHINT');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnUserInput_R, @TApplicationProperties_PS.PS_OnUserInput_W, 'ONUSERINPUT');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnActionExecute_R, @TApplicationProperties_PS.PS_OnActionExecute_W, 'ONACTIONEXECUTE');
+    RegisterEventPropertyHelper(@TApplicationProperties_PS.PS_OnActionUpdate_R, @TApplicationProperties_PS.PS_OnActionUpdate_W, 'ONACTIONUPDATE');
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFormPropertyStorage(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFormPropertyStorage) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTCustomApplication(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomApplication) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTStyleHook(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TStyleHook) do
+  begin
+  end;
+end;
+{$IFEND}
+
 procedure RIRegisterTScrollBox(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TScrollBox) do
   begin
     RegisterPropertyHelper(@TScrollBox_PS.PS_AutoScroll_R, @TScrollBox_PS.PS_AutoScroll_W, 'AUTOSCROLL');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_AutoSize_R, @TScrollBox_PS.PS_AutoSize_W, 'AUTOSIZE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_BevelEdges_R, @TScrollBox_PS.PS_BevelEdges_W, 'BEVELEDGES');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_BevelInner_R, @TScrollBox_PS.PS_BevelInner_W, 'BEVELINNER');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_BevelOuter_R, @TScrollBox_PS.PS_BevelOuter_W, 'BEVELOUTER');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_BevelKind_R, @TScrollBox_PS.PS_BevelKind_W, 'BEVELKIND');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_BevelWidth_R, @TScrollBox_PS.PS_BevelWidth_W, 'BEVELWIDTH');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_BorderStyle_R, @TScrollBox_PS.PS_BorderStyle_W, 'BORDERSTYLE');
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     RegisterPropertyHelper(@TScrollBox_PS.PS_DockSite_R, @TScrollBox_PS.PS_DockSite_W, 'DOCKSITE');
     {$IFEND}
     RegisterPropertyHelper(@TScrollBox_PS.PS_DragCursor_R, @TScrollBox_PS.PS_DragCursor_W, 'DRAGCURSOR');
     RegisterPropertyHelper(@TScrollBox_PS.PS_DragKind_R, @TScrollBox_PS.PS_DragKind_W, 'DRAGKIND');
     RegisterPropertyHelper(@TScrollBox_PS.PS_DragMode_R, @TScrollBox_PS.PS_DragMode_W, 'DRAGMODE');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_Color_R, @TScrollBox_PS.PS_Color_W, 'COLOR');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_Ctl3D_R, @TScrollBox_PS.PS_Ctl3D_W, 'CTL3D');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_Font_R, @TScrollBox_PS.PS_Font_W, 'FONT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_ParentBiDiMode_R, @TScrollBox_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
     RegisterPropertyHelper(@TScrollBox_PS.PS_ParentBackground_R, @TScrollBox_PS.PS_ParentBackground_W, 'PARENTBACKGROUND');
     RegisterPropertyHelper(@TScrollBox_PS.PS_ParentColor_R, @TScrollBox_PS.PS_ParentColor_W, 'PARENTCOLOR');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_ParentCtl3D_R, @TScrollBox_PS.PS_ParentCtl3D_W, 'PARENTCTL3D');
+    {$ENDIF}
     RegisterPropertyHelper(@TScrollBox_PS.PS_ParentFont_R, @TScrollBox_PS.PS_ParentFont_W, 'PARENTFONT');
     RegisterPropertyHelper(@TScrollBox_PS.PS_ParentShowHint_R, @TScrollBox_PS.PS_ParentShowHint_W, 'PARENTSHOWHINT');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TScrollBox_PS.PS_PopupMenu_R, @TScrollBox_PS.PS_PopupMenu_W, 'POPUPMENU');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnCanResize_R, @TScrollBox_PS.PS_OnCanResize_W, 'ONCANRESIZE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnClick_R, @TScrollBox_PS.PS_OnClick_W, 'ONCLICK');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnConstrainedResize_R, @TScrollBox_PS.PS_OnConstrainedResize_W, 'ONCONSTRAINEDRESIZE');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnContextPopup_R, @TScrollBox_PS.PS_OnContextPopup_W, 'ONCONTEXTPOPUP');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnDblClick_R, @TScrollBox_PS.PS_OnDblClick_W, 'ONDBLCLICK');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnDockDrop_R, @TScrollBox_PS.PS_OnDockDrop_W, 'ONDOCKDROP');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnDockOver_R, @TScrollBox_PS.PS_OnDockOver_W, 'ONDOCKOVER');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnDragDrop_R, @TScrollBox_PS.PS_OnDragDrop_W, 'ONDRAGDROP');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnDragOver_R, @TScrollBox_PS.PS_OnDragOver_W, 'ONDRAGOVER');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnEndDock_R, @TScrollBox_PS.PS_OnEndDock_W, 'ONENDDOCK');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnEndDrag_R, @TScrollBox_PS.PS_OnEndDrag_W, 'ONENDDRAG');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnEnter_R, @TScrollBox_PS.PS_OnEnter_W, 'ONENTER');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnExit_R, @TScrollBox_PS.PS_OnExit_W, 'ONEXIT');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnGetSiteInfo_R, @TScrollBox_PS.PS_OnGetSiteInfo_W, 'ONGETSITEINFO');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseDown_R, @TScrollBox_PS.PS_OnMouseDown_W, 'ONMOUSEDOWN');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseMove_R, @TScrollBox_PS.PS_OnMouseMove_W, 'ONMOUSEMOVE');
@@ -6389,11 +11088,15 @@ begin
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseWheel_R, @TScrollBox_PS.PS_OnMouseWheel_W, 'ONMOUSEWHEEL');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseWheelDown_R, @TScrollBox_PS.PS_OnMouseWheelDown_W, 'ONMOUSEWHEELDOWN');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseWheelUp_R, @TScrollBox_PS.PS_OnMouseWheelUp_W, 'ONMOUSEWHEELUP');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnResize_R, @TScrollBox_PS.PS_OnResize_W, 'ONRESIZE');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnStartDock_R, @TScrollBox_PS.PS_OnStartDock_W, 'ONSTARTDOCK');
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnStartDrag_R, @TScrollBox_PS.PS_OnStartDrag_W, 'ONSTARTDRAG');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnUnDock_R, @TScrollBox_PS.PS_OnUnDock_W, 'ONUNDOCK');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseActivate_R, @TScrollBox_PS.PS_OnMouseActivate_W, 'ONMOUSEACTIVATE');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -6402,14 +11105,646 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseLeave_R, @TScrollBox_PS.PS_OnMouseLeave_W, 'ONMOUSELEAVE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterPropertyHelper(@TScrollBox_PS.PS_UseWheelForScrolling_R, @TScrollBox_PS.PS_UseWheelForScrolling_W, 'USEWHEELFORSCROLLING');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseWheelHorz_R, @TScrollBox_PS.PS_OnMouseWheelHorz_W, 'ONMOUSEWHEELHORZ');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseWheelLeft_R, @TScrollBox_PS.PS_OnMouseWheelLeft_W, 'ONMOUSEWHEELLEFT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TScrollBox_PS.PS_OnMouseWheelRight_R, @TScrollBox_PS.PS_OnMouseWheelRight_W, 'ONMOUSEWHEELRIGHT');
+    {$ENDIF}
+  end;
+end;
+
+procedure TApplicationRuntime2(R: TPSRuntimeClass);
+begin
+  with R do
+  begin
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnGetMainFormHandleHandler_1, 'ADDONGETMAINFORMHANDLEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnGetMainFormHandleHandler_1, 'REMOVEONGETMAINFORMHANDLEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnActionExecuteHandler_1, 'ADDONACTIONEXECUTEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnActionExecuteHandler_1, 'REMOVEONACTIONEXECUTEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnActionUpdateHandler_1, 'ADDONACTIONUPDATEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnActionUpdateHandler_1, 'REMOVEONACTIONUPDATEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveAllHandlersOfObject_1, 'REMOVEALLHANDLERSOFOBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_DoBeforeMouseMessage_1, 'DOBEFOREMOUSEMESSAGE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IsShortcut_1, 'ISSHORTCUT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfQueryEndSession_1, 'INTFQUERYENDSESSION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfEndSession_1, 'INTFENDSESSION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfAppActivate_1, 'INTFAPPACTIVATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfAppDeactivate_1, 'INTFAPPDEACTIVATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfAppMinimize_1, 'INTFAPPMINIMIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfAppRestore_1, 'INTFAPPRESTORE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfDropFiles_1, 'INTFDROPFILES');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfSettingsChange_1, 'INTFSETTINGSCHANGE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IntfThemeOptionChange_1, 'INTFTHEMEOPTIONCHANGE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IsRTLLang_1, 'ISRTLLANG');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_Direction_1, 'DIRECTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_DoArrowKey_1, 'DOARROWKEY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_DoTabKey_1, 'DOTABKEY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_DoEscapeKey_1, 'DOESCAPEKEY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_DoReturnKey_1, 'DORETURNKEY');
+    {$ENDIF}
+    RegisterPropertyHelper(@TApplication_PS.PS_Active_R, nil, 'ACTIVE');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_AllowTesting_R, @TApplication_PS.PS_AllowTesting_W, 'ALLOWTESTING');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_AutoDragDocking_R, @TApplication_PS.PS_AutoDragDocking_W, 'AUTODRAGDOCKING');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_CurrentHelpFile_R, nil, 'CURRENTHELPFILE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_DialogHandle_R, @TApplication_PS.PS_DialogHandle_W, 'DIALOGHANDLE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_ExeName_R, nil, 'EXENAME');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_Handle_R, @TApplication_PS.PS_Handle_W, 'HANDLE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_HelpFile_R, @TApplication_PS.PS_HelpFile_W, 'HELPFILE');
+    {$ENDIF}
+    RegisterPropertyHelper(@TApplication_PS.PS_Hint_R, @TApplication_PS.PS_Hint_W, 'HINT');
+    RegisterPropertyHelper(@TApplication_PS.PS_HintColor_R, @TApplication_PS.PS_HintColor_W, 'HINTCOLOR');
+    RegisterPropertyHelper(@TApplication_PS.PS_HintHidePause_R, @TApplication_PS.PS_HintHidePause_W, 'HINTHIDEPAUSE');
+    RegisterPropertyHelper(@TApplication_PS.PS_HintPause_R, @TApplication_PS.PS_HintPause_W, 'HINTPAUSE');
+    RegisterPropertyHelper(@TApplication_PS.PS_HintShortCuts_R, @TApplication_PS.PS_HintShortCuts_W, 'HINTSHORTCUTS');
+    RegisterPropertyHelper(@TApplication_PS.PS_HintShortPause_R, @TApplication_PS.PS_HintShortPause_W, 'HINTSHORTPAUSE');
+    RegisterPropertyHelper(@TApplication_PS.PS_Icon_R, @TApplication_PS.PS_Icon_W, 'ICON');
+    RegisterPropertyHelper(@TApplication_PS.PS_MainForm_R, nil, 'MAINFORM');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_BiDiMode_R, @TApplication_PS.PS_BiDiMode_W, 'BIDIMODE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_BiDiKeyboard_R, @TApplication_PS.PS_BiDiKeyboard_W, 'BIDIKEYBOARD');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_NonBiDiKeyboard_R, @TApplication_PS.PS_NonBiDiKeyboard_W, 'NONBIDIKEYBOARD');
+    {$ENDIF}
+    RegisterPropertyHelper(@TApplication_PS.PS_ShowHint_R, @TApplication_PS.PS_ShowHint_W, 'SHOWHINT');
+    RegisterPropertyHelper(@TApplication_PS.PS_ShowMainForm_R, @TApplication_PS.PS_ShowMainForm_W, 'SHOWMAINFORM');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_Terminated_R, nil, 'TERMINATED');
+    {$ENDIF}
+    RegisterPropertyHelper(@TApplication_PS.PS_Title_R, @TApplication_PS.PS_Title_W, 'TITLE');
+    RegisterPropertyHelper(@TApplication_PS.PS_UpdateFormatSettings_R, @TApplication_PS.PS_UpdateFormatSettings_W, 'UPDATEFORMATSETTINGS');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_UpdateMetricSettings_R, @TApplication_PS.PS_UpdateMetricSettings_W, 'UPDATEMETRICSETTINGS');
+    {$ENDIF}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnActionExecute_R, @TApplication_PS.PS_OnActionExecute_W, 'ONACTIONEXECUTE');
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnActionUpdate_R, @TApplication_PS.PS_OnActionUpdate_W, 'ONACTIONUPDATE');
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnActivate_R, @TApplication_PS.PS_OnActivate_W, 'ONACTIVATE');
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnDeactivate_R, @TApplication_PS.PS_OnDeactivate_W, 'ONDEACTIVATE');
+    {$IFNDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnException_R, @TApplication_PS.PS_OnException_W, 'ONEXCEPTION');
+    {$ENDIF}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnIdle_R, @TApplication_PS.PS_OnIdle_W, 'ONIDLE');
+    {$IFNDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnHelp_R, @TApplication_PS.PS_OnHelp_W, 'ONHELP');
+    {$ENDIF}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnHint_R, @TApplication_PS.PS_OnHint_W, 'ONHINT');
+    {$IFNDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnMessage_R, @TApplication_PS.PS_OnMessage_W, 'ONMESSAGE');
+    {$ENDIF}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnMinimize_R, @TApplication_PS.PS_OnMinimize_W, 'ONMINIMIZE');
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnModalBegin_R, @TApplication_PS.PS_OnModalBegin_W, 'ONMODALBEGIN');
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnModalEnd_R, @TApplication_PS.PS_OnModalEnd_W, 'ONMODALEND');
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnRestore_R, @TApplication_PS.PS_OnRestore_W, 'ONRESTORE');
+    {$IFNDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnShortCut_R, @TApplication_PS.PS_OnShortCut_W, 'ONSHORTCUT');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnSettingChange_R, @TApplication_PS.PS_OnSettingChange_W, 'ONSETTINGCHANGE');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_ActionUpdateDelay_R, @TApplication_PS.PS_ActionUpdateDelay_W, 'ACTIONUPDATEDELAY');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterPropertyHelper(@TApplication_PS.PS_ActiveFormHandle_R, nil, 'ACTIVEFORMHANDLE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_DefaultFont_R, @TApplication_PS.PS_DefaultFont_W, 'DEFAULTFONT');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_EnumAllWindowsOnActivateHint_R, @TApplication_PS.PS_EnumAllWindowsOnActivateHint_W, 'ENUMALLWINDOWSONACTIVATEHINT');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterPropertyHelper(@TApplication_PS.PS_MainFormHandle_R, nil, 'MAINFORMHANDLE');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterPropertyHelper(@TApplication_PS.PS_MainFormOnTaskBar_R, @TApplication_PS.PS_MainFormOnTaskBar_W, 'MAINFORMONTASKBAR');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterPropertyHelper(@TApplication_PS.PS_ModalLevel_R, nil, 'MODALLEVEL');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_ModalPopupMode_R, @TApplication_PS.PS_ModalPopupMode_W, 'MODALPOPUPMODE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnGetActiveFormHandle_R, @TApplication_PS.PS_OnGetActiveFormHandle_W, 'ONGETACTIVEFORMHANDLE');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnGetMainFormHandle_R, @TApplication_PS.PS_OnGetMainFormHandle_W, 'ONGETMAINFORMHANDLE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_PopupControlWnd_R, nil, 'POPUPCONTROLWND');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_IsMetropolisUI_R, nil, 'ISMETROPOLISUI');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_InRemoteSession_R, nil, 'INREMOTESESSION');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_SingleBufferingInRemoteSessions_R, @TApplication_PS.PS_SingleBufferingInRemoteSessions_W, 'SINGLEBUFFERINGINREMOTESESSIONS');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_DefaultRoundedCorners_R, @TApplication_PS.PS_DefaultRoundedCorners_W, 'DEFAULTROUNDEDCORNERS');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterPropertyHelper(@TApplication_PS.PS_HintControl_R, nil, 'HINTCONTROL');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_ApplicationType_R, @TApplication_PS.PS_ApplicationType_W, 'APPLICATIONTYPE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_BidiMode_R, @TApplication_PS.PS_BidiMode_W, 'BIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_CaptureExceptions_R, @TApplication_PS.PS_CaptureExceptions_W, 'CAPTUREEXCEPTIONS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_DoubleBuffered_R, @TApplication_PS.PS_DoubleBuffered_W, 'DOUBLEBUFFERED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_ExtendedKeysSupport_R, @TApplication_PS.PS_ExtendedKeysSupport_W, 'EXTENDEDKEYSSUPPORT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_ExceptionDialog_R, @TApplication_PS.PS_ExceptionDialog_W, 'EXCEPTIONDIALOG');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_FindGlobalComponentEnabled_R, @TApplication_PS.PS_FindGlobalComponentEnabled_W, 'FINDGLOBALCOMPONENTENABLED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_Flags_R, @TApplication_PS.PS_Flags_W, 'FLAGS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_Handle_R, @TApplication_PS.PS_Handle_W, 'HANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_HintHidePausePerChar_R, @TApplication_PS.PS_HintHidePausePerChar_W, 'HINTHIDEPAUSEPERCHAR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_LayoutAdjustmentPolicy_R, @TApplication_PS.PS_LayoutAdjustmentPolicy_W, 'LAYOUTADJUSTMENTPOLICY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_Navigation_R, @TApplication_PS.PS_Navigation_W, 'NAVIGATION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_MoveFormFocusToChildren_R, @TApplication_PS.PS_MoveFormFocusToChildren_W, 'MOVEFORMFOCUSTOCHILDREN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_MouseControl_R, nil, 'MOUSECONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_TaskBarBehavior_R, @TApplication_PS.PS_TaskBarBehavior_W, 'TASKBARBEHAVIOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnIdleEnd_R, @TApplication_PS.PS_OnIdleEnd_W, 'ONIDLEEND');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnEndSession_R, @TApplication_PS.PS_OnEndSession_W, 'ONENDSESSION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnQueryEndSession_R, @TApplication_PS.PS_OnQueryEndSession_W, 'ONQUERYENDSESSION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnMessageDialogFinished_R, @TApplication_PS.PS_OnMessageDialogFinished_W, 'ONMESSAGEDIALOGFINISHED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnHelp_R, @TApplication_PS.PS_OnHelp_W, 'ONHELP');
+    {$ENDIF}
+  end;
+end;
+
+procedure TApplicationRuntime3(R: TPSRuntimeClass);
+begin
+  with R do
+  begin
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnShortcut_R, @TApplication_PS.PS_OnShortcut_W, 'ONSHORTCUT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnUserInput_R, @TApplication_PS.PS_OnUserInput_W, 'ONUSERINPUT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnDestroy_R, @TApplication_PS.PS_OnDestroy_W, 'ONDESTROY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TApplication_PS.PS_OnCircularException_R, @TApplication_PS.PS_OnCircularException_W, 'ONCIRCULAREXCEPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_ShowButtonGlyphs_R, @TApplication_PS.PS_ShowButtonGlyphs_W, 'SHOWBUTTONGLYPHS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_ShowMenuGlyphs_R, @TApplication_PS.PS_ShowMenuGlyphs_W, 'SHOWMENUGLYPHS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TApplication_PS.PS_Scaled_R, @TApplication_PS.PS_Scaled_W, 'SCALED');
+    {$ENDIF}
+  end;
+end;
+
+procedure RIRegisterTApplication(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TApplication) do
+  begin
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_ActivateHint_1, 'ACTIVATEHINT');
+    {$ENDIF}
+    RegisterMethod(@TApplication_PS.PS_BringToFront_1, 'BRINGTOFRONT');
+    RegisterMethod(@TApplication_PS.PS_ControlDestroyed_1, 'CONTROLDESTROYED');
+    RegisterMethod(@TApplication_PS.PS_CancelHint_1, 'CANCELHINT');
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_CreateHandle_1, 'CREATEHANDLE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_ExecuteAction_1, 'EXECUTEACTION');
+    {$ENDIF}
+    RegisterMethod(@TApplication_PS.PS_HandleException_1, 'HANDLEEXCEPTION');
+    RegisterMethod(@TApplication_PS.PS_HandleMessage_1, 'HANDLEMESSAGE');
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    RegisterMethod(@TApplication_PS.PS_HelpCommand_1, 'HELPCOMMAND');
+    {$IFEND}
+    RegisterMethod(@TApplication_PS.PS_HelpContext_1, 'HELPCONTEXT');
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_HelpJump_1, 'HELPJUMP');
+    {$ENDIF}
+    RegisterMethod(@TApplication_PS.PS_HelpKeyword_1, 'HELPKEYWORD');
+    RegisterMethod(@TApplication_PS.PS_HideHint_1, 'HIDEHINT');
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_HintMouseMessage_1, 'HINTMOUSEMESSAGE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_HookMainWindow_1, 'HOOKMAINWINDOW');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_HookSynchronizeWakeup_1, 'HOOKSYNCHRONIZEWAKEUP');
+    {$ENDIF}
+    RegisterMethod(@TApplication_PS.PS_Initialize_1, 'INITIALIZE');
+    RegisterMethod(@TApplication_PS.PS_IsRightToLeft_1, 'ISRIGHTTOLEFT');
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_MessageBox_1, 'MESSAGEBOX');
+    {$ENDIF}
+    RegisterMethod(@TApplication_PS.PS_Minimize_1, 'MINIMIZE');
+    RegisterMethod(@TApplication_PS.PS_ModalStarted_1, 'MODALSTARTED');
+    RegisterMethod(@TApplication_PS.PS_ModalFinished_1, 'MODALFINISHED');
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_NormalizeAllTopMosts_1, 'NORMALIZEALLTOPMOSTS');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_NormalizeTopMosts_1, 'NORMALIZETOPMOSTS');
+    {$ENDIF}
+    RegisterMethod(@TApplication_PS.PS_ProcessMessages_1, 'PROCESSMESSAGES');
+    RegisterMethod(@TApplication_PS.PS_Restore_1, 'RESTORE');
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RestoreTopMosts_1, 'RESTORETOPMOSTS');
+    {$ENDIF}
+    RegisterMethod(@TApplication_PS.PS_Run_1, 'RUN');
+    RegisterMethod(@TApplication_PS.PS_Terminate_1, 'TERMINATE');
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_UnhookMainWindow_1, 'UNHOOKMAINWINDOW');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_UnhookSynchronizeWakeup_1, 'UNHOOKSYNCHRONIZEWAKEUP');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_UpdateAction_1, 'UPDATEACTION');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_UseRightToLeftAlignment_1, 'USERIGHTTOLEFTALIGNMENT');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_UseRightToLeftReading_1, 'USERIGHTTOLEFTREADING');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_UseRightToLeftScrollBar_1, 'USERIGHTTOLEFTSCROLLBAR');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TApplication_PS.PS_AddPopupForm_1, 'ADDPOPUPFORM');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TApplication_PS.PS_DoApplicationIdle_1, 'DOAPPLICATIONIDLE');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterMethod(@TApplication_PS.PS_HelpShowTableOfContents_1, 'HELPSHOWTABLEOFCONTENTS');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TApplication_PS.PS_RemovePopupForm_1, 'REMOVEPOPUPFORM');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TApplication_PS.PS_ApplyBiDiKeyboardLayout_1, 'APPLYBIDIKEYBOARDLAYOUT');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TApplication_PS.PS_ApplyNonBiDiKeyboardLayout_1, 'APPLYNONBIDIKEYBOARDLAYOUT');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TApplication_PS.PS_HelpCommand_2, 'HELPCOMMAND$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TApplication_PS.PS_UseMetropolisUI_1, 'USEMETROPOLISUI');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_ActivateHint_2, 'ACTIVATEHINT$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_GetControlAtMouse_1, 'GETCONTROLATMOUSE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_GetControlAtPos_1, 'GETCONTROLATPOS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_BigIconHandle_1, 'BIGICONHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_SmallIconHandle_1, 'SMALLICONHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_UpdateMainForm_1, 'UPDATEMAINFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_QueueAsyncCall_1, 'QUEUEASYNCCALL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveAsyncCalls_1, 'REMOVEASYNCCALLS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_ReleaseComponent_1, 'RELEASECOMPONENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_HelpCommand_3, 'HELPCOMMAND$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_ShowHelpForObject_1, 'SHOWHELPFOROBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveStayOnTop_1, 'REMOVESTAYONTOP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RestoreStayOnTop_1, 'RESTORESTAYONTOP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_IsWaiting_1, 'ISWAITING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_HintMouseMessage_2, 'HINTMOUSEMESSAGE$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_MessageBox_2, 'MESSAGEBOX$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_Notification_1, 'NOTIFICATION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_Idle_1, 'IDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_DisableIdleHandler_1, 'DISABLEIDLEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_EnableIdleHandler_1, 'ENABLEIDLEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_NotifyUserInputHandler_1, 'NOTIFYUSERINPUTHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_NotifyKeyDownBeforeHandler_1, 'NOTIFYKEYDOWNBEFOREHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_NotifyKeyDownHandler_1, 'NOTIFYKEYDOWNHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_ControlKeyDown_1, 'CONTROLKEYDOWN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_ControlKeyUp_1, 'CONTROLKEYUP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnIdleHandler_1, 'ADDONIDLEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnIdleHandler_1, 'REMOVEONIDLEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnIdleEndHandler_1, 'ADDONIDLEENDHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnIdleEndHandler_1, 'REMOVEONIDLEENDHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnUserInputHandler_1, 'ADDONUSERINPUTHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnUserInputHandler_1, 'REMOVEONUSERINPUTHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnKeyDownBeforeHandler_1, 'ADDONKEYDOWNBEFOREHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnKeyDownBeforeHandler_1, 'REMOVEONKEYDOWNBEFOREHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnKeyDownHandler_1, 'ADDONKEYDOWNHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnKeyDownHandler_1, 'REMOVEONKEYDOWNHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnActivateHandler_1, 'ADDONACTIVATEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnActivateHandler_1, 'REMOVEONACTIVATEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnDeactivateHandler_1, 'ADDONDEACTIVATEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnDeactivateHandler_1, 'REMOVEONDEACTIVATEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnExceptionHandler_1, 'ADDONEXCEPTIONHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnExceptionHandler_1, 'REMOVEONEXCEPTIONHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnEndSessionHandler_1, 'ADDONENDSESSIONHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnEndSessionHandler_1, 'REMOVEONENDSESSIONHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnQueryEndSessionHandler_1, 'ADDONQUERYENDSESSIONHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnQueryEndSessionHandler_1, 'REMOVEONQUERYENDSESSIONHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnMinimizeHandler_1, 'ADDONMINIMIZEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnMinimizeHandler_1, 'REMOVEONMINIMIZEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnModalBeginHandler_1, 'ADDONMODALBEGINHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnModalBeginHandler_1, 'REMOVEONMODALBEGINHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnModalEndHandler_1, 'ADDONMODALENDHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnModalEndHandler_1, 'REMOVEONMODALENDHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnRestoreHandler_1, 'ADDONRESTOREHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnRestoreHandler_1, 'REMOVEONRESTOREHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnHelpHandler_1, 'ADDONHELPHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnHelpHandler_1, 'REMOVEONHELPHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_AddOnHintHandler_1, 'ADDONHINTHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TApplication_PS.PS_RemoveOnHintHandler_1, 'REMOVEONHINTHANDLER');
+    {$ENDIF}
+  end;
+  TApplicationRuntime2(Cl.Add(TApplication));
+  TApplicationRuntime3(Cl.Add(TApplication));
+end;
+
+{$IFDEF FPC}
+procedure RIRegisterTCustomDesignControl(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomDesignControl) do
+  begin
+    RegisterPropertyHelper(@TCustomDesignControl_PS.PS_DesignTimePPI_R, @TCustomDesignControl_PS.PS_DesignTimePPI_W, 'DESIGNTIMEPPI');
+    RegisterPropertyHelper(@TCustomDesignControl_PS.PS_PixelsPerInch_R, @TCustomDesignControl_PS.PS_PixelsPerInch_W, 'PIXELSPERINCH');
+    RegisterPropertyHelper(@TCustomDesignControl_PS.PS_Scaled_R, @TCustomDesignControl_PS.PS_Scaled_W, 'SCALED');
   end;
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTMouseTrackControlStyleHook(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TMouseTrackControlStyleHook) do
+  begin
+  end;
+end;
+{$IFEND}
+
+procedure TCustomFormRuntime2(R: TPSRuntimeClass);
+begin
+  with R do
+  begin
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnShortcut_R, @TCustomForm_PS.PS_OnShortcut_W, 'ONSHORTCUT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnShow_R, @TCustomForm_PS.PS_OnShow_W, 'ONSHOW');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnShowModalFinished_R, @TCustomForm_PS.PS_OnShowModalFinished_W, 'ONSHOWMODALFINISHED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnWindowStateChange_R, @TCustomForm_PS.PS_OnWindowStateChange_W, 'ONWINDOWSTATECHANGE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_ParentFont_R, @TCustomForm_PS.PS_ParentFont_W, 'PARENTFONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_Position_R, @TCustomForm_PS.PS_Position_W, 'POSITION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_RestoredLeft_R, nil, 'RESTOREDLEFT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_RestoredTop_R, nil, 'RESTOREDTOP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_RestoredWidth_R, nil, 'RESTOREDWIDTH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_RestoredHeight_R, nil, 'RESTOREDHEIGHT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_ShowInTaskBar_R, @TCustomForm_PS.PS_ShowInTaskBar_W, 'SHOWINTASKBAR');
+    {$ENDIF}
+  end;
+end;
+
 procedure RIRegisterTCustomForm(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TCustomForm) do
@@ -6421,56 +11756,164 @@ begin
     RegisterMethod(@TCustomForm_PS.PS_FocusControl_1, 'FOCUSCONTROL');
     RegisterMethod(@TCustomForm_PS.PS_GetFormImage_1, 'GETFORMIMAGE');
     RegisterMethod(@TCustomForm_PS.PS_Hide_1, 'HIDE');
+    {$IFNDEF FPC}
     RegisterMethod(@TCustomForm_PS.PS_IsShortCut_1, 'ISSHORTCUT');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     RegisterMethod(@TCustomForm_PS.PS_MakeFullyVisible_1, 'MAKEFULLYVISIBLE');
+    {$IFEND}
+    {$IFNDEF FPC}
     RegisterMethod(@TCustomForm_PS.PS_Print_1, 'PRINT');
+    {$ENDIF}
     RegisterMethod(@TCustomForm_PS.PS_Release_1, 'RELEASE');
+    {$IFNDEF FPC}
     RegisterMethod(@TCustomForm_PS.PS_SendCancelMode_1, 'SENDCANCELMODE');
+    {$ENDIF}
     RegisterMethod(@TCustomForm_PS.PS_SetFocusedControl_1, 'SETFOCUSEDCONTROL');
     RegisterMethod(@TCustomForm_PS.PS_Show_1, 'SHOW');
     RegisterMethod(@TCustomForm_PS.PS_ShowModal_1, 'SHOWMODAL');
+    {$IFNDEF FPC}
     RegisterMethod(@TCustomForm_PS.PS_WantChildKey_1, 'WANTCHILDKEY');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TCustomForm_PS.PS_MakeFullyVisible_2, 'MAKEFULLYVISIBLE$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterMethod(@TCustomForm_PS.PS_RecreateAsPopup_1, 'RECREATEASPOPUP');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterMethod(@TCustomForm_PS.PS_set_PopupParent_1, 'SET_POPUPPARENT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35) and (CompilerVersion < 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 36)))}
     RegisterMethod(@TCustomForm_PS.PS_ScaleForCurrentDPI_1, 'SCALEFORCURRENTDPI');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     RegisterMethod(@TCustomForm_PS.PS_UpdateDesignerCaption_1, 'UPDATEDESIGNERCAPTION');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterConstructor(@TCustomForm_PS.PS_CreateScaledNew_1, 'CREATESCALEDNEW');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TCustomForm_PS.PS_ScaleForCurrentDPI_2, 'SCALEFORCURRENTDPI$2');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TCustomForm_PS.PS_EnableImmersiveDarkMode_1, 'ENABLEIMMERSIVEDARKMODE');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_BigIconHandle_1, 'BIGICONHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_DestroyWnd_1, 'DESTROYWND');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_EnsureVisible_1, 'ENSUREVISIBLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_GetFormImage_2, 'GETFORMIMAGE$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_GetRolesForControl_1, 'GETROLESFORCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_GetRealPopupParent_1, 'GETREALPOPUPPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_IntfDropFiles_1, 'INTFDROPFILES');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_IntfHelp_1, 'INTFHELP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_IsShortcut_2, 'ISSHORTCUT$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_MakeFullyVisible_3, 'MAKEFULLYVISIBLE$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_SetRestoredBounds_1, 'SETRESTOREDBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_ShowOnTop_1, 'SHOWONTOP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_SmallIconHandle_1, 'SMALLICONHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_GetChildren_1, 'GETCHILDREN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_WantChildKey_2, 'WANTCHILDKEY$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_AddHandlerFirstShow_1, 'ADDHANDLERFIRSTSHOW');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_RemoveHandlerFirstShow_1, 'REMOVEHANDLERFIRSTSHOW');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_AddHandlerClose_1, 'ADDHANDLERCLOSE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_RemoveHandlerClose_1, 'REMOVEHANDLERCLOSE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_AddHandlerCreate_1, 'ADDHANDLERCREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_RemoveHandlerCreate_1, 'REMOVEHANDLERCREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_ActiveMDIChild_1, 'ACTIVEMDICHILD');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_GetMDIChildren_1, 'GETMDICHILDREN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_MDIChildCount_1, 'MDICHILDCOUNT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_AutoScale_1, 'AUTOSCALE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomForm_PS.PS_UpdateDockCaption_1, 'UPDATEDOCKCAPTION');
+    {$ENDIF}
     RegisterPropertyHelper(@TCustomForm_PS.PS_Active_R, nil, 'ACTIVE');
     RegisterPropertyHelper(@TCustomForm_PS.PS_ActiveControl_R, @TCustomForm_PS.PS_ActiveControl_W, 'ACTIVECONTROL');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomForm_PS.PS_ActiveOleControl_R, @TCustomForm_PS.PS_ActiveOleControl_W, 'ACTIVEOLECONTROL');
+    {$ENDIF}
     RegisterPropertyHelper(@TCustomForm_PS.PS_BorderStyle_R, @TCustomForm_PS.PS_BorderStyle_W, 'BORDERSTYLE');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomForm_PS.PS_Canvas_R, nil, 'CANVAS');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomForm_PS.PS_Caption_R, @TCustomForm_PS.PS_Caption_W, 'CAPTION');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomForm_PS.PS_Color_R, @TCustomForm_PS.PS_Color_W, 'COLOR');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomForm_PS.PS_DropTarget_R, @TCustomForm_PS.PS_DropTarget_W, 'DROPTARGET');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomForm_PS.PS_Font_R, @TCustomForm_PS.PS_Font_W, 'FONT');
+    {$ENDIF}
     RegisterPropertyHelper(@TCustomForm_PS.PS_FormState_R, nil, 'FORMSTATE');
     RegisterPropertyHelper(@TCustomForm_PS.PS_HelpFile_R, @TCustomForm_PS.PS_HelpFile_W, 'HELPFILE');
     RegisterPropertyHelper(@TCustomForm_PS.PS_KeyPreview_R, @TCustomForm_PS.PS_KeyPreview_W, 'KEYPREVIEW');
     RegisterPropertyHelper(@TCustomForm_PS.PS_Menu_R, @TCustomForm_PS.PS_Menu_W, 'MENU');
     RegisterPropertyHelper(@TCustomForm_PS.PS_ModalResult_R, @TCustomForm_PS.PS_ModalResult_W, 'MODALRESULT');
+    {$IF defined(FPC) or ((CompilerVersion < 20))}
     RegisterPropertyHelper(@TCustomForm_PS.PS_Monitor_R, nil, 'MONITOR');
+    {$IFEND}
     RegisterPropertyHelper(@TCustomForm_PS.PS_ScreenSnap_R, @TCustomForm_PS.PS_ScreenSnap_W, 'SCREENSNAP');
     RegisterPropertyHelper(@TCustomForm_PS.PS_SnapBuffer_R, @TCustomForm_PS.PS_SnapBuffer_W, 'SNAPBUFFER');
     RegisterPropertyHelper(@TCustomForm_PS.PS_WindowState_R, @TCustomForm_PS.PS_WindowState_W, 'WINDOWSTATE');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TCustomForm_PS.PS_GlassFrame_R, @TCustomForm_PS.PS_GlassFrame_W, 'GLASSFRAME');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_Monitor_R, nil, 'MONITOR');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterPropertyHelper(@TCustomForm_PS.PS_PopupMode_R, @TCustomForm_PS.PS_PopupMode_W, 'POPUPMODE');
@@ -6478,29 +11921,132 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterPropertyHelper(@TCustomForm_PS.PS_PopupParent_R, @TCustomForm_PS.PS_PopupParent_W, 'POPUPPARENT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_TaskbarHandler_R, @TCustomForm_PS.PS_TaskbarHandler_W, 'TASKBARHANDLER');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TCustomForm_PS.PS_CustomTitleBar_R, @TCustomForm_PS.PS_CustomTitleBar_W, 'CUSTOMTITLEBAR');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     RegisterPropertyHelper(@TCustomForm_PS.PS_Scaled_R, @TCustomForm_PS.PS_Scaled_W, 'SCALED');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterPropertyHelper(@TCustomForm_PS.PS_RoundedCorners_R, @TCustomForm_PS.PS_RoundedCorners_W, 'ROUNDEDCORNERS');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_ActiveDefaultControl_R, @TCustomForm_PS.PS_ActiveDefaultControl_W, 'ACTIVEDEFAULTCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_AllowDropFiles_R, @TCustomForm_PS.PS_AllowDropFiles_W, 'ALLOWDROPFILES');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_AlphaBlend_R, @TCustomForm_PS.PS_AlphaBlend_W, 'ALPHABLEND');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_AlphaBlendValue_R, @TCustomForm_PS.PS_AlphaBlendValue_W, 'ALPHABLENDVALUE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_AutoScroll_R, @TCustomForm_PS.PS_AutoScroll_W, 'AUTOSCROLL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_BorderIcons_R, @TCustomForm_PS.PS_BorderIcons_W, 'BORDERICONS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_CancelControl_R, @TCustomForm_PS.PS_CancelControl_W, 'CANCELCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_DefaultControl_R, @TCustomForm_PS.PS_DefaultControl_W, 'DEFAULTCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_DefaultMonitor_R, @TCustomForm_PS.PS_DefaultMonitor_W, 'DEFAULTMONITOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_Designer_R, @TCustomForm_PS.PS_Designer_W, 'DESIGNER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_EffectiveShowInTaskBar_R, nil, 'EFFECTIVESHOWINTASKBAR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_FormStyle_R, @TCustomForm_PS.PS_FormStyle_W, 'FORMSTYLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_Icon_R, @TCustomForm_PS.PS_Icon_W, 'ICON');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_MDIChildren_R, nil, 'MDICHILDREN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_LastActiveControl_R, nil, 'LASTACTIVECONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomForm_PS.PS_SnapOptions_R, @TCustomForm_PS.PS_SnapOptions_W, 'SNAPOPTIONS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnActivate_R, @TCustomForm_PS.PS_OnActivate_W, 'ONACTIVATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnClose_R, @TCustomForm_PS.PS_OnClose_W, 'ONCLOSE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnCloseQuery_R, @TCustomForm_PS.PS_OnCloseQuery_W, 'ONCLOSEQUERY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnCreate_R, @TCustomForm_PS.PS_OnCreate_W, 'ONCREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnDeactivate_R, @TCustomForm_PS.PS_OnDeactivate_W, 'ONDEACTIVATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnDestroy_R, @TCustomForm_PS.PS_OnDestroy_W, 'ONDESTROY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnHelp_R, @TCustomForm_PS.PS_OnHelp_W, 'ONHELP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomForm_PS.PS_OnHide_R, @TCustomForm_PS.PS_OnHide_W, 'ONHIDE');
+    {$ENDIF}
   end;
+  TCustomFormRuntime2(Cl.Add(TCustomForm));
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure RIRegisterTCustomFrame(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TCustomFrame) do
   begin
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomFrame_PS.PS_GetChildren_1, 'GETCHILDREN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomFrame_PS.PS_ParentBackground_R, @TCustomFrame_PS.PS_ParentBackground_W, 'PARENTBACKGROUND');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTScrollingStyleHook(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TScrollingStyleHook) do
+  begin
+    RegisterConstructor(@TScrollingStyleHook_PS.PS_Create_1, 'CREATE');
+  end;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTFormStyleHook(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFormStyleHook) do
+  begin
+    RegisterConstructor(@TFormStyleHook_PS.PS_Create_1, 'CREATE');
+    RegisterMethod(@TFormStyleHook_PS.PS_Invalidate_1, 'INVALIDATE');
+    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    RegisterMethod(@TFormStyleHook_PS.PS_HandleMessage_1, 'HANDLEMESSAGE');
+    {$IFEND}
+    RegisterPropertyHelper(@TFormStyleHook_PS.PS_Handle_R, nil, 'HANDLE');
+  end;
+end;
+{$IFEND}
+
 procedure RIRegisterTForm(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TForm) do
@@ -6510,82 +12056,166 @@ begin
     RegisterMethod(@TForm_PS.PS_Next_1, 'NEXT');
     RegisterMethod(@TForm_PS.PS_Previous_1, 'PREVIOUS');
     RegisterMethod(@TForm_PS.PS_Tile_1, 'TILE');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_ActiveMDIChild_R, nil, 'ACTIVEMDICHILD');
+    {$ENDIF}
     RegisterPropertyHelper(@TForm_PS.PS_ClientHandle_R, nil, 'CLIENTHANDLE');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_MDIChildCount_R, nil, 'MDICHILDCOUNT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_MDIChildren_R, nil, 'MDICHILDREN');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_TileMode_R, @TForm_PS.PS_TileMode_W, 'TILEMODE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_AlphaBlend_R, @TForm_PS.PS_AlphaBlend_W, 'ALPHABLEND');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_AlphaBlendValue_R, @TForm_PS.PS_AlphaBlendValue_W, 'ALPHABLENDVALUE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_AutoScroll_R, @TForm_PS.PS_AutoScroll_W, 'AUTOSCROLL');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_AutoSize_R, @TForm_PS.PS_AutoSize_W, 'AUTOSIZE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_BorderIcons_R, @TForm_PS.PS_BorderIcons_W, 'BORDERICONS');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_BorderWidth_R, @TForm_PS.PS_BorderWidth_W, 'BORDERWIDTH');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_TransparentColor_R, @TForm_PS.PS_TransparentColor_W, 'TRANSPARENTCOLOR');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_TransparentColorValue_R, @TForm_PS.PS_TransparentColorValue_W, 'TRANSPARENTCOLORVALUE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_Ctl3D_R, @TForm_PS.PS_Ctl3D_W, 'CTL3D');
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     RegisterPropertyHelper(@TForm_PS.PS_UseDockManager_R, @TForm_PS.PS_UseDockManager_W, 'USEDOCKMANAGER');
     {$IFEND}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_DefaultMonitor_R, @TForm_PS.PS_DefaultMonitor_W, 'DEFAULTMONITOR');
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     RegisterPropertyHelper(@TForm_PS.PS_DockSite_R, @TForm_PS.PS_DockSite_W, 'DOCKSITE');
     {$IFEND}
     RegisterPropertyHelper(@TForm_PS.PS_DragKind_R, @TForm_PS.PS_DragKind_W, 'DRAGKIND');
     RegisterPropertyHelper(@TForm_PS.PS_DragMode_R, @TForm_PS.PS_DragMode_W, 'DRAGMODE');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_ParentFont_R, @TForm_PS.PS_ParentFont_W, 'PARENTFONT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_FormStyle_R, @TForm_PS.PS_FormStyle_W, 'FORMSTYLE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_Icon_R, @TForm_PS.PS_Icon_W, 'ICON');
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     RegisterPropertyHelper(@TForm_PS.PS_OldCreateOrder_R, @TForm_PS.PS_OldCreateOrder_W, 'OLDCREATEORDER');
     {$IFEND}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_ObjectMenuItem_R, @TForm_PS.PS_ObjectMenuItem_W, 'OBJECTMENUITEM');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_ParentBiDiMode_R, @TForm_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     RegisterPropertyHelper(@TForm_PS.PS_PixelsPerInch_R, @TForm_PS.PS_PixelsPerInch_W, 'PIXELSPERINCH');
     {$IFEND}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_PopupMenu_R, @TForm_PS.PS_PopupMenu_W, 'POPUPMENU');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_Position_R, @TForm_PS.PS_Position_W, 'POSITION');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_PrintScale_R, @TForm_PS.PS_PrintScale_W, 'PRINTSCALE');
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     RegisterPropertyHelper(@TForm_PS.PS_Scaled_R, @TForm_PS.PS_Scaled_W, 'SCALED');
     {$IFEND}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TForm_PS.PS_WindowMenu_R, @TForm_PS.PS_WindowMenu_W, 'WINDOWMENU');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnActivate_R, @TForm_PS.PS_OnActivate_W, 'ONACTIVATE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnCanResize_R, @TForm_PS.PS_OnCanResize_W, 'ONCANRESIZE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnClick_R, @TForm_PS.PS_OnClick_W, 'ONCLICK');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnClose_R, @TForm_PS.PS_OnClose_W, 'ONCLOSE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnCloseQuery_R, @TForm_PS.PS_OnCloseQuery_W, 'ONCLOSEQUERY');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnConstrainedResize_R, @TForm_PS.PS_OnConstrainedResize_W, 'ONCONSTRAINEDRESIZE');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnContextPopup_R, @TForm_PS.PS_OnContextPopup_W, 'ONCONTEXTPOPUP');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnCreate_R, @TForm_PS.PS_OnCreate_W, 'ONCREATE');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnDblClick_R, @TForm_PS.PS_OnDblClick_W, 'ONDBLCLICK');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnDestroy_R, @TForm_PS.PS_OnDestroy_W, 'ONDESTROY');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnDeactivate_R, @TForm_PS.PS_OnDeactivate_W, 'ONDEACTIVATE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnDockDrop_R, @TForm_PS.PS_OnDockDrop_W, 'ONDOCKDROP');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnDockOver_R, @TForm_PS.PS_OnDockOver_W, 'ONDOCKOVER');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnDragDrop_R, @TForm_PS.PS_OnDragDrop_W, 'ONDRAGDROP');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnDragOver_R, @TForm_PS.PS_OnDragOver_W, 'ONDRAGOVER');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnEndDock_R, @TForm_PS.PS_OnEndDock_W, 'ONENDDOCK');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnGetSiteInfo_R, @TForm_PS.PS_OnGetSiteInfo_W, 'ONGETSITEINFO');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnHide_R, @TForm_PS.PS_OnHide_W, 'ONHIDE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnHelp_R, @TForm_PS.PS_OnHelp_W, 'ONHELP');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnKeyDown_R, @TForm_PS.PS_OnKeyDown_W, 'ONKEYDOWN');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnKeyPress_R, @TForm_PS.PS_OnKeyPress_W, 'ONKEYPRESS');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnKeyUp_R, @TForm_PS.PS_OnKeyUp_W, 'ONKEYUP');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseDown_R, @TForm_PS.PS_OnMouseDown_W, 'ONMOUSEDOWN');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseMove_R, @TForm_PS.PS_OnMouseMove_W, 'ONMOUSEMOVE');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseUp_R, @TForm_PS.PS_OnMouseUp_W, 'ONMOUSEUP');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseWheel_R, @TForm_PS.PS_OnMouseWheel_W, 'ONMOUSEWHEEL');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseWheelDown_R, @TForm_PS.PS_OnMouseWheelDown_W, 'ONMOUSEWHEELDOWN');
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseWheelUp_R, @TForm_PS.PS_OnMouseWheelUp_W, 'ONMOUSEWHEELUP');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnPaint_R, @TForm_PS.PS_OnPaint_W, 'ONPAINT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnResize_R, @TForm_PS.PS_OnResize_W, 'ONRESIZE');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnShortCut_R, @TForm_PS.PS_OnShortCut_W, 'ONSHORTCUT');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnShow_R, @TForm_PS.PS_OnShow_W, 'ONSHOW');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnStartDock_R, @TForm_PS.PS_OnStartDock_W, 'ONSTARTDOCK');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnUnDock_R, @TForm_PS.PS_OnUnDock_W, 'ONUNDOCK');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseActivate_R, @TForm_PS.PS_OnMouseActivate_W, 'ONMOUSEACTIVATE');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -6594,58 +12224,99 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseLeave_R, @TForm_PS.PS_OnMouseLeave_W, 'ONMOUSELEAVE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterPropertyHelper(@TForm_PS.PS_TipMode_R, @TForm_PS.PS_TipMode_W, 'TIPMODE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnAfterMonitorDpiChanged_R, @TForm_PS.PS_OnAfterMonitorDpiChanged_W, 'ONAFTERMONITORDPICHANGED');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterEventPropertyHelper(@TForm_PS.PS_OnBeforeMonitorDpiChanged_R, @TForm_PS.PS_OnBeforeMonitorDpiChanged_W, 'ONBEFOREMONITORDPICHANGED');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterPropertyHelper(@TForm_PS.PS_ShowInTaskBar_R, @TForm_PS.PS_ShowInTaskBar_W, 'SHOWINTASKBAR');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TForm_PS.PS_SessionProperties_R, @TForm_PS.PS_SessionProperties_W, 'SESSIONPROPERTIES');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TForm_PS.PS_LCLVersion_R, @TForm_PS.PS_LCLVersion_W, 'LCLVERSION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseWheelHorz_R, @TForm_PS.PS_OnMouseWheelHorz_W, 'ONMOUSEWHEELHORZ');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseWheelLeft_R, @TForm_PS.PS_OnMouseWheelLeft_W, 'ONMOUSEWHEELLEFT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TForm_PS.PS_OnMouseWheelRight_R, @TForm_PS.PS_OnMouseWheelRight_W, 'ONMOUSEWHEELRIGHT');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure RIRegisterTFrame(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TFrame) do
   begin
     RegisterPropertyHelper(@TFrame_PS.PS_AutoScroll_R, @TFrame_PS.PS_AutoScroll_W, 'AUTOSCROLL');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_AutoSize_R, @TFrame_PS.PS_AutoSize_W, 'AUTOSIZE');
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     RegisterPropertyHelper(@TFrame_PS.PS_DockSite_R, @TFrame_PS.PS_DockSite_W, 'DOCKSITE');
     {$IFEND}
     RegisterPropertyHelper(@TFrame_PS.PS_DragCursor_R, @TFrame_PS.PS_DragCursor_W, 'DRAGCURSOR');
     RegisterPropertyHelper(@TFrame_PS.PS_DragKind_R, @TFrame_PS.PS_DragKind_W, 'DRAGKIND');
     RegisterPropertyHelper(@TFrame_PS.PS_DragMode_R, @TFrame_PS.PS_DragMode_W, 'DRAGMODE');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_Color_R, @TFrame_PS.PS_Color_W, 'COLOR');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_Ctl3D_R, @TFrame_PS.PS_Ctl3D_W, 'CTL3D');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_Font_R, @TFrame_PS.PS_Font_W, 'FONT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_ParentBackground_R, @TFrame_PS.PS_ParentBackground_W, 'PARENTBACKGROUND');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_ParentBiDiMode_R, @TFrame_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
     RegisterPropertyHelper(@TFrame_PS.PS_ParentColor_R, @TFrame_PS.PS_ParentColor_W, 'PARENTCOLOR');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_ParentCtl3D_R, @TFrame_PS.PS_ParentCtl3D_W, 'PARENTCTL3D');
+    {$ENDIF}
     RegisterPropertyHelper(@TFrame_PS.PS_ParentFont_R, @TFrame_PS.PS_ParentFont_W, 'PARENTFONT');
     RegisterPropertyHelper(@TFrame_PS.PS_ParentShowHint_R, @TFrame_PS.PS_ParentShowHint_W, 'PARENTSHOWHINT');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TFrame_PS.PS_PopupMenu_R, @TFrame_PS.PS_PopupMenu_W, 'POPUPMENU');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnCanResize_R, @TFrame_PS.PS_OnCanResize_W, 'ONCANRESIZE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnClick_R, @TFrame_PS.PS_OnClick_W, 'ONCLICK');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnConstrainedResize_R, @TFrame_PS.PS_OnConstrainedResize_W, 'ONCONSTRAINEDRESIZE');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnContextPopup_R, @TFrame_PS.PS_OnContextPopup_W, 'ONCONTEXTPOPUP');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnDblClick_R, @TFrame_PS.PS_OnDblClick_W, 'ONDBLCLICK');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnDockDrop_R, @TFrame_PS.PS_OnDockDrop_W, 'ONDOCKDROP');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnDockOver_R, @TFrame_PS.PS_OnDockOver_W, 'ONDOCKOVER');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnDragDrop_R, @TFrame_PS.PS_OnDragDrop_W, 'ONDRAGDROP');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnDragOver_R, @TFrame_PS.PS_OnDragOver_W, 'ONDRAGOVER');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnEndDock_R, @TFrame_PS.PS_OnEndDock_W, 'ONENDDOCK');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnEndDrag_R, @TFrame_PS.PS_OnEndDrag_W, 'ONENDDRAG');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnEnter_R, @TFrame_PS.PS_OnEnter_W, 'ONENTER');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnExit_R, @TFrame_PS.PS_OnExit_W, 'ONEXIT');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnGetSiteInfo_R, @TFrame_PS.PS_OnGetSiteInfo_W, 'ONGETSITEINFO');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseDown_R, @TFrame_PS.PS_OnMouseDown_W, 'ONMOUSEDOWN');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseMove_R, @TFrame_PS.PS_OnMouseMove_W, 'ONMOUSEMOVE');
@@ -6653,11 +12324,15 @@ begin
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseWheel_R, @TFrame_PS.PS_OnMouseWheel_W, 'ONMOUSEWHEEL');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseWheelDown_R, @TFrame_PS.PS_OnMouseWheelDown_W, 'ONMOUSEWHEELDOWN');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseWheelUp_R, @TFrame_PS.PS_OnMouseWheelUp_W, 'ONMOUSEWHEELUP');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnResize_R, @TFrame_PS.PS_OnResize_W, 'ONRESIZE');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnStartDock_R, @TFrame_PS.PS_OnStartDock_W, 'ONSTARTDOCK');
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnStartDrag_R, @TFrame_PS.PS_OnStartDrag_W, 'ONSTARTDRAG');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnUnDock_R, @TFrame_PS.PS_OnUnDock_W, 'ONUNDOCK');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseActivate_R, @TFrame_PS.PS_OnMouseActivate_W, 'ONMOUSEACTIVATE');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -6666,9 +12341,20 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseLeave_R, @TFrame_PS.PS_OnMouseLeave_W, 'ONMOUSELEAVE');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TFrame_PS.PS_LCLVersion_R, @TFrame_PS.PS_LCLVersion_W, 'LCLVERSION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseWheelHorz_R, @TFrame_PS.PS_OnMouseWheelHorz_W, 'ONMOUSEWHEELHORZ');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseWheelLeft_R, @TFrame_PS.PS_OnMouseWheelLeft_W, 'ONMOUSEWHEELLEFT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TFrame_PS.PS_OnMouseWheelRight_R, @TFrame_PS.PS_OnMouseWheelRight_W, 'ONMOUSEWHEELRIGHT');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
 {$IFNDEF FPC}
 procedure RIRegisterTCustomActiveForm(Cl: TPSRuntimeClassImporter);
@@ -6725,33 +12411,55 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
 procedure RIRegisterTCustomDockForm(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TCustomDockForm) do
   begin
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomDockForm_PS.PS_AutoScroll_R, @TCustomDockForm_PS.PS_AutoScroll_W, 'AUTOSCROLL');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TCustomDockForm_PS.PS_FormStyle_R, @TCustomDockForm_PS.PS_FormStyle_W, 'FORMSTYLE');
-    {$IF defined(FPC) or ((CompilerVersion < 35))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 35)))}
     RegisterPropertyHelper(@TCustomDockForm_PS.PS_PixelsPerInch_R, @TCustomDockForm_PS.PS_PixelsPerInch_W, 'PIXELSPERINCH');
     {$IFEND}
   end;
 end;
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTScrollBoxStyleHook(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TScrollBoxStyleHook) do
+  begin
+  end;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure RIRegisterTThemeServices(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TThemeServices) do
+  begin
+  end;
+end;
 {$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTTaskbarHandler(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TTaskbarHandler) do
+  begin
+  end;
+end;
+{$IFEND}
 
 procedure RIRegister_Forms(Cl: TPSRuntimeClassImporter);
 begin
-  {$IFNDEF FPC}
   RIRegisterTScrollingWinControl(Cl);
-  {$ENDIF}
   RIRegisterTMonitor(Cl);
   RIRegisterTControlScrollBar(Cl);
-  {$IFNDEF FPC}
   RIRegisterTScreen(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
-  RIRegisterTApplication(Cl);
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   RIRegisterTGlassFrame(Cl);
   {$IFEND}
@@ -6762,6 +12470,9 @@ begin
   RIRegisterTIDesigner(Cl);
   {$ENDIF}
   {$IFDEF FPC}
+  RIRegisterTCustomHintAction(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
   RIRegisterTWindowMagnetOptions(Cl);
   {$ENDIF}
   {$IFDEF FPC}
@@ -6770,27 +12481,49 @@ begin
   {$IFDEF FPC}
   RIRegisterTMonitorList(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
+  {$IFDEF FPC}
+  RIRegisterTApplicationProperties(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFormPropertyStorage(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTCustomApplication(Cl);
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTStyleHook(Cl);
+  {$IFEND}
   RIRegisterTScrollBox(Cl);
+  RIRegisterTApplication(Cl);
+  {$IFDEF FPC}
+  RIRegisterTCustomDesignControl(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTMouseTrackControlStyleHook(Cl);
+  {$IFEND}
   RIRegisterTCustomForm(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   RIRegisterTCustomFrame(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTScrollingStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTFormStyleHook(Cl);
+  {$IFEND}
   RIRegisterTForm(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   RIRegisterTFrame(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
   RIRegisterTCustomActiveForm(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
   RIRegisterTCustomDockForm(Cl);
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTScrollBoxStyleHook(Cl);
+  {$IFEND}
+  {$IFDEF FPC}
+  RIRegisterTThemeServices(Cl);
   {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTTaskbarHandler(Cl);
+  {$IFEND}
 end;
 
 { one typed constant per overload: it binds that overload and no other }
@@ -6838,10 +12571,10 @@ const B15: function: Boolean = Forms.ForegroundTask;
 {$ENDIF}
 const B16: function: TFocusState = Forms.SaveFocusState;
 const B17: procedure(FocusState: TFocusState) = Forms.RestoreFocusState;
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
 const B18: function(Control: TControl; TopForm: Boolean): TCustomForm = Forms.GetParentForm;
 {$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
 const B19: function(Control: TControl; TopForm: Boolean): TCustomForm = Forms.ValidParentForm;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
@@ -6875,16 +12608,37 @@ const B28: function(const Action: TCloseAction): string = Forms.dbgs;
 const B29: function(const Kind: TScrollBarKind): string = Forms.dbgs;
 {$ENDIF}
 {$IFDEF FPC}
-const B30: function(APersistent: TPersistent): TIDesigner = Forms.FindRootDesigner;
+const B30: function(Control: TControl): TCustomForm = Forms.GetDesignerForm;
 {$ENDIF}
 {$IFDEF FPC}
-const B31: function(const Hint: string): string = Forms.GetShortHint;
+const B31: function(Control: TControl): TCustomForm = Forms.GetFirstParentForm;
 {$ENDIF}
 {$IFDEF FPC}
-const B32: function(const Hint: string): string = Forms.GetLongHint;
+const B32: function(Control: TControl): TCustomForm = Forms.GetTopFormSkipNonDocked;
 {$ENDIF}
 {$IFDEF FPC}
-const B33: procedure = Forms.FreeWidgetSet;
+const B33: function(APersistent: TPersistent): TCustomForm = Forms.GetDesignerForm;
+{$ENDIF}
+{$IFDEF FPC}
+const B34: function(APersistent: TPersistent): TIDesigner = Forms.FindRootDesigner;
+{$ENDIF}
+{$IFDEF FPC}
+const B35: function(Control: TControl): TCustomDesignControl = Forms.GetParentDesignControl;
+{$ENDIF}
+{$IFDEF FPC}
+const B36: function(Control: TControl): TCustomDesignControl = Forms.NeedParentDesignControl;
+{$ENDIF}
+{$IFDEF FPC}
+const B37: procedure(Target: TControl; Msg: Cardinal) = Forms.NotifyApplicationUserInput;
+{$ENDIF}
+{$IFDEF FPC}
+const B38: function(const Hint: string): string = Forms.GetShortHint;
+{$ENDIF}
+{$IFDEF FPC}
+const B39: function(const Hint: string): string = Forms.GetLongHint;
+{$ENDIF}
+{$IFDEF FPC}
+const B40: procedure = Forms.FreeWidgetSet;
 {$ENDIF}
 
 procedure RIRegister_Forms_Routines(S: TPSExec);
@@ -6932,10 +12686,10 @@ begin
   {$ENDIF}
   S.RegisterDelphiFunction(@B16, 'Forms.SAVEFOCUSSTATE', cdRegister);
   S.RegisterDelphiFunction(@B17, 'Forms.RESTOREFOCUSSTATE', cdRegister);
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
   S.RegisterDelphiFunction(@B18, 'Forms.GETPARENTFORM', cdRegister);
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
   S.RegisterDelphiFunction(@B19, 'Forms.VALIDPARENTFORM', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
@@ -6969,16 +12723,37 @@ begin
   S.RegisterDelphiFunction(@B29, 'Forms.DBGS$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B30, 'Forms.FINDROOTDESIGNER', cdRegister);
+  S.RegisterDelphiFunction(@B30, 'Forms.GETDESIGNERFORM', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B31, 'Forms.GETSHORTHINT', cdRegister);
+  S.RegisterDelphiFunction(@B31, 'Forms.GETFIRSTPARENTFORM', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B32, 'Forms.GETLONGHINT', cdRegister);
+  S.RegisterDelphiFunction(@B32, 'Forms.GETTOPFORMSKIPNONDOCKED', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B33, 'Forms.FREEWIDGETSET', cdRegister);
+  S.RegisterDelphiFunction(@B33, 'Forms.GETDESIGNERFORM$2', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B34, 'Forms.FINDROOTDESIGNER', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B35, 'Forms.GETPARENTDESIGNCONTROL', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B36, 'Forms.NEEDPARENTDESIGNCONTROL', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B37, 'Forms.NOTIFYAPPLICATIONUSERINPUT', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B38, 'Forms.GETSHORTHINT', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B39, 'Forms.GETLONGHINT', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B40, 'Forms.FREEWIDGETSET', cdRegister);
   {$ENDIF}
 end;
 

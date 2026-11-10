@@ -14793,18 +14793,21 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     end;
 
     { the overloads of a host class's method or constructor: its own class's and
-      its ancestors', up to one not declared overload, which hides the rest; an
-      ancestor's of the parameters of a nearer one is hidden by it, as in Delphi
-      (TStringStream.Create(const ABytes: TBytes) hides TBytesStream's) }
+      its ancestors', up to the first ancestor's not declared overload, which is
+      one of them and hides the rest (TFieldDef.Create(Owner, Name, ...); overload
+      leaves TCollectionItem.Create(Collection) callable; measured, Delphi 7 and
+      13.2); an ancestor's of the parameters of a nearer one is hidden by it, as in
+      Delphi (TStringStream.Create(const ABytes: TBytes) hides TBytesStream's) }
     procedure MethodGroup(aItem: TPSDelphiClassItem; aList: TPSList);
     var
       lCls: TPSCompileTimeClass;
       lIdx, lK: Longint;
       lC: TPSDelphiClassItem;
-      lHidden: Boolean;
+      lHidden, lLast: Boolean;
     begin
       lCls := aItem.Owner;
-      while lCls <> nil do
+      lLast := False;
+      while (lCls <> nil) and not lLast do
       begin
         for lIdx := lCls.Count - 1 downto 0 do
         begin
@@ -14812,7 +14815,11 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
           if (lC.ClassType = aItem.ClassType) and (lC.NameHash = aItem.NameHash) and (lC.Name = aItem.Name) then
           begin
             if not lC.Decl.Overload then
-              exit;
+            begin
+              if lCls = aItem.Owner then
+                exit;                        { not overloaded: the method alone }
+              lLast := True;
+            end;
             lHidden := False;
             for lK := 0 to aList.Count - 1 do
               if (TPSDelphiClassItem(aList[lK]).Owner <> lCls) and

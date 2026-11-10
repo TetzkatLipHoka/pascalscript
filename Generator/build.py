@@ -218,8 +218,17 @@ def run(cmd, cwd, timeout=900):
 
 
 def build(e, sp):
+    """(ok, calls, output) of the library's host in space sp; its folder in %TEMP% stays only where it failed (a
+    build of the VCL leaves some 5 MB, a round of all libraries in all spaces gigabytes)"""
+    d = tempfile.mkdtemp(prefix='ck_%s_%s_' % (e.lib.unit, sp.name.replace('.', '_')))
+    r = build_in(e, sp, d)
+    if r[0]:
+        shutil.rmtree(d, ignore_errors=True)
+    return r
+
+
+def build_in(e, sp, d):
     lib = e.lib
-    d = tempfile.mkdtemp(prefix='ck_%s_%s_' % (lib.unit, sp.name.replace('.', '_')))
     if lib.kind == 'classes':
         src, n = class_script(e, sp)
         libs = [emit.LIBS[x] for x in lib.deps] + [lib]

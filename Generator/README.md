@@ -35,18 +35,24 @@ written where they change. Diffing two spaces' snapshots shows how an API change
 
 | Tool | Does |
 |---|---|
-| `emit.py [Lib ...]` | writes `../uPSC_<x>.pas` and `../uPSR_<x>.pas` of a library (`LIBS`: Math, StrUtils, SysUtils, DateUtils) from its merged model; `emitted/<Lib>.txt` lists what it imported (for the tests), `loss/<Lib>.txt` what it left out and why |
+| `emit.py [Lib ...]` | writes `../uPSC_<x>.pas` and `../uPSR_<x>.pas` of a library (`LIBS`: Math, StrUtils, SysUtils, DateUtils, ComObj and the class libraries) from its merged model; `emitted/<Lib>.txt` lists what it imported (for the tests), `loss/<Lib>.txt` what it left out and why |
 | `pshost/psaccept.dpr` | a host that runs registrations on one PascalScript compiler and says which it refuses: the emitter runs it once per space with what that space has, and a space that refuses a declaration goes without it (built with 13.2 dcc32, `-DPS_NATIVESTRINGS`, when it or the compiler changed) |
 | `build.py <Lib> [space ...]` | builds the generated units in each space, registers both sides, compiles a script that calls every overload the space has, and loads it: each ImportName must be one the run time side registered |
 | `legacy.py` | the run time names and constants the hand-written units used (`legacy/*.txt`, read from commit 3a34da5): an overload keeps its old name (`MinF`, `Hypot_`, `FormatS`), so bytecode compiled with those units still loads |
 
 A library is a unit or parts of units: the date and time library (`uPSC_dateutils`) is DateUtils and the date
-and time of SysUtils, as the hand-written units split them (`date_part`), SysUtils is the rest.
+and time of SysUtils, as the hand-written units split them (`date_part`), SysUtils is the rest. ComObj is its
+routines (CreateOleObject, ProgIDToClassID, OleCheck ...; its classes are COM servers', none a script makes);
+one SysUtils has with the same parameters (StringToGUID) is registered only where SysUtils is not (`!LIB_SYSUTILS`),
+as the hand-written unit had it. A library some spaces have not (ComObj: not Free Pascal's Linux) is empty there:
+its uses and registrations are under the guard of its spaces, its entries stay.
 
 A routine is bound through a typed procedural constant per overload, `const B1: function(const X: Double): Double
 = Math.ArcCos;`: only the exact overload compiles there, and `@B1` is its address in Delphi 7 to 13.2 and FPC
 (measured). The routine is qualified by its unit (Free Pascal takes another unit's routine of the name
-otherwise), a type name where two used units declare it in a space (Linux' UnixType has its own `TTime`).
+otherwise), a type name where two used units declare it in a space (Linux' UnixType has its own `TTime`):
+by the unit the library's unit sees it in, its own or the last of its uses that declares it (the LCL's Forms takes
+LMessages' TWindowPos, not LCLType's).
 
 Run time names: the hand-written unit's where it had the overload; one two hand-written units used (`IfThen` of
 Math and of StrUtils) becomes `Unit.Name`, with the old name registered beside it; any other is `Unit.Name`,
@@ -67,12 +73,13 @@ unit's text, each under the guard of the spaces it is in.
 
 ## Class libraries
 
-`Std` (TObject, TPersistent, TComponent, as `uPSC_std` had them), `Classes` (the rest of the unit) and the VCL,
-`Graphics`, `Menus`, `Controls`, `Forms`, `StdCtrls`, `ExtCtrls`, `Buttons`, are class libraries: a
+`Std` (TObject, TPersistent, TComponent, as `uPSC_std` had them), `Classes` (the rest of the unit), the VCL,
+`Graphics`, `Menus`, `Controls`, `Forms`, `StdCtrls`, `ExtCtrls`, `Buttons`, `Grids` (new: no hand-written unit
+had it), and `DB` are class libraries: a
 `TPSRuntimeClassImporter` registers their run time side, the old entry points stay (`SIRegister_Classes(Cl,
 Streams)`, `SIRegisterTStrings(Cl, Streams)`, `RIRegisterTComponent(Cl)`, `RIRegister_Menus_Routines(S)` ...);
 those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObject`, the no-op
-`RIRegisterKeyPressHelper`, `SIRegisterTMenuItemStack` of a class that is not imported).
+`RIRegisterKeyPressHelper`; `SIRegisterTMenuItemStack` where the class is not imported, the LCL).
 
 - Each library's compile side registers first the libraries whose classes its members and routines name, each
   once by its mark (Forms names Menus' TMainMenu, as Delphi's Forms uses Menus), so a host's order does not matter
@@ -86,10 +93,23 @@ those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObj
   the LCL.
 
 - A class is imported in each space whose declaration has a parent imported there (Exception's descendants are
-  not: SysUtils' Exception is no script class); generic and sealed ones are not.
+  not: SysUtils' Exception is no script class); generic and sealed ones are not. A parent of a unit no library
+  imports is registered bare, its name and its parent only, so that its descendants are classes of their own: the
+  LCL's TLCLComponent (LCLClasses, TControl's parent) and TFPCustomCanvas (FPCanvas, TCanvas'), Delphi's
+  TCustomMaskEdit (Mask, TInplaceEdit's and TCustomLabeledEdit's), TCustomImageList (ImgList, TImageList's), TStack
+  (Contnrs, TMenuItemStack's), TStyleHook (Themes). A bare class binds nothing: a descendant binds what overrides
+  its methods; its unit and that unit's uses are in the import unit's uses (TCustomLabeledEdit.EditMask is
+  MaskUtils' TEditMask). A library that needs an earlier one's bare class only as a parent registers it too (Grids'
+  TCustomMaskEdit, which ExtCtrls has); System's and SysUtils' classes are no bare ones (TInterfacedObject,
+  Exception), nor generic ones (fgl's TFPGObjectList). A class of such a unit that a member names is registered
+  bare too, where the member is (TMenu.Images: ImgList's TCustomImageList, Menus comes before Controls;
+  TApplication's TThemeServices), not a name some unit declares generic (`TArray<Byte>`: Generics.Collections'
+  class TArray beside System's TArray<T>).
 - Its members are the public and published methods and properties it declares itself; an override of a public
   ancestor's method, or a property an ancestor has alike, is bound where it is declared first; a redeclared
-  property (`property Foo;`) takes its type from the ancestor.
+  property (`property Foo;`) takes its type from the ancestor. A script's compiler takes an ancestor's method into
+  an overload set up to the first ancestor that declares the name without `overload`, as Delphi does
+  (TFieldDef.Create(Owner, Name, ...); overload leaves TCollectionItem.Create(Collection) callable; measured).
 - Every member goes through a wrapper of a subclass, `TStrings_PS = class(TStrings)`, which calls it as Delphi code
   does: `function PS_Add_1(const PSA1: string): Integer; begin Result := Add(PSA1); end;` binds the exact overload,
   calls through the VMT where the method is virtual or abstract, and a wrapper constructor called with a
@@ -98,6 +118,9 @@ those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObj
   TObject.Free keeps its address (the run time knows Free on nil by it); TObject.Destroy is a procedure.
 - Property helpers (`PS_Count_R(var T: Integer)`, `PS_Strings_W(const T: string; const PSA1: Integer)`) for every
   property, RegisterEventPropertyHelper for one of a method type (`TNotifyEvent`, registered without `of object`).
+  An event type's parameter of an exception class is a TObject to a script (TDataSetErrorEvent's `E:
+  EDatabaseError`, as the hand-written uPSC_DB declared it): Exception is no script class, the handler gets the
+  object.
 - An untyped buffer with a count (`TStream.Read(var Buffer; Count)`) is a script's `AnyString`, the wrapper passes
   the string's characters, as the hand-written unit had it. A ShortString is a string to a script.
 - Trailing parameters a script cannot pass, or whose default it cannot read (a cast, another unit's variable), all
@@ -116,7 +139,9 @@ those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObj
   ancestor's: a descendant's declaration does not see it, measured) is registered as `Owner_Name`, its values are
   the script's names as a nested enum's are Delphi's, the member's script declaration names it so and its wrapper
   `TCustomButton.TButtonStyle`; so is a type of the member's unit whose name an earlier unit's type has otherwise
-  (ExtCtrls' TCanResizeEvent of TSplitter: `ExtCtrls_TCanResizeEvent`; an alias takes its target's name). A nested
+  (ExtCtrls' TCanResizeEvent of TSplitter: `ExtCtrls_TCanResizeEvent`; an alias takes its target's name), in the
+  spaces where it is so: a member alike in two spaces is two where its type's name clashes in one only
+  (TApplication.OnHelp: the LCL's Forms has a THelpEvent of its own beside Classes', Delphi's has Forms' only). A nested
   alias of the unit's type of the same name (TList.TDirection) is that type. Two members alike in text are alike
   only where their types are named in the same scope (TBitBtn.Style is Buttons' TButtonStyle, TCustomButton's its
   own).

@@ -37,21 +37,22 @@ procedure RIRegisterTCanvasRecall(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTIcnsList(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFPCanvasHelper(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomCanvas(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTResourceCacheDescriptor(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTResourceCache(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
 {$IFNDEF FPC}
 procedure RIRegisterTMetafile(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
-{$IFNDEF FPC}
-procedure RIRegisterTFont(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
-procedure RIRegisterTPen(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
-procedure RIRegisterTBrush(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTCanvas(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
 {$IFNDEF FPC}
 procedure RIRegisterTMetafileImage(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
@@ -69,11 +70,38 @@ procedure RIRegisterTWICScaledGraphicDrawer(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTRasterImage(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
 {$IFDEF FPC}
+procedure RIRegisterTFontHandleCacheDescriptor(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFontHandleCache(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTPenHandleCacheDescriptor(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTPenHandleCache(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
 procedure RIRegisterTRegion(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
 {$IFDEF FPC}
 procedure RIRegisterTSharedRasterImage(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomFont(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomPen(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomBrush(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTHandleResourceCache(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+procedure RIRegisterTFont(Cl: TPSRuntimeClassImporter);
+procedure RIRegisterTPen(Cl: TPSRuntimeClassImporter);
+procedure RIRegisterTBrush(Cl: TPSRuntimeClassImporter);
 {$IFNDEF FPC}
 procedure RIRegisterTMetafileCanvas(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
@@ -95,7 +123,13 @@ procedure RIRegisterTCustomIcon(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTCursorImageImage(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTBlockResourceCache(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
 procedure RIRegisterTIcon(Cl: TPSRuntimeClassImporter);
+{$IFDEF FPC}
+procedure RIRegisterTBrushHandleCache(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
 {$IFDEF FPC}
 procedure RIRegisterTFPImageBitmap(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
@@ -151,6 +185,21 @@ procedure RIRegisterTGIFImage(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTTiffImage(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTLResource(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomImage(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTLazIntfImage(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTAVLTree(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTResourceCacheItem(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
 procedure RIRegister_Graphics_Routines(S: TPSExec);
 
 procedure RIRegister_Graphics(Cl: TPSRuntimeClassImporter; Streams: Boolean = True);
@@ -158,7 +207,18 @@ procedure RIRegister_Graphics(Cl: TPSRuntimeClassImporter; Streams: Boolean = Tr
 implementation
 
 uses
-  {$IFNDEF FPC}Windows,{$ENDIF}
+  {$IFDEF FPC}FPWriteTiff,{$ENDIF}
+  {$IFDEF FPC}FPReadPNG,{$ENDIF}
+  {$IFDEF FPC}BMPComn,{$ENDIF}
+  {$IFDEF FPC}FPReadBMP,{$ENDIF}
+  {$IFDEF FPC}LazUTF8,{$ENDIF}
+  {$IFDEF FPC}DynQueue,{$ENDIF}
+  {$IFDEF FPC}LazConfigStorage,{$ENDIF}
+  {$IFDEF FPC}Variants,{$ENDIF}
+  {$IFDEF FPC}TypInfo,{$ENDIF}
+  {$IFDEF FPC}RtlConsts,{$ENDIF}
+  {$IFDEF FPC}syncobjs,{$ENDIF}
+  {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}Windows,{$IFEND}
   SysUtils,
   Classes,
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}UITypes,{$IFEND}
@@ -227,10 +287,10 @@ type
     procedure PS_LoadFromStream_1(PSA1: TStream);
     procedure PS_SaveToStream_1(PSA1: TStream);
     {$IFNDEF FPC}
-    procedure PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: System.THandle; PSA3: HPALETTE);
+    procedure PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: Windows.THandle; PSA3: HPALETTE);
     {$ENDIF}
     {$IFNDEF FPC}
-    procedure PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: System.THandle; var PSA3: HPALETTE);
+    procedure PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: Windows.THandle; var PSA3: HPALETTE);
     {$ENDIF}
     {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_SetSize_1(PSA1: Integer; PSA2: Integer);
@@ -364,10 +424,10 @@ type
     procedure PS_SaveToFile_1(const PSA1: string);
     {$ENDIF}
     {$IFNDEF FPC}
-    procedure PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: System.THandle; PSA3: HPALETTE);
+    procedure PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: Windows.THandle; PSA3: HPALETTE);
     {$ENDIF}
     {$IFNDEF FPC}
-    procedure PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: System.THandle; var PSA3: HPALETTE);
+    procedure PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: Windows.THandle; var PSA3: HPALETTE);
     {$ENDIF}
     {$IFNDEF FPC}
     function PS_SupportsClipboardFormat_1(PSA1: Word): Boolean;
@@ -576,6 +636,34 @@ type
 
 {$ENDIF}
 
+{$IFDEF FPC}
+  TFPCanvasHelper_PS = class(TFPCanvasHelper)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TFPCustomCanvas_PS = class(TFPCustomCanvas)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TResourceCacheDescriptor_PS = class(TResourceCacheDescriptor)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TResourceCache_PS = class(TResourceCache)
+  public
+  end;
+
+{$ENDIF}
+
 {$IFNDEF FPC}
   TMetafile_PS = class(TMetafile)
   public
@@ -598,107 +686,13 @@ type
 
 {$ENDIF}
 
-{$IFNDEF FPC}
-  TFont_PS = class(TFont)
-  public
-    constructor PS_Create_1;
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_ChangeScale_1(PSA1: Integer; PSA2: Integer; PSA3: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_ChangeScale_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_ScaleForDPI_1(const PSA1: Integer);
-    {$IFEND}
-    procedure PS_Handle_R(var T: HFont);
-    procedure PS_Handle_W(const T: HFont);
-    procedure PS_PixelsPerInch_R(var T: Integer);
-    procedure PS_PixelsPerInch_W(const T: Integer);
-    procedure PS_Charset_R(var T: Graphics.TFontCharset);
-    procedure PS_Charset_W(const T: Graphics.TFontCharset);
-    procedure PS_Color_R(var T: Graphics.TColor);
-    procedure PS_Color_W(const T: Graphics.TColor);
-    procedure PS_Height_R(var T: Integer);
-    procedure PS_Height_W(const T: Integer);
-    procedure PS_Name_R(var T: Graphics.TFontName);
-    procedure PS_Name_W(const T: Graphics.TFontName);
-    procedure PS_Pitch_R(var T: Graphics.TFontPitch);
-    procedure PS_Pitch_W(const T: Graphics.TFontPitch);
-    procedure PS_Size_R(var T: Integer);
-    procedure PS_Size_W(const T: Integer);
-    procedure PS_Style_R(var T: Graphics.TFontStyles);
-    procedure PS_Style_W(const T: Graphics.TFontStyles);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_Orientation_R(var T: Integer);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_Orientation_W(const T: Integer);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    procedure PS_Quality_R(var T: Graphics.TFontQuality);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    procedure PS_Quality_W(const T: Graphics.TFontQuality);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_IsDPIRelated_R(var T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_IsDPIRelated_W(const T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_IsScreenFont_R(var T: Boolean);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_IsScreenFont_W(const T: Boolean);
-    {$IFEND}
-  end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
-  TPen_PS = class(TPen)
-  public
-    constructor PS_Create_1;
-    procedure PS_Handle_R(var T: HPen);
-    procedure PS_Handle_W(const T: HPen);
-    procedure PS_Color_R(var T: Graphics.TColor);
-    procedure PS_Color_W(const T: Graphics.TColor);
-    procedure PS_Mode_R(var T: TPenMode);
-    procedure PS_Mode_W(const T: TPenMode);
-    procedure PS_Style_R(var T: TPenStyle);
-    procedure PS_Style_W(const T: TPenStyle);
-    procedure PS_Width_R(var T: Integer);
-    procedure PS_Width_W(const T: Integer);
-  end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
-  TBrush_PS = class(TBrush)
-  public
-    constructor PS_Create_1;
-    procedure PS_Bitmap_R(var T: Graphics.TBitmap);
-    procedure PS_Bitmap_W(const T: Graphics.TBitmap);
-    procedure PS_Handle_R(var T: HBrush);
-    procedure PS_Handle_W(const T: HBrush);
-    procedure PS_Color_R(var T: Graphics.TColor);
-    procedure PS_Color_W(const T: Graphics.TColor);
-    procedure PS_Style_R(var T: TBrushStyle);
-    procedure PS_Style_W(const T: TBrushStyle);
-  end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
   TCanvas_PS = class(TCanvas)
   public
     constructor PS_Create_1;
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     procedure PS_Arc_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer; PSA7: Integer; PSA8: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_BrushCopy_1(const PSA1: TRect; PSA2: Graphics.TBitmap; const PSA3: TRect; PSA4: TColor);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -727,13 +721,13 @@ type
     procedure PS_FrameRect_1(const PSA1: TRect);
     {$IFEND}
     function PS_HandleAllocated_1: Boolean;
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_LineTo_1(PSA1: Integer; PSA2: Integer);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     procedure PS_Lock_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_MoveTo_1(PSA1: Integer; PSA2: Integer);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -745,10 +739,10 @@ type
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     procedure PS_Polyline_1(const PSA1: array of TPoint);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_PolyBezier_1(const PSA1: array of TPoint);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_PolyBezierTo_1(const PSA1: array of TPoint);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -775,7 +769,7 @@ type
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     procedure PS_TextOut_1(PSA1: Integer; PSA2: Integer; const PSA3: string);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_TextRect_1(PSA1: TRect; PSA2: Integer; PSA3: Integer; const PSA4: string);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -787,30 +781,105 @@ type
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     procedure PS_Unlock_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
     procedure PS_Draw_2(PSA1: Integer; PSA2: Integer; PSA3: TGraphic; PSA4: Byte);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
     procedure PS_RoundRect_2(const PSA1: TRect; PSA2: Integer; PSA3: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
     procedure PS_TextRect_2(var PSA1: TRect; var PSA2: string; PSA3: TTextFormat);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IFDEF FPC}
+    procedure PS_Changing_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Changed_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SaveHandleState_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RestoreHandleState_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Arc_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ArcTo_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer; PSA7: Integer; PSA8: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AngleArc_1(PSA1: Integer; PSA2: Integer; PSA3: Longword; PSA4: Single; PSA5: Single);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BrushCopy_2(PSA1: Classes.TRect; PSA2: Graphics.TBitmap; PSA3: Classes.TRect; PSA4: TColor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Chord_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FillRect_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Frame3d_1(var PSA1: Classes.TRect; const PSA2: integer; const PSA3: TGraphicsBevelCut);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Frame3D_2(var PSA1: Classes.TRect; PSA2: TColor; PSA3: TColor; const PSA4: integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Frame_1(const PSA1: Classes.TRect);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Frame_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FrameRect_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetTextMetrics_1(out PSA1: TLCLTextMetric): boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GradientFill_1(PSA1: Classes.TRect; PSA2: TColor; PSA3: TColor; PSA4: TGradientDirection);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RadialPie_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PolyBezier_2(const PSA1: array of TPoint; PSA2: boolean; PSA3: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Polygon_2(const PSA1: array of TPoint; PSA2: Boolean; PSA3: Integer; PSA4: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Polyline_2(const PSA1: array of TPoint; PSA2: Integer; PSA3: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_TextRect_3(const PSA1: Classes.TRect; PSA2: integer; PSA3: integer; const PSA4: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_TextRect_4(PSA1: Classes.TRect; PSA2: integer; PSA3: integer; const PSA4: string; const PSA5: TTextStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_TextFitInfo_1(const PSA1: string; PSA2: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetUpdatedHandle_1(PSA1: TCanvasState): LCLType.HDC;
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_ClipRect_R(var T: TRect);
     {$IFEND}
     procedure PS_Handle_R(var T: HDC);
     procedure PS_Handle_W(const T: HDC);
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_LockCount_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_CanvasOrientation_R(var T: TCanvasOrientation);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_PenPos_R(var T: TPoint);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_PenPos_W(const T: TPoint);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -819,10 +888,10 @@ type
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     procedure PS_Pixels_W(const T: TColor; const PSA1: Integer; const PSA2: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_TextFlags_R(var T: Longint);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     procedure PS_TextFlags_W(const T: Longint);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -845,9 +914,37 @@ type
     procedure PS_Font_W(const T: TFont);
     procedure PS_Pen_R(var T: TPen);
     procedure PS_Pen_W(const T: TPen);
+    {$IFDEF FPC}
+    procedure PS_TextStyle_R(var T: TTextStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_TextStyle_W(const T: TTextStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AntialiasingMode_R(var T: TAntialiasingMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AntialiasingMode_W(const T: TAntialiasingMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoRedraw_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoRedraw_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Height_R(var T: integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Region_R(var T: TRegion);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Region_W(const T: TRegion);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Width_R(var T: integer);
+    {$ENDIF}
   end;
-
-{$ENDIF}
 
 {$IFNDEF FPC}
   TMetafileImage_PS = class(TMetafileImage)
@@ -869,19 +966,19 @@ type
     constructor PS_Create_1(PSA1: TPixelFormat; PSA2: Word; PSA3: Word);
     {$ENDIF}
     {$IFDEF FPC}
-    constructor PS_Create_2(const PSA1: TIconInfo);
+    constructor PS_Create_2(const PSA1: LCLType.TIconInfo);
     {$ENDIF}
     {$IFDEF FPC}
-    function PS_ReleaseHandle_1: HBITMAP;
+    function PS_ReleaseHandle_1: LCLType.HBITMAP;
     {$ENDIF}
     {$IFDEF FPC}
-    function PS_ReleaseMaskHandle_1: HBITMAP;
+    function PS_ReleaseMaskHandle_1: LCLType.HBITMAP;
     {$ENDIF}
     {$IFDEF FPC}
-    function PS_ReleasePalette_1: HPALETTE;
+    function PS_ReleasePalette_1: LCLType.HPALETTE;
     {$ENDIF}
     {$IFDEF FPC}
-    function PS_UpdateHandles_1(PSA1: HBITMAP; PSA2: HBITMAP): Boolean;
+    function PS_UpdateHandles_1(PSA1: LCLType.HBITMAP; PSA2: LCLType.HBITMAP): Boolean;
     {$ENDIF}
     {$IFDEF FPC}
     procedure PS_Height_R(var T: Word);
@@ -893,13 +990,13 @@ type
     procedure PS_PixelFormat_R(var T: TPixelFormat);
     {$ENDIF}
     {$IFDEF FPC}
-    procedure PS_Handle_R(var T: HBITMAP);
+    procedure PS_Handle_R(var T: LCLType.HBITMAP);
     {$ENDIF}
     {$IFDEF FPC}
-    procedure PS_MaskHandle_R(var T: HBITMAP);
+    procedure PS_MaskHandle_R(var T: LCLType.HBITMAP);
     {$ENDIF}
     {$IFDEF FPC}
-    procedure PS_Palette_R(var T: HPALETTE);
+    procedure PS_Palette_R(var T: LCLType.HPALETTE);
     {$ENDIF}
   end;
 
@@ -910,7 +1007,7 @@ type
     function PS_CreateScaledCopy_1(PSA1: Integer; PSA2: Integer; PSA3: TWICImageInterpolationMode): TWICImage;
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_LoadFromResourceName_1(PSA1: System.THandle; const PSA2: string);
+    procedure PS_LoadFromResourceName_1(PSA1: Windows.THandle; const PSA2: string);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 36))}
     procedure PS_Dormant_1;
@@ -959,22 +1056,25 @@ type
     function PS_BitmapHandleAllocated_1: boolean;
     function PS_MaskHandleAllocated_1: boolean;
     function PS_PaletteAllocated_1: boolean;
-    procedure PS_LoadFromBitmapHandles_1(PSA1: HBitmap; PSA2: HBitmap);
-    procedure PS_LoadFromDevice_1(PSA1: HDC);
+    procedure PS_LoadFromBitmapHandles_1(PSA1: LCLType.HBitmap; PSA2: LCLType.HBitmap);
+    procedure PS_LoadFromDevice_1(PSA1: LCLType.HDC);
     procedure PS_LoadFromStream_1(PSA1: TStream; PSA2: Cardinal);
+    procedure PS_LoadFromIntfImage_1(PSA1: TLazIntfImage);
     procedure PS_GetSize_1(out PSA1: Integer; out PSA2: Integer);
     procedure PS_Mask_1(PSA1: TColor);
-    procedure PS_SetHandles_1(PSA1: HBITMAP; PSA2: HBITMAP);
-    function PS_ReleaseBitmapHandle_1: HBITMAP;
-    function PS_ReleaseMaskHandle_1: HBITMAP;
-    function PS_ReleasePalette_1: HPALETTE;
+    procedure PS_SetHandles_1(PSA1: LCLType.HBITMAP; PSA2: LCLType.HBITMAP);
+    function PS_ReleaseBitmapHandle_1: LCLType.HBITMAP;
+    function PS_ReleaseMaskHandle_1: LCLType.HBITMAP;
+    function PS_ReleasePalette_1: LCLType.HPALETTE;
+    function PS_CreateIntfImage_1: TLazIntfImage;
     function PS_HandleAllocated_1: boolean;
-    procedure PS_BitmapHandle_R(var T: HBITMAP);
-    procedure PS_BitmapHandle_W(const T: HBITMAP);
+    procedure PS_Canvas_R(var T: TCanvas);
+    procedure PS_BitmapHandle_R(var T: LCLType.HBITMAP);
+    procedure PS_BitmapHandle_W(const T: LCLType.HBITMAP);
     procedure PS_Masked_R(var T: Boolean);
     procedure PS_Masked_W(const T: Boolean);
-    procedure PS_MaskHandle_R(var T: HBITMAP);
-    procedure PS_MaskHandle_W(const T: HBITMAP);
+    procedure PS_MaskHandle_R(var T: LCLType.HBITMAP);
+    procedure PS_MaskHandle_W(const T: LCLType.HBITMAP);
     procedure PS_PixelFormat_R(var T: TPixelFormat);
     procedure PS_PixelFormat_W(const T: TPixelFormat);
     procedure PS_ScanLine_R(var T: Pointer; const PSA1: Integer);
@@ -987,14 +1087,54 @@ type
 {$ENDIF}
 
 {$IFDEF FPC}
+  TFontHandleCacheDescriptor_PS = class(TFontHandleCacheDescriptor)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TFontHandleCache_PS = class(TFontHandleCache)
+  public
+    constructor PS_Create_1;
+    function PS_CompareDescriptors_1(PSA1: TAvlTree; PSA2: Pointer; PSA3: Pointer): integer;
+    function PS_FindFont_1(PSA1: WSReferences.TLCLHandle): TResourceCacheItem;
+    {$IF not defined(FPC) or (defined(LINUX))}
+    function PS_FindFontDesc_1(const PSA1: TLogFont; const PSA2: string): TFontHandleCacheDescriptor;
+    {$IFEND}
+    {$IF not defined(FPC) or (defined(LINUX))}
+    function PS_Add_1(PSA1: WSReferences.TLCLHandle; const PSA2: TLogFont; const PSA3: string): TFontHandleCacheDescriptor;
+    {$IFEND}
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TPenHandleCacheDescriptor_PS = class(TPenHandleCacheDescriptor)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TPenHandleCache_PS = class(TPenHandleCache)
+  public
+    constructor PS_Create_1;
+    function PS_CompareDescriptors_1(PSA1: TAvlTree; PSA2: Pointer; PSA3: Pointer): integer;
+    function PS_FindPen_1(PSA1: WSReferences.TLCLHandle): TResourceCacheItem;
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
   TRegion_PS = class(TRegion)
   public
     constructor PS_Create_1;
     procedure PS_AddRectangle_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
-    procedure PS_ClipRect_R(var T: Types.TRect);
-    procedure PS_ClipRect_W(const T: Types.TRect);
-    procedure PS_Handle_R(var T: HRGN);
-    procedure PS_Handle_W(const T: HRGN);
+    procedure PS_ClipRect_R(var T: Classes.TRect);
+    procedure PS_ClipRect_W(const T: Classes.TRect);
+    procedure PS_Handle_R(var T: LCLType.HRGN);
+    procedure PS_Handle_W(const T: LCLType.HRGN);
   end;
 
 {$ENDIF}
@@ -1004,11 +1144,242 @@ type
   public
     constructor PS_Create_1;
     procedure PS_CreateDefaultHandle_1(PSA1: Integer; PSA2: Integer; PSA3: Byte);
+    procedure PS_BitmapCanvas_R(var T: TCanvas);
+    procedure PS_BitmapCanvas_W(const T: TCanvas);
     procedure PS_SaveStream_R(var T: TMemoryStream);
     procedure PS_SaveStream_W(const T: TMemoryStream);
   end;
 
 {$ENDIF}
+
+{$IFDEF FPC}
+  TFPCustomFont_PS = class(TFPCustomFont)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TFPCustomPen_PS = class(TFPCustomPen)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TFPCustomBrush_PS = class(TFPCustomBrush)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  THandleResourceCache_PS = class(THandleResourceCache)
+  public
+  end;
+
+{$ENDIF}
+
+  TFont_PS = class(TFont)
+  public
+    {$IFNDEF FPC}
+    constructor PS_Create_1;
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_ChangeScale_1(PSA1: Integer; PSA2: Integer; PSA3: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_ChangeScale_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_ScaleForDPI_1(const PSA1: Integer);
+    {$IFEND}
+    {$IF (defined(FPC) and (defined(LINUX)))}
+    procedure PS_Assign_1(const PSA1: TLogFont);
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_BeginUpdate_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EndUpdate_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_HandleAllocated_1: boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsDefault_1: boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsEqual_1(PSA1: TFont): boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetDefault_1;
+    {$ENDIF}
+    procedure PS_Handle_R(var T: HFont);
+    procedure PS_Handle_W(const T: HFont);
+    procedure PS_PixelsPerInch_R(var T: Integer);
+    procedure PS_PixelsPerInch_W(const T: Integer);
+    {$IFNDEF FPC}
+    procedure PS_Charset_R(var T: Graphics.TFontCharset);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Charset_W(const T: Graphics.TFontCharset);
+    {$ENDIF}
+    procedure PS_Color_R(var T: Graphics.TColor);
+    procedure PS_Color_W(const T: Graphics.TColor);
+    procedure PS_Height_R(var T: Integer);
+    procedure PS_Height_W(const T: Integer);
+    {$IFNDEF FPC}
+    procedure PS_Name_R(var T: Graphics.TFontName);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Name_W(const T: Graphics.TFontName);
+    {$ENDIF}
+    procedure PS_Pitch_R(var T: Graphics.TFontPitch);
+    procedure PS_Pitch_W(const T: Graphics.TFontPitch);
+    procedure PS_Size_R(var T: Integer);
+    procedure PS_Size_W(const T: Integer);
+    procedure PS_Style_R(var T: Graphics.TFontStyles);
+    procedure PS_Style_W(const T: Graphics.TFontStyles);
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_Orientation_R(var T: Integer);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_Orientation_W(const T: Integer);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_Quality_R(var T: Graphics.TFontQuality);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_Quality_W(const T: Graphics.TFontQuality);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_IsDPIRelated_R(var T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_IsDPIRelated_W(const T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_IsScreenFont_R(var T: Boolean);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_IsScreenFont_W(const T: Boolean);
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_IsMonoSpace_R(var T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CharSet_R(var T: TFontCharSet);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CharSet_W(const T: TFontCharSet);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Name_R(var T: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Name_W(const T: string);
+    {$ENDIF}
+  end;
+
+  TPen_PS = class(TPen)
+  public
+    {$IFNDEF FPC}
+    constructor PS_Create_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetPattern_1: Graphics.TPenPattern;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetPattern_1(PSA1: Graphics.TPenPattern);
+    {$ENDIF}
+    procedure PS_Handle_R(var T: HPen);
+    procedure PS_Handle_W(const T: HPen);
+    procedure PS_Color_R(var T: Graphics.TColor);
+    procedure PS_Color_W(const T: Graphics.TColor);
+    {$IFNDEF FPC}
+    procedure PS_Mode_R(var T: TPenMode);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Mode_W(const T: TPenMode);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Style_R(var T: TPenStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Style_W(const T: TPenStyle);
+    {$ENDIF}
+    procedure PS_Width_R(var T: Integer);
+    procedure PS_Width_W(const T: Integer);
+    {$IFDEF FPC}
+    procedure PS_Cosmetic_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Cosmetic_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EndCap_R(var T: TFPPenEndCap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EndCap_W(const T: TFPPenEndCap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_JoinStyle_R(var T: TFPPenJoinStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_JoinStyle_W(const T: TFPPenJoinStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Mode_R(var T: TFPPenMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Mode_W(const T: TFPPenMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Style_R(var T: TFPPenStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Style_W(const T: TFPPenStyle);
+    {$ENDIF}
+  end;
+
+  TBrush_PS = class(TBrush)
+  public
+    {$IFNDEF FPC}
+    constructor PS_Create_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_EqualsBrush_1(PSA1: TBrush): boolean;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Bitmap_R(var T: Graphics.TBitmap);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Bitmap_W(const T: Graphics.TBitmap);
+    {$ENDIF}
+    procedure PS_Handle_R(var T: HBrush);
+    procedure PS_Handle_W(const T: HBrush);
+    procedure PS_Color_R(var T: Graphics.TColor);
+    procedure PS_Color_W(const T: Graphics.TColor);
+    {$IFNDEF FPC}
+    procedure PS_Style_R(var T: TBrushStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Style_W(const T: TBrushStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Bitmap_R(var T: TCustomBitmap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Bitmap_W(const T: TCustomBitmap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Style_R(var T: TFPBrushStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Style_W(const T: TFPBrushStyle);
+    {$ENDIF}
+  end;
 
 {$IFNDEF FPC}
   TMetafileCanvas_PS = class(TMetafileCanvas)
@@ -1029,10 +1400,10 @@ type
 {$IFDEF FPC}
   TCustomBitmap_PS = class(TCustomBitmap)
   public
-    function PS_ReleaseHandle_1: HBITMAP;
+    function PS_ReleaseHandle_1: LCLType.HBITMAP;
     procedure PS_SetSize_1(PSA1: integer; PSA2: integer);
-    procedure PS_Handle_R(var T: HBITMAP);
-    procedure PS_Handle_W(const T: HBITMAP);
+    procedure PS_Handle_R(var T: LCLType.HBITMAP);
+    procedure PS_Handle_W(const T: LCLType.HBITMAP);
     procedure PS_HandleType_R(var T: TBitmapHandleType);
     procedure PS_HandleType_W(const T: TBitmapHandleType);
     procedure PS_Monochrome_R(var T: Boolean);
@@ -1079,7 +1450,7 @@ type
     procedure PS_SetSize_1(PSA1: integer; PSA2: integer);
     procedure PS_LoadFromResourceHandle_1(PSA1: WSReferences.TLCLHandle; PSA2: TFPResourceHandle);
     procedure PS_Sort_1;
-    function PS_GetBestIndexForSize_1(PSA1: TSize): Integer;
+    function PS_GetBestIndexForSize_1(PSA1: Types.TSize): Integer;
     procedure PS_Current_R(var T: Integer);
     procedure PS_Current_W(const T: Integer);
     procedure PS_Count_R(var T: Integer);
@@ -1090,8 +1461,15 @@ type
 {$IFDEF FPC}
   TCursorImageImage_PS = class(TCursorImageImage)
   public
-    procedure PS_HotSpot_R(var T: Types.TPoint);
-    procedure PS_HotSpot_W(const T: Types.TPoint);
+    procedure PS_HotSpot_R(var T: Classes.TPoint);
+    procedure PS_HotSpot_W(const T: Classes.TPoint);
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TBlockResourceCache_PS = class(TBlockResourceCache)
+  public
   end;
 
 {$ENDIF}
@@ -1103,10 +1481,10 @@ type
     {$ENDIF}
     function PS_ReleaseHandle_1: HICON;
     {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-    procedure PS_LoadFromResourceName_1(PSA1: System.THandle; const PSA2: string);
+    procedure PS_LoadFromResourceName_1(PSA1: Windows.THandle; const PSA2: string);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-    procedure PS_LoadFromResourceID_1(PSA1: System.THandle; PSA2: Integer);
+    procedure PS_LoadFromResourceID_1(PSA1: Windows.THandle; PSA2: Integer);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_AssignTo_1(PSA1: TPersistent);
@@ -1120,6 +1498,14 @@ type
     procedure PS_IconImage_R(var T: TIconImage);
     {$IFEND}
   end;
+
+{$IFDEF FPC}
+  TBrushHandleCache_PS = class(TBrushHandleCache)
+  public
+    constructor PS_Create_1;
+  end;
+
+{$ENDIF}
 
 {$IFDEF FPC}
   TFPImageBitmap_PS = class(TFPImageBitmap)
@@ -1181,12 +1567,12 @@ type
 {$IFDEF FPC}
   TCursorImage_PS = class(TCursorImage)
   public
-    function PS_ReleaseHandle_1: HCURSOR;
+    function PS_ReleaseHandle_1: LCLType.HCURSOR;
     procedure PS_SetCenterHotSpot_1;
-    procedure PS_HotSpot_R(var T: Types.TPoint);
-    procedure PS_HotSpot_W(const T: Types.TPoint);
-    procedure PS_Handle_R(var T: HCURSOR);
-    procedure PS_Handle_W(const T: HCURSOR);
+    procedure PS_HotSpot_R(var T: Classes.TPoint);
+    procedure PS_HotSpot_W(const T: Classes.TPoint);
+    procedure PS_Handle_R(var T: LCLType.HCURSOR);
+    procedure PS_Handle_W(const T: LCLType.HCURSOR);
   end;
 
 {$ENDIF}
@@ -1224,10 +1610,10 @@ type
     function PS_HandleAllocated_1: Boolean;
     {$ENDIF}
     {$IFNDEF FPC}
-    procedure PS_LoadFromResourceName_1(PSA1: System.THandle; const PSA2: string);
+    procedure PS_LoadFromResourceName_1(PSA1: Windows.THandle; const PSA2: string);
     {$ENDIF}
     {$IFNDEF FPC}
-    procedure PS_LoadFromResourceID_1(PSA1: System.THandle; PSA2: Integer);
+    procedure PS_LoadFromResourceID_1(PSA1: Windows.THandle; PSA2: Integer);
     {$ENDIF}
     {$IFNDEF FPC}
     procedure PS_Mask_1(PSA1: Graphics.TColor);
@@ -1398,6 +1784,41 @@ type
 
 {$ENDIF}
 
+{$IFDEF FPC}
+  TLResource_PS = class(TLResource)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TFPCustomImage_PS = class(TFPCustomImage)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TLazIntfImage_PS = class(TLazIntfImage)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TAVLTree_PS = class(TAVLTree)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TResourceCacheItem_PS = class(TResourceCacheItem)
+  public
+  end;
+
+{$ENDIF}
+
 constructor TGraphic_PS.PS_Create_1;
 begin
   Create;
@@ -1424,14 +1845,14 @@ begin
 end;
 
 {$IFNDEF FPC}
-procedure TGraphic_PS.PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: System.THandle; PSA3: HPALETTE);
+procedure TGraphic_PS.PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: Windows.THandle; PSA3: HPALETTE);
 begin
   LoadFromClipboardFormat(PSA1, PSA2, PSA3);
 end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-procedure TGraphic_PS.PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: System.THandle; var PSA3: HPALETTE);
+procedure TGraphic_PS.PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: Windows.THandle; var PSA3: HPALETTE);
 begin
   SaveToClipboardFormat(PSA1, PSA2, PSA3);
 end;
@@ -1749,14 +2170,14 @@ end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-procedure TPicture_PS.PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: System.THandle; PSA3: HPALETTE);
+procedure TPicture_PS.PS_LoadFromClipboardFormat_1(PSA1: Word; PSA2: Windows.THandle; PSA3: HPALETTE);
 begin
   LoadFromClipboardFormat(PSA1, PSA2, PSA3);
 end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-procedure TPicture_PS.PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: System.THandle; var PSA3: HPALETTE);
+procedure TPicture_PS.PS_SaveToClipboardFormat_1(var PSA1: Word; var PSA2: Windows.THandle; var PSA3: HPALETTE);
 begin
   SaveToClipboardFormat(PSA1, PSA2, PSA3);
 end;
@@ -2343,6 +2764,18 @@ end;
 {$IFDEF FPC}
 {$ENDIF}
 
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
 {$IFNDEF FPC}
 procedure TMetafile_PS.PS_Clear_1;
 begin
@@ -2421,288 +2854,6 @@ end;
 
 {$ENDIF}
 
-{$IFNDEF FPC}
-constructor TFont_PS.PS_Create_1;
-begin
-  Create;
-end;
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TFont_PS.PS_ChangeScale_1(PSA1: Integer; PSA2: Integer; PSA3: Boolean);
-begin
-  ChangeScale(PSA1, PSA2, PSA3);
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TFont_PS.PS_ChangeScale_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Boolean);
-begin
-  ChangeScale(PSA1, PSA2, PSA3, PSA4);
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TFont_PS.PS_ScaleForDPI_1(const PSA1: Integer);
-begin
-  ScaleForDPI(PSA1);
-end;
-{$IFEND}
-
-procedure TFont_PS.PS_Handle_R(var T: HFont);
-begin
-  T := Handle;
-end;
-
-procedure TFont_PS.PS_Handle_W(const T: HFont);
-begin
-  Handle := T;
-end;
-
-procedure TFont_PS.PS_PixelsPerInch_R(var T: Integer);
-begin
-  T := PixelsPerInch;
-end;
-
-procedure TFont_PS.PS_PixelsPerInch_W(const T: Integer);
-begin
-  PixelsPerInch := T;
-end;
-
-procedure TFont_PS.PS_Charset_R(var T: Graphics.TFontCharset);
-begin
-  T := Charset;
-end;
-
-procedure TFont_PS.PS_Charset_W(const T: Graphics.TFontCharset);
-begin
-  Charset := T;
-end;
-
-procedure TFont_PS.PS_Color_R(var T: Graphics.TColor);
-begin
-  T := Color;
-end;
-
-procedure TFont_PS.PS_Color_W(const T: Graphics.TColor);
-begin
-  Color := T;
-end;
-
-procedure TFont_PS.PS_Height_R(var T: Integer);
-begin
-  T := Height;
-end;
-
-procedure TFont_PS.PS_Height_W(const T: Integer);
-begin
-  Height := T;
-end;
-
-procedure TFont_PS.PS_Name_R(var T: Graphics.TFontName);
-begin
-  T := Name;
-end;
-
-procedure TFont_PS.PS_Name_W(const T: Graphics.TFontName);
-begin
-  Name := T;
-end;
-
-procedure TFont_PS.PS_Pitch_R(var T: Graphics.TFontPitch);
-begin
-  T := Pitch;
-end;
-
-procedure TFont_PS.PS_Pitch_W(const T: Graphics.TFontPitch);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Pitch := T;
-end;
-
-procedure TFont_PS.PS_Size_R(var T: Integer);
-begin
-  T := Size;
-end;
-
-procedure TFont_PS.PS_Size_W(const T: Integer);
-begin
-  Size := T;
-end;
-
-procedure TFont_PS.PS_Style_R(var T: Graphics.TFontStyles);
-begin
-  T := Style;
-end;
-
-procedure TFont_PS.PS_Style_W(const T: Graphics.TFontStyles);
-begin
-  Style := T;
-end;
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TFont_PS.PS_Orientation_R(var T: Integer);
-begin
-  T := Orientation;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-procedure TFont_PS.PS_Orientation_W(const T: Integer);
-begin
-  Orientation := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
-procedure TFont_PS.PS_Quality_R(var T: Graphics.TFontQuality);
-begin
-  T := Quality;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
-procedure TFont_PS.PS_Quality_W(const T: Graphics.TFontQuality);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Quality := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TFont_PS.PS_IsDPIRelated_R(var T: Boolean);
-begin
-  T := IsDPIRelated;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TFont_PS.PS_IsDPIRelated_W(const T: Boolean);
-begin
-  IsDPIRelated := T;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TFont_PS.PS_IsScreenFont_R(var T: Boolean);
-begin
-  T := IsScreenFont;
-end;
-{$IFEND}
-
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
-procedure TFont_PS.PS_IsScreenFont_W(const T: Boolean);
-begin
-  IsScreenFont := T;
-end;
-{$IFEND}
-
-{$ENDIF}
-
-{$IFNDEF FPC}
-constructor TPen_PS.PS_Create_1;
-begin
-  Create;
-end;
-
-procedure TPen_PS.PS_Handle_R(var T: HPen);
-begin
-  T := Handle;
-end;
-
-procedure TPen_PS.PS_Handle_W(const T: HPen);
-begin
-  Handle := T;
-end;
-
-procedure TPen_PS.PS_Color_R(var T: Graphics.TColor);
-begin
-  T := Color;
-end;
-
-procedure TPen_PS.PS_Color_W(const T: Graphics.TColor);
-begin
-  Color := T;
-end;
-
-procedure TPen_PS.PS_Mode_R(var T: TPenMode);
-begin
-  T := Mode;
-end;
-
-procedure TPen_PS.PS_Mode_W(const T: TPenMode);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Mode := T;
-end;
-
-procedure TPen_PS.PS_Style_R(var T: TPenStyle);
-begin
-  T := Style;
-end;
-
-procedure TPen_PS.PS_Style_W(const T: TPenStyle);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Style := T;
-end;
-
-procedure TPen_PS.PS_Width_R(var T: Integer);
-begin
-  T := Width;
-end;
-
-procedure TPen_PS.PS_Width_W(const T: Integer);
-begin
-  Width := T;
-end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
-constructor TBrush_PS.PS_Create_1;
-begin
-  Create;
-end;
-
-procedure TBrush_PS.PS_Bitmap_R(var T: Graphics.TBitmap);
-begin
-  T := Bitmap;
-end;
-
-procedure TBrush_PS.PS_Bitmap_W(const T: Graphics.TBitmap);
-begin
-  Bitmap := T;
-end;
-
-procedure TBrush_PS.PS_Handle_R(var T: HBrush);
-begin
-  T := Handle;
-end;
-
-procedure TBrush_PS.PS_Handle_W(const T: HBrush);
-begin
-  Handle := T;
-end;
-
-procedure TBrush_PS.PS_Color_R(var T: Graphics.TColor);
-begin
-  T := Color;
-end;
-
-procedure TBrush_PS.PS_Color_W(const T: Graphics.TColor);
-begin
-  Color := T;
-end;
-
-procedure TBrush_PS.PS_Style_R(var T: TBrushStyle);
-begin
-  T := Style;
-end;
-
-procedure TBrush_PS.PS_Style_W(const T: TBrushStyle);
-begin
-  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Style := T;
-end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
 constructor TCanvas_PS.PS_Create_1;
 begin
   Create;
@@ -2715,7 +2866,7 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_BrushCopy_1(const PSA1: TRect; PSA2: Graphics.TBitmap; const PSA3: TRect; PSA4: TColor);
 begin
   BrushCopy(PSA1, PSA2, PSA3, PSA4);
@@ -2788,7 +2939,7 @@ begin
   Result := HandleAllocated;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_LineTo_1(PSA1: Integer; PSA2: Integer);
 begin
   LineTo(PSA1, PSA2);
@@ -2802,7 +2953,7 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_MoveTo_1(PSA1: Integer; PSA2: Integer);
 begin
   MoveTo(PSA1, PSA2);
@@ -2830,14 +2981,14 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_PolyBezier_1(const PSA1: array of TPoint);
 begin
   PolyBezier(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_PolyBezierTo_1(const PSA1: array of TPoint);
 begin
   PolyBezierTo(PSA1);
@@ -2900,7 +3051,7 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_TextRect_1(PSA1: TRect; PSA2: Integer; PSA3: Integer; const PSA4: string);
 begin
   TextRect(PSA1, PSA2, PSA3, PSA4);
@@ -2928,7 +3079,7 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_Draw_2(PSA1: Integer; PSA2: Integer; PSA3: TGraphic; PSA4: Byte);
 begin
   Draw(PSA1, PSA2, PSA3, PSA4);
@@ -2942,14 +3093,189 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_TextRect_2(var PSA1: TRect; var PSA2: string; PSA3: TTextFormat);
 begin
   TextRect(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Changing_1;
+begin
+  Changing;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Changed_1;
+begin
+  Changed;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_SaveHandleState_1;
+begin
+  SaveHandleState;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_RestoreHandleState_1;
+begin
+  RestoreHandleState;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Arc_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer);
+begin
+  Arc(PSA1, PSA2, PSA3, PSA4, PSA5, PSA6);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_ArcTo_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer; PSA7: Integer; PSA8: Integer);
+begin
+  ArcTo(PSA1, PSA2, PSA3, PSA4, PSA5, PSA6, PSA7, PSA8);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_AngleArc_1(PSA1: Integer; PSA2: Integer; PSA3: Longword; PSA4: Single; PSA5: Single);
+begin
+  AngleArc(PSA1, PSA2, PSA3, PSA4, PSA5);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_BrushCopy_2(PSA1: Classes.TRect; PSA2: Graphics.TBitmap; PSA3: Classes.TRect; PSA4: TColor);
+begin
+  BrushCopy(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Chord_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer);
+begin
+  Chord(PSA1, PSA2, PSA3, PSA4, PSA5, PSA6);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_FillRect_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+begin
+  FillRect(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Frame3d_1(var PSA1: Classes.TRect; const PSA2: integer; const PSA3: TGraphicsBevelCut);
+begin
+  PS_CheckRange(PS_Ord(@PSA3, SizeOf(PSA3)), Ord(Low(PSA3)), Ord(High(PSA3))); Frame3d(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Frame3D_2(var PSA1: Classes.TRect; PSA2: TColor; PSA3: TColor; const PSA4: integer);
+begin
+  Frame3D(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Frame_1(const PSA1: Classes.TRect);
+begin
+  Frame(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Frame_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+begin
+  Frame(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_FrameRect_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+begin
+  FrameRect(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCanvas_PS.PS_GetTextMetrics_1(out PSA1: TLCLTextMetric): boolean;
+begin
+  Result := GetTextMetrics(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_GradientFill_1(PSA1: Classes.TRect; PSA2: TColor; PSA3: TColor; PSA4: TGradientDirection);
+begin
+  PS_CheckRange(PS_Ord(@PSA4, SizeOf(PSA4)), Ord(Low(PSA4)), Ord(High(PSA4))); GradientFill(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_RadialPie_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer; PSA5: Integer; PSA6: Integer);
+begin
+  RadialPie(PSA1, PSA2, PSA3, PSA4, PSA5, PSA6);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_PolyBezier_2(const PSA1: array of TPoint; PSA2: boolean; PSA3: boolean);
+begin
+  PolyBezier(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Polygon_2(const PSA1: array of TPoint; PSA2: Boolean; PSA3: Integer; PSA4: Integer);
+begin
+  Polygon(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Polyline_2(const PSA1: array of TPoint; PSA2: Integer; PSA3: Integer);
+begin
+  Polyline(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_TextRect_3(const PSA1: Classes.TRect; PSA2: integer; PSA3: integer; const PSA4: string);
+begin
+  TextRect(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_TextRect_4(PSA1: Classes.TRect; PSA2: integer; PSA3: integer; const PSA4: string; const PSA5: TTextStyle);
+begin
+  TextRect(PSA1, PSA2, PSA3, PSA4, PSA5);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCanvas_PS.PS_TextFitInfo_1(const PSA1: string; PSA2: Integer): Integer;
+begin
+  Result := TextFitInfo(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TCanvas_PS.PS_GetUpdatedHandle_1(PSA1: TCanvasState): LCLType.HDC;
+begin
+  Result := GetUpdatedHandle(PSA1);
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_ClipRect_R(var T: TRect);
 begin
   T := ClipRect;
@@ -2966,28 +3292,28 @@ begin
   Handle := T;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_LockCount_R(var T: Integer);
 begin
   T := LockCount;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_CanvasOrientation_R(var T: TCanvasOrientation);
 begin
   T := CanvasOrientation;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_PenPos_R(var T: TPoint);
 begin
   T := PenPos;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_PenPos_W(const T: TPoint);
 begin
   PenPos := T;
@@ -3008,14 +3334,14 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_TextFlags_R(var T: Longint);
 begin
   T := TextFlags;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 procedure TCanvas_PS.PS_TextFlags_W(const T: Longint);
 begin
   TextFlags := T;
@@ -3090,6 +3416,74 @@ begin
   Pen := T;
 end;
 
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_TextStyle_R(var T: TTextStyle);
+begin
+  T := TextStyle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_TextStyle_W(const T: TTextStyle);
+begin
+  TextStyle := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_AntialiasingMode_R(var T: TAntialiasingMode);
+begin
+  T := AntialiasingMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_AntialiasingMode_W(const T: TAntialiasingMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); AntialiasingMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_AutoRedraw_R(var T: Boolean);
+begin
+  T := AutoRedraw;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_AutoRedraw_W(const T: Boolean);
+begin
+  AutoRedraw := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Height_R(var T: integer);
+begin
+  T := Height;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Region_R(var T: TRegion);
+begin
+  T := Region;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Region_W(const T: TRegion);
+begin
+  Region := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCanvas_PS.PS_Width_R(var T: integer);
+begin
+  T := Width;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -3106,35 +3500,35 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
-constructor TIconImage_PS.PS_Create_2(const PSA1: TIconInfo);
+constructor TIconImage_PS.PS_Create_2(const PSA1: LCLType.TIconInfo);
 begin
   Create(PSA1);
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-function TIconImage_PS.PS_ReleaseHandle_1: HBITMAP;
+function TIconImage_PS.PS_ReleaseHandle_1: LCLType.HBITMAP;
 begin
   Result := ReleaseHandle;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-function TIconImage_PS.PS_ReleaseMaskHandle_1: HBITMAP;
+function TIconImage_PS.PS_ReleaseMaskHandle_1: LCLType.HBITMAP;
 begin
   Result := ReleaseMaskHandle;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-function TIconImage_PS.PS_ReleasePalette_1: HPALETTE;
+function TIconImage_PS.PS_ReleasePalette_1: LCLType.HPALETTE;
 begin
   Result := ReleasePalette;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-function TIconImage_PS.PS_UpdateHandles_1(PSA1: HBITMAP; PSA2: HBITMAP): Boolean;
+function TIconImage_PS.PS_UpdateHandles_1(PSA1: LCLType.HBITMAP; PSA2: LCLType.HBITMAP): Boolean;
 begin
   Result := UpdateHandles(PSA1, PSA2);
 end;
@@ -3162,21 +3556,21 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
-procedure TIconImage_PS.PS_Handle_R(var T: HBITMAP);
+procedure TIconImage_PS.PS_Handle_R(var T: LCLType.HBITMAP);
 begin
   T := Handle;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-procedure TIconImage_PS.PS_MaskHandle_R(var T: HBITMAP);
+procedure TIconImage_PS.PS_MaskHandle_R(var T: LCLType.HBITMAP);
 begin
   T := MaskHandle;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-procedure TIconImage_PS.PS_Palette_R(var T: HPALETTE);
+procedure TIconImage_PS.PS_Palette_R(var T: LCLType.HPALETTE);
 begin
   T := Palette;
 end;
@@ -3191,7 +3585,7 @@ end;
 {$IFEND}
 
 {$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TWICImage_PS.PS_LoadFromResourceName_1(PSA1: System.THandle; const PSA2: string);
+procedure TWICImage_PS.PS_LoadFromResourceName_1(PSA1: Windows.THandle; const PSA2: string);
 begin
   LoadFromResourceName(PSA1, PSA2);
 end;
@@ -3312,12 +3706,12 @@ begin
   Result := PaletteAllocated;
 end;
 
-procedure TRasterImage_PS.PS_LoadFromBitmapHandles_1(PSA1: HBitmap; PSA2: HBitmap);
+procedure TRasterImage_PS.PS_LoadFromBitmapHandles_1(PSA1: LCLType.HBitmap; PSA2: LCLType.HBitmap);
 begin
   LoadFromBitmapHandles(PSA1, PSA2);
 end;
 
-procedure TRasterImage_PS.PS_LoadFromDevice_1(PSA1: HDC);
+procedure TRasterImage_PS.PS_LoadFromDevice_1(PSA1: LCLType.HDC);
 begin
   LoadFromDevice(PSA1);
 end;
@@ -3325,6 +3719,11 @@ end;
 procedure TRasterImage_PS.PS_LoadFromStream_1(PSA1: TStream; PSA2: Cardinal);
 begin
   LoadFromStream(PSA1, PSA2);
+end;
+
+procedure TRasterImage_PS.PS_LoadFromIntfImage_1(PSA1: TLazIntfImage);
+begin
+  LoadFromIntfImage(PSA1);
 end;
 
 procedure TRasterImage_PS.PS_GetSize_1(out PSA1: Integer; out PSA2: Integer);
@@ -3337,24 +3736,29 @@ begin
   Mask(PSA1);
 end;
 
-procedure TRasterImage_PS.PS_SetHandles_1(PSA1: HBITMAP; PSA2: HBITMAP);
+procedure TRasterImage_PS.PS_SetHandles_1(PSA1: LCLType.HBITMAP; PSA2: LCLType.HBITMAP);
 begin
   SetHandles(PSA1, PSA2);
 end;
 
-function TRasterImage_PS.PS_ReleaseBitmapHandle_1: HBITMAP;
+function TRasterImage_PS.PS_ReleaseBitmapHandle_1: LCLType.HBITMAP;
 begin
   Result := ReleaseBitmapHandle;
 end;
 
-function TRasterImage_PS.PS_ReleaseMaskHandle_1: HBITMAP;
+function TRasterImage_PS.PS_ReleaseMaskHandle_1: LCLType.HBITMAP;
 begin
   Result := ReleaseMaskHandle;
 end;
 
-function TRasterImage_PS.PS_ReleasePalette_1: HPALETTE;
+function TRasterImage_PS.PS_ReleasePalette_1: LCLType.HPALETTE;
 begin
   Result := ReleasePalette;
+end;
+
+function TRasterImage_PS.PS_CreateIntfImage_1: TLazIntfImage;
+begin
+  Result := CreateIntfImage;
 end;
 
 function TRasterImage_PS.PS_HandleAllocated_1: boolean;
@@ -3362,12 +3766,17 @@ begin
   Result := HandleAllocated;
 end;
 
-procedure TRasterImage_PS.PS_BitmapHandle_R(var T: HBITMAP);
+procedure TRasterImage_PS.PS_Canvas_R(var T: TCanvas);
+begin
+  T := Canvas;
+end;
+
+procedure TRasterImage_PS.PS_BitmapHandle_R(var T: LCLType.HBITMAP);
 begin
   T := BitmapHandle;
 end;
 
-procedure TRasterImage_PS.PS_BitmapHandle_W(const T: HBITMAP);
+procedure TRasterImage_PS.PS_BitmapHandle_W(const T: LCLType.HBITMAP);
 begin
   BitmapHandle := T;
 end;
@@ -3382,12 +3791,12 @@ begin
   Masked := T;
 end;
 
-procedure TRasterImage_PS.PS_MaskHandle_R(var T: HBITMAP);
+procedure TRasterImage_PS.PS_MaskHandle_R(var T: LCLType.HBITMAP);
 begin
   T := MaskHandle;
 end;
 
-procedure TRasterImage_PS.PS_MaskHandle_W(const T: HBITMAP);
+procedure TRasterImage_PS.PS_MaskHandle_W(const T: LCLType.HBITMAP);
 begin
   MaskHandle := T;
 end;
@@ -3430,6 +3839,62 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+constructor TFontHandleCache_PS.PS_Create_1;
+begin
+  Create;
+end;
+
+function TFontHandleCache_PS.PS_CompareDescriptors_1(PSA1: TAvlTree; PSA2: Pointer; PSA3: Pointer): integer;
+begin
+  Result := CompareDescriptors(PSA1, PSA2, PSA3);
+end;
+
+function TFontHandleCache_PS.PS_FindFont_1(PSA1: WSReferences.TLCLHandle): TResourceCacheItem;
+begin
+  Result := FindFont(PSA1);
+end;
+
+{$IF not defined(FPC) or (defined(LINUX))}
+function TFontHandleCache_PS.PS_FindFontDesc_1(const PSA1: TLogFont; const PSA2: string): TFontHandleCacheDescriptor;
+begin
+  Result := FindFontDesc(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF not defined(FPC) or (defined(LINUX))}
+function TFontHandleCache_PS.PS_Add_1(PSA1: WSReferences.TLCLHandle; const PSA2: TLogFont; const PSA3: string): TFontHandleCacheDescriptor;
+begin
+  Result := Add(PSA1, PSA2, PSA3);
+end;
+{$IFEND}
+
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+constructor TPenHandleCache_PS.PS_Create_1;
+begin
+  Create;
+end;
+
+function TPenHandleCache_PS.PS_CompareDescriptors_1(PSA1: TAvlTree; PSA2: Pointer; PSA3: Pointer): integer;
+begin
+  Result := CompareDescriptors(PSA1, PSA2, PSA3);
+end;
+
+function TPenHandleCache_PS.PS_FindPen_1(PSA1: WSReferences.TLCLHandle): TResourceCacheItem;
+begin
+  Result := FindPen(PSA1);
+end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
 constructor TRegion_PS.PS_Create_1;
 begin
   Create;
@@ -3440,22 +3905,22 @@ begin
   AddRectangle(PSA1, PSA2, PSA3, PSA4);
 end;
 
-procedure TRegion_PS.PS_ClipRect_R(var T: Types.TRect);
+procedure TRegion_PS.PS_ClipRect_R(var T: Classes.TRect);
 begin
   T := ClipRect;
 end;
 
-procedure TRegion_PS.PS_ClipRect_W(const T: Types.TRect);
+procedure TRegion_PS.PS_ClipRect_W(const T: Classes.TRect);
 begin
   ClipRect := T;
 end;
 
-procedure TRegion_PS.PS_Handle_R(var T: HRGN);
+procedure TRegion_PS.PS_Handle_R(var T: LCLType.HRGN);
 begin
   T := Handle;
 end;
 
-procedure TRegion_PS.PS_Handle_W(const T: HRGN);
+procedure TRegion_PS.PS_Handle_W(const T: LCLType.HRGN);
 begin
   Handle := T;
 end;
@@ -3473,6 +3938,16 @@ begin
   CreateDefaultHandle(PSA1, PSA2, PSA3);
 end;
 
+procedure TSharedRasterImage_PS.PS_BitmapCanvas_R(var T: TCanvas);
+begin
+  T := BitmapCanvas;
+end;
+
+procedure TSharedRasterImage_PS.PS_BitmapCanvas_W(const T: TCanvas);
+begin
+  BitmapCanvas := T;
+end;
+
 procedure TSharedRasterImage_PS.PS_SaveStream_R(var T: TMemoryStream);
 begin
   T := SaveStream;
@@ -3483,6 +3958,523 @@ begin
   SaveStream := T;
 end;
 
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFNDEF FPC}
+constructor TFont_PS.PS_Create_1;
+begin
+  Create;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TFont_PS.PS_ChangeScale_1(PSA1: Integer; PSA2: Integer; PSA3: Boolean);
+begin
+  ChangeScale(PSA1, PSA2, PSA3);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TFont_PS.PS_ChangeScale_2(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Boolean);
+begin
+  ChangeScale(PSA1, PSA2, PSA3, PSA4);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TFont_PS.PS_ScaleForDPI_1(const PSA1: Integer);
+begin
+  ScaleForDPI(PSA1);
+end;
+{$IFEND}
+
+{$IF (defined(FPC) and (defined(LINUX)))}
+procedure TFont_PS.PS_Assign_1(const PSA1: TLogFont);
+begin
+  Assign(PSA1);
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_BeginUpdate_1;
+begin
+  BeginUpdate;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_EndUpdate_1;
+begin
+  EndUpdate;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TFont_PS.PS_HandleAllocated_1: boolean;
+begin
+  Result := HandleAllocated;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TFont_PS.PS_IsDefault_1: boolean;
+begin
+  Result := IsDefault;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TFont_PS.PS_IsEqual_1(PSA1: TFont): boolean;
+begin
+  Result := IsEqual(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_SetDefault_1;
+begin
+  SetDefault;
+end;
+{$ENDIF}
+
+procedure TFont_PS.PS_Handle_R(var T: HFont);
+begin
+  T := Handle;
+end;
+
+procedure TFont_PS.PS_Handle_W(const T: HFont);
+begin
+  Handle := T;
+end;
+
+procedure TFont_PS.PS_PixelsPerInch_R(var T: Integer);
+begin
+  T := PixelsPerInch;
+end;
+
+procedure TFont_PS.PS_PixelsPerInch_W(const T: Integer);
+begin
+  PixelsPerInch := T;
+end;
+
+{$IFNDEF FPC}
+procedure TFont_PS.PS_Charset_R(var T: Graphics.TFontCharset);
+begin
+  T := Charset;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TFont_PS.PS_Charset_W(const T: Graphics.TFontCharset);
+begin
+  Charset := T;
+end;
+{$ENDIF}
+
+procedure TFont_PS.PS_Color_R(var T: Graphics.TColor);
+begin
+  T := Color;
+end;
+
+procedure TFont_PS.PS_Color_W(const T: Graphics.TColor);
+begin
+  Color := T;
+end;
+
+procedure TFont_PS.PS_Height_R(var T: Integer);
+begin
+  T := Height;
+end;
+
+procedure TFont_PS.PS_Height_W(const T: Integer);
+begin
+  Height := T;
+end;
+
+{$IFNDEF FPC}
+procedure TFont_PS.PS_Name_R(var T: Graphics.TFontName);
+begin
+  T := Name;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TFont_PS.PS_Name_W(const T: Graphics.TFontName);
+begin
+  Name := T;
+end;
+{$ENDIF}
+
+procedure TFont_PS.PS_Pitch_R(var T: Graphics.TFontPitch);
+begin
+  T := Pitch;
+end;
+
+procedure TFont_PS.PS_Pitch_W(const T: Graphics.TFontPitch);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Pitch := T;
+end;
+
+procedure TFont_PS.PS_Size_R(var T: Integer);
+begin
+  T := Size;
+end;
+
+procedure TFont_PS.PS_Size_W(const T: Integer);
+begin
+  Size := T;
+end;
+
+procedure TFont_PS.PS_Style_R(var T: Graphics.TFontStyles);
+begin
+  T := Style;
+end;
+
+procedure TFont_PS.PS_Style_W(const T: Graphics.TFontStyles);
+begin
+  Style := T;
+end;
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TFont_PS.PS_Orientation_R(var T: Integer);
+begin
+  T := Orientation;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TFont_PS.PS_Orientation_W(const T: Integer);
+begin
+  Orientation := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TFont_PS.PS_Quality_R(var T: Graphics.TFontQuality);
+begin
+  T := Quality;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TFont_PS.PS_Quality_W(const T: Graphics.TFontQuality);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Quality := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TFont_PS.PS_IsDPIRelated_R(var T: Boolean);
+begin
+  T := IsDPIRelated;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TFont_PS.PS_IsDPIRelated_W(const T: Boolean);
+begin
+  IsDPIRelated := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TFont_PS.PS_IsScreenFont_R(var T: Boolean);
+begin
+  T := IsScreenFont;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+procedure TFont_PS.PS_IsScreenFont_W(const T: Boolean);
+begin
+  IsScreenFont := T;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_IsMonoSpace_R(var T: boolean);
+begin
+  T := IsMonoSpace;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_CharSet_R(var T: TFontCharSet);
+begin
+  T := CharSet;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_CharSet_W(const T: TFontCharSet);
+begin
+  CharSet := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_Name_R(var T: string);
+begin
+  T := Name;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TFont_PS.PS_Name_W(const T: string);
+begin
+  Name := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+constructor TPen_PS.PS_Create_1;
+begin
+  Create;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TPen_PS.PS_GetPattern_1: Graphics.TPenPattern;
+begin
+  Result := GetPattern;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_SetPattern_1(PSA1: Graphics.TPenPattern);
+begin
+  SetPattern(PSA1);
+end;
+{$ENDIF}
+
+procedure TPen_PS.PS_Handle_R(var T: HPen);
+begin
+  T := Handle;
+end;
+
+procedure TPen_PS.PS_Handle_W(const T: HPen);
+begin
+  Handle := T;
+end;
+
+procedure TPen_PS.PS_Color_R(var T: Graphics.TColor);
+begin
+  T := Color;
+end;
+
+procedure TPen_PS.PS_Color_W(const T: Graphics.TColor);
+begin
+  Color := T;
+end;
+
+{$IFNDEF FPC}
+procedure TPen_PS.PS_Mode_R(var T: TPenMode);
+begin
+  T := Mode;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TPen_PS.PS_Mode_W(const T: TPenMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Mode := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TPen_PS.PS_Style_R(var T: TPenStyle);
+begin
+  T := Style;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TPen_PS.PS_Style_W(const T: TPenStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Style := T;
+end;
+{$ENDIF}
+
+procedure TPen_PS.PS_Width_R(var T: Integer);
+begin
+  T := Width;
+end;
+
+procedure TPen_PS.PS_Width_W(const T: Integer);
+begin
+  Width := T;
+end;
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_Cosmetic_R(var T: Boolean);
+begin
+  T := Cosmetic;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_Cosmetic_W(const T: Boolean);
+begin
+  Cosmetic := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_EndCap_R(var T: TFPPenEndCap);
+begin
+  T := EndCap;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_EndCap_W(const T: TFPPenEndCap);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); EndCap := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_JoinStyle_R(var T: TFPPenJoinStyle);
+begin
+  T := JoinStyle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_JoinStyle_W(const T: TFPPenJoinStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); JoinStyle := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_Mode_R(var T: TFPPenMode);
+begin
+  T := Mode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_Mode_W(const T: TFPPenMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Mode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_Style_R(var T: TFPPenStyle);
+begin
+  T := Style;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPen_PS.PS_Style_W(const T: TFPPenStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Style := T;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+constructor TBrush_PS.PS_Create_1;
+begin
+  Create;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TBrush_PS.PS_EqualsBrush_1(PSA1: TBrush): boolean;
+begin
+  Result := EqualsBrush(PSA1);
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TBrush_PS.PS_Bitmap_R(var T: Graphics.TBitmap);
+begin
+  T := Bitmap;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TBrush_PS.PS_Bitmap_W(const T: Graphics.TBitmap);
+begin
+  Bitmap := T;
+end;
+{$ENDIF}
+
+procedure TBrush_PS.PS_Handle_R(var T: HBrush);
+begin
+  T := Handle;
+end;
+
+procedure TBrush_PS.PS_Handle_W(const T: HBrush);
+begin
+  Handle := T;
+end;
+
+procedure TBrush_PS.PS_Color_R(var T: Graphics.TColor);
+begin
+  T := Color;
+end;
+
+procedure TBrush_PS.PS_Color_W(const T: Graphics.TColor);
+begin
+  Color := T;
+end;
+
+{$IFNDEF FPC}
+procedure TBrush_PS.PS_Style_R(var T: TBrushStyle);
+begin
+  T := Style;
+end;
+{$ENDIF}
+
+{$IFNDEF FPC}
+procedure TBrush_PS.PS_Style_W(const T: TBrushStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Style := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBrush_PS.PS_Bitmap_R(var T: TCustomBitmap);
+begin
+  T := Bitmap;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBrush_PS.PS_Bitmap_W(const T: TCustomBitmap);
+begin
+  Bitmap := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBrush_PS.PS_Style_R(var T: TFPBrushStyle);
+begin
+  T := Style;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBrush_PS.PS_Style_W(const T: TFPBrushStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Style := T;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -3502,7 +4494,7 @@ end;
 {$IFEND}
 
 {$IFDEF FPC}
-function TCustomBitmap_PS.PS_ReleaseHandle_1: HBITMAP;
+function TCustomBitmap_PS.PS_ReleaseHandle_1: LCLType.HBITMAP;
 begin
   Result := ReleaseHandle;
 end;
@@ -3512,12 +4504,12 @@ begin
   SetSize(PSA1, PSA2);
 end;
 
-procedure TCustomBitmap_PS.PS_Handle_R(var T: HBITMAP);
+procedure TCustomBitmap_PS.PS_Handle_R(var T: LCLType.HBITMAP);
 begin
   T := Handle;
 end;
 
-procedure TCustomBitmap_PS.PS_Handle_W(const T: HBITMAP);
+procedure TCustomBitmap_PS.PS_Handle_W(const T: LCLType.HBITMAP);
 begin
   Handle := T;
 end;
@@ -3656,7 +4648,7 @@ begin
   Sort;
 end;
 
-function TCustomIcon_PS.PS_GetBestIndexForSize_1(PSA1: TSize): Integer;
+function TCustomIcon_PS.PS_GetBestIndexForSize_1(PSA1: Types.TSize): Integer;
 begin
   Result := GetBestIndexForSize(PSA1);
 end;
@@ -3679,16 +4671,19 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
-procedure TCursorImageImage_PS.PS_HotSpot_R(var T: Types.TPoint);
+procedure TCursorImageImage_PS.PS_HotSpot_R(var T: Classes.TPoint);
 begin
   T := HotSpot;
 end;
 
-procedure TCursorImageImage_PS.PS_HotSpot_W(const T: Types.TPoint);
+procedure TCursorImageImage_PS.PS_HotSpot_W(const T: Classes.TPoint);
 begin
   HotSpot := T;
 end;
 
+{$ENDIF}
+
+{$IFDEF FPC}
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -3704,14 +4699,14 @@ begin
 end;
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-procedure TIcon_PS.PS_LoadFromResourceName_1(PSA1: System.THandle; const PSA2: string);
+procedure TIcon_PS.PS_LoadFromResourceName_1(PSA1: Windows.THandle; const PSA2: string);
 begin
   LoadFromResourceName(PSA1, PSA2);
 end;
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-procedure TIcon_PS.PS_LoadFromResourceID_1(PSA1: System.THandle; PSA2: Integer);
+procedure TIcon_PS.PS_LoadFromResourceID_1(PSA1: Windows.THandle; PSA2: Integer);
 begin
   LoadFromResourceID(PSA1, PSA2);
 end;
@@ -3749,6 +4744,14 @@ end;
 {$IFEND}
 
 {$IFDEF FPC}
+constructor TBrushHandleCache_PS.PS_Create_1;
+begin
+  Create;
+end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
 function TFPImageBitmap_PS.PS_IsFileExtensionSupported_1(const PSA1: string): boolean;
 begin
   Result := IsFileExtensionSupported(PSA1);
@@ -3778,7 +4781,7 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
-function TCursorImage_PS.PS_ReleaseHandle_1: HCURSOR;
+function TCursorImage_PS.PS_ReleaseHandle_1: LCLType.HCURSOR;
 begin
   Result := ReleaseHandle;
 end;
@@ -3788,22 +4791,22 @@ begin
   SetCenterHotSpot;
 end;
 
-procedure TCursorImage_PS.PS_HotSpot_R(var T: Types.TPoint);
+procedure TCursorImage_PS.PS_HotSpot_R(var T: Classes.TPoint);
 begin
   T := HotSpot;
 end;
 
-procedure TCursorImage_PS.PS_HotSpot_W(const T: Types.TPoint);
+procedure TCursorImage_PS.PS_HotSpot_W(const T: Classes.TPoint);
 begin
   HotSpot := T;
 end;
 
-procedure TCursorImage_PS.PS_Handle_R(var T: HCURSOR);
+procedure TCursorImage_PS.PS_Handle_R(var T: LCLType.HCURSOR);
 begin
   T := Handle;
 end;
 
-procedure TCursorImage_PS.PS_Handle_W(const T: HCURSOR);
+procedure TCursorImage_PS.PS_Handle_W(const T: LCLType.HCURSOR);
 begin
   Handle := T;
 end;
@@ -3841,14 +4844,14 @@ end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-procedure TBitmap_PS.PS_LoadFromResourceName_1(PSA1: System.THandle; const PSA2: string);
+procedure TBitmap_PS.PS_LoadFromResourceName_1(PSA1: Windows.THandle; const PSA2: string);
 begin
   LoadFromResourceName(PSA1, PSA2);
 end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-procedure TBitmap_PS.PS_LoadFromResourceID_1(PSA1: System.THandle; PSA2: Integer);
+procedure TBitmap_PS.PS_LoadFromResourceID_1(PSA1: Windows.THandle; PSA2: Integer);
 begin
   LoadFromResourceID(PSA1, PSA2);
 end;
@@ -4281,6 +5284,21 @@ end;
 
 {$ENDIF}
 
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
 procedure RIRegisterTGraphic(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TGraphic) do
@@ -4626,6 +5644,42 @@ begin
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure RIRegisterTFPCanvasHelper(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFPCanvasHelper) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomCanvas(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFPCustomCanvas) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTResourceCacheDescriptor(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TResourceCacheDescriptor) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTResourceCache(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TResourceCache) do
+  begin
+  end;
+end;
+{$ENDIF}
+
 {$IFNDEF FPC}
 procedure RIRegisterTMetafile(Cl: TPSRuntimeClassImporter);
 begin
@@ -4645,76 +5699,6 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
-procedure RIRegisterTFont(Cl: TPSRuntimeClassImporter);
-begin
-  with Cl.Add(TFont) do
-  begin
-    RegisterConstructor(@TFont_PS.PS_Create_1, 'CREATE');
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterMethod(@TFont_PS.PS_ChangeScale_1, 'CHANGESCALE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterMethod(@TFont_PS.PS_ChangeScale_2, 'CHANGESCALE$2');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterMethod(@TFont_PS.PS_ScaleForDPI_1, 'SCALEFORDPI');
-    {$IFEND}
-    RegisterPropertyHelper(@TFont_PS.PS_Handle_R, @TFont_PS.PS_Handle_W, 'HANDLE');
-    RegisterPropertyHelper(@TFont_PS.PS_PixelsPerInch_R, @TFont_PS.PS_PixelsPerInch_W, 'PIXELSPERINCH');
-    RegisterPropertyHelper(@TFont_PS.PS_Charset_R, @TFont_PS.PS_Charset_W, 'CHARSET');
-    RegisterPropertyHelper(@TFont_PS.PS_Color_R, @TFont_PS.PS_Color_W, 'COLOR');
-    RegisterPropertyHelper(@TFont_PS.PS_Height_R, @TFont_PS.PS_Height_W, 'HEIGHT');
-    RegisterPropertyHelper(@TFont_PS.PS_Name_R, @TFont_PS.PS_Name_W, 'NAME');
-    RegisterPropertyHelper(@TFont_PS.PS_Pitch_R, @TFont_PS.PS_Pitch_W, 'PITCH');
-    RegisterPropertyHelper(@TFont_PS.PS_Size_R, @TFont_PS.PS_Size_W, 'SIZE');
-    RegisterPropertyHelper(@TFont_PS.PS_Style_R, @TFont_PS.PS_Style_W, 'STYLE');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterPropertyHelper(@TFont_PS.PS_Orientation_R, @TFont_PS.PS_Orientation_W, 'ORIENTATION');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterPropertyHelper(@TFont_PS.PS_Quality_R, @TFont_PS.PS_Quality_W, 'QUALITY');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterPropertyHelper(@TFont_PS.PS_IsDPIRelated_R, @TFont_PS.PS_IsDPIRelated_W, 'ISDPIRELATED');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterPropertyHelper(@TFont_PS.PS_IsScreenFont_R, @TFont_PS.PS_IsScreenFont_W, 'ISSCREENFONT');
-    {$IFEND}
-  end;
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
-procedure RIRegisterTPen(Cl: TPSRuntimeClassImporter);
-begin
-  with Cl.Add(TPen) do
-  begin
-    RegisterConstructor(@TPen_PS.PS_Create_1, 'CREATE');
-    RegisterPropertyHelper(@TPen_PS.PS_Handle_R, @TPen_PS.PS_Handle_W, 'HANDLE');
-    RegisterPropertyHelper(@TPen_PS.PS_Color_R, @TPen_PS.PS_Color_W, 'COLOR');
-    RegisterPropertyHelper(@TPen_PS.PS_Mode_R, @TPen_PS.PS_Mode_W, 'MODE');
-    RegisterPropertyHelper(@TPen_PS.PS_Style_R, @TPen_PS.PS_Style_W, 'STYLE');
-    RegisterPropertyHelper(@TPen_PS.PS_Width_R, @TPen_PS.PS_Width_W, 'WIDTH');
-  end;
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
-procedure RIRegisterTBrush(Cl: TPSRuntimeClassImporter);
-begin
-  with Cl.Add(TBrush) do
-  begin
-    RegisterConstructor(@TBrush_PS.PS_Create_1, 'CREATE');
-    RegisterPropertyHelper(@TBrush_PS.PS_Bitmap_R, @TBrush_PS.PS_Bitmap_W, 'BITMAP');
-    RegisterPropertyHelper(@TBrush_PS.PS_Handle_R, @TBrush_PS.PS_Handle_W, 'HANDLE');
-    RegisterPropertyHelper(@TBrush_PS.PS_Color_R, @TBrush_PS.PS_Color_W, 'COLOR');
-    RegisterPropertyHelper(@TBrush_PS.PS_Style_R, @TBrush_PS.PS_Style_W, 'STYLE');
-  end;
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
 procedure RIRegisterTCanvas(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TCanvas) do
@@ -4723,7 +5707,7 @@ begin
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     RegisterMethod(@TCanvas_PS.PS_Arc_1, 'ARC');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_BrushCopy_1, 'BRUSHCOPY');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -4752,13 +5736,13 @@ begin
     RegisterMethod(@TCanvas_PS.PS_FrameRect_1, 'FRAMERECT');
     {$IFEND}
     RegisterMethod(@TCanvas_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_LineTo_1, 'LINETO');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     RegisterMethod(@TCanvas_PS.PS_Lock_1, 'LOCK');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_MoveTo_1, 'MOVETO');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -4770,10 +5754,10 @@ begin
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     RegisterMethod(@TCanvas_PS.PS_Polyline_1, 'POLYLINE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_PolyBezier_1, 'POLYBEZIER');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_PolyBezierTo_1, 'POLYBEZIERTO');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -4800,7 +5784,7 @@ begin
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     RegisterMethod(@TCanvas_PS.PS_TextOut_1, 'TEXTOUT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_TextRect_1, 'TEXTRECT');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -4812,32 +5796,107 @@ begin
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     RegisterMethod(@TCanvas_PS.PS_Unlock_1, 'UNLOCK');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_Draw_2, 'DRAW$2');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
     RegisterMethod(@TCanvas_PS.PS_RoundRect_2, 'ROUNDRECT$2');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
     RegisterMethod(@TCanvas_PS.PS_TextRect_2, 'TEXTRECT$2');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Changing_1, 'CHANGING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Changed_1, 'CHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_SaveHandleState_1, 'SAVEHANDLESTATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_RestoreHandleState_1, 'RESTOREHANDLESTATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Arc_2, 'ARC$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_ArcTo_1, 'ARCTO');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_AngleArc_1, 'ANGLEARC');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_BrushCopy_2, 'BRUSHCOPY$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Chord_2, 'CHORD$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_FillRect_2, 'FILLRECT$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Frame3d_1, 'FRAME3D');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Frame3D_2, 'FRAME3D$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Frame_1, 'FRAME');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Frame_2, 'FRAME$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_FrameRect_2, 'FRAMERECT$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_GetTextMetrics_1, 'GETTEXTMETRICS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_GradientFill_1, 'GRADIENTFILL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_RadialPie_1, 'RADIALPIE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_PolyBezier_2, 'POLYBEZIER$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Polygon_2, 'POLYGON$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_Polyline_2, 'POLYLINE$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_TextRect_3, 'TEXTRECT$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_TextRect_4, 'TEXTRECT$4');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_TextFitInfo_1, 'TEXTFITINFO');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCanvas_PS.PS_GetUpdatedHandle_1, 'GETUPDATEDHANDLE');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterPropertyHelper(@TCanvas_PS.PS_ClipRect_R, nil, 'CLIPRECT');
     {$IFEND}
     RegisterPropertyHelper(@TCanvas_PS.PS_Handle_R, @TCanvas_PS.PS_Handle_W, 'HANDLE');
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterPropertyHelper(@TCanvas_PS.PS_LockCount_R, nil, 'LOCKCOUNT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterPropertyHelper(@TCanvas_PS.PS_CanvasOrientation_R, nil, 'CANVASORIENTATION');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterPropertyHelper(@TCanvas_PS.PS_PenPos_R, @TCanvas_PS.PS_PenPos_W, 'PENPOS');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
     RegisterPropertyHelper(@TCanvas_PS.PS_Pixels_R, @TCanvas_PS.PS_Pixels_W, 'PIXELS');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     RegisterPropertyHelper(@TCanvas_PS.PS_TextFlags_R, @TCanvas_PS.PS_TextFlags_W, 'TEXTFLAGS');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -4850,9 +5909,26 @@ begin
     RegisterPropertyHelper(@TCanvas_PS.PS_CopyMode_R, @TCanvas_PS.PS_CopyMode_W, 'COPYMODE');
     RegisterPropertyHelper(@TCanvas_PS.PS_Font_R, @TCanvas_PS.PS_Font_W, 'FONT');
     RegisterPropertyHelper(@TCanvas_PS.PS_Pen_R, @TCanvas_PS.PS_Pen_W, 'PEN');
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCanvas_PS.PS_TextStyle_R, @TCanvas_PS.PS_TextStyle_W, 'TEXTSTYLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCanvas_PS.PS_AntialiasingMode_R, @TCanvas_PS.PS_AntialiasingMode_W, 'ANTIALIASINGMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCanvas_PS.PS_AutoRedraw_R, @TCanvas_PS.PS_AutoRedraw_W, 'AUTOREDRAW');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCanvas_PS.PS_Height_R, nil, 'HEIGHT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCanvas_PS.PS_Region_R, @TCanvas_PS.PS_Region_W, 'REGION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCanvas_PS.PS_Width_R, nil, 'WIDTH');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
 {$IFNDEF FPC}
 procedure RIRegisterTMetafileImage(Cl: TPSRuntimeClassImporter);
@@ -4971,13 +6047,16 @@ begin
     RegisterMethod(@TRasterImage_PS.PS_LoadFromBitmapHandles_1, 'LOADFROMBITMAPHANDLES');
     RegisterMethod(@TRasterImage_PS.PS_LoadFromDevice_1, 'LOADFROMDEVICE');
     RegisterMethod(@TRasterImage_PS.PS_LoadFromStream_1, 'LOADFROMSTREAM');
+    RegisterMethod(@TRasterImage_PS.PS_LoadFromIntfImage_1, 'LOADFROMINTFIMAGE');
     RegisterMethod(@TRasterImage_PS.PS_GetSize_1, 'GETSIZE');
     RegisterMethod(@TRasterImage_PS.PS_Mask_1, 'MASK');
     RegisterMethod(@TRasterImage_PS.PS_SetHandles_1, 'SETHANDLES');
     RegisterMethod(@TRasterImage_PS.PS_ReleaseBitmapHandle_1, 'RELEASEBITMAPHANDLE');
     RegisterMethod(@TRasterImage_PS.PS_ReleaseMaskHandle_1, 'RELEASEMASKHANDLE');
     RegisterMethod(@TRasterImage_PS.PS_ReleasePalette_1, 'RELEASEPALETTE');
+    RegisterMethod(@TRasterImage_PS.PS_CreateIntfImage_1, 'CREATEINTFIMAGE');
     RegisterMethod(@TRasterImage_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
+    RegisterPropertyHelper(@TRasterImage_PS.PS_Canvas_R, nil, 'CANVAS');
     RegisterPropertyHelper(@TRasterImage_PS.PS_BitmapHandle_R, @TRasterImage_PS.PS_BitmapHandle_W, 'BITMAPHANDLE');
     RegisterPropertyHelper(@TRasterImage_PS.PS_Masked_R, @TRasterImage_PS.PS_Masked_W, 'MASKED');
     RegisterPropertyHelper(@TRasterImage_PS.PS_MaskHandle_R, @TRasterImage_PS.PS_MaskHandle_W, 'MASKHANDLE');
@@ -4985,6 +6064,54 @@ begin
     RegisterPropertyHelper(@TRasterImage_PS.PS_ScanLine_R, nil, 'SCANLINE');
     RegisterPropertyHelper(@TRasterImage_PS.PS_TransparentColor_R, @TRasterImage_PS.PS_TransparentColor_W, 'TRANSPARENTCOLOR');
     RegisterPropertyHelper(@TRasterImage_PS.PS_TransparentMode_R, @TRasterImage_PS.PS_TransparentMode_W, 'TRANSPARENTMODE');
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFontHandleCacheDescriptor(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFontHandleCacheDescriptor) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFontHandleCache(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFontHandleCache) do
+  begin
+    RegisterConstructor(@TFontHandleCache_PS.PS_Create_1, 'CREATE');
+    RegisterMethod(@TFontHandleCache_PS.PS_CompareDescriptors_1, 'COMPAREDESCRIPTORS');
+    RegisterMethod(@TFontHandleCache_PS.PS_FindFont_1, 'FINDFONT');
+    {$IF not defined(FPC) or (defined(LINUX))}
+    RegisterMethod(@TFontHandleCache_PS.PS_FindFontDesc_1, 'FINDFONTDESC');
+    {$IFEND}
+    {$IF not defined(FPC) or (defined(LINUX))}
+    RegisterMethod(@TFontHandleCache_PS.PS_Add_1, 'ADD');
+    {$IFEND}
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTPenHandleCacheDescriptor(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TPenHandleCacheDescriptor) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTPenHandleCache(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TPenHandleCache) do
+  begin
+    RegisterConstructor(@TPenHandleCache_PS.PS_Create_1, 'CREATE');
+    RegisterMethod(@TPenHandleCache_PS.PS_CompareDescriptors_1, 'COMPAREDESCRIPTORS');
+    RegisterMethod(@TPenHandleCache_PS.PS_FindPen_1, 'FINDPEN');
   end;
 end;
 {$ENDIF}
@@ -5009,10 +6136,188 @@ begin
   begin
     RegisterConstructor(@TSharedRasterImage_PS.PS_Create_1, 'CREATE');
     RegisterMethod(@TSharedRasterImage_PS.PS_CreateDefaultHandle_1, 'CREATEDEFAULTHANDLE');
+    RegisterPropertyHelper(@TSharedRasterImage_PS.PS_BitmapCanvas_R, @TSharedRasterImage_PS.PS_BitmapCanvas_W, 'BITMAPCANVAS');
     RegisterPropertyHelper(@TSharedRasterImage_PS.PS_SaveStream_R, @TSharedRasterImage_PS.PS_SaveStream_W, 'SAVESTREAM');
   end;
 end;
 {$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomFont(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFPCustomFont) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomPen(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFPCustomPen) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomBrush(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFPCustomBrush) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTHandleResourceCache(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(THandleResourceCache) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+procedure RIRegisterTFont(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFont) do
+  begin
+    {$IFNDEF FPC}
+    RegisterConstructor(@TFont_PS.PS_Create_1, 'CREATE');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterMethod(@TFont_PS.PS_ChangeScale_1, 'CHANGESCALE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterMethod(@TFont_PS.PS_ChangeScale_2, 'CHANGESCALE$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterMethod(@TFont_PS.PS_ScaleForDPI_1, 'SCALEFORDPI');
+    {$IFEND}
+    {$IF (defined(FPC) and (defined(LINUX)))}
+    RegisterMethod(@TFont_PS.PS_Assign_1, 'ASSIGN');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TFont_PS.PS_BeginUpdate_1, 'BEGINUPDATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TFont_PS.PS_EndUpdate_1, 'ENDUPDATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TFont_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TFont_PS.PS_IsDefault_1, 'ISDEFAULT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TFont_PS.PS_IsEqual_1, 'ISEQUAL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TFont_PS.PS_SetDefault_1, 'SETDEFAULT');
+    {$ENDIF}
+    RegisterPropertyHelper(@TFont_PS.PS_Handle_R, @TFont_PS.PS_Handle_W, 'HANDLE');
+    RegisterPropertyHelper(@TFont_PS.PS_PixelsPerInch_R, @TFont_PS.PS_PixelsPerInch_W, 'PIXELSPERINCH');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TFont_PS.PS_Charset_R, @TFont_PS.PS_Charset_W, 'CHARSET');
+    {$ENDIF}
+    RegisterPropertyHelper(@TFont_PS.PS_Color_R, @TFont_PS.PS_Color_W, 'COLOR');
+    RegisterPropertyHelper(@TFont_PS.PS_Height_R, @TFont_PS.PS_Height_W, 'HEIGHT');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TFont_PS.PS_Name_R, @TFont_PS.PS_Name_W, 'NAME');
+    {$ENDIF}
+    RegisterPropertyHelper(@TFont_PS.PS_Pitch_R, @TFont_PS.PS_Pitch_W, 'PITCH');
+    RegisterPropertyHelper(@TFont_PS.PS_Size_R, @TFont_PS.PS_Size_W, 'SIZE');
+    RegisterPropertyHelper(@TFont_PS.PS_Style_R, @TFont_PS.PS_Style_W, 'STYLE');
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterPropertyHelper(@TFont_PS.PS_Orientation_R, @TFont_PS.PS_Orientation_W, 'ORIENTATION');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    RegisterPropertyHelper(@TFont_PS.PS_Quality_R, @TFont_PS.PS_Quality_W, 'QUALITY');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterPropertyHelper(@TFont_PS.PS_IsDPIRelated_R, @TFont_PS.PS_IsDPIRelated_W, 'ISDPIRELATED');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterPropertyHelper(@TFont_PS.PS_IsScreenFont_R, @TFont_PS.PS_IsScreenFont_W, 'ISSCREENFONT');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TFont_PS.PS_IsMonoSpace_R, nil, 'ISMONOSPACE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TFont_PS.PS_CharSet_R, @TFont_PS.PS_CharSet_W, 'CHARSET');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TFont_PS.PS_Name_R, @TFont_PS.PS_Name_W, 'NAME');
+    {$ENDIF}
+  end;
+end;
+
+procedure RIRegisterTPen(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TPen) do
+  begin
+    {$IFNDEF FPC}
+    RegisterConstructor(@TPen_PS.PS_Create_1, 'CREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TPen_PS.PS_GetPattern_1, 'GETPATTERN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TPen_PS.PS_SetPattern_1, 'SETPATTERN');
+    {$ENDIF}
+    RegisterPropertyHelper(@TPen_PS.PS_Handle_R, @TPen_PS.PS_Handle_W, 'HANDLE');
+    RegisterPropertyHelper(@TPen_PS.PS_Color_R, @TPen_PS.PS_Color_W, 'COLOR');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TPen_PS.PS_Mode_R, @TPen_PS.PS_Mode_W, 'MODE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TPen_PS.PS_Style_R, @TPen_PS.PS_Style_W, 'STYLE');
+    {$ENDIF}
+    RegisterPropertyHelper(@TPen_PS.PS_Width_R, @TPen_PS.PS_Width_W, 'WIDTH');
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TPen_PS.PS_Cosmetic_R, @TPen_PS.PS_Cosmetic_W, 'COSMETIC');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TPen_PS.PS_EndCap_R, @TPen_PS.PS_EndCap_W, 'ENDCAP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TPen_PS.PS_JoinStyle_R, @TPen_PS.PS_JoinStyle_W, 'JOINSTYLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TPen_PS.PS_Mode_R, @TPen_PS.PS_Mode_W, 'MODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TPen_PS.PS_Style_R, @TPen_PS.PS_Style_W, 'STYLE');
+    {$ENDIF}
+  end;
+end;
+
+procedure RIRegisterTBrush(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TBrush) do
+  begin
+    {$IFNDEF FPC}
+    RegisterConstructor(@TBrush_PS.PS_Create_1, 'CREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TBrush_PS.PS_EqualsBrush_1, 'EQUALSBRUSH');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TBrush_PS.PS_Bitmap_R, @TBrush_PS.PS_Bitmap_W, 'BITMAP');
+    {$ENDIF}
+    RegisterPropertyHelper(@TBrush_PS.PS_Handle_R, @TBrush_PS.PS_Handle_W, 'HANDLE');
+    RegisterPropertyHelper(@TBrush_PS.PS_Color_R, @TBrush_PS.PS_Color_W, 'COLOR');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TBrush_PS.PS_Style_R, @TBrush_PS.PS_Style_W, 'STYLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TBrush_PS.PS_Bitmap_R, @TBrush_PS.PS_Bitmap_W, 'BITMAP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TBrush_PS.PS_Style_R, @TBrush_PS.PS_Style_W, 'STYLE');
+    {$ENDIF}
+  end;
+end;
 
 {$IFNDEF FPC}
 procedure RIRegisterTMetafileCanvas(Cl: TPSRuntimeClassImporter);
@@ -5108,6 +6413,15 @@ begin
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure RIRegisterTBlockResourceCache(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TBlockResourceCache) do
+  begin
+  end;
+end;
+{$ENDIF}
+
 procedure RIRegisterTIcon(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TIcon) do
@@ -5134,6 +6448,16 @@ begin
     {$IFEND}
   end;
 end;
+
+{$IFDEF FPC}
+procedure RIRegisterTBrushHandleCache(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TBrushHandleCache) do
+  begin
+    RegisterConstructor(@TBrushHandleCache_PS.PS_Create_1, 'CREATE');
+  end;
+end;
+{$ENDIF}
 
 {$IFDEF FPC}
 procedure RIRegisterTFPImageBitmap(Cl: TPSRuntimeClassImporter);
@@ -5402,6 +6726,51 @@ begin
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure RIRegisterTLResource(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TLResource) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTFPCustomImage(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TFPCustomImage) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTLazIntfImage(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TLazIntfImage) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTAVLTree(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TAVLTree) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTResourceCacheItem(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TResourceCacheItem) do
+  begin
+  end;
+end;
+{$ENDIF}
+
 procedure RIRegister_Graphics(Cl: TPSRuntimeClassImporter; Streams: Boolean = True);
 begin
   RIRegisterTGraphic(Cl);
@@ -5432,21 +6801,22 @@ begin
   {$IFDEF FPC}
   RIRegisterTIcnsList(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFPCanvasHelper(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFPCustomCanvas(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTResourceCacheDescriptor(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTResourceCache(Cl);
+  {$ENDIF}
   {$IFNDEF FPC}
   RIRegisterTMetafile(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
-  RIRegisterTFont(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
-  RIRegisterTPen(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
-  RIRegisterTBrush(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   RIRegisterTCanvas(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
   RIRegisterTMetafileImage(Cl);
   {$ENDIF}
@@ -5464,11 +6834,38 @@ begin
   RIRegisterTRasterImage(Cl);
   {$ENDIF}
   {$IFDEF FPC}
+  RIRegisterTFontHandleCacheDescriptor(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFontHandleCache(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTPenHandleCacheDescriptor(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTPenHandleCache(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
   RIRegisterTRegion(Cl);
   {$ENDIF}
   {$IFDEF FPC}
   RIRegisterTSharedRasterImage(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFPCustomFont(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFPCustomPen(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFPCustomBrush(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTHandleResourceCache(Cl);
+  {$ENDIF}
+  RIRegisterTFont(Cl);
+  RIRegisterTPen(Cl);
+  RIRegisterTBrush(Cl);
   {$IFNDEF FPC}
   RIRegisterTMetafileCanvas(Cl);
   {$ENDIF}
@@ -5490,7 +6887,13 @@ begin
   {$IFDEF FPC}
   RIRegisterTCursorImageImage(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTBlockResourceCache(Cl);
+  {$ENDIF}
   RIRegisterTIcon(Cl);
+  {$IFDEF FPC}
+  RIRegisterTBrushHandleCache(Cl);
+  {$ENDIF}
   {$IFDEF FPC}
   RIRegisterTFPImageBitmap(Cl);
   {$ENDIF}
@@ -5546,6 +6949,21 @@ begin
   {$IFDEF FPC}
   RIRegisterTTiffImage(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTLResource(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTFPCustomImage(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTLazIntfImage(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTAVLTree(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTResourceCacheItem(Cl);
+  {$ENDIF}
 end;
 
 { one typed constant per overload: it binds that overload and no other }
@@ -5593,13 +7011,13 @@ const B15: function(DstDC: HDC; DstX: Integer; DstY: Integer; DstW: Integer; Dst
 const B16: function(Handle: HBITMAP; const OldColors: array of TColor; const NewColors: array of TColor): HBITMAP = Graphics.CreateMappedBmp;
 {$ENDIF}
 {$IFNDEF FPC}
-const B17: function(Instance: System.THandle; ResName: PChar; const OldColors: array of TColor; const NewColors: array of TColor): HBITMAP = Graphics.CreateMappedRes;
+const B17: function(Instance: Windows.THandle; ResName: PChar; const OldColors: array of TColor; const NewColors: array of TColor): HBITMAP = Graphics.CreateMappedRes;
 {$ENDIF}
 {$IFNDEF FPC}
 const B18: function(Handle: HBITMAP): HBITMAP = Graphics.CreateGrayMappedBmp;
 {$ENDIF}
 {$IFNDEF FPC}
-const B19: function(Instance: System.THandle; ResName: PChar): HBITMAP = Graphics.CreateGrayMappedRes;
+const B19: function(Instance: Windows.THandle; ResName: PChar): HBITMAP = Graphics.CreateGrayMappedRes;
 {$ENDIF}
 const B20: function(BkColor: Graphics.TColor; FgColor: Graphics.TColor): Graphics.TBitmap = Graphics.AllocPatternBitmap;
 {$IFNDEF FPC}
@@ -5696,34 +7114,43 @@ const B50: function(const AStream: TStream): boolean = Graphics.TestStreamIsIcon
 const B51: function(const AStream: TStream): boolean = Graphics.TestStreamIsCursor;
 {$ENDIF}
 {$IFDEF FPC}
-const B52: function(ACursorName: string): HCursor = Graphics.LoadCursorFromLazarusResource;
+const B52: function(ACursorName: string): LCLType.HCursor = Graphics.LoadCursorFromLazarusResource;
 {$ENDIF}
 {$IFDEF FPC}
-const B53: function(const ResourceName: string): TBitmap = Graphics.LoadBitmapFromLazarusResource;
+const B53: function(const ResourceName: string): Graphics.TBitmap = Graphics.LoadBitmapFromLazarusResource;
 {$ENDIF}
 {$IFDEF FPC}
-const B54: function(Instance: WSReferences.TLCLHandle; const ResName: string): TGraphic = Graphics.CreateGraphicFromResourceName;
+const B54: function(Handle: TLResource): Graphics.TBitmap = Graphics.LoadBitmapFromLazarusResourceHandle;
 {$ENDIF}
 {$IFDEF FPC}
-const B55: function(Instance: WSReferences.TLCLHandle; const ResName: string): TCustomBitmap = Graphics.CreateBitmapFromResourceName;
+const B55: function(Instance: WSReferences.TLCLHandle; const ResName: string): TGraphic = Graphics.CreateGraphicFromResourceName;
 {$ENDIF}
 {$IFDEF FPC}
-const B56: function(const AName: string): TCustomBitmap = Graphics.CreateBitmapFromLazarusResource;
+const B56: function(Instance: WSReferences.TLCLHandle; const ResName: string): TCustomBitmap = Graphics.CreateBitmapFromResourceName;
 {$ENDIF}
 {$IFDEF FPC}
-const B57: function(const Style: TFontStyles): string = Graphics.DbgS;
+const B57: function(const AName: string): TCustomBitmap = Graphics.CreateBitmapFromLazarusResource;
 {$ENDIF}
 {$IFDEF FPC}
-const B58: function(const SizeX: Integer; const FromDPI: Integer): Integer = Graphics.ScaleX;
+const B58: function(AHandle: TLResource): TCustomBitmap = Graphics.CreateBitmapFromLazarusResource;
 {$ENDIF}
 {$IFDEF FPC}
-const B59: function(const SizeY: Integer; const FromDPI: Integer): Integer = Graphics.ScaleY;
+const B59: function(Img: TFPCustomImage): Graphics.TBitmap = Graphics.CreateBitmapFromFPImage;
 {$ENDIF}
 {$IFDEF FPC}
-const B60: procedure = Graphics.Register;
+const B60: function(const Style: TFontStyles): string = Graphics.DbgS;
 {$ENDIF}
 {$IFDEF FPC}
-const B61: procedure = Graphics.UpdateHandleObjects;
+const B61: function(const SizeX: Integer; const FromDPI: Integer): Integer = Graphics.ScaleX;
+{$ENDIF}
+{$IFDEF FPC}
+const B62: function(const SizeY: Integer; const FromDPI: Integer): Integer = Graphics.ScaleY;
+{$ENDIF}
+{$IFDEF FPC}
+const B63: procedure = Graphics.Register;
+{$ENDIF}
+{$IFDEF FPC}
+const B64: procedure = Graphics.UpdateHandleObjects;
 {$ENDIF}
 
 procedure RIRegister_Graphics_Routines(S: TPSExec);
@@ -5880,28 +7307,37 @@ begin
   S.RegisterDelphiFunction(@B53, 'Graphics.LOADBITMAPFROMLAZARUSRESOURCE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B54, 'Graphics.CREATEGRAPHICFROMRESOURCENAME', cdRegister);
+  S.RegisterDelphiFunction(@B54, 'Graphics.LOADBITMAPFROMLAZARUSRESOURCEHANDLE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B55, 'Graphics.CREATEBITMAPFROMRESOURCENAME', cdRegister);
+  S.RegisterDelphiFunction(@B55, 'Graphics.CREATEGRAPHICFROMRESOURCENAME', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B56, 'Graphics.CREATEBITMAPFROMLAZARUSRESOURCE$4', cdRegister);
+  S.RegisterDelphiFunction(@B56, 'Graphics.CREATEBITMAPFROMRESOURCENAME', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B57, 'Graphics.DBGS', cdRegister);
+  S.RegisterDelphiFunction(@B57, 'Graphics.CREATEBITMAPFROMLAZARUSRESOURCE$4', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B58, 'Graphics.SCALEX', cdRegister);
+  S.RegisterDelphiFunction(@B58, 'Graphics.CREATEBITMAPFROMLAZARUSRESOURCE$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B59, 'Graphics.SCALEY', cdRegister);
+  S.RegisterDelphiFunction(@B59, 'Graphics.CREATEBITMAPFROMFPIMAGE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B60, 'Graphics.REGISTER', cdRegister);
+  S.RegisterDelphiFunction(@B60, 'Graphics.DBGS', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B61, 'Graphics.UPDATEHANDLEOBJECTS', cdRegister);
+  S.RegisterDelphiFunction(@B61, 'Graphics.SCALEX', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B62, 'Graphics.SCALEY', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B63, 'Graphics.REGISTER', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B64, 'Graphics.UPDATEHANDLEOBJECTS', cdRegister);
   {$ENDIF}
 end;
 

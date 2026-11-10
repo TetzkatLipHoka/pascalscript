@@ -75,6 +75,6 @@ C('CreateGUID', "RI(CreateGUID(g)); RB(GUIDToString(g) <> '{00000000-0000-0000-0
 C('t.HResult', 'h := -1; RI(h);', 'var h: HResult;')
 C('t.TCLSID', 'g.D1 := 7; RI(g.D1);', 'var g: TCLSID;')
 C('t.TIID', 'g.D2 := 7; RI(g.D2);', 'var g: TIID;')
-C('t.TOleEnum', 'h := 7; RI(h);', 'var h: TOleEnum;')
+# no TOleEnum: Delphi's ComObj has none (ActiveX's), and the generated unit follows Delphi
 
 TESTS = finish(SECTION, TESTS)

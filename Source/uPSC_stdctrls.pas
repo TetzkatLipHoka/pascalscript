@@ -10,83 +10,91 @@ uses
   uPSCompiler, uPSUtils;
 
 procedure SIRegister_StdCtrls_TypesAndConsts(Cl: TPSPascalCompiler);
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTMouseTrackControlStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
 procedure SIRegisterTCustomGroupBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCustomLabel(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCustomEdit(Cl: TPSPascalCompiler);
-{$ENDIF}
 {$IFNDEF FPC}
 procedure SIRegisterTCustomCombo(Cl: TPSPascalCompiler);
 {$ENDIF}
 {$IFNDEF FPC}
 procedure SIRegisterTCustomComboBoxStrings(Cl: TPSPascalCompiler);
 {$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTButtonControl(Cl: TPSPascalCompiler);
-{$ENDIF}
 {$IFNDEF FPC}
+procedure SIRegisterTButtonActionLink(Cl: TPSPascalCompiler);
+{$ENDIF}
 procedure SIRegisterTCustomListBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCustomStaticText(Cl: TPSPascalCompiler);
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure SIRegisterTImageMargins(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTScrollBarStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTEditStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTMemoStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTListBoxStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTComboBoxStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTButtonStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTCheckBoxStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTGroupBoxStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTStaticTextStyleHook(Cl: TPSPascalCompiler);
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure SIRegisterTEditMargins(Cl: TPSPascalCompiler);
 {$IFEND}
 {$IFDEF FPC}
+procedure SIRegisterTCustomScrollBar(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
 procedure SIRegisterTMemoScrollbar(Cl: TPSPascalCompiler);
 {$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTGroupBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTLabel(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTEdit(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCustomMemo(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCustomComboBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCustomCheckBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTListBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTScrollBar(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTStaticText(Cl: TPSPascalCompiler);
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure SIRegisterTPushButtonActionLink(Cl: TPSPascalCompiler);
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
 procedure SIRegisterTCustomButton(Cl: TPSPascalCompiler);
 {$IFEND}
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTRadioButtonStyleHook(Cl: TPSPascalCompiler);
+{$IFEND}
 procedure SIRegisterTMemo(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTComboBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTButton(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCheckBox(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTRadioButton(Cl: TPSPascalCompiler);
+{$IFDEF FPC}
+procedure SIRegisterTToggleBox(Cl: TPSPascalCompiler);
 {$ENDIF}
 
 procedure SIRegister_StdCtrls(Cl: TPSPascalCompiler);
@@ -94,6 +102,8 @@ procedure SIRegister_StdCtrls(Cl: TPSPascalCompiler);
 implementation
 
 uses
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}GraphUtil,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}UxTheme,{$IFEND}
   {$IFNDEF FPC}Messages,{$ENDIF}
   {$IFNDEF FPC}Windows,{$ENDIF}
   SysUtils,
@@ -106,7 +116,7 @@ uses
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}ImgList,{$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30))}Themes,{$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}UITypes,{$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 36)))}Generics.Collections,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Generics.Collections,{$IFEND}
   {$IFDEF FPC}types,{$ENDIF}
   {$IFDEF FPC}LCLStrConsts,{$ENDIF}
   {$IFDEF FPC}LCLType,{$ENDIF}
@@ -123,7 +133,7 @@ uses
   {$IFDEF FPC}LazTracer,{$ENDIF}
   {$IFDEF FPC}LazUtilities,{$ENDIF}
   StdCtrls,
-  uPSC_classes, uPSC_graphics, uPSC_menus, uPSC_controls;
+  uPSC_std, uPSC_classes, uPSC_graphics, uPSC_menus, uPSC_controls;
 
 procedure TypesAndConsts1(S: TPSPascalCompiler);
 begin
@@ -194,8 +204,14 @@ begin
   {$IFNDEF FPC}
   if (S.FindClass('TWinControl') <> nil) then if S.FindType('TDrawItemEvent') = nil then S.AddTypeS('TDrawItemEvent', 'procedure(Control: TWinControl; Index: Integer; Rect: TRect; State: TOwnerDrawState)');
   {$ENDIF}
+  {$IFDEF FPC}
+  if (S.FindClass('TWinControl') <> nil) then if S.FindType('TDrawItemEvent') = nil then S.AddTypeS('TDrawItemEvent', 'procedure(Control: TWinControl; Index: Integer; ARect: TRect; State: TOwnerDrawState)');
+  {$ENDIF}
   {$IFNDEF FPC}
   if (S.FindClass('TWinControl') <> nil) then if S.FindType('TMeasureItemEvent') = nil then S.AddTypeS('TMeasureItemEvent', 'procedure(Control: TWinControl; Index: Integer; var Height: Integer)');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if (S.FindClass('TWinControl') <> nil) then if S.FindType('TMeasureItemEvent') = nil then S.AddTypeS('TMeasureItemEvent', 'procedure(Control: TWinControl; Index: Integer; var AHeight: Integer)');
   {$ENDIF}
   {$IFNDEF FPC}
   if S.FindType('TComboBoxStyle') = nil then S.AddTypeS('TComboBoxStyle', '(csDropDown, csSimple, csDropDownList, csOwnerDrawFixed, csOwnerDrawVariable)');
@@ -361,9 +377,59 @@ begin
   {$ENDIF}
   if (S.FindClass('TObject') <> nil) then if S.FindType('TNotifyEvent') = nil then S.AddTypeS('TNotifyEvent', 'procedure(Sender: TObject)');
   if S.FindType('TAlignment') = nil then S.AddTypeS('TAlignment', '(taLeftJustify, taRightJustify, taCenter)');
+  if S.FindType('TFormBorderStyle') = nil then S.AddTypeS('TFormBorderStyle', '(bsNone, bsSingle, bsSizeable, bsDialog, bsToolWindow, bsSizeToolWin)');
+  if S.FindType('TBorderStyle') = nil then S.AddTypeS('TBorderStyle', 'TFormBorderStyle');
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindType('TMouseButton') = nil then S.AddTypeS('TMouseButton', '(mbLeft, mbRight, mbMiddle)');
+  {$IFEND}
+  {$IFDEF FPC}
+  if S.FindType('TMouseButton') = nil then S.AddTypeS('TMouseButton', '(mbLeft, mbRight, mbMiddle, mbExtra1, mbExtra2)');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.ScopedEnums := True;
+  if S.FindType('TMouseButton') = nil then S.AddTypeS('TMouseButton', '(mbLeft, mbRight, mbMiddle)');
+  S.ScopedEnums := False;
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('TShiftStateItem') = nil then S.AddTypeS('TShiftStateItem', '(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble, ssTouch, ssPen, ssCommand, ssHorizontal)');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindType('TShiftStateItem') = nil then S.AddTypeS('TShiftStateItem', '(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble)');
+  {$IFEND}
+  {$IFNDEF FPC}
+  if S.FindType('TShiftState') = nil then S.AddTypeS('TShiftState', 'set of TShiftStateItem');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if S.FindType('TShiftStateEnum') = nil then S.AddTypeS('TShiftStateEnum', '(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble, ssMeta, ssSuper, ssHyper, ssAltGr, ssCaps, ssNum, ssScroll, ssTriple, ssQuad, ssExtra1, ssExtra2)');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if S.FindType('TShiftState') = nil then S.AddTypeS('TShiftState', 'set of TShiftStateEnum');
+  {$ENDIF}
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TMouseEvent') = nil then S.AddTypeS('TMouseEvent', 'procedure(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X: Integer; Y: Integer)');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TMouseMoveEvent') = nil then S.AddTypeS('TMouseMoveEvent', 'procedure(Sender: TObject; Shift: TShiftState; X: Integer; Y: Integer)');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TMouseWheelEvent') = nil then S.AddTypeS('TMouseWheelEvent', 'procedure(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean)');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TMouseWheelUpDownEvent') = nil then S.AddTypeS('TMouseWheelUpDownEvent', 'procedure(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean)');
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('TThemedElement') = nil then S.AddTypeS('TThemedElement', '(teButton, teClock, teComboBox, teDatePicker, teEdit, teExplorerBar, teFlyOut, teHeader, teLink, teListView, teMenu, teMenuBand, teMonthCal, teNavigation, tePage, teProgress, teRebar, teScrollBar, teS' +
+      'pin, teStartPanel, teStatus, teTab, teTaskBand, teTaskBar, teTaskDialog, teTextStyle, teToolBar, teToolTip, teTrackBar, teTrayNotify, teTreeview, teWindow, teCategoryButtons, teCategoryPanelGroup, teC' +
+      'heckListBox, teControlBar, teDataNavButtons, teGrid, teHint, tePanel, teTabSet, teTextLabel, teMPlayerButtons, teToggleSwitch, teSearchIndicators)');
+  {$IFEND}
+  {$IFDEF FPC}
+  if S.FindType('TThemedElement') = nil then S.AddTypeS('TThemedElement', '(teButton, teClock, teComboBox, teEdit, teExplorerBar, teHeader, teListView, teMenu, tePage, teProgress, teRebar, teScrollBar, teSpin, teStartPanel, teStatus, teTab, teTaskBand, teTaskBar, teToolBar, ' +
+      'teToolTip, teTrackBar, teTrayNotify, teTreeview, teWindow)');
+  {$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion >= 30))}
+  if S.FindType('TThemedElementDetails') = nil then S.AddTypeS('TThemedElementDetails', 'record Element: TThemedElement; Part: Integer; State: Integer; end');
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if S.FindType('TMarginSize') = nil then S.AddTypeS('TMarginSize', 'Cardinal');
   {$IFEND}
+end;
+
+procedure TypesAndConsts2(S: TPSPascalCompiler);
+begin
+  if S.FindType('TScrollBarKind') = nil then S.AddTypeS('TScrollBarKind', '(sbHorizontal, sbVertical)');
+  if S.FindType('TScrollBarInc') = nil then S.AddTypeS('TScrollBarInc', 'Word');
   {$IFNDEF FPC}
   if S.FindType('TColor') = nil then S.AddTypeS('TColor', 'Integer');
   {$ENDIF}
@@ -404,49 +470,16 @@ begin
   if (S.FindClass('TDragDockObject') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TDockOverEvent') = nil then S.AddTypeS('TDockOverEvent', 'procedure(Sender: TObject; Source: TDragDockObject; X: Integer; Y: Integer; State: TDragState; var Accept: Boolean)');
   if (S.FindClass('TObject') <> nil) then if S.FindType('TDragOverEvent') = nil then S.AddTypeS('TDragOverEvent', 'procedure(Sender: TObject; Source: TObject; X: Integer; Y: Integer; State: TDragState; var Accept: Boolean)');
   if (S.FindClass('TObject') <> nil) then if S.FindType('TEndDragEvent') = nil then S.AddTypeS('TEndDragEvent', 'procedure(Sender: TObject; Target: TObject; X: Integer; Y: Integer)');
-  {$IFNDEF FPC}
   if (S.FindClass('TControl') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TGetSiteInfoEvent') = nil then S.AddTypeS('TGetSiteInfoEvent', 'procedure(Sender: TObject; DockClient: TControl; var InfluenceRect: TRect; MousePos: TPoint; var CanDock: Boolean)');
-  {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  if S.FindType('TMouseButton') = nil then S.AddTypeS('TMouseButton', '(mbLeft, mbRight, mbMiddle)');
-  {$IFEND}
-  {$IFDEF FPC}
-  if S.FindType('TMouseButton') = nil then S.AddTypeS('TMouseButton', '(mbLeft, mbRight, mbMiddle, mbExtra1, mbExtra2)');
-  {$ENDIF}
-end;
-
-procedure TypesAndConsts2(S: TPSPascalCompiler);
-begin
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.ScopedEnums := True;
-  if S.FindType('TMouseButton') = nil then S.AddTypeS('TMouseButton', '(mbLeft, mbRight, mbMiddle)');
-  S.ScopedEnums := False;
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('TShiftStateItem') = nil then S.AddTypeS('TShiftStateItem', '(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble, ssTouch, ssPen, ssCommand, ssHorizontal)');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  if S.FindType('TShiftStateItem') = nil then S.AddTypeS('TShiftStateItem', '(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble)');
-  {$IFEND}
-  {$IFNDEF FPC}
-  if S.FindType('TShiftState') = nil then S.AddTypeS('TShiftState', 'set of TShiftStateItem');
-  {$ENDIF}
-  {$IFDEF FPC}
-  if S.FindType('TShiftStateEnum') = nil then S.AddTypeS('TShiftStateEnum', '(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble, ssMeta, ssSuper, ssHyper, ssAltGr, ssCaps, ssNum, ssScroll, ssTriple, ssQuad, ssExtra1, ssExtra2)');
-  {$ENDIF}
-  {$IFDEF FPC}
-  if S.FindType('TShiftState') = nil then S.AddTypeS('TShiftState', 'set of TShiftStateEnum');
-  {$ENDIF}
-  if (S.FindClass('TObject') <> nil) then if S.FindType('TMouseEvent') = nil then S.AddTypeS('TMouseEvent', 'procedure(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X: Integer; Y: Integer)');
-  if (S.FindClass('TObject') <> nil) then if S.FindType('TMouseMoveEvent') = nil then S.AddTypeS('TMouseMoveEvent', 'procedure(Sender: TObject; Shift: TShiftState; X: Integer; Y: Integer)');
   if (S.FindClass('TDragDockObject') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TStartDockEvent') = nil then S.AddTypeS('TStartDockEvent', 'procedure(Sender: TObject; var DragObject: TDragDockObject)');
   if (S.FindClass('TDragObject') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TStartDragEvent') = nil then S.AddTypeS('TStartDragEvent', 'procedure(Sender: TObject; var DragObject: TDragObject)');
-  {$IFNDEF FPC}
   if (S.FindClass('TControl') <> nil) and (S.FindClass('TObject') <> nil) and (S.FindClass('TWinControl') <> nil) then if S.FindType('TUnDockEvent') = nil then S.AddTypeS('TUnDockEvent', 'procedure(Sender: TObject; Client: TControl; NewTarget: TWinControl; var Allow: Boolean)');
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if (S.FindClass('TControl') <> nil) and (S.FindClass('TWinControl') <> nil) then if S.FindType('TAlignInsertBeforeEvent') = nil then S.AddTypeS('TAlignInsertBeforeEvent', 'function(Sender: TWinControl; C1: TControl; C2: TControl): Boolean');
   {$IFEND}
+  {$IFDEF FPC}
+  if (S.FindClass('TControl') <> nil) and (S.FindClass('TWinControl') <> nil) then if S.FindType('TAlignInsertBeforeEvent') = nil then S.AddTypeS('TAlignInsertBeforeEvent', 'function(Sender: TWinControl; Control1: TControl; Control2: TControl): Boolean');
+  {$ENDIF}
   if S.FindType('TAlign') = nil then S.AddTypeS('TAlign', '(alNone, alTop, alBottom, alLeft, alRight, alClient, alCustom)');
   {$IFNDEF FPC}
   if (S.FindClass('TList') <> nil) then if S.FindType('TAlignInfo') = nil then S.AddTypeS('TAlignInfo', 'record AlignList: TList; ControlIndex: Integer; Align: TAlign; Scratch: Integer; end');
@@ -454,7 +487,7 @@ begin
   {$IFDEF FPC}
   if (S.FindClass('TFPList') <> nil) then if S.FindType('TAlignInfo') = nil then S.AddTypeS('TAlignInfo', 'record AlignList: TFPList; ControlIndex: Integer; Align: TAlign; Scratch: Integer; end');
   {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
   if (S.FindClass('TControl') <> nil) and (S.FindClass('TList') <> nil) and (S.FindClass('TWinControl') <> nil) then if S.FindType('TAlignPositionEvent') = nil then S.AddTypeS('TAlignPositionEvent', 'procedure(Sender: TWinControl; Control: TControl; var NewLeft: Integer; var NewTop: Integer; var NewWidth: Integer; var NewHeight: Integer; var AlignRect: TRect; AlignInfo: TAlignInfo)');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
@@ -468,6 +501,7 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if (S.FindClass('TObject') <> nil) then if S.FindType('TMouseActivateEvent') = nil then S.AddTypeS('TMouseActivateEvent', 'procedure(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X: Integer; Y: Integer; HitTest: Integer; var MouseActivate: TMouseActivate)');
   {$IFEND}
+  if S.FindType('TBiDiMode') = nil then S.AddTypeS('TBiDiMode', '(bdLeftToRight, bdRightToLeft, bdRightToLeftNoAlign, bdRightToLeftReadingOnly)');
   {$IFNDEF FPC}
   if S.FindType('TBevelEdge') = nil then S.AddTypeS('TBevelEdge', '(beLeft, beTop, beRight, beBottom)');
   {$ENDIF}
@@ -486,8 +520,6 @@ begin
   {$IFNDEF FPC}
   if S.FindType('TBevelKind') = nil then S.AddTypeS('TBevelKind', '(bkNone, bkTile, bkSoft, bkFlat)');
   {$ENDIF}
-  if S.FindType('TFormBorderStyle') = nil then S.AddTypeS('TFormBorderStyle', '(bsNone, bsSingle, bsSizeable, bsDialog, bsToolWindow, bsSizeToolWin)');
-  if S.FindType('TBorderStyle') = nil then S.AddTypeS('TBorderStyle', 'TFormBorderStyle');
   {$IFNDEF FPC}
   if S.FindType('TImeMode') = nil then S.AddTypeS('TImeMode', '(imDisable, imClose, imOpen, imDontCare, imSAlpha, imAlpha, imHira, imSKata, imKata, imChinese, imSHanguel, imHanguel)');
   {$ENDIF}
@@ -502,8 +534,8 @@ begin
   if (S.FindClass('TObject') <> nil) then if S.FindType('TKeyPressEvent') = nil then S.AddTypeS('TKeyPressEvent', 'procedure(Sender: TObject; var Key: char)');
   {$ENDIF}
   if S.FindType('TBevelWidth') = nil then S.AddTypeS('TBevelWidth', 'Cardinal');
-  if S.FindType('TScrollBarKind') = nil then S.AddTypeS('TScrollBarKind', '(sbHorizontal, sbVertical)');
-  if S.FindType('TScrollBarInc') = nil then S.AddTypeS('TScrollBarInc', 'Word');
+  if S.FindType('TLeftRight') = nil then S.AddTypeS('TLeftRight', 'TAlignment');
+  if S.FindType('TShortCut') = nil then S.AddTypeS('TShortCut', 'Word');
   {$IFNDEF FPC}
   if S.FindType('TImageIndex') = nil then S.AddTypeS('TImageIndex', 'Integer');
   {$ENDIF}
@@ -517,7 +549,6 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   if S.FindType('TImageName') = nil then S.AddTypeS('TImageName', 'string');
   {$IFEND}
-  if S.FindType('TLeftRight') = nil then S.AddTypeS('TLeftRight', 'TAlignment');
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('TEditCharCase') <> nil then S.AddConstantN('ecNormal', 'TEditCharCase').SetUInt(Ord(StdCtrls.ecNormal));
   {$IFEND}
@@ -574,7 +605,43 @@ begin
   TypesAndConsts2(Cl);
 end;
 
-{$IFNDEF FPC}
+procedure Routines1(S: TPSPascalCompiler);
+begin
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function CreateEmulatedTextHintFont(AWinControl: TWinControl): TFont;').ImportName := 'StdCtrls.CREATEEMULATEDTEXTHINTFONT';
+  {$ENDIF}
+end;
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TObject'), 'TStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTMouseTrackControlStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TMouseTrackControlStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TStyleHook'), 'TMouseTrackControlStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
 procedure SIRegisterTCustomGroupBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -583,22 +650,28 @@ begin
   C := Cl.FindClass('TCustomGroupBox');
   if C = nil then
   begin
+    {$IFNDEF FPC}
     C := Cl.AddClassN(Cl.FindClass('TCustomControl'), 'TCustomGroupBox');
+    {$ENDIF}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomGroupBox');
+    {$ENDIF}
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterProperty('DefaultHeaderFont', 'Boolean', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterProperty('HeaderFont', 'TFont', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterProperty('ShowFrame', 'Boolean', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBackground', 'Boolean', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTCustomLabel(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -610,21 +683,32 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TGraphicControl'), 'TCustomLabel');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFDEF FPC}
+  C.RegisterMethod('function CalcFittingFontHeight(const TheText: string; MaxWidth: Integer; MaxHeight: Integer; out FontHeight: Integer; out NeededWidth: Integer; out NeededHeight: Integer): Boolean;', 'CALCFITTINGFONTHEIGHT');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function AdjustFontForOptimalFill: Boolean;', 'ADJUSTFONTFOROPTIMALFILL');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Paint;', 'PAINT');
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Caption', 'TCaption', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Canvas', 'TCanvas', iptR);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('OnMouseEnter', 'TNotifyEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('GlowSize', 'Integer', iptRW);
   {$IFEND}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTCustomEdit(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -642,23 +726,31 @@ begin
   C.RegisterMethod('procedure CutToClipboard;', 'CUTTOCLIPBOARD');
   C.RegisterMethod('procedure PasteFromClipboard;', 'PASTEFROMCLIPBOARD');
   C.RegisterMethod('procedure Undo;', 'UNDO');
+  {$IFNDEF FPC}
   C.RegisterMethod('procedure ClearUndo;', 'CLEARUNDO');
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterMethod('function GetSelTextBuf(Buffer: PWideChar; BufSize: Integer): Integer;', 'GETSELTEXTBUF');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterMethod('function GetSelTextBuf(Buffer: PChar; BufSize: Integer): Integer;', 'GETSELTEXTBUF');
   {$IFEND}
   C.RegisterMethod('procedure SelectAll;', 'SELECTALL');
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterMethod('procedure SetSelTextBuf(Buffer: PWideChar);', 'SETSELTEXTBUF');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterMethod('procedure SetSelTextBuf(Buffer: PChar);', 'SETSELTEXTBUF');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterMethod('procedure SetSelText(const Value: string);', 'SETSELTEXT');
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddHandlerOnChange(const AnOnChangeEvent: TNotifyEvent; AsFirst: Boolean = False);', 'ADDHANDLERONCHANGE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RemoveHandlerOnChange(const AnOnChangeEvent: TNotifyEvent);', 'REMOVEHANDLERONCHANGE');
+  {$ENDIF}
   C.RegisterProperty('CanUndo', 'Boolean', iptR);
   C.RegisterProperty('Modified', 'Boolean', iptRW);
   C.RegisterProperty('SelLength', 'Integer', iptRW);
@@ -671,14 +763,46 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('ReadOnly', 'Boolean', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('TextHint', 'string', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterProperty('CanUndoSelText', 'Boolean', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BorderStyle', 'TBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('CaretPos', 'TPoint', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('CharCase', 'TEditCharCase', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('EchoMode', 'TEchoMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('EmulatedTextHintStatus', 'TEmulatedTextHintStatus', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('HideSelection', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('MaxLength', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('NumbersOnly', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnChange', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('PasswordChar', 'Char', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('TextHint', 'TTranslateString', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
 {$IFNDEF FPC}
 procedure SIRegisterTCustomCombo(Cl: TPSPascalCompiler);
@@ -720,7 +844,6 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTButtonControl(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -732,13 +855,26 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TWinControl'), 'TButtonControl');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
   C.RegisterMethod('function CanUseDoubleBuffering: Boolean;', 'CANUSEDOUBLEBUFFERING');
   {$IFEND}
 end;
-{$ENDIF}
 
 {$IFNDEF FPC}
+procedure SIRegisterTButtonActionLink(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TButtonActionLink');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TWinControlActionLink'), 'TButtonActionLink');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
 procedure SIRegisterTCustomListBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -747,25 +883,169 @@ begin
   C := Cl.FindClass('TCustomListBox');
   if C = nil then
   begin
+    {$IFNDEF FPC}
     C := Cl.AddClassN(Cl.FindClass('TCustomMultiSelectListControl'), 'TCustomListBox');
+    {$ENDIF}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomListBox');
+    {$ENDIF}
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('function ItemAtPos(Pos: TPoint; Existing: Boolean): Integer;', 'ITEMATPOS');
+  {$IFNDEF FPC}
+  C.RegisterMethod('function ItemAtPos(Pos: TPoint; Existing: Boolean): Integer; overload;', 'ITEMATPOS');
+  {$ENDIF}
   C.RegisterMethod('function ItemRect(Index: Integer): TRect;', 'ITEMRECT');
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddItem(const Item: string; AnObject: TObject);', 'ADDITEM');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Click;', 'CLICK');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Clear;', 'CLEAR');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure ClearSelection;', 'CLEARSELECTION');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetIndexAtXY(X: integer; Y: integer): integer;', 'GETINDEXATXY');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetIndexAtY(Y: integer): integer;', 'GETINDEXATY');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetSelectedText: string;', 'GETSELECTEDTEXT');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function ItemAtPos(const Pos: TPoint; Existing: Boolean): Integer; overload;', 'ITEMATPOS$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function ItemVisible(Index: Integer): boolean;', 'ITEMVISIBLE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function ItemFullyVisible(Index: Integer): boolean;', 'ITEMFULLYVISIBLE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure LockSelectionChange;', 'LOCKSELECTIONCHANGE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure MakeCurrentVisible;', 'MAKECURRENTVISIBLE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure MeasureItem(Index: Integer; var TheHeight: Integer);', 'MEASUREITEM');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure SelectAll;', 'SELECTALL');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure SelectRange(ALow: integer; AHigh: integer; ASelected: boolean);', 'SELECTRANGE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure DeleteSelected;', 'DELETESELECTED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure UnlockSelectionChange;', 'UNLOCKSELECTIONCHANGE');
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('AutoComplete', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('Canvas', 'TCanvas', iptR);
+  {$IFNDEF FPC}
   C.RegisterProperty('Count', 'Integer', iptRW);
+  {$ENDIF}
   C.RegisterProperty('Items', 'TStrings', iptRW);
   C.RegisterProperty('Selected', 'Boolean Integer', iptRW);
   C.RegisterProperty('ScrollWidth', 'Integer', iptRW);
   C.RegisterProperty('TopIndex', 'Integer', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('AutoCompleteDelay', 'Cardinal', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BorderStyle', 'TBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ClickOnSelChange', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Columns', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Count', 'Integer', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ExtendedSelect', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('IntegralHeight', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ItemHeight', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ItemIndex', 'integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('MultiSelect', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnDrawItem', 'TDrawItemEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMeasureItem', 'TMeasureItemEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnSelectionChange', 'TSelectionChangeEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Options', 'TListBoxOptions', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentFont', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('SelCount', 'integer', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Sorted', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Style', 'TListBoxStyle', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTCustomStaticText(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -777,8 +1057,22 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomStaticText');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFDEF FPC}
+  C.RegisterProperty('Alignment', 'TAlignment', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('BorderStyle', 'TStaticBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('FocusControl', 'TWinControl', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShowAccelChar', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Transparent', 'Boolean', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure SIRegisterTImageMargins(Cl: TPSPascalCompiler);
@@ -797,6 +1091,153 @@ begin
   C.RegisterProperty('Top', 'Integer', iptRW);
   C.RegisterProperty('Right', 'Integer', iptRW);
   C.RegisterProperty('Bottom', 'Integer', iptRW);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTScrollBarStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TScrollBarStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TScrollBarStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create(AControl: TWinControl);', 'CREATE');
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTEditStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TEditStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TEditStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create(AControl: TWinControl);', 'CREATE');
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTMemoStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TMemoStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TScrollingStyleHook'), 'TMemoStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTListBoxStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TListBoxStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TScrollingStyleHook'), 'TListBoxStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTComboBoxStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TComboBoxStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TComboBoxStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create(AControl: TWinControl);', 'CREATE');
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTButtonStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TButtonStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TButtonStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create(AControl: TWinControl);', 'CREATE');
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTCheckBoxStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TCheckBoxStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TCheckBoxStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create(AControl: TWinControl);', 'CREATE');
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTGroupBoxStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TGroupBoxStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TStyleHook'), 'TGroupBoxStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  C.RegisterMethod('constructor Create(AControl: TWinControl);', 'CREATE');
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  C.RegisterMethod('procedure DrawControlText(Canvas: TCanvas; Details: TThemedElementDetails; const S: string; var R: TRect; Flags: Cardinal);', 'DRAWCONTROLTEXT');
+  {$IFEND}
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTStaticTextStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TStaticTextStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TStyleHook'), 'TStaticTextStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create(AControl: TWinControl);', 'CREATE');
 end;
 {$IFEND}
 
@@ -820,6 +1261,32 @@ end;
 {$IFEND}
 
 {$IFDEF FPC}
+procedure SIRegisterTCustomScrollBar(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TCustomScrollBar');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomScrollBar');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('procedure SetParams(APosition: Integer; AMin: Integer; AMax: Integer; APageSize: Integer); overload;', 'SETPARAMS');
+  C.RegisterMethod('procedure SetParams(APosition: Integer; AMin: Integer; AMax: Integer); overload;', 'SETPARAMS$2');
+  C.RegisterProperty('Kind', 'TScrollBarKind', iptRW);
+  C.RegisterProperty('LargeChange', 'TScrollBarInc', iptRW);
+  C.RegisterProperty('Max', 'Integer', iptRW);
+  C.RegisterProperty('Min', 'Integer', iptRW);
+  C.RegisterProperty('PageSize', 'Integer', iptRW);
+  C.RegisterProperty('Position', 'Integer', iptRW);
+  C.RegisterProperty('SmallChange', 'TScrollBarInc', iptRW);
+  C.RegisterProperty('OnChange', 'TNotifyEvent', iptRW);
+  C.RegisterProperty('OnScroll', 'TScrollEvent', iptRW);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
 procedure SIRegisterTMemoScrollbar(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -834,7 +1301,6 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTGroupBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -846,48 +1312,76 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TCustomGroupBox'), 'TGroupBox');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
   C.RegisterProperty('Caption', 'TCaption', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('DockSite', 'Boolean', iptRW);
   {$IFEND}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBackground', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDockDrop', 'TDockDropEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDockOver', 'TDockOverEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnGetSiteInfo', 'TGetSiteInfoEvent', iptRW);
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnUnDock', 'TUnDockEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnAlignInsertBefore', 'TAlignInsertBeforeEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnAlignPosition', 'TAlignPositionEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -896,10 +1390,23 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTLabel(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -912,38 +1419,54 @@ begin
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
   C.RegisterProperty('Alignment', 'TAlignment', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('AutoSize', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
   C.RegisterProperty('FocusControl', 'TWinControl', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ShowAccelChar', 'Boolean', iptRW);
   C.RegisterProperty('Transparent', 'Boolean', iptRW);
   C.RegisterProperty('Layout', 'TTextLayout', iptRW);
   C.RegisterProperty('WordWrap', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('EllipsisPosition', 'TEllipsisPosition', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -952,10 +1475,35 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OptimalFill', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelHorz', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelLeft', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelRight', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTEdit(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -968,64 +1516,118 @@ begin
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
   C.RegisterProperty('AutoSelect', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('AutoSize', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelEdges', 'TBevelEdges', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelInner', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelKind', 'TBevelKind', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelOuter', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BorderStyle', 'TBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('CharCase', 'TEditCharCase', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('HideSelection', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeMode', 'TImeMode', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeName', 'TImeName', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('MaxLength', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OEMConvert', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('PasswordChar', 'WideChar', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('PasswordChar', 'Char', iptRW);
   {$IFEND}
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('ReadOnly', 'Boolean', iptRW);
   {$IFEND}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnChange', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('BevelWidth', 'TBevelWidth', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('NumbersOnly', 'Boolean', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1034,10 +1636,29 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('AutoSelected', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnEditingDone', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTCustomMemo(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1049,15 +1670,36 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TCustomEdit'), 'TCustomMemo');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Append(const AValue: string);', 'APPEND');
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('CaretPos', 'TPoint', iptRW);
+  {$ENDIF}
   C.RegisterProperty('Lines', 'TStrings', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
-  if (Cl.FindClass('TEditMargins') <> nil) then C.RegisterProperty('EditMargins', 'TEditMargins', iptRW);
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+  C.RegisterProperty('EditMargins', 'TEditMargins', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  if (Cl.FindClass('TMemoScrollbar') <> nil) then C.RegisterProperty('HorzScrollBar', 'TMemoScrollBar', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  if (Cl.FindClass('TMemoScrollbar') <> nil) then C.RegisterProperty('VertScrollBar', 'TMemoScrollBar', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ScrollBars', 'TScrollStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('WantReturns', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('WantTabs', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('WordWrap', 'Boolean', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTCustomComboBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1066,36 +1708,113 @@ begin
   C := Cl.FindClass('TCustomComboBox');
   if C = nil then
   begin
+    {$IFNDEF FPC}
     C := Cl.AddClassN(Cl.FindClass('TCustomCombo'), 'TCustomComboBox');
+    {$ENDIF}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomComboBox');
+    {$ENDIF}
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure IntfGetItems;', 'INTFGETITEMS');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddItem(const Item: string; AnObject: TObject);', 'ADDITEM');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function MatchListItem(const AValue: TCaption): Integer;', 'MATCHLISTITEM');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddHistoryItem(const Item: string; MaxHistoryCount: integer; SetAsText: boolean; CaseSensitive: boolean); overload;', 'ADDHISTORYITEM');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddHistoryItem(const Item: string; AnObject: TObject; MaxHistoryCount: integer; SetAsText: boolean; CaseSensitive: boolean); overload;', 'ADDHISTORYITEM$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Clear;', 'CLEAR');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure ClearSelection;', 'CLEARSELECTION');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure SelectAll;', 'SELECTALL');
+  {$ENDIF}
   C.RegisterProperty('AutoComplete', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('AutoCloseUp', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('AutoDropDown', 'Boolean', iptRW);
   C.RegisterProperty('CharCase', 'TEditCharCase', iptRW);
   C.RegisterProperty('SelText', 'string', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('AutoCompleteDelay', 'Cardinal', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('TextHint', 'string', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   C.RegisterProperty('ExtendedUI', 'Boolean', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterProperty('AutoDropDownWidth', 'Boolean', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterProperty('DropDownWidth', 'Integer', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 35))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterProperty('CanUndoSelText', 'Boolean', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('DroppedDown', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('AutoCompleteText', 'TComboBoxAutoCompleteText', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('AutoSelect', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('AutoSelected', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ArrowKeysTraverseList', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Canvas', 'TCanvas', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('DropDownCount', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('EmulatedTextHintStatus', 'TEmulatedTextHintStatus', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Items', 'TStrings', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ItemIndex', 'integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ReadOnly', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('SelLength', 'integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('SelStart', 'integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Style', 'TComboBoxStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Text', 'TCaption', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('TextHint', 'TTranslateString', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTCustomCheckBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1107,10 +1826,26 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TCustomCheckBox');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFDEF FPC}
+  C.RegisterProperty('Alignment', 'TLeftRight', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('AllowGrayed', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('State', 'TCheckBoxState', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShortCut', 'TShortcut', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShortCutKey2', 'TShortcut', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnChange', 'TNotifyEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTListBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1122,70 +1857,163 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TCustomListBox'), 'TListBox');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
   C.RegisterProperty('Style', 'TListBoxStyle', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelEdges', 'TBevelEdges', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelInner', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelKind', 'TBevelKind', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelOuter', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BorderStyle', 'TBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Columns', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ExtendedSelect', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeMode', 'TImeMode', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeName', 'TImeName', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('IntegralHeight', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ItemHeight', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Sorted', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('TabWidth', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnData', 'TLBGetDataEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDataFind', 'TLBFindDataEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDataObject', 'TLBGetDataObjectEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDrawItem', 'TDrawItemEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnMeasureItem', 'TMeasureItemEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('BevelWidth', 'TBevelWidth', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseEnter', 'TNotifyEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelHorz', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelLeft', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelRight', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTScrollBar(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1194,49 +2022,100 @@ begin
   C := Cl.FindClass('TScrollBar');
   if C = nil then
   begin
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TCustomScrollBar'), 'TScrollBar');
+    {$ENDIF}
+    {$IFNDEF FPC}
     C := Cl.AddClassN(Cl.FindClass('TWinControl'), 'TScrollBar');
+    {$ENDIF}
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
   C.RegisterMethod('procedure SetParams(APosition: Integer; AMin: Integer; AMax: Integer);', 'SETPARAMS');
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Kind', 'TScrollBarKind', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('LargeChange', 'TScrollBarInc', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Max', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Min', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('PageSize', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Position', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('SmallChange', 'TScrollBarInc', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnChange', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnScroll', 'TScrollEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseEnter', 'TNotifyEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTStaticText(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1248,40 +2127,76 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TCustomStaticText'), 'TStaticText');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
   C.RegisterProperty('Alignment', 'TAlignment', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('AutoSize', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelEdges', 'TBevelEdges', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelInner', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelKind', 'TBevelKind', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelOuter', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BorderStyle', 'TStaticBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Caption', 'TCaption', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('FocusControl', 'TWinControl', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ShowAccelChar', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Transparent', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1290,10 +2205,48 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelHorz', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelLeft', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelRight', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure SIRegisterTPushButtonActionLink(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TPushButtonActionLink');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TButtonActionLink'), 'TPushButtonActionLink');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
 procedure SIRegisterTCustomButton(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1307,45 +2260,98 @@ begin
   lStreams := (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('procedure Click;', 'CLICK');
   C.RegisterProperty('Cancel', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('CommandLinkHint', 'string', iptRW);
+  {$ENDIF}
   C.RegisterProperty('Default', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('DisabledImageIndex', 'TImageIndex', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('DropDownMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ElevationRequired', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('HotImageIndex', 'TImageIndex', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterProperty('Images', 'TCustomImageList', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImageAlignment', 'TImageAlignment', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImageIndex', 'TImageIndex', iptRW);
-  if (Cl.FindClass('TImageMargins') <> nil) then C.RegisterProperty('ImageMargins', 'TImageMargins', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterProperty('ImageMargins', 'TImageMargins', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ModalResult', 'TModalResult', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PressedImageIndex', 'TImageIndex', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('SelectedImageIndex', 'TImageIndex', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Style', 'TCustomButton_TButtonStyle', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDropDownClick', 'TNotifyEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 30))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterProperty('StylusHotImageIndex', 'TImageIndex', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   C.RegisterProperty('DisabledImageName', 'TImageName', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+  C.RegisterProperty('DisabledImages', 'TCustomImageList', iptRW);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   C.RegisterProperty('HotImageName', 'TImageName', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   C.RegisterProperty('ImageName', 'TImageName', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   C.RegisterProperty('PressedImageName', 'TImageName', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   C.RegisterProperty('SelectedImageName', 'TImageName', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   C.RegisterProperty('StylusHotImageName', 'TImageName', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('Active', 'boolean', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShortCut', 'TShortcut', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShortCutKey2', 'TShortcut', iptR);
+  {$ENDIF}
 end;
 {$IFEND}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTRadioButtonStyleHook(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TRadioButtonStyleHook');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TCheckBoxStyleHook'), 'TRadioButtonStyleHook');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
 procedure SIRegisterTMemo(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1357,62 +2363,118 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TCustomMemo'), 'TMemo');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('Alignment', 'TAlignment', iptRW);
   {$IFEND}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelEdges', 'TBevelEdges', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelInner', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelKind', 'TBevelKind', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelOuter', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BorderStyle', 'TBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('HideSelection', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeMode', 'TImeMode', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeName', 'TImeName', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('MaxLength', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OEMConvert', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('ReadOnly', 'Boolean', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterProperty('ScrollBars', 'TScrollStyle', iptRW);
   {$IFEND}
+  {$IFNDEF FPC}
   C.RegisterProperty('WantReturns', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('WantTabs', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('WordWrap', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnChange', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('CharCase', 'TEditCharCase', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1421,13 +2483,38 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterProperty('ScrollBars', 'TScrollStyle', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnEditingDone', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelHorz', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelLeft', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelRight', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTComboBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1439,32 +2526,64 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TCustomComboBox'), 'TComboBox');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelEdges', 'TBevelEdges', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelInner', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelKind', 'TBevelKind', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('BevelOuter', 'TBevelCut', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Style', 'TComboBoxStyle', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('DropDownCount', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeMode', 'TImeMode', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ImeName', 'TImeName', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ItemHeight', 'Integer', iptRW);
   C.RegisterProperty('MaxLength', 'Integer', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
   C.RegisterProperty('Sorted', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Text', 'TCaption', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnChange', 'TNotifyEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnCloseUp', 'TNotifyEvent', iptRW);
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
@@ -1472,16 +2591,30 @@ begin
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
   C.RegisterProperty('OnDrawItem', 'TDrawItemEvent', iptRW);
   C.RegisterProperty('OnDropDown', 'TNotifyEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnMeasureItem', 'TMeasureItemEvent', iptRW);
   C.RegisterProperty('OnSelect', 'TNotifyEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseEnter', 'TNotifyEvent', iptRW);
@@ -1489,10 +2622,44 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('BorderStyle', 'TBorderStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ItemWidth', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnEditingDone', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnGetItems', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTButton(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1501,7 +2668,7 @@ begin
   C := Cl.FindClass('TButton');
   if C = nil then
   begin
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     C := Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TButton');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1509,45 +2676,71 @@ begin
     {$IFEND}
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterMethod('procedure Click;', 'CLICK');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('Cancel', 'Boolean', iptRW);
   {$IFEND}
+  {$IFNDEF FPC}
   C.RegisterProperty('Caption', 'TCaption', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('Default', 'Boolean', iptRW);
   {$IFEND}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   C.RegisterProperty('ModalResult', 'TModalResult', iptRW);
   {$IFEND}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('WordWrap', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1556,10 +2749,23 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTCheckBox(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1571,41 +2777,79 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TCustomCheckBox'), 'TCheckBox');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
   C.RegisterProperty('Alignment', 'TLeftRight', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('AllowGrayed', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Caption', 'TCaption', iptRW);
+  {$ENDIF}
   C.RegisterProperty('Checked', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('State', 'TCheckBoxState', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('WordWrap', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1614,10 +2858,26 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnEditingDone', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTRadioButton(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -1626,43 +2886,84 @@ begin
   C := Cl.FindClass('TRadioButton');
   if C = nil then
   begin
+    {$IFNDEF FPC}
     C := Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TRadioButton');
+    {$ENDIF}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TCustomCheckBox'), 'TRadioButton');
+    {$ENDIF}
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
   C.RegisterProperty('Alignment', 'TLeftRight', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Caption', 'TCaption', iptRW);
+  {$ENDIF}
   C.RegisterProperty('Checked', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Color', 'TColor', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('Ctl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('DragCursor', 'TCursor', iptRW);
   C.RegisterProperty('DragKind', 'TDragKind', iptRW);
   C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('Font', 'TFont', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentColor', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('ParentCtl3D', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('ParentFont', 'Boolean', iptRW);
   C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupMenu', 'TPopupMenu', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('WordWrap', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnDblClick', 'TNotifyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
   C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEndDock', 'TEndDragEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnEnter', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnExit', 'TNotifyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyDown', 'TKeyEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyPress', 'TKeyPressEvent', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('OnKeyUp', 'TKeyEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
   C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
   C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnStartDock', 'TStartDockEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterProperty('OnMouseActivate', 'TMouseActivateEvent', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1671,6 +2972,56 @@ begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  {$ENDIF}
+end;
+
+{$IFDEF FPC}
+procedure SIRegisterTToggleBox(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TToggleBox');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TCustomCheckBox'), 'TToggleBox');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterProperty('BidiMode', 'TBiDiMode', iptRW);
+  C.RegisterProperty('Checked', 'Boolean', iptRW);
+  C.RegisterProperty('DragCursor', 'TCursor', iptRW);
+  C.RegisterProperty('DragKind', 'TDragKind', iptRW);
+  C.RegisterProperty('DragMode', 'TDragMode', iptRW);
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  C.RegisterProperty('ParentFont', 'Boolean', iptRW);
+  C.RegisterProperty('ParentShowHint', 'Boolean', iptRW);
+  C.RegisterProperty('OnContextPopup', 'TContextPopupEvent', iptRW);
+  C.RegisterProperty('OnDragDrop', 'TDragDropEvent', iptRW);
+  C.RegisterProperty('OnDragOver', 'TDragOverEvent', iptRW);
+  C.RegisterProperty('OnEndDrag', 'TEndDragEvent', iptRW);
+  C.RegisterProperty('OnMouseDown', 'TMouseEvent', iptRW);
+  C.RegisterProperty('OnMouseEnter', 'TNotifyEvent', iptRW);
+  C.RegisterProperty('OnMouseLeave', 'TNotifyEvent', iptRW);
+  C.RegisterProperty('OnMouseMove', 'TMouseMoveEvent', iptRW);
+  C.RegisterProperty('OnMouseUp', 'TMouseEvent', iptRW);
+  C.RegisterProperty('OnMouseWheel', 'TMouseWheelEvent', iptRW);
+  C.RegisterProperty('OnMouseWheelDown', 'TMouseWheelUpDownEvent', iptRW);
+  C.RegisterProperty('OnMouseWheelUp', 'TMouseWheelUpDownEvent', iptRW);
+  C.RegisterProperty('OnStartDrag', 'TStartDragEvent', iptRW);
 end;
 {$ENDIF}
 
@@ -1680,173 +3031,217 @@ begin
     Exit;
   Cl.AddConstant('!LIB_STDCTRLS', 1);
   { the libraries whose classes this one names, each once }
+  SIRegister_Std(Cl);
   SIRegister_Classes(Cl);
   SIRegister_Graphics(Cl);
   SIRegister_Menus(Cl);
   SIRegister_Controls(Cl);
   { the classes first: the types and the members name them }
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TMouseTrackControlStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TStyleHook'), 'TMouseTrackControlStyleHook');
+  {$IFEND}
   {$IFNDEF FPC}
   if Cl.FindClass('TCustomGroupBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomControl'), 'TCustomGroupBox');
   {$ENDIF}
-  {$IFNDEF FPC}
+  {$IFDEF FPC}
+  if Cl.FindClass('TCustomGroupBox') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomGroupBox');
+  {$ENDIF}
   if Cl.FindClass('TCustomLabel') = nil then Cl.AddClassN(Cl.FindClass('TGraphicControl'), 'TCustomLabel');
-  {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TCustomEdit') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomEdit');
-  {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TCustomCombo') = nil then Cl.AddClassN(Cl.FindClass('TCustomListControl'), 'TCustomCombo');
   {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TCustomComboBoxStrings') = nil then Cl.AddClassN(Cl.FindClass('TStrings'), 'TCustomComboBoxStrings');
   {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TButtonControl') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TButtonControl');
+  {$IFNDEF FPC}
+  if Cl.FindClass('TButtonActionLink') = nil then Cl.AddClassN(Cl.FindClass('TWinControlActionLink'), 'TButtonActionLink');
   {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TCustomListBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomMultiSelectListControl'), 'TCustomListBox');
   {$ENDIF}
-  {$IFNDEF FPC}
-  if Cl.FindClass('TCustomStaticText') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomStaticText');
+  {$IFDEF FPC}
+  if Cl.FindClass('TCustomListBox') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomListBox');
   {$ENDIF}
+  if Cl.FindClass('TCustomStaticText') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomStaticText');
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  if (Cl.FindClass('TImageMargins') = nil) and (Cl.FindClass('TPersistent') <> nil) then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TImageMargins');
+  if Cl.FindClass('TImageMargins') = nil then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TImageMargins');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TScrollBarStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TScrollBarStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TEditStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TEditStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if (Cl.FindClass('TMemoStyleHook') = nil) and (Cl.FindClass('TScrollingStyleHook') <> nil) then Cl.AddClassN(Cl.FindClass('TScrollingStyleHook'), 'TMemoStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if (Cl.FindClass('TListBoxStyleHook') = nil) and (Cl.FindClass('TScrollingStyleHook') <> nil) then Cl.AddClassN(Cl.FindClass('TScrollingStyleHook'), 'TListBoxStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TComboBoxStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TComboBoxStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TButtonStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TButtonStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TCheckBoxStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TMouseTrackControlStyleHook'), 'TCheckBoxStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TGroupBoxStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TStyleHook'), 'TGroupBoxStyleHook');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TStaticTextStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TStyleHook'), 'TStaticTextStyleHook');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
-  if (Cl.FindClass('TEditMargins') = nil) and (Cl.FindClass('TPersistent') <> nil) then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TEditMargins');
+  if Cl.FindClass('TEditMargins') = nil then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TEditMargins');
   {$IFEND}
+  {$IFDEF FPC}
+  if Cl.FindClass('TCustomScrollBar') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomScrollBar');
+  {$ENDIF}
   {$IFDEF FPC}
   if (Cl.FindClass('TMemoScrollbar') = nil) and (Cl.FindClass('TControlScrollBar') <> nil) then Cl.AddClassN(Cl.FindClass('TControlScrollBar'), 'TMemoScrollbar');
   {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TGroupBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomGroupBox'), 'TGroupBox');
-  {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TLabel') = nil then Cl.AddClassN(Cl.FindClass('TCustomLabel'), 'TLabel');
-  {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TEdit') = nil then Cl.AddClassN(Cl.FindClass('TCustomEdit'), 'TEdit');
-  {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TCustomMemo') = nil then Cl.AddClassN(Cl.FindClass('TCustomEdit'), 'TCustomMemo');
-  {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TCustomComboBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomCombo'), 'TCustomComboBox');
   {$ENDIF}
-  {$IFNDEF FPC}
-  if Cl.FindClass('TCustomCheckBox') = nil then Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TCustomCheckBox');
+  {$IFDEF FPC}
+  if Cl.FindClass('TCustomComboBox') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TCustomComboBox');
   {$ENDIF}
-  {$IFNDEF FPC}
+  if Cl.FindClass('TCustomCheckBox') = nil then Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TCustomCheckBox');
   if Cl.FindClass('TListBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomListBox'), 'TListBox');
+  {$IFDEF FPC}
+  if Cl.FindClass('TScrollBar') = nil then Cl.AddClassN(Cl.FindClass('TCustomScrollBar'), 'TScrollBar');
   {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TScrollBar') = nil then Cl.AddClassN(Cl.FindClass('TWinControl'), 'TScrollBar');
   {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TStaticText') = nil then Cl.AddClassN(Cl.FindClass('TCustomStaticText'), 'TStaticText');
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  if Cl.FindClass('TPushButtonActionLink') = nil then Cl.AddClassN(Cl.FindClass('TButtonActionLink'), 'TPushButtonActionLink');
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
   if Cl.FindClass('TCustomButton') = nil then Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TCustomButton');
   {$IFEND}
-  {$IFNDEF FPC}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TRadioButtonStyleHook') = nil then Cl.AddClassN(Cl.FindClass('TCheckBoxStyleHook'), 'TRadioButtonStyleHook');
+  {$IFEND}
   if Cl.FindClass('TMemo') = nil then Cl.AddClassN(Cl.FindClass('TCustomMemo'), 'TMemo');
-  {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TComboBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomComboBox'), 'TComboBox');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   if Cl.FindClass('TButton') = nil then Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TButton');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   if Cl.FindClass('TButton') = nil then Cl.AddClassN(Cl.FindClass('TCustomButton'), 'TButton');
   {$IFEND}
-  {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TCheckBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomCheckBox'), 'TCheckBox');
-  {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TRadioButton') = nil then Cl.AddClassN(Cl.FindClass('TButtonControl'), 'TRadioButton');
   {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TRadioButton') = nil then Cl.AddClassN(Cl.FindClass('TCustomCheckBox'), 'TRadioButton');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TToggleBox') = nil then Cl.AddClassN(Cl.FindClass('TCustomCheckBox'), 'TToggleBox');
+  {$ENDIF}
   SIRegister_StdCtrls_TypesAndConsts(Cl);
-  {$IFNDEF FPC}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTMouseTrackControlStyleHook(Cl);
+  {$IFEND}
   SIRegisterTCustomGroupBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCustomLabel(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCustomEdit(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
   SIRegisterTCustomCombo(Cl);
   {$ENDIF}
   {$IFNDEF FPC}
   SIRegisterTCustomComboBoxStrings(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTButtonControl(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
+  SIRegisterTButtonActionLink(Cl);
+  {$ENDIF}
   SIRegisterTCustomListBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCustomStaticText(Cl);
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  if Cl.FindClass('TImageMargins') <> nil then SIRegisterTImageMargins(Cl);
+  SIRegisterTImageMargins(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTScrollBarStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTEditStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TMemoStyleHook') <> nil then SIRegisterTMemoStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TListBoxStyleHook') <> nil then SIRegisterTListBoxStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTComboBoxStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTButtonStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTCheckBoxStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTGroupBoxStyleHook(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTStaticTextStyleHook(Cl);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
-  if Cl.FindClass('TEditMargins') <> nil then SIRegisterTEditMargins(Cl);
+  SIRegisterTEditMargins(Cl);
   {$IFEND}
+  {$IFDEF FPC}
+  SIRegisterTCustomScrollBar(Cl);
+  {$ENDIF}
   {$IFDEF FPC}
   if Cl.FindClass('TMemoScrollbar') <> nil then SIRegisterTMemoScrollbar(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTGroupBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTLabel(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTEdit(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCustomMemo(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCustomComboBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCustomCheckBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTListBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTScrollBar(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTStaticText(Cl);
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  SIRegisterTPushButtonActionLink(Cl);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
   SIRegisterTCustomButton(Cl);
   {$IFEND}
-  {$IFNDEF FPC}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTRadioButtonStyleHook(Cl);
+  {$IFEND}
   SIRegisterTMemo(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTComboBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTButton(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCheckBox(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTRadioButton(Cl);
+  {$IFDEF FPC}
+  SIRegisterTToggleBox(Cl);
   {$ENDIF}
+  { the routines: they name the classes }
+  Routines1(Cl);
 end;
 
 end.

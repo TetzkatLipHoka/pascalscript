@@ -176,6 +176,7 @@ T	defined(FPC)	TSize = packed record cx: Longint; cy: Longint; end		fpc-lx64,fpc
 T	(defined(FPC) and (defined(LINUX)))	TagSize = tSize		fpc-lx64
 T	(defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion >= 30)))	SIZE = TSize		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-w32,fpc-w64
 T	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	tagSIZE = SIZE		fpc-w32,fpc-w64
+T	defined(FPC)	TGraphicsBevelCut = (bvNone, bvLowered, bvRaised, bvSpace)		fpc-lx64,fpc-w32,fpc-w64
 T	(defined(FPC) and (defined(LINUX)))	Bool = LongBool		fpc-lx64
 T	not defined(FPC)	BOOL = LongBool		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 T	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	WINBOOL = longbool		fpc-w32,fpc-w64
@@ -809,6 +810,10 @@ P	(not defined(FPC) and ((CompilerVersion >= 34)))	TScaledGraphicDrawer|Initiali
 K	(not defined(FPC) and ((CompilerVersion >= 36)))	TCanvasRecall(TOBJECT)		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 36)))	TCanvasRecall|constructor Create(const Canvas: TCanvas; const RecallElement: TCanvasRecallElement);	CREATE	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 K	defined(FPC)	TIcnsList(TLIST)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFPCanvasHelper(TPERSISTENT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFPCustomCanvas(TPERSISTENT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TResourceCacheDescriptor(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TResourceCache(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TMetafile(TGRAPHIC)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TMetafile|procedure Clear;	CLEAR	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TMetafile|function HandleAllocated: Boolean;	HANDLEALLOCATED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -820,88 +825,89 @@ P	not defined(FPC)	TMetafile|Handle: HENHMETAFILE|RW		d10-w32,d10-w64,d10.1-w32,
 P	not defined(FPC)	TMetafile|MMWidth: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TMetafile|MMHeight: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TMetafile|Inch: Word|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-K	not defined(FPC)	TFont(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TFont|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ChangeScale(M: Integer; D: Integer; isDpiChange: Boolean); overload;	CHANGESCALE	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ChangeScale(AHeight: Integer; M: Integer; D: Integer; isDpiChange: Boolean); overload;	CHANGESCALE$2	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ScaleForDPI(const Value: Integer);	SCALEFORDPI	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-P	not defined(FPC)	TFont|Handle: HFont|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|PixelsPerInch: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|Charset: TFontCharset|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|Color: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|Height: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|Name: TFontName|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|Pitch: TFontPitch|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|Size: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TFont|Style: TFontStyles|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TFont|Orientation: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 30)))	TFont|Quality: TFontQuality|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-P	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|IsDPIRelated: Boolean|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-P	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|IsScreenFont: Boolean|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-K	not defined(FPC)	TPen(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TPen|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TPen|Handle: HPen|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TPen|Color: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TPen|Mode: TPenMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TPen|Style: TPenStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TPen|Width: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-K	not defined(FPC)	TBrush(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TBrush|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TBrush|Bitmap: TBitmap|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TBrush|Handle: HBrush|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TBrush|Color: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TBrush|Style: TBrushStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 K	(not defined(FPC) and ((CompilerVersion >= 30)))	TCanvas(TCUSTOMCANVAS)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K	defined(FPC)	TCanvas(TFPCUSTOMCANVAS)		fpc-lx64,fpc-w32,fpc-w64
 K	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas(TPERSISTENT)		d2009-w32,d7-w32
-M	not defined(FPC)	TCanvas|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Arc(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer);	ARC	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure BrushCopy(const Dest: TRect; Bitmap: TBitmap; const Source: TRect; Color: TColor);	BRUSHCOPY	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Chord(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer);	CHORD	d2009-w32,d7-w32
-M	not defined(FPC)	TCanvas|procedure CopyRect(const Dest: TRect; Canvas: TCanvas; const Source: TRect);	COPYRECT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Draw(X: Integer; Y: Integer; Graphic: TGraphic); overload;	DRAW	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure DrawFocusRect(const Rect: TRect);	DRAWFOCUSRECT	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Ellipse(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;	ELLIPSE	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Ellipse(const Rect: TRect); overload;	ELLIPSE$2	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure FillRect(const Rect: TRect);	FILLRECT	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure FloodFill(X: Integer; Y: Integer; Color: TColor; FillStyle: TFillStyle);	FLOODFILL	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure FrameRect(const Rect: TRect);	FRAMERECT	d2009-w32,d7-w32
-M	not defined(FPC)	TCanvas|function HandleAllocated: Boolean;	HANDLEALLOCATED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TCanvas|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Arc(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer); overload;	ARC	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure BrushCopy(const Dest: TRect; Bitmap: TBitmap; const Source: TRect; Color: TColor); overload;	BRUSHCOPY	d2009-w32,d7-w32
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Chord(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer); overload;	CHORD	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TCanvas|procedure CopyRect(const Dest: TRect; Canvas: TCanvas; const Source: TRect);	COPYRECT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Draw(X: Integer; Y: Integer; Graphic: TGraphic); overload;	DRAW	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure DrawFocusRect(const Rect: TRect);	DRAWFOCUSRECT	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Ellipse(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;	ELLIPSE	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Ellipse(const Rect: TRect); overload;	ELLIPSE$2	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure FillRect(const Rect: TRect); overload;	FILLRECT	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure FloodFill(X: Integer; Y: Integer; Color: TColor; FillStyle: TFillStyle);	FLOODFILL	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure FrameRect(const Rect: TRect); overload;	FRAMERECT	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TCanvas|function HandleAllocated: Boolean;	HANDLEALLOCATED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure LineTo(X: Integer; Y: Integer);	LINETO	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Lock;	LOCK	d2009-w32,d7-w32
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Lock;	LOCK	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure MoveTo(X: Integer; Y: Integer);	MOVETO	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Pie(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer);	PIE	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Polygon(const Points: array of TPoint);	POLYGON	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Polyline(const Points: array of TPoint);	POLYLINE	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure PolyBezier(const Points: array of TPoint);	POLYBEZIER	d2009-w32,d7-w32
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Pie(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer);	PIE	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Polygon(const Points: array of TPoint); overload;	POLYGON	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Polyline(const Points: array of TPoint); overload;	POLYLINE	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure PolyBezier(const Points: array of TPoint); overload;	POLYBEZIER	d2009-w32,d7-w32
 M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure PolyBezierTo(const Points: array of TPoint);	POLYBEZIERTO	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Rectangle(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;	RECTANGLE	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Rectangle(const Rect: TRect); overload;	RECTANGLE$2	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Refresh;	REFRESH	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure RoundRect(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer); overload;	ROUNDRECT	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure StretchDraw(const Rect: TRect; Graphic: TGraphic);	STRETCHDRAW	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|function TextExtent(const Text: string): TSize;	TEXTEXTENT	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|function TextHeight(const Text: string): Integer;	TEXTHEIGHT	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure TextOut(X: Integer; Y: Integer; const Text: string);	TEXTOUT	d2009-w32,d7-w32
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Rectangle(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;	RECTANGLE	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Rectangle(const Rect: TRect); overload;	RECTANGLE$2	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Refresh;	REFRESH	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure RoundRect(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer); overload;	ROUNDRECT	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure StretchDraw(const Rect: TRect; Graphic: TGraphic);	STRETCHDRAW	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|function TextExtent(const Text: string): TSize;	TEXTEXTENT	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|function TextHeight(const Text: string): Integer;	TEXTHEIGHT	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure TextOut(X: Integer; Y: Integer; const Text: string);	TEXTOUT	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure TextRect(Rect: TRect; X: Integer; Y: Integer; const Text: string); overload;	TEXTRECT	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|function TextWidth(const Text: string): Integer;	TEXTWIDTH	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|function TryLock: Boolean;	TRYLOCK	d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|procedure Unlock;	UNLOCK	d2009-w32,d7-w32
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|function TextWidth(const Text: string): Integer;	TEXTWIDTH	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|function TryLock: Boolean;	TRYLOCK	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion < 30))	TCanvas|procedure Unlock;	UNLOCK	d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TCanvas|procedure Draw(X: Integer; Y: Integer; Graphic: TGraphic; Opacity: Byte); overload;	DRAW$2	d2009-w32
-M	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TCanvas|procedure RoundRect(const Rect: TRect; CX: Integer; CY: Integer); overload;	ROUNDRECT$2	d2009-w32
+M	defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))	TCanvas|procedure RoundRect(const Rect: TRect; CX: Integer; CY: Integer); overload;	ROUNDRECT$2	d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TCanvas|procedure TextRect(var Rect: TRect; var Text: string; TextFormat: TTextFormat = []); overload;	TEXTRECT$2	d2009-w32
+M	defined(FPC)	TCanvas|procedure Changing;	CHANGING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Changed;	CHANGED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure SaveHandleState;	SAVEHANDLESTATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure RestoreHandleState;	RESTOREHANDLESTATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Arc(ALeft: Integer; ATop: Integer; ARight: Integer; ABottom: Integer; Angle16Deg: Integer; Angle16DegLength: Integer); overload;	ARC$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure ArcTo(ALeft: Integer; ATop: Integer; ARight: Integer; ABottom: Integer; SX: Integer; SY: Integer; EX: Integer; EY: Integer);	ARCTO	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure AngleArc(X: Integer; Y: Integer; Radius: Longword; StartAngle: Single; SweepAngle: Single);	ANGLEARC	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure BrushCopy(ADestRect: TRect; ABitmap: TBitmap; ASourceRect: TRect; ATransparentColor: TColor); overload;	BRUSHCOPY$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Chord(x1: Integer; y1: Integer; x2: Integer; y2: Integer; Angle16Deg: Integer; Angle16DegLength: Integer); overload;	CHORD$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure FillRect(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;	FILLRECT$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Frame3d(var ARect: TRect; const FrameWidth: integer; const Style: TGraphicsBevelCut); overload;	FRAME3D	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Frame3D(var ARect: TRect; TopColor: TColor; BottomColor: TColor; const FrameWidth: integer); overload;	FRAME3D$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Frame(const ARect: TRect); overload;	FRAME	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Frame(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;	FRAME$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure FrameRect(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;	FRAMERECT$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|function GetTextMetrics(out TM: TLCLTextMetric): boolean;	GETTEXTMETRICS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure GradientFill(ARect: TRect; AStart: TColor; AStop: TColor; ADirection: TGradientDirection);	GRADIENTFILL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure RadialPie(x1: Integer; y1: Integer; x2: Integer; y2: Integer; StartAngle16Deg: Integer; Angle16DegLength: Integer);	RADIALPIE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure PolyBezier(const Points: array of TPoint; Filled: boolean = False; Continuous: boolean = True); overload;	POLYBEZIER$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Polygon(const Points: array of TPoint; Winding: Boolean; StartIndex: Integer = 0; NumPts: Integer = -1); overload;	POLYGON$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure Polyline(const Points: array of TPoint; StartIndex: Integer; NumPts: Integer = -1); overload;	POLYLINE$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure TextRect(const ARect: TRect; X: integer; Y: integer; const Text: string); overload;	TEXTRECT$3	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|procedure TextRect(ARect: TRect; X: integer; Y: integer; const Text: string; const Style: TTextStyle); overload;	TEXTRECT$4	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|function TextFitInfo(const Text: string; MaxWidth: Integer): Integer;	TEXTFITINFO	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCanvas|function GetUpdatedHandle(ReqState: TCanvasState): HDC;	GETUPDATEDHANDLE	fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|ClipRect: TRect|R		d2009-w32,d7-w32
-P	not defined(FPC)	TCanvas|Handle: HDC|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TCanvas|Handle: HDC|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|LockCount: Integer|R		d2009-w32,d7-w32
 P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|CanvasOrientation: TCanvasOrientation|R		d2009-w32,d7-w32
 P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|PenPos: TPoint|RW		d2009-w32,d7-w32
-P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|Pixels: TColor Integer Integer|RW		d2009-w32,d7-w32
+P	defined(FPC) or ((CompilerVersion < 30))	TCanvas|Pixels: TColor Integer Integer|RW		d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|TextFlags: Longint|RW		d2009-w32,d7-w32
-P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|OnChange: TNotifyEvent|RW		d2009-w32,d7-w32
-P	(not defined(FPC) and ((CompilerVersion < 30)))	TCanvas|OnChanging: TNotifyEvent|RW		d2009-w32,d7-w32
-P	not defined(FPC)	TCanvas|Brush: TBrush|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TCanvas|CopyMode: TCopyMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TCanvas|Font: TFont|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TCanvas|Pen: TPen|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P	defined(FPC) or ((CompilerVersion < 30))	TCanvas|OnChange: TNotifyEvent|RW		d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion < 30))	TCanvas|OnChanging: TNotifyEvent|RW		d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TCanvas|Brush: TBrush|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TCanvas|CopyMode: TCopyMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TCanvas|Font: TFont|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TCanvas|Pen: TPen|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCanvas|TextStyle: TTextStyle|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCanvas|AntialiasingMode: TAntialiasingMode|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCanvas|AutoRedraw: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCanvas|Height: integer|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCanvas|Region: TRegion|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCanvas|Width: integer|R		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TMetafileImage(TSHAREDIMAGE)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 K	not defined(FPC)	TBitmapImage(TSHAREDIMAGE)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 K	defined(FPC)	TIconImage(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
@@ -940,13 +946,16 @@ M	defined(FPC)	TRasterImage|function PaletteAllocated: boolean;	PALETTEALLOCATED
 M	defined(FPC)	TRasterImage|procedure LoadFromBitmapHandles(ABitmap: HBitmap; AMask: HBitmap);	LOADFROMBITMAPHANDLES	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|procedure LoadFromDevice(DC: HDC);	LOADFROMDEVICE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|procedure LoadFromStream(AStream: TStream; ASize: Cardinal); overload;	LOADFROMSTREAM	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TRasterImage|procedure LoadFromIntfImage(IntfImage: TLazIntfImage);	LOADFROMINTFIMAGE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|procedure GetSize(out AWidth: Integer; out AHeight: Integer);	GETSIZE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|procedure Mask(ATransparentColor: TColor);	MASK	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|procedure SetHandles(ABitmap: HBITMAP; AMask: HBITMAP);	SETHANDLES	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|function ReleaseBitmapHandle: HBITMAP;	RELEASEBITMAPHANDLE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|function ReleaseMaskHandle: HBITMAP;	RELEASEMASKHANDLE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|function ReleasePalette: HPALETTE;	RELEASEPALETTE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TRasterImage|function CreateIntfImage: TLazIntfImage;	CREATEINTFIMAGE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRasterImage|function HandleAllocated: boolean;	HANDLEALLOCATED	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TRasterImage|Canvas: TCanvas|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TRasterImage|BitmapHandle: HBITMAP|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TRasterImage|Masked: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TRasterImage|MaskHandle: HBITMAP|RW		fpc-lx64,fpc-w32,fpc-w64
@@ -954,6 +963,18 @@ P	defined(FPC)	TRasterImage|PixelFormat: TPixelFormat|RW		fpc-lx64,fpc-w32,fpc-w
 P	defined(FPC)	TRasterImage|ScanLine: Pointer Integer|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TRasterImage|TransparentColor: TColor|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TRasterImage|TransparentMode: TTransparentMode|RW		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFontHandleCacheDescriptor(TRESOURCECACHEDESCRIPTOR)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFontHandleCache(TRESOURCECACHE)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFontHandleCache|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFontHandleCache|function CompareDescriptors(Tree: TAvlTree; Desc1: Pointer; Desc2: Pointer): integer;	COMPAREDESCRIPTORS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFontHandleCache|function FindFont(TheFont: TLCLHandle): TResourceCacheItem;	FINDFONT	fpc-lx64,fpc-w32,fpc-w64
+M	(defined(FPC) and (defined(LINUX)))	TFontHandleCache|function FindFontDesc(const LogFont: TLogFont; const LongFontName: string): TFontHandleCacheDescriptor;	FINDFONTDESC	fpc-lx64
+M	(defined(FPC) and (defined(LINUX)))	TFontHandleCache|function Add(TheFont: TLCLHandle; const LogFont: TLogFont; const LongFontName: string): TFontHandleCacheDescriptor;	ADD	fpc-lx64
+K	defined(FPC)	TPenHandleCacheDescriptor(TRESOURCECACHEDESCRIPTOR)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TPenHandleCache(TRESOURCECACHE)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TPenHandleCache|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TPenHandleCache|function CompareDescriptors(Tree: TAvlTree; Desc1: Pointer; Desc2: Pointer): integer;	COMPAREDESCRIPTORS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TPenHandleCache|function FindPen(APen: TLCLHandle): TResourceCacheItem;	FINDPEN	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TRegion(TGRAPHICSOBJECT)		fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRegion|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TRegion|procedure AddRectangle(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer);	ADDRECTANGLE	fpc-lx64,fpc-w32,fpc-w64
@@ -962,7 +983,66 @@ P	defined(FPC)	TRegion|Handle: HRGN|RW		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TSharedRasterImage(TSHAREDIMAGE)		fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TSharedRasterImage|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TSharedRasterImage|procedure CreateDefaultHandle(AWidth: Integer; AHeight: Integer; ABPP: Byte);	CREATEDEFAULTHANDLE	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSharedRasterImage|BitmapCanvas: TCanvas|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TSharedRasterImage|SaveStream: TMemoryStream|RW		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFPCustomFont(TFPCANVASHELPER)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFPCustomPen(TFPCANVASHELPER)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFPCustomBrush(TFPCANVASHELPER)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	THandleResourceCache(TRESOURCECACHE)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFont(TFPCUSTOMFONT)		fpc-lx64,fpc-w32,fpc-w64
+K	not defined(FPC)	TFont(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	not defined(FPC)	TFont|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ChangeScale(M: Integer; D: Integer; isDpiChange: Boolean); overload;	CHANGESCALE	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ChangeScale(AHeight: Integer; M: Integer; D: Integer; isDpiChange: Boolean); overload;	CHANGESCALE$2	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ScaleForDPI(const Value: Integer);	SCALEFORDPI	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+M	(defined(FPC) and (defined(LINUX)))	TFont|procedure Assign(const ALogFont: TLogFont);	ASSIGN	fpc-lx64
+M	defined(FPC)	TFont|procedure BeginUpdate;	BEGINUPDATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFont|procedure EndUpdate;	ENDUPDATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFont|function HandleAllocated: boolean;	HANDLEALLOCATED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFont|function IsDefault: boolean;	ISDEFAULT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFont|function IsEqual(AFont: TFont): boolean;	ISEQUAL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TFont|procedure SetDefault;	SETDEFAULT	fpc-lx64,fpc-w32,fpc-w64
+P		TFont|Handle: HFont|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TFont|PixelsPerInch: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	not defined(FPC)	TFont|Charset: TFontCharset|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TFont|Color: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TFont|Height: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	not defined(FPC)	TFont|Name: TFontName|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TFont|Pitch: TFontPitch|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TFont|Size: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TFont|Style: TFontStyles|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TFont|Orientation: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 30))	TFont|Quality: TFontQuality|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-lx64,fpc-w32,fpc-w64
+P	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|IsDPIRelated: Boolean|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|IsScreenFont: Boolean|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	defined(FPC)	TFont|IsMonoSpace: boolean|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TFont|CharSet: TFontCharSet|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TFont|Name: string|RW		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TPen(TFPCUSTOMPEN)		fpc-lx64,fpc-w32,fpc-w64
+K	not defined(FPC)	TPen(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	not defined(FPC)	TPen|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	defined(FPC)	TPen|function GetPattern: TPenPattern;	GETPATTERN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TPen|procedure SetPattern(APattern: TPenPattern);	SETPATTERN	fpc-lx64,fpc-w32,fpc-w64
+P		TPen|Handle: HPen|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TPen|Color: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	not defined(FPC)	TPen|Mode: TPenMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P	not defined(FPC)	TPen|Style: TPenStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TPen|Width: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TPen|Cosmetic: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TPen|EndCap: TFPPenEndCap|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TPen|JoinStyle: TFPPenJoinStyle|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TPen|Mode: TFPPenMode|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TPen|Style: TFPPenStyle|RW		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TBrush(TFPCUSTOMBRUSH)		fpc-lx64,fpc-w32,fpc-w64
+K	not defined(FPC)	TBrush(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	not defined(FPC)	TBrush|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	defined(FPC)	TBrush|function EqualsBrush(ABrush: TBrush): boolean;	EQUALSBRUSH	fpc-lx64,fpc-w32,fpc-w64
+P	not defined(FPC)	TBrush|Bitmap: TBitmap|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TBrush|Handle: HBrush|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TBrush|Color: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	not defined(FPC)	TBrush|Style: TBrushStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P	defined(FPC)	TBrush|Bitmap: TCustomBitmap|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TBrush|Style: TFPBrushStyle|RW		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TMetafileCanvas(TCANVAS)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TMetafileCanvas|constructor Create(AMetafile: TMetafile; ReferenceDevice: HDC);	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TMetafileCanvas|constructor CreateWithComment(AMetafile: TMetafile; ReferenceDevice: HDC; const CreatedBy: string; const Description: string);	CREATEWITHCOMMENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -1001,6 +1081,7 @@ P	defined(FPC)	TCustomIcon|Current: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TCustomIcon|Count: Integer|R		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TCursorImageImage(TICONIMAGE)		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TCursorImageImage|HotSpot: TPoint|RW		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TBlockResourceCache(THANDLERESOURCECACHE)		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TIcon(TCUSTOMICON)		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TIcon(TGRAPHIC)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TIcon|function HandleAllocated: Boolean;	HANDLEALLOCATED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -1011,6 +1092,8 @@ M	(not defined(FPC) and ((CompilerVersion >= 30)))	TIcon|procedure AssignTo(Dest
 P		TIcon|Handle: HICON|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 36)))	TIcon|ImageCount: Word|R		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 36)))	TIcon|IconImage: TIconImage|R		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K	defined(FPC)	TBrushHandleCache(TBLOCKRESOURCECACHE)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TBrushHandleCache|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TFPImageBitmap(TCUSTOMBITMAP)		fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TFPImageBitmap|function IsFileExtensionSupported(const FileExtension: string): boolean;	ISFILEEXTENSIONSUPPORTED	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TSharedBitmap(TSHAREDCUSTOMBITMAP)		fpc-lx64,fpc-w32,fpc-w64
@@ -1083,6 +1166,11 @@ P	defined(FPC)	TTiffImage|ResolutionUnit: TTiffUnit|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TTiffImage|Software: string|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TTiffImage|XResolution: TTiffRational|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TTiffImage|YResolution: TTiffRational|RW		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TLResource(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TFPCustomImage(TPERSISTENT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TLazIntfImage(TFPCUSTOMIMAGE)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TAVLTree(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TResourceCacheItem(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
 F		function ColorToRGB(Color: TColor): Longint;	Graphics.COLORTORGB	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 F	not defined(FPC)	function ColorToString(Color: TColor): string; overload;	Graphics.COLORTOSTRING	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 F	not defined(FPC)	function StringToColor(const S: string): TColor; overload;	Graphics.STRINGTOCOLOR	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -1136,9 +1224,12 @@ F	defined(FPC)	function TestStreamIsIcon(const AStream: TStream): boolean;	Graph
 F	defined(FPC)	function TestStreamIsCursor(const AStream: TStream): boolean;	Graphics.TESTSTREAMISCURSOR	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function LoadCursorFromLazarusResource(ACursorName: string): HCursor;	Graphics.LOADCURSORFROMLAZARUSRESOURCE	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function LoadBitmapFromLazarusResource(const ResourceName: string): TBitmap;	Graphics.LOADBITMAPFROMLAZARUSRESOURCE	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function LoadBitmapFromLazarusResourceHandle(Handle: TLResource): TBitmap;	Graphics.LOADBITMAPFROMLAZARUSRESOURCEHANDLE	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function CreateGraphicFromResourceName(Instance: TLCLHandle; const ResName: string): TGraphic;	Graphics.CREATEGRAPHICFROMRESOURCENAME	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function CreateBitmapFromResourceName(Instance: TLCLHandle; const ResName: string): TCustomBitmap;	Graphics.CREATEBITMAPFROMRESOURCENAME	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function CreateBitmapFromLazarusResource(const AName: string): TCustomBitmap; overload;	Graphics.CREATEBITMAPFROMLAZARUSRESOURCE$4	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function CreateBitmapFromLazarusResource(AHandle: TLResource): TCustomBitmap; overload;	Graphics.CREATEBITMAPFROMLAZARUSRESOURCE$2	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function CreateBitmapFromFPImage(Img: TFPCustomImage): TBitmap;	Graphics.CREATEBITMAPFROMFPIMAGE	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function DbgS(const Style: TFontStyles): string; overload;	Graphics.DBGS	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function ScaleX(const SizeX: Integer; const FromDPI: Integer): Integer;	Graphics.SCALEX	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function ScaleY(const SizeY: Integer; const FromDPI: Integer): Integer;	Graphics.SCALEY	fpc-lx64,fpc-w32,fpc-w64

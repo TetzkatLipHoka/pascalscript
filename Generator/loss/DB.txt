@@ -1,0 +1,145 @@
+# what of DB is not imported, and why
+TDBBitConverter.class function UnsafeInToBAVariant(const B: TArray<Byte>; Offset: Integer = 0): Variant; static;
+    a type not imported: TArray
+TDBBitConverter.class function UnsafeInToInterface(const B: TArray<Byte>; Offset: Integer = 0): IUnknown; static;
+    a type not imported: TArray
+TDBBitConverter.class function UnsafeInToVariant(const B: TArray<Byte>; Offset: Integer = 0): Variant; static;
+    a type not imported: TArray
+TDBBitConverter.class procedure UnsafeFromBAVariant(const Value: Variant; var B: TArray<Byte>; Offset: Integer = 0); static;
+    a type not imported: TArray
+TDBBitConverter.class procedure UnsafeFromInterface(const Value: IInterface; var B: TArray<Byte>; Offset: Integer = 0); static;
+    a type not imported: TArray
+TDBBitConverter.class procedure UnsafeFromVariant(const Value: Variant; var B: TArray<Byte>; Offset: Integer = 0); static;
+    a type not imported: TArray
+TDBDataset.destructor destroy; override;
+    a destructor: a script frees an object with Free or TObject's Destroy
+TDataSet.function ActiveBuffer: TRecordBuffer; overload; (d2009-w32)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TDataSet.function GetCurrentRecord(Buffer: TRecordBuffer): Boolean; overload; (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TDataSet.procedure GetDetailDataSets(List: TList<TDataSet>); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TDataSet.procedure GetDetailLinkFields(MasterFields: TList<TField>; DetailFields: TList<TField>); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TDataSet.procedure GetFieldList(List: TList<TField>; const FieldNames: string); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TDefCollection.constructor Create(ADataSet: TDataSet; AOwner: TPersistent; AClass: TCollectionItemClass);
+    a type not imported: TCollectionItemClass
+TDefCollection.constructor create(ADataset: TDataset; AOwner: TPersistent; AClass: TCollectionItemClass);
+    a type not imported: TCollectionItemClass
+TFMTBCDField.TBcd (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type Value: TBcd / 
+TFMTBCDField.function CheckRange(AValue: TBCD): Boolean; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TField.TBcd (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type AsBCD: TBcd / 
+TField.procedure AssignValue(const Value: TVarRec); virtual;
+    a type not imported: TVarRec
+TParam.TBcd (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type AsFMTBCD: TBcd / 
+TParam.function SetObjectValue(const AInstance: TObject; const ADataType: TFieldType; AInstanceOwner: Boolean): IParamObject;
+    a type not imported: IParamObject
+TParams.constructor Create(AOwner: TPersistent; AItemClass: TCollectionItemClass); overload;
+    a type not imported: TCollectionItemClass
+TParams.procedure GetParamList(List: TList<TParam>; const ParamNames: string); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TPlatformValueBuffer.class procedure Copy(Buffer: TValueBuffer; const Dest: TArray<Byte>; Offset: Integer; Count: Integer); overload; static; inline;
+    a type not imported: TArray
+TPlatformValueBuffer.class procedure Copy(const Source: TArray<Byte>; Offset: Integer; Buffer: Pointer; Count: Integer); overload; static; inline;
+    a type not imported: TArray
+TPlatformValueBuffer.class procedure Copy(const Source: TArray<Byte>; Offset: Integer; Buffer: TValueBuffer; Count: Integer); overload; static; inline;
+    a type not imported: TArray
+class EDatabaseError (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+class EUpdateError (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EDATABASEERROR
+class TParamDataSetObject (d2009-w32)
+    its parent is not imported: TPARAMOBJECT
+class TParamObject (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TINTERFACEDOBJECT
+class TParamParamsObject (d2009-w32)
+    its parent is not imported: TPARAMOBJECT
+class TParamStreamObject (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TPARAMOBJECT
+const DefaultFieldClasses
+    an object, which no AddConstant takes: (Tfield, TStringField, TSmallIntField, TLongintField, TWordField, TBooleanField, TFloatField, TCurrencyField, TBCDField, TDateField, TTimeField, TDateTimeField, TBytesField, TVarBytesField, TAutoIncField, TBlobField, TMemoField, TGraphicField, TBlobField, TBlobField, TBlobField, TBlobField, nil, TStringField, TWideStringField, TLargeIntField, nil, nil, nil, nil, TBlobField, TMemoField, TVariantField, nil, nil, TGuidField, nil, TFMTBCDField, TWideStringField, TWideMemoField)
+const FieldTypeNames
+    a typed constant is not imported yet
+const FieldTypeVarMap
+    a typed constant is not imported yet
+const FieldTypetoVariantMap
+    a typed constant is not imported yet
+const Fieldtypenames
+    a typed constant is not imported yet
+const ObjectFieldTypes
+    a set constant is not imported yet: [ftADT, ftArray, ftReference, ftDataSet]
+const RegisterFieldsProc
+    a typed constant is not imported yet
+const SQLDelimiterCharacters
+    a set constant is not imported yet: [';', ',', ' ', '(', ')', #13, #10, #9]
+const YesNoChars
+    a typed constant is not imported yet
+const dsEditModes
+    a set constant is not imported yet: [dsEdit, dsInsert, dsSetKey]
+const dsWriteModes
+    a set constant is not imported yet: [dsEdit, dsInsert, dsSetKey, dsCalcFields, dsFilter, dsNewValue, dsInternalCalc]
+const fkCalcFieldKinds
+    a set constant is not imported yet: [fkCalculated, fkLookup, fkInternalCalc]
+const ftBlobTypes
+    a set constant is not imported yet: [ftBlob, ftMemo, ftGraphic, ftFmtMemo, ftParadoxOle, ftDBaseOle, ftTypedBinary, ftOraBlob, ftOraClob, ftWideMemo]
+const ftCalcFieldTypes
+    a set constant is not imported yet: [ftString, ftSmallint, ftInteger, ftWord, ftBoolean, ftFloat, ftCurrency, ftBCD, ftFMTBcd, ftDate, ftTime, ftDateTime, ftTimeStamp, ftLargeInt, ftWideString, ftLongWord, ftShortInt, ftByte, ftExtended, ftTimeStampOffset, ftSingle, ftBytes, ftVarBytes, ftFixedChar, ftFixedWideChar, ftGuid, ftOraTimeStamp, ftOraInterval, ftLargeUint]
+const ftFixedSizeTypes
+    a set constant is not imported yet: [ftSmallint, ftInteger, ftWord, ftBoolean, ftFloat, ftCurrency, ftDate, ftTime, ftDateTime, ftAutoInc, ftLargeint, ftTimeStamp, ftLongWord, ftShortInt, ftByte, ftExtended, ftTimeStampOffset, ftSingle, ftLargeUint]
+const ftNonTextTypes
+    a set constant is not imported yet: [ftBytes, ftVarBytes, ftBlob, ftMemo, ftGraphic, ftFmtMemo, ftParadoxOle, ftDBaseOle, ftTypedBinary, ftCursor, ftADT, ftArray, ftReference, ftDataSet]
+methods and properties of TBcd
+    not imported yet
+methods and properties of TGUID
+    not imported yet
+procedure DisposeMem(var Buffer; Size: Integer);
+    an untyped parameter: Buffer
+procedure RegisterFields(const FieldClasses: array of TFieldClass);
+    a type not imported: TFieldClass
+property TBlobField.Value
+    a type not imported: TArray
+property TField.AsBytes
+    a type not imported: TArray
+property TFieldDef.FieldClass
+    a type not imported: TFieldClass
+property TMasterDataLink.Fields
+    a type RegisterProperty cannot name: TList<TField>
+property TParam.AsBytes
+    a type not imported: TArray
+type IParamObject
+    a forward type is not imported yet
+type IParamObject
+    a interface type is not imported yet
+type PByte
+    a pointer type is not imported yet
+type PExtended
+    a pointer type is not imported yet
+type PShortString
+    a pointer type is not imported yet
+type TArray
+    a class type is not imported yet
+type TArray
+    uses a type not imported: array of T
+type TBCD (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: Precision: 0..maxfmtbcdfractionsize
+type TBufferList (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32)
+    PascalScript refuses array of TRecordBuffer: FAIL Unable to register type TBufferList / 
+type TClass
+    a classref type is not imported yet
+type TCollectionItemClass
+    a classref type is not imported yet
+type TFieldClass
+    a classref type is not imported yet
+type TPACKETATTRIBUTE (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32, d7-w32)
+    a field of a type not imported: Value: OleVariant
+type TRecordBuffer
+    uses a type not imported: PByte
+type TVARREC (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32, d7-w32, fpc-lx64, fpc-w32, fpc-w64)
+    a variant part of a type not imported
+type _PShortStr
+    uses a type not imported: PShortString

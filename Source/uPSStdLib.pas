@@ -14,7 +14,7 @@
   console build:
 
     PS_STDLIB_VCL        Graphics, Controls, Forms, StdCtrls, ExtCtrls,
-                         Buttons, Menus, Dialogs
+                         Buttons, Menus, Grids, Dialogs
     PS_STDLIB_DB         DB
     PS_STDLIB_COMOBJ     ComObj            (Windows)
     PS_STDLIB_REGISTRY   Registry          (Windows)
@@ -76,6 +76,7 @@ uses
   , uPSC_extctrls, uPSR_extctrls
   , uPSC_buttons, uPSR_buttons
   , uPSC_menus, uPSR_menus
+  , uPSC_grids, uPSR_grids
   , uPSI_Dialogs
   {$ENDIF}
   {$IFDEF PS_STDLIB_DB}
@@ -229,6 +230,11 @@ begin
       SIRegister_Menus(Comp);
     end;
   end
+  else if (N = 'GRIDS') then
+  begin
+    { the library registers the libraries its classes name }
+    if Comp <> nil then SIRegister_Grids(Comp);
+  end
   else if (N = 'DIALOGS') then
   begin
     if Comp <> nil then
@@ -286,6 +292,7 @@ begin
   SIRegister_ExtCtrls(Comp);
   SIRegister_Buttons(Comp);
   SIRegister_Menus(Comp);
+  SIRegister_Grids(Comp);
   SIRegister_Dialogs(Comp);
   {$ENDIF}
   {$IFDEF PS_STDLIB_DB}
@@ -319,6 +326,7 @@ begin
   RIRegister_Buttons(RCI);
   RIRegister_Forms(RCI);
   RIRegister_Menus(RCI);
+  RIRegister_Grids(RCI);
   { the routines of the class libraries: their compile sides declare them }
   RIRegister_Graphics_Routines(Exec);
   RIRegister_Controls_Routines(Exec);
@@ -326,11 +334,13 @@ begin
   RIRegister_Buttons_Routines(Exec);
   RIRegister_Forms_Routines(Exec);
   RIRegister_Menus_Routines(Exec);
+  RIRegister_Grids_Routines(Exec);
   RIRegister_Dialogs(RCI);
   RIRegister_Dialogs_Routines(Exec);
   {$ENDIF}
   {$IFDEF PS_STDLIB_DB}
   RIRegister_DB(RCI);
+  RIRegister_DB_Routines(Exec);
   {$ENDIF}
   {$IFDEF PS_STDLIB_COMOBJ}
   RIRegister_ComObj(Exec);

@@ -38,21 +38,22 @@ procedure SIRegisterTCanvasRecall(Cl: TPSPascalCompiler);
 {$IFDEF FPC}
 procedure SIRegisterTIcnsList(Cl: TPSPascalCompiler);
 {$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTFPCanvasHelper(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomCanvas(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTResourceCacheDescriptor(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTResourceCache(Cl: TPSPascalCompiler);
+{$ENDIF}
 {$IFNDEF FPC}
 procedure SIRegisterTMetafile(Cl: TPSPascalCompiler);
 {$ENDIF}
-{$IFNDEF FPC}
-procedure SIRegisterTFont(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
-procedure SIRegisterTPen(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
-procedure SIRegisterTBrush(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTCanvas(Cl: TPSPascalCompiler);
-{$ENDIF}
 {$IFNDEF FPC}
 procedure SIRegisterTMetafileImage(Cl: TPSPascalCompiler);
 {$ENDIF}
@@ -70,11 +71,38 @@ procedure SIRegisterTWICScaledGraphicDrawer(Cl: TPSPascalCompiler);
 procedure SIRegisterTRasterImage(Cl: TPSPascalCompiler);
 {$ENDIF}
 {$IFDEF FPC}
+procedure SIRegisterTFontHandleCacheDescriptor(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTFontHandleCache(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTPenHandleCacheDescriptor(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTPenHandleCache(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
 procedure SIRegisterTRegion(Cl: TPSPascalCompiler);
 {$ENDIF}
 {$IFDEF FPC}
 procedure SIRegisterTSharedRasterImage(Cl: TPSPascalCompiler);
 {$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomFont(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomPen(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomBrush(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTHandleResourceCache(Cl: TPSPascalCompiler);
+{$ENDIF}
+procedure SIRegisterTFont(Cl: TPSPascalCompiler);
+procedure SIRegisterTPen(Cl: TPSPascalCompiler);
+procedure SIRegisterTBrush(Cl: TPSPascalCompiler);
 {$IFNDEF FPC}
 procedure SIRegisterTMetafileCanvas(Cl: TPSPascalCompiler);
 {$ENDIF}
@@ -96,7 +124,13 @@ procedure SIRegisterTCustomIcon(Cl: TPSPascalCompiler);
 {$IFDEF FPC}
 procedure SIRegisterTCursorImageImage(Cl: TPSPascalCompiler);
 {$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTBlockResourceCache(Cl: TPSPascalCompiler);
+{$ENDIF}
 procedure SIRegisterTIcon(Cl: TPSPascalCompiler);
+{$IFDEF FPC}
+procedure SIRegisterTBrushHandleCache(Cl: TPSPascalCompiler);
+{$ENDIF}
 {$IFDEF FPC}
 procedure SIRegisterTFPImageBitmap(Cl: TPSPascalCompiler);
 {$ENDIF}
@@ -152,13 +186,39 @@ procedure SIRegisterTGIFImage(Cl: TPSPascalCompiler);
 {$IFDEF FPC}
 procedure SIRegisterTTiffImage(Cl: TPSPascalCompiler);
 {$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTLResource(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomImage(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTLazIntfImage(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTAVLTree(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTResourceCacheItem(Cl: TPSPascalCompiler);
+{$ENDIF}
 
 procedure SIRegister_Graphics(Cl: TPSPascalCompiler; Streams: Boolean = True);
 
 implementation
 
 uses
-  {$IFNDEF FPC}Windows,{$ENDIF}
+  {$IFDEF FPC}FPWriteTiff,{$ENDIF}
+  {$IFDEF FPC}FPReadPNG,{$ENDIF}
+  {$IFDEF FPC}BMPComn,{$ENDIF}
+  {$IFDEF FPC}FPReadBMP,{$ENDIF}
+  {$IFDEF FPC}LazUTF8,{$ENDIF}
+  {$IFDEF FPC}DynQueue,{$ENDIF}
+  {$IFDEF FPC}LazConfigStorage,{$ENDIF}
+  {$IFDEF FPC}Variants,{$ENDIF}
+  {$IFDEF FPC}TypInfo,{$ENDIF}
+  {$IFDEF FPC}RtlConsts,{$ENDIF}
+  {$IFDEF FPC}syncobjs,{$ENDIF}
+  {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}Windows,{$IFEND}
   SysUtils,
   Classes,
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}UITypes,{$IFEND}
@@ -729,6 +789,9 @@ begin
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('tagSIZE') = nil then S.AddTypeS('tagSIZE', 'SIZE');
   {$IFEND}
+  {$IFDEF FPC}
+  if S.FindType('TGraphicsBevelCut') = nil then S.AddTypeS('TGraphicsBevelCut', '(bvNone, bvLowered, bvRaised, bvSpace)');
+  {$ENDIF}
   {$IF (defined(FPC) and (defined(LINUX)))}
   if S.FindType('Bool') = nil then S.AddTypeS('Bool', 'LongBool');
   {$IFEND}
@@ -794,13 +857,13 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clSystemColor', Graphics.clSystemColor);
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.AddConstant('clScrollBar', Graphics.clScrollBar);
-  {$IFEND}
 end;
 
 procedure TypesAndConsts3(S: TPSPascalCompiler);
 begin
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddConstant('clScrollBar', Graphics.clScrollBar);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clScrollBar', Graphics.clScrollBar);
   {$IFEND}
@@ -1098,13 +1161,13 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clNavy', Graphics.clNavy);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.AddConstant('clPurple', Graphics.clPurple);
-  {$IFEND}
 end;
 
 procedure TypesAndConsts4(S: TPSPascalCompiler);
 begin
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddConstant('clPurple', Graphics.clPurple);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clPurple', Graphics.clPurple);
   {$IFEND}
@@ -1370,13 +1433,13 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebHoneydew', Graphics.clWebHoneydew);
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  S.AddConstant('clWebLinen', Graphics.clWebLinen);
-  {$IFEND}
 end;
 
 procedure TypesAndConsts5(S: TPSPascalCompiler);
 begin
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddConstant('clWebLinen', Graphics.clWebLinen);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebLinen', Graphics.clWebLinen);
   {$IFEND}
@@ -1673,14 +1736,14 @@ begin
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebDarkKhaki', Graphics.clWebDarkKhaki);
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  S.AddConstant('clWebDarkOliveGreen', Graphics.clWebDarkOliveGreen);
   {$IFEND}
 end;
 
 procedure TypesAndConsts6(S: TPSPascalCompiler);
 begin
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddConstant('clWebDarkOliveGreen', Graphics.clWebDarkOliveGreen);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebDarkOliveGreen', Graphics.clWebDarkOliveGreen);
   {$IFEND}
@@ -1978,13 +2041,13 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebHotPink', Graphics.clWebHotPink);
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  S.AddConstant('clWebPink', Graphics.clWebPink);
-  {$IFEND}
 end;
 
 procedure TypesAndConsts7(S: TPSPascalCompiler);
 begin
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddConstant('clWebPink', Graphics.clWebPink);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebPink', Graphics.clWebPink);
   {$IFEND}
@@ -2342,6 +2405,9 @@ begin
   S.AddDelphiFunction('function LoadBitmapFromLazarusResource(const ResourceName: string): TBitmap;').ImportName := 'Graphics.LOADBITMAPFROMLAZARUSRESOURCE';
   {$ENDIF}
   {$IFDEF FPC}
+  S.AddDelphiFunction('function LoadBitmapFromLazarusResourceHandle(Handle: TLResource): TBitmap;').ImportName := 'Graphics.LOADBITMAPFROMLAZARUSRESOURCEHANDLE';
+  {$ENDIF}
+  {$IFDEF FPC}
   S.AddDelphiFunction('function CreateGraphicFromResourceName(Instance: TLCLHandle; const ResName: string): TGraphic;').ImportName := 'Graphics.CREATEGRAPHICFROMRESOURCENAME';
   {$ENDIF}
   {$IFDEF FPC}
@@ -2349,6 +2415,12 @@ begin
   {$ENDIF}
   {$IFDEF FPC}
   S.AddDelphiFunction('function CreateBitmapFromLazarusResource(const AName: string): TCustomBitmap; overload;').ImportName := 'Graphics.CREATEBITMAPFROMLAZARUSRESOURCE$4';
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function CreateBitmapFromLazarusResource(AHandle: TLResource): TCustomBitmap; overload;').ImportName := 'Graphics.CREATEBITMAPFROMLAZARUSRESOURCE$2';
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function CreateBitmapFromFPImage(Img: TFPCustomImage): TBitmap;').ImportName := 'Graphics.CREATEBITMAPFROMFPIMAGE';
   {$ENDIF}
   {$IFDEF FPC}
   S.AddDelphiFunction('function DbgS(const Style: TFontStyles): string; overload;').ImportName := 'Graphics.DBGS';
@@ -2798,6 +2870,66 @@ begin
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure SIRegisterTFPCanvasHelper(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFPCanvasHelper');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TPersistent'), 'TFPCanvasHelper');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomCanvas(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFPCustomCanvas');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TPersistent'), 'TFPCustomCanvas');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTResourceCacheDescriptor(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TResourceCacheDescriptor');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TObject'), 'TResourceCacheDescriptor');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTResourceCache(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TResourceCache');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TObject'), 'TResourceCache');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
 {$IFNDEF FPC}
 procedure SIRegisterTMetafile(Cl: TPSPascalCompiler);
 var
@@ -2823,94 +2955,6 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
-procedure SIRegisterTFont(Cl: TPSPascalCompiler);
-var
-  C: TPSCompileTimeClass;
-  lStreams: Boolean;
-begin
-  C := Cl.FindClass('TFont');
-  if C = nil then
-  begin
-    C := Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TFont');
-  end;
-  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('constructor Create;', 'CREATE');
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
-  C.RegisterMethod('procedure ChangeScale(M: Integer; D: Integer; isDpiChange: Boolean); overload;', 'CHANGESCALE');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
-  C.RegisterMethod('procedure ChangeScale(AHeight: Integer; M: Integer; D: Integer; isDpiChange: Boolean); overload;', 'CHANGESCALE$2');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
-  C.RegisterMethod('procedure ScaleForDPI(const Value: Integer);', 'SCALEFORDPI');
-  {$IFEND}
-  C.RegisterProperty('Handle', 'HFont', iptRW);
-  C.RegisterProperty('PixelsPerInch', 'Integer', iptRW);
-  C.RegisterProperty('Charset', 'TFontCharset', iptRW);
-  C.RegisterProperty('Color', 'TColor', iptRW);
-  C.RegisterProperty('Height', 'Integer', iptRW);
-  C.RegisterProperty('Name', 'TFontName', iptRW);
-  C.RegisterProperty('Pitch', 'TFontPitch', iptRW);
-  C.RegisterProperty('Size', 'Integer', iptRW);
-  C.RegisterProperty('Style', 'TFontStyles', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  C.RegisterProperty('Orientation', 'Integer', iptRW);
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  C.RegisterProperty('Quality', 'TFontQuality', iptRW);
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
-  C.RegisterProperty('IsDPIRelated', 'Boolean', iptRW);
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
-  C.RegisterProperty('IsScreenFont', 'Boolean', iptRW);
-  {$IFEND}
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
-procedure SIRegisterTPen(Cl: TPSPascalCompiler);
-var
-  C: TPSCompileTimeClass;
-  lStreams: Boolean;
-begin
-  C := Cl.FindClass('TPen');
-  if C = nil then
-  begin
-    C := Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TPen');
-  end;
-  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('constructor Create;', 'CREATE');
-  C.RegisterProperty('Handle', 'HPen', iptRW);
-  C.RegisterProperty('Color', 'TColor', iptRW);
-  C.RegisterProperty('Mode', 'TPenMode', iptRW);
-  C.RegisterProperty('Style', 'TPenStyle', iptRW);
-  C.RegisterProperty('Width', 'Integer', iptRW);
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
-procedure SIRegisterTBrush(Cl: TPSPascalCompiler);
-var
-  C: TPSCompileTimeClass;
-  lStreams: Boolean;
-begin
-  C := Cl.FindClass('TBrush');
-  if C = nil then
-  begin
-    C := Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TBrush');
-  end;
-  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('constructor Create;', 'CREATE');
-  C.RegisterProperty('Bitmap', 'TBitmap', iptRW);
-  C.RegisterProperty('Handle', 'HBrush', iptRW);
-  C.RegisterProperty('Color', 'TColor', iptRW);
-  C.RegisterProperty('Style', 'TBrushStyle', iptRW);
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
 procedure SIRegisterTCanvas(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -2919,23 +2963,26 @@ begin
   C := Cl.FindClass('TCanvas');
   if C = nil then
   begin
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     C := Cl.AddClassN(Cl.FindClass('TCustomCanvas'), 'TCanvas');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TFPCustomCanvas'), 'TCanvas');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
     C := Cl.AddClassN(Cl.FindClass('TPersistent'), 'TCanvas');
     {$IFEND}
   end;
   lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create;', 'CREATE');
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure Arc(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer);', 'ARC');
+  C.RegisterMethod('procedure Arc(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer); overload;', 'ARC');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  C.RegisterMethod('procedure BrushCopy(const Dest: TRect; Bitmap: TBitmap; const Source: TRect; Color: TColor); overload;', 'BRUSHCOPY');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure BrushCopy(const Dest: TRect; Bitmap: TBitmap; const Source: TRect; Color: TColor);', 'BRUSHCOPY');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure Chord(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer);', 'CHORD');
+  C.RegisterMethod('procedure Chord(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer); overload;', 'CHORD');
   {$IFEND}
   C.RegisterMethod('procedure CopyRect(const Dest: TRect; Canvas: TCanvas; const Source: TRect);', 'COPYRECT');
   {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -2951,37 +2998,37 @@ begin
   C.RegisterMethod('procedure Ellipse(const Rect: TRect); overload;', 'ELLIPSE$2');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure FillRect(const Rect: TRect);', 'FILLRECT');
+  C.RegisterMethod('procedure FillRect(const Rect: TRect); overload;', 'FILLRECT');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   C.RegisterMethod('procedure FloodFill(X: Integer; Y: Integer; Color: TColor; FillStyle: TFillStyle);', 'FLOODFILL');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure FrameRect(const Rect: TRect);', 'FRAMERECT');
+  C.RegisterMethod('procedure FrameRect(const Rect: TRect); overload;', 'FRAMERECT');
   {$IFEND}
   C.RegisterMethod('function HandleAllocated: Boolean;', 'HANDLEALLOCATED');
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterMethod('procedure LineTo(X: Integer; Y: Integer);', 'LINETO');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   C.RegisterMethod('procedure Lock;', 'LOCK');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterMethod('procedure MoveTo(X: Integer; Y: Integer);', 'MOVETO');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   C.RegisterMethod('procedure Pie(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer; X3: Integer; Y3: Integer; X4: Integer; Y4: Integer);', 'PIE');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure Polygon(const Points: array of TPoint);', 'POLYGON');
+  C.RegisterMethod('procedure Polygon(const Points: array of TPoint); overload;', 'POLYGON');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure Polyline(const Points: array of TPoint);', 'POLYLINE');
+  C.RegisterMethod('procedure Polyline(const Points: array of TPoint); overload;', 'POLYLINE');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('procedure PolyBezier(const Points: array of TPoint);', 'POLYBEZIER');
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  C.RegisterMethod('procedure PolyBezier(const Points: array of TPoint); overload;', 'POLYBEZIER');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterMethod('procedure PolyBezierTo(const Points: array of TPoint);', 'POLYBEZIERTO');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -3008,7 +3055,7 @@ begin
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   C.RegisterMethod('procedure TextOut(X: Integer; Y: Integer; const Text: string);', 'TEXTOUT');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterMethod('procedure TextRect(Rect: TRect; X: Integer; Y: Integer; const Text: string); overload;', 'TEXTRECT');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -3020,32 +3067,107 @@ begin
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   C.RegisterMethod('procedure Unlock;', 'UNLOCK');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   C.RegisterMethod('procedure Draw(X: Integer; Y: Integer; Graphic: TGraphic; Opacity: Byte); overload;', 'DRAW$2');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
   C.RegisterMethod('procedure RoundRect(const Rect: TRect; CX: Integer; CY: Integer); overload;', 'ROUNDRECT$2');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   C.RegisterMethod('procedure TextRect(var Rect: TRect; var Text: string; TextFormat: TTextFormat = []); overload;', 'TEXTRECT$2');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Changing;', 'CHANGING');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Changed;', 'CHANGED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure SaveHandleState;', 'SAVEHANDLESTATE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RestoreHandleState;', 'RESTOREHANDLESTATE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Arc(ALeft: Integer; ATop: Integer; ARight: Integer; ABottom: Integer; Angle16Deg: Integer; Angle16DegLength: Integer); overload;', 'ARC$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure ArcTo(ALeft: Integer; ATop: Integer; ARight: Integer; ABottom: Integer; SX: Integer; SY: Integer; EX: Integer; EY: Integer);', 'ARCTO');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AngleArc(X: Integer; Y: Integer; Radius: Longword; StartAngle: Single; SweepAngle: Single);', 'ANGLEARC');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure BrushCopy(ADestRect: TRect; ABitmap: TBitmap; ASourceRect: TRect; ATransparentColor: TColor); overload;', 'BRUSHCOPY$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Chord(x1: Integer; y1: Integer; x2: Integer; y2: Integer; Angle16Deg: Integer; Angle16DegLength: Integer); overload;', 'CHORD$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure FillRect(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;', 'FILLRECT$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Frame3d(var ARect: TRect; const FrameWidth: integer; const Style: TGraphicsBevelCut); overload;', 'FRAME3D');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Frame3D(var ARect: TRect; TopColor: TColor; BottomColor: TColor; const FrameWidth: integer); overload;', 'FRAME3D$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Frame(const ARect: TRect); overload;', 'FRAME');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Frame(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;', 'FRAME$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure FrameRect(X1: Integer; Y1: Integer; X2: Integer; Y2: Integer); overload;', 'FRAMERECT$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetTextMetrics(out TM: TLCLTextMetric): boolean;', 'GETTEXTMETRICS');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure GradientFill(ARect: TRect; AStart: TColor; AStop: TColor; ADirection: TGradientDirection);', 'GRADIENTFILL');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RadialPie(x1: Integer; y1: Integer; x2: Integer; y2: Integer; StartAngle16Deg: Integer; Angle16DegLength: Integer);', 'RADIALPIE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure PolyBezier(const Points: array of TPoint; Filled: boolean = False; Continuous: boolean = True); overload;', 'POLYBEZIER$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Polygon(const Points: array of TPoint; Winding: Boolean; StartIndex: Integer = 0; NumPts: Integer = -1); overload;', 'POLYGON$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Polyline(const Points: array of TPoint; StartIndex: Integer; NumPts: Integer = -1); overload;', 'POLYLINE$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure TextRect(const ARect: TRect; X: integer; Y: integer; const Text: string); overload;', 'TEXTRECT$3');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure TextRect(ARect: TRect; X: integer; Y: integer; const Text: string; const Style: TTextStyle); overload;', 'TEXTRECT$4');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function TextFitInfo(const Text: string; MaxWidth: Integer): Integer;', 'TEXTFITINFO');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetUpdatedHandle(ReqState: TCanvasState): HDC;', 'GETUPDATEDHANDLE');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterProperty('ClipRect', 'TRect', iptR);
   {$IFEND}
   C.RegisterProperty('Handle', 'HDC', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterProperty('LockCount', 'Integer', iptR);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterProperty('CanvasOrientation', 'TCanvasOrientation', iptR);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterProperty('PenPos', 'TPoint', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   C.RegisterProperty('Pixels', 'TColor Integer Integer', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterProperty('TextFlags', 'Longint', iptRW);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -3058,8 +3180,25 @@ begin
   C.RegisterProperty('CopyMode', 'TCopyMode', iptRW);
   C.RegisterProperty('Font', 'TFont', iptRW);
   C.RegisterProperty('Pen', 'TPen', iptRW);
+  {$IFDEF FPC}
+  C.RegisterProperty('TextStyle', 'TTextStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('AntialiasingMode', 'TAntialiasingMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('AutoRedraw', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Height', 'integer', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Region', 'TRegion', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Width', 'integer', iptR);
+  {$ENDIF}
 end;
-{$ENDIF}
 
 {$IFNDEF FPC}
 procedure SIRegisterTMetafileImage(Cl: TPSPascalCompiler);
@@ -3221,13 +3360,16 @@ begin
   C.RegisterMethod('procedure LoadFromBitmapHandles(ABitmap: HBitmap; AMask: HBitmap);', 'LOADFROMBITMAPHANDLES');
   C.RegisterMethod('procedure LoadFromDevice(DC: HDC);', 'LOADFROMDEVICE');
   if lStreams then C.RegisterMethod('procedure LoadFromStream(AStream: TStream; ASize: Cardinal); overload;', 'LOADFROMSTREAM');
+  C.RegisterMethod('procedure LoadFromIntfImage(IntfImage: TLazIntfImage);', 'LOADFROMINTFIMAGE');
   C.RegisterMethod('procedure GetSize(out AWidth: Integer; out AHeight: Integer);', 'GETSIZE');
   C.RegisterMethod('procedure Mask(ATransparentColor: TColor);', 'MASK');
   C.RegisterMethod('procedure SetHandles(ABitmap: HBITMAP; AMask: HBITMAP);', 'SETHANDLES');
   C.RegisterMethod('function ReleaseBitmapHandle: HBITMAP;', 'RELEASEBITMAPHANDLE');
   C.RegisterMethod('function ReleaseMaskHandle: HBITMAP;', 'RELEASEMASKHANDLE');
   C.RegisterMethod('function ReleasePalette: HPALETTE;', 'RELEASEPALETTE');
+  C.RegisterMethod('function CreateIntfImage: TLazIntfImage;', 'CREATEINTFIMAGE');
   C.RegisterMethod('function HandleAllocated: boolean;', 'HANDLEALLOCATED');
+  C.RegisterProperty('Canvas', 'TCanvas', iptR);
   C.RegisterProperty('BitmapHandle', 'HBITMAP', iptRW);
   C.RegisterProperty('Masked', 'Boolean', iptRW);
   C.RegisterProperty('MaskHandle', 'HBITMAP', iptRW);
@@ -3235,6 +3377,78 @@ begin
   C.RegisterProperty('ScanLine', 'Pointer Integer', iptR);
   C.RegisterProperty('TransparentColor', 'TColor', iptRW);
   C.RegisterProperty('TransparentMode', 'TTransparentMode', iptRW);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTFontHandleCacheDescriptor(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFontHandleCacheDescriptor');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TResourceCacheDescriptor'), 'TFontHandleCacheDescriptor');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTFontHandleCache(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFontHandleCache');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TResourceCache'), 'TFontHandleCache');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create;', 'CREATE');
+  C.RegisterMethod('function CompareDescriptors(Tree: TAvlTree; Desc1: Pointer; Desc2: Pointer): integer;', 'COMPAREDESCRIPTORS');
+  C.RegisterMethod('function FindFont(TheFont: TLCLHandle): TResourceCacheItem;', 'FINDFONT');
+  {$IF not defined(FPC) or (defined(LINUX))}
+  C.RegisterMethod('function FindFontDesc(const LogFont: TLogFont; const LongFontName: string): TFontHandleCacheDescriptor;', 'FINDFONTDESC');
+  {$IFEND}
+  {$IF not defined(FPC) or (defined(LINUX))}
+  C.RegisterMethod('function Add(TheFont: TLCLHandle; const LogFont: TLogFont; const LongFontName: string): TFontHandleCacheDescriptor;', 'ADD');
+  {$IFEND}
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTPenHandleCacheDescriptor(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TPenHandleCacheDescriptor');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TResourceCacheDescriptor'), 'TPenHandleCacheDescriptor');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTPenHandleCache(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TPenHandleCache');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TResourceCache'), 'TPenHandleCache');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create;', 'CREATE');
+  C.RegisterMethod('function CompareDescriptors(Tree: TAvlTree; Desc1: Pointer; Desc2: Pointer): integer;', 'COMPAREDESCRIPTORS');
+  C.RegisterMethod('function FindPen(APen: TLCLHandle): TResourceCacheItem;', 'FINDPEN');
 end;
 {$ENDIF}
 
@@ -3272,9 +3486,244 @@ begin
   C.IsAbstract := True;
   C.RegisterMethod('constructor Create;', 'CREATE');
   C.RegisterMethod('procedure CreateDefaultHandle(AWidth: Integer; AHeight: Integer; ABPP: Byte);', 'CREATEDEFAULTHANDLE');
+  C.RegisterProperty('BitmapCanvas', 'TCanvas', iptRW);
   if lStreams then C.RegisterProperty('SaveStream', 'TMemoryStream', iptRW);
 end;
 {$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomFont(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFPCustomFont');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TFPCanvasHelper'), 'TFPCustomFont');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomPen(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFPCustomPen');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TFPCanvasHelper'), 'TFPCustomPen');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomBrush(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFPCustomBrush');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TFPCanvasHelper'), 'TFPCustomBrush');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTHandleResourceCache(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('THandleResourceCache');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TResourceCache'), 'THandleResourceCache');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+procedure SIRegisterTFont(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFont');
+  if C = nil then
+  begin
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TFPCustomFont'), 'TFont');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TFont');
+    {$ENDIF}
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
+  C.RegisterMethod('constructor Create;', 'CREATE');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  C.RegisterMethod('procedure ChangeScale(M: Integer; D: Integer; isDpiChange: Boolean); overload;', 'CHANGESCALE');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  C.RegisterMethod('procedure ChangeScale(AHeight: Integer; M: Integer; D: Integer; isDpiChange: Boolean); overload;', 'CHANGESCALE$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  C.RegisterMethod('procedure ScaleForDPI(const Value: Integer);', 'SCALEFORDPI');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  C.RegisterMethod('procedure Assign(const ALogFont: TLogFont);', 'ASSIGN');
+  {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure BeginUpdate;', 'BEGINUPDATE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure EndUpdate;', 'ENDUPDATE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function HandleAllocated: boolean;', 'HANDLEALLOCATED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsDefault: boolean;', 'ISDEFAULT');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsEqual(AFont: TFont): boolean;', 'ISEQUAL');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure SetDefault;', 'SETDEFAULT');
+  {$ENDIF}
+  C.RegisterProperty('Handle', 'HFont', iptRW);
+  C.RegisterProperty('PixelsPerInch', 'Integer', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('Charset', 'TFontCharset', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('Color', 'TColor', iptRW);
+  C.RegisterProperty('Height', 'Integer', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('Name', 'TFontName', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('Pitch', 'TFontPitch', iptRW);
+  C.RegisterProperty('Size', 'Integer', iptRW);
+  C.RegisterProperty('Style', 'TFontStyles', iptRW);
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  C.RegisterProperty('Orientation', 'Integer', iptRW);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 30))}
+  C.RegisterProperty('Quality', 'TFontQuality', iptRW);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  C.RegisterProperty('IsDPIRelated', 'Boolean', iptRW);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  C.RegisterProperty('IsScreenFont', 'Boolean', iptRW);
+  {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('IsMonoSpace', 'boolean', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('CharSet', 'TFontCharSet', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Name', 'string', iptRW);
+  {$ENDIF}
+end;
+
+procedure SIRegisterTPen(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TPen');
+  if C = nil then
+  begin
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TFPCustomPen'), 'TPen');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TPen');
+    {$ENDIF}
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
+  C.RegisterMethod('constructor Create;', 'CREATE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetPattern: TPenPattern;', 'GETPATTERN');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure SetPattern(APattern: TPenPattern);', 'SETPATTERN');
+  {$ENDIF}
+  C.RegisterProperty('Handle', 'HPen', iptRW);
+  C.RegisterProperty('Color', 'TColor', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('Mode', 'TPenMode', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterProperty('Style', 'TPenStyle', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('Width', 'Integer', iptRW);
+  {$IFDEF FPC}
+  C.RegisterProperty('Cosmetic', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('EndCap', 'TFPPenEndCap', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('JoinStyle', 'TFPPenJoinStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Mode', 'TFPPenMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Style', 'TFPPenStyle', iptRW);
+  {$ENDIF}
+end;
+
+procedure SIRegisterTBrush(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TBrush');
+  if C = nil then
+  begin
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TFPCustomBrush'), 'TBrush');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TBrush');
+    {$ENDIF}
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+  {$IFNDEF FPC}
+  C.RegisterMethod('constructor Create;', 'CREATE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function EqualsBrush(ABrush: TBrush): boolean;', 'EQUALSBRUSH');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterProperty('Bitmap', 'TBitmap', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('Handle', 'HBrush', iptRW);
+  C.RegisterProperty('Color', 'TColor', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('Style', 'TBrushStyle', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Bitmap', 'TCustomBitmap', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Style', 'TFPBrushStyle', iptRW);
+  {$ENDIF}
+end;
 
 {$IFNDEF FPC}
 procedure SIRegisterTMetafileCanvas(Cl: TPSPascalCompiler);
@@ -3415,6 +3864,21 @@ begin
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure SIRegisterTBlockResourceCache(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TBlockResourceCache');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('THandleResourceCache'), 'TBlockResourceCache');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
 procedure SIRegisterTIcon(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -3452,6 +3916,22 @@ begin
   C.RegisterProperty('IconImage', 'TIconImage', iptR);
   {$IFEND}
 end;
+
+{$IFDEF FPC}
+procedure SIRegisterTBrushHandleCache(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TBrushHandleCache');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TBlockResourceCache'), 'TBrushHandleCache');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create;', 'CREATE');
+end;
+{$ENDIF}
 
 {$IFDEF FPC}
 procedure SIRegisterTFPImageBitmap(Cl: TPSPascalCompiler);
@@ -3850,6 +4330,81 @@ begin
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure SIRegisterTLResource(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TLResource');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TObject'), 'TLResource');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTFPCustomImage(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TFPCustomImage');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TPersistent'), 'TFPCustomImage');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTLazIntfImage(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TLazIntfImage');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TFPCustomImage'), 'TLazIntfImage');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTAVLTree(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TAVLTree');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TObject'), 'TAVLTree');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure SIRegisterTResourceCacheItem(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TResourceCacheItem');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TObject'), 'TResourceCacheItem');
+  end;
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
 procedure SIRegister_Graphics(Cl: TPSPascalCompiler; Streams: Boolean = True);
 begin
   if Cl.GetConstant('!LIB_GRAPHICS') <> nil then
@@ -3898,26 +4453,30 @@ begin
   {$IFDEF FPC}
   if Cl.FindClass('TIcnsList') = nil then Cl.AddClassN(Cl.FindClass('TList'), 'TIcnsList');
   {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFPCanvasHelper') = nil then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TFPCanvasHelper');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFPCustomCanvas') = nil then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TFPCustomCanvas');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TResourceCacheDescriptor') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TResourceCacheDescriptor');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TResourceCache') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TResourceCache');
+  {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TMetafile') = nil then Cl.AddClassN(Cl.FindClass('TGraphic'), 'TMetafile');
   {$ENDIF}
-  {$IFNDEF FPC}
-  if Cl.FindClass('TFont') = nil then Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TFont');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  if Cl.FindClass('TPen') = nil then Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TPen');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  if Cl.FindClass('TBrush') = nil then Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TBrush');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  {$IF defined(FPC) or ((CompilerVersion >= 30))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if Cl.FindClass('TCanvas') = nil then Cl.AddClassN(Cl.FindClass('TCustomCanvas'), 'TCanvas');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  {$IFDEF FPC}
+  if Cl.FindClass('TCanvas') = nil then Cl.AddClassN(Cl.FindClass('TFPCustomCanvas'), 'TCanvas');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   if Cl.FindClass('TCanvas') = nil then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TCanvas');
   {$IFEND}
-  {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TMetafileImage') = nil then Cl.AddClassN(Cl.FindClass('TSharedImage'), 'TMetafileImage');
   {$ENDIF}
@@ -3940,10 +4499,52 @@ begin
   if Cl.FindClass('TRasterImage') = nil then Cl.AddClassN(Cl.FindClass('TGraphic'), 'TRasterImage');
   {$ENDIF}
   {$IFDEF FPC}
+  if Cl.FindClass('TFontHandleCacheDescriptor') = nil then Cl.AddClassN(Cl.FindClass('TResourceCacheDescriptor'), 'TFontHandleCacheDescriptor');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFontHandleCache') = nil then Cl.AddClassN(Cl.FindClass('TResourceCache'), 'TFontHandleCache');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TPenHandleCacheDescriptor') = nil then Cl.AddClassN(Cl.FindClass('TResourceCacheDescriptor'), 'TPenHandleCacheDescriptor');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TPenHandleCache') = nil then Cl.AddClassN(Cl.FindClass('TResourceCache'), 'TPenHandleCache');
+  {$ENDIF}
+  {$IFDEF FPC}
   if Cl.FindClass('TRegion') = nil then Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TRegion');
   {$ENDIF}
   {$IFDEF FPC}
   if Cl.FindClass('TSharedRasterImage') = nil then Cl.AddClassN(Cl.FindClass('TSharedImage'), 'TSharedRasterImage');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFPCustomFont') = nil then Cl.AddClassN(Cl.FindClass('TFPCanvasHelper'), 'TFPCustomFont');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFPCustomPen') = nil then Cl.AddClassN(Cl.FindClass('TFPCanvasHelper'), 'TFPCustomPen');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFPCustomBrush') = nil then Cl.AddClassN(Cl.FindClass('TFPCanvasHelper'), 'TFPCustomBrush');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('THandleResourceCache') = nil then Cl.AddClassN(Cl.FindClass('TResourceCache'), 'THandleResourceCache');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFont') = nil then Cl.AddClassN(Cl.FindClass('TFPCustomFont'), 'TFont');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  if Cl.FindClass('TFont') = nil then Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TFont');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TPen') = nil then Cl.AddClassN(Cl.FindClass('TFPCustomPen'), 'TPen');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  if Cl.FindClass('TPen') = nil then Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TPen');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TBrush') = nil then Cl.AddClassN(Cl.FindClass('TFPCustomBrush'), 'TBrush');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  if Cl.FindClass('TBrush') = nil then Cl.AddClassN(Cl.FindClass('TGraphicsObject'), 'TBrush');
   {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TMetafileCanvas') = nil then Cl.AddClassN(Cl.FindClass('TCanvas'), 'TMetafileCanvas');
@@ -3967,10 +4568,16 @@ begin
   if Cl.FindClass('TCursorImageImage') = nil then Cl.AddClassN(Cl.FindClass('TIconImage'), 'TCursorImageImage');
   {$ENDIF}
   {$IFDEF FPC}
+  if Cl.FindClass('TBlockResourceCache') = nil then Cl.AddClassN(Cl.FindClass('THandleResourceCache'), 'TBlockResourceCache');
+  {$ENDIF}
+  {$IFDEF FPC}
   if Cl.FindClass('TIcon') = nil then Cl.AddClassN(Cl.FindClass('TCustomIcon'), 'TIcon');
   {$ENDIF}
   {$IFNDEF FPC}
   if Cl.FindClass('TIcon') = nil then Cl.AddClassN(Cl.FindClass('TGraphic'), 'TIcon');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TBrushHandleCache') = nil then Cl.AddClassN(Cl.FindClass('TBlockResourceCache'), 'TBrushHandleCache');
   {$ENDIF}
   {$IFDEF FPC}
   if Cl.FindClass('TFPImageBitmap') = nil then Cl.AddClassN(Cl.FindClass('TCustomBitmap'), 'TFPImageBitmap');
@@ -4032,6 +4639,21 @@ begin
   {$IFDEF FPC}
   if Cl.FindClass('TTiffImage') = nil then Cl.AddClassN(Cl.FindClass('TFPImageBitmap'), 'TTiffImage');
   {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TLResource') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TLResource');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TFPCustomImage') = nil then Cl.AddClassN(Cl.FindClass('TPersistent'), 'TFPCustomImage');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TLazIntfImage') = nil then Cl.AddClassN(Cl.FindClass('TFPCustomImage'), 'TLazIntfImage');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TAVLTree') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TAVLTree');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TResourceCacheItem') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TResourceCacheItem');
+  {$ENDIF}
   SIRegister_Graphics_TypesAndConsts(Cl);
   SIRegisterTGraphic(Cl);
   SIRegisterTGraphicsObject(Cl);
@@ -4061,21 +4683,22 @@ begin
   {$IFDEF FPC}
   SIRegisterTIcnsList(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTFPCanvasHelper(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTFPCustomCanvas(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTResourceCacheDescriptor(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTResourceCache(Cl);
+  {$ENDIF}
   {$IFNDEF FPC}
   SIRegisterTMetafile(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
-  SIRegisterTFont(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
-  SIRegisterTPen(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
-  SIRegisterTBrush(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTCanvas(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
   SIRegisterTMetafileImage(Cl);
   {$ENDIF}
@@ -4093,11 +4716,38 @@ begin
   SIRegisterTRasterImage(Cl);
   {$ENDIF}
   {$IFDEF FPC}
+  SIRegisterTFontHandleCacheDescriptor(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTFontHandleCache(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTPenHandleCacheDescriptor(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTPenHandleCache(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
   SIRegisterTRegion(Cl);
   {$ENDIF}
   {$IFDEF FPC}
   SIRegisterTSharedRasterImage(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTFPCustomFont(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTFPCustomPen(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTFPCustomBrush(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTHandleResourceCache(Cl);
+  {$ENDIF}
+  SIRegisterTFont(Cl);
+  SIRegisterTPen(Cl);
+  SIRegisterTBrush(Cl);
   {$IFNDEF FPC}
   SIRegisterTMetafileCanvas(Cl);
   {$ENDIF}
@@ -4119,7 +4769,13 @@ begin
   {$IFDEF FPC}
   SIRegisterTCursorImageImage(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTBlockResourceCache(Cl);
+  {$ENDIF}
   SIRegisterTIcon(Cl);
+  {$IFDEF FPC}
+  SIRegisterTBrushHandleCache(Cl);
+  {$ENDIF}
   {$IFDEF FPC}
   SIRegisterTFPImageBitmap(Cl);
   {$ENDIF}
@@ -4174,6 +4830,21 @@ begin
   {$ENDIF}
   {$IFDEF FPC}
   SIRegisterTTiffImage(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTLResource(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTFPCustomImage(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTLazIntfImage(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTAVLTree(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTResourceCacheItem(Cl);
   {$ENDIF}
   { the routines: they name the classes }
   Routines1(Cl);

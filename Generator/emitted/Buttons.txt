@@ -44,6 +44,11 @@ T		TDragOverEvent = procedure(Sender: TObject; Source: TObject; X: Integer; Y: I
 T		TEndDragEvent = procedure(Sender: TObject; Target: TObject; X: Integer; Y: Integer)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T		TStartDockEvent = procedure(Sender: TObject; var DragObject: TDragDockObject)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T		TStartDragEvent = procedure(Sender: TObject; var DragObject: TDragObject)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T		TAlignment = (taLeftJustify, taRightJustify, taCenter)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T	not defined(FPC)	TImageIndex = Integer		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+T	defined(FPC)	TImageIndex = integer		fpc-lx64,fpc-w32,fpc-w64
+T	defined(FPC)	TScaledImageListResolution = record FResolution: TCustomImageListResolution; FScaleFactor: Double; FWidth: Integer; FHeight: Integer; end		fpc-lx64,fpc-w32,fpc-w64
+T	defined(FPC)	TGraphicsDrawEffect = (gdeNormal, gdeDisabled, gdeHighlighted, gdeShadowed, gde1Bit)		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TGlyphShowMode = (gsmAlways, gsmNever, gsmApplication, gsmSystem)		fpc-lx64,fpc-w32,fpc-w64
 T	not defined(FPC)	TCaption = string		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 T	defined(FPC)	TTranslateString = string		fpc-lx64,fpc-w32,fpc-w64
@@ -61,13 +66,20 @@ T		TMouseMoveEvent = procedure(Sender: TObject; Shift: TShiftState; X: Integer; 
 T	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TMouseActivate = (maDefault, maActivate, maActivateAndEat, maNoActivate, maNoActivateAndEat)		d2009-w32
 T	(not defined(FPC) and ((CompilerVersion >= 30)))	TMouseActivate = (maDefault, maActivate, maActivateAndEat, maNoActivate, maNoActivateAndEat)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	TMouseActivateEvent = procedure(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X: Integer; Y: Integer; HitTest: Integer; var MouseActivate: TMouseActivate)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-T	not defined(FPC)	TImageIndex = Integer		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-T	defined(FPC)	TImageIndex = integer		fpc-lx64,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion >= 34)))	TImageName = string		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+T		TBiDiMode = (bdLeftToRight, bdRightToLeft, bdRightToLeftNoAlign, bdRightToLeftReadingOnly)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T		TMouseWheelEvent = procedure(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T		TMouseWheelUpDownEvent = procedure(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T		TKeyEvent = procedure(Sender: TObject; var Key: Word; Shift: TShiftState)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T	not defined(FPC)	TKeyPressEvent = procedure(Sender: TObject; var Key: Char)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 T	defined(FPC)	TKeyPressEvent = procedure(Sender: TObject; var Key: char)		fpc-lx64,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion >= 30)))	TThemedDataNavButtons = (tdnbDontCare, tdnbNavigatorRoot, tdnbFirstNormal, tdnbFirstHot, tdnbFirstPressed, tdnbFirstDisabled, tdnbPriorNormal, tdnbPriorHot, tdnbPriorPressed, tdnbPriorDisabled, tdnbNextNormal, tdnbNextHot, tdnbNextPressed, tdnbNextDisabled, tdnbLastNormal, tdnbLastHot, tdnbLastPressed, tdnbLastDisabled, tdnbInsertNormal, tdnbInsertHot, tdnbInsertPressed, tdnbInsertDisabled, tdnbDeleteNormal, tdnbDeleteHot, tdnbDeletePressed, tdnbDeleteDisabled, tdnbEditNormal, tdnbEditHot, tdnbEditPressed, tdnbEditDisabled, tdnbPostNormal, tdnbPostHot, tdnbPostPressed, tdnbPostDisabled, tdnbCancelNormal, tdnbCancelHot, tdnbCancelPressed, tdnbCancelDisabled, tdnbRefreshNormal, tdnbRefreshHot, tdnbRefreshPressed, tdnbRefreshDisabled, tdnbApplyUpdatesNormal, tdnbApplyUpdatesHot, tdnbApplyUpdatesPressed, tdnbApplyUpdatesDisabled, tdnbCancelUpdatesNormal, tdnbCancelUpdatesHot, tdnbCancelUpdatesPressed, tdnbCancelUpdatesDisabled)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K		TSpeedButtonActionLink(TCONTROLACTIONLINK)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TSpeedButtonActionLink|function IsCheckedLinked: Boolean;	ISCHECKEDLINKED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TSpeedButtonActionLink|function IsGroupIndexLinked: Boolean;	ISGROUPINDEXLINKED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TSpeedButtonActionLink|function IsImageIndexLinked: Boolean;	ISIMAGEINDEXLINKED	fpc-lx64,fpc-w32,fpc-w64
+K	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtnActionLink(TCONTROLACTIONLINK)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+K	(not defined(FPC) and ((CompilerVersion >= 30)))	TBitBtnStyleHook(TBUTTONSTYLEHOOK)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 K	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseNavigator(TCUSTOMPANEL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseNavigator|DragCursor: TCursor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseNavigator|DragKind: TDragKind|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
@@ -90,20 +102,49 @@ P	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseNavigator|OnExit: TNotif
 P	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseNavigator|OnResize: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseNavigator|OnStartDock: TStartDockEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseNavigator|OnStartDrag: TStartDragEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-K	(not defined(FPC) and ((CompilerVersion >= 34)))	TCustomSpeedButton(TGRAPHICCONTROL)		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-M	(not defined(FPC) and ((CompilerVersion >= 34)))	TCustomSpeedButton|procedure Click;	CLICK	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K	defined(FPC) or ((CompilerVersion >= 34))	TCustomSpeedButton(TGRAPHICCONTROL)		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion >= 34))	TCustomSpeedButton|procedure Click;	CLICK	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCustomSpeedButton|function FindDownButton: TCustomSpeedButton;	FINDDOWNBUTTON	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCustomSpeedButton|procedure LoadGlyphFromResourceName(Instance: TLCLHandle; const AName: string);	LOADGLYPHFROMRESOURCENAME	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCustomSpeedButton|procedure LoadGlyphFromLazarusResource(const AName: string);	LOADGLYPHFROMLAZARUSRESOURCE	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Alignment: TAlignment|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|AllowAllUp: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|DisabledImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Down: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Flat: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Glyph: TBitmap|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|GroupIndex: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|HotImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Images: TCustomImageList|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|ImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|ImageWidth: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Layout: TButtonLayout|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Margin: integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|NumGlyphs: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|PressedImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|SelectedImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|ShowAccelChar: boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|ShowCaption: boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Spacing: integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomSpeedButton|Transparent: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TButtonGlyph(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
 M	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	TButtonGlyph|function _AddRef: LongInt; overload;	_ADDREF	fpc-w32,fpc-w64
 M	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	TButtonGlyph|function _Release: LongInt; overload;	_RELEASE	fpc-w32,fpc-w64
+M	defined(FPC)	TButtonGlyph|procedure CacheSetImageList(AImageList: TCustomImageList);	CACHESETIMAGELIST	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TButtonGlyph|procedure CacheSetImageIndex(AIndex: Integer; AImageIndex: Integer);	CACHESETIMAGEINDEX	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TButtonGlyph|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TButtonGlyph|procedure GetImageIndexAndEffect(State: TButtonState; APPI: Integer; const ACanvasScaleFactor: Double; out AImageResolution: TScaledImageListResolution; out AIndex: Integer; out AEffect: TGraphicsDrawEffect);	GETIMAGEINDEXANDEFFECT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TButtonGlyph|function Draw(Canvas: TCanvas; const Client: TRect; const Offset: TPoint; State: TButtonState; Transparent: Boolean; BiDiFlags: Longint): TRect; overload;	DRAW	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TButtonGlyph|function Draw(Canvas: TCanvas; const Client: TRect; const Offset: TPoint; State: TButtonState; Transparent: Boolean; BiDiFlags: Longint; PPI: Longint; const ScaleFactor: Double): TRect; overload;	DRAW$2	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TButtonGlyph|procedure Refresh;	REFRESH	fpc-lx64,fpc-w32,fpc-w64
 M	(defined(FPC) and (defined(LINUX)))	TButtonGlyph|function _AddRef: LongInt; overload;	_ADDREF$2	fpc-lx64
 M	(defined(FPC) and (defined(LINUX)))	TButtonGlyph|function _Release: LongInt; overload;	_RELEASE$2	fpc-lx64
 P	defined(FPC)	TButtonGlyph|Glyph: TBitmap|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|IsDesigning: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|NumGlyphs: TNumGlyphs|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TButtonGlyph|Images: TCustomImageList|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|LCLGlyphName: string|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TButtonGlyph|ExternalImages: TCustomImageList|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|ExternalImageWidth: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|ExternalImageIndex: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|ExternalHotImageIndex: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
@@ -114,7 +155,26 @@ P	defined(FPC)	TButtonGlyph|Width: Integer|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|Height: Integer|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|ShowMode: TGlyphShowMode|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TButtonGlyph|OnChange: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
-K	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton(TCUSTOMSPEEDBUTTON)		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K	defined(FPC)	TCustomBitBtn(TCUSTOMBUTTON)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCustomBitBtn|procedure LoadGlyphFromResourceName(Instance: TLCLHandle; const AName: string);	LOADGLYPHFROMRESOURCENAME	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCustomBitBtn|procedure LoadGlyphFromLazarusResource(const AName: string);	LOADGLYPHFROMLAZARUSRESOURCE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCustomBitBtn|procedure LoadGlyphFromStock(idButton: Integer);	LOADGLYPHFROMSTOCK	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TCustomBitBtn|function CanShowGlyph(const AWithShowMode: Boolean = False): Boolean;	CANSHOWGLYPH	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|DefaultCaption: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|DisabledImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|Glyph: TBitmap|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|NumGlyphs: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|HotImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|Images: TCustomImageList|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|ImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|ImageWidth: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|Kind: TBitBtnKind|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|Layout: TButtonLayout|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|Margin: integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|PressedImageIndex: TImageIndex|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|Spacing: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomBitBtn|GlyphShowMode: TGlyphShowMode|RW		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC) or ((CompilerVersion >= 34))	TSpeedButton(TCUSTOMSPEEDBUTTON)		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-lx64,fpc-w32,fpc-w64
 K	(not defined(FPC) and ((CompilerVersion < 34)))	TSpeedButton(TGRAPHICCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d2009-w32,d7-w32
 M	(not defined(FPC) and ((CompilerVersion < 34)))	TSpeedButton|procedure Click;	CLICK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TSpeedButton|AllowAllUp: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -127,31 +187,47 @@ P	not defined(FPC)	TSpeedButton|Glyph: TBitmap|RW		d10-w32,d10-w64,d10.1-w32,d10
 P	not defined(FPC)	TSpeedButton|Layout: TButtonLayout|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TSpeedButton|Margin: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TSpeedButton|NumGlyphs: TNumGlyphs|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TSpeedButton|ParentFont: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TSpeedButton|ParentShowHint: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TSpeedButton|ParentFont: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TSpeedButton|ParentShowHint: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TSpeedButton|ParentBiDiMode: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TSpeedButton|PopupMenu: TPopupMenu|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TSpeedButton|Spacing: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TSpeedButton|Transparent: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TSpeedButton|OnClick: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TSpeedButton|OnDblClick: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TSpeedButton|OnMouseDown: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TSpeedButton|OnMouseMove: TMouseMoveEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TSpeedButton|OnMouseUp: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TSpeedButton|OnDblClick: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TSpeedButton|OnMouseDown: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TSpeedButton|OnMouseMove: TMouseMoveEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TSpeedButton|OnMouseUp: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TSpeedButton|OnMouseActivate: TMouseActivateEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TSpeedButton|OnMouseEnter: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TSpeedButton|OnMouseLeave: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TSpeedButton|OnMouseEnter: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TSpeedButton|OnMouseLeave: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|DisabledImageIndex: TImageIndex|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|DisabledImageName: TImageName|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|ImageIndex: TImageIndex|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|ImageName: TImageName|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|Images: TCustomImageList|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|HotImageIndex: TImageIndex|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|HotImageName: TImageName|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|PressedImageIndex: TImageIndex|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|PressedImageName: TImageName|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|SelectedImageIndex: TImageIndex|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TSpeedButton|SelectedImageName: TImageName|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	defined(FPC)	TSpeedButton|BidiMode: TBiDiMode|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|DragCursor: TCursor|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|DragKind: TDragKind|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|DragMode: TDragMode|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|ParentBidiMode: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnContextPopup: TContextPopupEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnDragDrop: TDragDropEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnDragOver: TDragOverEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnEndDrag: TEndDragEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnMouseWheel: TMouseWheelEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnMouseWheelDown: TMouseWheelUpDownEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnMouseWheelUp: TMouseWheelUpDownEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnPaint: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSpeedButton|OnStartDrag: TStartDragEvent|RW		fpc-lx64,fpc-w32,fpc-w64
 K	(not defined(FPC) and ((CompilerVersion < 20)))	TBitBtn(TBUTTON)		d7-w32
+K	defined(FPC)	TBitBtn(TCUSTOMBITBTN)		fpc-lx64,fpc-w32,fpc-w64
 K	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn(TCUSTOMBUTTON)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	not defined(FPC)	TBitBtn|Glyph: TBitmap|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TBitBtn|Kind: TBitBtnKind|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -161,34 +237,39 @@ P	not defined(FPC)	TBitBtn|NumGlyphs: TNumGlyphs|RW		d10-w32,d10-w64,d10.1-w32,d
 P	not defined(FPC)	TBitBtn|Style: TButtonStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TBitBtn|Spacing: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|Caption: TCaption|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|DragCursor: TCursor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|DragKind: TDragKind|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|DragMode: TDragMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|DragCursor: TCursor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|DragKind: TDragKind|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|DragMode: TDragMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|Font: TFont|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|ParentBiDiMode: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|ParentFont: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|ParentShowHint: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|ParentFont: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|ParentShowHint: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|PopupMenu: TPopupMenu|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|WordWrap: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnClick: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnContextPopup: TContextPopupEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnDragDrop: TDragDropEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnDragOver: TDragOverEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnContextPopup: TContextPopupEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnDragDrop: TDragDropEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnDragOver: TDragOverEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnEndDock: TEndDragEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnEndDrag: TEndDragEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnEndDrag: TEndDragEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnEnter: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnExit: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnKeyDown: TKeyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnKeyPress: TKeyPressEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnKeyUp: TKeyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnMouseActivate: TMouseActivateEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnMouseDown: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnMouseEnter: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnMouseLeave: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnMouseMove: TMouseMoveEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnMouseUp: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnMouseDown: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnMouseEnter: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnMouseLeave: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnMouseMove: TMouseMoveEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnMouseUp: TMouseEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnStartDock: TStartDockEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TBitBtn|OnStartDrag: TStartDragEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TBitBtn|OnStartDrag: TStartDragEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TBitBtn|BidiMode: TBiDiMode|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TBitBtn|ParentBidiMode: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TBitBtn|OnMouseWheel: TMouseWheelEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TBitBtn|OnMouseWheelDown: TMouseWheelUpDownEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TBitBtn|OnMouseWheelUp: TMouseWheelUpDownEvent|RW		fpc-lx64,fpc-w32,fpc-w64
 K	(not defined(FPC) and ((CompilerVersion >= 30)))	TNavButton(TSPEEDBUTTON)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 30)))	TNavButton|NavStyle: TNavButtonStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 30)))	TNavButton|Index: TNavBtnID|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64

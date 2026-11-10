@@ -89,10 +89,12 @@ T	defined(FPC)	TCMMouseWheel = record MSg: Cardinal; ShiftState: TShiftState; Un
 T	(not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMCancelMode = record Msg: Cardinal; Unused: WPARAM; Sender: TControl; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32
 T	(not defined(FPC) and (defined(CPUX64)))	TCMCancelMode = record Msg: Cardinal; MsgFiller: TDWordFiller; Unused: WPARAM; Sender: TControl; Result: LRESULT; end		d10-w64,d10.1-w64,d10.2-w64,d10.3-w64,d10.4-w64,d11.3-w64,d12.3-w64,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion < 30)))	TCMCancelMode = record Msg: Cardinal; Unused: Integer; Sender: TControl; Result: Longint; end		d2009-w32,d7-w32
+T	(defined(FPC) and (defined(LINUX) or defined(WIN64)))	TCMCancelMode = record Msg: Cardinal; UnusedMsg: Cardinal; Unused: PtrInt; Sender: TControl; Result: LRESULT; end		fpc-lx64,fpc-w64
+T	(defined(FPC) and (defined(WIN32)))	TCMCancelMode = record Msg: Cardinal; Unused: PtrInt; Sender: TControl; Result: LRESULT; end		fpc-w32
 T	(not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMFocusChanged = record Msg: Cardinal; Unused: WPARAM; Sender: TWinControl; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32
 T	(not defined(FPC) and (defined(CPUX64)))	TCMFocusChanged = record Msg: Cardinal; MsgFiller: TDWordFiller; Unused: WPARAM; Sender: TWinControl; Result: LRESULT; end		d10-w64,d10.1-w64,d10.2-w64,d10.3-w64,d10.4-w64,d11.3-w64,d12.3-w64,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion < 30)))	TCMFocusChanged = record Msg: Cardinal; Unused: Integer; Sender: TWinControl; Result: Longint; end		d2009-w32,d7-w32
-T	(not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMControlListChange = record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32
+T	(defined(FPC) and (defined(WIN32))) or (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMControlListChange = record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32,fpc-w32
 T	(not defined(FPC) and (defined(CPUX64)))	TCMControlListChange = record Msg: Cardinal; MsgFiller: TDWordFiller; Control: TControl; Inserting: LongBool; InsertingFiller: TDWordFiller; Result: LRESULT; end		d10-w64,d10.1-w64,d10.2-w64,d10.3-w64,d10.4-w64,d11.3-w64,d12.3-w64,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion < 30)))	TCMControlListChange = record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: Longint; end		d2009-w32,d7-w32
 T	(not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TWordFiller = record Filler: array[1..2] of Byte; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32
@@ -100,12 +102,16 @@ T	(not defined(FPC) and (defined(CPUX64)))	TWordFiller = record Filler: array[1.
 T	(not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMChildKey = record Msg: Cardinal; CharCode: Word; CharCodeFiller: TWordFiller; Sender: TWinControl; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32
 T	(not defined(FPC) and (defined(CPUX64)))	TCMChildKey = record Msg: Cardinal; MsgFiller: TDWordFiller; CharCode: Word; CharCodeFiller: TWordFiller; Sender: TWinControl; Result: LRESULT; end		d10-w64,d10.1-w64,d10.2-w64,d10.3-w64,d10.4-w64,d11.3-w64,d12.3-w64,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion < 30)))	TCMChildKey = record Msg: Cardinal; CharCode: Word; Unused: Word; Sender: TWinControl; Result: Longint; end		d2009-w32,d7-w32
-T	(not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMControlChange = record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32
+T	(defined(FPC) and (defined(LINUX) or defined(WIN64)))	TCMChildKey = record Msg: Cardinal; UnusedMsg: Cardinal; CharCode: Word; Unused: Word; Unused2: Longint; Sender: TWinControl; Result: LRESULT; end		fpc-lx64,fpc-w64
+T	(defined(FPC) and (defined(WIN32)))	TCMChildKey = record Msg: Cardinal; CharCode: Word; Unused: Word; Sender: TWinControl; Result: LRESULT; end		fpc-w32
+T	(defined(FPC) and (defined(WIN32))) or (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMControlChange = record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32,fpc-w32
 T	(not defined(FPC) and (defined(CPUX64)))	TCMControlChange = record Msg: Cardinal; MsgFiller: TDWordFiller; Control: TControl; Inserting: LongBool; InsertingFiller: TDWordFiller; Result: LRESULT; end		d10-w64,d10.1-w64,d10.2-w64,d10.3-w64,d10.4-w64,d11.3-w64,d12.3-w64,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion < 30)))	TCMControlChange = record Msg: Cardinal; Control: TControl; Inserting: LongBool; Result: Longint; end		d2009-w32,d7-w32
 T	(not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))	TCMChanged = record Msg: Cardinal; Unused: Longint; Child: TControl; Result: LRESULT; end		d10-w32,d10.1-w32,d10.2-w32,d10.3-w32,d10.4-w32,d11.3-w32,d12.3-w32,d13.2-w32
 T	(not defined(FPC) and (defined(CPUX64)))	TCMChanged = record Msg: Cardinal; MsgFiller: TDWordFiller; Unused: Longint; UnusedFiller: TDWordFiller; Child: TControl; Result: LRESULT; end		d10-w64,d10.1-w64,d10.2-w64,d10.3-w64,d10.4-w64,d11.3-w64,d12.3-w64,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion < 30)))	TCMChanged = record Msg: Cardinal; Unused: Longint; Child: TControl; Result: Longint; end		d2009-w32,d7-w32
+T	(defined(FPC) and (defined(LINUX) or defined(WIN64)))	TCMChanged = record Msg: Cardinal; UnusedMsg: Cardinal; Unused: PtrInt; Child: TControl; Result: LRESULT; end		fpc-lx64,fpc-w64
+T	(defined(FPC) and (defined(WIN32)))	TCMChanged = record Msg: Cardinal; Unused: PtrInt; Child: TControl; Result: LRESULT; end		fpc-w32
 T		TDragMessage = (dmDragEnter, dmDragLeave, dmDragMove, dmDragDrop, dmDragCancel, dmFindTarget)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC) or ((CompilerVersion < 20))	TPoint = packed record X: Longint; Y: Longint; end		d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion >= 30)))	TPoint = record X: FixedInt; Y: FixedInt; end		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
@@ -178,14 +184,14 @@ T		TStartDragEvent = procedure(Sender: TObject; var DragObject: TDragObject)		d1
 T		TEndDragEvent = procedure(Sender: TObject; Target: TObject; X: Integer; Y: Integer)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T		TDockDropEvent = procedure(Sender: TObject; Source: TDragDockObject; X: Integer; Y: Integer)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T		TDockOverEvent = procedure(Sender: TObject; Source: TDragDockObject; X: Integer; Y: Integer; State: TDragState; var Accept: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
-T	not defined(FPC)	TUnDockEvent = procedure(Sender: TObject; Client: TControl; NewTarget: TWinControl; var Allow: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+T		TUnDockEvent = procedure(Sender: TObject; Client: TControl; NewTarget: TWinControl; var Allow: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T		TStartDockEvent = procedure(Sender: TObject; var DragObject: TDragDockObject)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TArray4IntegerType = array[0..3] of Longint		fpc-lx64,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion < 20)))	TRect = packed record case Integer of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); end		d7-w32
 T	defined(FPC)	TRect = packed record case Longint of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); 2: (Vector: TArray4IntegerType); end		fpc-lx64,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion >= 30)))	TRect = record case Integer of 0: (Left: FixedInt; Top: FixedInt; Right: FixedInt; Bottom: FixedInt); 1: (TopLeft: TPoint; BottomRight: TPoint); end		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 T	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TRect = record case Integer of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); end		d2009-w32
-T	not defined(FPC)	TGetSiteInfoEvent = procedure(Sender: TObject; DockClient: TControl; var InfluenceRect: TRect; MousePos: TPoint; var CanDock: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+T		TGetSiteInfoEvent = procedure(Sender: TObject; DockClient: TControl; var InfluenceRect: TRect; MousePos: TPoint; var CanDock: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T	not defined(FPC)	TCanResizeEvent = procedure(Sender: TObject; var NewWidth: Integer; var NewHeight: Integer; var Resize: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 T	defined(FPC)	TCanResizeEvent = procedure(Sender: TObject; var NewSize: Integer; var Accept: Boolean)		fpc-lx64,fpc-w32,fpc-w64
 T	not defined(FPC)	TConstrainedResizeEvent = procedure(Sender: TObject; var MinWidth: Integer; var MinHeight: Integer; var MaxWidth: Integer; var MaxHeight: Integer)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -302,7 +308,8 @@ T	(not defined(FPC) and ((CompilerVersion >= 20)))	TMarginSize = Cardinal		d10-w
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	TMouseActivateEvent = procedure(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X: Integer; Y: Integer; HitTest: Integer; var MouseActivate: TMouseActivate)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	TReservedControlData = Pointer		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	TAlignInsertBeforeEvent = function(Sender: TWinControl; C1: TControl; C2: TControl): Boolean		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-T	(not defined(FPC) and ((CompilerVersion >= 20)))	TAlignPositionEvent = procedure(Sender: TWinControl; Control: TControl; var NewLeft: Integer; var NewTop: Integer; var NewWidth: Integer; var NewHeight: Integer; var AlignRect: TRect; AlignInfo: TAlignInfo)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+T	defined(FPC)	TAlignInsertBeforeEvent = function(Sender: TWinControl; Control1: TControl; Control2: TControl): Boolean		fpc-lx64,fpc-w32,fpc-w64
+T	defined(FPC) or ((CompilerVersion >= 20))	TAlignPositionEvent = procedure(Sender: TWinControl; Control: TControl; var NewLeft: Integer; var NewTop: Integer; var NewWidth: Integer; var NewHeight: Integer; var AlignRect: TRect; AlignInfo: TAlignInfo)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	TBalloonHintIcon = (bhInfo, bhWarning, bhError)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	TBalloonHintIconSize = (bhsNormal, bhsLarge, bhsSmall)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	TBalloonHintStyle = (bhsStandard, bhsBalloon)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
@@ -352,6 +359,7 @@ T	defined(FPC)	TControlBorderStyle = TBorderStyle		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TControlRoleForForm = (crffDefault, crffCancel)		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TControlRolesForForm = set of TControlRoleForForm		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TCaptureMouseButtons = set of TMouseButton		fpc-lx64,fpc-w32,fpc-w64
+T	defined(FPC)	TGetDockCaptionEvent = procedure(Sender: TObject; AControl: TControl; var ACaption: string)		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TDockImageOperation = (disShow, disMove, disHide)		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TDrawDockImageEvent = procedure(Sender: TObject; AOldRect: TRect; ANewRect: TRect; AOperation: TDockImageOperation)		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TSizeConstraintsOption = (scoAdviceWidthAsMin, scoAdviceWidthAsMax, scoAdviceHeightAsMin, scoAdviceHeightAsMax)		fpc-lx64,fpc-w32,fpc-w64
@@ -394,7 +402,9 @@ T	defined(FPC)	TSize = packed record cx: Longint; cy: Longint; end		fpc-lx64,fpc
 T	(defined(FPC) and (defined(LINUX)))	TagSize = tSize		fpc-lx64
 T	(defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion >= 30)))	SIZE = TSize		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-w32,fpc-w64
 T	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	tagSIZE = SIZE		fpc-w32,fpc-w64
+T	defined(FPC)	TDefaultColorType = (dctBrush, dctFont)		fpc-lx64,fpc-w32,fpc-w64
 T		TNotifyEvent = procedure(Sender: TObject)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	Controls_TWndMethod = procedure(var TheMessage: TLMessage)		fpc-w32,fpc-w64
 T	not defined(FPC)	TImageIndex = Integer		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 T	defined(FPC)	TImageIndex = integer		fpc-lx64,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion >= 36)))	tagWINDOWPLACEMENT = record length: UINT; flags: UINT; showCmd: UINT; ptMinPosition: TPoint; ptMaxPosition: TPoint; rcNormalPosition: TRect; end		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
@@ -403,6 +413,12 @@ T	defined(FPC)	tagMSG = record hwnd: HWND; message: LongWord; wParam: WPARAM; lP
 T	(not defined(FPC) and ((CompilerVersion < 30)))	tagMSG = packed record hwnd: HWND; message: UINT; wParam: WPARAM; lParam: LPARAM; time: DWORD; pt: TPoint; end		d2009-w32,d7-w32
 T	(not defined(FPC) and ((CompilerVersion >= 30)))	tagMSG = record hwnd: HWND; message: UINT; wParam: WPARAM; lParam: LPARAM; time: DWORD; pt: TPoint; end		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 T		TMsg = tagMSG		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T	(not defined(FPC) and ((CompilerVersion >= 20)))	TColorDepth = (cdDefault, cdDeviceDependent, cd4Bit, cd8Bit, cd16Bit, cd24Bit, cd32Bit)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+T		TDrawingStyle = (dsFocus, dsSelected, dsNormal, dsTransparent)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T		TImageType = (itImage, itMask)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T	defined(FPC)	TCustomImageListGetWidthForPPI = procedure(Sender: TCustomImageList; AImageWidth: Integer; APPI: Integer; var AResultWidth: Integer)		fpc-lx64,fpc-w32,fpc-w64
+T		TShortCut = Word		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+T	defined(FPC) or ((CompilerVersion >= 20))	THintEvent = procedure(var HintStr: string; var CanShow: Boolean)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 C		CM_BASE: int		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 C		CM_ACTIVATE: expr cm_base+0		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 C		CM_DEACTIVATE: expr cm_base+1		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
@@ -769,6 +785,8 @@ M	not defined(FPC)	TDragObject|function GetName: string;	GETNAME	d10-w32,d10-w64
 M		TDragObject|procedure HideDragImage;	HIDEDRAGIMAGE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TDragObject|function Instance: THandle;	INSTANCE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M		TDragObject|procedure ShowDragImage;	SHOWDRAGIMAGE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragObject|constructor Create(AControl: TControl);	CREATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragObject|constructor AutoCreate(AControl: TControl);	AUTOCREATE	fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TDragObject|Cancelling: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TDragObject|DragHandle: HWND|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P		TDragObject|DragPos: TPoint|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
@@ -782,45 +800,47 @@ P	(not defined(FPC) and ((CompilerVersion >= 20)))	TDragObject|DragTarget: TDrag
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TDragObject|RightClickCancels: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	defined(FPC)	TDragObject|AutoCreated: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDragObject|AutoFree: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TDragObject|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TDragObject|Control: TControl|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TDragObject|DragTarget: TControl|RW		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TControl(TCOMPONENT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure BeginDrag(Immediate: Boolean; Threshold: Integer = -1);	BEGINDRAG	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure BringToFront;	BRINGTOFRONT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function ClientToScreen(const Point: TPoint): TPoint; overload;	CLIENTTOSCREEN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function ClientToParent(const Point: TPoint; AParent: TWinControl = nil): TPoint;	CLIENTTOPARENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure Dock(NewDockSite: TWinControl; ARect: TRect);	DOCK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function Dragging: Boolean;	DRAGGING	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure DragDrop(Source: TObject; X: Integer; Y: Integer);	DRAGDROP	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+K	defined(FPC)	TControl(TLCLCOMPONENT)		fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure BeginDrag(Immediate: Boolean; Threshold: Integer = -1);	BEGINDRAG	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure BringToFront;	BRINGTOFRONT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function ClientToScreen(const Point: TPoint): TPoint; overload;	CLIENTTOSCREEN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function ClientToParent(const Point: TPoint; AParent: TWinControl = nil): TPoint;	CLIENTTOPARENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure Dock(NewDockSite: TWinControl; ARect: TRect);	DOCK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function Dragging: Boolean;	DRAGGING	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure DragDrop(Source: TObject; X: Integer; Y: Integer);	DRAGDROP	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TControl|function DrawTextBiDiModeFlags(Flags: Longint): Longint;	DRAWTEXTBIDIMODEFLAGS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TControl|function DrawTextBiDiModeFlagsReadingOnly: Longint;	DRAWTEXTBIDIMODEFLAGSREADINGONLY	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure EndDrag(Drop: Boolean);	ENDDRAG	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TControl|procedure EndDrag(Drop: Boolean);	ENDDRAG	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TControl|function GetControlsAlignment: TAlignment;	GETCONTROLSALIGNMENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|function GetTextBuf(Buffer: PWideChar; BufSize: Integer): Integer;	GETTEXTBUF	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-M	(not defined(FPC) and ((CompilerVersion < 20)))	TControl|function GetTextBuf(Buffer: PChar; BufSize: Integer): Integer;	GETTEXTBUF	d7-w32
-M	not defined(FPC)	TControl|function GetTextLen: Integer;	GETTEXTLEN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure Hide;	HIDE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure InitiateAction;	INITIATEACTION	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure Invalidate;	INVALIDATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	defined(FPC) or ((CompilerVersion < 20))	TControl|function GetTextBuf(Buffer: PChar; BufSize: Integer): Integer;	GETTEXTBUF	d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function GetTextLen: Integer;	GETTEXTLEN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure Hide;	HIDE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure InitiateAction;	INITIATEACTION	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure Invalidate;	INVALIDATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TControl|procedure MouseWheelHandler(var Message: TMessage);	MOUSEWHEELHANDLER	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function IsRightToLeft: Boolean;	ISRIGHTTOLEFT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function ManualDock(NewDockSite: TWinControl; DropControl: TControl = nil; ControlSide: TAlign = alNone): Boolean;	MANUALDOCK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function ManualFloat(ScreenPos: TRect): Boolean;	MANUALFLOAT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TControl|function IsRightToLeft: Boolean;	ISRIGHTTOLEFT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	not defined(FPC)	TControl|function ManualDock(NewDockSite: TWinControl; DropControl: TControl = nil; ControlSide: TAlign = alNone): Boolean; overload;	MANUALDOCK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	not defined(FPC)	TControl|function ManualFloat(ScreenPos: TRect): Boolean; overload;	MANUALFLOAT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	(not defined(FPC) and ((CompilerVersion < 20)))	TControl|function Perform(Msg: Cardinal; WParam: Longint; LParam: Longint): Longint; overload;	PERFORM	d7-w32
-M	not defined(FPC)	TControl|procedure Refresh;	REFRESH	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure Repaint;	REPAINT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function ReplaceDockedControl(Control: TControl; NewDockSite: TWinControl; DropControl: TControl; ControlSide: TAlign): Boolean;	REPLACEDOCKEDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function ScreenToClient(const Point: TPoint): TPoint; overload;	SCREENTOCLIENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function ParentToClient(const Point: TPoint; AParent: TWinControl = nil): TPoint;	PARENTTOCLIENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure SendToBack;	SENDTOBACK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure SetBounds(ALeft: Integer; ATop: Integer; AWidth: Integer; AHeight: Integer);	SETBOUNDS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TControl|procedure Refresh;	REFRESH	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure Repaint;	REPAINT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function ReplaceDockedControl(Control: TControl; NewDockSite: TWinControl; DropControl: TControl; ControlSide: TAlign): Boolean;	REPLACEDOCKEDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function ScreenToClient(const Point: TPoint): TPoint; overload;	SCREENTOCLIENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function ParentToClient(const Point: TPoint; AParent: TWinControl = nil): TPoint;	PARENTTOCLIENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure SendToBack;	SENDTOBACK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure SetBounds(ALeft: Integer; ATop: Integer; AWidth: Integer; AHeight: Integer);	SETBOUNDS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|procedure SetTextBuf(Buffer: PWideChar);	SETTEXTBUF	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-M	(not defined(FPC) and ((CompilerVersion < 20)))	TControl|procedure SetTextBuf(Buffer: PChar);	SETTEXTBUF	d7-w32
-M	not defined(FPC)	TControl|procedure Show;	SHOW	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|procedure Update;	UPDATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function UseRightToLeftAlignment: Boolean;	USERIGHTTOLEFTALIGNMENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function UseRightToLeftReading: Boolean;	USERIGHTTOLEFTREADING	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControl|function UseRightToLeftScrollBar: Boolean;	USERIGHTTOLEFTSCROLLBAR	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|function Perform(Msg: Cardinal; WParam: WPARAM; LParam: LPARAM): LRESULT; overload;	PERFORM$2	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+M	defined(FPC) or ((CompilerVersion < 20))	TControl|procedure SetTextBuf(Buffer: PChar);	SETTEXTBUF	d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure Show;	SHOW	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|procedure Update;	UPDATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function UseRightToLeftAlignment: Boolean;	USERIGHTTOLEFTALIGNMENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function UseRightToLeftReading: Boolean;	USERIGHTTOLEFTREADING	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControl|function UseRightToLeftScrollBar: Boolean;	USERIGHTTOLEFTSCROLLBAR	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC) or ((CompilerVersion >= 20))	TControl|function Perform(Msg: Cardinal; WParam: WPARAM; LParam: LPARAM): LRESULT; overload;	PERFORM$2	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|procedure SetDesignVisible(Value: Boolean);	SETDESIGNVISIBLE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|procedure SetParentComponent(Value: TComponent);	SETPARENTCOMPONENT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|function Perform(Msg: Cardinal; WParam: WPARAM; LParam: PWideChar): LRESULT; overload;	PERFORM$3	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
@@ -829,7 +849,7 @@ M	(not defined(FPC) and ((CompilerVersion >= 31)))	TControl|procedure ScaleForPP
 M	(not defined(FPC) and ((CompilerVersion >= 33)))	TControl|function GetSystemMetrics(nIndex: Integer): Integer;	GETSYSTEMMETRICS	d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|function IsCustomStyleActive: Boolean;	ISCUSTOMSTYLEACTIVE	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|function IsLightStyleColor(AColor: TColor): Boolean;	ISLIGHTSTYLECOLOR	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-M	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|function ClientToScreen(const Rect: TRect): TRect; overload;	CLIENTTOSCREEN$2	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+M	defined(FPC) or ((CompilerVersion >= 34))	TControl|function ClientToScreen(const Rect: TRect): TRect; overload;	CLIENTTOSCREEN$2	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|function ScreenToClient(const Rect: TRect): TRect; overload;	SCREENTOCLIENT$2	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|function GetStyleName: string;	GETSTYLENAME	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|function ScaleValue(const Value: Integer): Integer; overload;	SCALEVALUE	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
@@ -841,39 +861,135 @@ M	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|function ScaleRectSi
 M	(not defined(FPC) and ((CompilerVersion >= 35)))	TControl|procedure CheckNonMainThreadUsage;	CHECKNONMAINTHREADUSAGE	d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 36)))	TControl|function GetInternalStyleElements: TStyleElements;	GETINTERNALSTYLEELEMENTS	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 37)))	TControl|function CanUseDwmBufferedPaint: Boolean;	CANUSEDWMBUFFEREDPAINT	d13.2-w32,d13.2-w64
-P	not defined(FPC)	TControl|Enabled: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Action: TBasicAction|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Align: TAlign|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Anchors: TAnchors|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|BiDiMode: TBiDiMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|BoundsRect: TRect|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|ClientHeight: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|ClientOrigin: TPoint|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|ClientRect: TRect|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|ClientWidth: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Constraints: TSizeConstraints|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|ControlState: TControlState|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|ControlStyle: TControlStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|DockOrientation: TDockOrientation|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Floating: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|HostDockSite: TWinControl|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|LRDockWidth: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Parent: TWinControl|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|ShowHint: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|TBDockHeight: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|UndockHeight: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|UndockWidth: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Visible: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|WindowProc: TWndMethod|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Left: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Top: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Width: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Height: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|Cursor: TCursor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	defined(FPC)	TControl|function ManualDock(NewDockSite: TWinControl; DropControl: TControl = nil; ControlSide: TAlign = alNone; KeepDockSiteSize: Boolean = true): Boolean; overload;	MANUALDOCK$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ManualFloat(TheScreenRect: TRect; KeepDockSiteSize: Boolean = true): Boolean; overload;	MANUALFLOAT$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function Docked: Boolean;	DOCKED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetAccessibleObject: TLazAccessibleObject;	GETACCESSIBLEOBJECT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function CreateAccessibleObject: TLazAccessibleObject;	CREATEACCESSIBLEOBJECT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetSelectedChildAccessibleObject: TLazAccessibleObject;	GETSELECTEDCHILDACCESSIBLEOBJECT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetChildAccessibleObjectAtPos(APos: TPoint): TLazAccessibleObject;	GETCHILDACCESSIBLEOBJECTATPOS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScaleDesignToForm(const ASize: Integer): Integer;	SCALEDESIGNTOFORM	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScaleFormToDesign(const ASize: Integer): Integer;	SCALEFORMTODESIGN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function Scale96ToForm(const ASize: Integer): Integer;	SCALE96TOFORM	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScaleFormTo96(const ASize: Integer): Integer;	SCALEFORMTO96	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function Scale96ToFont(const ASize: Integer): Integer;	SCALE96TOFONT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScaleFontTo96(const ASize: Integer): Integer;	SCALEFONTTO96	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScaleScreenToFont(const ASize: Integer): Integer;	SCALESCREENTOFONT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScaleFontToScreen(const ASize: Integer): Integer;	SCALEFONTTOSCREEN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function Scale96ToScreen(const ASize: Integer): Integer;	SCALE96TOSCREEN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScaleScreenTo96(const ASize: Integer): Integer;	SCALESCREENTO96	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AdjustSize;	ADJUSTSIZE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function AutoSizePhases: TControlAutoSizePhases;	AUTOSIZEPHASES	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function AutoSizeDelayed: Boolean;	AUTOSIZEDELAYED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function AutoSizeDelayedReport: string;	AUTOSIZEDELAYEDREPORT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function AutoSizeDelayedHandle: Boolean;	AUTOSIZEDELAYEDHANDLE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorToNeighbour(Side: TAnchorKind; Space: TSpacingSize; Sibling: TControl);	ANCHORTONEIGHBOUR	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorParallel(Side: TAnchorKind; Space: TSpacingSize; Sibling: TControl);	ANCHORPARALLEL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorHorizontalCenterTo(Sibling: TControl);	ANCHORHORIZONTALCENTERTO	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorVerticalCenterTo(Sibling: TControl);	ANCHORVERTICALCENTERTO	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorToCompanion(Side: TAnchorKind; Space: TSpacingSize; Sibling: TControl; FreeCompositeSide: Boolean = true);	ANCHORTOCOMPANION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorSame(Side: TAnchorKind; Sibling: TControl);	ANCHORSAME	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorAsAlign(TheAlign: TAlign; Space: TSpacingSize);	ANCHORASALIGN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AnchorClient(Space: TSpacingSize);	ANCHORCLIENT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function AnchoredControlCount: Integer;	ANCHOREDCONTROLCOUNT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure SetInitialBounds(aLeft: Integer; aTop: Integer; aWidth: Integer; aHeight: Integer);	SETINITIALBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure SetBoundsKeepBase(aLeft: Integer; aTop: Integer; aWidth: Integer; aHeight: Integer);	SETBOUNDSKEEPBASE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure GetPreferredSize(var PreferredWidth: Integer; var PreferredHeight: Integer; Raw: Boolean = false; WithThemeSpace: Boolean = true);	GETPREFERREDSIZE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetCanvasScaleFactor: Double;	GETCANVASSCALEFACTOR	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetDefaultWidth: Integer;	GETDEFAULTWIDTH	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetDefaultHeight: Integer;	GETDEFAULTHEIGHT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetDefaultColor(const DefaultColorType: TDefaultColorType): TColor;	GETDEFAULTCOLOR	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetColorResolvingParent: TColor;	GETCOLORRESOLVINGPARENT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetRGBColorResolvingParent: TColor;	GETRGBCOLORRESOLVINGPARENT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetSidePosition(Side: TAnchorKind): Integer;	GETSIDEPOSITION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure CNPreferredSizeChanged;	CNPREFERREDSIZECHANGED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure InvalidatePreferredSize;	INVALIDATEPREFERREDSIZE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetAnchorsDependingOnParent(WithNormalAnchors: Boolean): TAnchors;	GETANCHORSDEPENDINGONPARENT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure DisableAutoSizing;	DISABLEAUTOSIZING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure EnableAutoSizing;	ENABLEAUTOSIZING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure UpdateBaseBounds(StoreBounds: Boolean; StoreParentClientSize: Boolean; UseLoadedValues: Boolean);	UPDATEBASEBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure WriteLayoutDebugReport(const Prefix: string);	WRITELAYOUTDEBUGREPORT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AutoAdjustLayout(AMode: TLayoutAdjustmentPolicy; const AFromPPI: Integer; const AToPPI: Integer; const AOldFormWidth: Integer; const ANewFormWidth: Integer);	AUTOADJUSTLAYOUT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure ShouldAutoAdjust(var AWidth: Boolean; var AHeight: Boolean);	SHOULDAUTOADJUST	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure FixDesignFontsPPI(const ADesignTimePPI: Integer);	FIXDESIGNFONTSPPI	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure ScaleFontsPPI(const AToPPI: Integer; const AProportion: Double);	SCALEFONTSPPI	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure EditingDone;	EDITINGDONE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure ExecuteDefaultAction;	EXECUTEDEFAULTACTION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure ExecuteCancelAction;	EXECUTECANCELACTION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function IsParentOf(AControl: TControl): Boolean;	ISPARENTOF	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetTopParent: TControl;	GETTOPPARENT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function FindSubComponent(AName: string): TComponent;	FINDSUBCOMPONENT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function IsVisible: Boolean;	ISVISIBLE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function IsControlVisible: Boolean;	ISCONTROLVISIBLE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function IsEnabled: Boolean;	ISENABLED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function IsParentColor: Boolean;	ISPARENTCOLOR	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function IsParentFont: Boolean;	ISPARENTFONT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function FormIsUpdating: Boolean;	FORMISUPDATING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function IsProcessingPaintMsg: Boolean;	ISPROCESSINGPAINTMSG	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure CheckNewParent(AParent: TWinControl);	CHECKNEWPARENT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure SetTempCursor(Value: TCursor);	SETTEMPCURSOR	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure UpdateRolesForForm;	UPDATEROLESFORFORM	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure ActiveDefaultControlChanged(NewControl: TControl);	ACTIVEDEFAULTCONTROLCHANGED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ScreenToControl(const APoint: TPoint): TPoint;	SCREENTOCONTROL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ControlToScreen(const APoint: TPoint): TPoint;	CONTROLTOSCREEN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function GetChildrenRect(Scrolled: Boolean): TRect;	GETCHILDRENRECT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function HandleObjectShouldBeVisible: Boolean;	HANDLEOBJECTSHOULDBEVISIBLE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ParentDestroyingHandle: Boolean;	PARENTDESTROYINGHANDLE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function ParentHandlesAllocated: Boolean;	PARENTHANDLESALLOCATED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure ShowHelp;	SHOWHELP	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|function HasHelp: Boolean;	HASHELP	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveAllHandlersOfObject(AnObject: TObject);	REMOVEALLHANDLERSOFOBJECT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnResize(const OnResizeEvent: TNotifyEvent; AsFirst: Boolean = false);	ADDHANDLERONRESIZE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnResize(const OnResizeEvent: TNotifyEvent);	REMOVEHANDLERONRESIZE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnChangeBounds(const OnChangeBoundsEvent: TNotifyEvent; AsFirst: Boolean = false);	ADDHANDLERONCHANGEBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnChangeBounds(const OnChangeBoundsEvent: TNotifyEvent);	REMOVEHANDLERONCHANGEBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnVisibleChanging(const OnVisibleChangingEvent: TNotifyEvent; AsFirst: Boolean = false);	ADDHANDLERONVISIBLECHANGING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnVisibleChanging(const OnVisibleChangingEvent: TNotifyEvent);	REMOVEHANDLERONVISIBLECHANGING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnVisibleChanged(const OnVisibleChangedEvent: TNotifyEvent; AsFirst: Boolean = false);	ADDHANDLERONVISIBLECHANGED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnVisibleChanged(const OnVisibleChangedEvent: TNotifyEvent);	REMOVEHANDLERONVISIBLECHANGED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnEnabledChanging(const OnEnabledChangingEvent: TNotifyEvent; AsFirst: Boolean = false);	ADDHANDLERONENABLEDCHANGING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnEnabledChanging(const OnEnabledChangingEvent: TNotifyEvent);	REMOVEHANDLERONENABLEDCHANGING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnEnabledChanged(const OnEnabledChangedEvent: TNotifyEvent; AsFirst: Boolean = false);	ADDHANDLERONENABLEDCHANGED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnEnabledChanged(const OnEnabledChangedEvent: TNotifyEvent);	REMOVEHANDLERONENABLEDCHANGED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnKeyDown(const OnKeyDownEvent: TKeyEvent; AsFirst: Boolean = false);	ADDHANDLERONKEYDOWN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnKeyDown(const OnKeyDownEvent: TKeyEvent);	REMOVEHANDLERONKEYDOWN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnBeforeDestruction(const OnBeforeDestructionEvent: TNotifyEvent; AsFirst: Boolean = false);	ADDHANDLERONBEFOREDESTRUCTION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnBeforeDestruction(const OnBeforeDestructionEvent: TNotifyEvent);	REMOVEHANDLERONBEFOREDESTRUCTION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure AddHandlerOnMouseWheel(const OnMouseWheelEvent: TMouseWheelEvent; AsFirst: Boolean = false);	ADDHANDLERONMOUSEWHEEL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControl|procedure RemoveHandlerOnMouseWheel(const OnMouseWheelEvent: TMouseWheelEvent);	REMOVEHANDLERONMOUSEWHEEL	fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Enabled: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Action: TBasicAction|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Align: TAlign|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Anchors: TAnchors|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|BiDiMode: TBiDiMode|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|BoundsRect: TRect|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|ClientHeight: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|ClientOrigin: TPoint|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|ClientRect: TRect|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|ClientWidth: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Constraints: TSizeConstraints|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|ControlState: TControlState|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|ControlStyle: TControlStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|DockOrientation: TDockOrientation|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Floating: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|HostDockSite: TWinControl|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|LRDockWidth: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Parent: TWinControl|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|ShowHint: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|TBDockHeight: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|UndockHeight: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|UndockWidth: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Visible: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	not defined(FPC) or (defined(LINUX))	TControl|WindowProc: TWndMethod|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64
+P		TControl|Left: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Top: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Width: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Height: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|Cursor: TCursor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TControl|Hint: string|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|HelpType: THelpType|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|HelpKeyword: String|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControl|HelpContext: THelpContext|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TControl|HelpType: THelpType|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|HelpKeyword: String|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TControl|HelpContext: THelpContext|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|ExplicitLeft: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|ExplicitTop: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControl|ExplicitWidth: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
@@ -887,12 +1003,51 @@ P	(not defined(FPC) and ((CompilerVersion >= 30)))	TControl|StyleElements: TStyl
 P	(not defined(FPC) and ((CompilerVersion >= 33)))	TControl|CurrentPPI: Integer|R		d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 33)))	TControl|ScaleFactor: Single|R		d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 34)))	TControl|StyleName: string|RW		d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
-K	not defined(FPC)	TControlCanvas(TCANVAS)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TControlCanvas|procedure FreeHandle;	FREEHANDLE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P	defined(FPC)	TControl|AnchoredControls: TControl Integer|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|BaseBounds: TRect|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|ReadBounds: TRect|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|BaseParentClientSize: TSize|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AccessibleName: TCaption|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AccessibleDescription: TCaption|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AccessibleValue: TCaption|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AccessibleRole: TLazAccessibilityRole|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AnchorSide: TAnchorSide TAnchorKind|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AutoSize: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|BorderSpacing: TControlBorderSpacing|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|BoundsRectForNewParent: TRect|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|Caption: TCaption|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|CaptureMouseButtons: TCaptureMouseButtons|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|Color: TColor|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|ControlOrigin: TPoint|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|Font: TFont|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|IsControl: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|MouseEntered: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|MouseInClient: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|OnChangeBounds: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|OnClick: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|OnResize: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|PopupMenu: TPopupmenu|RW		fpc-lx64,fpc-w32,fpc-w64
+P	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	TControl|WindowProc: Controls_TWndMethod|RW		fpc-w32,fpc-w64
+P	defined(FPC)	TControl|ParentBiDiMode: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AnchorSideLeft: TAnchorSide|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AnchorSideTop: TAnchorSide|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AnchorSideRight: TAnchorSide|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|AnchorSideBottom: TAnchorSide|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControl|Hint: TTranslateString|RW		fpc-lx64,fpc-w32,fpc-w64
+K		TControlCanvas(TCANVAS)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TControlCanvas|procedure FreeHandle;	FREEHANDLE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TControlCanvas|procedure UpdateTextFlags;	UPDATETEXTFLAGS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TControlCanvas|Control: TControl|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	defined(FPC)	TControlCanvas|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlCanvas|function ControlIsPainting: Boolean;	CONTROLISPAINTING	fpc-lx64,fpc-w32,fpc-w64
+P		TControlCanvas|Control: TControl|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+K		TControlActionLink(TACTIONLINK)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlActionLink|function IsCaptionLinked: Boolean;	ISCAPTIONLINKED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlActionLink|function IsEnabledLinked: Boolean;	ISENABLEDLINKED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlActionLink|function IsHelpLinked: Boolean;	ISHELPLINKED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlActionLink|function IsHintLinked: Boolean;	ISHINTLINKED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlActionLink|function IsVisibleLinked: Boolean;	ISVISIBLELINKED	fpc-lx64,fpc-w32,fpc-w64
 K		TSizeConstraints(TPERSISTENT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
-M	not defined(FPC)	TSizeConstraints|constructor Create(Control: TControl);	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TSizeConstraints|constructor Create(Control: TControl);	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TSizeConstraints|procedure UpdateInterfaceConstraints;	UPDATEINTERFACECONSTRAINTS	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TSizeConstraints|procedure SetInterfaceConstraints(MinW: Integer; MinH: Integer; MaxW: Integer; MaxH: Integer);	SETINTERFACECONSTRAINTS	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TSizeConstraints|function EffectiveMinWidth: Integer;	EFFECTIVEMINWIDTH	fpc-lx64,fpc-w32,fpc-w64
@@ -911,8 +1066,8 @@ P	defined(FPC)	TSizeConstraints|MaxInterfaceHeight: Integer|R		fpc-lx64,fpc-w32,
 P	defined(FPC)	TSizeConstraints|MaxInterfaceWidth: Integer|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TSizeConstraints|MinInterfaceHeight: Integer|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TSizeConstraints|MinInterfaceWidth: Integer|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TSizeConstraints|Control: TControl|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TSizeConstraints|Options: TSizeConstraintsOptions|RW		fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TSizeConstraints|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 K		TDockZone(TOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TDockZone|procedure ExpandZoneLimit(NewLimit: Integer);	EXPANDZONELIMIT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M		TDockZone|function FirstVisibleChild: TDockZone;	FIRSTVISIBLECHILD	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
@@ -921,6 +1076,8 @@ M		TDockZone|function PrevVisible: TDockZone;	PREVVISIBLE	d10-w32,d10-w64,d10.1-
 M	not defined(FPC)	TDockZone|procedure ResetChildren;	RESETCHILDREN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TDockZone|procedure ResetZoneLimits;	RESETZONELIMITS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TDockZone|procedure Update;	UPDATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	defined(FPC)	TDockZone|constructor Create(TheTree: TDockTree; TheChildControl: TControl);	CREATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockZone|function FindZone(AControl: TControl): TDockZone;	FINDZONE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockZone|function GetNextVisibleZone: TDockZone;	GETNEXTVISIBLEZONE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockZone|procedure AddSibling(NewZone: TDockZone; InsertAt: TAlign);	ADDSIBLING	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockZone|procedure AddAsFirstChild(NewChildZone: TDockZone);	ADDASFIRSTCHILD	fpc-lx64,fpc-w32,fpc-w64
@@ -939,7 +1096,7 @@ P		TDockZone|Visible: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d
 P		TDockZone|VisibleChildCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TDockZone|Width: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TDockZone|ZoneLimit: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TDockZone|ChildControl: TControl|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TDockZone|ChildControl: TControl|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 37)))	TDockZone|ParentZone: TDockZone|R		d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 37)))	TDockZone|Orientation: TDockOrientation|R		d13.2-w32,d13.2-w64
 P	defined(FPC)	TDockZone|FirstChild: TDockZone|R		fpc-lx64,fpc-w32,fpc-w64
@@ -954,7 +1111,7 @@ P	defined(FPC)	TDockZone|Tree: TDockTree|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDockZone|Width: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDockZone|NextSibling: TDockZone|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDockZone|PrevSibling: TDockZone|R		fpc-lx64,fpc-w32,fpc-w64
-S		TDockZone|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+S	not defined(FPC)	TDockZone|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 K		TMouse(TOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TMouse|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TMouse|procedure SettingChanged(Setting: Integer);	SETTINGCHANGED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -985,11 +1142,13 @@ P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHint|ShowingHint: Bool
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHint|Title: string|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHint|Description: string|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHint|ImageIndex: TImageIndex|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 37)))	TCustomHint|Images: TImageList|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHint|Style: TBalloonHintStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHint|Delay: Cardinal|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHint|HideAfter: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 35)))	TCustomHint|CurrentPPI: Integer|R		d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 36)))	TCustomHint|Position: THintPosition|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	(not defined(FPC) and ((CompilerVersion >= 37)))	TCustomHint|Images: TCustomImageList|RW		d13.2-w32,d13.2-w64
 K	(not defined(FPC) and ((CompilerVersion >= 20)))	TMargins(TPERSISTENT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TMargins|constructor Create(Control: TControl);	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TMargins|procedure SetControlBounds(ALeft: Integer; ATop: Integer; AWidth: Integer; AHeight: Integer; Aligning: Boolean = False); overload;	SETCONTROLBOUNDS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
@@ -1082,30 +1241,43 @@ M	(not defined(FPC) and ((CompilerVersion >= 36)))	TDPIContextService|function C
 M	(not defined(FPC) and ((CompilerVersion >= 36)))	TDPIContextService|function ScreenToClient(hWnd: HWND; var lpPoint: TPoint): Boolean;	SCREENTOCLIENT	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 K	defined(FPC)	TDragManager(TCOMPONENT)		fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDragManager|function IsDragging: Boolean;	ISDRAGGING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragManager|function Dragging(AControl: TControl): Boolean;	DRAGGING	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragManager|procedure RegisterDockSite(Site: TWinControl; DoRegister: Boolean);	REGISTERDOCKSITE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragManager|procedure DragStart(AControl: TControl; AImmediate: Boolean; AThreshold: Integer; StartFromCurrentMouse: Boolean = False);	DRAGSTART	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDragManager|procedure DragMove(APosition: TPoint);	DRAGMOVE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDragManager|procedure DragStop(ADrop: Boolean);	DRAGSTOP	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragManager|function CanStartDragging(Site: TWinControl; AThreshold: Integer; X: Integer; Y: Integer): Boolean;	CANSTARTDRAGGING	fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDragManager|DragImmediate: Boolean|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDragManager|DragThreshold: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TDockManager(TPERSISTENT)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|constructor Create(ADockSite: TWinControl);	CREATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure BeginUpdate;	BEGINUPDATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure EndUpdate;	ENDUPDATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|procedure GetControlBounds(Control: TControl; out AControlBounds: TRect);	GETCONTROLBOUNDS	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|function GetDockEdge(ADockObject: TDragDockObject): Boolean;	GETDOCKEDGE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure InsertControl(ADockObject: TDragDockObject); overload;	INSERTCONTROL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|procedure InsertControl(Control: TControl; InsertAt: TAlign; DropCtl: TControl); overload;	INSERTCONTROL$2	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure LoadFromStream(Stream: TStream);	LOADFROMSTREAM	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure PaintSite(DC: HDC);	PAINTSITE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|procedure MessageHandler(Sender: TControl; var Message: TLMessage);	MESSAGEHANDLER	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure PositionDockRect(ADockObject: TDragDockObject); overload;	POSITIONDOCKRECT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|procedure PositionDockRect(Client: TControl; DropCtl: TControl; DropAlign: TAlign; var DockRect: TRect); overload;	POSITIONDOCKRECT$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|procedure RemoveControl(Control: TControl);	REMOVECONTROL	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure ResetBounds(Force: Boolean);	RESETBOUNDS	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|procedure SaveToStream(Stream: TStream);	SAVETOSTREAM	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|procedure SetReplacingControl(Control: TControl);	SETREPLACINGCONTROL	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|function AutoFreeByControl: Boolean;	AUTOFREEBYCONTROL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockManager|function IsEnabledControl(Control: TControl): Boolean;	ISENABLEDCONTROL	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockManager|function CanBeDoubleDocked: Boolean;	CANBEDOUBLEDOCKED	fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TDockManager|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TControlBorderSpacing(TPERSISTENT)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlBorderSpacing|constructor Create(OwnerControl: TControl);	CREATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlBorderSpacing|procedure AssignTo(Dest: TPersistent);	ASSIGNTO	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlBorderSpacing|function IsEqual(Spacing: TControlBorderSpacing): Boolean;	ISEQUAL	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlBorderSpacing|procedure GetSpaceAround(var SpaceAround: TRect);	GETSPACEAROUND	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlBorderSpacing|function GetSideSpace(Kind: TAnchorKind): Integer;	GETSIDESPACE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlBorderSpacing|function GetSpace(Kind: TAnchorKind): Integer;	GETSPACE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlBorderSpacing|procedure AutoAdjustLayout(const AXProportion: Double; const AYProportion: Double);	AUTOADJUSTLAYOUT	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControlBorderSpacing|Control: TControl|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlBorderSpacing|Space: Integer TAnchorKind|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlBorderSpacing|AroundLeft: Integer|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlBorderSpacing|AroundTop: Integer|R		fpc-lx64,fpc-w32,fpc-w64
@@ -1126,20 +1298,25 @@ P	defined(FPC)	TControlBorderSpacing|Around: TSpacingSize|RW		fpc-lx64,fpc-w32,f
 P	defined(FPC)	TControlBorderSpacing|InnerBorder: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlBorderSpacing|CellAlignHorizontal: TControlCellAlign|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlBorderSpacing|CellAlignVertical: TControlCellAlign|RW		fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TControlBorderSpacing|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TAnchorSide(TPERSISTENT)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TAnchorSide|constructor Create(TheOwner: TControl; TheKind: TAnchorKind);	CREATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TAnchorSide|procedure GetSidePosition(out ReferenceControl: TControl; out ReferenceSide: TAnchorSideReference; out Position: Integer);	GETSIDEPOSITION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TAnchorSide|function CheckSidePosition(NewControl: TControl; NewSide: TAnchorSideReference; out ReferenceControl: TControl; out ReferenceSide: TAnchorSideReference; out Position: Integer): Boolean;	CHECKSIDEPOSITION	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TAnchorSide|function IsAnchoredToParent(ParentSide: TAnchorKind): Boolean;	ISANCHOREDTOPARENT	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TAnchorSide|procedure FixCenterAnchoring;	FIXCENTERANCHORING	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TAnchorSide|Owner: TControl|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TAnchorSide|Kind: TAnchorKind|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TAnchorSide|Control: TControl|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TAnchorSide|Side: TAnchorSideReference|RW		fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TAnchorSide|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TLazAccessibleObject(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TLazAccessibleObject|constructor Create(AOwner: TControl);	CREATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|function HandleAllocated: Boolean;	HANDLEALLOCATED	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|procedure InitializeHandle;	INITIALIZEHANDLE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|procedure SetAccessibleName(const AName: TCaption);	SETACCESSIBLENAME	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|procedure SetAccessibleDescription(const ADescription: TCaption);	SETACCESSIBLEDESCRIPTION	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|procedure SetAccessibleValue(const AValue: TCaption);	SETACCESSIBLEVALUE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|procedure SetAccessibleRole(const ARole: TLazAccessibilityRole);	SETACCESSIBLEROLE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TLazAccessibleObject|function FindOwnerWinControl: TWinControl;	FINDOWNERWINCONTROL	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|function AddChildAccessibleObject(ADataObject: TObject = nil): TLazAccessibleObject;	ADDCHILDACCESSIBLEOBJECT	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|procedure InsertChildAccessibleObject(AObject: TLazAccessibleObject);	INSERTCHILDACCESSIBLEOBJECT	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|procedure ClearChildAccessibleObjects;	CLEARCHILDACCESSIBLEOBJECTS	fpc-lx64,fpc-w32,fpc-w64
@@ -1151,6 +1328,7 @@ M	defined(FPC)	TLazAccessibleObject|function GetFirstChildAccessibleObject: TLaz
 M	defined(FPC)	TLazAccessibleObject|function GetNextChildAccessibleObject: TLazAccessibleObject;	GETNEXTCHILDACCESSIBLEOBJECT	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|function GetSelectedChildAccessibleObject: TLazAccessibleObject;	GETSELECTEDCHILDACCESSIBLEOBJECT	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TLazAccessibleObject|function GetChildAccessibleObjectAtPos(APos: TPoint): TLazAccessibleObject;	GETCHILDACCESSIBLEOBJECTATPOS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TLazAccessibleObject|function GetEnumerator: TLazAccessibleObjectEnumerator;	GETENUMERATOR	fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TLazAccessibleObject|AccessibleName: TCaption|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TLazAccessibleObject|AccessibleDescription: TCaption|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TLazAccessibleObject|AccessibleValue: TCaption|RW		fpc-lx64,fpc-w32,fpc-w64
@@ -1158,11 +1336,12 @@ P	defined(FPC)	TLazAccessibleObject|AccessibleRole: TLazAccessibilityRole|RW		fp
 P	defined(FPC)	TLazAccessibleObject|Position: TPoint|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TLazAccessibleObject|Size: TSize|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TLazAccessibleObject|Handle: PtrInt|RW		fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TLazAccessibleObject|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TControlChildSizing(TPERSISTENT)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TControlChildSizing|constructor Create(OwnerControl: TWinControl);	CREATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlChildSizing|procedure AssignTo(Dest: TPersistent);	ASSIGNTO	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlChildSizing|function IsEqual(Sizing: TControlChildSizing): Boolean;	ISEQUAL	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TControlChildSizing|procedure SetGridSpacing(Spacing: Integer);	SETGRIDSPACING	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TControlChildSizing|Control: TWinControl|R		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlChildSizing|OnChange: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlChildSizing|LeftRightSpacing: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlChildSizing|TopBottomSpacing: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
@@ -1174,34 +1353,39 @@ P	defined(FPC)	TControlChildSizing|ShrinkHorizontal: TChildControlResizeStyle|RW
 P	defined(FPC)	TControlChildSizing|ShrinkVertical: TChildControlResizeStyle|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlChildSizing|Layout: TControlChildrenLayout|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TControlChildSizing|ControlsPerLine: Integer|RW		fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TControlChildSizing|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TWinControlEnumerator(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControlEnumerator|constructor Create(Parent: TWinControl; aLowToHigh: Boolean = true);	CREATE	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TWinControlEnumerator|function GetEnumerator: TWinControlEnumerator;	GETENUMERATOR	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TWinControlEnumerator|function MoveNext: Boolean;	MOVENEXT	fpc-lx64,fpc-w32,fpc-w64
-S	defined(FPC)	TWinControlEnumerator|constructor Create;	CREATE	fpc-lx64,fpc-w32,fpc-w64
-K	not defined(FPC)	TWinControl(TCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|constructor CreateParented(ParentWindow: HWnd);	CREATEPARENTED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|function CreateParentedControl(ParentWindow: HWND): TWinControl;	CREATEPARENTEDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|function CanFocus: Boolean;	CANFOCUS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|function ContainsControl(Control: TControl): Boolean;	CONTAINSCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P	defined(FPC)	TWinControlEnumerator|Current: TControl|R		fpc-lx64,fpc-w32,fpc-w64
+K	(not defined(FPC) and ((CompilerVersion >= 30)))	TBaseImageList(TCOMPONENT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K	defined(FPC) or ((CompilerVersion >= 20))	TContainedAction(TBASICACTION)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TLCLReferenceComponent(TLCLCOMPONENT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TAVLTreeNodeEnumerator(TOBJECT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TCustomPropertyStorage(TCOMPONENT)		fpc-lx64,fpc-w32,fpc-w64
+K		TWinControl(TCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|constructor CreateParented(ParentWindow: HWnd);	CREATEPARENTED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|function CreateParentedControl(ParentWindow: HWND): TWinControl;	CREATEPARENTEDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|function CanFocus: Boolean;	CANFOCUS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|function ContainsControl(Control: TControl): Boolean;	CONTAINSCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion < 20)))	TWinControl|function ControlAtPos(const Pos: TPoint; AllowDisabled: Boolean; AllowWinControls: Boolean = False): TControl; overload;	CONTROLATPOS	d7-w32
-M	not defined(FPC)	TWinControl|procedure DisableAlign;	DISABLEALIGN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure DockDrop(Source: TDragDockObject; X: Integer; Y: Integer);	DOCKDROP	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure EnableAlign;	ENABLEALIGN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|function FindChildControl(const ControlName: string): TControl;	FINDCHILDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure FlipChildren(AllLevels: Boolean);	FLIPCHILDREN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|function Focused: Boolean;	FOCUSED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure GetTabOrderList(List: TList);	GETTABORDERLIST	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|function HandleAllocated: Boolean;	HANDLEALLOCATED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure HandleNeeded;	HANDLENEEDED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure InsertControl(AControl: TControl);	INSERTCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure PaintTo(DC: HDC; X: Integer; Y: Integer); overload;	PAINTTO	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure PaintTo(Canvas: TCanvas; X: Integer; Y: Integer); overload;	PAINTTO$2	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure RemoveControl(AControl: TControl);	REMOVECONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure Realign;	REALIGN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure ScaleBy(M: Integer; D: Integer);	SCALEBY	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure ScrollBy(DeltaX: Integer; DeltaY: Integer);	SCROLLBY	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TWinControl|procedure SetFocus;	SETFOCUS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TWinControl|procedure DisableAlign;	DISABLEALIGN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure DockDrop(Source: TDragDockObject; X: Integer; Y: Integer);	DOCKDROP	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure EnableAlign;	ENABLEALIGN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|function FindChildControl(const ControlName: string): TControl;	FINDCHILDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure FlipChildren(AllLevels: Boolean);	FLIPCHILDREN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|function Focused: Boolean;	FOCUSED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	not defined(FPC)	TWinControl|procedure GetTabOrderList(List: TList); overload;	GETTABORDERLIST	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TWinControl|function HandleAllocated: Boolean;	HANDLEALLOCATED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure HandleNeeded;	HANDLENEEDED	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure InsertControl(AControl: TControl); overload;	INSERTCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure PaintTo(DC: HDC; X: Integer; Y: Integer); overload;	PAINTTO	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure PaintTo(Canvas: TCanvas; X: Integer; Y: Integer); overload;	PAINTTO$2	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure RemoveControl(AControl: TControl);	REMOVECONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	not defined(FPC)	TWinControl|procedure Realign; overload;	REALIGN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TWinControl|procedure ScaleBy(M: Integer; D: Integer);	SCALEBY	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure ScrollBy(DeltaX: Integer; DeltaY: Integer);	SCROLLBY	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TWinControl|procedure SetFocus;	SETFOCUS	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	not defined(FPC)	TWinControl|procedure UpdateControlState;	UPDATECONTROLSTATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TWinControl|function ControlAtPos(const Pos: TPoint; AllowDisabled: Boolean; AllowWinControls: Boolean = False; AllLevels: Boolean = False): TControl; overload;	CONTROLATPOS$2	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TWinControl|procedure GetChildren(Proc: TGetChildProc; Root: TComponent);	GETCHILDREN	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
@@ -1218,40 +1402,121 @@ M	(not defined(FPC) and ((CompilerVersion >= 37)))	TWinControl|function CanReque
 M	(not defined(FPC) and ((CompilerVersion >= 37)))	TWinControl|function CanRequestDwmBufferedPaint: Boolean;	CANREQUESTDWMBUFFEREDPAINT	d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 37)))	TWinControl|function CanRequestPaintBackground: Boolean;	CANREQUESTPAINTBACKGROUND	d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 37)))	TWinControl|procedure UnlockDrawing(AUpdateNow: Boolean = False); overload;	UNLOCKDRAWING$2	d13.2-w32,d13.2-w64
-P	not defined(FPC)	TWinControl|DockClientCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|DockClients: TControl Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|DoubleBuffered: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M	defined(FPC)	TWinControl|procedure BeginUpdateBounds;	BEGINUPDATEBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure EndUpdateBounds;	ENDUPDATEBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure LockRealizeBounds;	LOCKREALIZEBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure UnlockRealizeBounds;	UNLOCKREALIZEBOUNDS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function ControlAtPos(const Pos: TPoint; AllowDisabled: Boolean): TControl; overload;	CONTROLATPOS$3	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function ControlAtPos(const Pos: TPoint; AllowDisabled: Boolean; AllowWinControls: Boolean): TControl; overload;	CONTROLATPOS$4	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function ControlAtPos(const Pos: TPoint; Flags: TControlAtPosFlags): TControl; overload;	CONTROLATPOS$5	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure DoAdjustClientRectChange(const InvalidateRect: Boolean = True);	DOADJUSTCLIENTRECTCHANGE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure InvalidateClientRectCache(WithChildControls: Boolean);	INVALIDATECLIENTRECTCACHE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function ClientRectNeedsInterfaceUpdate: Boolean;	CLIENTRECTNEEDSINTERFACEUPDATE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure ReAlign; overload;	REALIGN$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure ScrollBy_WS(DeltaX: Integer; DeltaY: Integer);	SCROLLBY_WS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure FixDesignFontsPPIWithChildren(const ADesignTimePPI: Integer);	FIXDESIGNFONTSPPIWITHCHILDREN	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function CanSetFocus: Boolean;	CANSETFOCUS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function GetControlIndex(AControl: TControl): Integer;	GETCONTROLINDEX	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure SetControlIndex(AControl: TControl; NewIndex: Integer);	SETCONTROLINDEX	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function PerformTab(ForwardTab: Boolean): Boolean;	PERFORMTAB	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure SelectNext(CurControl: TWinControl; GoForward: Boolean; CheckTabStop: Boolean);	SELECTNEXT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure NotifyControls(Msg: Word);	NOTIFYCONTROLS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure AddControl;	ADDCONTROL	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure InsertControl(AControl: TControl; Index: Integer); overload;	INSERTCONTROL$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function GetEnumeratorControls: TWinControlEnumerator;	GETENUMERATORCONTROLS	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function GetEnumeratorControlsReverse: TWinControlEnumerator;	GETENUMERATORCONTROLSREVERSE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function GetDockCaption(AControl: TControl): string;	GETDOCKCAPTION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure UpdateDockCaption(Exclude: TControl = nil);	UPDATEDOCKCAPTION	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure GetTabOrderList(List: TFPList); overload;	GETTABORDERLIST$2	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function BrushCreated: Boolean;	BRUSHCREATED	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure EraseBackground(DC: HDC);	ERASEBACKGROUND	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|function IntfGetDropFilesTarget: TWinControl;	INTFGETDROPFILESTARGET	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure SetShape(AShape: TBitmap); overload;	SETSHAPE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TWinControl|procedure SetShape(AShape: TRegion); overload;	SETSHAPE$2	fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|DockClientCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|DockClients: TControl Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|DoubleBuffered: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TWinControl|AlignDisabled: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|VisibleDockClientCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|Brush: TBrush|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|Controls: TControl Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|ControlCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+P		TWinControl|VisibleDockClientCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|Brush: TBrush|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|Controls: TControl Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|ControlCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TWinControl|Handle: HWND|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|ParentWindow: HWND|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|Showing: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|TabOrder: TTabOrder|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	not defined(FPC)	TWinControl|TabStop: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TWinControl|DockSite: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P		TWinControl|ParentWindow: HWND|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|Showing: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|TabOrder: TTabOrder|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TWinControl|TabStop: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TWinControl|DockSite: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TWinControl|MouseInClient: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TWinControl|Padding: TPadding|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TWinControl|ParentDoubleBuffered: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
-P	(not defined(FPC) and ((CompilerVersion >= 20)))	TWinControl|UseDockManager: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	defined(FPC) or ((CompilerVersion >= 20))	TWinControl|ParentDoubleBuffered: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TWinControl|UseDockManager: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
 P	(not defined(FPC) and ((CompilerVersion >= 35)))	TWinControl|PixelsPerInch: Integer|RW		d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 35)))	TWinControl|IsDrawingLocked: Boolean|R		d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 35)))	TWinControl|RedrawDisabled: Boolean|R		d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 36)))	TWinControl|DoubleBufferedMode: TDoubleBufferedMode|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 P	(not defined(FPC) and ((CompilerVersion >= 36)))	TWinControl|OnEnumerateControl: TEnumerateControlEvent|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	defined(FPC)	TWinControl|BorderWidth: TBorderWidth|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|BoundsLockCount: Integer|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|CachedClientHeight: Integer|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|CachedClientWidth: Integer|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|ChildSizing: TControlChildSizing|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|DefWndProc: Pointer|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|DockManager: TDockManager|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|Handle: HWND|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|IsFlipped: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|IsResizing: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnAlignInsertBefore: TAlignInsertBeforeEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnAlignPosition: TAlignPositionEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnDockDrop: TDockDropEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnDockOver: TDockOverEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnEnter: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnExit: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnKeyDown: TKeyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnKeyPress: TKeyPressEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnKeyUp: TKeyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|OnUnDock: TUnDockEvent|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|DesignerDeleting: Boolean|W		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TWinControl|IsSpecialSubControl: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
 K		TDragObjectEx(TDRAGOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TBaseDragControlObject(TDRAGOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TBaseDragControlObject|constructor Create(AControl: TControl);	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TBaseDragControlObject|Control: TControl|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-K	not defined(FPC)	TGraphicControl(TCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+K	not defined(FPC)	TWinControlActionLink(TCONTROLACTIONLINK)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+K		TGraphicControl(TCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TGraphicControl|Canvas: TCanvas|R		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TDockTree(TDOCKMANAGER)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDockTree|procedure AdjustDockRect(AControl: TControl; var ARect: TRect);	ADJUSTDOCKRECT	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TDockTree|procedure DumpLayout(FileName: string);	DUMPLAYOUT	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TDockTree|DockSite: TWinControl|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDockTree|RootZone: TDockZone|R		fpc-lx64,fpc-w32,fpc-w64
 K	(not defined(FPC) and ((CompilerVersion >= 20)))	TBalloonHint(TCUSTOMHINT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 K	(not defined(FPC) and ((CompilerVersion >= 20)))	TPadding(TMARGINS)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 K	(not defined(FPC) and ((CompilerVersion >= 30)))	TTouchManager(TCUSTOMTOUCHMANAGER)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K	defined(FPC)	TLazAccessibleObjectEnumerator(TAVLTREENODEENUMERATOR)		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TLazAccessibleObjectEnumerator|Current: TLazAccessibleObject|R		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TControlPropertyStorage(TCUSTOMPROPERTYSTORAGE)		fpc-lx64,fpc-w32,fpc-w64
+K	(not defined(FPC) and ((CompilerVersion >= 30)))	TCustomImageList(TBASEIMAGELIST)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+K	(not defined(FPC) and ((CompilerVersion < 30)))	TCustomImageList(TCOMPONENT)		d2009-w32,d7-w32
+K	defined(FPC)	TCustomImageList(TLCLCOMPONENT)		fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC) or ((CompilerVersion >= 20))	TCustomAction(TCONTAINEDACTION)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+K	defined(FPC)	TCustomImageListResolution(TLCLREFERENCECOMPONENT)		fpc-lx64,fpc-w32,fpc-w64
+K		TDragImageList(TCUSTOMIMAGELIST)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TDragImageList|function BeginDrag(Window: HWND; X: Integer; Y: Integer): Boolean;	BEGINDRAG	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TDragImageList|function DragLock(Window: HWND; XPos: Integer; YPos: Integer): Boolean;	DRAGLOCK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TDragImageList|function DragMove(X: Integer; Y: Integer): Boolean;	DRAGMOVE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TDragImageList|procedure DragUnlock;	DRAGUNLOCK	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TDragImageList|function EndDrag: Boolean;	ENDDRAG	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M	not defined(FPC)	TDragImageList|function GetHotSpot: TPoint;	GETHOTSPOT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TDragImageList|procedure HideDragImage;	HIDEDRAGIMAGE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TDragImageList|function SetDragImage(Index: Integer; HotSpotX: Integer; HotSpotY: Integer): Boolean;	SETDRAGIMAGE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+M		TDragImageList|procedure ShowDragImage;	SHOWDRAGIMAGE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TDragImageList|DragCursor: TCursor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TDragImageList|Dragging: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC) or ((CompilerVersion >= 20))	TDragImageList|DragHotspot: TPoint|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+P	(not defined(FPC) and ((CompilerVersion >= 33)))	TDragImageList|ColorDepth: TColorDepth|RW		d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	defined(FPC)	TDragImageList|DraggingResolution: TDragImageListResolution|R		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TDragImageList|Resolution: TDragImageListResolution Integer|R		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TDragDockObject(TBASEDRAGCONTROLOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 K	defined(FPC)	TDragDockObject(TDRAGOBJECT)		fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TDragDockObject|Brush: TBrush|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -1264,10 +1529,14 @@ P	defined(FPC) or ((CompilerVersion >= 20))	TDragDockObject|EraseDockRect: TRect
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TDragDockObject|EraseWhenMoving: Boolean|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	defined(FPC) or ((CompilerVersion >= 37))	TDragDockObject|DropAlign: TAlign|RW		d13.2-w32,d13.2-w64,fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDragDockObject|DockOffset: TPoint|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TDragDockObject|DropOnControl: TControl|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TDragDockObject|IncreaseDockArea: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TDragControlObject(TBASEDRAGCONTROLOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 K	defined(FPC)	TDragControlObject(TDRAGOBJECT)		fpc-lx64,fpc-w32,fpc-w64
-K	not defined(FPC)	TCustomControl(TWINCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+K		TCustomControl(TWINCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomControl|Canvas: TCanvas|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomControl|BorderStyle: TBorderStyle|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TCustomControl|OnPaint: TNotifyEvent|RW		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TCustomListControl(TWINCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TCustomListControl|procedure AddItem(Item: string; AObject: TObject);	ADDITEM	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	not defined(FPC)	TCustomListControl|procedure Clear;	CLEAR	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -1278,6 +1547,21 @@ M	not defined(FPC)	TCustomListControl|procedure MoveSelection(Destination: TCust
 M	not defined(FPC)	TCustomListControl|procedure SelectAll;	SELECTALL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 M	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomListControl|function GetCount: Integer;	GETCOUNT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	not defined(FPC)	TCustomListControl|ItemIndex: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+K	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomControlAction(TCUSTOMACTION)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomControlAction|DropdownMenu: TPopupMenu|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomControlAction|EnableDropdown: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomControlAction|PopupMenu: TPopupMenu|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+K	defined(FPC)	TDragImageListResolution(TCUSTOMIMAGELISTRESOLUTION)		fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|function GetHotSpot: TPoint;	GETHOTSPOT	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|function BeginDrag(Window: HWND; X: Integer; Y: Integer): Boolean;	BEGINDRAG	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|function DragLock(Window: HWND; XPos: Integer; YPos: Integer): Boolean;	DRAGLOCK	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|function DragMove(X: Integer; Y: Integer): Boolean;	DRAGMOVE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|procedure DragUnlock;	DRAGUNLOCK	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|function EndDrag: Boolean;	ENDDRAG	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|procedure HideDragImage;	HIDEDRAGIMAGE	fpc-lx64,fpc-w32,fpc-w64
+M	defined(FPC)	TDragImageListResolution|procedure ShowDragImage;	SHOWDRAGIMAGE	fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TDragImageListResolution|DragHotspot: TPoint|RW		fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TDragImageListResolution|Dragging: Boolean|R		fpc-lx64,fpc-w32,fpc-w64
 K		TDragControlObjectEx(TDRAGCONTROLOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 K		TDragDockObjectEx(TDRAGDOCKOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	THintWindow(TCUSTOMCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
@@ -1293,9 +1577,42 @@ P	not defined(FPC)	THintWindow|Caption: TCaption|RW		d10-w32,d10-w64,d10.1-w32,d
 P	not defined(FPC)	THintWindow|Color: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	THintWindow|Canvas: TCanvas|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	THintWindow|Font: TFont|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+K		TImageList(TDRAGIMAGELIST)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|BlendColor: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|BkColor: TColor|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|AllocBy: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|DrawingStyle: TDrawingStyle|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|Height: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|ImageType: TImageType|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|Masked: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|OnChange: TNotifyEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|ShareImages: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P		TImageList|Width: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+P	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 33)))	TImageList|ColorDepth: TColorDepth|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 30)))	TImageList|GrayscaleFactor: Byte|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	defined(FPC) or ((CompilerVersion >= 36))	TImageList|Scaled: Boolean|RW		d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,fpc-lx64,fpc-w32,fpc-w64
+P	defined(FPC)	TImageList|OnGetWidthForPPI: TCustomImageListGetWidthForPPI|RW		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TCustomMultiSelectListControl(TCUSTOMLISTCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TCustomMultiSelectListControl|MultiSelect: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P	not defined(FPC)	TCustomMultiSelectListControl|SelCount: Integer|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+K	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction(TCUSTOMCONTROLACTION)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|AutoCheck: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|Caption: string|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|Checked: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|Enabled: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|GroupIndex: Integer|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|HelpContext: THelpContext|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|HelpKeyword: string|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|HelpType: THelpType|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|Hint: string|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TControlAction|ImageIndex: TImageIndex|RW		d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TControlAction|ShortCut: TShortCut|RW		d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TControlAction|SecondaryShortCuts: TShortCutList|RW		d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|Visible: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 20)))	TControlAction|OnHint: THintEvent|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+P	(not defined(FPC) and ((CompilerVersion >= 30)))	TControlAction|ImageIndex: TImageIndex|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	(not defined(FPC) and ((CompilerVersion >= 30)))	TControlAction|ShortCut: TShortCut|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+P	(not defined(FPC) and ((CompilerVersion >= 30)))	TControlAction|SecondaryShortCuts: TCustomShortCutList|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 K	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomTransparentControl(TCUSTOMCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomTransparentControl|InterceptMouse: Boolean|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 K	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomPanningWindow(TCUSTOMCONTROL)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
@@ -1312,17 +1629,19 @@ P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHintWindow|PopAbove: B
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHintWindow|Title: string|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHintWindow|Description: string|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 P	(not defined(FPC) and ((CompilerVersion >= 20)))	TCustomHintWindow|ImageIndex: TImageIndex|R		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+K	defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))	TShortCutList(TSTRINGLIST)		d2009-w32,fpc-lx64,fpc-w32,fpc-w64
+K	(not defined(FPC) and ((CompilerVersion >= 30)))	TCustomShortCutList(TSTRINGLIST)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 F	not defined(FPC)	function IsPositiveResult(const AModalResult: TModalResult): Boolean;	Controls.ISPOSITIVERESULT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 F	not defined(FPC)	function IsNegativeResult(const AModalResult: TModalResult): Boolean;	Controls.ISNEGATIVERESULT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 F	not defined(FPC)	function IsAbortResult(const AModalResult: TModalResult): Boolean;	Controls.ISABORTRESULT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 F	not defined(FPC)	function IsAnAllResult(const AModalResult: TModalResult): Boolean;	Controls.ISANALLRESULT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 F	not defined(FPC)	function StripAllFromResult(const AModalResult: TModalResult): TModalResult;	Controls.STRIPALLFROMRESULT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 F	not defined(FPC)	function IsDragObject(Sender: TObject): Boolean;	Controls.ISDRAGOBJECT	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-F	not defined(FPC)	function FindControl(Handle: HWND): TWinControl;	Controls.FINDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+F		function FindControl(Handle: HWND): TWinControl;	Controls.FINDCONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 F	not defined(FPC)	function FindVCLWindow(const Pos: TPoint): TWinControl;	Controls.FINDVCLWINDOW	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-F	not defined(FPC)	function FindDragTarget(const Pos: TPoint; AllowDisabled: Boolean): TControl;	Controls.FINDDRAGTARGET	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-F	not defined(FPC)	function GetCaptureControl: TControl;	Controls.GETCAPTURECONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-F	not defined(FPC)	procedure SetCaptureControl(Control: TControl); overload;	Controls.SETCAPTURECONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+F		function FindDragTarget(const Pos: TPoint; AllowDisabled: Boolean): TControl;	Controls.FINDDRAGTARGET	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+F		function GetCaptureControl: TControl;	Controls.GETCAPTURECONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
+F		procedure SetCaptureControl(Control: TControl); overload;	Controls.SETCAPTURECONTROL	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 F		procedure CancelDrag;	Controls.CANCELDRAG	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 F		function CursorToString(Cursor: TCursor): string;	Controls.CURSORTOSTRING	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 F		function StringToCursor(const S: string): TCursor;	Controls.STRINGTOCURSOR	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
@@ -1362,11 +1681,21 @@ F	(not defined(FPC) and ((CompilerVersion >= 33)))	function GetSystemMetricsForW
 F	(not defined(FPC) and ((CompilerVersion >= 34)))	function AdjustWindowRectExForWindow(var lpRect: TRect; dwStyle: DWORD; bMenu: BOOL; dwExStyle: DWORD; AHandle: HWnd): Boolean;	Controls.ADJUSTWINDOWRECTEXFORWINDOW	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 F	(not defined(FPC) and ((CompilerVersion >= 34)))	function SystemParametersInfoForWindow(uiAction: UINT; uiParam: UINT; pvParam: Pointer; fWinIni: UINT; AHandle: HWnd): Boolean;	Controls.SYSTEMPARAMETERSINFOFORWINDOW	d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 F	(not defined(FPC) and ((CompilerVersion >= 36)))	function GetBevelSizes(AControl: TWinControl): TRect;	Controls.GETBEVELSIZES	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+F	defined(FPC)	function FindControlAtPosition(const Position: TPoint; AllowDisabled: Boolean): TControl;	Controls.FINDCONTROLATPOSITION	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function FindLCLWindow(const ScreenPos: TPoint; AllowDisabled: Boolean = True): TWinControl;	Controls.FINDLCLWINDOW	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function FindOwnerControl(Handle: HWND): TWinControl;	Controls.FINDOWNERCONTROL	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function FindLCLControl(const ScreenPos: TPoint): TControl;	Controls.FINDLCLCONTROL	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function SendAppMessage(Msg: Cardinal; WParam: WParam; LParam: LParam): Longint; overload;	Controls.SENDAPPMESSAGE	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	procedure RecreateWnd(const AWinControl: TWinControl);	Controls.RECREATEWND	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	procedure SetCaptureControl(AWinControl: TWinControl; const Position: TPoint); overload;	Controls.SETCAPTURECONTROL$2	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	procedure CheckTransparentWindow(var Handle: TLCLHandle; var AWinControl: TWinControl);	Controls.CHECKTRANSPARENTWINDOW	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function CheckMouseButtonDownUp(const AWinHandle: TLCLHandle; const AWinControl: TWinControl; var LastMouse: TLastMouseInfo; const AMousePos: TPoint; const AButton: Byte; const AMouseDown: Boolean): Cardinal;	Controls.CHECKMOUSEBUTTONDOWNUP	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function GetKeyShiftState: TShiftState;	Controls.GETKEYSHIFTSTATE	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	procedure AdjustBorderSpace(var RemainingClientRect: TRect; var CurBorderSpace: TRect; Left: Integer; Top: Integer; Right: Integer; Bottom: Integer); overload;	Controls.ADJUSTBORDERSPACE	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	procedure AdjustBorderSpace(var RemainingClientRect: TRect; var CurBorderSpace: TRect; const Space: TRect); overload;	Controls.ADJUSTBORDERSPACE$2	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function IsColorDefault(AControl: TControl): Boolean;	Controls.ISCOLORDEFAULT	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function BidiFlipAlignment(Alignment: TAlignment; Flip: Boolean = True): TAlignment;	Controls.BIDIFLIPALIGNMENT	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function BidiFlipAnchors(Control: TControl; Flip: Boolean): TAnchors;	Controls.BIDIFLIPANCHORS	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function BidiFlipRect(const Rect: TRect; const ParentRect: TRect; const Flip: Boolean): TRect;	Controls.BIDIFLIPRECT	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function DbgS(a: TAnchorKind): string; overload;	Controls.DBGS$3	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function DbgS(Anchors: TAnchors): string; overload;	Controls.DBGS$4	fpc-lx64,fpc-w32,fpc-w64

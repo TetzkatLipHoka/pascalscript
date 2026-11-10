@@ -303,11 +303,6 @@ begin
   T('t.TIID', 'var g: TIID;' + #10 + 'begin' + #10 + 'g.D2 := 7; RI(g.D2);' + #10 + 'end.', '7');
 {$ENDIF}
 {$ENDIF}
-{$IFDEF MSWINDOWS}
-{$IFNDEF FPC}
-  T('t.TOleEnum', 'var h: TOleEnum;' + #10 + 'begin' + #10 + 'h := 7; RI(h);' + #10 + 'end.', '7');
-{$ENDIF}
-{$ENDIF}
 end;
 procedure GenSec_libs_comobj;
 begin

@@ -1,0 +1,23 @@
+# the constants uPSC_DB.pas registered at 3a34da5
+fkAggregate
+fkCalculated
+fkData
+fkInternalCalc
+fkLookup
+ixCaseInsensitive
+ixDescending
+ixExpression
+ixNonMaintained
+ixPrimary
+ixUnique
+pfHidden
+pfInKey
+pfInUpdate
+pfInWhere
+pfRefreshOnInsert
+pfRefreshOnUpdate
+ptInput
+ptInputOutput
+ptOutput
+ptResult
+ptUnknown

@@ -65,6 +65,12 @@ type
     function MB(a: Boolean): string;
   end;
 
+  { overloads N anew: THOv's N, not declared overload, is one of its group (Delphi 7 and 13.2) }
+  THOv3 = class(THOv2)
+  public
+    function NS(const a: string): string;
+  end;
+
 constructor THOv.Create; begin inherited Create; V := 'c'; end;
 constructor THOv.CreateI(a: Integer); begin inherited Create; V := 'c' + IntToStr(a); end;
 function THOv.MI(a: Integer): string; begin Result := 'I' + IntToStr(a); end;
@@ -73,6 +79,7 @@ function THOv.MD(a: Double): string; begin Result := 'D'; end;
 function THOv.N(a: Integer; const b: string): string; begin Result := IntToStr(a) + b; end;
 function THOv.GetV: string; begin Result := V; end;
 function THOv2.MB(a: Boolean): string; begin Result := 'B'; end;
+function THOv3.NS(const a: string): string; begin Result := 'N' + a; end;
 
 procedure HO_Comp(Sender: TPSPascalCompiler);
 begin
@@ -89,6 +96,8 @@ begin
   end;
   with Sender.AddClassN(Sender.FindClass('THOV'), 'THOV2') do
     RegisterMethod('function M(a: Boolean): string; overload', 'MB');
+  with Sender.AddClassN(Sender.FindClass('THOV2'), 'THOV3') do
+    RegisterMethod('function N(const a: string): string; overload', 'NS');
   Sender.AddDelphiFunction('function HOBI(a: Byte): string; overload').ImportName := 'HO_BI_B';
   Sender.AddDelphiFunction('function HOBI(a: Integer): string; overload').ImportName := 'HO_BI_I';
   Sender.AddDelphiFunction('function HOID(a: Integer): string; overload').ImportName := 'HO_ID_I';
@@ -156,6 +165,7 @@ begin
       RegisterMethod(@THOv.GetV, 'GETV');
     end;
     GRuntimeClasses.Add(THOv2).RegisterMethod(@THOv2.MB, 'MB');
+    GRuntimeClasses.Add(THOv3).RegisterMethod(@THOv3.NS, 'NS');
   end;
   Exec.RegisterDelphiFunction(@HO_BI_B, 'HO_BI_B', cdRegister);
   Exec.RegisterDelphiFunction(@HO_BI_I, 'HO_BI_I', cdRegister);
@@ -267,6 +277,8 @@ begin
     'B,I2,c3');
   T('method overload: the ancestor does not see the descendant''s', 'var o: THOv; begin o := THOv2.Create; RS(o.M(True)); o.Free; end.',
     '#C:ecCustomError@1:51');
+  T('method overload: an ancestor''s not declared overload is one of them', 'var o: THOv3; begin o := THOv3.Create; RS(o.N(''a'')); RS(o.N(1)); RS(o.N(2, ''y'')); o.Free; end.',
+    'Na,1z,2y');
   T('method default: left out', 'var o: THOv; begin o := THOv.Create; RS(o.N(1)); RS(o.N(2, ''y'')); o.Free; end.', '1z,2y');
   T('default: too few still', 'begin RS(HODEF); end.', '#C:ecInvalidnumberOfParameters@1:15');
 end;

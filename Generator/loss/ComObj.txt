@@ -1,0 +1,99 @@
+# what of ComObj is not imported, and why
+const CoAddRefServerProcess
+    a typed constant is not imported yet
+const CoCreateInstanceEx
+    a typed constant is not imported yet
+const CoInitDisable
+    a typed constant is not imported yet
+const CoInitFlags
+    a typed constant is not imported yet
+const CoInitializeEx
+    a typed constant is not imported yet
+const CoReleaseServerProcess
+    a typed constant is not imported yet
+const CoResumeClassObjects
+    a typed constant is not imported yet
+const CoSuspendClassObjects
+    a typed constant is not imported yet
+function ComClassManager: TComClassManager;
+    a type not imported: TComClassManager
+function EventDispatchInvoke(DispId: Integer; var ADispParams: TDispParams; Invoker: TEventDispatchInvoker): HResult;
+    a type not imported: TEventDispatchInvoker
+function GetDispatchPropValue(Disp: IDispatch; DispID: Integer): OleVariant; overload;
+    a type not imported: OleVariant
+function GetDispatchPropValue(Disp: IDispatch; Name: WideString): OleVariant; overload;
+    a type not imported: OleVariant
+function GetDispatchPropValue(const Disp: IDispatch; DispID: Integer): OleVariant; overload;
+    a type not imported: OleVariant
+function GetDispatchPropValue(const Disp: IDispatch; Name: WideString): OleVariant; overload;
+    a type not imported: OleVariant
+function GetRegStringValue(const Key: string; const ValueName: string; RootKey: DWord = HKEY_CLASSES_ROOT): string; (d2009-w32, d7-w32)
+    PascalScript refuses function GetRegStringValue(const Key: string; const ValueName: string; RootKey: DWord = HKEY_CLASSES_ROOT): string; overload;: FAIL Unable to register function function GetRegStringValue(const Key: AnsiString; const ValueName: AnsiString; RootKey: DWord = HKEY_CLASSES_ROOT): AnsiString; overload; / [Error] System(1:97): Unknown identifier 'HKEY_CLASSES_ROOT'
+function GetRegStringValue(const Key: string; const ValueName: string; RootKey: HKEY = HKEY_CLASSES_ROOT): string; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64)
+    PascalScript refuses function GetRegStringValue(const Key: string; const ValueName: string; RootKey: HKEY = HKEY_CLASSES_ROOT): string; overload;: FAIL Unable to register function function GetRegStringValue(const Key: AnsiString; const ValueName: AnsiString; RootKey: HKEY = HKEY_CLASSES_ROOT): AnsiString; overload; / [Error] System(1:96): Unknown identifier 'HKEY_CLASSES_ROOT'
+function HandleSafeCallException(ExceptObject: TObject; ExceptAddr: Pointer; const ErrorIID: TGUID; const ProgID: WideString; const HelpFileName: WideString): HResult;
+    a type not imported: TObject
+methods and properties of TGUID
+    not imported yet
+procedure CreateRegKey(const Key: string; const ValueName: string; const Value: string; RootKey: DWord = HKEY_CLASSES_ROOT); (d2009-w32, d7-w32)
+    PascalScript refuses procedure CreateRegKey(const Key: string; const ValueName: string; const Value: string; RootKey: DWord = HKEY_CLASSES_ROOT); overload;: FAIL Unable to register function procedure CreateRegKey(const Key: AnsiString; const ValueName: AnsiString; const Value: AnsiString; RootKey: DWord = HKEY_CLASSES_ROOT); overload; / [Error] System(1:118): Unknown identifier 'HKEY_CLASSES_ROOT'
+procedure CreateRegKey(const Key: string; const ValueName: string; const Value: string; RootKey: HKEY = HKEY_CLASSES_ROOT); (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure CreateRegKey(const Key: string; const ValueName: string; const Value: string; RootKey: HKEY = HKEY_CLASSES_ROOT); overload;: FAIL Unable to register function procedure CreateRegKey(const Key: AnsiString; const ValueName: AnsiString; const Value: AnsiString; RootKey: HKEY = HKEY_CLASSES_ROOT); overload; / [Error] System(1:117): Unknown identifier 'HKEY_CLASSES_ROOT'
+procedure DeleteRegKey(const Key: string; RootKey: DWord = HKEY_CLASSES_ROOT); (d2009-w32, d7-w32)
+    PascalScript refuses procedure DeleteRegKey(const Key: string; RootKey: DWord = HKEY_CLASSES_ROOT); overload;: FAIL Unable to register function procedure DeleteRegKey(const Key: AnsiString; RootKey: DWord = HKEY_CLASSES_ROOT); overload; / [Error] System(1:64): Unknown identifier 'HKEY_CLASSES_ROOT'
+procedure DeleteRegKey(const Key: string; RootKey: HKEY = HKEY_CLASSES_ROOT); (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure DeleteRegKey(const Key: string; RootKey: HKEY = HKEY_CLASSES_ROOT); overload;: FAIL Unable to register function procedure DeleteRegKey(const Key: AnsiString; RootKey: HKEY = HKEY_CLASSES_ROOT); overload; / [Error] System(1:63): Unknown identifier 'HKEY_CLASSES_ROOT'
+procedure DispatchInvoke(const Dispatch: IDispatch; CallDesc: PCallDesc; DispIDs: PDispIDList; Params: Pointer; Result: PVariant);
+    a type not imported: PCallDesc
+procedure DispatchInvokeError(Status: HRESULT; const ExceptInfo: TExcepInfo);
+    a type not imported: TExcepInfo
+procedure DispatchInvokeError(Status: Integer; const ExcepInfo: TExcepInfo);
+    a type not imported: TExcepInfo
+procedure SetDispatchPropValue(Disp: IDispatch; DispID: Integer; const Value: OleVariant); overload;
+    a type not imported: OleVariant
+procedure SetDispatchPropValue(Disp: IDispatch; Name: WideString; const Value: OleVariant); overload;
+    a type not imported: OleVariant
+procedure SetDispatchPropValue(const Disp: IDispatch; DispID: Integer; const Value: OleVariant); overload;
+    a type not imported: OleVariant
+procedure SetDispatchPropValue(const Disp: IDispatch; Name: WideString; const Value: OleVariant); overload;
+    a type not imported: OleVariant
+type PCOSERVERINFO
+    a pointer type is not imported yet
+type PCallDesc
+    a pointer type is not imported yet
+type PCoServerInfo
+    a pointer type is not imported yet
+type PDispIDList
+    a pointer type is not imported yet
+type PExcepInfo
+    a pointer type is not imported yet
+type PVariantArgList
+    a pointer type is not imported yet
+type TAGEXCEPINFO (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32, d7-w32, fpc-w32, fpc-w64)
+    a field of a type not imported: pfnDeferredFillIn: TFNDeferredFillIn
+type TCoCreateInstanceExProc
+    uses a type not imported: function(const clsid: TCLSID; unkOuter: IUnknown; dwClsCtx: DWORD; ServerInfo: PCoServerInfo; dwCount: ULONG; rgmqResults: PMultiQIArray): HResult; stdcall
+type TCoCreateInstanceExProc
+    uses a type not imported: function(const clsid: TCLSID; unkOuter: IUnknown; dwClsCtx: Longint; ServerInfo: PCoServerInfo; dwCount: Longint; rgmqResults: PMultiQIArray): HResult; stdcall
+type TComClassManager
+    a class type is not imported yet
+type TConnectEvent
+    a method or reference type is not imported yet
+type TEventDispatchInvoker
+    a method or reference type is not imported yet
+type TExcepInfo
+    uses a type not imported: tagEXCEPINFO
+type TFNDeferredFillIn
+    uses a type not imported: function(ExInfo: PExcepInfo): HResult; stdcall
+type TFNDeferredFillIn
+    uses a type not imported: function(info: PExcepInfo): HRESULT; stdcall
+type TFactoryProc
+    a method or reference type is not imported yet
+type TObject
+    a class type is not imported yet
+type TObject
+    a forward type is not imported yet
+type TOleVariantArray
+    uses a type not imported: array of OleVariant
+type pcalldesc
+    a pointer type is not imported yet

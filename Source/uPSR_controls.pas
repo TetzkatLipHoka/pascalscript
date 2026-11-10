@@ -10,12 +10,9 @@ uses
   uPSRuntime, uPSUtils;
 
 procedure RIRegisterTDragObject(Cl: TPSRuntimeClassImporter);
-{$IFNDEF FPC}
 procedure RIRegisterTControl(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTControlCanvas(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
+procedure RIRegisterTControlActionLink(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTSizeConstraints(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTDockZone(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTMouse(Cl: TPSRuntimeClassImporter);
@@ -73,16 +70,30 @@ procedure RIRegisterTControlChildSizing(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTWinControlEnumerator(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
-{$IFNDEF FPC}
-procedure RIRegisterTWinControl(Cl: TPSRuntimeClassImporter);
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTBaseImageList(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure RIRegisterTContainedAction(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IFDEF FPC}
+procedure RIRegisterTLCLReferenceComponent(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTAVLTreeNodeEnumerator(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTCustomPropertyStorage(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+procedure RIRegisterTWinControl(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTDragObjectEx(Cl: TPSRuntimeClassImporter);
 {$IFNDEF FPC}
 procedure RIRegisterTBaseDragControlObject(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
 {$IFNDEF FPC}
-procedure RIRegisterTGraphicControl(Cl: TPSRuntimeClassImporter);
+procedure RIRegisterTWinControlActionLink(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+procedure RIRegisterTGraphicControl(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTDockTree(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
@@ -95,22 +106,44 @@ procedure RIRegisterTPadding(Cl: TPSRuntimeClassImporter);
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure RIRegisterTTouchManager(Cl: TPSRuntimeClassImporter);
 {$IFEND}
+{$IFDEF FPC}
+procedure RIRegisterTLazAccessibleObjectEnumerator(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTControlPropertyStorage(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+procedure RIRegisterTCustomImageList(Cl: TPSRuntimeClassImporter);
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure RIRegisterTCustomAction(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IFDEF FPC}
+procedure RIRegisterTCustomImageListResolution(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+procedure RIRegisterTDragImageList(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTDragDockObject(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTDragControlObject(Cl: TPSRuntimeClassImporter);
-{$IFNDEF FPC}
 procedure RIRegisterTCustomControl(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
 {$IFNDEF FPC}
 procedure RIRegisterTCustomListControl(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure RIRegisterTCustomControlAction(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IFDEF FPC}
+procedure RIRegisterTDragImageListResolution(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
 procedure RIRegisterTDragControlObjectEx(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTDragDockObjectEx(Cl: TPSRuntimeClassImporter);
 {$IFNDEF FPC}
 procedure RIRegisterTHintWindow(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+procedure RIRegisterTImageList(Cl: TPSRuntimeClassImporter);
 {$IFNDEF FPC}
 procedure RIRegisterTCustomMultiSelectListControl(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure RIRegisterTControlAction(Cl: TPSRuntimeClassImporter);
+{$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure RIRegisterTCustomTransparentControl(Cl: TPSRuntimeClassImporter);
 {$IFEND}
@@ -119,6 +152,12 @@ procedure RIRegisterTCustomPanningWindow(Cl: TPSRuntimeClassImporter);
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure RIRegisterTCustomHintWindow(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+procedure RIRegisterTShortCutList(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTCustomShortCutList(Cl: TPSRuntimeClassImporter);
 {$IFEND}
 procedure RIRegister_Controls_Routines(S: TPSExec);
 procedure RIRegister_TDragObject(CL: TPSRuntimeClassImporter);
@@ -129,6 +168,23 @@ procedure RIRegister_Controls(Cl: TPSRuntimeClassImporter);
 implementation
 
 uses
+  {$IFDEF FPC}AvgLvlTree,{$ENDIF}
+  {$IFDEF FPC}FPCAdds,{$ENDIF}
+  {$IFDEF FPC}IntfGraphics,{$ENDIF}
+  {$IFDEF FPC}FPCanvas,{$ENDIF}
+  {$IFDEF FPC}FPImgCanv,{$ENDIF}
+  {$IFDEF FPC}FPimage,{$ENDIF}
+  {$IFDEF FPC}FPReadBMP,{$ENDIF}
+  {$IFDEF FPC}ZStream,{$ENDIF}
+  {$IFDEF FPC}Math,{$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}SysConst,{$IFEND}
+  {$IFDEF FPC}RTTIUtils,{$ENDIF}
+  {$IFDEF FPC}WSReferences,{$ENDIF}
+  {$IFDEF FPC}WSLCLClasses,{$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}Contnrs,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Actions,{$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 30))}RTLConsts,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}ImageList,{$IFEND}
   {$IFNDEF FPC}Messages,{$ENDIF}
   {$IFNDEF FPC}Windows,{$ENDIF}
   {$IFNDEF FPC}MultiMon,{$ENDIF}
@@ -143,7 +199,7 @@ uses
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}SyncObjs,{$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}Types,{$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}UITypes,{$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}Generics.Collections,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Generics.Collections,{$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}UIAutomation,{$IFEND}
   {$IFDEF FPC}System.UITypes,{$ENDIF}
   {$IFDEF FPC}TypInfo,{$ENDIF}
@@ -196,9 +252,15 @@ type
     {$ENDIF}
     procedure PS_HideDragImage_1;
     {$IFNDEF FPC}
-    function PS_Instance_1: System.THandle;
+    function PS_Instance_1: Windows.THandle;
     {$ENDIF}
     procedure PS_ShowDragImage_1;
+    {$IFDEF FPC}
+    constructor PS_Create_1(PSA1: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    constructor PS_AutoCreate_1(PSA1: TControl);
+    {$ENDIF}
     {$IFNDEF FPC}
     procedure PS_Cancelling_R(var T: Boolean);
     {$ENDIF}
@@ -252,39 +314,62 @@ type
     {$IFDEF FPC}
     procedure PS_AutoFree_R(var T: Boolean);
     {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Control_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Control_W(const T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragTarget_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragTarget_W(const T: TControl);
+    {$ENDIF}
   end;
 
-{$IFNDEF FPC}
   TControl_PS = class(TControl)
   public
     procedure PS_BeginDrag_1(PSA1: Boolean; PSA2: Integer);
     procedure PS_BringToFront_1;
-    function PS_ClientToScreen_1(const PSA1: Windows.TPoint): Windows.TPoint;
-    function PS_ClientToParent_1(const PSA1: Windows.TPoint; PSA2: TWinControl): Windows.TPoint;
-    procedure PS_Dock_1(PSA1: TWinControl; PSA2: Windows.TRect);
+    function PS_ClientToScreen_1(const PSA1: TPoint): TPoint;
+    function PS_ClientToParent_1(const PSA1: TPoint; PSA2: TWinControl): TPoint;
+    procedure PS_Dock_1(PSA1: TWinControl; PSA2: TRect);
     function PS_Dragging_1: Boolean;
     procedure PS_DragDrop_1(PSA1: TObject; PSA2: Integer; PSA3: Integer);
+    {$IFNDEF FPC}
     function PS_DrawTextBiDiModeFlags_1(PSA1: Longint): Longint;
+    {$ENDIF}
+    {$IFNDEF FPC}
     function PS_DrawTextBiDiModeFlagsReadingOnly_1: Longint;
+    {$ENDIF}
     procedure PS_EndDrag_1(PSA1: Boolean);
+    {$IFNDEF FPC}
     function PS_GetControlsAlignment_1: TAlignment;
+    {$ENDIF}
     function PS_GetTextBuf_1(PSA1: PChar; PSA2: Integer): Integer;
     function PS_GetTextLen_1: Integer;
     procedure PS_Hide_1;
     procedure PS_InitiateAction_1;
     procedure PS_Invalidate_1;
+    {$IFNDEF FPC}
     procedure PS_MouseWheelHandler_1(var PSA1: TMessage);
+    {$ENDIF}
     function PS_IsRightToLeft_1: Boolean;
+    {$IFNDEF FPC}
     function PS_ManualDock_1(PSA1: TWinControl; PSA2: TControl; PSA3: TAlign): Boolean;
+    {$ENDIF}
+    {$IFNDEF FPC}
     function PS_ManualFloat_1(PSA1: Windows.TRect): Boolean;
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     function PS_Perform_1(PSA1: Cardinal; PSA2: Longint; PSA3: Longint): Longint;
     {$IFEND}
     procedure PS_Refresh_1;
     procedure PS_Repaint_1;
     function PS_ReplaceDockedControl_1(PSA1: TControl; PSA2: TWinControl; PSA3: TControl; PSA4: TAlign): Boolean;
-    function PS_ScreenToClient_1(const PSA1: Windows.TPoint): Windows.TPoint;
-    function PS_ParentToClient_1(const PSA1: Windows.TPoint; PSA2: TWinControl): Windows.TPoint;
+    function PS_ScreenToClient_1(const PSA1: TPoint): TPoint;
+    function PS_ParentToClient_1(const PSA1: TPoint; PSA2: TWinControl): TPoint;
     procedure PS_SendToBack_1;
     procedure PS_SetBounds_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
     procedure PS_SetTextBuf_1(PSA1: PChar);
@@ -296,66 +381,354 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     function PS_Perform_2(PSA1: Cardinal; PSA2: WPARAM; PSA3: LPARAM): LRESULT;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_SetDesignVisible_1(PSA1: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_SetParentComponent_1(PSA1: TComponent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     function PS_Perform_3(PSA1: Cardinal; PSA2: WPARAM; PSA3: PChar): LRESULT;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     function PS_Perform_4(PSA1: Cardinal; PSA2: WPARAM; var PSA3: Types.TRect): LRESULT;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 31))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 31)))}
     procedure PS_ScaleForPPI_1(PSA1: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 33))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
     function PS_GetSystemMetrics_1(PSA1: Integer): Integer;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_IsCustomStyleActive_1: Boolean;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    function PS_IsLightStyleColor_1(PSA1: Graphics.TColor): Boolean;
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    function PS_IsLightStyleColor_1(PSA1: UITypes.TColor): Boolean;
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 34))}
     function PS_ClientToScreen_2(const PSA1: Types.TRect): Types.TRect;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_ScreenToClient_2(const PSA1: Types.TRect): Types.TRect;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_GetStyleName_1: string;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_ScaleValue_1(const PSA1: Integer): Integer;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_ScaleValue_2(const PSA1: Double): Double;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_ScaleValue_3(const PSA1: Types.TPoint): Types.TPoint;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_ScaleValue_4(const PSA1: Types.TRect): Types.TRect;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_ScaleValue_5(const PSA1: Types.TSize): Types.TSize;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     function PS_ScaleRectSize_1(const PSA1: Types.TRect): Types.TRect;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_CheckNonMainThreadUsage_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     function PS_GetInternalStyleElements_1: TStyleElements;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     function PS_CanUseDwmBufferedPaint_1: Boolean;
     {$IFEND}
+    {$IFDEF FPC}
+    function PS_ManualDock_2(PSA1: TWinControl; PSA2: TControl; PSA3: TAlign; PSA4: Boolean): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ManualFloat_2(PSA1: Types.TRect; PSA2: Boolean): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Docked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetAccessibleObject_1: TLazAccessibleObject;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_CreateAccessibleObject_1: TLazAccessibleObject;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetSelectedChildAccessibleObject_1: TLazAccessibleObject;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetChildAccessibleObjectAtPos_1(PSA1: Types.TPoint): TLazAccessibleObject;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScaleDesignToForm_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScaleFormToDesign_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Scale96ToForm_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScaleFormTo96_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Scale96ToFont_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScaleFontTo96_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScaleScreenToFont_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScaleFontToScreen_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Scale96ToScreen_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScaleScreenTo96_1(const PSA1: Integer): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AdjustSize_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_AutoSizePhases_1: TControlAutoSizePhases;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_AutoSizeDelayed_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_AutoSizeDelayedReport_1: string;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_AutoSizeDelayedHandle_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorToNeighbour_1(PSA1: TAnchorKind; PSA2: TSpacingSize; PSA3: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorParallel_1(PSA1: TAnchorKind; PSA2: TSpacingSize; PSA3: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorHorizontalCenterTo_1(PSA1: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorVerticalCenterTo_1(PSA1: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorToCompanion_1(PSA1: TAnchorKind; PSA2: TSpacingSize; PSA3: TControl; PSA4: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSame_1(PSA1: TAnchorKind; PSA2: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorAsAlign_1(PSA1: TAlign; PSA2: TSpacingSize);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorClient_1(PSA1: TSpacingSize);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_AnchoredControlCount_1: Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetInitialBounds_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetBoundsKeepBase_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GetPreferredSize_1(var PSA1: Integer; var PSA2: Integer; PSA3: Boolean; PSA4: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetCanvasScaleFactor_1: Double;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetDefaultWidth_1: Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetDefaultHeight_1: Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetDefaultColor_1(const PSA1: TDefaultColorType): TColor;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetColorResolvingParent_1: TColor;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetRGBColorResolvingParent_1: TColor;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetSidePosition_1(PSA1: TAnchorKind): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CNPreferredSizeChanged_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_InvalidatePreferredSize_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetAnchorsDependingOnParent_1(PSA1: Boolean): TAnchors;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DisableAutoSizing_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EnableAutoSizing_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateBaseBounds_1(PSA1: Boolean; PSA2: Boolean; PSA3: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_WriteLayoutDebugReport_1(const PSA1: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoAdjustLayout_1(PSA1: TLayoutAdjustmentPolicy; const PSA2: Integer; const PSA3: Integer; const PSA4: Integer; const PSA5: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShouldAutoAdjust_1(var PSA1: Boolean; var PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FixDesignFontsPPI_1(const PSA1: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ScaleFontsPPI_1(const PSA1: Integer; const PSA2: Double);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EditingDone_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ExecuteDefaultAction_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ExecuteCancelAction_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsParentOf_1(PSA1: TControl): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetTopParent_1: TControl;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FindSubComponent_1(PSA1: string): TComponent;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsVisible_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsControlVisible_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsEnabled_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsParentColor_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsParentFont_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FormIsUpdating_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsProcessingPaintMsg_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CheckNewParent_1(PSA1: TWinControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetTempCursor_1(PSA1: TCursor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateRolesForForm_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ActiveDefaultControlChanged_1(PSA1: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ScreenToControl_1(const PSA1: Types.TPoint): Types.TPoint;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ControlToScreen_1(const PSA1: Types.TPoint): Types.TPoint;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetChildrenRect_1(PSA1: Boolean): Types.TRect;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_HandleObjectShouldBeVisible_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ParentDestroyingHandle_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ParentHandlesAllocated_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowHelp_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_HasHelp_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnResize_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnResize_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnChangeBounds_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnChangeBounds_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnVisibleChanging_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnVisibleChanging_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnVisibleChanged_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnVisibleChanged_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnEnabledChanging_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnEnabledChanging_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnEnabledChanged_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnEnabledChanged_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnKeyDown_1(const PSA1: TKeyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnKeyDown_1(const PSA1: TKeyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnBeforeDestruction_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnBeforeDestruction_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnMouseWheel_1(const PSA1: TMouseWheelEvent; PSA2: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnMouseWheel_1(const PSA1: TMouseWheelEvent);
+    {$ENDIF}
     procedure PS_Enabled_R(var T: Boolean);
     procedure PS_Enabled_W(const T: Boolean);
     procedure PS_Action_R(var T: TBasicAction);
@@ -366,12 +739,12 @@ type
     procedure PS_Anchors_W(const T: Controls.TAnchors);
     procedure PS_BiDiMode_R(var T: TBiDiMode);
     procedure PS_BiDiMode_W(const T: TBiDiMode);
-    procedure PS_BoundsRect_R(var T: Windows.TRect);
-    procedure PS_BoundsRect_W(const T: Windows.TRect);
+    procedure PS_BoundsRect_R(var T: TRect);
+    procedure PS_BoundsRect_W(const T: TRect);
     procedure PS_ClientHeight_R(var T: Integer);
     procedure PS_ClientHeight_W(const T: Integer);
-    procedure PS_ClientOrigin_R(var T: Windows.TPoint);
-    procedure PS_ClientRect_R(var T: Windows.TRect);
+    procedure PS_ClientOrigin_R(var T: TPoint);
+    procedure PS_ClientRect_R(var T: TRect);
     procedure PS_ClientWidth_R(var T: Integer);
     procedure PS_ClientWidth_W(const T: Integer);
     procedure PS_Constraints_R(var T: TSizeConstraints);
@@ -399,8 +772,12 @@ type
     procedure PS_UndockWidth_W(const T: Integer);
     procedure PS_Visible_R(var T: Boolean);
     procedure PS_Visible_W(const T: Boolean);
+    {$IF not defined(FPC) or (defined(LINUX))}
     procedure PS_WindowProc_R(var T: Controls.TWndMethod);
+    {$IFEND}
+    {$IF not defined(FPC) or (defined(LINUX))}
     procedure PS_WindowProc_W(const T: Controls.TWndMethod);
+    {$IFEND}
     procedure PS_Left_R(var T: Integer);
     procedure PS_Left_W(const T: Integer);
     procedure PS_Top_R(var T: Integer);
@@ -411,94 +788,280 @@ type
     procedure PS_Height_W(const T: Integer);
     procedure PS_Cursor_R(var T: Controls.TCursor);
     procedure PS_Cursor_W(const T: Controls.TCursor);
+    {$IFNDEF FPC}
     procedure PS_Hint_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Hint_W(const T: string);
+    {$ENDIF}
     procedure PS_HelpType_R(var T: THelpType);
     procedure PS_HelpType_W(const T: THelpType);
     procedure PS_HelpKeyword_R(var T: String);
     procedure PS_HelpKeyword_W(const T: String);
     procedure PS_HelpContext_R(var T: THelpContext);
     procedure PS_HelpContext_W(const T: THelpContext);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ExplicitLeft_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ExplicitTop_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ExplicitWidth_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ExplicitHeight_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_AlignWithMargins_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_AlignWithMargins_W(const T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Margins_R(var T: TMargins);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Margins_W(const T: TMargins);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_CustomHint_R(var T: TCustomHint);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_CustomHint_W(const T: TCustomHint);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ParentCustomHint_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ParentCustomHint_W(const T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_Touch_R(var T: TTouchManager);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_Touch_W(const T: TTouchManager);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_StyleElements_R(var T: TStyleElements);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_StyleElements_W(const T: TStyleElements);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 33))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
     procedure PS_CurrentPPI_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 33))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
     procedure PS_ScaleFactor_R(var T: Single);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_StyleName_R(var T: string);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_StyleName_W(const T: string);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_AnchoredControls_R(var T: TControl; const PSA1: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BaseBounds_R(var T: Types.TRect);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ReadBounds_R(var T: Types.TRect);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BaseParentClientSize_R(var T: TSize);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleName_R(var T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleName_W(const T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleDescription_R(var T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleDescription_W(const T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleValue_R(var T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleValue_W(const T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleRole_R(var T: TLazAccessibilityRole);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AccessibleRole_W(const T: TLazAccessibilityRole);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSide_R(var T: TAnchorSide; const PSA1: TAnchorKind);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoSize_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AutoSize_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BorderSpacing_R(var T: TControlBorderSpacing);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BorderSpacing_W(const T: TControlBorderSpacing);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BoundsRectForNewParent_R(var T: Types.TRect);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BoundsRectForNewParent_W(const T: Types.TRect);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Caption_R(var T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Caption_W(const T: TCaption);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CaptureMouseButtons_R(var T: TCaptureMouseButtons);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CaptureMouseButtons_W(const T: TCaptureMouseButtons);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Color_R(var T: TColor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Color_W(const T: TColor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ControlOrigin_R(var T: Types.TPoint);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Font_R(var T: TFont);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Font_W(const T: TFont);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IsControl_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IsControl_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MouseEntered_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MouseInClient_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnChangeBounds_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnChangeBounds_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnClick_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnClick_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnResize_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnResize_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PopupMenu_R(var T: TPopupmenu);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PopupMenu_W(const T: TPopupmenu);
+    {$ENDIF}
+    {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+    procedure PS_WindowProc_R(var T: Controls.TWndMethod);
+    {$IFEND}
+    {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+    procedure PS_WindowProc_W(const T: Controls.TWndMethod);
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_ParentBiDiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBiDiMode_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideLeft_R(var T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideLeft_W(const T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideTop_R(var T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideTop_W(const T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideRight_R(var T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideRight_W(const T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideBottom_R(var T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AnchorSideBottom_W(const T: TAnchorSide);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Hint_R(var T: TTranslateString);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Hint_W(const T: TTranslateString);
+    {$ENDIF}
   end;
 
-{$ENDIF}
-
-{$IFNDEF FPC}
   TControlCanvas_PS = class(TControlCanvas)
   public
     procedure PS_FreeHandle_1;
+    {$IFNDEF FPC}
     procedure PS_UpdateTextFlags_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    constructor PS_Create_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ControlIsPainting_1: Boolean;
+    {$ENDIF}
     procedure PS_Control_R(var T: TControl);
     procedure PS_Control_W(const T: TControl);
   end;
 
-{$ENDIF}
+  TControlActionLink_PS = class(TControlActionLink)
+  public
+    {$IFDEF FPC}
+    function PS_IsCaptionLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsEnabledLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsHelpLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsHintLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsVisibleLinked_1: Boolean;
+    {$ENDIF}
+  end;
 
   TSizeConstraints_PS = class(TSizeConstraints)
   public
-    {$IFNDEF FPC}
     constructor PS_Create_1(PSA1: TControl);
-    {$ENDIF}
     {$IFDEF FPC}
     procedure PS_UpdateInterfaceConstraints_1;
     {$ENDIF}
@@ -549,6 +1112,9 @@ type
     procedure PS_MinInterfaceWidth_R(var T: Integer);
     {$ENDIF}
     {$IFDEF FPC}
+    procedure PS_Control_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
     procedure PS_Options_R(var T: TSizeConstraintsOptions);
     {$ENDIF}
     {$IFDEF FPC}
@@ -572,6 +1138,12 @@ type
     {$ENDIF}
     {$IFNDEF FPC}
     procedure PS_Update_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    constructor PS_Create_1(PSA1: TDockTree; PSA2: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FindZone_1(PSA1: TControl): TDockZone;
     {$ENDIF}
     {$IFDEF FPC}
     function PS_GetNextVisibleZone_1: TDockZone;
@@ -624,7 +1196,7 @@ type
     {$IFNDEF FPC}
     procedure PS_ZoneLimit_W(const T: Integer);
     {$ENDIF}
-    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_ChildControl_R(var T: TControl);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
@@ -755,6 +1327,12 @@ type
     procedure PS_Description_W(const T: string);
     procedure PS_ImageIndex_R(var T: ImgList.TImageIndex);
     procedure PS_ImageIndex_W(const T: ImgList.TImageIndex);
+    {$IF defined(FPC) or ((CompilerVersion < 37))}
+    procedure PS_Images_R(var T: TImageList);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 37))}
+    procedure PS_Images_W(const T: TImageList);
+    {$IFEND}
     procedure PS_Style_R(var T: TBalloonHintStyle);
     procedure PS_Style_W(const T: TBalloonHintStyle);
     procedure PS_Delay_R(var T: Cardinal);
@@ -769,6 +1347,12 @@ type
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 36))}
     procedure PS_Position_W(const T: THintPosition);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    procedure PS_Images_R(var T: TCustomImageList);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    procedure PS_Images_W(const T: TCustomImageList);
     {$IFEND}
   end;
 
@@ -949,8 +1533,12 @@ type
   TDragManager_PS = class(TDragManager)
   public
     function PS_IsDragging_1: Boolean;
+    function PS_Dragging_1(PSA1: TControl): Boolean;
+    procedure PS_RegisterDockSite_1(PSA1: TWinControl; PSA2: Boolean);
+    procedure PS_DragStart_1(PSA1: TControl; PSA2: Boolean; PSA3: Integer; PSA4: Boolean);
     procedure PS_DragMove_1(PSA1: Types.TPoint);
     procedure PS_DragStop_1(PSA1: Boolean);
+    function PS_CanStartDragging_1(PSA1: TWinControl; PSA2: Integer; PSA3: Integer; PSA4: Integer): Boolean;
     procedure PS_DragImmediate_R(var T: Boolean);
     procedure PS_DragImmediate_W(const T: Boolean);
     procedure PS_DragThreshold_R(var T: Integer);
@@ -962,16 +1550,24 @@ type
 {$IFDEF FPC}
   TDockManager_PS = class(TDockManager)
   public
+    constructor PS_Create_1(PSA1: TWinControl);
     procedure PS_BeginUpdate_1;
     procedure PS_EndUpdate_1;
+    procedure PS_GetControlBounds_1(PSA1: TControl; out PSA2: Types.TRect);
     function PS_GetDockEdge_1(PSA1: TDragDockObject): Boolean;
     procedure PS_InsertControl_1(PSA1: TDragDockObject);
+    procedure PS_InsertControl_2(PSA1: TControl; PSA2: TAlign; PSA3: TControl);
     procedure PS_LoadFromStream_1(PSA1: TStream);
     procedure PS_PaintSite_1(PSA1: HDC);
+    procedure PS_MessageHandler_1(PSA1: TControl; var PSA2: TLMessage);
     procedure PS_PositionDockRect_1(PSA1: TDragDockObject);
+    procedure PS_PositionDockRect_2(PSA1: TControl; PSA2: TControl; PSA3: TAlign; var PSA4: Types.TRect);
+    procedure PS_RemoveControl_1(PSA1: TControl);
     procedure PS_ResetBounds_1(PSA1: Boolean);
     procedure PS_SaveToStream_1(PSA1: TStream);
+    procedure PS_SetReplacingControl_1(PSA1: TControl);
     function PS_AutoFreeByControl_1: Boolean;
+    function PS_IsEnabledControl_1(PSA1: TControl): Boolean;
     function PS_CanBeDoubleDocked_1: Boolean;
   end;
 
@@ -980,12 +1576,14 @@ type
 {$IFDEF FPC}
   TControlBorderSpacing_PS = class(TControlBorderSpacing)
   public
+    constructor PS_Create_1(PSA1: TControl);
     procedure PS_AssignTo_1(PSA1: TPersistent);
     function PS_IsEqual_1(PSA1: TControlBorderSpacing): Boolean;
     procedure PS_GetSpaceAround_1(var PSA1: Types.TRect);
     function PS_GetSideSpace_1(PSA1: TAnchorKind): Integer;
     function PS_GetSpace_1(PSA1: TAnchorKind): Integer;
     procedure PS_AutoAdjustLayout_1(const PSA1: Double; const PSA2: Double);
+    procedure PS_Control_R(var T: TControl);
     procedure PS_Space_R(var T: Integer; const PSA1: TAnchorKind);
     procedure PS_Space_W(const T: Integer; const PSA1: TAnchorKind);
     procedure PS_AroundLeft_R(var T: Integer);
@@ -1023,9 +1621,15 @@ type
 {$IFDEF FPC}
   TAnchorSide_PS = class(TAnchorSide)
   public
+    constructor PS_Create_1(PSA1: TControl; PSA2: TAnchorKind);
+    procedure PS_GetSidePosition_1(out PSA1: TControl; out PSA2: TAnchorSideReference; out PSA3: Integer);
+    function PS_CheckSidePosition_1(PSA1: TControl; PSA2: TAnchorSideReference; out PSA3: TControl; out PSA4: TAnchorSideReference; out PSA5: Integer): Boolean;
     function PS_IsAnchoredToParent_1(PSA1: TAnchorKind): Boolean;
     procedure PS_FixCenterAnchoring_1;
+    procedure PS_Owner_R(var T: TControl);
     procedure PS_Kind_R(var T: TAnchorKind);
+    procedure PS_Control_R(var T: TControl);
+    procedure PS_Control_W(const T: TControl);
     procedure PS_Side_R(var T: TAnchorSideReference);
     procedure PS_Side_W(const T: TAnchorSideReference);
   end;
@@ -1035,12 +1639,14 @@ type
 {$IFDEF FPC}
   TLazAccessibleObject_PS = class(TLazAccessibleObject)
   public
+    constructor PS_Create_1(PSA1: TControl);
     function PS_HandleAllocated_1: Boolean;
     procedure PS_InitializeHandle_1;
     procedure PS_SetAccessibleName_1(const PSA1: TCaption);
     procedure PS_SetAccessibleDescription_1(const PSA1: TCaption);
     procedure PS_SetAccessibleValue_1(const PSA1: TCaption);
     procedure PS_SetAccessibleRole_1(const PSA1: TLazAccessibilityRole);
+    function PS_FindOwnerWinControl_1: TWinControl;
     function PS_AddChildAccessibleObject_1(PSA1: TObject): TLazAccessibleObject;
     procedure PS_InsertChildAccessibleObject_1(PSA1: TLazAccessibleObject);
     procedure PS_ClearChildAccessibleObjects_1;
@@ -1052,6 +1658,7 @@ type
     function PS_GetNextChildAccessibleObject_1: TLazAccessibleObject;
     function PS_GetSelectedChildAccessibleObject_1: TLazAccessibleObject;
     function PS_GetChildAccessibleObjectAtPos_1(PSA1: Types.TPoint): TLazAccessibleObject;
+    function PS_GetEnumerator_1: TLazAccessibleObjectEnumerator;
     procedure PS_AccessibleName_R(var T: TCaption);
     procedure PS_AccessibleName_W(const T: TCaption);
     procedure PS_AccessibleDescription_R(var T: TCaption);
@@ -1073,9 +1680,11 @@ type
 {$IFDEF FPC}
   TControlChildSizing_PS = class(TControlChildSizing)
   public
+    constructor PS_Create_1(PSA1: TWinControl);
     procedure PS_AssignTo_1(PSA1: TPersistent);
     function PS_IsEqual_1(PSA1: TControlChildSizing): Boolean;
     procedure PS_SetGridSpacing_1(PSA1: Integer);
+    procedure PS_Control_R(var T: TWinControl);
     procedure PS_OnChange_R(var T: TNotifyEvent);
     procedure PS_OnChange_W(const T: TNotifyEvent);
     procedure PS_LeftRightSpacing_R(var T: Integer);
@@ -1105,20 +1714,56 @@ type
 {$IFDEF FPC}
   TWinControlEnumerator_PS = class(TWinControlEnumerator)
   public
+    constructor PS_Create_1(PSA1: TWinControl; PSA2: Boolean);
     function PS_GetEnumerator_1: TWinControlEnumerator;
     function PS_MoveNext_1: Boolean;
+    procedure PS_Current_R(var T: TControl);
   end;
 
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TBaseImageList_PS = class(TBaseImageList)
+  public
+  end;
+
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  TContainedAction_PS = class(TContainedAction)
+  public
+  end;
+
+{$IFEND}
+
+{$IFDEF FPC}
+  TLCLReferenceComponent_PS = class(TLCLReferenceComponent)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TAVLTreeNodeEnumerator_PS = class(TAVLTreeNodeEnumerator)
+  public
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TCustomPropertyStorage_PS = class(TCustomPropertyStorage)
+  public
+  end;
+
+{$ENDIF}
+
   TWinControl_PS = class(TWinControl)
   public
     constructor PS_CreateParented_1(PSA1: HWnd);
     function PS_CreateParentedControl_1(PSA1: HWND): TWinControl;
     function PS_CanFocus_1: Boolean;
     function PS_ContainsControl_1(PSA1: TControl): Boolean;
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     function PS_ControlAtPos_1(const PSA1: TPoint; PSA2: Boolean; PSA3: Boolean): TControl;
     {$IFEND}
     procedure PS_DisableAlign_1;
@@ -1127,73 +1772,176 @@ type
     function PS_FindChildControl_1(const PSA1: string): TControl;
     procedure PS_FlipChildren_1(PSA1: Boolean);
     function PS_Focused_1: Boolean;
+    {$IFNDEF FPC}
     procedure PS_GetTabOrderList_1(PSA1: Classes.TList);
+    {$ENDIF}
     function PS_HandleAllocated_1: Boolean;
     procedure PS_HandleNeeded_1;
     procedure PS_InsertControl_1(PSA1: TControl);
     procedure PS_PaintTo_1(PSA1: HDC; PSA2: Integer; PSA3: Integer);
     procedure PS_PaintTo_2(PSA1: TCanvas; PSA2: Integer; PSA3: Integer);
     procedure PS_RemoveControl_1(PSA1: TControl);
+    {$IFNDEF FPC}
     procedure PS_Realign_1;
+    {$ENDIF}
     procedure PS_ScaleBy_1(PSA1: Integer; PSA2: Integer);
     procedure PS_ScrollBy_1(PSA1: Integer; PSA2: Integer);
     procedure PS_SetFocus_1;
+    {$IFNDEF FPC}
     procedure PS_UpdateControlState_1;
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     function PS_ControlAtPos_2(const PSA1: Types.TPoint; PSA2: Boolean; PSA3: Boolean; PSA4: Boolean): TControl;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     function PS_PreProcessMessage_1(var PSA1: TMsg): Boolean;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_GetTabControlList_1(PSA1: Classes.TList);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_LockDrawing_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35) and (CompilerVersion < 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 37)))}
     procedure PS_UnlockDrawing_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_ReleaseMessageHandler_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_ChildHandlesNeeded_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_RecreateWnd_1;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     function PS_CanEnumerateControl_1(PSA1: TControl): Boolean;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     function PS_GetControls_1(PSA1: TControlEnumeratorFilter): TControlEnumerator;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     function PS_CanRequestAutoSize_1: Boolean;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     function PS_CanRequestDwmBufferedPaint_1: Boolean;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     function PS_CanRequestPaintBackground_1: Boolean;
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     procedure PS_UnlockDrawing_2(PSA1: Boolean);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_BeginUpdateBounds_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EndUpdateBounds_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LockRealizeBounds_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UnlockRealizeBounds_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ControlAtPos_3(const PSA1: Types.TPoint; PSA2: Boolean): TControl;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ControlAtPos_4(const PSA1: Types.TPoint; PSA2: Boolean; PSA3: Boolean): TControl;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ControlAtPos_5(const PSA1: Types.TPoint; PSA2: TControlAtPosFlags): TControl;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DoAdjustClientRectChange_1(const PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_InvalidateClientRectCache_1(PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ClientRectNeedsInterfaceUpdate_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ReAlign_2;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ScrollBy_WS_1(PSA1: Integer; PSA2: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_FixDesignFontsPPIWithChildren_1(const PSA1: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_CanSetFocus_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetControlIndex_1(PSA1: TControl): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetControlIndex_1(PSA1: TControl; PSA2: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_PerformTab_1(PSA1: Boolean): Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SelectNext_1(PSA1: TWinControl; PSA2: Boolean; PSA3: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_NotifyControls_1(PSA1: Word);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddControl_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_InsertControl_2(PSA1: TControl; PSA2: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetEnumeratorControls_1: TWinControlEnumerator;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetEnumeratorControlsReverse_1: TWinControlEnumerator;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetDockCaption_1(PSA1: TControl): string;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateDockCaption_1(PSA1: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GetTabOrderList_2(PSA1: TFPList);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_BrushCreated_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_EraseBackground_1(PSA1: HDC);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IntfGetDropFilesTarget_1: TWinControl;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetShape_1(PSA1: TBitmap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SetShape_2(PSA1: TRegion);
+    {$ENDIF}
     procedure PS_DockClientCount_R(var T: Integer);
     procedure PS_DockClients_R(var T: TControl; const PSA1: Integer);
     procedure PS_DoubleBuffered_R(var T: Boolean);
     procedure PS_DoubleBuffered_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_AlignDisabled_R(var T: Boolean);
+    {$ENDIF}
     procedure PS_VisibleDockClientCount_R(var T: Integer);
     procedure PS_Brush_R(var T: TBrush);
     procedure PS_Controls_R(var T: TControl; const PSA1: Integer);
     procedure PS_ControlCount_R(var T: Integer);
+    {$IFNDEF FPC}
     procedure PS_Handle_R(var T: HWND);
+    {$ENDIF}
     procedure PS_ParentWindow_R(var T: HWND);
     procedure PS_ParentWindow_W(const T: HWND);
     procedure PS_Showing_R(var T: Boolean);
@@ -1207,13 +1955,13 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_DockSite_W(const T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_MouseInClient_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Padding_R(var T: TPadding);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Padding_W(const T: TPadding);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1228,33 +1976,142 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_UseDockManager_W(const T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_PixelsPerInch_R(var T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_PixelsPerInch_W(const T: Integer);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_IsDrawingLocked_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     procedure PS_RedrawDisabled_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_DoubleBufferedMode_R(var T: TDoubleBufferedMode);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_DoubleBufferedMode_W(const T: TDoubleBufferedMode);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_OnEnumerateControl_R(var T: TEnumerateControlEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_OnEnumerateControl_W(const T: TEnumerateControlEvent);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_BorderWidth_R(var T: TBorderWidth);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BorderWidth_W(const T: TBorderWidth);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BoundsLockCount_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CachedClientHeight_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_CachedClientWidth_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ChildSizing_R(var T: TControlChildSizing);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ChildSizing_W(const T: TControlChildSizing);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DefWndProc_R(var T: Pointer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DefWndProc_W(const T: Pointer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DockManager_R(var T: TDockManager);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DockManager_W(const T: TDockManager);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Handle_R(var T: HWND);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Handle_W(const T: HWND);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IsFlipped_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IsResizing_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnAlignInsertBefore_R(var T: TAlignInsertBeforeEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnAlignInsertBefore_W(const T: TAlignInsertBeforeEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnAlignPosition_R(var T: TAlignPositionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnAlignPosition_W(const T: TAlignPositionEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDockDrop_R(var T: TDockDropEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDockDrop_W(const T: TDockDropEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDockOver_R(var T: TDockOverEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDockOver_W(const T: TDockOverEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnEnter_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnEnter_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnExit_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnExit_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnKeyDown_R(var T: TKeyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnKeyDown_W(const T: TKeyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnKeyPress_R(var T: TKeyPressEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnKeyPress_W(const T: TKeyPressEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnKeyUp_R(var T: TKeyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnKeyUp_W(const T: TKeyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnUnDock_R(var T: TUnDockEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnUnDock_W(const T: TUnDockEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DesignerDeleting_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IsSpecialSubControl_R(var T: Boolean);
+    {$ENDIF}
   end;
-
-{$ENDIF}
 
   TDragObjectEx_PS = class(TDragObjectEx)
   public
@@ -1271,16 +2128,26 @@ type
 {$ENDIF}
 
 {$IFNDEF FPC}
-  TGraphicControl_PS = class(TGraphicControl)
+  TWinControlActionLink_PS = class(TWinControlActionLink)
   public
   end;
 
 {$ENDIF}
 
+  TGraphicControl_PS = class(TGraphicControl)
+  public
+    {$IFDEF FPC}
+    procedure PS_Canvas_R(var T: TCanvas);
+    {$ENDIF}
+  end;
+
 {$IFDEF FPC}
   TDockTree_PS = class(TDockTree)
   public
+    procedure PS_AdjustDockRect_1(PSA1: TControl; var PSA2: Types.TRect);
     procedure PS_DumpLayout_1(PSA1: string);
+    procedure PS_DockSite_R(var T: TWinControl);
+    procedure PS_DockSite_W(const T: TWinControl);
     procedure PS_RootZone_R(var T: TDockZone);
   end;
 
@@ -1306,6 +2173,75 @@ type
   end;
 
 {$IFEND}
+
+{$IFDEF FPC}
+  TLazAccessibleObjectEnumerator_PS = class(TLazAccessibleObjectEnumerator)
+  public
+    procedure PS_Current_R(var T: TLazAccessibleObject);
+  end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+  TControlPropertyStorage_PS = class(TControlPropertyStorage)
+  public
+  end;
+
+{$ENDIF}
+
+  TCustomImageList_PS = class(TCustomImageList)
+  public
+  end;
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+  TCustomAction_PS = class(TCustomAction)
+  public
+  end;
+
+{$IFEND}
+
+{$IFDEF FPC}
+  TCustomImageListResolution_PS = class(TCustomImageListResolution)
+  public
+  end;
+
+{$ENDIF}
+
+  TDragImageList_PS = class(TDragImageList)
+  public
+    function PS_BeginDrag_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+    function PS_DragLock_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+    function PS_DragMove_1(PSA1: Integer; PSA2: Integer): Boolean;
+    procedure PS_DragUnlock_1;
+    function PS_EndDrag_1: Boolean;
+    {$IFNDEF FPC}
+    function PS_GetHotSpot_1: Windows.TPoint;
+    {$ENDIF}
+    procedure PS_HideDragImage_1;
+    function PS_SetDragImage_1(PSA1: Integer; PSA2: Integer; PSA3: Integer): Boolean;
+    procedure PS_ShowDragImage_1;
+    procedure PS_DragCursor_R(var T: Controls.TCursor);
+    procedure PS_DragCursor_W(const T: Controls.TCursor);
+    procedure PS_Dragging_R(var T: Boolean);
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_DragHotspot_R(var T: Types.TPoint);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    procedure PS_DragHotspot_W(const T: Types.TPoint);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+    procedure PS_ColorDepth_R(var T: TColorDepth);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+    procedure PS_ColorDepth_W(const T: TColorDepth);
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_DraggingResolution_R(var T: TDragImageListResolution);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Resolution_R(var T: TDragImageListResolution; const PSA1: Integer);
+    {$ENDIF}
+  end;
 
   TDragDockObject_PS = class(TDragDockObject)
   public
@@ -1350,6 +2286,12 @@ type
     procedure PS_DockOffset_W(const T: Types.TPoint);
     {$ENDIF}
     {$IFDEF FPC}
+    procedure PS_DropOnControl_R(var T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DropOnControl_W(const T: TControl);
+    {$ENDIF}
+    {$IFDEF FPC}
     procedure PS_IncreaseDockArea_R(var T: Boolean);
     {$ENDIF}
   end;
@@ -1358,12 +2300,27 @@ type
   public
   end;
 
-{$IFNDEF FPC}
   TCustomControl_PS = class(TCustomControl)
   public
+    {$IFDEF FPC}
+    procedure PS_Canvas_R(var T: TCanvas);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Canvas_W(const T: TCanvas);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BorderStyle_R(var T: TBorderStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BorderStyle_W(const T: TBorderStyle);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnPaint_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnPaint_W(const T: TNotifyEvent);
+    {$ENDIF}
   end;
-
-{$ENDIF}
 
 {$IFNDEF FPC}
   TCustomListControl_PS = class(TCustomListControl)
@@ -1380,6 +2337,37 @@ type
     {$IFEND}
     procedure PS_ItemIndex_R(var T: Integer);
     procedure PS_ItemIndex_W(const T: Integer);
+  end;
+
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  TCustomControlAction_PS = class(TCustomControlAction)
+  public
+    procedure PS_DropdownMenu_R(var T: TPopupMenu);
+    procedure PS_DropdownMenu_W(const T: TPopupMenu);
+    procedure PS_EnableDropdown_R(var T: Boolean);
+    procedure PS_EnableDropdown_W(const T: Boolean);
+    procedure PS_PopupMenu_R(var T: TPopupMenu);
+    procedure PS_PopupMenu_W(const T: TPopupMenu);
+  end;
+
+{$IFEND}
+
+{$IFDEF FPC}
+  TDragImageListResolution_PS = class(TDragImageListResolution)
+  public
+    function PS_GetHotSpot_1: Types.TPoint;
+    function PS_BeginDrag_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+    function PS_DragLock_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+    function PS_DragMove_1(PSA1: Integer; PSA2: Integer): Boolean;
+    procedure PS_DragUnlock_1;
+    function PS_EndDrag_1: Boolean;
+    procedure PS_HideDragImage_1;
+    procedure PS_ShowDragImage_1;
+    procedure PS_DragHotspot_R(var T: Types.TPoint);
+    procedure PS_DragHotspot_W(const T: Types.TPoint);
+    procedure PS_Dragging_R(var T: Boolean);
   end;
 
 {$ENDIF}
@@ -1424,6 +2412,54 @@ type
 
 {$ENDIF}
 
+  TImageList_PS = class(TImageList)
+  public
+    procedure PS_BlendColor_R(var T: Graphics.TColor);
+    procedure PS_BlendColor_W(const T: Graphics.TColor);
+    procedure PS_BkColor_R(var T: Graphics.TColor);
+    procedure PS_BkColor_W(const T: Graphics.TColor);
+    procedure PS_AllocBy_R(var T: Integer);
+    procedure PS_AllocBy_W(const T: Integer);
+    procedure PS_DrawingStyle_R(var T: TDrawingStyle);
+    procedure PS_DrawingStyle_W(const T: TDrawingStyle);
+    procedure PS_Height_R(var T: Integer);
+    procedure PS_Height_W(const T: Integer);
+    procedure PS_ImageType_R(var T: TImageType);
+    procedure PS_ImageType_W(const T: TImageType);
+    procedure PS_Masked_R(var T: Boolean);
+    procedure PS_Masked_W(const T: Boolean);
+    procedure PS_OnChange_R(var T: TNotifyEvent);
+    procedure PS_OnChange_W(const T: TNotifyEvent);
+    procedure PS_ShareImages_R(var T: Boolean);
+    procedure PS_ShareImages_W(const T: Boolean);
+    procedure PS_Width_R(var T: Integer);
+    procedure PS_Width_W(const T: Integer);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 33)))}
+    procedure PS_ColorDepth_R(var T: TColorDepth);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 33)))}
+    procedure PS_ColorDepth_W(const T: TColorDepth);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_GrayscaleFactor_R(var T: Byte);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_GrayscaleFactor_W(const T: Byte);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    procedure PS_Scaled_R(var T: Boolean);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    procedure PS_Scaled_W(const T: Boolean);
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_OnGetWidthForPPI_R(var T: TCustomImageListGetWidthForPPI);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnGetWidthForPPI_W(const T: TCustomImageListGetWidthForPPI);
+    {$ENDIF}
+  end;
+
 {$IFNDEF FPC}
   TCustomMultiSelectListControl_PS = class(TCustomMultiSelectListControl)
   public
@@ -1433,6 +2469,71 @@ type
   end;
 
 {$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  TControlAction_PS = class(TControlAction)
+  public
+    procedure PS_AutoCheck_R(var T: Boolean);
+    procedure PS_AutoCheck_W(const T: Boolean);
+    procedure PS_Caption_R(var T: string);
+    procedure PS_Caption_W(const T: string);
+    procedure PS_Checked_R(var T: Boolean);
+    procedure PS_Checked_W(const T: Boolean);
+    procedure PS_Enabled_R(var T: Boolean);
+    procedure PS_Enabled_W(const T: Boolean);
+    procedure PS_GroupIndex_R(var T: Integer);
+    procedure PS_GroupIndex_W(const T: Integer);
+    procedure PS_HelpContext_R(var T: THelpContext);
+    procedure PS_HelpContext_W(const T: THelpContext);
+    procedure PS_HelpKeyword_R(var T: string);
+    procedure PS_HelpKeyword_W(const T: string);
+    procedure PS_HelpType_R(var T: THelpType);
+    procedure PS_HelpType_W(const T: THelpType);
+    procedure PS_Hint_R(var T: string);
+    procedure PS_Hint_W(const T: string);
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_ImageIndex_R(var T: TImageIndex);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_ImageIndex_W(const T: TImageIndex);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_ShortCut_R(var T: TShortCut);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_ShortCut_W(const T: TShortCut);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_SecondaryShortCuts_R(var T: TShortCutList);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_SecondaryShortCuts_W(const T: TShortCutList);
+    {$IFEND}
+    procedure PS_Visible_R(var T: Boolean);
+    procedure PS_Visible_W(const T: Boolean);
+    procedure PS_OnHint_R(var T: THintEvent);
+    procedure PS_OnHint_W(const T: THintEvent);
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_ImageIndex_R(var T: System.UITypes.TImageIndex);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_ImageIndex_W(const T: System.UITypes.TImageIndex);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_ShortCut_R(var T: System.Classes.TShortCut);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_ShortCut_W(const T: System.Classes.TShortCut);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_SecondaryShortCuts_R(var T: TCustomShortCutList);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_SecondaryShortCuts_W(const T: TCustomShortCutList);
+    {$IFEND}
+  end;
+
+{$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   TCustomTransparentControl_PS = class(TCustomTransparentControl)
@@ -1447,7 +2548,7 @@ type
   TCustomPanningWindow_PS = class(TCustomPanningWindow)
   public
     function PS_GetIsPanning_1: Boolean;
-    function PS_StartPanning_1(PSA1: System.THandle; PSA2: TControl): Boolean;
+    function PS_StartPanning_1(PSA1: Windows.THandle; PSA2: TControl): Boolean;
     procedure PS_StopPanning_1;
   end;
 
@@ -1466,6 +2567,20 @@ type
     procedure PS_Title_R(var T: string);
     procedure PS_Description_R(var T: string);
     procedure PS_ImageIndex_R(var T: ImgList.TImageIndex);
+  end;
+
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+  TShortCutList_PS = class(TShortCutList)
+  public
+  end;
+
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TCustomShortCutList_PS = class(TCustomShortCutList)
+  public
   end;
 
 {$IFEND}
@@ -1490,7 +2605,7 @@ begin
 end;
 
 {$IFNDEF FPC}
-function TDragObject_PS.PS_Instance_1: System.THandle;
+function TDragObject_PS.PS_Instance_1: Windows.THandle;
 begin
   Result := Instance;
 end;
@@ -1500,6 +2615,20 @@ procedure TDragObject_PS.PS_ShowDragImage_1;
 begin
   ShowDragImage;
 end;
+
+{$IFDEF FPC}
+constructor TDragObject_PS.PS_Create_1(PSA1: TControl);
+begin
+  Create(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+constructor TDragObject_PS.PS_AutoCreate_1(PSA1: TControl);
+begin
+  AutoCreate(PSA1);
+end;
+{$ENDIF}
 
 {$IFNDEF FPC}
 procedure TDragObject_PS.PS_Cancelling_R(var T: Boolean);
@@ -1638,7 +2767,34 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TDragObject_PS.PS_Control_R(var T: TControl);
+begin
+  T := Control;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TDragObject_PS.PS_Control_W(const T: TControl);
+begin
+  Control := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TDragObject_PS.PS_DragTarget_R(var T: TControl);
+begin
+  T := DragTarget;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TDragObject_PS.PS_DragTarget_W(const T: TControl);
+begin
+  DragTarget := T;
+end;
+{$ENDIF}
+
 procedure TControl_PS.PS_BeginDrag_1(PSA1: Boolean; PSA2: Integer);
 begin
   BeginDrag(PSA1, PSA2);
@@ -1649,17 +2805,17 @@ begin
   BringToFront;
 end;
 
-function TControl_PS.PS_ClientToScreen_1(const PSA1: Windows.TPoint): Windows.TPoint;
+function TControl_PS.PS_ClientToScreen_1(const PSA1: TPoint): TPoint;
 begin
   Result := ClientToScreen(PSA1);
 end;
 
-function TControl_PS.PS_ClientToParent_1(const PSA1: Windows.TPoint; PSA2: TWinControl): Windows.TPoint;
+function TControl_PS.PS_ClientToParent_1(const PSA1: TPoint; PSA2: TWinControl): TPoint;
 begin
   Result := ClientToParent(PSA1, PSA2);
 end;
 
-procedure TControl_PS.PS_Dock_1(PSA1: TWinControl; PSA2: Windows.TRect);
+procedure TControl_PS.PS_Dock_1(PSA1: TWinControl; PSA2: TRect);
 begin
   Dock(PSA1, PSA2);
 end;
@@ -1674,25 +2830,31 @@ begin
   DragDrop(PSA1, PSA2, PSA3);
 end;
 
+{$IFNDEF FPC}
 function TControl_PS.PS_DrawTextBiDiModeFlags_1(PSA1: Longint): Longint;
 begin
   Result := DrawTextBiDiModeFlags(PSA1);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 function TControl_PS.PS_DrawTextBiDiModeFlagsReadingOnly_1: Longint;
 begin
   Result := DrawTextBiDiModeFlagsReadingOnly;
 end;
+{$ENDIF}
 
 procedure TControl_PS.PS_EndDrag_1(PSA1: Boolean);
 begin
   EndDrag(PSA1);
 end;
 
+{$IFNDEF FPC}
 function TControl_PS.PS_GetControlsAlignment_1: TAlignment;
 begin
   Result := GetControlsAlignment;
 end;
+{$ENDIF}
 
 function TControl_PS.PS_GetTextBuf_1(PSA1: PChar; PSA2: Integer): Integer;
 begin
@@ -1719,27 +2881,33 @@ begin
   Invalidate;
 end;
 
+{$IFNDEF FPC}
 procedure TControl_PS.PS_MouseWheelHandler_1(var PSA1: TMessage);
 begin
   MouseWheelHandler(PSA1);
 end;
+{$ENDIF}
 
 function TControl_PS.PS_IsRightToLeft_1: Boolean;
 begin
   Result := IsRightToLeft;
 end;
 
+{$IFNDEF FPC}
 function TControl_PS.PS_ManualDock_1(PSA1: TWinControl; PSA2: TControl; PSA3: TAlign): Boolean;
 begin
   PS_CheckRange(PS_Ord(@PSA3, SizeOf(PSA3)), Ord(Low(PSA3)), Ord(High(PSA3))); Result := ManualDock(PSA1, PSA2, PSA3);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 function TControl_PS.PS_ManualFloat_1(PSA1: Windows.TRect): Boolean;
 begin
   Result := ManualFloat(PSA1);
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 function TControl_PS.PS_Perform_1(PSA1: Cardinal; PSA2: Longint; PSA3: Longint): Longint;
 begin
   Result := Perform(PSA1, PSA2, PSA3);
@@ -1761,12 +2929,12 @@ begin
   PS_CheckRange(PS_Ord(@PSA4, SizeOf(PSA4)), Ord(Low(PSA4)), Ord(High(PSA4))); Result := ReplaceDockedControl(PSA1, PSA2, PSA3, PSA4);
 end;
 
-function TControl_PS.PS_ScreenToClient_1(const PSA1: Windows.TPoint): Windows.TPoint;
+function TControl_PS.PS_ScreenToClient_1(const PSA1: TPoint): TPoint;
 begin
   Result := ScreenToClient(PSA1);
 end;
 
-function TControl_PS.PS_ParentToClient_1(const PSA1: Windows.TPoint; PSA2: TWinControl): Windows.TPoint;
+function TControl_PS.PS_ParentToClient_1(const PSA1: TPoint; PSA2: TWinControl): TPoint;
 begin
   Result := ParentToClient(PSA1, PSA2);
 end;
@@ -1818,57 +2986,57 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_SetDesignVisible_1(PSA1: Boolean);
 begin
   SetDesignVisible(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_SetParentComponent_1(PSA1: TComponent);
 begin
   SetParentComponent(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 function TControl_PS.PS_Perform_3(PSA1: Cardinal; PSA2: WPARAM; PSA3: PChar): LRESULT;
 begin
   Result := Perform(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 function TControl_PS.PS_Perform_4(PSA1: Cardinal; PSA2: WPARAM; var PSA3: Types.TRect): LRESULT;
 begin
   Result := Perform(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 31))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 31)))}
 procedure TControl_PS.PS_ScaleForPPI_1(PSA1: Integer);
 begin
   ScaleForPPI(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 33))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
 function TControl_PS.PS_GetSystemMetrics_1(PSA1: Integer): Integer;
 begin
   Result := GetSystemMetrics(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_IsCustomStyleActive_1: Boolean;
 begin
   Result := IsCustomStyleActive;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-function TControl_PS.PS_IsLightStyleColor_1(PSA1: Graphics.TColor): Boolean;
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+function TControl_PS.PS_IsLightStyleColor_1(PSA1: UITypes.TColor): Boolean;
 begin
   Result := IsLightStyleColor(PSA1);
 end;
@@ -1881,82 +3049,754 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_ScreenToClient_2(const PSA1: Types.TRect): Types.TRect;
 begin
   Result := ScreenToClient(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_GetStyleName_1: string;
 begin
   Result := GetStyleName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_ScaleValue_1(const PSA1: Integer): Integer;
 begin
   Result := ScaleValue(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_ScaleValue_2(const PSA1: Double): Double;
 begin
   Result := ScaleValue(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_ScaleValue_3(const PSA1: Types.TPoint): Types.TPoint;
 begin
   Result := ScaleValue(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_ScaleValue_4(const PSA1: Types.TRect): Types.TRect;
 begin
   Result := ScaleValue(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_ScaleValue_5(const PSA1: Types.TSize): Types.TSize;
 begin
   Result := ScaleValue(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 function TControl_PS.PS_ScaleRectSize_1(const PSA1: Types.TRect): Types.TRect;
 begin
   Result := ScaleRectSize(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TControl_PS.PS_CheckNonMainThreadUsage_1;
 begin
   CheckNonMainThreadUsage;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 function TControl_PS.PS_GetInternalStyleElements_1: TStyleElements;
 begin
   Result := GetInternalStyleElements;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 37))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
 function TControl_PS.PS_CanUseDwmBufferedPaint_1: Boolean;
 begin
   Result := CanUseDwmBufferedPaint;
 end;
 {$IFEND}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ManualDock_2(PSA1: TWinControl; PSA2: TControl; PSA3: TAlign; PSA4: Boolean): Boolean;
+begin
+  PS_CheckRange(PS_Ord(@PSA3, SizeOf(PSA3)), Ord(Low(PSA3)), Ord(High(PSA3))); Result := ManualDock(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ManualFloat_2(PSA1: Types.TRect; PSA2: Boolean): Boolean;
+begin
+  Result := ManualFloat(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_Docked_1: Boolean;
+begin
+  Result := Docked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetAccessibleObject_1: TLazAccessibleObject;
+begin
+  Result := GetAccessibleObject;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_CreateAccessibleObject_1: TLazAccessibleObject;
+begin
+  Result := CreateAccessibleObject;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetSelectedChildAccessibleObject_1: TLazAccessibleObject;
+begin
+  Result := GetSelectedChildAccessibleObject;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetChildAccessibleObjectAtPos_1(PSA1: Types.TPoint): TLazAccessibleObject;
+begin
+  Result := GetChildAccessibleObjectAtPos(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScaleDesignToForm_1(const PSA1: Integer): Integer;
+begin
+  Result := ScaleDesignToForm(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScaleFormToDesign_1(const PSA1: Integer): Integer;
+begin
+  Result := ScaleFormToDesign(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_Scale96ToForm_1(const PSA1: Integer): Integer;
+begin
+  Result := Scale96ToForm(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScaleFormTo96_1(const PSA1: Integer): Integer;
+begin
+  Result := ScaleFormTo96(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_Scale96ToFont_1(const PSA1: Integer): Integer;
+begin
+  Result := Scale96ToFont(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScaleFontTo96_1(const PSA1: Integer): Integer;
+begin
+  Result := ScaleFontTo96(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScaleScreenToFont_1(const PSA1: Integer): Integer;
+begin
+  Result := ScaleScreenToFont(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScaleFontToScreen_1(const PSA1: Integer): Integer;
+begin
+  Result := ScaleFontToScreen(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_Scale96ToScreen_1(const PSA1: Integer): Integer;
+begin
+  Result := Scale96ToScreen(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScaleScreenTo96_1(const PSA1: Integer): Integer;
+begin
+  Result := ScaleScreenTo96(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AdjustSize_1;
+begin
+  AdjustSize;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_AutoSizePhases_1: TControlAutoSizePhases;
+begin
+  Result := AutoSizePhases;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_AutoSizeDelayed_1: Boolean;
+begin
+  Result := AutoSizeDelayed;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_AutoSizeDelayedReport_1: string;
+begin
+  Result := AutoSizeDelayedReport;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_AutoSizeDelayedHandle_1: Boolean;
+begin
+  Result := AutoSizeDelayedHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorToNeighbour_1(PSA1: TAnchorKind; PSA2: TSpacingSize; PSA3: TControl);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); AnchorToNeighbour(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorParallel_1(PSA1: TAnchorKind; PSA2: TSpacingSize; PSA3: TControl);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); AnchorParallel(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorHorizontalCenterTo_1(PSA1: TControl);
+begin
+  AnchorHorizontalCenterTo(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorVerticalCenterTo_1(PSA1: TControl);
+begin
+  AnchorVerticalCenterTo(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorToCompanion_1(PSA1: TAnchorKind; PSA2: TSpacingSize; PSA3: TControl; PSA4: Boolean);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); AnchorToCompanion(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSame_1(PSA1: TAnchorKind; PSA2: TControl);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); AnchorSame(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorAsAlign_1(PSA1: TAlign; PSA2: TSpacingSize);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); AnchorAsAlign(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorClient_1(PSA1: TSpacingSize);
+begin
+  AnchorClient(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_AnchoredControlCount_1: Integer;
+begin
+  Result := AnchoredControlCount;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_SetInitialBounds_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+begin
+  SetInitialBounds(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_SetBoundsKeepBase_1(PSA1: Integer; PSA2: Integer; PSA3: Integer; PSA4: Integer);
+begin
+  SetBoundsKeepBase(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_GetPreferredSize_1(var PSA1: Integer; var PSA2: Integer; PSA3: Boolean; PSA4: Boolean);
+begin
+  GetPreferredSize(PSA1, PSA2, PSA3, PSA4);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetCanvasScaleFactor_1: Double;
+begin
+  Result := GetCanvasScaleFactor;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetDefaultWidth_1: Integer;
+begin
+  Result := GetDefaultWidth;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetDefaultHeight_1: Integer;
+begin
+  Result := GetDefaultHeight;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetDefaultColor_1(const PSA1: TDefaultColorType): TColor;
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); Result := GetDefaultColor(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetColorResolvingParent_1: TColor;
+begin
+  Result := GetColorResolvingParent;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetRGBColorResolvingParent_1: TColor;
+begin
+  Result := GetRGBColorResolvingParent;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetSidePosition_1(PSA1: TAnchorKind): Integer;
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); Result := GetSidePosition(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_CNPreferredSizeChanged_1;
+begin
+  CNPreferredSizeChanged;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_InvalidatePreferredSize_1;
+begin
+  InvalidatePreferredSize;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetAnchorsDependingOnParent_1(PSA1: Boolean): TAnchors;
+begin
+  Result := GetAnchorsDependingOnParent(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_DisableAutoSizing_1;
+begin
+  DisableAutoSizing;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_EnableAutoSizing_1;
+begin
+  EnableAutoSizing;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_UpdateBaseBounds_1(PSA1: Boolean; PSA2: Boolean; PSA3: Boolean);
+begin
+  UpdateBaseBounds(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_WriteLayoutDebugReport_1(const PSA1: string);
+begin
+  WriteLayoutDebugReport(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AutoAdjustLayout_1(PSA1: TLayoutAdjustmentPolicy; const PSA2: Integer; const PSA3: Integer; const PSA4: Integer; const PSA5: Integer);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); AutoAdjustLayout(PSA1, PSA2, PSA3, PSA4, PSA5);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ShouldAutoAdjust_1(var PSA1: Boolean; var PSA2: Boolean);
+begin
+  ShouldAutoAdjust(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_FixDesignFontsPPI_1(const PSA1: Integer);
+begin
+  FixDesignFontsPPI(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ScaleFontsPPI_1(const PSA1: Integer; const PSA2: Double);
+begin
+  ScaleFontsPPI(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_EditingDone_1;
+begin
+  EditingDone;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ExecuteDefaultAction_1;
+begin
+  ExecuteDefaultAction;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ExecuteCancelAction_1;
+begin
+  ExecuteCancelAction;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_IsParentOf_1(PSA1: TControl): Boolean;
+begin
+  Result := IsParentOf(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetTopParent_1: TControl;
+begin
+  Result := GetTopParent;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_FindSubComponent_1(PSA1: string): TComponent;
+begin
+  Result := FindSubComponent(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_IsVisible_1: Boolean;
+begin
+  Result := IsVisible;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_IsControlVisible_1: Boolean;
+begin
+  Result := IsControlVisible;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_IsEnabled_1: Boolean;
+begin
+  Result := IsEnabled;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_IsParentColor_1: Boolean;
+begin
+  Result := IsParentColor;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_IsParentFont_1: Boolean;
+begin
+  Result := IsParentFont;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_FormIsUpdating_1: Boolean;
+begin
+  Result := FormIsUpdating;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_IsProcessingPaintMsg_1: Boolean;
+begin
+  Result := IsProcessingPaintMsg;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_CheckNewParent_1(PSA1: TWinControl);
+begin
+  CheckNewParent(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_SetTempCursor_1(PSA1: TCursor);
+begin
+  SetTempCursor(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_UpdateRolesForForm_1;
+begin
+  UpdateRolesForForm;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ActiveDefaultControlChanged_1(PSA1: TControl);
+begin
+  ActiveDefaultControlChanged(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ScreenToControl_1(const PSA1: Types.TPoint): Types.TPoint;
+begin
+  Result := ScreenToControl(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ControlToScreen_1(const PSA1: Types.TPoint): Types.TPoint;
+begin
+  Result := ControlToScreen(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_GetChildrenRect_1(PSA1: Boolean): Types.TRect;
+begin
+  Result := GetChildrenRect(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_HandleObjectShouldBeVisible_1: Boolean;
+begin
+  Result := HandleObjectShouldBeVisible;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ParentDestroyingHandle_1: Boolean;
+begin
+  Result := ParentDestroyingHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_ParentHandlesAllocated_1: Boolean;
+begin
+  Result := ParentHandlesAllocated;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ShowHelp_1;
+begin
+  ShowHelp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControl_PS.PS_HasHelp_1: Boolean;
+begin
+  Result := HasHelp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+begin
+  RemoveAllHandlersOfObject(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnResize_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnResize(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnResize_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnResize(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnChangeBounds_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnChangeBounds(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnChangeBounds_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnChangeBounds(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnVisibleChanging_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnVisibleChanging(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnVisibleChanging_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnVisibleChanging(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnVisibleChanged_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnVisibleChanged(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnVisibleChanged_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnVisibleChanged(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnEnabledChanging_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnEnabledChanging(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnEnabledChanging_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnEnabledChanging(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnEnabledChanged_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnEnabledChanged(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnEnabledChanged_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnEnabledChanged(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnKeyDown_1(const PSA1: TKeyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnKeyDown(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnKeyDown_1(const PSA1: TKeyEvent);
+begin
+  RemoveHandlerOnKeyDown(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnBeforeDestruction_1(const PSA1: TNotifyEvent; PSA2: Boolean);
+begin
+  AddHandlerOnBeforeDestruction(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnBeforeDestruction_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnBeforeDestruction(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AddHandlerOnMouseWheel_1(const PSA1: TMouseWheelEvent; PSA2: Boolean);
+begin
+  AddHandlerOnMouseWheel(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_RemoveHandlerOnMouseWheel_1(const PSA1: TMouseWheelEvent);
+begin
+  RemoveHandlerOnMouseWheel(PSA1);
+end;
+{$ENDIF}
 
 procedure TControl_PS.PS_Enabled_R(var T: Boolean);
 begin
@@ -2008,12 +3848,12 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BiDiMode := T;
 end;
 
-procedure TControl_PS.PS_BoundsRect_R(var T: Windows.TRect);
+procedure TControl_PS.PS_BoundsRect_R(var T: TRect);
 begin
   T := BoundsRect;
 end;
 
-procedure TControl_PS.PS_BoundsRect_W(const T: Windows.TRect);
+procedure TControl_PS.PS_BoundsRect_W(const T: TRect);
 begin
   BoundsRect := T;
 end;
@@ -2028,12 +3868,12 @@ begin
   ClientHeight := T;
 end;
 
-procedure TControl_PS.PS_ClientOrigin_R(var T: Windows.TPoint);
+procedure TControl_PS.PS_ClientOrigin_R(var T: TPoint);
 begin
   T := ClientOrigin;
 end;
 
-procedure TControl_PS.PS_ClientRect_R(var T: Windows.TRect);
+procedure TControl_PS.PS_ClientRect_R(var T: TRect);
 begin
   T := ClientRect;
 end;
@@ -2173,15 +4013,19 @@ begin
   Visible := T;
 end;
 
+{$IF not defined(FPC) or (defined(LINUX))}
 procedure TControl_PS.PS_WindowProc_R(var T: Controls.TWndMethod);
 begin
   T := WindowProc;
 end;
+{$IFEND}
 
+{$IF not defined(FPC) or (defined(LINUX))}
 procedure TControl_PS.PS_WindowProc_W(const T: Controls.TWndMethod);
 begin
   WindowProc := T;
 end;
+{$IFEND}
 
 procedure TControl_PS.PS_Left_R(var T: Integer);
 begin
@@ -2233,15 +4077,19 @@ begin
   Cursor := T;
 end;
 
+{$IFNDEF FPC}
 procedure TControl_PS.PS_Hint_R(var T: string);
 begin
   T := Hint;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TControl_PS.PS_Hint_W(const T: string);
 begin
   Hint := T;
 end;
+{$ENDIF}
 
 procedure TControl_PS.PS_HelpType_R(var T: THelpType);
 begin
@@ -2273,158 +4121,549 @@ begin
   HelpContext := T;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_ExplicitLeft_R(var T: Integer);
 begin
   T := ExplicitLeft;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_ExplicitTop_R(var T: Integer);
 begin
   T := ExplicitTop;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_ExplicitWidth_R(var T: Integer);
 begin
   T := ExplicitWidth;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_ExplicitHeight_R(var T: Integer);
 begin
   T := ExplicitHeight;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_AlignWithMargins_R(var T: Boolean);
 begin
   T := AlignWithMargins;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_AlignWithMargins_W(const T: Boolean);
 begin
   AlignWithMargins := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_Margins_R(var T: TMargins);
 begin
   T := Margins;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_Margins_W(const T: TMargins);
 begin
   Margins := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_CustomHint_R(var T: TCustomHint);
 begin
   T := CustomHint;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_CustomHint_W(const T: TCustomHint);
 begin
   CustomHint := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_ParentCustomHint_R(var T: Boolean);
 begin
   T := ParentCustomHint;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TControl_PS.PS_ParentCustomHint_W(const T: Boolean);
 begin
   ParentCustomHint := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TControl_PS.PS_Touch_R(var T: TTouchManager);
 begin
   T := Touch;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TControl_PS.PS_Touch_W(const T: TTouchManager);
 begin
   Touch := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TControl_PS.PS_StyleElements_R(var T: TStyleElements);
 begin
   T := StyleElements;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TControl_PS.PS_StyleElements_W(const T: TStyleElements);
 begin
   StyleElements := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 33))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
 procedure TControl_PS.PS_CurrentPPI_R(var T: Integer);
 begin
   T := CurrentPPI;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 33))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
 procedure TControl_PS.PS_ScaleFactor_R(var T: Single);
 begin
   T := ScaleFactor;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TControl_PS.PS_StyleName_R(var T: string);
 begin
   T := StyleName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TControl_PS.PS_StyleName_W(const T: string);
 begin
   StyleName := T;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchoredControls_R(var T: TControl; const PSA1: Integer);
+begin
+  T := AnchoredControls[PSA1];
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TControl_PS.PS_BaseBounds_R(var T: Types.TRect);
+begin
+  T := BaseBounds;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ReadBounds_R(var T: Types.TRect);
+begin
+  T := ReadBounds;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_BaseParentClientSize_R(var T: TSize);
+begin
+  T := BaseParentClientSize;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleName_R(var T: TCaption);
+begin
+  T := AccessibleName;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleName_W(const T: TCaption);
+begin
+  AccessibleName := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleDescription_R(var T: TCaption);
+begin
+  T := AccessibleDescription;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleDescription_W(const T: TCaption);
+begin
+  AccessibleDescription := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleValue_R(var T: TCaption);
+begin
+  T := AccessibleValue;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleValue_W(const T: TCaption);
+begin
+  AccessibleValue := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleRole_R(var T: TLazAccessibilityRole);
+begin
+  T := AccessibleRole;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AccessibleRole_W(const T: TLazAccessibilityRole);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); AccessibleRole := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSide_R(var T: TAnchorSide; const PSA1: TAnchorKind);
+begin
+  T := AnchorSide[PSA1];
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AutoSize_R(var T: Boolean);
+begin
+  T := AutoSize;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AutoSize_W(const T: Boolean);
+begin
+  AutoSize := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_BorderSpacing_R(var T: TControlBorderSpacing);
+begin
+  T := BorderSpacing;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_BorderSpacing_W(const T: TControlBorderSpacing);
+begin
+  BorderSpacing := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_BoundsRectForNewParent_R(var T: Types.TRect);
+begin
+  T := BoundsRectForNewParent;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_BoundsRectForNewParent_W(const T: Types.TRect);
+begin
+  BoundsRectForNewParent := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Caption_R(var T: TCaption);
+begin
+  T := Caption;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Caption_W(const T: TCaption);
+begin
+  Caption := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_CaptureMouseButtons_R(var T: TCaptureMouseButtons);
+begin
+  T := CaptureMouseButtons;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_CaptureMouseButtons_W(const T: TCaptureMouseButtons);
+begin
+  CaptureMouseButtons := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Color_R(var T: TColor);
+begin
+  T := Color;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Color_W(const T: TColor);
+begin
+  Color := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ControlOrigin_R(var T: Types.TPoint);
+begin
+  T := ControlOrigin;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Font_R(var T: TFont);
+begin
+  T := Font;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Font_W(const T: TFont);
+begin
+  Font := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_IsControl_R(var T: Boolean);
+begin
+  T := IsControl;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_IsControl_W(const T: Boolean);
+begin
+  IsControl := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_MouseEntered_R(var T: Boolean);
+begin
+  T := MouseEntered;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_MouseInClient_R(var T: Boolean);
+begin
+  T := MouseInClient;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_OnChangeBounds_R(var T: TNotifyEvent);
+begin
+  T := OnChangeBounds;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_OnChangeBounds_W(const T: TNotifyEvent);
+begin
+  OnChangeBounds := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_OnClick_R(var T: TNotifyEvent);
+begin
+  T := OnClick;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_OnClick_W(const T: TNotifyEvent);
+begin
+  OnClick := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_OnResize_R(var T: TNotifyEvent);
+begin
+  T := OnResize;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_OnResize_W(const T: TNotifyEvent);
+begin
+  OnResize := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_PopupMenu_R(var T: TPopupmenu);
+begin
+  T := PopupMenu;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_PopupMenu_W(const T: TPopupmenu);
+begin
+  PopupMenu := T;
+end;
+{$ENDIF}
+
+{$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+procedure TControl_PS.PS_WindowProc_R(var T: Controls.TWndMethod);
+begin
+  T := WindowProc;
+end;
+{$IFEND}
+
+{$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+procedure TControl_PS.PS_WindowProc_W(const T: Controls.TWndMethod);
+begin
+  WindowProc := T;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ParentBiDiMode_R(var T: Boolean);
+begin
+  T := ParentBiDiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_ParentBiDiMode_W(const T: Boolean);
+begin
+  ParentBiDiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideLeft_R(var T: TAnchorSide);
+begin
+  T := AnchorSideLeft;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideLeft_W(const T: TAnchorSide);
+begin
+  AnchorSideLeft := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideTop_R(var T: TAnchorSide);
+begin
+  T := AnchorSideTop;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideTop_W(const T: TAnchorSide);
+begin
+  AnchorSideTop := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideRight_R(var T: TAnchorSide);
+begin
+  T := AnchorSideRight;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideRight_W(const T: TAnchorSide);
+begin
+  AnchorSideRight := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideBottom_R(var T: TAnchorSide);
+begin
+  T := AnchorSideBottom;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_AnchorSideBottom_W(const T: TAnchorSide);
+begin
+  AnchorSideBottom := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Hint_R(var T: TTranslateString);
+begin
+  T := Hint;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TControl_PS.PS_Hint_W(const T: TTranslateString);
+begin
+  Hint := T;
+end;
+{$ENDIF}
+
 procedure TControlCanvas_PS.PS_FreeHandle_1;
 begin
   FreeHandle;
 end;
 
+{$IFNDEF FPC}
 procedure TControlCanvas_PS.PS_UpdateTextFlags_1;
 begin
   UpdateTextFlags;
 end;
+{$ENDIF}
+
+{$IFDEF FPC}
+constructor TControlCanvas_PS.PS_Create_1;
+begin
+  Create;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControlCanvas_PS.PS_ControlIsPainting_1: Boolean;
+begin
+  Result := ControlIsPainting;
+end;
+{$ENDIF}
 
 procedure TControlCanvas_PS.PS_Control_R(var T: TControl);
 begin
@@ -2436,14 +4675,45 @@ begin
   Control := T;
 end;
 
+{$IFDEF FPC}
+function TControlActionLink_PS.PS_IsCaptionLinked_1: Boolean;
+begin
+  Result := IsCaptionLinked;
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+function TControlActionLink_PS.PS_IsEnabledLinked_1: Boolean;
+begin
+  Result := IsEnabledLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControlActionLink_PS.PS_IsHelpLinked_1: Boolean;
+begin
+  Result := IsHelpLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControlActionLink_PS.PS_IsHintLinked_1: Boolean;
+begin
+  Result := IsHintLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TControlActionLink_PS.PS_IsVisibleLinked_1: Boolean;
+begin
+  Result := IsVisibleLinked;
+end;
+{$ENDIF}
+
 constructor TSizeConstraints_PS.PS_Create_1(PSA1: TControl);
 begin
   Create(PSA1);
 end;
-{$ENDIF}
 
 {$IFDEF FPC}
 procedure TSizeConstraints_PS.PS_UpdateInterfaceConstraints_1;
@@ -2587,6 +4857,13 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+procedure TSizeConstraints_PS.PS_Control_R(var T: TControl);
+begin
+  T := Control;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
 procedure TSizeConstraints_PS.PS_Options_R(var T: TSizeConstraintsOptions);
 begin
   T := Options;
@@ -2640,6 +4917,20 @@ end;
 procedure TDockZone_PS.PS_Update_1;
 begin
   Update;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+constructor TDockZone_PS.PS_Create_1(PSA1: TDockTree; PSA2: TControl);
+begin
+  Create(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TDockZone_PS.PS_FindZone_1(PSA1: TControl): TDockZone;
+begin
+  Result := FindZone(PSA1);
 end;
 {$ENDIF}
 
@@ -2770,7 +5061,7 @@ begin
 end;
 {$ENDIF}
 
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
 procedure TDockZone_PS.PS_ChildControl_R(var T: TControl);
 begin
   T := ChildControl;
@@ -3125,6 +5416,20 @@ begin
   ImageIndex := T;
 end;
 
+{$IF defined(FPC) or ((CompilerVersion < 37))}
+procedure TCustomHint_PS.PS_Images_R(var T: TImageList);
+begin
+  T := Images;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion < 37))}
+procedure TCustomHint_PS.PS_Images_W(const T: TImageList);
+begin
+  Images := T;
+end;
+{$IFEND}
+
 procedure TCustomHint_PS.PS_Style_R(var T: TBalloonHintStyle);
 begin
   T := Style;
@@ -3173,6 +5478,20 @@ end;
 procedure TCustomHint_PS.PS_Position_W(const T: THintPosition);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Position := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 37))}
+procedure TCustomHint_PS.PS_Images_R(var T: TCustomImageList);
+begin
+  T := Images;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 37))}
+procedure TCustomHint_PS.PS_Images_W(const T: TCustomImageList);
+begin
+  Images := T;
 end;
 {$IFEND}
 
@@ -3719,6 +6038,21 @@ begin
   Result := IsDragging;
 end;
 
+function TDragManager_PS.PS_Dragging_1(PSA1: TControl): Boolean;
+begin
+  Result := Dragging(PSA1);
+end;
+
+procedure TDragManager_PS.PS_RegisterDockSite_1(PSA1: TWinControl; PSA2: Boolean);
+begin
+  RegisterDockSite(PSA1, PSA2);
+end;
+
+procedure TDragManager_PS.PS_DragStart_1(PSA1: TControl; PSA2: Boolean; PSA3: Integer; PSA4: Boolean);
+begin
+  DragStart(PSA1, PSA2, PSA3, PSA4);
+end;
+
 procedure TDragManager_PS.PS_DragMove_1(PSA1: Types.TPoint);
 begin
   DragMove(PSA1);
@@ -3727,6 +6061,11 @@ end;
 procedure TDragManager_PS.PS_DragStop_1(PSA1: Boolean);
 begin
   DragStop(PSA1);
+end;
+
+function TDragManager_PS.PS_CanStartDragging_1(PSA1: TWinControl; PSA2: Integer; PSA3: Integer; PSA4: Integer): Boolean;
+begin
+  Result := CanStartDragging(PSA1, PSA2, PSA3, PSA4);
 end;
 
 procedure TDragManager_PS.PS_DragImmediate_R(var T: Boolean);
@@ -3752,6 +6091,11 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+constructor TDockManager_PS.PS_Create_1(PSA1: TWinControl);
+begin
+  Create(PSA1);
+end;
+
 procedure TDockManager_PS.PS_BeginUpdate_1;
 begin
   BeginUpdate;
@@ -3760,6 +6104,11 @@ end;
 procedure TDockManager_PS.PS_EndUpdate_1;
 begin
   EndUpdate;
+end;
+
+procedure TDockManager_PS.PS_GetControlBounds_1(PSA1: TControl; out PSA2: Types.TRect);
+begin
+  GetControlBounds(PSA1, PSA2);
 end;
 
 function TDockManager_PS.PS_GetDockEdge_1(PSA1: TDragDockObject): Boolean;
@@ -3772,6 +6121,11 @@ begin
   InsertControl(PSA1);
 end;
 
+procedure TDockManager_PS.PS_InsertControl_2(PSA1: TControl; PSA2: TAlign; PSA3: TControl);
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); InsertControl(PSA1, PSA2, PSA3);
+end;
+
 procedure TDockManager_PS.PS_LoadFromStream_1(PSA1: TStream);
 begin
   LoadFromStream(PSA1);
@@ -3782,9 +6136,24 @@ begin
   PaintSite(PSA1);
 end;
 
+procedure TDockManager_PS.PS_MessageHandler_1(PSA1: TControl; var PSA2: TLMessage);
+begin
+  MessageHandler(PSA1, PSA2);
+end;
+
 procedure TDockManager_PS.PS_PositionDockRect_1(PSA1: TDragDockObject);
 begin
   PositionDockRect(PSA1);
+end;
+
+procedure TDockManager_PS.PS_PositionDockRect_2(PSA1: TControl; PSA2: TControl; PSA3: TAlign; var PSA4: Types.TRect);
+begin
+  PS_CheckRange(PS_Ord(@PSA3, SizeOf(PSA3)), Ord(Low(PSA3)), Ord(High(PSA3))); PositionDockRect(PSA1, PSA2, PSA3, PSA4);
+end;
+
+procedure TDockManager_PS.PS_RemoveControl_1(PSA1: TControl);
+begin
+  RemoveControl(PSA1);
 end;
 
 procedure TDockManager_PS.PS_ResetBounds_1(PSA1: Boolean);
@@ -3797,9 +6166,19 @@ begin
   SaveToStream(PSA1);
 end;
 
+procedure TDockManager_PS.PS_SetReplacingControl_1(PSA1: TControl);
+begin
+  SetReplacingControl(PSA1);
+end;
+
 function TDockManager_PS.PS_AutoFreeByControl_1: Boolean;
 begin
   Result := AutoFreeByControl;
+end;
+
+function TDockManager_PS.PS_IsEnabledControl_1(PSA1: TControl): Boolean;
+begin
+  Result := IsEnabledControl(PSA1);
 end;
 
 function TDockManager_PS.PS_CanBeDoubleDocked_1: Boolean;
@@ -3810,6 +6189,11 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+constructor TControlBorderSpacing_PS.PS_Create_1(PSA1: TControl);
+begin
+  Create(PSA1);
+end;
+
 procedure TControlBorderSpacing_PS.PS_AssignTo_1(PSA1: TPersistent);
 begin
   AssignTo(PSA1);
@@ -3838,6 +6222,11 @@ end;
 procedure TControlBorderSpacing_PS.PS_AutoAdjustLayout_1(const PSA1: Double; const PSA2: Double);
 begin
   AutoAdjustLayout(PSA1, PSA2);
+end;
+
+procedure TControlBorderSpacing_PS.PS_Control_R(var T: TControl);
+begin
+  T := Control;
 end;
 
 procedure TControlBorderSpacing_PS.PS_Space_R(var T: Integer; const PSA1: TAnchorKind);
@@ -3993,6 +6382,21 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+constructor TAnchorSide_PS.PS_Create_1(PSA1: TControl; PSA2: TAnchorKind);
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Create(PSA1, PSA2);
+end;
+
+procedure TAnchorSide_PS.PS_GetSidePosition_1(out PSA1: TControl; out PSA2: TAnchorSideReference; out PSA3: Integer);
+begin
+  GetSidePosition(PSA1, PSA2, PSA3);
+end;
+
+function TAnchorSide_PS.PS_CheckSidePosition_1(PSA1: TControl; PSA2: TAnchorSideReference; out PSA3: TControl; out PSA4: TAnchorSideReference; out PSA5: Integer): Boolean;
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := CheckSidePosition(PSA1, PSA2, PSA3, PSA4, PSA5);
+end;
+
 function TAnchorSide_PS.PS_IsAnchoredToParent_1(PSA1: TAnchorKind): Boolean;
 begin
   PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); Result := IsAnchoredToParent(PSA1);
@@ -4003,9 +6407,24 @@ begin
   FixCenterAnchoring;
 end;
 
+procedure TAnchorSide_PS.PS_Owner_R(var T: TControl);
+begin
+  T := Owner;
+end;
+
 procedure TAnchorSide_PS.PS_Kind_R(var T: TAnchorKind);
 begin
   T := Kind;
+end;
+
+procedure TAnchorSide_PS.PS_Control_R(var T: TControl);
+begin
+  T := Control;
+end;
+
+procedure TAnchorSide_PS.PS_Control_W(const T: TControl);
+begin
+  Control := T;
 end;
 
 procedure TAnchorSide_PS.PS_Side_R(var T: TAnchorSideReference);
@@ -4021,6 +6440,11 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+constructor TLazAccessibleObject_PS.PS_Create_1(PSA1: TControl);
+begin
+  Create(PSA1);
+end;
+
 function TLazAccessibleObject_PS.PS_HandleAllocated_1: Boolean;
 begin
   Result := HandleAllocated;
@@ -4049,6 +6473,11 @@ end;
 procedure TLazAccessibleObject_PS.PS_SetAccessibleRole_1(const PSA1: TLazAccessibilityRole);
 begin
   PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); SetAccessibleRole(PSA1);
+end;
+
+function TLazAccessibleObject_PS.PS_FindOwnerWinControl_1: TWinControl;
+begin
+  Result := FindOwnerWinControl;
 end;
 
 function TLazAccessibleObject_PS.PS_AddChildAccessibleObject_1(PSA1: TObject): TLazAccessibleObject;
@@ -4104,6 +6533,11 @@ end;
 function TLazAccessibleObject_PS.PS_GetChildAccessibleObjectAtPos_1(PSA1: Types.TPoint): TLazAccessibleObject;
 begin
   Result := GetChildAccessibleObjectAtPos(PSA1);
+end;
+
+function TLazAccessibleObject_PS.PS_GetEnumerator_1: TLazAccessibleObjectEnumerator;
+begin
+  Result := GetEnumerator;
 end;
 
 procedure TLazAccessibleObject_PS.PS_AccessibleName_R(var T: TCaption);
@@ -4179,6 +6613,11 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+constructor TControlChildSizing_PS.PS_Create_1(PSA1: TWinControl);
+begin
+  Create(PSA1);
+end;
+
 procedure TControlChildSizing_PS.PS_AssignTo_1(PSA1: TPersistent);
 begin
   AssignTo(PSA1);
@@ -4192,6 +6631,11 @@ end;
 procedure TControlChildSizing_PS.PS_SetGridSpacing_1(PSA1: Integer);
 begin
   SetGridSpacing(PSA1);
+end;
+
+procedure TControlChildSizing_PS.PS_Control_R(var T: TWinControl);
+begin
+  T := Control;
 end;
 
 procedure TControlChildSizing_PS.PS_OnChange_R(var T: TNotifyEvent);
@@ -4307,6 +6751,11 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+constructor TWinControlEnumerator_PS.PS_Create_1(PSA1: TWinControl; PSA2: Boolean);
+begin
+  Create(PSA1, PSA2);
+end;
+
 function TWinControlEnumerator_PS.PS_GetEnumerator_1: TWinControlEnumerator;
 begin
   Result := GetEnumerator;
@@ -4317,9 +6766,28 @@ begin
   Result := MoveNext;
 end;
 
+procedure TWinControlEnumerator_PS.PS_Current_R(var T: TControl);
+begin
+  T := Current;
+end;
+
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IFEND}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
 constructor TWinControl_PS.PS_CreateParented_1(PSA1: HWnd);
 begin
   CreateParented(PSA1);
@@ -4340,7 +6808,7 @@ begin
   Result := ContainsControl(PSA1);
 end;
 
-{$IF defined(FPC) or ((CompilerVersion < 20))}
+{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 function TWinControl_PS.PS_ControlAtPos_1(const PSA1: TPoint; PSA2: Boolean; PSA3: Boolean): TControl;
 begin
   Result := ControlAtPos(PSA1, PSA2, PSA3);
@@ -4377,10 +6845,12 @@ begin
   Result := Focused;
 end;
 
+{$IFNDEF FPC}
 procedure TWinControl_PS.PS_GetTabOrderList_1(PSA1: Classes.TList);
 begin
   GetTabOrderList(PSA1);
 end;
+{$ENDIF}
 
 function TWinControl_PS.PS_HandleAllocated_1: Boolean;
 begin
@@ -4412,10 +6882,12 @@ begin
   RemoveControl(PSA1);
 end;
 
+{$IFNDEF FPC}
 procedure TWinControl_PS.PS_Realign_1;
 begin
   Realign;
 end;
+{$ENDIF}
 
 procedure TWinControl_PS.PS_ScaleBy_1(PSA1: Integer; PSA2: Integer);
 begin
@@ -4432,115 +6904,334 @@ begin
   SetFocus;
 end;
 
+{$IFNDEF FPC}
 procedure TWinControl_PS.PS_UpdateControlState_1;
 begin
   UpdateControlState;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 function TWinControl_PS.PS_ControlAtPos_2(const PSA1: Types.TPoint; PSA2: Boolean; PSA3: Boolean; PSA4: Boolean): TControl;
 begin
   Result := ControlAtPos(PSA1, PSA2, PSA3, PSA4);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TWinControl_PS.PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
 begin
   GetChildren(PSA1, PSA2);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 function TWinControl_PS.PS_PreProcessMessage_1(var PSA1: TMsg): Boolean;
 begin
   Result := PreProcessMessage(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TWinControl_PS.PS_GetTabControlList_1(PSA1: Classes.TList);
 begin
   GetTabControlList(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TWinControl_PS.PS_LockDrawing_1;
 begin
   LockDrawing;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35) and (CompilerVersion < 37))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 37)))}
 procedure TWinControl_PS.PS_UnlockDrawing_1;
 begin
   UnlockDrawing;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TWinControl_PS.PS_ReleaseMessageHandler_1;
 begin
   ReleaseMessageHandler;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TWinControl_PS.PS_ChildHandlesNeeded_1;
 begin
   ChildHandlesNeeded;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TWinControl_PS.PS_RecreateWnd_1;
 begin
   RecreateWnd;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 function TWinControl_PS.PS_CanEnumerateControl_1(PSA1: TControl): Boolean;
 begin
   Result := CanEnumerateControl(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 function TWinControl_PS.PS_GetControls_1(PSA1: TControlEnumeratorFilter): TControlEnumerator;
 begin
   Result := GetControls(PSA1);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 37))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
 function TWinControl_PS.PS_CanRequestAutoSize_1: Boolean;
 begin
   Result := CanRequestAutoSize;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 37))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
 function TWinControl_PS.PS_CanRequestDwmBufferedPaint_1: Boolean;
 begin
   Result := CanRequestDwmBufferedPaint;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 37))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
 function TWinControl_PS.PS_CanRequestPaintBackground_1: Boolean;
 begin
   Result := CanRequestPaintBackground;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 37))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
 procedure TWinControl_PS.PS_UnlockDrawing_2(PSA1: Boolean);
 begin
   UnlockDrawing(PSA1);
 end;
 {$IFEND}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_BeginUpdateBounds_1;
+begin
+  BeginUpdateBounds;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_EndUpdateBounds_1;
+begin
+  EndUpdateBounds;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_LockRealizeBounds_1;
+begin
+  LockRealizeBounds;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_UnlockRealizeBounds_1;
+begin
+  UnlockRealizeBounds;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_ControlAtPos_3(const PSA1: Types.TPoint; PSA2: Boolean): TControl;
+begin
+  Result := ControlAtPos(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_ControlAtPos_4(const PSA1: Types.TPoint; PSA2: Boolean; PSA3: Boolean): TControl;
+begin
+  Result := ControlAtPos(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_ControlAtPos_5(const PSA1: Types.TPoint; PSA2: TControlAtPosFlags): TControl;
+begin
+  Result := ControlAtPos(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_DoAdjustClientRectChange_1(const PSA1: Boolean);
+begin
+  DoAdjustClientRectChange(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_InvalidateClientRectCache_1(PSA1: Boolean);
+begin
+  InvalidateClientRectCache(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_ClientRectNeedsInterfaceUpdate_1: Boolean;
+begin
+  Result := ClientRectNeedsInterfaceUpdate;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_ReAlign_2;
+begin
+  ReAlign;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_ScrollBy_WS_1(PSA1: Integer; PSA2: Integer);
+begin
+  ScrollBy_WS(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_FixDesignFontsPPIWithChildren_1(const PSA1: Integer);
+begin
+  FixDesignFontsPPIWithChildren(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_CanSetFocus_1: Boolean;
+begin
+  Result := CanSetFocus;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_GetControlIndex_1(PSA1: TControl): Integer;
+begin
+  Result := GetControlIndex(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_SetControlIndex_1(PSA1: TControl; PSA2: Integer);
+begin
+  SetControlIndex(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_PerformTab_1(PSA1: Boolean): Boolean;
+begin
+  Result := PerformTab(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_SelectNext_1(PSA1: TWinControl; PSA2: Boolean; PSA3: Boolean);
+begin
+  SelectNext(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_NotifyControls_1(PSA1: Word);
+begin
+  NotifyControls(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_AddControl_1;
+begin
+  AddControl;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_InsertControl_2(PSA1: TControl; PSA2: Integer);
+begin
+  InsertControl(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_GetEnumeratorControls_1: TWinControlEnumerator;
+begin
+  Result := GetEnumeratorControls;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_GetEnumeratorControlsReverse_1: TWinControlEnumerator;
+begin
+  Result := GetEnumeratorControlsReverse;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_GetDockCaption_1(PSA1: TControl): string;
+begin
+  Result := GetDockCaption(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_UpdateDockCaption_1(PSA1: TControl);
+begin
+  UpdateDockCaption(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_GetTabOrderList_2(PSA1: TFPList);
+begin
+  GetTabOrderList(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_BrushCreated_1: Boolean;
+begin
+  Result := BrushCreated;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_EraseBackground_1(PSA1: HDC);
+begin
+  EraseBackground(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TWinControl_PS.PS_IntfGetDropFilesTarget_1: TWinControl;
+begin
+  Result := IntfGetDropFilesTarget;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_SetShape_1(PSA1: TBitmap);
+begin
+  SetShape(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_SetShape_2(PSA1: TRegion);
+begin
+  SetShape(PSA1);
+end;
+{$ENDIF}
 
 procedure TWinControl_PS.PS_DockClientCount_R(var T: Integer);
 begin
@@ -4562,10 +7253,12 @@ begin
   DoubleBuffered := T;
 end;
 
+{$IFNDEF FPC}
 procedure TWinControl_PS.PS_AlignDisabled_R(var T: Boolean);
 begin
   T := AlignDisabled;
 end;
+{$ENDIF}
 
 procedure TWinControl_PS.PS_VisibleDockClientCount_R(var T: Integer);
 begin
@@ -4587,10 +7280,12 @@ begin
   T := ControlCount;
 end;
 
+{$IFNDEF FPC}
 procedure TWinControl_PS.PS_Handle_R(var T: HWND);
 begin
   T := Handle;
 end;
+{$ENDIF}
 
 procedure TWinControl_PS.PS_ParentWindow_R(var T: HWND);
 begin
@@ -4641,21 +7336,21 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TWinControl_PS.PS_MouseInClient_R(var T: Boolean);
 begin
   T := MouseInClient;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TWinControl_PS.PS_Padding_R(var T: TPadding);
 begin
   T := Padding;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TWinControl_PS.PS_Padding_W(const T: TPadding);
 begin
   Padding := T;
@@ -4690,62 +7385,319 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TWinControl_PS.PS_PixelsPerInch_R(var T: Integer);
 begin
   T := PixelsPerInch;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TWinControl_PS.PS_PixelsPerInch_W(const T: Integer);
 begin
   PixelsPerInch := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TWinControl_PS.PS_IsDrawingLocked_R(var T: Boolean);
 begin
   T := IsDrawingLocked;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 35))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 procedure TWinControl_PS.PS_RedrawDisabled_R(var T: Boolean);
 begin
   T := RedrawDisabled;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TWinControl_PS.PS_DoubleBufferedMode_R(var T: TDoubleBufferedMode);
 begin
   T := DoubleBufferedMode;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TWinControl_PS.PS_DoubleBufferedMode_W(const T: TDoubleBufferedMode);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DoubleBufferedMode := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TWinControl_PS.PS_OnEnumerateControl_R(var T: TEnumerateControlEvent);
 begin
   T := OnEnumerateControl;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TWinControl_PS.PS_OnEnumerateControl_W(const T: TEnumerateControlEvent);
 begin
   OnEnumerateControl := T;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_BorderWidth_R(var T: TBorderWidth);
+begin
+  T := BorderWidth;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_BorderWidth_W(const T: TBorderWidth);
+begin
+  BorderWidth := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_BoundsLockCount_R(var T: Integer);
+begin
+  T := BoundsLockCount;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_CachedClientHeight_R(var T: Integer);
+begin
+  T := CachedClientHeight;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_CachedClientWidth_R(var T: Integer);
+begin
+  T := CachedClientWidth;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_ChildSizing_R(var T: TControlChildSizing);
+begin
+  T := ChildSizing;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_ChildSizing_W(const T: TControlChildSizing);
+begin
+  ChildSizing := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_DefWndProc_R(var T: Pointer);
+begin
+  T := DefWndProc;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_DefWndProc_W(const T: Pointer);
+begin
+  DefWndProc := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_DockManager_R(var T: TDockManager);
+begin
+  T := DockManager;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_DockManager_W(const T: TDockManager);
+begin
+  DockManager := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_Handle_R(var T: HWND);
+begin
+  T := Handle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_Handle_W(const T: HWND);
+begin
+  Handle := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_IsFlipped_R(var T: Boolean);
+begin
+  T := IsFlipped;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_IsResizing_R(var T: Boolean);
+begin
+  T := IsResizing;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnAlignInsertBefore_R(var T: TAlignInsertBeforeEvent);
+begin
+  T := OnAlignInsertBefore;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnAlignInsertBefore_W(const T: TAlignInsertBeforeEvent);
+begin
+  OnAlignInsertBefore := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnAlignPosition_R(var T: TAlignPositionEvent);
+begin
+  T := OnAlignPosition;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnAlignPosition_W(const T: TAlignPositionEvent);
+begin
+  OnAlignPosition := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnDockDrop_R(var T: TDockDropEvent);
+begin
+  T := OnDockDrop;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnDockDrop_W(const T: TDockDropEvent);
+begin
+  OnDockDrop := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnDockOver_R(var T: TDockOverEvent);
+begin
+  T := OnDockOver;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnDockOver_W(const T: TDockOverEvent);
+begin
+  OnDockOver := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnEnter_R(var T: TNotifyEvent);
+begin
+  T := OnEnter;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnEnter_W(const T: TNotifyEvent);
+begin
+  OnEnter := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnExit_R(var T: TNotifyEvent);
+begin
+  T := OnExit;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnExit_W(const T: TNotifyEvent);
+begin
+  OnExit := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnKeyDown_R(var T: TKeyEvent);
+begin
+  T := OnKeyDown;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnKeyDown_W(const T: TKeyEvent);
+begin
+  OnKeyDown := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnKeyPress_R(var T: TKeyPressEvent);
+begin
+  T := OnKeyPress;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnKeyPress_W(const T: TKeyPressEvent);
+begin
+  OnKeyPress := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnKeyUp_R(var T: TKeyEvent);
+begin
+  T := OnKeyUp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnKeyUp_W(const T: TKeyEvent);
+begin
+  OnKeyUp := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnUnDock_R(var T: TUnDockEvent);
+begin
+  T := OnUnDock;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_OnUnDock_W(const T: TUnDockEvent);
+begin
+  OnUnDock := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_DesignerDeleting_W(const T: Boolean);
+begin
+  DesignerDeleting := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TWinControl_PS.PS_IsSpecialSubControl_R(var T: Boolean);
+begin
+  T := IsSpecialSubControl;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -4770,9 +7722,31 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+procedure TGraphicControl_PS.PS_Canvas_R(var T: TCanvas);
+begin
+  T := Canvas;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TDockTree_PS.PS_AdjustDockRect_1(PSA1: TControl; var PSA2: Types.TRect);
+begin
+  AdjustDockRect(PSA1, PSA2);
+end;
+
 procedure TDockTree_PS.PS_DumpLayout_1(PSA1: string);
 begin
   DumpLayout(PSA1);
+end;
+
+procedure TDockTree_PS.PS_DockSite_R(var T: TWinControl);
+begin
+  T := DockSite;
+end;
+
+procedure TDockTree_PS.PS_DockSite_W(const T: TWinControl);
+begin
+  DockSite := T;
 end;
 
 procedure TDockTree_PS.PS_RootZone_R(var T: TDockZone);
@@ -4790,6 +7764,127 @@ end;
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 {$IFEND}
+
+{$IFDEF FPC}
+procedure TLazAccessibleObjectEnumerator_PS.PS_Current_R(var T: TLazAccessibleObject);
+begin
+  T := Current;
+end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IFEND}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+function TDragImageList_PS.PS_BeginDrag_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+begin
+  Result := BeginDrag(PSA1, PSA2, PSA3);
+end;
+
+function TDragImageList_PS.PS_DragLock_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+begin
+  Result := DragLock(PSA1, PSA2, PSA3);
+end;
+
+function TDragImageList_PS.PS_DragMove_1(PSA1: Integer; PSA2: Integer): Boolean;
+begin
+  Result := DragMove(PSA1, PSA2);
+end;
+
+procedure TDragImageList_PS.PS_DragUnlock_1;
+begin
+  DragUnlock;
+end;
+
+function TDragImageList_PS.PS_EndDrag_1: Boolean;
+begin
+  Result := EndDrag;
+end;
+
+{$IFNDEF FPC}
+function TDragImageList_PS.PS_GetHotSpot_1: Windows.TPoint;
+begin
+  Result := GetHotSpot;
+end;
+{$ENDIF}
+
+procedure TDragImageList_PS.PS_HideDragImage_1;
+begin
+  HideDragImage;
+end;
+
+function TDragImageList_PS.PS_SetDragImage_1(PSA1: Integer; PSA2: Integer; PSA3: Integer): Boolean;
+begin
+  Result := SetDragImage(PSA1, PSA2, PSA3);
+end;
+
+procedure TDragImageList_PS.PS_ShowDragImage_1;
+begin
+  ShowDragImage;
+end;
+
+procedure TDragImageList_PS.PS_DragCursor_R(var T: Controls.TCursor);
+begin
+  T := DragCursor;
+end;
+
+procedure TDragImageList_PS.PS_DragCursor_W(const T: Controls.TCursor);
+begin
+  DragCursor := T;
+end;
+
+procedure TDragImageList_PS.PS_Dragging_R(var T: Boolean);
+begin
+  T := Dragging;
+end;
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TDragImageList_PS.PS_DragHotspot_R(var T: Types.TPoint);
+begin
+  T := DragHotspot;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure TDragImageList_PS.PS_DragHotspot_W(const T: Types.TPoint);
+begin
+  DragHotspot := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+procedure TDragImageList_PS.PS_ColorDepth_R(var T: TColorDepth);
+begin
+  T := ColorDepth;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+procedure TDragImageList_PS.PS_ColorDepth_W(const T: TColorDepth);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ColorDepth := T;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure TDragImageList_PS.PS_DraggingResolution_R(var T: TDragImageListResolution);
+begin
+  T := DraggingResolution;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TDragImageList_PS.PS_Resolution_R(var T: TDragImageListResolution; const PSA1: Integer);
+begin
+  T := Resolution[PSA1];
+end;
+{$ENDIF}
 
 {$IFNDEF FPC}
 procedure TDragDockObject_PS.PS_Brush_R(var T: TBrush);
@@ -4896,13 +7991,66 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+procedure TDragDockObject_PS.PS_DropOnControl_R(var T: TControl);
+begin
+  T := DropOnControl;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TDragDockObject_PS.PS_DropOnControl_W(const T: TControl);
+begin
+  DropOnControl := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
 procedure TDragDockObject_PS.PS_IncreaseDockArea_R(var T: Boolean);
 begin
   T := IncreaseDockArea;
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TCustomControl_PS.PS_Canvas_R(var T: TCanvas);
+begin
+  T := Canvas;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomControl_PS.PS_Canvas_W(const T: TCanvas);
+begin
+  Canvas := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomControl_PS.PS_BorderStyle_R(var T: TBorderStyle);
+begin
+  T := BorderStyle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomControl_PS.PS_BorderStyle_W(const T: TBorderStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BorderStyle := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomControl_PS.PS_OnPaint_R(var T: TNotifyEvent);
+begin
+  T := OnPaint;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomControl_PS.PS_OnPaint_W(const T: TNotifyEvent);
+begin
+  OnPaint := T;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -4956,6 +8104,97 @@ end;
 procedure TCustomListControl_PS.PS_ItemIndex_W(const T: Integer);
 begin
   ItemIndex := T;
+end;
+
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TCustomControlAction_PS.PS_DropdownMenu_R(var T: TPopupMenu);
+begin
+  T := DropdownMenu;
+end;
+
+procedure TCustomControlAction_PS.PS_DropdownMenu_W(const T: TPopupMenu);
+begin
+  DropdownMenu := T;
+end;
+
+procedure TCustomControlAction_PS.PS_EnableDropdown_R(var T: Boolean);
+begin
+  T := EnableDropdown;
+end;
+
+procedure TCustomControlAction_PS.PS_EnableDropdown_W(const T: Boolean);
+begin
+  EnableDropdown := T;
+end;
+
+procedure TCustomControlAction_PS.PS_PopupMenu_R(var T: TPopupMenu);
+begin
+  T := PopupMenu;
+end;
+
+procedure TCustomControlAction_PS.PS_PopupMenu_W(const T: TPopupMenu);
+begin
+  PopupMenu := T;
+end;
+
+{$IFEND}
+
+{$IFDEF FPC}
+function TDragImageListResolution_PS.PS_GetHotSpot_1: Types.TPoint;
+begin
+  Result := GetHotSpot;
+end;
+
+function TDragImageListResolution_PS.PS_BeginDrag_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+begin
+  Result := BeginDrag(PSA1, PSA2, PSA3);
+end;
+
+function TDragImageListResolution_PS.PS_DragLock_1(PSA1: HWND; PSA2: Integer; PSA3: Integer): Boolean;
+begin
+  Result := DragLock(PSA1, PSA2, PSA3);
+end;
+
+function TDragImageListResolution_PS.PS_DragMove_1(PSA1: Integer; PSA2: Integer): Boolean;
+begin
+  Result := DragMove(PSA1, PSA2);
+end;
+
+procedure TDragImageListResolution_PS.PS_DragUnlock_1;
+begin
+  DragUnlock;
+end;
+
+function TDragImageListResolution_PS.PS_EndDrag_1: Boolean;
+begin
+  Result := EndDrag;
+end;
+
+procedure TDragImageListResolution_PS.PS_HideDragImage_1;
+begin
+  HideDragImage;
+end;
+
+procedure TDragImageListResolution_PS.PS_ShowDragImage_1;
+begin
+  ShowDragImage;
+end;
+
+procedure TDragImageListResolution_PS.PS_DragHotspot_R(var T: Types.TPoint);
+begin
+  T := DragHotspot;
+end;
+
+procedure TDragImageListResolution_PS.PS_DragHotspot_W(const T: Types.TPoint);
+begin
+  DragHotspot := T;
+end;
+
+procedure TDragImageListResolution_PS.PS_Dragging_R(var T: Boolean);
+begin
+  T := Dragging;
 end;
 
 {$ENDIF}
@@ -5048,6 +8287,162 @@ end;
 
 {$ENDIF}
 
+procedure TImageList_PS.PS_BlendColor_R(var T: Graphics.TColor);
+begin
+  T := BlendColor;
+end;
+
+procedure TImageList_PS.PS_BlendColor_W(const T: Graphics.TColor);
+begin
+  BlendColor := T;
+end;
+
+procedure TImageList_PS.PS_BkColor_R(var T: Graphics.TColor);
+begin
+  T := BkColor;
+end;
+
+procedure TImageList_PS.PS_BkColor_W(const T: Graphics.TColor);
+begin
+  BkColor := T;
+end;
+
+procedure TImageList_PS.PS_AllocBy_R(var T: Integer);
+begin
+  T := AllocBy;
+end;
+
+procedure TImageList_PS.PS_AllocBy_W(const T: Integer);
+begin
+  AllocBy := T;
+end;
+
+procedure TImageList_PS.PS_DrawingStyle_R(var T: TDrawingStyle);
+begin
+  T := DrawingStyle;
+end;
+
+procedure TImageList_PS.PS_DrawingStyle_W(const T: TDrawingStyle);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DrawingStyle := T;
+end;
+
+procedure TImageList_PS.PS_Height_R(var T: Integer);
+begin
+  T := Height;
+end;
+
+procedure TImageList_PS.PS_Height_W(const T: Integer);
+begin
+  Height := T;
+end;
+
+procedure TImageList_PS.PS_ImageType_R(var T: TImageType);
+begin
+  T := ImageType;
+end;
+
+procedure TImageList_PS.PS_ImageType_W(const T: TImageType);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ImageType := T;
+end;
+
+procedure TImageList_PS.PS_Masked_R(var T: Boolean);
+begin
+  T := Masked;
+end;
+
+procedure TImageList_PS.PS_Masked_W(const T: Boolean);
+begin
+  Masked := T;
+end;
+
+procedure TImageList_PS.PS_OnChange_R(var T: TNotifyEvent);
+begin
+  T := OnChange;
+end;
+
+procedure TImageList_PS.PS_OnChange_W(const T: TNotifyEvent);
+begin
+  OnChange := T;
+end;
+
+procedure TImageList_PS.PS_ShareImages_R(var T: Boolean);
+begin
+  T := ShareImages;
+end;
+
+procedure TImageList_PS.PS_ShareImages_W(const T: Boolean);
+begin
+  ShareImages := T;
+end;
+
+procedure TImageList_PS.PS_Width_R(var T: Integer);
+begin
+  T := Width;
+end;
+
+procedure TImageList_PS.PS_Width_W(const T: Integer);
+begin
+  Width := T;
+end;
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 33)))}
+procedure TImageList_PS.PS_ColorDepth_R(var T: TColorDepth);
+begin
+  T := ColorDepth;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 33)))}
+procedure TImageList_PS.PS_ColorDepth_W(const T: TColorDepth);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); ColorDepth := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TImageList_PS.PS_GrayscaleFactor_R(var T: Byte);
+begin
+  T := GrayscaleFactor;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TImageList_PS.PS_GrayscaleFactor_W(const T: Byte);
+begin
+  GrayscaleFactor := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 36))}
+procedure TImageList_PS.PS_Scaled_R(var T: Boolean);
+begin
+  T := Scaled;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 36))}
+procedure TImageList_PS.PS_Scaled_W(const T: Boolean);
+begin
+  Scaled := T;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure TImageList_PS.PS_OnGetWidthForPPI_R(var T: TCustomImageListGetWidthForPPI);
+begin
+  T := OnGetWidthForPPI;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TImageList_PS.PS_OnGetWidthForPPI_W(const T: TCustomImageListGetWidthForPPI);
+begin
+  OnGetWidthForPPI := T;
+end;
+{$ENDIF}
+
 {$IFNDEF FPC}
 procedure TCustomMultiSelectListControl_PS.PS_MultiSelect_R(var T: Boolean);
 begin
@@ -5065,6 +8460,203 @@ begin
 end;
 
 {$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure TControlAction_PS.PS_AutoCheck_R(var T: Boolean);
+begin
+  T := AutoCheck;
+end;
+
+procedure TControlAction_PS.PS_AutoCheck_W(const T: Boolean);
+begin
+  AutoCheck := T;
+end;
+
+procedure TControlAction_PS.PS_Caption_R(var T: string);
+begin
+  T := Caption;
+end;
+
+procedure TControlAction_PS.PS_Caption_W(const T: string);
+begin
+  Caption := T;
+end;
+
+procedure TControlAction_PS.PS_Checked_R(var T: Boolean);
+begin
+  T := Checked;
+end;
+
+procedure TControlAction_PS.PS_Checked_W(const T: Boolean);
+begin
+  Checked := T;
+end;
+
+procedure TControlAction_PS.PS_Enabled_R(var T: Boolean);
+begin
+  T := Enabled;
+end;
+
+procedure TControlAction_PS.PS_Enabled_W(const T: Boolean);
+begin
+  Enabled := T;
+end;
+
+procedure TControlAction_PS.PS_GroupIndex_R(var T: Integer);
+begin
+  T := GroupIndex;
+end;
+
+procedure TControlAction_PS.PS_GroupIndex_W(const T: Integer);
+begin
+  GroupIndex := T;
+end;
+
+procedure TControlAction_PS.PS_HelpContext_R(var T: THelpContext);
+begin
+  T := HelpContext;
+end;
+
+procedure TControlAction_PS.PS_HelpContext_W(const T: THelpContext);
+begin
+  HelpContext := T;
+end;
+
+procedure TControlAction_PS.PS_HelpKeyword_R(var T: string);
+begin
+  T := HelpKeyword;
+end;
+
+procedure TControlAction_PS.PS_HelpKeyword_W(const T: string);
+begin
+  HelpKeyword := T;
+end;
+
+procedure TControlAction_PS.PS_HelpType_R(var T: THelpType);
+begin
+  T := HelpType;
+end;
+
+procedure TControlAction_PS.PS_HelpType_W(const T: THelpType);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); HelpType := T;
+end;
+
+procedure TControlAction_PS.PS_Hint_R(var T: string);
+begin
+  T := Hint;
+end;
+
+procedure TControlAction_PS.PS_Hint_W(const T: string);
+begin
+  Hint := T;
+end;
+
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TControlAction_PS.PS_ImageIndex_R(var T: TImageIndex);
+begin
+  T := ImageIndex;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TControlAction_PS.PS_ImageIndex_W(const T: TImageIndex);
+begin
+  ImageIndex := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TControlAction_PS.PS_ShortCut_R(var T: TShortCut);
+begin
+  T := ShortCut;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TControlAction_PS.PS_ShortCut_W(const T: TShortCut);
+begin
+  ShortCut := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TControlAction_PS.PS_SecondaryShortCuts_R(var T: TShortCutList);
+begin
+  T := SecondaryShortCuts;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TControlAction_PS.PS_SecondaryShortCuts_W(const T: TShortCutList);
+begin
+  SecondaryShortCuts := T;
+end;
+{$IFEND}
+
+procedure TControlAction_PS.PS_Visible_R(var T: Boolean);
+begin
+  T := Visible;
+end;
+
+procedure TControlAction_PS.PS_Visible_W(const T: Boolean);
+begin
+  Visible := T;
+end;
+
+procedure TControlAction_PS.PS_OnHint_R(var T: THintEvent);
+begin
+  T := OnHint;
+end;
+
+procedure TControlAction_PS.PS_OnHint_W(const T: THintEvent);
+begin
+  OnHint := T;
+end;
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TControlAction_PS.PS_ImageIndex_R(var T: System.UITypes.TImageIndex);
+begin
+  T := ImageIndex;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TControlAction_PS.PS_ImageIndex_W(const T: System.UITypes.TImageIndex);
+begin
+  ImageIndex := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TControlAction_PS.PS_ShortCut_R(var T: System.Classes.TShortCut);
+begin
+  T := ShortCut;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TControlAction_PS.PS_ShortCut_W(const T: System.Classes.TShortCut);
+begin
+  ShortCut := T;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TControlAction_PS.PS_SecondaryShortCuts_R(var T: TCustomShortCutList);
+begin
+  T := SecondaryShortCuts;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TControlAction_PS.PS_SecondaryShortCuts_W(const T: TCustomShortCutList);
+begin
+  SecondaryShortCuts := T;
+end;
+{$IFEND}
+
+{$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TCustomTransparentControl_PS.PS_InterceptMouse_R(var T: Boolean);
@@ -5085,7 +8677,7 @@ begin
   Result := GetIsPanning;
 end;
 
-function TCustomPanningWindow_PS.PS_StartPanning_1(PSA1: System.THandle; PSA2: TControl): Boolean;
+function TCustomPanningWindow_PS.PS_StartPanning_1(PSA1: Windows.THandle; PSA2: TControl): Boolean;
 begin
   Result := StartPanning(PSA1, PSA2);
 end;
@@ -5150,11 +8742,11 @@ end;
 
 {$IFEND}
 
-{ TDragObject declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TDragObject(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TDragObject: none of its constructors takes what a script can pass');
-end;
+{$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
 
 procedure RIRegisterTDragObject(Cl: TPSRuntimeClassImporter);
 begin
@@ -5171,6 +8763,12 @@ begin
     RegisterMethod(@TDragObject_PS.PS_Instance_1, 'INSTANCE');
     {$ENDIF}
     RegisterMethod(@TDragObject_PS.PS_ShowDragImage_1, 'SHOWDRAGIMAGE');
+    {$IFDEF FPC}
+    RegisterConstructor(@TDragObject_PS.PS_Create_1, 'CREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterConstructor(@TDragObject_PS.PS_AutoCreate_1, 'AUTOCREATE');
+    {$ENDIF}
     {$IFNDEF FPC}
     RegisterPropertyHelper(@TDragObject_PS.PS_Cancelling_R, @TDragObject_PS.PS_Cancelling_W, 'CANCELLING');
     {$ENDIF}
@@ -5205,125 +8803,171 @@ begin
     RegisterPropertyHelper(@TDragObject_PS.PS_AutoFree_R, nil, 'AUTOFREE');
     {$ENDIF}
     {$IFDEF FPC}
-    RegisterConstructor(@PS_Refuse_TDragObject, 'CREATE');
+    RegisterPropertyHelper(@TDragObject_PS.PS_Control_R, @TDragObject_PS.PS_Control_W, 'CONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TDragObject_PS.PS_DragTarget_R, @TDragObject_PS.PS_DragTarget_W, 'DRAGTARGET');
     {$ENDIF}
   end;
 end;
 
-{$IFNDEF FPC}
 procedure TControlRuntime2(R: TPSRuntimeClass);
 begin
   with R do
   begin
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterPropertyHelper(@TControl_PS.PS_StyleName_R, @TControl_PS.PS_StyleName_W, 'STYLENAME');
-    {$IFEND}
-  end;
-end;
-
-procedure RIRegisterTControl(Cl: TPSRuntimeClassImporter);
-begin
-  with Cl.Add(TControl) do
-  begin
-    RegisterMethod(@TControl_PS.PS_BeginDrag_1, 'BEGINDRAG');
-    RegisterMethod(@TControl_PS.PS_BringToFront_1, 'BRINGTOFRONT');
-    RegisterMethod(@TControl_PS.PS_ClientToScreen_1, 'CLIENTTOSCREEN');
-    RegisterMethod(@TControl_PS.PS_ClientToParent_1, 'CLIENTTOPARENT');
-    RegisterMethod(@TControl_PS.PS_Dock_1, 'DOCK');
-    RegisterMethod(@TControl_PS.PS_Dragging_1, 'DRAGGING');
-    RegisterMethod(@TControl_PS.PS_DragDrop_1, 'DRAGDROP');
-    RegisterMethod(@TControl_PS.PS_DrawTextBiDiModeFlags_1, 'DRAWTEXTBIDIMODEFLAGS');
-    RegisterMethod(@TControl_PS.PS_DrawTextBiDiModeFlagsReadingOnly_1, 'DRAWTEXTBIDIMODEFLAGSREADINGONLY');
-    RegisterMethod(@TControl_PS.PS_EndDrag_1, 'ENDDRAG');
-    RegisterMethod(@TControl_PS.PS_GetControlsAlignment_1, 'GETCONTROLSALIGNMENT');
-    RegisterMethod(@TControl_PS.PS_GetTextBuf_1, 'GETTEXTBUF');
-    RegisterMethod(@TControl_PS.PS_GetTextLen_1, 'GETTEXTLEN');
-    RegisterMethod(@TControl_PS.PS_Hide_1, 'HIDE');
-    RegisterMethod(@TControl_PS.PS_InitiateAction_1, 'INITIATEACTION');
-    RegisterMethod(@TControl_PS.PS_Invalidate_1, 'INVALIDATE');
-    RegisterMethod(@TControl_PS.PS_MouseWheelHandler_1, 'MOUSEWHEELHANDLER');
-    RegisterMethod(@TControl_PS.PS_IsRightToLeft_1, 'ISRIGHTTOLEFT');
-    RegisterMethod(@TControl_PS.PS_ManualDock_1, 'MANUALDOCK');
-    RegisterMethod(@TControl_PS.PS_ManualFloat_1, 'MANUALFLOAT');
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
-    RegisterMethod(@TControl_PS.PS_Perform_1, 'PERFORM');
-    {$IFEND}
-    RegisterMethod(@TControl_PS.PS_Refresh_1, 'REFRESH');
-    RegisterMethod(@TControl_PS.PS_Repaint_1, 'REPAINT');
-    RegisterMethod(@TControl_PS.PS_ReplaceDockedControl_1, 'REPLACEDOCKEDCONTROL');
-    RegisterMethod(@TControl_PS.PS_ScreenToClient_1, 'SCREENTOCLIENT');
-    RegisterMethod(@TControl_PS.PS_ParentToClient_1, 'PARENTTOCLIENT');
-    RegisterMethod(@TControl_PS.PS_SendToBack_1, 'SENDTOBACK');
-    RegisterMethod(@TControl_PS.PS_SetBounds_1, 'SETBOUNDS');
-    RegisterMethod(@TControl_PS.PS_SetTextBuf_1, 'SETTEXTBUF');
-    RegisterMethod(@TControl_PS.PS_Show_1, 'SHOW');
-    RegisterMethod(@TControl_PS.PS_Update_1, 'UPDATE');
-    RegisterMethod(@TControl_PS.PS_UseRightToLeftAlignment_1, 'USERIGHTTOLEFTALIGNMENT');
-    RegisterMethod(@TControl_PS.PS_UseRightToLeftReading_1, 'USERIGHTTOLEFTREADING');
-    RegisterMethod(@TControl_PS.PS_UseRightToLeftScrollBar_1, 'USERIGHTTOLEFTSCROLLBAR');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TControl_PS.PS_Perform_2, 'PERFORM$2');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TControl_PS.PS_SetDesignVisible_1, 'SETDESIGNVISIBLE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TControl_PS.PS_SetParentComponent_1, 'SETPARENTCOMPONENT');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TControl_PS.PS_Perform_3, 'PERFORM$3');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TControl_PS.PS_Perform_4, 'PERFORM$4');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 31))}
-    RegisterMethod(@TControl_PS.PS_ScaleForPPI_1, 'SCALEFORPPI');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 33))}
-    RegisterMethod(@TControl_PS.PS_GetSystemMetrics_1, 'GETSYSTEMMETRICS');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_IsCustomStyleActive_1, 'ISCUSTOMSTYLEACTIVE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_IsLightStyleColor_1, 'ISLIGHTSTYLECOLOR');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ClientToScreen_2, 'CLIENTTOSCREEN$2');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ScreenToClient_2, 'SCREENTOCLIENT$2');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_GetStyleName_1, 'GETSTYLENAME');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ScaleValue_1, 'SCALEVALUE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ScaleValue_2, 'SCALEVALUE$2');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ScaleValue_3, 'SCALEVALUE$3');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ScaleValue_4, 'SCALEVALUE$4');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ScaleValue_5, 'SCALEVALUE$5');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterMethod(@TControl_PS.PS_ScaleRectSize_1, 'SCALERECTSIZE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
-    RegisterMethod(@TControl_PS.PS_CheckNonMainThreadUsage_1, 'CHECKNONMAINTHREADUSAGE');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterMethod(@TControl_PS.PS_GetInternalStyleElements_1, 'GETINTERNALSTYLEELEMENTS');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
-    RegisterMethod(@TControl_PS.PS_CanUseDwmBufferedPaint_1, 'CANUSEDWMBUFFEREDPAINT');
-    {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_EnableAutoSizing_1, 'ENABLEAUTOSIZING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_UpdateBaseBounds_1, 'UPDATEBASEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_WriteLayoutDebugReport_1, 'WRITELAYOUTDEBUGREPORT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AutoAdjustLayout_1, 'AUTOADJUSTLAYOUT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ShouldAutoAdjust_1, 'SHOULDAUTOADJUST');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_FixDesignFontsPPI_1, 'FIXDESIGNFONTSPPI');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleFontsPPI_1, 'SCALEFONTSPPI');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_EditingDone_1, 'EDITINGDONE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ExecuteDefaultAction_1, 'EXECUTEDEFAULTACTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ExecuteCancelAction_1, 'EXECUTECANCELACTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_IsParentOf_1, 'ISPARENTOF');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetTopParent_1, 'GETTOPPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_FindSubComponent_1, 'FINDSUBCOMPONENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_IsVisible_1, 'ISVISIBLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_IsControlVisible_1, 'ISCONTROLVISIBLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_IsEnabled_1, 'ISENABLED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_IsParentColor_1, 'ISPARENTCOLOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_IsParentFont_1, 'ISPARENTFONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_FormIsUpdating_1, 'FORMISUPDATING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_IsProcessingPaintMsg_1, 'ISPROCESSINGPAINTMSG');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_CheckNewParent_1, 'CHECKNEWPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_SetTempCursor_1, 'SETTEMPCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_UpdateRolesForForm_1, 'UPDATEROLESFORFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ActiveDefaultControlChanged_1, 'ACTIVEDEFAULTCONTROLCHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScreenToControl_1, 'SCREENTOCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ControlToScreen_1, 'CONTROLTOSCREEN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetChildrenRect_1, 'GETCHILDRENRECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_HandleObjectShouldBeVisible_1, 'HANDLEOBJECTSHOULDBEVISIBLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ParentDestroyingHandle_1, 'PARENTDESTROYINGHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ParentHandlesAllocated_1, 'PARENTHANDLESALLOCATED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ShowHelp_1, 'SHOWHELP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_HasHelp_1, 'HASHELP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveAllHandlersOfObject_1, 'REMOVEALLHANDLERSOFOBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnResize_1, 'ADDHANDLERONRESIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnResize_1, 'REMOVEHANDLERONRESIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnChangeBounds_1, 'ADDHANDLERONCHANGEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnChangeBounds_1, 'REMOVEHANDLERONCHANGEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnVisibleChanging_1, 'ADDHANDLERONVISIBLECHANGING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnVisibleChanging_1, 'REMOVEHANDLERONVISIBLECHANGING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnVisibleChanged_1, 'ADDHANDLERONVISIBLECHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnVisibleChanged_1, 'REMOVEHANDLERONVISIBLECHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnEnabledChanging_1, 'ADDHANDLERONENABLEDCHANGING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnEnabledChanging_1, 'REMOVEHANDLERONENABLEDCHANGING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnEnabledChanged_1, 'ADDHANDLERONENABLEDCHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnEnabledChanged_1, 'REMOVEHANDLERONENABLEDCHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnKeyDown_1, 'ADDHANDLERONKEYDOWN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnKeyDown_1, 'REMOVEHANDLERONKEYDOWN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnBeforeDestruction_1, 'ADDHANDLERONBEFOREDESTRUCTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnBeforeDestruction_1, 'REMOVEHANDLERONBEFOREDESTRUCTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AddHandlerOnMouseWheel_1, 'ADDHANDLERONMOUSEWHEEL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_RemoveHandlerOnMouseWheel_1, 'REMOVEHANDLERONMOUSEWHEEL');
+    {$ENDIF}
     RegisterPropertyHelper(@TControl_PS.PS_Enabled_R, @TControl_PS.PS_Enabled_W, 'ENABLED');
     RegisterPropertyHelper(@TControl_PS.PS_Action_R, @TControl_PS.PS_Action_W, 'ACTION');
     RegisterPropertyHelper(@TControl_PS.PS_Align_R, @TControl_PS.PS_Align_W, 'ALIGN');
@@ -5347,82 +8991,462 @@ begin
     RegisterPropertyHelper(@TControl_PS.PS_UndockHeight_R, @TControl_PS.PS_UndockHeight_W, 'UNDOCKHEIGHT');
     RegisterPropertyHelper(@TControl_PS.PS_UndockWidth_R, @TControl_PS.PS_UndockWidth_W, 'UNDOCKWIDTH');
     RegisterPropertyHelper(@TControl_PS.PS_Visible_R, @TControl_PS.PS_Visible_W, 'VISIBLE');
+    {$IF not defined(FPC) or (defined(LINUX))}
     RegisterEventPropertyHelper(@TControl_PS.PS_WindowProc_R, @TControl_PS.PS_WindowProc_W, 'WINDOWPROC');
+    {$IFEND}
     RegisterPropertyHelper(@TControl_PS.PS_Left_R, @TControl_PS.PS_Left_W, 'LEFT');
     RegisterPropertyHelper(@TControl_PS.PS_Top_R, @TControl_PS.PS_Top_W, 'TOP');
     RegisterPropertyHelper(@TControl_PS.PS_Width_R, @TControl_PS.PS_Width_W, 'WIDTH');
     RegisterPropertyHelper(@TControl_PS.PS_Height_R, @TControl_PS.PS_Height_W, 'HEIGHT');
     RegisterPropertyHelper(@TControl_PS.PS_Cursor_R, @TControl_PS.PS_Cursor_W, 'CURSOR');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TControl_PS.PS_Hint_R, @TControl_PS.PS_Hint_W, 'HINT');
+    {$ENDIF}
     RegisterPropertyHelper(@TControl_PS.PS_HelpType_R, @TControl_PS.PS_HelpType_W, 'HELPTYPE');
     RegisterPropertyHelper(@TControl_PS.PS_HelpKeyword_R, @TControl_PS.PS_HelpKeyword_W, 'HELPKEYWORD');
     RegisterPropertyHelper(@TControl_PS.PS_HelpContext_R, @TControl_PS.PS_HelpContext_W, 'HELPCONTEXT');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_ExplicitLeft_R, nil, 'EXPLICITLEFT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_ExplicitTop_R, nil, 'EXPLICITTOP');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_ExplicitWidth_R, nil, 'EXPLICITWIDTH');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_ExplicitHeight_R, nil, 'EXPLICITHEIGHT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_AlignWithMargins_R, @TControl_PS.PS_AlignWithMargins_W, 'ALIGNWITHMARGINS');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_Margins_R, @TControl_PS.PS_Margins_W, 'MARGINS');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_CustomHint_R, @TControl_PS.PS_CustomHint_W, 'CUSTOMHINT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TControl_PS.PS_ParentCustomHint_R, @TControl_PS.PS_ParentCustomHint_W, 'PARENTCUSTOMHINT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterPropertyHelper(@TControl_PS.PS_Touch_R, @TControl_PS.PS_Touch_W, 'TOUCH');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterPropertyHelper(@TControl_PS.PS_StyleElements_R, @TControl_PS.PS_StyleElements_W, 'STYLEELEMENTS');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 33))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
     RegisterPropertyHelper(@TControl_PS.PS_CurrentPPI_R, nil, 'CURRENTPPI');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 33))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
     RegisterPropertyHelper(@TControl_PS.PS_ScaleFactor_R, nil, 'SCALEFACTOR');
     {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterPropertyHelper(@TControl_PS.PS_StyleName_R, @TControl_PS.PS_StyleName_W, 'STYLENAME');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AnchoredControls_R, nil, 'ANCHOREDCONTROLS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_BaseBounds_R, nil, 'BASEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_ReadBounds_R, nil, 'READBOUNDS');
+    {$ENDIF}
+  end;
+end;
+
+procedure TControlRuntime3(R: TPSRuntimeClass);
+begin
+  with R do
+  begin
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_BaseParentClientSize_R, nil, 'BASEPARENTCLIENTSIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AccessibleName_R, @TControl_PS.PS_AccessibleName_W, 'ACCESSIBLENAME');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AccessibleDescription_R, @TControl_PS.PS_AccessibleDescription_W, 'ACCESSIBLEDESCRIPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AccessibleValue_R, @TControl_PS.PS_AccessibleValue_W, 'ACCESSIBLEVALUE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AccessibleRole_R, @TControl_PS.PS_AccessibleRole_W, 'ACCESSIBLEROLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AnchorSide_R, nil, 'ANCHORSIDE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AutoSize_R, @TControl_PS.PS_AutoSize_W, 'AUTOSIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_BorderSpacing_R, @TControl_PS.PS_BorderSpacing_W, 'BORDERSPACING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_BoundsRectForNewParent_R, @TControl_PS.PS_BoundsRectForNewParent_W, 'BOUNDSRECTFORNEWPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_Caption_R, @TControl_PS.PS_Caption_W, 'CAPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_CaptureMouseButtons_R, @TControl_PS.PS_CaptureMouseButtons_W, 'CAPTUREMOUSEBUTTONS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_Color_R, @TControl_PS.PS_Color_W, 'COLOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_ControlOrigin_R, nil, 'CONTROLORIGIN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_Font_R, @TControl_PS.PS_Font_W, 'FONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_IsControl_R, @TControl_PS.PS_IsControl_W, 'ISCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_MouseEntered_R, nil, 'MOUSEENTERED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_MouseInClient_R, nil, 'MOUSEINCLIENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TControl_PS.PS_OnChangeBounds_R, @TControl_PS.PS_OnChangeBounds_W, 'ONCHANGEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TControl_PS.PS_OnClick_R, @TControl_PS.PS_OnClick_W, 'ONCLICK');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TControl_PS.PS_OnResize_R, @TControl_PS.PS_OnResize_W, 'ONRESIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_PopupMenu_R, @TControl_PS.PS_PopupMenu_W, 'POPUPMENU');
+    {$ENDIF}
+    {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+    RegisterEventPropertyHelper(@TControl_PS.PS_WindowProc_R, @TControl_PS.PS_WindowProc_W, 'WINDOWPROC');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_ParentBiDiMode_R, @TControl_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AnchorSideLeft_R, @TControl_PS.PS_AnchorSideLeft_W, 'ANCHORSIDELEFT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AnchorSideTop_R, @TControl_PS.PS_AnchorSideTop_W, 'ANCHORSIDETOP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AnchorSideRight_R, @TControl_PS.PS_AnchorSideRight_W, 'ANCHORSIDERIGHT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_AnchorSideBottom_R, @TControl_PS.PS_AnchorSideBottom_W, 'ANCHORSIDEBOTTOM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TControl_PS.PS_Hint_R, @TControl_PS.PS_Hint_W, 'HINT');
+    {$ENDIF}
+  end;
+end;
+
+procedure RIRegisterTControl(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TControl) do
+  begin
+    RegisterMethod(@TControl_PS.PS_BeginDrag_1, 'BEGINDRAG');
+    RegisterMethod(@TControl_PS.PS_BringToFront_1, 'BRINGTOFRONT');
+    RegisterMethod(@TControl_PS.PS_ClientToScreen_1, 'CLIENTTOSCREEN');
+    RegisterMethod(@TControl_PS.PS_ClientToParent_1, 'CLIENTTOPARENT');
+    RegisterMethod(@TControl_PS.PS_Dock_1, 'DOCK');
+    RegisterMethod(@TControl_PS.PS_Dragging_1, 'DRAGGING');
+    RegisterMethod(@TControl_PS.PS_DragDrop_1, 'DRAGDROP');
+    {$IFNDEF FPC}
+    RegisterMethod(@TControl_PS.PS_DrawTextBiDiModeFlags_1, 'DRAWTEXTBIDIMODEFLAGS');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TControl_PS.PS_DrawTextBiDiModeFlagsReadingOnly_1, 'DRAWTEXTBIDIMODEFLAGSREADINGONLY');
+    {$ENDIF}
+    RegisterMethod(@TControl_PS.PS_EndDrag_1, 'ENDDRAG');
+    {$IFNDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetControlsAlignment_1, 'GETCONTROLSALIGNMENT');
+    {$ENDIF}
+    RegisterMethod(@TControl_PS.PS_GetTextBuf_1, 'GETTEXTBUF');
+    RegisterMethod(@TControl_PS.PS_GetTextLen_1, 'GETTEXTLEN');
+    RegisterMethod(@TControl_PS.PS_Hide_1, 'HIDE');
+    RegisterMethod(@TControl_PS.PS_InitiateAction_1, 'INITIATEACTION');
+    RegisterMethod(@TControl_PS.PS_Invalidate_1, 'INVALIDATE');
+    {$IFNDEF FPC}
+    RegisterMethod(@TControl_PS.PS_MouseWheelHandler_1, 'MOUSEWHEELHANDLER');
+    {$ENDIF}
+    RegisterMethod(@TControl_PS.PS_IsRightToLeft_1, 'ISRIGHTTOLEFT');
+    {$IFNDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ManualDock_1, 'MANUALDOCK');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ManualFloat_1, 'MANUALFLOAT');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+    RegisterMethod(@TControl_PS.PS_Perform_1, 'PERFORM');
+    {$IFEND}
+    RegisterMethod(@TControl_PS.PS_Refresh_1, 'REFRESH');
+    RegisterMethod(@TControl_PS.PS_Repaint_1, 'REPAINT');
+    RegisterMethod(@TControl_PS.PS_ReplaceDockedControl_1, 'REPLACEDOCKEDCONTROL');
+    RegisterMethod(@TControl_PS.PS_ScreenToClient_1, 'SCREENTOCLIENT');
+    RegisterMethod(@TControl_PS.PS_ParentToClient_1, 'PARENTTOCLIENT');
+    RegisterMethod(@TControl_PS.PS_SendToBack_1, 'SENDTOBACK');
+    RegisterMethod(@TControl_PS.PS_SetBounds_1, 'SETBOUNDS');
+    RegisterMethod(@TControl_PS.PS_SetTextBuf_1, 'SETTEXTBUF');
+    RegisterMethod(@TControl_PS.PS_Show_1, 'SHOW');
+    RegisterMethod(@TControl_PS.PS_Update_1, 'UPDATE');
+    RegisterMethod(@TControl_PS.PS_UseRightToLeftAlignment_1, 'USERIGHTTOLEFTALIGNMENT');
+    RegisterMethod(@TControl_PS.PS_UseRightToLeftReading_1, 'USERIGHTTOLEFTREADING');
+    RegisterMethod(@TControl_PS.PS_UseRightToLeftScrollBar_1, 'USERIGHTTOLEFTSCROLLBAR');
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterMethod(@TControl_PS.PS_Perform_2, 'PERFORM$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TControl_PS.PS_SetDesignVisible_1, 'SETDESIGNVISIBLE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TControl_PS.PS_SetParentComponent_1, 'SETPARENTCOMPONENT');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TControl_PS.PS_Perform_3, 'PERFORM$3');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TControl_PS.PS_Perform_4, 'PERFORM$4');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 31)))}
+    RegisterMethod(@TControl_PS.PS_ScaleForPPI_1, 'SCALEFORPPI');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+    RegisterMethod(@TControl_PS.PS_GetSystemMetrics_1, 'GETSYSTEMMETRICS');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_IsCustomStyleActive_1, 'ISCUSTOMSTYLEACTIVE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_IsLightStyleColor_1, 'ISLIGHTSTYLECOLOR');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    RegisterMethod(@TControl_PS.PS_ClientToScreen_2, 'CLIENTTOSCREEN$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_ScreenToClient_2, 'SCREENTOCLIENT$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_GetStyleName_1, 'GETSTYLENAME');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_ScaleValue_1, 'SCALEVALUE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_ScaleValue_2, 'SCALEVALUE$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_ScaleValue_3, 'SCALEVALUE$3');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_ScaleValue_4, 'SCALEVALUE$4');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_ScaleValue_5, 'SCALEVALUE$5');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TControl_PS.PS_ScaleRectSize_1, 'SCALERECTSIZE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+    RegisterMethod(@TControl_PS.PS_CheckNonMainThreadUsage_1, 'CHECKNONMAINTHREADUSAGE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterMethod(@TControl_PS.PS_GetInternalStyleElements_1, 'GETINTERNALSTYLEELEMENTS');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
+    RegisterMethod(@TControl_PS.PS_CanUseDwmBufferedPaint_1, 'CANUSEDWMBUFFEREDPAINT');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ManualDock_2, 'MANUALDOCK$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ManualFloat_2, 'MANUALFLOAT$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_Docked_1, 'DOCKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetAccessibleObject_1, 'GETACCESSIBLEOBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_CreateAccessibleObject_1, 'CREATEACCESSIBLEOBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetSelectedChildAccessibleObject_1, 'GETSELECTEDCHILDACCESSIBLEOBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetChildAccessibleObjectAtPos_1, 'GETCHILDACCESSIBLEOBJECTATPOS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleDesignToForm_1, 'SCALEDESIGNTOFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleFormToDesign_1, 'SCALEFORMTODESIGN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_Scale96ToForm_1, 'SCALE96TOFORM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleFormTo96_1, 'SCALEFORMTO96');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_Scale96ToFont_1, 'SCALE96TOFONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleFontTo96_1, 'SCALEFONTTO96');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleScreenToFont_1, 'SCALESCREENTOFONT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleFontToScreen_1, 'SCALEFONTTOSCREEN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_Scale96ToScreen_1, 'SCALE96TOSCREEN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_ScaleScreenTo96_1, 'SCALESCREENTO96');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AdjustSize_1, 'ADJUSTSIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AutoSizePhases_1, 'AUTOSIZEPHASES');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AutoSizeDelayed_1, 'AUTOSIZEDELAYED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AutoSizeDelayedReport_1, 'AUTOSIZEDELAYEDREPORT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AutoSizeDelayedHandle_1, 'AUTOSIZEDELAYEDHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorToNeighbour_1, 'ANCHORTONEIGHBOUR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorParallel_1, 'ANCHORPARALLEL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorHorizontalCenterTo_1, 'ANCHORHORIZONTALCENTERTO');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorVerticalCenterTo_1, 'ANCHORVERTICALCENTERTO');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorToCompanion_1, 'ANCHORTOCOMPANION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorSame_1, 'ANCHORSAME');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorAsAlign_1, 'ANCHORASALIGN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchorClient_1, 'ANCHORCLIENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_AnchoredControlCount_1, 'ANCHOREDCONTROLCOUNT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_SetInitialBounds_1, 'SETINITIALBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_SetBoundsKeepBase_1, 'SETBOUNDSKEEPBASE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetPreferredSize_1, 'GETPREFERREDSIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetCanvasScaleFactor_1, 'GETCANVASSCALEFACTOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetDefaultWidth_1, 'GETDEFAULTWIDTH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetDefaultHeight_1, 'GETDEFAULTHEIGHT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetDefaultColor_1, 'GETDEFAULTCOLOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetColorResolvingParent_1, 'GETCOLORRESOLVINGPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetRGBColorResolvingParent_1, 'GETRGBCOLORRESOLVINGPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetSidePosition_1, 'GETSIDEPOSITION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_CNPreferredSizeChanged_1, 'CNPREFERREDSIZECHANGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_InvalidatePreferredSize_1, 'INVALIDATEPREFERREDSIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_GetAnchorsDependingOnParent_1, 'GETANCHORSDEPENDINGONPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControl_PS.PS_DisableAutoSizing_1, 'DISABLEAUTOSIZING');
+    {$ENDIF}
   end;
   TControlRuntime2(Cl.Add(TControl));
+  TControlRuntime3(Cl.Add(TControl));
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure RIRegisterTControlCanvas(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TControlCanvas) do
   begin
     RegisterMethod(@TControlCanvas_PS.PS_FreeHandle_1, 'FREEHANDLE');
+    {$IFNDEF FPC}
     RegisterMethod(@TControlCanvas_PS.PS_UpdateTextFlags_1, 'UPDATETEXTFLAGS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterConstructor(@TControlCanvas_PS.PS_Create_1, 'CREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControlCanvas_PS.PS_ControlIsPainting_1, 'CONTROLISPAINTING');
+    {$ENDIF}
     RegisterPropertyHelper(@TControlCanvas_PS.PS_Control_R, @TControlCanvas_PS.PS_Control_W, 'CONTROL');
   end;
 end;
-{$ENDIF}
 
-{ TSizeConstraints declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TSizeConstraints(Self: TClass; CreateNewInstance: Boolean): TObject;
+procedure RIRegisterTControlActionLink(Cl: TPSRuntimeClassImporter);
 begin
-  raise EInvalidOperation.Create('A script cannot create a TSizeConstraints: none of its constructors takes what a script can pass');
+  with Cl.Add(TControlActionLink) do
+  begin
+    {$IFDEF FPC}
+    RegisterMethod(@TControlActionLink_PS.PS_IsCaptionLinked_1, 'ISCAPTIONLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControlActionLink_PS.PS_IsEnabledLinked_1, 'ISENABLEDLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControlActionLink_PS.PS_IsHelpLinked_1, 'ISHELPLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControlActionLink_PS.PS_IsHintLinked_1, 'ISHINTLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TControlActionLink_PS.PS_IsVisibleLinked_1, 'ISVISIBLELINKED');
+    {$ENDIF}
+  end;
 end;
 
 procedure RIRegisterTSizeConstraints(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TSizeConstraints) do
   begin
-    {$IFNDEF FPC}
     RegisterConstructor(@TSizeConstraints_PS.PS_Create_1, 'CREATE');
-    {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TSizeConstraints_PS.PS_UpdateInterfaceConstraints_1, 'UPDATEINTERFACECONSTRAINTS');
     {$ENDIF}
@@ -5468,10 +9492,10 @@ begin
     RegisterPropertyHelper(@TSizeConstraints_PS.PS_MinInterfaceWidth_R, nil, 'MININTERFACEWIDTH');
     {$ENDIF}
     {$IFDEF FPC}
-    RegisterPropertyHelper(@TSizeConstraints_PS.PS_Options_R, @TSizeConstraints_PS.PS_Options_W, 'OPTIONS');
+    RegisterPropertyHelper(@TSizeConstraints_PS.PS_Control_R, nil, 'CONTROL');
     {$ENDIF}
     {$IFDEF FPC}
-    RegisterConstructor(@PS_Refuse_TSizeConstraints, 'CREATE');
+    RegisterPropertyHelper(@TSizeConstraints_PS.PS_Options_R, @TSizeConstraints_PS.PS_Options_W, 'OPTIONS');
     {$ENDIF}
   end;
 end;
@@ -5500,6 +9524,12 @@ begin
     {$ENDIF}
     {$IFNDEF FPC}
     RegisterMethod(@TDockZone_PS.PS_Update_1, 'UPDATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterConstructor(@TDockZone_PS.PS_Create_1, 'CREATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TDockZone_PS.PS_FindZone_1, 'FINDZONE');
     {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TDockZone_PS.PS_GetNextVisibleZone_1, 'GETNEXTVISIBLEZONE');
@@ -5549,7 +9579,7 @@ begin
     {$IFNDEF FPC}
     RegisterPropertyHelper(@TDockZone_PS.PS_ZoneLimit_R, @TDockZone_PS.PS_ZoneLimit_W, 'ZONELIMIT');
     {$ENDIF}
-    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterPropertyHelper(@TDockZone_PS.PS_ChildControl_R, nil, 'CHILDCONTROL');
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
@@ -5594,7 +9624,9 @@ begin
     {$IFDEF FPC}
     RegisterPropertyHelper(@TDockZone_PS.PS_PrevSibling_R, nil, 'PREVSIBLING');
     {$ENDIF}
+    {$IFNDEF FPC}
     RegisterConstructor(@PS_Refuse_TDockZone, 'CREATE');
+    {$ENDIF}
   end;
 end;
 
@@ -5656,6 +9688,9 @@ begin
     RegisterPropertyHelper(@TCustomHint_PS.PS_Title_R, @TCustomHint_PS.PS_Title_W, 'TITLE');
     RegisterPropertyHelper(@TCustomHint_PS.PS_Description_R, @TCustomHint_PS.PS_Description_W, 'DESCRIPTION');
     RegisterPropertyHelper(@TCustomHint_PS.PS_ImageIndex_R, @TCustomHint_PS.PS_ImageIndex_W, 'IMAGEINDEX');
+    {$IF defined(FPC) or ((CompilerVersion < 37))}
+    RegisterPropertyHelper(@TCustomHint_PS.PS_Images_R, @TCustomHint_PS.PS_Images_W, 'IMAGES');
+    {$IFEND}
     RegisterPropertyHelper(@TCustomHint_PS.PS_Style_R, @TCustomHint_PS.PS_Style_W, 'STYLE');
     RegisterPropertyHelper(@TCustomHint_PS.PS_Delay_R, @TCustomHint_PS.PS_Delay_W, 'DELAY');
     RegisterPropertyHelper(@TCustomHint_PS.PS_HideAfter_R, @TCustomHint_PS.PS_HideAfter_W, 'HIDEAFTER');
@@ -5664,6 +9699,9 @@ begin
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 36))}
     RegisterPropertyHelper(@TCustomHint_PS.PS_Position_R, @TCustomHint_PS.PS_Position_W, 'POSITION');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    RegisterPropertyHelper(@TCustomHint_PS.PS_Images_R, @TCustomHint_PS.PS_Images_W, 'IMAGES');
     {$IFEND}
   end;
 end;
@@ -5845,8 +9883,12 @@ begin
   with Cl.Add(TDragManager) do
   begin
     RegisterMethod(@TDragManager_PS.PS_IsDragging_1, 'ISDRAGGING');
+    RegisterMethod(@TDragManager_PS.PS_Dragging_1, 'DRAGGING');
+    RegisterMethod(@TDragManager_PS.PS_RegisterDockSite_1, 'REGISTERDOCKSITE');
+    RegisterMethod(@TDragManager_PS.PS_DragStart_1, 'DRAGSTART');
     RegisterMethod(@TDragManager_PS.PS_DragMove_1, 'DRAGMOVE');
     RegisterMethod(@TDragManager_PS.PS_DragStop_1, 'DRAGSTOP');
+    RegisterMethod(@TDragManager_PS.PS_CanStartDragging_1, 'CANSTARTDRAGGING');
     RegisterPropertyHelper(@TDragManager_PS.PS_DragImmediate_R, @TDragManager_PS.PS_DragImmediate_W, 'DRAGIMMEDIATE');
     RegisterPropertyHelper(@TDragManager_PS.PS_DragThreshold_R, @TDragManager_PS.PS_DragThreshold_W, 'DRAGTHRESHOLD');
   end;
@@ -5854,49 +9896,46 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
-{ TDockManager declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TDockManager(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TDockManager: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTDockManager(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TDockManager) do
   begin
+    RegisterConstructor(@TDockManager_PS.PS_Create_1, 'CREATE');
     RegisterMethod(@TDockManager_PS.PS_BeginUpdate_1, 'BEGINUPDATE');
     RegisterMethod(@TDockManager_PS.PS_EndUpdate_1, 'ENDUPDATE');
+    RegisterMethod(@TDockManager_PS.PS_GetControlBounds_1, 'GETCONTROLBOUNDS');
     RegisterMethod(@TDockManager_PS.PS_GetDockEdge_1, 'GETDOCKEDGE');
     RegisterMethod(@TDockManager_PS.PS_InsertControl_1, 'INSERTCONTROL');
+    RegisterMethod(@TDockManager_PS.PS_InsertControl_2, 'INSERTCONTROL$2');
     RegisterMethod(@TDockManager_PS.PS_LoadFromStream_1, 'LOADFROMSTREAM');
     RegisterMethod(@TDockManager_PS.PS_PaintSite_1, 'PAINTSITE');
+    RegisterMethod(@TDockManager_PS.PS_MessageHandler_1, 'MESSAGEHANDLER');
     RegisterMethod(@TDockManager_PS.PS_PositionDockRect_1, 'POSITIONDOCKRECT');
+    RegisterMethod(@TDockManager_PS.PS_PositionDockRect_2, 'POSITIONDOCKRECT$2');
+    RegisterMethod(@TDockManager_PS.PS_RemoveControl_1, 'REMOVECONTROL');
     RegisterMethod(@TDockManager_PS.PS_ResetBounds_1, 'RESETBOUNDS');
     RegisterMethod(@TDockManager_PS.PS_SaveToStream_1, 'SAVETOSTREAM');
+    RegisterMethod(@TDockManager_PS.PS_SetReplacingControl_1, 'SETREPLACINGCONTROL');
     RegisterMethod(@TDockManager_PS.PS_AutoFreeByControl_1, 'AUTOFREEBYCONTROL');
+    RegisterMethod(@TDockManager_PS.PS_IsEnabledControl_1, 'ISENABLEDCONTROL');
     RegisterMethod(@TDockManager_PS.PS_CanBeDoubleDocked_1, 'CANBEDOUBLEDOCKED');
-    RegisterConstructor(@PS_Refuse_TDockManager, 'CREATE');
   end;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-{ TControlBorderSpacing declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TControlBorderSpacing(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TControlBorderSpacing: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTControlBorderSpacing(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TControlBorderSpacing) do
   begin
+    RegisterConstructor(@TControlBorderSpacing_PS.PS_Create_1, 'CREATE');
     RegisterMethod(@TControlBorderSpacing_PS.PS_AssignTo_1, 'ASSIGNTO');
     RegisterMethod(@TControlBorderSpacing_PS.PS_IsEqual_1, 'ISEQUAL');
     RegisterMethod(@TControlBorderSpacing_PS.PS_GetSpaceAround_1, 'GETSPACEAROUND');
     RegisterMethod(@TControlBorderSpacing_PS.PS_GetSideSpace_1, 'GETSIDESPACE');
     RegisterMethod(@TControlBorderSpacing_PS.PS_GetSpace_1, 'GETSPACE');
     RegisterMethod(@TControlBorderSpacing_PS.PS_AutoAdjustLayout_1, 'AUTOADJUSTLAYOUT');
+    RegisterPropertyHelper(@TControlBorderSpacing_PS.PS_Control_R, nil, 'CONTROL');
     RegisterPropertyHelper(@TControlBorderSpacing_PS.PS_Space_R, @TControlBorderSpacing_PS.PS_Space_W, 'SPACE');
     RegisterPropertyHelper(@TControlBorderSpacing_PS.PS_AroundLeft_R, nil, 'AROUNDLEFT');
     RegisterPropertyHelper(@TControlBorderSpacing_PS.PS_AroundTop_R, nil, 'AROUNDTOP');
@@ -5917,48 +9956,41 @@ begin
     RegisterPropertyHelper(@TControlBorderSpacing_PS.PS_InnerBorder_R, @TControlBorderSpacing_PS.PS_InnerBorder_W, 'INNERBORDER');
     RegisterPropertyHelper(@TControlBorderSpacing_PS.PS_CellAlignHorizontal_R, @TControlBorderSpacing_PS.PS_CellAlignHorizontal_W, 'CELLALIGNHORIZONTAL');
     RegisterPropertyHelper(@TControlBorderSpacing_PS.PS_CellAlignVertical_R, @TControlBorderSpacing_PS.PS_CellAlignVertical_W, 'CELLALIGNVERTICAL');
-    RegisterConstructor(@PS_Refuse_TControlBorderSpacing, 'CREATE');
   end;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-{ TAnchorSide declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TAnchorSide(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TAnchorSide: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTAnchorSide(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TAnchorSide) do
   begin
+    RegisterConstructor(@TAnchorSide_PS.PS_Create_1, 'CREATE');
+    RegisterMethod(@TAnchorSide_PS.PS_GetSidePosition_1, 'GETSIDEPOSITION');
+    RegisterMethod(@TAnchorSide_PS.PS_CheckSidePosition_1, 'CHECKSIDEPOSITION');
     RegisterMethod(@TAnchorSide_PS.PS_IsAnchoredToParent_1, 'ISANCHOREDTOPARENT');
     RegisterMethod(@TAnchorSide_PS.PS_FixCenterAnchoring_1, 'FIXCENTERANCHORING');
+    RegisterPropertyHelper(@TAnchorSide_PS.PS_Owner_R, nil, 'OWNER');
     RegisterPropertyHelper(@TAnchorSide_PS.PS_Kind_R, nil, 'KIND');
+    RegisterPropertyHelper(@TAnchorSide_PS.PS_Control_R, @TAnchorSide_PS.PS_Control_W, 'CONTROL');
     RegisterPropertyHelper(@TAnchorSide_PS.PS_Side_R, @TAnchorSide_PS.PS_Side_W, 'SIDE');
-    RegisterConstructor(@PS_Refuse_TAnchorSide, 'CREATE');
   end;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-{ TLazAccessibleObject declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TLazAccessibleObject(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TLazAccessibleObject: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTLazAccessibleObject(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TLazAccessibleObject) do
   begin
+    RegisterConstructor(@TLazAccessibleObject_PS.PS_Create_1, 'CREATE');
     RegisterMethod(@TLazAccessibleObject_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
     RegisterMethod(@TLazAccessibleObject_PS.PS_InitializeHandle_1, 'INITIALIZEHANDLE');
     RegisterMethod(@TLazAccessibleObject_PS.PS_SetAccessibleName_1, 'SETACCESSIBLENAME');
     RegisterMethod(@TLazAccessibleObject_PS.PS_SetAccessibleDescription_1, 'SETACCESSIBLEDESCRIPTION');
     RegisterMethod(@TLazAccessibleObject_PS.PS_SetAccessibleValue_1, 'SETACCESSIBLEVALUE');
     RegisterMethod(@TLazAccessibleObject_PS.PS_SetAccessibleRole_1, 'SETACCESSIBLEROLE');
+    RegisterMethod(@TLazAccessibleObject_PS.PS_FindOwnerWinControl_1, 'FINDOWNERWINCONTROL');
     RegisterMethod(@TLazAccessibleObject_PS.PS_AddChildAccessibleObject_1, 'ADDCHILDACCESSIBLEOBJECT');
     RegisterMethod(@TLazAccessibleObject_PS.PS_InsertChildAccessibleObject_1, 'INSERTCHILDACCESSIBLEOBJECT');
     RegisterMethod(@TLazAccessibleObject_PS.PS_ClearChildAccessibleObjects_1, 'CLEARCHILDACCESSIBLEOBJECTS');
@@ -5970,6 +10002,7 @@ begin
     RegisterMethod(@TLazAccessibleObject_PS.PS_GetNextChildAccessibleObject_1, 'GETNEXTCHILDACCESSIBLEOBJECT');
     RegisterMethod(@TLazAccessibleObject_PS.PS_GetSelectedChildAccessibleObject_1, 'GETSELECTEDCHILDACCESSIBLEOBJECT');
     RegisterMethod(@TLazAccessibleObject_PS.PS_GetChildAccessibleObjectAtPos_1, 'GETCHILDACCESSIBLEOBJECTATPOS');
+    RegisterMethod(@TLazAccessibleObject_PS.PS_GetEnumerator_1, 'GETENUMERATOR');
     RegisterPropertyHelper(@TLazAccessibleObject_PS.PS_AccessibleName_R, @TLazAccessibleObject_PS.PS_AccessibleName_W, 'ACCESSIBLENAME');
     RegisterPropertyHelper(@TLazAccessibleObject_PS.PS_AccessibleDescription_R, @TLazAccessibleObject_PS.PS_AccessibleDescription_W, 'ACCESSIBLEDESCRIPTION');
     RegisterPropertyHelper(@TLazAccessibleObject_PS.PS_AccessibleValue_R, @TLazAccessibleObject_PS.PS_AccessibleValue_W, 'ACCESSIBLEVALUE');
@@ -5977,25 +10010,20 @@ begin
     RegisterPropertyHelper(@TLazAccessibleObject_PS.PS_Position_R, @TLazAccessibleObject_PS.PS_Position_W, 'POSITION');
     RegisterPropertyHelper(@TLazAccessibleObject_PS.PS_Size_R, @TLazAccessibleObject_PS.PS_Size_W, 'SIZE');
     RegisterPropertyHelper(@TLazAccessibleObject_PS.PS_Handle_R, @TLazAccessibleObject_PS.PS_Handle_W, 'HANDLE');
-    RegisterConstructor(@PS_Refuse_TLazAccessibleObject, 'CREATE');
   end;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-{ TControlChildSizing declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TControlChildSizing(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TControlChildSizing: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTControlChildSizing(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TControlChildSizing) do
   begin
+    RegisterConstructor(@TControlChildSizing_PS.PS_Create_1, 'CREATE');
     RegisterMethod(@TControlChildSizing_PS.PS_AssignTo_1, 'ASSIGNTO');
     RegisterMethod(@TControlChildSizing_PS.PS_IsEqual_1, 'ISEQUAL');
     RegisterMethod(@TControlChildSizing_PS.PS_SetGridSpacing_1, 'SETGRIDSPACING');
+    RegisterPropertyHelper(@TControlChildSizing_PS.PS_Control_R, nil, 'CONTROL');
     RegisterEventPropertyHelper(@TControlChildSizing_PS.PS_OnChange_R, @TControlChildSizing_PS.PS_OnChange_W, 'ONCHANGE');
     RegisterPropertyHelper(@TControlChildSizing_PS.PS_LeftRightSpacing_R, @TControlChildSizing_PS.PS_LeftRightSpacing_W, 'LEFTRIGHTSPACING');
     RegisterPropertyHelper(@TControlChildSizing_PS.PS_TopBottomSpacing_R, @TControlChildSizing_PS.PS_TopBottomSpacing_W, 'TOPBOTTOMSPACING');
@@ -6007,30 +10035,117 @@ begin
     RegisterPropertyHelper(@TControlChildSizing_PS.PS_ShrinkVertical_R, @TControlChildSizing_PS.PS_ShrinkVertical_W, 'SHRINKVERTICAL');
     RegisterPropertyHelper(@TControlChildSizing_PS.PS_Layout_R, @TControlChildSizing_PS.PS_Layout_W, 'LAYOUT');
     RegisterPropertyHelper(@TControlChildSizing_PS.PS_ControlsPerLine_R, @TControlChildSizing_PS.PS_ControlsPerLine_W, 'CONTROLSPERLINE');
-    RegisterConstructor(@PS_Refuse_TControlChildSizing, 'CREATE');
   end;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-{ TWinControlEnumerator declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TWinControlEnumerator(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TWinControlEnumerator: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTWinControlEnumerator(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TWinControlEnumerator) do
   begin
+    RegisterConstructor(@TWinControlEnumerator_PS.PS_Create_1, 'CREATE');
     RegisterMethod(@TWinControlEnumerator_PS.PS_GetEnumerator_1, 'GETENUMERATOR');
     RegisterMethod(@TWinControlEnumerator_PS.PS_MoveNext_1, 'MOVENEXT');
-    RegisterConstructor(@PS_Refuse_TWinControlEnumerator, 'CREATE');
+    RegisterPropertyHelper(@TWinControlEnumerator_PS.PS_Current_R, nil, 'CURRENT');
   end;
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTBaseImageList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TBaseImageList) do
+  begin
+  end;
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure RIRegisterTContainedAction(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TContainedAction) do
+  begin
+  end;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure RIRegisterTLCLReferenceComponent(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TLCLReferenceComponent) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTAVLTreeNodeEnumerator(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TAVLTreeNodeEnumerator) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTCustomPropertyStorage(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomPropertyStorage) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+procedure TWinControlRuntime2(R: TPSRuntimeClass);
+begin
+  with R do
+  begin
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_IsFlipped_R, nil, 'ISFLIPPED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_IsResizing_R, nil, 'ISRESIZING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnAlignInsertBefore_R, @TWinControl_PS.PS_OnAlignInsertBefore_W, 'ONALIGNINSERTBEFORE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnAlignPosition_R, @TWinControl_PS.PS_OnAlignPosition_W, 'ONALIGNPOSITION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnDockDrop_R, @TWinControl_PS.PS_OnDockDrop_W, 'ONDOCKDROP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnDockOver_R, @TWinControl_PS.PS_OnDockOver_W, 'ONDOCKOVER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnEnter_R, @TWinControl_PS.PS_OnEnter_W, 'ONENTER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnExit_R, @TWinControl_PS.PS_OnExit_W, 'ONEXIT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnKeyDown_R, @TWinControl_PS.PS_OnKeyDown_W, 'ONKEYDOWN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnKeyPress_R, @TWinControl_PS.PS_OnKeyPress_W, 'ONKEYPRESS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnKeyUp_R, @TWinControl_PS.PS_OnKeyUp_W, 'ONKEYUP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TWinControl_PS.PS_OnUnDock_R, @TWinControl_PS.PS_OnUnDock_W, 'ONUNDOCK');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(nil, @TWinControl_PS.PS_DesignerDeleting_W, 'DESIGNERDELETING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_IsSpecialSubControl_R, nil, 'ISSPECIALSUBCONTROL');
+    {$ENDIF}
+  end;
+end;
+
 procedure RIRegisterTWinControl(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TWinControl) do
@@ -6039,7 +10154,7 @@ begin
     RegisterMethod(@TWinControl_PS.PS_CreateParentedControl_1, 'CREATEPARENTEDCONTROL');
     RegisterMethod(@TWinControl_PS.PS_CanFocus_1, 'CANFOCUS');
     RegisterMethod(@TWinControl_PS.PS_ContainsControl_1, 'CONTAINSCONTROL');
-    {$IF defined(FPC) or ((CompilerVersion < 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
     RegisterMethod(@TWinControl_PS.PS_ControlAtPos_1, 'CONTROLATPOS');
     {$IFEND}
     RegisterMethod(@TWinControl_PS.PS_DisableAlign_1, 'DISABLEALIGN');
@@ -6048,72 +10163,175 @@ begin
     RegisterMethod(@TWinControl_PS.PS_FindChildControl_1, 'FINDCHILDCONTROL');
     RegisterMethod(@TWinControl_PS.PS_FlipChildren_1, 'FLIPCHILDREN');
     RegisterMethod(@TWinControl_PS.PS_Focused_1, 'FOCUSED');
+    {$IFNDEF FPC}
     RegisterMethod(@TWinControl_PS.PS_GetTabOrderList_1, 'GETTABORDERLIST');
+    {$ENDIF}
     RegisterMethod(@TWinControl_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
     RegisterMethod(@TWinControl_PS.PS_HandleNeeded_1, 'HANDLENEEDED');
     RegisterMethod(@TWinControl_PS.PS_InsertControl_1, 'INSERTCONTROL');
     RegisterMethod(@TWinControl_PS.PS_PaintTo_1, 'PAINTTO');
     RegisterMethod(@TWinControl_PS.PS_PaintTo_2, 'PAINTTO$2');
     RegisterMethod(@TWinControl_PS.PS_RemoveControl_1, 'REMOVECONTROL');
+    {$IFNDEF FPC}
     RegisterMethod(@TWinControl_PS.PS_Realign_1, 'REALIGN');
+    {$ENDIF}
     RegisterMethod(@TWinControl_PS.PS_ScaleBy_1, 'SCALEBY');
     RegisterMethod(@TWinControl_PS.PS_ScrollBy_1, 'SCROLLBY');
     RegisterMethod(@TWinControl_PS.PS_SetFocus_1, 'SETFOCUS');
+    {$IFNDEF FPC}
     RegisterMethod(@TWinControl_PS.PS_UpdateControlState_1, 'UPDATECONTROLSTATE');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterMethod(@TWinControl_PS.PS_ControlAtPos_2, 'CONTROLATPOS$2');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterMethod(@TWinControl_PS.PS_GetChildren_1, 'GETCHILDREN');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterMethod(@TWinControl_PS.PS_PreProcessMessage_1, 'PREPROCESSMESSAGE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterMethod(@TWinControl_PS.PS_GetTabControlList_1, 'GETTABCONTROLLIST');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     RegisterMethod(@TWinControl_PS.PS_LockDrawing_1, 'LOCKDRAWING');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35) and (CompilerVersion < 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35) and (CompilerVersion < 37)))}
     RegisterMethod(@TWinControl_PS.PS_UnlockDrawing_1, 'UNLOCKDRAWING');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TWinControl_PS.PS_ReleaseMessageHandler_1, 'RELEASEMESSAGEHANDLER');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TWinControl_PS.PS_ChildHandlesNeeded_1, 'CHILDHANDLESNEEDED');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TWinControl_PS.PS_RecreateWnd_1, 'RECREATEWND');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TWinControl_PS.PS_CanEnumerateControl_1, 'CANENUMERATECONTROL');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TWinControl_PS.PS_GetControls_1, 'GETCONTROLS');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     RegisterMethod(@TWinControl_PS.PS_CanRequestAutoSize_1, 'CANREQUESTAUTOSIZE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     RegisterMethod(@TWinControl_PS.PS_CanRequestDwmBufferedPaint_1, 'CANREQUESTDWMBUFFEREDPAINT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     RegisterMethod(@TWinControl_PS.PS_CanRequestPaintBackground_1, 'CANREQUESTPAINTBACKGROUND');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 37))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
     RegisterMethod(@TWinControl_PS.PS_UnlockDrawing_2, 'UNLOCKDRAWING$2');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_BeginUpdateBounds_1, 'BEGINUPDATEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_EndUpdateBounds_1, 'ENDUPDATEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_LockRealizeBounds_1, 'LOCKREALIZEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_UnlockRealizeBounds_1, 'UNLOCKREALIZEBOUNDS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_ControlAtPos_3, 'CONTROLATPOS$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_ControlAtPos_4, 'CONTROLATPOS$4');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_ControlAtPos_5, 'CONTROLATPOS$5');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_DoAdjustClientRectChange_1, 'DOADJUSTCLIENTRECTCHANGE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_InvalidateClientRectCache_1, 'INVALIDATECLIENTRECTCACHE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_ClientRectNeedsInterfaceUpdate_1, 'CLIENTRECTNEEDSINTERFACEUPDATE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_ReAlign_2, 'REALIGN$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_ScrollBy_WS_1, 'SCROLLBY_WS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_FixDesignFontsPPIWithChildren_1, 'FIXDESIGNFONTSPPIWITHCHILDREN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_CanSetFocus_1, 'CANSETFOCUS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_GetControlIndex_1, 'GETCONTROLINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_SetControlIndex_1, 'SETCONTROLINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_PerformTab_1, 'PERFORMTAB');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_SelectNext_1, 'SELECTNEXT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_NotifyControls_1, 'NOTIFYCONTROLS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_AddControl_1, 'ADDCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_InsertControl_2, 'INSERTCONTROL$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_GetEnumeratorControls_1, 'GETENUMERATORCONTROLS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_GetEnumeratorControlsReverse_1, 'GETENUMERATORCONTROLSREVERSE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_GetDockCaption_1, 'GETDOCKCAPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_UpdateDockCaption_1, 'UPDATEDOCKCAPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_GetTabOrderList_2, 'GETTABORDERLIST$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_BrushCreated_1, 'BRUSHCREATED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_EraseBackground_1, 'ERASEBACKGROUND');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_IntfGetDropFilesTarget_1, 'INTFGETDROPFILESTARGET');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_SetShape_1, 'SETSHAPE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TWinControl_PS.PS_SetShape_2, 'SETSHAPE$2');
+    {$ENDIF}
     RegisterPropertyHelper(@TWinControl_PS.PS_DockClientCount_R, nil, 'DOCKCLIENTCOUNT');
     RegisterPropertyHelper(@TWinControl_PS.PS_DockClients_R, nil, 'DOCKCLIENTS');
     RegisterPropertyHelper(@TWinControl_PS.PS_DoubleBuffered_R, @TWinControl_PS.PS_DoubleBuffered_W, 'DOUBLEBUFFERED');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TWinControl_PS.PS_AlignDisabled_R, nil, 'ALIGNDISABLED');
+    {$ENDIF}
     RegisterPropertyHelper(@TWinControl_PS.PS_VisibleDockClientCount_R, nil, 'VISIBLEDOCKCLIENTCOUNT');
     RegisterPropertyHelper(@TWinControl_PS.PS_Brush_R, nil, 'BRUSH');
     RegisterPropertyHelper(@TWinControl_PS.PS_Controls_R, nil, 'CONTROLS');
     RegisterPropertyHelper(@TWinControl_PS.PS_ControlCount_R, nil, 'CONTROLCOUNT');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TWinControl_PS.PS_Handle_R, nil, 'HANDLE');
+    {$ENDIF}
     RegisterPropertyHelper(@TWinControl_PS.PS_ParentWindow_R, @TWinControl_PS.PS_ParentWindow_W, 'PARENTWINDOW');
     RegisterPropertyHelper(@TWinControl_PS.PS_Showing_R, nil, 'SHOWING');
     RegisterPropertyHelper(@TWinControl_PS.PS_TabOrder_R, @TWinControl_PS.PS_TabOrder_W, 'TABORDER');
@@ -6121,10 +10339,10 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterPropertyHelper(@TWinControl_PS.PS_DockSite_R, @TWinControl_PS.PS_DockSite_W, 'DOCKSITE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TWinControl_PS.PS_MouseInClient_R, nil, 'MOUSEINCLIENT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TWinControl_PS.PS_Padding_R, @TWinControl_PS.PS_Padding_W, 'PADDING');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -6133,24 +10351,48 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterPropertyHelper(@TWinControl_PS.PS_UseDockManager_R, @TWinControl_PS.PS_UseDockManager_W, 'USEDOCKMANAGER');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     RegisterPropertyHelper(@TWinControl_PS.PS_PixelsPerInch_R, @TWinControl_PS.PS_PixelsPerInch_W, 'PIXELSPERINCH');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     RegisterPropertyHelper(@TWinControl_PS.PS_IsDrawingLocked_R, nil, 'ISDRAWINGLOCKED');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 35))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     RegisterPropertyHelper(@TWinControl_PS.PS_RedrawDisabled_R, nil, 'REDRAWDISABLED');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterPropertyHelper(@TWinControl_PS.PS_DoubleBufferedMode_R, @TWinControl_PS.PS_DoubleBufferedMode_W, 'DOUBLEBUFFEREDMODE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterEventPropertyHelper(@TWinControl_PS.PS_OnEnumerateControl_R, @TWinControl_PS.PS_OnEnumerateControl_W, 'ONENUMERATECONTROL');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_BorderWidth_R, @TWinControl_PS.PS_BorderWidth_W, 'BORDERWIDTH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_BoundsLockCount_R, nil, 'BOUNDSLOCKCOUNT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_CachedClientHeight_R, nil, 'CACHEDCLIENTHEIGHT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_CachedClientWidth_R, nil, 'CACHEDCLIENTWIDTH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_ChildSizing_R, @TWinControl_PS.PS_ChildSizing_W, 'CHILDSIZING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_DefWndProc_R, @TWinControl_PS.PS_DefWndProc_W, 'DEFWNDPROC');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_DockManager_R, @TWinControl_PS.PS_DockManager_W, 'DOCKMANAGER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TWinControl_PS.PS_Handle_R, @TWinControl_PS.PS_Handle_W, 'HANDLE');
+    {$ENDIF}
   end;
+  TWinControlRuntime2(Cl.Add(TWinControl));
 end;
-{$ENDIF}
 
 procedure RIRegisterTDragObjectEx(Cl: TPSRuntimeClassImporter);
 begin
@@ -6171,20 +10413,32 @@ end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-procedure RIRegisterTGraphicControl(Cl: TPSRuntimeClassImporter);
+procedure RIRegisterTWinControlActionLink(Cl: TPSRuntimeClassImporter);
 begin
-  with Cl.Add(TGraphicControl) do
+  with Cl.Add(TWinControlActionLink) do
   begin
   end;
 end;
 {$ENDIF}
+
+procedure RIRegisterTGraphicControl(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TGraphicControl) do
+  begin
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TGraphicControl_PS.PS_Canvas_R, nil, 'CANVAS');
+    {$ENDIF}
+  end;
+end;
 
 {$IFDEF FPC}
 procedure RIRegisterTDockTree(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TDockTree) do
   begin
+    RegisterMethod(@TDockTree_PS.PS_AdjustDockRect_1, 'ADJUSTDOCKRECT');
     RegisterMethod(@TDockTree_PS.PS_DumpLayout_1, 'DUMPLAYOUT');
+    RegisterPropertyHelper(@TDockTree_PS.PS_DockSite_R, @TDockTree_PS.PS_DockSite_W, 'DOCKSITE');
     RegisterPropertyHelper(@TDockTree_PS.PS_RootZone_R, nil, 'ROOTZONE');
   end;
 end;
@@ -6217,6 +10471,82 @@ begin
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure RIRegisterTLazAccessibleObjectEnumerator(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TLazAccessibleObjectEnumerator) do
+  begin
+    RegisterPropertyHelper(@TLazAccessibleObjectEnumerator_PS.PS_Current_R, nil, 'CURRENT');
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure RIRegisterTControlPropertyStorage(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TControlPropertyStorage) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+procedure RIRegisterTCustomImageList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomImageList) do
+  begin
+  end;
+end;
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+procedure RIRegisterTCustomAction(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomAction) do
+  begin
+  end;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure RIRegisterTCustomImageListResolution(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomImageListResolution) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+procedure RIRegisterTDragImageList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TDragImageList) do
+  begin
+    RegisterMethod(@TDragImageList_PS.PS_BeginDrag_1, 'BEGINDRAG');
+    RegisterMethod(@TDragImageList_PS.PS_DragLock_1, 'DRAGLOCK');
+    RegisterMethod(@TDragImageList_PS.PS_DragMove_1, 'DRAGMOVE');
+    RegisterMethod(@TDragImageList_PS.PS_DragUnlock_1, 'DRAGUNLOCK');
+    RegisterMethod(@TDragImageList_PS.PS_EndDrag_1, 'ENDDRAG');
+    {$IFNDEF FPC}
+    RegisterMethod(@TDragImageList_PS.PS_GetHotSpot_1, 'GETHOTSPOT');
+    {$ENDIF}
+    RegisterMethod(@TDragImageList_PS.PS_HideDragImage_1, 'HIDEDRAGIMAGE');
+    RegisterMethod(@TDragImageList_PS.PS_SetDragImage_1, 'SETDRAGIMAGE');
+    RegisterMethod(@TDragImageList_PS.PS_ShowDragImage_1, 'SHOWDRAGIMAGE');
+    RegisterPropertyHelper(@TDragImageList_PS.PS_DragCursor_R, @TDragImageList_PS.PS_DragCursor_W, 'DRAGCURSOR');
+    RegisterPropertyHelper(@TDragImageList_PS.PS_Dragging_R, nil, 'DRAGGING');
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterPropertyHelper(@TDragImageList_PS.PS_DragHotspot_R, @TDragImageList_PS.PS_DragHotspot_W, 'DRAGHOTSPOT');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+    RegisterPropertyHelper(@TDragImageList_PS.PS_ColorDepth_R, @TDragImageList_PS.PS_ColorDepth_W, 'COLORDEPTH');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TDragImageList_PS.PS_DraggingResolution_R, nil, 'DRAGGINGRESOLUTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TDragImageList_PS.PS_Resolution_R, nil, 'RESOLUTION');
+    {$ENDIF}
+  end;
+end;
+
 procedure RIRegisterTDragDockObject(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TDragDockObject) do
@@ -6248,6 +10578,9 @@ begin
     RegisterPropertyHelper(@TDragDockObject_PS.PS_DockOffset_R, @TDragDockObject_PS.PS_DockOffset_W, 'DOCKOFFSET');
     {$ENDIF}
     {$IFDEF FPC}
+    RegisterPropertyHelper(@TDragDockObject_PS.PS_DropOnControl_R, @TDragDockObject_PS.PS_DropOnControl_W, 'DROPONCONTROL');
+    {$ENDIF}
+    {$IFDEF FPC}
     RegisterPropertyHelper(@TDragDockObject_PS.PS_IncreaseDockArea_R, nil, 'INCREASEDOCKAREA');
     {$ENDIF}
   end;
@@ -6260,14 +10593,21 @@ begin
   end;
 end;
 
-{$IFNDEF FPC}
 procedure RIRegisterTCustomControl(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TCustomControl) do
   begin
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomControl_PS.PS_Canvas_R, @TCustomControl_PS.PS_Canvas_W, 'CANVAS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomControl_PS.PS_BorderStyle_R, @TCustomControl_PS.PS_BorderStyle_W, 'BORDERSTYLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TCustomControl_PS.PS_OnPaint_R, @TCustomControl_PS.PS_OnPaint_W, 'ONPAINT');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
 {$IFNDEF FPC}
 procedure RIRegisterTCustomListControl(Cl: TPSRuntimeClassImporter);
@@ -6285,6 +10625,37 @@ begin
     RegisterMethod(@TCustomListControl_PS.PS_GetCount_1, 'GETCOUNT');
     {$IFEND}
     RegisterPropertyHelper(@TCustomListControl_PS.PS_ItemIndex_R, @TCustomListControl_PS.PS_ItemIndex_W, 'ITEMINDEX');
+  end;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure RIRegisterTCustomControlAction(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomControlAction) do
+  begin
+    RegisterPropertyHelper(@TCustomControlAction_PS.PS_DropdownMenu_R, @TCustomControlAction_PS.PS_DropdownMenu_W, 'DROPDOWNMENU');
+    RegisterPropertyHelper(@TCustomControlAction_PS.PS_EnableDropdown_R, @TCustomControlAction_PS.PS_EnableDropdown_W, 'ENABLEDROPDOWN');
+    RegisterPropertyHelper(@TCustomControlAction_PS.PS_PopupMenu_R, @TCustomControlAction_PS.PS_PopupMenu_W, 'POPUPMENU');
+  end;
+end;
+{$IFEND}
+
+{$IFDEF FPC}
+procedure RIRegisterTDragImageListResolution(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TDragImageListResolution) do
+  begin
+    RegisterMethod(@TDragImageListResolution_PS.PS_GetHotSpot_1, 'GETHOTSPOT');
+    RegisterMethod(@TDragImageListResolution_PS.PS_BeginDrag_1, 'BEGINDRAG');
+    RegisterMethod(@TDragImageListResolution_PS.PS_DragLock_1, 'DRAGLOCK');
+    RegisterMethod(@TDragImageListResolution_PS.PS_DragMove_1, 'DRAGMOVE');
+    RegisterMethod(@TDragImageListResolution_PS.PS_DragUnlock_1, 'DRAGUNLOCK');
+    RegisterMethod(@TDragImageListResolution_PS.PS_EndDrag_1, 'ENDDRAG');
+    RegisterMethod(@TDragImageListResolution_PS.PS_HideDragImage_1, 'HIDEDRAGIMAGE');
+    RegisterMethod(@TDragImageListResolution_PS.PS_ShowDragImage_1, 'SHOWDRAGIMAGE');
+    RegisterPropertyHelper(@TDragImageListResolution_PS.PS_DragHotspot_R, @TDragImageListResolution_PS.PS_DragHotspot_W, 'DRAGHOTSPOT');
+    RegisterPropertyHelper(@TDragImageListResolution_PS.PS_Dragging_R, nil, 'DRAGGING');
   end;
 end;
 {$ENDIF}
@@ -6334,6 +10705,35 @@ begin
 end;
 {$ENDIF}
 
+procedure RIRegisterTImageList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TImageList) do
+  begin
+    RegisterPropertyHelper(@TImageList_PS.PS_BlendColor_R, @TImageList_PS.PS_BlendColor_W, 'BLENDCOLOR');
+    RegisterPropertyHelper(@TImageList_PS.PS_BkColor_R, @TImageList_PS.PS_BkColor_W, 'BKCOLOR');
+    RegisterPropertyHelper(@TImageList_PS.PS_AllocBy_R, @TImageList_PS.PS_AllocBy_W, 'ALLOCBY');
+    RegisterPropertyHelper(@TImageList_PS.PS_DrawingStyle_R, @TImageList_PS.PS_DrawingStyle_W, 'DRAWINGSTYLE');
+    RegisterPropertyHelper(@TImageList_PS.PS_Height_R, @TImageList_PS.PS_Height_W, 'HEIGHT');
+    RegisterPropertyHelper(@TImageList_PS.PS_ImageType_R, @TImageList_PS.PS_ImageType_W, 'IMAGETYPE');
+    RegisterPropertyHelper(@TImageList_PS.PS_Masked_R, @TImageList_PS.PS_Masked_W, 'MASKED');
+    RegisterEventPropertyHelper(@TImageList_PS.PS_OnChange_R, @TImageList_PS.PS_OnChange_W, 'ONCHANGE');
+    RegisterPropertyHelper(@TImageList_PS.PS_ShareImages_R, @TImageList_PS.PS_ShareImages_W, 'SHAREIMAGES');
+    RegisterPropertyHelper(@TImageList_PS.PS_Width_R, @TImageList_PS.PS_Width_W, 'WIDTH');
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 33)))}
+    RegisterPropertyHelper(@TImageList_PS.PS_ColorDepth_R, @TImageList_PS.PS_ColorDepth_W, 'COLORDEPTH');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterPropertyHelper(@TImageList_PS.PS_GrayscaleFactor_R, @TImageList_PS.PS_GrayscaleFactor_W, 'GRAYSCALEFACTOR');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    RegisterPropertyHelper(@TImageList_PS.PS_Scaled_R, @TImageList_PS.PS_Scaled_W, 'SCALED');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TImageList_PS.PS_OnGetWidthForPPI_R, @TImageList_PS.PS_OnGetWidthForPPI_W, 'ONGETWIDTHFORPPI');
+    {$ENDIF}
+  end;
+end;
+
 {$IFNDEF FPC}
 procedure RIRegisterTCustomMultiSelectListControl(Cl: TPSRuntimeClassImporter);
 begin
@@ -6344,6 +10744,44 @@ begin
   end;
 end;
 {$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure RIRegisterTControlAction(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TControlAction) do
+  begin
+    RegisterPropertyHelper(@TControlAction_PS.PS_AutoCheck_R, @TControlAction_PS.PS_AutoCheck_W, 'AUTOCHECK');
+    RegisterPropertyHelper(@TControlAction_PS.PS_Caption_R, @TControlAction_PS.PS_Caption_W, 'CAPTION');
+    RegisterPropertyHelper(@TControlAction_PS.PS_Checked_R, @TControlAction_PS.PS_Checked_W, 'CHECKED');
+    RegisterPropertyHelper(@TControlAction_PS.PS_Enabled_R, @TControlAction_PS.PS_Enabled_W, 'ENABLED');
+    RegisterPropertyHelper(@TControlAction_PS.PS_GroupIndex_R, @TControlAction_PS.PS_GroupIndex_W, 'GROUPINDEX');
+    RegisterPropertyHelper(@TControlAction_PS.PS_HelpContext_R, @TControlAction_PS.PS_HelpContext_W, 'HELPCONTEXT');
+    RegisterPropertyHelper(@TControlAction_PS.PS_HelpKeyword_R, @TControlAction_PS.PS_HelpKeyword_W, 'HELPKEYWORD');
+    RegisterPropertyHelper(@TControlAction_PS.PS_HelpType_R, @TControlAction_PS.PS_HelpType_W, 'HELPTYPE');
+    RegisterPropertyHelper(@TControlAction_PS.PS_Hint_R, @TControlAction_PS.PS_Hint_W, 'HINT');
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    RegisterPropertyHelper(@TControlAction_PS.PS_ImageIndex_R, @TControlAction_PS.PS_ImageIndex_W, 'IMAGEINDEX');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    RegisterPropertyHelper(@TControlAction_PS.PS_ShortCut_R, @TControlAction_PS.PS_ShortCut_W, 'SHORTCUT');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    RegisterPropertyHelper(@TControlAction_PS.PS_SecondaryShortCuts_R, @TControlAction_PS.PS_SecondaryShortCuts_W, 'SECONDARYSHORTCUTS');
+    {$IFEND}
+    RegisterPropertyHelper(@TControlAction_PS.PS_Visible_R, @TControlAction_PS.PS_Visible_W, 'VISIBLE');
+    RegisterEventPropertyHelper(@TControlAction_PS.PS_OnHint_R, @TControlAction_PS.PS_OnHint_W, 'ONHINT');
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    RegisterPropertyHelper(@TControlAction_PS.PS_ImageIndex_R, @TControlAction_PS.PS_ImageIndex_W, 'IMAGEINDEX');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    RegisterPropertyHelper(@TControlAction_PS.PS_ShortCut_R, @TControlAction_PS.PS_ShortCut_W, 'SHORTCUT');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    RegisterPropertyHelper(@TControlAction_PS.PS_SecondaryShortCuts_R, @TControlAction_PS.PS_SecondaryShortCuts_W, 'SECONDARYSHORTCUTS');
+    {$IFEND}
+  end;
+end;
+{$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure RIRegisterTCustomTransparentControl(Cl: TPSRuntimeClassImporter);
@@ -6385,15 +10823,30 @@ begin
 end;
 {$IFEND}
 
+{$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+procedure RIRegisterTShortCutList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TShortCutList) do
+  begin
+  end;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTCustomShortCutList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomShortCutList) do
+  begin
+  end;
+end;
+{$IFEND}
+
 procedure RIRegister_Controls(Cl: TPSRuntimeClassImporter);
 begin
   RIRegisterTDragObject(Cl);
-  {$IFNDEF FPC}
   RIRegisterTControl(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   RIRegisterTControlCanvas(Cl);
-  {$ENDIF}
+  RIRegisterTControlActionLink(Cl);
   RIRegisterTSizeConstraints(Cl);
   RIRegisterTDockZone(Cl);
   RIRegisterTMouse(Cl);
@@ -6451,16 +10904,30 @@ begin
   {$IFDEF FPC}
   RIRegisterTWinControlEnumerator(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
-  RIRegisterTWinControl(Cl);
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTBaseImageList(Cl);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  RIRegisterTContainedAction(Cl);
+  {$IFEND}
+  {$IFDEF FPC}
+  RIRegisterTLCLReferenceComponent(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTAVLTreeNodeEnumerator(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTCustomPropertyStorage(Cl);
+  {$ENDIF}
+  RIRegisterTWinControl(Cl);
   RIRegisterTDragObjectEx(Cl);
   {$IFNDEF FPC}
   RIRegisterTBaseDragControlObject(Cl);
   {$ENDIF}
   {$IFNDEF FPC}
-  RIRegisterTGraphicControl(Cl);
+  RIRegisterTWinControlActionLink(Cl);
   {$ENDIF}
+  RIRegisterTGraphicControl(Cl);
   {$IFDEF FPC}
   RIRegisterTDockTree(Cl);
   {$ENDIF}
@@ -6473,22 +10940,44 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   RIRegisterTTouchManager(Cl);
   {$IFEND}
+  {$IFDEF FPC}
+  RIRegisterTLazAccessibleObjectEnumerator(Cl);
+  {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTControlPropertyStorage(Cl);
+  {$ENDIF}
+  RIRegisterTCustomImageList(Cl);
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  RIRegisterTCustomAction(Cl);
+  {$IFEND}
+  {$IFDEF FPC}
+  RIRegisterTCustomImageListResolution(Cl);
+  {$ENDIF}
+  RIRegisterTDragImageList(Cl);
   RIRegisterTDragDockObject(Cl);
   RIRegisterTDragControlObject(Cl);
-  {$IFNDEF FPC}
   RIRegisterTCustomControl(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
   RIRegisterTCustomListControl(Cl);
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  RIRegisterTCustomControlAction(Cl);
+  {$IFEND}
+  {$IFDEF FPC}
+  RIRegisterTDragImageListResolution(Cl);
   {$ENDIF}
   RIRegisterTDragControlObjectEx(Cl);
   RIRegisterTDragDockObjectEx(Cl);
   {$IFNDEF FPC}
   RIRegisterTHintWindow(Cl);
   {$ENDIF}
+  RIRegisterTImageList(Cl);
   {$IFNDEF FPC}
   RIRegisterTCustomMultiSelectListControl(Cl);
   {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  RIRegisterTControlAction(Cl);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   RIRegisterTCustomTransparentControl(Cl);
   {$IFEND}
@@ -6497,6 +10986,12 @@ begin
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   RIRegisterTCustomHintWindow(Cl);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 20) and (CompilerVersion < 30))}
+  RIRegisterTShortCutList(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTCustomShortCutList(Cl);
   {$IFEND}
 end;
 
@@ -6531,21 +11026,13 @@ const B5: function(const AModalResult: Controls.TModalResult): Controls.TModalRe
 {$IFNDEF FPC}
 const B6: function(Sender: TObject): Boolean = Controls.IsDragObject;
 {$ENDIF}
-{$IFNDEF FPC}
 const B7: function(Handle: HWND): TWinControl = Controls.FindControl;
-{$ENDIF}
 {$IFNDEF FPC}
 const B8: function(const Pos: Windows.TPoint): TWinControl = Controls.FindVCLWindow;
 {$ENDIF}
-{$IFNDEF FPC}
-const B9: function(const Pos: Windows.TPoint; AllowDisabled: Boolean): TControl = Controls.FindDragTarget;
-{$ENDIF}
-{$IFNDEF FPC}
+const B9: function(const Pos: TPoint; AllowDisabled: Boolean): TControl = Controls.FindDragTarget;
 const B10: function: TControl = Controls.GetCaptureControl;
-{$ENDIF}
-{$IFNDEF FPC}
 const B11: procedure(Control: TControl) = Controls.SetCaptureControl;
-{$ENDIF}
 const B12: procedure = Controls.CancelDrag;
 const B13: function(Cursor: Controls.TCursor): string = Controls.CursorToString;
 const B14: function(const S: string): Controls.TCursor = Controls.StringToCursor;
@@ -6648,55 +11135,85 @@ const B49: function(uiAction: UINT; uiParam: UINT; pvParam: Pointer; fWinIni: UI
 const B50: function(AControl: TWinControl): Types.TRect = Controls.GetBevelSizes;
 {$IFEND}
 {$IFDEF FPC}
-const B51: function(Msg: Cardinal; WParam: WParam; LParam: LParam): Longint = Controls.SendAppMessage;
+const B51: function(const Position: Types.TPoint; AllowDisabled: Boolean): TControl = Controls.FindControlAtPosition;
 {$ENDIF}
 {$IFDEF FPC}
-const B52: function: TShiftState = Controls.GetKeyShiftState;
+const B52: function(const ScreenPos: Types.TPoint; AllowDisabled: Boolean): TWinControl = Controls.FindLCLWindow;
 {$ENDIF}
 {$IFDEF FPC}
-const B53: procedure(var RemainingClientRect: Types.TRect; var CurBorderSpace: Types.TRect; Left: Integer; Top: Integer; Right: Integer; Bottom: Integer) = Controls.AdjustBorderSpace;
+const B53: function(Handle: HWND): TWinControl = Controls.FindOwnerControl;
 {$ENDIF}
 {$IFDEF FPC}
-const B54: procedure(var RemainingClientRect: Types.TRect; var CurBorderSpace: Types.TRect; const Space: Types.TRect) = Controls.AdjustBorderSpace;
+const B54: function(const ScreenPos: Types.TPoint): TControl = Controls.FindLCLControl;
 {$ENDIF}
 {$IFDEF FPC}
-const B55: function(Alignment: TAlignment; Flip: Boolean): TAlignment = Controls.BidiFlipAlignment;
+const B55: function(Msg: Cardinal; WParam: WParam; LParam: LParam): Longint = Controls.SendAppMessage;
 {$ENDIF}
 {$IFDEF FPC}
-const B56: function(const Rect: Types.TRect; const ParentRect: Types.TRect; const Flip: Boolean): Types.TRect = Controls.BidiFlipRect;
+const B56: procedure(const AWinControl: TWinControl) = Controls.RecreateWnd;
 {$ENDIF}
 {$IFDEF FPC}
-const B57: function(a: TAnchorKind): string = Controls.DbgS;
+const B57: procedure(AWinControl: TWinControl; const Position: Types.TPoint) = Controls.SetCaptureControl;
 {$ENDIF}
 {$IFDEF FPC}
-const B58: function(Anchors: TAnchors): string = Controls.DbgS;
+const B58: procedure(var Handle: LCLType.TLCLHandle; var AWinControl: TWinControl) = Controls.CheckTransparentWindow;
 {$ENDIF}
 {$IFDEF FPC}
-const B59: function(a: TAlign): string = Controls.DbgS;
+const B59: function(const AWinHandle: LCLType.TLCLHandle; const AWinControl: TWinControl; var LastMouse: TLastMouseInfo; const AMousePos: Types.TPoint; const AButton: Byte; const AMouseDown: Boolean): Cardinal = Controls.CheckMouseButtonDownUp;
 {$ENDIF}
 {$IFDEF FPC}
-const B60: function(a: TAnchorKind; Side: TAnchorSideReference): string = Controls.DbgS;
+const B60: function: TShiftState = Controls.GetKeyShiftState;
 {$ENDIF}
 {$IFDEF FPC}
-const B61: function(p: TControlAutoSizePhase): string = Controls.DbgS;
+const B61: procedure(var RemainingClientRect: Types.TRect; var CurBorderSpace: Types.TRect; Left: Integer; Top: Integer; Right: Integer; Bottom: Integer) = Controls.AdjustBorderSpace;
 {$ENDIF}
 {$IFDEF FPC}
-const B62: function(Phases: TControlAutoSizePhases): string = Controls.DbgS;
+const B62: procedure(var RemainingClientRect: Types.TRect; var CurBorderSpace: Types.TRect; const Space: Types.TRect) = Controls.AdjustBorderSpace;
 {$ENDIF}
 {$IFDEF FPC}
-const B63: function(cst: TControlStyleType): string = Controls.DbgS;
+const B63: function(AControl: TControl): Boolean = Controls.IsColorDefault;
 {$ENDIF}
 {$IFDEF FPC}
-const B64: function(cs: TControlStyle): string = Controls.DbgS;
+const B64: function(Alignment: TAlignment; Flip: Boolean): TAlignment = Controls.BidiFlipAlignment;
 {$ENDIF}
 {$IFDEF FPC}
-const B65: function(fs: TFormStyle): string = Controls.DbgS;
+const B65: function(Control: TControl; Flip: Boolean): TAnchors = Controls.BidiFlipAnchors;
 {$ENDIF}
 {$IFDEF FPC}
-const B66: function(o1: Pointer; o2: Pointer): Integer = Controls.CompareLazAccessibleObjectsByDataObject;
+const B66: function(const Rect: Types.TRect; const ParentRect: Types.TRect; const Flip: Boolean): Types.TRect = Controls.BidiFlipRect;
 {$ENDIF}
 {$IFDEF FPC}
-const B67: function(o: Pointer; ao: Pointer): Integer = Controls.CompareDataObjectWithLazAccessibleObject;
+const B67: function(a: TAnchorKind): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B68: function(Anchors: TAnchors): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B69: function(a: TAlign): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B70: function(a: TAnchorKind; Side: TAnchorSideReference): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B71: function(p: TControlAutoSizePhase): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B72: function(Phases: TControlAutoSizePhases): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B73: function(cst: TControlStyleType): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B74: function(cs: TControlStyle): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B75: function(fs: TFormStyle): string = Controls.DbgS;
+{$ENDIF}
+{$IFDEF FPC}
+const B76: function(o1: Pointer; o2: Pointer): Integer = Controls.CompareLazAccessibleObjectsByDataObject;
+{$ENDIF}
+{$IFDEF FPC}
+const B77: function(o: Pointer; ao: Pointer): Integer = Controls.CompareDataObjectWithLazAccessibleObject;
 {$ENDIF}
 
 procedure RIRegister_Controls_Routines(S: TPSExec);
@@ -6719,21 +11236,13 @@ begin
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B6, 'Controls.ISDRAGOBJECT', cdRegister);
   {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B7, 'Controls.FINDCONTROL', cdRegister);
-  {$ENDIF}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B8, 'Controls.FINDVCLWINDOW', cdRegister);
   {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B9, 'Controls.FINDDRAGTARGET', cdRegister);
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B10, 'Controls.GETCAPTURECONTROL', cdRegister);
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B11, 'Controls.SETCAPTURECONTROL', cdRegister);
-  {$ENDIF}
   S.RegisterDelphiFunction(@B12, 'Controls.CANCELDRAG', cdRegister);
   S.RegisterDelphiFunction(@B13, 'Controls.CURSORTOSTRING', cdRegister);
   S.RegisterDelphiFunction(@B14, 'Controls.STRINGTOCURSOR', cdRegister);
@@ -6836,55 +11345,85 @@ begin
   S.RegisterDelphiFunction(@B50, 'Controls.GETBEVELSIZES', cdRegister);
   {$IFEND}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B51, 'Controls.SENDAPPMESSAGE', cdRegister);
+  S.RegisterDelphiFunction(@B51, 'Controls.FINDCONTROLATPOSITION', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B52, 'Controls.GETKEYSHIFTSTATE', cdRegister);
+  S.RegisterDelphiFunction(@B52, 'Controls.FINDLCLWINDOW', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B53, 'Controls.ADJUSTBORDERSPACE', cdRegister);
+  S.RegisterDelphiFunction(@B53, 'Controls.FINDOWNERCONTROL', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B54, 'Controls.ADJUSTBORDERSPACE$2', cdRegister);
+  S.RegisterDelphiFunction(@B54, 'Controls.FINDLCLCONTROL', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B55, 'Controls.BIDIFLIPALIGNMENT', cdRegister);
+  S.RegisterDelphiFunction(@B55, 'Controls.SENDAPPMESSAGE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B56, 'Controls.BIDIFLIPRECT', cdRegister);
+  S.RegisterDelphiFunction(@B56, 'Controls.RECREATEWND', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B57, 'Controls.DBGS$3', cdRegister);
+  S.RegisterDelphiFunction(@B57, 'Controls.SETCAPTURECONTROL$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B58, 'Controls.DBGS$4', cdRegister);
+  S.RegisterDelphiFunction(@B58, 'Controls.CHECKTRANSPARENTWINDOW', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B59, 'Controls.DBGS', cdRegister);
+  S.RegisterDelphiFunction(@B59, 'Controls.CHECKMOUSEBUTTONDOWNUP', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B60, 'Controls.DBGS$2', cdRegister);
+  S.RegisterDelphiFunction(@B60, 'Controls.GETKEYSHIFTSTATE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B61, 'Controls.DBGS$5', cdRegister);
+  S.RegisterDelphiFunction(@B61, 'Controls.ADJUSTBORDERSPACE', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B62, 'Controls.DBGS$6', cdRegister);
+  S.RegisterDelphiFunction(@B62, 'Controls.ADJUSTBORDERSPACE$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B63, 'Controls.DBGS$8', cdRegister);
+  S.RegisterDelphiFunction(@B63, 'Controls.ISCOLORDEFAULT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B64, 'Controls.DBGS$7', cdRegister);
+  S.RegisterDelphiFunction(@B64, 'Controls.BIDIFLIPALIGNMENT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B65, 'Controls.DBGS$9', cdRegister);
+  S.RegisterDelphiFunction(@B65, 'Controls.BIDIFLIPANCHORS', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B66, 'Controls.COMPARELAZACCESSIBLEOBJECTSBYDATAOBJECT', cdRegister);
+  S.RegisterDelphiFunction(@B66, 'Controls.BIDIFLIPRECT', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B67, 'Controls.COMPAREDATAOBJECTWITHLAZACCESSIBLEOBJECT', cdRegister);
+  S.RegisterDelphiFunction(@B67, 'Controls.DBGS$3', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B68, 'Controls.DBGS$4', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B69, 'Controls.DBGS', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B70, 'Controls.DBGS$2', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B71, 'Controls.DBGS$5', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B72, 'Controls.DBGS$6', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B73, 'Controls.DBGS$8', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B74, 'Controls.DBGS$7', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B75, 'Controls.DBGS$9', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B76, 'Controls.COMPARELAZACCESSIBLEOBJECTSBYDATAOBJECT', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B77, 'Controls.COMPAREDATAOBJECTWITHLAZACCESSIBLEOBJECT', cdRegister);
   {$ENDIF}
 end;
 

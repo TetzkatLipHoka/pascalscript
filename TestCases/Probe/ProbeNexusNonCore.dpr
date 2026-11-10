@@ -556,10 +556,19 @@ begin
     'var f: TStringField; begin f := TStringField.Create(nil); f.ValidChars := [''a'', ''b'']; ' +
     'Check(''a'' in f.ValidChars, ''TField.ValidChars holds its members''); ' +
     'Check(not (''z'' in f.ValidChars), ''TField.ValidChars holds nothing else''); f.Free; end.');
+  { TBlobData is Delphi's: a string before 2009, bytes from then on (the generated uPSC_DB declares it so) }
+  {$IF defined(FPC) or (CompilerVersion < 20)}
   Run('TParam.AsBlob',
     'var ps: TParams; x: TParam; begin ps := TParams.Create; x := ps.CreateParam(ftBlob, ''b'', ptInput); ' +
     'x.AsBlob := ''abc''; Check(x.AsBlob = ''abc'', ''TParam.AsBlob reads what was written''); ' +
     'Check(HostBlobLen(x) = 3, ''TParam.AsBlob holds one byte a character''); ps.Free; end.');
+  {$ELSE}
+  Run('TParam.AsBlob',
+    'var ps: TParams; x: TParam; b: TBlobData; begin ps := TParams.Create; x := ps.CreateParam(ftBlob, ''b'', ptInput); ' +
+    'SetLength(b, 3); b[0] := 97; b[1] := 98; b[2] := 99; x.AsBlob := b; b := x.AsBlob; ' +
+    'Check((Length(b) = 3) and (b[1] = 98), ''TParam.AsBlob reads what was written''); ' +
+    'Check(HostBlobLen(x) = 3, ''TParam.AsBlob holds the bytes''); ps.Free; end.');
+  {$IFEND}
 end;
 
 { --- import units: fix groups --- }
@@ -672,9 +681,16 @@ begin
     'Fired := 0; d.BeforeOpen := @BO; HostFireBeforeOpen(d); ' +
     'Check(Fired = 1, ''a script handler set through the event helper runs''); ' +
     'd.BeforeOpen := nil; HostFireBeforeOpen(d); Check(Fired = 1, ''nil takes it off''); end.');
+  { from Delphi 2009 TLookupList is abstract, the list is a TDefaultLookupList (as in Delphi; the generated uPSC_DB) }
+  {$IF defined(FPC) or (CompilerVersion < 20)}
   Run('TLookupList',
     'var l: TLookupList; begin l := TLookupList.Create; l.Add(''k'', ''v''); ' +
     'Check(l.ValueOfKey(''k'') = ''v'', ''TLookupList.Create makes one that works''); l.Free; end.');
+  {$ELSE}
+  Run('TLookupList',
+    'var l: TLookupList; begin l := TDefaultLookupList.Create; l.Add(''k'', ''v''); ' +
+    'Check(l.ValueOfKey(''k'') = ''v'', ''TDefaultLookupList.Create makes one that works''); l.Free; end.');
+  {$IFEND}
 end;
 
 procedure GroupDll;

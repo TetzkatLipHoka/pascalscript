@@ -312,12 +312,8 @@ GUARD = {
     'TControl.StyleElements': 'HOSTXE2UP', 'TControl.StyleName': 'HOST11UP',
 }
 DROPPED = 'BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: '
-NO_IMGLIST = 'LIMIT: TCustomImageList is ImgList\'s, a unit no import library has yet: the member is not imported'
-KNOWN = {
-    'TMenu.Images': NO_IMGLIST,
-    'TMenuItem.SubMenuImages': NO_IMGLIST,
-    'TMenuItem.GetImageList': NO_IMGLIST,
-}
+# known faults of single members (TCustomImageList's members are imported now: ImgList's class is bare)
+KNOWN = {}
 
 # the methods: class, name of the test, statements (| separates extra declarations), guard
 METHODS = [
@@ -861,9 +857,32 @@ def add_classes(g):
 
 CLASS_KNOWN = {}
 
+# uPSC_grids (generated, no hand-written unit before it): a TStringGrid on a form, a CSV text in its cells
+GRIDS = [
+    ('ColCount, RowCount, Cells', "o.ColCount := 3; o.RowCount := 4; o.Cells[1, 2] := 'x'; RS(o.Cells[1, 2]); RS(o.Cells[0, 0]); RI(o.ColCount); RI(o.RowCount);"),
+    ('a CSV text in the cells', "x := TStringList.Create; y := TStringList.Create; x.Text := 'name,qty' + #13#10 + 'apple,3' + #13#10 + '\"pear, ripe\",5'; o.RowCount := x.Count; o.ColCount := 2; o.FixedRows := 1; for i := 0 to x.Count - 1 do begin y.CommaText := x[i]; for j := 0 to y.Count - 1 do o.Cells[j, i] := y[j]; end; RS(o.Cells[0, 2]); RS(o.Cells[1, 1]); RS(o.Rows[2].CommaText); RS(o.Cols[0].CommaText); RI(o.RowCount); x.Free; y.Free;|x, y: TStringList; i, j: Integer;"),
+    ('Rows and Cols', "o.ColCount := 2; o.RowCount := 2; o.Rows[0].CommaText := 'a,b'; RS(o.Cells[1, 0]); RS(o.Cols[1].CommaText); o.Cols[0].Text := 'c' + #13#10 + 'd'; RS(o.Cells[0, 1]); RI(o.Rows[1].Count);"),
+    ('Objects', "o.Objects[1, 1] := o; RB(o.Objects[1, 1] = o); RB(o.Objects[0, 0] = nil);"),
+    ('FixedCols, FixedRows, Col, Row', "o.ColCount := 4; o.RowCount := 4; o.FixedCols := 1; o.FixedRows := 2; RI(o.FixedCols); RI(o.FixedRows); o.Col := 2; o.Row := 3; RI(o.Col); RI(o.Row);"),
+    ('ColWidths, RowHeights', "o.DefaultColWidth := 40; RI(o.ColWidths[1]); o.ColWidths[1] := 70; RI(o.ColWidths[1]); o.DefaultRowHeight := 20; RI(o.RowHeights[0]); o.RowHeights[0] := 30; RI(o.RowHeights[0]);"),
+    ('Options', "o.Options := o.Options + [goEditing]; RB(goEditing in o.Options); o.Options := o.Options - [goEditing]; RB(goEditing in o.Options);"),
+    ('CellRect, MouseToCell', "o.DefaultColWidth := 40; o.DefaultRowHeight := 20; r := o.CellRect(1, 1); RI(r.Left); RI(r.Top); RB(r.Right > r.Left); o.MouseToCell(r.Left + 2, r.Top + 2, c, w); RI(c); RI(w);|r: TRect; c, w: Integer;"),
+    ('Selection', "o.ColCount := 4; o.RowCount := 4; s.Left := 1; s.Top := 1; s.Right := 2; s.Bottom := 3; o.Selection := s; s := o.Selection; RI(s.Left); RI(s.Top); RI(s.Right); RI(s.Bottom);|s: TGridRect;"),
+    ('Cells past the end', "RS(o.Cells[10, 10]); RN('read');"),
+]
+
+
+def add_grids(g):
+    g.tests.append(dict(kind='SECTION', name='hostgrids'))
+    for title, body in GRIDS:
+        st, x = (body.rsplit('|', 1) + [''])[:2]
+        g.both(f'TStringGrid: {title}', f'o: TStringGrid; {x}', f'o: TStringGrid; {x}',
+               'o := TStringGrid.Create(f); o.Parent := f;', st, '', True)
+
 
 def add_ini(g):
     add_classes(g)
+    add_grids(g)
     g.tests.append(dict(kind='SECTION', name='hostini'))
     for cls in ('TIniFile', 'TMemIniFile', 'TCustomIniFile'):
         con = 'TMemIniFile' if cls == 'TCustomIniFile' else cls
@@ -1060,7 +1079,7 @@ DB_OVERRIDE = {
     'TField.Alignment': "o.Alignment := taCenter; RI(Ord(o.Alignment));",
     'TField.AutoGenerateValue': "o.AutoGenerateValue := arDefault; RI(Ord(o.AutoGenerateValue));",
     'TField.DisplayWidth': "RI(o.DisplayWidth); o.DisplayWidth := 7; RI(o.DisplayWidth);",
-    'TField.ProviderFlags': "{{o.ProviderFlags := pfInKey; RB((o.ProviderFlags and pfInKey) <> 0); RB((o.ProviderFlags and pfInWhere) <> 0);~o.ProviderFlags := [pfInKey]; RB(pfInKey in o.ProviderFlags); RB(pfInWhere in o.ProviderFlags);}}",
+    'TField.ProviderFlags': "o.ProviderFlags := [pfInKey]; RB(pfInKey in o.ProviderFlags); RB(pfInWhere in o.ProviderFlags);",
     'TField.Origin': "o.Origin := 'T1'; RS(o.Origin);",
     # the classes of a value
     'TStringField.Value': "RS(o.Value); o.Value := 'xy'; RS(o.Value);",
@@ -1097,7 +1116,7 @@ DB_OVERRIDE = {
     'TFMTBCDField.Precision': "RI(o.Precision); o.Precision := 5; RI(o.Precision);",
     'TBlobField.BlobSize': "RI(o.BlobSize);",
     'TBlobField.Modified': "RB(o.Modified); o.Modified := True; RB(o.Modified); o.Modified := False; RB(o.Modified);",
-    'TBlobField.Value': "{{RS(o.Value); o.Value := 'blobby'; RS(o.Value);~RS(o.AsString); o.AsString := 'blobby'; RS(o.AsString);}} RI(o.BlobSize);",
+    'TBlobField.Value': "RS(o.AsString); o.AsString := 'blobby'; RS(o.AsString); RI(o.BlobSize);",
     'TBlobField.Transliterate': "o.Transliterate := True; RB(o.Transliterate); o.Transliterate := False; RB(o.Transliterate);",
     'TBlobField.BlobType': "RI(Ord(o.BlobType)); o.BlobType := ftMemo; RI(Ord(o.BlobType));",
     'TBlobField.GraphicHeader': "o.GraphicHeader := False; RB(o.GraphicHeader); o.GraphicHeader := True; RB(o.GraphicHeader);",
@@ -1133,7 +1152,7 @@ DB_OVERRIDE = {
     'TNamedItem.Name': "RS(o.Name); o.Name := 'XX'; RS(o.Name);",
     'TIndexDefs.Items': "x := o.AddIndexDef; x.Name := 'I1'; RS(o.Items[0].Name); o.Items[0] := x;|x: TIndexDef;",
     'TIndexDef.FieldExpression': "o.Fields := 'ID'; RS(o.FieldExpression);",
-    'TIndexDef.Options': "{{o.Options := ixUnique; RB((o.Options and ixUnique) <> 0); RB((o.Options and ixPrimary) <> 0);~o.Options := [ixUnique]; RB(ixUnique in o.Options); RB(ixPrimary in o.Options);}}",
+    'TIndexDef.Options': "o.Options := [ixUnique]; RB(ixUnique in o.Options); RB(ixPrimary in o.Options);",
     'TParams.Items': "x := o.CreateParam(ftInteger, 'P1', ptInput); RB(o.Items[0] = x); o.Items[0] := x;|x: TParam;",
     'TParams.ParamValues': "o.CreateParam(ftInteger, 'P1', ptInput); v := 7; o.ParamValues['P1'] := v; v := o.ParamValues['P1']; s := v; RS(s);|v: Variant; s: string;",
     'TParam.AsBCD': "o.AsBCD := 2.5; RF(o.AsBCD);",
@@ -1163,7 +1182,7 @@ DB_OVERRIDE = {
     'TParam.Value': "v := 7; o.Value := v; v := o.Value; s := v; RS(s);|v: Variant; s: string;",
 }
 DB_METHODS = [
-    ('TDataSet', 'ActiveBuffer', "{{s := o.ActiveBuffer; RB(True);~RB(Pointer(o.ActiveBuffer) <> nil);}}|s: string;"),
+    ('TDataSet', 'ActiveBuffer', "{{o.ActiveBuffer; RB(True);~RB(Pointer(o.ActiveBuffer) <> nil);}}"),
     ('TDataSet', 'Append, Post', "o.Append; RI(Ord(o.State)); o.FieldByName('ID').AsInteger := 9; o.Post; RI(o.RecordCount); RI(o.FieldByName('ID').AsInteger);"),
     ('TDataSet', 'AppendRecord', "o.AppendRecord([9, 'abc']); RI(o.RecordCount); RS(o.FieldByName('NAME').AsString);"),
     ('TDataSet', 'InsertRecord', "o.Next; o.InsertRecord([9, 'abc']); RI(o.RecordCount); RS(o.FieldByName('NAME').AsString); o.First; RS(o.FieldByName('NAME').AsString);"),
@@ -1222,8 +1241,8 @@ DB_METHODS = [
     ('TFieldDef', 'Create of the collection', "RI(d.FieldDefs.Count); x := TFieldDef.Create(d.FieldDefs); x.Name := 'F9'; RS(x.Name); RI(d.FieldDefs.Count);|x: TFieldDef;"),
     ('TDefCollection', 'GetItemNames, Find, IndexOf', "x := TStringList.Create; o.GetItemNames(x); RI(x.Count); RS(x[1]); x.Free; RB(o.Find('NAME') <> nil); RB(o.Find('NOSUCH') = nil); RI(o.IndexOf('NAME')); RI(o.IndexOf('NOSUCH'));|x: TStringList;"),
     ('TFieldDefs', 'Find', "RS(o.Find('NAME').Name); RS(o.Find('NOSUCH').Name);"),
-    ('TIndexDefs', 'Add, Find, FindIndexForFields, GetIndexForFields', "o.Add('I1', 'ID', {{ixUnique~[ixUnique]}}); RI(o.Count); RS(o.Find('I1').Fields); RS(o.FindIndexForFields('ID').Name); RB(o.GetIndexForFields('NAME', False) = nil); RS(o.Find('NOSUCH').Name);"),
-    ('TIndexDef', 'Create in full', "y := TIndexDef.Create(x, 'I2', 'ID', {{ixUnique~[ixUnique]}}); RS(y.Name); RS(y.Fields);|y: TIndexDef;"),
+    ('TIndexDefs', 'Add, Find, FindIndexForFields, GetIndexForFields', "o.Add('I1', 'ID', [ixUnique]); RI(o.Count); RS(o.Find('I1').Fields); RS(o.FindIndexForFields('ID').Name); RB(o.GetIndexForFields('NAME', False) = nil); RS(o.Find('NOSUCH').Name);"),
+    ('TIndexDef', 'Create in full', "y := TIndexDef.Create(x, 'I2', 'ID', [ixUnique]); RS(y.Name); RS(y.Fields);|y: TIndexDef;"),
     ('TParams', 'CreateParam, FindParam, ParamByName', "x := o.CreateParam(ftString, 'P1', ptInput); RB(o.FindParam('P1') = x); RB(o.FindParam('P2') = nil); RB(o.ParamByName('P1') = x); RB(o.ParamByName('P2') = nil);|x: TParam;"),
     ('TParams', 'ParseSQL', "RS(o.ParseSQL('select :a, :b from t', True)); RI(o.Count); RS(o.Items[1].Name);"),
     ('TParams', 'AssignValues, AddParam, RemoveParam, IsEqual', "x := TParams.Create; y := x.CreateParam(ftInteger, 'P1', ptInput); y.AsInteger := 3; RB(o.IsEqual(x)); o.CreateParam(ftInteger, 'P1', ptInput); RB(o.IsEqual(x)); o.AssignValues(x); RI(o.Items[0].AsInteger); x.RemoveParam(y); RI(x.Count); o.AddParam(y); RI(o.Count); x.Free;|x: TParams; y: TParam;"),
@@ -1263,7 +1282,9 @@ def add_db_events(g, cls):
     g.script_only('TDataSet.OnEditError',
                   "var o: TDataSet; e: TDataSetErrorEvent;\nprocedure H(Dataset: TDataSet; E: TObject; var Action: TDataAction);\nbegin\nend;\nbegin\n  o := HVDSOpen;\n  o.OnEditError := @H;\n  e := o.OnEditError;\n  o.OnEditError := e;\n  RN('set');\n  o.OnEditError := nil;\n  o.Free;\nend.", 'set')
     # the field's
-    g.script_only('TLookupList.Add, ValueOfKey, Clear', "var o: TLookupList; v: Variant; s: string;\nbegin\n  o := TLookupList.Create;\n  o.Add('a', 1);\n  o.Add('b', 2);\n  v := o.ValueOfKey('b');\n  s := v;\n  RS(s);\n  o.Clear;\n  v := o.ValueOfKey('a');\n  RB(VarIsNull(v));\n  o.Free;\nend.", '2,T')
+    g.script_only('TLookupList.Add, ValueOfKey, Clear', "var o: TLookupList; v: Variant; s: string;\nbegin\n  o := TLookupList.Create;\n  o.Add('a', 1);\n  o.Add('b', 2);\n  v := o.ValueOfKey('b');\n  s := v;\n  RS(s);\n  o.Clear;\n  v := o.ValueOfKey('a');\n  RB(VarIsNull(v));\n  o.Free;\nend.", '2,T', guard='!HOST2009UP')
+    g.script_only('TDefaultLookupList.Add, ValueOfKey, Clear', "var o: TLookupList; v: Variant; s: string;\nbegin\n  o := TDefaultLookupList.Create;\n  o.Add('a', 1);\n  o.Add('b', 2);\n  v := o.ValueOfKey('b');\n  s := v;\n  RS(s);\n  o.Clear;\n  v := o.ValueOfKey('a');\n  RB(VarIsNull(v));\n  o.Free;\nend.", '2,T', guard='HOST2009UP')
+    g.script_only('TLookupList is abstract', "var o: TLookupList;\nbegin\n  o := TLookupList.Create;\n  try\n    o.Add('a', 1);\n    RN('added');\n  except\n    RN('!');\n  end;\n  o.Free;\nend.", '!', guard='HOST2009UP')
     g.script_only('TField.OnChange',
                   "var o: TDataSet; f: TField; e: TFieldNotifyEvent;\nprocedure H(Sender: TField);\nbegin\n  RS(Sender.FieldName);\nend;\nbegin\n  o := HVDSOpen;\n  f := o.FieldByName('NAME');\n  f.OnChange := @H;\n  e := f.OnChange;\n  f.OnChange := e;\n  o.Edit;\n  f.AsString := 'x';\n  o.Cancel;\n  f.OnChange := nil;\n  o.Free;\nend.", 'NAME')
     g.script_only('TField.OnValidate',
@@ -1342,22 +1363,30 @@ def build_db():
         g.both(key + '()', f'o: {cls}; {extra} {x}'.strip(), f'o: {con}; {extra} {x}'.strip(), setup, st, teardown, False,
                guard=DB_GUARD.get(key) or DB_GUARD.get(cls), known=DB_KNOWN.get(key))
     add_db_events(g, 'TDataSet')
+    for name, src in DB_DECLARED:
+        g.compile_only.append((name, src, None))
     for name, src, why in DB_DROPPED:
-        g.compile_only_known.append((name, src, DROPPED + why))
+        g.compile_only_known.append((name, src, NO_CLASSREF + why))
     return g
 
 
+# what the hand-written uPSC_DB declared with a type nothing declared (the compiler dropped it): the generated
+# unit has the type
+DB_DECLARED = [
+    ('TField.AsBCD', "var o: TField; begin o.AsBCD := o.AsBCD; end."),
+    ('TFMTBCDField.Value', "var o: TFMTBCDField; x: TBCD; begin x := o.Value; end."),
+    ('TParam.AsFMTBCD', "var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end."),
+]
+NO_CLASSREF = 'LIMIT: a class reference type is not imported yet (Generator/loss): '
 DB_DROPPED = [
-    ('TCollection.ItemClass', "var o: TCollection; begin if o.ItemClass = nil then o := nil; end.", 'TCollectionItemClass, uPSC_classes.pas'),
-    ('TField.AsBCD', "var o: TField; begin o.AsBCD := o.AsBCD; end.", 'TBCD, uPSC_DB.pas'),
-    ('TFMTBCDField.Value', "var o: TFMTBCDField; x: TBCD; begin x := o.Value; end.", 'TBCD, uPSC_DB.pas:419'),
-    ('TParam.AsFMTBCD', "var o: TParam; begin o.AsFMTBCD := o.AsFMTBCD; end.", 'TBCD, uPSC_DB.pas'),
-    ('TFieldDef.FieldClass', "var o: TFieldDef; x: TObject; begin if o.FieldClass = nil then x := nil; end.", 'TFieldClass, uPSC_DB.pas'),
+    ('TCollection.ItemClass', "var o: TCollection; begin if o.ItemClass = nil then o := nil; end.", 'TCollectionItemClass'),
+    ('TFieldDef.FieldClass', "var o: TFieldDef; x: TObject; begin if o.FieldClass = nil then x := nil; end.", 'TFieldClass'),
 ]
 DB_GUARD = {'TWideStringField': 'HOST2009UP'}
+# known faults of single members of DB (the generated unit declares TDataSet.Designer's and TField.FieldKind's
+# types, which the hand-written one named and nothing declared)
 DB_KNOWN = {
-    'TDataSet.Designer': DROPPED + 'TDataSetDesigner, uPSC_DB.pas:187',
-    'TField.FieldKind': DROPPED + 'TFieldKind, uPSC_DB.pas:656',
+    'TDataSet.ActiveBuffer': 'LIMIT: a pointer type is not imported yet: TRecordBuffer of Delphi 2009 is PByte',
 }
 
 
@@ -1393,7 +1422,8 @@ def db_stmts(prop, typ, access, types, known_classes):
 
 
 # known only on the compilers that have the fault
-KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',}
+KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',
+                 'TDataSet.ActiveBuffer()': ['HOST2009UP', '!HOST2010UP']}
 
 # what does not build on an old compiler: Delphi's class lacks the member there, measured
 AUTO_GUARD = {

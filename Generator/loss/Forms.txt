@@ -1,81 +1,45 @@
 # what of Forms is not imported, and why
+TApplication.TDropFilesEvent (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type OnDropFiles: TDropFilesEvent / 
+TApplication.procedure AddOnDropFilesHandler(Handler: TDropFilesEvent; AsFirst: Boolean = true); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TApplication.procedure AddOnShowHintHandler(Handler: TShowHintEvent; AsFirst: Boolean = true);
+    a type not imported: TShowHintEvent
+TApplication.procedure CreateForm(InstanceClass: TComponentClass; out Reference);
+    an untyped parameter: Reference
 TApplication.procedure CreateForm(InstanceClass: TComponentClass; var Reference);
     an untyped parameter: Reference
+TApplication.procedure RemoveOnDropFilesHandler(Handler: TDropFilesEvent); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
+TApplication.procedure RemoveOnShowHintHandler(Handler: TShowHintEvent);
+    a type not imported: TShowHintEvent
 TApplication.procedure ShowException(E: Exception);
     a type not imported: Exception
-TControlScrollBar.constructor Create(AControl: TWinControl; AKind: TScrollBarKind);
-    a class not imported in its spaces: TWinControl
-TIDesigner.function IsDesignMsg(Sender: TControl; var Message: TLMessage): Boolean; virtual; abstract;
-    a class not imported in its spaces: TControl
+TApplicationProperties.TDropFilesEvent (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type OnDropFiles: TDropFilesEvent / 
+TCustomForm.TDropFilesEvent (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type OnDropFiles: TDropFilesEvent / 
 TIDesigner.procedure UTF8KeyPress(var UTF8Key: TUTF8Char); virtual; abstract;
     a type not imported: TUTF8Char
-TWindowMagnetManager.function SnapForm(Form: TCustomForm; var WindowPos: TWindowPos): boolean;
-    a class not imported in its spaces: TCustomForm
 class EScrollBar (fpc-w32, fpc-w64, fpc-lx64)
     its parent is not imported: EXCEPTION
-class TApplication (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMAPPLICATION
-class TApplicationProperties (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TLCLCOMPONENT
 class TChangeScaleMessage (d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
     its parent is not imported: TMESSAGE
-class TCustomDesignControl (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TSCROLLINGWINCONTROL
-class TCustomDockForm (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMFORM
-class TCustomForm (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMDESIGNCONTROL
-class TCustomFrame (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMDESIGNCONTROL
-class TCustomHintAction (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMACTION
-class TForm (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMFORM
-class TFormPropertyStorage (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCONTROLPROPERTYSTORAGE
-class TFormStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TMOUSETRACKCONTROLSTYLEHOOK
-class TFrame (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMFRAME
 class THintWindowRendered (fpc-w32, fpc-w64, fpc-lx64)
     its parent is not imported: THINTWINDOW
-class TScreen (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TLCLCOMPONENT
-class TScrollBox (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TSCROLLINGWINCONTROL
-class TScrollBoxStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TSCROLLINGSTYLEHOOK
-class TScrollingStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TMOUSETRACKCONTROLSTYLEHOOK
-class TScrollingWinControl (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TCUSTOMCONTROL
 const DefaultApplicationBiDiMode
     a typed constant is not imported yet
 const DefaultBorderIcons
     a typed constant is not imported yet
 function AllocateHWnd(Method: TWndMethod): HWND; deprecated; (d7-w32)
     Classes's registers it: one routine to a script
-function GetDesignerForm(APersistent: TPersistent): TCustomForm; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function GetDesignerForm(APersistent: TPersistent): TCustomForm; overload;: FAIL Unable to register function function GetDesignerForm(APersistent: TPersistent): TCustomForm; overload; / 
-function GetDesignerForm(Control: TControl): TCustomForm; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function GetDesignerForm(Control: TControl): TCustomForm; overload;: FAIL Unable to register function function GetDesignerForm(Control: TControl): TCustomForm; overload; / 
-function GetFirstParentForm(Control: TControl): TCustomForm; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function GetFirstParentForm(Control: TControl): TCustomForm;: FAIL Unable to register function function GetFirstParentForm(Control: TControl): TCustomForm; / 
-function GetParentDesignControl(Control: TControl): TCustomDesignControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function GetParentDesignControl(Control: TControl): TCustomDesignControl;: FAIL Unable to register function function GetParentDesignControl(Control: TControl): TCustomDesignControl; / 
-function GetParentForm(Control: TControl; TopForm: Boolean = True): TCustomForm; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function GetParentForm(Control: TControl; TopForm: Boolean = True): TCustomForm; overload;: FAIL Unable to register function function GetParentForm(Control: TControl; TopForm: Boolean = True): TCustomForm; overload; / 
-function GetTopFormSkipNonDocked(Control: TControl): TCustomForm; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function GetTopFormSkipNonDocked(Control: TControl): TCustomForm;: FAIL Unable to register function function GetTopFormSkipNonDocked(Control: TControl): TCustomForm; / 
 function MakeObjectInstance(Method: TWndMethod): Pointer; deprecated; (d7-w32)
     Classes's registers it: one routine to a script
-function NeedParentDesignControl(Control: TControl): TCustomDesignControl; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function NeedParentDesignControl(Control: TControl): TCustomDesignControl;: FAIL Unable to register function function NeedParentDesignControl(Control: TControl): TCustomDesignControl; / 
-function ValidParentForm(Control: TControl; TopForm: Boolean = True): TCustomForm; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function ValidParentForm(Control: TControl; TopForm: Boolean = True): TCustomForm; overload;: FAIL Unable to register function function ValidParentForm(Control: TControl; TopForm: Boolean = True): TCustomForm; overload; / 
 methods and properties of TPoint
     not imported yet
 methods and properties of TRect
+    not imported yet
+methods and properties of TSize
     not imported yet
 procedure CreateWidgetset(AWidgetsetClass: TWidgetsetClass);
     a type not imported: TWidgetsetClass
@@ -83,24 +47,20 @@ procedure DeallocateHWnd(Wnd: HWND); deprecated; (d7-w32)
     Classes's registers it: one routine to a script
 procedure FreeObjectInstance(ObjectInstance: Pointer); deprecated; (d7-w32)
     Classes's registers it: one routine to a script
-procedure NotifyApplicationUserInput(Target: TControl; Msg: Cardinal); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses procedure NotifyApplicationUserInput(Target: TControl; Msg: Cardinal);: FAIL Unable to register function procedure NotifyApplicationUserInput(Target: TControl; Msg: Cardinal); / 
 procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
     Graphics's registers it: one routine to a script
 property TApplication.HelpSystem
     a type not imported: IHelpSystem
-property TApplication.OnException
-    a type not imported: TExceptionEvent
 property TApplication.OnRemoteSessionChanged
     a type not imported: TRemoteSessionChangedEvent
 property TApplication.OnShowHint
+    a type not imported: TShowHintEvent
+property TApplicationProperties.OnShowHint
     a type not imported: TShowHintEvent
 property TCustomForm.Designer
     a type not imported: IDesignerHook
 property TCustomForm.OleFormObject
     a type not imported: IOleForm
-property TCustomForm.TaskbarHandler
-    a type not imported: TTaskbarHandler
 property TForm.DockManager
     a type not imported: IDockManager
 property TForm.VisualManager
@@ -133,10 +93,6 @@ type PInteger
     a pointer type is not imported yet
 type PRTLCriticalSectionDebug
     a pointer type is not imported yet
-type TAlignInsertBeforeEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses function(Sender: TWinControl; Control1: TControl; Control2: TControl): Boolean: FAIL Unable to register type TAlignInsertBeforeEvent / 
-type TAlignPositionEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TWinControl; Control: TControl; var NewLeft: Integer; var NewTop: Integer; var NewWidth: Integer; var NewHeight: Integer; var AlignRect: TRect; AlignInfo: TAlignInfo): FAIL Unable to register type TAlignPositionEvent / 
 type TColorRef (fpc-lx64, fpc-w32, fpc-w64)
     PascalScript refuses COLORREF: FAIL Unable to register type TColorRef / 
 type TCursorRecType
@@ -147,40 +103,22 @@ type TDWORDFILLER (fpc-w32)
     a record of no fields
 type TDropFilesEvent (fpc-lx64, fpc-w32, fpc-w64)
     PascalScript refuses procedure(Sender: TObject; const FileNames: array of string): FAIL Unable to register type TDropFilesEvent / 
-type TExceptionEvent
-    uses a type not imported: procedure(Sender: TObject; E: Exception)
-type TGetDesignerFormEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses function(APersistent: TPersistent): TCustomForm: FAIL Unable to register type TGetDesignerFormEvent / 
-type TGetSiteInfoEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; DockClient: TControl; var InfluenceRect: TRect; MousePos: TPoint; var CanDock: Boolean): FAIL Unable to register type TGetSiteInfoEvent / 
 type THINTINFO (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32)
     a field of a type not imported: HintWindowClass: THintWindowClass
 type THINTINFO (d7-w32)
     a field of a type not imported: HintWindowClass: THintWindowClass
 type THINTINFO (fpc-lx64, fpc-w32, fpc-w64)
     a field of a type not imported: HintWindowClass: TWinControlClass
-type THintInfoAtMouse (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses record MousePos: TPoint; Control: TControl; ControlHasHint: Boolean; end: FAIL Unable to register type THintInfoAtMouse / 
 type THintWindowClass
     a classref type is not imported yet
-type TIsFormDesignFunction (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses function(AForm: TWinControl): Boolean: FAIL Unable to register type TIsFormDesignFunction / 
 type TRemoteSessionChangedEvent
     an inline type in a procedural type
-type TScreenControlEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; LastControl: TControl): FAIL Unable to register type TScreenControlEvent / 
-type TScreenFormEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Form: TCustomForm): FAIL Unable to register type TScreenFormEvent / 
 type TShowHintEvent
     uses a type not imported: procedure(var HintStr: string; var CanShow: Boolean; var HintInfo: THintInfo)
 type TShowHintEvent
     uses a type not imported: procedure(var HintStr: string; var CanShow: Boolean; var HintInfo: Vcl.Controls.THintInfo)
-type TTaskbarHandler
-    a class type is not imported yet
 type TUTF8Char
     no such type in a script: string[7]
-type TUnDockEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Client: TControl; NewTarget: TWinControl; var Allow: Boolean): FAIL Unable to register type TUnDockEvent / 
 type TWidgetSetClass
     a classref type is not imported yet
 type TWinControlClass

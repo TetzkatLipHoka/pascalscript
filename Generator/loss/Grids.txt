@@ -1,0 +1,49 @@
+# what of Grids is not imported, and why
+TCustomGrid.procedure EditorUTF8KeyPress(Sender: TObject; var UTF8Key: TUTF8Char);
+    a type not imported: TUTF8Char
+TGridColumns.constructor Create(AGrid: TCustomGrid; aItemClass: TCollectionItemClass);
+    a type not imported: TCollectionItemClass
+TVirtualGrid.function GetDefaultCell: PcellProps;
+    a type not imported: PcellProps
+TVirtualGrid.function GetDefaultColRow: PColRowProps;
+    a type not imported: PColRowProps
+class EGridException (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+class EInvalidGridOperation (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: EXCEPTION
+const DefaultGridOptions
+    a set constant is not imported yet: [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goSmoothScroll]
+const DefaultGridOptions2
+    a set constant is not imported yet: []
+const soAll
+    a typed constant is not imported yet
+methods and properties of TPoint
+    not imported yet
+methods and properties of TRect
+    not imported yet
+procedure DrawRubberRect(Canvas: TCanvas; aRect: TRect; Color: TColor; DrawBits: Byte = BF_RECT); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses procedure DrawRubberRect(Canvas: TCanvas; aRect: TRect; Color: TColor; DrawBits: Byte = BF_RECT);: FAIL Unable to register function procedure DrawRubberRect(Canvas: TCanvas; aRect: TRect; Color: TColor; DrawBits: Byte = BF_RECT); / [Error] System(1:89): Unknown identifier 'BF_RECT'
+procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
+    Graphics's registers it: one routine to a script
+property TVirtualGrid.Celda
+    a type not imported: PCellProps
+property TVirtualGrid.Cols
+    a type not imported: PColRowProps
+property TVirtualGrid.Rows
+    a type not imported: PColRowProps
+type PCellProps
+    a pointer type is not imported yet
+type PColRowProps
+    a pointer type is not imported yet
+type TCollectionItemClass
+    a classref type is not imported yet
+type TDWORDFILLER (d10-w32, d10.1-w32, d10.2-w32, d10.3-w32, d10.4-w32, d11.3-w32, d12.3-w32, d13.2-w32)
+    a record of no fields
+type TDWORDFILLER (fpc-w32)
+    a record of no fields
+type TGRIDDATACACHE (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: AccumWidth: TIntegerList
+type TIntegerList
+    a class type is not imported yet
+type TUTF8Char
+    no such type in a script: string[7]

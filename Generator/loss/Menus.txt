@@ -1,61 +1,21 @@
 # what of Menus is not imported, and why
-TMenuItem.function GetImageList: TCustomImageList;
-    a type not imported: TCustomImageList
-TMenuItems.constructor Create(const AMenuItem: TMenuItem);
-    a class not imported in its spaces: TMenuItem
-TMergedMenuItems.constructor Create(const aParent: TMenuItem);
-    a class not imported in its spaces: TMenuItem
 class EMenuError (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
     its parent is not imported: EXCEPTION
-class TMainMenu (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TMENU
-class TMenu (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TLCLCOMPONENT
-class TMenuActionLink (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TACTIONLINK
-class TMenuItem (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TLCLCOMPONENT
-class TMenuItemStack (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    its parent is not imported: TSTACK
-class TPopupMenu (fpc-w32, fpc-w64, fpc-lx64)
-    its parent is not imported: TMENU
 const ValidMenuHotkeys
     a typed constant is not imported yet
-function NewItem(const ACaption: string; AShortCut: TShortCut; AChecked: Boolean; AEnabled: Boolean; AOnClick: TNotifyEvent; hCtx: THelpContext; const AName: string): TMenuItem; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function NewItem(const ACaption: string; AShortCut: TShortCut; AChecked: Boolean; AEnabled: Boolean; AOnClick: TNotifyEvent; hCtx: THelpContext; const AName: string): TMenuItem;: FAIL Unable to register function function NewItem(const ACaption: AnsiString; AShortCut: TShortCut; AChecked: Boolean; AEnabled: Boolean; AOnClick: TNotifyEvent; hCtx: THelpContext; const AName: AnsiString): TMenuItem; / 
-function NewLine: TMenuItem; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function NewLine: TMenuItem;: FAIL Unable to register function function NewLine: TMenuItem; / 
-function NewMenu(Owner: TComponent; const AName: string; const Items: array of TMenuItem): TMainMenu; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function NewMenu(Owner: TComponent; const AName: string; const Items: array of TMenuItem): TMainMenu;: FAIL Unable to register function function NewMenu(Owner: TComponent; const AName: AnsiString; const Items: array of TMenuItem): TMainMenu; / 
-function NewPopupMenu(Owner: TComponent; const AName: string; Alignment: TPopupAlignment; AutoPopup: Boolean; const Items: array of TMenuItem): TPopupMenu; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function NewPopupMenu(Owner: TComponent; const AName: string; Alignment: TPopupAlignment; AutoPopup: Boolean; const Items: array of TMenuItem): TPopupMenu;: FAIL Unable to register function function NewPopupMenu(Owner: TComponent; const AName: AnsiString; Alignment: TPopupAlignment; AutoPopup: Boolean; const Items: array of TMenuItem): TPopupMenu; / 
-function NewSubMenu(const ACaption: string; hCtx: THelpContext; const AName: string; const Items: array of TMenuItem; AEnabled: Boolean = True): TMenuItem; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses function NewSubMenu(const ACaption: string; hCtx: THelpContext; const AName: string; const Items: array of TMenuItem; AEnabled: Boolean = True): TMenuItem;: FAIL Unable to register function function NewSubMenu(const ACaption: AnsiString; hCtx: THelpContext; const AName: AnsiString; const Items: array of TMenuItem; AEnabled: Boolean = True): TMenuItem; / 
+field TMenu.FCompStyle
+    a public field is not imported yet
+field TMenuItem.FCompStyle
+    a public field is not imported yet
+methods and properties of TMethod
+    not imported yet
 methods and properties of TPoint
     not imported yet
 methods and properties of TRect
     not imported yet
 procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
     Graphics's registers it: one routine to a script
-property TMenu.Images
-    a type not imported: TCustomImageList
-property TMenuItem.SubMenuImages
-    a type not imported: TCustomImageList
-property TMergedMenuItems.InvisibleItems
-    a class not imported in its spaces: TMenuItem
-property TMergedMenuItems.VisibleItems
-    a class not imported in its spaces: TMenuItem
-type TCustomImageList
-    a class type is not imported yet
-type TCustomImageList
-    a forward type is not imported yet
 type TDWORDFILLER (d10-w32, d10.1-w32, d10.2-w32, d10.3-w32, d10.4-w32, d11.3-w32, d12.3-w32, d13.2-w32)
     a record of no fields
 type TDWORDFILLER (fpc-w32)
     a record of no fields
-type TMenuChangeEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; Source: TMenuItem; Rebuild: Boolean): FAIL Unable to register type TMenuChangeEvent / 
-type TMenuDrawItemEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; ACanvas: TCanvas; ARect: TRect; AState: TOwnerDrawState): FAIL Unable to register type TMenuDrawItemEvent / 
-type TMenuMeasureItemEvent (fpc-lx64, fpc-w32, fpc-w64)
-    PascalScript refuses procedure(Sender: TObject; ACanvas: TCanvas; var AWidth: Integer; var AHeight: Integer): FAIL Unable to register type TMenuMeasureItemEvent / 

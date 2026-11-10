@@ -10,12 +10,6 @@ uses
   uPSRuntime, uPSUtils;
 
 {$IFNDEF FPC}
-procedure RIRegisterTMenuItem(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
-procedure RIRegisterTMenu(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTPopupList(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
 {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -27,29 +21,70 @@ procedure RIRegisterTMergedMenuItems(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTMenuItems(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IFDEF FPC}
+procedure RIRegisterTLCLComponent(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTContainedActionLink(Cl: TPSRuntimeClassImporter);
+{$IFEND}
 {$IFNDEF FPC}
+procedure RIRegisterTOrderedList(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+procedure RIRegisterTMenuItem(Cl: TPSRuntimeClassImporter);
+procedure RIRegisterTMenu(Cl: TPSRuntimeClassImporter);
+procedure RIRegisterTActionLink(Cl: TPSRuntimeClassImporter);
+{$IFNDEF FPC}
+procedure RIRegisterTStack(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
+procedure RIRegisterTMenuActionLink(Cl: TPSRuntimeClassImporter);
 procedure RIRegisterTMainMenu(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTPopupMenu(Cl: TPSRuntimeClassImporter);
+{$IFNDEF FPC}
+procedure RIRegisterTMenuItemStack(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTBaseImageList(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+procedure RIRegisterTCustomImageList(Cl: TPSRuntimeClassImporter);
 procedure RIRegister_Menus_Routines(S: TPSExec);
+{$IFDEF FPC}
 procedure RIRegisterTMENUITEMSTACK(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
 
 procedure RIRegister_Menus(Cl: TPSRuntimeClassImporter);
 
 implementation
 
 uses
+  {$IFDEF FPC}AvgLvlTree,{$ENDIF}
+  {$IFDEF FPC}LazUtilities,{$ENDIF}
+  {$IFDEF FPC}FPCAdds,{$ENDIF}
+  {$IFDEF FPC}GraphType,{$ENDIF}
+  {$IFDEF FPC}IntfGraphics,{$ENDIF}
+  {$IFDEF FPC}FPCanvas,{$ENDIF}
+  {$IFDEF FPC}FPImgCanv,{$ENDIF}
+  {$IFDEF FPC}FPimage,{$ENDIF}
+  {$IFDEF FPC}FPReadBMP,{$ENDIF}
+  {$IFDEF FPC}AVL_Tree,{$ENDIF}
+  {$IFDEF FPC}ZStream,{$ENDIF}
+  {$IFDEF FPC}Math,{$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}SysConst,{$IFEND}
+  {$IFNDEF FPC}CommCtrl,{$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion >= 30))}RTLConsts,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}ImageList,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Generics.Collections,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Actions,{$IFEND}
+  {$IFDEF FPC}WSReferences,{$ENDIF}
+  {$IFDEF FPC}WSLCLClasses,{$ENDIF}
   {$IFNDEF FPC}Windows,{$ENDIF}
   SysUtils,
   Classes,
-  {$IFNDEF FPC}Contnrs,{$ENDIF}
+  Contnrs,
   {$IFNDEF FPC}Messages,{$ENDIF}
   Graphics,
   ImgList,
   ActnList,
-  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}UITypes,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}UITypes,{$IFEND}
   {$IFDEF FPC}Types,{$ENDIF}
   {$IFDEF FPC}LCLStrConsts,{$ENDIF}
   {$IFDEF FPC}LCLType,{$ENDIF}
@@ -85,147 +120,6 @@ end;
 
 type
 {$IFNDEF FPC}
-  TMenuItem_PS = class(TMenuItem)
-  public
-    procedure PS_InitiateAction_1;
-    procedure PS_Insert_1(PSA1: Integer; PSA2: TMenuItem);
-    procedure PS_Delete_1(PSA1: Integer);
-    procedure PS_Clear_1;
-    procedure PS_Click_1;
-    function PS_Find_1(PSA1: string): TMenuItem;
-    function PS_IndexOf_1(PSA1: TMenuItem): Integer;
-    function PS_IsLine_1: Boolean;
-    function PS_GetParentMenu_1: TMenu;
-    function PS_NewTopLine_1: Integer;
-    function PS_NewBottomLine_1: Integer;
-    function PS_InsertNewLineBefore_1(PSA1: TMenuItem): Integer;
-    function PS_InsertNewLineAfter_1(PSA1: TMenuItem): Integer;
-    procedure PS_Add_1(PSA1: TMenuItem);
-    procedure PS_Add_2(const PSA1: array of TMenuItem);
-    procedure PS_Remove_1(PSA1: TMenuItem);
-    function PS_RethinkHotkeys_1: Boolean;
-    function PS_RethinkLines_1: Boolean;
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    function PS_GetEnumerator_1: TMenuItemEnumerator;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_SetParentComponent_1(PSA1: TComponent);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    function PS_HandleAllocated_1: Boolean;
-    {$IFEND}
-    procedure PS_Command_R(var T: Word);
-    procedure PS_Handle_R(var T: HMENU);
-    procedure PS_Count_R(var T: Integer);
-    procedure PS_Items_R(var T: TMenuItem; const PSA1: Integer);
-    procedure PS_MenuIndex_R(var T: Integer);
-    procedure PS_MenuIndex_W(const T: Integer);
-    procedure PS_Parent_R(var T: TMenuItem);
-    procedure PS_Action_R(var T: TBasicAction);
-    procedure PS_Action_W(const T: TBasicAction);
-    procedure PS_AutoCheck_R(var T: Boolean);
-    procedure PS_AutoCheck_W(const T: Boolean);
-    procedure PS_AutoHotkeys_R(var T: TMenuItemAutoFlag);
-    procedure PS_AutoHotkeys_W(const T: TMenuItemAutoFlag);
-    procedure PS_AutoLineReduction_R(var T: TMenuItemAutoFlag);
-    procedure PS_AutoLineReduction_W(const T: TMenuItemAutoFlag);
-    procedure PS_Bitmap_R(var T: Graphics.TBitmap);
-    procedure PS_Bitmap_W(const T: Graphics.TBitmap);
-    procedure PS_Break_R(var T: TMenuBreak);
-    procedure PS_Break_W(const T: TMenuBreak);
-    procedure PS_Caption_R(var T: string);
-    procedure PS_Caption_W(const T: string);
-    procedure PS_Checked_R(var T: Boolean);
-    procedure PS_Checked_W(const T: Boolean);
-    procedure PS_Default_R(var T: Boolean);
-    procedure PS_Default_W(const T: Boolean);
-    procedure PS_Enabled_R(var T: Boolean);
-    procedure PS_Enabled_W(const T: Boolean);
-    procedure PS_GroupIndex_R(var T: Byte);
-    procedure PS_GroupIndex_W(const T: Byte);
-    procedure PS_HelpContext_R(var T: THelpContext);
-    procedure PS_HelpContext_W(const T: THelpContext);
-    procedure PS_Hint_R(var T: string);
-    procedure PS_Hint_W(const T: string);
-    procedure PS_ImageIndex_R(var T: ImgList.TImageIndex);
-    procedure PS_ImageIndex_W(const T: ImgList.TImageIndex);
-    procedure PS_RadioItem_R(var T: Boolean);
-    procedure PS_RadioItem_W(const T: Boolean);
-    procedure PS_ShortCut_R(var T: TShortCut);
-    procedure PS_ShortCut_W(const T: TShortCut);
-    procedure PS_Visible_R(var T: Boolean);
-    procedure PS_Visible_W(const T: Boolean);
-    procedure PS_OnClick_R(var T: TNotifyEvent);
-    procedure PS_OnClick_W(const T: TNotifyEvent);
-    procedure PS_OnDrawItem_R(var T: TMenuDrawItemEvent);
-    procedure PS_OnDrawItem_W(const T: TMenuDrawItemEvent);
-    procedure PS_OnAdvancedDrawItem_R(var T: TAdvancedMenuDrawItemEvent);
-    procedure PS_OnAdvancedDrawItem_W(const T: TAdvancedMenuDrawItemEvent);
-    procedure PS_OnMeasureItem_R(var T: TMenuMeasureItemEvent);
-    procedure PS_OnMeasureItem_W(const T: TMenuMeasureItemEvent);
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_ImageName_R(var T: TImageName);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_ImageName_W(const T: TImageName);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    procedure PS_MenuHandle_R(var T: TMenuHandle);
-    {$IFEND}
-  end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
-  TMenu_PS = class(TMenu)
-  public
-    function PS_DispatchCommand_1(PSA1: Word): Boolean;
-    function PS_DispatchPopup_1(PSA1: HMENU): Boolean;
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
-    function PS_FindItem_1(PSA1: Integer; PSA2: TFindItemKind): TMenuItem;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
-    function PS_GetHelpContext_1(PSA1: Integer; PSA2: Boolean): THelpContext;
-    {$IFEND}
-    function PS_IsRightToLeft_1: Boolean;
-    function PS_IsShortCut_1(var PSA1: TWMKey): Boolean;
-    procedure PS_ParentBiDiModeChanged_1;
-    procedure PS_ParentBiDiModeChanged_2(PSA1: TObject);
-    procedure PS_ProcessMenuChar_1(var PSA1: TWMMenuChar);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    function PS_CreateMenuItem_1: TMenuItem;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    procedure PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    function PS_FindItem_2(PSA1: NativeUInt; PSA2: TFindItemKind): TMenuItem;
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    function PS_GetHelpContext_2(PSA1: NativeUInt; PSA2: Boolean): THelpContext;
-    {$IFEND}
-    procedure PS_AutoHotkeys_R(var T: TMenuAutoFlag);
-    procedure PS_AutoHotkeys_W(const T: TMenuAutoFlag);
-    procedure PS_AutoLineReduction_R(var T: TMenuAutoFlag);
-    procedure PS_AutoLineReduction_W(const T: TMenuAutoFlag);
-    procedure PS_BiDiMode_R(var T: TBiDiMode);
-    procedure PS_BiDiMode_W(const T: TBiDiMode);
-    procedure PS_Handle_R(var T: HMENU);
-    procedure PS_OwnerDraw_R(var T: Boolean);
-    procedure PS_OwnerDraw_W(const T: Boolean);
-    procedure PS_ParentBiDiMode_R(var T: Boolean);
-    procedure PS_ParentBiDiMode_W(const T: Boolean);
-    procedure PS_WindowHandle_R(var T: HWND);
-    procedure PS_WindowHandle_W(const T: HWND);
-    procedure PS_Items_R(var T: TMenuItem);
-  end;
-
-{$ENDIF}
-
-{$IFNDEF FPC}
   TPopupList_PS = class(TPopupList)
   public
     procedure PS_Add_1(PSA1: TPopupMenu);
@@ -238,16 +132,12 @@ type
 {$IF defined(FPC) or ((CompilerVersion >= 20))}
   TMenuItemEnumerator_PS = class(TMenuItemEnumerator)
   public
-    {$IFNDEF FPC}
     constructor PS_Create_1(PSA1: TMenuItem);
-    {$ENDIF}
     {$IFNDEF FPC}
     function PS_GetCurrent_1: TMenuItem;
     {$ENDIF}
     function PS_MoveNext_1: Boolean;
-    {$IFNDEF FPC}
     procedure PS_Current_R(var T: TMenuItem);
-    {$ENDIF}
   end;
 
 {$IFEND}
@@ -255,9 +145,12 @@ type
 {$IFDEF FPC}
   TMergedMenuItems_PS = class(TMergedMenuItems)
   public
+    constructor PS_Create_1(const PSA1: TMenuItem);
     function PS_DefaultSort_1(PSA1: Pointer; PSA2: Pointer; PSA3: Pointer): Integer;
     procedure PS_VisibleCount_R(var T: Integer);
+    procedure PS_VisibleItems_R(var T: TMenuItem; const PSA1: Integer);
     procedure PS_InvisibleCount_R(var T: Integer);
+    procedure PS_InvisibleItems_R(var T: TMenuItem; const PSA1: Integer);
   end;
 
 {$ENDIF}
@@ -265,51 +158,555 @@ type
 {$IFDEF FPC}
   TMenuItems_PS = class(TMenuItems)
   public
+    constructor PS_Create_1(const PSA1: TMenuItem);
   end;
 
 {$ENDIF}
 
-{$IFNDEF FPC}
-  TMainMenu_PS = class(TMainMenu)
+{$IFDEF FPC}
+  TLCLComponent_PS = class(TLCLComponent)
   public
-    procedure PS_Merge_1(PSA1: TMainMenu);
-    procedure PS_Unmerge_1(PSA1: TMainMenu);
-    procedure PS_PopulateOle2Menu_1(PSA1: HMenu; const PSA2: array of Integer; var PSA3: array of Longint);
-    procedure PS_GetOle2AcceleratorTable_1(var PSA1: HAccel; var PSA2: Integer; const PSA3: array of Integer);
-    procedure PS_SetOle2MenuHandle_1(PSA1: HMENU);
-    procedure PS_AutoMerge_R(var T: Boolean);
-    procedure PS_AutoMerge_W(const T: Boolean);
-    procedure PS_OnChange_R(var T: TMenuChangeEvent);
-    procedure PS_OnChange_W(const T: TMenuChangeEvent);
   end;
 
 {$ENDIF}
 
-{$IFNDEF FPC}
-  TPopupMenu_PS = class(TPopupMenu)
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TContainedActionLink_PS = class(TContainedActionLink)
   public
-    procedure PS_Popup_1(PSA1: Integer; PSA2: Integer);
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    procedure PS_CloseMenu_1;
+  end;
+
+{$IFEND}
+
+{$IFNDEF FPC}
+  TOrderedList_PS = class(TOrderedList)
+  public
+  end;
+
+{$ENDIF}
+
+  TMenuItem_PS = class(TMenuItem)
+  public
+    procedure PS_InitiateAction_1;
+    procedure PS_Insert_1(PSA1: Integer; PSA2: TMenuItem);
+    procedure PS_Delete_1(PSA1: Integer);
+    procedure PS_Clear_1;
+    procedure PS_Click_1;
+    {$IFNDEF FPC}
+    function PS_Find_1(PSA1: string): TMenuItem;
+    {$ENDIF}
+    function PS_IndexOf_1(PSA1: TMenuItem): Integer;
+    function PS_IsLine_1: Boolean;
+    function PS_GetImageList_1: TCustomImageList;
+    function PS_GetParentMenu_1: TMenu;
+    {$IFNDEF FPC}
+    function PS_NewTopLine_1: Integer;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_NewBottomLine_1: Integer;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_InsertNewLineBefore_1(PSA1: TMenuItem): Integer;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    function PS_InsertNewLineAfter_1(PSA1: TMenuItem): Integer;
+    {$ENDIF}
+    procedure PS_Add_1(PSA1: TMenuItem);
+    procedure PS_Add_2(const PSA1: array of TMenuItem);
+    procedure PS_Remove_1(PSA1: TMenuItem);
+    {$IFNDEF FPC}
+    function PS_RethinkHotkeys_1: Boolean;
+    {$ENDIF}
+    function PS_RethinkLines_1: Boolean;
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    function PS_GetEnumerator_1: TMenuItemEnumerator;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_SetParentComponent_1(PSA1: TComponent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 36))}
     function PS_HandleAllocated_1: Boolean;
     {$IFEND}
+    {$IFDEF FPC}
+    function PS_Find_2(const PSA1: string): TMenuItem;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GetImageList_2(out PSA1: TCustomImageList; out PSA2: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetMergedParentMenu_1: TMenu;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetIsRightToLeft_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_HasIcon_1: boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_IntfDoSelect_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IndexOfCaption_1(const PSA1: string): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_InvalidateMergedItems_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_VisibleIndexOf_1(PSA1: TMenuItem): Integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddSeparator_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_HandleNeeded_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RecreateHandle_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateImage_1(PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_UpdateImages_1(PSA1: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsCheckItem_1: boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsInMenuBar_1: boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_HasBitmap_1: boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetIconSize_1(PSA1: HDC; PSA2: Integer): Classes.TPoint;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandlerOnDestroy_1(const PSA1: TNotifyEvent; PSA2: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandlerOnDestroy_1(const PSA1: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AddHandler_1(PSA1: TMenuItemHandlerType; const PSA2: TMethod; PSA3: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveHandler_1(PSA1: TMenuItemHandlerType; const PSA2: TMethod);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_MenuVisibleIndex_1: integer;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_WriteDebugReport_1(const PSA1: string);
+    {$ENDIF}
+    procedure PS_Command_R(var T: Word);
+    {$IFNDEF FPC}
+    procedure PS_Handle_R(var T: HMENU);
+    {$ENDIF}
+    procedure PS_Count_R(var T: Integer);
+    procedure PS_Items_R(var T: TMenuItem; const PSA1: Integer);
+    procedure PS_MenuIndex_R(var T: Integer);
+    procedure PS_MenuIndex_W(const T: Integer);
+    procedure PS_Parent_R(var T: TMenuItem);
+    procedure PS_Action_R(var T: TBasicAction);
+    procedure PS_Action_W(const T: TBasicAction);
+    procedure PS_AutoCheck_R(var T: Boolean);
+    procedure PS_AutoCheck_W(const T: Boolean);
+    {$IFNDEF FPC}
+    procedure PS_AutoHotkeys_R(var T: TMenuItemAutoFlag);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AutoHotkeys_W(const T: TMenuItemAutoFlag);
+    {$ENDIF}
+    procedure PS_AutoLineReduction_R(var T: TMenuItemAutoFlag);
+    procedure PS_AutoLineReduction_W(const T: TMenuItemAutoFlag);
+    procedure PS_Bitmap_R(var T: Graphics.TBitmap);
+    procedure PS_Bitmap_W(const T: Graphics.TBitmap);
+    {$IFNDEF FPC}
+    procedure PS_Break_R(var T: TMenuBreak);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Break_W(const T: TMenuBreak);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Caption_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Caption_W(const T: string);
+    {$ENDIF}
+    procedure PS_Checked_R(var T: Boolean);
+    procedure PS_Checked_W(const T: Boolean);
+    procedure PS_SubMenuImages_R(var T: TCustomImageList);
+    procedure PS_SubMenuImages_W(const T: TCustomImageList);
+    procedure PS_Default_R(var T: Boolean);
+    procedure PS_Default_W(const T: Boolean);
+    procedure PS_Enabled_R(var T: Boolean);
+    procedure PS_Enabled_W(const T: Boolean);
+    procedure PS_GroupIndex_R(var T: Byte);
+    procedure PS_GroupIndex_W(const T: Byte);
+    procedure PS_HelpContext_R(var T: THelpContext);
+    procedure PS_HelpContext_W(const T: THelpContext);
+    {$IFNDEF FPC}
+    procedure PS_Hint_R(var T: string);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Hint_W(const T: string);
+    {$ENDIF}
+    procedure PS_ImageIndex_R(var T: ImgList.TImageIndex);
+    procedure PS_ImageIndex_W(const T: ImgList.TImageIndex);
+    procedure PS_RadioItem_R(var T: Boolean);
+    procedure PS_RadioItem_W(const T: Boolean);
+    procedure PS_ShortCut_R(var T: TShortCut);
+    procedure PS_ShortCut_W(const T: TShortCut);
+    procedure PS_Visible_R(var T: Boolean);
+    procedure PS_Visible_W(const T: Boolean);
+    procedure PS_OnClick_R(var T: TNotifyEvent);
+    procedure PS_OnClick_W(const T: TNotifyEvent);
+    procedure PS_OnDrawItem_R(var T: TMenuDrawItemEvent);
+    procedure PS_OnDrawItem_W(const T: TMenuDrawItemEvent);
+    {$IFNDEF FPC}
+    procedure PS_OnAdvancedDrawItem_R(var T: TAdvancedMenuDrawItemEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_OnAdvancedDrawItem_W(const T: TAdvancedMenuDrawItemEvent);
+    {$ENDIF}
+    procedure PS_OnMeasureItem_R(var T: TMenuMeasureItemEvent);
+    procedure PS_OnMeasureItem_W(const T: TMenuMeasureItemEvent);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_ImageName_R(var T: TImageName);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_ImageName_W(const T: TImageName);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    procedure PS_MenuHandle_R(var T: TMenuHandle);
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_Merged_R(var T: TMenuItem);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MergedWith_R(var T: TMenuItem);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Handle_R(var T: HMenu);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Handle_W(const T: HMenu);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MergedItems_R(var T: TMergedMenuItems);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Menu_R(var T: TMenu);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_MergedParent_R(var T: TMenuItem);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Caption_R(var T: TTranslateString);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Caption_W(const T: TTranslateString);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GlyphShowMode_R(var T: TGlyphShowMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GlyphShowMode_W(const T: TGlyphShowMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Hint_R(var T: TTranslateString);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Hint_W(const T: TTranslateString);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RightJustify_R(var T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RightJustify_W(const T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShortCutKey2_R(var T: TShortCut);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShortCutKey2_W(const T: TShortCut);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowAlwaysCheckable_R(var T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowAlwaysCheckable_W(const T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SubMenuImagesWidth_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SubMenuImagesWidth_W(const T: Integer);
+    {$ENDIF}
+  end;
+
+  TMenu_PS = class(TMenu)
+  public
+    function PS_DispatchCommand_1(PSA1: Word): Boolean;
+    {$IFNDEF FPC}
+    function PS_DispatchPopup_1(PSA1: HMENU): Boolean;
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    function PS_FindItem_1(PSA1: Integer; PSA2: TFindItemKind): TMenuItem;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    function PS_GetHelpContext_1(PSA1: Integer; PSA2: Boolean): THelpContext;
+    {$IFEND}
+    function PS_IsRightToLeft_1: Boolean;
+    {$IFNDEF FPC}
+    function PS_IsShortCut_1(var PSA1: TWMKey): Boolean;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_ParentBiDiModeChanged_1;
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_ParentBiDiModeChanged_2(PSA1: TObject);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_ProcessMenuChar_1(var PSA1: TWMMenuChar);
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    function PS_CreateMenuItem_1: TMenuItem;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    procedure PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    function PS_FindItem_2(PSA1: NativeUInt; PSA2: TFindItemKind): TMenuItem;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    function PS_GetHelpContext_2(PSA1: NativeUInt; PSA2: Boolean): THelpContext;
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_DestroyHandle_1;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_FindItem_3(PSA1: PtrInt; PSA2: TFindItemKind): TMenuItem;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_GetHelpContext_3(PSA1: PtrInt; PSA2: Boolean): THelpContext;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsShortcut_2(var PSA1: TLMKey): boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_HandleAllocated_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_UseRightToLeftAlignment_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_UseRightToLeftReading_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_HandleNeeded_1;
+    {$ENDIF}
+    procedure PS_Images_R(var T: TCustomImageList);
+    procedure PS_Images_W(const T: TCustomImageList);
+    {$IFNDEF FPC}
+    procedure PS_AutoHotkeys_R(var T: TMenuAutoFlag);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AutoHotkeys_W(const T: TMenuAutoFlag);
+    {$ENDIF}
+    procedure PS_AutoLineReduction_R(var T: TMenuAutoFlag);
+    procedure PS_AutoLineReduction_W(const T: TMenuAutoFlag);
+    {$IFNDEF FPC}
+    procedure PS_BiDiMode_R(var T: TBiDiMode);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_BiDiMode_W(const T: TBiDiMode);
+    {$ENDIF}
+    procedure PS_Handle_R(var T: HMENU);
+    procedure PS_OwnerDraw_R(var T: Boolean);
+    procedure PS_OwnerDraw_W(const T: Boolean);
+    {$IFNDEF FPC}
+    procedure PS_ParentBiDiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_ParentBiDiMode_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_WindowHandle_R(var T: HWND);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_WindowHandle_W(const T: HWND);
+    {$ENDIF}
+    procedure PS_Items_R(var T: TMenuItem);
+    {$IFDEF FPC}
+    procedure PS_Parent_R(var T: TComponent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Parent_W(const T: TComponent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShortcutHandled_R(var T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShortcutHandled_W(const T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_R(var T: TBidiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_W(const T: TBidiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBidiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBidiMode_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ImagesWidth_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ImagesWidth_W(const T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDrawItem_R(var T: TMenuDrawItemEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDrawItem_W(const T: TMenuDrawItemEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMeasureItem_R(var T: TMenuMeasureItemEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMeasureItem_W(const T: TMenuMeasureItemEvent);
+    {$ENDIF}
+  end;
+
+  TActionLink_PS = class(TActionLink)
+  public
+  end;
+
+{$IFNDEF FPC}
+  TStack_PS = class(TStack)
+  public
+  end;
+
+{$ENDIF}
+
+  TMenuActionLink_PS = class(TMenuActionLink)
+  public
+    {$IFDEF FPC}
+    function PS_IsCaptionLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsCheckedLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsEnabledLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsHelpContextLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsHintLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsGroupIndexLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsImageIndexLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsShortCutLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsVisibleLinked_1: Boolean;
+    {$ENDIF}
+  end;
+
+  TMainMenu_PS = class(TMainMenu)
+  public
+    procedure PS_Merge_1(PSA1: TMainMenu);
+    procedure PS_Unmerge_1(PSA1: TMainMenu);
+    {$IFNDEF FPC}
+    procedure PS_PopulateOle2Menu_1(PSA1: HMenu; const PSA2: array of Integer; var PSA3: array of Longint);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_GetOle2AcceleratorTable_1(var PSA1: HAccel; var PSA2: Integer; const PSA3: array of Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_SetOle2MenuHandle_1(PSA1: HMENU);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AutoMerge_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AutoMerge_W(const T: Boolean);
+    {$ENDIF}
+    procedure PS_OnChange_R(var T: TMenuChangeEvent);
+    procedure PS_OnChange_W(const T: TMenuChangeEvent);
+    {$IFDEF FPC}
+    procedure PS_Height_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_WindowHandle_R(var T: HWND);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_WindowHandle_W(const T: HWND);
+    {$ENDIF}
+  end;
+
+  TPopupMenu_PS = class(TPopupMenu)
+  public
+    {$IFNDEF FPC}
+    procedure PS_Popup_1(PSA1: Integer; PSA2: Integer);
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_CloseMenu_1;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    function PS_HandleAllocated_1: Boolean;
+    {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_PopUp_2;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PopUp_3(PSA1: Integer; PSA2: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Close_1;
+    {$ENDIF}
     procedure PS_PopupComponent_R(var T: TComponent);
     procedure PS_PopupComponent_W(const T: TComponent);
+    {$IFNDEF FPC}
     procedure PS_PopupPoint_R(var T: TPoint);
+    {$ENDIF}
     procedure PS_Alignment_R(var T: TPopupAlignment);
     procedure PS_Alignment_W(const T: TPopupAlignment);
     procedure PS_AutoPopup_R(var T: Boolean);
     procedure PS_AutoPopup_W(const T: Boolean);
     procedure PS_HelpContext_R(var T: THelpContext);
     procedure PS_HelpContext_W(const T: THelpContext);
+    {$IFNDEF FPC}
     procedure PS_MenuAnimation_R(var T: TMenuAnimation);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_MenuAnimation_W(const T: TMenuAnimation);
+    {$ENDIF}
     procedure PS_TrackButton_R(var T: TTrackButton);
     procedure PS_TrackButton_W(const T: TTrackButton);
+    {$IFNDEF FPC}
     procedure PS_OnChange_R(var T: TMenuChangeEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnChange_W(const T: TMenuChangeEvent);
+    {$ENDIF}
     procedure PS_OnPopup_R(var T: TNotifyEvent);
     procedure PS_OnPopup_W(const T: TNotifyEvent);
     {$IF defined(FPC) or ((CompilerVersion >= 35))}
@@ -318,14 +715,129 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 35))}
     procedure PS_OnClose_W(const T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_MenuHandle_R(var T: TMenuHandle);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_PopupPoint_R(var T: Classes.TPoint);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PopupPoint_W(const T: Classes.TPoint);
+    {$ENDIF}
+  end;
+
+{$IFNDEF FPC}
+  TMenuItemStack_PS = class(TMenuItemStack)
+  public
+    procedure PS_ClearItem_1(PSA1: TMenuItem);
   end;
 
 {$ENDIF}
 
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TBaseImageList_PS = class(TBaseImageList)
+  public
+  end;
+
+{$IFEND}
+
+  TCustomImageList_PS = class(TCustomImageList)
+  public
+  end;
+
 {$IFNDEF FPC}
+procedure TPopupList_PS.PS_Add_1(PSA1: TPopupMenu);
+begin
+  Add(PSA1);
+end;
+
+procedure TPopupList_PS.PS_Remove_1(PSA1: TPopupMenu);
+begin
+  Remove(PSA1);
+end;
+
+procedure TPopupList_PS.PS_Window_R(var T: HWND);
+begin
+  T := Window;
+end;
+
+{$ENDIF}
+
+{$IF defined(FPC) or ((CompilerVersion >= 20))}
+constructor TMenuItemEnumerator_PS.PS_Create_1(PSA1: TMenuItem);
+begin
+  Create(PSA1);
+end;
+
+{$IFNDEF FPC}
+function TMenuItemEnumerator_PS.PS_GetCurrent_1: TMenuItem;
+begin
+  Result := GetCurrent;
+end;
+{$ENDIF}
+
+function TMenuItemEnumerator_PS.PS_MoveNext_1: Boolean;
+begin
+  Result := MoveNext;
+end;
+
+procedure TMenuItemEnumerator_PS.PS_Current_R(var T: TMenuItem);
+begin
+  T := Current;
+end;
+
+{$IFEND}
+
+{$IFDEF FPC}
+constructor TMergedMenuItems_PS.PS_Create_1(const PSA1: TMenuItem);
+begin
+  Create(PSA1);
+end;
+
+function TMergedMenuItems_PS.PS_DefaultSort_1(PSA1: Pointer; PSA2: Pointer; PSA3: Pointer): Integer;
+begin
+  Result := DefaultSort(PSA1, PSA2, PSA3);
+end;
+
+procedure TMergedMenuItems_PS.PS_VisibleCount_R(var T: Integer);
+begin
+  T := VisibleCount;
+end;
+
+procedure TMergedMenuItems_PS.PS_VisibleItems_R(var T: TMenuItem; const PSA1: Integer);
+begin
+  T := VisibleItems[PSA1];
+end;
+
+procedure TMergedMenuItems_PS.PS_InvisibleCount_R(var T: Integer);
+begin
+  T := InvisibleCount;
+end;
+
+procedure TMergedMenuItems_PS.PS_InvisibleItems_R(var T: TMenuItem; const PSA1: Integer);
+begin
+  T := InvisibleItems[PSA1];
+end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+constructor TMenuItems_PS.PS_Create_1(const PSA1: TMenuItem);
+begin
+  Create(PSA1);
+end;
+
+{$ENDIF}
+
+{$IFDEF FPC}
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
+
+{$IFNDEF FPC}
+{$ENDIF}
+
 procedure TMenuItem_PS.PS_InitiateAction_1;
 begin
   InitiateAction;
@@ -351,10 +863,12 @@ begin
   Click;
 end;
 
+{$IFNDEF FPC}
 function TMenuItem_PS.PS_Find_1(PSA1: string): TMenuItem;
 begin
   Result := Find(PSA1);
 end;
+{$ENDIF}
 
 function TMenuItem_PS.PS_IndexOf_1(PSA1: TMenuItem): Integer;
 begin
@@ -366,30 +880,43 @@ begin
   Result := IsLine;
 end;
 
+function TMenuItem_PS.PS_GetImageList_1: TCustomImageList;
+begin
+  Result := GetImageList;
+end;
+
 function TMenuItem_PS.PS_GetParentMenu_1: TMenu;
 begin
   Result := GetParentMenu;
 end;
 
+{$IFNDEF FPC}
 function TMenuItem_PS.PS_NewTopLine_1: Integer;
 begin
   Result := NewTopLine;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 function TMenuItem_PS.PS_NewBottomLine_1: Integer;
 begin
   Result := NewBottomLine;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 function TMenuItem_PS.PS_InsertNewLineBefore_1(PSA1: TMenuItem): Integer;
 begin
   Result := InsertNewLineBefore(PSA1);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 function TMenuItem_PS.PS_InsertNewLineAfter_1(PSA1: TMenuItem): Integer;
 begin
   Result := InsertNewLineAfter(PSA1);
 end;
+{$ENDIF}
 
 procedure TMenuItem_PS.PS_Add_1(PSA1: TMenuItem);
 begin
@@ -406,17 +933,19 @@ begin
   Remove(PSA1);
 end;
 
+{$IFNDEF FPC}
 function TMenuItem_PS.PS_RethinkHotkeys_1: Boolean;
 begin
   Result := RethinkHotkeys;
 end;
+{$ENDIF}
 
 function TMenuItem_PS.PS_RethinkLines_1: Boolean;
 begin
   Result := RethinkLines;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TMenuItem_PS.PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
 begin
   GetChildren(PSA1, PSA2);
@@ -430,7 +959,7 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TMenuItem_PS.PS_SetParentComponent_1(PSA1: TComponent);
 begin
   SetParentComponent(PSA1);
@@ -444,15 +973,192 @@ begin
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+function TMenuItem_PS.PS_Find_2(const PSA1: string): TMenuItem;
+begin
+  Result := Find(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_GetImageList_2(out PSA1: TCustomImageList; out PSA2: Integer);
+begin
+  GetImageList(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_GetMergedParentMenu_1: TMenu;
+begin
+  Result := GetMergedParentMenu;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_GetIsRightToLeft_1: Boolean;
+begin
+  Result := GetIsRightToLeft;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_HasIcon_1: boolean;
+begin
+  Result := HasIcon;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_IntfDoSelect_1;
+begin
+  IntfDoSelect;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_IndexOfCaption_1(const PSA1: string): Integer;
+begin
+  Result := IndexOfCaption(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_InvalidateMergedItems_1;
+begin
+  InvalidateMergedItems;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_VisibleIndexOf_1(PSA1: TMenuItem): Integer;
+begin
+  Result := VisibleIndexOf(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_AddSeparator_1;
+begin
+  AddSeparator;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_HandleNeeded_1;
+begin
+  HandleNeeded;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_RecreateHandle_1;
+begin
+  RecreateHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_UpdateImage_1(PSA1: Boolean);
+begin
+  UpdateImage(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_UpdateImages_1(PSA1: Boolean);
+begin
+  UpdateImages(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_IsCheckItem_1: boolean;
+begin
+  Result := IsCheckItem;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_IsInMenuBar_1: boolean;
+begin
+  Result := IsInMenuBar;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_HasBitmap_1: boolean;
+begin
+  Result := HasBitmap;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_GetIconSize_1(PSA1: HDC; PSA2: Integer): Classes.TPoint;
+begin
+  Result := GetIconSize(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_RemoveAllHandlersOfObject_1(PSA1: TObject);
+begin
+  RemoveAllHandlersOfObject(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_AddHandlerOnDestroy_1(const PSA1: TNotifyEvent; PSA2: boolean);
+begin
+  AddHandlerOnDestroy(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_RemoveHandlerOnDestroy_1(const PSA1: TNotifyEvent);
+begin
+  RemoveHandlerOnDestroy(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_AddHandler_1(PSA1: TMenuItemHandlerType; const PSA2: TMethod; PSA3: boolean);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); AddHandler(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_RemoveHandler_1(PSA1: TMenuItemHandlerType; const PSA2: TMethod);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); RemoveHandler(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuItem_PS.PS_MenuVisibleIndex_1: integer;
+begin
+  Result := MenuVisibleIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_WriteDebugReport_1(const PSA1: string);
+begin
+  WriteDebugReport(PSA1);
+end;
+{$ENDIF}
+
 procedure TMenuItem_PS.PS_Command_R(var T: Word);
 begin
   T := Command;
 end;
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_Handle_R(var T: HMENU);
 begin
   T := Handle;
 end;
+{$ENDIF}
 
 procedure TMenuItem_PS.PS_Count_R(var T: Integer);
 begin
@@ -499,15 +1205,19 @@ begin
   AutoCheck := T;
 end;
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_AutoHotkeys_R(var T: TMenuItemAutoFlag);
 begin
   T := AutoHotkeys;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_AutoHotkeys_W(const T: TMenuItemAutoFlag);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); AutoHotkeys := T;
 end;
+{$ENDIF}
 
 procedure TMenuItem_PS.PS_AutoLineReduction_R(var T: TMenuItemAutoFlag);
 begin
@@ -529,25 +1239,33 @@ begin
   Bitmap := T;
 end;
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_Break_R(var T: TMenuBreak);
 begin
   T := Break;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_Break_W(const T: TMenuBreak);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Break := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_Caption_R(var T: string);
 begin
   T := Caption;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_Caption_W(const T: string);
 begin
   Caption := T;
 end;
+{$ENDIF}
 
 procedure TMenuItem_PS.PS_Checked_R(var T: Boolean);
 begin
@@ -557,6 +1275,16 @@ end;
 procedure TMenuItem_PS.PS_Checked_W(const T: Boolean);
 begin
   Checked := T;
+end;
+
+procedure TMenuItem_PS.PS_SubMenuImages_R(var T: TCustomImageList);
+begin
+  T := SubMenuImages;
+end;
+
+procedure TMenuItem_PS.PS_SubMenuImages_W(const T: TCustomImageList);
+begin
+  SubMenuImages := T;
 end;
 
 procedure TMenuItem_PS.PS_Default_R(var T: Boolean);
@@ -599,15 +1327,19 @@ begin
   HelpContext := T;
 end;
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_Hint_R(var T: string);
 begin
   T := Hint;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_Hint_W(const T: string);
 begin
   Hint := T;
 end;
+{$ENDIF}
 
 procedure TMenuItem_PS.PS_ImageIndex_R(var T: ImgList.TImageIndex);
 begin
@@ -669,15 +1401,19 @@ begin
   OnDrawItem := T;
 end;
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_OnAdvancedDrawItem_R(var T: TAdvancedMenuDrawItemEvent);
 begin
   T := OnAdvancedDrawItem;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenuItem_PS.PS_OnAdvancedDrawItem_W(const T: TAdvancedMenuDrawItemEvent);
 begin
   OnAdvancedDrawItem := T;
 end;
+{$ENDIF}
 
 procedure TMenuItem_PS.PS_OnMeasureItem_R(var T: TMenuMeasureItemEvent);
 begin
@@ -689,48 +1425,194 @@ begin
   OnMeasureItem := T;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TMenuItem_PS.PS_ImageName_R(var T: TImageName);
 begin
   T := ImageName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TMenuItem_PS.PS_ImageName_W(const T: TImageName);
 begin
   ImageName := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TMenuItem_PS.PS_MenuHandle_R(var T: TMenuHandle);
 begin
   T := MenuHandle;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Merged_R(var T: TMenuItem);
+begin
+  T := Merged;
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_MergedWith_R(var T: TMenuItem);
+begin
+  T := MergedWith;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Handle_R(var T: HMenu);
+begin
+  T := Handle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Handle_W(const T: HMenu);
+begin
+  Handle := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_MergedItems_R(var T: TMergedMenuItems);
+begin
+  T := MergedItems;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Menu_R(var T: TMenu);
+begin
+  T := Menu;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_MergedParent_R(var T: TMenuItem);
+begin
+  T := MergedParent;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Caption_R(var T: TTranslateString);
+begin
+  T := Caption;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Caption_W(const T: TTranslateString);
+begin
+  Caption := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_GlyphShowMode_R(var T: TGlyphShowMode);
+begin
+  T := GlyphShowMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_GlyphShowMode_W(const T: TGlyphShowMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); GlyphShowMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Hint_R(var T: TTranslateString);
+begin
+  T := Hint;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_Hint_W(const T: TTranslateString);
+begin
+  Hint := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_RightJustify_R(var T: boolean);
+begin
+  T := RightJustify;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_RightJustify_W(const T: boolean);
+begin
+  RightJustify := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_ShortCutKey2_R(var T: TShortCut);
+begin
+  T := ShortCutKey2;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_ShortCutKey2_W(const T: TShortCut);
+begin
+  ShortCutKey2 := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_ShowAlwaysCheckable_R(var T: boolean);
+begin
+  T := ShowAlwaysCheckable;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_ShowAlwaysCheckable_W(const T: boolean);
+begin
+  ShowAlwaysCheckable := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_SubMenuImagesWidth_R(var T: Integer);
+begin
+  T := SubMenuImagesWidth;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenuItem_PS.PS_SubMenuImagesWidth_W(const T: Integer);
+begin
+  SubMenuImagesWidth := T;
+end;
+{$ENDIF}
+
 function TMenu_PS.PS_DispatchCommand_1(PSA1: Word): Boolean;
 begin
   Result := DispatchCommand(PSA1);
 end;
 
+{$IFNDEF FPC}
 function TMenu_PS.PS_DispatchPopup_1(PSA1: HMENU): Boolean;
 begin
   Result := DispatchPopup(PSA1);
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 function TMenu_PS.PS_FindItem_1(PSA1: Integer; PSA2: TFindItemKind): TMenuItem;
 begin
   PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := FindItem(PSA1, PSA2);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion < 30))}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
 function TMenu_PS.PS_GetHelpContext_1(PSA1: Integer; PSA2: Boolean): THelpContext;
 begin
   Result := GetHelpContext(PSA1, PSA2);
@@ -742,63 +1624,141 @@ begin
   Result := IsRightToLeft;
 end;
 
+{$IFNDEF FPC}
 function TMenu_PS.PS_IsShortCut_1(var PSA1: TWMKey): Boolean;
 begin
   Result := IsShortCut(PSA1);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_ParentBiDiModeChanged_1;
 begin
   ParentBiDiModeChanged;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_ParentBiDiModeChanged_2(PSA1: TObject);
 begin
   ParentBiDiModeChanged(PSA1);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_ProcessMenuChar_1(var PSA1: TWMMenuChar);
 begin
   ProcessMenuChar(PSA1);
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 function TMenu_PS.PS_CreateMenuItem_1: TMenuItem;
 begin
   Result := CreateMenuItem;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TMenu_PS.PS_GetChildren_1(PSA1: TGetChildProc; PSA2: TComponent);
 begin
   GetChildren(PSA1, PSA2);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 function TMenu_PS.PS_FindItem_2(PSA1: NativeUInt; PSA2: TFindItemKind): TMenuItem;
 begin
   PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := FindItem(PSA1, PSA2);
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 function TMenu_PS.PS_GetHelpContext_2(PSA1: NativeUInt; PSA2: Boolean): THelpContext;
 begin
   Result := GetHelpContext(PSA1, PSA2);
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TMenu_PS.PS_DestroyHandle_1;
+begin
+  DestroyHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenu_PS.PS_FindItem_3(PSA1: PtrInt; PSA2: TFindItemKind): TMenuItem;
+begin
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := FindItem(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenu_PS.PS_GetHelpContext_3(PSA1: PtrInt; PSA2: Boolean): THelpContext;
+begin
+  Result := GetHelpContext(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenu_PS.PS_IsShortcut_2(var PSA1: TLMKey): boolean;
+begin
+  Result := IsShortcut(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenu_PS.PS_HandleAllocated_1: Boolean;
+begin
+  Result := HandleAllocated;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenu_PS.PS_UseRightToLeftAlignment_1: Boolean;
+begin
+  Result := UseRightToLeftAlignment;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenu_PS.PS_UseRightToLeftReading_1: Boolean;
+begin
+  Result := UseRightToLeftReading;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_HandleNeeded_1;
+begin
+  HandleNeeded;
+end;
+{$ENDIF}
+
+procedure TMenu_PS.PS_Images_R(var T: TCustomImageList);
+begin
+  T := Images;
+end;
+
+procedure TMenu_PS.PS_Images_W(const T: TCustomImageList);
+begin
+  Images := T;
+end;
+
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_AutoHotkeys_R(var T: TMenuAutoFlag);
 begin
   T := AutoHotkeys;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_AutoHotkeys_W(const T: TMenuAutoFlag);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); AutoHotkeys := T;
 end;
+{$ENDIF}
 
 procedure TMenu_PS.PS_AutoLineReduction_R(var T: TMenuAutoFlag);
 begin
@@ -810,15 +1770,19 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); AutoLineReduction := T;
 end;
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_BiDiMode_R(var T: TBiDiMode);
 begin
   T := BiDiMode;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_BiDiMode_W(const T: TBiDiMode);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BiDiMode := T;
 end;
+{$ENDIF}
 
 procedure TMenu_PS.PS_Handle_R(var T: HMENU);
 begin
@@ -835,102 +1799,203 @@ begin
   OwnerDraw := T;
 end;
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_ParentBiDiMode_R(var T: Boolean);
 begin
   T := ParentBiDiMode;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_ParentBiDiMode_W(const T: Boolean);
 begin
   ParentBiDiMode := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_WindowHandle_R(var T: HWND);
 begin
   T := WindowHandle;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMenu_PS.PS_WindowHandle_W(const T: HWND);
 begin
   WindowHandle := T;
 end;
+{$ENDIF}
 
 procedure TMenu_PS.PS_Items_R(var T: TMenuItem);
 begin
   T := Items;
 end;
 
-{$ENDIF}
-
-{$IFNDEF FPC}
-procedure TPopupList_PS.PS_Add_1(PSA1: TPopupMenu);
-begin
-  Add(PSA1);
-end;
-
-procedure TPopupList_PS.PS_Remove_1(PSA1: TPopupMenu);
-begin
-  Remove(PSA1);
-end;
-
-procedure TPopupList_PS.PS_Window_R(var T: HWND);
-begin
-  T := Window;
-end;
-
-{$ENDIF}
-
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-{$IFNDEF FPC}
-constructor TMenuItemEnumerator_PS.PS_Create_1(PSA1: TMenuItem);
-begin
-  Create(PSA1);
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
-function TMenuItemEnumerator_PS.PS_GetCurrent_1: TMenuItem;
-begin
-  Result := GetCurrent;
-end;
-{$ENDIF}
-
-function TMenuItemEnumerator_PS.PS_MoveNext_1: Boolean;
-begin
-  Result := MoveNext;
-end;
-
-{$IFNDEF FPC}
-procedure TMenuItemEnumerator_PS.PS_Current_R(var T: TMenuItem);
-begin
-  T := Current;
-end;
-{$ENDIF}
-
-{$IFEND}
-
 {$IFDEF FPC}
-function TMergedMenuItems_PS.PS_DefaultSort_1(PSA1: Pointer; PSA2: Pointer; PSA3: Pointer): Integer;
+procedure TMenu_PS.PS_Parent_R(var T: TComponent);
 begin
-  Result := DefaultSort(PSA1, PSA2, PSA3);
+  T := Parent;
 end;
-
-procedure TMergedMenuItems_PS.PS_VisibleCount_R(var T: Integer);
-begin
-  T := VisibleCount;
-end;
-
-procedure TMergedMenuItems_PS.PS_InvisibleCount_R(var T: Integer);
-begin
-  T := InvisibleCount;
-end;
-
 {$ENDIF}
 
 {$IFDEF FPC}
+procedure TMenu_PS.PS_Parent_W(const T: TComponent);
+begin
+  Parent := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_ShortcutHandled_R(var T: boolean);
+begin
+  T := ShortcutHandled;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_ShortcutHandled_W(const T: boolean);
+begin
+  ShortcutHandled := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_BidiMode_R(var T: TBidiMode);
+begin
+  T := BidiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_BidiMode_W(const T: TBidiMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BidiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_ParentBidiMode_R(var T: Boolean);
+begin
+  T := ParentBidiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_ParentBidiMode_W(const T: Boolean);
+begin
+  ParentBidiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_ImagesWidth_R(var T: Integer);
+begin
+  T := ImagesWidth;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_ImagesWidth_W(const T: Integer);
+begin
+  ImagesWidth := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_OnDrawItem_R(var T: TMenuDrawItemEvent);
+begin
+  T := OnDrawItem;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_OnDrawItem_W(const T: TMenuDrawItemEvent);
+begin
+  OnDrawItem := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_OnMeasureItem_R(var T: TMenuMeasureItemEvent);
+begin
+  T := OnMeasureItem;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMenu_PS.PS_OnMeasureItem_W(const T: TMenuMeasureItemEvent);
+begin
+  OnMeasureItem := T;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsCaptionLinked_1: Boolean;
+begin
+  Result := IsCaptionLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsCheckedLinked_1: Boolean;
+begin
+  Result := IsCheckedLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsEnabledLinked_1: Boolean;
+begin
+  Result := IsEnabledLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsHelpContextLinked_1: Boolean;
+begin
+  Result := IsHelpContextLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsHintLinked_1: Boolean;
+begin
+  Result := IsHintLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsGroupIndexLinked_1: Boolean;
+begin
+  Result := IsGroupIndexLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsImageIndexLinked_1: Boolean;
+begin
+  Result := IsImageIndexLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsShortCutLinked_1: Boolean;
+begin
+  Result := IsShortCutLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TMenuActionLink_PS.PS_IsVisibleLinked_1: Boolean;
+begin
+  Result := IsVisibleLinked;
+end;
+{$ENDIF}
+
 procedure TMainMenu_PS.PS_Merge_1(PSA1: TMainMenu);
 begin
   Merge(PSA1);
@@ -941,30 +2006,40 @@ begin
   Unmerge(PSA1);
 end;
 
+{$IFNDEF FPC}
 procedure TMainMenu_PS.PS_PopulateOle2Menu_1(PSA1: HMenu; const PSA2: array of Integer; var PSA3: array of Longint);
 begin
   PopulateOle2Menu(PSA1, PSA2, PSA3);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMainMenu_PS.PS_GetOle2AcceleratorTable_1(var PSA1: HAccel; var PSA2: Integer; const PSA3: array of Integer);
 begin
   GetOle2AcceleratorTable(PSA1, PSA2, PSA3);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMainMenu_PS.PS_SetOle2MenuHandle_1(PSA1: HMENU);
 begin
   SetOle2MenuHandle(PSA1);
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMainMenu_PS.PS_AutoMerge_R(var T: Boolean);
 begin
   T := AutoMerge;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TMainMenu_PS.PS_AutoMerge_W(const T: Boolean);
 begin
   AutoMerge := T;
 end;
+{$ENDIF}
 
 procedure TMainMenu_PS.PS_OnChange_R(var T: TMenuChangeEvent);
 begin
@@ -976,6 +2051,25 @@ begin
   OnChange := T;
 end;
 
+{$IFDEF FPC}
+procedure TMainMenu_PS.PS_Height_R(var T: Integer);
+begin
+  T := Height;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMainMenu_PS.PS_WindowHandle_R(var T: HWND);
+begin
+  T := WindowHandle;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TMainMenu_PS.PS_WindowHandle_W(const T: HWND);
+begin
+  WindowHandle := T;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -983,20 +2077,42 @@ procedure TPopupMenu_PS.PS_Popup_1(PSA1: Integer; PSA2: Integer);
 begin
   Popup(PSA1, PSA2);
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 30))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure TPopupMenu_PS.PS_CloseMenu_1;
 begin
   CloseMenu;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 function TPopupMenu_PS.PS_HandleAllocated_1: Boolean;
 begin
   Result := HandleAllocated;
 end;
 {$IFEND}
+
+{$IFDEF FPC}
+procedure TPopupMenu_PS.PS_PopUp_2;
+begin
+  PopUp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPopupMenu_PS.PS_PopUp_3(PSA1: Integer; PSA2: Integer);
+begin
+  PopUp(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TPopupMenu_PS.PS_Close_1;
+begin
+  Close;
+end;
+{$ENDIF}
 
 procedure TPopupMenu_PS.PS_PopupComponent_R(var T: TComponent);
 begin
@@ -1008,10 +2124,12 @@ begin
   PopupComponent := T;
 end;
 
+{$IFNDEF FPC}
 procedure TPopupMenu_PS.PS_PopupPoint_R(var T: TPoint);
 begin
   T := PopupPoint;
 end;
+{$ENDIF}
 
 procedure TPopupMenu_PS.PS_Alignment_R(var T: TPopupAlignment);
 begin
@@ -1043,15 +2161,19 @@ begin
   HelpContext := T;
 end;
 
+{$IFNDEF FPC}
 procedure TPopupMenu_PS.PS_MenuAnimation_R(var T: TMenuAnimation);
 begin
   T := MenuAnimation;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TPopupMenu_PS.PS_MenuAnimation_W(const T: TMenuAnimation);
 begin
   MenuAnimation := T;
 end;
+{$ENDIF}
 
 procedure TPopupMenu_PS.PS_TrackButton_R(var T: TTrackButton);
 begin
@@ -1063,15 +2185,19 @@ begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); TrackButton := T;
 end;
 
+{$IFNDEF FPC}
 procedure TPopupMenu_PS.PS_OnChange_R(var T: TMenuChangeEvent);
 begin
   T := OnChange;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TPopupMenu_PS.PS_OnChange_W(const T: TMenuChangeEvent);
 begin
   OnChange := T;
 end;
+{$ENDIF}
 
 procedure TPopupMenu_PS.PS_OnPopup_R(var T: TNotifyEvent);
 begin
@@ -1097,128 +2223,37 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 36))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TPopupMenu_PS.PS_MenuHandle_R(var T: TMenuHandle);
 begin
   T := MenuHandle;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TPopupMenu_PS.PS_PopupPoint_R(var T: Classes.TPoint);
+begin
+  T := PopupPoint;
+end;
 {$ENDIF}
 
-{$IFNDEF FPC}
-procedure RIRegisterTMenuItem(Cl: TPSRuntimeClassImporter);
+{$IFDEF FPC}
+procedure TPopupMenu_PS.PS_PopupPoint_W(const T: Classes.TPoint);
 begin
-  with Cl.Add(TMenuItem) do
-  begin
-    RegisterMethod(@TMenuItem_PS.PS_InitiateAction_1, 'INITIATEACTION');
-    RegisterMethod(@TMenuItem_PS.PS_Insert_1, 'INSERT');
-    RegisterMethod(@TMenuItem_PS.PS_Delete_1, 'DELETE');
-    RegisterMethod(@TMenuItem_PS.PS_Clear_1, 'CLEAR');
-    RegisterMethod(@TMenuItem_PS.PS_Click_1, 'CLICK');
-    RegisterMethod(@TMenuItem_PS.PS_Find_1, 'FIND');
-    RegisterMethod(@TMenuItem_PS.PS_IndexOf_1, 'INDEXOF');
-    RegisterMethod(@TMenuItem_PS.PS_IsLine_1, 'ISLINE');
-    RegisterMethod(@TMenuItem_PS.PS_GetParentMenu_1, 'GETPARENTMENU');
-    RegisterMethod(@TMenuItem_PS.PS_NewTopLine_1, 'NEWTOPLINE');
-    RegisterMethod(@TMenuItem_PS.PS_NewBottomLine_1, 'NEWBOTTOMLINE');
-    RegisterMethod(@TMenuItem_PS.PS_InsertNewLineBefore_1, 'INSERTNEWLINEBEFORE');
-    RegisterMethod(@TMenuItem_PS.PS_InsertNewLineAfter_1, 'INSERTNEWLINEAFTER');
-    RegisterMethod(@TMenuItem_PS.PS_Add_1, 'ADD');
-    RegisterMethod(@TMenuItem_PS.PS_Add_2, 'ADD$2');
-    RegisterMethod(@TMenuItem_PS.PS_Remove_1, 'REMOVE');
-    RegisterMethod(@TMenuItem_PS.PS_RethinkHotkeys_1, 'RETHINKHOTKEYS');
-    RegisterMethod(@TMenuItem_PS.PS_RethinkLines_1, 'RETHINKLINES');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TMenuItem_PS.PS_GetChildren_1, 'GETCHILDREN');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TMenuItem_PS.PS_GetEnumerator_1, 'GETENUMERATOR');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TMenuItem_PS.PS_SetParentComponent_1, 'SETPARENTCOMPONENT');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterMethod(@TMenuItem_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
-    {$IFEND}
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Command_R, nil, 'COMMAND');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Handle_R, nil, 'HANDLE');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Count_R, nil, 'COUNT');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Items_R, nil, 'ITEMS');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_MenuIndex_R, @TMenuItem_PS.PS_MenuIndex_W, 'MENUINDEX');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Parent_R, nil, 'PARENT');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Action_R, @TMenuItem_PS.PS_Action_W, 'ACTION');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_AutoCheck_R, @TMenuItem_PS.PS_AutoCheck_W, 'AUTOCHECK');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_AutoHotkeys_R, @TMenuItem_PS.PS_AutoHotkeys_W, 'AUTOHOTKEYS');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_AutoLineReduction_R, @TMenuItem_PS.PS_AutoLineReduction_W, 'AUTOLINEREDUCTION');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Bitmap_R, @TMenuItem_PS.PS_Bitmap_W, 'BITMAP');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Break_R, @TMenuItem_PS.PS_Break_W, 'BREAK');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Caption_R, @TMenuItem_PS.PS_Caption_W, 'CAPTION');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Checked_R, @TMenuItem_PS.PS_Checked_W, 'CHECKED');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Default_R, @TMenuItem_PS.PS_Default_W, 'DEFAULT');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Enabled_R, @TMenuItem_PS.PS_Enabled_W, 'ENABLED');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_GroupIndex_R, @TMenuItem_PS.PS_GroupIndex_W, 'GROUPINDEX');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_HelpContext_R, @TMenuItem_PS.PS_HelpContext_W, 'HELPCONTEXT');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Hint_R, @TMenuItem_PS.PS_Hint_W, 'HINT');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_ImageIndex_R, @TMenuItem_PS.PS_ImageIndex_W, 'IMAGEINDEX');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_RadioItem_R, @TMenuItem_PS.PS_RadioItem_W, 'RADIOITEM');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_ShortCut_R, @TMenuItem_PS.PS_ShortCut_W, 'SHORTCUT');
-    RegisterPropertyHelper(@TMenuItem_PS.PS_Visible_R, @TMenuItem_PS.PS_Visible_W, 'VISIBLE');
-    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnClick_R, @TMenuItem_PS.PS_OnClick_W, 'ONCLICK');
-    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnDrawItem_R, @TMenuItem_PS.PS_OnDrawItem_W, 'ONDRAWITEM');
-    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnAdvancedDrawItem_R, @TMenuItem_PS.PS_OnAdvancedDrawItem_W, 'ONADVANCEDDRAWITEM');
-    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnMeasureItem_R, @TMenuItem_PS.PS_OnMeasureItem_W, 'ONMEASUREITEM');
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    RegisterPropertyHelper(@TMenuItem_PS.PS_ImageName_R, @TMenuItem_PS.PS_ImageName_W, 'IMAGENAME');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
-    RegisterPropertyHelper(@TMenuItem_PS.PS_MenuHandle_R, nil, 'MENUHANDLE');
-    {$IFEND}
-  end;
+  PopupPoint := T;
 end;
 {$ENDIF}
 
 {$IFNDEF FPC}
-procedure RIRegisterTMenu(Cl: TPSRuntimeClassImporter);
+procedure TMenuItemStack_PS.PS_ClearItem_1(PSA1: TMenuItem);
 begin
-  with Cl.Add(TMenu) do
-  begin
-    RegisterMethod(@TMenu_PS.PS_DispatchCommand_1, 'DISPATCHCOMMAND');
-    RegisterMethod(@TMenu_PS.PS_DispatchPopup_1, 'DISPATCHPOPUP');
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
-    RegisterMethod(@TMenu_PS.PS_FindItem_1, 'FINDITEM');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion < 30))}
-    RegisterMethod(@TMenu_PS.PS_GetHelpContext_1, 'GETHELPCONTEXT');
-    {$IFEND}
-    RegisterMethod(@TMenu_PS.PS_IsRightToLeft_1, 'ISRIGHTTOLEFT');
-    RegisterMethod(@TMenu_PS.PS_IsShortCut_1, 'ISSHORTCUT');
-    RegisterMethod(@TMenu_PS.PS_ParentBiDiModeChanged_1, 'PARENTBIDIMODECHANGED');
-    RegisterMethod(@TMenu_PS.PS_ParentBiDiModeChanged_2, 'PARENTBIDIMODECHANGED$2');
-    RegisterMethod(@TMenu_PS.PS_ProcessMenuChar_1, 'PROCESSMENUCHAR');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TMenu_PS.PS_CreateMenuItem_1, 'CREATEMENUITEM');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
-    RegisterMethod(@TMenu_PS.PS_GetChildren_1, 'GETCHILDREN');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterMethod(@TMenu_PS.PS_FindItem_2, 'FINDITEM$2');
-    {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
-    RegisterMethod(@TMenu_PS.PS_GetHelpContext_2, 'GETHELPCONTEXT$2');
-    {$IFEND}
-    RegisterPropertyHelper(@TMenu_PS.PS_AutoHotkeys_R, @TMenu_PS.PS_AutoHotkeys_W, 'AUTOHOTKEYS');
-    RegisterPropertyHelper(@TMenu_PS.PS_AutoLineReduction_R, @TMenu_PS.PS_AutoLineReduction_W, 'AUTOLINEREDUCTION');
-    RegisterPropertyHelper(@TMenu_PS.PS_BiDiMode_R, @TMenu_PS.PS_BiDiMode_W, 'BIDIMODE');
-    RegisterPropertyHelper(@TMenu_PS.PS_Handle_R, nil, 'HANDLE');
-    RegisterPropertyHelper(@TMenu_PS.PS_OwnerDraw_R, @TMenu_PS.PS_OwnerDraw_W, 'OWNERDRAW');
-    RegisterPropertyHelper(@TMenu_PS.PS_ParentBiDiMode_R, @TMenu_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
-    RegisterPropertyHelper(@TMenu_PS.PS_WindowHandle_R, @TMenu_PS.PS_WindowHandle_W, 'WINDOWHANDLE');
-    RegisterPropertyHelper(@TMenu_PS.PS_Items_R, nil, 'ITEMS');
-  end;
+  ClearItem(PSA1);
 end;
+
 {$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+{$IFEND}
 
 {$IFNDEF FPC}
 procedure RIRegisterTPopupList(Cl: TPSRuntimeClassImporter);
@@ -1233,123 +2268,541 @@ end;
 {$ENDIF}
 
 {$IF defined(FPC) or ((CompilerVersion >= 20))}
-{ TMenuItemEnumerator declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TMenuItemEnumerator(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TMenuItemEnumerator: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTMenuItemEnumerator(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TMenuItemEnumerator) do
   begin
-    {$IFNDEF FPC}
     RegisterConstructor(@TMenuItemEnumerator_PS.PS_Create_1, 'CREATE');
-    {$ENDIF}
     {$IFNDEF FPC}
     RegisterMethod(@TMenuItemEnumerator_PS.PS_GetCurrent_1, 'GETCURRENT');
     {$ENDIF}
     RegisterMethod(@TMenuItemEnumerator_PS.PS_MoveNext_1, 'MOVENEXT');
-    {$IFNDEF FPC}
     RegisterPropertyHelper(@TMenuItemEnumerator_PS.PS_Current_R, nil, 'CURRENT');
-    {$ENDIF}
-    {$IFDEF FPC}
-    RegisterConstructor(@PS_Refuse_TMenuItemEnumerator, 'CREATE');
-    {$ENDIF}
   end;
 end;
 {$IFEND}
 
 {$IFDEF FPC}
-{ TMergedMenuItems declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TMergedMenuItems(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TMergedMenuItems: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTMergedMenuItems(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TMergedMenuItems) do
   begin
+    RegisterConstructor(@TMergedMenuItems_PS.PS_Create_1, 'CREATE');
     RegisterMethod(@TMergedMenuItems_PS.PS_DefaultSort_1, 'DEFAULTSORT');
     RegisterPropertyHelper(@TMergedMenuItems_PS.PS_VisibleCount_R, nil, 'VISIBLECOUNT');
+    RegisterPropertyHelper(@TMergedMenuItems_PS.PS_VisibleItems_R, nil, 'VISIBLEITEMS');
     RegisterPropertyHelper(@TMergedMenuItems_PS.PS_InvisibleCount_R, nil, 'INVISIBLECOUNT');
-    RegisterConstructor(@PS_Refuse_TMergedMenuItems, 'CREATE');
+    RegisterPropertyHelper(@TMergedMenuItems_PS.PS_InvisibleItems_R, nil, 'INVISIBLEITEMS');
   end;
 end;
 {$ENDIF}
 
 {$IFDEF FPC}
-{ TMenuItems declares a constructor and a script can call none of them: Delphi would not take TObject.Create }
-function PS_Refuse_TMenuItems(Self: TClass; CreateNewInstance: Boolean): TObject;
-begin
-  raise EInvalidOperation.Create('A script cannot create a TMenuItems: none of its constructors takes what a script can pass');
-end;
-
 procedure RIRegisterTMenuItems(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TMenuItems) do
   begin
-    RegisterConstructor(@PS_Refuse_TMenuItems, 'CREATE');
+    RegisterConstructor(@TMenuItems_PS.PS_Create_1, 'CREATE');
   end;
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure RIRegisterTLCLComponent(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TLCLComponent) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTContainedActionLink(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TContainedActionLink) do
+  begin
+  end;
+end;
+{$IFEND}
+
 {$IFNDEF FPC}
+procedure RIRegisterTOrderedList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TOrderedList) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+procedure RIRegisterTMenuItem(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TMenuItem) do
+  begin
+    RegisterMethod(@TMenuItem_PS.PS_InitiateAction_1, 'INITIATEACTION');
+    RegisterMethod(@TMenuItem_PS.PS_Insert_1, 'INSERT');
+    RegisterMethod(@TMenuItem_PS.PS_Delete_1, 'DELETE');
+    RegisterMethod(@TMenuItem_PS.PS_Clear_1, 'CLEAR');
+    RegisterMethod(@TMenuItem_PS.PS_Click_1, 'CLICK');
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_Find_1, 'FIND');
+    {$ENDIF}
+    RegisterMethod(@TMenuItem_PS.PS_IndexOf_1, 'INDEXOF');
+    RegisterMethod(@TMenuItem_PS.PS_IsLine_1, 'ISLINE');
+    RegisterMethod(@TMenuItem_PS.PS_GetImageList_1, 'GETIMAGELIST');
+    RegisterMethod(@TMenuItem_PS.PS_GetParentMenu_1, 'GETPARENTMENU');
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_NewTopLine_1, 'NEWTOPLINE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_NewBottomLine_1, 'NEWBOTTOMLINE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_InsertNewLineBefore_1, 'INSERTNEWLINEBEFORE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_InsertNewLineAfter_1, 'INSERTNEWLINEAFTER');
+    {$ENDIF}
+    RegisterMethod(@TMenuItem_PS.PS_Add_1, 'ADD');
+    RegisterMethod(@TMenuItem_PS.PS_Add_2, 'ADD$2');
+    RegisterMethod(@TMenuItem_PS.PS_Remove_1, 'REMOVE');
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_RethinkHotkeys_1, 'RETHINKHOTKEYS');
+    {$ENDIF}
+    RegisterMethod(@TMenuItem_PS.PS_RethinkLines_1, 'RETHINKLINES');
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TMenuItem_PS.PS_GetChildren_1, 'GETCHILDREN');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    RegisterMethod(@TMenuItem_PS.PS_GetEnumerator_1, 'GETENUMERATOR');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TMenuItem_PS.PS_SetParentComponent_1, 'SETPARENTCOMPONENT');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    RegisterMethod(@TMenuItem_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_Find_2, 'FIND$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_GetImageList_2, 'GETIMAGELIST$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_GetMergedParentMenu_1, 'GETMERGEDPARENTMENU');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_GetIsRightToLeft_1, 'GETISRIGHTTOLEFT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_HasIcon_1, 'HASICON');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_IntfDoSelect_1, 'INTFDOSELECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_IndexOfCaption_1, 'INDEXOFCAPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_InvalidateMergedItems_1, 'INVALIDATEMERGEDITEMS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_VisibleIndexOf_1, 'VISIBLEINDEXOF');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_AddSeparator_1, 'ADDSEPARATOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_HandleNeeded_1, 'HANDLENEEDED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_RecreateHandle_1, 'RECREATEHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_UpdateImage_1, 'UPDATEIMAGE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_UpdateImages_1, 'UPDATEIMAGES');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_IsCheckItem_1, 'ISCHECKITEM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_IsInMenuBar_1, 'ISINMENUBAR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_HasBitmap_1, 'HASBITMAP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_GetIconSize_1, 'GETICONSIZE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_RemoveAllHandlersOfObject_1, 'REMOVEALLHANDLERSOFOBJECT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_AddHandlerOnDestroy_1, 'ADDHANDLERONDESTROY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_RemoveHandlerOnDestroy_1, 'REMOVEHANDLERONDESTROY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_AddHandler_1, 'ADDHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_RemoveHandler_1, 'REMOVEHANDLER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_MenuVisibleIndex_1, 'MENUVISIBLEINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuItem_PS.PS_WriteDebugReport_1, 'WRITEDEBUGREPORT');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Command_R, nil, 'COMMAND');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Handle_R, nil, 'HANDLE');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Count_R, nil, 'COUNT');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Items_R, nil, 'ITEMS');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_MenuIndex_R, @TMenuItem_PS.PS_MenuIndex_W, 'MENUINDEX');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Parent_R, nil, 'PARENT');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Action_R, @TMenuItem_PS.PS_Action_W, 'ACTION');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_AutoCheck_R, @TMenuItem_PS.PS_AutoCheck_W, 'AUTOCHECK');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_AutoHotkeys_R, @TMenuItem_PS.PS_AutoHotkeys_W, 'AUTOHOTKEYS');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_AutoLineReduction_R, @TMenuItem_PS.PS_AutoLineReduction_W, 'AUTOLINEREDUCTION');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Bitmap_R, @TMenuItem_PS.PS_Bitmap_W, 'BITMAP');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Break_R, @TMenuItem_PS.PS_Break_W, 'BREAK');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Caption_R, @TMenuItem_PS.PS_Caption_W, 'CAPTION');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Checked_R, @TMenuItem_PS.PS_Checked_W, 'CHECKED');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_SubMenuImages_R, @TMenuItem_PS.PS_SubMenuImages_W, 'SUBMENUIMAGES');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Default_R, @TMenuItem_PS.PS_Default_W, 'DEFAULT');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Enabled_R, @TMenuItem_PS.PS_Enabled_W, 'ENABLED');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_GroupIndex_R, @TMenuItem_PS.PS_GroupIndex_W, 'GROUPINDEX');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_HelpContext_R, @TMenuItem_PS.PS_HelpContext_W, 'HELPCONTEXT');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Hint_R, @TMenuItem_PS.PS_Hint_W, 'HINT');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_ImageIndex_R, @TMenuItem_PS.PS_ImageIndex_W, 'IMAGEINDEX');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_RadioItem_R, @TMenuItem_PS.PS_RadioItem_W, 'RADIOITEM');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_ShortCut_R, @TMenuItem_PS.PS_ShortCut_W, 'SHORTCUT');
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Visible_R, @TMenuItem_PS.PS_Visible_W, 'VISIBLE');
+    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnClick_R, @TMenuItem_PS.PS_OnClick_W, 'ONCLICK');
+    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnDrawItem_R, @TMenuItem_PS.PS_OnDrawItem_W, 'ONDRAWITEM');
+    {$IFNDEF FPC}
+    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnAdvancedDrawItem_R, @TMenuItem_PS.PS_OnAdvancedDrawItem_W, 'ONADVANCEDDRAWITEM');
+    {$ENDIF}
+    RegisterEventPropertyHelper(@TMenuItem_PS.PS_OnMeasureItem_R, @TMenuItem_PS.PS_OnMeasureItem_W, 'ONMEASUREITEM');
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_ImageName_R, @TMenuItem_PS.PS_ImageName_W, 'IMAGENAME');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_MenuHandle_R, nil, 'MENUHANDLE');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Merged_R, nil, 'MERGED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_MergedWith_R, nil, 'MERGEDWITH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Handle_R, @TMenuItem_PS.PS_Handle_W, 'HANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_MergedItems_R, nil, 'MERGEDITEMS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Menu_R, nil, 'MENU');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_MergedParent_R, nil, 'MERGEDPARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Caption_R, @TMenuItem_PS.PS_Caption_W, 'CAPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_GlyphShowMode_R, @TMenuItem_PS.PS_GlyphShowMode_W, 'GLYPHSHOWMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_Hint_R, @TMenuItem_PS.PS_Hint_W, 'HINT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_RightJustify_R, @TMenuItem_PS.PS_RightJustify_W, 'RIGHTJUSTIFY');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_ShortCutKey2_R, @TMenuItem_PS.PS_ShortCutKey2_W, 'SHORTCUTKEY2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_ShowAlwaysCheckable_R, @TMenuItem_PS.PS_ShowAlwaysCheckable_W, 'SHOWALWAYSCHECKABLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenuItem_PS.PS_SubMenuImagesWidth_R, @TMenuItem_PS.PS_SubMenuImagesWidth_W, 'SUBMENUIMAGESWIDTH');
+    {$ENDIF}
+  end;
+end;
+
+procedure RIRegisterTMenu(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TMenu) do
+  begin
+    RegisterMethod(@TMenu_PS.PS_DispatchCommand_1, 'DISPATCHCOMMAND');
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_DispatchPopup_1, 'DISPATCHPOPUP');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    RegisterMethod(@TMenu_PS.PS_FindItem_1, 'FINDITEM');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    RegisterMethod(@TMenu_PS.PS_GetHelpContext_1, 'GETHELPCONTEXT');
+    {$IFEND}
+    RegisterMethod(@TMenu_PS.PS_IsRightToLeft_1, 'ISRIGHTTOLEFT');
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_IsShortCut_1, 'ISSHORTCUT');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_ParentBiDiModeChanged_1, 'PARENTBIDIMODECHANGED');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_ParentBiDiModeChanged_2, 'PARENTBIDIMODECHANGED$2');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_ProcessMenuChar_1, 'PROCESSMENUCHAR');
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TMenu_PS.PS_CreateMenuItem_1, 'CREATEMENUITEM');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+    RegisterMethod(@TMenu_PS.PS_GetChildren_1, 'GETCHILDREN');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TMenu_PS.PS_FindItem_2, 'FINDITEM$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TMenu_PS.PS_GetHelpContext_2, 'GETHELPCONTEXT$2');
+    {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_DestroyHandle_1, 'DESTROYHANDLE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_FindItem_3, 'FINDITEM$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_GetHelpContext_3, 'GETHELPCONTEXT$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_IsShortcut_2, 'ISSHORTCUT$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_UseRightToLeftAlignment_1, 'USERIGHTTOLEFTALIGNMENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_UseRightToLeftReading_1, 'USERIGHTTOLEFTREADING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenu_PS.PS_HandleNeeded_1, 'HANDLENEEDED');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenu_PS.PS_Images_R, @TMenu_PS.PS_Images_W, 'IMAGES');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_AutoHotkeys_R, @TMenu_PS.PS_AutoHotkeys_W, 'AUTOHOTKEYS');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenu_PS.PS_AutoLineReduction_R, @TMenu_PS.PS_AutoLineReduction_W, 'AUTOLINEREDUCTION');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_BiDiMode_R, @TMenu_PS.PS_BiDiMode_W, 'BIDIMODE');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenu_PS.PS_Handle_R, nil, 'HANDLE');
+    RegisterPropertyHelper(@TMenu_PS.PS_OwnerDraw_R, @TMenu_PS.PS_OwnerDraw_W, 'OWNERDRAW');
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_ParentBiDiMode_R, @TMenu_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
+    {$IFNDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_WindowHandle_R, @TMenu_PS.PS_WindowHandle_W, 'WINDOWHANDLE');
+    {$ENDIF}
+    RegisterPropertyHelper(@TMenu_PS.PS_Items_R, nil, 'ITEMS');
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_Parent_R, @TMenu_PS.PS_Parent_W, 'PARENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_ShortcutHandled_R, @TMenu_PS.PS_ShortcutHandled_W, 'SHORTCUTHANDLED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_BidiMode_R, @TMenu_PS.PS_BidiMode_W, 'BIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_ParentBidiMode_R, @TMenu_PS.PS_ParentBidiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMenu_PS.PS_ImagesWidth_R, @TMenu_PS.PS_ImagesWidth_W, 'IMAGESWIDTH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TMenu_PS.PS_OnDrawItem_R, @TMenu_PS.PS_OnDrawItem_W, 'ONDRAWITEM');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TMenu_PS.PS_OnMeasureItem_R, @TMenu_PS.PS_OnMeasureItem_W, 'ONMEASUREITEM');
+    {$ENDIF}
+  end;
+end;
+
+procedure RIRegisterTActionLink(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TActionLink) do
+  begin
+  end;
+end;
+
+{$IFNDEF FPC}
+procedure RIRegisterTStack(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TStack) do
+  begin
+  end;
+end;
+{$ENDIF}
+
+procedure RIRegisterTMenuActionLink(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TMenuActionLink) do
+  begin
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsCaptionLinked_1, 'ISCAPTIONLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsCheckedLinked_1, 'ISCHECKEDLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsEnabledLinked_1, 'ISENABLEDLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsHelpContextLinked_1, 'ISHELPCONTEXTLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsHintLinked_1, 'ISHINTLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsGroupIndexLinked_1, 'ISGROUPINDEXLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsImageIndexLinked_1, 'ISIMAGEINDEXLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsShortCutLinked_1, 'ISSHORTCUTLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TMenuActionLink_PS.PS_IsVisibleLinked_1, 'ISVISIBLELINKED');
+    {$ENDIF}
+  end;
+end;
+
 procedure RIRegisterTMainMenu(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TMainMenu) do
   begin
     RegisterMethod(@TMainMenu_PS.PS_Merge_1, 'MERGE');
     RegisterMethod(@TMainMenu_PS.PS_Unmerge_1, 'UNMERGE');
+    {$IFNDEF FPC}
     RegisterMethod(@TMainMenu_PS.PS_PopulateOle2Menu_1, 'POPULATEOLE2MENU');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterMethod(@TMainMenu_PS.PS_GetOle2AcceleratorTable_1, 'GETOLE2ACCELERATORTABLE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterMethod(@TMainMenu_PS.PS_SetOle2MenuHandle_1, 'SETOLE2MENUHANDLE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TMainMenu_PS.PS_AutoMerge_R, @TMainMenu_PS.PS_AutoMerge_W, 'AUTOMERGE');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TMainMenu_PS.PS_OnChange_R, @TMainMenu_PS.PS_OnChange_W, 'ONCHANGE');
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMainMenu_PS.PS_Height_R, nil, 'HEIGHT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TMainMenu_PS.PS_WindowHandle_R, @TMainMenu_PS.PS_WindowHandle_W, 'WINDOWHANDLE');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure RIRegisterTPopupMenu(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TPopupMenu) do
   begin
+    {$IFNDEF FPC}
     RegisterMethod(@TPopupMenu_PS.PS_Popup_1, 'POPUP');
-    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterMethod(@TPopupMenu_PS.PS_CloseMenu_1, 'CLOSEMENU');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TPopupMenu_PS.PS_HandleAllocated_1, 'HANDLEALLOCATED');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterMethod(@TPopupMenu_PS.PS_PopUp_2, 'POPUP$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TPopupMenu_PS.PS_PopUp_3, 'POPUP$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TPopupMenu_PS.PS_Close_1, 'CLOSE');
+    {$ENDIF}
     RegisterPropertyHelper(@TPopupMenu_PS.PS_PopupComponent_R, @TPopupMenu_PS.PS_PopupComponent_W, 'POPUPCOMPONENT');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TPopupMenu_PS.PS_PopupPoint_R, nil, 'POPUPPOINT');
+    {$ENDIF}
     RegisterPropertyHelper(@TPopupMenu_PS.PS_Alignment_R, @TPopupMenu_PS.PS_Alignment_W, 'ALIGNMENT');
     RegisterPropertyHelper(@TPopupMenu_PS.PS_AutoPopup_R, @TPopupMenu_PS.PS_AutoPopup_W, 'AUTOPOPUP');
     RegisterPropertyHelper(@TPopupMenu_PS.PS_HelpContext_R, @TPopupMenu_PS.PS_HelpContext_W, 'HELPCONTEXT');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TPopupMenu_PS.PS_MenuAnimation_R, @TPopupMenu_PS.PS_MenuAnimation_W, 'MENUANIMATION');
+    {$ENDIF}
     RegisterPropertyHelper(@TPopupMenu_PS.PS_TrackButton_R, @TPopupMenu_PS.PS_TrackButton_W, 'TRACKBUTTON');
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TPopupMenu_PS.PS_OnChange_R, @TPopupMenu_PS.PS_OnChange_W, 'ONCHANGE');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TPopupMenu_PS.PS_OnPopup_R, @TPopupMenu_PS.PS_OnPopup_W, 'ONPOPUP');
     {$IF defined(FPC) or ((CompilerVersion >= 35))}
     RegisterEventPropertyHelper(@TPopupMenu_PS.PS_OnClose_R, @TPopupMenu_PS.PS_OnClose_W, 'ONCLOSE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 36))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterPropertyHelper(@TPopupMenu_PS.PS_MenuHandle_R, nil, 'MENUHANDLE');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TPopupMenu_PS.PS_PopupPoint_R, @TPopupMenu_PS.PS_PopupPoint_W, 'POPUPPOINT');
+    {$ENDIF}
+  end;
+end;
+
+{$IFNDEF FPC}
+procedure RIRegisterTMenuItemStack(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TMenuItemStack) do
+  begin
+    RegisterMethod(@TMenuItemStack_PS.PS_ClearItem_1, 'CLEARITEM');
   end;
 end;
 {$ENDIF}
 
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTBaseImageList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TBaseImageList) do
+  begin
+  end;
+end;
+{$IFEND}
+
+procedure RIRegisterTCustomImageList(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomImageList) do
+  begin
+  end;
+end;
+
 procedure RIRegister_Menus(Cl: TPSRuntimeClassImporter);
 begin
-  {$IFNDEF FPC}
-  RIRegisterTMenuItem(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
-  RIRegisterTMenu(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
   RIRegisterTPopupList(Cl);
   {$ENDIF}
@@ -1362,18 +2815,39 @@ begin
   {$IFDEF FPC}
   RIRegisterTMenuItems(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  RIRegisterTLCLComponent(Cl);
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTContainedActionLink(Cl);
+  {$IFEND}
   {$IFNDEF FPC}
+  RIRegisterTOrderedList(Cl);
+  {$ENDIF}
+  RIRegisterTMenuItem(Cl);
+  RIRegisterTMenu(Cl);
+  RIRegisterTActionLink(Cl);
+  {$IFNDEF FPC}
+  RIRegisterTStack(Cl);
+  {$ENDIF}
+  RIRegisterTMenuActionLink(Cl);
   RIRegisterTMainMenu(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   RIRegisterTPopupMenu(Cl);
+  {$IFNDEF FPC}
+  RIRegisterTMenuItemStack(Cl);
   {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTBaseImageList(Cl);
+  {$IFEND}
+  RIRegisterTCustomImageList(Cl);
 end;
 
+{$IFDEF FPC}
 procedure RIRegisterTMENUITEMSTACK(Cl: TPSRuntimeClassImporter);
-{ nothing: TMenuItemStack is not imported, its parent TStack (Contnrs) is not (Generator/loss/Menus.txt) }
+{ nothing: the LCL has no TMenuItemStack }
 begin
 end;
+{$ENDIF}
 
 { one typed constant per overload: it binds that overload and no other }
 
@@ -1389,21 +2863,11 @@ const B3: function(ShortCut: TShortCut): string = Menus.ShortCutToText;
 {$IFNDEF FPC}
 const B4: function(Text: string): TShortCut = Menus.TextToShortCut;
 {$ENDIF}
-{$IFNDEF FPC}
 const B5: function(Owner: TComponent; const AName: string; const Items: array of TMenuItem): TMainMenu = Menus.NewMenu;
-{$ENDIF}
-{$IFNDEF FPC}
 const B6: function(Owner: TComponent; const AName: string; Alignment: TPopupAlignment; AutoPopup: Boolean; const Items: array of TMenuItem): TPopupMenu = Menus.NewPopupMenu;
-{$ENDIF}
-{$IFNDEF FPC}
 const B7: function(const ACaption: string; hCtx: THelpContext; const AName: string; const Items: array of TMenuItem; AEnabled: Boolean): TMenuItem = Menus.NewSubMenu;
-{$ENDIF}
-{$IFNDEF FPC}
 const B8: function(const ACaption: string; AShortCut: TShortCut; AChecked: Boolean; AEnabled: Boolean; AOnClick: TNotifyEvent; hCtx: THelpContext; const AName: string): TMenuItem = Menus.NewItem;
-{$ENDIF}
-{$IFNDEF FPC}
 const B9: function: TMenuItem = Menus.NewLine;
-{$ENDIF}
 {$IFNDEF FPC}
 const B10: procedure(MenuItem: TMenuItem; ACanvas: TCanvas; ARect: TRect; State: TOwnerDrawState) = Menus.DrawMenuItem;
 {$ENDIF}
@@ -1450,21 +2914,11 @@ begin
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B4, 'TextToShortCut', cdRegister);
   {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B5, 'NewMenu', cdRegister);
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B6, 'Menus.NEWPOPUPMENU', cdRegister);
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B7, 'NewSubMenu', cdRegister);
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B8, 'NewItem', cdRegister);
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B9, 'NewLine', cdRegister);
-  {$ENDIF}
   {$IFNDEF FPC}
   S.RegisterDelphiFunction(@B10, 'DrawMenuItem', cdRegister);
   {$ENDIF}

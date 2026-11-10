@@ -941,6 +941,7 @@ begin
   SIRegister_ExtCtrls(Sender);
   SIRegister_Buttons(Sender);
   SIRegister_Menus(Sender);
+  SIRegister_Grids(Sender);
   Sender.AddTypeS('TFileName', 'string'); { uPSI_Dialogs names it, uPSC_SysUtils declares it }
   SIRegister_Dialogs(Sender);
   SIRegister_IniFiles(Sender);
@@ -981,6 +982,7 @@ begin
     RIRegister_Buttons(HV_RT);
     RIRegister_Forms(HV_RT);
     RIRegister_Menus(HV_RT);
+    RIRegister_Grids(HV_RT);
     RIRegister_Dialogs(HV_RT);
     RIRegister_IniFiles(HV_RT);
     RIRegister_Registry(HV_RT);
@@ -993,6 +995,8 @@ begin
   RIRegister_Controls_Routines(Exec);
   RIRegister_Forms_Routines(Exec);
   RIRegister_ExtCtrls_Routines(Exec);
+  RIRegister_DB_Routines(Exec);
+  RIRegister_Grids_Routines(Exec);
   RIRegister_Buttons_Routines(Exec);
   RIRegister_Menus_Routines(Exec);
   RIRegister_Dialogs_Routines(Exec);

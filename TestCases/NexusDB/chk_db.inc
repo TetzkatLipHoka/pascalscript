@@ -21,7 +21,12 @@ begin
   // "The compiler declares TParams.AssignValues and the run time's registration of it is commented out"
   R('TParams.AssignValues loads', 'var a, b: TParams; begin a := TParams.Create; b := TParams.Create; a.AssignValues(b); a.Free; b.Free; RI(1); end.', '1');
   // "From Delphi 2009 TLookupList is abstract ... a script creating a TLookupList got an object whose every list call raised EAbstractError"
+  // As in Delphi now (the generated uPSC_DB): from Delphi 2009 the list is a TDefaultLookupList, a TLookupList is abstract
+  {$IF defined(FPC) or (CompilerVersion < 20)}
   R('TLookupList.Create gives a working list', 'var l: TLookupList; begin l := TLookupList.Create; l.Add("a", 1); RV(l.ValueOfKey("a")); l.Free; end.', '1');
+  {$ELSE}
+  R('TDefaultLookupList.Create gives a working list', 'var l: TLookupList; begin l := TDefaultLookupList.Create; l.Add("a", 1); RV(l.ValueOfKey("a")); l.Free; end.', '1');
+  {$IFEND}
   // "TParam.AsBlob is declared to scripts as TBlobData = string, and from Delphi 2009 Delphi's TBlobData is bytes"
   R('TParam.AsBlob round trip', 'var ps: TParams; p: TParam; begin ps := TParams.Create; p := ps.CreateParam(ftBlob, "b", ptInput); p.AsBlob := "abc"; RS(p.AsBlob); ps.Free; end.', 'abc');
   // "An event property bound with RegisterPropertyHelper -- a script could assign it and stopped reading it"

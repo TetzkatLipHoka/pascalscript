@@ -31,6 +31,7 @@ procedure TPSImport_DB.ExecImport1(CompExec: TPSScript;
   const ri: TPSRuntimeClassImporter);
 begin
   RIRegister_DB(RI);
+  RIRegister_DB_Routines(CompExec.Exec);
 end;
 
 end.

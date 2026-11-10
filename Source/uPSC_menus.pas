@@ -11,12 +11,6 @@ uses
 
 procedure SIRegister_Menus_TypesAndConsts(Cl: TPSPascalCompiler);
 {$IFNDEF FPC}
-procedure SIRegisterTMenuItem(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
-procedure SIRegisterTMenu(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTPopupList(Cl: TPSPascalCompiler);
 {$ENDIF}
 {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -28,28 +22,69 @@ procedure SIRegisterTMergedMenuItems(Cl: TPSPascalCompiler);
 {$IFDEF FPC}
 procedure SIRegisterTMenuItems(Cl: TPSPascalCompiler);
 {$ENDIF}
+{$IFDEF FPC}
+procedure SIRegisterTLCLComponent(Cl: TPSPascalCompiler);
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTContainedActionLink(Cl: TPSPascalCompiler);
+{$IFEND}
 {$IFNDEF FPC}
+procedure SIRegisterTOrderedList(Cl: TPSPascalCompiler);
+{$ENDIF}
+procedure SIRegisterTMenuItem(Cl: TPSPascalCompiler);
+procedure SIRegisterTMenu(Cl: TPSPascalCompiler);
+procedure SIRegisterTActionLink(Cl: TPSPascalCompiler);
+{$IFNDEF FPC}
+procedure SIRegisterTStack(Cl: TPSPascalCompiler);
+{$ENDIF}
+procedure SIRegisterTMenuActionLink(Cl: TPSPascalCompiler);
 procedure SIRegisterTMainMenu(Cl: TPSPascalCompiler);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure SIRegisterTPopupMenu(Cl: TPSPascalCompiler);
+{$IFNDEF FPC}
+procedure SIRegisterTMenuItemStack(Cl: TPSPascalCompiler);
 {$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTBaseImageList(Cl: TPSPascalCompiler);
+{$IFEND}
+procedure SIRegisterTCustomImageList(Cl: TPSPascalCompiler);
+{$IFDEF FPC}
 procedure SIRegisterTMENUITEMSTACK(CL: TPSPascalCompiler);
+{$ENDIF}
 
 procedure SIRegister_Menus(Cl: TPSPascalCompiler);
 
 implementation
 
 uses
+  {$IFDEF FPC}AvgLvlTree,{$ENDIF}
+  {$IFDEF FPC}LazUtilities,{$ENDIF}
+  {$IFDEF FPC}FPCAdds,{$ENDIF}
+  {$IFDEF FPC}GraphType,{$ENDIF}
+  {$IFDEF FPC}IntfGraphics,{$ENDIF}
+  {$IFDEF FPC}FPCanvas,{$ENDIF}
+  {$IFDEF FPC}FPImgCanv,{$ENDIF}
+  {$IFDEF FPC}FPimage,{$ENDIF}
+  {$IFDEF FPC}FPReadBMP,{$ENDIF}
+  {$IFDEF FPC}AVL_Tree,{$ENDIF}
+  {$IFDEF FPC}ZStream,{$ENDIF}
+  {$IFDEF FPC}Math,{$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}SysConst,{$IFEND}
+  {$IFNDEF FPC}CommCtrl,{$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion >= 30))}RTLConsts,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}ImageList,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Generics.Collections,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}Actions,{$IFEND}
+  {$IFDEF FPC}WSReferences,{$ENDIF}
+  {$IFDEF FPC}WSLCLClasses,{$ENDIF}
   {$IFNDEF FPC}Windows,{$ENDIF}
   SysUtils,
   Classes,
-  {$IFNDEF FPC}Contnrs,{$ENDIF}
+  Contnrs,
   {$IFNDEF FPC}Messages,{$ENDIF}
   Graphics,
   ImgList,
   ActnList,
-  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}UITypes,{$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}UITypes,{$IFEND}
   {$IFDEF FPC}Types,{$ENDIF}
   {$IFDEF FPC}LCLStrConsts,{$ENDIF}
   {$IFDEF FPC}LCLType,{$ENDIF}
@@ -65,19 +100,19 @@ uses
   Menus,
   uPSC_std, uPSC_classes, uPSC_graphics;
 
+{$IFDEF FPC}
 procedure SIRegisterTMENUITEMSTACK(CL: TPSPascalCompiler);
-{ nothing: TMenuItemStack is not imported, its parent TStack (Contnrs) is not (Generator/loss/Menus.txt) }
+{ nothing: the LCL has no TMenuItemStack }
 begin
 end;
+{$ENDIF}
 
 procedure TypesAndConsts1(S: TPSPascalCompiler);
 begin
   {$IFNDEF FPC}
   if S.FindType('TMenuBreak') = nil then S.AddTypeS('TMenuBreak', '(mbNone, mbBreak, mbBarBreak)');
   {$ENDIF}
-  {$IFNDEF FPC}
   if (S.FindClass('TMenuItem') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TMenuChangeEvent') = nil then S.AddTypeS('TMenuChangeEvent', 'procedure(Sender: TObject; Source: TMenuItem; Rebuild: Boolean)');
-  {$ENDIF}
   {$IF defined(FPC) or ((CompilerVersion < 20))}
   if S.FindType('TPoint') = nil then S.AddTypeS('TPoint', 'packed record X: Longint; Y: Longint; end');
   {$IFEND}
@@ -122,11 +157,17 @@ begin
   {$IFNDEF FPC}
   if S.FindType('TOwnerDrawState') = nil then S.AddTypeS('TOwnerDrawState', 'set of TOwnerDrawStateItem');
   {$ENDIF}
+  {$IFDEF FPC}
+  if (S.FindClass('TCanvas') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TMenuDrawItemEvent') = nil then S.AddTypeS('TMenuDrawItemEvent', 'procedure(Sender: TObject; ACanvas: TCanvas; ARect: TRect; AState: TOwnerDrawState)');
+  {$ENDIF}
   {$IFNDEF FPC}
   if (S.FindClass('TCanvas') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TAdvancedMenuDrawItemEvent') = nil then S.AddTypeS('TAdvancedMenuDrawItemEvent', 'procedure(Sender: TObject; ACanvas: TCanvas; ARect: TRect; State: TOwnerDrawState)');
   {$ENDIF}
   {$IFNDEF FPC}
   if (S.FindClass('TCanvas') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TMenuMeasureItemEvent') = nil then S.AddTypeS('TMenuMeasureItemEvent', 'procedure(Sender: TObject; ACanvas: TCanvas; var Width: Integer; var Height: Integer)');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if (S.FindClass('TCanvas') <> nil) and (S.FindClass('TObject') <> nil) then if S.FindType('TMenuMeasureItemEvent') = nil then S.AddTypeS('TMenuMeasureItemEvent', 'procedure(Sender: TObject; ACanvas: TCanvas; var AWidth: Integer; var AHeight: Integer)');
   {$ENDIF}
   if S.FindType('TMenuItemAutoFlag') = nil then S.AddTypeS('TMenuItemAutoFlag', '(maAutomatic, maManual, maParent)');
   if S.FindType('TMenuAutoFlag') = nil then S.AddTypeS('TMenuAutoFlag', 'TMenuItemAutoFlag');
@@ -266,6 +307,18 @@ begin
   {$IFDEF FPC}
   if S.FindType('TMenuItemHandlerType') = nil then S.AddTypeS('TMenuItemHandlerType', '(mihtDestroy)');
   {$ENDIF}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'TLCLHandle');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'LongWord');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'UINT_PTR');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'HANDLE');
+  {$IFEND}
   {$IFNDEF FPC}
   if S.FindType('TImageIndex') = nil then S.AddTypeS('TImageIndex', 'Integer');
   {$ENDIF}
@@ -276,6 +329,30 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
   if S.FindType('TImageName') = nil then S.AddTypeS('TImageName', 'string');
   {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  if S.FindType('HDC') = nil then S.AddTypeS('HDC', 'TLCLHandle');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindType('HDC') = nil then S.AddTypeS('HDC', 'LongWord');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('HDC') = nil then S.AddTypeS('HDC', 'UINT_PTR');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('HDC') = nil then S.AddTypeS('HDC', 'HANDLE');
+  {$IFEND}
+  {$IFDEF FPC}
+  if S.FindType('CodePointer') = nil then S.AddTypeS('CodePointer', 'Pointer');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  if S.FindType('TMethod') = nil then S.AddTypeS('TMethod', 'record Code: Pointer; Data: Pointer; end');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if S.FindType('TMethod') = nil then S.AddTypeS('TMethod', 'record Code: CodePointer; Data: Pointer; end');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if S.FindType('TTranslateString') = nil then S.AddTypeS('TTranslateString', 'string');
+  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   if S.FindType('TWMMenuChar') = nil then S.AddTypeS('TWMMenuChar', 'packed record Msg: Cardinal; User: Char; MenuFlag: Word; Menu: HMENU; Result: Longint; end');
   {$IFEND}
@@ -289,17 +366,11 @@ begin
   if S.FindType('TWMMenuChar') = nil then S.AddTypeS('TWMMenuChar', 'record Msg: Cardinal; MsgFiller: TDWordFiller; User: Char; MenuFlag: Word; UserMenuFlagFiller: TDWordFiller; Menu: HMENU; Result: LRESULT; end');
   {$IFEND}
   if S.FindType('TBiDiMode') = nil then S.AddTypeS('TBiDiMode', '(bdLeftToRight, bdRightToLeft, bdRightToLeftNoAlign, bdRightToLeftReadingOnly)');
-  {$IF (defined(FPC) and (defined(LINUX)))}
-  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'TLCLHandle');
+  {$IF (defined(FPC) and (defined(LINUX) or defined(WIN64)))}
+  if S.FindType('TLMKey') = nil then S.AddTypeS('TLMKey', 'record Msg: Cardinal; UnusedMsg: Cardinal; CharCode: Word; Unused: Word; Unused2: Longint; KeyData: PtrInt; Result: LRESULT; end');
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'LongWord');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'UINT_PTR');
-  {$IFEND}
-  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
-  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'HANDLE');
+  {$IF (defined(FPC) and (defined(WIN32)))}
+  if S.FindType('TLMKey') = nil then S.AddTypeS('TLMKey', 'record Msg: Cardinal; CharCode: Word; Unused: Word; KeyData: PtrInt; Result: LRESULT; end');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   if S.FindType('HACCEL') = nil then S.AddTypeS('HACCEL', 'LongWord');
@@ -331,21 +402,11 @@ begin
   {$IFNDEF FPC}
   S.AddDelphiFunction('function TextToShortCut(Text: string): TShortCut;').ImportName := 'TextToShortCut';
   {$ENDIF}
-  {$IFNDEF FPC}
   S.AddDelphiFunction('function NewMenu(Owner: TComponent; const AName: string; const Items: array of TMenuItem): TMainMenu;').ImportName := 'NewMenu';
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.AddDelphiFunction('function NewPopupMenu(Owner: TComponent; const AName: string; Alignment: TPopupAlignment; AutoPopup: Boolean; const Items: array of TMenuItem): TPopupMenu;').ImportName := 'Menus.NEWPOPUPMENU';
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.AddDelphiFunction('function NewSubMenu(const ACaption: string; hCtx: THelpContext; const AName: string; const Items: array of TMenuItem; AEnabled: Boolean = True): TMenuItem;').ImportName := 'NewSubMenu';
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.AddDelphiFunction('function NewItem(const ACaption: string; AShortCut: TShortCut; AChecked: Boolean; AEnabled: Boolean; AOnClick: TNotifyEvent; hCtx: THelpContext; const AName: string): TMenuItem;').ImportName := 'NewItem';
-  {$ENDIF}
-  {$IFNDEF FPC}
   S.AddDelphiFunction('function NewLine: TMenuItem;').ImportName := 'NewLine';
-  {$ENDIF}
   {$IFNDEF FPC}
   S.AddDelphiFunction('procedure DrawMenuItem(MenuItem: TMenuItem; ACanvas: TCanvas; ARect: TRect; State: TOwnerDrawState);').ImportName := 'DrawMenuItem';
   {$ENDIF}
@@ -380,133 +441,6 @@ begin
 end;
 
 {$IFNDEF FPC}
-procedure SIRegisterTMenuItem(Cl: TPSPascalCompiler);
-var
-  C: TPSCompileTimeClass;
-  lStreams: Boolean;
-begin
-  C := Cl.FindClass('TMenuItem');
-  if C = nil then
-  begin
-    C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenuItem');
-  end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('procedure InitiateAction;', 'INITIATEACTION');
-  C.RegisterMethod('procedure Insert(Index: Integer; Item: TMenuItem);', 'INSERT');
-  C.RegisterMethod('procedure Delete(Index: Integer);', 'DELETE');
-  C.RegisterMethod('procedure Clear;', 'CLEAR');
-  C.RegisterMethod('procedure Click;', 'CLICK');
-  C.RegisterMethod('function Find(ACaption: string): TMenuItem;', 'FIND');
-  C.RegisterMethod('function IndexOf(Item: TMenuItem): Integer;', 'INDEXOF');
-  C.RegisterMethod('function IsLine: Boolean;', 'ISLINE');
-  C.RegisterMethod('function GetParentMenu: TMenu;', 'GETPARENTMENU');
-  C.RegisterMethod('function NewTopLine: Integer;', 'NEWTOPLINE');
-  C.RegisterMethod('function NewBottomLine: Integer;', 'NEWBOTTOMLINE');
-  C.RegisterMethod('function InsertNewLineBefore(AItem: TMenuItem): Integer;', 'INSERTNEWLINEBEFORE');
-  C.RegisterMethod('function InsertNewLineAfter(AItem: TMenuItem): Integer;', 'INSERTNEWLINEAFTER');
-  C.RegisterMethod('procedure Add(Item: TMenuItem); overload;', 'ADD');
-  C.RegisterMethod('procedure Add(const AItems: array of TMenuItem); overload;', 'ADD$2');
-  C.RegisterMethod('procedure Remove(Item: TMenuItem);', 'REMOVE');
-  C.RegisterMethod('function RethinkHotkeys: Boolean;', 'RETHINKHOTKEYS');
-  C.RegisterMethod('function RethinkLines: Boolean;', 'RETHINKLINES');
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  C.RegisterMethod('procedure GetChildren(Proc: TGetChildProc; Root: TComponent);', 'GETCHILDREN');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  C.RegisterMethod('function GetEnumerator: TMenuItemEnumerator;', 'GETENUMERATOR');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  C.RegisterMethod('procedure SetParentComponent(Value: TComponent);', 'SETPARENTCOMPONENT');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
-  C.RegisterMethod('function HandleAllocated: Boolean;', 'HANDLEALLOCATED');
-  {$IFEND}
-  C.RegisterProperty('Command', 'Word', iptR);
-  C.RegisterProperty('Handle', 'HMENU', iptR);
-  C.RegisterProperty('Count', 'Integer', iptR);
-  C.RegisterProperty('Items', 'TMenuItem Integer', iptR);
-  C.SetDefaultPropery('Items');
-  C.RegisterProperty('MenuIndex', 'Integer', iptRW);
-  C.RegisterProperty('Parent', 'TMenuItem', iptR);
-  C.RegisterProperty('Action', 'TBasicAction', iptRW);
-  C.RegisterProperty('AutoCheck', 'Boolean', iptRW);
-  C.RegisterProperty('AutoHotkeys', 'TMenuItemAutoFlag', iptRW);
-  C.RegisterProperty('AutoLineReduction', 'TMenuItemAutoFlag', iptRW);
-  C.RegisterProperty('Bitmap', 'TBitmap', iptRW);
-  C.RegisterProperty('Break', 'TMenuBreak', iptRW);
-  C.RegisterProperty('Caption', 'string', iptRW);
-  C.RegisterProperty('Checked', 'Boolean', iptRW);
-  C.RegisterProperty('Default', 'Boolean', iptRW);
-  C.RegisterProperty('Enabled', 'Boolean', iptRW);
-  C.RegisterProperty('GroupIndex', 'Byte', iptRW);
-  C.RegisterProperty('HelpContext', 'THelpContext', iptRW);
-  C.RegisterProperty('Hint', 'string', iptRW);
-  C.RegisterProperty('ImageIndex', 'TImageIndex', iptRW);
-  C.RegisterProperty('RadioItem', 'Boolean', iptRW);
-  C.RegisterProperty('ShortCut', 'TShortCut', iptRW);
-  C.RegisterProperty('Visible', 'Boolean', iptRW);
-  C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
-  C.RegisterProperty('OnDrawItem', 'TMenuDrawItemEvent', iptRW);
-  C.RegisterProperty('OnAdvancedDrawItem', 'TAdvancedMenuDrawItemEvent', iptRW);
-  C.RegisterProperty('OnMeasureItem', 'TMenuMeasureItemEvent', iptRW);
-  {$IF defined(FPC) or ((CompilerVersion >= 34))}
-  C.RegisterProperty('ImageName', 'TImageName', iptRW);
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
-  C.RegisterProperty('MenuHandle', 'TMenuHandle', iptR);
-  {$IFEND}
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
-procedure SIRegisterTMenu(Cl: TPSPascalCompiler);
-var
-  C: TPSCompileTimeClass;
-  lStreams: Boolean;
-begin
-  C := Cl.FindClass('TMenu');
-  if C = nil then
-  begin
-    C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenu');
-  end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('function DispatchCommand(ACommand: Word): Boolean;', 'DISPATCHCOMMAND');
-  C.RegisterMethod('function DispatchPopup(AHandle: HMENU): Boolean;', 'DISPATCHPOPUP');
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('function FindItem(Value: Integer; Kind: TFindItemKind): TMenuItem; overload;', 'FINDITEM');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  C.RegisterMethod('function GetHelpContext(Value: Integer; ByCommand: Boolean): THelpContext; overload;', 'GETHELPCONTEXT');
-  {$IFEND}
-  C.RegisterMethod('function IsRightToLeft: Boolean;', 'ISRIGHTTOLEFT');
-  C.RegisterMethod('function IsShortCut(var Message: TWMKey): Boolean;', 'ISSHORTCUT');
-  C.RegisterMethod('procedure ParentBiDiModeChanged; overload;', 'PARENTBIDIMODECHANGED');
-  C.RegisterMethod('procedure ParentBiDiModeChanged(AControl: TObject); overload;', 'PARENTBIDIMODECHANGED$2');
-  C.RegisterMethod('procedure ProcessMenuChar(var Message: TWMMenuChar);', 'PROCESSMENUCHAR');
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  C.RegisterMethod('function CreateMenuItem: TMenuItem;', 'CREATEMENUITEM');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  C.RegisterMethod('procedure GetChildren(Proc: TGetChildProc; Root: TComponent);', 'GETCHILDREN');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  C.RegisterMethod('function FindItem(Value: NativeUInt; Kind: TFindItemKind): TMenuItem; overload;', 'FINDITEM$2');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 30))}
-  C.RegisterMethod('function GetHelpContext(Value: NativeUInt; ByCommand: Boolean): THelpContext; overload;', 'GETHELPCONTEXT$2');
-  {$IFEND}
-  C.RegisterProperty('AutoHotkeys', 'TMenuAutoFlag', iptRW);
-  C.RegisterProperty('AutoLineReduction', 'TMenuAutoFlag', iptRW);
-  C.RegisterProperty('BiDiMode', 'TBiDiMode', iptRW);
-  C.RegisterProperty('Handle', 'HMENU', iptR);
-  C.RegisterProperty('OwnerDraw', 'Boolean', iptRW);
-  C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
-  C.RegisterProperty('WindowHandle', 'HWND', iptRW);
-  C.RegisterProperty('Items', 'TMenuItem', iptR);
-end;
-{$ENDIF}
-
-{$IFNDEF FPC}
 procedure SIRegisterTPopupList(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -536,19 +470,12 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TMenuItemEnumerator');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  {$IFNDEF FPC}
   C.RegisterMethod('constructor Create(AMenuItem: TMenuItem);', 'CREATE');
-  {$ENDIF}
   {$IFNDEF FPC}
   C.RegisterMethod('function GetCurrent: TMenuItem;', 'GETCURRENT');
   {$ENDIF}
   C.RegisterMethod('function MoveNext: Boolean;', 'MOVENEXT');
-  {$IFNDEF FPC}
   C.RegisterProperty('Current', 'TMenuItem', iptR);
-  {$ENDIF}
-  {$IFDEF FPC}
-  C.RegisterMethod('constructor Create;', 'CREATE');
-  {$ENDIF}
 end;
 {$IFEND}
 
@@ -564,10 +491,12 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TMergedMenuItems');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('constructor Create(const aParent: TMenuItem);', 'CREATE');
   C.RegisterMethod('function DefaultSort(aItem1: Pointer; aItem2: Pointer; aParentItem: Pointer): Integer;', 'DEFAULTSORT');
   C.RegisterProperty('VisibleCount', 'Integer', iptR);
+  C.RegisterProperty('VisibleItems', 'TMenuItem Integer', iptR);
   C.RegisterProperty('InvisibleCount', 'Integer', iptR);
-  C.RegisterMethod('constructor Create;', 'CREATE');
+  C.RegisterProperty('InvisibleItems', 'TMenuItem Integer', iptR);
 end;
 {$ENDIF}
 
@@ -583,11 +512,465 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TList'), 'TMenuItems');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('constructor Create;', 'CREATE');
+  C.RegisterMethod('constructor Create(const AMenuItem: TMenuItem);', 'CREATE');
 end;
 {$ENDIF}
 
+{$IFDEF FPC}
+procedure SIRegisterTLCLComponent(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TLCLComponent');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TLCLComponent');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTContainedActionLink(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TContainedActionLink');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TBasicActionLink'), 'TContainedActionLink');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
 {$IFNDEF FPC}
+procedure SIRegisterTOrderedList(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TOrderedList');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TObject'), 'TOrderedList');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+procedure SIRegisterTMenuItem(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TMenuItem');
+  if C = nil then
+  begin
+    {$IFNDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenuItem');
+    {$ENDIF}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TLCLComponent'), 'TMenuItem');
+    {$ENDIF}
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('procedure InitiateAction;', 'INITIATEACTION');
+  C.RegisterMethod('procedure Insert(Index: Integer; Item: TMenuItem);', 'INSERT');
+  C.RegisterMethod('procedure Delete(Index: Integer);', 'DELETE');
+  C.RegisterMethod('procedure Clear;', 'CLEAR');
+  C.RegisterMethod('procedure Click;', 'CLICK');
+  {$IFNDEF FPC}
+  C.RegisterMethod('function Find(ACaption: string): TMenuItem; overload;', 'FIND');
+  {$ENDIF}
+  C.RegisterMethod('function IndexOf(Item: TMenuItem): Integer;', 'INDEXOF');
+  C.RegisterMethod('function IsLine: Boolean;', 'ISLINE');
+  C.RegisterMethod('function GetImageList: TCustomImageList; overload;', 'GETIMAGELIST');
+  C.RegisterMethod('function GetParentMenu: TMenu;', 'GETPARENTMENU');
+  {$IFNDEF FPC}
+  C.RegisterMethod('function NewTopLine: Integer;', 'NEWTOPLINE');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterMethod('function NewBottomLine: Integer;', 'NEWBOTTOMLINE');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterMethod('function InsertNewLineBefore(AItem: TMenuItem): Integer;', 'INSERTNEWLINEBEFORE');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterMethod('function InsertNewLineAfter(AItem: TMenuItem): Integer;', 'INSERTNEWLINEAFTER');
+  {$ENDIF}
+  C.RegisterMethod('procedure Add(Item: TMenuItem); overload;', 'ADD');
+  C.RegisterMethod('procedure Add(const AItems: array of TMenuItem); overload;', 'ADD$2');
+  C.RegisterMethod('procedure Remove(Item: TMenuItem);', 'REMOVE');
+  {$IFNDEF FPC}
+  C.RegisterMethod('function RethinkHotkeys: Boolean;', 'RETHINKHOTKEYS');
+  {$ENDIF}
+  C.RegisterMethod('function RethinkLines: Boolean;', 'RETHINKLINES');
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  C.RegisterMethod('procedure GetChildren(Proc: TGetChildProc; Root: TComponent);', 'GETCHILDREN');
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  C.RegisterMethod('function GetEnumerator: TMenuItemEnumerator;', 'GETENUMERATOR');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  C.RegisterMethod('procedure SetParentComponent(Value: TComponent);', 'SETPARENTCOMPONENT');
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 36))}
+  C.RegisterMethod('function HandleAllocated: Boolean;', 'HANDLEALLOCATED');
+  {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterMethod('function Find(const ACaption: string): TMenuItem; overload;', 'FIND$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure GetImageList(out aImages: TCustomImageList; out aImagesWidth: Integer); overload;', 'GETIMAGELIST$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetMergedParentMenu: TMenu;', 'GETMERGEDPARENTMENU');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetIsRightToLeft: Boolean;', 'GETISRIGHTTOLEFT');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function HasIcon: boolean;', 'HASICON');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure IntfDoSelect;', 'INTFDOSELECT');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IndexOfCaption(const ACaption: string): Integer;', 'INDEXOFCAPTION');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure InvalidateMergedItems;', 'INVALIDATEMERGEDITEMS');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function VisibleIndexOf(Item: TMenuItem): Integer;', 'VISIBLEINDEXOF');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddSeparator;', 'ADDSEPARATOR');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure HandleNeeded;', 'HANDLENEEDED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RecreateHandle;', 'RECREATEHANDLE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure UpdateImage(forced: Boolean = false);', 'UPDATEIMAGE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure UpdateImages(forced: Boolean = false);', 'UPDATEIMAGES');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsCheckItem: boolean;', 'ISCHECKITEM');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsInMenuBar: boolean;', 'ISINMENUBAR');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function HasBitmap: boolean;', 'HASBITMAP');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetIconSize(ADC: HDC; DPI: Integer = 0): TPoint;', 'GETICONSIZE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RemoveAllHandlersOfObject(AnObject: TObject);', 'REMOVEALLHANDLERSOFOBJECT');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddHandlerOnDestroy(const OnDestroyEvent: TNotifyEvent; AsFirst: boolean = false);', 'ADDHANDLERONDESTROY');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RemoveHandlerOnDestroy(const OnDestroyEvent: TNotifyEvent);', 'REMOVEHANDLERONDESTROY');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure AddHandler(HandlerType: TMenuItemHandlerType; const AMethod: TMethod; AsFirst: boolean = false);', 'ADDHANDLER');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RemoveHandler(HandlerType: TMenuItemHandlerType; const AMethod: TMethod);', 'REMOVEHANDLER');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function MenuVisibleIndex: integer;', 'MENUVISIBLEINDEX');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure WriteDebugReport(const Prefix: string);', 'WRITEDEBUGREPORT');
+  {$ENDIF}
+  C.RegisterProperty('Command', 'Word', iptR);
+  {$IFNDEF FPC}
+  C.RegisterProperty('Handle', 'HMENU', iptR);
+  {$ENDIF}
+  C.RegisterProperty('Count', 'Integer', iptR);
+  C.RegisterProperty('Items', 'TMenuItem Integer', iptR);
+  C.SetDefaultPropery('Items');
+  C.RegisterProperty('MenuIndex', 'Integer', iptRW);
+  C.RegisterProperty('Parent', 'TMenuItem', iptR);
+  C.RegisterProperty('Action', 'TBasicAction', iptRW);
+  C.RegisterProperty('AutoCheck', 'Boolean', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('AutoHotkeys', 'TMenuItemAutoFlag', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('AutoLineReduction', 'TMenuItemAutoFlag', iptRW);
+  C.RegisterProperty('Bitmap', 'TBitmap', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('Break', 'TMenuBreak', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterProperty('Caption', 'string', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('Checked', 'Boolean', iptRW);
+  C.RegisterProperty('SubMenuImages', 'TCustomImageList', iptRW);
+  C.RegisterProperty('Default', 'Boolean', iptRW);
+  C.RegisterProperty('Enabled', 'Boolean', iptRW);
+  C.RegisterProperty('GroupIndex', 'Byte', iptRW);
+  C.RegisterProperty('HelpContext', 'THelpContext', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('Hint', 'string', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('ImageIndex', 'TImageIndex', iptRW);
+  C.RegisterProperty('RadioItem', 'Boolean', iptRW);
+  C.RegisterProperty('ShortCut', 'TShortCut', iptRW);
+  C.RegisterProperty('Visible', 'Boolean', iptRW);
+  C.RegisterProperty('OnClick', 'TNotifyEvent', iptRW);
+  C.RegisterProperty('OnDrawItem', 'TMenuDrawItemEvent', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('OnAdvancedDrawItem', 'TAdvancedMenuDrawItemEvent', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('OnMeasureItem', 'TMenuMeasureItemEvent', iptRW);
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+  C.RegisterProperty('ImageName', 'TImageName', iptRW);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
+  C.RegisterProperty('MenuHandle', 'TMenuHandle', iptR);
+  {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('Merged', 'TMenuItem', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('MergedWith', 'TMenuItem', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Handle', 'HMenu', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('MergedItems', 'TMergedMenuItems', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Menu', 'TMenu', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('MergedParent', 'TMenuItem', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Caption', 'TTranslateString', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('GlyphShowMode', 'TGlyphShowMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('Hint', 'TTranslateString', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('RightJustify', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShortCutKey2', 'TShortCut', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShowAlwaysCheckable', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('SubMenuImagesWidth', 'Integer', iptRW);
+  {$ENDIF}
+end;
+
+procedure SIRegisterTMenu(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TMenu');
+  if C = nil then
+  begin
+    {$IFNDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenu');
+    {$ENDIF}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TLCLComponent'), 'TMenu');
+    {$ENDIF}
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('function DispatchCommand(ACommand: Word): Boolean;', 'DISPATCHCOMMAND');
+  {$IFNDEF FPC}
+  C.RegisterMethod('function DispatchPopup(AHandle: HMENU): Boolean;', 'DISPATCHPOPUP');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  C.RegisterMethod('function FindItem(Value: Integer; Kind: TFindItemKind): TMenuItem; overload;', 'FINDITEM');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  C.RegisterMethod('function GetHelpContext(Value: Integer; ByCommand: Boolean): THelpContext; overload;', 'GETHELPCONTEXT');
+  {$IFEND}
+  C.RegisterMethod('function IsRightToLeft: Boolean;', 'ISRIGHTTOLEFT');
+  {$IFNDEF FPC}
+  C.RegisterMethod('function IsShortCut(var Message: TWMKey): Boolean; overload;', 'ISSHORTCUT');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterMethod('procedure ParentBiDiModeChanged; overload;', 'PARENTBIDIMODECHANGED');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterMethod('procedure ParentBiDiModeChanged(AControl: TObject); overload;', 'PARENTBIDIMODECHANGED$2');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterMethod('procedure ProcessMenuChar(var Message: TWMMenuChar);', 'PROCESSMENUCHAR');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  C.RegisterMethod('function CreateMenuItem: TMenuItem;', 'CREATEMENUITEM');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  C.RegisterMethod('procedure GetChildren(Proc: TGetChildProc; Root: TComponent);', 'GETCHILDREN');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('function FindItem(Value: NativeUInt; Kind: TFindItemKind): TMenuItem; overload;', 'FINDITEM$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('function GetHelpContext(Value: NativeUInt; ByCommand: Boolean): THelpContext; overload;', 'GETHELPCONTEXT$2');
+  {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure DestroyHandle;', 'DESTROYHANDLE');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function FindItem(AValue: PtrInt; Kind: TFindItemKind): TMenuItem; overload;', 'FINDITEM$3');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function GetHelpContext(AValue: PtrInt; ByCommand: Boolean): THelpContext; overload;', 'GETHELPCONTEXT$3');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsShortcut(var Message: TLMKey): boolean; overload;', 'ISSHORTCUT$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function HandleAllocated: Boolean;', 'HANDLEALLOCATED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function UseRightToLeftAlignment: Boolean;', 'USERIGHTTOLEFTALIGNMENT');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function UseRightToLeftReading: Boolean;', 'USERIGHTTOLEFTREADING');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure HandleNeeded;', 'HANDLENEEDED');
+  {$ENDIF}
+  C.RegisterProperty('Images', 'TCustomImageList', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('AutoHotkeys', 'TMenuAutoFlag', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('AutoLineReduction', 'TMenuAutoFlag', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('BiDiMode', 'TBiDiMode', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('Handle', 'HMENU', iptR);
+  C.RegisterProperty('OwnerDraw', 'Boolean', iptRW);
+  {$IFNDEF FPC}
+  C.RegisterProperty('ParentBiDiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFNDEF FPC}
+  C.RegisterProperty('WindowHandle', 'HWND', iptRW);
+  {$ENDIF}
+  C.RegisterProperty('Items', 'TMenuItem', iptR);
+  {$IFDEF FPC}
+  C.RegisterProperty('Parent', 'TComponent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ShortcutHandled', 'boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('BidiMode', 'TBidiMode', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ParentBidiMode', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('ImagesWidth', 'Integer', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnDrawItem', 'TMenuDrawItemEvent', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('OnMeasureItem', 'TMenuMeasureItemEvent', iptRW);
+  {$ENDIF}
+end;
+
+procedure SIRegisterTActionLink(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TActionLink');
+  if C = nil then
+  begin
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    C := Cl.AddClassN(Cl.FindClass('TBasicActionLink'), 'TActionLink');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    C := Cl.AddClassN(Cl.FindClass('TContainedActionLink'), 'TActionLink');
+    {$IFEND}
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+
+{$IFNDEF FPC}
+procedure SIRegisterTStack(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TStack');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TOrderedList'), 'TStack');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$ENDIF}
+
+procedure SIRegisterTMenuActionLink(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TMenuActionLink');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TActionLink'), 'TMenuActionLink');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsCaptionLinked: Boolean;', 'ISCAPTIONLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsCheckedLinked: Boolean;', 'ISCHECKEDLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsEnabledLinked: Boolean;', 'ISENABLEDLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsHelpContextLinked: Boolean;', 'ISHELPCONTEXTLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsHintLinked: Boolean;', 'ISHINTLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsGroupIndexLinked: Boolean;', 'ISGROUPINDEXLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsImageIndexLinked: Boolean;', 'ISIMAGEINDEXLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsShortCutLinked: Boolean;', 'ISSHORTCUTLINKED');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function IsVisibleLinked: Boolean;', 'ISVISIBLELINKED');
+  {$ENDIF}
+end;
+
 procedure SIRegisterTMainMenu(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -601,15 +984,27 @@ begin
   lStreams := (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('procedure Merge(Menu: TMainMenu);', 'MERGE');
   C.RegisterMethod('procedure Unmerge(Menu: TMainMenu);', 'UNMERGE');
+  {$IFNDEF FPC}
   C.RegisterMethod('procedure PopulateOle2Menu(SharedMenu: HMenu; const Groups: array of Integer; var Widths: array of Longint);', 'POPULATEOLE2MENU');
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterMethod('procedure GetOle2AcceleratorTable(var AccelTable: HAccel; var AccelCount: Integer; const Groups: array of Integer);', 'GETOLE2ACCELERATORTABLE');
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterMethod('procedure SetOle2MenuHandle(Handle: HMENU);', 'SETOLE2MENUHANDLE');
+  {$ENDIF}
+  {$IFNDEF FPC}
   C.RegisterProperty('AutoMerge', 'Boolean', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnChange', 'TMenuChangeEvent', iptRW);
+  {$IFDEF FPC}
+  C.RegisterProperty('Height', 'Integer', iptR);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('WindowHandle', 'HWND', iptRW);
+  {$ENDIF}
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure SIRegisterTPopupMenu(Cl: TPSPascalCompiler);
 var
   C: TPSCompileTimeClass;
@@ -621,30 +1016,101 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TMenu'), 'TPopupMenu');
   end;
   lStreams := (Cl.FindClass('TStream') <> nil);
-  C.RegisterMethod('procedure Popup(X: Integer; Y: Integer);', 'POPUP');
-  {$IF defined(FPC) or ((CompilerVersion >= 30))}
+  {$IFNDEF FPC}
+  C.RegisterMethod('procedure Popup(X: Integer; Y: Integer); overload;', 'POPUP');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterMethod('procedure CloseMenu;', 'CLOSEMENU');
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
   C.RegisterMethod('function HandleAllocated: Boolean;', 'HANDLEALLOCATED');
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure PopUp; overload;', 'POPUP$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure PopUp(X: Integer; Y: Integer); overload;', 'POPUP$3');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure Close;', 'CLOSE');
+  {$ENDIF}
   C.RegisterProperty('PopupComponent', 'TComponent', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('PopupPoint', 'TPoint', iptR);
+  {$ENDIF}
   C.RegisterProperty('Alignment', 'TPopupAlignment', iptRW);
   C.RegisterProperty('AutoPopup', 'Boolean', iptRW);
   C.RegisterProperty('HelpContext', 'THelpContext', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('MenuAnimation', 'TMenuAnimation', iptRW);
+  {$ENDIF}
   C.RegisterProperty('TrackButton', 'TTrackButton', iptRW);
+  {$IFNDEF FPC}
   C.RegisterProperty('OnChange', 'TMenuChangeEvent', iptRW);
+  {$ENDIF}
   C.RegisterProperty('OnPopup', 'TNotifyEvent', iptRW);
   {$IF defined(FPC) or ((CompilerVersion >= 35))}
   C.RegisterProperty('OnClose', 'TNotifyEvent', iptRW);
   {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion >= 36))}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
   C.RegisterProperty('MenuHandle', 'TMenuHandle', iptR);
   {$IFEND}
+  {$IFDEF FPC}
+  C.RegisterProperty('PopupPoint', 'TPoint', iptRW);
+  {$ENDIF}
+end;
+
+{$IFNDEF FPC}
+procedure SIRegisterTMenuItemStack(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TMenuItemStack');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TStack'), 'TMenuItemStack');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+  C.RegisterMethod('procedure ClearItem(AItem: TMenuItem);', 'CLEARITEM');
 end;
 {$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure SIRegisterTBaseImageList(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TBaseImageList');
+  if C = nil then
+  begin
+    C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TBaseImageList');
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
+{$IFEND}
+
+procedure SIRegisterTCustomImageList(Cl: TPSPascalCompiler);
+var
+  C: TPSCompileTimeClass;
+  lStreams: Boolean;
+begin
+  C := Cl.FindClass('TCustomImageList');
+  if C = nil then
+  begin
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    C := Cl.AddClassN(Cl.FindClass('TBaseImageList'), 'TCustomImageList');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TCustomImageList');
+    {$IFEND}
+    {$IFDEF FPC}
+    C := Cl.AddClassN(Cl.FindClass('TLCLComponent'), 'TCustomImageList');
+    {$ENDIF}
+  end;
+  lStreams := (Cl.FindClass('TStream') <> nil);
+end;
 
 procedure SIRegister_Menus(Cl: TPSPascalCompiler);
 begin
@@ -657,12 +1123,6 @@ begin
   SIRegister_Graphics(Cl);
   { the classes first: the types and the members name them }
   {$IFNDEF FPC}
-  if Cl.FindClass('TMenuItem') = nil then Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenuItem');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  if Cl.FindClass('TMenu') = nil then Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenu');
-  {$ENDIF}
-  {$IFNDEF FPC}
   if Cl.FindClass('TPopupList') = nil then Cl.AddClassN(Cl.FindClass('TList'), 'TPopupList');
   {$ENDIF}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -674,19 +1134,55 @@ begin
   {$IFDEF FPC}
   if Cl.FindClass('TMenuItems') = nil then Cl.AddClassN(Cl.FindClass('TList'), 'TMenuItems');
   {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TLCLComponent') = nil then Cl.AddClassN(Cl.FindClass('TComponent'), 'TLCLComponent');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TContainedActionLink') = nil then Cl.AddClassN(Cl.FindClass('TBasicActionLink'), 'TContainedActionLink');
+  {$IFEND}
   {$IFNDEF FPC}
-  if Cl.FindClass('TMainMenu') = nil then Cl.AddClassN(Cl.FindClass('TMenu'), 'TMainMenu');
+  if Cl.FindClass('TOrderedList') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TOrderedList');
   {$ENDIF}
   {$IFNDEF FPC}
+  if Cl.FindClass('TMenuItem') = nil then Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenuItem');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TMenuItem') = nil then Cl.AddClassN(Cl.FindClass('TLCLComponent'), 'TMenuItem');
+  {$ENDIF}
+  {$IFNDEF FPC}
+  if Cl.FindClass('TMenu') = nil then Cl.AddClassN(Cl.FindClass('TComponent'), 'TMenu');
+  {$ENDIF}
+  {$IFDEF FPC}
+  if Cl.FindClass('TMenu') = nil then Cl.AddClassN(Cl.FindClass('TLCLComponent'), 'TMenu');
+  {$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  if Cl.FindClass('TActionLink') = nil then Cl.AddClassN(Cl.FindClass('TBasicActionLink'), 'TActionLink');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TActionLink') = nil then Cl.AddClassN(Cl.FindClass('TContainedActionLink'), 'TActionLink');
+  {$IFEND}
+  {$IFNDEF FPC}
+  if Cl.FindClass('TStack') = nil then Cl.AddClassN(Cl.FindClass('TOrderedList'), 'TStack');
+  {$ENDIF}
+  if Cl.FindClass('TMenuActionLink') = nil then Cl.AddClassN(Cl.FindClass('TActionLink'), 'TMenuActionLink');
+  if Cl.FindClass('TMainMenu') = nil then Cl.AddClassN(Cl.FindClass('TMenu'), 'TMainMenu');
   if Cl.FindClass('TPopupMenu') = nil then Cl.AddClassN(Cl.FindClass('TMenu'), 'TPopupMenu');
+  {$IFNDEF FPC}
+  if Cl.FindClass('TMenuItemStack') = nil then Cl.AddClassN(Cl.FindClass('TStack'), 'TMenuItemStack');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TBaseImageList') = nil then Cl.AddClassN(Cl.FindClass('TComponent'), 'TBaseImageList');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if Cl.FindClass('TCustomImageList') = nil then Cl.AddClassN(Cl.FindClass('TBaseImageList'), 'TCustomImageList');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if Cl.FindClass('TCustomImageList') = nil then Cl.AddClassN(Cl.FindClass('TComponent'), 'TCustomImageList');
+  {$IFEND}
+  {$IFDEF FPC}
+  if Cl.FindClass('TCustomImageList') = nil then Cl.AddClassN(Cl.FindClass('TLCLComponent'), 'TCustomImageList');
   {$ENDIF}
   SIRegister_Menus_TypesAndConsts(Cl);
-  {$IFNDEF FPC}
-  SIRegisterTMenuItem(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
-  SIRegisterTMenu(Cl);
-  {$ENDIF}
   {$IFNDEF FPC}
   SIRegisterTPopupList(Cl);
   {$ENDIF}
@@ -699,12 +1195,31 @@ begin
   {$IFDEF FPC}
   SIRegisterTMenuItems(Cl);
   {$ENDIF}
+  {$IFDEF FPC}
+  SIRegisterTLCLComponent(Cl);
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTContainedActionLink(Cl);
+  {$IFEND}
   {$IFNDEF FPC}
+  SIRegisterTOrderedList(Cl);
+  {$ENDIF}
+  SIRegisterTMenuItem(Cl);
+  SIRegisterTMenu(Cl);
+  SIRegisterTActionLink(Cl);
+  {$IFNDEF FPC}
+  SIRegisterTStack(Cl);
+  {$ENDIF}
+  SIRegisterTMenuActionLink(Cl);
   SIRegisterTMainMenu(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   SIRegisterTPopupMenu(Cl);
+  {$IFNDEF FPC}
+  SIRegisterTMenuItemStack(Cl);
   {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  SIRegisterTBaseImageList(Cl);
+  {$IFEND}
+  SIRegisterTCustomImageList(Cl);
   { the routines: they name the classes }
   Routines1(Cl);
 end;

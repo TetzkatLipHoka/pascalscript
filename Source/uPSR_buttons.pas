@@ -9,21 +9,27 @@ interface
 uses
   uPSRuntime, uPSUtils;
 
+procedure RIRegisterTSpeedButtonActionLink(Cl: TPSRuntimeClassImporter);
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure RIRegisterTBitBtnActionLink(Cl: TPSRuntimeClassImporter);
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTBitBtnStyleHook(Cl: TPSRuntimeClassImporter);
+{$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure RIRegisterTBaseNavigator(Cl: TPSRuntimeClassImporter);
 {$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+{$IF defined(FPC) or ((CompilerVersion >= 34))}
 procedure RIRegisterTCustomSpeedButton(Cl: TPSRuntimeClassImporter);
 {$IFEND}
 {$IFDEF FPC}
 procedure RIRegisterTButtonGlyph(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure RIRegisterTCustomBitBtn(Cl: TPSRuntimeClassImporter);
+{$ENDIF}
 procedure RIRegisterTSpeedButton(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
-{$IFNDEF FPC}
 procedure RIRegisterTBitBtn(Cl: TPSRuntimeClassImporter);
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure RIRegisterTNavButton(Cl: TPSRuntimeClassImporter);
 {$IFEND}
@@ -83,6 +89,33 @@ begin
 end;
 
 type
+  TSpeedButtonActionLink_PS = class(TSpeedButtonActionLink)
+  public
+    {$IFDEF FPC}
+    function PS_IsCheckedLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsGroupIndexLinked_1: Boolean;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_IsImageIndexLinked_1: Boolean;
+    {$ENDIF}
+  end;
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  TBitBtnActionLink_PS = class(TBitBtnActionLink)
+  public
+  end;
+
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  TBitBtnStyleHook_PS = class(TBitBtnStyleHook)
+  public
+  end;
+
+{$IFEND}
+
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   TBaseNavigator_PS = class(TBaseNavigator)
   public
@@ -132,10 +165,139 @@ type
 
 {$IFEND}
 
-{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+{$IF defined(FPC) or ((CompilerVersion >= 34))}
   TCustomSpeedButton_PS = class(TCustomSpeedButton)
   public
     procedure PS_Click_1;
+    {$IFDEF FPC}
+    function PS_FindDownButton_1: TCustomSpeedButton;
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LoadGlyphFromResourceName_1(PSA1: TLCLHandle; const PSA2: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_LoadGlyphFromLazarusResource_1(const PSA1: string);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Alignment_R(var T: TAlignment);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Alignment_W(const T: TAlignment);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AllowAllUp_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_AllowAllUp_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DisabledImageIndex_R(var T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DisabledImageIndex_W(const T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Down_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Down_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Flat_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Flat_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Glyph_R(var T: TBitmap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Glyph_W(const T: TBitmap);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GroupIndex_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_GroupIndex_W(const T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_HotImageIndex_R(var T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_HotImageIndex_W(const T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Images_R(var T: TCustomImageList);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Images_W(const T: TCustomImageList);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ImageIndex_R(var T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ImageIndex_W(const T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ImageWidth_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ImageWidth_W(const T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Layout_R(var T: TButtonLayout);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Layout_W(const T: TButtonLayout);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Margin_R(var T: integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Margin_W(const T: integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_NumGlyphs_R(var T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_NumGlyphs_W(const T: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PressedImageIndex_R(var T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_PressedImageIndex_W(const T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SelectedImageIndex_R(var T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_SelectedImageIndex_W(const T: TImageIndex);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowAccelChar_R(var T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowAccelChar_W(const T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowCaption_R(var T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ShowCaption_W(const T: boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Spacing_R(var T: integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Spacing_W(const T: integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Transparent_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_Transparent_W(const T: Boolean);
+    {$ENDIF}
   end;
 
 {$IFEND}
@@ -149,8 +311,12 @@ type
     {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
     function PS__Release_1: LongInt;
     {$IFEND}
+    procedure PS_CacheSetImageList_1(PSA1: TCustomImageList);
     procedure PS_CacheSetImageIndex_1(PSA1: Integer; PSA2: Integer);
     constructor PS_Create_1;
+    procedure PS_GetImageIndexAndEffect_1(PSA1: TButtonState; PSA2: Integer; const PSA3: Double; out PSA4: TScaledImageListResolution; out PSA5: Integer; out PSA6: TGraphicsDrawEffect);
+    function PS_Draw_1(PSA1: TCanvas; const PSA2: Classes.TRect; const PSA3: Classes.TPoint; PSA4: TButtonState; PSA5: Boolean; PSA6: Longint): Classes.TRect;
+    function PS_Draw_2(PSA1: TCanvas; const PSA2: Classes.TRect; const PSA3: Classes.TPoint; PSA4: TButtonState; PSA5: Boolean; PSA6: Longint; PSA7: Longint; const PSA8: Double): Classes.TRect;
     procedure PS_Refresh_1;
     {$IF not defined(FPC) or (defined(LINUX))}
     function PS__AddRef_2: LongInt;
@@ -164,8 +330,11 @@ type
     procedure PS_IsDesigning_W(const T: Boolean);
     procedure PS_NumGlyphs_R(var T: TNumGlyphs);
     procedure PS_NumGlyphs_W(const T: TNumGlyphs);
+    procedure PS_Images_R(var T: TCustomImageList);
     procedure PS_LCLGlyphName_R(var T: string);
     procedure PS_LCLGlyphName_W(const T: string);
+    procedure PS_ExternalImages_R(var T: TCustomImageList);
+    procedure PS_ExternalImages_W(const T: TCustomImageList);
     procedure PS_ExternalImageWidth_R(var T: Integer);
     procedure PS_ExternalImageWidth_W(const T: Integer);
     procedure PS_ExternalImageIndex_R(var T: Integer);
@@ -188,46 +357,144 @@ type
 
 {$ENDIF}
 
-{$IFNDEF FPC}
-  TSpeedButton_PS = class(TSpeedButton)
+{$IFDEF FPC}
+  TCustomBitBtn_PS = class(TCustomBitBtn)
   public
-    {$IF defined(FPC) or ((CompilerVersion < 34))}
-    procedure PS_Click_1;
-    {$IFEND}
-    procedure PS_AllowAllUp_R(var T: Boolean);
-    procedure PS_AllowAllUp_W(const T: Boolean);
-    procedure PS_GroupIndex_R(var T: Integer);
-    procedure PS_GroupIndex_W(const T: Integer);
-    procedure PS_Down_R(var T: Boolean);
-    procedure PS_Down_W(const T: Boolean);
-    procedure PS_Caption_R(var T: TCaption);
-    procedure PS_Caption_W(const T: TCaption);
-    procedure PS_Flat_R(var T: Boolean);
-    procedure PS_Flat_W(const T: Boolean);
-    procedure PS_Font_R(var T: TFont);
-    procedure PS_Font_W(const T: TFont);
-    procedure PS_Glyph_R(var T: Graphics.TBitmap);
-    procedure PS_Glyph_W(const T: Graphics.TBitmap);
+    procedure PS_LoadGlyphFromResourceName_1(PSA1: TLCLHandle; const PSA2: string);
+    procedure PS_LoadGlyphFromLazarusResource_1(const PSA1: string);
+    procedure PS_LoadGlyphFromStock_1(PSA1: Integer);
+    function PS_CanShowGlyph_1(const PSA1: Boolean): Boolean;
+    procedure PS_DefaultCaption_R(var T: Boolean);
+    procedure PS_DefaultCaption_W(const T: Boolean);
+    procedure PS_DisabledImageIndex_R(var T: TImageIndex);
+    procedure PS_DisabledImageIndex_W(const T: TImageIndex);
+    procedure PS_Glyph_R(var T: TBitmap);
+    procedure PS_Glyph_W(const T: TBitmap);
+    procedure PS_NumGlyphs_R(var T: Integer);
+    procedure PS_NumGlyphs_W(const T: Integer);
+    procedure PS_HotImageIndex_R(var T: TImageIndex);
+    procedure PS_HotImageIndex_W(const T: TImageIndex);
+    procedure PS_Images_R(var T: TCustomImageList);
+    procedure PS_Images_W(const T: TCustomImageList);
+    procedure PS_ImageIndex_R(var T: TImageIndex);
+    procedure PS_ImageIndex_W(const T: TImageIndex);
+    procedure PS_ImageWidth_R(var T: Integer);
+    procedure PS_ImageWidth_W(const T: Integer);
+    procedure PS_Kind_R(var T: TBitBtnKind);
+    procedure PS_Kind_W(const T: TBitBtnKind);
     procedure PS_Layout_R(var T: TButtonLayout);
     procedure PS_Layout_W(const T: TButtonLayout);
+    procedure PS_Margin_R(var T: integer);
+    procedure PS_Margin_W(const T: integer);
+    procedure PS_PressedImageIndex_R(var T: TImageIndex);
+    procedure PS_PressedImageIndex_W(const T: TImageIndex);
+    procedure PS_Spacing_R(var T: Integer);
+    procedure PS_Spacing_W(const T: Integer);
+    procedure PS_GlyphShowMode_R(var T: TGlyphShowMode);
+    procedure PS_GlyphShowMode_W(const T: TGlyphShowMode);
+  end;
+
+{$ENDIF}
+
+  TSpeedButton_PS = class(TSpeedButton)
+  public
+    {$IF (not defined(FPC) and ((CompilerVersion < 34)))}
+    procedure PS_Click_1;
+    {$IFEND}
+    {$IFNDEF FPC}
+    procedure PS_AllowAllUp_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_AllowAllUp_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_GroupIndex_R(var T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_GroupIndex_W(const T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Down_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Down_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Caption_R(var T: TCaption);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Caption_W(const T: TCaption);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Flat_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Flat_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Font_R(var T: TFont);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Font_W(const T: TFont);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Glyph_R(var T: Graphics.TBitmap);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Glyph_W(const T: Graphics.TBitmap);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Layout_R(var T: TButtonLayout);
+    {$ENDIF}
+    {$IFNDEF FPC}
+    procedure PS_Layout_W(const T: TButtonLayout);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Margin_R(var T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Margin_W(const T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_NumGlyphs_R(var T: TNumGlyphs);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_NumGlyphs_W(const T: TNumGlyphs);
+    {$ENDIF}
     procedure PS_ParentFont_R(var T: Boolean);
     procedure PS_ParentFont_W(const T: Boolean);
     procedure PS_ParentShowHint_R(var T: Boolean);
     procedure PS_ParentShowHint_W(const T: Boolean);
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_ParentBiDiMode_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_R(var T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_PopupMenu_W(const T: TPopupMenu);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Spacing_R(var T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Spacing_W(const T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Transparent_R(var T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Transparent_W(const T: Boolean);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_OnClick_W(const T: TNotifyEvent);
+    {$ENDIF}
     procedure PS_OnDblClick_R(var T: TNotifyEvent);
     procedure PS_OnDblClick_W(const T: TNotifyEvent);
     procedure PS_OnMouseDown_R(var T: TMouseEvent);
@@ -236,10 +503,10 @@ type
     procedure PS_OnMouseMove_W(const T: TMouseMoveEvent);
     procedure PS_OnMouseUp_R(var T: TMouseEvent);
     procedure PS_OnMouseUp_W(const T: TMouseEvent);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_R(var T: TMouseActivateEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_W(const T: TMouseActivateEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -254,91 +521,206 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnMouseLeave_W(const T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_DisabledImageIndex_R(var T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_DisabledImageIndex_R(var T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_DisabledImageIndex_W(const T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_DisabledImageIndex_W(const T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_DisabledImageName_R(var T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_DisabledImageName_W(const T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_ImageIndex_R(var T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_ImageIndex_R(var T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_ImageIndex_W(const T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_ImageIndex_W(const T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_ImageName_R(var T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_ImageName_W(const T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_HotImageIndex_R(var T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_Images_R(var T: TCustomImageList);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_HotImageIndex_W(const T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_Images_W(const T: TCustomImageList);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_HotImageIndex_R(var T: ImgList.TImageIndex);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_HotImageIndex_W(const T: ImgList.TImageIndex);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_HotImageName_R(var T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_HotImageName_W(const T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_PressedImageIndex_R(var T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_PressedImageIndex_R(var T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_PressedImageIndex_W(const T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_PressedImageIndex_W(const T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_PressedImageName_R(var T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_PressedImageName_W(const T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_SelectedImageIndex_R(var T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_SelectedImageIndex_R(var T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
-    procedure PS_SelectedImageIndex_W(const T: UITypes.TImageIndex);
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_SelectedImageIndex_W(const T: ImgList.TImageIndex);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_SelectedImageName_R(var T: TImageName);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     procedure PS_SelectedImageName_W(const T: TImageName);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_R(var T: TBiDiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_W(const T: TBiDiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragCursor_R(var T: TCursor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragCursor_W(const T: TCursor);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragKind_R(var T: TDragKind);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragKind_W(const T: TDragKind);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragMode_R(var T: TDragMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_DragMode_W(const T: TDragMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBidiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBidiMode_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnContextPopup_R(var T: TContextPopupEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnContextPopup_W(const T: TContextPopupEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDragDrop_R(var T: TDragDropEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDragDrop_W(const T: TDragDropEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDragOver_R(var T: TDragOverEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnDragOver_W(const T: TDragOverEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnEndDrag_R(var T: TEndDragEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnEndDrag_W(const T: TEndDragEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheel_R(var T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheel_W(const T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelDown_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelDown_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelUp_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelUp_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnPaint_R(var T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnPaint_W(const T: TNotifyEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnStartDrag_R(var T: TStartDragEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnStartDrag_W(const T: TStartDragEvent);
+    {$ENDIF}
   end;
 
-{$ENDIF}
-
-{$IFNDEF FPC}
   TBitBtn_PS = class(TBitBtn)
   public
+    {$IFNDEF FPC}
     procedure PS_Glyph_R(var T: Graphics.TBitmap);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Glyph_W(const T: Graphics.TBitmap);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Kind_R(var T: TBitBtnKind);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Kind_W(const T: TBitBtnKind);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Layout_R(var T: TButtonLayout);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Layout_W(const T: TButtonLayout);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Margin_R(var T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Margin_W(const T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_NumGlyphs_R(var T: TNumGlyphs);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_NumGlyphs_W(const T: TNumGlyphs);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Style_R(var T: TButtonStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Style_W(const T: TButtonStyle);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Spacing_R(var T: Integer);
+    {$ENDIF}
+    {$IFNDEF FPC}
     procedure PS_Spacing_W(const T: Integer);
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Caption_R(var T: TCaption);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Caption_W(const T: TCaption);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -359,16 +741,16 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_DragMode_W(const T: Controls.TDragMode);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Font_R(var T: TFont);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_Font_W(const T: TFont);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ParentBiDiMode_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_ParentBiDiMode_W(const T: Boolean);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -383,22 +765,22 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_ParentShowHint_W(const T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_PopupMenu_R(var T: TPopupMenu);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_PopupMenu_W(const T: TPopupMenu);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_WordWrap_R(var T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_WordWrap_W(const T: Boolean);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnClick_R(var T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnClick_W(const T: TNotifyEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -419,10 +801,10 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnDragOver_W(const T: TDragOverEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnEndDock_R(var T: TEndDragEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnEndDock_W(const T: TEndDragEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -431,40 +813,40 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnEndDrag_W(const T: TEndDragEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnEnter_R(var T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnEnter_W(const T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnExit_R(var T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnExit_W(const T: TNotifyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnKeyDown_R(var T: TKeyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnKeyDown_W(const T: TKeyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnKeyPress_R(var T: TKeyPressEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnKeyPress_W(const T: TKeyPressEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnKeyUp_R(var T: TKeyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnKeyUp_W(const T: TKeyEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_R(var T: TMouseActivateEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnMouseActivate_W(const T: TMouseActivateEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -497,10 +879,10 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnMouseUp_W(const T: TMouseEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnStartDock_R(var T: TStartDockEvent);
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     procedure PS_OnStartDock_W(const T: TStartDockEvent);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -509,9 +891,37 @@ type
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     procedure PS_OnStartDrag_W(const T: TStartDragEvent);
     {$IFEND}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_R(var T: TBiDiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_BidiMode_W(const T: TBiDiMode);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBidiMode_R(var T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ParentBidiMode_W(const T: Boolean);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheel_R(var T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheel_W(const T: TMouseWheelEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelDown_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelDown_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelUp_R(var T: TMouseWheelUpDownEvent);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_OnMouseWheelUp_W(const T: TMouseWheelUpDownEvent);
+    {$ENDIF}
   end;
-
-{$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   TNavButton_PS = class(TNavButton)
@@ -530,6 +940,33 @@ type
     procedure PS_ThemePressed_W(const T: TThemedDataNavButtons);
   end;
 
+{$IFEND}
+
+{$IFDEF FPC}
+function TSpeedButtonActionLink_PS.PS_IsCheckedLinked_1: Boolean;
+begin
+  Result := IsCheckedLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TSpeedButtonActionLink_PS.PS_IsGroupIndexLinked_1: Boolean;
+begin
+  Result := IsGroupIndexLinked;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TSpeedButtonActionLink_PS.PS_IsImageIndexLinked_1: Boolean;
+begin
+  Result := IsImageIndexLinked;
+end;
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
@@ -745,11 +1182,312 @@ end;
 
 {$IFEND}
 
-{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+{$IF defined(FPC) or ((CompilerVersion >= 34))}
 procedure TCustomSpeedButton_PS.PS_Click_1;
 begin
   Click;
 end;
+
+{$IFDEF FPC}
+function TCustomSpeedButton_PS.PS_FindDownButton_1: TCustomSpeedButton;
+begin
+  Result := FindDownButton;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_LoadGlyphFromResourceName_1(PSA1: TLCLHandle; const PSA2: string);
+begin
+  LoadGlyphFromResourceName(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_LoadGlyphFromLazarusResource_1(const PSA1: string);
+begin
+  LoadGlyphFromLazarusResource(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Alignment_R(var T: TAlignment);
+begin
+  T := Alignment;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Alignment_W(const T: TAlignment);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Alignment := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_AllowAllUp_R(var T: Boolean);
+begin
+  T := AllowAllUp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_AllowAllUp_W(const T: Boolean);
+begin
+  AllowAllUp := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_DisabledImageIndex_R(var T: TImageIndex);
+begin
+  T := DisabledImageIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_DisabledImageIndex_W(const T: TImageIndex);
+begin
+  DisabledImageIndex := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Down_R(var T: Boolean);
+begin
+  T := Down;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Down_W(const T: Boolean);
+begin
+  Down := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Flat_R(var T: Boolean);
+begin
+  T := Flat;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Flat_W(const T: Boolean);
+begin
+  Flat := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Glyph_R(var T: TBitmap);
+begin
+  T := Glyph;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Glyph_W(const T: TBitmap);
+begin
+  Glyph := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_GroupIndex_R(var T: Integer);
+begin
+  T := GroupIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_GroupIndex_W(const T: Integer);
+begin
+  GroupIndex := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_HotImageIndex_R(var T: TImageIndex);
+begin
+  T := HotImageIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_HotImageIndex_W(const T: TImageIndex);
+begin
+  HotImageIndex := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Images_R(var T: TCustomImageList);
+begin
+  T := Images;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Images_W(const T: TCustomImageList);
+begin
+  Images := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ImageIndex_R(var T: TImageIndex);
+begin
+  T := ImageIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ImageIndex_W(const T: TImageIndex);
+begin
+  ImageIndex := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ImageWidth_R(var T: Integer);
+begin
+  T := ImageWidth;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ImageWidth_W(const T: Integer);
+begin
+  ImageWidth := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Layout_R(var T: TButtonLayout);
+begin
+  T := Layout;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Layout_W(const T: TButtonLayout);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Layout := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Margin_R(var T: integer);
+begin
+  T := Margin;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Margin_W(const T: integer);
+begin
+  Margin := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_NumGlyphs_R(var T: Integer);
+begin
+  T := NumGlyphs;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_NumGlyphs_W(const T: Integer);
+begin
+  NumGlyphs := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_PressedImageIndex_R(var T: TImageIndex);
+begin
+  T := PressedImageIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_PressedImageIndex_W(const T: TImageIndex);
+begin
+  PressedImageIndex := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_SelectedImageIndex_R(var T: TImageIndex);
+begin
+  T := SelectedImageIndex;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_SelectedImageIndex_W(const T: TImageIndex);
+begin
+  SelectedImageIndex := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ShowAccelChar_R(var T: boolean);
+begin
+  T := ShowAccelChar;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ShowAccelChar_W(const T: boolean);
+begin
+  ShowAccelChar := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ShowCaption_R(var T: boolean);
+begin
+  T := ShowCaption;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_ShowCaption_W(const T: boolean);
+begin
+  ShowCaption := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Spacing_R(var T: integer);
+begin
+  T := Spacing;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Spacing_W(const T: integer);
+begin
+  Spacing := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Transparent_R(var T: Boolean);
+begin
+  T := Transparent;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TCustomSpeedButton_PS.PS_Transparent_W(const T: Boolean);
+begin
+  Transparent := T;
+end;
+{$ENDIF}
 
 {$IFEND}
 
@@ -768,6 +1506,11 @@ begin
 end;
 {$IFEND}
 
+procedure TButtonGlyph_PS.PS_CacheSetImageList_1(PSA1: TCustomImageList);
+begin
+  CacheSetImageList(PSA1);
+end;
+
 procedure TButtonGlyph_PS.PS_CacheSetImageIndex_1(PSA1: Integer; PSA2: Integer);
 begin
   CacheSetImageIndex(PSA1, PSA2);
@@ -776,6 +1519,21 @@ end;
 constructor TButtonGlyph_PS.PS_Create_1;
 begin
   Create;
+end;
+
+procedure TButtonGlyph_PS.PS_GetImageIndexAndEffect_1(PSA1: TButtonState; PSA2: Integer; const PSA3: Double; out PSA4: TScaledImageListResolution; out PSA5: Integer; out PSA6: TGraphicsDrawEffect);
+begin
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); GetImageIndexAndEffect(PSA1, PSA2, PSA3, PSA4, PSA5, PSA6);
+end;
+
+function TButtonGlyph_PS.PS_Draw_1(PSA1: TCanvas; const PSA2: Classes.TRect; const PSA3: Classes.TPoint; PSA4: TButtonState; PSA5: Boolean; PSA6: Longint): Classes.TRect;
+begin
+  PS_CheckRange(PS_Ord(@PSA4, SizeOf(PSA4)), Ord(Low(PSA4)), Ord(High(PSA4))); Result := Draw(PSA1, PSA2, PSA3, PSA4, PSA5, PSA6);
+end;
+
+function TButtonGlyph_PS.PS_Draw_2(PSA1: TCanvas; const PSA2: Classes.TRect; const PSA3: Classes.TPoint; PSA4: TButtonState; PSA5: Boolean; PSA6: Longint; PSA7: Longint; const PSA8: Double): Classes.TRect;
+begin
+  PS_CheckRange(PS_Ord(@PSA4, SizeOf(PSA4)), Ord(Low(PSA4)), Ord(High(PSA4))); Result := Draw(PSA1, PSA2, PSA3, PSA4, PSA5, PSA6, PSA7, PSA8);
 end;
 
 procedure TButtonGlyph_PS.PS_Refresh_1;
@@ -827,6 +1585,11 @@ begin
   NumGlyphs := T;
 end;
 
+procedure TButtonGlyph_PS.PS_Images_R(var T: TCustomImageList);
+begin
+  T := Images;
+end;
+
 procedure TButtonGlyph_PS.PS_LCLGlyphName_R(var T: string);
 begin
   T := LCLGlyphName;
@@ -835,6 +1598,16 @@ end;
 procedure TButtonGlyph_PS.PS_LCLGlyphName_W(const T: string);
 begin
   LCLGlyphName := T;
+end;
+
+procedure TButtonGlyph_PS.PS_ExternalImages_R(var T: TCustomImageList);
+begin
+  T := ExternalImages;
+end;
+
+procedure TButtonGlyph_PS.PS_ExternalImages_W(const T: TCustomImageList);
+begin
+  ExternalImages := T;
 end;
 
 procedure TButtonGlyph_PS.PS_ExternalImageWidth_R(var T: Integer);
@@ -929,113 +1702,315 @@ end;
 
 {$ENDIF}
 
-{$IFNDEF FPC}
-{$IF defined(FPC) or ((CompilerVersion < 34))}
+{$IFDEF FPC}
+procedure TCustomBitBtn_PS.PS_LoadGlyphFromResourceName_1(PSA1: TLCLHandle; const PSA2: string);
+begin
+  LoadGlyphFromResourceName(PSA1, PSA2);
+end;
+
+procedure TCustomBitBtn_PS.PS_LoadGlyphFromLazarusResource_1(const PSA1: string);
+begin
+  LoadGlyphFromLazarusResource(PSA1);
+end;
+
+procedure TCustomBitBtn_PS.PS_LoadGlyphFromStock_1(PSA1: Integer);
+begin
+  LoadGlyphFromStock(PSA1);
+end;
+
+function TCustomBitBtn_PS.PS_CanShowGlyph_1(const PSA1: Boolean): Boolean;
+begin
+  Result := CanShowGlyph(PSA1);
+end;
+
+procedure TCustomBitBtn_PS.PS_DefaultCaption_R(var T: Boolean);
+begin
+  T := DefaultCaption;
+end;
+
+procedure TCustomBitBtn_PS.PS_DefaultCaption_W(const T: Boolean);
+begin
+  DefaultCaption := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_DisabledImageIndex_R(var T: TImageIndex);
+begin
+  T := DisabledImageIndex;
+end;
+
+procedure TCustomBitBtn_PS.PS_DisabledImageIndex_W(const T: TImageIndex);
+begin
+  DisabledImageIndex := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_Glyph_R(var T: TBitmap);
+begin
+  T := Glyph;
+end;
+
+procedure TCustomBitBtn_PS.PS_Glyph_W(const T: TBitmap);
+begin
+  Glyph := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_NumGlyphs_R(var T: Integer);
+begin
+  T := NumGlyphs;
+end;
+
+procedure TCustomBitBtn_PS.PS_NumGlyphs_W(const T: Integer);
+begin
+  NumGlyphs := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_HotImageIndex_R(var T: TImageIndex);
+begin
+  T := HotImageIndex;
+end;
+
+procedure TCustomBitBtn_PS.PS_HotImageIndex_W(const T: TImageIndex);
+begin
+  HotImageIndex := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_Images_R(var T: TCustomImageList);
+begin
+  T := Images;
+end;
+
+procedure TCustomBitBtn_PS.PS_Images_W(const T: TCustomImageList);
+begin
+  Images := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_ImageIndex_R(var T: TImageIndex);
+begin
+  T := ImageIndex;
+end;
+
+procedure TCustomBitBtn_PS.PS_ImageIndex_W(const T: TImageIndex);
+begin
+  ImageIndex := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_ImageWidth_R(var T: Integer);
+begin
+  T := ImageWidth;
+end;
+
+procedure TCustomBitBtn_PS.PS_ImageWidth_W(const T: Integer);
+begin
+  ImageWidth := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_Kind_R(var T: TBitBtnKind);
+begin
+  T := Kind;
+end;
+
+procedure TCustomBitBtn_PS.PS_Kind_W(const T: TBitBtnKind);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Kind := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_Layout_R(var T: TButtonLayout);
+begin
+  T := Layout;
+end;
+
+procedure TCustomBitBtn_PS.PS_Layout_W(const T: TButtonLayout);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Layout := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_Margin_R(var T: integer);
+begin
+  T := Margin;
+end;
+
+procedure TCustomBitBtn_PS.PS_Margin_W(const T: integer);
+begin
+  Margin := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_PressedImageIndex_R(var T: TImageIndex);
+begin
+  T := PressedImageIndex;
+end;
+
+procedure TCustomBitBtn_PS.PS_PressedImageIndex_W(const T: TImageIndex);
+begin
+  PressedImageIndex := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_Spacing_R(var T: Integer);
+begin
+  T := Spacing;
+end;
+
+procedure TCustomBitBtn_PS.PS_Spacing_W(const T: Integer);
+begin
+  Spacing := T;
+end;
+
+procedure TCustomBitBtn_PS.PS_GlyphShowMode_R(var T: TGlyphShowMode);
+begin
+  T := GlyphShowMode;
+end;
+
+procedure TCustomBitBtn_PS.PS_GlyphShowMode_W(const T: TGlyphShowMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); GlyphShowMode := T;
+end;
+
+{$ENDIF}
+
+{$IF (not defined(FPC) and ((CompilerVersion < 34)))}
 procedure TSpeedButton_PS.PS_Click_1;
 begin
   Click;
 end;
 {$IFEND}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_AllowAllUp_R(var T: Boolean);
 begin
   T := AllowAllUp;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_AllowAllUp_W(const T: Boolean);
 begin
   AllowAllUp := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_GroupIndex_R(var T: Integer);
 begin
   T := GroupIndex;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_GroupIndex_W(const T: Integer);
 begin
   GroupIndex := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Down_R(var T: Boolean);
 begin
   T := Down;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Down_W(const T: Boolean);
 begin
   Down := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Caption_R(var T: TCaption);
 begin
   T := Caption;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Caption_W(const T: TCaption);
 begin
   Caption := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Flat_R(var T: Boolean);
 begin
   T := Flat;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Flat_W(const T: Boolean);
 begin
   Flat := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Font_R(var T: TFont);
 begin
   T := Font;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Font_W(const T: TFont);
 begin
   Font := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Glyph_R(var T: Graphics.TBitmap);
 begin
   T := Glyph;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Glyph_W(const T: Graphics.TBitmap);
 begin
   Glyph := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Layout_R(var T: TButtonLayout);
 begin
   T := Layout;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Layout_W(const T: TButtonLayout);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Layout := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Margin_R(var T: Integer);
 begin
   T := Margin;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Margin_W(const T: Integer);
 begin
   Margin := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_NumGlyphs_R(var T: TNumGlyphs);
 begin
   T := NumGlyphs;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_NumGlyphs_W(const T: TNumGlyphs);
 begin
   NumGlyphs := T;
 end;
+{$ENDIF}
 
 procedure TSpeedButton_PS.PS_ParentFont_R(var T: Boolean);
 begin
@@ -1057,55 +2032,75 @@ begin
   ParentShowHint := T;
 end;
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_ParentBiDiMode_R(var T: Boolean);
 begin
   T := ParentBiDiMode;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_ParentBiDiMode_W(const T: Boolean);
 begin
   ParentBiDiMode := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_PopupMenu_R(var T: TPopupMenu);
 begin
   T := PopupMenu;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_PopupMenu_W(const T: TPopupMenu);
 begin
   PopupMenu := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Spacing_R(var T: Integer);
 begin
   T := Spacing;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Spacing_W(const T: Integer);
 begin
   Spacing := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Transparent_R(var T: Boolean);
 begin
   T := Transparent;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_Transparent_W(const T: Boolean);
 begin
   Transparent := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_OnClick_R(var T: TNotifyEvent);
 begin
   T := OnClick;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TSpeedButton_PS.PS_OnClick_W(const T: TNotifyEvent);
 begin
   OnClick := T;
 end;
+{$ENDIF}
 
 procedure TSpeedButton_PS.PS_OnDblClick_R(var T: TNotifyEvent);
 begin
@@ -1147,14 +2142,14 @@ begin
   OnMouseUp := T;
 end;
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TSpeedButton_PS.PS_OnMouseActivate_R(var T: TMouseActivateEvent);
 begin
   T := OnMouseActivate;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TSpeedButton_PS.PS_OnMouseActivate_W(const T: TMouseActivateEvent);
 begin
   OnMouseActivate := T;
@@ -1189,146 +2184,354 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_DisabledImageIndex_R(var T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_DisabledImageIndex_R(var T: ImgList.TImageIndex);
 begin
   T := DisabledImageIndex;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_DisabledImageIndex_W(const T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_DisabledImageIndex_W(const T: ImgList.TImageIndex);
 begin
   DisabledImageIndex := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_DisabledImageName_R(var T: TImageName);
 begin
   T := DisabledImageName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_DisabledImageName_W(const T: TImageName);
 begin
   DisabledImageName := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_ImageIndex_R(var T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_ImageIndex_R(var T: ImgList.TImageIndex);
 begin
   T := ImageIndex;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_ImageIndex_W(const T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_ImageIndex_W(const T: ImgList.TImageIndex);
 begin
   ImageIndex := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_ImageName_R(var T: TImageName);
 begin
   T := ImageName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_ImageName_W(const T: TImageName);
 begin
   ImageName := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_HotImageIndex_R(var T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_Images_R(var T: TCustomImageList);
+begin
+  T := Images;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_Images_W(const T: TCustomImageList);
+begin
+  Images := T;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_HotImageIndex_R(var T: ImgList.TImageIndex);
 begin
   T := HotImageIndex;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_HotImageIndex_W(const T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_HotImageIndex_W(const T: ImgList.TImageIndex);
 begin
   HotImageIndex := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_HotImageName_R(var T: TImageName);
 begin
   T := HotImageName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_HotImageName_W(const T: TImageName);
 begin
   HotImageName := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_PressedImageIndex_R(var T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_PressedImageIndex_R(var T: ImgList.TImageIndex);
 begin
   T := PressedImageIndex;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_PressedImageIndex_W(const T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_PressedImageIndex_W(const T: ImgList.TImageIndex);
 begin
   PressedImageIndex := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_PressedImageName_R(var T: TImageName);
 begin
   T := PressedImageName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_PressedImageName_W(const T: TImageName);
 begin
   PressedImageName := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_SelectedImageIndex_R(var T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_SelectedImageIndex_R(var T: ImgList.TImageIndex);
 begin
   T := SelectedImageIndex;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
-procedure TSpeedButton_PS.PS_SelectedImageIndex_W(const T: UITypes.TImageIndex);
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TSpeedButton_PS.PS_SelectedImageIndex_W(const T: ImgList.TImageIndex);
 begin
   SelectedImageIndex := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_SelectedImageName_R(var T: TImageName);
 begin
   T := SelectedImageName;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 34))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
 procedure TSpeedButton_PS.PS_SelectedImageName_W(const T: TImageName);
 begin
   SelectedImageName := T;
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_BidiMode_R(var T: TBiDiMode);
+begin
+  T := BidiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_BidiMode_W(const T: TBiDiMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BidiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_DragCursor_R(var T: TCursor);
+begin
+  T := DragCursor;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_DragCursor_W(const T: TCursor);
+begin
+  DragCursor := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_DragKind_R(var T: TDragKind);
+begin
+  T := DragKind;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_DragKind_W(const T: TDragKind);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DragKind := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_DragMode_R(var T: TDragMode);
+begin
+  T := DragMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_DragMode_W(const T: TDragMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); DragMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_ParentBidiMode_R(var T: Boolean);
+begin
+  T := ParentBidiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_ParentBidiMode_W(const T: Boolean);
+begin
+  ParentBidiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnContextPopup_R(var T: TContextPopupEvent);
+begin
+  T := OnContextPopup;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnContextPopup_W(const T: TContextPopupEvent);
+begin
+  OnContextPopup := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnDragDrop_R(var T: TDragDropEvent);
+begin
+  T := OnDragDrop;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnDragDrop_W(const T: TDragDropEvent);
+begin
+  OnDragDrop := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnDragOver_R(var T: TDragOverEvent);
+begin
+  T := OnDragOver;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnDragOver_W(const T: TDragOverEvent);
+begin
+  OnDragOver := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnEndDrag_R(var T: TEndDragEvent);
+begin
+  T := OnEndDrag;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnEndDrag_W(const T: TEndDragEvent);
+begin
+  OnEndDrag := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnMouseWheel_R(var T: TMouseWheelEvent);
+begin
+  T := OnMouseWheel;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnMouseWheel_W(const T: TMouseWheelEvent);
+begin
+  OnMouseWheel := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnMouseWheelDown_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelDown;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnMouseWheelDown_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelDown := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnMouseWheelUp_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelUp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnMouseWheelUp_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelUp := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnPaint_R(var T: TNotifyEvent);
+begin
+  T := OnPaint;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnPaint_W(const T: TNotifyEvent);
+begin
+  OnPaint := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnStartDrag_R(var T: TStartDragEvent);
+begin
+  T := OnStartDrag;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TSpeedButton_PS.PS_OnStartDrag_W(const T: TStartDragEvent);
+begin
+  OnStartDrag := T;
+end;
 {$ENDIF}
 
 {$IFNDEF FPC}
@@ -1336,80 +2539,107 @@ procedure TBitBtn_PS.PS_Glyph_R(var T: Graphics.TBitmap);
 begin
   T := Glyph;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Glyph_W(const T: Graphics.TBitmap);
 begin
   Glyph := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Kind_R(var T: TBitBtnKind);
 begin
   T := Kind;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Kind_W(const T: TBitBtnKind);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Kind := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Layout_R(var T: TButtonLayout);
 begin
   T := Layout;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Layout_W(const T: TButtonLayout);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Layout := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Margin_R(var T: Integer);
 begin
   T := Margin;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Margin_W(const T: Integer);
 begin
   Margin := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_NumGlyphs_R(var T: TNumGlyphs);
 begin
   T := NumGlyphs;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_NumGlyphs_W(const T: TNumGlyphs);
 begin
   NumGlyphs := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Style_R(var T: TButtonStyle);
 begin
   T := Style;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Style_W(const T: TButtonStyle);
 begin
   PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Style := T;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Spacing_R(var T: Integer);
 begin
   T := Spacing;
 end;
+{$ENDIF}
 
+{$IFNDEF FPC}
 procedure TBitBtn_PS.PS_Spacing_W(const T: Integer);
 begin
   Spacing := T;
 end;
+{$ENDIF}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_Caption_R(var T: TCaption);
 begin
   T := Caption;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_Caption_W(const T: TCaption);
 begin
   Caption := T;
@@ -1458,28 +2688,28 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_Font_R(var T: TFont);
 begin
   T := Font;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_Font_W(const T: TFont);
 begin
   Font := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_ParentBiDiMode_R(var T: Boolean);
 begin
   T := ParentBiDiMode;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_ParentBiDiMode_W(const T: Boolean);
 begin
   ParentBiDiMode := T;
@@ -1514,42 +2744,42 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_PopupMenu_R(var T: TPopupMenu);
 begin
   T := PopupMenu;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_PopupMenu_W(const T: TPopupMenu);
 begin
   PopupMenu := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_WordWrap_R(var T: Boolean);
 begin
   T := WordWrap;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_WordWrap_W(const T: Boolean);
 begin
   WordWrap := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnClick_R(var T: TNotifyEvent);
 begin
   T := OnClick;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnClick_W(const T: TNotifyEvent);
 begin
   OnClick := T;
@@ -1598,14 +2828,14 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnEndDock_R(var T: TEndDragEvent);
 begin
   T := OnEndDock;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnEndDock_W(const T: TEndDragEvent);
 begin
   OnEndDock := T;
@@ -1626,84 +2856,84 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnEnter_R(var T: TNotifyEvent);
 begin
   T := OnEnter;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnEnter_W(const T: TNotifyEvent);
 begin
   OnEnter := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnExit_R(var T: TNotifyEvent);
 begin
   T := OnExit;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnExit_W(const T: TNotifyEvent);
 begin
   OnExit := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnKeyDown_R(var T: TKeyEvent);
 begin
   T := OnKeyDown;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnKeyDown_W(const T: TKeyEvent);
 begin
   OnKeyDown := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnKeyPress_R(var T: TKeyPressEvent);
 begin
   T := OnKeyPress;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnKeyPress_W(const T: TKeyPressEvent);
 begin
   OnKeyPress := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnKeyUp_R(var T: TKeyEvent);
 begin
   T := OnKeyUp;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnKeyUp_W(const T: TKeyEvent);
 begin
   OnKeyUp := T;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnMouseActivate_R(var T: TMouseActivateEvent);
 begin
   T := OnMouseActivate;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnMouseActivate_W(const T: TMouseActivateEvent);
 begin
   OnMouseActivate := T;
@@ -1780,14 +3010,14 @@ begin
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnStartDock_R(var T: TStartDockEvent);
 begin
   T := OnStartDock;
 end;
 {$IFEND}
 
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 procedure TBitBtn_PS.PS_OnStartDock_W(const T: TStartDockEvent);
 begin
   OnStartDock := T;
@@ -1808,6 +3038,74 @@ begin
 end;
 {$IFEND}
 
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_BidiMode_R(var T: TBiDiMode);
+begin
+  T := BidiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_BidiMode_W(const T: TBiDiMode);
+begin
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); BidiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_ParentBidiMode_R(var T: Boolean);
+begin
+  T := ParentBidiMode;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_ParentBidiMode_W(const T: Boolean);
+begin
+  ParentBidiMode := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_OnMouseWheel_R(var T: TMouseWheelEvent);
+begin
+  T := OnMouseWheel;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_OnMouseWheel_W(const T: TMouseWheelEvent);
+begin
+  OnMouseWheel := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_OnMouseWheelDown_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelDown;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_OnMouseWheelDown_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelDown := T;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_OnMouseWheelUp_R(var T: TMouseWheelUpDownEvent);
+begin
+  T := OnMouseWheelUp;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TBitBtn_PS.PS_OnMouseWheelUp_W(const T: TMouseWheelUpDownEvent);
+begin
+  OnMouseWheelUp := T;
+end;
 {$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
@@ -1873,6 +3171,40 @@ end;
 
 {$IFEND}
 
+procedure RIRegisterTSpeedButtonActionLink(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TSpeedButtonActionLink) do
+  begin
+    {$IFDEF FPC}
+    RegisterMethod(@TSpeedButtonActionLink_PS.PS_IsCheckedLinked_1, 'ISCHECKEDLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TSpeedButtonActionLink_PS.PS_IsGroupIndexLinked_1, 'ISGROUPINDEXLINKED');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TSpeedButtonActionLink_PS.PS_IsImageIndexLinked_1, 'ISIMAGEINDEXLINKED');
+    {$ENDIF}
+  end;
+end;
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+procedure RIRegisterTBitBtnActionLink(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TBitBtnActionLink) do
+  begin
+  end;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure RIRegisterTBitBtnStyleHook(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TBitBtnStyleHook) do
+  begin
+  end;
+end;
+{$IFEND}
+
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure RIRegisterTBaseNavigator(Cl: TPSRuntimeClassImporter);
 begin
@@ -1903,12 +3235,81 @@ begin
 end;
 {$IFEND}
 
-{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+{$IF defined(FPC) or ((CompilerVersion >= 34))}
 procedure RIRegisterTCustomSpeedButton(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TCustomSpeedButton) do
   begin
     RegisterMethod(@TCustomSpeedButton_PS.PS_Click_1, 'CLICK');
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomSpeedButton_PS.PS_FindDownButton_1, 'FINDDOWNBUTTON');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomSpeedButton_PS.PS_LoadGlyphFromResourceName_1, 'LOADGLYPHFROMRESOURCENAME');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TCustomSpeedButton_PS.PS_LoadGlyphFromLazarusResource_1, 'LOADGLYPHFROMLAZARUSRESOURCE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Alignment_R, @TCustomSpeedButton_PS.PS_Alignment_W, 'ALIGNMENT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_AllowAllUp_R, @TCustomSpeedButton_PS.PS_AllowAllUp_W, 'ALLOWALLUP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_DisabledImageIndex_R, @TCustomSpeedButton_PS.PS_DisabledImageIndex_W, 'DISABLEDIMAGEINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Down_R, @TCustomSpeedButton_PS.PS_Down_W, 'DOWN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Flat_R, @TCustomSpeedButton_PS.PS_Flat_W, 'FLAT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Glyph_R, @TCustomSpeedButton_PS.PS_Glyph_W, 'GLYPH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_GroupIndex_R, @TCustomSpeedButton_PS.PS_GroupIndex_W, 'GROUPINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_HotImageIndex_R, @TCustomSpeedButton_PS.PS_HotImageIndex_W, 'HOTIMAGEINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Images_R, @TCustomSpeedButton_PS.PS_Images_W, 'IMAGES');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_ImageIndex_R, @TCustomSpeedButton_PS.PS_ImageIndex_W, 'IMAGEINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_ImageWidth_R, @TCustomSpeedButton_PS.PS_ImageWidth_W, 'IMAGEWIDTH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Layout_R, @TCustomSpeedButton_PS.PS_Layout_W, 'LAYOUT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Margin_R, @TCustomSpeedButton_PS.PS_Margin_W, 'MARGIN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_NumGlyphs_R, @TCustomSpeedButton_PS.PS_NumGlyphs_W, 'NUMGLYPHS');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_PressedImageIndex_R, @TCustomSpeedButton_PS.PS_PressedImageIndex_W, 'PRESSEDIMAGEINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_SelectedImageIndex_R, @TCustomSpeedButton_PS.PS_SelectedImageIndex_W, 'SELECTEDIMAGEINDEX');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_ShowAccelChar_R, @TCustomSpeedButton_PS.PS_ShowAccelChar_W, 'SHOWACCELCHAR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_ShowCaption_R, @TCustomSpeedButton_PS.PS_ShowCaption_W, 'SHOWCAPTION');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Spacing_R, @TCustomSpeedButton_PS.PS_Spacing_W, 'SPACING');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TCustomSpeedButton_PS.PS_Transparent_R, @TCustomSpeedButton_PS.PS_Transparent_W, 'TRANSPARENT');
+    {$ENDIF}
   end;
 end;
 {$IFEND}
@@ -1924,8 +3325,12 @@ begin
     {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
     RegisterMethod(@TButtonGlyph_PS.PS__Release_1, '_RELEASE');
     {$IFEND}
+    RegisterMethod(@TButtonGlyph_PS.PS_CacheSetImageList_1, 'CACHESETIMAGELIST');
     RegisterMethod(@TButtonGlyph_PS.PS_CacheSetImageIndex_1, 'CACHESETIMAGEINDEX');
     RegisterConstructor(@TButtonGlyph_PS.PS_Create_1, 'CREATE');
+    RegisterMethod(@TButtonGlyph_PS.PS_GetImageIndexAndEffect_1, 'GETIMAGEINDEXANDEFFECT');
+    RegisterMethod(@TButtonGlyph_PS.PS_Draw_1, 'DRAW');
+    RegisterMethod(@TButtonGlyph_PS.PS_Draw_2, 'DRAW$2');
     RegisterMethod(@TButtonGlyph_PS.PS_Refresh_1, 'REFRESH');
     {$IF not defined(FPC) or (defined(LINUX))}
     RegisterMethod(@TButtonGlyph_PS.PS__AddRef_2, '_ADDREF$2');
@@ -1936,7 +3341,9 @@ begin
     RegisterPropertyHelper(@TButtonGlyph_PS.PS_Glyph_R, @TButtonGlyph_PS.PS_Glyph_W, 'GLYPH');
     RegisterPropertyHelper(@TButtonGlyph_PS.PS_IsDesigning_R, @TButtonGlyph_PS.PS_IsDesigning_W, 'ISDESIGNING');
     RegisterPropertyHelper(@TButtonGlyph_PS.PS_NumGlyphs_R, @TButtonGlyph_PS.PS_NumGlyphs_W, 'NUMGLYPHS');
+    RegisterPropertyHelper(@TButtonGlyph_PS.PS_Images_R, nil, 'IMAGES');
     RegisterPropertyHelper(@TButtonGlyph_PS.PS_LCLGlyphName_R, @TButtonGlyph_PS.PS_LCLGlyphName_W, 'LCLGLYPHNAME');
+    RegisterPropertyHelper(@TButtonGlyph_PS.PS_ExternalImages_R, @TButtonGlyph_PS.PS_ExternalImages_W, 'EXTERNALIMAGES');
     RegisterPropertyHelper(@TButtonGlyph_PS.PS_ExternalImageWidth_R, @TButtonGlyph_PS.PS_ExternalImageWidth_W, 'EXTERNALIMAGEWIDTH');
     RegisterPropertyHelper(@TButtonGlyph_PS.PS_ExternalImageIndex_R, @TButtonGlyph_PS.PS_ExternalImageIndex_W, 'EXTERNALIMAGEINDEX');
     RegisterPropertyHelper(@TButtonGlyph_PS.PS_ExternalHotImageIndex_R, @TButtonGlyph_PS.PS_ExternalHotImageIndex_W, 'EXTERNALHOTIMAGEINDEX');
@@ -1951,36 +3358,92 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
+{$IFDEF FPC}
+procedure RIRegisterTCustomBitBtn(Cl: TPSRuntimeClassImporter);
+begin
+  with Cl.Add(TCustomBitBtn) do
+  begin
+    RegisterMethod(@TCustomBitBtn_PS.PS_LoadGlyphFromResourceName_1, 'LOADGLYPHFROMRESOURCENAME');
+    RegisterMethod(@TCustomBitBtn_PS.PS_LoadGlyphFromLazarusResource_1, 'LOADGLYPHFROMLAZARUSRESOURCE');
+    RegisterMethod(@TCustomBitBtn_PS.PS_LoadGlyphFromStock_1, 'LOADGLYPHFROMSTOCK');
+    RegisterMethod(@TCustomBitBtn_PS.PS_CanShowGlyph_1, 'CANSHOWGLYPH');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_DefaultCaption_R, @TCustomBitBtn_PS.PS_DefaultCaption_W, 'DEFAULTCAPTION');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_DisabledImageIndex_R, @TCustomBitBtn_PS.PS_DisabledImageIndex_W, 'DISABLEDIMAGEINDEX');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_Glyph_R, @TCustomBitBtn_PS.PS_Glyph_W, 'GLYPH');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_NumGlyphs_R, @TCustomBitBtn_PS.PS_NumGlyphs_W, 'NUMGLYPHS');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_HotImageIndex_R, @TCustomBitBtn_PS.PS_HotImageIndex_W, 'HOTIMAGEINDEX');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_Images_R, @TCustomBitBtn_PS.PS_Images_W, 'IMAGES');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_ImageIndex_R, @TCustomBitBtn_PS.PS_ImageIndex_W, 'IMAGEINDEX');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_ImageWidth_R, @TCustomBitBtn_PS.PS_ImageWidth_W, 'IMAGEWIDTH');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_Kind_R, @TCustomBitBtn_PS.PS_Kind_W, 'KIND');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_Layout_R, @TCustomBitBtn_PS.PS_Layout_W, 'LAYOUT');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_Margin_R, @TCustomBitBtn_PS.PS_Margin_W, 'MARGIN');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_PressedImageIndex_R, @TCustomBitBtn_PS.PS_PressedImageIndex_W, 'PRESSEDIMAGEINDEX');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_Spacing_R, @TCustomBitBtn_PS.PS_Spacing_W, 'SPACING');
+    RegisterPropertyHelper(@TCustomBitBtn_PS.PS_GlyphShowMode_R, @TCustomBitBtn_PS.PS_GlyphShowMode_W, 'GLYPHSHOWMODE');
+  end;
+end;
+{$ENDIF}
+
 procedure RIRegisterTSpeedButton(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TSpeedButton) do
   begin
-    {$IF defined(FPC) or ((CompilerVersion < 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion < 34)))}
     RegisterMethod(@TSpeedButton_PS.PS_Click_1, 'CLICK');
     {$IFEND}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_AllowAllUp_R, @TSpeedButton_PS.PS_AllowAllUp_W, 'ALLOWALLUP');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_GroupIndex_R, @TSpeedButton_PS.PS_GroupIndex_W, 'GROUPINDEX');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Down_R, @TSpeedButton_PS.PS_Down_W, 'DOWN');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Caption_R, @TSpeedButton_PS.PS_Caption_W, 'CAPTION');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Flat_R, @TSpeedButton_PS.PS_Flat_W, 'FLAT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Font_R, @TSpeedButton_PS.PS_Font_W, 'FONT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Glyph_R, @TSpeedButton_PS.PS_Glyph_W, 'GLYPH');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Layout_R, @TSpeedButton_PS.PS_Layout_W, 'LAYOUT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Margin_R, @TSpeedButton_PS.PS_Margin_W, 'MARGIN');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_NumGlyphs_R, @TSpeedButton_PS.PS_NumGlyphs_W, 'NUMGLYPHS');
+    {$ENDIF}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_ParentFont_R, @TSpeedButton_PS.PS_ParentFont_W, 'PARENTFONT');
     RegisterPropertyHelper(@TSpeedButton_PS.PS_ParentShowHint_R, @TSpeedButton_PS.PS_ParentShowHint_W, 'PARENTSHOWHINT');
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_ParentBiDiMode_R, @TSpeedButton_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_PopupMenu_R, @TSpeedButton_PS.PS_PopupMenu_W, 'POPUPMENU');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Spacing_R, @TSpeedButton_PS.PS_Spacing_W, 'SPACING');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_Transparent_R, @TSpeedButton_PS.PS_Transparent_W, 'TRANSPARENT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnClick_R, @TSpeedButton_PS.PS_OnClick_W, 'ONCLICK');
+    {$ENDIF}
     RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnDblClick_R, @TSpeedButton_PS.PS_OnDblClick_W, 'ONDBLCLICK');
     RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseDown_R, @TSpeedButton_PS.PS_OnMouseDown_W, 'ONMOUSEDOWN');
     RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseMove_R, @TSpeedButton_PS.PS_OnMouseMove_W, 'ONMOUSEMOVE');
     RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseUp_R, @TSpeedButton_PS.PS_OnMouseUp_W, 'ONMOUSEUP');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseActivate_R, @TSpeedButton_PS.PS_OnMouseActivate_W, 'ONMOUSEACTIVATE');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -1989,53 +3452,110 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseLeave_R, @TSpeedButton_PS.PS_OnMouseLeave_W, 'ONMOUSELEAVE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_DisabledImageIndex_R, @TSpeedButton_PS.PS_DisabledImageIndex_W, 'DISABLEDIMAGEINDEX');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_DisabledImageName_R, @TSpeedButton_PS.PS_DisabledImageName_W, 'DISABLEDIMAGENAME');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_ImageIndex_R, @TSpeedButton_PS.PS_ImageIndex_W, 'IMAGEINDEX');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_ImageName_R, @TSpeedButton_PS.PS_ImageName_W, 'IMAGENAME');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterPropertyHelper(@TSpeedButton_PS.PS_Images_R, @TSpeedButton_PS.PS_Images_W, 'IMAGES');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_HotImageIndex_R, @TSpeedButton_PS.PS_HotImageIndex_W, 'HOTIMAGEINDEX');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_HotImageName_R, @TSpeedButton_PS.PS_HotImageName_W, 'HOTIMAGENAME');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_PressedImageIndex_R, @TSpeedButton_PS.PS_PressedImageIndex_W, 'PRESSEDIMAGEINDEX');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_PressedImageName_R, @TSpeedButton_PS.PS_PressedImageName_W, 'PRESSEDIMAGENAME');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_SelectedImageIndex_R, @TSpeedButton_PS.PS_SelectedImageIndex_W, 'SELECTEDIMAGEINDEX');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 34))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
     RegisterPropertyHelper(@TSpeedButton_PS.PS_SelectedImageName_R, @TSpeedButton_PS.PS_SelectedImageName_W, 'SELECTEDIMAGENAME');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TSpeedButton_PS.PS_BidiMode_R, @TSpeedButton_PS.PS_BidiMode_W, 'BIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TSpeedButton_PS.PS_DragCursor_R, @TSpeedButton_PS.PS_DragCursor_W, 'DRAGCURSOR');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TSpeedButton_PS.PS_DragKind_R, @TSpeedButton_PS.PS_DragKind_W, 'DRAGKIND');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TSpeedButton_PS.PS_DragMode_R, @TSpeedButton_PS.PS_DragMode_W, 'DRAGMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TSpeedButton_PS.PS_ParentBidiMode_R, @TSpeedButton_PS.PS_ParentBidiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnContextPopup_R, @TSpeedButton_PS.PS_OnContextPopup_W, 'ONCONTEXTPOPUP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnDragDrop_R, @TSpeedButton_PS.PS_OnDragDrop_W, 'ONDRAGDROP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnDragOver_R, @TSpeedButton_PS.PS_OnDragOver_W, 'ONDRAGOVER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnEndDrag_R, @TSpeedButton_PS.PS_OnEndDrag_W, 'ONENDDRAG');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseWheel_R, @TSpeedButton_PS.PS_OnMouseWheel_W, 'ONMOUSEWHEEL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseWheelDown_R, @TSpeedButton_PS.PS_OnMouseWheelDown_W, 'ONMOUSEWHEELDOWN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnMouseWheelUp_R, @TSpeedButton_PS.PS_OnMouseWheelUp_W, 'ONMOUSEWHEELUP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnPaint_R, @TSpeedButton_PS.PS_OnPaint_W, 'ONPAINT');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TSpeedButton_PS.PS_OnStartDrag_R, @TSpeedButton_PS.PS_OnStartDrag_W, 'ONSTARTDRAG');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
-{$IFNDEF FPC}
 procedure RIRegisterTBitBtn(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TBitBtn) do
   begin
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Glyph_R, @TBitBtn_PS.PS_Glyph_W, 'GLYPH');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Kind_R, @TBitBtn_PS.PS_Kind_W, 'KIND');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Layout_R, @TBitBtn_PS.PS_Layout_W, 'LAYOUT');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Margin_R, @TBitBtn_PS.PS_Margin_W, 'MARGIN');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TBitBtn_PS.PS_NumGlyphs_R, @TBitBtn_PS.PS_NumGlyphs_W, 'NUMGLYPHS');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Style_R, @TBitBtn_PS.PS_Style_W, 'STYLE');
+    {$ENDIF}
+    {$IFNDEF FPC}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Spacing_R, @TBitBtn_PS.PS_Spacing_W, 'SPACING');
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$ENDIF}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Caption_R, @TBitBtn_PS.PS_Caption_W, 'CAPTION');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -2047,10 +3567,10 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterPropertyHelper(@TBitBtn_PS.PS_DragMode_R, @TBitBtn_PS.PS_DragMode_W, 'DRAGMODE');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TBitBtn_PS.PS_Font_R, @TBitBtn_PS.PS_Font_W, 'FONT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TBitBtn_PS.PS_ParentBiDiMode_R, @TBitBtn_PS.PS_ParentBiDiMode_W, 'PARENTBIDIMODE');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -2059,13 +3579,13 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterPropertyHelper(@TBitBtn_PS.PS_ParentShowHint_R, @TBitBtn_PS.PS_ParentShowHint_W, 'PARENTSHOWHINT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TBitBtn_PS.PS_PopupMenu_R, @TBitBtn_PS.PS_PopupMenu_W, 'POPUPMENU');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterPropertyHelper(@TBitBtn_PS.PS_WordWrap_R, @TBitBtn_PS.PS_WordWrap_W, 'WORDWRAP');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnClick_R, @TBitBtn_PS.PS_OnClick_W, 'ONCLICK');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -2077,28 +3597,28 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnDragOver_R, @TBitBtn_PS.PS_OnDragOver_W, 'ONDRAGOVER');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnEndDock_R, @TBitBtn_PS.PS_OnEndDock_W, 'ONENDDOCK');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnEndDrag_R, @TBitBtn_PS.PS_OnEndDrag_W, 'ONENDDRAG');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnEnter_R, @TBitBtn_PS.PS_OnEnter_W, 'ONENTER');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnExit_R, @TBitBtn_PS.PS_OnExit_W, 'ONEXIT');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnKeyDown_R, @TBitBtn_PS.PS_OnKeyDown_W, 'ONKEYDOWN');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnKeyPress_R, @TBitBtn_PS.PS_OnKeyPress_W, 'ONKEYPRESS');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnKeyUp_R, @TBitBtn_PS.PS_OnKeyUp_W, 'ONKEYUP');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnMouseActivate_R, @TBitBtn_PS.PS_OnMouseActivate_W, 'ONMOUSEACTIVATE');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -2116,15 +3636,29 @@ begin
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnMouseUp_R, @TBitBtn_PS.PS_OnMouseUp_W, 'ONMOUSEUP');
     {$IFEND}
-    {$IF defined(FPC) or ((CompilerVersion >= 20))}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnStartDock_R, @TBitBtn_PS.PS_OnStartDock_W, 'ONSTARTDOCK');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 20))}
     RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnStartDrag_R, @TBitBtn_PS.PS_OnStartDrag_W, 'ONSTARTDRAG');
     {$IFEND}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TBitBtn_PS.PS_BidiMode_R, @TBitBtn_PS.PS_BidiMode_W, 'BIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterPropertyHelper(@TBitBtn_PS.PS_ParentBidiMode_R, @TBitBtn_PS.PS_ParentBidiMode_W, 'PARENTBIDIMODE');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnMouseWheel_R, @TBitBtn_PS.PS_OnMouseWheel_W, 'ONMOUSEWHEEL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnMouseWheelDown_R, @TBitBtn_PS.PS_OnMouseWheelDown_W, 'ONMOUSEWHEELDOWN');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterEventPropertyHelper(@TBitBtn_PS.PS_OnMouseWheelUp_R, @TBitBtn_PS.PS_OnMouseWheelUp_W, 'ONMOUSEWHEELUP');
+    {$ENDIF}
   end;
 end;
-{$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 procedure RIRegisterTNavButton(Cl: TPSRuntimeClassImporter);
@@ -2143,21 +3677,27 @@ end;
 
 procedure RIRegister_Buttons(Cl: TPSRuntimeClassImporter);
 begin
+  RIRegisterTSpeedButtonActionLink(Cl);
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  RIRegisterTBitBtnActionLink(Cl);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  RIRegisterTBitBtnStyleHook(Cl);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   RIRegisterTBaseNavigator(Cl);
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+  {$IF defined(FPC) or ((CompilerVersion >= 34))}
   RIRegisterTCustomSpeedButton(Cl);
   {$IFEND}
   {$IFDEF FPC}
   RIRegisterTButtonGlyph(Cl);
   {$ENDIF}
-  {$IFNDEF FPC}
+  {$IFDEF FPC}
+  RIRegisterTCustomBitBtn(Cl);
+  {$ENDIF}
   RIRegisterTSpeedButton(Cl);
-  {$ENDIF}
-  {$IFNDEF FPC}
   RIRegisterTBitBtn(Cl);
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   RIRegisterTNavButton(Cl);
   {$IFEND}
