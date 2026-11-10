@@ -1,0 +1,101 @@
+# what of StdCtrls is not imported, and why
+class TButton (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMBUTTON
+class TButtonActionLink (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROLACTIONLINK
+class TButtonControl (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROL
+class TButtonStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TMOUSETRACKCONTROLSTYLEHOOK
+class TCheckBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMCHECKBOX
+class TCheckBoxStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TMOUSETRACKCONTROLSTYLEHOOK
+class TComboBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMCOMBOBOX
+class TComboBoxStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TMOUSETRACKCONTROLSTYLEHOOK
+class TCustomButton (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TBUTTONCONTROL
+class TCustomCheckBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TBUTTONCONTROL
+class TCustomComboBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROL
+class TCustomEdit (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROL
+class TCustomGroupBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROL
+class TCustomLabel (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TGRAPHICCONTROL
+class TCustomListBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROL
+class TCustomMemo (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMEDIT
+class TCustomScrollBar (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROL
+class TCustomStaticText (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TWINCONTROL
+class TEdit (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMEDIT
+class TEditStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TMOUSETRACKCONTROLSTYLEHOOK
+class TGroupBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMGROUPBOX
+class TGroupBoxStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TSTYLEHOOK
+class TLabel (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMLABEL
+class TListBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMLISTBOX
+class TListBoxStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TSCROLLINGSTYLEHOOK
+class TMemo (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMMEMO
+class TMemoStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TSCROLLINGSTYLEHOOK
+class TPushButtonActionLink (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TBUTTONACTIONLINK
+class TRadioButton (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMCHECKBOX
+class TRadioButtonStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TCHECKBOXSTYLEHOOK
+class TScrollBar (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMSCROLLBAR
+class TScrollBarStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TMOUSETRACKCONTROLSTYLEHOOK
+class TStaticText (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMSTATICTEXT
+class TStaticTextStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TSTYLEHOOK
+class TToggleBox (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMCHECKBOX
+const DefaultComboBoxAutoCompleteText
+    a set constant is not imported yet: [cbactEndOfLineComplete, cbactSearchAscending]
+function CreateEmulatedTextHintFont(AWinControl: TWinControl): TFont; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function CreateEmulatedTextHintFont(AWinControl: TWinControl): TFont;: FAIL Unable to register function function CreateEmulatedTextHintFont(AWinControl: TWinControl): TFont; / 
+methods and properties of TPoint
+    not imported yet
+methods and properties of TRect
+    not imported yet
+procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
+    Graphics's registers it: one routine to a script
+property TCustomButton.DisabledImages
+    a type not imported: TCustomImageList
+property TCustomButton.Images
+    a type not imported: TCustomImageList
+type TAlignInsertBeforeEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses function(Sender: TWinControl; Control1: TControl; Control2: TControl): Boolean: FAIL Unable to register type TAlignInsertBeforeEvent / 
+type TAlignPositionEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure(Sender: TWinControl; Control: TControl; var NewLeft: Integer; var NewTop: Integer; var NewWidth: Integer; var NewHeight: Integer; var AlignRect: TRect; AlignInfo: TAlignInfo): FAIL Unable to register type TAlignPositionEvent / 
+type TCustomImageList
+    a class type is not imported yet
+type TCustomImageList
+    a forward type is not imported yet
+type TDrawItemEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure(Control: TWinControl; Index: Integer; ARect: TRect; State: TOwnerDrawState): FAIL Unable to register type TDrawItemEvent / 
+type TGetSiteInfoEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure(Sender: TObject; DockClient: TControl; var InfluenceRect: TRect; MousePos: TPoint; var CanDock: Boolean): FAIL Unable to register type TGetSiteInfoEvent / 
+type TMeasureItemEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure(Control: TWinControl; Index: Integer; var AHeight: Integer): FAIL Unable to register type TMeasureItemEvent / 
+type TUnDockEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure(Sender: TObject; Client: TControl; NewTarget: TWinControl; var Allow: Boolean): FAIL Unable to register type TUnDockEvent / 

@@ -13212,7 +13212,7 @@ begin
     #10 + '  end;' + #10 + 'end.');
   B('TForm.ClientHandle', HVP_136, 'var o: TForm; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 + '      RB(o.ClientHandle = 0);' + #10 + '    except' +
     #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TTileMode, uPSC_forms.pas:160'); B('TForm.TileMode', HVP_137, 'var o: TForm; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 + '      o.TileMode := tbVertical; RI(Ord(o.TileMode));' +
+  B('TForm.TileMode', HVP_137, 'var o: TForm; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 + '      o.TileMode := tbVertical; RI(Ord(o.TileMode));' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TForm.ActiveMDIChild', HVP_138, 'var o: TForm; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 + '      RB(o.ActiveMDIChild = nil);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
@@ -13228,7 +13228,7 @@ begin
   B('TForm.ModalResult', HVP_143, 'var o: TForm; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 +
     '      o.ModalResult := mrOk; RI(o.ModalResult); o.ModalResult := 0; RI(o.ModalResult);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
     '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TIcon, uPSC_forms.pas:178'); B('TForm.Icon', HVP_144, 'var o: TForm; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 + '      RB(o.Icon <> nil);' + #10 + '    except' + #10 +
+  B('TForm.Icon', HVP_144, 'var o: TForm; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 + '      RB(o.Icon <> nil);' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TForm.Menu', HVP_145, 'var o: TForm;  x: TMainMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := f;' + #10 + '    try' + #10 +
     '      x := TMainMenu.Create(f); o.Menu := x; RB(o.Menu = x); o.Menu := nil; RB(o.Menu = nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
@@ -13330,7 +13330,7 @@ begin
     '      i := o.HintShortPause; o.HintShortPause := 77; RI(o.HintShortPause); o.HintShortPause := i;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
   B('TApplication.HintHidePause', HVP_181, 'var o: TApplication;  i: Integer; ' + #10 + 'begin' + #10 + '    o := HVApp;' + #10 + '    try' + #10 + '      i := o.HintHidePause; o.HintHidePause := 77; RI(o.HintHidePause); o.HintHidePause := i;' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TIcon, uPSC_forms.pas:260'); B('TApplication.Icon', HVP_182, 'var o: TApplication; ' + #10 + 'begin' + #10 + '    o := HVApp;' + #10 + '    try' + #10 + '      RB(o.Icon <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
+  B('TApplication.Icon', HVP_182, 'var o: TApplication; ' + #10 + 'begin' + #10 + '    o := HVApp;' + #10 + '    try' + #10 + '      RB(o.Icon <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
   TE('TApplication.OnHelp', 'var o: TApplication;   e: THelpEvent;' + #10 + 'function H(Command: Word; Data: NativeInt; var CallHelp: Boolean): Boolean;' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' +
     #10 + 'o := HVApp;' + #10 + 'o.OnHelp := @H; e := o.OnHelp; o.OnHelp := nil; o.OnHelp := e; RN(''set''); o.OnHelp := nil;' + #10 + 'end.', 'set');
   B('TGroupBox.Anchors', HVP_184, 'var o: TGroupBox; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TGroupBox.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
@@ -15138,7 +15138,7 @@ begin
   B('TMainMenu.AutoMerge', HVP_706, 'var o: TMainMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 +
     '      o.AutoMerge := True; RB(o.AutoMerge); o.AutoMerge := False; RB(o.AutoMerge);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
     '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TCustomImageList, uPSC_menus.pas:106'); B('TMenu.Images', HVP_707, 'var o: TMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 +
+  K('LIMIT: TCustomImageList is ImgList''s, a unit no import library has yet: the member is not imported'); B('TMenu.Images', HVP_707, 'var o: TMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.Images = nil); o.Images := nil; RB(o.Images = nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
     'end.');
   B('TMenu.AutoHotkeys', HVP_708, 'var o: TMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMainMenu.Create(f);' + #10 + '    try' + #10 +
@@ -15199,7 +15199,7 @@ begin
   B('TMenuItem.Checked', HVP_727, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.Checked); o.Checked := True; RB(o.Checked); o.Checked := False; RB(o.Checked);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' +
     #10 + '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TCustomImageList, uPSC_menus.pas:160'); B('TMenuItem.SubMenuImages', HVP_728, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
+  K('LIMIT: TCustomImageList is ImgList''s, a unit no import library has yet: the member is not imported'); B('TMenuItem.SubMenuImages', HVP_728, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.SubMenuImages = nil); o.SubMenuImages := nil; RB(o.SubMenuImages = nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
     '  end;' + #10 + 'end.');
   B('TMenuItem.Default', HVP_729, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
@@ -15216,7 +15216,7 @@ begin
   B('TMenuItem.Hint', HVP_733, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RS(o.Hint); o.Hint := ''abc''; RS(o.Hint); o.Hint := ''''; RS(o.Hint);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
     '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TImageIndex, uPSC_menus.pas:166'); B('TMenuItem.ImageIndex', HVP_734, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
+  B('TMenuItem.ImageIndex', HVP_734, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RI(o.ImageIndex); o.ImageIndex := 2; RI(o.ImageIndex);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TMenuItem.RadioItem', HVP_735, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.RadioItem); o.RadioItem := True; RB(o.RadioItem); o.RadioItem := False; RB(o.RadioItem);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
@@ -15485,8 +15485,8 @@ begin
     '      o.Font.Color := clRed; o.TextOut(0, 0, ''WWW''); RB(o.Pixels[0, 0] = o.Pixels[0, 0]);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      b.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TCanvas.FloodFill()', HVP_819, 'var o: TCanvas; b: TBitmap; ' + #10 + 'begin' + #10 + '    try' + #10 + '      b := TBitmap.Create; b.Width := 20; b.Height := 20; o := b.Canvas;' + #10 + '    try' + #10 +
-    '      o.Brush.Color := clRed; o.FloodFill(1, 1, clWhite, 0); RI(o.Pixels[1, 1]); o.FloodFill(1, 1, clBlue, 1); RI(o.Pixels[1, 1]);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
-    #10 + '    finally' + #10 + '      b.Free;' + #10 + '    end;' + #10 + 'end.');
+    '      o.Brush.Color := clRed; o.FloodFill(1, 1, clWhite, fsSurface); RI(o.Pixels[1, 1]); o.FloodFill(1, 1, clBlue, fsBorder); RI(o.Pixels[1, 1]);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '    finally' + #10 + '      b.Free;' + #10 + '    end;' + #10 + 'end.');
   B('TCanvas.Brush, Font, Pen()', HVP_820, 'var o: TCanvas; b: TBitmap; ' + #10 + 'begin' + #10 + '    try' + #10 + '      b := TBitmap.Create; b.Width := 20; b.Height := 20; o := b.Canvas;' + #10 + '    try' + #10 +
     '      o.Brush.Color := clRed; RI(o.Brush.Color); o.Font.Size := 11; RI(o.Font.Size); o.Pen.Width := 2; RI(o.Pen.Width);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '    finally' + #10 + '      b.Free;' + #10 + '    end;' + #10 + 'end.');
@@ -15672,7 +15672,7 @@ begin
     '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TMenuItem.IsLine()', HVP_889, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.IsLine); o.Caption := ''-''; RB(o.IsLine);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  K('BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: TCustomImageList, uPSC_menus.pas'); B('TMenuItem.GetImageList()', HVP_890, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 + '      RB(o.GetImageList = nil);' +
+  K('LIMIT: TCustomImageList is ImgList''s, a unit no import library has yet: the member is not imported'); B('TMenuItem.GetImageList()', HVP_890, 'var o: TMenuItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 + '      RB(o.GetImageList = nil);' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
   B('TMenuItem.GetParentComponent, HasParent()', HVP_891, 'var o: TMenuItem;  x: TMainMenu; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      RB(o.HasParent); RB(o.GetParentComponent = nil); x := TMainMenu.Create(f); x.Items.Add(o); RB(o.HasParent); RB(o.GetParentComponent = x);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
@@ -15724,7 +15724,7 @@ begin
   B('TMenuItem.DrawMenuItem()', HVP_907, 'var o: TMenuItem;  x: TBitmap; r: TRect; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMenuItem.Create(f);' + #10 + '    try' + #10 +
     '      x := TBitmap.Create; x.Width := 40; x.Height := 40; r.Left := 0; r.Top := 0; r.Right := 40; r.Bottom := 20; o.Caption := ''c1''; DrawMenuItem(o, x.Canvas, r, []); RI(x.Width)' + '; x.Free;' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  T('TCanvas.FloodFill style out of range', 'var o: TBitmap; begin o := TBitmap.Create; o.Width := 2; o.Height := 2; try o.Canvas.FloodFill(0, 0, 0, 2); RN(''filled''); except RN(''!''); end; o.Free; end.', '!');
+  T('TCanvas.FloodFill style out of range', 'var o: TBitmap; begin o := TBitmap.Create; o.Width := 2; o.Height := 2; try o.Canvas.FloodFill(0, 0, 0, TFillStyle(2)); RN(''filled''); except RN(''!''); end; o.Free; end.', '!');
   T('TMenu.AutoHotkeys := maParent', 'var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoHotkeys := maParent; RN(''set''); except RN(''!''); end; o.Free; end.', '!');
   T('TMenu.AutoLineReduction := maParent', 'var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoLineReduction := maParent; RN(''set''); except RN(''!''); end; o.Free; end.', '!');
 {$IFDEF HOST2010UP}

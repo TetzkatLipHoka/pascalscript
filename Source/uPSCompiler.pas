@@ -14836,6 +14836,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     lPick: TObject;
     lIdx: Longint;
     lName: tbtString;
+    lAbs: Boolean;
   begin
     Result := aProcNo;
     lCands := TPSList.Create;
@@ -14880,7 +14881,17 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     if lPick is TPSInternalProcedure then
       Result := Cardinal(FProcs.IndexOf(lPick))
     else if lPick is TPSDelphiClassItemConstructor then
-      TPSDelphiClassItem(lPick).Owner.ClassFunc_Call(IPointer(lPick), Result)
+    begin
+      { the class the script constructs was checked for abstract methods where the call was read; this is only
+        the overload, which an ancestor may declare (TBitmap.Create is TGraphic's): no warning for that one }
+      lAbs := TPSDelphiClassItem(lPick).Owner.IsAbstract;
+      TPSDelphiClassItem(lPick).Owner.IsAbstract := False;
+      try
+        TPSDelphiClassItem(lPick).Owner.ClassFunc_Call(IPointer(lPick), Result);
+      finally
+        TPSDelphiClassItem(lPick).Owner.IsAbstract := lAbs;
+      end;
+    end
     else if lPick is TPSDelphiClassItem then
       TPSDelphiClassItem(lPick).Owner.Func_Call(TPSDelphiClassItem(lPick), Result)
     else if lPick <> lReg then

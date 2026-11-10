@@ -567,7 +567,7 @@ begin
   S.AddDelphiFunction('procedure BinToHex(BinValue: Pointer; HexValue: PAnsiChar; BinBufSize: Integer); overload;').ImportName := 'StrUtils.BINTOHEX$3';
   {$ENDIF}
   {$IFDEF FPC}
-  S.AddDelphiFunction('function HexToBin(HexValue: PChar; BinValue: PChar; BinBufSize: Integer): Integer;').ImportName := 'StrUtils.HEXTOBIN';
+  S.AddDelphiFunction('function HexToBin(HexValue: PChar; BinValue: PChar; BinBufSize: Integer): Integer; overload;').ImportName := 'StrUtils.HEXTOBIN';
   {$ENDIF}
   {$IFDEF FPC}
   S.AddDelphiFunction('function PosSet(const c: TSysCharSet; const s: ansistring): SizeInt; overload;').ImportName := 'StrUtils.POSSET$2';

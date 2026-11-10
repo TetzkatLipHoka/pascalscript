@@ -15,15 +15,12 @@ import spaces  # noqa: E402
 
 TARGETS = ['System', 'Types', 'SysUtils', 'Classes', 'Math', 'StrUtils', 'DateUtils', 'Graphics', 'Controls',
            'StdCtrls', 'ExtCtrls', 'Buttons', 'Forms', 'Menus', 'Grids', 'DB', 'ComObj']
-# units no target of the VCL needs on Linux, nor FPC's sources have
-DELPHI_ONLY = {'Graphics', 'Controls', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Forms', 'Menus', 'Grids'}
+# Free Pascal's Graphics, Controls ... Grids are the LCL's (spaces.LAZARUS)
 
 
 def targets(sp):
     out = []
     for t in TARGETS:
-        if sp.family == 'fpc' and t in DELPHI_ONLY:
-            continue
         if sp.plat == 'lx64' and t == 'ComObj':
             continue
         out.append(t)
@@ -115,7 +112,9 @@ def write(sp, units):
         if f.endswith('.api'):
             os.remove(os.path.join(d, f))
     for key, u in sorted(units.items()):
-        src = os.path.relpath(u.path, spaces.FPC_SRC if sp.family == 'fpc' else os.path.join(spaces.DELPHI, sp.ver))
+        lcl = os.path.normcase(u.path).startswith(os.path.normcase(os.path.normpath(spaces.LAZARUS)))
+        src = ('lazarus/' + os.path.relpath(u.path, spaces.LAZARUS) if lcl else
+               os.path.relpath(u.path, spaces.FPC_SRC if sp.family == 'fpc' else os.path.join(spaces.DELPHI, sp.ver)))
         note = '%s %s%s' % (sp.name, src.replace('\\', '/'),
                             '; only what the imported units use' if u.get('pruned') else '')
         text = pasread.render_unit(u, note)

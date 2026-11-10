@@ -392,7 +392,9 @@ begin
   P('std alone', LibP_Std, '');
   P('std and classes', LibP_StdClasses, '');
   P('std and classes, no streams', LibP_StdClassesNoStreams, '');
-  P('classes without std', LibP_Classes, '#C:ecCustomError@1:1'); { "Register STD first", says its header }
+  { the generated SIRegister_Classes registers Std itself, as every class library the libraries before it: the
+    hand-written one's header said "Register STD first" and failed without it }
+  P('classes without std', LibP_Classes, '');
   P('dateutils alone', LibP_Date, '');
   P('dateutils twice', LibP_DateTwice, '');
   { the generated SysUtils registers the date types it needs itself (TDate of TEraInfo): the hand-written one

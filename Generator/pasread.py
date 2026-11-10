@@ -654,6 +654,8 @@ class Parser:
 
     def qualified(self):
         """A.B.C, and generic arguments: TList<Integer>, TDictionary<string, TArray<Byte>>"""
+        if self.lx.fpc and self.is_('specialize') and self.peek(1).k == 'id':
+            self.next()          # objfpc's class(specialize TFPGList<Byte>) is Delphi mode's class(TFPGList<Byte>)
         s = self.ident()
         while self.is_('.') and self.peek(1).k == 'id':
             self.next()
@@ -1262,7 +1264,7 @@ class Parser:
 
     def members(self, owner, kind):
         """members until end; a record's fields and variant part, a class's sections"""
-        vis = 'public' if kind in ('record', 'interface') else 'published'
+        vis = 'public' if kind in ('record', 'interface', 'object') else 'published'   # an object's are public
         if kind == 'class':
             vis = 'default'
         mode = 'field'

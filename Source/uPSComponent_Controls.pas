@@ -56,9 +56,15 @@ procedure TPSImport_Controls.ExecImport1(CompExec: TPSScript;
   const ri: TPSRuntimeClassImporter);
 begin
   if FEnableGraphics then
+  begin
     RIRegister_Graphics(ri, FEnableStreams);
+    RIRegister_Graphics_Routines(CompExec.Exec);
+  end;
   if FEnableControls then
+  begin
     RIRegister_Controls(ri);
+    RIRegister_Controls_Routines(CompExec.Exec);
+  end;
 end;
 
 

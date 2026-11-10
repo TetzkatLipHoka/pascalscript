@@ -158,14 +158,21 @@ uses
   {$IF (defined(FPC) and (defined(LINUX)))}Unix,{$IFEND}
   {$IF (defined(FPC) and (defined(LINUX)))}errors,{$IFEND}
   {$IF (defined(FPC) and (defined(LINUX)))}Unixtype,{$IFEND}
-  SysUtils, Classes;
+  SysUtils, Classes,
+  uPSC_std;
+
+var
+  { the Streams of the entry, while it registers the classes; True for a class registered alone }
+  lLibStreams: Boolean = True;
 
 procedure TypesAndConsts1(S: TPSPascalCompiler);
 begin
   if S.FindType('TSeekOrigin') = nil then S.AddTypeS('TSeekOrigin', '(soBeginning, soCurrent, soEnd)');
   if S.FindType('TAlignment') = nil then S.AddTypeS('TAlignment', '(taLeftJustify, taRightJustify, taCenter)');
+  if S.FindType('TLeftRight') = nil then S.AddTypeS('TLeftRight', 'TAlignment');
   if S.FindType('TBiDiMode') = nil then S.AddTypeS('TBiDiMode', '(bdLeftToRight, bdRightToLeft, bdRightToLeftNoAlign, bdRightToLeftReadingOnly)');
   if S.FindType('TVerticalAlignment') = nil then S.AddTypeS('TVerticalAlignment', '(taAlignTop, taAlignBottom, taVerticalCenter)');
+  if S.FindType('TTopBottom') = nil then S.AddTypeS('TTopBottom', 'TVerticalAlignment');
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('TShiftStateItem') = nil then S.AddTypeS('TShiftStateItem', '(ssShift, ssAlt, ssCtrl, ssLeft, ssRight, ssMiddle, ssDouble, ssTouch, ssPen, ssCommand, ssHorizontal)');
   {$IFEND}
@@ -183,7 +190,8 @@ begin
   {$ENDIF}
   if S.FindType('THelpContext') = nil then S.AddTypeS('THelpContext', 'Integer');
   if S.FindType('THelpType') = nil then S.AddTypeS('THelpType', '(htKeyword, htContext)');
-  if S.FindType('TNotifyEvent') = nil then S.AddTypeS('TNotifyEvent', 'procedure(Sender: TObject)');
+  if S.FindType('TShortCut') = nil then S.AddTypeS('TShortCut', 'Word');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TNotifyEvent') = nil then S.AddTypeS('TNotifyEvent', 'procedure(Sender: TObject)');
   if S.FindType('TGetStrProc') = nil then S.AddTypeS('TGetStrProc', 'procedure(const S: string)');
   if S.FindType('TDuplicates') = nil then S.AddTypeS('TDuplicates', '(dupIgnore, dupAccept, dupError)');
   {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -202,7 +210,7 @@ begin
   if S.FindType('TCollectionNotification') = nil then S.AddTypeS('TCollectionNotification', '(cnAdding, cnAdded, cnExtracting, cnExtracted, cnDeleting, cnRemoved)');
   {$IFEND}
   {$IFNDEF FPC}
-  if S.FindType('TGetModuleProc') = nil then S.AddTypeS('TGetModuleProc', 'procedure(const FileName: string; const UnitName: string; const FormName: string; const DesignClass: string; CoClasses: TStrings)');
+  if (S.FindClass('TStrings') <> nil) then if S.FindType('TGetModuleProc') = nil then S.AddTypeS('TGetModuleProc', 'procedure(const FileName: string; const UnitName: string; const FormName: string; const DesignClass: string; CoClasses: TStrings)');
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if S.FindType('TStringsDefinedItem') = nil then S.AddTypeS('TStringsDefinedItem', '(sdDelimiter, sdQuoteChar, sdNameValueSeparator, sdLineBreak, sdStrictDelimiter)');
@@ -213,14 +221,14 @@ begin
   {$IFNDEF FPC}
   if S.FindType('TStringsDefined') = nil then S.AddTypeS('TStringsDefined', 'set of TStringsDefinedItem');
   {$ENDIF}
-  if S.FindType('TStringItem') = nil then S.AddTypeS('TStringItem', 'record FString: string; FObject: TObject; end');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TStringItem') = nil then S.AddTypeS('TStringItem', 'record FString: string; FObject: TObject; end');
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  if S.FindType('TStringItemList') = nil then S.AddTypeS('TStringItemList', 'array[0..134217727] of TStringItem');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TStringItemList') = nil then S.AddTypeS('TStringItemList', 'array[0..134217727] of TStringItem');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('TStringItemList') = nil then S.AddTypeS('TStringItemList', 'array of TStringItem');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TStringItemList') = nil then S.AddTypeS('TStringItemList', 'array of TStringItem');
   {$IFEND}
-  if S.FindType('TStringListSortCompare') = nil then S.AddTypeS('TStringListSortCompare', 'function(List: TStringList; Index1: Integer; Index2: Integer): Integer');
+  if (S.FindClass('TStringList') <> nil) then if S.FindType('TStringListSortCompare') = nil then S.AddTypeS('TStringListSortCompare', 'function(List: TStringList; Index1: Integer; Index2: Integer): Integer');
   if S.FindType('TStreamOwnership') = nil then S.AddTypeS('TStreamOwnership', '(soReference, soOwned)');
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   if S.FindType('TValueType') = nil then S.AddTypeS('TValueType', '(vaNull, vaList, vaInt8, vaInt16, vaInt32, vaExtended, vaString, vaIdent, vaFalse, vaTrue, vaBinary, vaSet, vaLString, vaNil, vaCollection, vaSingle, vaCurrency, vaDate, vaWString, vaInt64, vaUTF8Stri' +
@@ -237,7 +245,7 @@ begin
   if S.FindType('TFilerFlag') = nil then S.AddTypeS('TFilerFlag', '(ffInherited, ffChildPos, ffInline)');
   if S.FindType('TFilerFlags') = nil then S.AddTypeS('TFilerFlags', 'set of TFilerFlag');
   if S.FindClass('TStream') <> nil then if S.FindType('TReaderProc') = nil then S.AddTypeS('TReaderProc', 'procedure(Reader: TReader)');
-  if S.FindType('TWriterProc') = nil then S.AddTypeS('TWriterProc', 'procedure(Writer: TWriter)');
+  if (S.FindClass('TWriter') <> nil) then if S.FindType('TWriterProc') = nil then S.AddTypeS('TWriterProc', 'procedure(Writer: TWriter)');
   if S.FindClass('TStream') <> nil then if S.FindType('TStreamProc') = nil then S.AddTypeS('TStreamProc', 'procedure(Stream: TStream)');
   {$IFNDEF FPC}
   if S.FindClass('TStream') <> nil then if S.FindType('TFindMethodEvent') = nil then S.AddTypeS('TFindMethodEvent', 'procedure(Reader: TReader; const MethodName: string; var Address: Pointer; var Error: Boolean)');
@@ -250,75 +258,70 @@ begin
   {$ENDIF}
   if S.FindClass('TStream') <> nil then if S.FindType('TSetNameEvent') = nil then S.AddTypeS('TSetNameEvent', 'procedure(Reader: TReader; Component: TComponent; var Name: string)');
   if S.FindClass('TStream') <> nil then if S.FindType('TReferenceNameEvent') = nil then S.AddTypeS('TReferenceNameEvent', 'procedure(Reader: TReader; var Name: string)');
-  if S.FindType('TReadComponentsProc') = nil then S.AddTypeS('TReadComponentsProc', 'procedure(Component: TComponent)');
+  if (S.FindClass('TComponent') <> nil) then if S.FindType('TReadComponentsProc') = nil then S.AddTypeS('TReadComponentsProc', 'procedure(Component: TComponent)');
   if S.FindClass('TStream') <> nil then if S.FindType('TReaderError') = nil then S.AddTypeS('TReaderError', 'procedure(Reader: TReader; const Message: string; var Handled: Boolean)');
-  if S.FindType('TFindAncestorEvent') = nil then S.AddTypeS('TFindAncestorEvent', 'procedure(Writer: TWriter; Component: TComponent; const Name: string; var Ancestor: TComponent; var RootAncestor: TComponent)');
+  if (S.FindClass('TComponent') <> nil) and (S.FindClass('TWriter') <> nil) then if S.FindType('TFindAncestorEvent') = nil then S.AddTypeS('TFindAncestorEvent', 'procedure(Writer: TWriter; Component: TComponent; const Name: string; var Ancestor: TComponent; var RootAncestor: TComponent)');
   {$IFNDEF FPC}
-  if S.FindType('TGetLookupInfoEvent') = nil then S.AddTypeS('TGetLookupInfoEvent', 'procedure(var Ancestor: TPersistent; var Root: TComponent; var LookupRoot: TComponent; var RootAncestor: TComponent)');
+  if (S.FindClass('TComponent') <> nil) and (S.FindClass('TPersistent') <> nil) then if S.FindType('TGetLookupInfoEvent') = nil then S.AddTypeS('TGetLookupInfoEvent', 'procedure(var Ancestor: TPersistent; var Root: TComponent; var LookupRoot: TComponent; var RootAncestor: TComponent)');
   {$ENDIF}
   if S.FindType('TThreadMethod') = nil then S.AddTypeS('TThreadMethod', 'procedure');
   if S.FindType('TThreadPriority') = nil then S.AddTypeS('TThreadPriority', '(tpIdle, tpLowest, tpLower, tpNormal, tpHigher, tpHighest, tpTimeCritical)');
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  if S.FindType('TSynchronizeRecord') = nil then S.AddTypeS('TSynchronizeRecord', 'record FThread: TObject; FMethod: TThreadMethod; FSynchronizeException: TObject; end');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TSynchronizeRecord') = nil then S.AddTypeS('TSynchronizeRecord', 'record FThread: TObject; FMethod: TThreadMethod; FSynchronizeException: TObject; end');
   {$IFEND}
   if S.FindType('TOperation') = nil then S.AddTypeS('TOperation', '(opInsert, opRemove)');
   if S.FindType('TComponentStateItem') = nil then S.AddTypeS('TComponentStateItem', '(csLoading, csReading, csWriting, csDestroying, csDesigning, csAncestor, csUpdating, csFixups, csFreeNotification, csInline, csDesignInstance)');
   if S.FindType('TComponentState') = nil then S.AddTypeS('TComponentState', 'set of TComponentStateItem');
   if S.FindType('TComponentStyleItem') = nil then S.AddTypeS('TComponentStyleItem', '(csInheritable, csCheckPropAvail, csSubComponent, csTransient)');
   if S.FindType('TComponentStyle') = nil then S.AddTypeS('TComponentStyle', 'set of TComponentStyleItem');
-  if S.FindType('TGetChildProc') = nil then S.AddTypeS('TGetChildProc', 'procedure(Child: TComponent)');
+  if (S.FindClass('TComponent') <> nil) then if S.FindType('TGetChildProc') = nil then S.AddTypeS('TGetChildProc', 'procedure(Child: TComponent)');
   if S.FindType('TComponentName') = nil then S.AddTypeS('TComponentName', 'string');
   if S.FindType('TActiveXRegType') = nil then S.AddTypeS('TActiveXRegType', '(axrComponentOnly, axrIncludeDescendants)');
-  if S.FindType('TIdentMapEntry') = nil then S.AddTypeS('TIdentMapEntry', 'record Value: Integer; Name: string; end');
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  if S.FindType('TIdentToInt') = nil then S.AddTypeS('TIdentToInt', 'function(const Ident: string; var Int: Longint): Boolean');
+  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  if S.FindType('TPoint') = nil then S.AddTypeS('TPoint', 'packed record X: Longint; Y: Longint; end');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('TIdentToInt') = nil then S.AddTypeS('TIdentToInt', 'function(const Ident: string; var Int: Integer): Boolean');
-  {$IFEND}
-  {$IF defined(FPC) or ((CompilerVersion < 30))}
-  if S.FindType('TIntToIdent') = nil then S.AddTypeS('TIntToIdent', 'function(Int: Longint; var Ident: string): Boolean');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('TIntToIdent') = nil then S.AddTypeS('TIntToIdent', 'function(Int: Integer; var Ident: string): Boolean');
-  {$IFEND}
-  if S.FindType('TFindGlobalComponent') = nil then S.AddTypeS('TFindGlobalComponent', 'function(const Name: string): TComponent');
-  {$IFNDEF FPC}
-  if S.FindType('TIsUniqueGlobalComponentName') = nil then S.AddTypeS('TIsUniqueGlobalComponentName', 'function(const Name: string): Boolean');
-  {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  if S.FindType('TStreamOriginalFormat') = nil then S.AddTypeS('TStreamOriginalFormat', '(sofUnknown, sofBinary, sofText)');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  if S.FindType('TStreamOriginalFormat') = nil then S.AddTypeS('TStreamOriginalFormat', '(sofUnknown, sofBinary, sofText, sofUTF8Text)');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  if S.FindType('WPARAM') = nil then S.AddTypeS('WPARAM', 'Longint');
+  if S.FindType('TPoint') = nil then S.AddTypeS('TPoint', 'record X: FixedInt; Y: FixedInt; end');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  if S.FindType('INT_PTR') = nil then S.AddTypeS('INT_PTR', 'Integer');
+  if S.FindType('TPoint') = nil then S.AddTypeS('TPoint', 'record X: Longint; Y: Longint; end');
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('IntPtr') = nil then S.AddTypeS('IntPtr', 'NativeInt');
-  {$IFEND}
-  {$IF (defined(FPC) and (defined(WIN32)))}
-  if S.FindType('PtrInt') = nil then S.AddTypeS('PtrInt', 'Longint');
-  {$IFEND}
-  {$IF (defined(FPC) and (defined(LINUX) or defined(WIN64)))}
-  if S.FindType('PtrInt') = nil then S.AddTypeS('PtrInt', 'Int64');
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+  if S.FindType('TSmallPoint') = nil then S.AddTypeS('TSmallPoint', 'packed record x: SmallInt; y: SmallInt; end');
   {$IFEND}
   {$IFDEF FPC}
-  if S.FindType('IntPtr') = nil then S.AddTypeS('IntPtr', 'PtrInt');
+  if S.FindType('TSmallPoint') = nil then S.AddTypeS('TSmallPoint', 'packed record X: SmallInt; Y: SmallInt; end');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  if S.FindType('TSmallPoint') = nil then S.AddTypeS('TSmallPoint', 'record x: SmallInt; y: SmallInt; end');
+  {$IFEND}
+  {$IFDEF FPC}
+  if S.FindType('TArray4IntegerType') = nil then S.AddTypeS('TArray4IntegerType', 'array[0..3] of Longint');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'packed record case Integer of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); end');
+  {$IFEND}
+  {$IFDEF FPC}
+  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'packed record case Longint of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); 2: (Vector: TArray4IntegerType); end');
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('INT_PTR') = nil then S.AddTypeS('INT_PTR', 'IntPtr');
+  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'record case Integer of 0: (Left: FixedInt; Top: FixedInt; Right: FixedInt; Bottom: FixedInt); 1: (TopLeft: TPoint; BottomRight: TPoint); end');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  if S.FindType('WPARAM') = nil then S.AddTypeS('WPARAM', 'INT_PTR');
+  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'record case Integer of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); end');
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('UIntPtr') = nil then S.AddTypeS('UIntPtr', 'NativeUInt');
+  {$IFNDEF FPC}
+  if S.FindType('HINST') = nil then S.AddTypeS('HINST', 'THandle');
+  {$ENDIF}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('HANDLE') = nil then S.AddTypeS('HANDLE', 'THandle');
   {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('HINST') = nil then S.AddTypeS('HINST', 'HANDLE');
+  {$IFEND}
+  {$IFNDEF FPC}
+  if S.FindType('HMODULE') = nil then S.AddTypeS('HMODULE', 'HINST');
+  {$ENDIF}
   {$IFDEF FPC}
   if S.FindType('DWord') = nil then S.AddTypeS('DWord', 'LongWord');
   {$ENDIF}
@@ -339,10 +342,76 @@ begin
   if S.FindType('PtrUInt') = nil then S.AddTypeS('PtrUInt', 'QWord');
   {$IFEND}
   {$IFDEF FPC}
+  if S.FindType('HMODULE') = nil then S.AddTypeS('HMODULE', 'PtrUint');
+  {$ENDIF}
+  if S.FindType('TIdentMapEntry') = nil then S.AddTypeS('TIdentMapEntry', 'record Value: Integer; Name: string; end');
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  if S.FindType('TIdentToInt') = nil then S.AddTypeS('TIdentToInt', 'function(const Ident: string; var Int: Longint): Boolean');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('TIdentToInt') = nil then S.AddTypeS('TIdentToInt', 'function(const Ident: string; var Int: Integer): Boolean');
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  if S.FindType('TIntToIdent') = nil then S.AddTypeS('TIntToIdent', 'function(Int: Longint; var Ident: string): Boolean');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('TIntToIdent') = nil then S.AddTypeS('TIntToIdent', 'function(Int: Integer; var Ident: string): Boolean');
+  {$IFEND}
+  if (S.FindClass('TComponent') <> nil) then if S.FindType('TFindGlobalComponent') = nil then S.AddTypeS('TFindGlobalComponent', 'function(const Name: string): TComponent');
+  {$IFNDEF FPC}
+  if S.FindType('TIsUniqueGlobalComponentName') = nil then S.AddTypeS('TIsUniqueGlobalComponentName', 'function(const Name: string): Boolean');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+  if S.FindType('TStreamOriginalFormat') = nil then S.AddTypeS('TStreamOriginalFormat', '(sofUnknown, sofBinary, sofText)');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  if S.FindType('TStreamOriginalFormat') = nil then S.AddTypeS('TStreamOriginalFormat', '(sofUnknown, sofBinary, sofText, sofUTF8Text)');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+  if S.FindType('TSysCharSet') = nil then S.AddTypeS('TSysCharSet', 'set of Char');
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 20))}
+  if S.FindType('TSysCharSet') = nil then S.AddTypeS('TSysCharSet', 'set of AnsiChar');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+  if S.FindType('WPARAM') = nil then S.AddTypeS('WPARAM', 'Longint');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  if S.FindType('INT_PTR') = nil then S.AddTypeS('INT_PTR', 'Integer');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('IntPtr') = nil then S.AddTypeS('IntPtr', 'NativeInt');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32)))}
+  if S.FindType('PtrInt') = nil then S.AddTypeS('PtrInt', 'Longint');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX) or defined(WIN64)))}
+  if S.FindType('PtrInt') = nil then S.AddTypeS('PtrInt', 'Int64');
+  {$IFEND}
+end;
+
+procedure TypesAndConsts2(S: TPSPascalCompiler);
+begin
+  {$IFDEF FPC}
+  if S.FindType('IntPtr') = nil then S.AddTypeS('IntPtr', 'PtrInt');
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('INT_PTR') = nil then S.AddTypeS('INT_PTR', 'IntPtr');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  if S.FindType('WPARAM') = nil then S.AddTypeS('WPARAM', 'INT_PTR');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('UIntPtr') = nil then S.AddTypeS('UIntPtr', 'NativeUInt');
+  {$IFEND}
+  {$IFDEF FPC}
   if S.FindType('UIntPtr') = nil then S.AddTypeS('UIntPtr', 'PtrUInt');
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('UINT_PTR') = nil then S.AddTypeS('UINT_PTR', 'UIntPtr');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('UINT_PTR') = nil then S.AddTypeS('UINT_PTR', 'PtrUInt');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('WPARAM') = nil then S.AddTypeS('WPARAM', 'UINT_PTR');
@@ -385,6 +454,9 @@ begin
   {$IF (defined(FPC) and (defined(WIN64)))}
   if S.FindType('TDWordFiller') = nil then S.AddTypeS('TDWordFiller', 'record filler: array[0..3] of byte; end');
   {$IFEND}
+  {$IF (not defined(FPC) and (not defined(CPUX64) and ((CompilerVersion >= 30))))}
+  if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record Msg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); 1: (WParamLo: Word; WParamHi: Word; LParamLo: Word; LParamHi: Word; ResultLo: Word; ResultHi: Word); end');
+  {$IFEND}
   {$IF (not defined(FPC) and (defined(CPUX64)))}
   if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record Msg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); 1: (WParamLo: Word; WParamHi: Word; WParamFiller: TDWordFiller; LParamLo: Word; LParamHi: Word; LParamFiller' +
       ': TDWordFiller; ResultLo: Word; ResultHi: Word; ResultFiller: TDWordFiller); end');
@@ -392,22 +464,31 @@ begin
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('HALFPARAM') = nil then S.AddTypeS('HALFPARAM', 'WORD');
   {$IFEND}
-end;
-
-procedure TypesAndConsts2(S: TPSPascalCompiler);
-begin
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('HALFLRESULT') = nil then S.AddTypeS('HALFLRESULT', 'WORD');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32)))}
+  if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record msg: UINT; case longint of 0: (wParam: WPARAM; lParam: LPARAM; Result: LRESULT); 1: (wParamlo: HALFPARAM; wParamhi: HALFPARAM; lParamlo: HALFPARAM; lParamhi: HALFPARAM; Resultlo: HALFLRESULT; R' +
+      'esulthi: HALFLRESULT); end');
   {$IFEND}
   {$IF (defined(FPC) and (defined(WIN64)))}
   if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record msg: UINT; case longint of 0: (wParam: WPARAM; lParam: LPARAM; Result: LRESULT); 1: (wParamlo: HALFPARAM; wParamhi: HALFPARAM; wParamFiller: TDwordFiller; lParamlo: HALFPARAM; lParamhi: HALFPAR' +
       'AM; lParamFiller: TDwordFiller; Resultlo: HALFLRESULT; Resulthi: HALFLRESULT; ResultFiller: TDwordFiller); end');
   {$IFEND}
-  {$IF (not defined(FPC) and ((defined(CPUX64) and (True)) or (not defined(CPUX64) and ((CompilerVersion < 30)))))}
+  {$IFNDEF FPC}
   if S.FindType('TWndMethod') = nil then S.AddTypeS('TWndMethod', 'procedure(var Message: TMessage)');
-  {$IFEND}
-  {$IF (defined(FPC) and (defined(WIN64)))}
+  {$ENDIF}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('TWndMethod') = nil then S.AddTypeS('TWndMethod', 'procedure(var msg: TMessage)');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'LongWord');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'UINT_PTR');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('HWND') = nil then S.AddTypeS('HWND', 'HANDLE');
   {$IFEND}
   {$IFNDEF FPC}
   if S.FindType('TMethod') = nil then S.AddTypeS('TMethod', 'record Code: Pointer; Data: Pointer; end');
@@ -422,10 +503,10 @@ begin
   if S.FindClass('TStream') <> nil then if S.FindType('TFindComponentInstanceEvent') = nil then S.AddTypeS('TFindComponentInstanceEvent', 'procedure(Reader: TReader; const Name: string; var Instance: Pointer)');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  if S.FindType('TFindMethodNameEvent') = nil then S.AddTypeS('TFindMethodNameEvent', 'procedure(Writer: TWriter; AMethod: TMethod; var MethodName: string)');
+  if (S.FindClass('TWriter') <> nil) then if S.FindType('TFindMethodNameEvent') = nil then S.AddTypeS('TFindMethodNameEvent', 'procedure(Writer: TWriter; AMethod: TMethod; var MethodName: string)');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  if S.FindType('TParserErrorEvent') = nil then S.AddTypeS('TParserErrorEvent', 'procedure(Sender: TObject; const Message: string; var Handled: Boolean)');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TParserErrorEvent') = nil then S.AddTypeS('TParserErrorEvent', 'procedure(Sender: TObject; const Message: string; var Handled: Boolean)');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   if S.FindType('UInt32') = nil then S.AddTypeS('UInt32', 'Cardinal');
@@ -449,7 +530,7 @@ begin
   if S.FindType('TDesignInfo') = nil then S.AddTypeS('TDesignInfo', 'Int32');
   {$IFEND}
   {$IFNDEF FPC}
-  if S.FindType('TActionEvent') = nil then S.AddTypeS('TActionEvent', 'procedure(Action: TBasicAction; var Handled: Boolean)');
+  if (S.FindClass('TBasicAction') <> nil) then if S.FindType('TActionEvent') = nil then S.AddTypeS('TActionEvent', 'procedure(Action: TBasicAction; var Handled: Boolean)');
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if S.FindType('THintEvent') = nil then S.AddTypeS('THintEvent', 'procedure(var HintStr: string; var CanShow: Boolean)');
@@ -484,48 +565,6 @@ begin
   {$IFDEF FPC}
   if S.FindType('HRSRC') = nil then S.AddTypeS('HRSRC', 'TFPResourceHandle');
   {$ENDIF}
-  {$IF defined(FPC) or ((CompilerVersion < 20))}
-  if S.FindType('TPoint') = nil then S.AddTypeS('TPoint', 'packed record X: Longint; Y: Longint; end');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('TPoint') = nil then S.AddTypeS('TPoint', 'record X: FixedInt; Y: FixedInt; end');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  if S.FindType('TPoint') = nil then S.AddTypeS('TPoint', 'record X: Longint; Y: Longint; end');
-  {$IFEND}
-  {$IFDEF FPC}
-  if S.FindType('TArray4IntegerType') = nil then S.AddTypeS('TArray4IntegerType', 'array[0..3] of Longint');
-  {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'packed record case Integer of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); end');
-  {$IFEND}
-  {$IFDEF FPC}
-  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'packed record case Longint of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); 2: (Vector: TArray4IntegerType); end');
-  {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'record case Integer of 0: (Left: FixedInt; Top: FixedInt; Right: FixedInt; Bottom: FixedInt); 1: (TopLeft: TPoint; BottomRight: TPoint); end');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'record case Integer of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); end');
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  if S.FindType('TSmallPoint') = nil then S.AddTypeS('TSmallPoint', 'packed record x: SmallInt; y: SmallInt; end');
-  {$IFEND}
-  {$IFDEF FPC}
-  if S.FindType('TSmallPoint') = nil then S.AddTypeS('TSmallPoint', 'packed record X: SmallInt; Y: SmallInt; end');
-  {$ENDIF}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  if S.FindType('TSmallPoint') = nil then S.AddTypeS('TSmallPoint', 'record x: SmallInt; y: SmallInt; end');
-  {$IFEND}
-  {$IFNDEF FPC}
-  if S.FindType('HINST') = nil then S.AddTypeS('HINST', 'THandle');
-  {$ENDIF}
-  {$IFNDEF FPC}
-  if S.FindType('HMODULE') = nil then S.AddTypeS('HMODULE', 'HINST');
-  {$ENDIF}
-  {$IFDEF FPC}
-  if S.FindType('HMODULE') = nil then S.AddTypeS('HMODULE', 'PtrUint');
-  {$ENDIF}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   if S.FindType('THelpEvent') = nil then S.AddTypeS('THelpEvent', 'function(Command: Word; Data: Longint; var CallHelp: Boolean): Boolean');
   {$IFEND}
@@ -545,7 +584,7 @@ begin
   if S.FindType('TListStaticCallback') = nil then S.AddTypeS('TListStaticCallback', 'procedure(data: pointer; arg: pointer)');
   {$ENDIF}
   {$IFDEF FPC}
-  if S.FindType('TCollectionSortCompare') = nil then S.AddTypeS('TCollectionSortCompare', 'function(Item1: TCollectionItem; Item2: TCollectionItem): Integer');
+  if (S.FindClass('TCollectionItem') <> nil) then if S.FindType('TCollectionSortCompare') = nil then S.AddTypeS('TCollectionSortCompare', 'function(Item1: TCollectionItem; Item2: TCollectionItem): Integer');
   {$ENDIF}
   {$IFDEF FPC}
   if S.FindType('TStringsFilterMethod') = nil then S.AddTypeS('TStringsFilterMethod', 'function(const s: string): boolean');
@@ -557,7 +596,7 @@ begin
   if S.FindType('TStringsMapMethod') = nil then S.AddTypeS('TStringsMapMethod', 'function(const s: string): string');
   {$ENDIF}
   {$IFDEF FPC}
-  if S.FindType('TStringsForEachMethodExObj') = nil then S.AddTypeS('TStringsForEachMethodExObj', 'procedure(const CurrentValue: string; const index: integer; Obj: TObject)');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TStringsForEachMethodExObj') = nil then S.AddTypeS('TStringsForEachMethodExObj', 'procedure(const CurrentValue: string; const index: integer; Obj: TObject)');
   {$ENDIF}
   {$IFDEF FPC}
   if S.FindType('TStringsForEachMethodEx') = nil then S.AddTypeS('TStringsForEachMethodEx', 'procedure(const CurrentValue: string; const index: integer)');
@@ -587,7 +626,7 @@ begin
   if S.FindType('TThreadReportStatus') = nil then S.AddTypeS('TThreadReportStatus', 'procedure(const status: string)');
   {$ENDIF}
   {$IFDEF FPC}
-  if S.FindType('TThreadStatusNotifyEvent') = nil then S.AddTypeS('TThreadStatusNotifyEvent', 'procedure(Sender: TThread; const status: string)');
+  if (S.FindClass('TThread') <> nil) then if S.FindType('TThreadStatusNotifyEvent') = nil then S.AddTypeS('TThreadStatusNotifyEvent', 'procedure(Sender: TThread; const status: string)');
   {$ENDIF}
   {$IFDEF FPC}
   if S.FindType('TThreadExecuteHandler') = nil then S.AddTypeS('TThreadExecuteHandler', 'TThreadMethod');
@@ -596,10 +635,10 @@ begin
   if S.FindType('TThreadExecuteStatusHandler') = nil then S.AddTypeS('TThreadExecuteStatusHandler', 'procedure(ReportStatus: TThreadReportStatus)');
   {$ENDIF}
   {$IFDEF FPC}
-  if S.FindType('TNotifyCallBack') = nil then S.AddTypeS('TNotifyCallBack', 'procedure(Sender: TObject; AData: Pointer)');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TNotifyCallBack') = nil then S.AddTypeS('TNotifyCallBack', 'procedure(Sender: TObject; AData: Pointer)');
   {$ENDIF}
   {$IFDEF FPC}
-  if S.FindType('TThreadStatusNotifyCallBack') = nil then S.AddTypeS('TThreadStatusNotifyCallBack', 'procedure(Sender: TThread; AData: Pointer; const status: string)');
+  if (S.FindClass('TThread') <> nil) then if S.FindType('TThreadStatusNotifyCallBack') = nil then S.AddTypeS('TThreadStatusNotifyCallBack', 'procedure(Sender: TThread; AData: Pointer; const status: string)');
   {$ENDIF}
   {$IFDEF FPC}
   if S.FindType('TThreadExecuteCallBack') = nil then S.AddTypeS('TThreadExecuteCallBack', 'procedure(AData: Pointer)');
@@ -635,7 +674,7 @@ begin
   if S.FindType('TDirection') = nil then S.AddTypeS('TDirection', '(FromBeginning, FromEnd)');
   {$IFEND}
   {$IFDEF FPC}
-  if S.FindType('TObjectDynArray') = nil then S.AddTypeS('TObjectDynArray', 'array of TObject');
+  if (S.FindClass('TObject') <> nil) then if S.FindType('TObjectDynArray') = nil then S.AddTypeS('TObjectDynArray', 'array of TObject');
   {$ENDIF}
   {$IFNDEF FPC}
   if S.FindType('TStringDynArray') = nil then S.AddTypeS('TStringDynArray', 'array of string');
@@ -656,6 +695,10 @@ begin
   {$IFDEF FPC}
   if S.FindType('TMonthNameArray') = nil then S.AddTypeS('TMonthNameArray', 'array[1..12] of string');
   {$ENDIF}
+end;
+
+procedure TypesAndConsts3(S: TPSPascalCompiler);
+begin
   {$IFDEF FPC}
   if S.FindType('TWeekNameArray') = nil then S.AddTypeS('TWeekNameArray', 'array[1..7] of string');
   {$ENDIF}
@@ -684,6 +727,9 @@ begin
   {$IF (defined(FPC) and (defined(LINUX)))}
   if S.FindType('TThreadID') = nil then S.AddTypeS('TThreadID', 'PtrUInt');
   {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindType('TThread_TSystemTimes') = nil then S.AddTypeS('TThread_TSystemTimes', 'record IdleTime: UInt64; UserTime: UInt64; KernelTime: UInt64; NiceTime: UInt64; end');
+  {$IFEND}
   {$IF (defined(FPC) and (defined(WIN32)))}
   if S.FindType('SizeUInt') = nil then S.AddTypeS('SizeUInt', 'DWord');
   {$IFEND}
@@ -697,11 +743,10 @@ begin
   {$IFDEF FPC}
   if S.FindType('TCharArray') = nil then S.AddTypeS('TCharArray', 'array of char');
   {$ENDIF}
+  {$IFDEF FPC}
+  if S.FindType('TFPList_TDirection') = nil then S.AddTypeS('TFPList_TDirection', '(FromBeginning, FromEnd)');
+  {$ENDIF}
   if S.FindType('TDateTime') = nil then S.AddType('TDateTime', btDouble).ExportName := True;
-end;
-
-procedure TypesAndConsts3(S: TPSPascalCompiler);
-begin
   {$IFDEF FPC}
   if S.FindType('UnicodeChar') = nil then S.AddTypeS('UnicodeChar', 'WideChar');
   {$ENDIF}
@@ -921,6 +966,10 @@ begin
   S.AddConstant('fmOpenRead', SysUtils.fmOpenRead);
   S.AddConstant('fmOpenWrite', SysUtils.fmOpenWrite);
   S.AddConstant('fmOpenReadWrite', SysUtils.fmOpenReadWrite);
+end;
+
+procedure TypesAndConsts4(S: TPSPascalCompiler);
+begin
   S.AddConstant('fmShareCompat', SysUtils.fmShareCompat);
   S.AddConstant('fmShareExclusive', SysUtils.fmShareExclusive);
   S.AddConstant('fmShareDenyWrite', SysUtils.fmShareDenyWrite);
@@ -935,6 +984,324 @@ begin
   TypesAndConsts1(Cl);
   TypesAndConsts2(Cl);
   TypesAndConsts3(Cl);
+  TypesAndConsts4(Cl);
+end;
+
+procedure Routines1(S: TPSPascalCompiler);
+begin
+  S.AddDelphiFunction('function Point(AX: Integer; AY: Integer): TPoint;').ImportName := 'Classes.POINT';
+  S.AddDelphiFunction('function SmallPoint(AX: SmallInt; AY: SmallInt): TSmallPoint;').ImportName := 'Classes.SMALLPOINT';
+  S.AddDelphiFunction('function PointsEqual(const P1: TPoint; const P2: TPoint): Boolean; overload;').ImportName := 'Classes.POINTSEQUAL';
+  S.AddDelphiFunction('function PointsEqual(const P1: TSmallPoint; const P2: TSmallPoint): Boolean; overload;').ImportName := 'Classes.POINTSEQUAL$2';
+  S.AddDelphiFunction('function InvalidPoint(X: Integer; Y: Integer): Boolean; overload;').ImportName := 'Classes.INVALIDPOINT';
+  S.AddDelphiFunction('function InvalidPoint(const At: TPoint): Boolean; overload;').ImportName := 'Classes.INVALIDPOINT$2';
+  S.AddDelphiFunction('function InvalidPoint(const At: TSmallPoint): Boolean; overload;').ImportName := 'Classes.INVALIDPOINT$3';
+  S.AddDelphiFunction('function Rect(ALeft: Integer; ATop: Integer; ARight: Integer; ABottom: Integer): TRect; overload;').ImportName := 'Classes.RECT';
+  {$IFNDEF FPC}
+  S.AddDelphiFunction('function Rect(const ATopLeft: TPoint; const ABottomRight: TPoint): TRect; overload;').ImportName := 'Classes.RECT$2';
+  {$ENDIF}
+  S.AddDelphiFunction('function Bounds(ALeft: Integer; ATop: Integer; AWidth: Integer; AHeight: Integer): TRect;').ImportName := 'Classes.BOUNDS';
+  S.AddDelphiFunction('procedure UnRegisterModuleClasses(Module: HMODULE);').ImportName := 'Classes.UNREGISTERMODULECLASSES';
+  S.AddDelphiFunction('function FindGlobalComponent(const Name: string): TComponent;').ImportName := 'Classes.FINDGLOBALCOMPONENT';
+  {$IFNDEF FPC}
+  S.AddDelphiFunction('function IsUniqueGlobalComponentName(const Name: string): Boolean;').ImportName := 'Classes.ISUNIQUEGLOBALCOMPONENTNAME';
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function IdentToInt(const Ident: string; var Int: Longint; const Map: array of TIdentMapEntry): Boolean; overload;').ImportName := 'Classes.IDENTTOINT';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('function IntToIdent(Int: Longint; var Ident: string; const Map: array of TIdentMapEntry): Boolean; overload;').ImportName := 'Classes.INTTOIDENT';
+  {$IFEND}
+  S.AddDelphiFunction('function InitComponentRes(const ResName: string; Instance: TComponent): Boolean;').ImportName := 'Classes.INITCOMPONENTRES';
+  S.AddDelphiFunction('function ReadComponentRes(const ResName: string; Instance: TComponent): TComponent;').ImportName := 'Classes.READCOMPONENTRES';
+  S.AddDelphiFunction('function ReadComponentResEx(HInstance: THandle; const ResName: string): TComponent;').ImportName := 'Classes.READCOMPONENTRESEX';
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('function ReadComponentResFile(const FileName: string; Instance: TComponent): TComponent; overload;').ImportName := 'Classes.READCOMPONENTRESFILE';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('procedure WriteComponentResFile(const FileName: string; Instance: TComponent); overload;').ImportName := 'Classes.WRITECOMPONENTRESFILE';
+  {$IFEND}
+  S.AddDelphiFunction('procedure GlobalFixupReferences;').ImportName := 'Classes.GLOBALFIXUPREFERENCES';
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('procedure GetFixupReferenceNames(Root: TComponent; Names: TStrings); overload;').ImportName := 'Classes.GETFIXUPREFERENCENAMES';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('procedure GetFixupInstanceNames(Root: TComponent; const ReferenceRootName: string; Names: TStrings); overload;').ImportName := 'Classes.GETFIXUPINSTANCENAMES';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('procedure RedirectFixupReferences(Root: TComponent; const OldRootName: string; const NewRootName: string); overload;').ImportName := 'Classes.REDIRECTFIXUPREFERENCES';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('procedure RemoveFixupReferences(Root: TComponent; const RootName: string); overload;').ImportName := 'Classes.REMOVEFIXUPREFERENCES';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('procedure RemoveFixups(Instance: TPersistent); overload;').ImportName := 'Classes.REMOVEFIXUPS';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function FindNestedComponent(Root: TComponent; const NamePath: string): TComponent; overload;').ImportName := 'Classes.FINDNESTEDCOMPONENT';
+  {$IFEND}
+  S.AddDelphiFunction('procedure BeginGlobalLoading;').ImportName := 'Classes.BEGINGLOBALLOADING';
+  S.AddDelphiFunction('procedure NotifyGlobalLoading;').ImportName := 'Classes.NOTIFYGLOBALLOADING';
+  S.AddDelphiFunction('procedure EndGlobalLoading;').ImportName := 'Classes.ENDGLOBALLOADING';
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.AddDelphiFunction('function CollectionsEqual(C1: TCollection; C2: TCollection; Owner1: TComponent; Owner2: TComponent): Boolean; overload;').ImportName := 'Classes.COLLECTIONSEQUAL';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function GetUltimateOwner(ACollectionItem: TCollectionItem): TPersistent; overload;').ImportName := 'Classes.GETULTIMATEOWNER$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function GetUltimateOwner(ACollection: TCollection): TPersistent; overload;').ImportName := 'Classes.GETULTIMATEOWNER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function GetUltimateOwner(APersistent: TPersistent): TPersistent; overload;').ImportName := 'Classes.GETULTIMATEOWNER$3';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectBinaryToText(Input: TStream; Output: TStream); overload;').ImportName := 'Classes.OBJECTBINARYTOTEXT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectBinaryToText(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;').ImportName := 'Classes.OBJECTBINARYTOTEXT$2';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToBinary(Input: TStream; Output: TStream); overload;').ImportName := 'Classes.OBJECTTEXTTOBINARY';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToBinary(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;').ImportName := 'Classes.OBJECTTEXTTOBINARY$2';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectResourceToText(Input: TStream; Output: TStream); overload;').ImportName := 'Classes.OBJECTRESOURCETOTEXT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectResourceToText(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;').ImportName := 'Classes.OBJECTRESOURCETOTEXT$2';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToResource(Input: TStream; Output: TStream); overload;').ImportName := 'Classes.OBJECTTEXTTORESOURCE';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToResource(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;').ImportName := 'Classes.OBJECTTEXTTORESOURCE$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('function TestStreamFormat(Stream: TStream): TStreamOriginalFormat; overload;').ImportName := 'Classes.TESTSTREAMFORMAT';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
+  S.AddDelphiFunction('function LineStart(Buffer: PChar; BufPos: PChar): PChar; overload;').ImportName := 'Classes.LINESTART';
+  {$IFEND}
+  {$IFNDEF FPC}
+  S.AddDelphiFunction('function ExtractStrings(Separators: TSysCharSet; WhiteSpace: TSysCharSet; Content: PChar; Strings: TStrings): Integer; overload;').ImportName := 'Classes.EXTRACTSTRINGS';
+  {$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  S.AddDelphiFunction('procedure BinToHex(Buffer: PChar; Text: PChar; BufSize: Integer); overload;').ImportName := 'Classes.BINTOHEX';
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  S.AddDelphiFunction('function HexToBin(Text: PChar; Buffer: PChar; BufSize: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN';
+  {$IFEND}
+  {$IFNDEF FPC}
+  S.AddDelphiFunction('function CheckSynchronize(Timeout: Integer = 0): Boolean; overload;').ImportName := 'Classes.CHECKSYNCHRONIZE';
+  {$ENDIF}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function MakeObjectInstance(AMethod: TWndMethod): Pointer; overload;').ImportName := 'Classes.MAKEOBJECTINSTANCE';
+  {$IFEND}
+  {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+  S.AddDelphiFunction('procedure FreeObjectInstance(ObjectInstance: Pointer); overload;').ImportName := 'Classes.FREEOBJECTINSTANCE';
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function AllocateHWnd(AMethod: TWndMethod): HWND; overload;').ImportName := 'Classes.ALLOCATEHWND';
+  {$IFEND}
+  {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+  S.AddDelphiFunction('procedure DeallocateHWnd(Wnd: HWND); overload;').ImportName := 'Classes.DEALLOCATEHWND';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.AddDelphiFunction('function AncestorIsValid(Ancestor: TPersistent; Root: TComponent; RootAncestor: TComponent): Boolean; overload;').ImportName := 'Classes.ANCESTORISVALID';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('function GetResourceName(ObjStream: TStream; var AName: string): Boolean; overload;').ImportName := 'Classes.GETRESOURCENAME';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure WriteObjectResourceHeader(ObjStream: TStream; Output: TStream); overload;').ImportName := 'Classes.WRITEOBJECTRESOURCEHEADER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure Write16bitResourceHeader(const AName: TBytes; DataSize: Integer; Output: TStream); overload;').ImportName := 'Classes.WRITE16BITRESOURCEHEADER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure Write32bitResourceHeader(const AName: TBytes; DataSize: Integer; Output: TStream); overload;').ImportName := 'Classes.WRITE32BITRESOURCEHEADER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('function LineStart(Buffer: PAnsiChar; BufPos: PAnsiChar): PAnsiChar; overload;').ImportName := 'Classes.LINESTART$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddDelphiFunction('function LineStart(Buffer: PWideChar; BufPos: PWideChar): PWideChar; overload;').ImportName := 'Classes.LINESTART';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddDelphiFunction('function LineStart(const Buffer: TBytes; BufPos: Integer): Integer; overload;').ImportName := 'Classes.LINESTART$3';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('procedure BinToHex(Buffer: PAnsiChar; Text: PWideChar; BufSize: Integer); overload;').ImportName := 'Classes.BINTOHEX$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('procedure BinToHex(Buffer: PAnsiChar; Text: PAnsiChar; BufSize: Integer); overload;').ImportName := 'Classes.BINTOHEX';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('procedure BinToHex(Buffer: Pointer; Text: PWideChar; BufSize: Integer); overload;').ImportName := 'Classes.BINTOHEX$4';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('procedure BinToHex(Buffer: Pointer; Text: PAnsiChar; BufSize: Integer); overload;').ImportName := 'Classes.BINTOHEX$3';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('function HexToBin(Text: PWideChar; Buffer: PAnsiChar; BufSize: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN$4';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('function HexToBin(Text: PAnsiChar; Buffer: PAnsiChar; BufSize: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.AddDelphiFunction('function HexToBin(Text: PWideChar; Buffer: Pointer; BufSize: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN$5';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 34)))}
+  S.AddDelphiFunction('function HexToBin(Text: PAnsiChar; Buffer: Pointer; BufSize: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure ReportClassGroups(Report: TStrings);').ImportName := 'Classes.REPORTCLASSGROUPS';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function IdentToInt(const Ident: string; var Int: Integer; const Map: array of TIdentMapEntry): Boolean; overload;').ImportName := 'Classes.IDENTTOINT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function IntToIdent(Int: Integer; var Ident: string; const Map: array of TIdentMapEntry): Boolean; overload;').ImportName := 'Classes.INTTOIDENT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('function ReadComponentDeltaRes(Instance: TComponent; const DeltaCandidates: array of string; const Proc: TGetStreamProc): TComponent;').ImportName := 'Classes.READCOMPONENTDELTARES';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function ReadComponentResFile(const FileName: string; const Instance: TComponent): TComponent; overload;').ImportName := 'Classes.READCOMPONENTRESFILE';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure WriteComponentResFile(const FileName: string; const Instance: TComponent); overload;').ImportName := 'Classes.WRITECOMPONENTRESFILE';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure GetFixupReferenceNames(const Root: TComponent; const Names: TStrings); overload;').ImportName := 'Classes.GETFIXUPREFERENCENAMES';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure GetFixupInstanceNames(const Root: TComponent; const ReferenceRootName: string; Names: TStrings); overload;').ImportName := 'Classes.GETFIXUPINSTANCENAMES';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure RedirectFixupReferences(const Root: TComponent; const OldRootName: string; const NewRootName: string); overload;').ImportName := 'Classes.REDIRECTFIXUPREFERENCES';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure RemoveFixupReferences(const Root: TComponent; const RootName: string); overload;').ImportName := 'Classes.REMOVEFIXUPREFERENCES';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure RemoveFixups(const Instance: TPersistent); overload;').ImportName := 'Classes.REMOVEFIXUPS';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function FindNestedComponent(const Root: TComponent; const NamePath: string): TComponent; overload;').ImportName := 'Classes.FINDNESTEDCOMPONENT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function CollectionsEqual(const C1: TCollection; const C2: TCollection; const Owner1: TComponent; const Owner2: TComponent): Boolean; overload;').ImportName := 'Classes.COLLECTIONSEQUAL';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function GetUltimateOwner(const ACollectionItem: TCollectionItem): TPersistent; overload;').ImportName := 'Classes.GETULTIMATEOWNER$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function GetUltimateOwner(const ACollection: TCollection): TPersistent; overload;').ImportName := 'Classes.GETULTIMATEOWNER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function GetUltimateOwner(const APersistent: TPersistent): TPersistent; overload;').ImportName := 'Classes.GETULTIMATEOWNER$3';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectBinaryToText(const Input: TStream; const Output: TStream); overload;').ImportName := 'Classes.OBJECTBINARYTOTEXT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectBinaryToText(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;').ImportName := 'Classes.OBJECTBINARYTOTEXT$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToBinary(const Input: TStream; const Output: TStream); overload;').ImportName := 'Classes.OBJECTTEXTTOBINARY';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToBinary(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;').ImportName := 'Classes.OBJECTTEXTTOBINARY$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectResourceToText(const Input: TStream; const Output: TStream); overload;').ImportName := 'Classes.OBJECTRESOURCETOTEXT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectResourceToText(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;').ImportName := 'Classes.OBJECTRESOURCETOTEXT$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToResource(const Input: TStream; const Output: TStream; const Name: string = ''''); overload;').ImportName := 'Classes.OBJECTTEXTTORESOURCE';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectTextToResource(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat; const Name: string = ''''); overload;').ImportName := 'Classes.OBJECTTEXTTORESOURCE$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('function TestStreamFormat(const Stream: TStream): TStreamOriginalFormat; overload;').ImportName := 'Classes.TESTSTREAMFORMAT';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('function GetResourceName(const ObjStream: TStream; var AName: string): Boolean; overload;').ImportName := 'Classes.GETRESOURCENAME';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure WriteObjectResourceHeader(const ObjStream: TStream; const Output: TStream; const Name: string = ''''); overload;').ImportName := 'Classes.WRITEOBJECTRESOURCEHEADER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure Write16bitResourceHeader(const AName: TBytes; DataSize: Integer; const Output: TStream); overload;').ImportName := 'Classes.WRITE16BITRESOURCEHEADER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure Write32bitResourceHeader(const AName: TBytes; DataSize: Integer; const Output: TStream); overload;').ImportName := 'Classes.WRITE32BITRESOURCEHEADER';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function LineStart(const Buffer: TBytes; BufPos: NativeInt): NativeInt; overload;').ImportName := 'Classes.LINESTART$3';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('procedure BinToHex(const Buffer: TBytes; BufOffset: Integer; var Text: TBytes; TextOffset: Integer; Count: Integer); overload;').ImportName := 'Classes.BINTOHEX$7';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function HexToBin(const Text: PChar; TextOffset: Integer; var Buffer: TBytes; BufOffset: Integer; Count: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN$7';
+  {$IFEND}
+end;
+
+procedure Routines2(S: TPSPascalCompiler);
+begin
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function HexToBin(const Text: TBytes; TextOffset: Integer; var Buffer: TBytes; BufOffset: Integer; Count: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN$8';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function MakeObjectInstance(const AMethod: TWndMethod): Pointer; overload;').ImportName := 'Classes.MAKEOBJECTINSTANCE';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function AllocateHWnd(const AMethod: TWndMethod): HWND; overload;').ImportName := 'Classes.ALLOCATEHWND';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddDelphiFunction('function AncestorIsValid(const Ancestor: TPersistent; const Root: TComponent; const RootAncestor: TComponent): Boolean; overload;').ImportName := 'Classes.ANCESTORISVALID';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  S.AddDelphiFunction('function GetComponentFieldAddress(const Instance: TComponent; const Name: string): Pointer;').ImportName := 'Classes.GETCOMPONENTFIELDADDRESS';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  S.AddDelphiFunction('procedure SetComponentFieldAddressCache(Clear: Boolean; MaxClassesInCache: Integer);').ImportName := 'Classes.SETCOMPONENTFIELDADDRESSCACHE';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+  S.AddDelphiFunction('function HexToBin(const Text: PAnsiChar; Buffer: Pointer; BufSize: Integer): Integer; overload;').ImportName := 'Classes.HEXTOBIN$2';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+  S.AddDelphiFunction('function SwapHexEndianness(const Text: string): string;').ImportName := 'Classes.SWAPHEXENDIANNESS';
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36) and (CompilerVersion < 37)))}
+  S.AddDelphiFunction('procedure TCollection_ResetID(Self: TCollection);').ImportName := 'Classes.TCOLLECTION_RESETID';
+  {$IFEND}
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function CheckSynchronize(timeout: longint = 0): boolean; overload;').ImportName := 'Classes.CHECKSYNCHRONIZE';
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function IdentToInt(const Ident: string; out Int: Longint; const Map: array of TIdentMapEntry): Boolean; overload;').ImportName := 'Classes.IDENTTOINT';
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function FindNestedComponent(Root: TComponent; APath: string; CStyle: Boolean = True): TComponent; overload;').ImportName := 'Classes.FINDNESTEDCOMPONENT';
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function CollectionsEqual(C1: TCollection; C2: TCollection): Boolean; overload;').ImportName := 'Classes.COLLECTIONSEQUAL$2';
+  {$ENDIF}
+  {$IFDEF FPC}
+  if S.FindClass('TStream') <> nil then S.AddDelphiFunction('procedure ObjectBinaryToText(Input: TStream; Output: TStream; Encoding: TObjectTextEncoding); overload;').ImportName := 'Classes.OBJECTBINARYTOTEXT$2';
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.AddDelphiFunction('function ExtractStrings(Separators: TSysCharSet; WhiteSpace: TSysCharSet; Content: PChar; Strings: TStrings; AddEmptyStrings: Boolean = False): Integer; overload;').ImportName := 'Classes.EXTRACTSTRINGS';
+  {$ENDIF}
 end;
 
 procedure TStreamMembers2(C: TPSCompileTimeClass; lStreams: Boolean);
@@ -1356,7 +1723,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.IsAbstract := True;
   {$IFEND}
@@ -1661,11 +2028,13 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TFiler');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.IsAbstract := True;
   {$IFNDEF FPC}
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; BufSize: Integer);', 'CREATE');
   {$ENDIF}
+  C.RegisterMethod('procedure DefineProperty(const Name: string; ReadData: TReaderProc; WriteData: TWriterProc; HasData: Boolean);', 'DEFINEPROPERTY');
+  if lStreams then C.RegisterMethod('procedure DefineBinaryProperty(const Name: string; ReadData: TStreamProc; WriteData: TStreamProc; HasData: Boolean);', 'DEFINEBINARYPROPERTY');
   C.RegisterMethod('procedure FlushBuffer;', 'FLUSHBUFFER');
   C.RegisterProperty('Root', 'TComponent', iptRW);
   C.RegisterProperty('LookupRoot', 'TComponent', iptR);
@@ -1683,7 +2052,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TList');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF defined(FPC) or ((CompilerVersion < 36))}
   C.RegisterMethod('function Add(Item: Pointer): Integer; overload;', 'ADD');
   {$IFEND}
@@ -1817,7 +2186,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TThreadList');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create;', 'CREATE');
   C.RegisterMethod('procedure Add(Item: Pointer);', 'ADD');
   C.RegisterMethod('procedure Clear;', 'CLEAR');
@@ -1840,7 +2209,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TBits');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IFNDEF FPC}
   C.RegisterMethod('function OpenBit: Integer; overload;', 'OPENBIT');
   {$ENDIF}
@@ -1928,7 +2297,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TPersistent'), 'TInterfacedPersistent');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
 end;
 
 procedure SIRegisterTRecall(Cl: TPSPascalCompiler);
@@ -1941,7 +2310,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TRecall');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AStorage: TPersistent; AReference: TPersistent);', 'CREATE');
   C.RegisterMethod('procedure Store;', 'STORE');
   C.RegisterMethod('procedure Forget;', 'FORGET');
@@ -1958,7 +2327,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TPersistent'), 'TCollection');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('function Owner: TPersistent;', 'OWNER');
   C.RegisterMethod('function Add: TCollectionItem;', 'ADD');
   C.RegisterMethod('procedure BeginUpdate;', 'BEGINUPDATE');
@@ -2003,7 +2372,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TPersistent'), 'TCollectionItem');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(Collection: TCollection);', 'CREATE');
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterMethod('procedure Release;', 'RELEASE');
@@ -2012,6 +2381,16 @@ begin
   C.RegisterProperty('ID', 'Integer', iptR);
   C.RegisterProperty('Index', 'Integer', iptRW);
   C.RegisterProperty('DisplayName', 'string', iptRW);
+end;
+
+procedure TStringsMembers2(C: TPSCompileTimeClass; lStreams: Boolean);
+begin
+  {$IFDEF FPC}
+  C.RegisterProperty('SkipLastLineBreak', 'Boolean', iptRW);
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterProperty('TextLineBreakStyle', 'TTextLineBreakStyle', iptRW);
+  {$ENDIF}
 end;
 
 procedure SIRegisterTStrings(Cl: TPSPascalCompiler; Streams: Boolean);
@@ -2131,7 +2510,22 @@ begin
   C.RegisterMethod('function ExtractName(const S: string): string;', 'EXTRACTNAME');
   {$ENDIF}
   {$IFDEF FPC}
+  C.RegisterMethod('procedure Filter(aFilter: TStringsFilterMethod; aList: TStrings); overload;', 'FILTER');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function Filter(aFilter: TStringsFilterMethod): TStrings; overload;', 'FILTER$2');
+  {$ENDIF}
+  {$IFDEF FPC}
   C.RegisterMethod('procedure Fill(const aValue: string; aStart: Integer; aEnd: Integer);', 'FILL');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure ForEach(aCallback: TStringsForeachMethod); overload;', 'FOREACH');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure ForEach(aCallback: TStringsForeachMethodEx); overload;', 'FOREACH$2');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure ForEach(aCallback: TStringsForeachMethodExObj); overload;', 'FOREACH$3');
   {$ENDIF}
   {$IFDEF FPC}
   C.RegisterMethod('procedure GetNameValue(Index: Integer; out AName: string; out AValue: string);', 'GETNAMEVALUE');
@@ -2152,7 +2546,16 @@ begin
   if lStreams then C.RegisterMethod('procedure LoadFromStream(Stream: TStream; IgnoreEncoding: Boolean); overload;', 'LOADFROMSTREAM$2');
   {$ENDIF}
   {$IFDEF FPC}
+  C.RegisterMethod('procedure Map(aMap: TStringsMapMethod; aList: TStrings); overload;', 'MAP');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function Map(aMap: TStringsMapMethod): TStrings; overload;', 'MAP$2');
+  {$ENDIF}
+  {$IFDEF FPC}
   C.RegisterMethod('function Pop: string;', 'POP');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function Reduce(aReduceMethod: TStringsReduceMethod; const startingValue: string): string;', 'REDUCE');
   {$ENDIF}
   {$IFDEF FPC}
   C.RegisterMethod('function Reverse: TStrings; overload;', 'REVERSE');
@@ -2237,12 +2640,7 @@ begin
   {$IFDEF FPC}
   C.RegisterProperty('MissingNameValueSeparatorAction', 'TMissingNameValueSeparatorAction', iptRW);
   {$ENDIF}
-  {$IFDEF FPC}
-  C.RegisterProperty('SkipLastLineBreak', 'Boolean', iptRW);
-  {$ENDIF}
-  {$IFDEF FPC}
-  C.RegisterProperty('TextLineBreakStyle', 'TTextLineBreakStyle', iptRW);
-  {$ENDIF}
+  TStringsMembers2(C, lStreams);
 end;
 
 {$IFNDEF FPC}
@@ -2256,7 +2654,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TClassFinder');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create;', 'CREATE');
 end;
 {$ENDIF}
@@ -2271,7 +2669,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TParser');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF defined(FPC) or ((CompilerVersion < 20))}
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream); overload;', 'CREATE');
   {$IFEND}
@@ -2304,13 +2702,13 @@ begin
   {$IFEND}
   C.RegisterMethod('function TokenSymbolIs(const S: string): Boolean;', 'TOKENSYMBOLIS');
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  if lStreams then C.RegisterMethod('constructor Create(Stream: TStream); overload;', 'CREATE$2');
+  if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; AOnError: TParserErrorEvent = nil); overload;', 'CREATE$2');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterMethod('function TokenWideString: UnicodeString; overload;', 'TOKENWIDESTRING$2');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; const FormatSettings: TFormatSettings); overload;', 'CREATE$3');
+  if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; const FormatSettings: TFormatSettings; AOnError: TParserErrorEvent = nil); overload;', 'CREATE$3');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
   C.RegisterMethod('function SourcePos: NativeInt; overload;', 'SOURCEPOS$2');
@@ -2349,7 +2747,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TThread');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.IsAbstract := True;
   {$IFNDEF FPC}
   C.RegisterMethod('constructor Create(CreateSuspended: Boolean); overload;', 'CREATE');
@@ -2360,6 +2758,21 @@ begin
   {$IFNDEF FPC}
   C.RegisterMethod('function WaitFor: LongWord; overload;', 'WAITFOR');
   {$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  C.RegisterMethod('procedure Synchronize(AThread: TThread; AMethod: TThreadMethod); overload;', 'SYNCHRONIZE');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  C.RegisterMethod('procedure StaticSynchronize(AThread: TThread; AMethod: TThreadMethod); overload;', 'STATICSYNCHRONIZE');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  C.RegisterMethod('procedure Queue(AThread: TThread; AMethod: TThreadMethod); overload;', 'QUEUE');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  C.RegisterMethod('procedure RemoveQueuedEvents(AThread: TThread; AMethod: TThreadMethod); overload;', 'REMOVEQUEUEDEVENTS');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  C.RegisterMethod('procedure StaticQueue(AThread: TThread; AMethod: TThreadMethod); overload;', 'STATICQUEUE');
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterMethod('constructor Create; overload;', 'CREATE$2');
   {$IFEND}
@@ -2373,7 +2786,25 @@ begin
   C.RegisterMethod('procedure SetReturnValue(Value: Integer);', 'SETRETURNVALUE');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  C.RegisterMethod('procedure RemoveQueuedEvents(const AThread: TThread); overload;', 'REMOVEQUEUEDEVENTS');
+  C.RegisterMethod('procedure Queue(const AThread: TThread; AMethod: TThreadMethod); overload;', 'QUEUE$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('procedure RemoveQueuedEvents(const AThread: TThread; AMethod: TThreadMethod); overload;', 'REMOVEQUEUEDEVENTS$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('procedure StaticQueue(const AThread: TThread; AMethod: TThreadMethod); overload;', 'STATICQUEUE$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('procedure Synchronize(const AThread: TThread; AMethod: TThreadMethod); overload;', 'SYNCHRONIZE$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('procedure StaticSynchronize(const AThread: TThread; AMethod: TThreadMethod); overload;', 'STATICSYNCHRONIZE$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('procedure RemoveQueuedEvents(const AThread: TThread); overload;', 'REMOVEQUEUEDEVENTS$3');
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion >= 30))}
+  C.RegisterMethod('procedure RemoveQueuedEvents(AMethod: TThreadMethod); overload;', 'REMOVEQUEUEDEVENTS$4');
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 30) and (CompilerVersion < 36))}
   C.RegisterMethod('procedure NameThreadForDebugging(AThreadName: AnsiString); overload;', 'NAMETHREADFORDEBUGGING');
@@ -2391,10 +2822,22 @@ begin
   C.RegisterMethod('procedure Yield;', 'YIELD');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('function GetSystemTimes(out SystemTimes: TThread_TSystemTimes): Boolean; overload;', 'GETSYSTEMTIMES');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('function GetCPUUsage(var PrevSystemTimes: TThread_TSystemTimes): Integer;', 'GETCPUUSAGE');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterMethod('function GetTickCount: Cardinal; overload;', 'GETTICKCOUNT');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 32) and (CompilerVersion < 34)))}
+  C.RegisterMethod('procedure ForceQueue(const AThread: TThread; const AMethod: TThreadMethod); overload;', 'FORCEQUEUE');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
   C.RegisterMethod('constructor Create(CreateSuspended: Boolean; ReservedStackSize: NativeUInt); overload;', 'CREATE$3');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+  C.RegisterMethod('procedure ForceQueue(const AThread: TThread; const AMethod: TThreadMethod; ADelay: Integer = 0); overload;', 'FORCEQUEUE$2');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   C.RegisterMethod('function GetTickCount64: UInt64; overload;', 'GETTICKCOUNT64');
@@ -2409,13 +2852,22 @@ begin
   C.RegisterMethod('procedure NameThreadForDebugging(const AThreadName: string); overload;', 'NAMETHREADFORDEBUGGING$4');
   {$IFEND}
   {$IFDEF FPC}
-  C.RegisterMethod('constructor Create(CreateSuspended: Boolean); overload;', 'CREATE$4');
+  C.RegisterMethod('constructor Create(CreateSuspended: Boolean; const StackSize: SizeUInt = 4194304); overload;', 'CREATE$4');
   {$ENDIF}
   {$IFDEF FPC}
   C.RegisterMethod('procedure NameThreadForDebugging(aThreadName: UnicodeString); overload;', 'NAMETHREADFORDEBUGGING$5');
   {$ENDIF}
   {$IFDEF FPC}
-  C.RegisterMethod('procedure RemoveQueuedEvents(aThread: TThread); overload;', 'REMOVEQUEUEDEVENTS$2');
+  C.RegisterMethod('procedure Queue(aThread: TThread; aMethod: TThreadMethod); overload;', 'QUEUE$3');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure ForceQueue(aThread: TThread; aMethod: TThreadMethod); overload;', 'FORCEQUEUE$3');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RemoveQueuedEvents(aThread: TThread; aMethod: TThreadMethod); overload;', 'REMOVEQUEUEDEVENTS$5');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('procedure RemoveQueuedEvents(aThread: TThread); overload;', 'REMOVEQUEUEDEVENTS$6');
   {$ENDIF}
   {$IFDEF FPC}
   C.RegisterMethod('procedure SpinWait(aIterations: LongWord); overload;', 'SPINWAIT$2');
@@ -2430,7 +2882,10 @@ begin
   C.RegisterMethod('function GetTickCount64: QWord; overload;', 'GETTICKCOUNT64$2');
   {$ENDIF}
   {$IFDEF FPC}
-  C.RegisterMethod('function ExecuteInThread(AMethod: TThreadExecuteHandler): TThread; overload;', 'EXECUTEINTHREAD');
+  C.RegisterMethod('function ExecuteInThread(AMethod: TThreadExecuteHandler; AOnTerminate: TNotifyEvent = nil): TThread; overload;', 'EXECUTEINTHREAD');
+  {$ENDIF}
+  {$IFDEF FPC}
+  C.RegisterMethod('function ExecuteInThread(AMethod: TThreadExecuteStatusHandler; AOnStatus: TThreadStatusNotifyEvent; AOnTerminate: TNotifyEvent = nil): TThread; overload;', 'EXECUTEINTHREAD$2');
   {$ENDIF}
   {$IFDEF FPC}
   C.RegisterMethod('function WaitFor: Integer; overload;', 'WAITFOR$2');
@@ -2473,7 +2928,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TBasicAction');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('function HandlesTarget(Target: TObject): Boolean;', 'HANDLESTARGET');
   C.RegisterMethod('procedure UpdateTarget(Target: TObject);', 'UPDATETARGET');
   C.RegisterMethod('procedure ExecuteTarget(Target: TObject);', 'EXECUTETARGET');
@@ -2509,7 +2964,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TBasicActionLink');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AClient: TObject);', 'CREATE');
   C.RegisterMethod('function Execute(AComponent: TComponent = nil): Boolean;', 'EXECUTE');
   C.RegisterMethod('function Update: Boolean;', 'UPDATE');
@@ -2527,7 +2982,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TComponent'), 'TDataModule');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IFNDEF FPC}
   C.RegisterMethod('constructor CreateNew(AOwner: TComponent; Dummy: Integer = 0); overload;', 'CREATENEW');
   {$ENDIF}
@@ -2563,7 +3018,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TListEnumerator');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AList: TList);', 'CREATE');
   C.RegisterMethod('function GetCurrent: Pointer;', 'GETCURRENT');
   C.RegisterMethod('function MoveNext: Boolean;', 'MOVENEXT');
@@ -2582,7 +3037,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TInterfaceListEnumerator');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IFNDEF FPC}
   C.RegisterMethod('function GetCurrent: IInterface; overload;', 'GETCURRENT');
   {$ENDIF}
@@ -2611,7 +3066,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TCollectionEnumerator');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(ACollection: TCollection);', 'CREATE');
   C.RegisterMethod('function GetCurrent: TCollectionItem;', 'GETCURRENT');
   C.RegisterMethod('function MoveNext: Boolean;', 'MOVENEXT');
@@ -2630,7 +3085,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TStringsEnumerator');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AStrings: TStrings);', 'CREATE');
   C.RegisterMethod('function GetCurrent: string;', 'GETCURRENT');
   C.RegisterMethod('function MoveNext: Boolean;', 'MOVENEXT');
@@ -2649,7 +3104,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TComponentEnumerator');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AComponent: TComponent);', 'CREATE');
   C.RegisterMethod('function GetCurrent: TComponent;', 'GETCURRENT');
   C.RegisterMethod('function MoveNext: Boolean;', 'MOVENEXT');
@@ -2668,7 +3123,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TTextReader');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.IsAbstract := True;
   C.RegisterMethod('procedure Close;', 'CLOSE');
   C.RegisterMethod('function Peek: Integer;', 'PEEK');
@@ -2710,7 +3165,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TTextWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.IsAbstract := True;
   C.RegisterMethod('procedure Close;', 'CLOSE');
   C.RegisterMethod('procedure Flush;', 'FLUSH');
@@ -2768,7 +3223,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TObservers');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create;', 'CREATE');
   C.RegisterMethod('function CanObserve(const ID: Integer): Boolean; overload;', 'CANOBSERVE');
   C.RegisterMethod('procedure AddObserver(const ID: Integer; const AIntf: IInterface); overload;', 'ADDOBSERVER');
@@ -2792,7 +3247,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TLinkObservers');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('procedure EditLinkUpdate(const AObservers: TObservers);', 'EDITLINKUPDATE');
   C.RegisterMethod('function EditLinkTrackUpdate(const AObservers: TObservers): Boolean;', 'EDITLINKTRACKUPDATE');
   C.RegisterMethod('procedure EditLinkReset(const AObservers: TObservers);', 'EDITLINKRESET');
@@ -2846,7 +3301,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TObserverMapping');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create;', 'CREATE');
   C.RegisterMethod('function GetObserverID(const Key: string): Integer;', 'GETOBSERVERID');
 end;
@@ -2863,7 +3318,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TBinaryReader');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream); overload;', 'CREATE');
   C.RegisterMethod('constructor Create(const Filename: string); overload;', 'CREATE$2');
   C.RegisterMethod('procedure Close;', 'CLOSE');
@@ -2906,7 +3361,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TBinaryWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream); overload;', 'CREATE');
   C.RegisterMethod('constructor Create(const Filename: string; Append: Boolean = False); overload;', 'CREATE$2');
   C.RegisterMethod('procedure Close;', 'CLOSE');
@@ -2943,7 +3398,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TComponentInterfaceDelegate');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AOwner: TComponent);', 'CREATE');
   C.RegisterProperty('Owner', 'TComponent', iptR);
 end;
@@ -2960,7 +3415,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TTextReaderEnumerator');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AReader: TTextReader);', 'CREATE');
   C.RegisterMethod('function MoveNext: Boolean;', 'MOVENEXT');
   C.RegisterProperty('Current', 'string', iptR);
@@ -2978,7 +3433,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TFPList');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('procedure AddList(AList: TFPList);', 'ADDLIST');
   C.RegisterMethod('function Add(Item: Pointer): Integer;', 'ADD');
   C.RegisterMethod('procedure Clear;', 'CLEAR');
@@ -2990,13 +3445,14 @@ begin
   C.RegisterMethod('function First: Pointer;', 'FIRST');
   C.RegisterMethod('function GetEnumerator: TFPListEnumerator;', 'GETENUMERATOR');
   C.RegisterMethod('function IndexOf(Item: Pointer): Integer;', 'INDEXOF');
-  C.RegisterMethod('function IndexOfItem(Item: Pointer; Direction: TDirection): Integer;', 'INDEXOFITEM');
+  C.RegisterMethod('function IndexOfItem(Item: Pointer; Direction: TFPList_TDirection): Integer;', 'INDEXOFITEM');
   C.RegisterMethod('procedure Insert(Index: Integer; Item: Pointer);', 'INSERT');
   C.RegisterMethod('function Last: Pointer;', 'LAST');
   C.RegisterMethod('procedure Move(CurIndex: Integer; NewIndex: Integer);', 'MOVE');
   C.RegisterMethod('procedure Assign(ListA: TFPList; AOperator: TListAssignOp = laCopy; ListB: TFPList = nil);', 'ASSIGN');
   C.RegisterMethod('function Remove(Item: Pointer): Integer;', 'REMOVE');
   C.RegisterMethod('procedure Pack;', 'PACK');
+  C.RegisterMethod('procedure ForEachCall(proc2call: TListCallback; arg: pointer);', 'FOREACHCALL');
   C.RegisterProperty('Capacity', 'Integer', iptRW);
   C.RegisterProperty('Count', 'Integer', iptRW);
   C.RegisterProperty('Items', 'Pointer Integer', iptRW);
@@ -3015,7 +3471,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TFPListEnumerator');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(AList: TFPList);', 'CREATE');
   C.RegisterMethod('function GetCurrent: Pointer;', 'GETCURRENT');
   C.RegisterMethod('function MoveNext: Boolean;', 'MOVENEXT');
@@ -3034,7 +3490,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TAbstractObjectReader');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.IsAbstract := True;
   C.RegisterMethod('procedure FlushBuffer;', 'FLUSHBUFFER');
   C.RegisterMethod('function NextValue: TValueType;', 'NEXTVALUE');
@@ -3075,7 +3531,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TObject'), 'TAbstractObjectWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.IsAbstract := True;
   C.RegisterMethod('procedure BeginCollection;', 'BEGINCOLLECTION');
   C.RegisterMethod('procedure BeginComponent(Component: TComponent; Flags: TFilerFlags; ChildPos: Integer);', 'BEGINCOMPONENT');
@@ -3114,7 +3570,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TFiler'), 'TReader');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('procedure BeginReferences;', 'BEGINREFERENCES');
   C.RegisterMethod('procedure CheckValue(Value: TValueType);', 'CHECKVALUE');
   C.RegisterMethod('function EndOfList: Boolean;', 'ENDOFLIST');
@@ -3135,6 +3591,9 @@ begin
   C.RegisterMethod('procedure ReadCollection(Collection: TCollection); overload;', 'READCOLLECTION');
   {$IFEND}
   C.RegisterMethod('function ReadComponent(Component: TComponent): TComponent;', 'READCOMPONENT');
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  C.RegisterMethod('procedure ReadComponents(AOwner: TComponent; AParent: TComponent; Proc: TReadComponentsProc); overload;', 'READCOMPONENTS');
+  {$IFEND}
   C.RegisterMethod('function ReadFloat: Extended;', 'READFLOAT');
   C.RegisterMethod('function ReadSingle: Single;', 'READSINGLE');
   C.RegisterMethod('function ReadCurrency: Currency;', 'READCURRENCY');
@@ -3224,6 +3683,9 @@ begin
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterMethod('procedure ReadCollection(const Collection: TCollection); overload;', 'READCOLLECTION$2');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  C.RegisterMethod('procedure ReadComponents(const AOwner: TComponent; const AParent: TComponent; Proc: TReadComponentsProc); overload;', 'READCOMPONENTS$2');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   C.RegisterMethod('function ReadInteger: Integer; overload;', 'READINTEGER$2');
@@ -3336,7 +3798,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TFiler'), 'TWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF defined(FPC) or ((CompilerVersion < 32))}
   C.RegisterMethod('procedure Write(Buffer: AnyString; Count: Longint); overload;', 'WRITE');
   {$IFEND}
@@ -3558,7 +4020,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TCollection'), 'TOwnedCollection');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create;', 'CREATE');
 end;
 
@@ -3572,7 +4034,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TStrings'), 'TStringList');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IFNDEF FPC}
   C.RegisterMethod('function Find(const S: string; var Index: Integer): Boolean; overload;', 'FIND');
   {$ENDIF}
@@ -3621,7 +4083,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TStream'), 'THandleStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.RegisterMethod('constructor Create(AHandle: Integer); overload;', 'CREATE');
   {$IFEND}
@@ -3646,7 +4108,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TStream'), 'TCustomMemoryStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   C.IsAbstract := True;
   {$IFEND}
@@ -3669,7 +4131,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TTextReader'), 'TStringReader');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(S: string);', 'CREATE');
 end;
 {$IFEND}
@@ -3685,7 +4147,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TTextWriter'), 'TStringWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create; overload;', 'CREATE');
 end;
 {$IFEND}
@@ -3701,7 +4163,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TTextWriter'), 'TStreamWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream); overload;', 'CREATE');
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   C.RegisterMethod('constructor Create(Filename: string; Append: Boolean = False); overload;', 'CREATE$2');
@@ -3729,7 +4191,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TTextReader'), 'TStreamReader');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream); overload;', 'CREATE');
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; DetectBOM: Boolean); overload;', 'CREATE$2');
   {$IF defined(FPC) or ((CompilerVersion < 30))}
@@ -3766,7 +4228,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TStream'), 'TProxySubrangeStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF defined(FPC) or ((CompilerVersion < 36))}
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; Offset: Int64; Size: Int64); overload;', 'CREATE');
   {$IFEND}
@@ -3793,7 +4255,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TStream'), 'TProxyAggregateStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create;', 'CREATE');
   C.RegisterMethod('function Read(Buffer: AnyString; Count: TNativeCount): TNativeCount;', 'READ');
   C.RegisterMethod('function Write(Buffer: AnyString; Count: TNativeCount): TNativeCount;', 'WRITE');
@@ -3817,7 +4279,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TStream'), 'TProxyStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('procedure Check(err: integer);', 'CHECK');
   C.RegisterMethod('constructor Create;', 'CREATE');
 end;
@@ -3834,7 +4296,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TStream'), 'TOwnerStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   if lStreams then C.RegisterMethod('constructor Create(ASource: TStream);', 'CREATE');
   if lStreams then C.RegisterProperty('Source', 'TStream', iptR);
   C.RegisterProperty('SourceOwner', 'Boolean', iptRW);
@@ -3852,7 +4314,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TAbstractObjectReader'), 'TBinaryObjectReader');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; BufSize: Integer);', 'CREATE');
 end;
 {$ENDIF}
@@ -3868,7 +4330,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TAbstractObjectWriter'), 'TBinaryObjectWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   if lStreams then C.RegisterMethod('constructor Create(Stream: TStream; BufSize: Integer);', 'CREATE');
   C.RegisterMethod('procedure WriteStr(const Value: string);', 'WRITESTR');
 end;
@@ -3885,7 +4347,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TAbstractObjectWriter'), 'TTextObjectWriter');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.IsAbstract := True;
 end;
 {$ENDIF}
@@ -3900,7 +4362,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('THandleStream'), 'TFileStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(const AFileName: string; Mode: Word); overload;', 'CREATE');
   C.RegisterMethod('constructor Create(const AFileName: string; Mode: Word; Rights: Cardinal); overload;', 'CREATE$2');
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -3918,7 +4380,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TCustomMemoryStream'), 'TMemoryStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('procedure Clear;', 'CLEAR');
   if lStreams then C.RegisterMethod('procedure LoadFromStream(Stream: TStream);', 'LOADFROMSTREAM');
   C.RegisterMethod('procedure LoadFromFile(const FileName: string);', 'LOADFROMFILE');
@@ -3943,7 +4405,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TCustomMemoryStream'), 'TResourceStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   C.RegisterMethod('constructor Create(Instance: THandle; const ResName: string; ResType: PWideChar); overload;', 'CREATE');
   {$IFEND}
@@ -3975,7 +4437,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TCustomMemoryStream'), 'TPointerStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(Ptr: Pointer; const Size: NativeInt; ReadOnly: Boolean = False);', 'CREATE');
   C.RegisterMethod('procedure SetPointer(Ptr: Pointer; const Size: NativeInt);', 'SETPOINTER');
   {$IF defined(FPC) or ((CompilerVersion >= 36))}
@@ -3995,7 +4457,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TMemoryStream'), 'TBytesStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(const ABytes: TBytes); overload;', 'CREATE');
   C.RegisterProperty('Bytes', 'TBytes', iptR);
 end;
@@ -4012,7 +4474,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TFileStream'), 'TBufferedFileStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(const AFileName: string; Mode: Word; BufferSize: Integer = 32768); overload;', 'CREATE');
   C.RegisterMethod('constructor Create(const AFileName: string; Mode: Word; Rights: Cardinal; BufferSize: Integer = 32768); overload;', 'CREATE$2');
   C.RegisterMethod('procedure FlushBuffer;', 'FLUSHBUFFER');
@@ -4034,7 +4496,7 @@ begin
     C := Cl.AddClassN(Cl.FindClass('TStream'), 'TStringStream');
     {$IFEND}
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   {$IFNDEF FPC}
   C.RegisterMethod('constructor Create(const AString: string); overload;', 'CREATE');
   {$ENDIF}
@@ -4104,7 +4566,7 @@ begin
   begin
     C := Cl.AddClassN(Cl.FindClass('TBytesStream'), 'TRawByteStringStream');
   end;
-  lStreams := (Cl.FindClass('TStream') <> nil);
+  lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
   C.RegisterMethod('constructor Create(const aData: RawByteString); overload;', 'CREATE');
   C.RegisterMethod('function DataString: RawByteString;', 'DATASTRING');
   C.RegisterMethod('function ReadString(Count: Longint): RawByteString;', 'READSTRING');
@@ -4117,6 +4579,9 @@ begin
   if Cl.GetConstant('!LIB_CLASSES') <> nil then
     Exit;
   Cl.AddConstant('!LIB_CLASSES', 1);
+  { the libraries whose classes this one names, each once }
+  SIRegister_Std(Cl);
+  lLibStreams := Streams;
   { the classes first: the types and the members name them }
   if Streams then
     if Cl.FindClass('TStream') = nil then Cl.AddClassN(Cl.FindClass('TObject'), 'TStream');
@@ -4400,6 +4865,10 @@ begin
   {$IFDEF FPC}
   if Streams then SIRegisterTRawByteStringStream(Cl);
   {$ENDIF}
+  { the routines: they name the classes }
+  Routines1(Cl);
+  Routines2(Cl);
+  lLibStreams := True;
 end;
 
 end.

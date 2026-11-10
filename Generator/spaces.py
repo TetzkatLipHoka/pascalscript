@@ -9,6 +9,8 @@ import os
 
 DELPHI = 'C:/Delphi'
 FPC_SRC = 'C:/FPC/3.2.2/src/fpc-3.2.2'
+# Free Pascal's VCL: the LCL of Lazarus 4.8 (its units built for each FPC space: lazbuild-free, see README)
+LAZARUS = 'C:/Lazarus/4.8/src/lazarus'
 FPC_BIN = 'C:/FPC/3.2.2/bin/i386-Win32/fpc.exe'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -43,7 +45,16 @@ class Space:
                 dirs += ['packages/winunits-base/src', 'packages/rtl-objpas/src/win']
             else:
                 dirs += ['packages/rtl-objpas/src/unix']
-            return [os.path.join(r, d) for d in dirs]
+            # what the LCL's interfaces use: FPImage, FPCanvas ..., ZStream, Process (not PasJPEG: no member names
+            # its types, and the reader trips in jdmarker)
+            dirs += ['packages/fcl-image/src', 'packages/paszlib/src', 'packages/fcl-process/src',
+                     'packages/fcl-process/src/' + ('unix' if self.plat == 'lx64' else 'win'), 'packages/fcl-xml/src',
+                     'packages/chm/src']
+            # after the RTL's: a unit of both is the RTL's (the LCL's Messages is Linux' only one)
+            laz = ['lcl', 'lcl/widgetset', 'lcl/include', 'components/lazutils']
+            if self.plat == 'lx64':
+                laz.append('lcl/nonwin32')
+            return [os.path.join(r, d) for d in dirs] + [os.path.join(LAZARUS, d) for d in laz]
         r = os.path.join(DELPHI, self.ver, 'source')
         if self.ver == '7':
             subs = ['RTL/Win', 'RTL/Sys', 'RTL/Common', 'VCL']

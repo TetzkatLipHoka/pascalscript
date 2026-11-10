@@ -20,6 +20,15 @@ import spaces  # noqa: E402
 
 ROOT = emit.ROOT
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
+VCL = {'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Grids'}
+
+
+def lcl_dirs(plat, root):
+    """the LCL's built units for a Free Pascal space (lazbuild-free: make in each part, see README)"""
+    t = {'w32': 'i386-win32', 'w64': 'x86_64-win64', 'lx64': 'x86_64-linux'}[plat]
+    ws = 'nogui' if plat == 'lx64' else 'win32'
+    return ['%s/lcl/units/%s' % (root, t), '%s/lcl/units/%s/%s' % (root, t, ws), '%s/components/lazutils/lib/%s' % (root, t),
+            '%s/components/freetype/lib/%s' % (root, t), '%s/packager/units/%s' % (root, t)]
 
 HOST = r'''program ck;
 {$APPTYPE CONSOLE}
@@ -71,7 +80,7 @@ end.
 CHOST = r'''program ck;
 {$APPTYPE CONSOLE}
 uses
-  SysUtils, Classes, uPSUtils, uPSCompiler, uPSRuntime, %(units)s;
+  %(lcl)sSysUtils, Classes, uPSUtils, uPSCompiler, uPSRuntime, %(units)s;
 
 function OnUses(Sender: TPSPascalCompiler; const Name: tbtString): Boolean;
 begin
@@ -105,6 +114,7 @@ begin
   I := TPSRuntimeClassImporter.Create;
 %(rentries)s
   RegisterClassLibraryRuntime(X, I);
+%(rroutines)s
   if not X.LoadData(D) then
   begin
     WriteLn('LOAD ', TIFErrorToString(X.ExceptionCode, X.ExceptionString));
@@ -138,8 +148,9 @@ def class_script(e, sp):
             d = m.d
             n += 1
             if m.kind == 'P':
-                sub = '[%s]' % ', '.join(var(emit.script_type(p.type, uni)) for p in d.params) if d.params else ''
-                t = var(emit.script_type(d.type, uni))
+                sub = '[%s]' % ', '.join(var(emit.renamed(m, emit.script_type(p.type, uni), 0)) for p in d.params) \
+                    if d.params else ''
+                t = var(emit.renamed(m, emit.script_type(d.type, uni), 0))
                 if d.get('read'):
                     lines.append('    %s := %s.%s%s;' % (t, o, d.name, sub))
                 if d.get('write'):
@@ -152,7 +163,7 @@ def class_script(e, sp):
                 elif merge.norm(p.type) == 'arrayofconst':
                     args.append('[]')
                 else:
-                    args.append(var(emit.script_type(p.type, uni)))
+                    args.append(var(emit.renamed(m, emit.script_type(p.type, uni), 0)))
             call = '%s%s' % (d.name, '(' + ', '.join(args) + ')' if args else '')
             if d.rkind == 'constructor':
                 lines.append('    %s := %s.%s;' % (o, c.name, call))
@@ -161,6 +172,14 @@ def class_script(e, sp):
         if sp.name in c.stubs:
             n += 1
             lines.append('    %s := %s.Create;' % (o, c.name))
+    for it in e.items:
+        if it[0] != 'F' or sp.name not in it[2]:
+            continue
+        d = it[1]
+        args = ['[]' if p.type and merge.norm(p.type) == 'arrayofconst' else var(emit.bare(p.type) if p.type else 'Integer')
+                for p in d.params]
+        n += 1
+        lines.append('    %s%s;' % (d.name, '(' + ', '.join(args) + ')' if args else ''))
     out = []
     if vars_:
         out.append('var')
@@ -205,10 +224,13 @@ def build(e, sp):
         src, n = class_script(e, sp)
         libs = [emit.LIBS[x] for x in lib.deps] + [lib]
         host = CHOST % {'units': ', '.join(x.cfile + ', ' + x.rfile for x in libs),
-                        'centries': '\n'.join('    %s(Sender%s);' % (x.centry, ', True' if x.name == 'Classes' else '')
+                        'centries': '\n'.join('    %s(Sender%s);' % (x.centry, ', True' if x.streams else '')
                                               for x in libs),
-                        'rentries': '\n'.join('  %s(I%s);' % (x.rentry, ', True' if x.name == 'Classes' else '')
-                                              for x in libs)}
+                        'rentries': '\n'.join('  %s(I%s);' % (x.rentry, ', True' if x.streams else '')
+                                              for x in libs),
+                        'rroutines': '  %s_Routines(X);' % lib.rentry if any(it[0] == 'F' for it in e.items) else '',
+                        # the LCL's Forms makes its Application with the widgetset, which Interfaces registers
+                        'lcl': '{$IFDEF FPC}Interfaces, {$ENDIF}' if lib.unit in VCL else ''}
     else:
         src, n = script(e, sp)
         host = HOST % {'c': lib.cfile, 'r': lib.rfile, 'centry': lib.centry, 'rentry': lib.rentry}
@@ -234,13 +256,18 @@ def build(e, sp):
     elif sp.plat == 'lx64':
         wd = '/mnt/' + d[0].lower() + d[2:].replace('\\', '/')
         root = '/mnt/' + ROOT[0].lower() + ROOT[2:].replace('\\', '/')
+        lcl = ''.join(" -Fu'%s'" % x for x in lcl_dirs('lx64', '$HOME/lazarus')) if lib.unit in VCL else ''
+        # the LCL's before the packages': Free Vision (units/*/fv) has a Dialogs of its own; -FD: fpcres for
+        # the LCL's resources
         rc, t = run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -Mdelphi -dPS_NATIVESTRINGS -Fu'%s' "
-                     "-Fi'%s' -FU. -Fu'$HOME/fpc/lib/fpc/3.2.2/units/x86_64-linux/*' ck.dpr && ./ck" % (wd, root, root)],
-                    d)
+                     "-Fi'%s' -FU.%s -Fu'$HOME/fpc/lib/fpc/3.2.2/units/x86_64-linux/*' -FD$HOME/fpc/bin ck.dpr && ./ck"
+                     % (wd, root, root, lcl)], d)
         ok = any(x.strip() == 'OK' for x in t.splitlines())
         return ok, n, t if not ok else ''
     else:
         extra = ['-Twin64', '-Px86_64'] if sp.plat == 'w64' else []
+        if lib.unit in VCL:
+            extra += ['-Fu' + x for x in lcl_dirs(sp.plat, spaces.LAZARUS)]
         # -FU: the units' .ppu go beside the program, not beside the sources
         rc, t = run([spaces.FPC_BIN, '-Mdelphi', '-dPS_NATIVESTRINGS', '-Fu' + ROOT, '-Fi' + ROOT, '-FU' + d] + extra +
                     ['ck.dpr'], d)
@@ -251,11 +278,12 @@ def build(e, sp):
 
 
 def main(argv):
+    sys.stdout.reconfigure(errors='replace')
     unit = argv[0]
-    names = argv[1:] or [s.name for s in spaces.SPACES]
     e = emit.emitter(unit)
     e.collect()
     e.accept()
+    names = argv[1:] or [s.name for s in spaces.SPACES if s.name in e.universe]
     bad = 0
     for s in names:
         sp = spaces.BY_NAME[s]

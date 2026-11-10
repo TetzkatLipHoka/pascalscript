@@ -69,11 +69,12 @@ class Lib:
     """a function library: Delphi units or a part of one (parts: [(unit, which of its declarations)], the first
     unit names it), its two import units and their entry points"""
 
-    def __init__(self, unit, cfile, rfile, centry, rentry, uses, parts=None, kind='routines', deps=()):
+    def __init__(self, unit, cfile, rfile, centry, rentry, uses, parts=None, kind='routines', deps=(), streams=False):
         self.unit, self.cfile, self.rfile, self.centry, self.rentry, self.uses = unit, cfile, rfile, centry, rentry, uses
         self.parts = parts or [(unit, None)]
         self.kind = kind          # routines (a TPSExec registers them) | classes (a TPSRuntimeClassImporter)
-        self.deps = list(deps)    # the class libraries a host registers before this one
+        self.deps = list(deps)    # the class libraries before this one: its compile side registers them first
+        self.streams = streams    # its entries take Streams (the hand-written units' SIRegister_Classes ...)
 
 
 DATE_TYPES = re.compile(r'(?i)\b(TDateTime|TDate|TTime|TTimeStamp|TSystemTime)\b')
@@ -115,8 +116,18 @@ LIBS = {
                kind='classes'),
     'Classes': Lib('Classes', 'uPSC_classes', 'uPSR_classes', 'SIRegister_Classes', 'RIRegister_Classes', ['Classes'],
                    parts=[('Classes', lambda g: not std_part(g)), ('SysUtils', lambda g: classes_consts(g))],
-                   kind='classes', deps=['Std']),
+                   kind='classes', deps=['Std'], streams=True),
 }
+# the VCL, each unit after the units its interface uses (Controls uses Menus: TControl.PopupMenu); a library's
+# compile side registers those before it, so a host's order (the hand-written units had Menus last) does not matter
+_VCL = []
+for _u, _c, _streams in [('Graphics', 'graphics', True), ('Menus', 'menus', False), ('Controls', 'controls', False),
+                         ('Forms', 'forms', False), ('StdCtrls', 'stdctrls', False), ('ExtCtrls', 'extctrls', False),
+                         ('Buttons', 'buttons', False)]:
+    LIBS[_u] = Lib(_u, 'uPSC_' + _c, 'uPSR_' + _c, 'SIRegister_' + _u, 'RIRegister_' + _u, [_u], kind='classes',
+                   deps=['Std', 'Classes'] + _VCL, streams=_streams)
+    _VCL.append(_u)
+VCL_UNITS = set(_VCL)
 
 
 for _k, _l in LIBS.items():
@@ -140,10 +151,24 @@ def legacy_names(fn):
 def lib_routines(name):
     """the upper-case names of the routines library name declares (its model's, before acceptance)"""
     if name not in _NAMES:
-        # a class library registers no routines
-        _NAMES[name] = set() if LIBS[name].kind == 'classes' else {g.key[1] for g in Emitter(LIBS[name]).groups
-                                                                   if g.key[0] == 'R'}
+        _NAMES[name] = {g.key[1] for g in Emitter(LIBS[name]).groups if g.key[0] == 'R'}
     return _NAMES[name]
+
+
+_SIGS = {}
+
+
+def lib_routine_sigs(name):
+    """(upper name, parameter types) -> spaces, of the routines library name declares (before acceptance)"""
+    if name not in _SIGS:
+        out = {}
+        for g in Emitter(LIBS[name]).groups:
+            if g.key[0] == 'R':
+                for t, sset, d in g.variants:
+                    key = (d.name.upper(), tuple(merge.norm(p.type) if p.type else '' for p in d.params))
+                    out.setdefault(key, set()).update(sset)
+        _SIGS[name] = out
+    return _SIGS[name]
 
 
 def legacy_owners():
@@ -169,6 +194,11 @@ def ansi(text):
 def unicode_in(sset):
     return any(spaces.BY_NAME[n].family == 'delphi' and spaces.BY_NAME[n].cv >= 20 for n in sset)
 
+
+# the integer types a bound may take Low or High of
+INT_RANGES = {'BYTE': (0, 255), 'SHORTINT': (-128, 127), 'WORD': (0, 65535), 'SMALLINT': (-32768, 32767),
+              'CARDINAL': (0, 4294967295), 'LONGWORD': (0, 4294967295), 'INTEGER': (-2147483648, 2147483647),
+              'LONGINT': (-2147483648, 2147483647), 'INT64': (-2 ** 63, 2 ** 63 - 1)}
 
 # System's constants a bound may name
 SYSTEM_CONSTS = {'MAXINT': 2147483647, 'MAXLONGINT': 2147483647, 'MAXWORD': 65535, 'MAXBYTE': 255,
@@ -264,6 +294,101 @@ def const_eval(text, sp, depth=0):
     except Exception:  # noqa: BLE001
         return None
     return v if isinstance(v, int) else None
+
+
+_ENUM_OF = None
+
+
+def enum_of(value, any_=False):
+    """the enum type a value belongs to (maManual: TMenuItemAutoFlag), if one type of the snapshots has it; with
+    any_, whether some enum has it (the LCL's psSolid is FPCanvas' and Delphi's)"""
+    global _ENUM_OF
+    if _ENUM_OF is None:
+        _ENUM_OF = {}
+        for n, hits in type_index().items():
+            for u, g, uni in hits:
+                for t, sset, d in g.variants:
+                    if d.kind == 'enum':
+                        for x, v in d.items:
+                            _ENUM_OF.setdefault(x.upper(), set()).add(d.name)
+    v = bare(value.strip()).upper()
+    names = _ENUM_OF.get(v, set())
+    if any_:
+        return bool(names)
+    return next(iter(names)) if len(names) == 1 else None
+
+
+def empty_record(t, sset):
+    """whether type t is a record of no fields in every space of sset (Messages' TDWordFiller on Win32)"""
+    if not isinstance(t, str) or not re.fullmatch(r'[\w.]+', t.strip()):
+        return False
+    n = bare(t.strip()).upper()
+    # each space's own declaration: the merge keeps a record's fields apart (Win64's Filler is Win32's nothing)
+    hit = [node_in(u, sp, n) for u, g, _ in type_index().get(n, []) for sp in sset if sp in g.spaces()]
+    hit = [d for d in hit if d is not None and d.kind == 'record']
+    return bool(hit) and all(not d.fields and d.get('variant') is None for d in hit)
+
+
+def enum_flags(flags):
+    """an enum's registration flags for psaccept's T command"""
+    return ','.join((['scoped'] if flags.get('scoped') else []) +
+                    (['minenum=%d' % flags['minenum']] if flags.get('minenum', 1) != 1 else []))
+
+
+_LCL = {}
+
+
+def lcl_spaces(u):
+    """the Free Pascal spaces whose unit u is the LCL's (its snapshot's source is under lazarus/)"""
+    if u not in _LCL:
+        out = set()
+        for sp in spaces.SPACES:
+            if sp.family == 'fpc':
+                f = os.path.join(spaces.HERE, 'api', sp.name, u + '.api')
+                if os.path.isfile(f):
+                    with open(f, encoding='utf-8') as h:
+                        h.readline()
+                        if ' lazarus/' in h.readline():
+                            out.add(sp.name)
+        _LCL[u] = out
+    return _LCL[u]
+
+
+def enum_subrange(t, sset):
+    """whether type t is a subrange of an enum's values in spaces sset (TBorderStyle = bsNone..bsSingle)"""
+    if not isinstance(t, str) or not re.fullmatch(r'[\w.]+', t):
+        return False
+    for u, g, _ in type_index().get(bare(t).upper(), []):
+        for sp in sset:
+            d = node_in(u, sp, bare(t)) if sp in g.spaces() else None
+            if d is not None and d.kind == 'subrange' and enum_of(d.low):
+                return True
+    return False
+
+
+def renamed(m, text, k):
+    """text with the member's own types under their script (k = 0) or Delphi (k = 1) names"""
+    for n, names in getattr(m, 'ren', {}).items():
+        text = re.sub(r'(?i)(?<![\w.])%s\b' % re.escape(n), names[k], text)
+    return text
+
+
+def scoped_enum(name):
+    """whether enum type name is declared scoped in some space (System.UITypes' TFontPitch)"""
+    return any(d.kind == 'enum' and d.scoped for u, g, _ in type_index().get(bare(name).upper(), [])
+               for t, ss, d in g.variants)
+
+
+def record_const(v, depth=0):
+    """whether v names a constant of a record (clBlack = TColors.Black, TColors = TColorRec): its value is the
+    host's, as any constant's; an enum's value under another name is not (no AddConstant takes an enum)"""
+    if '.' not in v or depth > 4:
+        return False
+    for u, g, uni in type_index().get(bare(v.rsplit('.', 1)[0]).upper(), []):
+        for t, sset, d in g.variants:
+            if d.kind == 'record' or d.kind in ('alias', 'strong') and record_const(d.target + '.x', depth + 1):
+                return True
+    return False
 
 
 def lit(text, width=200):
@@ -374,7 +499,14 @@ class Emitter:
         ok_any = False
         covered = set()                  # a space takes the first unit's declaration of the name
         for u, g, uni in hit:
-            ok_any = self.need_group(n, u, g, uni, covered) or ok_any
+            # a library of the RTL takes no type of the LCL (Free Pascal Linux' HINST is LCLType's only)
+            ex = set() if self.lib.unit in VCL_UNITS else lcl_spaces(u)
+            if ex:
+                c2 = covered | ex
+                ok_any = self.need_group(n, u, g, uni, c2) or ok_any
+                covered |= c2 - ex
+            else:
+                ok_any = self.need_group(n, u, g, uni, covered) or ok_any
         self.typed[n] = ok_any
         return ok_any
 
@@ -442,6 +574,17 @@ class Emitter:
             return self.record_decl(d, sset or self.universe)
         if k == 'enum':
             flags = {'scoped': d.scoped, 'minenum': d.minenum}
+            # a value that names constants (TStandardGesture's sgLeft = sgiLeft, TWheelRouting's
+            # MOUSEWHEEL_ROUTING_FOCUS) is their number: the script's compiler registers the type before them
+            items = []
+            for x, v in d.items:
+                if v is not None and not re.fullmatch(r'-?\d+', v.strip()) and sset:
+                    vals = {const_eval(v, sp) for sp in sset}
+                    if len(vals) == 1 and None not in vals:
+                        v = str(vals.pop())
+                items.append((x, v))
+            if items != list(d.items):
+                d = pasread.Node('enum', d.name, items=items, scoped=d.scoped, minenum=d.minenum)
             return pasread.render_type_inline(d), flags
         if k in ('alias', 'strong'):
             t = d.target
@@ -463,6 +606,9 @@ class Emitter:
         if k == 'subrange':
             base = self.subrange_base(d)
             if base is None:
+                lo, hi = enum_of(d.low), enum_of(d.high)
+                if lo and lo == hi:
+                    return lo, flags
                 return None, 'a subrange of no known bounds: %s..%s' % (d.low, d.high)
             return base, flags
         if k == 'array':
@@ -509,6 +655,8 @@ class Emitter:
         for f in d.fields:
             if f.get('cls') or f.get('static'):
                 continue
+            if empty_record(f.type, sset):
+                continue        # a field of no size (TWMKey's MsgFiller: TDWordFiller on Win32) changes no offset
             t = self.field_type(f.type, sset, nested)
             if t is None:
                 return None, 'a field of a type not imported: %s: %s' % (
@@ -533,6 +681,8 @@ class Emitter:
         for a in v.arms:
             fs = []
             for f in a.fields:
+                if empty_record(f.type, sset):
+                    continue    # of no size: TMessage's WParamFiller on Win32
                 t = self.field_type(f.type, sset, nested)
                 if t is None:
                     return None
@@ -626,6 +776,9 @@ class Emitter:
         """the ordinal type a subrange is laid out as, Delphi's rule: the smallest that holds both bounds"""
         def val(x):
             x = x.strip()
+            m = re.fullmatch(r'(?i)(low|high)\s*\(\s*(\w+)\s*\)', x)
+            if m and m.group(2).upper() in INT_RANGES:
+                return INT_RANGES[m.group(2).upper()][m.group(1).lower() == 'high']
             v = pasread.const_value(x, SYSTEM_CONSTS)
             if isinstance(v, int):
                 return v
@@ -678,8 +831,8 @@ class Emitter:
                         self.lose('%s (%s)' % (pasread.render_routine(d), sp),
                                   'WideString is UnicodeString there: the overload of each is one routine twice')
 
-    def collect(self):
-        self.twins()
+    def name_routines(self):
+        """the run time name of each routine's overloads"""
         ordinal = {}                                     # routine name -> its signature groups, oldest first
         for g in self.groups:
             if g.key[0] == 'R':
@@ -724,6 +877,10 @@ class Emitter:
                 # an overload too where another library has the name (RandomFrom of Math and of StrUtils): a
                 # routine registered without overload hides those registered before it
                 g.overloaded = len(gs) > 1 or any(name in lib_routines(o) for o in LIBS if o != self.lib.name)
+
+    def collect(self):
+        self.twins()
+        self.name_routines()
         consts = legacy.load_consts(self.lib.cfile + '.pas')
         for g in self.groups:
             k = g.key[0]
@@ -755,7 +912,8 @@ class Emitter:
                 self.lose('const ' + d.name, 'a set constant is not imported yet: ' + v)
                 continue
             if re.fullmatch(r'[A-Za-z_][\w.]*', v) and v.lower() not in ('true', 'false') and \
-                    bare(v).upper() not in const_index() and bare(v).upper() not in SYSTEM_CONSTS:
+                    bare(v).upper() not in const_index() and bare(v).upper() not in SYSTEM_CONSTS and \
+                    not record_const(v):
                 self.lose('const ' + d.name, 'a constant of an enumeration is not imported yet: ' + v)
                 continue
             self.items.append(('C', d.name, cls, sset, g.unit))
@@ -786,7 +944,8 @@ class Emitter:
                         if not self.need(n, sset):
                             bad = 'a type not imported: ' + n
                             break
-                        if bare(n).upper() in self.proc_types:
+                        if bare(n).upper() in self.proc_types and \
+                                bare(n).upper() not in getattr(self, 'event_types', ()):
                             bad = 'a procedural parameter: native code cannot call a script routine'
                             break
                     if bad:
@@ -852,10 +1011,16 @@ class Emitter:
     def qualified(self, t, sset):
         """type name t, qualified by its unit where two units the binding unit uses declare it there (Linux'
         UnixType has a TTime = Int64 of its own beside System's): the library's own, else System's"""
-        if not re.fullmatch(r'[A-Za-z_]\w*', t):
-            return t
         if not hasattr(self, '_used'):
             self._used = self.uses()
+        m = re.fullmatch(r'([A-Za-z_][\w.]*)\.([A-Za-z_]\w*)', t)
+        if m:
+            unit = spaces.short(m.group(1)).lower()
+            if all(any(n.lower() == unit and sp in ss for n, ss in self._used) for sp in sset):
+                return t
+            t = m.group(2)                    # Delphi 10's StdCtrls names it so, its uses have no UITypes
+        if not re.fullmatch(r'[A-Za-z_]\w*', t):
+            return t
         hits = type_index().get(t.upper(), [])
         per = []                              # for each space: the used units that declare t there
         for sp in sset:
@@ -903,7 +1068,7 @@ class Emitter:
                 if flags.get('base'):
                     cmds.append('B %s|%s' % (name, flags['base']))
                 else:
-                    cmds.append('T %s|%s' % (name, decl if uni else ansi(decl)))
+                    cmds.append('T %s|%s|%s' % (name, decl if uni else ansi(decl), enum_flags(flags)))
                 refs.append(('T', i))
             for i, it in enumerate(self.items):
                 if it[0] == 'F' and sp in it[2]:
@@ -947,7 +1112,9 @@ class Emitter:
         have = {}
         for unit, units in self.part_units:
             for sn, u in units.items():
-                for n in [unit] + [spaces.short(x) for x in u.uses]:
+                # Free Pascal has no unit scopes: the LCL's System.UITypes is not found as UITypes
+                fpc = spaces.BY_NAME[sn].family == 'fpc'
+                for n in [unit] + [x if fpc and '.' in x else spaces.short(x) for x in u.uses]:
                     have.setdefault(n.lower(), [n, set()])[1].add(sn)
         out = []
         # the library's own units last: a name they declare wins over another unit's (Linux' UnixType has a
@@ -982,6 +1149,43 @@ class Emitter:
         out.extend(ind + b for b in body)
         if c:
             out.append(ind + c)
+
+    def run_routines(self, r):
+        """the typed constants that bind the routines, added to r, and their registrations on S"""
+        reg = []
+        n = 0
+        for it in self.items:
+            if it[0] != 'F':
+                continue
+            _, d, sset, imp, ov, alias = it
+            n += 1
+            pt, cc = self.native_type(d, sset)
+            # qualified: Free Pascal takes the first unit's routine of that name for a procedural constant, not
+            # the overload of another unit (StrUtils.StringReplace, not SysUtils')
+            qual = '%s.%s' % (d.home, d.name)
+            fix = FIXES.get((d.home, d.name.upper(), tuple(merge.norm(p.type) for p in d.params)))
+            comp = any(merge.norm(x) == 'comp' for x in [p.type for p in d.params] + [d.result or ''])
+            if fix:
+                where, body, why = fix
+                fhead = pt.replace(d.rkind, '%s B%d' % (d.rkind, n), 1)
+                if where is None:
+                    self.guarded(r, sset, self.universe, ['{ %s }' % why, '%s; %s' % (fhead, body)], ind='')
+                else:
+                    self.guarded(r, sset, self.universe, [
+                        '{ %s }' % why, '{$IF %s}' % where, '%s; %s' % (fhead, body), '{$ELSE}',
+                        'const B%d: %s = %s;' % (n, pt, qual), '{$IFEND}'], ind='')
+            elif comp:
+                # a Comp goes in and comes back on the FPU stack, where a script's Comp is an Int64
+                self.guarded(r, sset, self.universe, [self.comp_bridge(d, n, qual)], ind='')
+                cc = 'register'
+            else:
+                self.guarded(r, sset, self.universe, ['const B%d: %s = %s;' % (n, pt, qual)], ind='')
+            body = ["S.RegisterDelphiFunction(@B%d, '%s', cd%s);" % (n, imp, cc.capitalize())]
+            if alias:
+                body.append("S.RegisterDelphiFunction(@B%d, '%s', cd%s); { the hand-written unit's name }"
+                            % (n, alias, cc.capitalize()))
+            self.guarded(reg, sset, self.universe, body)
+        return reg
 
     def write(self):
         lib = self.lib
@@ -1051,39 +1255,7 @@ class Emitter:
                     '  uPSRuntime, uPSUtils;', '', 'procedure %s(S: TPSExec);' % lib.rentry, '',
                     'implementation', ''] + self.uses_lines() + [
                     '', '{ one typed constant per overload: it binds that overload and no other }', '']
-        reg = []
-        n = 0
-        for it in self.items:
-            if it[0] != 'F':
-                continue
-            _, d, sset, imp, ov, alias = it
-            n += 1
-            pt, cc = self.native_type(d, sset)
-            # qualified: Free Pascal takes the first unit's routine of that name for a procedural constant, not
-            # the overload of another unit (StrUtils.StringReplace, not SysUtils')
-            qual = '%s.%s' % (d.home, d.name)
-            fix = FIXES.get((d.home, d.name.upper(), tuple(merge.norm(p.type) for p in d.params)))
-            comp = any(merge.norm(x) == 'comp' for x in [p.type for p in d.params] + [d.result or ''])
-            if fix:
-                where, body, why = fix
-                fhead = pt.replace(d.rkind, '%s B%d' % (d.rkind, n), 1)
-                if where is None:
-                    self.guarded(r, sset, self.universe, ['{ %s }' % why, '%s; %s' % (fhead, body)], ind='')
-                else:
-                    self.guarded(r, sset, self.universe, [
-                        '{ %s }' % why, '{$IF %s}' % where, '%s; %s' % (fhead, body), '{$ELSE}',
-                        'const B%d: %s = %s;' % (n, pt, qual), '{$IFEND}'], ind='')
-            elif comp:
-                # a Comp goes in and comes back on the FPU stack, where a script's Comp is an Int64
-                self.guarded(r, sset, self.universe, [self.comp_bridge(d, n, qual)], ind='')
-                cc = 'register'
-            else:
-                self.guarded(r, sset, self.universe, ['const B%d: %s = %s;' % (n, pt, qual)], ind='')
-            body = ["S.RegisterDelphiFunction(@B%d, '%s', cd%s);" % (n, imp, cc.capitalize())]
-            if alias:
-                body.append("S.RegisterDelphiFunction(@B%d, '%s', cd%s); { the hand-written unit's name }"
-                            % (n, alias, cc.capitalize()))
-            self.guarded(reg, sset, self.universe, body)
+        reg = self.run_routines(r)
         r += ['', 'procedure %s(S: TPSExec);' % lib.rentry, 'begin'] + reg + ['end;', '', 'end.', '']
 
         for name, text in ((lib.cfile, c), (lib.rfile, r)):
@@ -1129,7 +1301,25 @@ def classes_consts(g):
 EXTRA_TYPES = {'Std': ['TRect']}           # what a hand-written unit registered that no member of it needs
 PUBLIC = {'public', 'published', 'default'}
 DIRECT = {('TOBJECT', 'FREE')}             # bound by its own address: the run time knows TObject.Free (nil.Free)
-LEGACY_STREAMS = {'TSTRINGS'}              # the per-class entries of the hand-written units that took Streams
+LEGACY_STREAMS = {'TSTRINGS', 'TBITMAP'}   # the per-class entries of the hand-written units that took Streams
+# entries of the hand-written units' interfaces the classes do not give: kept, so a host that calls them still
+# compiles. (side, declaration, body)
+LEGACY_ENTRIES = {
+    'Controls': [
+        ('R', 'procedure RIRegister_TDragObject(CL: TPSRuntimeClassImporter);',
+         ['{ the hand-written unit\'s name of RIRegisterTDragObject }', 'begin', '  RIRegisterTDragObject(CL);',
+          'end;']),
+        ('R', 'procedure RIRegisterKeyPressHelper(aClass: TPSRuntimeClass);',
+         ['{ nothing to do: OnKeyPress is registered with its class, and a script\'s Char is Delphi\'s }', 'begin',
+          'end;'])],
+    'Menus': [
+        ('C', 'procedure SIRegisterTMENUITEMSTACK(CL: TPSPascalCompiler);',
+         ['{ nothing: TMenuItemStack is not imported, its parent TStack (Contnrs) is not (Generator/loss/Menus.txt) }',
+          'begin', 'end;']),
+        ('R', 'procedure RIRegisterTMENUITEMSTACK(Cl: TPSRuntimeClassImporter);',
+         ['{ nothing: TMenuItemStack is not imported, its parent TStack (Contnrs) is not (Generator/loss/Menus.txt) }',
+          'begin', 'end;'])],
+}
 ORDER = [s.name for s in spaces.SPACES]
 COUNT_PARAM = re.compile(r'(?i)count|size|len')
 # the interfaces a script's compiler declares itself (unless PS_NOINTERFACES)
@@ -1163,6 +1353,17 @@ def script_type(t, uni):
     return t
 
 
+_SELECTED = {}
+
+
+def selected(name):
+    """the classes of class library name, selected once: each library selects the libraries before it, and they
+    theirs (the VCL's chain would select Classes 2^7 times)"""
+    if name not in _SELECTED:
+        _SELECTED[name] = ClassEmitter(LIBS[name]).select()
+    return _SELECTED[name]
+
+
 class Cls:
     """a class of a class library: its declaration in each space, the spaces it is imported in"""
 
@@ -1171,11 +1372,13 @@ class Cls:
         self.nodes, self.sset = {}, set()
         self.methods, self.props = [], []   # [Member]
         self.abstract, self.stream, self.stubs = set(), set(), set()
+        self.nested = set()                 # upper names of the types nested in it or an ancestor
 
 
 class Member:
     def __init__(self, kind, d, sset):
         self.kind, self.d, self.sset = kind, d, sset
+        self.ren = {}                       # its own types: upper name -> (script name, Delphi name)
         self.imp, self.ov, self.wrap, self.event, self.streams = None, False, None, False, False
         self.decls = []                     # [(script declaration, spaces)]
 
@@ -1192,6 +1395,7 @@ class ClassEmitter(Emitter):
         self.classes = None
         self.known, self.cunit = {}, {}      # upper class name -> its spaces; -> its unit (this library's and before)
         self.dep_classes = []                # the classes of the libraries before this one, in their order
+        self.cls_lib = {}                    # upper class name -> the earlier library that has it
         self.event_types = set()
 
     @staticmethod
@@ -1205,6 +1409,26 @@ class ClassEmitter(Emitter):
         if self.classes is not None and n in self.known or n in PS_INTERFACES:
             return True
         return super().need(name, owner_spaces)
+
+    def foreign(self, u):
+        """every type of a class library is registered where the compiler has none of that name yet: an earlier
+        library may have it (Classes registers Forms' THelpEvent for TBasicAction), and two procedural types of
+        one name are two types to the script's compiler (a property of one, a variable of the other: mismatch)"""
+        return True
+
+    def routine(self, g):
+        """a routine an earlier library registers with these parameters (Forms' FreeObjectInstance of Delphi 7,
+        Classes' again) is that one to a script: two would be an ambiguous call"""
+        for i, (t, sset, d) in enumerate(g.variants):
+            key = (d.name.upper(), tuple(merge.norm(p.type) if p.type else '' for p in d.params))
+            for dep in self.lib.deps:
+                dup = sset & lib_routine_sigs(dep).get(key, set())
+                if dup:
+                    self.lose('%s (%s)' % (pasread.render_routine(d), ', '.join(sorted(dup, key=ORDER.index))),
+                              "%s's registers it: one routine to a script" % dep)
+                    sset = sset - dup
+            g.variants[i] = (t, sset, d)
+        super().routine(g)
 
     def add_type(self, name, decl, sset, flags, foreign, uni):
         # an enum's flags as they change its registration: an inline one ({}) and a declared one (not scoped, of
@@ -1285,6 +1509,12 @@ class ClassEmitter(Emitter):
                 out |= {x.split('=')[0].strip().upper() for x in decl.strip('()').split(',')}
         return out
 
+    @staticmethod
+    def number(text, sset):
+        """the integer a default names in every space of sset (MB_OK), or None"""
+        vals = {const_eval(text, sp) for sp in sset}
+        return vals.pop() if len(vals) == 1 and None not in vals else None
+
     def default_ok(self, text):
         """whether a script's compiler reads default text: a literal, True, False, nil, a set or value of an
         enum registered here, a constant of the library; not a cast (TThreadID(-1)) nor another unit's
@@ -1316,9 +1546,10 @@ class ClassEmitter(Emitter):
         if self.classes is not None:
             return self.classes
         for dep in self.lib.deps:
-            for c in ClassEmitter(LIBS[dep]).select():
+            for c in selected(dep):
                 self.known[c.name.upper()] = set(c.sset)
                 self.cunit[c.name.upper()] = c.unit
+                self.cls_lib.setdefault(c.name.upper(), dep)
                 self.dep_classes.append(c)
         per = {}
         for g in self.groups:
@@ -1394,6 +1625,7 @@ class ClassEmitter(Emitter):
                     r = pasread.Node('property', m.name, **{k: v for k, v in x.__dict__.items()
                                                             if k not in ('kind', 'name')})
                     r.vis = m.vis
+                    r.home_cls = x.get('home_cls') or anc.name     # its type is named in that class's unit
                     if m.get('read'):
                         r.read = m.read
                     if m.get('write'):
@@ -1412,6 +1644,10 @@ class ClassEmitter(Emitter):
             ch = self.chain(c.name.upper(), sp)
             if any(x.name.upper() == 'TSTREAM' for x in ch):
                 c.stream.add(sp)
+            # not an alias of the unit's type of that name (TList.TDirection = System.Types.TDirection)
+            c.nested |= {m.name.upper() for x in ch for m in x.members
+                         if m.kind not in ('routine', 'property', 'const', 'field', 'var') and m.name and
+                         not (m.kind in ('alias', 'strong') and bare(m.target).upper() == m.name.upper())}
             # an abstract method that no class of the chain overrides: Delphi warns where it is created
             abstract = set()
             for node in reversed(ch):
@@ -1429,18 +1665,18 @@ class ClassEmitter(Emitter):
                     if x.get('vis') not in PUBLIC:
                         continue
                     if x.kind == 'routine':
-                        anc.add(merge.text(x))
+                        anc.add(self.scoped_text(x, a.name, sp))
                     elif x.kind == 'property':
                         r = self.resolve_prop(ch, i, x)
                         if r is not None:
-                            anc.add(merge.text(r))
+                            anc.add(self.scoped_text(r, r.get('home_cls') or a.name, sp))
             ctors = False
             for m in ch[0].members:
                 if m.get('vis') not in PUBLIC:
                     continue
                 if m.kind == 'routine':
                     t = merge.text(m)
-                    if 'override' in m.dirs and t in anc:
+                    if 'override' in m.dirs and self.scoped_text(m, ch[0].name, sp) in anc:
                         continue
                     if m.rkind == 'constructor' and not m.get('cls'):
                         ctors = True
@@ -1455,7 +1691,7 @@ class ClassEmitter(Emitter):
                         continue
                     m = r
                     t = merge.text(m)
-                    if t in anc:
+                    if self.scoped_text(m, m.get('home_cls') or ch[0].name, sp) in anc:
                         continue
                     k = ('P', t)
                 elif m.kind == 'field':
@@ -1487,8 +1723,9 @@ class ClassEmitter(Emitter):
             if ctors and all(m.streams for m in ctors):
                 c.stream.add(sp)
 
-    def usable(self, what, texts, sset, prop=False, quiet=False):
-        """the spaces of sset in which a script has every type texts name; None, with the loss, where it has none"""
+    def usable(self, what, texts, sset, prop=False, quiet=False, skip=()):
+        """the spaces of sset in which a script has every type texts name (but those of skip, the member's own);
+        None, with the loss, where it has none"""
         lose = (lambda w, y: None) if quiet else self.lose
         for x in texts:
             if not isinstance(x, str):
@@ -1498,6 +1735,8 @@ class ClassEmitter(Emitter):
                 continue                 # a string to a script, the wrapper converts (by value only)
             for n in names_in(x):
                 u = bare(n).upper()
+                if u in skip:
+                    continue
                 if u in self.known:
                     sset = sset & self.known[u]
                     if not sset:
@@ -1507,15 +1746,177 @@ class ClassEmitter(Emitter):
                 if not self.need(n, sset):
                     lose(what, 'a type not imported: ' + n)
                     return None
-                if u in self.proc_types and not (prop and u in self.event_types):
+                if u in self.proc_types and u not in self.event_types:
                     lose(what, 'a procedural parameter: native code cannot call a script routine')
                     return None
         return sset
 
+    def clash_of(self, n, scope, sset):
+        """unit scope's own declaration of type n where an earlier unit declares n otherwise (ExtCtrls'
+        TCanResizeEvent of TSplitter, Controls' of TControl): the script's n is the earlier one; else None"""
+        hits = type_index().get(n.upper(), [])
+        for sp in sorted(sset, key=ORDER.index):
+            first = next((u for u, g, _ in hits if sp in g.spaces()), None)
+            own = node_in(scope, sp, n) if any(u == scope for u, g, _ in hits) else None
+            if own is None or first is None or first == scope:
+                continue
+            other = node_in(first, sp, n)
+            # an alias of the other unit's type of that name is that type (Classes' TDuplicates)
+            if any(x is not None and x.kind in ('alias', 'strong') and bare(x.target).upper() == n.upper()
+                   for x in (own, other)):
+                continue
+            if other is not None and merge.text(other) != merge.text(own):
+                return own
+        return None
+
+    def enum_like(self, t, m, depth=0):
+        """whether type t is an enum, a subrange of one or an alias of either, in the spaces of member m"""
+        if not isinstance(t, str) or not re.fullmatch(r'[\w.]+', t) or depth > 5:
+            return False
+        if t.upper() in m.ren and len(m.ren[t.upper()]) > 2:
+            d = m.ren[t.upper()][2]           # TCustomLinkLabel.TLinkAlignment = taLeftJustify..taRightJustify
+            return d.kind == 'enum' or d.kind == 'subrange' and bool(enum_of(d.low, True)) or \
+                d.kind in ('alias', 'strong') and self.enum_like(d.target, m, depth + 1)
+        for u, g, _ in type_index().get(bare(t).upper(), []):
+            for sp in m.sset:
+                d = node_in(u, sp, bare(t)) if sp in g.spaces() else None
+                if d is None:
+                    continue
+                if d.kind == 'enum' or d.kind == 'subrange' and enum_of(d.low):
+                    return True
+                if d.kind in ('alias', 'strong') and bare(d.target).upper() != bare(t).upper() and \
+                        self.enum_like(d.target, m, depth + 1):
+                    return True
+                if d.kind in ('alias', 'strong') and bare(d.target).upper() == bare(t).upper():
+                    continue
+                return False
+        return False
+
+    def check_line(self, var, t):
+        self.range_check = True
+        # the bounds of the variable's type: a body names no type (TScrollBox's Controls[] hides the unit Controls)
+        return 'PS_CheckRange(PS_Ord(@%s, SizeOf(%s)), Ord(Low(%s)), Ord(High(%s)));' % (var, var, var, var)
+
+    def scoped_text(self, m, cls, sp):
+        """a member's text as a comparison of two classes' sees it: with the class whose nested type it names
+        (TCustomButton's Style: TButtonStyle is its own nested type, TBitBtn's Buttons' TButtonStyle)"""
+        t = merge.text(m)
+        texts = [m.type] + [p.type for p in m.params] if m.kind == 'property' else \
+            [p.type for p in m.params] + [m.result]
+        nested = self.nested_names(cls, sp)
+        if any(bare(n).upper() in nested for x in texts if isinstance(x, str) for n in names_in(x)):
+            t += ' |nested ' + cls
+        return t
+
+    def nested_names(self, cls, sp):
+        """the upper names of the types nested in class cls itself in space sp, but an alias of the unit's type of
+        the same name (TList.TDirection = System.Types.TDirection)"""
+        u = self.cunit.get(cls.upper())
+        node = node_in(u, sp, cls) if u else None
+        if node is None or node.kind != 'class':
+            return {}
+        return {m.name.upper(): m for m in node.members
+                if m.kind not in ('routine', 'property', 'const', 'field', 'var') and m.name and
+                not (m.kind in ('alias', 'strong') and bare(m.target).upper() == m.name.upper())}
+
+    def local_types(self, c, what, texts, scope, sset, owner_cls=None):
+        """the types texts name that a script must see under a name of their own: one nested in c or an ancestor
+        (TCustomButton.TButtonStyle beside Buttons' TButtonStyle), one of unit scope whose name an earlier unit's
+        type has (ExtCtrls' TCanResizeEvent beside Controls'). Each is registered as Owner_Name, its values are the
+        script's (as a nested enum's are Delphi's), the member's declaration names it so and its wrapper as Delphi
+        does: {upper name: (script name, Delphi name)}; None, with the loss, where one cannot be registered"""
+        out = {}
+        for x in texts:
+            for n in names_in(x) if isinstance(x, str) else []:
+                N = n.upper()
+                if '.' in n or N in out or N in self.known:
+                    continue
+                node = owner = None
+                nested = False
+                for sp in sorted(sset, key=ORDER.index):
+                    node = self.nested_names(owner_cls or c.name, sp).get(N)
+                    if node is not None:
+                        owner, nested = owner_cls or c.name, True
+                        break
+                if node is None:
+                    node = self.clash_of(n, scope, sset)
+                    owner = scope
+                if node is None:
+                    continue
+                if nested and node.get('vis') not in PUBLIC:
+                    # a protected nested type (TEditButton.TButtonPosition): no code outside the class names it
+                    self.lose(what, 'its type %s.%s is %s' % (owner, node.name, node.get('vis')))
+                    return None
+                sn = '%s_%s' % (owner, node.name)
+                if node.kind in ('alias', 'strong') and re.fullmatch(r'[\w.]+', node.target) and \
+                        bare(node.target).upper() != N:
+                    # an alias of a type of a name of its own (ExtCtrls' TCanResizeEvent = TSplitterCanResizeEvent)
+                    if not self.need(bare(node.target), sset):
+                        self.lose(what, 'its type %s.%s is a type not imported: %s' % (owner, node.name, node.target))
+                        return None
+                    out[N] = (bare(node.target), '%s.%s' % (owner, node.name))
+                    continue
+                if node.kind == 'record':
+                    decl, flags = self.record_decl(node, sset)
+                else:
+                    decl, flags = self.ps_type(node, sset)
+                if decl is None:
+                    self.lose(what, 'its type %s.%s: %s' % (owner, node.name, flags))
+                    return None
+                if node.kind in ('enum', 'record'):
+                    deps = []
+                elif node.kind == 'proc':        # the types of its parameters, not their names
+                    deps = [y for x in [q.type for q in node.params] + [node.result or ''] if isinstance(x, str)
+                            for y in names_in(x)]
+                else:
+                    deps = [y for y in names_in(decl) if y.upper() not in (N, sn.upper())]
+                bad = [y for y in deps if not self.need(y, sset)]
+                if bad:
+                    self.lose(what, 'its type %s.%s names a type not imported: %s' % (owner, node.name, bad[0]))
+                    return None
+                if sn.upper() not in self.typed:
+                    self.typed[sn.upper()] = True
+                    self.add_type(sn, decl, sset, flags if isinstance(flags, dict) else {}, True, sset)
+                    if node.kind == 'proc':
+                        self.proc_types.add(sn.upper())
+                        if node.ofobject:
+                            self.event_types.add(sn.upper())
+                out[N] = (sn, '%s.%s' % (owner, node.name), node)
+        return out
+
+    def home_unit(self, c, d):
+        """the unit whose scope a member's types are named in: an inherited property's ancestor's"""
+        h = d.get('home_cls')
+        return self.cunit.get(h.upper(), c.unit) if h else c.unit
+
+    def class_refs(self, name, decl, seen=None):
+        """the classes a type's declaration names, and those of the types it names (registered here)"""
+        seen = set() if seen is None else seen
+        if name.upper() in seen:
+            return set()
+        seen.add(name.upper())
+        out = set()
+        for n in names_in(decl):
+            b = bare(n).upper()
+            if b in self.known:
+                out.add(self.cname(b))
+            else:
+                for t in self.types:
+                    if t[0].upper() == b:
+                        out |= self.class_refs(t[0], t[1], seen)
+        return out
+
+    def dep_streams(self):
+        """the stream classes of the libraries before this one (TStream and its descendants)"""
+        if getattr(self, '_dep_streams', None) is None:
+            self._dep_streams = {n for n, ss in self.known.items() if n in self.cls_lib and
+                                 any(any(x.name.upper() == 'TSTREAM' for x in self.chain(n, sp)) for sp in ss)}
+        return self._dep_streams
+
     def streams_in(self, texts):
         """whether a member or a type names a stream class, or a type that does (TGetDeltaStreamsEvent names
         TGetStreamProc, which names TStream): it is registered where the streams are (SIRegister_Classes' Streams)"""
-        names = {c.name.upper() for c in (self.classes or []) if c.stream}
+        names = {c.name.upper() for c in (self.classes or []) if c.stream} | self.dep_streams()
         grown = True
         while grown:                      # the types that name them, to the end
             grown = False
@@ -1537,6 +1938,19 @@ class ClassEmitter(Emitter):
             return self.lose(what, 'a class constructor or destructor')
         if d.rkind == 'destructor' and (c.name.upper(), d.name.upper()) != ('TOBJECT', 'DESTROY'):
             return self.lose(what, "a destructor: a script frees an object with Free or TObject's Destroy")
+        # a default a script cannot read whose value is a number (TApplication.MessageBox's Flags = MB_OK): that
+        if any(p.default is not None and not self.default_ok(p.default) and self.number(p.default, sset) is not None
+               for p in d.params):
+            d = pasread.Node('routine', d.name, **dict((k, v) for k, v in d.__dict__.items() if k not in ('kind', 'name')))
+            ps = []
+            for p in d.params:
+                if p.default is not None and not self.default_ok(p.default) and \
+                        self.number(p.default, sset) is not None:
+                    p = pasread.Node(p.kind, p.name, **dict((k, v) for k, v in p.__dict__.items()
+                                                            if k not in ('kind', 'name')))
+                    p.default = str(self.number(p.default, sset))
+                ps.append(p)
+            d.params = ps
         # parameters a script cannot pass that all have defaults (TParser.Create's AOnError = nil): the script's
         # declaration ends before them, and the wrapper leaves them to their defaults
         for i, p in enumerate(d.params):
@@ -1565,10 +1979,14 @@ class ClassEmitter(Emitter):
             texts.append(p.type)
         if d.result is not None:
             texts.append(d.result)
-        sset = self.usable(what, texts, sset)
+        ren = self.local_types(c, what, texts, c.unit, sset)
+        if ren is None:
+            return
+        sset = self.usable(what, texts, sset, skip=set(ren))
         if not sset:
             return
         m = Member('M', d, sset)
+        m.ren = ren
         m.streams = self.streams_in(texts)
         c.methods.append(m)
 
@@ -1578,14 +1996,19 @@ class ClassEmitter(Emitter):
             return self.lose(what, 'neither read nor written')
         if any(p.type is None for p in d.params):
             return self.lose(what, 'an untyped index')
-        sset = self.usable(what, [d.type], sset, prop=True)
+        ren = self.local_types(c, what, [d.type] + [p.type for p in d.params], self.home_unit(c, d), sset,
+                               d.get('home_cls') or c.name)
+        if ren is None:
+            return
+        sset = self.usable(what, [d.type], sset, prop=True, skip=set(ren))
         if sset:
-            sset = self.usable(what, [p.type for p in d.params], sset)
+            sset = self.usable(what, [p.type for p in d.params], sset, skip=set(ren))
         if not sset:
             return
         if not all(re.fullmatch(r'[\w.]+', x) for x in [d.type] + [p.type for p in d.params]):
             return self.lose(what, 'a type RegisterProperty cannot name: ' + d.type)
         m = Member('P', d, sset)
+        m.ren = ren
         m.event = bare(d.type).upper() in self.event_types
         if m.event and d.params:
             return self.lose(what, 'an indexed event')
@@ -1607,6 +2030,9 @@ class ClassEmitter(Emitter):
                     m.wrap = None if (c.name.upper(), name) in DIRECT else 'PS_%s_%d' % (m.d.name, k)
 
     def member_decl(self, c, m, uni):
+        return renamed(m, self._member_decl(c, m, uni), 0)
+
+    def _member_decl(self, c, m, uni):
         d = m.d
         if m.kind == 'P':
             return script_type(d.type, uni) + ''.join(' ' + script_type(p.type, uni) for p in d.params)
@@ -1634,8 +2060,15 @@ class ClassEmitter(Emitter):
         keep = []
         for t, sset, d in g.variants:
             v = (d.get('value') or '').strip()
-            if re.fullmatch(r'[A-Za-z_]\w*(\.\w+)+', v) and bare(v).upper() == d.name.upper():
+            if re.fullmatch(r'[A-Za-z_]\w*(\.\w+)+', v) and bare(v).upper() == d.name.upper() and enum_of(v, True):
+                et = v.split('.')[-2]
+                if scoped_enum(et) and self.need(et, sset):
+                    # System.UITypes declares it scoped: the script's fpDefault is this constant, as Delphi's
+                    self.items.append(('C', d.name, 'enum:' + et, sset, g.unit))
+                    continue
                 self.lose('const ' + d.name, 'a value of an enumeration, which its type registers: ' + v)
+            elif any(bare(n).upper() in self.known for n in names_in(v)):
+                self.lose('const ' + d.name, 'an object, which no AddConstant takes: ' + v)
             else:
                 keep.append([t, sset, d])
         ng = merge.Group(g.key)
@@ -1644,15 +2077,15 @@ class ClassEmitter(Emitter):
 
     def collect(self):
         self.select()
+        self.twins()
+        self.name_routines()
         consts = legacy.load_consts(self.lib.cfile + '.pas')
         for g in self.groups:
             k = g.key[0]
             if k == 'C' or k == 'V' and g.key[1] in consts:
                 self.const(g)
             elif k == 'R':
-                for t, sset, d in g.variants:
-                    self.lose(pasread.render_routine(d), 'a routine of a class library: its run time side has '
-                                                         'no TPSExec to register it with')
+                self.routine(g)
             elif k == 'T' and g.key[1] not in self.known:
                 for t, sset, d in g.variants:
                     if d.kind in ('enum', 'set', 'subrange', 'alias', 'strong', 'array', 'record', 'proc'):
@@ -1708,8 +2141,13 @@ class ClassEmitter(Emitter):
                 if sp not in sset:
                     continue
                 cmds.append('B %s|%s' % (name, flags['base']) if flags.get('base') else
-                            'T %s|%s' % (name, decl if uni else ansi(decl)))
+                            'T %s|%s|%s' % (name, decl if uni else ansi(decl), enum_flags(flags)))
                 refs.append(('T', i))
+            for i, it in enumerate(self.items):
+                if it[0] == 'F' and sp in it[2]:
+                    decl = self.ps_decl(it[1], it[4])
+                    cmds.append('F %s|%s' % (decl if uni else ansi(decl), it[3]))
+                    refs.append(('F', i))
             for c in self.classes:
                 for m in c.methods + c.props:
                     for j, (decl, ss) in enumerate(m.decls):
@@ -1746,6 +2184,16 @@ class ClassEmitter(Emitter):
             if t[2] - set(bad):
                 types.append((t[0], t[1], t[2] - set(bad)) + t[3:])
         self.types = types
+        items = []
+        for i, it in enumerate(self.items):
+            bad = refused.get(('F', i), {}) if it[0] == 'F' else {}
+            if bad:
+                self.lose('%s (%s)' % (pasread.render_routine(it[1]), ', '.join(sorted(bad, key=ORDER.index))),
+                          'PascalScript refuses %s: %s' % (self.ps_decl(it[1], it[4]),
+                                                          sorted(x[1] for x in bad.values())[0]))
+            if it[0] != 'F' or it[2] - set(bad):
+                items.append(it if it[0] != 'F' else it[:2] + (it[2] - set(bad),) + it[3:])
+        self.items = items
         for c in self.classes:
             for m in c.methods + c.props:
                 for j, (decl, ss) in enumerate(m.decls):
@@ -1764,6 +2212,65 @@ class ClassEmitter(Emitter):
                 c.stubs -= set(bad)
 
     # ------------------------------------------------------------------ the units
+
+    def uses(self):
+        out = super().uses()
+        ownset = {p[0].lower() for p in self.lib.parts}
+        own = [x for x in out if x[0].lower() in ownset]
+        rest = [[n, set(ss)] for n, ss in out if n.lower() not in ownset]
+        for dn in self.used_libs():
+            for unit, which in LIBS[dn].parts:
+                if unit == 'System' or unit.lower() in ownset:
+                    continue
+                ss = set(merge.load(unit)) & self.universe
+                hit = next((x for x in rest if x[0].lower() == unit.lower()), None)
+                if hit is None:
+                    rest.append([unit, ss])
+                else:
+                    hit[1] |= ss          # the LCL's Buttons uses Menus, Delphi's does not
+        # ERangeError of PS_CheckRange in every space (the LCL's Buttons uses SysUtils, Delphi's does not); a unit
+        # used nowhere yet goes first, where it hides nothing
+        if not any(o[0].lower() == 'sysutils' for o in own):
+            hit = next((x for x in rest if x[0].lower() == 'sysutils'), None)
+            if hit is None:
+                rest.insert(0, ['SysUtils', set(self.universe)])
+            else:
+                hit[1] |= self.universe
+        return [tuple(x) for x in rest] + own
+
+    @staticmethod
+    def member_names(m):
+        texts = ([m.d.type] if m.kind == 'P' else [m.d.result]) + [p.type for p in m.d.params]
+        return {bare(n).upper() for x in texts if isinstance(x, str) for n in names_in(x)}
+
+    def dep_plan(self):
+        """(the libraries before this one whose classes its members and routines name, {class: its parent} of the
+        classes registered only where their parent is). The compile side registers the first ones first (Forms
+        names Menus' TMainMenu, as Delphi's Forms uses Menus); a class whose parent's library nothing else needs
+        (Buttons' TBaseNavigator of ExtCtrls' TCustomPanel) waits for its parent instead of taking the library in,
+        so a host leaves out what it does not want (TPSImport_StdCtrls.EnableExtCtrls)"""
+        if getattr(self, '_plan', None) is not None:
+            return self._plan
+        names = set()
+        for c in self.classes:
+            for m in c.methods + c.props:
+                names |= self.member_names(m)
+        for it in self.items:
+            if it[0] == 'F':
+                names |= {bare(n).upper() for x in [p.type for p in it[1].params] + [it[1].result]
+                          if isinstance(x, str) for n in names_in(x)}
+        used = {self.cls_lib[n] for n in names if n in self.cls_lib}
+        cond = {}
+        for c in self.classes:                # parents first: a descendant of a waiting class waits too
+            for par in {self.parent(c.name.upper(), c.nodes[sp]) for sp in c.sset}:
+                if par in cond or (par in self.cls_lib and self.cls_lib[par] not in used):
+                    cond[c.name.upper()] = next((x.name for x in self.dep_classes + self.classes
+                                                 if x.name.upper() == par), par)
+        self._plan = [dn for dn in self.lib.deps if dn in used], cond
+        return self._plan
+
+    def used_libs(self):
+        return self.dep_plan()[0]
 
     def wrapper_params(self, d, sset):
         """the wrapper's parameters and the call's arguments"""
@@ -1787,24 +2294,43 @@ class ClassEmitter(Emitter):
                 continue
             d = m.d
             ps, args = self.wrapper_params(d, m.sset)
+            ps = [renamed(m, x, 1) for x in ps]
             call = d.name + ('(%s)' % ', '.join(args) if args else '')
             kind = 'procedure' if d.rkind == 'destructor' else d.rkind
             sig = '%s %%s%s%s;' % (kind, '(%s)' % '; '.join(ps) if ps else '',
-                                   ': ' + wrapper_type(self.qualified(d.result, m.sset)) if d.result is not None
-                                   else '')
+                                   ': ' + renamed(m, wrapper_type(self.qualified(d.result, m.sset)), 1)
+                                   if d.result is not None else '')
             body = ('Result := %s;' % call) if d.result is not None else call + ';'
+            checks = [self.check_line('PSA%d' % i, renamed(m, wrapper_type(self.qualified(p.type, m.sset)), 1))
+                      for i, p in enumerate(d.params, 1)
+                      if p.type is not None and p.mode not in ('var', 'out') and self.enum_like(p.type, m)]
+            if checks:
+                body = ' '.join(checks) + ' ' + body
             o, cl = merge.directives(m.sset, c.sset)
             decl += [x for x in ['    ' + o if o else None, '    ' + sig % m.wrap, '    ' + cl if cl else None] if x]
             impl += [x for x in [o or None, sig % (cn + '.' + m.wrap), 'begin', '  ' + body, 'end;', cl or None, '']
                      if x is not None]
         for m in c.props:
             d = m.d
-            idx = ['const PSA%d: %s' % (i, self.qualified(p.type, m.sset)) for i, p in enumerate(d.params, 1)]
+            home = self.home_unit(c, d)
+
+            def q(t):
+                if t.upper() in m.ren:
+                    return m.ren[t.upper()][1]    # TCustomButton.TButtonStyle
+                if home != c.unit and re.fullmatch(r'[A-Za-z_]\w*', t) and \
+                        any(node_in(home, sp, t) is not None for sp in m.sset) and \
+                        any(node_in(c.unit, sp, t) is not None for sp in m.sset):
+                    return '%s.%s' % (home, t)    # TControlBar's OnCanResize: Controls', not ExtCtrls' own
+                return self.qualified(t, m.sset)
+            idx = ['const PSA%d: %s' % (i, q(p.type)) for i, p in enumerate(d.params, 1)]
             sub = '[%s]' % ', '.join('PSA%d' % i for i in range(1, len(d.params) + 1)) if d.params else ''
-            t = wrapper_type(self.qualified(d.type, m.sset))
+            t = wrapper_type(q(d.type))
             o, cl = merge.directives(m.sset, c.sset)
+            wbody = '%s%s := T;' % (d.name, sub)
+            if self.enum_like(d.type, m):
+                wbody = '%s %s' % (self.check_line('T', t), wbody)
             for acc, head, body in (('read', 'var T: ' + t, 'T := %s%s;' % (d.name, sub)),
-                                    ('write', 'const T: ' + t, '%s%s := T;' % (d.name, sub))):
+                                    ('write', 'const T: ' + t, wbody)):
                 if not d.get(acc):
                     continue
                 sig = 'procedure %%s(%s);' % '; '.join([head] + idx)
@@ -1837,6 +2363,9 @@ class ClassEmitter(Emitter):
             out.append(self.block(c.stubs, c.sset, ["RegisterConstructor(@PS_Refuse_%s, 'CREATE');" % c.name]))
         return out
 
+    def cname(self, n):
+        return next((x.name for x in self.dep_classes + self.classes if x.name.upper() == n), n)
+
     def comp_member_lines(self, c):
         """the compile side registrations of c's members, on C: one block of lines each"""
         out = []
@@ -1851,6 +2380,10 @@ class ClassEmitter(Emitter):
                     line = "C.RegisterProperty('%s', %s, %s);" % (m.d.name, lit(decl), acc)
                 if m.streams:
                     line = 'if lStreams then ' + line
+                waits = sorted(n for n in self.member_names(m) if n in self.dep_plan()[1])
+                if waits:
+                    line = 'if %s then %s' % (' and '.join("(Cl.FindClass('%s') <> nil)" % self.cname(n) for n in waits),
+                                              line)
                 out.append(self.block(ss, c.sset, [line]))
             if m.kind == 'P' and m.d.get('isdefault'):
                 out.append(self.block(m.sset, c.sset, ["C.SetDefaultPropery('%s');" % m.d.name]))
@@ -1858,8 +2391,9 @@ class ClassEmitter(Emitter):
             out.append(self.block(c.stubs, c.sset, ["C.RegisterMethod('constructor Create;', 'CREATE');"]))
         return out
 
-    def add_class_lines(self, c, var=None):
-        """the compile side's AddClassN of c, under the guard of each parent it has"""
+    def add_class_lines(self, c, var=None, wait=False):
+        """the compile side's AddClassN of c, under the guard of each parent it has; with wait, only where that
+        parent is registered (dep_plan)"""
         by = {}
         for sp in c.sset:
             by.setdefault(self.parent(c.name.upper(), c.nodes[sp]), set()).add(sp)
@@ -1867,7 +2401,12 @@ class ClassEmitter(Emitter):
         for par, ss in sorted(by.items()):
             pc = next((x.name for x in self.dep_classes + self.classes if x.name.upper() == par), par)
             call = "Cl.AddClassN(%s, '%s')" % ("Cl.FindClass('%s')" % pc if par else 'nil', c.name)
-            line = '%s := %s;' % (var, call) if var else "if Cl.FindClass('%s') = nil then %s;" % (c.name, call)
+            if var:
+                line = '%s := %s;' % (var, call)
+            elif wait and par:
+                line = "if (Cl.FindClass('%s') = nil) and (Cl.FindClass('%s') <> nil) then %s;" % (c.name, pc, call)
+            else:
+                line = "if Cl.FindClass('%s') = nil then %s;" % (c.name, call)
             self.guarded(out, ss, c.sset, [line], ind='')
         return out
 
@@ -1877,7 +2416,7 @@ class ClassEmitter(Emitter):
         per = 100
         head = ['{ generated by Generator/emit.py from the interfaces of Delphi 7 to 13.2 and FPC 3.2.2 (api/merged);',
                 '  do not edit: change the generator and run it again }']
-        streams_arg = lib.name == 'Classes'
+        streams_arg = lib.streams
         sig_main = 'procedure %s(Cl: TPSPascalCompiler%s)' % (lib.centry, '; Streams: Boolean = True' if streams_arg
                                                                 else '')
         rsig_main = 'procedure %s(Cl: TPSRuntimeClassImporter%s)' % (lib.rentry, '; Streams: Boolean = True'
@@ -1893,7 +2432,20 @@ class ClassEmitter(Emitter):
                     '  uPSCompiler, uPSUtils;', '', 'procedure %s(Cl: TPSPascalCompiler);' % tc]
         for k in self.classes:
             self.guarded(c, k.sset, uni, [cls_sig(k, 'SI') + ';'], ind='')
-        c += ['', sig_main + ';', '', 'implementation', ''] + self.uses_lines() + ['']
+        ul = self.uses_lines()
+        used_libs = self.used_libs()
+        if used_libs:
+            ul[-1] = ul[-1][:-1] + ','
+            ul.append('  %s;' % ', '.join(LIBS[dn].cfile for dn in used_libs))
+        legacy_c = [x for x in LEGACY_ENTRIES.get(lib.name, []) if x[0] == 'C']
+        legacy_r = [x for x in LEGACY_ENTRIES.get(lib.name, []) if x[0] == 'R']
+        c += [x[1] for x in legacy_c]
+        c += ['', sig_main + ';', '', 'implementation', ''] + ul + ['']
+        if streams_arg:
+            c += ['var', '  { the Streams of the entry, while it registers the classes; True for a class registered alone }',
+                  '  lLibStreams: Boolean = True;', '']
+        for x in legacy_c:
+            c += [x[1]] + x[2] + ['']
         blocks = []
         for name, decl, sset, flags, foreign, u in self.types:
             body = []
@@ -1907,6 +2459,11 @@ class ClassEmitter(Emitter):
                 line = "if S.FindType('%s') = nil then %s" % (name, line)
             if self.streams_in([decl]):
                 line = "if S.FindClass('TStream') <> nil then " + line     # TStreamProc names TStream
+            refs = sorted(self.class_refs(name, decl))
+            if refs and not self.streams_in([decl]):
+                # TCMCancelMode's Sender: TControl; the entry registers the classes first, SIRegister_Controls_
+                # TypesAndConsts alone has none
+                line = 'if %s then %s' % (' and '.join("(S.FindClass('%s') <> nil)" % x for x in refs), line)
             body.append(line)
             if flags.get('scoped'):
                 body.append('S.ScopedEnums := False;')
@@ -1925,6 +2482,10 @@ class ClassEmitter(Emitter):
             elif cls in ('char', 'string') or cls.startswith('expr char('):
                 body = ["S.AddConstant('%s', %s(%s.%s));" % (name, 'tbtString' if cls == 'string' else 'tbtChar',
                                                              unit, name)]
+            elif cls.startswith('enum:'):
+                et = cls[5:]
+                body = ["if S.FindType('%s') <> nil then S.AddConstantN('%s', '%s').SetUInt(Ord(%s.%s));"
+                        % (et, name, et, unit, name)]
             else:
                 body = ["S.AddConstant('%s', %s.%s);" % (name, unit, name)]
             blocks.append([])
@@ -1937,6 +2498,23 @@ class ClassEmitter(Emitter):
             c += ['end;', '']
             calls.append('  TypesAndConsts%d(Cl);' % (k // per + 1))
         c += ['procedure %s(Cl: TPSPascalCompiler);' % tc, 'begin'] + calls + ['end;', '']
+        fblocks = []
+        for it in self.items:
+            if it[0] == 'F':
+                _, d, sset, imp, ov, alias = it
+                line = "S.AddDelphiFunction(%s).ImportName := '%s';" % (lit(self.ps_decl(d, ov)), imp)
+                # one naming a stream class (Classes' ObjectBinaryToText) where the streams are (Streams)
+                if self.streams_in([p.type for p in d.params if p.type] + ([d.result] if d.result else [])):
+                    line = "if S.FindClass('TStream') <> nil then " + line
+                fblocks.append([])
+                self.guarded(fblocks[-1], sset, uni, [line])
+        fcalls = []
+        for k in range(0, len(fblocks), per):
+            c += ['procedure Routines%d(S: TPSPascalCompiler);' % (k // per + 1), 'begin']
+            for b in fblocks[k:k + per]:
+                c += b
+            c += ['end;', '']
+            fcalls.append('  Routines%d(Cl);' % (k // per + 1))
         for k in self.classes:
             body = self.comp_member_lines(k)
             o, cl = merge.directives(k.sset, uni)
@@ -1950,7 +2528,7 @@ class ClassEmitter(Emitter):
                   "  C := Cl.FindClass('%s');" % k.name, '  if C = nil then', '  begin']
             c += ['    ' + x for x in self.add_class_lines(k, 'C')]
             c += ['  end;', "  lStreams := %s(Cl.FindClass('TStream') <> nil);" % (
-                'Streams and ' if k.name.upper() in LEGACY_STREAMS else '')]
+                'Streams and ' if k.name.upper() in LEGACY_STREAMS else 'lLibStreams and ' if streams_arg else '')]
             c += ['  ' + x for x in parts[0]]
             c += ['  %sMembers%d(C, lStreams);' % (k.name, i) for i in range(2, len(parts) + 1)]
             c += ['end;']
@@ -1959,30 +2537,62 @@ class ClassEmitter(Emitter):
             c.append('')
         mark = '!LIB_' + lib.name.upper()
         c += [sig_main + ';', 'begin', "  if Cl.GetConstant('%s') <> nil then" % mark, '    Exit;',
-              "  Cl.AddConstant('%s', 1);" % mark, '  { the classes first: the types and the members name them }']
+              "  Cl.AddConstant('%s', 1);" % mark]
+        if used_libs:
+            c.append('  { the libraries whose classes this one names, each once }')
+            for dn in used_libs:
+                dl = LIBS[dn]
+                c.append('  %s(Cl%s);' % (dl.centry, ', Streams' if dl.streams and streams_arg else ''))
+        if streams_arg:
+            c.append('  lLibStreams := Streams;')
+        c.append('  { the classes first: the types and the members name them }')
+        cond = self.dep_plan()[1]
         for k in self.classes:
-            lines = self.add_class_lines(k)
-            if k.stream:
-                lines = ['if Streams then'] + ['  ' + x for x in lines] if len(lines) == 1 else \
-                    ['if Streams then', 'begin'] + ['  ' + x for x in lines] + ['end;']
+            lines = self.add_class_lines(k, wait=k.name.upper() in cond)
+            tests = ['Streams'] if k.stream else []
+            if tests:
+                cond_line = 'if %s then' % ' and '.join(tests)
+                lines = [cond_line] + ['  ' + x for x in lines] if len(lines) == 1 else \
+                    [cond_line, 'begin'] + ['  ' + x for x in lines] + ['end;']
             self.guarded(c, k.sset, uni, lines)
         c.append('  %s(Cl);' % tc)
         for k in self.classes:
             call = '%sRegister%s(Cl%s);' % ('SI', k.name, ', Streams' if k.name.upper() in LEGACY_STREAMS else '')
+            if k.name.upper() in cond:
+                call = "if Cl.FindClass('%s') <> nil then %s" % (k.name, call)     # registered where its parent is
             self.guarded(c, k.sset, uni, ['if Streams then ' + call] if k.stream else [call])
+        if fcalls:
+            c += ['  { the routines: they name the classes }'] + fcalls
+        if streams_arg:
+            c.append('  lLibStreams := True;')
         c += ['end;', '', 'end.', '']
         # ---- run time side
         r = head + ['unit %s;' % lib.rfile, '', '{$I PascalScript.inc}', '', 'interface', '', 'uses',
                     '  uPSRuntime, uPSUtils;', '']
         for k in self.classes:
             self.guarded(r, k.sset, uni, [cls_sig(k, 'RI') + ';'], ind='')
+        rout = lib.rentry + '_Routines'
+        if fblocks:
+            r += ['procedure %s(S: TPSExec);' % rout]
+        r += [x[1] for x in legacy_r]
         r += ['', rsig_main + ';', '', 'implementation', ''] + self.uses_lines() + ['']
         types, impls = ['type'], []
+        self.range_check = False
         for k in self.classes:
             dl, il = self.class_lines(k)
             o, cl = merge.directives(k.sset, uni)
             types += ([o] if o else []) + dl + ([cl, ''] if cl else [])
             impls += ([o] if o else []) + il + ([cl, ''] if cl else [])
+        if self.range_check:
+            # read through a byte: Delphi takes a subrange variable's value for in range and drops the test
+            r += ['{ a value outside an enum, or a subrange of one, is refused, as Delphi\'s range check does: the VCL',
+                  '  indexes arrays by it. Read by its size: Delphi takes a subrange variable\'s value for in range and',
+                  '  drops the test, and Free Pascal\'s objfpc enums are 4 bytes }',
+                  'function PS_Ord(P: Pointer; Size: Integer): Integer;', 'begin', '  case Size of',
+                  '    1: Result := PByte(P)^;', '    2: Result := PWord(P)^;', '  else', '    Result := PInteger(P)^;',
+                  '  end;', 'end;', '',
+                  'procedure PS_CheckRange(Value, Lo, Hi: Integer);', 'begin', '  if (Value < Lo) or (Value > Hi) then',
+                  "    raise ERangeError.Create('Range check error');", 'end;', '']
         r += types + impls
         for k in self.classes:
             body = self.reg_class_lines(k)
@@ -2010,7 +2620,14 @@ class ClassEmitter(Emitter):
         for k in self.classes:
             call = 'RIRegister%s(Cl%s);' % (k.name, ', Streams' if k.name.upper() in LEGACY_STREAMS else '')
             self.guarded(r, k.sset, uni, ['if Streams then ' + call] if k.stream else [call])
-        r += ['end;', '', 'end.', '']
+        r += ['end;', '']
+        for x in legacy_r:
+            r += [x[1]] + x[2] + ['']
+        if fblocks:
+            r += ['{ one typed constant per overload: it binds that overload and no other }', '']
+            reg = self.run_routines(r)
+            r += ['', 'procedure %s(S: TPSExec);' % rout, 'begin'] + reg + ['end;', '']
+        r += ['end.', '']
         for name, text in ((lib.cfile, c), (lib.rfile, r)):
             with open(os.path.join(ROOT, name + '.pas'), 'w', encoding='utf-8', newline='\r\n') as f:
                 f.write('\n'.join(text))
@@ -2036,6 +2653,11 @@ class ClassEmitter(Emitter):
             if k.stubs:
                 lines.append('S\t%s\t%s|constructor Create;\tCREATE\t%s' % (merge.guard(k.stubs, uni) or '', k.name,
                                                                          ','.join(sorted(k.stubs))))
+        for it in self.items:
+            if it[0] == 'F':
+                _, d, sset, imp, ov, alias = it
+                lines.append('F\t%s\t%s\t%s\t%s' % (merge.guard(sset, uni) or '', self.ps_decl(d, ov), imp,
+                                                     ','.join(sorted(sset))))
         os.makedirs(os.path.join(spaces.HERE, 'emitted'), exist_ok=True)
         with open(os.path.join(spaces.HERE, 'emitted', lib.name + '.txt'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(lines) + '\n')
@@ -2043,7 +2665,7 @@ class ClassEmitter(Emitter):
             f.write('# what of %s is not imported, and why\n' % lib.name)
             for what, why in sorted(set(self.loss)):
                 f.write('%s\n    %s\n' % (what, why))
-        n = sum(len(k.methods) + len(k.props) for k in self.classes)
+        n = sum(len(k.methods) + len(k.props) for k in self.classes) + len(fblocks)
         return n, len(self.types), len(self.loss)
 
 

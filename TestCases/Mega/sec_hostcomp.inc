@@ -3157,7 +3157,9 @@ begin
   P('plugin: TPSCustomPlugin', HC_CustomPlugin, 'T,,T,[plug exec ev][plug exec ev][plug ev][plug ev][plug ev][plug ev]');
   P('plugin: TPSDllPlugin', HC_DllPlugin, 'F,T,0,called,T,No Error');
   P('plugin: uPSComponent_Default', HC_DefaultPlugins, 'T,T,T,0,1,36526,T,F,F,T');
-  P('plugin: uPSComponent_Controls, _StdCtrls, _Forms', HC_VclPlugins, 'T,T,T,T,T,T,T,T,3,[Hint] (1:25): Variable ''B'' never used,[Hint] (1:37): Variable ''P'' never used,[Hint] (1:48): Variable ''M'' never used,x,2,T,No Error,F,F,F,F,F');
+  { a library registers the libraries whose classes it names: TForm.Menu is a TMainMenu, so Menus stays with
+    Forms (Delphi's Forms uses Menus); the others go, a class waits for its parent (TBaseNavigator) }
+  P('plugin: uPSComponent_Controls, _StdCtrls, _Forms', HC_VclPlugins, 'T,T,T,T,T,T,T,T,3,[Hint] (1:25): Variable ''B'' never used,[Hint] (1:37): Variable ''P'' never used,[Hint] (1:48): Variable ''M'' never used,x,2,T,No Error,F,F,T,F,F');
   P('plugin: uPSComponent_DB', HC_DBPlugin, 'F,T,0,0,T');
   P('plugin: uPSComponent_COM', HC_ComPlugin, 'F,T,0,no object,T');
   P('plugin: uPSI_Dialogs, uPSI_IniFiles, uPSI_Registry', HC_ImportPlugins, 'T,1,[Hint] (1:21): Variable ''I'' never used,t,key,T');

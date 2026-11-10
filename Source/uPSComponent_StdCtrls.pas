@@ -57,9 +57,15 @@ procedure TPSImport_StdCtrls.ExecImport1(CompExec: TPSScript;
 begin
     RIRegister_stdctrls(RI);
   if FEnableExtCtrls then
+  begin
     RIRegister_ExtCtrls(RI);
+    RIRegister_ExtCtrls_Routines(CompExec.Exec);
+  end;
   if FEnableButtons then
+  begin
     RIRegister_Buttons(RI);
+    RIRegister_Buttons_Routines(CompExec.Exec);
+  end;
 end;
 
 end.

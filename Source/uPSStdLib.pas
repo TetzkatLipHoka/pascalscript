@@ -306,6 +306,7 @@ procedure StdLibRegisterRuntime(Exec: TPSExec; RCI: TPSRuntimeClassImporter);
 begin
   RIRegister_Std(RCI);
   RIRegister_Classes(RCI, True);
+  RIRegister_Classes_Routines(Exec);
   RegisterDateTimeLibrary_R(Exec);
   RegisterSysUtilsLibrary_R(Exec);
   RegisterMathLibrary_R(Exec);
@@ -318,6 +319,13 @@ begin
   RIRegister_Buttons(RCI);
   RIRegister_Forms(RCI);
   RIRegister_Menus(RCI);
+  { the routines of the class libraries: their compile sides declare them }
+  RIRegister_Graphics_Routines(Exec);
+  RIRegister_Controls_Routines(Exec);
+  RIRegister_ExtCtrls_Routines(Exec);
+  RIRegister_Buttons_Routines(Exec);
+  RIRegister_Forms_Routines(Exec);
+  RIRegister_Menus_Routines(Exec);
   RIRegister_Dialogs(RCI);
   RIRegister_Dialogs_Routines(Exec);
   {$ENDIF}

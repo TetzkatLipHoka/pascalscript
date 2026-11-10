@@ -65,7 +65,20 @@ begin
   n0 := C.MsgCount;
   try
     case k of
-      'T': C.AddTypeS(tbtString(Field(a, 0)), tbtString(Field(a, 1)));
+      'T':
+        { the third field: an enum's flags, as the unit registers it (SysUtils' TUseBoolStrs = (False, True) is
+          scoped: its False is not Boolean's) }
+        begin
+          C.ScopedEnums := Pos('scoped', Field(a, 2)) > 0;
+          if Pos('minenum=', Field(a, 2)) > 0 then
+            C.MinEnumSize := StrToInt(Copy(Field(a, 2), Pos('minenum=', Field(a, 2)) + 8, 1));
+          try
+            C.AddTypeS(tbtString(Field(a, 0)), tbtString(Field(a, 1)));
+          finally
+            C.ScopedEnums := False;
+            C.MinEnumSize := 1;
+          end;
+        end;
       'B':
         if Field(a, 1) = 'btDouble' then
           C.AddType(tbtString(Field(a, 0)), btDouble).ExportName := True

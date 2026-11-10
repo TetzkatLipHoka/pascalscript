@@ -651,7 +651,7 @@ begin
   Run('TCanvas',
     'var b: TBitmap; c: TCanvas; ok: Boolean; begin b := TBitmap.Create; b.Width := 8; b.Height := 8; ' +
     'b.Canvas.TextOut(0, 0, ''x'' + HostChar); Check(b.Canvas.TextWidth(''x'') > 0, ''TCanvas.TextOut, TextWidth''); ' +
-    'b.Canvas.Rectangle(0, 0, 8, 8); ok := False; try b.Canvas.FloodFill(1, 1, 0, 5); except ok := True; end; ' +
+    'b.Canvas.Rectangle(0, 0, 8, 8); ok := False; try b.Canvas.FloodFill(1, 1, 0, TFillStyle(5)); except ok := True; end; ' +
     'Check(ok, ''TCanvas.FloodFill refuses a style outside its type''); b.Free; ' +
     'c := TCanvas.Create; Check(c <> nil, ''TCanvas.Create''); c.Free; end.');
   {$IF CompilerVersion >= 18}

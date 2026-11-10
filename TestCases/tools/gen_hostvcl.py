@@ -7,6 +7,7 @@ The tables say what a property cannot be told from its type alone. Runs without 
 """
 import os
 import re
+import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -20,8 +21,17 @@ rx_prop = re.compile(r"RegisterProperty\s*\(\s*'(\w+)'\s*,\s*'([^']*)'\s*,\s*(\w
 rx_type = re.compile(r"AddTypeS\s*\(\s*'(\w+)'\s*,\s*'([^']*)'", re.I)
 
 
+# the hand-written VCL units' last commit: the tests are made of the members they bound, which the generated units
+# (Generator/emit.py) must keep; uPSI_Dialogs is still hand-written
+BASE = '3a34da5'
+
+
 def source(u):
-    text = open(os.path.join(ROOT, u + '.pas'), encoding='latin1').read()
+    if u.startswith('uPSC_'):
+        text = subprocess.run(['git', 'show', '%s:%s.pas' % (BASE, u)], cwd=ROOT, capture_output=True,
+                              check=True).stdout.decode('latin1')
+    else:
+        text = open(os.path.join(ROOT, u + '.pas'), encoding='latin1').read()
     # a declaration written over several lines, in pieces
     return re.sub(r"'\s*\n\s*\+\s*'", '', text.replace('\r\n', '\n'))
 
@@ -302,14 +312,11 @@ GUARD = {
     'TControl.StyleElements': 'HOSTXE2UP', 'TControl.StyleName': 'HOST11UP',
 }
 DROPPED = 'BUG: the import declares this member with a type nothing declares, so the compiler drops it without a word: '
+NO_IMGLIST = 'LIMIT: TCustomImageList is ImgList\'s, a unit no import library has yet: the member is not imported'
 KNOWN = {
-    'TForm.TileMode': DROPPED + 'TTileMode, uPSC_forms.pas:160',
-    'TForm.Icon': DROPPED + 'TIcon, uPSC_forms.pas:178',
-    'TApplication.Icon': DROPPED + 'TIcon, uPSC_forms.pas:260',
-    'TMenu.Images': DROPPED + 'TCustomImageList, uPSC_menus.pas:106',
-    'TMenuItem.SubMenuImages': DROPPED + 'TCustomImageList, uPSC_menus.pas:160',
-    'TMenuItem.ImageIndex': DROPPED + 'TImageIndex, uPSC_menus.pas:166',
-    'TMenuItem.GetImageList': DROPPED + 'TCustomImageList, uPSC_menus.pas',
+    'TMenu.Images': NO_IMGLIST,
+    'TMenuItem.SubMenuImages': NO_IMGLIST,
+    'TMenuItem.GetImageList': NO_IMGLIST,
 }
 
 # the methods: class, name of the test, statements (| separates extra declarations), guard
@@ -329,7 +336,7 @@ METHODS = [
     ('TCanvas', 'TextHeight', "RB(o.TextHeight('abc') > 0); RI(o.TextHeight(''));"),
     ('TCanvas', 'TextWidth', "RB(o.TextWidth('abc') > 0); RI(o.TextWidth(''));"),
     ('TCanvas', 'TextOut', "o.Font.Color := clRed; o.TextOut(0, 0, 'WWW'); RB(o.Pixels[0, 0] = o.Pixels[0, 0]);"),
-    ('TCanvas', 'FloodFill', "o.Brush.Color := clRed; o.FloodFill(1, 1, clWhite, {{0~fsSurface}}); RI(o.Pixels[1, 1]); o.FloodFill(1, 1, clBlue, {{1~fsBorder}}); RI(o.Pixels[1, 1]);"),
+    ('TCanvas', 'FloodFill', "o.Brush.Color := clRed; o.FloodFill(1, 1, clWhite, fsSurface); RI(o.Pixels[1, 1]); o.FloodFill(1, 1, clBlue, fsBorder); RI(o.Pixels[1, 1]);"),
     ('TCanvas', 'Brush, Font, Pen', "o.Brush.Color := clRed; RI(o.Brush.Color); o.Font.Size := 11; RI(o.Font.Size); o.Pen.Width := 2; RI(o.Pen.Width);"),
     # TGraphic and TBitmap
     ('TBitmap', 'LoadFromFile, SaveToFile', "o.Canvas.Pixels[1, 1] := clRed; o.SaveToFile(HVTemp('m.bmp')); x := TBitmap.Create; x.LoadFromFile(HVTemp('m.bmp')); RI(x.Width); RI(x.Canvas.Pixels[1, 1]); x.Free;|x: TBitmap;"),
@@ -671,7 +678,7 @@ FIRED = [
 
 # what only a script can get wrong: a value Delphi's type would not take
 REFUSED = [
-    ('TCanvas.FloodFill style out of range', "var o: TBitmap; begin o := TBitmap.Create; o.Width := 2; o.Height := 2; try o.Canvas.FloodFill(0, 0, 0, 2); RN('filled'); except RN('!'); end; o.Free; end.", '!', None),
+    ('TCanvas.FloodFill style out of range', "var o: TBitmap; begin o := TBitmap.Create; o.Width := 2; o.Height := 2; try o.Canvas.FloodFill(0, 0, 0, TFillStyle(2)); RN('filled'); except RN('!'); end; o.Free; end.", '!', None),
     ('TMenu.AutoHotkeys := maParent', "var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoHotkeys := maParent; RN('set'); except RN('!'); end; o.Free; end.", '!', None),
     ('TMenu.AutoLineReduction := maParent', "var o: TMenu; begin o := TMainMenu.Create(nil); try o.AutoLineReduction := maParent; RN('set'); except RN('!'); end; o.Free; end.", '!', None),
     ('TCustomLinkLabel.Alignment out of range', "var o: TCustomLinkLabel; f: TForm; begin f := TForm.CreateNew(nil, 0); o := TLinkLabel.Create(f); try o.Alignment := TAlignment(7); RN('set'); except RN('!'); end; f.Free; end.", '!', 'HOST2010UP'),

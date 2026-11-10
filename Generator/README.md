@@ -67,9 +67,23 @@ unit's text, each under the guard of the spaces it is in.
 
 ## Class libraries
 
-`Std` (TObject, TPersistent, TComponent, as `uPSC_std` had them) and `Classes` (the rest of the unit) are class
-libraries: a `TPSRuntimeClassImporter` registers their run time side, the old entry points stay
-(`SIRegister_Classes(Cl, Streams)`, `SIRegisterTStrings(Cl, Streams)`, `RIRegisterTComponent(Cl)` ...).
+`Std` (TObject, TPersistent, TComponent, as `uPSC_std` had them), `Classes` (the rest of the unit) and the VCL,
+`Graphics`, `Menus`, `Controls`, `Forms`, `StdCtrls`, `ExtCtrls`, `Buttons`, are class libraries: a
+`TPSRuntimeClassImporter` registers their run time side, the old entry points stay (`SIRegister_Classes(Cl,
+Streams)`, `SIRegisterTStrings(Cl, Streams)`, `RIRegisterTComponent(Cl)`, `RIRegister_Menus_Routines(S)` ...);
+those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObject`, the no-op
+`RIRegisterKeyPressHelper`, `SIRegisterTMenuItemStack` of a class that is not imported).
+
+- Each library's compile side registers first the libraries whose classes its members and routines name, each
+  once by its mark (Forms names Menus' TMainMenu, as Delphi's Forms uses Menus), so a host's order does not matter
+  (the hand-written units had Menus last). A class whose parent is the only thing it needs of a library waits for
+  the parent instead (Buttons' TBaseNavigator, of ExtCtrls' TCustomPanel; its members too): a host leaves out what
+  it does not want (`TPSImport_StdCtrls.EnableExtCtrls`). The run time side needs no order. The libraries'
+  `Streams` (Classes, Graphics) holds for all their classes; a class's own entry has them.
+- `<Unit>_TypesAndConsts` alone registers what names no class (TCMCancelMode's Sender: TControl waits for TControl).
+- Free Pascal's VCL is the LCL of Lazarus 4.8 (`spaces.LAZARUS`): the units are generated and checked by
+  `build.py` for it too (compiled and loaded; the suite runs no LCL tests); a library of the RTL takes no type of
+  the LCL.
 
 - A class is imported in each space whose declaration has a parent imported there (Exception's descendants are
   not: SysUtils' Exception is no script class); generic and sealed ones are not.
@@ -96,8 +110,46 @@ libraries: a `TPSRuntimeClassImporter` registers their run time side, the old en
   not overridden. A stream class, or one made only from a stream (TParser), is registered with `Streams` only.
 - Unicode Delphi: a script declaration names WideChar and PWideChar where Delphi has Char and PChar, so that a
   script compiled without native strings converts (strings convert in the call already).
-- What they need and Classes does not declare, a class library registers itself under FindType (TRect, TPoint of
-  Std). Routines of Classes are not imported yet: the run time entry has no TPSExec to register them with.
+- Every type is registered under FindType: an earlier library may have registered it (Classes registers Forms'
+  THelpEvent), and two procedural types of one name are two types to a script (a property of one and a variable
+  of the other mismatch). A type nested in the class that declares a member (TCustomButton.TButtonStyle; not an
+  ancestor's: a descendant's declaration does not see it, measured) is registered as `Owner_Name`, its values are
+  the script's names as a nested enum's are Delphi's, the member's script declaration names it so and its wrapper
+  `TCustomButton.TButtonStyle`; so is a type of the member's unit whose name an earlier unit's type has otherwise
+  (ExtCtrls' TCanResizeEvent of TSplitter: `ExtCtrls_TCanResizeEvent`; an alias takes its target's name). A nested
+  alias of the unit's type of the same name (TList.TDirection) is that type. Two members alike in text are alike
+  only where their types are named in the same scope (TBitBtn.Style is Buttons' TButtonStyle, TCustomButton's its
+  own).
+- A value outside an enum, or a subrange of one, is refused where native code gets it, a property's setter or a
+  method's parameter (ERangeError, as Delphi's range check): the VCL indexes arrays by it (TEdit.BorderStyle :=
+  bsSizeable, TCustomLinkLabel.Alignment := TAlignment(7)).
+- A scoped enum's value the VCL gives under its own name (`fpDefault = System.UITypes.TFontPitch.fpDefault`) is a
+  constant of that enum. A default a script cannot read whose value is a number (MessageBox's `Flags = MB_OK`) is
+  that number. A parameter of a method type (NewItem's `AOnClick: TNotifyEvent`) is imported: the run time lends
+  native code a method for the script's procedure.
+- Routines of a class library are imported as a routine library's, the compile side registers them after the
+  classes, the run time side on `RIRegister_<Unit>_Routines(S: TPSExec)` (the name uPSR_menus had). One an earlier
+  library registers with the same parameters is that one (Forms' FreeObjectInstance of Delphi 7).
+- A constant that is a record's (`clBlack = TColors.Black`) is imported, its value is Delphi's as any; one that is
+  an object (`NullDockSite = TWinControl(-1)`) is not. An enum value that names constants (`sgLeft = sgiLeft`) is
+  written as its number: the type is registered before the constants. A subrange of Low/High of an integer type
+  (TShortCut, TModalResult) is that type; one of an enum's values (TMenuAutoFlag) is the enum. A record field of no
+  size (Messages' TDWordFiller on Win32) is left out of a script's record: it moves no offset.
+
+## The LCL
+
+Lazarus 4.8 (`lazarus-4.8-0.tar.gz`, SourceForge) is unpacked to `C:/Lazarus/4.8/src` and copied to `~/lazarus`
+in WSL. Its parts are built without lazbuild, with FPC 3.2.2, in the Lazarus folder:
+
+    make registration CPU_TARGET=i386 OS_TARGET=win32        (then x86_64 / win64)
+    make -C components/lazutils CPU_TARGET=i386 OS_TARGET=win32
+    make -C components/freetype CPU_TARGET=i386 OS_TARGET=win32
+    make lcl CPU_TARGET=i386 OS_TARGET=win32 LCL_PLATFORM=win32
+
+In WSL the same with `FPC=~/fpc/bin/fpc "OPT=-Fu$HOME/fpc/lib/fpc/3.2.2/units/x86_64-linux/*"` (there is no
+fpc.cfg; WSL would otherwise find Windows' fpc.exe) and `LCL_PLATFORM=nogui`; linking a program with the LCL
+needs FPC's `fpcres` beside the compiler (utils-fpcres of the FPC Linux packages). `build.py` searches the LCL's
+units before FPC's packages: Free Vision has a Dialogs of its own.
 
 ## A new compiler
 

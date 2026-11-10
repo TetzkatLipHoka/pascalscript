@@ -197,7 +197,7 @@ F	defined(FPC)	procedure BinToHex(BinValue: Pointer; HexValue: PWideChar; BinBuf
 F	defined(FPC)	procedure BinToHex(BinValue: PAnsiChar; HexValue: PAnsiChar; BinBufSize: Integer); overload;	StrUtils.BINTOHEX	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	procedure BinToHex(BinValue: PAnsiChar; HexValue: PWideChar; BinBufSize: Integer); overload;	StrUtils.BINTOHEX$2	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	procedure BinToHex(BinValue: Pointer; HexValue: PAnsiChar; BinBufSize: Integer); overload;	StrUtils.BINTOHEX$3	fpc-lx64,fpc-w32,fpc-w64
-F	defined(FPC)	function HexToBin(HexValue: PChar; BinValue: PChar; BinBufSize: Integer): Integer;	StrUtils.HEXTOBIN	fpc-lx64,fpc-w32,fpc-w64
+F	defined(FPC)	function HexToBin(HexValue: PChar; BinValue: PChar; BinBufSize: Integer): Integer; overload;	StrUtils.HEXTOBIN	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function PosSet(const c: TSysCharSet; const s: ansistring): SizeInt; overload;	StrUtils.POSSET$2	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function PosSet(const c: string; const s: ansistring): SizeInt; overload;	StrUtils.POSSET	fpc-lx64,fpc-w32,fpc-w64
 F	defined(FPC)	function PosSetEx(const c: TSysCharSet; const s: ansistring; count: Integer): SizeInt; overload;	StrUtils.POSSETEX$2	fpc-lx64,fpc-w32,fpc-w64

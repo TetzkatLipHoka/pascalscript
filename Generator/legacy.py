@@ -16,7 +16,8 @@ import spaces  # noqa: E402
 
 BASE = '3a34da5'
 FILES = ['uPSC_Math.pas', 'uPSC_SysUtils.pas', 'uPSC_dateutils.pas', 'uPSC_StrUtils.pas', 'uPSC_std.pas',
-         'uPSC_classes.pas']
+         'uPSC_classes.pas', 'uPSC_graphics.pas', 'uPSC_menus.pas', 'uPSC_controls.pas', 'uPSC_forms.pas',
+         'uPSC_stdctrls.pas', 'uPSC_extctrls.pas', 'uPSC_buttons.pas']
 CALL = re.compile(r"AddDelphiFunction\(\s*'(.*)'\s*\)(?:\.ImportName\s*:=\s*'(\w+)')?\s*;", re.I)
 
 

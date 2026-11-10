@@ -136,6 +136,7 @@ procedure RIRegisterTStringStream(Cl: TPSRuntimeClassImporter);
 {$IFDEF FPC}
 procedure RIRegisterTRawByteStringStream(Cl: TPSRuntimeClassImporter);
 {$ENDIF}
+procedure RIRegister_Classes_Routines(S: TPSExec);
 
 procedure RIRegister_Classes(Cl: TPSRuntimeClassImporter; Streams: Boolean = True);
 
@@ -158,6 +159,25 @@ uses
   {$IF (defined(FPC) and (defined(LINUX)))}errors,{$IFEND}
   {$IF (defined(FPC) and (defined(LINUX)))}Unixtype,{$IFEND}
   SysUtils, Classes;
+
+{ a value outside an enum, or a subrange of one, is refused, as Delphi's range check does: the VCL
+  indexes arrays by it. Read by its size: Delphi takes a subrange variable's value for in range and
+  drops the test, and Free Pascal's objfpc enums are 4 bytes }
+function PS_Ord(P: Pointer; Size: Integer): Integer;
+begin
+  case Size of
+    1: Result := PByte(P)^;
+    2: Result := PWord(P)^;
+  else
+    Result := PInteger(P)^;
+  end;
+end;
+
+procedure PS_CheckRange(Value, Lo, Hi: Integer);
+begin
+  if (Value < Lo) or (Value > Hi) then
+    raise ERangeError.Create('Range check error');
+end;
 
 type
   TStream_PS = class(TStream)
@@ -859,6 +879,8 @@ type
     {$IFNDEF FPC}
     constructor PS_Create_1(PSA1: TStream; PSA2: Integer);
     {$ENDIF}
+    procedure PS_DefineProperty_1(const PSA1: string; PSA2: TReaderProc; PSA3: TWriterProc; PSA4: Boolean);
+    procedure PS_DefineBinaryProperty_1(const PSA1: string; PSA2: TStreamProc; PSA3: TStreamProc; PSA4: Boolean);
     procedure PS_FlushBuffer_1;
     procedure PS_Root_R(var T: TComponent);
     procedure PS_Root_W(const T: TComponent);
@@ -1015,7 +1037,7 @@ type
     procedure PS_Remove_1(PSA1: Pointer);
     procedure PS_UnlockList_1;
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-    procedure PS_RemoveItem_1(PSA1: Pointer; PSA2: TList.TDirection);
+    procedure PS_RemoveItem_1(PSA1: Pointer; PSA2: TDirection);
     {$IFEND}
     procedure PS_Duplicates_R(var T: Classes.TDuplicates);
     procedure PS_Duplicates_W(const T: Classes.TDuplicates);
@@ -1269,7 +1291,22 @@ type
     function PS_ExtractName_1(const PSA1: string): string;
     {$ENDIF}
     {$IFDEF FPC}
+    procedure PS_Filter_1(PSA1: TStringsFilterMethod; PSA2: TStrings);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Filter_2(PSA1: TStringsFilterMethod): TStrings;
+    {$ENDIF}
+    {$IFDEF FPC}
     procedure PS_Fill_1(const PSA1: string; PSA2: Integer; PSA3: Integer);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ForEach_1(PSA1: TStringsForeachMethod);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ForEach_2(PSA1: TStringsForeachMethodEx);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ForEach_3(PSA1: TStringsForeachMethodExObj);
     {$ENDIF}
     {$IFDEF FPC}
     procedure PS_GetNameValue_1(PSA1: Integer; out PSA2: string; out PSA3: string);
@@ -1290,7 +1327,16 @@ type
     procedure PS_LoadFromStream_2(PSA1: TStream; PSA2: Boolean);
     {$ENDIF}
     {$IFDEF FPC}
+    procedure PS_Map_1(PSA1: TStringsMapMethod; PSA2: TStrings);
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Map_2(PSA1: TStringsMapMethod): TStrings;
+    {$ENDIF}
+    {$IFDEF FPC}
     function PS_Pop_1: string;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_Reduce_1(PSA1: TStringsReduceMethod; const PSA2: string): string;
     {$ENDIF}
     {$IFDEF FPC}
     function PS_Reverse_1: TStrings;
@@ -1440,13 +1486,13 @@ type
     {$IFEND}
     function PS_TokenSymbolIs_1(const PSA1: string): Boolean;
     {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-    constructor PS_Create_2(PSA1: TStream);
+    constructor PS_Create_2(PSA1: TStream; PSA2: TParserErrorEvent);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
     function PS_TokenWideString_2: UnicodeString;
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-    constructor PS_Create_3(PSA1: TStream; const PSA2: TFormatSettings);
+    constructor PS_Create_3(PSA1: TStream; const PSA2: TFormatSettings; PSA3: TParserErrorEvent);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
     function PS_SourcePos_2: NativeInt;
@@ -1479,6 +1525,21 @@ type
     {$IFNDEF FPC}
     function PS_WaitFor_1: LongWord;
     {$ENDIF}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_Synchronize_1(PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    procedure PS_StaticSynchronize_1(PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+    procedure PS_Queue_1(PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+    procedure PS_RemoveQueuedEvents_1(PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+    procedure PS_StaticQueue_1(PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     constructor PS_Create_2;
     {$IFEND}
@@ -1492,7 +1553,25 @@ type
     procedure PS_SetReturnValue_1(PSA1: Integer);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-    procedure PS_RemoveQueuedEvents_1(const PSA1: TThread);
+    procedure PS_Queue_2(const PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_RemoveQueuedEvents_2(const PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_StaticQueue_2(const PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_Synchronize_2(const PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_StaticSynchronize_2(const PSA1: TThread; PSA2: TThreadMethod);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_RemoveQueuedEvents_3(const PSA1: TThread);
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    procedure PS_RemoveQueuedEvents_4(PSA1: TThreadMethod);
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 30) and (CompilerVersion < 36))}
     procedure PS_NameThreadForDebugging_1(PSA1: AnsiString);
@@ -1510,10 +1589,22 @@ type
     procedure PS_Yield_1;
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    function PS_GetSystemTimes_1(out PSA1: TThread.TSystemTimes): Boolean;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    function PS_GetCPUUsage_1(var PSA1: TThread.TSystemTimes): Integer;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     function PS_GetTickCount_1: Cardinal;
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 32) and (CompilerVersion < 34)))}
+    procedure PS_ForceQueue_1(const PSA1: TThread; const PSA2: TThreadMethod);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
     constructor PS_Create_3(PSA1: Boolean; PSA2: NativeUInt);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    procedure PS_ForceQueue_2(const PSA1: TThread; const PSA2: TThreadMethod; PSA3: Integer);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     function PS_GetTickCount64_1: UInt64;
@@ -1528,13 +1619,22 @@ type
     procedure PS_NameThreadForDebugging_4(const PSA1: string);
     {$IFEND}
     {$IFDEF FPC}
-    constructor PS_Create_4(PSA1: Boolean);
+    constructor PS_Create_4(PSA1: Boolean; const PSA2: SizeUInt);
     {$ENDIF}
     {$IFDEF FPC}
     procedure PS_NameThreadForDebugging_5(PSA1: UnicodeString);
     {$ENDIF}
     {$IFDEF FPC}
-    procedure PS_RemoveQueuedEvents_2(PSA1: TThread);
+    procedure PS_Queue_3(PSA1: TThread; PSA2: TThreadMethod);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_ForceQueue_3(PSA1: TThread; PSA2: TThreadMethod);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveQueuedEvents_5(PSA1: TThread; PSA2: TThreadMethod);
+    {$ENDIF}
+    {$IFDEF FPC}
+    procedure PS_RemoveQueuedEvents_6(PSA1: TThread);
     {$ENDIF}
     {$IFDEF FPC}
     procedure PS_SpinWait_2(PSA1: LongWord);
@@ -1549,7 +1649,10 @@ type
     function PS_GetTickCount64_2: QWord;
     {$ENDIF}
     {$IFDEF FPC}
-    function PS_ExecuteInThread_1(PSA1: TThreadExecuteHandler): TThread;
+    function PS_ExecuteInThread_1(PSA1: TThreadExecuteHandler; PSA2: TNotifyEvent): TThread;
+    {$ENDIF}
+    {$IFDEF FPC}
+    function PS_ExecuteInThread_2(PSA1: TThreadExecuteStatusHandler; PSA2: TThreadStatusNotifyEvent; PSA3: TNotifyEvent): TThread;
     {$ENDIF}
     {$IFDEF FPC}
     function PS_WaitFor_2: Integer;
@@ -1980,13 +2083,14 @@ type
     function PS_First_1: Pointer;
     function PS_GetEnumerator_1: TFPListEnumerator;
     function PS_IndexOf_1(PSA1: Pointer): Integer;
-    function PS_IndexOfItem_1(PSA1: Pointer; PSA2: TDirection): Integer;
+    function PS_IndexOfItem_1(PSA1: Pointer; PSA2: TFPList.TDirection): Integer;
     procedure PS_Insert_1(PSA1: Integer; PSA2: Pointer);
     function PS_Last_1: Pointer;
     procedure PS_Move_1(PSA1: Integer; PSA2: Integer);
     procedure PS_Assign_1(PSA1: TFPList; PSA2: TListAssignOp; PSA3: TFPList);
     function PS_Remove_1(PSA1: Pointer): Integer;
     procedure PS_Pack_1;
+    procedure PS_ForEachCall_1(PSA1: Classes.TListCallback; PSA2: pointer);
     procedure PS_Capacity_R(var T: Integer);
     procedure PS_Capacity_W(const T: Integer);
     procedure PS_Count_R(var T: Integer);
@@ -2088,6 +2192,9 @@ type
     procedure PS_ReadCollection_1(PSA1: TCollection);
     {$IFEND}
     function PS_ReadComponent_1(PSA1: TComponent): TComponent;
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    procedure PS_ReadComponents_1(PSA1: TComponent; PSA2: TComponent; PSA3: TReadComponentsProc);
+    {$IFEND}
     function PS_ReadFloat_1: Extended;
     function PS_ReadSingle_1: Single;
     function PS_ReadCurrency_1: Currency;
@@ -2177,6 +2284,9 @@ type
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     procedure PS_ReadCollection_2(const PSA1: TCollection);
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    procedure PS_ReadComponents_2(const PSA1: TComponent; const PSA2: TComponent; PSA3: TReadComponentsProc);
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     function PS_ReadInteger_2: Integer;
@@ -2908,7 +3018,7 @@ end;
 
 function TStream_PS.PS_Seek_2(const PSA1: Int64; PSA2: TSeekOrigin): Int64;
 begin
-  Result := Seek(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := Seek(PSA1, PSA2);
 end;
 
 {$IF defined(FPC) or ((CompilerVersion < 32))}
@@ -4207,7 +4317,7 @@ end;
 {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
 function TStream_PS.PS_Seek32_1(const PSA1: Integer; PSA2: TSeekOrigin): Int64;
 begin
-  Result := Seek32(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := Seek32(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -4532,6 +4642,16 @@ begin
 end;
 {$ENDIF}
 
+procedure TFiler_PS.PS_DefineProperty_1(const PSA1: string; PSA2: TReaderProc; PSA3: TWriterProc; PSA4: Boolean);
+begin
+  DefineProperty(PSA1, PSA2, PSA3, PSA4);
+end;
+
+procedure TFiler_PS.PS_DefineBinaryProperty_1(const PSA1: string; PSA2: TStreamProc; PSA3: TStreamProc; PSA4: Boolean);
+begin
+  DefineBinaryProperty(PSA1, PSA2, PSA3, PSA4);
+end;
+
 procedure TFiler_PS.PS_FlushBuffer_1;
 begin
   FlushBuffer;
@@ -4660,7 +4780,7 @@ end;
 
 procedure TList_PS.PS_Assign_1(PSA1: Classes.TList; PSA2: TListAssignOp; PSA3: Classes.TList);
 begin
-  Assign(PSA1, PSA2, PSA3);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Assign(PSA1, PSA2, PSA3);
 end;
 
 {$IF defined(FPC) or ((CompilerVersion >= 20))}
@@ -4680,21 +4800,21 @@ end;
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 function TList_PS.PS_ExtractItem_1(PSA1: Pointer; PSA2: TDirection): Pointer;
 begin
-  Result := ExtractItem(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := ExtractItem(PSA1, PSA2);
 end;
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30) and (CompilerVersion < 36)))}
 function TList_PS.PS_IndexOfItem_1(PSA1: Pointer; PSA2: TDirection): Integer;
 begin
-  Result := IndexOfItem(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := IndexOfItem(PSA1, PSA2);
 end;
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30) and (CompilerVersion < 36)))}
 function TList_PS.PS_RemoveItem_1(PSA1: Pointer; PSA2: TDirection): Integer;
 begin
-  Result := RemoveItem(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := RemoveItem(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -4729,7 +4849,7 @@ end;
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 function TList_PS.PS_IndexOfItem_2(PSA1: Pointer; PSA2: TDirection): NativeInt;
 begin
-  Result := IndexOfItem(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := IndexOfItem(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -4757,7 +4877,7 @@ end;
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 function TList_PS.PS_RemoveItem_2(PSA1: Pointer; PSA2: TDirection): NativeInt;
 begin
-  Result := RemoveItem(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := RemoveItem(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -4785,7 +4905,7 @@ end;
 {$IFDEF FPC}
 procedure TList_PS.PS_FPONotifyObservers_1(PSA1: TObject; PSA2: TFPObservedOperation; PSA3: Pointer);
 begin
-  FPONotifyObservers(PSA1, PSA2, PSA3);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); FPONotifyObservers(PSA1, PSA2, PSA3);
 end;
 {$ENDIF}
 
@@ -4932,9 +5052,9 @@ begin
 end;
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-procedure TThreadList_PS.PS_RemoveItem_1(PSA1: Pointer; PSA2: TList.TDirection);
+procedure TThreadList_PS.PS_RemoveItem_1(PSA1: Pointer; PSA2: TDirection);
 begin
-  RemoveItem(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); RemoveItem(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -4945,7 +5065,7 @@ end;
 
 procedure TThreadList_PS.PS_Duplicates_W(const T: Classes.TDuplicates);
 begin
-  Duplicates := T;
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Duplicates := T;
 end;
 
 {$IFNDEF FPC}
@@ -5594,9 +5714,44 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+procedure TStrings_PS.PS_Filter_1(PSA1: TStringsFilterMethod; PSA2: TStrings);
+begin
+  Filter(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TStrings_PS.PS_Filter_2(PSA1: TStringsFilterMethod): TStrings;
+begin
+  Result := Filter(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
 procedure TStrings_PS.PS_Fill_1(const PSA1: string; PSA2: Integer; PSA3: Integer);
 begin
   Fill(PSA1, PSA2, PSA3);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TStrings_PS.PS_ForEach_1(PSA1: TStringsForeachMethod);
+begin
+  ForEach(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TStrings_PS.PS_ForEach_2(PSA1: TStringsForeachMethodEx);
+begin
+  ForEach(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TStrings_PS.PS_ForEach_3(PSA1: TStringsForeachMethodExObj);
+begin
+  ForEach(PSA1);
 end;
 {$ENDIF}
 
@@ -5643,9 +5798,30 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
+procedure TStrings_PS.PS_Map_1(PSA1: TStringsMapMethod; PSA2: TStrings);
+begin
+  Map(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TStrings_PS.PS_Map_2(PSA1: TStringsMapMethod): TStrings;
+begin
+  Result := Map(PSA1);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
 function TStrings_PS.PS_Pop_1: string;
 begin
   Result := Pop;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TStrings_PS.PS_Reduce_1(PSA1: TStringsReduceMethod; const PSA2: string): string;
+begin
+  Result := Reduce(PSA1, PSA2);
 end;
 {$ENDIF}
 
@@ -5947,7 +6123,7 @@ end;
 {$IFDEF FPC}
 procedure TStrings_PS.PS_MissingNameValueSeparatorAction_W(const T: TMissingNameValueSeparatorAction);
 begin
-  MissingNameValueSeparatorAction := T;
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); MissingNameValueSeparatorAction := T;
 end;
 {$ENDIF}
 
@@ -5975,7 +6151,7 @@ end;
 {$IFDEF FPC}
 procedure TStrings_PS.PS_TextLineBreakStyle_W(const T: TTextLineBreakStyle);
 begin
-  TextLineBreakStyle := T;
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); TextLineBreakStyle := T;
 end;
 {$ENDIF}
 
@@ -6069,9 +6245,9 @@ begin
 end;
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-constructor TParser_PS.PS_Create_2(PSA1: TStream);
+constructor TParser_PS.PS_Create_2(PSA1: TStream; PSA2: TParserErrorEvent);
 begin
-  Create(PSA1);
+  Create(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -6083,9 +6259,9 @@ end;
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-constructor TParser_PS.PS_Create_3(PSA1: TStream; const PSA2: TFormatSettings);
+constructor TParser_PS.PS_Create_3(PSA1: TStream; const PSA2: TFormatSettings; PSA3: TParserErrorEvent);
 begin
-  Create(PSA1, PSA2);
+  Create(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
@@ -6168,6 +6344,41 @@ begin
 end;
 {$ENDIF}
 
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TThread_PS.PS_Synchronize_1(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  Synchronize(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+procedure TThread_PS.PS_StaticSynchronize_1(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  StaticSynchronize(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+procedure TThread_PS.PS_Queue_1(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  Queue(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+procedure TThread_PS.PS_RemoveQueuedEvents_1(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  RemoveQueuedEvents(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+procedure TThread_PS.PS_StaticQueue_1(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  StaticQueue(PSA1, PSA2);
+end;
+{$IFEND}
+
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 constructor TThread_PS.PS_Create_2;
 begin
@@ -6197,7 +6408,49 @@ end;
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-procedure TThread_PS.PS_RemoveQueuedEvents_1(const PSA1: TThread);
+procedure TThread_PS.PS_Queue_2(const PSA1: TThread; PSA2: TThreadMethod);
+begin
+  Queue(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TThread_PS.PS_RemoveQueuedEvents_2(const PSA1: TThread; PSA2: TThreadMethod);
+begin
+  RemoveQueuedEvents(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TThread_PS.PS_StaticQueue_2(const PSA1: TThread; PSA2: TThreadMethod);
+begin
+  StaticQueue(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TThread_PS.PS_Synchronize_2(const PSA1: TThread; PSA2: TThreadMethod);
+begin
+  Synchronize(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TThread_PS.PS_StaticSynchronize_2(const PSA1: TThread; PSA2: TThreadMethod);
+begin
+  StaticSynchronize(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TThread_PS.PS_RemoveQueuedEvents_3(const PSA1: TThread);
+begin
+  RemoveQueuedEvents(PSA1);
+end;
+{$IFEND}
+
+{$IF defined(FPC) or ((CompilerVersion >= 30))}
+procedure TThread_PS.PS_RemoveQueuedEvents_4(PSA1: TThreadMethod);
 begin
   RemoveQueuedEvents(PSA1);
 end;
@@ -6239,9 +6492,30 @@ end;
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+function TThread_PS.PS_GetSystemTimes_1(out PSA1: TThread.TSystemTimes): Boolean;
+begin
+  Result := GetSystemTimes(PSA1);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+function TThread_PS.PS_GetCPUUsage_1(var PSA1: TThread.TSystemTimes): Integer;
+begin
+  Result := GetCPUUsage(PSA1);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 function TThread_PS.PS_GetTickCount_1: Cardinal;
 begin
   Result := GetTickCount;
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 32) and (CompilerVersion < 34)))}
+procedure TThread_PS.PS_ForceQueue_1(const PSA1: TThread; const PSA2: TThreadMethod);
+begin
+  ForceQueue(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -6249,6 +6523,13 @@ end;
 constructor TThread_PS.PS_Create_3(PSA1: Boolean; PSA2: NativeUInt);
 begin
   Create(PSA1, PSA2);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+procedure TThread_PS.PS_ForceQueue_2(const PSA1: TThread; const PSA2: TThreadMethod; PSA3: Integer);
+begin
+  ForceQueue(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
@@ -6281,9 +6562,9 @@ end;
 {$IFEND}
 
 {$IFDEF FPC}
-constructor TThread_PS.PS_Create_4(PSA1: Boolean);
+constructor TThread_PS.PS_Create_4(PSA1: Boolean; const PSA2: SizeUInt);
 begin
-  Create(PSA1);
+  Create(PSA1, PSA2);
 end;
 {$ENDIF}
 
@@ -6295,7 +6576,28 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
-procedure TThread_PS.PS_RemoveQueuedEvents_2(PSA1: TThread);
+procedure TThread_PS.PS_Queue_3(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  Queue(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TThread_PS.PS_ForceQueue_3(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  ForceQueue(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TThread_PS.PS_RemoveQueuedEvents_5(PSA1: TThread; PSA2: TThreadMethod);
+begin
+  RemoveQueuedEvents(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+procedure TThread_PS.PS_RemoveQueuedEvents_6(PSA1: TThread);
 begin
   RemoveQueuedEvents(PSA1);
 end;
@@ -6330,9 +6632,16 @@ end;
 {$ENDIF}
 
 {$IFDEF FPC}
-function TThread_PS.PS_ExecuteInThread_1(PSA1: TThreadExecuteHandler): TThread;
+function TThread_PS.PS_ExecuteInThread_1(PSA1: TThreadExecuteHandler; PSA2: TNotifyEvent): TThread;
 begin
-  Result := ExecuteInThread(PSA1);
+  Result := ExecuteInThread(PSA1, PSA2);
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function TThread_PS.PS_ExecuteInThread_2(PSA1: TThreadExecuteStatusHandler; PSA2: TThreadStatusNotifyEvent; PSA3: TNotifyEvent): TThread;
+begin
+  Result := ExecuteInThread(PSA1, PSA2, PSA3);
 end;
 {$ENDIF}
 
@@ -6372,7 +6681,7 @@ end;
 
 procedure TThread_PS.PS_Priority_W(const T: TThreadPriority);
 begin
-  Priority := T;
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Priority := T;
 end;
 
 procedure TThread_PS.PS_Suspended_R(var T: Boolean);
@@ -7431,7 +7740,7 @@ end;
 
 function TBinaryWriter_PS.PS_Seek_1(const PSA1: Int64; PSA2: TSeekOrigin): Int64;
 begin
-  Result := Seek(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := Seek(PSA1, PSA2);
 end;
 
 procedure TBinaryWriter_PS.PS_Write_1(PSA1: Byte);
@@ -7613,9 +7922,9 @@ begin
   Result := IndexOf(PSA1);
 end;
 
-function TFPList_PS.PS_IndexOfItem_1(PSA1: Pointer; PSA2: TDirection): Integer;
+function TFPList_PS.PS_IndexOfItem_1(PSA1: Pointer; PSA2: TFPList.TDirection): Integer;
 begin
-  Result := IndexOfItem(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := IndexOfItem(PSA1, PSA2);
 end;
 
 procedure TFPList_PS.PS_Insert_1(PSA1: Integer; PSA2: Pointer);
@@ -7635,7 +7944,7 @@ end;
 
 procedure TFPList_PS.PS_Assign_1(PSA1: TFPList; PSA2: TListAssignOp; PSA3: TFPList);
 begin
-  Assign(PSA1, PSA2, PSA3);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Assign(PSA1, PSA2, PSA3);
 end;
 
 function TFPList_PS.PS_Remove_1(PSA1: Pointer): Integer;
@@ -7646,6 +7955,11 @@ end;
 procedure TFPList_PS.PS_Pack_1;
 begin
   Pack;
+end;
+
+procedure TFPList_PS.PS_ForEachCall_1(PSA1: Classes.TListCallback; PSA2: pointer);
+begin
+  ForEachCall(PSA1, PSA2);
 end;
 
 procedure TFPList_PS.PS_Capacity_R(var T: Integer);
@@ -7766,7 +8080,7 @@ end;
 
 function TAbstractObjectReader_PS.PS_ReadIdent_1(PSA1: TValueType): string;
 begin
-  Result := ReadIdent(PSA1);
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); Result := ReadIdent(PSA1);
 end;
 
 function TAbstractObjectReader_PS.PS_ReadInt8_1: ShortInt;
@@ -7806,7 +8120,7 @@ end;
 
 function TAbstractObjectReader_PS.PS_ReadString_1(PSA1: TValueType): string;
 begin
-  Result := ReadString(PSA1);
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); Result := ReadString(PSA1);
 end;
 
 function TAbstractObjectReader_PS.PS_ReadWideString_1: WideString;
@@ -7961,7 +8275,7 @@ end;
 
 procedure TReader_PS.PS_CheckValue_1(PSA1: TValueType);
 begin
-  CheckValue(PSA1);
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); CheckValue(PSA1);
 end;
 
 function TReader_PS.PS_EndOfList_1: Boolean;
@@ -8012,6 +8326,13 @@ function TReader_PS.PS_ReadComponent_1(PSA1: TComponent): TComponent;
 begin
   Result := ReadComponent(PSA1);
 end;
+
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+procedure TReader_PS.PS_ReadComponents_1(PSA1: TComponent; PSA2: TComponent; PSA3: TReadComponentsProc);
+begin
+  ReadComponents(PSA1, PSA2, PSA3);
+end;
+{$IFEND}
 
 function TReader_PS.PS_ReadFloat_1: Extended;
 begin
@@ -8252,6 +8573,13 @@ end;
 procedure TReader_PS.PS_ReadCollection_2(const PSA1: TCollection);
 begin
   ReadCollection(PSA1);
+end;
+{$IFEND}
+
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+procedure TReader_PS.PS_ReadComponents_2(const PSA1: TComponent; const PSA2: TComponent; PSA3: TReadComponentsProc);
+begin
+  ReadComponents(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
@@ -9164,14 +9492,14 @@ end;
 {$IF (not defined(FPC) and ((CompilerVersion >= 31)))}
 constructor TStringList_PS.PS_Create_5(PSA1: Classes.TDuplicates; PSA2: Boolean; PSA3: Boolean);
 begin
-  Create(PSA1, PSA2, PSA3);
+  PS_CheckRange(PS_Ord(@PSA1, SizeOf(PSA1)), Ord(Low(PSA1)), Ord(High(PSA1))); Create(PSA1, PSA2, PSA3);
 end;
 {$IFEND}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
 constructor TStringList_PS.PS_Create_6(PSA1: TStringsOptions; PSA2: Classes.TDuplicates);
 begin
-  Create(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Create(PSA1, PSA2);
 end;
 {$IFEND}
 
@@ -9189,7 +9517,7 @@ end;
 
 procedure TStringList_PS.PS_Duplicates_W(const T: Classes.TDuplicates);
 begin
-  Duplicates := T;
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); Duplicates := T;
 end;
 
 procedure TStringList_PS.PS_Sorted_R(var T: Boolean);
@@ -9256,7 +9584,7 @@ end;
 {$IFDEF FPC}
 procedure TStringList_PS.PS_SortStyle_W(const T: TStringsSortStyle);
 begin
-  SortStyle := T;
+  PS_CheckRange(PS_Ord(@T, SizeOf(T)), Ord(Low(T)), Ord(High(T))); SortStyle := T;
 end;
 {$ENDIF}
 
@@ -10588,6 +10916,8 @@ begin
     {$IFNDEF FPC}
     RegisterConstructor(@TFiler_PS.PS_Create_1, 'CREATE');
     {$ENDIF}
+    RegisterMethod(@TFiler_PS.PS_DefineProperty_1, 'DEFINEPROPERTY');
+    RegisterMethod(@TFiler_PS.PS_DefineBinaryProperty_1, 'DEFINEBINARYPROPERTY');
     RegisterMethod(@TFiler_PS.PS_FlushBuffer_1, 'FLUSHBUFFER');
     RegisterPropertyHelper(@TFiler_PS.PS_Root_R, @TFiler_PS.PS_Root_W, 'ROOT');
     RegisterPropertyHelper(@TFiler_PS.PS_LookupRoot_R, nil, 'LOOKUPROOT');
@@ -10988,7 +11318,22 @@ begin
     RegisterMethod(@TStrings_PS.PS_ExtractName_1, 'EXTRACTNAME');
     {$ENDIF}
     {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_Filter_1, 'FILTER');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_Filter_2, 'FILTER$2');
+    {$ENDIF}
+    {$IFDEF FPC}
     RegisterMethod(@TStrings_PS.PS_Fill_1, 'FILL');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_ForEach_1, 'FOREACH');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_ForEach_2, 'FOREACH$2');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_ForEach_3, 'FOREACH$3');
     {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TStrings_PS.PS_GetNameValue_1, 'GETNAMEVALUE');
@@ -11009,7 +11354,16 @@ begin
     RegisterMethod(@TStrings_PS.PS_LoadFromStream_2, 'LOADFROMSTREAM$2');
     {$ENDIF}
     {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_Map_1, 'MAP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_Map_2, 'MAP$2');
+    {$ENDIF}
+    {$IFDEF FPC}
     RegisterMethod(@TStrings_PS.PS_Pop_1, 'POP');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TStrings_PS.PS_Reduce_1, 'REDUCE');
     {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TStrings_PS.PS_Reverse_1, 'REVERSE');
@@ -11162,6 +11516,21 @@ begin
     {$IFNDEF FPC}
     RegisterMethod(@TThread_PS.PS_WaitFor_1, 'WAITFOR');
     {$ENDIF}
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    RegisterMethod(@TThread_PS.PS_Synchronize_1, 'SYNCHRONIZE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+    RegisterMethod(@TThread_PS.PS_StaticSynchronize_1, 'STATICSYNCHRONIZE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+    RegisterMethod(@TThread_PS.PS_Queue_1, 'QUEUE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_1, 'REMOVEQUEUEDEVENTS');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+    RegisterMethod(@TThread_PS.PS_StaticQueue_1, 'STATICQUEUE');
+    {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterConstructor(@TThread_PS.PS_Create_2, 'CREATE$2');
     {$IFEND}
@@ -11175,7 +11544,25 @@ begin
     RegisterMethod(@TThread_PS.PS_SetReturnValue_1, 'SETRETURNVALUE');
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_1, 'REMOVEQUEUEDEVENTS');
+    RegisterMethod(@TThread_PS.PS_Queue_2, 'QUEUE$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_2, 'REMOVEQUEUEDEVENTS$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TThread_PS.PS_StaticQueue_2, 'STATICQUEUE$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TThread_PS.PS_Synchronize_2, 'SYNCHRONIZE$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TThread_PS.PS_StaticSynchronize_2, 'STATICSYNCHRONIZE$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_3, 'REMOVEQUEUEDEVENTS$3');
+    {$IFEND}
+    {$IF defined(FPC) or ((CompilerVersion >= 30))}
+    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_4, 'REMOVEQUEUEDEVENTS$4');
     {$IFEND}
     {$IF defined(FPC) or ((CompilerVersion >= 30) and (CompilerVersion < 36))}
     RegisterMethod(@TThread_PS.PS_NameThreadForDebugging_1, 'NAMETHREADFORDEBUGGING');
@@ -11193,10 +11580,22 @@ begin
     RegisterMethod(@TThread_PS.PS_Yield_1, 'YIELD');
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TThread_PS.PS_GetSystemTimes_1, 'GETSYSTEMTIMES');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TThread_PS.PS_GetCPUUsage_1, 'GETCPUUSAGE');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterMethod(@TThread_PS.PS_GetTickCount_1, 'GETTICKCOUNT');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 32) and (CompilerVersion < 34)))}
+    RegisterMethod(@TThread_PS.PS_ForceQueue_1, 'FORCEQUEUE');
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
     RegisterConstructor(@TThread_PS.PS_Create_3, 'CREATE$3');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+    RegisterMethod(@TThread_PS.PS_ForceQueue_2, 'FORCEQUEUE$2');
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
     RegisterMethod(@TThread_PS.PS_GetTickCount64_1, 'GETTICKCOUNT64');
@@ -11217,7 +11616,16 @@ begin
     RegisterMethod(@TThread_PS.PS_NameThreadForDebugging_5, 'NAMETHREADFORDEBUGGING$5');
     {$ENDIF}
     {$IFDEF FPC}
-    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_2, 'REMOVEQUEUEDEVENTS$2');
+    RegisterMethod(@TThread_PS.PS_Queue_3, 'QUEUE$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TThread_PS.PS_ForceQueue_3, 'FORCEQUEUE$3');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_5, 'REMOVEQUEUEDEVENTS$5');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TThread_PS.PS_RemoveQueuedEvents_6, 'REMOVEQUEUEDEVENTS$6');
     {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TThread_PS.PS_SpinWait_2, 'SPINWAIT$2');
@@ -11233,6 +11641,9 @@ begin
     {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TThread_PS.PS_ExecuteInThread_1, 'EXECUTEINTHREAD');
+    {$ENDIF}
+    {$IFDEF FPC}
+    RegisterMethod(@TThread_PS.PS_ExecuteInThread_2, 'EXECUTEINTHREAD$2');
     {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TThread_PS.PS_WaitFor_2, 'WAITFOR$2');
@@ -11695,6 +12106,7 @@ begin
     RegisterMethod(@TFPList_PS.PS_Assign_1, 'ASSIGN');
     RegisterMethod(@TFPList_PS.PS_Remove_1, 'REMOVE');
     RegisterMethod(@TFPList_PS.PS_Pack_1, 'PACK');
+    RegisterMethod(@TFPList_PS.PS_ForEachCall_1, 'FOREACHCALL');
     RegisterPropertyHelper(@TFPList_PS.PS_Capacity_R, @TFPList_PS.PS_Capacity_W, 'CAPACITY');
     RegisterPropertyHelper(@TFPList_PS.PS_Count_R, @TFPList_PS.PS_Count_W, 'COUNT');
     RegisterPropertyHelper(@TFPList_PS.PS_Items_R, @TFPList_PS.PS_Items_W, 'ITEMS');
@@ -11801,6 +12213,9 @@ begin
     RegisterMethod(@TReader_PS.PS_ReadCollection_1, 'READCOLLECTION');
     {$IFEND}
     RegisterMethod(@TReader_PS.PS_ReadComponent_1, 'READCOMPONENT');
+    {$IF defined(FPC) or ((CompilerVersion < 30))}
+    RegisterMethod(@TReader_PS.PS_ReadComponents_1, 'READCOMPONENTS');
+    {$IFEND}
     RegisterMethod(@TReader_PS.PS_ReadFloat_1, 'READFLOAT');
     RegisterMethod(@TReader_PS.PS_ReadSingle_1, 'READSINGLE');
     RegisterMethod(@TReader_PS.PS_ReadCurrency_1, 'READCURRENCY');
@@ -11890,6 +12305,9 @@ begin
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterMethod(@TReader_PS.PS_ReadCollection_2, 'READCOLLECTION$2');
+    {$IFEND}
+    {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+    RegisterMethod(@TReader_PS.PS_ReadComponents_2, 'READCOMPONENTS$2');
     {$IFEND}
     {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
     RegisterMethod(@TReader_PS.PS_ReadInteger_2, 'READINTEGER$2');
@@ -12755,6 +13173,631 @@ begin
   if Streams then RIRegisterTStringStream(Cl);
   {$IFDEF FPC}
   if Streams then RIRegisterTRawByteStringStream(Cl);
+  {$ENDIF}
+end;
+
+{ one typed constant per overload: it binds that overload and no other }
+
+const B1: function(AX: Integer; AY: Integer): TPoint = Classes.Point;
+const B2: function(AX: SmallInt; AY: SmallInt): TSmallPoint = Classes.SmallPoint;
+const B3: function(const P1: TPoint; const P2: TPoint): Boolean = Classes.PointsEqual;
+const B4: function(const P1: TSmallPoint; const P2: TSmallPoint): Boolean = Classes.PointsEqual;
+const B5: function(X: Integer; Y: Integer): Boolean = Classes.InvalidPoint;
+const B6: function(const At: TPoint): Boolean = Classes.InvalidPoint;
+const B7: function(const At: TSmallPoint): Boolean = Classes.InvalidPoint;
+const B8: function(ALeft: Integer; ATop: Integer; ARight: Integer; ABottom: Integer): TRect = Classes.Rect;
+{$IFNDEF FPC}
+const B9: function(const ATopLeft: Windows.TPoint; const ABottomRight: Windows.TPoint): Windows.TRect = Classes.Rect;
+{$ENDIF}
+const B10: function(ALeft: Integer; ATop: Integer; AWidth: Integer; AHeight: Integer): TRect = Classes.Bounds;
+const B11: procedure(Module: System.HMODULE) = Classes.UnRegisterModuleClasses;
+const B12: function(const Name: string): TComponent = Classes.FindGlobalComponent;
+{$IFNDEF FPC}
+const B13: function(const Name: string): Boolean = Classes.IsUniqueGlobalComponentName;
+{$ENDIF}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B14: function(const Ident: string; var Int: Longint; const Map: array of TIdentMapEntry): Boolean = Classes.IdentToInt;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B15: function(Int: Longint; var Ident: string; const Map: array of TIdentMapEntry): Boolean = Classes.IntToIdent;
+{$IFEND}
+const B16: function(const ResName: string; Instance: TComponent): Boolean = Classes.InitComponentRes;
+const B17: function(const ResName: string; Instance: TComponent): TComponent = Classes.ReadComponentRes;
+const B18: function(HInstance: System.THandle; const ResName: string): TComponent = Classes.ReadComponentResEx;
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B19: function(const FileName: string; Instance: TComponent): TComponent = Classes.ReadComponentResFile;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B20: procedure(const FileName: string; Instance: TComponent) = Classes.WriteComponentResFile;
+{$IFEND}
+const B21: procedure = Classes.GlobalFixupReferences;
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B22: procedure(Root: TComponent; Names: TStrings) = Classes.GetFixupReferenceNames;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B23: procedure(Root: TComponent; const ReferenceRootName: string; Names: TStrings) = Classes.GetFixupInstanceNames;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B24: procedure(Root: TComponent; const OldRootName: string; const NewRootName: string) = Classes.RedirectFixupReferences;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B25: procedure(Root: TComponent; const RootName: string) = Classes.RemoveFixupReferences;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B26: procedure(Instance: TPersistent) = Classes.RemoveFixups;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B27: function(Root: TComponent; const NamePath: string): TComponent = Classes.FindNestedComponent;
+{$IFEND}
+const B28: procedure = Classes.BeginGlobalLoading;
+const B29: procedure = Classes.NotifyGlobalLoading;
+const B30: procedure = Classes.EndGlobalLoading;
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B31: function(C1: TCollection; C2: TCollection; Owner1: TComponent; Owner2: TComponent): Boolean = Classes.CollectionsEqual;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B32: function(ACollectionItem: TCollectionItem): TPersistent = Classes.GetUltimateOwner;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B33: function(ACollection: TCollection): TPersistent = Classes.GetUltimateOwner;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B34: function(APersistent: TPersistent): TPersistent = Classes.GetUltimateOwner;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B35: procedure(Input: TStream; Output: TStream) = Classes.ObjectBinaryToText;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B36: procedure(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat) = Classes.ObjectBinaryToText;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B37: procedure(Input: TStream; Output: TStream) = Classes.ObjectTextToBinary;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B38: procedure(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat) = Classes.ObjectTextToBinary;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B39: procedure(Input: TStream; Output: TStream) = Classes.ObjectResourceToText;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B40: procedure(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat) = Classes.ObjectResourceToText;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 30))}
+const B41: procedure(Input: TStream; Output: TStream) = Classes.ObjectTextToResource;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B42: procedure(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat) = Classes.ObjectTextToResource;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B43: function(Stream: TStream): TStreamOriginalFormat = Classes.TestStreamFormat;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
+const B44: function(Buffer: PChar; BufPos: PChar): PChar = Classes.LineStart;
+{$IFEND}
+{$IFNDEF FPC}
+const B45: function(Separators: TSysCharSet; WhiteSpace: TSysCharSet; Content: PChar; Strings: TStrings): Integer = Classes.ExtractStrings;
+{$ENDIF}
+{$IF defined(FPC) or ((CompilerVersion < 20))}
+const B46: procedure(Buffer: PChar; Text: PChar; BufSize: Integer) = Classes.BinToHex;
+{$IFEND}
+{$IF defined(FPC) or ((CompilerVersion < 20))}
+const B47: function(Text: PChar; Buffer: PChar; BufSize: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IFNDEF FPC}
+const B48: function(Timeout: Integer): Boolean = Classes.CheckSynchronize;
+{$ENDIF}
+{$IF (defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion < 30)))}
+const B49: function(AMethod: TWndMethod): Pointer = Classes.MakeObjectInstance;
+{$IFEND}
+{$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+const B50: procedure(ObjectInstance: Pointer) = Classes.FreeObjectInstance;
+{$IFEND}
+{$IF (defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion < 30)))}
+const B51: function(AMethod: TWndMethod): HWND = Classes.AllocateHWnd;
+{$IFEND}
+{$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+const B52: procedure(Wnd: HWND) = Classes.DeallocateHWnd;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+const B53: function(Ancestor: TPersistent; Root: TComponent; RootAncestor: TComponent): Boolean = Classes.AncestorIsValid;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+const B54: function(ObjStream: TStream; var AName: string): Boolean = Classes.GetResourceName;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+const B55: procedure(ObjStream: TStream; Output: TStream) = Classes.WriteObjectResourceHeader;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+const B56: procedure(const AName: TBytes; DataSize: Integer; Output: TStream) = Classes.Write16bitResourceHeader;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+const B57: procedure(const AName: TBytes; DataSize: Integer; Output: TStream) = Classes.Write32bitResourceHeader;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B58: function(Buffer: PAnsiChar; BufPos: PAnsiChar): PAnsiChar = Classes.LineStart;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+const B59: function(Buffer: PWideChar; BufPos: PWideChar): PWideChar = Classes.LineStart;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+const B60: function(const Buffer: TBytes; BufPos: Integer): Integer = Classes.LineStart;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B61: procedure(Buffer: PAnsiChar; Text: PWideChar; BufSize: Integer) = Classes.BinToHex;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B62: procedure(Buffer: PAnsiChar; Text: PAnsiChar; BufSize: Integer) = Classes.BinToHex;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B63: procedure(Buffer: Pointer; Text: PWideChar; BufSize: Integer) = Classes.BinToHex;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B64: procedure(Buffer: Pointer; Text: PAnsiChar; BufSize: Integer) = Classes.BinToHex;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B65: function(Text: PWideChar; Buffer: PAnsiChar; BufSize: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B66: function(Text: PAnsiChar; Buffer: PAnsiChar; BufSize: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+const B67: function(Text: PWideChar; Buffer: Pointer; BufSize: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 34)))}
+const B68: function(Text: PAnsiChar; Buffer: Pointer; BufSize: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B69: procedure(Report: TStrings) = Classes.ReportClassGroups;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B70: function(const Ident: string; var Int: Integer; const Map: array of TIdentMapEntry): Boolean = Classes.IdentToInt;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B71: function(Int: Integer; var Ident: string; const Map: array of TIdentMapEntry): Boolean = Classes.IntToIdent;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B72: function(Instance: TComponent; const DeltaCandidates: array of string; const Proc: TGetStreamProc): TComponent = Classes.ReadComponentDeltaRes;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B73: function(const FileName: string; const Instance: TComponent): TComponent = Classes.ReadComponentResFile;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B74: procedure(const FileName: string; const Instance: TComponent) = Classes.WriteComponentResFile;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B75: procedure(const Root: TComponent; const Names: TStrings) = Classes.GetFixupReferenceNames;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B76: procedure(const Root: TComponent; const ReferenceRootName: string; Names: TStrings) = Classes.GetFixupInstanceNames;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B77: procedure(const Root: TComponent; const OldRootName: string; const NewRootName: string) = Classes.RedirectFixupReferences;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B78: procedure(const Root: TComponent; const RootName: string) = Classes.RemoveFixupReferences;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B79: procedure(const Instance: TPersistent) = Classes.RemoveFixups;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B80: function(const Root: TComponent; const NamePath: string): TComponent = Classes.FindNestedComponent;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B81: function(const C1: TCollection; const C2: TCollection; const Owner1: TComponent; const Owner2: TComponent): Boolean = Classes.CollectionsEqual;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B82: function(const ACollectionItem: TCollectionItem): TPersistent = Classes.GetUltimateOwner;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B83: function(const ACollection: TCollection): TPersistent = Classes.GetUltimateOwner;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B84: function(const APersistent: TPersistent): TPersistent = Classes.GetUltimateOwner;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B85: procedure(const Input: TStream; const Output: TStream) = Classes.ObjectBinaryToText;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B86: procedure(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat) = Classes.ObjectBinaryToText;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B87: procedure(const Input: TStream; const Output: TStream) = Classes.ObjectTextToBinary;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B88: procedure(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat) = Classes.ObjectTextToBinary;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B89: procedure(const Input: TStream; const Output: TStream) = Classes.ObjectResourceToText;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B90: procedure(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat) = Classes.ObjectResourceToText;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B91: procedure(const Input: TStream; const Output: TStream; const Name: string) = Classes.ObjectTextToResource;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B92: procedure(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat; const Name: string) = Classes.ObjectTextToResource;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B93: function(const Stream: TStream): TStreamOriginalFormat = Classes.TestStreamFormat;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B94: function(const ObjStream: TStream; var AName: string): Boolean = Classes.GetResourceName;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B95: procedure(const ObjStream: TStream; const Output: TStream; const Name: string) = Classes.WriteObjectResourceHeader;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B96: procedure(const AName: TBytes; DataSize: Integer; const Output: TStream) = Classes.Write16bitResourceHeader;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B97: procedure(const AName: TBytes; DataSize: Integer; const Output: TStream) = Classes.Write32bitResourceHeader;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B98: function(const Buffer: TBytes; BufPos: NativeInt): NativeInt = Classes.LineStart;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B99: procedure(const Buffer: TBytes; BufOffset: Integer; var Text: TBytes; TextOffset: Integer; Count: Integer) = Classes.BinToHex;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B100: function(const Text: PChar; TextOffset: Integer; var Buffer: TBytes; BufOffset: Integer; Count: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B101: function(const Text: TBytes; TextOffset: Integer; var Buffer: TBytes; BufOffset: Integer; Count: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B102: function(const AMethod: TWndMethod): Pointer = Classes.MakeObjectInstance;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B103: function(const AMethod: TWndMethod): HWND = Classes.AllocateHWnd;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+const B104: function(const Ancestor: TPersistent; const Root: TComponent; const RootAncestor: TComponent): Boolean = Classes.AncestorIsValid;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+const B105: function(const Instance: TComponent; const Name: string): Pointer = Classes.GetComponentFieldAddress;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+const B106: procedure(Clear: Boolean; MaxClassesInCache: Integer) = Classes.SetComponentFieldAddressCache;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+const B107: function(const Text: PAnsiChar; Buffer: Pointer; BufSize: Integer): Integer = Classes.HexToBin;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+const B108: function(const Text: string): string = Classes.SwapHexEndianness;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 36) and (CompilerVersion < 37)))}
+const B109: procedure(Self: TCollection) = Classes.TCollection_ResetID;
+{$IFEND}
+{$IFDEF FPC}
+const B110: function(timeout: longint): boolean = Classes.CheckSynchronize;
+{$ENDIF}
+{$IFDEF FPC}
+const B111: function(const Ident: string; out Int: Longint; const Map: array of TIdentMapEntry): Boolean = Classes.IdentToInt;
+{$ENDIF}
+{$IFDEF FPC}
+const B112: function(Root: TComponent; APath: string; CStyle: Boolean): TComponent = Classes.FindNestedComponent;
+{$ENDIF}
+{$IFDEF FPC}
+const B113: function(C1: TCollection; C2: TCollection): Boolean = Classes.CollectionsEqual;
+{$ENDIF}
+{$IFDEF FPC}
+const B114: procedure(Input: TStream; Output: TStream; Encoding: TObjectTextEncoding) = Classes.ObjectBinaryToText;
+{$ENDIF}
+{$IFDEF FPC}
+const B115: function(Separators: TSysCharSet; WhiteSpace: TSysCharSet; Content: PChar; Strings: TStrings; AddEmptyStrings: Boolean): Integer = Classes.ExtractStrings;
+{$ENDIF}
+
+procedure RIRegister_Classes_Routines(S: TPSExec);
+begin
+  S.RegisterDelphiFunction(@B1, 'Classes.POINT', cdRegister);
+  S.RegisterDelphiFunction(@B2, 'Classes.SMALLPOINT', cdRegister);
+  S.RegisterDelphiFunction(@B3, 'Classes.POINTSEQUAL', cdRegister);
+  S.RegisterDelphiFunction(@B4, 'Classes.POINTSEQUAL$2', cdRegister);
+  S.RegisterDelphiFunction(@B5, 'Classes.INVALIDPOINT', cdRegister);
+  S.RegisterDelphiFunction(@B6, 'Classes.INVALIDPOINT$2', cdRegister);
+  S.RegisterDelphiFunction(@B7, 'Classes.INVALIDPOINT$3', cdRegister);
+  S.RegisterDelphiFunction(@B8, 'Classes.RECT', cdRegister);
+  {$IFNDEF FPC}
+  S.RegisterDelphiFunction(@B9, 'Classes.RECT$2', cdRegister);
+  {$ENDIF}
+  S.RegisterDelphiFunction(@B10, 'Classes.BOUNDS', cdRegister);
+  S.RegisterDelphiFunction(@B11, 'Classes.UNREGISTERMODULECLASSES', cdRegister);
+  S.RegisterDelphiFunction(@B12, 'Classes.FINDGLOBALCOMPONENT', cdRegister);
+  {$IFNDEF FPC}
+  S.RegisterDelphiFunction(@B13, 'Classes.ISUNIQUEGLOBALCOMPONENTNAME', cdRegister);
+  {$ENDIF}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B14, 'Classes.IDENTTOINT', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B15, 'Classes.INTTOIDENT', cdRegister);
+  {$IFEND}
+  S.RegisterDelphiFunction(@B16, 'Classes.INITCOMPONENTRES', cdRegister);
+  S.RegisterDelphiFunction(@B17, 'Classes.READCOMPONENTRES', cdRegister);
+  S.RegisterDelphiFunction(@B18, 'Classes.READCOMPONENTRESEX', cdRegister);
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B19, 'Classes.READCOMPONENTRESFILE', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B20, 'Classes.WRITECOMPONENTRESFILE', cdRegister);
+  {$IFEND}
+  S.RegisterDelphiFunction(@B21, 'Classes.GLOBALFIXUPREFERENCES', cdRegister);
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B22, 'Classes.GETFIXUPREFERENCENAMES', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B23, 'Classes.GETFIXUPINSTANCENAMES', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B24, 'Classes.REDIRECTFIXUPREFERENCES', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B25, 'Classes.REMOVEFIXUPREFERENCES', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B26, 'Classes.REMOVEFIXUPS', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B27, 'Classes.FINDNESTEDCOMPONENT', cdRegister);
+  {$IFEND}
+  S.RegisterDelphiFunction(@B28, 'Classes.BEGINGLOBALLOADING', cdRegister);
+  S.RegisterDelphiFunction(@B29, 'Classes.NOTIFYGLOBALLOADING', cdRegister);
+  S.RegisterDelphiFunction(@B30, 'Classes.ENDGLOBALLOADING', cdRegister);
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B31, 'Classes.COLLECTIONSEQUAL', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B32, 'Classes.GETULTIMATEOWNER$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B33, 'Classes.GETULTIMATEOWNER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B34, 'Classes.GETULTIMATEOWNER$3', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B35, 'Classes.OBJECTBINARYTOTEXT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B36, 'Classes.OBJECTBINARYTOTEXT$2', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B37, 'Classes.OBJECTTEXTTOBINARY', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B38, 'Classes.OBJECTTEXTTOBINARY$2', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B39, 'Classes.OBJECTRESOURCETOTEXT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B40, 'Classes.OBJECTRESOURCETOTEXT$2', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 30))}
+  S.RegisterDelphiFunction(@B41, 'Classes.OBJECTTEXTTORESOURCE', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B42, 'Classes.OBJECTTEXTTORESOURCE$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B43, 'Classes.TESTSTREAMFORMAT', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
+  S.RegisterDelphiFunction(@B44, 'Classes.LINESTART', cdRegister);
+  {$IFEND}
+  {$IFNDEF FPC}
+  S.RegisterDelphiFunction(@B45, 'Classes.EXTRACTSTRINGS', cdRegister);
+  {$ENDIF}
+  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  S.RegisterDelphiFunction(@B46, 'Classes.BINTOHEX', cdRegister);
+  {$IFEND}
+  {$IF defined(FPC) or ((CompilerVersion < 20))}
+  S.RegisterDelphiFunction(@B47, 'Classes.HEXTOBIN', cdRegister);
+  {$IFEND}
+  {$IFNDEF FPC}
+  S.RegisterDelphiFunction(@B48, 'Classes.CHECKSYNCHRONIZE', cdRegister);
+  {$ENDIF}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B49, 'Classes.MAKEOBJECTINSTANCE', cdRegister);
+  {$IFEND}
+  {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+  S.RegisterDelphiFunction(@B50, 'Classes.FREEOBJECTINSTANCE', cdRegister);
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B51, 'Classes.ALLOCATEHWND', cdRegister);
+  {$IFEND}
+  {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+  S.RegisterDelphiFunction(@B52, 'Classes.DEALLOCATEHWND', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B53, 'Classes.ANCESTORISVALID', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B54, 'Classes.GETRESOURCENAME', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B55, 'Classes.WRITEOBJECTRESOURCEHEADER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B56, 'Classes.WRITE16BITRESOURCEHEADER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B57, 'Classes.WRITE32BITRESOURCEHEADER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B58, 'Classes.LINESTART$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B59, 'Classes.LINESTART', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.RegisterDelphiFunction(@B60, 'Classes.LINESTART$3', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B61, 'Classes.BINTOHEX$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B62, 'Classes.BINTOHEX', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B63, 'Classes.BINTOHEX$4', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B64, 'Classes.BINTOHEX$3', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B65, 'Classes.HEXTOBIN$4', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B66, 'Classes.HEXTOBIN', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  S.RegisterDelphiFunction(@B67, 'Classes.HEXTOBIN$5', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 34)))}
+  S.RegisterDelphiFunction(@B68, 'Classes.HEXTOBIN$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B69, 'Classes.REPORTCLASSGROUPS', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B70, 'Classes.IDENTTOINT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B71, 'Classes.INTTOIDENT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B72, 'Classes.READCOMPONENTDELTARES', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B73, 'Classes.READCOMPONENTRESFILE', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B74, 'Classes.WRITECOMPONENTRESFILE', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B75, 'Classes.GETFIXUPREFERENCENAMES', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B76, 'Classes.GETFIXUPINSTANCENAMES', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B77, 'Classes.REDIRECTFIXUPREFERENCES', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B78, 'Classes.REMOVEFIXUPREFERENCES', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B79, 'Classes.REMOVEFIXUPS', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B80, 'Classes.FINDNESTEDCOMPONENT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B81, 'Classes.COLLECTIONSEQUAL', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B82, 'Classes.GETULTIMATEOWNER$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B83, 'Classes.GETULTIMATEOWNER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B84, 'Classes.GETULTIMATEOWNER$3', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B85, 'Classes.OBJECTBINARYTOTEXT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B86, 'Classes.OBJECTBINARYTOTEXT$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B87, 'Classes.OBJECTTEXTTOBINARY', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B88, 'Classes.OBJECTTEXTTOBINARY$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B89, 'Classes.OBJECTRESOURCETOTEXT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B90, 'Classes.OBJECTRESOURCETOTEXT$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B91, 'Classes.OBJECTTEXTTORESOURCE', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B92, 'Classes.OBJECTTEXTTORESOURCE$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B93, 'Classes.TESTSTREAMFORMAT', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B94, 'Classes.GETRESOURCENAME', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B95, 'Classes.WRITEOBJECTRESOURCEHEADER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B96, 'Classes.WRITE16BITRESOURCEHEADER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B97, 'Classes.WRITE32BITRESOURCEHEADER', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B98, 'Classes.LINESTART$3', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B99, 'Classes.BINTOHEX$7', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B100, 'Classes.HEXTOBIN$7', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B101, 'Classes.HEXTOBIN$8', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B102, 'Classes.MAKEOBJECTINSTANCE', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B103, 'Classes.ALLOCATEHWND', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.RegisterDelphiFunction(@B104, 'Classes.ANCESTORISVALID', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  S.RegisterDelphiFunction(@B105, 'Classes.GETCOMPONENTFIELDADDRESS', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  S.RegisterDelphiFunction(@B106, 'Classes.SETCOMPONENTFIELDADDRESSCACHE', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+  S.RegisterDelphiFunction(@B107, 'Classes.HEXTOBIN$2', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+  S.RegisterDelphiFunction(@B108, 'Classes.SWAPHEXENDIANNESS', cdRegister);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 36) and (CompilerVersion < 37)))}
+  S.RegisterDelphiFunction(@B109, 'Classes.TCOLLECTION_RESETID', cdRegister);
+  {$IFEND}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B110, 'Classes.CHECKSYNCHRONIZE', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B111, 'Classes.IDENTTOINT', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B112, 'Classes.FINDNESTEDCOMPONENT', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B113, 'Classes.COLLECTIONSEQUAL$2', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B114, 'Classes.OBJECTBINARYTOTEXT$2', cdRegister);
+  {$ENDIF}
+  {$IFDEF FPC}
+  S.RegisterDelphiFunction(@B115, 'Classes.EXTRACTSTRINGS', cdRegister);
   {$ENDIF}
 end;
 

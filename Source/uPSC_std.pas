@@ -59,47 +59,47 @@ begin
   if S.FindType('TRect') = nil then S.AddTypeS('TRect', 'record case Integer of 0: (Left: Longint; Top: Longint; Right: Longint; Bottom: Longint); 1: (TopLeft: TPoint; BottomRight: TPoint); end');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
-  S.AddTypeS('TGUID', 'packed record D1: LongWord; D2: Word; D3: Word; D4: array[0..7] of Byte; end');
+  if S.FindType('TGUID') = nil then S.AddTypeS('TGUID', 'packed record D1: LongWord; D2: Word; D3: Word; D4: array[0..7] of Byte; end');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddTypeS('TGUID', 'record D1: Cardinal; D2: Word; D3: Word; D4: array[0..7] of Byte; end');
+  if S.FindType('TGUID') = nil then S.AddTypeS('TGUID', 'record D1: Cardinal; D2: Word; D3: Word; D4: array[0..7] of Byte; end');
   {$IFEND}
   {$IFDEF FPC}
-  S.AddTypeS('DWord', 'LongWord');
+  if S.FindType('DWord') = nil then S.AddTypeS('DWord', 'LongWord');
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   if S.FindType('DWORD') = nil then S.AddTypeS('DWORD', 'LongWord');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddTypeS('FixedUInt', 'LongWord');
+  if S.FindType('FixedUInt') = nil then S.AddTypeS('FixedUInt', 'LongWord');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('DWORD') = nil then S.AddTypeS('DWORD', 'FixedUInt');
   {$IFEND}
   {$IFDEF FPC}
-  S.AddTypeS('TGuid', 'packed record case integer of 1: (Data1: DWord; Data2: word; Data3: word; Data4: array[0..7] of byte); 2: (D1: DWord; D2: word; D3: word; D4: array[0..7] of byte); 3: (time_low: dword; time_mid: word;' +
+  if S.FindType('TGuid') = nil then S.AddTypeS('TGuid', 'packed record case integer of 1: (Data1: DWord; Data2: word; Data3: word; Data4: array[0..7] of byte); 2: (D1: DWord; D2: word; D3: word; D4: array[0..7] of byte); 3: (time_low: dword; time_mid: word;' +
       ' time_hi_and_version: word; clock_seq_hi_and_reserved: byte; clock_seq_low: byte; node: array[0..5] of byte); end');
   {$ENDIF}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
-  S.AddTypeS('HRESULT', 'Longint');
+  if S.FindType('HRESULT') = nil then S.AddTypeS('HRESULT', 'Longint');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddTypeS('HRESULT', 'LongInt');
+  if S.FindType('HRESULT') = nil then S.AddTypeS('HRESULT', 'LongInt');
   {$IFEND}
   {$IFDEF FPC}
-  S.AddTypeS('CodePointer', 'Pointer');
+  if S.FindType('CodePointer') = nil then S.AddTypeS('CodePointer', 'Pointer');
   {$ENDIF}
   {$IF (defined(FPC) and (defined(WIN32)))}
-  S.AddTypeS('SizeInt', 'Longint');
+  if S.FindType('SizeInt') = nil then S.AddTypeS('SizeInt', 'Longint');
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN64)))}
-  S.AddTypeS('SizeInt', 'Int64');
+  if S.FindType('SizeInt') = nil then S.AddTypeS('SizeInt', 'Int64');
   {$IFEND}
   {$IF (defined(FPC) and (defined(WIN32)))}
-  S.AddTypeS('PtrInt', 'Longint');
+  if S.FindType('PtrInt') = nil then S.AddTypeS('PtrInt', 'Longint');
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX) or defined(WIN64)))}
-  S.AddTypeS('PtrInt', 'Int64');
+  if S.FindType('PtrInt') = nil then S.AddTypeS('PtrInt', 'Int64');
   {$IFEND}
   {$IFDEF FPC}
   if S.FindType('TFPObservedOperation') = nil then S.AddTypeS('TFPObservedOperation', '(ooChange, ooFree, ooAddItem, ooDeleteItem, ooCustom)');
@@ -111,10 +111,10 @@ begin
   if S.FindType('TComponentStyle') = nil then S.AddTypeS('TComponentStyle', 'set of TComponentStyleItem');
   if S.FindType('TComponentName') = nil then S.AddTypeS('TComponentName', 'string');
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.AddTypeS('Int32', 'Integer');
+  if S.FindType('Int32') = nil then S.AddTypeS('Int32', 'Integer');
   {$IFEND}
   {$IFDEF FPC}
-  S.AddTypeS('Int32', 'Longint');
+  if S.FindType('Int32') = nil then S.AddTypeS('Int32', 'Longint');
   {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('TDesignInfo') = nil then S.AddTypeS('TDesignInfo', 'Int32');

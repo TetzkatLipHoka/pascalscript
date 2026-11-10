@@ -56,7 +56,10 @@ procedure TPSImport_Classes.ExecImport1(CompExec: TPSScript;
 begin
   RIRegister_Std(Ri);
   if FEnableClasses then
+  begin
     RIRegister_Classes(ri, FEnableStreams);
+    RIRegister_Classes_Routines(CompExec.Exec);
+  end;
 end;
 
 constructor TPSImport_Classes.Create(AOwner: TComponent);

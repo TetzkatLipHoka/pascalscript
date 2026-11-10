@@ -1,0 +1,303 @@
+# what of Graphics is not imported, and why
+TCustomIcon.function ExportImage(AIndex: Integer; AImageClass: TFPImageBitmapClass): TFPImageBitmap;
+    a type not imported: TFPImageBitmapClass
+TGraphic.procedure EnableScaledDrawer(AGraphicScalerClass: TScaledGraphicDrawerClass; AInitialize: Boolean = True); virtual;
+    a type not imported: TScaledGraphicDrawerClass
+TIcnsList.function Add(AIconType: TicnsIconType; ARawImage: TRawImage): Integer; reintroduce;
+    a type not imported: TRawImage
+TIconImage.constructor Create(const AImage: TRawImage);
+    a type not imported: TRawImage
+TPicture.class function FindGraphicClassWithFileExt(const Ext: string; ExceptionOnNotFound: boolean = true): TGraphicClass;
+    a type not imported: TGraphicClass
+TPicture.class procedure RegisterClipboardFormat(AFormat: Word; AGraphicClass: TGraphicClass);
+    a type not imported: TGraphicClass
+TPicture.class procedure RegisterClipboardFormat(FormatID: TClipboardFormat; AGraphicClass: TGraphicClass);
+    a type not imported: TGraphicClass
+TPicture.class procedure RegisterFileFormat(const AExtension: string; const ADescription: string; AGraphicClass: TGraphicClass);
+    a type not imported: TGraphicClass
+TPicture.class procedure RegisterFileFormatRes(const AExtension: string; ADescriptionResID: Integer; AGraphicClass: TGraphicClass);
+    a type not imported: TGraphicClass
+TPicture.class procedure UnregisterGraphicClass(AClass: TGraphicClass);
+    a type not imported: TGraphicClass
+TPicture.procedure LoadFromResourceName(Instance: TLCLHandle; const ResName: string; AClass: TGraphicClass);
+    a type not imported: TGraphicClass
+TRasterImage.function CreateIntfImage: TLazIntfImage;
+    a type not imported: TLazIntfImage
+TRasterImage.procedure LoadFromBitmapHandles(ABitmap: HBitmap; AMask: HBitmap; ARect: PRect = nil);
+    from ARect on left to the defaults: of a type or a default a script has not
+TRasterImage.procedure LoadFromIntfImage(IntfImage: TLazIntfImage);
+    a type not imported: TLazIntfImage
+TRasterImage.procedure LoadFromRawImage(const AIMage: TRawImage; ADataOwner: Boolean);
+    a type not imported: TRawImage
+TSharedIcon.class function GetImagesClass: TIconImageClass; virtual;
+    a type not imported: TIconImageClass
+class EGraphicException (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+class EInvalidGraphic (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: EXCEPTION
+class EInvalidGraphic (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EGRAPHICEXCEPTION
+class EInvalidGraphicOperation (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: EXCEPTION
+class EInvalidGraphicOperation (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EGRAPHICEXCEPTION
+class TBrush (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TFPCUSTOMBRUSH
+class TBrushHandleCache (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TBLOCKRESOURCECACHE
+class TCanvas (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TFPCUSTOMCANVAS
+class TFont (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TFPCUSTOMFONT
+class TFontHandleCache (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TRESOURCECACHE
+class TFontHandleCacheDescriptor (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TRESOURCECACHEDESCRIPTOR
+class TPen (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TFPCUSTOMPEN
+class TPenHandleCache (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TRESOURCECACHE
+class TPenHandleCacheDescriptor (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TRESOURCECACHEDESCRIPTOR
+const DefFontData
+    a typed constant is not imported yet
+const FontCharsets
+    a typed constant is not imported yet
+const PIXELFORMAT_BPP
+    a typed constant is not imported yet
+const bsBDiagonal
+    a value of an enumeration, which its type registers: FPCanvas.bsBDiagonal
+const bsClear
+    a value of an enumeration, which its type registers: FPCanvas.bsClear
+const bsCross
+    a value of an enumeration, which its type registers: FPCanvas.bsCross
+const bsDiagCross
+    a value of an enumeration, which its type registers: FPCanvas.bsDiagCross
+const bsFDiagonal
+    a value of an enumeration, which its type registers: FPCanvas.bsFDiagonal
+const bsHorizontal
+    a value of an enumeration, which its type registers: FPCanvas.bsHorizontal
+const bsImage
+    a value of an enumeration, which its type registers: FPCanvas.bsImage
+const bsPattern
+    a value of an enumeration, which its type registers: FPCanvas.bsPattern
+const bsSolid
+    a value of an enumeration, which its type registers: FPCanvas.bsSolid
+const bsVertical
+    a value of an enumeration, which its type registers: FPCanvas.bsVertical
+const pecFlat
+    a value of an enumeration, which its type registers: FPCanvas.pecFlat
+const pecRound
+    a value of an enumeration, which its type registers: FPCanvas.pecRound
+const pecSquare
+    a value of an enumeration, which its type registers: FPCanvas.pecSquare
+const pjsBevel
+    a value of an enumeration, which its type registers: FPCanvas.pjsBevel
+const pjsMiter
+    a value of an enumeration, which its type registers: FPCanvas.pjsMiter
+const pjsRound
+    a value of an enumeration, which its type registers: FPCanvas.pjsRound
+const pmBlack
+    a value of an enumeration, which its type registers: FPCanvas.pmBlack
+const pmCopy
+    a value of an enumeration, which its type registers: FPCanvas.pmCopy
+const pmMask
+    a value of an enumeration, which its type registers: FPCanvas.pmMask
+const pmMaskNotPen
+    a value of an enumeration, which its type registers: FPCanvas.pmMaskNotPen
+const pmMaskPenNot
+    a value of an enumeration, which its type registers: FPCanvas.pmMaskPenNot
+const pmMerge
+    a value of an enumeration, which its type registers: FPCanvas.pmMerge
+const pmMergeNotPen
+    a value of an enumeration, which its type registers: FPCanvas.pmMergeNotPen
+const pmMergePenNot
+    a value of an enumeration, which its type registers: FPCanvas.pmMergePenNot
+const pmNop
+    a value of an enumeration, which its type registers: FPCanvas.pmNop
+const pmNot
+    a value of an enumeration, which its type registers: FPCanvas.pmNot
+const pmNotCopy
+    a value of an enumeration, which its type registers: FPCanvas.pmNotCopy
+const pmNotMask
+    a value of an enumeration, which its type registers: FPCanvas.pmNotMask
+const pmNotMerge
+    a value of an enumeration, which its type registers: FPCanvas.pmNotMerge
+const pmNotXor
+    a value of an enumeration, which its type registers: FPCanvas.pmNotXor
+const pmWhite
+    a value of an enumeration, which its type registers: FPCanvas.pmWhite
+const pmXor
+    a value of an enumeration, which its type registers: FPCanvas.pmXor
+const psClear
+    a value of an enumeration, which its type registers: FPCanvas.psClear
+const psDash
+    a value of an enumeration, which its type registers: FPCanvas.psDash
+const psDashDot
+    a value of an enumeration, which its type registers: FPCanvas.psDashDot
+const psDashDotDot
+    a value of an enumeration, which its type registers: FPCanvas.psDashDotDot
+const psDot
+    a value of an enumeration, which its type registers: FPCanvas.psDot
+const psInsideframe
+    a value of an enumeration, which its type registers: FPCanvas.psInsideframe
+const psPattern
+    a value of an enumeration, which its type registers: FPCanvas.psPattern
+const psSolid
+    a value of an enumeration, which its type registers: FPCanvas.psSolid
+function Blue(rgb: TColorRef): BYTE; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function Blue(rgb: TColorRef): BYTE;: FAIL Unable to register function function Blue(rgb: TColorRef): BYTE; / 
+function CreateBitmapFromFPImage(Img: TFPCustomImage): TBitmap;
+    a type not imported: TFPCustomImage
+function CreateBitmapFromLazarusResource(AHandle: TLResource): TCustomBitmap;
+    a type not imported: TLResource
+function CreateBitmapFromLazarusResource(AHandle: TLResource; AMinimumClass: TCustomBitmapClass): TCustomBitmap;
+    a type not imported: TLResource
+function CreateBitmapFromLazarusResource(const AName: string; AMinimumClass: TCustomBitmapClass): TCustomBitmap;
+    a type not imported: TCustomBitmapClass
+function CreateCompatibleBitmaps(const ARawImage: TRawImage; out ABitmap: HBitmap; out AMask: HBitmap; ASkipMask: Boolean = False): Boolean;
+    a type not imported: TRawImage
+function FPColorToTColorRef(const FPColor: TFPColor): TColorRef; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function FPColorToTColorRef(const FPColor: TFPColor): TColorRef;: FAIL Unable to register function function FPColorToTColorRef(const FPColor: TFPColor): TColorRef; / 
+function GetDIB(Bitmap: HBITMAP; Palette: HPALETTE; var BitmapInfo; var Bits): Boolean;
+    an untyped parameter: BitmapInfo
+function GetFontData(Font: HFont): TFontData;
+    a type not imported: TFontData
+function GetGraphicClassForFileExtension(const FileExt: string): TGraphicClass;
+    a type not imported: TGraphicClass
+function GraphicExtension(GraphicClass: TGraphicClass): string;
+    a type not imported: TGraphicClass
+function GraphicFileMask(GraphicClass: TGraphicClass): string;
+    a type not imported: TGraphicClass
+function GraphicFilter(GraphicClass: TGraphicClass): string;
+    a type not imported: TGraphicClass
+function Green(rgb: TColorRef): BYTE; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function Green(rgb: TColorRef): BYTE;: FAIL Unable to register function function Green(rgb: TColorRef): BYTE; / 
+function IsSysColor(AColor: TColorRef): Boolean; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function IsSysColor(AColor: TColorRef): Boolean;: FAIL Unable to register function function IsSysColor(AColor: TColorRef): Boolean; / 
+function LazResourceXPMToPPChar(const ResourceName: string): PPChar;
+    a type not imported: PPChar
+function LoadBitmapFromLazarusResourceHandle(Handle: TLResource): TBitmap; deprecated;
+    a type not imported: TLResource
+function ReadXPMFromStream(Stream: TStream; Size: integer): PPChar;
+    a type not imported: PPChar
+function ReadXPMSize(XPM: PPChar; var Width: integer; var Height: integer; var ColorCount: integer): boolean;
+    a type not imported: PPChar
+function Red(rgb: TColorRef): BYTE; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function Red(rgb: TColorRef): BYTE;: FAIL Unable to register function function Red(rgb: TColorRef): BYTE; / 
+function StringToColor(const S: shortstring): TColor;
+    a type not imported: shortstring
+function StringToColorDef(const S: shortstring; const DefaultValue: TColor): TColor;
+    a type not imported: shortstring
+function TColorToFPColor(const c: TColorRef): TFPColor; overload; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function TColorToFPColor(const c: TColorRef): TFPColor; overload;: FAIL Unable to register function function TColorToFPColor(const c: TColorRef): TFPColor; overload; / 
+function XLFDNameToLogFont(const XLFDName: string): TLogFont; (fpc-w32, fpc-w64)
+    PascalScript refuses function XLFDNameToLogFont(const XLFDName: string): TLogFont;: FAIL Unable to register function function XLFDNameToLogFont(const XLFDName: AnsiString): TLogFont; / 
+function XPMToPPChar(const XPM: string): PPChar;
+    a type not imported: PPChar
+methods and properties of TGUID
+    not imported yet
+methods and properties of TPoint
+    not imported yet
+methods and properties of TRect
+    not imported yet
+methods and properties of TSize
+    not imported yet
+methods and properties of TTextFormatFlags
+    not imported yet
+procedure RedGreenBlue(rgb: TColorRef; out Red: Byte; out Green: Byte; out Blue: Byte); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses procedure RedGreenBlue(rgb: TColorRef; out Red: Byte; out Green: Byte; out Blue: Byte);: FAIL Unable to register function procedure RedGreenBlue(rgb: TColorRef; out Red: Byte; out Green: Byte; out Blue: Byte); / 
+property TFont.FontAdapter
+    a type not imported: IChangeNotifier
+property TGraphicsObject.OwnerCriticalSection
+    a type not imported: PRTLCriticalSection
+property TIcnsList.Items
+    a type not imported: PIcnsRec
+property TIcon.Images
+    a type RegisterProperty cannot name: TList<TIconRec>
+property TIconImage.RawImage
+    a type not imported: TRawImage
+property TPicture.OnFindGraphicClass
+    a type not imported: TFindGraphicClassEvent
+property TPicture.PictureAdapter
+    a type not imported: IChangeNotifier
+property TRasterImage.Canvas
+    a class not imported in its spaces: TCanvas
+property TRasterImage.RawImage
+    a type not imported: TRawImage
+property TRegion.Reference
+    a type not imported: TWSRegionReference
+property TSharedRasterImage.BitmapCanvas
+    a class not imported in its spaces: TCanvas
+property TWICImage.Handle
+    a type not imported: IWicBitmap
+property TWICImage.ImagingFactory
+    a class property
+type COLORREF (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses TColorRef: FAIL Unable to register type COLORREF / 
+type IChangeNotifier
+    a interface type is not imported yet
+type IWICBitmap
+    a interface type is not imported yet
+type LOGFONT (fpc-w32, fpc-w64)
+    PascalScript refuses LOGFONTA: FAIL Unable to register type LOGFONT / 
+type LOGFONTA (fpc-w32, fpc-w64)
+    PascalScript refuses LogFont: FAIL Unable to register type LOGFONTA / 
+type PColor
+    a pointer type is not imported yet
+type PIcnsRec
+    a pointer type is not imported yet
+type PPChar
+    a pointer type is not imported yet
+type PPChar
+    uses a type not imported: PPWideChar
+type PPWideChar
+    a pointer type is not imported yet
+type PRTLCriticalSection
+    a pointer type is not imported yet
+type PRect
+    a pointer type is not imported yet
+type PResource
+    a pointer type is not imported yet
+type TColorRef (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses COLORREF: FAIL Unable to register type TColorRef / 
+type TCustomBitmapClass
+    a classref type is not imported yet
+type TFONTDATA (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32, d7-w32, fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: Name: TFontDataName
+type TFPCustomImage
+    a class type is not imported yet
+type TFPCustomImage
+    a forward type is not imported yet
+type TFPImageBitmapClass
+    a classref type is not imported yet
+type TFindGraphicClassEvent
+    uses a type not imported: procedure(Sender: TObject; const Context: TFindGraphicClassContext; var GraphicClass: TGraphicClass)
+type TFontDataName
+    no such type in a script: string[(LF_FACESIZE - 1) * 4]
+type TFontDataName
+    no such type in a script: string[LF_FACESIZE - 1]
+type TGraphicClass
+    a classref type is not imported yet
+type TICNSREC (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: RawImage: TRawImage
+type TIconImageClass
+    a classref type is not imported yet
+type TLResource
+    a class type is not imported yet
+type TLazIntfImage
+    a class type is not imported yet
+type TLogFont (fpc-w32, fpc-w64)
+    PascalScript refuses TLogFontA: FAIL Unable to register type TLogFont / 
+type TLogFontA (fpc-w32, fpc-w64)
+    PascalScript refuses tagLOGFONTA: FAIL Unable to register type TLogFontA / 
+type TRESOURCE (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32, d7-w32)
+    a variant part of a type not imported
+type TRawImage
+    a object type is not imported yet
+type TScaledGraphicDrawerClass
+    a classref type is not imported yet
+type TWSRegionReference
+    a object type is not imported yet
+type tagLOGFONTA (fpc-w32, fpc-w64)
+    PascalScript refuses LOGFONTA: FAIL Unable to register type tagLOGFONTA / 

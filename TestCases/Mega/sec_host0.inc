@@ -988,6 +988,12 @@ begin
   end;
   RegisterClassLibraryRuntime(Exec, HV_RT);
   RegisterDateTimeLibrary_R(Exec);
+  RIRegister_Classes_Routines(Exec);
+  RIRegister_Graphics_Routines(Exec);
+  RIRegister_Controls_Routines(Exec);
+  RIRegister_Forms_Routines(Exec);
+  RIRegister_ExtCtrls_Routines(Exec);
+  RIRegister_Buttons_Routines(Exec);
   RIRegister_Menus_Routines(Exec);
   RIRegister_Dialogs_Routines(Exec);
   Exec.RegisterDelphiFunction(@HVApp, 'HVAPP', cdRegister);

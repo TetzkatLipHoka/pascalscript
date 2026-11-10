@@ -1,0 +1,11 @@
+# script name, run time name, parameter types of uPSC_menus.pas at 3a34da5
+ShortCut	ShortCut	word,tshiftstate
+ShortCutToKey	ShortCutToKey	tshortcut,word,tshiftstate
+ShortCutToText	ShortCutToText	tshortcut
+TextToShortCut	TextToShortCut	string
+NewMenu	NewMenu	tcomponent,string,arrayoftmenuitem
+NewPopupMenu	NewPopupMenu	tcomponent,string,tpopupalignment,boolean,arrayoftcmenuitem
+NewSubMenu	NewSubMenu	string,thelpcontext,string,arrayoftmenuitem,boolean
+NewItem	NewItem	string,tshortcut,boolean,boolean,tnotifyevent,thelpcontext,string
+NewLine	NewLine	
+DrawMenuItem	DrawMenuItem	tmenuitem,tcanvas,trect,townerdrawstate

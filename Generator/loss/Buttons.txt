@@ -1,0 +1,57 @@
+# what of Buttons is not imported, and why
+TButtonGlyph.function Draw(Canvas: TCanvas; const Client: TRect; const Offset: TPoint; State: TButtonState; Transparent: Boolean; BiDiFlags: Longint): TRect;
+    a class not imported in its spaces: TCanvas
+TButtonGlyph.function Draw(Canvas: TCanvas; const Client: TRect; const Offset: TPoint; State: TButtonState; Transparent: Boolean; BiDiFlags: Longint; PPI: Longint; const ScaleFactor: Double): TRect;
+    a class not imported in its spaces: TCanvas
+TButtonGlyph.function QueryInterface(constref iid: TGuid; out obj): LongInt; cdecl;
+    an untyped parameter: obj
+TButtonGlyph.function QueryInterface(constref iid: TGuid; out obj): LongInt; stdcall;
+    an untyped parameter: obj
+TButtonGlyph.procedure CacheSetImageList(AImageList: TCustomImageList);
+    a type not imported: TCustomImageList
+TButtonGlyph.procedure GetImageIndexAndEffect(State: TButtonState; APPI: Integer; const ACanvasScaleFactor: Double; out AImageResolution: TScaledImageListResolution; out AIndex: Integer; out AEffect: TGraphicsDrawEffect);
+    a type not imported: TScaledImageListResolution
+class TBitBtn (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMBITBTN
+class TBitBtnActionLink (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TCONTROLACTIONLINK
+class TBitBtnStyleHook (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TBUTTONSTYLEHOOK
+class TCustomBitBtn (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMBUTTON
+class TCustomSpeedButton (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TGRAPHICCONTROL
+class TSpeedButton (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCUSTOMSPEEDBUTTON
+class TSpeedButtonActionLink (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: TCONTROLACTIONLINK
+const BitBtnImages
+    a typed constant is not imported yet
+const BitBtnModalResults
+    a typed constant is not imported yet
+const BitBtnResNames
+    a typed constant is not imported yet
+function GetButtonImageIndex(idButton: TButtonImage): Integer;
+    a type not imported: TButtonImage
+methods and properties of TPoint
+    not imported yet
+methods and properties of TRect
+    not imported yet
+procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
+    Graphics's registers it: one routine to a script
+property TButtonGlyph.ExternalImages
+    a type not imported: TCustomImageList
+property TButtonGlyph.Images
+    a type not imported: TCustomImageList
+property TSpeedButton.Images
+    a type not imported: TCustomImageList
+type TButtonImage
+    a subrange of no known bounds: idButtonOk..idButtonNoToAll
+type TCustomImageList
+    a class type is not imported yet
+type TCustomImageList
+    a forward type is not imported yet
+type TCustomImageListResolution
+    a class type is not imported yet
+type TSCALEDIMAGELISTRESOLUTION (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: FResolution: TCustomImageListResolution

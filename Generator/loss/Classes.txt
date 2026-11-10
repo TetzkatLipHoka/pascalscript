@@ -21,15 +21,9 @@ TCollection.procedure Sort(const AComparer: IComparer<TCollectionItem>);
     a type not imported: IComparer
 TCollection.procedure Sort(const Compare: TCollectionSortCompare);
     a procedural parameter: native code cannot call a script routine
-TFPList.procedure ForEachCall(proc2call: TListCallback; arg: pointer);
-    a procedural parameter: native code cannot call a script routine
 TFPList.procedure ForEachCall(proc2call: TListStaticCallback; arg: pointer);
     a procedural parameter: native code cannot call a script routine
 TFPList.procedure Sort(Compare: TListSortCompare);
-    a procedural parameter: native code cannot call a script routine
-TFiler.procedure DefineBinaryProperty(const Name: string; ReadData: TStreamProc; WriteData: TStreamProc; HasData: Boolean); virtual; abstract;
-    a procedural parameter: native code cannot call a script routine
-TFiler.procedure DefineProperty(const Name: string; ReadData: TReaderProc; WriteData: TWriterProc; HasData: Boolean); virtual; abstract;
     a procedural parameter: native code cannot call a script routine
 TInterfaceListEnumerator.constructor Create(AInterfaceList: TInterfaceList);
     a class not imported in its spaces: TInterfaceList
@@ -57,20 +51,12 @@ TObservers.function GetMultiCastObserver(const ID: Integer): IInterfaceList; vir
     a type not imported: IInterfaceList
 TOwnedCollection.constructor Create(AOwner: TPersistent; ItemClass: TCollectionItemClass);
     a type not imported: TCollectionItemClass
-TParser.constructor Create(Stream: TStream; AOnError: TParserErrorEvent = nil); overload;
-    from AOnError on left to the defaults: of a type or a default a script has not
-TParser.constructor Create(Stream: TStream; const FormatSettings: TFormatSettings; AOnError: TParserErrorEvent = nil); overload;
-    from AOnError on left to the defaults: of a type or a default a script has not
 TParser.procedure Error(const IdentRes: PResStringRec); overload;
     a type not imported: PResStringRec
 TParser.procedure ErrorFmt(const IdentRes: PResStringRec; const Args: array of const); overload;
     a type not imported: PResStringRec
 TProxyStream.constructor Create(const Stream: IStream);
     a type not imported: IStream
-TReader.procedure ReadComponents(AOwner: TComponent; AParent: TComponent; Proc: TReadComponentsProc);
-    a procedural parameter: native code cannot call a script routine
-TReader.procedure ReadComponents(const AOwner: TComponent; const AParent: TComponent; Proc: TReadComponentsProc);
-    a procedural parameter: native code cannot call a script routine
 TStream.function ReadData(Buffer: Pointer; Count: Longint): Longint; overload; (d10-w32)
     one call to a script with function ReadData(var Buffer: UInt32; Count: Longint): Longint; overload;: a Pointer is an unsigned integer of its size there
 TStream.function ReadData(Buffer: Pointer; Count: Longint): Longint; overload; (d10-w64)
@@ -167,12 +153,6 @@ TStringStream.constructor Create(const AString: string; AEncoding: TEncoding; AO
     a type not imported: TEncoding
 TStringWriter.constructor Create(Builder: TStringBuilder); overload;
     a type not imported: TStringBuilder
-TStrings.function Filter(aFilter: TStringsFilterMethod): TStrings;
-    a procedural parameter: native code cannot call a script routine
-TStrings.function Map(aMap: TStringsMapMethod): TStrings;
-    a procedural parameter: native code cannot call a script routine
-TStrings.function Reduce(aReduceMethod: TStringsReduceMethod; const startingValue: string): string;
-    a procedural parameter: native code cannot call a script routine
 TStrings.function ToObjectArray: TArray<TObject>;
     a type not imported: TArray
 TStrings.function ToStringArray: TArray<string>;
@@ -181,20 +161,10 @@ TStrings.procedure AddStrings(const Strings: TArray<string>); overload;
     a type not imported: TArray
 TStrings.procedure AddStrings(const Strings: TArray<string>; const Objects: TArray<TObject>); overload;
     a type not imported: TArray
-TStrings.procedure Filter(aFilter: TStringsFilterMethod; aList: TStrings);
-    a procedural parameter: native code cannot call a script routine
-TStrings.procedure ForEach(aCallback: TStringsForeachMethod);
-    a procedural parameter: native code cannot call a script routine
-TStrings.procedure ForEach(aCallback: TStringsForeachMethodEx);
-    a procedural parameter: native code cannot call a script routine
-TStrings.procedure ForEach(aCallback: TStringsForeachMethodExObj);
-    a procedural parameter: native code cannot call a script routine
 TStrings.procedure LoadFromFile(const FileName: string; Encoding: TEncoding); overload; virtual;
     a type not imported: TEncoding
 TStrings.procedure LoadFromStream(Stream: TStream; Encoding: TEncoding); overload; virtual;
     a type not imported: TEncoding
-TStrings.procedure Map(aMap: TStringsMapMethod; aList: TStrings);
-    a procedural parameter: native code cannot call a script routine
 TStrings.procedure SaveToFile(const FileName: string; Encoding: TEncoding); overload; virtual;
     a type not imported: TEncoding
 TStrings.procedure SaveToStream(Stream: TStream; Encoding: TEncoding); overload; virtual;
@@ -207,32 +177,14 @@ TThread.class function ExecuteInThread(AMethod: TThreadExecuteCallback; AData: P
     a procedural parameter: native code cannot call a script routine
 TThread.class function ExecuteInThread(AMethod: TThreadExecuteCallback; AData: Pointer = nil; AOnTerminate: TNotifyCallBack = nil): TThread; overload; static;
     from AData on left to the defaults: of a type or a default a script has not
-TThread.class function ExecuteInThread(AMethod: TThreadExecuteHandler; AOnTerminate: TNotifyEvent = nil): TThread; overload; static;
-    from AOnTerminate on left to the defaults: of a type or a default a script has not
 TThread.class function ExecuteInThread(AMethod: TThreadExecuteStatusCallback; AOnStatus: TThreadStatusNotifyCallback; AData: Pointer = nil; AOnTerminate: TNotifyCallBack = nil): TThread; overload; static;
     a procedural parameter: native code cannot call a script routine
 TThread.class function ExecuteInThread(AMethod: TThreadExecuteStatusCallback; AOnStatus: TThreadStatusNotifyCallback; AData: Pointer = nil; AOnTerminate: TNotifyCallBack = nil): TThread; overload; static;
     from AData on left to the defaults: of a type or a default a script has not
-TThread.class function ExecuteInThread(AMethod: TThreadExecuteStatusHandler; AOnStatus: TThreadStatusNotifyEvent; AOnTerminate: TNotifyEvent = nil): TThread; overload; static;
-    a procedural parameter: native code cannot call a script routine
-TThread.class function ExecuteInThread(AMethod: TThreadExecuteStatusHandler; AOnStatus: TThreadStatusNotifyEvent; AOnTerminate: TNotifyEvent = nil): TThread; overload; static;
-    from AOnTerminate on left to the defaults: of a type or a default a script has not
-TThread.class function GetCPUUsage(var PrevSystemTimes: TSystemTimes): Integer; static;
-    a type not imported: TSystemTimes
-TThread.class function GetSystemTimes(out SystemTimes: TSystemTimes): Boolean; static;
-    a type not imported: TSystemTimes
-TThread.class procedure ForceQueue(aThread: TThread; aMethod: TThreadMethod); inline; static;
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure ForceQueue(const AThread: TThread; const AMethod: TThreadMethod); overload; static;
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure ForceQueue(const AThread: TThread; const AMethod: TThreadMethod; ADelay: Integer = 0); overload; static;
-    a procedural parameter: native code cannot call a script routine
 TThread.class procedure ForceQueue(const AThread: TThread; const AThreadProc: TThreadProcedure); overload; static;
     a type not imported: TThreadProcedure
 TThread.class procedure ForceQueue(const AThread: TThread; const AThreadProc: TThreadProcedure; ADelay: Integer = 0); overload; static;
     a type not imported: TThreadProcedure
-TThread.class procedure GetSystemTimes(out aSystemTimes: TSystemTimes); static;
-    a type not imported: TSystemTimes
 TThread.class procedure NameThreadForDebugging(AThreadName: AnsiString; AThreadID: TThreadID = TThreadID(-1)); overload; static;
     from AThreadID on left to the defaults: of a type or a default a script has not
 TThread.class procedure NameThreadForDebugging(AThreadName: string; AThreadID: TThreadID = TThreadID(-1)); overload; static;
@@ -243,44 +195,18 @@ TThread.class procedure NameThreadForDebugging(const AThreadName: AnsiString; AT
     from AThreadID on left to the defaults: of a type or a default a script has not
 TThread.class procedure NameThreadForDebugging(const AThreadName: string; AThreadID: TThreadID = TThreadID(-1)); overload; static;
     from AThreadID on left to the defaults: of a type or a default a script has not
-TThread.class procedure Queue(AThread: TThread; AMethod: TThreadMethod); overload;
-    a procedural parameter: native code cannot call a script routine
 TThread.class procedure Queue(AThread: TThread; AThreadProc: TThreadProcedure); overload;
     a type not imported: TThreadProcedure
 TThread.class procedure Queue(AThread: TThread; AThreadProc: TThreadProcedure); overload; static;
     a type not imported: TThreadProcedure
-TThread.class procedure Queue(aThread: TThread; aMethod: TThreadMethod); static;
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure Queue(const AThread: TThread; AMethod: TThreadMethod); overload; static;
-    a procedural parameter: native code cannot call a script routine
 TThread.class procedure Queue(const AThread: TThread; AThreadProc: TThreadProcedure); overload; static;
     a type not imported: TThreadProcedure
-TThread.class procedure RemoveQueuedEvents(AMethod: TThreadMethod); overload; static; inline;
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure RemoveQueuedEvents(AThread: TThread; AMethod: TThreadMethod);
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure RemoveQueuedEvents(aThread: TThread; aMethod: TThreadMethod); static;
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure RemoveQueuedEvents(const AThread: TThread; AMethod: TThreadMethod); overload; static;
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure StaticQueue(AThread: TThread; AMethod: TThreadMethod);
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure StaticQueue(const AThread: TThread; AMethod: TThreadMethod); static; deprecated 'From C++ just use Queue now that it is just a static method';
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure StaticSynchronize(AThread: TThread; AMethod: TThreadMethod);
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure StaticSynchronize(const AThread: TThread; AMethod: TThreadMethod); static; deprecated 'From C++ just use Synchronize now that it is just a static method';
-    a procedural parameter: native code cannot call a script routine
-TThread.class procedure Synchronize(AThread: TThread; AMethod: TThreadMethod); overload;
-    a procedural parameter: native code cannot call a script routine
 TThread.class procedure Synchronize(AThread: TThread; AThreadProc: TThreadProcedure); overload;
     a type not imported: TThreadProcedure
-TThread.class procedure Synchronize(const AThread: TThread; AMethod: TThreadMethod); overload; static;
-    a procedural parameter: native code cannot call a script routine
 TThread.class procedure Synchronize(const AThread: TThread; AThreadProc: TThreadProcedure); overload; static;
     a type not imported: TThreadProcedure
-TThread.constructor Create(CreateSuspended: Boolean; const StackSize: SizeUInt = DefaultStackSize);
-    from StackSize on left to the defaults: of a type or a default a script has not
+TThread.procedure GetSystemTimes(out aSystemTimes: TThread_TSystemTimes); overload; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL RegisterMethod refused / 
 class ComponentPlatformsAttribute (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
     its parent is not imported: TCUSTOMATTRIBUTE
 class DefaultAttribute (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
@@ -382,167 +308,39 @@ const dupIgnore
 const dupIgnore
     a value of an enumeration, which its type registers: Types.dupIgnore
 function ActivateClassGroup(AClass: TPersistentClass): TPersistentClass;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 function ActiveClassGroup: TPersistentClass;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function AllocateHWnd(AMethod: TWndMethod): HWND;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function AllocateHWnd(const AMethod: TWndMethod): HWND;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function AncestorIsValid(Ancestor: TPersistent; Root: TComponent; RootAncestor: TComponent): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function AncestorIsValid(const Ancestor: TPersistent; const Root: TComponent; const RootAncestor: TComponent): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function Bounds(ALeft: Integer; ATop: Integer; AWidth: Integer; AHeight: Integer): TRect;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function CheckSynchronize(Timeout: Integer = 0): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function CheckSynchronize(timeout: longint = 0): boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 function ClassGroupOf(AClass: TPersistentClass): TPersistentClass; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 function ClassGroupOf(Instance: TPersistent): TPersistentClass; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function CollectionsEqual(C1: TCollection; C2: TCollection): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function CollectionsEqual(C1: TCollection; C2: TCollection; Owner1: TComponent; Owner2: TComponent): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function CollectionsEqual(const C1: TCollection; const C2: TCollection; const Owner1: TComponent; const Owner2: TComponent): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 function CountGenerations(Ancestor: TClass; Descendent: TClass): Integer;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function ExtractStrings(Separators: TSysCharSet; WhiteSpace: TSysCharSet; Content: PChar; Strings: TStrings): Integer;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function ExtractStrings(Separators: TSysCharSet; WhiteSpace: TSysCharSet; Content: PChar; Strings: TStrings; AddEmptyStrings: Boolean = False): Integer;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TClass
 function FindClass(const ClassName: string): TPersistentClass;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function FindGlobalComponent(const Name: string): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 function FindIdentToInt(AIntegerType: Pointer): TIdentToInt;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a procedural parameter: native code cannot call a script routine
 function FindIntToIdent(AIntegerType: Pointer): TIntToIdent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function FindNestedComponent(Root: TComponent; APath: string; CStyle: Boolean = True): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function FindNestedComponent(Root: TComponent; const NamePath: string): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function FindNestedComponent(const Root: TComponent; const NamePath: string): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a procedural parameter: native code cannot call a script routine
 function FindRootDesigner(Obj: TPersistent): IDesignerNotify;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: IDesignerNotify
 function GetClass(const AClassName: string): TPersistentClass;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetComponentFieldAddress(const Instance: TComponent; const Name: string): Pointer;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetResourceName(ObjStream: TStream; var AName: string): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetResourceName(const ObjStream: TStream; var AName: string): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetUltimateOwner(ACollection: TCollection): TPersistent; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetUltimateOwner(ACollectionItem: TCollectionItem): TPersistent; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetUltimateOwner(APersistent: TPersistent): TPersistent; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetUltimateOwner(const ACollection: TCollection): TPersistent; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetUltimateOwner(const ACollectionItem: TCollectionItem): TPersistent; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function GetUltimateOwner(const APersistent: TPersistent): TPersistent; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(Text: PAnsiChar; Buffer: PAnsiChar; BufSize: Integer): Integer; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(Text: PAnsiChar; Buffer: Pointer; BufSize: Integer): Integer; overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 function HexToBin(Text: PAnsiChar; var Buffer; BufSize: Integer): Integer; overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(Text: PChar; Buffer: PChar; BufSize: Integer): Integer;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(Text: PWideChar; Buffer: PAnsiChar; BufSize: Integer): Integer; overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(Text: PWideChar; Buffer: Pointer; BufSize: Integer): Integer; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    an untyped parameter: Buffer
 function HexToBin(Text: PWideChar; var Buffer; BufSize: Integer): Integer; overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(const Text: PAnsiChar; Buffer: Pointer; BufSize: Integer): Integer; overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(const Text: PChar; TextOffset: Integer; var Buffer: TBytes; BufOffset: Integer; Count: Integer): Integer; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    an untyped parameter: Buffer
 function HexToBin(const Text: PWideChar; var Buffer; BufSize: Integer): Integer; overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function HexToBin(const Text: TBytes; TextOffset: Integer; var Buffer: TBytes; BufOffset: Integer; Count: Integer): Integer; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function IdentToInt(const Ident: string; out Int: Longint; const Map: array of TIdentMapEntry): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function IdentToInt(const Ident: string; var Int: Integer; const Map: array of TIdentMapEntry): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function IdentToInt(const Ident: string; var Int: Longint; const Map: array of TIdentMapEntry): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function InitComponentRes(const ResName: string; Instance: TComponent): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    an untyped parameter: Buffer
 function InitInheritedComponent(Instance: TComponent; RootAncestor: TClass): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function IntToIdent(Int: Integer; var Ident: string; const Map: array of TIdentMapEntry): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function IntToIdent(Int: Longint; var Ident: string; const Map: array of TIdentMapEntry): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function InvalidPoint(X: Integer; Y: Integer): Boolean; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function InvalidPoint(const At: TPoint): Boolean; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function InvalidPoint(const At: TSmallPoint): Boolean; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TClass
 function IsDefaultPropertyValue(Instance: TObject; PropInfo: PPropInfo; OnGetLookupInfo: TGetLookupInfoEvent): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: PPropInfo
 function IsDefaultPropertyValue(Instance: TObject; PropInfo: PPropInfo; OnGetLookupInfo: TGetLookupInfoEvent; Writer: TWriter = nil; OnFindMethodName: TFindMethodNameEvent = nil): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: PPropInfo
 function IsDefaultPropertyValue(const Instance: TObject; PropInfo: PPropInfo; OnGetLookupInfo: TGetLookupInfoEvent; Writer: TWriter = nil; OnFindMethodName: TFindMethodNameEvent = nil): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function IsUniqueGlobalComponentName(const Name: string): Boolean;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function LineStart(Buffer: PAnsiChar; BufPos: PAnsiChar): PAnsiChar; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function LineStart(Buffer: PChar; BufPos: PChar): PChar; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function LineStart(Buffer: PWideChar; BufPos: PWideChar): PWideChar; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function LineStart(const Buffer: TBytes; BufPos: Integer): Integer; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function LineStart(const Buffer: TBytes; BufPos: NativeInt): NativeInt; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function MakeObjectInstance(AMethod: TWndMethod): Pointer;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function MakeObjectInstance(const AMethod: TWndMethod): Pointer;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function Point(AX: Integer; AY: Integer): TPoint; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function PointsEqual(const P1: TPoint; const P2: TPoint): Boolean; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function PointsEqual(const P1: TSmallPoint; const P2: TSmallPoint): Boolean; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function ReadComponentDeltaRes(Instance: TComponent; const DeltaCandidates: array of string; const Proc: TGetStreamProc): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function ReadComponentRes(const ResName: string; Instance: TComponent): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function ReadComponentResEx(HInstance: THandle; const ResName: string): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function ReadComponentResFile(const FileName: string; Instance: TComponent): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function ReadComponentResFile(const FileName: string; const Instance: TComponent): TComponent;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function Rect(ALeft: Integer; ATop: Integer; ARight: Integer; ABottom: Integer): TRect; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function Rect(const ATopLeft: TPoint; const ABottomRight: TPoint): TRect; overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function SmallPoint(AX: SmallInt; AY: SmallInt): TSmallPoint; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function SwapHexEndianness(const Text: string): string;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function TestStreamFormat(Stream: TStream): TStreamOriginalFormat;
-    a routine of a class library: its run time side has no TPSExec to register it with
-function TestStreamFormat(const Stream: TStream): TStreamOriginalFormat;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: PPropInfo
 methods and properties of TExtended80Rec
     not imported yet
 methods and properties of TFormatSettings
@@ -555,160 +353,58 @@ methods and properties of TRect
     not imported yet
 methods and properties of TSmallPoint
     not imported yet
-procedure BeginGlobalLoading;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure BinToHex(Buffer: PAnsiChar; Text: PAnsiChar; BufSize: Integer); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure BinToHex(Buffer: PAnsiChar; Text: PWideChar; BufSize: Integer); overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure BinToHex(Buffer: PChar; Text: PChar; BufSize: Integer);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure BinToHex(Buffer: Pointer; Text: PAnsiChar; BufSize: Integer); overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure BinToHex(Buffer: Pointer; Text: PWideChar; BufSize: Integer); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure BinToHex(const Buffer: TBytes; BufOffset: Integer; var Text: TBytes; TextOffset: Integer; Count: Integer); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
 procedure BinToHex(const Buffer; Text: PAnsiChar; BufSize: Integer); overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    an untyped parameter: Buffer
 procedure BinToHex(const Buffer; Text: PWideChar; BufSize: Integer); overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    an untyped parameter: Buffer
 procedure BinToHex(var Buffer; Text: PAnsiChar; BufSize: Integer); overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    an untyped parameter: Buffer
 procedure BinToHex(var Buffer; Text: PWideChar; BufSize: Integer); overload; inline;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    an untyped parameter: Buffer
 procedure CheckForCycles(const Intf: IInterface; const PostFoundCycle: TPostFoundCycleProc); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPostFoundCycleProc
 procedure CheckForCycles(const Obj: TObject; const PostFoundCycle: TPostFoundCycleProc); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure DeallocateHWnd(Wnd: HWND);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure EndGlobalLoading;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure FreeObjectInstance(ObjectInstance: Pointer);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure GetFixupInstanceNames(Root: TComponent; const ReferenceRootName: string; Names: TStrings);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure GetFixupInstanceNames(const Root: TComponent; const ReferenceRootName: string; Names: TStrings);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure GetFixupReferenceNames(Root: TComponent; Names: TStrings);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure GetFixupReferenceNames(const Root: TComponent; const Names: TStrings);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure GlobalFixupReferences;
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPostFoundCycleProc
 procedure GroupDescendentsWith(AClass: TPersistentClass; AClassGroup: TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure NotifyGlobalLoading;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectBinaryToText(Input: TStream; Output: TStream); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectBinaryToText(Input: TStream; Output: TStream; Encoding: TObjectTextEncoding);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectBinaryToText(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectBinaryToText(const Input: TStream; const Output: TStream); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectBinaryToText(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectResourceToText(Input: TStream; Output: TStream); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectResourceToText(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectResourceToText(const Input: TStream; const Output: TStream); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectResourceToText(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToBinary(Input: TStream; Output: TStream); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToBinary(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToBinary(const Input: TStream; const Output: TStream); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToBinary(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToResource(Input: TStream; Output: TStream); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToResource(Input: TStream; Output: TStream; var OriginalFormat: TStreamOriginalFormat); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToResource(const Input: TStream; const Output: TStream; const Name: string = ''); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ObjectTextToResource(const Input: TStream; const Output: TStream; var OriginalFormat: TStreamOriginalFormat; const Name: string = ''); overload;
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure RedirectFixupReferences(Root: TComponent; const OldRootName: string; const NewRootName: string);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure RedirectFixupReferences(const Root: TComponent; const OldRootName: string; const NewRootName: string);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure RegisterClass(AClass: TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure RegisterClassAlias(AClass: TPersistentClass; const Alias: string);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure RegisterClasses(AClasses: array of TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure RegisterClasses(const AClasses: array of TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure RegisterComponents(const Page: string; ComponentClasses: array of TComponentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TComponentClass
 procedure RegisterComponents(const Page: string; const ComponentClasses: array of TComponentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TComponentClass
 procedure RegisterFindGlobalComponentProc(AFindGlobalComponent: TFindGlobalComponent);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a procedural parameter: native code cannot call a script routine
 procedure RegisterInitComponentHandler(ComponentClass: TComponentClass; Handler: TInitComponentHandler);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TComponentClass
 procedure RegisterIntegerConsts(AIntegerType: Pointer; AIdentToInt: TIdentToInt; AIntToIdent: TIntToIdent);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a procedural parameter: native code cannot call a script routine
 procedure RegisterNoIcon(ComponentClasses: array of TComponentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TComponentClass
 procedure RegisterNoIcon(const ComponentClasses: array of TComponentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TComponentClass
 procedure RegisterNonActiveX(ComponentClasses: array of TComponentClass; AxRegType: TActiveXRegType);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TComponentClass
 procedure RegisterNonActiveX(const ComponentClasses: array of TComponentClass; AxRegType: TActiveXRegType);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure RemoveFixupReferences(Root: TComponent; const RootName: string);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure RemoveFixupReferences(const Root: TComponent; const RootName: string);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure RemoveFixups(Instance: TPersistent);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure RemoveFixups(const Instance: TPersistent);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure ReportClassGroups(Report: TStrings);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure SetComponentFieldAddressCache(Clear: Boolean; MaxClassesInCache: Integer);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TComponentClass
 procedure StartClassGroup(AClass: TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure TCollection_ResetID(Self: TCollection);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure UnRegisterClass(AClass: TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure UnRegisterClasses(AClasses: array of TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure UnRegisterClasses(const AClasses: array of TPersistentClass);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure UnRegisterModuleClasses(Module: HMODULE);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a type not imported: TPersistentClass
 procedure UnregisterFindGlobalComponentProc(AFindGlobalComponent: TFindGlobalComponent);
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a procedural parameter: native code cannot call a script routine
 procedure UnregisterIntegerConsts(AIntegerType: Pointer; AIdentToInt: TIdentToInt; AIntToIdent: TIntToIdent);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure Write16bitResourceHeader(const AName: TBytes; DataSize: Integer; Output: TStream);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure Write16bitResourceHeader(const AName: TBytes; DataSize: Integer; const Output: TStream);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure Write32bitResourceHeader(const AName: TBytes; DataSize: Integer; Output: TStream);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure Write32bitResourceHeader(const AName: TBytes; DataSize: Integer; const Output: TStream);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure WriteComponentResFile(const FileName: string; Instance: TComponent);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure WriteComponentResFile(const FileName: string; const Instance: TComponent);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure WriteObjectResourceHeader(ObjStream: TStream; Output: TStream);
-    a routine of a class library: its run time side has no TPSExec to register it with
-procedure WriteObjectResourceHeader(const ObjStream: TStream; const Output: TStream; const Name: string = '');
-    a routine of a class library: its run time side has no TPSExec to register it with
+    a procedural parameter: native code cannot call a script routine
 property TBinaryWriter.Null
     a class property
 property TClassFinder.FinderClass
@@ -720,9 +416,9 @@ property TFPList.List
 property TList.List
     a type not imported: PPointerList
 property TObservers.OnCanObserve
-    a type not imported: TCanObserveEvent
+    its type TObservers.TCanObserveEvent: a method or reference type is not imported yet
 property TObservers.OnObserverAdded
-    a type not imported: TObserverAddedEvent
+    its type TObservers.TObserverAddedEvent: a method or reference type is not imported yet
 property TReader.OnAncestorNotFound
     a type not imported: TAncestorNotFoundEvent
 property TReader.OnCreateComponent
@@ -762,6 +458,8 @@ property TWriter.OnWriteStringProperty
 type IAsyncResult
     a interface type is not imported yet
 type IComparer
+    a interface type is not imported yet
+type IDesignerNotify
     a interface type is not imported yet
 type IEditGridLinkObserver
     a interface type is not imported yet
@@ -829,16 +527,8 @@ type TGetClass
     uses a type not imported: procedure(AClass: TPersistentClass)
 type TInitComponentHandler
     uses a type not imported: function(Instance: TComponent; RootAncestor: TClass): boolean
-type TLeftRight
-    a subrange of no known bounds: TAlignment.taLeftJustify..TAlignment.taRightJustify
-type TLeftRight
-    a subrange of no known bounds: taLeftJustify..taRightJustify
 type TListSortCompareFunc
     a method or reference type is not imported yet
-type TMessage (d10-w32, d10.1-w32, d10.2-w32, d10.3-w32, d10.4-w32, d11.3-w32, d12.3-w32, d13.2-w32)
-    PascalScript refuses record Msg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); 1: (WParamLo: Word; WParamHi: Word; WParamFiller: TDWordFiller; LParamLo: Word; LParamHi: Word; LParamFiller: TDWordFiller; ResultLo: Word; ResultHi: Word; ResultFiller: TDWordFiller); end: FAIL Unable to register type TMessage / 
-type TMessage (fpc-w32)
-    PascalScript refuses record msg: UINT; case longint of 0: (wParam: WPARAM; lParam: LPARAM; Result: LRESULT); 1: (wParamlo: HALFPARAM; wParamhi: HALFPARAM; wParamFiller: TDwordFiller; lParamlo: HALFPARAM; lParamhi: HALFPARAM; lParamFiller: TDwordFiller; Resultlo: HALFLRESULT; Resulthi: HALFLRESULT; ResultFiller: TDwordFiller); end: FAIL Unable to register type TMessage / 
 type TObserverGetCurrentEvent
     a method or reference type is not imported yet
 type TObserverToggleEvent
@@ -855,21 +545,11 @@ type TSYNCHRONIZERECORD (d2009-w32)
     a field of a type not imported: FProcedure: TThreadProcedure
 type TSetMethodPropertyEvent
     uses a type not imported: procedure(Reader: TReader; Instance: TPersistent; PropInfo: PPropInfo; const TheMethodName: string; var Handled: boolean)
-type TShortCut
-    a subrange of no known bounds: Low(Word)..High(Word)
 type TStringBuilder
     a class type is not imported yet
 type TStringBuilder
     uses a type not imported: TAnsiStringBuilder
 type TThreadProcedure
     a method or reference type is not imported yet
-type TTopBottom
-    a subrange of no known bounds: TVerticalAlignment.taAlignTop..TVerticalAlignment.taAlignBottom
-type TTopBottom
-    a subrange of no known bounds: taAlignTop..taAlignBottom
-type TWndMethod (d10-w32, d10.1-w32, d10.2-w32, d10.3-w32, d10.4-w32, d11.3-w32, d12.3-w32, d13.2-w32)
-    PascalScript refuses procedure(var Message: TMessage): FAIL Unable to register type TWndMethod / 
-type TWndMethod (fpc-w32)
-    PascalScript refuses procedure(var msg: TMessage): FAIL Unable to register type TWndMethod / 
 type TWriteMethodPropertyEvent
     uses a type not imported: procedure(Writer: TWriter; Instance: TPersistent; PropInfo: PPropInfo; const MethodValue: TMethod; const DefMethodValue: TMethod; var Handled: boolean)

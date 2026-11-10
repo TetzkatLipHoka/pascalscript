@@ -52,7 +52,10 @@ procedure TPSImport_Forms.ExecImport1(CompExec: TPSScript;
   const ri: TPSRuntimeClassImporter);
 begin
   if FEnableForms then
+  begin
     RIRegister_Forms(ri);
+    RIRegister_Forms_Routines(CompExec.Exec);
+  end;
 
   if FEnableMenus then
   begin

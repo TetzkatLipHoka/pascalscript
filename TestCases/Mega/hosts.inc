@@ -20,6 +20,7 @@ begin
     RIRegister_Classes(GRuntimeClasses, True);
   end;
   RegisterClassLibraryRuntime(Exec, GRuntimeClasses);
+  RIRegister_Classes_Routines(Exec);
   RegisterDateTimeLibrary_R(Exec);
   RegisterSysUtilsLibrary_R(Exec);
   RegisterMathLibrary_R(Exec);

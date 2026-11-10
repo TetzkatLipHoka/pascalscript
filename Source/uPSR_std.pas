@@ -31,6 +31,25 @@ uses
   {$IFDEF FPC}rtlconsts,{$ENDIF}
   Classes;
 
+{ a value outside an enum, or a subrange of one, is refused, as Delphi's range check does: the VCL
+  indexes arrays by it. Read by its size: Delphi takes a subrange variable's value for in range and
+  drops the test, and Free Pascal's objfpc enums are 4 bytes }
+function PS_Ord(P: Pointer; Size: Integer): Integer;
+begin
+  case Size of
+    1: Result := PByte(P)^;
+    2: Result := PWord(P)^;
+  else
+    Result := PInteger(P)^;
+  end;
+end;
+
+procedure PS_CheckRange(Value, Lo, Hi: Integer);
+begin
+  if (Value < Lo) or (Value > Hi) then
+    raise ERangeError.Create('Range check error');
+end;
+
 type
   TObject_PS = class(TObject)
   public
@@ -463,7 +482,7 @@ end;
 {$IFDEF FPC}
 procedure TPersistent_PS.PS_FPONotifyObservers_1(PSA1: TObject; PSA2: TFPObservedOperation; PSA3: Pointer);
 begin
-  FPONotifyObservers(PSA1, PSA2, PSA3);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); FPONotifyObservers(PSA1, PSA2, PSA3);
 end;
 {$ENDIF}
 
@@ -539,7 +558,7 @@ end;
 {$IFNDEF FPC}
 function TComponent_PS.PS_ReferenceInterface_1(const PSA1: IInterface; PSA2: TOperation): Boolean;
 begin
-  Result := ReferenceInterface(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); Result := ReferenceInterface(PSA1, PSA2);
 end;
 {$ENDIF}
 
@@ -560,7 +579,7 @@ end;
 {$IFDEF FPC}
 procedure TComponent_PS.PS_ReferenceInterface_2(const PSA1: IInterface; PSA2: TOperation);
 begin
-  ReferenceInterface(PSA1, PSA2);
+  PS_CheckRange(PS_Ord(@PSA2, SizeOf(PSA2)), Ord(Low(PSA2)), Ord(High(PSA2))); ReferenceInterface(PSA1, PSA2);
 end;
 {$ENDIF}
 
