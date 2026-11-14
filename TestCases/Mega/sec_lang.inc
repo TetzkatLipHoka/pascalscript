@@ -922,6 +922,7 @@ begin
     if C.Compile(Src) then
     begin
       C.GetOutput(Data);
+      DumpBytecode(Data);
       Result := '';
     end
     else

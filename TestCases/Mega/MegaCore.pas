@@ -19,7 +19,8 @@ unit MegaCore;
     -break        stop at the first failure, known test that passes or leak: what follows a broken heap or a
                   broken machine says nothing new
     -leaks        run each test three times and report what the last run left on the heap
-    -dirty        see PSDirtyHeap }
+    -dirty        see PSDirtyHeap
+    -bcdump <dir> write each bytecode compiled to the directory, a file per content, for Tools/IFPS's IFPSCheck }
 
 interface
 
@@ -58,6 +59,8 @@ procedure M(const Name: string; const Src: TbtString; const Want: string);
 procedure P(const Name: string; Fn: TTestProc; const Want: string);
 { for use in a P test: compile and run as T does and return the observation }
 function Observe(const Src: TbtString): string;
+{ with -bcdump: the bytecode as a file of the directory }
+procedure DumpBytecode(const Data: TbtAnsiString);
 function CompileOnly(const Src: TbtString; var Data: TbtAnsiString; var Obs: string): Boolean;
 function ErrName(E: TPSError): string;
 
@@ -81,6 +84,7 @@ var
   GBreak: Boolean = False;
   GStopped: Boolean = False;
   GDumpFile: TextFile;
+  GBCDump: string = '';
   GSteps: Int64 = 0;
   GPassed: Integer = 0;
   GFailed: Integer = 0;
@@ -157,6 +161,34 @@ begin
   end;
 end;
 
+procedure DumpBytecode(const Data: TbtAnsiString);
+var
+  h1, h2: Cardinal;
+  i: Integer;
+  lName: string;
+  F: TFileStream;
+begin
+  if (GBCDump = '') or (Data = '') then
+    Exit;
+  { two FNV-1a hashes: one alone would collide among some ten thousand files }
+  h1 := 2166136261;
+  h2 := 2166136261 xor $5BD1E995;
+  for i := 1 to Length(Data) do
+  begin
+    h1 := (h1 xor Ord(Data[i])) * 16777619;
+    h2 := (h2 xor Ord(Data[i])) * 805306457;
+  end;
+  lName := IncludeTrailingPathDelimiter(GBCDump) + IntToHex(h1, 8) + IntToHex(h2, 8) + '_' + IntToStr(Length(Data)) + '.bin';
+  if FileExists(lName) then
+    Exit;
+  F := TFileStream.Create(lName, fmCreate);
+  try
+    F.WriteBuffer(Data[1], Length(Data));
+  finally
+    F.Free;
+  end;
+end;
+
 function CompileOnly(const Src: TbtString; var Data: TbtAnsiString; var Obs: string): Boolean;
 var
   C: TPSPascalCompiler;
@@ -170,6 +202,7 @@ begin
     if C.Compile(Src) then
     begin
       C.GetOutput(Data);
+      DumpBytecode(Data);
       Result := True;
     end
     else
@@ -437,6 +470,12 @@ begin
     begin
       Inc(i);
       GFrom := StrToInt(ParamStr(i));
+    end
+    else if ParamStr(i) = '-bcdump' then
+    begin
+      Inc(i);
+      GBCDump := ParamStr(i);
+      ForceDirectories(GBCDump);
     end
     else if ParamStr(i) = '-dump' then
     begin
