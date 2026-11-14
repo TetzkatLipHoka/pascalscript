@@ -9,6 +9,7 @@ import concurrent.futures
 import os
 import re
 import subprocess
+import vclatoms
 import sys
 import xml.etree.ElementTree as ET
 
@@ -81,7 +82,7 @@ def run_cov(o, prog, a, tag):
     try:
         p.wait(timeout=600)
     except subprocess.TimeoutExpired:
-        subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], capture_output=True)
+        vclatoms.kill(p)
         print('TIMEOUT', prog, tag, flush=True)
     res = {}
     x = os.path.join(od, 'CodeCoverage_Summary.xml')

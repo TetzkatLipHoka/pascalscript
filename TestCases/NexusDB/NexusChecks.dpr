@@ -520,22 +520,46 @@ end;
   deletes the global atoms it added for this process there. Left, they stay
   until the user logs off, and some thousand runs fill the table, so that the
   clipboard and the elevation prompt fail all over Windows }
-procedure QuitCheck(aCode: Cardinal);
-
-  procedure Drop(const aName: string);
-  var
-    lAtom: ATOM;
-  begin
-    lAtom := GlobalFindAtom(PChar(aName));
-    if lAtom <> 0 then
-      GlobalDeleteAtom(lAtom);
-  end;
-
+procedure DropAtom(const aName: string);
+var
+  lAtom: ATOM;
 begin
-  Drop(Format('Delphi%.8X', [GetCurrentProcessID]));
-  Drop(Format('ControlOfs%.8X%.8X', [HInstance, MainThreadID]));
-  Drop(Format('WndProcPtr%.8X%.8X', [HInstance, MainThreadID]));
+  lAtom := GlobalFindAtom(PChar(aName));
+  while lAtom <> 0 do
+  begin
+    GlobalDeleteAtom(lAtom);
+    lAtom := GlobalFindAtom(PChar(aName));
+  end;
+end;
+
+procedure QuitCheck(aCode: Cardinal);
+begin
+  DropAtom(Format('Delphi%.8X', [GetCurrentProcessID]));
+  DropAtom(Format('ControlOfs%.8X%.8X', [HInstance, MainThreadID]));
+  DropAtom(Format('WndProcPtr%.8X%.8X', [HInstance, MainThreadID]));
   ExitProcess(aCode);
+end;
+
+{ what a check that crashed or was killed left (QuitCheck did not run): its
+  Delphi<pid>, and the ControlOfs and WndProcPtr of its main thread, found by
+  the thread id (the instance is its own under ASLR). The caller still holds
+  both handles, so no other process or thread has these ids yet }
+procedure DropChildAtoms(aPid, aTid: Cardinal);
+var
+  a: Word;
+  lBuf: array[0..255] of Char;
+  lName, lTid: string;
+begin
+  DropAtom(Format('Delphi%.8X', [aPid]));
+  lTid := Format('%.8X', [aTid]);
+  for a := $C000 to $FFFF do
+    if GlobalGetAtomName(a, lBuf, Length(lBuf)) > 0 then
+    begin
+      lName := lBuf;
+      if ((Copy(lName, 1, 10) = 'ControlOfs') or (Copy(lName, 1, 10) = 'WndProcPtr')) and
+        (Copy(lName, Length(lName) - 7, 8) = lTid) then
+        DropAtom(lName);
+    end;
 end;
 
 procedure RunChild(n: Integer);
@@ -598,7 +622,6 @@ begin
   SI.cb := SizeOf(SI);
   if not CreateProcess(nil, PChar(Cmd), nil, nil, True, 0, nil, nil, SI, PI) then
     RaiseLastOSError;
-  CloseHandle(PI.hThread);
   Result := WaitForSingleObject(PI.hProcess, GTimeoutMs) = WAIT_OBJECT_0;
   if Result then
     GetExitCodeProcess(PI.hProcess, Code)
@@ -607,6 +630,9 @@ begin
     TerminateProcess(PI.hProcess, 1);
     WaitForSingleObject(PI.hProcess, 5000);
   end;
+  if (not Result) or ((Code <> EXIT_PASS) and (Code <> EXIT_SKIP) and (Code <> EXIT_BUG)) then
+    DropChildAtoms(PI.dwProcessId, PI.dwThreadId);   { killed, or it crashed: QuitCheck did not run }
+  CloseHandle(PI.hThread);
   CloseHandle(PI.hProcess);
 end;
 

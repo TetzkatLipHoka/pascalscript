@@ -20,7 +20,7 @@ runs = fails = known = xpass = leaks = crashed = 0
 
 
 def killer(p):
-    subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], capture_output=True) if sys.platform == 'win32' else p.kill()
+    vclatoms.kill(p)
 
 
 while True:
@@ -66,6 +66,9 @@ while True:
     rc = p.wait()
     timer.cancel()
     if done:
+        left = vclatoms.check(p.pid).strip()
+        if left:
+            print(left, flush=True)
         break
     vclatoms.drop(atoms)
     if last is None:

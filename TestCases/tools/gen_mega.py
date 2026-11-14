@@ -163,8 +163,11 @@ def oracle(tests, bits):
             sys.exit('oracle does not build:\n' + o[-1500:])
         refused.update(bad)
         live = [(i, t) for i, t in live if i not in bad]
-    p = subprocess.run([os.path.join(d, 'MegaOracle.exe')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                       timeout=600)
+    try:
+        p = subprocess.run([os.path.join(d, 'MegaOracle.exe')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, timeout=600)
+    finally:
+        vclatoms.clean_dead()           # a crash, or the kill of the timeout, leaves the VCL's atoms
     res = {}
     for line in p.stdout.decode('latin1', 'replace').splitlines():
         if '\t' in line:
@@ -329,8 +332,12 @@ def engine_observations(bits):
     crashed = {}
     start = 0
     while True:
-        p = subprocess.run([exe, '-dump', dump, '-supervised', '-from', str(start)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           stdin=subprocess.DEVNULL, timeout=3600)
+        try:
+            p = subprocess.run([exe, '-dump', dump, '-supervised', '-from', str(start)], stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, timeout=3600)
+        except subprocess.TimeoutExpired:
+            vclatoms.clean_dead()       # the kill of the timeout leaves the VCL's atoms
+            raise
         o = p.stdout.decode('latin1', 'replace')
         if 'Total:' in o:
             break

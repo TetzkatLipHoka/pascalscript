@@ -106,6 +106,8 @@ The expected values are measured; these tools measure them again after a change 
 
 Each run of `matrix.py` leaves its whole output beside the program, `<program>.out.txt`, and names in its log every test that fails, passes against its known mark or leaks: a test that does so only now and then is named the time it does.
 
+**The VCL's global atoms.** A Delphi program adds `Delphi<pid>`, `ControlOfs<instance><tid>` and `WndProcPtr<instance><tid>` at start and deletes them in its finalization; one that is killed or crashes leaves them until the user logs off, and some thousand fill the table (16384): then the clipboard, the elevation prompt and media players fail all over Windows. Every tool that runs a test program kills it through `tools/vclatoms.py`, which then deletes the atoms of processes that no longer run, and asks after each program that ended by itself whether it left its own: `matrix.py` names such a program with `ATOMS LEFT:` and counts it as a finding, `megarun.py` does so for the suite, `build.py` fails the host. `NexusChecks` deletes those of a check it killed. `tools/atoms.py [--clean]` counts both tables (the user table only counts: the VCL registers a window message per program run there, which nothing deletes).
+
 `gen_mega.py` leaves an executable built while wants were still open: after regenerating a table, build again with `gen_mega.py smoke` before judging a run.
 
 ## What it leaves out, and why

@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import vclatoms
 import sys
 
 base, cur, tests, out = sys.argv[1:5]
@@ -42,6 +43,8 @@ def build_run(test, tree, dcc, defines, tag):
         rr = subprocess.run([exe] + ARGS.get(test, []), capture_output=True, stdin=subprocess.DEVNULL, timeout=90, cwd=o)
     except subprocess.TimeoutExpired:
         return -999, b'TIMEOUT'
+    finally:
+        vclatoms.clean_dead()           # a crash, or the kill of the timeout, leaves the VCL's atoms
     return rr.returncode, rr.stdout + rr.stderr
 
 

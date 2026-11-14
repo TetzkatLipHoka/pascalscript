@@ -14,6 +14,8 @@ import shutil
 import subprocess
 import sys
 
+import vclatoms
+
 wd = os.path.abspath(sys.argv[1])
 out = os.path.abspath(sys.argv[2])
 flt = sys.argv[3] if len(sys.argv) > 3 else ''
@@ -50,9 +52,11 @@ def run(cmd, cwd=None, timeout=300):
     p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     try:
         o, _ = p.communicate(timeout=timeout)
-        return p.returncode, o.decode('latin1', 'replace')
+        left = vclatoms.check(p.pid)
+        vclatoms.clean_dead()                # what its children left (NexusChecks' killed checks)
+        return p.returncode, o.decode('latin1', 'replace') + left
     except subprocess.TimeoutExpired:
-        subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], capture_output=True)
+        vclatoms.kill(p)
         return -1, 'TIMEOUT'
 
 
@@ -78,12 +82,14 @@ def report(tag, prog, exe, args, build_out, cwd=None):
               errors='replace') as f:
         f.write(t)
     # a known failure is no news, unless it ended the program or hung
-    fails = [x for x in t.splitlines() if x.startswith(('FAIL', 'XPASS', 'LEAK')) or
+    fails = [x for x in t.splitlines() if x.startswith(('FAIL', 'XPASS', 'LEAK', vclatoms.LEFT)) or
              (x.startswith('XFAIL') and ('ended with' in x or 'hung' in x))]
     last = [x for x in t.splitlines() if re.search(r'Total|Fails:|Passed:|Checks:', x)]
     s = (last[-1].strip() if last else t.strip()[-70:])[:70]
-    print(f'{tag:24}{prog:24} rc={rc} {s}{"  <--" if rc else ""}', flush=True)
-    bad += 1 if rc else 0
+    # a program that ended by itself and left its VCL atoms is a finding even where it passed (see vclatoms)
+    atoms = any(x.startswith(vclatoms.LEFT) for x in t.splitlines())
+    print(f'{tag:24}{prog:24} rc={rc} {s}{"  <--" if rc or atoms else ""}', flush=True)
+    bad += 1 if rc or atoms else 0
     for x in fails[:12]:
         print('    ' + x[:160], flush=True)
     if len(fails) > 12:

@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import vclatoms
 import sys
 
 src, work = sys.argv[1:3]
@@ -35,7 +36,7 @@ def run(cmd, timeout=180):
         out, _ = p.communicate(timeout=timeout)
         return p.returncode, out.decode('latin1', 'replace')
     except subprocess.TimeoutExpired:
-        subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], capture_output=True)
+        vclatoms.kill(p)
         return -1, 'TIMEOUT'
 
 

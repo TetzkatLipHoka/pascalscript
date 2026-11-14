@@ -10,6 +10,7 @@ import concurrent.futures
 import os
 import shutil
 import subprocess
+import vclatoms
 import sys
 
 wd = os.path.abspath(sys.argv[1])
@@ -29,7 +30,7 @@ def run(cmd, cwd=None, timeout=3600):
         o, _ = p.communicate(timeout=timeout)
         return p.returncode, o.decode('latin1', 'replace')
     except subprocess.TimeoutExpired:
-        subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], capture_output=True)
+        vclatoms.kill(p)
         return -1, 'TIMEOUT'
 
 

@@ -26,6 +26,7 @@ import os
 import re
 import shutil
 import subprocess
+import vclatoms
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -204,6 +205,8 @@ def native_values(cfg, out, tids, tests):
         text = q.stdout.decode('latin1', 'replace')
     except subprocess.TimeoutExpired as e:
         text = (e.stdout or b'').decode('latin1', 'replace')
+    finally:
+        vclatoms.clean_dead()           # a crash, or the kill of the timeout, leaves the VCL's atoms
     for line in text.splitlines():
         if '\t' in line:
             a, b = line.split('\t', 1)

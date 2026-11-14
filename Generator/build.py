@@ -14,9 +14,11 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TestCases', 'tools'))
 import emit  # noqa: E402
 import merge  # noqa: E402
 import spaces  # noqa: E402
+import vclatoms  # noqa: E402
 
 ROOT = emit.ROOT
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
@@ -213,8 +215,15 @@ def script(e, sp):
 
 
 def run(cmd, cwd, timeout=900):
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, timeout=timeout)
-    return p.returncode, (p.stdout + p.stderr).decode('latin-1')
+    """exit code and output of cmd; a kill deletes the VCL atoms left, a program that ended by itself and left its own
+    says so in the output (vclatoms.LEFT)"""
+    p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+    try:
+        o, _ = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        vclatoms.kill(p)
+        return -1, 'TIMEOUT'
+    return p.returncode, o.decode('latin-1') + vclatoms.check(p.pid)
 
 
 def build(e, sp):
@@ -283,7 +292,8 @@ def build_in(e, sp, d):
     if not os.path.isfile(exe):
         return False, n, t
     rc, out = run([exe], d)
-    return rc == 0 and out.startswith('OK'), n, out if rc else ''
+    ok = rc == 0 and out.startswith('OK') and vclatoms.LEFT not in out
+    return ok, n, out if not ok else ''
 
 
 def main(argv):
