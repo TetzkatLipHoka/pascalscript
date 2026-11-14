@@ -32,7 +32,8 @@ PROGS = [('TestCases/Mega', MEGA, ['-strict']),
          ('TestCases/Probe', 'ProbeNexusNonCore', []),
          ('TestCases/Probe', 'ProbeInvokeSets', []),
          ('TestCases/Probe', 'ProbePreProcess', []),
-         ('TestCases/Probe', 'ProbePropStrict', [])]
+         ('TestCases/Probe', 'ProbePropStrict', []),
+         ('Tools/IFPS', 'IFPSCheck', ['-fixtures', os.path.join(wd, 'Tools', 'IFPS', 'fixtures')])]
 # NexusChecks is written for current compilers, ProbeInvokeSets tests the Rtti.Invoke path only
 OLD_SKIP = {'NexusChecks', 'ProbeInvokeSets'}
 # the non-core units need the LCL on FPC
@@ -120,7 +121,7 @@ def classic_compiler(ver):
         return
     d0 = os.path.join(out, 'local_' + ver)
     os.makedirs(d0, exist_ok=True)
-    for src in (wd, os.path.join(wd, 'TestCases', 'Mega')):
+    for src in (wd, os.path.join(wd, 'TestCases', 'Mega'), os.path.join(wd, 'Tools', 'IFPS')):
         for f in os.listdir(src):
             if f.endswith(('.pas', '.inc')):
                 shutil.copy(os.path.join(src, f), d0)

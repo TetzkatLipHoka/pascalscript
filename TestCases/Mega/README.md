@@ -24,6 +24,7 @@ python ../tools/megarun.py ./MegaSuite -strict
 | `-dirty` | new blocks hold garbage, freed blocks are overwritten and held back, reallocation always moves: finds reads of uninitialized and freed memory |
 | `-leaks` | run each test three times, report what the last run left on the heap |
 | `-strict` | a test marked as known that passes, and a leak, count as failures |
+| `-bcdump <dir>` | write the bytecode of every script the runner compiles to the directory, a file per content: `Tools/IFPS/IFPSCheck -corpus <dir>` round-trips them |
 
 Lines: `FAIL: section.name [got "...", want "..."]`, `XFAIL: id [reason]` for a test known to fail, `XPASS: id` when such a test now passes, `LEAK: id [n bytes]`.
 

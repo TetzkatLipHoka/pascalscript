@@ -115,6 +115,7 @@ begin
     if Result then
     begin
       C.GetOutput(HD_Data);
+      DumpBytecode(HD_Data);
       C.GetDebugOutput(HD_Dbg);
     end
     else
