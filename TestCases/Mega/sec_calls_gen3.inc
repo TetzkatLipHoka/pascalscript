@@ -21336,102 +21336,102 @@ begin
   CaGo('event.ptr.val', 1, cfEvent,
     'procedure(a0: Pointer)',
     @CaFire15632, cdRegister,
-    'procedure Ev(a0: Pointer); begin RI(a0); end; begin Fire(@Ev); end.',
+    'procedure Ev(a0: Pointer); begin RI(NativeInt(a0)); end; begin Fire(@Ev); end.',
     '123456');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.const', 1, cfEvent,
     'procedure(const a0: Pointer)',
     @CaFire15633, cdRegister,
-    'procedure Ev(const a0: Pointer); begin RI(a0); end; begin Fire(@Ev); end.',
+    'procedure Ev(const a0: Pointer); begin RI(NativeInt(a0)); end; begin Fire(@Ev); end.',
     '123456');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.var', 1, cfEvent,
     'procedure(var a0: Pointer)',
     @CaFire15634, cdRegister,
-    'procedure Ev(var a0: Pointer); begin RI(a0); a0 := 654321; end; begin Fire(@Ev); end.',
+    'procedure Ev(var a0: Pointer); begin RI(NativeInt(a0)); a0 := Pointer(654321); end; begin Fire(@Ev); end.',
     '123456,654321');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.out', 1, cfEvent,
     'procedure(out a0: Pointer)',
     @CaFire15635, cdRegister,
-    'procedure Ev(out a0: Pointer); begin a0 := 654321; end; begin Fire(@Ev); end.',
+    'procedure Ev(out a0: Pointer); begin a0 := Pointer(654321); end; begin Fire(@Ev); end.',
     '654321');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.ret', 1, cfEvent,
     'function: Pointer',
     @CaFire15636, cdRegister,
-    'function Ev: Pointer; begin Result := 654321; end; begin Fire(@Ev); end.',
+    'function Ev: Pointer; begin Result := Pointer(654321); end; begin Fire(@Ev); end.',
     '654321');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.val.p1', 1, cfEvent,
     'procedure(a0: Integer; a1: Pointer; a2: Integer)',
     @CaFire15637, cdRegister,
-    'procedure Ev(a0: Integer; a1: Pointer; a2: Integer); begin RI(a0); RI(a1); RI(a2); end; begin Fire(@Ev); end.',
+    'procedure Ev(a0: Integer; a1: Pointer; a2: Integer); begin RI(a0); RI(NativeInt(a1)); RI(a2); end; begin Fire(@Ev); end.',
     '101,123456,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.val.p2', 1, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Pointer; a3: Integer)',
     @CaFire15638, cdRegister,
-    'procedure Ev(a0: Integer; a1: Integer; a2: Pointer; a3: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); end; begin Fire(@Ev); end.',
+    'procedure Ev(a0: Integer; a1: Integer; a2: Pointer; a3: Integer); begin RI(a0); RI(a1); RI(NativeInt(a2)); RI(a3); end; begin Fire(@Ev); end.',
     '101,102,123456,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.ret.p2', 1, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): Pointer',
     @CaFire15639, cdRegister,
-    'function Ev(a0: Integer; a1: Integer; a2: Integer): Pointer; begin RI(a0); RI(a1); RI(a2); Result := 654321; end; begin Fire(@Ev); end.',
+    'function Ev(a0: Integer; a1: Integer; a2: Integer): Pointer; begin RI(a0); RI(a1); RI(a2); Result := Pointer(654321); end; begin Fire(@Ev); end.',
     '101,102,151,654321');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.val.p3', 1, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Pointer; a4: Integer)',
     @CaFire15640, cdRegister,
-    'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Pointer; a4: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4); end; begin Fire(@Ev); end.',
+    'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Pointer; a4: Integer); begin RI(a0); RI(a1); RI(a2); RI(NativeInt(a3)); RI(a4); end; begin Fire(@Ev); end.',
     '101,102,103,123456,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.ret.p3', 1, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): Pointer',
     @CaFire15641, cdRegister,
-    'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer): Pointer; begin RI(a0); RI(a1); RI(a2); RI(a3); Result := 654321; end; begin Fire(@Ev); end.',
+    'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer): Pointer; begin RI(a0); RI(a1); RI(a2); RI(a3); Result := Pointer(654321); end; begin Fire(@Ev); end.',
     '101,102,103,151,654321');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.val.p4', 1, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Pointer; a5: Integer)',
     @CaFire15642, cdRegister,
-    'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Pointer; a5: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4); RI(a5); end; begin Fire(@Ev); end.',
+    'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Pointer; a5: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(NativeInt(a4)); RI(a5); end; begin Fire(@Ev); e' + 'nd.',
     '101,102,103,104,123456,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.ret.p4', 1, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): Pointer',
     @CaFire15643, cdRegister,
-    'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): Pointer; begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4); Result := 654321; end; begin Fire(@Ev); end.',
+    'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): Pointer; begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4); Result := Pointer(654321); end; begin Fire(@Ev)' + '; end.',
     '101,102,103,104,151,654321');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.ptr.val.p6', 1, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Pointer; a7: Integer)',
     @CaFire15644, cdRegister,
-    'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Pointer; a7: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4); RI(a5); RI(a6); ' +
-    'RI(a7); end; begin Fire(@Ev); end.',
+    'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: Pointer; a7: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4); RI(a5); RI(Nativ' +
+    'eInt(a6)); RI(a7); end; begin Fire(@Ev); end.',
     '101,102,103,104,105,106,123456,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGoN('named.ptr.val', 1, @CaFireN15645,
-    'procedure Ev(a0: Pointer); begin RI(a0); end; begin Fire; end.',
+    'procedure Ev(a0: Pointer); begin RI(NativeInt(a0)); end; begin Fire; end.',
     '123456');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGoN('named.ptr.ret', 1, @CaFireN15646,
-    'function Ev: Pointer; begin Result := 654321; end; begin Fire; end.',
+    'function Ev: Pointer; begin Result := Pointer(654321); end; begin Fire; end.',
     '654321');
 {$ENDIF}
 {$IFDEF CA_HANDLER}

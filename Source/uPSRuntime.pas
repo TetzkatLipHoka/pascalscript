@@ -6876,8 +6876,8 @@ begin
         {$IFNDEF PS_NOWIDESTRING}    btWideChar: tbtu32(Dest^) := Ord(tbtwidechar(Src^));{$ENDIF}
             btVariant: tbtu32(Dest^) := Variant(src^);
             {$IFDEF CPU32}
-            // see below
-            btPointer, btPChar, btInterface,
+            // see below; a P-char or a dynamic array is its address (Pointer(s), Pointer(a))
+            btPointer, btPChar, btInterface, btPAnsiChar, btArray,
             {$IFNDEF PS_NOWIDESTRING}btPWideChar,{$ENDIF}
             btClass: tbtu32(Dest^) := tbtu32(src^);
             {$ENDIF}
@@ -6968,8 +6968,9 @@ begin
         {$IFNDEF PS_NOWIDESTRING}  btWideChar: tbtu64(Dest^) := Ord(tbtwidechar(Src^));{$ENDIF}
             btVariant: tbtu64(Dest^) := Variant(src^);
             {$IFDEF CPUX64}
-            // see above
-            btClass: tbtu64(Dest^) := tbtu64(src^);
+            // see above; a P-char or a dynamic array is its address (Pointer(s), Pointer(a))
+            btClass, btPChar, btPAnsiChar, btArray
+            {$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}: tbtu64(Dest^) := tbtu64(src^);
             {$ENDIF}
             else raise Exception.Create(RPS_TypeMismatch);
           end;

@@ -251,6 +251,8 @@ def write_table(name, mod, tests):
             if x87 is None:
                 x87 = bool(X87.search(script_text(t))) and not SSE.search(script_text(t))
             call += f'{fn}({pas_str(t.name)}, {pas_str(script_text(t))}, {variant(t.want32, t.want64, x87, getattr(t, "unix", None), sec.startswith("libs_"))});'
+            if getattr(t, 'leak', 0):  # bytes a run leaves by design: a script routine made a method keeps its record
+                call = f'GLeakAllowed := {t.leak}; {call} GLeakAllowed := 0;'
             out.append(wrap_guard(t, '  ' + call))
         out.append('end;')
     out.append(f'procedure GenSec_{name};')

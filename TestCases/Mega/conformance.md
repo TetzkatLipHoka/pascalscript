@@ -514,16 +514,11 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## ops_assign
 
-### Delphi nimmt an, Script lehnt ab (8)
+### Delphi nimmt an, Script lehnt ab (3)
 
-- `var PChar to Pointer`: `a := 'Ab'; b := a; RB(b = nil); a := '12'; b := a; RB(b = nil); a := 'Z'; b := a; RB(b = n`: #C:ecTypeMismatch@3:18
-- `var PAnsiChar to Pointer`: `a := 'Ab'; b := a; RB(b = nil); a := '12'; b := a; RB(b = nil); a := 'Z'; b := a; RB(b = n`: #C:ecTypeMismatch@3:18
-- `var PWideChar to Pointer`: `a := 'Ab'; b := a; RB(b = nil); a := '12'; b := a; RB(b = nil); a := 'Z'; b := a; RB(b = n`: #C:ecTypeMismatch@3:18
-- `var Pointer to PChar`: `a := nil; b := a; RS(b);`: #C:ecTypeMismatch@3:9
-- `var Pointer to PAnsiChar`: `a := nil; b := a; RA(b);`: #C:ecTypeMismatch@3:9
-- `var Pointer to PWideChar`: `a := nil; b := a; RW(b);`: #C:ecTypeMismatch@3:9
-- `var Pointer to Pointer`: `a := nil; b := a; RB(b = nil);`: #C:ecTypeMismatch@3:9
-- `var TA to Pointer`: `SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RB(b = nil);`: #C:ecTypeMismatch@3:48
+- `var Pointer to PChar`: `a := nil; b := a; RS(b);`: #C:ecTypeMismatch@3:17
+- `var Pointer to PAnsiChar`: `a := nil; b := a; RA(b);`: #C:ecTypeMismatch@3:17
+- `var Pointer to PWideChar`: `a := nil; b := a; RW(b);`: #C:ecTypeMismatch@3:17
 
 ### Script nimmt an, Delphi lehnt ab (275)
 
@@ -805,7 +800,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## ops_cast
 
-### Delphi nimmt an, Script lehnt ab (612)
+### Delphi nimmt an, Script lehnt ab (611)
 
 - `const0 Byte as AnsiChar`: `RI(Ord(AnsiChar(Byte(65))));`: #C:ecTypeMismatch@2:27
 - `const1 Byte as AnsiChar`: `RI(Ord(AnsiChar(Byte(255))));`: #C:ecTypeMismatch@2:28
@@ -1375,7 +1370,6 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `const0 TE as PWideChar`: `RW(PWideChar(TE(e1)));`: #C:ecTypeMismatch@3:20
 - `const0 TE as Variant`: `RV(Variant(TE(e1)));`: #C:ecTypeMismatch@3:19
 - `cast enum enum`: `x := e1; y := TF(x); RI(Ord(y));`: #C:ecTypeMismatch@3:19
-- `cast pointer`: `p := nil; RI(Integer(p)); RB(Pointer(0) = nil);`: #C:ecTypeMismatch@3:9
 - `set enum small const`: `c := [e0, e1] + [e1, e2]; RB(e1 in c); c := [e0, e1] - [e1, e2]; RB(e1 in c); c := [e0, e1`: #C:ecTypeMismatch@3:25
 - `set enum small const compare`: `a := [e0, e1]; RB(a = [e0, e1]); RB([e0, e1] = a); RB(a <> [e1, e2]); RB(a <= [e0, e1] + [`: #C:ecTypeMismatch@3:98
 - `set enum small const const`: `RB([e0, e1] = [e0, e1]); RB([e0, e1] <> [e1, e2]); RB([e0, e1] <= [e0, e1]); RB([e0, e1] >`: #C:ecTypeMismatch@3:75
@@ -1538,34 +1532,16 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## ops_mix
 
-### Delphi nimmt an, Script lehnt ab (27)
+### Delphi nimmt an, Script lehnt ab (9)
 
-- `PChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PChar = Pointer`: `a := 'Ab'; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PChar < Pointer`: `a := 'Ab'; b := nil; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PAnsiChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PAnsiChar = Pointer`: `a := 'Ab'; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PAnsiChar < Pointer`: `a := 'Ab'; b := nil; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PWideChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PWideChar = Pointer`: `a := 'Ab'; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `PWideChar < Pointer`: `a := 'Ab'; b := nil; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:20
-- `Pointer - PChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer = PChar`: `a := nil; b := 'Ab'; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer < PChar`: `a := nil; b := 'Ab'; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer - PAnsiChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer = PAnsiChar`: `a := nil; b := 'Ab'; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer < PAnsiChar`: `a := nil; b := 'Ab'; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer - PWideChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer = PWideChar`: `a := nil; b := 'Ab'; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer < PWideChar`: `a := nil; b := 'Ab'; try d := a < b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer = Pointer`: `a := nil; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `Pointer = TA`: `a := nil; SetLength(b, 1); b[0] := 5; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:9
-- `TA = Pointer`: `SetLength(a, 1); a[0] := 5; b := nil; try d := a = b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:37
+- `PChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `PAnsiChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `PWideChar - Pointer`: `a := 'Ab'; b := nil; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `Pointer - PChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `Pointer - PAnsiChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:36
+- `Pointer - PWideChar`: `a := nil; b := 'Ab'; try d := a - b; RS(d); except RN('err'); end;`: #C:ecTypeMismatch@3:36
 - `TA + TA`: `SetLength(a, 1); a[0] := 5; SetLength(b, 1); b[0] := 5; try d := a + b; RS(d); except RN('`: #C:ecTypeMismatch@3:71
 - `array nil`: `RB(a = nil); SetLength(a, 1); RB(a = nil); a := nil; RI(Length(a));`: #C:ecTypeMismatch@3:11
-- `pointer nil`: `p := nil; RB(p = nil); RB(p <> nil); RB(nil = p);`: #C:ecTypeMismatch@3:9
-- `pointer to int`: `p := nil; i := Integer(p); RI(i);`: #C:ecTypeMismatch@3:9
-- `pointer from int`: `i := 0; p := Pointer(i); RB(p = nil);`: #C:ecTypeMismatch@3:36
 - `nil = nil`: `RB(nil = nil);`: #C:ecTypeMismatch@2:13
 
 ### Script nimmt an, Delphi lehnt ab (263)

@@ -1,8 +1,9 @@
 """Written by libs_survey.py: what the matrix measured for the tests of the import libraries."""
 FAILS = {
+    'libs_classes.f.ReadComponentRes': ['fpc-lx64', 'fpc-w32', 'fpc-w64'],
+    'libs_classes.f.ReadComponentResEx': ['fpc-lx64', 'fpc-w32', 'fpc-w64'],
     'libs_all.RandomFrom of Math beside StrUtils': ['fpc-lx64', 'fpc-w32', 'fpc-w64'],
     'libs_classes.TCollection.ItemClass': ['10.1/dcc32', '10.1/dcc64', '10.2/dcc32', '10.2/dcc64', '10.3/dcc32', '10.3/dcc64', '10.4/dcc32', '10.4/dcc64', '10/dcc32', '10/dcc64', '11.3/dcc32', '11.3/dcc64', '12.3/dcc32', '12.3/dcc32/classic', '12.3/dcc64', '12.3/dcc64/classic', '13.2/dcc32', '13.2/dcc64', 'D2009', 'D7', 'fpc-lx64', 'fpc-w32', 'fpc-w64'],
-    'libs_classes.TList.nil': ['10.1/dcc32', '10.1/dcc64', '10.2/dcc32', '10.2/dcc64', '10.3/dcc32', '10.3/dcc64', '10.4/dcc32', '10.4/dcc64', '10/dcc32', '10/dcc64', '11.3/dcc32', '11.3/dcc64', '12.3/dcc32', '12.3/dcc32/classic', '12.3/dcc64', '12.3/dcc64/classic', '13.2/dcc32', '13.2/dcc64', 'D2009', 'D7', 'fpc-lx64', 'fpc-w32', 'fpc-w64'],
     'libs_comobj.CreateGUID': ['D2009', 'D7'],
     'libs_dateutils.f.DateTimeToStr(TDateTime)': ['fpc-w32'],
     'libs_dateutils.f.FormatDateTime(string,TDateTime)': ['fpc-w32'],
@@ -47,9 +48,10 @@ FAILS = {
     'libs_sysutils.f.TryStrToFloat(string,Extended)': ['fpc-w64'],
 }
 REASON = {
+    'libs_classes.f.ReadComponentRes': 'its RTL answers differently: no exception for a resource it does not find',
+    'libs_classes.f.ReadComponentResEx': 'its RTL answers differently: nil for a resource it does not find',
     'libs_all.RandomFrom of Math beside StrUtils': "BUG: uPSC_Math and uPSC_StrUtils both register this name, the compiler finds only the later one: Math's cannot be called beside StrUtils",
     'libs_classes.TCollection.ItemClass': 'BUG: uPSC_classes registers ItemClass with type TCollectionItemClass, which nothing declares: RegisterProperty drops it without a word',
-    'libs_classes.TList.nil': 'UNCLASSIFIED',
     'libs_comobj.CreateGUID': 'BUG: uPSR_comobj registers it as cdRegister, in this RTL it is stdcall',
     'libs_dateutils.f.DateTimeToStr(TDateTime)': 'overload: @DateTimeToStr is the first overload, not the one DateTimeToStr declares',
     'libs_dateutils.f.FormatDateTime(string,TDateTime)': 'overload: @FormatDateTime is the first overload, not the one FormatDateTime declares',
@@ -94,6 +96,8 @@ REASON = {
     'libs_sysutils.f.TryStrToFloat(string,Extended)': 'duplicate: uPSC_* declares TryStrToFloat more than once, the compiler finds only one of them',
 }
 SKIPS = {
+    'libs_classes.f.DeallocateHWnd': {'fpc-w32': 'ends the program', 'fpc-w64': 'ends the program'},
+    'libs_classes.f.FreeObjectInstance': {'fpc-w32': 'ends the program', 'fpc-w64': 'ends the program'},
     'libs_classes.TCollection.Delete': {'fpc-w32': 'not declared here', 'fpc-w64': 'not declared here', 'fpc-lx64': 'not declared here'},
     'libs_classes.TCollection.Item.ID': {'fpc-w32': 'not declared here', 'fpc-w64': 'not declared here', 'fpc-lx64': 'not declared here'},
     'libs_classes.TParser.SourcePos': {'fpc-w32': 'its RTL answers differently', 'fpc-w64': 'its RTL answers differently', 'fpc-lx64': 'its RTL answers differently'},

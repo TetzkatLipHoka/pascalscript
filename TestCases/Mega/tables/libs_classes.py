@@ -181,8 +181,7 @@ TESTS.append(N('TList.all', "l := TList.Create; RI(l.Count); l.Add(Pointer(5)); 
                "l.Pack; RI(l.Count); RI(l.Remove(Pointer(5))); RI(l.Count); RI(NativeInt(l.Extract(Pointer(7)))); RI(l.Count); RB(NativeInt(l.Extract(Pointer(7))) = 0);\n"
                "l.Insert(0, Pointer(3)); RI(NativeInt(l[0])); l[0] := Pointer(4); RI(NativeInt(l[0])); l.Delete(0); RI(l.Count); l.Capacity := 10; RI(l.Capacity); RB(l.Expand = l);\n"
                "l.Clear; RI(l.Count);\n" + X('l.Delete(5)') + X('p := l[3]') + X('l.Insert(9, Pointer(0))') + "\nl.Free;", TL))
-TESTS.append(N('TList.nil', "l := TList.Create; l.Add(nil); RI(l.Count); l.Free;", TL,
-               known="LIMIT: a script's Pointer is a LongWord (UInt64 on 64 bits), and nil is no value of it"))
+TESTS.append(N('TList.nil', "l := TList.Create; l.Add(nil); RI(l.Count); l.Free;", TL))
 TESTS.append(N('TList.Assign', "l := TList.Create; l2 := TList.Create; l.Add(Pointer(1)); l.Add(Pointer(2)); l2.Add(Pointer(2)); l2.Add(Pointer(3));\n"
                "l2.Assign(l); RI(l2.Count); RI(NativeInt(l2[1])); l2.Clear; l2.Add(Pointer(3)); l2.Assign(l, laOr); RI(l2.Count); l2.Assign(l, laAnd); RI(l2.Count);\n"
                "l.Free; l2.Free;", TL))
@@ -221,5 +220,116 @@ TESTS.append(N('t.TComponentState', "s := [csLoading, csUpdating]; RB(csLoading 
 TESTS.append(S('t.TNotifyEvent', "e := @H; e(nil); e := nil; RB(e = nil);", "var e: TNotifyEvent;\nprocedure H(Sender: TObject);\nbegin\n  RB(Sender = nil);\nend;\n", want='T,T'))
 TESTS.append(S('t.TGetStrProc', "e := @H; e('x');", "var e: TGetStrProc;\nprocedure H(const S: string);\nbegin\n  RS(S);\nend;\n", want='x'))
 TESTS.append(S('t.THelpEvent', "b := True; e := @H; RB(e(1, 2, b)); RB(b);", "var e: THelpEvent; b: Boolean;\nfunction H(Command: Word; Data: NativeInt; var CallHelp: Boolean): Boolean;\nbegin\n  CallHelp := False; Result := Command = 1;\nend;\n", want='T,F', guard='!FPC'))
+
+# the routines of Classes (RIRegister_Classes_Routines), each overload under the guard of the spaces the model has it in;
+# a test of a routine a space lacks is not built there
+from libsig import routines, unique_names  # noqa: E402
+
+ROUTINE_GUARDS = {n: r.conds for n, r in unique_names(routines('uPSC_classes.pas'))}
+ROUTINES_TESTED = set()
+
+
+def R(name, body, decl='', kind=N, **kw):
+    """a routine of Classes against Delphi (kind S: by hand, where Delphi needs other syntax)"""
+    ROUTINES_TESTED.add(name)
+    g = list(ROUTINE_GUARDS[name]) + ([kw.pop('guard')] if 'guard' in kw else [])
+    leak = kw.pop('leak', 0)
+    TESTS.append(kind('f.' + name, body, decl, guard=g or None, **kw))
+    TESTS[-1].leak = leak
+
+
+PT = 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;'
+R('Point', 'p := Point(3, -4); RI(p.X); RI(p.Y);', PT)
+R('SmallPoint', 'sp := SmallPoint(3, -4); RI(sp.x); RI(sp.y); sp := SmallPoint(32767, -32768); RI(sp.x); RI(sp.y);', PT)
+R('PointsEqual(TPoint,TPoint)', 'RB(PointsEqual(Point(1, 2), Point(1, 2))); RB(PointsEqual(Point(1, 2), Point(2, 1)));', PT)
+R('PointsEqual(TSmallPoint,TSmallPoint)', 'RB(PointsEqual(SmallPoint(1, 2), SmallPoint(1, 2))); RB(PointsEqual(SmallPoint(1, 2), SmallPoint(1, 3)));', PT)
+R('InvalidPoint(Integer,Integer)', 'RB(InvalidPoint(-1, -1)); RB(InvalidPoint(0, 0)); RB(InvalidPoint(-1, 0));', PT)
+R('InvalidPoint(TPoint)', 'RB(InvalidPoint(Point(-1, -1))); RB(InvalidPoint(Point(1, 1)));', PT)
+R('InvalidPoint(TSmallPoint)', 'RB(InvalidPoint(SmallPoint(-1, -1))); RB(InvalidPoint(SmallPoint(1, 1)));', PT)
+R('Rect(Integer,Integer,Integer,Integer)', 'r := Rect(1, 2, 3, 4); RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom); r := Rect(5, 6, 1, 2); RI(r.Right);', PT)
+# by hand: in the oracle Types' Rect, of Integers only, hides this overload of Classes
+R('Rect(TPoint,TPoint)', 'r := Rect(Point(1, 2), Point(3, 4)); RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);', PT, kind=S, want='1,2,3,4')
+R('Bounds', 'r := Bounds(1, 2, 30, 40); RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);', PT)
+R('UnRegisterModuleClasses', "UnRegisterModuleClasses(0); RN('ok');")
+R('FindGlobalComponent', "RB(FindGlobalComponent('NoSuchComponentName') = nil);")
+R('IsUniqueGlobalComponentName', "RB(IsUniqueGlobalComponentName('NoSuchComponentName'));")
+CV = 'var c, d: TComponent; sl: TStringList;'
+R('InitComponentRes', "c := TComponent.Create(nil); RB(InitComponentRes('NOSUCHRES', c)); c.Free;", CV)
+R('ReadComponentRes', "c := TComponent.Create(nil); try ReadComponentRes('NOSUCHRES', c); RN('read'); except RN('exc'); end; c.Free;", CV)
+R('ReadComponentResEx', "try c := ReadComponentResEx(0, 'NOSUCHRES'); RB(c = nil); except RN('exc'); end;", CV)
+R('GlobalFixupReferences', "GlobalFixupReferences; RN('ok');")
+R('BeginGlobalLoading', "BeginGlobalLoading; NotifyGlobalLoading; EndGlobalLoading; RN('ok');")
+ROUTINES_TESTED.update({'NotifyGlobalLoading', 'EndGlobalLoading'})
+R('LineStart(PChar,PChar)', "p := 'ab' + #10 + 'cd'; RS(LineStart(p, p));", 'var p: PChar;')
+R('LineStart(PAnsiChar,PAnsiChar)', "p := 'ab' + #10 + 'cd'; RS(string(LineStart(p, p)));", 'var p: PAnsiChar;')
+R('LineStart(TBytes,NativeInt)', "SetLength(b, 5); b[0] := 97; b[1] := 10; b[2] := 98; b[3] := 99; b[4] := 10; RI(LineStart(b, 3)); RI(LineStart(b, 1)); RI(LineStart(b, 0));",
+  'var b: TBytes;')
+R('ExtractStrings', "sl := TStringList.Create; RI(ExtractStrings([','], [' '], 'a, b,,c', sl)); RS(sl.CommaText); sl.Free;", CV)
+R('CheckSynchronize', 'RB(CheckSynchronize);')
+R('FreeObjectInstance', "FreeObjectInstance(nil); RN('ok');")
+R('DeallocateHWnd', "DeallocateHWnd(0); RN('ok');")
+# a method of the script as a window's procedure: Delphi writes it as a method of an object. The method's record stays,
+# by design (uPSRuntime PFree): native code may still hold it
+WM = 'var h: HWND; n: Integer;\nprocedure W(var Message: TMessage);\nbegin\n  n := n + 1;\nend;\n'
+R('AllocateHWnd', "n := 0; h := AllocateHWnd(@W); RB(h <> 0); DeallocateHWnd(h); RB(n > 0);", WM, kind=S, want='T,T', leak=64)
+R('MakeObjectInstance', "n := 0; p := MakeObjectInstance(@W); RB(p <> nil); FreeObjectInstance(p); RI(n);",
+  WM.replace('var h: HWND;', 'var p: Pointer;'), kind=S, want='T,0', leak=64)
+HX = 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;'
+R('BinToHex(PAnsiChar,PWideChar,Integer)', "a := 'AB'; w := StringOfChar(' ', 4); BinToHex(PAnsiChar(a), PWideChar(w), 2); RS(w);", HX)
+R('BinToHex(PAnsiChar,PAnsiChar,Integer)', "a := 'AB'; t := StringOfChar(' ', 4); BinToHex(PAnsiChar(a), PAnsiChar(t), 2); RS(string(t));", HX)
+R('BinToHex(Pointer,PWideChar,Integer)', "a := 'AB'; w := StringOfChar(' ', 4); BinToHex(Pointer(a), PWideChar(w), 2); RS(w);", HX)
+R('BinToHex(Pointer,PAnsiChar,Integer)', "a := 'AB'; t := StringOfChar(' ', 4); BinToHex(Pointer(a), PAnsiChar(t), 2); RS(string(t));", HX)
+R('BinToHex(TBytes,Integer,TBytes,Integer,Integer)', "SetLength(b, 2); b[0] := 171; b[1] := 205; SetLength(c, 4); BinToHex(b, 0, c, 0, 2); for i := 0 to 3 do RI(c[i]);", HX)
+R('HexToBin(PWideChar,PAnsiChar,Integer)', "w := '4142x'; t := StringOfChar(' ', 3); RI(HexToBin(PWideChar(w), PAnsiChar(t), 3)); RS(string(t));", HX)
+R('HexToBin(PAnsiChar,PAnsiChar,Integer)', "a := '4142'; t := StringOfChar(' ', 2); RI(HexToBin(PAnsiChar(a), PAnsiChar(t), 2)); RS(string(t));", HX)
+R('HexToBin(PWideChar,Pointer,Integer)', "w := '4142'; t := StringOfChar(' ', 2); RI(HexToBin(PWideChar(w), Pointer(t), 2)); RS(string(t));", HX)
+R('HexToBin(PAnsiChar,Pointer,Integer)', "a := '4142'; t := StringOfChar(' ', 2); RI(HexToBin(PAnsiChar(a), Pointer(t), 2)); RS(string(t));", HX)
+R('HexToBin(PChar,Integer,TBytes,Integer,Integer)', "w := 'xx4142'; SetLength(b, 3); RI(HexToBin(PChar(w), 2, b, 1, 2)); for i := 0 to 2 do RI(b[i]);", HX)
+R('HexToBin(TBytes,Integer,TBytes,Integer,Integer)', "SetLength(c, 4); c[0] := 52; c[1] := 49; c[2] := 52; c[3] := 50; SetLength(b, 2); RI(HexToBin(c, 0, b, 0, 2)); RI(b[0]); RI(b[1]);", HX)
+R('ReportClassGroups', "sl := TStringList.Create; ReportClassGroups(sl); RB(sl.Count > 0); sl.Free;", CV)
+IM = 'var m: array of TIdentMapEntry; i: Integer; s: string;'
+MAP = "SetLength(m, 2); m[0].Value := 1; m[0].Name := 'one'; m[1].Value := 2; m[1].Name := 'two';"
+R('IdentToInt', MAP + " RB(IdentToInt('two', i, m)); RI(i); RB(IdentToInt('TWO', i, m)); RB(IdentToInt('three', i, m));", IM)
+R('IntToIdent', MAP + " RB(IntToIdent(1, s, m)); RS(s); RB(IntToIdent(3, s, m));", IM)
+R('ReadComponentDeltaRes', "c := TComponent.Create(nil); try d := ReadComponentDeltaRes(c, [], nil); RB(d = c); except RN('exc'); end; c.Free;", CV)
+R('WriteComponentResFile', "c := TComponent.Create(nil); c.Name := 'Comp1'; c.Tag := 5; WriteComponentResFile(LibTemp('c.res'), c); c.Free;\n"
+  "d := TComponent.Create(nil); ReadComponentResFile(LibTemp('c.res'), d); RS(d.Name); RI(d.Tag); d.Free; DeleteFile(LibTemp('c.res')); LibTempDel;", CV)
+ROUTINES_TESTED.add('ReadComponentResFile')
+R('GetFixupReferenceNames', "c := TComponent.Create(nil); sl := TStringList.Create; GetFixupReferenceNames(c, sl); RI(sl.Count); GetFixupInstanceNames(c, 'x', sl); RI(sl.Count);\n"
+  "RedirectFixupReferences(c, 'a', 'b'); RemoveFixupReferences(c, 'a'); RemoveFixups(c); sl.Free; c.Free; RN('ok');", CV)
+ROUTINES_TESTED.update({'GetFixupInstanceNames', 'RedirectFixupReferences', 'RemoveFixupReferences', 'RemoveFixups'})
+R('FindNestedComponent', "c := TComponent.Create(nil); d := TComponent.Create(c); d.Name := 'Inner'; RB(FindNestedComponent(c, 'Inner') = d); RB(FindNestedComponent(c, 'None') = nil); c.Free;", CV)
+CO = 'var a, b: TCollection; it: TCollectionItem; c: TComponent;'
+R('CollectionsEqual', "a := LibCollection; b := LibCollection; RB(CollectionsEqual(a, b, nil, nil)); b.Add; RB(CollectionsEqual(a, b, nil, nil)); a.Free; b.Free;", CO)
+R('GetUltimateOwner(TCollectionItem)', "a := LibCollection; it := a.Add; RB(GetUltimateOwner(it) = nil); a.Free;", CO)
+R('GetUltimateOwner(TCollection)', "a := LibCollection; RB(GetUltimateOwner(a) = nil); a.Free;", CO)
+R('GetUltimateOwner(TPersistent)', "c := TComponent.Create(nil); RB(GetUltimateOwner(c) = nil); c.Free;", CO)
+# a component as text and back, through every form the streaming routines have
+ST = 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;'
+MK = "c := TComponent.Create(nil); c.Name := 'Comp1'; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryStream.Create;"
+FR = ' m1.Free; m2.Free; m3.Free;'
+R('ObjectBinaryToText(TStream,TStream)', MK + " ObjectBinaryToText(m1, m2); m2.Position := 0; s := TStringStream.Create(''); s.CopyFrom(m2, 0); RS(s.DataString); s.Free;" + FR, ST)
+R('ObjectBinaryToText(TStream,TStream,TStreamOriginalFormat)', MK + " f := sofText; ObjectBinaryToText(m1, m2, f); RI(Ord(f)); RB(m2.Size > 0);" + FR, ST)
+R('ObjectTextToBinary(TStream,TStream)', MK + " ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToBinary(m2, m3); RB(m3.Size = m1.Size); m3.Position := 0; RI(Ord(TestStreamFormat(m3)));" + FR, ST)
+R('ObjectTextToBinary(TStream,TStream,TStreamOriginalFormat)', MK + " ObjectBinaryToText(m1, m2); m2.Position := 0; f := sofUnknown; ObjectTextToBinary(m2, m3, f); RI(Ord(f)); RB(m3.Size = m1.Size);" + FR, ST)
+R('ObjectTextToResource(TStream,TStream,string)', MK + " ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToResource(m2, m3, 'RES1'); m3.Position := 0; RI(Ord(TestStreamFormat(m3)));"
+  " m3.Position := 0; RB(GetResourceName(m3, n)); RS(n);" + FR, ST)
+R('ObjectTextToResource(TStream,TStream,TStreamOriginalFormat,string)', MK + " ObjectBinaryToText(m1, m2); m2.Position := 0; f := sofUnknown; ObjectTextToResource(m2, m3, f, 'RES1'); RI(Ord(f)); RB(m3.Size > m1.Size);" + FR, ST)
+R('ObjectResourceToText(TStream,TStream)', MK + " ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToResource(m2, m3, 'RES1'); m3.Position := 0; m2.Clear; ObjectResourceToText(m3, m2);"
+  " m2.Position := 0; s := TStringStream.Create(''); s.CopyFrom(m2, 0); RS(s.DataString); s.Free;" + FR, ST)
+R('ObjectResourceToText(TStream,TStream,TStreamOriginalFormat)', MK + " ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToResource(m2, m3, 'RES1'); m3.Position := 0; m2.Clear;"
+  " f := sofText; ObjectResourceToText(m3, m2, f); RI(Ord(f)); RB(m2.Size > 0);" + FR, ST)
+R('TestStreamFormat', MK + " RI(Ord(TestStreamFormat(m1))); RI(Ord(TestStreamFormat(m2)));" + FR, ST)
+R('GetResourceName', MK + " RB(GetResourceName(m1, n)); RS(n);" + FR, ST)
+R('WriteObjectResourceHeader', MK + " WriteObjectResourceHeader(m1, m2, 'RES2'); RB(m2.Size > 0); m2.Position := 0; RB(GetResourceName(m2, n)); RS(n);" + FR, ST)
+HD = ST + ' x: TBytes;'
+R('Write16bitResourceHeader', MK + " SetLength(x, 2); x[0] := 65; x[1] := 66; Write16bitResourceHeader(x, 10, m2); RI(m2.Size);" + FR, HD)
+R('Write32bitResourceHeader', MK + " SetLength(x, 2); x[0] := 65; x[1] := 66; Write32bitResourceHeader(x, 10, m2); RI(m2.Size);" + FR, HD)
+R('AncestorIsValid', "c := TComponent.Create(nil); RB(AncestorIsValid(nil, c, nil)); RB(AncestorIsValid(c, c, c)); c.Free;", 'var c: TComponent;')
+R('GetComponentFieldAddress', "c := TComponent.Create(nil); RB(GetComponentFieldAddress(c, 'NoSuchField') = nil); c.Free;", 'var c: TComponent;')
+R('SetComponentFieldAddressCache', "SetComponentFieldAddressCache(True, 16); SetComponentFieldAddressCache(False, 16); RN('ok');")
+R('SwapHexEndianness', "RS(SwapHexEndianness('A1B2C3D4')); RS(SwapHexEndianness('')); RS(SwapHexEndianness('ABC'));")
+UNTESTED = sorted(set(ROUTINE_GUARDS) - ROUTINES_TESTED)
+assert not UNTESTED, f'routines of Classes without a test: {UNTESTED}'
 
 TESTS = finish(SECTION, TESTS)

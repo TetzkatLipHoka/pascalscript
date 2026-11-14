@@ -290,7 +290,7 @@ begin
     'l.Insert(0, Pointer(3)); RI(NativeInt(l[0])); l[0] := Pointer(4); RI(NativeInt(l[0])); l.Delete(0); RI(l.Count); l.Capacity := 10; RI(l.Capacity); RB(l.Expand = l);' + #10 + 'l.Clear; RI(l.Count);' +
     #10 + 'try l.Delete(5); RN(''no exc''); except RN(''exc''); end;try p := l[3]; RN(''no exc''); except RN(''exc''); end;try l.Insert(9, Pointer(0)); RN(''no exc''); except RN(''exc''); end' + ';' + #10 +
     'l.Free;' + #10 + 'end.', '0,3,5,7,2,-1,7,5,7,2,1,1,7,0,T,3,4,0,10,T,0,exc,exc,exc');
-  K('LIMIT: a script''s Pointer is a LongWord (UInt64 on 64 bits), and nil is no value of it'); T('TList.nil', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 + 'l := TList.Create; l.Add(nil); RI(l.Count); l.Free;' + #10 + 'end.', '1');
+  T('TList.nil', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 + 'l := TList.Create; l.Add(nil); RI(l.Count); l.Free;' + #10 + 'end.', '1');
   T('TList.Assign', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 + 'l := TList.Create; l2 := TList.Create; l.Add(Pointer(1)); l.Add(Pointer(2)); l2.Add(Pointer(2)); l2.Add(Pointer(3));' + #10 +
     'l2.Assign(l); RI(l2.Count); RI(NativeInt(l2[1])); l2.Clear; l2.Add(Pointer(3)); l2.Assign(l, laOr); RI(l2.Count); l2.Assign(l, laAnd); RI(l2.Count);' + #10 + 'l.Free; l2.Free;' + #10 + 'end.', '2,2,3,2');
   T('TThreadList.all', 'var l, l2: TList; t: TThreadList; p: Pointer;' + #10 + 'begin' + #10 +
@@ -363,6 +363,230 @@ begin
   T('t.THelpEvent', 'var e: THelpEvent; b: Boolean;' + #10 + 'function H(Command: Word; Data: NativeInt; var CallHelp: Boolean): Boolean;' + #10 + 'begin' + #10 + '  CallHelp := False; Result := Command = 1;' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'b := True; e := @H; RB(e(1, 2, b)); RB(b);' + #10 + 'end.', 'T,F');
 {$ENDIF}
+  T('f.Point', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'p := Point(3, -4); RI(p.X); RI(p.Y);' + #10 + 'end.', '3,-4');
+  T('f.SmallPoint', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'sp := SmallPoint(3, -4); RI(sp.x); RI(sp.y); sp := SmallPoint(32767, -32768); RI(sp.x); RI(sp.y);' + #10 + 'end.', '3,-4,32767,-32768');
+  T('f.PointsEqual(TPoint,TPoint)', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'RB(PointsEqual(Point(1, 2), Point(1, 2))); RB(PointsEqual(Point(1, 2), Point(2, 1)));' + #10 + 'end.', 'T,F');
+  T('f.PointsEqual(TSmallPoint,TSmallPoint)', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'RB(PointsEqual(SmallPoint(1, 2), SmallPoint(1, 2))); RB(PointsEqual(SmallPoint(1, 2), SmallPoint(1, 3)));' + #10 + 'end.', 'T,F');
+  T('f.InvalidPoint(Integer,Integer)', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'RB(InvalidPoint(-1, -1)); RB(InvalidPoint(0, 0)); RB(InvalidPoint(-1, 0));' + #10 + 'end.', 'T,F,F');
+  T('f.InvalidPoint(TPoint)', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'RB(InvalidPoint(Point(-1, -1))); RB(InvalidPoint(Point(1, 1)));' + #10 + 'end.', 'T,F');
+  T('f.InvalidPoint(TSmallPoint)', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'RB(InvalidPoint(SmallPoint(-1, -1))); RB(InvalidPoint(SmallPoint(1, 1)));' + #10 + 'end.', 'T,F');
+  T('f.Rect(Integer,Integer,Integer,Integer)', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'r := Rect(1, 2, 3, 4); RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom); r := Rect(5, 6, 1, 2); RI(r.Right);' + #10 + 'end.', '1,2,3,4,1');
+end;
+procedure GenSec_libs_classes_7;
+begin
+{$IF not defined(FPC)}
+  T('f.Rect(TPoint,TPoint)', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'r := Rect(Point(1, 2), Point(3, 4)); RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);' + #10 + 'end.', '1,2,3,4');
+{$IFEND}
+  T('f.Bounds', 'var p, q: TPoint; sp, sq: TSmallPoint; r: TRect;' + #10 + 'begin' + #10 + 'r := Bounds(1, 2, 30, 40); RI(r.Left); RI(r.Top); RI(r.Right); RI(r.Bottom);' + #10 + 'end.', '1,2,31,42');
+  T('f.UnRegisterModuleClasses', 'begin' + #10 + 'UnRegisterModuleClasses(0); RN(''ok'');' + #10 + 'end.', 'ok');
+  T('f.FindGlobalComponent', 'begin' + #10 + 'RB(FindGlobalComponent(''NoSuchComponentName'') = nil);' + #10 + 'end.', 'T');
+{$IF not defined(FPC)}
+  T('f.IsUniqueGlobalComponentName', 'begin' + #10 + 'RB(IsUniqueGlobalComponentName(''NoSuchComponentName''));' + #10 + 'end.', 'T');
+{$IFEND}
+  T('f.InitComponentRes', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); RB(InitComponentRes(''NOSUCHRES'', c)); c.Free;' + #10 + 'end.', 'F');
+  {$IFDEF LIBG_e3d5723c}K('its RTL answers differently: no exception for a resource it does not find'); {$ENDIF} T('f.ReadComponentRes', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); try ReadComponentRes(''NOSUCHRES'', c); RN(''read''); except RN(''exc''); end; c.Free;' + #10 + 'end.', 'exc');
+  {$IFDEF LIBG_e3d5723c}K('its RTL answers differently: nil for a resource it does not find'); {$ENDIF} T('f.ReadComponentResEx', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 + 'try c := ReadComponentResEx(0, ''NOSUCHRES''); RB(c = nil); except RN(''exc''); end;' + #10 + 'end.', 'exc');
+  T('f.GlobalFixupReferences', 'begin' + #10 + 'GlobalFixupReferences; RN(''ok'');' + #10 + 'end.', 'ok');
+  T('f.BeginGlobalLoading', 'begin' + #10 + 'BeginGlobalLoading; NotifyGlobalLoading; EndGlobalLoading; RN(''ok'');' + #10 + 'end.', 'ok');
+{$IF defined(FPC) or ((CompilerVersion < 20) or (CompilerVersion >= 30))}
+  T('f.LineStart(PChar,PChar)', 'var p: PChar;' + #10 + 'begin' + #10 + 'p := ''ab'' + #10 + ''cd''; RS(LineStart(p, p));' + #10 + 'end.', 'ab\0Acd');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.LineStart(PAnsiChar,PAnsiChar)', 'var p: PAnsiChar;' + #10 + 'begin' + #10 + 'p := ''ab'' + #10 + ''cd''; RS(string(LineStart(p, p)));' + #10 + 'end.', 'ab\0Acd');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.LineStart(TBytes,NativeInt)', 'var b: TBytes;' + #10 + 'begin' + #10 + 'SetLength(b, 5); b[0] := 97; b[1] := 10; b[2] := 98; b[3] := 99; b[4] := 10; RI(LineStart(b, 3)); RI(LineStart(b, 1)); RI(LineStart(b, 0));' + #10 + 'end.', '2,2,0');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.ExtractStrings', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 + 'sl := TStringList.Create; RI(ExtractStrings(['',''], ['' ''], ''a, b,,c'', sl)); RS(sl.CommaText); sl.Free;' + #10 + 'end.', '3,a\2Cb\2Cc');
+{$IFEND}
+{$IF not defined(FPC)}
+  T('f.CheckSynchronize', 'begin' + #10 + 'RB(CheckSynchronize);' + #10 + 'end.', 'F');
+{$IFEND}
+{$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+{$IFNDEF LIBG_14344584}
+  T('f.FreeObjectInstance', 'begin' + #10 + 'FreeObjectInstance(nil); RN(''ok'');' + #10 + 'end.', 'ok');
+{$ENDIF}
+{$IFEND}
+{$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
+{$IFNDEF LIBG_14344584}
+  T('f.DeallocateHWnd', 'begin' + #10 + 'DeallocateHWnd(0); RN(''ok'');' + #10 + 'end.', 'ok');
+{$ENDIF}
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  GLeakAllowed := 64; T('f.AllocateHWnd', 'var h: HWND; n: Integer;' + #10 + 'procedure W(var Message: TMessage);' + #10 + 'begin' + #10 + '  n := n + 1;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
+    'n := 0; h := AllocateHWnd(@W); RB(h <> 0); DeallocateHWnd(h); RB(n > 0);' + #10 + 'end.', 'T,T'); GLeakAllowed := 0;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  GLeakAllowed := 64; T('f.MakeObjectInstance', 'var p: Pointer; n: Integer;' + #10 + 'procedure W(var Message: TMessage);' + #10 + 'begin' + #10 + '  n := n + 1;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
+    'n := 0; p := MakeObjectInstance(@W); RB(p <> nil); FreeObjectInstance(p); RI(n);' + #10 + 'end.', 'T,0'); GLeakAllowed := 0;
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.BinToHex(PAnsiChar,PWideChar,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'a := ''AB''; w := StringOfChar('' '', 4); BinToHex(PAnsiChar(a), PWideChar(w), 2); RS(w);' + #10 + 'end.', '4142');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.BinToHex(PAnsiChar,PAnsiChar,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'a := ''AB''; t := StringOfChar('' '', 4); BinToHex(PAnsiChar(a), PAnsiChar(t), 2); RS(string(t));' + #10 + 'end.', '4142');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.BinToHex(Pointer,PWideChar,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'a := ''AB''; w := StringOfChar('' '', 4); BinToHex(Pointer(a), PWideChar(w), 2); RS(w);' + #10 + 'end.', '4142');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.BinToHex(Pointer,PAnsiChar,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'a := ''AB''; t := StringOfChar('' '', 4); BinToHex(Pointer(a), PAnsiChar(t), 2); RS(string(t));' + #10 + 'end.', '4142');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.BinToHex(TBytes,Integer,TBytes,Integer,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(b, 2); b[0] := 171; b[1] := 205; SetLength(c, 4); BinToHex(b, 0, c, 0, 2); for i := 0 to 3 do RI(c[i]);' +
+    #10 + 'end.', '65,66,67,68');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.HexToBin(PWideChar,PAnsiChar,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'w := ''4142x''; t := StringOfChar('' '', 3); RI(HexToBin(PWideChar(w), PAnsiChar(t), 3)); RS(string(t));' + #10 +
+    'end.', '2,AB ');
+{$IFEND}
+end;
+procedure GenSec_libs_classes_8;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.HexToBin(PAnsiChar,PAnsiChar,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'a := ''4142''; t := StringOfChar('' '', 2); RI(HexToBin(PAnsiChar(a), PAnsiChar(t), 2)); RS(string(t));' + #10 +
+    'end.', '2,AB');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  T('f.HexToBin(PWideChar,Pointer,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'w := ''4142''; t := StringOfChar('' '', 2); RI(HexToBin(PWideChar(w), Pointer(t), 2)); RS(string(t));' + #10 + 'end.', '2,AB');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 34)))}
+  T('f.HexToBin(PAnsiChar,Pointer,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'a := ''4142''; t := StringOfChar('' '', 2); RI(HexToBin(PAnsiChar(a), Pointer(t), 2)); RS(string(t));' + #10 + 'end.', '2,AB');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.HexToBin(PChar,Integer,TBytes,Integer,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 + 'w := ''xx4142''; SetLength(b, 3); RI(HexToBin(PChar(w), 2, b, 1, 2)); for i := 0 to 2 do RI(b[i]);' + #10 + 'end.', '2,0,65,66');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.HexToBin(TBytes,Integer,TBytes,Integer,Integer)', 'var a, t: AnsiString; w: string; b, c: TBytes; i: Integer;' + #10 + 'begin' + #10 +
+    'SetLength(c, 4); c[0] := 52; c[1] := 49; c[2] := 52; c[3] := 50; SetLength(b, 2); RI(HexToBin(c, 0, b, 0, 2)); RI(b[0]); RI(b[1]);' + #10 + 'end.', '2,65,66');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ReportClassGroups', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 + 'sl := TStringList.Create; ReportClassGroups(sl); RB(sl.Count > 0); sl.Free;' + #10 + 'end.', 'F');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IdentToInt', 'var m: array of TIdentMapEntry; i: Integer; s: string;' + #10 + 'begin' + #10 +
+    'SetLength(m, 2); m[0].Value := 1; m[0].Name := ''one''; m[1].Value := 2; m[1].Name := ''two''; RB(IdentToInt(''two'', i, m)); RI(i); RB(IdentToInt(''TWO'', i, m)); RB(IdentToInt(''' + 'three'', i, m));' +
+    #10 + 'end.', 'T,2,T,F');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.IntToIdent', 'var m: array of TIdentMapEntry; i: Integer; s: string;' + #10 + 'begin' + #10 +
+    'SetLength(m, 2); m[0].Value := 1; m[0].Name := ''one''; m[1].Value := 2; m[1].Name := ''two''; RB(IntToIdent(1, s, m)); RS(s); RB(IntToIdent(3, s, m));' + #10 + 'end.', 'T,one,F');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ReadComponentDeltaRes', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); try d := ReadComponentDeltaRes(c, [], nil); RB(d = c); except RN(''exc''); end; c.Free;' + #10 + 'end.', 'exc');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.WriteComponentResFile', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 5; WriteComponentResFile(LibTemp(''c.res''), c); c.Free;' + #10 +
+    'd := TComponent.Create(nil); ReadComponentResFile(LibTemp(''c.res''), d); RS(d.Name); RI(d.Tag); d.Free; DeleteFile(LibTemp(''c.res'')); LibTempDel;' + #10 + 'end.', 'Comp1,5');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetFixupReferenceNames', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); sl := TStringList.Create; GetFixupReferenceNames(c, sl); RI(sl.Count); GetFixupInstanceNames(c, ''x'', sl); RI(sl.Count);' + #10 +
+    'RedirectFixupReferences(c, ''a'', ''b''); RemoveFixupReferences(c, ''a''); RemoveFixups(c); sl.Free; c.Free; RN(''ok'');' + #10 + 'end.', '0,0,ok');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.FindNestedComponent', 'var c, d: TComponent; sl: TStringList;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); d := TComponent.Create(c); d.Name := ''Inner''; RB(FindNestedComponent(c, ''Inner'') = d); RB(FindNestedComponent(c, ''None'') = nil); c.Free;' + #10 + 'end.', 'T,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.CollectionsEqual', 'var a, b: TCollection; it: TCollectionItem; c: TComponent;' + #10 + 'begin' + #10 +
+    'a := LibCollection; b := LibCollection; RB(CollectionsEqual(a, b, nil, nil)); b.Add; RB(CollectionsEqual(a, b, nil, nil)); a.Free; b.Free;' + #10 + 'end.', 'T,F');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetUltimateOwner(TCollectionItem)', 'var a, b: TCollection; it: TCollectionItem; c: TComponent;' + #10 + 'begin' + #10 + 'a := LibCollection; it := a.Add; RB(GetUltimateOwner(it) = nil); a.Free;' + #10 + 'end.', 'T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetUltimateOwner(TCollection)', 'var a, b: TCollection; it: TCollectionItem; c: TComponent;' + #10 + 'begin' + #10 + 'a := LibCollection; RB(GetUltimateOwner(a) = nil); a.Free;' + #10 + 'end.', 'T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetUltimateOwner(TPersistent)', 'var a, b: TCollection; it: TCollectionItem; c: TComponent;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); RB(GetUltimateOwner(c) = nil); c.Free;' + #10 + 'end.', 'T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectBinaryToText(TStream,TStream)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; ObjectBinaryToText(m1, m2); m2.Position := 0; s := TStringStream.Create(''''); s.CopyFrom(m2, 0); RS(s.DataString); s.Free; m1.Free; m2.Free; m3.Free;' + #10 + 'end.', {$IFDEF MSWINDOWS}'object Comp1: TComponent\0D\0A  Tag = 7\0D\0Aend\0D\0A'{$ELSE}'object Comp1: TComponent\0A  Tag = 7\0Aend\0A'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectBinaryToText(TStream,TStream,TStreamOriginalFormat)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; f := sofText; ObjectBinaryToText(m1, m2, f); RI(Ord(f)); RB(m2.Size > 0); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', '2,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectTextToBinary(TStream,TStream)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToBinary(m2, m3); RB(m3.Size = m1.Size); m3.Position := 0; RI(Ord(TestStreamFormat(m3))); m1.Free; m2.Free; m3' + '.Free;' + #10 +
+    'end.', 'T,1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectTextToBinary(TStream,TStream,TStreamOriginalFormat)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; ObjectBinaryToText(m1, m2); m2.Position := 0; f := sofUnknown; ObjectTextToBinary(m2, m3, f); RI(Ord(f)); RB(m3.Size = m1.Size); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', '2,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectTextToResource(TStream,TStream,string)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToResource(m2, m3, ''RES1''); m3.Position := 0; RI(Ord(TestStreamFormat(m3))); m3.Position := 0; RB(GetResourc' +
+    'eName(m3, n)); RS(n); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', '1,F,S1\000\10\1D\00\00\00TPF0\0ATCOMPONENT\05COMP1\03TAG\02\07\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectTextToResource(TStream,TStream,TStreamOriginalFormat,string)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; ObjectBinaryToText(m1, m2); m2.Position := 0; f := sofUnknown; ObjectTextToResource(m2, m3, f, ''RES1''); RI(Ord(f)); RB(m3.Size > m1.Size); m1.Free; m2.Free; m3.Free' + ';' + #10 + 'end.', '2,T');
+{$IFEND}
+end;
+procedure GenSec_libs_classes_9;
+begin
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectResourceToText(TStream,TStream)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToResource(m2, m3, ''RES1''); m3.Position := 0; m2.Clear; ObjectResourceToText(m3, m2); m2.Position := 0; s :=' +
+    ' TStringStream.Create(''''); s.CopyFrom(m2, 0); RS(s.DataString); s.Free; m1.Free; m2.Free; m3.Free;' + #10 + 'end.', {$IFDEF MSWINDOWS}'object Comp1: TComponent\0D\0A  Tag = 7\0D\0Aend\0D\0A'{$ELSE}'object Comp1: TComponent\0A  Tag = 7\0Aend\0A'{$ENDIF});
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.ObjectResourceToText(TStream,TStream,TStreamOriginalFormat)', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; ObjectBinaryToText(m1, m2); m2.Position := 0; ObjectTextToResource(m2, m3, ''RES1''); m3.Position := 0; m2.Clear; f := sofText; ObjectResourceToText(m3, m2, f); RI(Or' +
+    'd(f)); RB(m2.Size > 0); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', '2,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.TestStreamFormat', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; RI(Ord(TestStreamFormat(m1))); RI(Ord(TestStreamFormat(m2))); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', '1,1');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.GetResourceName', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; RB(GetResourceName(m1, n)); RS(n); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', 'F,TCOMPONENT');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.WriteObjectResourceHeader', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; WriteObjectResourceHeader(m1, m2, ''RES2''); RB(m2.Size > 0); m2.Position := 0; RB(GetResourceName(m2, n)); RS(n); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', 'T,F,S2\000\10\1D\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\0' +
+    '0\00\00\00\00\00\00\00\00');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Write16bitResourceHeader', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string; x: TBytes;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; SetLength(x, 2); x[0] := 65; x[1] := 66; Write16bitResourceHeader(x, 10, m2); RI(m2.Size); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', '12');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.Write32bitResourceHeader', 'var c: TComponent; m1, m2, m3: TMemoryStream; s: TStringStream; f: TStreamOriginalFormat; n: string; x: TBytes;' + #10 + 'begin' + #10 +
+    'c := TComponent.Create(nil); c.Name := ''Comp1''; c.Tag := 7; m1 := TMemoryStream.Create; m1.WriteComponent(c); c.Free; m1.Position := 0; m2 := TMemoryStream.Create; m3 := TMemoryS' +
+    'tream.Create; SetLength(x, 2); x[0] := 65; x[1] := 66; Write32bitResourceHeader(x, 10, m2); RI(m2.Size); m1.Free; m2.Free; m3.Free;' + #10 + 'end.', '64');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  T('f.AncestorIsValid', 'var c: TComponent;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); RB(AncestorIsValid(nil, c, nil)); RB(AncestorIsValid(c, c, c)); c.Free;' + #10 + 'end.', 'F,T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  T('f.GetComponentFieldAddress', 'var c: TComponent;' + #10 + 'begin' + #10 + 'c := TComponent.Create(nil); RB(GetComponentFieldAddress(c, ''NoSuchField'') = nil); c.Free;' + #10 + 'end.', 'T');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 33)))}
+  T('f.SetComponentFieldAddressCache', 'begin' + #10 + 'SetComponentFieldAddressCache(True, 16); SetComponentFieldAddressCache(False, 16); RN(''ok'');' + #10 + 'end.', 'ok');
+{$IFEND}
+{$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
+  T('f.SwapHexEndianness', 'begin' + #10 + 'RS(SwapHexEndianness(''A1B2C3D4'')); RS(SwapHexEndianness('''')); RS(SwapHexEndianness(''ABC''));' + #10 + 'end.', 'D4C3B2A1,,0CAB');
+{$IFEND}
 end;
 procedure GenSec_libs_classes;
 begin
@@ -373,4 +597,7 @@ begin
   GenSec_libs_classes_4;
   GenSec_libs_classes_5;
   GenSec_libs_classes_6;
+  GenSec_libs_classes_7;
+  GenSec_libs_classes_8;
+  GenSec_libs_classes_9;
 end;

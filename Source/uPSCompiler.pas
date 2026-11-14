@@ -1060,6 +1060,7 @@ type
     FID: Pointer;
     FOnExportCheck: TPSOnExportCheck;
     FDefaultBoolType: TPSType;
+    FPointerType: TPSType;
     FRegProcs: TPSList;
     FConstants: TPSList;
     FProcs: TPSList;
@@ -1197,6 +1198,8 @@ type
       aReport: Boolean): Boolean;
 
     function IsVarInCompatible(ft1, ft2: TPSType): Boolean;
+    { the script's Pointer, or a host's copy of it: a number of an address's size that takes nil }
+    function IsScriptPointer(aType: TPSType): Boolean;
     function GetTypeNo(BlockInfo: TPSBlockInfo; p: TPSValue): TPSType;
     function DoVarBlock(proc: TPSInternalProcedure): Boolean;
     function DoTypeBlock(FParser: TPSPascalParser): Boolean;
@@ -4151,6 +4154,14 @@ function TPSPascalCompiler.IsCompatibleType(p1, p2: TPSType; Cast: Boolean; aEnu
 var
   ClassAsIntTypes: set of TPSBaseType;
 begin
+  { a script's Pointer, as Delphi's: it takes a pointer (a P-char, an object; nil elsewhere), a number only through a
+    cast, and gives none without one }
+  if (IsScriptPointer(p1) <> IsScriptPointer(p2)) and not Cast then
+  begin
+    Result := IsScriptPointer(p1) and (GetTypeCopyLink(p2).BaseType in [btPChar, btPAnsiChar, btClass, btArray
+      {$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]);
+    exit;
+  end;
   if
     ((p1.BaseType = btProcPtr) and (p2 = p1)) or
     (p1.BaseType = btPointer) or
@@ -4234,7 +4245,11 @@ begin
       ClassAsIntTypes := [btU64, btS64]
     else {$IFEND}
       ClassAsIntTypes := [btU32, btS32];
-    if p1.BaseType = btclass then
+    { Pointer(s), as in Delphi: the address of a text's characters }
+    if Cast and IsScriptPointer(p1) and (p2.BaseType in [btString, btPChar, btAnsiString, btPAnsiChar, btArray
+      {$IFNDEF PS_NOWIDESTRING}, btWideString, btUnicodeString, btPWideChar{$ENDIF}]) then
+      Result := True
+    else if p1.BaseType = btclass then
       Result := TPSClassType(p1).cl.IsCompatibleWith(p2) or (Cast and (p2.BaseType in ClassAsIntTypes))
     else if (p1.BaseType in ClassAsIntTypes) then
       Result := Cast and (p2.BaseType = btClass)
@@ -8428,6 +8443,11 @@ end;
 
 function IsSameScriptType(t1, t2: TPSType): Boolean; forward;
 
+function TPSPascalCompiler.IsScriptPointer(aType: TPSType): Boolean;
+begin
+  Result := (aType <> nil) and (FPointerType <> nil) and (GetTypeCopyLink(aType) = FPointerType);
+end;
+
 function TPSPascalCompiler.IsVarInCompatible(ft1, ft2: TPSType): Boolean;
 begin
   ft1 := GetTypeCopyLink(ft1);
@@ -8544,7 +8564,8 @@ begin
   if aParser.CurrTokenId = CSTII_Nil then
   begin
     if not (GetTypeCopyLink(lParam.aType).BaseType in [btClass, btPointer, btProcPtr, btArray, btPChar, btPAnsiChar
-      {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]) then
+      {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]) and
+      not IsScriptPointer(lParam.aType) then
     begin
       Result := Refuse(ecTypeMismatch, '');
       exit;
@@ -9631,8 +9652,10 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     P2 := GetTypeNo(BlockInfo, v2);
     if (p1 = nil) or (p2 = nil) then
     begin
-      if ((p1 <> nil) and ({$IFNDEF PS_NOINTERFACES}(p1.ClassType = TPSInterfaceType) or {$ENDIF}(p1.BaseType = btProcPtr)) and (v2.ClassType = TPSValueNil)) or
-        ((p2 <> nil) and ({$IFNDEF PS_NOINTERFACES}(p2.ClassType = TPSInterfaceType) or {$ENDIF}(p2.BaseType = btProcPtr)) and (v1.ClassType = TPSValueNil)) then
+      if ((p1 <> nil) and ({$IFNDEF PS_NOINTERFACES}(p1.ClassType = TPSInterfaceType) or {$ENDIF}(p1.BaseType = btProcPtr) or
+        IsScriptPointer(p1)) and (v2.ClassType = TPSValueNil)) or
+        ((p2 <> nil) and ({$IFNDEF PS_NOINTERFACES}(p2.ClassType = TPSInterfaceType) or {$ENDIF}(p2.BaseType = btProcPtr) or
+        IsScriptPointer(p2)) and (v1.ClassType = TPSValueNil)) then
       begin
         Result := True;
         exit;
@@ -9696,6 +9719,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     Procno: Cardinal;
     PF: TPSType;
     Par: TPSParameters;
+    lZero: TPSValue;
   begin
     Pf := GetTypeNo(BlockInfo, IVar);
     if not (Ivar is TPSValueVar) then
@@ -9712,6 +9736,26 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
     if (pf.BaseType = btProcPtr) then
     begin
       Result := True;
+    end else
+    if IsScriptPointer(pf) then
+    begin
+      { a script's Pointer is a number: nil is its zero }
+      lZero := TPSValueData.Create;
+      try
+        TPSValueData(lZero).Data := NewVariant(pf);
+        if not PreWriteOutRec(iVar, nil) then
+        begin
+          Result := False;
+          exit;
+        end;
+        BlockWriteByte(BlockInfo, CM_A);
+        WriteOutRec(ivar, False);
+        WriteOutRec(lZero, True);
+        AfterWriteOutRec(ivar);
+        Result := True;
+      finally
+        lZero.Free;
+      end;
     end else
     if (pf.BaseType = btString) or (pf.BaseType = btPChar) or (pf.BaseType = btAnsiString) or (pf.BaseType = btPAnsiChar) then
     begin
@@ -10205,8 +10249,9 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
   function _DoUnCalcPrepared(Val: TPSUnValueOp; Output: TPSValue): Boolean;
   var
     Tmp: TPSValue;
-    lWide: TPSType;
+    lWide, lSrc: TPSType;
     lTruth: TPSBinValueOp;
+    lInner: TPSUnValueOp;
   begin
     { the minus of an Integer, Int64 or UInt64 stays one, as in Delphi, whatever it goes into: computed in a wider
       destination the least Integer's was 2147483648 }
@@ -10304,6 +10349,27 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
         end;
       otCast:
         begin
+          { Pointer(s): through the P-char of the text's kind, which holds the address of its characters }
+          lSrc := GetTypeNo(BlockInfo, Val.FVal1);
+          if IsScriptPointer(Val.aType) and (lSrc <> nil) and (lSrc.BaseType in [btString, btAnsiString
+            {$IFNDEF PS_NOWIDESTRING}, btUnicodeString, btWideString{$ENDIF}]) then
+          begin
+            lInner := TPSUnValueOp.Create;
+            lInner.Pos := Val.FVal1.Pos;
+            lInner.Row := Val.FVal1.Row;
+            lInner.Col := Val.FVal1.Col;
+            lInner.Operator := otCast;
+            case lSrc.BaseType of
+              btAnsiString: lInner.aType := AT2UT(FindType('PANSICHAR'));
+              {$IFNDEF PS_NOWIDESTRING}
+              btUnicodeString, btWideString: lInner.aType := AT2UT(FindType('PWIDECHAR'));
+              {$ENDIF}
+            else
+              lInner.aType := AT2UT(FindType('PCHAR'));
+            end;
+            lInner.Val1 := Val.FVal1;
+            Val.FVal1 := lInner;
+          end;
           { a ByteBool, WordBool or LongBool value cast to another Boolean type is its truth, as in Delphi: the
             assignment below copied it by size, so Boolean(wb) of the WordBool 256 was False }
           lWide := _WideBoolType(Val.FVal1);
@@ -13176,6 +13242,35 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
         Result := t1;
     end;
 
+    { the operand compared with a Pointer is cast to it: the run time compares two numbers }
+    procedure PointerOperands(f: TPSBinValueOp);
+    var
+      t1, t2: TPSType;
+
+      function Cast(aVal: TPSValue; aType: TPSType): TPSValue;
+      begin
+        Result := TPSUnValueOp.Create;
+        Result.Pos := aVal.Pos;
+        Result.Row := aVal.Row;
+        Result.Col := aVal.Col;
+        TPSUnValueOp(Result).Operator := otCast;
+        TPSUnValueOp(Result).aType := aType;
+        TPSUnValueOp(Result).Val1 := aVal;
+      end;
+
+    begin
+      if f.aType = nil then
+        exit;
+      t1 := GetTypeNo(BlockInfo, f.Val1);
+      t2 := GetTypeNo(BlockInfo, f.Val2);
+      if (t1 = nil) or (t2 = nil) or (IsScriptPointer(t1) = IsScriptPointer(t2)) then
+        exit;
+      if IsScriptPointer(t1) then
+        f.Val2 := Cast(f.Val2, t1)
+      else
+        f.Val1 := Cast(f.Val1, t2);
+    end;
+
     function GetResultType(p1, P2: TPSValue; Cmd: TPSBinOperatorType): TPSType;
     var
       pp, t1, t2: PIFPSType;
@@ -13183,6 +13278,22 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
       Result := nil;
       t1 := GetTypeNo(BlockInfo, p1);
       t2 := GetTypeNo(BlockInfo, P2);
+      { a script's Pointer, as Delphi's: compared with a pointer -- another, a P-char, an object, a dynamic array -- and
+        with no number; PointerOperands makes the other a Pointer }
+      if (t1 <> nil) and (t2 <> nil) and (IsScriptPointer(t1) or IsScriptPointer(t2)) then
+      begin
+        if IsScriptPointer(t1) then
+          pp := GetTypeCopyLink(t2)
+        else
+          pp := GetTypeCopyLink(t1);
+        { = and <> with any pointer, an order only against a P-char (Delphi: E2015 for two Pointers) }
+        if ((Cmd in [otEqual, otNotEqual]) and (IsScriptPointer(pp) or (pp.BaseType in [btPChar, btPAnsiChar, btClass, btArray
+          {$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]))) or
+          ((Cmd in [otLess, otGreater, otLessEqual, otGreaterEqual]) and
+          (pp.BaseType in [btPChar, btPAnsiChar{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}])) then
+          Result := AT2UT(FDefaultBoolType);
+        exit;
+      end;
       if (t1 = nil) or (t2 = nil) then
       begin
         if ((p1.ClassType = TPSValueNil) or (p2.ClassType = TPSValueNil)) and ((t1 <> nil) or (t2 <> nil)) then
@@ -13191,7 +13302,8 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
             pp := t2
           else
             pp := t1;
-          if (pp.BaseType = btPchar) or (pp.BaseType = btPAnsiChar) or {$IFNDEF PS_NOWIDESTRING}(pp.BaseType = btPWideChar) or {$ENDIF}(pp.BaseType = btString) or (pp.BaseType = btClass) {$IFNDEF PS_NOINTERFACES}or (pp.BaseType =btInterface){$ENDIF} or (pp.BaseType = btProcPtr) then
+          if (pp.BaseType = btPchar) or (pp.BaseType = btPAnsiChar) or {$IFNDEF PS_NOWIDESTRING}(pp.BaseType = btPWideChar) or {$ENDIF}(pp.BaseType = btString) or (pp.BaseType = btClass) {$IFNDEF PS_NOINTERFACES}or (pp.BaseType =btInterface){$ENDIF} or (pp.BaseType = btProcPtr) or
+            IsScriptPointer(pp) then
             Result := AT2UT(FDefaultBoolType);
           exit;
         end;
@@ -13593,6 +13705,7 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
           f.Val2 := F2;
           f.Operator := Op;
           f.aType := GetResultType(F1, F2, Op);
+          PointerOperands(f);
           if f.aType = nil then
           begin
             MakeError('', ecTypeMismatch, '');
@@ -13641,6 +13754,7 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
         f.Val2 := F2;
         f.Operator := Op;
         f.aType := GetResultType(F1, F2, Op);
+          PointerOperands(f);
         if f.aType = nil then
         begin
           MakeError('', ecTypeMismatch, '');
@@ -13691,6 +13805,7 @@ if Result <> nil then CheckIntf(Result, vt, vno, False);
         f.Val2 := F2;
         f.Operator := Op;
         f.aType := GetResultType(F1, F2, Op);
+          PointerOperands(f);
         if f.aType = nil then
         begin
           MakeError('', ecTypeMismatch, '');
@@ -14680,8 +14795,8 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       lToB := lTo.BaseType;
       if aVal is TPSValueNil then
       begin
-        if lToB in [btClass, btPointer, btProcPtr, btArray, btPChar, btPAnsiChar
-          {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}] then
+        if (lToB in [btClass, btPointer, btProcPtr, btArray, btPChar, btPAnsiChar
+          {$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]) or IsScriptPointer(lTo) then
           Result := 10;
         exit;
       end;
@@ -14721,6 +14836,12 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         Result := 0
       else if lToB in [btVariant, btNotificationVariant] then
         Result := 60
+      else if IsScriptPointer(lTo) <> IsScriptPointer(lFrom) then
+      begin
+        { a script's Pointer takes a pointer, no number, as in Delphi }
+        if IsScriptPointer(lTo) and (lFromB in [btPChar, btPAnsiChar, btClass, btArray{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}]) then
+          Result := 30;
+      end
       else if IsIntType(lFromB) and IsIntType(lToB) then
       begin
         if aVal is TPSValueData then
@@ -19279,14 +19400,14 @@ begin
   {$IFDEF CPUX64}
     {$IFNDEF PS_NOUINT64}
     AddTypeCopyN('NativeUInt', 'UInt64');
-    AddTypeCopyN('Pointer', 'UInt64');
+    FPointerType := AddType('Pointer', btU64);
     {$ELSE}
     {$IFNDEF PS_NOINT64}
     AddTypeCopyN('NativeUInt', 'Int64');
-    AddTypeCopyN('Pointer', 'Int64');
+    FPointerType := AddType('Pointer', btS64);
     {$ELSE}
     AddTypeCopyN('NativeUInt', 'LongWord');
-    AddTypeCopyN('Pointer', 'LongWord');
+    FPointerType := AddType('Pointer', btU32);
     {$ENDIF PS_NOINT64}
     {$ENDIF PS_NOUINT64}
 
@@ -19298,7 +19419,7 @@ begin
   {$ELSE}
   AddTypeCopyN('NativeInt', 'LongInt');
   AddTypeCopyN('NativeUInt', 'LongWord');
-  AddTypeCopyN('Pointer', 'LongWord');
+  FPointerType := AddType('Pointer', btU32);
   {$ENDIF}
   {$IF defined(FPC) and defined(UNIX)}
   AddTypeCopyN('THandle', 'LongInt'); { Free Pascal outside Windows: a file descriptor, a Longint }

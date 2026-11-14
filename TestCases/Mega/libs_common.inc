@@ -162,17 +162,16 @@ end;
 
 { a folder that belongs to this process alone: parallel runs must not meet }
 function LibTempDir: string;
-var
-  n: Integer;
 begin
   if GLibTempDir = '' then
   begin
-    Randomize;
-    n := Random(MaxInt);
+    { named by the process: a random name seeded by the clock was the same for two runs started in one tick, and the
+      one deleted the other's files (Free Pascal Win32 beside Win64 and 13.2 in the matrix) }
     {$IFDEF UNIX}
-    GLibTempDir := GetTempDir(False) + 'megalib' + IntToStr(n) + PathDelim; { TEMP is Windows' }
+    GLibTempDir := GetTempDir(False) + 'megalib' + IntToStr(GetProcessID) + PathDelim; { TEMP is Windows' }
     {$ELSE}
-    GLibTempDir := IncludeTrailingPathDelimiter(SysUtils.GetEnvironmentVariable('TEMP')) + 'megalib' + IntToStr(n) + PathDelim;
+    GLibTempDir := IncludeTrailingPathDelimiter(SysUtils.GetEnvironmentVariable('TEMP')) + 'megalib' +
+      IntToStr(GetCurrentProcessId) + PathDelim;
     {$ENDIF}
     ForceDirectories(GLibTempDir);
   end;

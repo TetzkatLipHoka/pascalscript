@@ -697,4 +697,16 @@ add(S('interface other token behind', 'i := nil; RB(i = nil);', f'type IFoo = in
 add(H('interface a keyword as a member', 'var i: IUnknown;\nbegin\n  i.begin;\nend.', want='ecUnknownIdentifier@3:5',
       known=None))
 add(S('interface safecall on its own line', 'i := nil; RB(i = nil);', f'type IFoo = interface(IUnknown) [{G}] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;\nvar i: IFoo;', want='T'))
+# ---- Pointer --------------------------------------------------------------------------------------------------------
+# a script's Pointer is a number of an address's size, which takes nil and the cast of a text, as Delphi's Pointer does
+# (nil, comparisons and integer casts: ops_mix)
+PV = 'var p, q: Pointer; s: string; a: AnsiString; i: Integer;'
+add(N('pointer nil and a value', 'p := Pointer(5); RB(p = nil); RB(p <> nil); q := p; RB(q = p); p := nil; RB(q = p);', PV))
+add(N('pointer a text cast', "s := 'ab'; p := Pointer(s); RB(p <> nil); s := ''; p := Pointer(s); RB(p = nil); a := 'x'; p := Pointer(a); RB(p <> nil);", PV))
+add(N('pointer nil as an argument', 'Q(nil); Q(Pointer(1));', 'procedure Q(x: Pointer); begin RB(x = nil); end;'))
+add(N('pointer nil as a default', 'Q; Q(Pointer(1));', 'procedure Q(x: Pointer = nil); begin RB(x = nil); end;'))
+add(N('pointer an object cast', 'o := TObject.Create; p := Pointer(o); RB(p <> nil); RB(TObject(p) = o); o.Free;', 'var o: TObject; p: Pointer;'))
+add(A('pointer nil to an integer', 'i := nil; RI(i);', PV))
+add(A('pointer a text cast to an integer', "s := 'ab'; i := Integer(s); RI(i);", PV))
+
 add(A('array past an int64', 'RI(1);', 'var a: array[0..18446744073709551615] of Integer;', guard=['!VER150', '!VER200']))

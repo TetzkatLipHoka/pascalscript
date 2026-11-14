@@ -180,10 +180,9 @@ def define_types():
     t.append(num_ty('u64', 'UInt64', 'RU({x})', 6000000000, 7777777777, 0))
     t.append(Ty('nint', 'NativeInt', vals=[lit(-2000000), lit(77777)], minor=True))
     t.append(Ty('nuin', 'NativeUInt', 'NativeUInt', vals=[lit(2000000), lit(77777)], minor=True))
-    t.append(Ty('ptr', 'Pointer', 'Pointer', show='RI({x})', dshow='RI(NativeInt({x}))',
-                vals=[V('{x} := 123456', '123456', dset='{x} := Pointer(123456)'),
-                      V('{x} := 654321', '654321', dset='{x} := Pointer(654321)'),
-                      V('{x} := 0', '0', dset='{x} := nil')]))
+    # a script's Pointer takes a number only through a cast and gives one only so, as Delphi's
+    t.append(Ty('ptr', 'Pointer', 'Pointer', show='RI(NativeInt({x}))',
+                vals=[V('{x} := Pointer(123456)', '123456'), V('{x} := Pointer(654321)', '654321'), V('{x} := nil', '0')]))
     # the reals: values a binary float holds exactly, or that tell a Double from a Single
     t.append(num_ty('sing', 'Single', 'RF({x})', 1.5, -2.25, 0, 0.125))
     t.append(num_ty('doub', 'Double', 'RF({x})', 3.14159265358979, -2.25, 0, '1E300'))

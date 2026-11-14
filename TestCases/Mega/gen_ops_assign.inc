@@ -39,7 +39,7 @@ begin
   T('var Byte to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Byte; b: TS;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 255; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 7; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 65; b :=' +
     ' a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
-  T('var Byte to Pointer', 'var a: Byte; b: Pointer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b = nil); a := 255; b := a; RB(b = nil); a := 7; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
+  T('var Byte to Pointer', 'var a: Byte; b: Pointer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b = nil); a := 255; b := a; RB(b = nil); a := 7; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Byte to TR', 'type TR = record x: Integer; s: string; end; var a: Byte; b: TR;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RI(b.x); RS(b.s); a := 255; b := a; RI(b.x); RS(b.s); a := 7; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Byte to TA', 'type TA = array of Integer; var a: Byte; b: TA;' + #10 + 'begin' + #10 +
@@ -86,7 +86,7 @@ begin
   T('var ShortInt to TE', 'type TE = (e0, e1, e2); var a: ShortInt; b: TE;' + #10 + 'begin' + #10 + 'a := -128; b := a; RI(Ord(b)); a := 127; b := a; RI(Ord(b)); a := -3; b := a; RI(Ord(b));' + #10 + 'end.', '128,127,253');
   T('var ShortInt to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: ShortInt; b: TS;' + #10 + 'begin' + #10 +
     'a := -128; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 127; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := -3; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var ShortInt to Pointer', 'var a: ShortInt; b: Pointer;' + #10 + 'begin' + #10 + 'a := -128; b := a; RB(b = nil); a := 127; b := a; RB(b = nil); a := -3; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+  T('var ShortInt to Pointer', 'var a: ShortInt; b: Pointer;' + #10 + 'begin' + #10 + 'a := -128; b := a; RB(b = nil); a := 127; b := a; RB(b = nil); a := -3; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ShortInt to TR', 'type TR = record x: Integer; s: string; end; var a: ShortInt; b: TR;' + #10 + 'begin' + #10 +
     'a := -128; b := a; RI(b.x); RS(b.s); a := 127; b := a; RI(b.x); RS(b.s); a := -3; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ShortInt to TA', 'type TA = array of Integer; var a: ShortInt; b: TA;' + #10 + 'begin' + #10 +
@@ -133,7 +133,7 @@ begin
   T('var Word to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Word; b: TS;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 65535; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 300; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 65; ' +
     'b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
-  T('var Word to Pointer', 'var a: Word; b: Pointer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b = nil); a := 65535; b := a; RB(b = nil); a := 300; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
+  T('var Word to Pointer', 'var a: Word; b: Pointer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b = nil); a := 65535; b := a; RB(b = nil); a := 300; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Word to TR', 'type TR = record x: Integer; s: string; end; var a: Word; b: TR;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RI(b.x); RS(b.s); a := 65535; b := a; RI(b.x); RS(b.s); a := 300; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
 end;
@@ -185,7 +185,7 @@ begin
   T('var SmallInt to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: SmallInt; b: TS;' + #10 + 'begin' + #10 +
     'a := -32768; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 32767; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := -300; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a :' +
     '= 65; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
-  T('var SmallInt to Pointer', 'var a: SmallInt; b: Pointer;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b = nil); a := 32767; b := a; RB(b = nil); a := -300; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+  T('var SmallInt to Pointer', 'var a: SmallInt; b: Pointer;' + #10 + 'begin' + #10 + 'a := -32768; b := a; RB(b = nil); a := 32767; b := a; RB(b = nil); a := -300; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('var SmallInt to TR', 'type TR = record x: Integer; s: string; end; var a: SmallInt; b: TR;' + #10 + 'begin' + #10 +
     'a := -32768; b := a; RI(b.x); RS(b.s); a := 32767; b := a; RI(b.x); RS(b.s); a := -300; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('var SmallInt to TA', 'type TA = array of Integer; var a: SmallInt; b: TA;' + #10 + 'begin' + #10 +
@@ -232,7 +232,7 @@ begin
   T('var Cardinal to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Cardinal; b: TS;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 4294967295; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 100000; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a' +
     ' := 65; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
-  T('var Cardinal to Pointer', 'var a: Cardinal; b: Pointer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b = nil); a := 4294967295; b := a; RB(b = nil); a := 100000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:27');
+  T('var Cardinal to Pointer', 'var a: Cardinal; b: Pointer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b = nil); a := 4294967295; b := a; RB(b = nil); a := 100000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Cardinal to TR', 'type TR = record x: Integer; s: string; end; var a: Cardinal; b: TR;' + #10 + 'begin' + #10 +
     'a := 1; b := a; RI(b.x); RS(b.s); a := 4294967295; b := a; RI(b.x); RS(b.s); a := 100000; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:15');
   T('var Cardinal to TA', 'type TA = array of Integer; var a: Cardinal; b: TA;' + #10 + 'begin' + #10 +
@@ -288,7 +288,7 @@ end;
 procedure GenSec_ops_assign_8;
 begin
   T('var Integer to Pointer', 'var a: Integer; b: Pointer;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RB(b = nil); a := 2147483647; b := a; RB(b = nil); a := -100000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 +
-    'end.', '#C:ecTypeMismatch@3:37');
+    'end.', '#C:ecTypeMismatch@3:25');
   T('var Integer to TR', 'type TR = record x: Integer; s: string; end; var a: Integer; b: TR;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := a; RI(b.x); RS(b.s); a := 2147483647; b := a; RI(b.x); RS(b.s); a := -100000; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('var Integer to TA', 'type TA = array of Integer; var a: Integer; b: TA;' + #10 + 'begin' + #10 +
@@ -365,7 +365,7 @@ begin
     'a := -9223372036854775808; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 9223372036854775807; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 5000000000; b := a; RB(e0 in' +
     ' b); RB(e1 in b); RB(e2 in b); a := 65; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('var Int64 to Pointer', 'var a: Int64; b: Pointer;' + #10 + 'begin' + #10 +
-    'a := -9223372036854775808; b := a; RB(b = nil); a := 9223372036854775807; b := a; RB(b = nil); a := 5000000000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:46');
+    'a := -9223372036854775808; b := a; RB(b = nil); a := 9223372036854775807; b := a; RB(b = nil); a := 5000000000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:34');
   T('var Int64 to TR', 'type TR = record x: Integer; s: string; end; var a: Int64; b: TR;' + #10 + 'begin' + #10 +
     'a := -9223372036854775808; b := a; RI(b.x); RS(b.s); a := 9223372036854775807; b := a; RI(b.x); RS(b.s); a := 5000000000; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s' + ');' + #10 +
     'end.', '#C:ecTypeMismatch@3:34');
@@ -583,7 +583,7 @@ begin
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('var UInt64 to Pointer', 'var a: UInt64; b: Pointer;' + #10 + 'begin' + #10 + 'a := 1; b := a; RB(b = nil); a := 18446744073709551615; b := a; RB(b = nil); a := 5000000000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' +
-    #10 + 'end.', '#C:ecTypeMismatch@3:27');
+    #10 + 'end.', '#C:ecTypeMismatch@3:15');
 {$ENDIF}
 {$ENDIF}
 {$IFNDEF VER150}
@@ -654,7 +654,7 @@ begin
     'a := -2147483648; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 2147483647; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := -100000; b := a; RB(e0 in b); RB(e1 in b); RB(' +
     'e2 in b); a := 65; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('var NativeInt to Pointer', 'var a: NativeInt; b: Pointer;' + #10 + 'begin' + #10 + 'a := -2147483648; b := a; RB(b = nil); a := 2147483647; b := a; RB(b = nil); a := -100000; b := a; RB(b = nil); a := 65; b := a; RB(b = nil);' +
-    #10 + 'end.', '#C:ecTypeMismatch@3:37');
+    #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('var NativeInt to TR', 'type TR = record x: Integer; s: string; end; var a: NativeInt; b: TR;' + #10 + 'begin' + #10 +
     'a := -2147483648; b := a; RI(b.x); RS(b.s); a := 2147483647; b := a; RI(b.x); RS(b.s); a := -100000; b := a; RI(b.x); RS(b.s); a := 65; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:25');
   T('var NativeInt to TA', 'type TA = array of Integer; var a: NativeInt; b: TA;' + #10 + 'begin' + #10 +
@@ -881,7 +881,7 @@ begin
   T('var Boolean to TE', 'type TE = (e0, e1, e2); var a: Boolean; b: TE;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Ord(b)); a := False; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var Boolean to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Boolean; b: TS;' + #10 + 'begin' + #10 +
     'a := True; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := False; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var Boolean to Pointer', 'var a: Boolean; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+  T('var Boolean to Pointer', 'var a: Boolean; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var Boolean to TR', 'type TR = record x: Integer; s: string; end; var a: Boolean; b: TR;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b.x); RS(b.s); a := False; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var Boolean to TA', 'type TA = array of Integer; var a: Boolean; b: TA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Length(b)); RI(b[0]); a := False; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
@@ -924,7 +924,7 @@ begin
   T('var ByteBool to TE', 'type TE = (e0, e1, e2); var a: ByteBool; b: TE;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Ord(b)); a := False; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: ByteBool; b: TS;' + #10 + 'begin' + #10 +
     'a := True; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := False; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var ByteBool to Pointer', 'var a: ByteBool; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+  T('var ByteBool to Pointer', 'var a: ByteBool; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to TR', 'type TR = record x: Integer; s: string; end; var a: ByteBool; b: TR;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b.x); RS(b.s); a := False; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to TA', 'type TA = array of Integer; var a: ByteBool; b: TA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Length(b)); RI(b[0]); a := False; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var ByteBool to TSA', 'type TSA = array[0..1] of Integer; var a: ByteBool; b: TSA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b[0]); RI(b[1]); a := False; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -964,7 +964,7 @@ begin
   T('var WordBool to TE', 'type TE = (e0, e1, e2); var a: WordBool; b: TE;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Ord(b)); a := False; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WordBool to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: WordBool; b: TS;' + #10 + 'begin' + #10 +
     'a := True; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := False; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var WordBool to Pointer', 'var a: WordBool; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+  T('var WordBool to Pointer', 'var a: WordBool; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WordBool to TR', 'type TR = record x: Integer; s: string; end; var a: WordBool; b: TR;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b.x); RS(b.s); a := False; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WordBool to TA', 'type TA = array of Integer; var a: WordBool; b: TA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Length(b)); RI(b[0]); a := False; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var WordBool to TSA', 'type TSA = array[0..1] of Integer; var a: WordBool; b: TSA;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(b[0]); RI(b[1]); a := False; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
@@ -1004,7 +1004,7 @@ begin
   T('var LongBool to TE', 'type TE = (e0, e1, e2); var a: LongBool; b: TE;' + #10 + 'begin' + #10 + 'a := True; b := a; RI(Ord(b)); a := False; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var LongBool to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: LongBool; b: TS;' + #10 + 'begin' + #10 +
     'a := True; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := False; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var LongBool to Pointer', 'var a: LongBool; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:30');
+  T('var LongBool to Pointer', 'var a: LongBool; b: Pointer;' + #10 + 'begin' + #10 + 'a := True; b := a; RB(b = nil); a := False; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 end;
 procedure GenSec_ops_assign_23;
 begin
@@ -1351,7 +1351,7 @@ begin
   T('var PChar to TE', 'type TE = (e0, e1, e2); var a: PChar; b: TE;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PChar to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PChar; b: TS;' + #10 + 'begin' + #10 +
     'a := ''Ab''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := ''12''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := ''Z''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var PChar to Pointer', 'var a: PChar; b: Pointer;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := ''Z''; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
+  T('var PChar to Pointer', 'var a: PChar; b: Pointer;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := ''Z''; b := a; RB(b = nil);' + #10 + 'end.', 'F,F,F');
   T('var PChar to TR', 'type TR = record x: Integer; s: string; end; var a: PChar; b: TR;' + #10 + 'begin' + #10 +
     'a := ''Ab''; b := a; RI(b.x); RS(b.s); a := ''12''; b := a; RI(b.x); RS(b.s); a := ''Z''; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
 {$IFDEF UNICODE}
@@ -1399,7 +1399,7 @@ begin
   T('var PAnsiChar to TE', 'type TE = (e0, e1, e2); var a: PAnsiChar; b: TE;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PAnsiChar to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PAnsiChar; b: TS;' + #10 + 'begin' + #10 +
     'a := ''Ab''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := ''12''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := ''Z''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var PAnsiChar to Pointer', 'var a: PAnsiChar; b: Pointer;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := ''Z''; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
+  T('var PAnsiChar to Pointer', 'var a: PAnsiChar; b: Pointer;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := ''Z''; b := a; RB(b = nil);' + #10 + 'end.', 'F,F,F');
   T('var PAnsiChar to TR', 'type TR = record x: Integer; s: string; end; var a: PAnsiChar; b: TR;' + #10 + 'begin' + #10 +
     'a := ''Ab''; b := a; RI(b.x); RS(b.s); a := ''12''; b := a; RI(b.x); RS(b.s); a := ''Z''; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PAnsiChar to TA', 'type TA = array of Integer; var a: PAnsiChar; b: TA;' + #10 + 'begin' + #10 +
@@ -1442,7 +1442,7 @@ begin
   T('var PWideChar to TE', 'type TE = (e0, e1, e2); var a: PWideChar; b: TE;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RI(Ord(b)); a := ''12''; b := a; RI(Ord(b)); a := ''Z''; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PWideChar to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: PWideChar; b: TS;' + #10 + 'begin' + #10 +
     'a := ''Ab''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := ''12''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := ''Z''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
-  T('var PWideChar to Pointer', 'var a: PWideChar; b: Pointer;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := ''Z''; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
+  T('var PWideChar to Pointer', 'var a: PWideChar; b: Pointer;' + #10 + 'begin' + #10 + 'a := ''Ab''; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := ''Z''; b := a; RB(b = nil);' + #10 + 'end.', 'F,F,F');
   T('var PWideChar to TR', 'type TR = record x: Integer; s: string; end; var a: PWideChar; b: TR;' + #10 + 'begin' + #10 +
     'a := ''Ab''; b := a; RI(b.x); RS(b.s); a := ''12''; b := a; RI(b.x); RS(b.s); a := ''Z''; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:18');
   T('var PWideChar to TA', 'type TA = array of Integer; var a: PWideChar; b: TA;' + #10 + 'begin' + #10 +
@@ -1489,7 +1489,7 @@ begin
     'try a := 65; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := 1.5; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := ''12''; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a :' +
     '= True; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); except RN(''err''); end;' + #10 + 'end.', 'err');
   T('var Variant to Pointer', 'var a: Variant; b: Pointer;' + #10 + 'begin' + #10 +
-    'try a := 65; b := a; RB(b = nil); a := 1.5; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := True; b := a; RB(b = nil); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:32');
+    'try a := 65; b := a; RB(b = nil); a := 1.5; b := a; RB(b = nil); a := ''12''; b := a; RB(b = nil); a := True; b := a; RB(b = nil); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('var Variant to TR', 'type TR = record x: Integer; s: string; end; var a: Variant; b: TR;' + #10 + 'begin' + #10 +
     'try a := 65; b := a; RI(b.x); RS(b.s); a := 1.5; b := a; RI(b.x); RS(b.s); a := ''12''; b := a; RI(b.x); RS(b.s); a := True; b := a; RI(b.x); RS(b.s); except RN(''err''); end;' + #10 + 'end.', 'err');
 end;
@@ -1537,7 +1537,7 @@ begin
   T('var TE to TE', 'type TE = (e0, e1, e2); var a: TE; b: TE;' + #10 + 'begin' + #10 + 'a := e1; b := a; RI(Ord(b)); a := e2; b := a; RI(Ord(b));' + #10 + 'end.', '1,2');
   T('var TE to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: TE; b: TS;' + #10 + 'begin' + #10 + 'a := e1; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b); a := e2; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 +
     'end.', '#C:ecTypeMismatch@3:16');
-  T('var TE to Pointer', 'type TE = (e0, e1, e2); var a: TE; b: Pointer;' + #10 + 'begin' + #10 + 'a := e1; b := a; RB(b = nil); a := e2; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:28');
+  T('var TE to Pointer', 'type TE = (e0, e1, e2); var a: TE; b: Pointer;' + #10 + 'begin' + #10 + 'a := e1; b := a; RB(b = nil); a := e2; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
   T('var TE to TR', 'type TE = (e0, e1, e2); TR = record x: Integer; s: string; end; var a: TE; b: TR;' + #10 + 'begin' + #10 + 'a := e1; b := a; RI(b.x); RS(b.s); a := e2; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
   T('var TE to TA', 'type TE = (e0, e1, e2); TA = array of Integer; var a: TE; b: TA;' + #10 + 'begin' + #10 + 'a := e1; b := a; RI(Length(b)); RI(b[0]); a := e2; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
   T('var TE to TSA', 'type TE = (e0, e1, e2); TSA = array[0..1] of Integer; var a: TE; b: TSA;' + #10 + 'begin' + #10 + 'a := e1; b := a; RI(b[0]); RI(b[1]); a := e2; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:16');
@@ -1584,48 +1584,48 @@ begin
     #10 + 'end.', '#C:ecTypeMismatch@3:22');
   T('var TS to TSA', 'type TE = (e0, e1, e2); TS = set of TE; TSA = array[0..1] of Integer; var a: TS; b: TSA;' + #10 + 'begin' + #10 + 'a := [e0, e2]; b := a; RI(b[0]); RI(b[1]); a := []; b := a; RI(b[0]); RI(b[1]);' + #10 +
     'end.', '#C:ecTypeMismatch@3:22');
-  T('var Pointer to Byte', 'var a: Pointer; b: Byte;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to ShortInt', 'var a: Pointer; b: ShortInt;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Word', 'var a: Pointer; b: Word;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to SmallInt', 'var a: Pointer; b: SmallInt;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Cardinal', 'var a: Pointer; b: Cardinal;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('var Pointer to Byte', 'var a: Pointer; b: Byte;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to ShortInt', 'var a: Pointer; b: ShortInt;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Word', 'var a: Pointer; b: Word;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to SmallInt', 'var a: Pointer; b: SmallInt;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Cardinal', 'var a: Pointer; b: Cardinal;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
 procedure GenSec_ops_assign_41;
 begin
-  T('var Pointer to Integer', 'var a: Pointer; b: Integer;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Int64', 'var a: Pointer; b: Int64;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to UInt64', 'var a: Pointer; b: UInt64;' + #10 + 'begin' + #10 + 'a := nil; b := a; RU(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to NativeInt', 'var a: Pointer; b: NativeInt;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Single', 'var a: Pointer; b: Single;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Double', 'var a: Pointer; b: Double;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Extended', 'var a: Pointer; b: Extended;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Currency', 'var a: Pointer; b: Currency;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Boolean', 'var a: Pointer; b: Boolean;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to ByteBool', 'var a: Pointer; b: ByteBool;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to WordBool', 'var a: Pointer; b: WordBool;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to LongBool', 'var a: Pointer; b: LongBool;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to Char', 'var a: Pointer; b: Char;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to AnsiChar', 'var a: Pointer; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to WideChar', 'var a: Pointer; b: WideChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to string', 'var a: Pointer; b: string;' + #10 + 'begin' + #10 + 'a := nil; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to AnsiString', 'var a: Pointer; b: AnsiString;' + #10 + 'begin' + #10 + 'a := nil; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to WideString', 'var a: Pointer; b: WideString;' + #10 + 'begin' + #10 + 'a := nil; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to UnicodeString', 'var a: Pointer; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := nil; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to PChar', 'var a: Pointer; b: PChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to PAnsiChar', 'var a: Pointer; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to PWideChar', 'var a: Pointer; b: PWideChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('var Pointer to Integer', 'var a: Pointer; b: Integer;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Int64', 'var a: Pointer; b: Int64;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to UInt64', 'var a: Pointer; b: UInt64;' + #10 + 'begin' + #10 + 'a := nil; b := a; RU(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to NativeInt', 'var a: Pointer; b: NativeInt;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Single', 'var a: Pointer; b: Single;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Double', 'var a: Pointer; b: Double;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Extended', 'var a: Pointer; b: Extended;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Currency', 'var a: Pointer; b: Currency;' + #10 + 'begin' + #10 + 'a := nil; b := a; RF(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Boolean', 'var a: Pointer; b: Boolean;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to ByteBool', 'var a: Pointer; b: ByteBool;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to WordBool', 'var a: Pointer; b: WordBool;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to LongBool', 'var a: Pointer; b: LongBool;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to Char', 'var a: Pointer; b: Char;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to AnsiChar', 'var a: Pointer; b: AnsiChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to WideChar', 'var a: Pointer; b: WideChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to string', 'var a: Pointer; b: string;' + #10 + 'begin' + #10 + 'a := nil; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to AnsiString', 'var a: Pointer; b: AnsiString;' + #10 + 'begin' + #10 + 'a := nil; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to WideString', 'var a: Pointer; b: WideString;' + #10 + 'begin' + #10 + 'a := nil; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to UnicodeString', 'var a: Pointer; b: UnicodeString;' + #10 + 'begin' + #10 + 'a := nil; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to PChar', 'var a: Pointer; b: PChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RS(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to PAnsiChar', 'var a: Pointer; b: PAnsiChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RA(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to PWideChar', 'var a: Pointer; b: PWideChar;' + #10 + 'begin' + #10 + 'a := nil; b := a; RW(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var Pointer to Variant', 'procedure RV(const v: Variant); var t: Integer; begin t := VarType(v); if (t = 8) or (t = 256) or (t = 258) then RS(v) else if (t = 0) or (t = 1) then RI(t) else if t = 11 then RB(' +
     'v) else if (t = 4) or (t = 5) or (t = 6) then RF(v) else if t >= 8192 then RN(''array'') else RI(v); end; var a: Pointer; b: Variant;' + #10 + 'begin' + #10 +
-    'try a := nil; b := a; RV(b); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:13');
-  T('var Pointer to TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Pointer; b: TS;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+    'try a := nil; b := a; RV(b); except RN(''err''); end;' + #10 + 'end.', '#C:ecTypeMismatch@3:21');
+  T('var Pointer to TE', 'type TE = (e0, e1, e2); var a: Pointer; b: TE;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to TS', 'type TE = (e0, e1, e2); TS = set of TE; var a: Pointer; b: TS;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
 end;
 procedure GenSec_ops_assign_42;
 begin
-  T('var Pointer to Pointer', 'var a: Pointer; b: Pointer;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to TR', 'type TR = record x: Integer; s: string; end; var a: Pointer; b: TR;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to TA', 'type TA = array of Integer; var a: Pointer; b: TA;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-  T('var Pointer to TSA', 'type TSA = array[0..1] of Integer; var a: Pointer; b: TSA;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('var Pointer to Pointer', 'var a: Pointer; b: Pointer;' + #10 + 'begin' + #10 + 'a := nil; b := a; RB(b = nil);' + #10 + 'end.', 'T');
+  T('var Pointer to TR', 'type TR = record x: Integer; s: string; end; var a: Pointer; b: TR;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to TA', 'type TA = array of Integer; var a: Pointer; b: TA;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
+  T('var Pointer to TSA', 'type TSA = array[0..1] of Integer; var a: Pointer; b: TSA;' + #10 + 'begin' + #10 + 'a := nil; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#C:ecTypeMismatch@3:17');
   T('var TR to Byte', 'type TR = record x: Integer; s: string; end; var a: TR; b: Byte;' + #10 + 'begin' + #10 + 'a.x := 5; a.s := ''q''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('var TR to ShortInt', 'type TR = record x: Integer; s: string; end; var a: TR; b: ShortInt;' + #10 + 'begin' + #10 + 'a.x := 5; a.s := ''q''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
   T('var TR to Word', 'type TR = record x: Integer; s: string; end; var a: TR; b: Word;' + #10 + 'begin' + #10 + 'a.x := 5; a.s := ''q''; b := a; RI(b);' + #10 + 'end.', '#C:ecTypeMismatch@3:29');
@@ -1712,7 +1712,7 @@ begin
   T('var TA to TE', 'type TA = array of Integer; TE = (e0, e1, e2); var a: TA; b: TE;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(Ord(b));' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('var TA to TS', 'type TA = array of Integer; TE = (e0, e1, e2); TS = set of TE; var a: TA; b: TS;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RB(e0 in b); RB(e1 in b); RB(e2 in b);' + #10 +
     'end.', '#C:ecTypeMismatch@3:48');
-  T('var TA to Pointer', 'type TA = array of Integer; var a: TA; b: Pointer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RB(b = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
+  T('var TA to Pointer', 'type TA = array of Integer; var a: TA; b: Pointer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RB(b = nil);' + #10 + 'end.', 'F');
   T('var TA to TR', 'type TA = array of Integer; TR = record x: Integer; s: string; end; var a: TA; b: TR;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(b.x); RS(b.s);' + #10 + 'end.', '#C:ecTypeMismatch@3:48');
   T('var TA to TA', 'type TA = array of Integer; var a: TA; b: TA;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(Length(b)); RI(b[0]);' + #10 + 'end.', '2,65');
   T('var TA to TSA', 'type TA = array of Integer; TSA = array[0..1] of Integer; var a: TA; b: TSA;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 65; a[1] := 66; b := a; RI(b[0]); RI(b[1]);' + #10 + 'end.', '#R:ErTypeMismatch');

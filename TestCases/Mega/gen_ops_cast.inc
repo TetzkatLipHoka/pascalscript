@@ -3135,7 +3135,7 @@ begin
   T('cast set', 'type TE = (e0, e1); TF = (f0, f1); TS = set of TE; TT = set of TF; var x: TS; y: TT;' + #10 + 'begin' + #10 + 'x := [e1]; y := TT(x); RB(f1 in y);' + #10 + 'end.', 'T');
   T('cast enum int', 'type TE = (e0, e1, e2); var x: TE;' + #10 + 'begin' + #10 + 'x := e1; RI(Integer(x)); x := TE(2); RI(Ord(x)); RI(Ord(TE(1)));' + #10 + 'end.', '1,2,1');
   T('cast enum enum', 'type TE = (e0, e1); TF = (f0, f1); var x: TE; y: TF;' + #10 + 'begin' + #10 + 'x := e1; y := TF(x); RI(Ord(y));' + #10 + 'end.', '#C:ecTypeMismatch@3:19');
-  T('cast pointer', 'var p: Pointer;' + #10 + 'begin' + #10 + 'p := nil; RI(Integer(p)); RB(Pointer(0) = nil);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('cast pointer', 'var p: Pointer;' + #10 + 'begin' + #10 + 'p := nil; RI(Integer(p)); RB(Pointer(0) = nil);' + #10 + 'end.', '0,T');
   T('cast func', 'function F(x: Integer): Integer; begin Result := x; end;' + #10 + 'begin' + #10 + 'RI(Byte(F(300)));' + #10 + 'end.', '44');
   T('Ord all', 'type TE = (e0, e1);' + #10 + 'begin' + #10 + 'RI(Ord(''A'')); RI(Ord(True)); RI(Ord(False)); RI(Ord(5)); RI(Ord(e1));' + #10 + 'end.', '65,1,0,5,1');
   T('Chr', 'begin' + #10 + 'RI(Ord(Chr(65)));' + #10 + 'end.', '65');

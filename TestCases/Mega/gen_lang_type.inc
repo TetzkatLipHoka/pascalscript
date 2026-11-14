@@ -955,6 +955,14 @@ begin
   M('interface a keyword as a member', 'var i: IUnknown;' + #10 + 'begin' + #10 + '  i.begin;' + #10 + 'end.', 'ecUnknownIdentifier@3:5');
   T('interface safecall on its own line', 'type IFoo = interface(IUnknown) [''{01234567-89AB-CDEF-0123-456789ABCDEF}''] procedure A; stdcall; safecall; function B: Integer; safecall; safecall; end;' + #10 + 'var i: IFoo;' + #10 + 'begin' + #10 +
     'i := nil; RB(i = nil);' + #10 + 'end.', 'T');
+  T('pointer nil and a value', 'var p, q: Pointer; s: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 + 'p := Pointer(5); RB(p = nil); RB(p <> nil); q := p; RB(q = p); p := nil; RB(q = p);' + #10 + 'end.', 'F,T,T,F');
+  T('pointer a text cast', 'var p, q: Pointer; s: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 +
+    's := ''ab''; p := Pointer(s); RB(p <> nil); s := ''''; p := Pointer(s); RB(p = nil); a := ''x''; p := Pointer(a); RB(p <> nil);' + #10 + 'end.', 'T,T,T');
+  T('pointer nil as an argument', 'procedure Q(x: Pointer); begin RB(x = nil); end;' + #10 + 'begin' + #10 + 'Q(nil); Q(Pointer(1));' + #10 + 'end.', 'T,F');
+  T('pointer nil as a default', 'procedure Q(x: Pointer = nil); begin RB(x = nil); end;' + #10 + 'begin' + #10 + 'Q; Q(Pointer(1));' + #10 + 'end.', 'T,F');
+  T('pointer an object cast', 'var o: TObject; p: Pointer;' + #10 + 'begin' + #10 + 'o := TObject.Create; p := Pointer(o); RB(p <> nil); RB(TObject(p) = o); o.Free;' + #10 + 'end.', 'T,T');
+  T('pointer nil to an integer', 'var p, q: Pointer; s: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 + 'i := nil; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
+  T('pointer a text cast to an integer', 'var p, q: Pointer; s: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 + 's := ''ab''; i := Integer(s); RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('array past an int64', 'var a: array[0..18446744073709551615] of Integer;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecTypeMismatch@1:37');
