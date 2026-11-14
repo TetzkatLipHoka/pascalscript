@@ -150,6 +150,7 @@ begin
       Res := CreateHeapVariant(Self^.Se.FindType2(btPointer));
       PPSVariantPointer(Res).DestType := cpt;
       PPSVariantPointer(Res).DataDest := Pointer(NextInt^);
+      PSClearPCharSlots(cpt, PPSVariantPointer(Res).DataDest);
       { the ABI hands the hidden pointer back in RAX }
       F^.ResRax := IPointer(PPSVariantPointer(Res).DataDest);
     end

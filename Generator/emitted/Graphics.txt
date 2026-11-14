@@ -991,7 +991,7 @@ K	defined(FPC)	TFPCustomBrush(TFPCANVASHELPER)		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	THandleResourceCache(TRESOURCECACHE)		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TFont(TFPCUSTOMFONT)		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TFont(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TFont|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TFont|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ChangeScale(M: Integer; D: Integer; isDpiChange: Boolean); overload;	CHANGESCALE	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ChangeScale(AHeight: Integer; M: Integer; D: Integer; isDpiChange: Boolean); overload;	CHANGESCALE$2	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 M	(not defined(FPC) and ((CompilerVersion >= 36)))	TFont|procedure ScaleForDPI(const Value: Integer);	SCALEFORDPI	d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
@@ -1020,7 +1020,7 @@ P	defined(FPC)	TFont|CharSet: TFontCharSet|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TFont|Name: string|RW		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TPen(TFPCUSTOMPEN)		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TPen(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TPen|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TPen|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TPen|function GetPattern: TPenPattern;	GETPATTERN	fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TPen|procedure SetPattern(APattern: TPenPattern);	SETPATTERN	fpc-lx64,fpc-w32,fpc-w64
 P		TPen|Handle: HPen|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
@@ -1035,7 +1035,7 @@ P	defined(FPC)	TPen|Mode: TFPPenMode|RW		fpc-lx64,fpc-w32,fpc-w64
 P	defined(FPC)	TPen|Style: TFPPenStyle|RW		fpc-lx64,fpc-w32,fpc-w64
 K	defined(FPC)	TBrush(TFPCUSTOMBRUSH)		fpc-lx64,fpc-w32,fpc-w64
 K	not defined(FPC)	TBrush(TGRAPHICSOBJECT)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
-M	not defined(FPC)	TBrush|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
+M		TBrush|constructor Create;	CREATE	d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 M	defined(FPC)	TBrush|function EqualsBrush(ABrush: TBrush): boolean;	EQUALSBRUSH	fpc-lx64,fpc-w32,fpc-w64
 P	not defined(FPC)	TBrush|Bitmap: TBitmap|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32
 P		TBrush|Handle: HBrush|RW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64

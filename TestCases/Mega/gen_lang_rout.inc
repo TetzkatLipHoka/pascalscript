@@ -572,10 +572,10 @@ begin
   T('name as result of a parameterless call', 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  F := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(0));' + #10 + 'end.', '#C:ecInvalidnumberOfParameters@3:5');
   T('result in a procedure', 'procedure P;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecUnknownIdentifier@3:3');
   T('result in main', 'begin' + #10 + 'Result := 1;' + #10 + 'end.', '#C:ecUnknownIdentifier@2:1');
-  T('a variable named result', 'var Result: Integer;' + #10 + 'begin' + #10 + 'Result := 1; RI(Result);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:5');
+  T('a variable named result', 'var Result: Integer;' + #10 + 'begin' + #10 + 'Result := 1; RI(Result);' + #10 + 'end.', '1');
   T('a parameter named result', 'function F(Result: Integer): Integer;' + #10 + 'begin' + #10 + '  RI(Result);' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(1));' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:12');
-  T('a local named result', 'procedure P;' + #10 + 'var' + #10 + '  Result: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + '  RI(Result);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@3:3');
-  T('a function named result', 'procedure Result;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'begin' + #10 + 'Result;' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:11');
+  T('a local named result', 'procedure P;' + #10 + 'var' + #10 + '  Result: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + '  RI(Result);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '1');
+  T('a function named result', 'procedure Result;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + 'end;' + #10 + 'begin' + #10 + 'Result;' + #10 + 'end.', '1');
   T('a local named as its function', 'function F: Integer;' + #10 + 'var' + #10 + '  F: Integer;' + #10 + 'begin' + #10 + '  F := 5;' + #10 + '  Result := F;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F);' + #10 + 'end.', '#C:ecDuplicateIdentifier@3:3');
   T('a parameter named as its function', 'function F(F: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := F;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(1));' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:12');
   T('a label named as its function', 'procedure P;' + #10 + 'label' + #10 + '  P;' + #10 + 'begin' + #10 + '  RI(1);' + #10 + '  goto P;' + #10 + '  P:' + #10 + 'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@3:3');

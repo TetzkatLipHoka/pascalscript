@@ -12,6 +12,15 @@ FPC_SRC = 'C:/FPC/3.2.2/src/fpc-3.2.2'
 # Free Pascal's VCL: the LCL of Lazarus 4.8 (its units built for each FPC space: lazbuild-free, see README)
 LAZARUS = 'C:/Lazarus/4.8/src/lazarus'
 FPC_BIN = 'C:/FPC/3.2.2/bin/i386-Win32/fpc.exe'
+
+
+def lcl_dirs(plat, root=LAZARUS):
+    """the LCL's built units for a Free Pascal platform (w32, w64, lx64): lazbuild-free, make in each part (README)"""
+    t = {'w32': 'i386-win32', 'w64': 'x86_64-win64', 'lx64': 'x86_64-linux'}[plat]
+    ws = 'nogui' if plat == 'lx64' else 'win32'
+    return ['%s/lcl/units/%s' % (root, t), '%s/lcl/units/%s/%s' % (root, t, ws), '%s/components/lazutils/lib/%s' % (root, t),
+            '%s/components/freetype/lib/%s' % (root, t), '%s/packager/units/%s' % (root, t)]
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # the namespaces a unit's short name is found under (System.SysUtils is SysUtils)

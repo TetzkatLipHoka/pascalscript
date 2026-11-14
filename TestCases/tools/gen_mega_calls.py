@@ -1279,6 +1279,12 @@ def emit_event(out, name, sig, how='param', extra_guard=('CA_HANDLER',)):
     g = list(extra_guard)
     for ty in sig.tys():
         g.extend(x for x in ty.guard if x not in g)
+    # Free Pascal Win64 stops on its own call of a record whose only field is a Single or a Double: with internal error
+    # 2009112505 on a const one, 2009071902 on a value one on the stack, behind Self and three in the registers (3.2.2,
+    # measured)
+    if any(p.ty.key in ('rf4', 'rd8') and (p.mode == 'const' or (p.mode == 'val' and i >= 3))
+           for i, p in enumerate(sig.params)) and '!CA_C_fpc64' not in g:
+        g.append('!CA_C_fpc64')
     pt = sig.param_text(True)
     pt = f'({pt})' if pt else ''
     rt = f': {sig.ret.dtype}' if sig.ret else ''

@@ -103,16 +103,13 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_rout
 
-### Delphi nimmt an, Script lehnt ab (24)
+### Delphi nimmt an, Script lehnt ab (21)
 
 - `set of char`: `x := ['a']; RB('a' in x);`: #C:ecTypeMismatch@1:18
 - `local shadows a function`: `P;`: #C:ecDuplicateIdentifier@7:3
 - `local shadows a constant`: `P; RI(C);`: #C:ecDuplicateIdentifier@4:3
 - `name as result`: `RI(F);`: #C:ecIdentifierExpected@3:5
 - `name as result of a parameterless call`: `RI(F(0));`: #C:ecInvalidnumberOfParameters@3:5
-- `a variable named result`: `Result := 1; RI(Result);`: #C:ecDuplicateIdentifier@1:5
-- `a local named result`: `P;`: #C:ecDuplicateIdentifier@3:3
-- `a function named result`: `Result;`: #C:ecDuplicateIdentifier@1:11
 - `a local named as its function`: `RI(F);`: #C:ecDuplicateIdentifier@3:3
 - `a parameter named as its function`: `RI(F(1));`: #C:ecDuplicateIdentifier@1:12
 - `a label named as its function`: `P;`: #C:ecDuplicateIdentifier@3:3
@@ -219,7 +216,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_type
 
-### Delphi nimmt an, Script lehnt ab (69)
+### Delphi nimmt an, Script lehnt ab (63)
 
 - `record empty`: `RI(1);`: #C:ecIdentifierExpected@1:18
 - `record last field without semicolon`: `r.a := 1; RI(r.a);`: #C:ecSemicolonExpected@1:29
@@ -262,12 +259,6 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `names label as a global`: `P;`: #C:ecDuplicateIdentifier@4:3
 - `names label as a constant`: `P;`: #C:ecDuplicateIdentifier@4:3
 - `names label as a routine`: `P;`: #C:ecDuplicateIdentifier@6:3
-- `names parameter named result in a procedure`: `P(1);`: #C:ecDuplicateIdentifier@1:13
-- `names variable named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:5
-- `names constant named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:7
-- `names type named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:6
-- `names routine named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:11
-- `names member named result`: `RI(1);`: #C:ecDuplicateIdentifier@1:12
 - `names ord as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
 - `names chr as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5
 - `reserved chr as a variable`: `RI(1);`: #C:ecIdentifierExpected@1:5

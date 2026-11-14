@@ -1048,12 +1048,12 @@ function ParamAsVariable(const Modifier: tbtchar; aType: TPSTypeRec): Boolean;
   method, so MyAllMethodsHandler is empty and ResultAsRegister, which only the stubs use,
   is not compiled.  Defined here so that this interface can test it.
   sysv_methods_handler: Free Pascal on x86_64 Unix, where x64sysvhandler.inc is the stub
-  instead (upstream PR #324) }
+  instead (upstream PR #324).  Free Pascal Win64 has the stub of Delphi Win64 }
 {$if defined(fpc) and defined(cpux86_64) and defined(unix)}
   {$define sysv_methods_handler}
 {$ifend}
 {$ifdef fpc}
-  {$if defined(cpupowerpc) or defined(cpuarm) or defined(CPUX64)}
+  {$if defined(cpupowerpc) or defined(cpuarm) or (defined(CPUX64) and not defined(MSWINDOWS))}
     {$define empty_methods_handler}
   {$ifend}
 {$else}
@@ -3236,6 +3236,27 @@ begin
       for i := 0 to TPSTypeRec_StaticArray(aType).Size - 1 do
         PSBorrowPCharOwnership(TPSTypeRec_StaticArray(aType).ArrayType,
           Pointer(IPointer(Dta) + IPointer(Cardinal(i) * TPSTypeRec_StaticArray(aType).ArrayType.RealSize)), List);
+  end;
+end;
+
+{ the P-Char slots of native memory a script writes as its own variable, a script method's result through the hidden
+  pointer: a script's slot owns its text, what the caller's memory holds there is none (it need not have initialized it,
+  Free Pascal Win64 hands a temporary) }
+procedure PSClearPCharSlots(aType: TPSTypeRec; Dta: Pointer);
+var
+  i: Longint;
+begin
+  case aType.BaseType of
+    btPChar, btPAnsiChar{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}:
+      Pointer(Dta^) := nil;
+    btRecord:
+      for i := 0 to TPSTypeRec_Record(aType).FieldTypes.Count - 1 do
+        PSClearPCharSlots(TPSTypeRec_Record(aType).FieldTypes[i],
+          Pointer(IPointer(Dta) + IPointer(TPSTypeRec_Record(aType).RealFieldOffsets[i])));
+    btStaticArray:
+      for i := 0 to TPSTypeRec_StaticArray(aType).Size - 1 do
+        PSClearPCharSlots(TPSTypeRec_StaticArray(aType).ArrayType,
+          Pointer(IPointer(Dta) + IPointer(Cardinal(i) * TPSTypeRec_StaticArray(aType).ArrayType.RealSize)));
   end;
 end;
 
@@ -16477,6 +16498,22 @@ begin
   s := '';
 end;
 
+{$IF defined(FPC) and defined(MSWINDOWS) and defined(CPU64)}
+{ Free Pascal Win64 passes a value record of 1, 2, 4 or 8 bytes in its slot (x64.inc) }
+function FpcW64RecordByValue(const aModifier: tbtchar; aType: TPSTypeRec): Boolean;
+begin
+  Result := (aType.BaseType = btRecord) and (aModifier <> '%') and (aModifier <> '!') and (aModifier <> '#') and
+    (aType.RealSize in [1, 2, 4, 8]);
+end;
+
+{ a record whose only field is a Single or a Double: its slot is the XMM register, a const one's reference too (x64.inc) }
+function FpcW64FloatRecord(aType: TPSTypeRec): Boolean;
+begin
+  Result := (aType.BaseType = btRecord) and (TPSTypeRec_Record(aType).FieldTypes.Count = 1) and
+    (TPSTypeRec(TPSTypeRec_Record(aType).FieldTypes[0]).BaseType in [btSingle, btDouble, btExtended]);
+end;
+{$IFEND}
+
 function AlwaysAsVariable(aType: TPSTypeRec): Boolean;
 begin
   case atype.BaseType of
@@ -16485,10 +16522,8 @@ begin
     { See the btSet/btRecord/btStaticArray comment in x64.inc }
     btSet: Result := not (atype.RealSize in [1, 2, 3, 4{$IFDEF DELPHI}{$IFNDEF DELPHI_RIO_UP}, 5, 6, 7, 8{$ENDIF}{$ENDIF}]);
 {$IF defined(FPC) and defined(MSWINDOWS)}
-    { Every record and static array by reference, as the FPC arm of the
-      btSet/btRecord/btStaticArray case in x64.inc passes them.  Free Pascal x86_64
-      compiles no method handler (empty_methods_handler), so no call reaches this
-      arm there. }
+    { a static array by reference, as the FPC arm of the btSet/btRecord/btStaticArray case in
+      x64.inc passes it; a record too, but for a value one of 1, 2, 4 or 8 bytes (ParamAsVariable) }
     btRecord, btStaticArray: Result := True;
 {$ELSE}
     btRecord, btStaticArray: Result := not (atype.RealSize in [1, 2, 4{$IFDEF DELPHI}{$IFNDEF DELPHI_RIO_UP}, 8{$ENDIF}{$ENDIF}]);
@@ -16503,6 +16538,14 @@ end;
 
 function ParamAsVariable(const Modifier: tbtchar; aType: TPSTypeRec): Boolean;
 begin
+  {$IF defined(FPC) and defined(MSWINDOWS) and defined(CPU64)}
+  { Free Pascal Win64: a value record of 1, 2, 4 or 8 bytes comes in its slot, a const one (#) by reference }
+  if FpcW64RecordByValue(Modifier, aType) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  {$IFEND}
   Result := (Modifier = '%') or (Modifier = '!') or AlwaysAsVariable(aType);
 end;
 
@@ -16624,7 +16667,7 @@ end;
 {$ENDIF}
 
 {$IFDEF CPU64}
-function MyAllMethodsHandler64(Self: PScriptMethodInfo; _RDX, _R8, _R9:Pointer; Stack: PPointer;  _XMM1, _XMM2, _XMM3: Pointer; {$IFDEF DELPHI} ResPtr: Pointer {$ENDIF}): Integer; forward;
+function MyAllMethodsHandler64(Self: PScriptMethodInfo; _RDX, _R8, _R9:Pointer; Stack: PPointer;  _XMM1, _XMM2, _XMM3: Pointer; {$IF defined(DELPHI) or defined(MSWINDOWS)} ResPtr: Pointer {$IFEND}): Integer; forward;
 {$ELSE}
 function MyAllMethodsHandler32(Self: PScriptMethodInfo; const Stack: PPointer; _EDX, _ECX: Pointer{$IF defined(DELPHI) or (defined(FPC) and defined(CPUI386))}; ResPtr: Pointer{$IFEND}): Integer; forward;
 {$ENDIF}
@@ -16678,28 +16721,29 @@ asm
   mov     rax, [rbp+0]
 end;
 {$ELSE}
+{ Free Pascal Win64: the frame is the compiler's, with its unwind data, so that an exception of the script goes on to
+  the native caller.  They say no frame register (.seh_stackalloc, no .seh_setframe): RSP stays where the prologue
+  leaves it, at lFrame, which holds the outgoing area of the call (the shadow space, 32, and the five parameters on the
+  stack, 40) and at 80 the result.  [rbp+8] the return address, [rbp+16..47] the caller's shadow space, [rbp+48] its
+  fifth parameter on (measured in the listing, -al, Free Pascal 3.2.2) }
+var
+  lFrame: array[0..11] of IPointer;
 asm
-  PUSH RBP
-  MOVQ RAX, XMM3
-  PUSH RAX
-  MOVQ RAX, XMM2
-  PUSH RAX
-  MOVQ RAX, XMM1
-  PUSH RAX
-  MOV RAX, RSP
-  ADD RAX, 20h+28h   //48h
-  PUSH RAX  // stack
-  // R9 - 3rd param
-  // R8 - 2nd param
-  // Rdx -1st param
-  // Rcx - Self
-  SUB RSP, 20h
-  CALL MyAllMethodsHandler64
-  ADD   RSP, 20h  //Restore stack
-  ADD   RSP, 40h
-  POP RAX
-  SUB RSP, 40h
-  ADD RSP, 4*8
+  xor     rax, rax
+  mov     [rsp+80], rax
+  mov     [rsp+88], rax
+  mov     rax, rbp
+  add     rax, 48
+  mov     [rsp+32], rax
+  movq    [rsp+40], xmm1
+  movq    [rsp+48], xmm2
+  movq    [rsp+56], xmm3
+  lea     rax, [rsp+80]
+  mov     [rsp+64], rax
+  call    MyAllMethodsHandler64
+  // the result in both, the caller takes the one of its type
+  movq    xmm0, [rsp+80]
+  mov     rax, [rsp+80]
 end;
 {$ENDIF}
 {$else}
@@ -16790,13 +16834,17 @@ begin
     btRecord, btStaticArray: Result := (b.RealSize in [1, 2{$IFDEF CPU64}, 4{$ENDIF}]) or
       ((b.RealSize = PointerSize) and not IsManagedType(b));
 {$ENDIF}
+{$IF defined(FPC) and defined(MSWINDOWS) and defined(CPU64)}
+    btSet: Result := b.RealSize <= 4;
+{$ELSE}
     btSet: Result := b.RealSize <= PointerSize;
+{$IFEND}
 {$IFNDEF DELPHI}
     { Free Pascal i386 returns every static array through the hidden result
       pointer, and on Windows a record of 1, 2 or 4 bytes with no managed
-      field in EAX }
+      field in EAX, Win64 one of 8 bytes too }
 {$IFDEF MSWINDOWS}
-    btRecord: Result := (b.RealSize in [1, 2, 4]) and not IsManagedType(b);
+    btRecord: Result := (b.RealSize in [1, 2, 4{$IFDEF CPU64}, 8{$ENDIF}]) and not IsManagedType(b);
 {$ENDIF}
 {$ENDIF}
   else
@@ -16850,6 +16898,9 @@ begin
     { Free Pascal i386 passes a set of up to 4 bytes in a register, and a
       value static array of up to 4 bytes on the stack }
     btSet: Result := b.RealSize <= PointerSize;
+{$IFDEF CPU64}{$IFDEF MSWINDOWS}
+    btRecord: Result := b.RealSize in [1, 2, 4, 8];
+{$ENDIF}{$ENDIF}
 {$ENDIF}
 {$IFDEF CPU64}
     btSingle,
@@ -16862,6 +16913,7 @@ begin
   end;
 end;
 
+{$IF not (defined(FPC) and defined(MSWINDOWS) and defined(CPU64))}
 procedure PutOnFPUStackExtended(ft: extended);
 asm
 //  fstp tbyte ptr [ft]
@@ -16873,9 +16925,10 @@ procedure PutOnFPUStackCurrency(cu: currency);
 asm
   fild qword ptr [cu]
 end;
+{$IFEND}
 
 {$IFDEF CPU64}
-function MyAllMethodsHandler64(Self: PScriptMethodInfo; _RDX, _R8, _R9:Pointer; Stack: PPointer;  _XMM1, _XMM2, _XMM3: Pointer; {$IFDEF DELPHI} ResPtr: Pointer {$ENDIF}): Integer;
+function MyAllMethodsHandler64(Self: PScriptMethodInfo; _RDX, _R8, _R9:Pointer; Stack: PPointer;  _XMM1, _XMM2, _XMM3: Pointer; {$IF defined(DELPHI) or defined(MSWINDOWS)} ResPtr: Pointer {$IFEND}): Integer;
 var
   Decl: tbtString;
   I, C, regno: Integer;
@@ -16939,6 +16992,7 @@ begin
         Res := CreateHeapVariant(Self.Se.FindType2(btPointer));
         PPSVariantPointer(Res).DestType := cpt;
         PPSVariantPointer(Res).DataDest := lResultDest;
+        PSClearPCharSlots(cpt, lResultDest);
       end;
       Params.Add(Res);
       inc(regno);
@@ -16981,6 +17035,15 @@ begin
       else
         lNative := Pointer(_R9);
       end;
+      {$IF defined(FPC) and defined(MSWINDOWS)}
+      if (fmod = '#') and FpcW64FloatRecord(cpt) then
+        case regno of
+          0: lNative := _XMM1;
+          1: lNative := _XMM2;
+        else
+          lNative := _XMM3;
+        end;
+      {$IFEND}
       inc(regno);
       Params[i] := NativeReferenceParameter(Self.Se, fmod, cpt, lNative, lCopied);
     end
@@ -16990,21 +17053,21 @@ begin
       Params[i] := tmp;
       case regno of
         0: begin
-            if cpt.BaseType in [btSingle, btDouble, btExtended] then
+            if (cpt.BaseType in [btSingle, btDouble, btExtended]){$IF defined(FPC) and defined(MSWINDOWS)} or FpcW64FloatRecord(cpt){$IFEND} then
               CopyArrayContents(@PPSVariantData(tmp)^.Data, @_XMM1, 1, cpt)
             else
               CopyNativeParameter(@PPSVariantData(tmp)^.Data, @_RDX, cpt, lCopied);
             inc(regno);
           end;
         1: begin
-            if cpt.BaseType in [btSingle, btDouble, btExtended] then
+            if (cpt.BaseType in [btSingle, btDouble, btExtended]){$IF defined(FPC) and defined(MSWINDOWS)} or FpcW64FloatRecord(cpt){$IFEND} then
               CopyArrayContents(@PPSVariantData(tmp)^.Data, @_XMM2, 1, cpt)
             else
               CopyNativeParameter(@PPSVariantData(tmp)^.Data, @_R8, cpt, lCopied);
             inc(regno);
           end;
         2: begin
-            if cpt.BaseType in [btSingle, btDouble, btExtended] then
+            if (cpt.BaseType in [btSingle, btDouble, btExtended]){$IF defined(FPC) and defined(MSWINDOWS)} or FpcW64FloatRecord(cpt){$IFEND} then
               CopyArrayContents(@PPSVariantData(tmp)^.Data, @_XMM3, 1, cpt)
             else
               CopyNativeParameter(@PPSVariantData(tmp)^.Data, @_R9, cpt, lCopied);
@@ -17065,7 +17128,7 @@ begin
   if (Res <> nil) then begin
     Params.DeleteLast;
     if (ResultAsRegister(Res.FType)) then begin
-{$IFDEF DELPHI}
+{$IF defined(DELPHI) or defined(MSWINDOWS)}
       CopyArrayContents(ResPtr, @PPSVariantData(res)^.Data, 1, Res^.FType);
 {$ELSE}
       if (res^.FType.BaseType = btSingle) or (res^.FType.BaseType = btDouble) or
@@ -17082,13 +17145,13 @@ begin
       else begin
         CopyArrayContents(Pointer(IPointer(Stack)-IPointer(PointerSize2)), @PPSVariantData(res)^.Data, 1, Res^.FType);
       end;
-{$ENDIF}
-    end{$IFDEF DELPHI} else begin
+{$IFEND}
+    end{$IF defined(DELPHI) or defined(MSWINDOWS)} else begin
       if (Res^.FType.BaseType = btProcPtr) and (Self.Se.ExEx = erNoError) then
         TMethod(lResultDest^) := ProcPtrToMethod(Self.Se, @PPSVariantData(Res)^.Data);
       { The Win64 ABI requires returning the hidden result pointer in RAX }
       PPointer(ResPtr)^ := lResultDest;
-    end{$ENDIF};
+    end{$IFEND};
     DestroyHeapVariant(res);
   end;
   for i := 0 to Params.Count - 1 do
@@ -17236,6 +17299,7 @@ begin
         Res := CreateHeapVariant(Self.Se.FindType2(btPointer));
         PPSVariantPointer(Res).DestType := cpt;
         PPSVariantPointer(Res).DataDest := lResultDest;
+        PSClearPCharSlots(cpt, lResultDest);
       end;
       Params.Add(Res);
     end else

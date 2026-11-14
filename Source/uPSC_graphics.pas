@@ -3567,9 +3567,7 @@ begin
     {$ENDIF}
   end;
   lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
-  {$IFNDEF FPC}
   C.RegisterMethod('constructor Create;', 'CREATE');
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
   C.RegisterMethod('procedure ChangeScale(M: Integer; D: Integer; isDpiChange: Boolean); overload;', 'CHANGESCALE');
   {$IFEND}
@@ -3652,9 +3650,7 @@ begin
     {$ENDIF}
   end;
   lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
-  {$IFNDEF FPC}
   C.RegisterMethod('constructor Create;', 'CREATE');
-  {$ENDIF}
   {$IFDEF FPC}
   C.RegisterMethod('function GetPattern: TPenPattern;', 'GETPATTERN');
   {$ENDIF}
@@ -3703,9 +3699,7 @@ begin
     {$ENDIF}
   end;
   lStreams := lLibStreams and (Cl.FindClass('TStream') <> nil);
-  {$IFNDEF FPC}
   C.RegisterMethod('constructor Create;', 'CREATE');
-  {$ENDIF}
   {$IFDEF FPC}
   C.RegisterMethod('function EqualsBrush(ABrush: TBrush): boolean;', 'EQUALSBRUSH');
   {$ENDIF}

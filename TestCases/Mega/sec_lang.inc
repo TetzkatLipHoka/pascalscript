@@ -79,12 +79,11 @@ begin
   { an event of a script routine holds a record the run time never frees, on purpose: native code can outlive the
     script (uPSRuntime PFree), so these would count as leaks; RN instead of RI: the object is reached from native code }
   GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; o.OnChange := @Changed; o.Add(''a''); o.Free; end.';
-  { Free Pascal has no handler for such a method on Win64: the run time refuses it (Linux has x64sysvhandler.inc) }
-  P('method event from a script routine', LangObserve, {$IF defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)}'#R:erException'{$ELSE}'1'{$IFEND});
+  P('method event from a script routine', LangObserve, '1');
   GLangSrc := 'var o: TStringList; procedure Changed(Sender: TObject); begin end; begin o := TStringList.Create; RB(Assigned(o.OnChange)); o.OnChange := @Changed; RB(Assigned(o.OnChange)); o.OnChange := nil; RB(Assigned(o.OnChange)); o.Free; end.';
-  P('method event read back', LangObserve, {$IF defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)}'F#R:erException'{$ELSE}'F,T,F'{$IFEND});
+  P('method event read back', LangObserve, 'F,T,F');
   GLangSrc := 'var o: TStringList; e: TNotifyEvent; procedure Changed(Sender: TObject); begin RI(1); end; begin o := TStringList.Create; e := @Changed; o.OnChange := e; o.Add(''a''); e(nil); o.Free; end.';
-  P('method event through a variable', LangObserve, {$IF defined(FPC) and defined(CPUX64) and defined(MSWINDOWS)}'#R:erException'{$ELSE}'1,1'{$IFEND});
+  P('method event through a variable', LangObserve, '1,1');
   { what fails here takes its compile state with it: P does not count that }
   GLangSrc := 'type TR = record a: Integer; end; function F(x: Integer): TR; begin Result.a := x + 1; end; begin RI(F(F(1).a).a); end.';
   P('a field of a result, in a call read by field', LangObserve, '3');

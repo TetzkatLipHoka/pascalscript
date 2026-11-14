@@ -329,9 +329,8 @@ C('ecDuplicateIdentifier', 'procedure P(a: Integer);\nvar ~a: Integer;\nbegin\ne
 C('ecDuplicateIdentifier', 'procedure P(a: Integer);\nvar b, ~a: Integer;\nbegin\nend;')
 C('ecDuplicateIdentifier', 'procedure P;\nvar ~P: Integer;\nbegin\nend;')
 C('ecDuplicateIdentifier', 'procedure P;\nlabel L;\nvar ~L: Integer;\nbegin\n  L:\nend;')
+# Result names a function's result only: a procedure's local or a global may be named so, as in Delphi (lang_rout)
 C('ecDuplicateIdentifier', 'function F: Integer;\nvar ~Result: Integer;\nbegin\nend;')
-C('ecDuplicateIdentifier', 'procedure P;\nvar ~Result: Integer;\nbegin\nend;')
-C('ecDuplicateIdentifier', 'var ~Result: Integer;')
 C('ecDuplicateIdentifier', 'const a = 1;\nprocedure P;\nvar ~a: Integer;\nbegin\nend;')
 C('ecDuplicateIdentifier', 'procedure Q;\nbegin\nend;\nprocedure P;\nvar ~Q: Integer;\nbegin\nend;')
 
@@ -398,7 +397,6 @@ for kw in ['procedure', 'function']:
     C('ecDuplicateIdentifier', f'type a = Integer;\n{kw} ~a;')
     C('ecDuplicateIdentifier', f'procedure a;\nbegin\nend;\n{kw} ~a;')
     C('ecDuplicateIdentifier', f'{kw} ~Integer;')
-    C('ecDuplicateIdentifier', f'{kw} ~Result;')
     C('ecIdentifierExpected', f'{kw} P(~1: Integer){r};\nbegin\nend;')
     C('ecIdentifierExpected', f'{kw} P(var ~1: Integer){r};\nbegin\nend;')
     C('ecIdentifierExpected', f'{kw} P(const ~1: Integer){r};\nbegin\nend;')
@@ -408,7 +406,8 @@ for kw in ['procedure', 'function']:
     C('ecIdentifierExpected', f'{kw} P(a, ~1: Integer){r};\nbegin\nend;')
     C('ecDuplicateIdentifier', f'{kw} P(~P: Integer){r};\nbegin\nend;')
     C('ecDuplicateIdentifier', f'{kw} P(a, ~P: Integer){r};\nbegin\nend;')
-    C('ecDuplicateIdentifier', f'{kw} P(~Result: Integer){r};\nbegin\nend;')
+    if r:  # a procedure's parameter may be named Result
+        C('ecDuplicateIdentifier', f'{kw} P(~Result: Integer){r};\nbegin\nend;')
     C('ecDuplicateIdentifier', f'{kw} P(a: Integer; ~a: Integer){r};\nbegin\nend;')
     C('ecDuplicateIdentifier', f'{kw} P(a, ~a: Integer){r};\nbegin\nend;')
     C('ecDuplicateIdentifier', f'{kw} P(a: Integer; b, ~a: Integer){r};\nbegin\nend;')

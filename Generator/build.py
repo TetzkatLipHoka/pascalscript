@@ -25,12 +25,7 @@ NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 VCL = {'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Grids'}
 
 
-def lcl_dirs(plat, root):
-    """the LCL's built units for a Free Pascal space (lazbuild-free: make in each part, see README)"""
-    t = {'w32': 'i386-win32', 'w64': 'x86_64-win64', 'lx64': 'x86_64-linux'}[plat]
-    ws = 'nogui' if plat == 'lx64' else 'win32'
-    return ['%s/lcl/units/%s' % (root, t), '%s/lcl/units/%s/%s' % (root, t, ws), '%s/components/lazutils/lib/%s' % (root, t),
-            '%s/components/freetype/lib/%s' % (root, t), '%s/packager/units/%s' % (root, t)]
+lcl_dirs = spaces.lcl_dirs
 
 HOST = r'''program ck;
 {$APPTYPE CONSOLE}

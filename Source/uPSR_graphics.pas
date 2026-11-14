@@ -1182,9 +1182,7 @@ type
 
   TFont_PS = class(TFont)
   public
-    {$IFNDEF FPC}
     constructor PS_Create_1;
-    {$ENDIF}
     {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     procedure PS_ChangeScale_1(PSA1: Integer; PSA2: Integer; PSA3: Boolean);
     {$IFEND}
@@ -1284,9 +1282,7 @@ type
 
   TPen_PS = class(TPen)
   public
-    {$IFNDEF FPC}
     constructor PS_Create_1;
-    {$ENDIF}
     {$IFDEF FPC}
     function PS_GetPattern_1: Graphics.TPenPattern;
     {$ENDIF}
@@ -1345,9 +1341,7 @@ type
 
   TBrush_PS = class(TBrush)
   public
-    {$IFNDEF FPC}
     constructor PS_Create_1;
-    {$ENDIF}
     {$IFDEF FPC}
     function PS_EqualsBrush_1(PSA1: TBrush): boolean;
     {$ENDIF}
@@ -3972,12 +3966,10 @@ end;
 {$IFDEF FPC}
 {$ENDIF}
 
-{$IFNDEF FPC}
 constructor TFont_PS.PS_Create_1;
 begin
   Create;
 end;
-{$ENDIF}
 
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
 procedure TFont_PS.PS_ChangeScale_1(PSA1: Integer; PSA2: Integer; PSA3: Boolean);
@@ -4238,12 +4230,10 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
 constructor TPen_PS.PS_Create_1;
 begin
   Create;
 end;
-{$ENDIF}
 
 {$IFDEF FPC}
 function TPen_PS.PS_GetPattern_1: Graphics.TPenPattern;
@@ -4387,12 +4377,10 @@ begin
 end;
 {$ENDIF}
 
-{$IFNDEF FPC}
 constructor TBrush_PS.PS_Create_1;
 begin
   Create;
 end;
-{$ENDIF}
 
 {$IFDEF FPC}
 function TBrush_PS.PS_EqualsBrush_1(PSA1: TBrush): boolean;
@@ -6182,9 +6170,7 @@ procedure RIRegisterTFont(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TFont) do
   begin
-    {$IFNDEF FPC}
     RegisterConstructor(@TFont_PS.PS_Create_1, 'CREATE');
-    {$ENDIF}
     {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
     RegisterMethod(@TFont_PS.PS_ChangeScale_1, 'CHANGESCALE');
     {$IFEND}
@@ -6256,9 +6242,7 @@ procedure RIRegisterTPen(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TPen) do
   begin
-    {$IFNDEF FPC}
     RegisterConstructor(@TPen_PS.PS_Create_1, 'CREATE');
-    {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TPen_PS.PS_GetPattern_1, 'GETPATTERN');
     {$ENDIF}
@@ -6296,9 +6280,7 @@ procedure RIRegisterTBrush(Cl: TPSRuntimeClassImporter);
 begin
   with Cl.Add(TBrush) do
   begin
-    {$IFNDEF FPC}
     RegisterConstructor(@TBrush_PS.PS_Create_1, 'CREATE');
-    {$ENDIF}
     {$IFDEF FPC}
     RegisterMethod(@TBrush_PS.PS_EqualsBrush_1, 'EQUALSBRUSH');
     {$ENDIF}

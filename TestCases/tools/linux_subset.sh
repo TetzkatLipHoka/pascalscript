@@ -30,7 +30,15 @@ UNITS=$(dirname "$(dirname "$FPC")")/lib/fpc/$("$FPC" -iV)/units/$("$FPC" -iTP)-
 } > "$M/gen_all.inc"
 mkdir -p "$O"
 cd "$M" || exit 1
-"$FPC" -n -Aas -Mdelphi -Fu"$UNITS/*" -Fu"$T" -Fi"$T" -FE"$O" -FU"$O" -dPS_NATIVESTRINGS MegaSuite.dpr > "$O/build.txt" 2>&1 \
+# the LCL for the generated VCL libraries, ahead of the packages' units: Free Vision has a Dialogs of its own;
+# its linking needs fpcres, which the compiler looks for in -FD. LCLWS its widgetset: gtk2 (libgtk2.0-dev, a display:
+# WSLg's) by default, nogui builds without either, but makes no control there (sec_hostlcl's judge fails too)
+LAZ=${LAZ:-$HOME/lazarus}
+LCLWS=${LCLWS:-gtk2}
+LCL=""
+for d in lcl/units/x86_64-linux lcl/units/x86_64-linux/$LCLWS components/lazutils/lib/x86_64-linux \
+         components/freetype/lib/x86_64-linux packager/units/x86_64-linux; do LCL="$LCL -Fu$LAZ/$d"; done
+"$FPC" -n -Aas -Mdelphi $LCL -Fu"$UNITS/*" -Fu"$T" -Fi"$T" -FD"$(dirname "$FPC")" -FE"$O" -FU"$O" -dPS_NATIVESTRINGS MegaSuite.dpr > "$O/build.txt" 2>&1 \
   || { grep -E "Error|Fatal" "$O/build.txt" | head -20; exit 1; }
 [ -n "$NORUN" ] && exit 0
 cd "$O" && python3 "$T/TestCases/tools/megarun.py" ./MegaSuite > run.txt 2>&1

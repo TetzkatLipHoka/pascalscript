@@ -5,6 +5,7 @@
 {$I sec_hostcomp.inc}
 {$I sec_hostdb.inc}
 {$I sec_hostdebug.inc}
+{$I sec_hostlcl.inc}
 {$I sec_hostov.inc}
 {$I sec_hostpp.inc}
 {$I sec_hostrec.inc}
@@ -94,6 +95,7 @@ begin
   Sec_hostcomp;
   Sec_hostdb;
   Sec_hostdebug;
+  Sec_hostlcl;
   Sec_hostov;
   Sec_hostpp;
   Sec_hostrec;

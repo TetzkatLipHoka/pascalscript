@@ -4,9 +4,6 @@
 {$IFDEF FPC}
   {$DEFINE CA_CLASSIC}
   {$IFDEF CPUX64}
-    {$IFDEF MSWINDOWS}
-    {$DEFINE CA_NOHANDLER} { Free Pascal Win64 has no native stub for a script method: empty_methods_handler; Unix has x64sysvhandler.inc }
-    {$ENDIF}
   {$ELSE}
     {$DEFINE CA_FPC32}
   {$ENDIF}

@@ -16,6 +16,9 @@ import sys
 
 import vclatoms
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+import spaces  # noqa: E402  the LCL's units
+
 wd = os.path.abspath(sys.argv[1])
 out = os.path.abspath(sys.argv[2])
 flt = sys.argv[3] if len(sys.argv) > 3 else ''
@@ -143,7 +146,9 @@ def fpc(name, drv):
             continue
         o = os.path.join(out, f'{name}_{prog}')
         os.makedirs(o, exist_ok=True)
-        rc, t = run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv +
+        # MegaSuite runs the generated VCL libraries on the LCL
+        lcl = ['-Fu' + x for x in spaces.lcl_dirs('w64' if '-Twin64' in drv else 'w32')] if prog == MEGA else []
+        rc, t = run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv + lcl +
                     ['-dPS_NATIVESTRINGS'] * (prog in NATIVE) + [prog + '.dpr'], cwd=os.path.join(wd, d))
         report(name, prog, os.path.join(o, prog + '.exe') if rc == 0 else '', args, t)
 

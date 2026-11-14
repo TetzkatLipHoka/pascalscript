@@ -1243,7 +1243,7 @@ type
     function IsProcDuplicLabel(Proc: TPSInternalProcedure; const s: tbtString): Boolean;
 
     procedure CheckForUnusedVars(Func: TPSInternalProcedure);
-    function ProcIsDuplic(Decl: TPSParametersDecl; const FunctionName, FunctionParamNames: tbtString; const s: tbtString; Func: TPSInternalProcedure): Boolean;
+    function ProcIsDuplic(Decl: TPSParametersDecl; const FunctionName, FunctionParamNames: tbtString; const s: tbtString; Func: TPSInternalProcedure; IsFunc: Boolean): Boolean;
 
     {$IFDEF DELPHI2010UP}
     function AddRecordWithRTTI(const Name: TbtString; const ATypeInfo: PTypeInfo): TPSType;
@@ -5809,11 +5809,6 @@ var
   h, l: Longint;
   x: TPSProcedure;
 begin
-  if (s = 'RESULT') then
-  begin
-    Result := True;
-    exit;
-  end;
   h := MakeHash(s);
   if dcTypes in Check then
   for l := FTypes.Count - 1 downto 0 do
@@ -7375,7 +7370,7 @@ var
   v: tbtString;
 begin
   h := MakeHash(s);
-  if (s = 'RESULT') then
+  if (s = 'RESULT') and (Proc <> nil) and (Proc.Decl.Result <> nil) then
   begin
     Result := True;
     exit;
@@ -7823,12 +7818,12 @@ begin
   end;
 end;
 
-function TPSPascalCompiler.ProcIsDuplic(Decl: TPSParametersDecl; const FunctionName, FunctionParamNames: tbtString; const s: tbtString; Func: TPSInternalProcedure): Boolean;
+function TPSPascalCompiler.ProcIsDuplic(Decl: TPSParametersDecl; const FunctionName, FunctionParamNames: tbtString; const s: tbtString; Func: TPSInternalProcedure; IsFunc: Boolean): Boolean;
 var
   i: Longint;
   u: tbtString;
 begin
-  if s = 'RESULT' then
+  if (s = 'RESULT') and IsFunc then
     Result := True
   else if FunctionName = s then
     Result := True
@@ -8103,7 +8098,7 @@ begin
           E2Row := FParser.Row;
           E2Col := FParser.Col;
           FunctionParamNames := '';
-          if ProcIsDuplic(FunctionDecl, FunctionName, FunctionParamNames, FParser.GetToken, Func) then
+          if ProcIsDuplic(FunctionDecl, FunctionName, FunctionParamNames, FParser.GetToken, Func, FunctionType = ftFunc) then
           begin
             MakeError('', ecDuplicateIdentifier, FParser.OriginalToken);
             exit;
@@ -8121,7 +8116,7 @@ begin
               MakeError('', ecIdentifierExpected, '');
               exit;
             end;
-          if ProcIsDuplic(FunctionDecl, FunctionName, FunctionParamNames, FParser.GetToken, Func) then
+          if ProcIsDuplic(FunctionDecl, FunctionName, FunctionParamNames, FParser.GetToken, Func, FunctionType = ftFunc) then
             begin
               MakeError('', ecDuplicateIdentifier, FParser.OriginalToken);
               exit;
@@ -12360,14 +12355,8 @@ if TWith <> nil then CheckIntf(TWith, vt, vno, False);
       bi := bi.FOwner;
     end;
 
-    if s = 'RESULT' then
+    if (s = 'RESULT') and (BlockInfo.proc.Decl.Result <> nil) then
     begin
-      if BlockInfo.proc.Decl.Result = nil then
-      begin
-        Result := nil;
-        MakeError('', ecUnknownIdentifier, FParser.OriginalToken);
-      end
-      else
       begin
         BlockInfo.Proc.ResultUse;
         Result := TPSValueParamVar.Create;

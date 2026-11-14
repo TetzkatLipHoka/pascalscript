@@ -17,11 +17,8 @@
 {$IF Defined(CA_C_D2009) or Defined(CA_C_D7)}{$DEFINE CA_S8}{$IFEND}
 {$IF Defined(CA_C_fpc32) or Defined(CA_C_fpc64) or Defined(CA_C_lx64)}{$DEFINE CA_S9}{$IFEND}
 {$IF Defined(CA_C_D7)}{$DEFINE CA_S10}{$IFEND}
-{$IF Defined(CA_C_fpc32)}{$DEFINE CA_S11}{$IFEND}
-{$IF Defined(CA_C_fpc32) or Defined(CA_C_lx64)}{$DEFINE CA_S12}{$IFEND}
-{$IF Defined(CA_C_lx64)}{$DEFINE CA_S13}{$IFEND}
-{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S14}{$IFEND}
-{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S14}{$IFEND}
+{$IF Defined(CA_C_10_32) or Defined(CA_C_10_64) or Defined(CA_C_10_1_32) or Defined(CA_C_10_1_64) or Defined(CA_C_10_2_32) or Defined(CA_C_10_2_64) or Defined(CA_C_10_3_32) or Defined(CA_C_10_3_64)}{$DEFINE CA_S11}{$IFEND}
+{$IF Defined(CA_C_10_4_32) or Defined(CA_C_10_4_64) or Defined(CA_C_11_3_32) or Defined(CA_C_11_3_64) or Defined(CA_C_12_3_32) or Defined(CA_C_12_3_64) or Defined(CA_C_13_2_32) or Defined(CA_C_13_2_64)}{$DEFINE CA_S11}{$IFEND}
 const
   CaW1 = 'LIMIT: System.Rtti.Invoke of Delphi 10 to 10.4 for Win32 loses a real result under safecall: erMathError';
   CaW2 = 'LIMIT: System.Rtti.Invoke of Delphi 10 to 10.3 expects a managed static array of pointer size in a register';
@@ -57,7 +54,7 @@ begin
 {$IFDEF CA_S4}
   if Name = 'access.with.intf' then CaK(CaW10);
 {$ENDIF}
-{$IFDEF CA_S14}
+{$IFDEF CA_S11}
   if Name = 'rtti.result.dynarray.notinunit' then CaK(CaW11);
 {$ENDIF}
 end;

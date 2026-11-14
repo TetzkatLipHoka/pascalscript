@@ -98,8 +98,8 @@ those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObj
   `Streams` (Classes, Graphics) holds for all their classes; a class's own entry has them.
 - `<Unit>_TypesAndConsts` alone registers what names no class (TCMCancelMode's Sender: TControl waits for TControl).
 - Free Pascal's VCL is the LCL of Lazarus 4.8 (`spaces.LAZARUS`): the units are generated and checked by
-  `build.py` for it too (compiled and loaded; the suite runs no LCL tests); a library of the RTL takes no type of
-  the LCL.
+  `build.py` for it too (compiled and loaded), and `sec_hostlcl` reads and writes every property of its classes in
+  `emitted/` against Free Pascal on Win32, Win64 and Linux (gtk2); a library of the RTL takes no type of the LCL.
 
 - A class is imported in each space whose declaration has a parent imported there (Exception's descendants are
   not: SysUtils' Exception is no script class); generic and sealed ones are not. A parent of a unit no library
@@ -181,7 +181,8 @@ in WSL. Its parts are built without lazbuild, with FPC 3.2.2, in the Lazarus fol
     make lcl CPU_TARGET=i386 OS_TARGET=win32 LCL_PLATFORM=win32
 
 In WSL the same with `FPC=~/fpc/bin/fpc "OPT=-Fu$HOME/fpc/lib/fpc/3.2.2/units/x86_64-linux/*"` (there is no
-fpc.cfg; WSL would otherwise find Windows' fpc.exe) and `LCL_PLATFORM=nogui`; linking a program with the LCL
+fpc.cfg; WSL would otherwise find Windows' fpc.exe) and `LCL_PLATFORM=nogui` (compiling and loading), `gtk2` to run
+controls (`libgtk2.0-dev`, WSLg's display; `TestCases/tools/linux_subset.sh` takes it); linking a program with the LCL
 needs FPC's `fpcres` beside the compiler (utils-fpcres of the FPC Linux packages). `build.py` searches the LCL's
 units before FPC's packages: Free Vision has a Dialogs of its own.
 

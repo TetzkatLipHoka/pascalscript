@@ -1915,7 +1915,10 @@ class ClassEmitter(Emitter):
                             abstract.discard(merge.text(m))
             if abstract:
                 c.abstract.add(sp)
-            anc = set()
+            # what the ancestors bind: a routine with whether a call through that binding reaches an override (it is
+            # virtual there); TObject.Create is bound and static, the LCL's TFont.Create overrides TFPCanvasHelper's,
+            # a bare class
+            anc = {}
             for i, a in enumerate(ch[1:], 1):
                 if a.name.upper() in self.bare_names:
                     continue                  # binds nothing: a descendant binds its override
@@ -1923,18 +1926,19 @@ class ClassEmitter(Emitter):
                     if x.get('vis') not in PUBLIC:
                         continue
                     if x.kind == 'routine':
-                        anc.add(self.scoped_text(x, a.name, sp))
+                        t = self.scoped_text(x, a.name, sp)
+                        anc[t] = anc.get(t, False) or bool({'virtual', 'dynamic', 'override', 'abstract'} & set(x.dirs))
                     elif x.kind == 'property':
                         r = self.resolve_prop(ch, i, x)
                         if r is not None:
-                            anc.add(self.scoped_text(r, r.get('home_cls') or a.name, sp))
+                            anc[self.scoped_text(r, r.get('home_cls') or a.name, sp)] = True
             ctors = False
             for m in ch[0].members:
                 if m.get('vis') not in PUBLIC:
                     continue
                 if m.kind == 'routine':
                     t = merge.text(m)
-                    if 'override' in m.dirs and self.scoped_text(m, ch[0].name, sp) in anc:
+                    if 'override' in m.dirs and anc.get(self.scoped_text(m, ch[0].name, sp)):
                         continue
                     if m.rkind == 'constructor' and not m.get('cls'):
                         ctors = True
