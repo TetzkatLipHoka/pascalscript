@@ -27,11 +27,9 @@ begin
   T('lit 1 to UInt64', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 1; RU(a);' + #10 + 'end.', '1');
   T('lit 1 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 1; RI(a);' + #10 + 'end.', '1');
   T('lit 1 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1; RF(a);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_1;
 begin
-{$ENDIF}
   T('lit 1 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1; RF(a);' + #10 + 'end.', '1');
   T('lit 1 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1; RF(a);' + #10 + 'end.', '1');
   T('lit 1 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1; RF(a);' + #10 + 'end.', '1');
@@ -57,11 +55,9 @@ begin
   T('lit 128 to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
   T('lit 128 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
   T('lit 128 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_2;
 begin
-{$ENDIF}
   T('lit 128 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
   T('lit 128 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 128; RI(a);' + #10 + 'end.', '128');
   T('lit 128 to UInt64', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 128; RU(a);' + #10 + 'end.', '128');
@@ -87,11 +83,9 @@ begin
   T('lit 255 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 255; RF(a);' + #10 + 'end.', '255');
   T('decl 255', 'const C = 255;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '255,255,255');
   T('bare 255', 'begin' + #10 + 'RI(255); RF(255);' + #10 + 'end.', '255,255');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_3;
 begin
-{$ENDIF}
   T('lit 256 to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 256; RI(a);' + #10 + 'end.', '0');
   T('lit 256 to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 256; RI(a);' + #10 + 'end.', '0');
   T('lit 256 to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 256; RI(a);' + #10 + 'end.', '256');
@@ -145,11 +139,9 @@ begin
   T('lit 65535 to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '65535');
   T('lit 65535 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '-1');
   T('lit 65535 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '65535');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_5;
 begin
-{$ENDIF}
   T('lit 65535 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '65535');
   T('lit 65535 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := 65535; RI(a);' + #10 + 'end.', '65535');
   T('lit 65535 to UInt64', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 65535; RU(a);' + #10 + 'end.', '65535');
@@ -175,11 +167,9 @@ begin
   T('lit 65536 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 65536; RF(a);' + #10 + 'end.', '65536');
   T('decl 65536', 'const C = 65536;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '65536,65536,65536');
   T('bare 65536', 'begin' + #10 + 'RI(65536); RF(65536);' + #10 + 'end.', '65536,65536');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_6;
 begin
-{$ENDIF}
   T('lit 2147483647 to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a);' + #10 + 'end.', '255');
   T('lit 2147483647 to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a);' + #10 + 'end.', '-1');
   T('lit 2147483647 to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := 2147483647; RI(a);' + #10 + 'end.', '65535');
@@ -205,11 +195,9 @@ begin
   T('lit 2147483648 to UInt64', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := 2147483648; RU(a);' + #10 + 'end.', '2147483648');
   T('lit 2147483648 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := 2147483648; RI(a);' + #10 + 'end.', {$IFDEF CPUX64}'2147483648'{$ELSE}'-2147483648'{$ENDIF});
   T('lit 2147483648 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 2147483648; RF(a);' + #10 + 'end.', '2147483648');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_7;
 begin
-{$ENDIF}
   T('lit 2147483648 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 2147483648; RF(a);' + #10 + 'end.', '2147483648');
   T('lit 2147483648 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 2147483648; RF(a);' + #10 + 'end.', '2147483648');
   T('lit 2147483648 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 2147483648; RF(a);' + #10 + 'end.', '2147483648');
@@ -263,11 +251,9 @@ begin
   T('lit 9223372036854775807 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 9223372036854775807; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:25');
   T('decl 9223372036854775807', 'const C = 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '9223372036854775807,9.22337203685478E18,9223372036854775807');
   T('bare 9223372036854775807', 'begin' + #10 + 'RI(9223372036854775807); RF(9223372036854775807);' + #10 + 'end.', '9223372036854775807,9.22337203685478E18');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_9;
 begin
-{$ENDIF}
   T('lit -1 to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := -1; RI(a);' + #10 + 'end.', '255');
   T('lit -1 to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := -1; RI(a);' + #10 + 'end.', '-1');
   T('lit -1 to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := -1; RI(a);' + #10 + 'end.', '65535');
@@ -299,11 +285,9 @@ begin
 {$ENDIF}
   T('lit -128 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := -128; RI(a);' + #10 + 'end.', '-128');
   T('lit -128 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -128; RF(a);' + #10 + 'end.', '-128');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_10;
 begin
-{$ENDIF}
   T('lit -128 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -128; RF(a);' + #10 + 'end.', '-128');
   T('lit -128 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -128; RF(a);' + #10 + 'end.', '-128');
   T('lit -128 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -128; RF(a);' + #10 + 'end.', '-128');
@@ -335,11 +319,9 @@ begin
   T('lit -32768 to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '32768');
   T('lit -32768 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '-32768');
   T('lit -32768 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '4294934528');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_11;
 begin
-{$ENDIF}
   T('lit -32768 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '-32768');
   T('lit -32768 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -32768; RI(a);' + #10 + 'end.', '-32768');
 {$IFNDEF VER150}
@@ -407,11 +389,9 @@ begin
 {$ENDIF}
   T('lit -2147483649 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := -2147483649; RI(a);' + #10 + 'end.', {$IFDEF CPUX64}'-2147483649'{$ELSE}'2147483647'{$ENDIF});
   T('lit -2147483649 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -2147483649; RF(a);' + #10 + 'end.', '-2147483648');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_13;
 begin
-{$ENDIF}
   T('lit -2147483649 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -2147483649; RF(a);' + #10 + 'end.', '-2147483649');
   T('lit -2147483649 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -2147483649; RF(a);' + #10 + 'end.', '-2147483649');
   T('lit -2147483649 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -2147483649; RF(a);' + #10 + 'end.', '-2147483649');
@@ -443,11 +423,9 @@ begin
   T('lit -9223372036854775808 to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '0');
   T('lit -9223372036854775808 to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '0');
   T('lit -9223372036854775808 to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_14;
 begin
-{$ENDIF}
   T('lit -9223372036854775808 to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '0');
   T('lit -9223372036854775808 to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -9223372036854775808; RI(a);' + #10 + 'end.', '-9223372036854775808');
 {$IFNDEF VER150}
@@ -477,11 +455,9 @@ begin
   T('lit $0 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := $0; RF(a);' + #10 + 'end.', '0');
   T('decl $0', 'const C = $0;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '0,0,0');
   T('bare $0', 'begin' + #10 + 'RI($0); RF($0);' + #10 + 'end.', '0,0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_15;
 begin
-{$ENDIF}
   T('lit $7F to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := $7F; RI(a);' + #10 + 'end.', '127');
   T('lit $7F to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := $7F; RI(a);' + #10 + 'end.', '127');
   T('lit $7F to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := $7F; RI(a);' + #10 + 'end.', '127');
@@ -535,11 +511,9 @@ begin
   T('lit $ff to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
   T('lit $ff to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
   T('lit $ff to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_17;
 begin
-{$ENDIF}
   T('lit $ff to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
   T('lit $ff to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := $ff; RI(a);' + #10 + 'end.', '255');
   T('lit $ff to UInt64', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := $ff; RU(a);' + #10 + 'end.', '255');
@@ -565,11 +539,9 @@ begin
   T('lit $100 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := $100; RF(a);' + #10 + 'end.', '256');
   T('decl $100', 'const C = $100;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '256,256,256');
   T('bare $100', 'begin' + #10 + 'RI($100); RF($100);' + #10 + 'end.', '256,256');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_18;
 begin
-{$ENDIF}
   T('lit $FFFF to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := $FFFF; RI(a);' + #10 + 'end.', '255');
   T('lit $FFFF to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := $FFFF; RI(a);' + #10 + 'end.', '-1');
   T('lit $FFFF to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := $FFFF; RI(a);' + #10 + 'end.', '65535');
@@ -595,11 +567,9 @@ begin
   T('lit $7FFFFFFF to UInt64', 'var a: UInt64;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RU(a);' + #10 + 'end.', '2147483647');
   T('lit $7FFFFFFF to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RI(a);' + #10 + 'end.', '2147483647');
   T('lit $7FFFFFFF to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RF(a);' + #10 + 'end.', '2147483648');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_19;
 begin
-{$ENDIF}
   T('lit $7FFFFFFF to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RF(a);' + #10 + 'end.', '2147483647');
   T('lit $7FFFFFFF to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RF(a);' + #10 + 'end.', '2147483647');
   T('lit $7FFFFFFF to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := $7FFFFFFF; RF(a);' + #10 + 'end.', '2147483647');
@@ -653,11 +623,9 @@ begin
   T('lit $100000000 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := $100000000; RF(a);' + #10 + 'end.', '4294967296');
   T('decl $100000000', 'const C = $100000000;' + #10 + 'begin' + #10 + 'RI(C); RF(C); RU(C);' + #10 + 'end.', '4294967296,4294967296,4294967296');
   T('bare $100000000', 'begin' + #10 + 'RI($100000000); RF($100000000);' + #10 + 'end.', '4294967296,4294967296');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_21;
 begin
-{$ENDIF}
   T('lit $7FFFFFFFFFFFFFFF to Byte', 'var a: Byte;' + #10 + 'begin' + #10 + 'a := $7FFFFFFFFFFFFFFF; RI(a);' + #10 + 'end.', '255');
   T('lit $7FFFFFFFFFFFFFFF to ShortInt', 'var a: ShortInt;' + #10 + 'begin' + #10 + 'a := $7FFFFFFFFFFFFFFF; RI(a);' + #10 + 'end.', '-1');
   T('lit $7FFFFFFFFFFFFFFF to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := $7FFFFFFFFFFFFFFF; RI(a);' + #10 + 'end.', '65535');
@@ -685,11 +653,9 @@ begin
 {$ENDIF}
   T('lit -$80 to NativeInt', 'var a: NativeInt;' + #10 + 'begin' + #10 + 'a := -$80; RI(a);' + #10 + 'end.', '-128');
   T('lit -$80 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -$80; RF(a);' + #10 + 'end.', '-128');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_22;
 begin
-{$ENDIF}
   T('lit -$80 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -$80; RF(a);' + #10 + 'end.', '-128');
   T('lit -$80 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -$80; RF(a);' + #10 + 'end.', '-128');
   T('lit -$80 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -$80; RF(a);' + #10 + 'end.', '-128');
@@ -721,11 +687,9 @@ begin
   T('lit -$FFFFFFFF to Word', 'var a: Word;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '1');
   T('lit -$FFFFFFFF to SmallInt', 'var a: SmallInt;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '1');
   T('lit -$FFFFFFFF to Cardinal', 'var a: Cardinal;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_23;
 begin
-{$ENDIF}
   T('lit -$FFFFFFFF to Integer', 'var a: Integer;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '1');
   T('lit -$FFFFFFFF to Int64', 'var a: Int64;' + #10 + 'begin' + #10 + 'a := -$FFFFFFFF; RI(a);' + #10 + 'end.', '-4294967295');
 {$IFNDEF VER150}
@@ -1003,11 +967,9 @@ begin
   T('lit $8000000000000000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_25;
 begin
-{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
   T('lit $8000000000000000 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := $8000000000000000; RF(a);' + #10 + 'end.', '9.22337203685478E18');
@@ -1113,11 +1075,9 @@ begin
   T('bad to real 18446744073709551616', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 18446744073709551616; RF(d);' + #10 + 'end.', '#C:ecCustomError@3:6');
   T('bad -9223372036854775809', 'begin' + #10 + 'RI(-9223372036854775809);' + #10 + 'end.', '#C:ecCustomError@2:5');
   T('bad decl -9223372036854775809', 'const C = -9223372036854775809;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_26;
 begin
-{$ENDIF}
   T('bad to real -9223372036854775809', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -9223372036854775809; RF(d);' + #10 + 'end.', '#C:ecCustomError@3:7');
   T('bad $10000000000000000', 'begin' + #10 + 'RI($10000000000000000);' + #10 + 'end.', '#C:ecCustomError@2:4');
   T('bad decl $10000000000000000', 'const C = $10000000000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:11');
@@ -1143,11 +1103,9 @@ begin
   T('expr 7 >= 7', 'const C = 7 >= 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 + -3', 'const C = 7 + -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4');
   T('expr 7 - -3', 'const C = 7 - -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '10');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_27;
 begin
-{$ENDIF}
   T('expr 7 * -3', 'const C = 7 * -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-21');
   T('expr 7 div -3', 'const C = 7 div -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-2');
   T('expr 7 mod -3', 'const C = 7 mod -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
@@ -1201,11 +1159,9 @@ begin
   T('expr 7 and 100000', 'const C = 7 and 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 or 100000', 'const C = 7 or 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100007');
   T('expr 7 xor 100000', 'const C = 7 xor 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100007');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_29;
 begin
-{$ENDIF}
   T('expr 7 = 100000', 'const C = 7 = 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 7 <> 100000', 'const C = 7 <> 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 < 100000', 'const C = 7 < 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1231,11 +1187,9 @@ begin
   T('expr 7 * 5000000000', 'const C = 7 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '35000000000');
   T('expr 7 div 5000000000', 'const C = 7 div 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 mod 5000000000', 'const C = 7 mod 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_30;
 begin
-{$ENDIF}
   T('expr 7 and 5000000000', 'const C = 7 and 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 or 5000000000', 'const C = 7 or 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
   T('expr 7 xor 5000000000', 'const C = 7 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000007');
@@ -1261,11 +1215,9 @@ begin
   T('expr 7 >= -5000000000', 'const C = 7 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 7 + 9223372036854775807', 'const C = 7 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
   T('expr 7 - 9223372036854775807', 'const C = 7 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372036854775800');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_31;
 begin
-{$ENDIF}
   T('expr 7 * 9223372036854775807', 'const C = 7 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
   T('expr 7 div 9223372036854775807', 'const C = 7 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 7 mod 9223372036854775807', 'const C = 7 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '7');
@@ -1319,11 +1271,9 @@ begin
   T('expr -3 div 200', 'const C = -3 div 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -3 mod 200', 'const C = -3 mod 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
   T('expr -3 and 200', 'const C = -3 and 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_33;
 begin
-{$ENDIF}
   T('expr -3 or 200', 'const C = -3 or 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
   T('expr -3 xor 200', 'const C = -3 xor 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-203');
   T('expr -3 = 200', 'const C = -3 = 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1349,11 +1299,9 @@ begin
   T('expr -3 + 100000', 'const C = -3 + 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '99997');
   T('expr -3 - 100000', 'const C = -3 - 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-100003');
   T('expr -3 * 100000', 'const C = -3 * 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-300000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_34;
 begin
-{$ENDIF}
   T('expr -3 div 100000', 'const C = -3 div 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -3 mod 100000', 'const C = -3 mod 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-3');
   T('expr -3 and 100000', 'const C = -3 and 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100000');
@@ -1379,11 +1327,9 @@ begin
   T('expr -3 <= 4000000000', 'const C = -3 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -3 > 4000000000', 'const C = -3 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -3 >= 4000000000', 'const C = -3 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_35;
 begin
-{$ENDIF}
   T('expr -3 + 5000000000', 'const C = -3 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999997');
   T('expr -3 - 5000000000', 'const C = -3 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000003');
   T('expr -3 * 5000000000', 'const C = -3 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-15000000000');
@@ -1437,11 +1383,9 @@ begin
   T('expr 200 and 7', 'const C = 200 and 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 or 7', 'const C = 200 or 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '207');
   T('expr 200 xor 7', 'const C = 200 xor 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '207');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_37;
 begin
-{$ENDIF}
   T('expr 200 shl 7', 'const C = 200 shl 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '25600');
   T('expr 200 shr 7', 'const C = 200 shr 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
   T('expr 200 = 7', 'const C = 200 = 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1467,11 +1411,9 @@ begin
   T('expr 200 > -3', 'const C = 200 > -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 >= -3', 'const C = 200 >= -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 + 200', 'const C = 200 + 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '400');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_38;
 begin
-{$ENDIF}
   T('expr 200 - 200', 'const C = 200 - 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 * 200', 'const C = 200 * 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '40000');
   T('expr 200 div 200', 'const C = 200 div 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
@@ -1497,11 +1439,9 @@ begin
   T('expr 200 <> 60000', 'const C = 200 <> 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 < 60000', 'const C = 200 < 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 200 <= 60000', 'const C = 200 <= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_39;
 begin
-{$ENDIF}
   T('expr 200 > 60000', 'const C = 200 > 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 >= 60000', 'const C = 200 >= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 200 + 100000', 'const C = 200 + 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100200');
@@ -1555,11 +1495,9 @@ begin
   T('expr 200 div -5000000000', 'const C = 200 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 200 mod -5000000000', 'const C = 200 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '200');
   T('expr 200 and -5000000000', 'const C = 200 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_41;
 begin
-{$ENDIF}
   T('expr 200 or -5000000000', 'const C = 200 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
   T('expr 200 xor -5000000000', 'const C = 200 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999800');
   T('expr 200 = -5000000000', 'const C = 200 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1585,11 +1523,9 @@ begin
   T('expr 60000 + 7', 'const C = 60000 + 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60007');
   T('expr 60000 - 7', 'const C = 60000 - 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '59993');
   T('expr 60000 * 7', 'const C = 60000 * 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '420000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_42;
 begin
-{$ENDIF}
   T('expr 60000 div 7', 'const C = 60000 div 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '8571');
   T('expr 60000 mod 7', 'const C = 60000 mod 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3');
   T('expr 60000 and 7', 'const C = 60000 and 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -1615,11 +1551,9 @@ begin
   T('expr 60000 shr -3', 'const C = 60000 shr -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 60000 = -3', 'const C = 60000 = -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <> -3', 'const C = 60000 <> -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_43;
 begin
-{$ENDIF}
   T('expr 60000 < -3', 'const C = 60000 < -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 <= -3', 'const C = 60000 <= -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 > -3', 'const C = 60000 > -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1673,11 +1607,9 @@ begin
   T('expr 60000 - 4000000000', 'const C = 60000 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:29');
   T('expr 60000 * 4000000000', 'const C = 60000 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:29');
   T('expr 60000 div 4000000000', 'const C = 60000 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_45;
 begin
-{$ENDIF}
   T('expr 60000 mod 4000000000', 'const C = 60000 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 60000 and 4000000000', 'const C = 60000 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '10240');
   T('expr 60000 or 4000000000', 'const C = 60000 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000049760');
@@ -1703,11 +1635,9 @@ begin
   T('expr 60000 > 5000000000', 'const C = 60000 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 >= 5000000000', 'const C = 60000 >= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 + -5000000000', 'const C = 60000 + -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999940000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_46;
 begin
-{$ENDIF}
   T('expr 60000 - -5000000000', 'const C = 60000 - -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000060000');
   T('expr 60000 * -5000000000', 'const C = 60000 * -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-300000000000000');
   T('expr 60000 div -5000000000', 'const C = 60000 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
@@ -1733,11 +1663,9 @@ begin
   T('expr 60000 <> 9223372036854775807', 'const C = 60000 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 < 9223372036854775807', 'const C = 60000 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 60000 <= 9223372036854775807', 'const C = 60000 <= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_47;
 begin
-{$ENDIF}
   T('expr 60000 > 9223372036854775807', 'const C = 60000 > 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 60000 >= 9223372036854775807', 'const C = 60000 >= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 + 7', 'const C = 100000 + 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '100007');
@@ -1791,11 +1719,9 @@ begin
   T('expr 100000 >= 200', 'const C = 100000 >= 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 + 60000', 'const C = 100000 + 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '160000');
   T('expr 100000 - 60000', 'const C = 100000 - 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '40000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_49;
 begin
-{$ENDIF}
   T('expr 100000 * 60000', 'const C = 100000 * 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:25');
   T('expr 100000 div 60000', 'const C = 100000 div 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
   T('expr 100000 mod 60000', 'const C = 100000 mod 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '40000');
@@ -1821,11 +1747,9 @@ begin
   T('expr 100000 < 100000', 'const C = 100000 < 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <= 100000', 'const C = 100000 <= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 > 100000', 'const C = 100000 > 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_50;
 begin
-{$ENDIF}
   T('expr 100000 >= 100000', 'const C = 100000 >= 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 + 4000000000', 'const C = 100000 + 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000100000');
   T('expr 100000 - 4000000000', 'const C = 100000 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:30');
@@ -1851,11 +1775,9 @@ begin
   T('expr 100000 xor 5000000000', 'const C = 100000 xor 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999902368');
   T('expr 100000 = 5000000000', 'const C = 100000 = 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 100000 <> 5000000000', 'const C = 100000 <> 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_51;
 begin
-{$ENDIF}
   T('expr 100000 < 5000000000', 'const C = 100000 < 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 <= 5000000000', 'const C = 100000 <= 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 100000 > 5000000000', 'const C = 100000 > 5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -1909,11 +1831,9 @@ begin
   T('expr 4000000000 >= 7', 'const C = 4000000000 >= 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 + -3', 'const C = 4000000000 + -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999999997');
   T('expr 4000000000 - -3', 'const C = 4000000000 - -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000003');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_53;
 begin
-{$ENDIF}
   T('expr 4000000000 * -3', 'const C = 4000000000 * -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-12000000000');
   T('expr 4000000000 div -3', 'const C = 4000000000 div -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-1333333333');
   T('expr 4000000000 mod -3', 'const C = 4000000000 mod -3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
@@ -1939,11 +1859,9 @@ begin
   T('expr 4000000000 = 200', 'const C = 4000000000 = 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 <> 200', 'const C = 4000000000 <> 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 < 200', 'const C = 4000000000 < 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_54;
 begin
-{$ENDIF}
   T('expr 4000000000 <= 200', 'const C = 4000000000 <= 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 > 200', 'const C = 4000000000 > 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 >= 200', 'const C = 4000000000 >= 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -1969,11 +1887,9 @@ begin
   T('expr 4000000000 and 100000', 'const C = 4000000000 and 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '65536');
   T('expr 4000000000 or 100000', 'const C = 4000000000 or 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000034464');
   T('expr 4000000000 xor 100000', 'const C = 4000000000 xor 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '3999968928');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_55;
 begin
-{$ENDIF}
   T('expr 4000000000 = 100000', 'const C = 4000000000 = 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 4000000000 <> 100000', 'const C = 4000000000 <> 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 < 100000', 'const C = 4000000000 < 100000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2027,11 +1943,9 @@ begin
   T('expr 4000000000 >= -5000000000', 'const C = 4000000000 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 4000000000 + 9223372036854775807', 'const C = 4000000000 + 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
   T('expr 4000000000 - 9223372036854775807', 'const C = 4000000000 - 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-9223372032854775807');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_57;
 begin
-{$ENDIF}
   T('expr 4000000000 * 9223372036854775807', 'const C = 4000000000 * 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
   T('expr 4000000000 div 9223372036854775807', 'const C = 4000000000 div 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 4000000000 mod 9223372036854775807', 'const C = 4000000000 mod 9223372036854775807;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
@@ -2057,11 +1971,9 @@ begin
   T('expr 5000000000 = 7', 'const C = 5000000000 = 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 5000000000 <> 7', 'const C = 5000000000 <> 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 < 7', 'const C = 5000000000 < 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_58;
 begin
-{$ENDIF}
   T('expr 5000000000 <= 7', 'const C = 5000000000 <= 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 5000000000 > 7', 'const C = 5000000000 > 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 >= 7', 'const C = 5000000000 >= 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2095,11 +2007,9 @@ begin
   T('expr 5000000000 div 200', 'const C = 5000000000 div 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '25000000');
   T('expr 5000000000 mod 200', 'const C = 5000000000 mod 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 5000000000 and 200', 'const C = 5000000000 and 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_59;
 begin
-{$ENDIF}
   T('expr 5000000000 or 200', 'const C = 5000000000 or 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
   T('expr 5000000000 xor 200', 'const C = 5000000000 xor 200;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '5000000200');
   T('expr 5000000000 = 200', 'const C = 5000000000 = 200;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2153,11 +2063,9 @@ begin
   T('expr 5000000000 <= 4000000000', 'const C = 5000000000 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 5000000000 > 4000000000', 'const C = 5000000000 > 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 >= 4000000000', 'const C = 5000000000 >= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_61;
 begin
-{$ENDIF}
   T('expr 5000000000 + 5000000000', 'const C = 5000000000 + 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '10000000000');
   T('expr 5000000000 - 5000000000', 'const C = 5000000000 - 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr 5000000000 * 5000000000', 'const C = 5000000000 * 5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:34');
@@ -2183,11 +2091,9 @@ begin
   T('expr 5000000000 = -5000000000', 'const C = 5000000000 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 5000000000 <> -5000000000', 'const C = 5000000000 <> -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 < -5000000000', 'const C = 5000000000 < -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_62;
 begin
-{$ENDIF}
   T('expr 5000000000 <= -5000000000', 'const C = 5000000000 <= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 5000000000 > -5000000000', 'const C = 5000000000 > -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr 5000000000 >= -5000000000', 'const C = 5000000000 >= -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2213,11 +2119,9 @@ begin
   T('expr -5000000000 and 7', 'const C = -5000000000 and 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -5000000000 or 7', 'const C = -5000000000 or 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
   T('expr -5000000000 xor 7', 'const C = -5000000000 xor 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999999993');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_63;
 begin
-{$ENDIF}
   T('expr -5000000000 shl 7', 'const C = -5000000000 shl 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-640000000000');
   T('expr -5000000000 shr 7', 'const C = -5000000000 shr 7;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '144115188036793372');
   T('expr -5000000000 = 7', 'const C = -5000000000 = 7;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -2279,11 +2183,9 @@ begin
   T('expr -5000000000 <> 60000', 'const C = -5000000000 <> 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -5000000000 < 60000', 'const C = -5000000000 < 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -5000000000 <= 60000', 'const C = -5000000000 <= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_65;
 begin
-{$ENDIF}
   T('expr -5000000000 > 60000', 'const C = -5000000000 > 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -5000000000 >= 60000', 'const C = -5000000000 >= 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr -5000000000 + 100000', 'const C = -5000000000 + 100000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4999900000');
@@ -2309,11 +2211,9 @@ begin
   T('expr -5000000000 or 4000000000', 'const C = -5000000000 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-4295283200');
   T('expr -5000000000 xor 4000000000', 'const C = -5000000000 xor 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-7590566400');
   T('expr -5000000000 = 4000000000', 'const C = -5000000000 = 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_66;
 begin
-{$ENDIF}
   T('expr -5000000000 <> 4000000000', 'const C = -5000000000 <> 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -5000000000 < 4000000000', 'const C = -5000000000 < 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr -5000000000 <= 4000000000', 'const C = -5000000000 <= 4000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2339,11 +2239,9 @@ begin
   T('expr -5000000000 div -5000000000', 'const C = -5000000000 div -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '1');
   T('expr -5000000000 mod -5000000000', 'const C = -5000000000 mod -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -5000000000 and -5000000000', 'const C = -5000000000 and -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_67;
 begin
-{$ENDIF}
   T('expr -5000000000 or -5000000000', 'const C = -5000000000 or -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-5000000000');
   T('expr -5000000000 xor -5000000000', 'const C = -5000000000 xor -5000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '0');
   T('expr -5000000000 = -5000000000', 'const C = -5000000000 = -5000000000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2405,11 +2303,9 @@ begin
 {$ENDIF}
   T('expr 9223372036854775807 = -3', 'const C = 9223372036854775807 = -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 <> -3', 'const C = 9223372036854775807 <> -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_69;
 begin
-{$ENDIF}
   T('expr 9223372036854775807 < -3', 'const C = 9223372036854775807 < -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 <= -3', 'const C = 9223372036854775807 <= -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 > -3', 'const C = 9223372036854775807 > -3;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2435,11 +2331,9 @@ begin
   T('expr 9223372036854775807 mod 60000', 'const C = 9223372036854775807 mod 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '55807');
   T('expr 9223372036854775807 and 60000', 'const C = 9223372036854775807 and 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '60000');
   T('expr 9223372036854775807 or 60000', 'const C = 9223372036854775807 or 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_70;
 begin
-{$ENDIF}
   T('expr 9223372036854775807 xor 60000', 'const C = 9223372036854775807 xor 60000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854715807');
   T('expr 9223372036854775807 = 60000', 'const C = 9223372036854775807 = 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 <> 60000', 'const C = 9223372036854775807 <> 60000;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2465,11 +2359,9 @@ begin
   T('expr 9223372036854775807 - 4000000000', 'const C = 9223372036854775807 - 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372032854775807');
   T('expr 9223372036854775807 * 4000000000', 'const C = 9223372036854775807 * 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:43');
   T('expr 9223372036854775807 div 4000000000', 'const C = 9223372036854775807 div 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '2305843009');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_71;
 begin
-{$ENDIF}
   T('expr 9223372036854775807 mod 4000000000', 'const C = 9223372036854775807 mod 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '854775807');
   T('expr 9223372036854775807 and 4000000000', 'const C = 9223372036854775807 and 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4000000000');
   T('expr 9223372036854775807 or 4000000000', 'const C = 9223372036854775807 or 4000000000;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '9223372036854775807');
@@ -2523,11 +2415,9 @@ begin
   T('expr 9223372036854775807 <> 9223372036854775807', 'const C = 9223372036854775807 <> 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 < 9223372036854775807', 'const C = 9223372036854775807 < 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 <= 9223372036854775807', 'const C = 9223372036854775807 <= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_73;
 begin
-{$ENDIF}
   T('expr 9223372036854775807 > 9223372036854775807', 'const C = 9223372036854775807 > 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr 9223372036854775807 >= 9223372036854775807', 'const C = 9223372036854775807 >= 9223372036854775807;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr real 7 + 2', 'const C = 7 + 2;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '9');
@@ -2553,11 +2443,9 @@ begin
   T('expr real 7 + 2.5', 'const C = 7 + 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '9.5');
   T('expr real 7 - 2.5', 'const C = 7 - 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '4.5');
   T('expr real 7 * 2.5', 'const C = 7 * 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '17.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_74;
 begin
-{$ENDIF}
   T('expr real 7 / 2.5', 'const C = 7 / 2.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '2.8');
   T('expr real 7 = 2.5', 'const C = 7 = 2.5;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr real 7 <> 2.5', 'const C = 7 <> 2.5;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2583,11 +2471,9 @@ begin
   T('expr True or False', 'const C = True or False;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr False or True', 'const C = False or True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr False or False', 'const C = False or False;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_75;
 begin
-{$ENDIF}
   T('expr True xor True', 'const C = True xor True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('expr True xor False', 'const C = True xor False;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('expr False xor True', 'const C = False xor True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -2653,11 +2539,9 @@ begin
   T('expr minus string', 'const C = -''x'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:15');
   T('expr minus True', 'const C = -True;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:16');
   T('expr minus bin', 'const C = -2 * 3;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_77;
 begin
-{$ENDIF}
   T('expr minus term', 'const C = -2 * 3 + 4;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '-2');
   T('expr paren', 'const C = (1 + 2) * (3 + 4);' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '21');
   T('expr paren open', 'const C = (1 + 2;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCloseRoundExpected@1:17');
@@ -2683,11 +2567,9 @@ begin
   T('expr string', 'const C = ''abc'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'abc');
   T('expr empty string', 'const C = '''';' + #10 + 'begin' + #10 + 'RS(C); RI(Length(C));' + #10 + 'end.', '0');
   T('expr concat', 'const C = ''ab'' + ''cd'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'abcd');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_78;
 begin
-{$ENDIF}
   T('expr concat char', 'const C = ''ab'' + ''c'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'abc');
   T('expr char concat', 'const C = ''a'' + ''bc'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'abc');
   T('expr char char', 'const C = ''a'' + ''b'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'ab');
@@ -2713,11 +2595,9 @@ begin
   T('expr div 0', 'const C = 1 div 0;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecDivideByZero@1:18');
   T('expr mod 0', 'const C = 1 mod 0;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecDivideByZero@1:18');
   T('expr / 0', 'const C = 1 / 0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', 'INF');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_79;
 begin
-{$ENDIF}
   T('expr real / 0', 'const C = 1.5 / 0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', 'INF');
   T('expr 0 / 0', 'const C = 0.0 / 0.0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', 'NAN');
   T('expr past int', 'const C = 2147483647 + 1;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '#C:ecCustomError@1:25');
@@ -2777,11 +2657,9 @@ begin
   T('real bare 0.5', 'begin' + #10 + 'RF(0.5);' + #10 + 'end.', '0.5');
   T('real decl 0.5', 'const C = 0.5;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.5');
   T('real decl to cur 0.5', 'const C = 0.5; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_81;
 begin
-{$ENDIF}
   T('real to int 0.5', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 0.5; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('real 100.25 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 100.25; RF(a);' + #10 + 'end.', '100.25');
   T('real 100.25 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 100.25; RF(a);' + #10 + 'end.', '100.25');
@@ -2807,11 +2685,9 @@ begin
   T('real decl 1E3', 'const C = 1E3;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '1000');
   T('real decl to cur 1E3', 'const C = 1E3; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '1000');
   T('real to int 1E3', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1E3; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_82;
 begin
-{$ENDIF}
   T('real 1e+3 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e+3; RF(a);' + #10 + 'end.', '1000');
   T('real 1e+3 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1e+3; RF(a);' + #10 + 'end.', '1000');
   T('real 1e+3 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1e+3; RF(a);' + #10 + 'end.', '1000');
@@ -2837,11 +2713,9 @@ begin
   T('real decl to cur 1.5e3', 'const C = 1.5e3; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '1500');
   T('real to int 1.5e3', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1.5e3; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:11');
   T('real 1.5E3 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1.5E3; RF(a);' + #10 + 'end.', '1500');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_83;
 begin
-{$ENDIF}
   T('real 1.5E3 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1.5E3; RF(a);' + #10 + 'end.', '1500');
   T('real 1.5E3 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1.5E3; RF(a);' + #10 + 'end.', '1500');
   T('real 1.5E3 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1.5E3; RF(a);' + #10 + 'end.', '1500');
@@ -2895,11 +2769,9 @@ begin
   T('real 0e0 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 0e0; RF(a);' + #10 + 'end.', '0');
   T('real 0e0 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 0e0; RF(a);' + #10 + 'end.', '0');
   T('real 0e0 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 0e0; RF(a);' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_85;
 begin
-{$ENDIF}
   T('real 0e0 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0e0; RF(a);' + #10 + 'end.', '0');
   T('real bare 0e0', 'begin' + #10 + 'RF(0e0);' + #10 + 'end.', '0');
   T('real decl 0e0', 'const C = 0e0;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0');
@@ -2925,11 +2797,9 @@ begin
   T('real 1.0e-1 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1.0e-1; RF(a);' + #10 + 'end.', '0.1');
   T('real 1.0e-1 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1.0e-1; RF(a);' + #10 + 'end.', '0.1');
   T('real 1.0e-1 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1.0e-1; RF(a);' + #10 + 'end.', '0.1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_86;
 begin
-{$ENDIF}
   T('real bare 1.0e-1', 'begin' + #10 + 'RF(1.0e-1);' + #10 + 'end.', '0.1');
   T('real decl 1.0e-1', 'const C = 1.0e-1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.1');
   T('real decl to cur 1.0e-1', 'const C = 1.0e-1; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.1');
@@ -2955,11 +2825,9 @@ begin
   T('real 1e18 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1e18; RF(a);' + #10 + 'end.', '1E18');
   T('real 1e18 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1e18; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:10');
   T('real bare 1e18', 'begin' + #10 + 'RF(1e18);' + #10 + 'end.', '1E18');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_87;
 begin
-{$ENDIF}
   T('real decl 1e18', 'const C = 1e18;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '1E18');
   T('real decl to cur 1e18', 'const C = 1e18; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
   T('real to int 1e18', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e18; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:10');
@@ -3013,11 +2881,9 @@ begin
   T('real bare 1e-400', 'begin' + #10 + 'RF(1e-400);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0'{$ELSE}'1E-400'{$IFEND});
   T('real decl 1e-400', 'const C = 1e-400;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', {$IF SizeOf(Extended) = 8}'0'{$ELSE}'1E-400'{$IFEND});
   T('real decl to cur 1e-400', 'const C = 1e-400; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_89;
 begin
-{$ENDIF}
   T('real to int 1e-400', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e-400; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
   T('real 1e4000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', 'INF');
   T('real 1e4000 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1e4000; RF(a);' + #10 + 'end.', 'INF');
@@ -3043,11 +2909,9 @@ begin
   T('real decl 1e5000', 'const C = 1e5000;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', 'INF');
   T('real decl to cur 1e5000', 'const C = 1e5000; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
   T('real to int 1e5000', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e5000; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_90;
 begin
-{$ENDIF}
   T('real 1e-5000 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := 1e-5000; RF(a);' + #10 + 'end.', '0');
   T('real 1e-5000 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := 1e-5000; RF(a);' + #10 + 'end.', '0');
   T('real 1e-5000 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := 1e-5000; RF(a);' + #10 + 'end.', '0');
@@ -3073,11 +2937,9 @@ begin
   T('real decl to cur 1e-99999999999', 'const C = 1e-99999999999; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0');
   T('real to int 1e-99999999999', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1e-99999999999; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:20');
   T('real -1.5 to Single', 'var a: Single;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_91;
 begin
-{$ENDIF}
   T('real -1.5 to Double', 'var a: Double;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
   T('real -1.5 to Extended', 'var a: Extended;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
   T('real -1.5 to Currency', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -1.5; RF(a);' + #10 + 'end.', '-1.5');
@@ -3131,11 +2993,9 @@ begin
   T('real form 1 e3', 'begin' + #10 + 'RF(1 e3);' + #10 + 'end.', '#C:ecCommaExpected@2:6');
   T('cur lit 0.0001', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.0001; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,1,0.0001');
   T('cur const 0.0001', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(0.0001); RF(a);' + #10 + 'end.', '0.0001');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_93;
 begin
-{$ENDIF}
   T('cur decl 0.0001', 'const C = 0.0001; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.0001');
   T('cur func 0.0001', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(0.0001));' + #10 + 'end.', '0.0001');
   T('cur minus 0.0001', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(0.0001); RF(a);' + #10 + 'end.', '-0.0001');
@@ -3163,11 +3023,9 @@ begin
   T('cur lit 0.00006', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.00006; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,1,0.0001');
   T('cur const 0.00006', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(0.00006); RF(a);' + #10 + 'end.', '0.0001');
   T('cur decl 0.00006', 'const C = 0.00006; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.0001');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_94;
 begin
-{$ENDIF}
   T('cur func 0.00006', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(0.00006));' + #10 + 'end.', '0.0001');
   T('cur minus 0.00006', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(0.00006); RF(a);' + #10 + 'end.', '-0.0001');
   T('cur plus 0.00006', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 0.00006; RF(b); b := a - 0.00006; RF(b);' + #10 + 'end.', '1.0001,0.9999');
@@ -3193,11 +3051,9 @@ begin
   T('cur const 1.00015', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(1.00015); RF(a);' + #10 + 'end.', '1.0002');
   T('cur decl 1.00015', 'const C = 1.00015; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '1.0002');
   T('cur func 1.00015', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(1.00015));' + #10 + 'end.', '1.0002');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_95;
 begin
-{$ENDIF}
   T('cur minus 1.00015', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(1.00015); RF(a);' + #10 + 'end.', '-1.0002');
   T('cur plus 1.00015', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 1.00015; RF(b); b := a - 1.00015; RF(b);' + #10 + 'end.', '2.0002,-0.0002');
   T('cur lit 2.5e-4', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 2.5e-4; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,2,0.0002');
@@ -3253,11 +3109,9 @@ begin
   T('cur func 1e-400', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(1e-400));' + #10 + 'end.', '0');
   T('cur minus 1e-400', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(1e-400); RF(a);' + #10 + 'end.', '0');
   T('cur plus 1e-400', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 1e-400; RF(b); b := a - 1e-400; RF(b);' + #10 + 'end.', '1,1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_97;
 begin
-{$ENDIF}
   T('cur lit 1e4', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 1e4; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '10000,0,10000');
   T('cur const 1e4', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(1e4); RF(a);' + #10 + 'end.', '10000');
   T('cur decl 1e4', 'const C = 1e4; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '10000');
@@ -3283,11 +3137,9 @@ begin
   T('cur lit 922337203685477.5807', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 922337203685477.5807; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '922337203685477,5807,922337203685478');
   T('cur const 922337203685477.5807', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(922337203685477.5807); RF(a);' + #10 + 'end.', '922337203685478');
   T('cur decl 922337203685477.5807', 'const C = 922337203685477.5807; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '922337203685478');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_98;
 begin
-{$ENDIF}
   T('cur func 922337203685477.5807', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(922337203685477.5807));' + #10 + 'end.', '922337203685478');
   T('cur minus 922337203685477.5807', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(922337203685477.5807); RF(a);' + #10 + 'end.', '-922337203685478');
   T('cur lit 922337203685477.5808', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 922337203685477.5808; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '#C:ecCustomError@3:26');
@@ -3313,11 +3165,9 @@ begin
   T('cur lit 922337203685477.58076', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 922337203685477.58076; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '#C:ecCustomError@3:27');
   T('cur const 922337203685477.58076', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(922337203685477.58076); RF(a);' + #10 + 'end.', '#C:ecCustomError@3:37');
   T('cur decl 922337203685477.58076', 'const C = 922337203685477.58076; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '#C:ecCustomError@3:7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_99;
 begin
-{$ENDIF}
   T('cur func 922337203685477.58076', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(922337203685477.58076));' + #10 + 'end.', '#C:ecCustomError@3:29');
   T('cur minus 922337203685477.58076', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(922337203685477.58076); RF(a);' + #10 + 'end.', '#C:ecCustomError@3:30');
   T('cur lit 922337203685478.0', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 922337203685478.0; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '#C:ecCustomError@3:23');
@@ -3371,11 +3221,9 @@ begin
   T('cur lit 0.10', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.10; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,1000,0.1');
   T('cur const 0.10', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(0.10); RF(a);' + #10 + 'end.', '0.1');
   T('cur decl 0.10', 'const C = 0.10; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '0.1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_101;
 begin
-{$ENDIF}
   T('cur func 0.10', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(0.10));' + #10 + 'end.', '0.1');
   T('cur minus 0.10', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(0.10); RF(a);' + #10 + 'end.', '-0.1');
   T('cur plus 0.10', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 0.10; RF(b); b := a - 0.10; RF(b);' + #10 + 'end.', '1.1,0.9');
@@ -3401,11 +3249,9 @@ begin
   T('cur const 100000000000000.0000', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(100000000000000.0000); RF(a);' + #10 + 'end.', '100000000000000');
   T('cur decl 100000000000000.0000', 'const C = 100000000000000.0000; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '100000000000000');
   T('cur func 100000000000000.0000', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(100000000000000.0000));' + #10 + 'end.', '100000000000000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_102;
 begin
-{$ENDIF}
   T('cur minus 100000000000000.0000', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(100000000000000.0000); RF(a);' + #10 + 'end.', '-100000000000000');
   T('cur plus 100000000000000.0000', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 100000000000000.0000; RF(b); b := a - 100000000000000.0000; RF(b);' + #10 + 'end.', '100000000000001,-99999999999999');
   T('cur lit 0.000150000000000000000000', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.000150000000000000000000; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,2,0.0002');
@@ -3431,11 +3277,9 @@ begin
   T('cur decl 12345.67885', 'const C = 12345.67885; var a: Currency;' + #10 + 'begin' + #10 + 'a := C; RF(a);' + #10 + 'end.', '12345.6788');
   T('cur func 12345.67885', 'function F(c: Currency): Currency; begin Result := c; end;' + #10 + 'begin' + #10 + 'RF(F(12345.67885));' + #10 + 'end.', '12345.6788');
   T('cur minus 12345.67885', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := -(12345.67885); RF(a);' + #10 + 'end.', '-12345.6788');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_103;
 begin
-{$ENDIF}
   T('cur plus 12345.67885', 'var a, b: Currency;' + #10 + 'begin' + #10 + 'a := 1; b := a + 12345.67885; RF(b); b := a - 12345.67885; RF(b);' + #10 + 'end.', '12346.6788,-12344.6788');
   T('cur lit 0e400', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0e400; RI(Trunc(a)); RI(Trunc((a - Trunc(a)) * 10000)); RF(a);' + #10 + 'end.', '0,0,0');
   T('cur const 0e400', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := Currency(0e400); RF(a);' + #10 + 'end.', '0');
@@ -3491,11 +3335,9 @@ begin
   T('cur int edge', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 922337203685477; RF(a); a := -922337203685477; RF(a);' + #10 + 'end.', '922337203685477,-922337203685477');
   T('cur real expr', 'var a: Currency;' + #10 + 'begin' + #10 + 'a := 0.00005 + 0.0001; RF(a);' + #10 + 'end.', '0.0002');
   T('cur array', 'var d: array[0..0] of Currency;' + #10 + 'begin' + #10 + 'd[0] := 0.00015; RF(d[0]);' + #10 + 'end.', '0.0002');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_105;
 begin
-{$ENDIF}
   T('cur field', 'type T = record c: Currency; end; var r: T;' + #10 + 'begin' + #10 + 'r.c := 0.00015; RF(r.c);' + #10 + 'end.', '0.0002');
   T('host Int8', 'begin' + #10 + 'RI(HInt8);' + #10 + 'end.', '-5');
   T('host IntU8', 'begin' + #10 + 'RI(HIntU8);' + #10 + 'end.', '200');
@@ -3521,11 +3363,9 @@ begin
   T('host I64Ext', 'begin' + #10 + 'RF(HI64Ext);' + #10 + 'end.', '-7');
   T('host I64Cur', 'begin' + #10 + 'RF(HI64Cur);' + #10 + 'end.', '-7');
   T('host I64S64', 'begin' + #10 + 'RI(HI64S64);' + #10 + 'end.', '-7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_106;
 begin
-{$ENDIF}
   T('host I64U64', 'begin' + #10 + 'RU(HI64U64);' + #10 + 'end.', '7');
   T('host U64Enum', 'begin' + #10 + 'RI(Ord(HU64Enum));' + #10 + 'end.', '2');
   T('host U64S32', 'begin' + #10 + 'RI(HU64S32);' + #10 + 'end.', '9');
@@ -3551,11 +3391,9 @@ begin
   T('host XDouble', 'begin' + #10 + 'RF(HXDouble);' + #10 + 'end.', '1.5');
   T('host XExt', 'begin' + #10 + 'RF(HXExt);' + #10 + 'end.', '1.5');
   T('host XCur', 'begin' + #10 + 'RF(HXCur);' + #10 + 'end.', '1.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_107;
 begin
-{$ENDIF}
   T('host ChChar', 'begin' + #10 + 'RS(HChChar);' + #10 + 'end.', 'x');
   T('host ChAnsi', 'begin' + #10 + 'RA(HChAnsi);' + #10 + 'end.', 'a:x');
   T('host ChStr', 'begin' + #10 + 'RS(HChStr);' + #10 + 'end.', 'x');
@@ -3609,11 +3447,9 @@ begin
   T('host HIntU8 <= HInt8', 'begin' + #10 + 'RB(HIntU8 <= HInt8);' + #10 + 'end.', 'F');
   T('host HIntU8 > HInt8', 'begin' + #10 + 'RB(HIntU8 > HInt8);' + #10 + 'end.', 'T');
   T('host HIntU8 >= HInt8', 'begin' + #10 + 'RB(HIntU8 >= HInt8);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_109;
 begin
-{$ENDIF}
   T('host HIntU8 = HIntU16', 'begin' + #10 + 'RB(HIntU8 = HIntU16);' + #10 + 'end.', 'F');
   T('host HIntU8 <> HIntU16', 'begin' + #10 + 'RB(HIntU8 <> HIntU16);' + #10 + 'end.', 'T');
   T('host HIntU8 < HIntU16', 'begin' + #10 + 'RB(HIntU8 < HIntU16);' + #10 + 'end.', 'T');
@@ -3639,11 +3475,9 @@ begin
   T('host HIntU8 > HInt32', 'begin' + #10 + 'RB(HIntU8 > HInt32);' + #10 + 'end.', 'T');
   T('host HIntU8 >= HInt32', 'begin' + #10 + 'RB(HIntU8 >= HInt32);' + #10 + 'end.', 'T');
   T('host HIntU8 = HInt64w', 'begin' + #10 + 'RB(HIntU8 = HInt64w);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_110;
 begin
-{$ENDIF}
   T('host HIntU8 <> HInt64w', 'begin' + #10 + 'RB(HIntU8 <> HInt64w);' + #10 + 'end.', 'T');
   T('host HIntU8 < HInt64w', 'begin' + #10 + 'RB(HIntU8 < HInt64w);' + #10 + 'end.', 'F');
   T('host HIntU8 <= HInt64w', 'begin' + #10 + 'RB(HIntU8 <= HInt64w);' + #10 + 'end.', 'F');
@@ -3669,11 +3503,9 @@ begin
   T('host HInt8 <> HIntU8', 'begin' + #10 + 'RB(HInt8 <> HIntU8);' + #10 + 'end.', 'T');
   T('host HInt8 < HIntU8', 'begin' + #10 + 'RB(HInt8 < HIntU8);' + #10 + 'end.', 'T');
   T('host HInt8 <= HIntU8', 'begin' + #10 + 'RB(HInt8 <= HIntU8);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_111;
 begin
-{$ENDIF}
   T('host HInt8 > HIntU8', 'begin' + #10 + 'RB(HInt8 > HIntU8);' + #10 + 'end.', 'F');
   T('host HInt8 >= HIntU8', 'begin' + #10 + 'RB(HInt8 >= HIntU8);' + #10 + 'end.', 'F');
   T('host HInt8 = HInt8', 'begin' + #10 + 'RB(HInt8 = HInt8);' + #10 + 'end.', 'T');
@@ -3727,11 +3559,9 @@ begin
   T('host minus expr HIntU16', 'begin' + #10 + 'RI(-HIntU16);' + #10 + 'end.', '-60000');
   T('host HIntU16 >= text', 'const C = HIntU16 >= ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('host HIntU16 <= text', 'const C = HIntU16 <= ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_113;
 begin
-{$ENDIF}
   T('host HIntU16 > text', 'const C = HIntU16 > ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('host HIntU16 < text', 'const C = HIntU16 < ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('host HIntU16 <> text', 'const C = HIntU16 <> ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -3757,11 +3587,9 @@ begin
   T('host HIntU16 = HInt16', 'begin' + #10 + 'RB(HIntU16 = HInt16);' + #10 + 'end.', 'F');
   T('host HIntU16 <> HInt16', 'begin' + #10 + 'RB(HIntU16 <> HInt16);' + #10 + 'end.', 'T');
   T('host HIntU16 < HInt16', 'begin' + #10 + 'RB(HIntU16 < HInt16);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_114;
 begin
-{$ENDIF}
   T('host HIntU16 <= HInt16', 'begin' + #10 + 'RB(HIntU16 <= HInt16);' + #10 + 'end.', 'F');
   T('host HIntU16 > HInt16', 'begin' + #10 + 'RB(HIntU16 > HInt16);' + #10 + 'end.', 'T');
   T('host HIntU16 >= HInt16', 'begin' + #10 + 'RB(HIntU16 >= HInt16);' + #10 + 'end.', 'T');
@@ -3787,11 +3615,9 @@ begin
   T('host HIntU16 <> HIntU64w', 'begin' + #10 + 'RB(HIntU16 <> HIntU64w);' + #10 + 'end.', 'T');
   T('host HIntU16 < HIntU64w', 'begin' + #10 + 'RB(HIntU16 < HIntU64w);' + #10 + 'end.', 'T');
   T('host HIntU16 <= HIntU64w', 'begin' + #10 + 'RB(HIntU16 <= HIntU64w);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_115;
 begin
-{$ENDIF}
   T('host HIntU16 > HIntU64w', 'begin' + #10 + 'RB(HIntU16 > HIntU64w);' + #10 + 'end.', 'F');
   T('host HIntU16 >= HIntU64w', 'begin' + #10 + 'RB(HIntU16 >= HIntU64w);' + #10 + 'end.', 'F');
   T('host not HInt16', 'const C = not HInt16;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '29999');
@@ -3845,11 +3671,9 @@ begin
   T('host HInt16 >= HInt32', 'begin' + #10 + 'RB(HInt16 >= HInt32);' + #10 + 'end.', 'T');
   T('host HInt16 = HInt64w', 'begin' + #10 + 'RB(HInt16 = HInt64w);' + #10 + 'end.', 'F');
   T('host HInt16 <> HInt64w', 'begin' + #10 + 'RB(HInt16 <> HInt64w);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_117;
 begin
-{$ENDIF}
   T('host HInt16 < HInt64w', 'begin' + #10 + 'RB(HInt16 < HInt64w);' + #10 + 'end.', 'F');
   T('host HInt16 <= HInt64w', 'begin' + #10 + 'RB(HInt16 <= HInt64w);' + #10 + 'end.', 'F');
   T('host HInt16 > HInt64w', 'begin' + #10 + 'RB(HInt16 > HInt64w);' + #10 + 'end.', 'T');
@@ -3875,11 +3699,9 @@ begin
   T('host HIntU32 < HIntU8', 'begin' + #10 + 'RB(HIntU32 < HIntU8);' + #10 + 'end.', 'F');
   T('host HIntU32 <= HIntU8', 'begin' + #10 + 'RB(HIntU32 <= HIntU8);' + #10 + 'end.', 'F');
   T('host HIntU32 > HIntU8', 'begin' + #10 + 'RB(HIntU32 > HIntU8);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_118;
 begin
-{$ENDIF}
   T('host HIntU32 >= HIntU8', 'begin' + #10 + 'RB(HIntU32 >= HIntU8);' + #10 + 'end.', 'T');
   T('host HIntU32 = HInt8', 'begin' + #10 + 'RB(HIntU32 = HInt8);' + #10 + 'end.', 'F');
   T('host HIntU32 <> HInt8', 'begin' + #10 + 'RB(HIntU32 <> HInt8);' + #10 + 'end.', 'T');
@@ -3905,11 +3727,9 @@ begin
   T('host HIntU32 <= HIntU32', 'begin' + #10 + 'RB(HIntU32 <= HIntU32);' + #10 + 'end.', 'T');
   T('host HIntU32 > HIntU32', 'begin' + #10 + 'RB(HIntU32 > HIntU32);' + #10 + 'end.', 'F');
   T('host HIntU32 >= HIntU32', 'begin' + #10 + 'RB(HIntU32 >= HIntU32);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_119;
 begin
-{$ENDIF}
   T('host HIntU32 = HInt32', 'begin' + #10 + 'RB(HIntU32 = HInt32);' + #10 + 'end.', 'F');
   T('host HIntU32 <> HInt32', 'begin' + #10 + 'RB(HIntU32 <> HInt32);' + #10 + 'end.', 'T');
   T('host HIntU32 < HInt32', 'begin' + #10 + 'RB(HIntU32 < HInt32);' + #10 + 'end.', 'F');
@@ -3963,11 +3783,9 @@ begin
   T('host HInt32 <> HInt16', 'begin' + #10 + 'RB(HInt32 <> HInt16);' + #10 + 'end.', 'T');
   T('host HInt32 < HInt16', 'begin' + #10 + 'RB(HInt32 < HInt16);' + #10 + 'end.', 'T');
   T('host HInt32 <= HInt16', 'begin' + #10 + 'RB(HInt32 <= HInt16);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_121;
 begin
-{$ENDIF}
   T('host HInt32 > HInt16', 'begin' + #10 + 'RB(HInt32 > HInt16);' + #10 + 'end.', 'F');
   T('host HInt32 >= HInt16', 'begin' + #10 + 'RB(HInt32 >= HInt16);' + #10 + 'end.', 'F');
   T('host HInt32 = HIntU32', 'begin' + #10 + 'RB(HInt32 = HIntU32);' + #10 + 'end.', 'F');
@@ -3993,11 +3811,9 @@ begin
   T('host HInt32 < HIntU64w', 'begin' + #10 + 'RB(HInt32 < HIntU64w);' + #10 + 'end.', 'T');
   T('host HInt32 <= HIntU64w', 'begin' + #10 + 'RB(HInt32 <= HIntU64w);' + #10 + 'end.', 'T');
   T('host HInt32 > HIntU64w', 'begin' + #10 + 'RB(HInt32 > HIntU64w);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_122;
 begin
-{$ENDIF}
   T('host HInt32 >= HIntU64w', 'begin' + #10 + 'RB(HInt32 >= HIntU64w);' + #10 + 'end.', 'F');
   T('host not HInt64w', 'const C = not HInt64w;' + #10 + 'begin' + #10 + 'RI(C);' + #10 + 'end.', '4999999999');
   T('host not expr HInt64w', 'begin' + #10 + 'RI(not HInt64w);' + #10 + 'end.', '4999999999');
@@ -4023,11 +3839,9 @@ begin
   T('host HInt64w >= HInt8', 'begin' + #10 + 'RB(HInt64w >= HInt8);' + #10 + 'end.', 'F');
   T('host HInt64w = HIntU16', 'begin' + #10 + 'RB(HInt64w = HIntU16);' + #10 + 'end.', 'F');
   T('host HInt64w <> HIntU16', 'begin' + #10 + 'RB(HInt64w <> HIntU16);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_123;
 begin
-{$ENDIF}
   T('host HInt64w < HIntU16', 'begin' + #10 + 'RB(HInt64w < HIntU16);' + #10 + 'end.', 'T');
   T('host HInt64w <= HIntU16', 'begin' + #10 + 'RB(HInt64w <= HIntU16);' + #10 + 'end.', 'T');
   T('host HInt64w > HIntU16', 'begin' + #10 + 'RB(HInt64w > HIntU16);' + #10 + 'end.', 'F');
@@ -4089,11 +3903,9 @@ begin
   T('host HIntU64w > HIntU8', 'begin' + #10 + 'RB(HIntU64w > HIntU8);' + #10 + 'end.', 'T');
   T('host HIntU64w >= HIntU8', 'begin' + #10 + 'RB(HIntU64w >= HIntU8);' + #10 + 'end.', 'T');
   T('host HIntU64w = HInt8', 'begin' + #10 + 'RB(HIntU64w = HInt8);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_125;
 begin
-{$ENDIF}
   T('host HIntU64w <> HInt8', 'begin' + #10 + 'RB(HIntU64w <> HInt8);' + #10 + 'end.', 'T');
   T('host HIntU64w < HInt8', 'begin' + #10 + 'RB(HIntU64w < HInt8);' + #10 + 'end.', 'F');
   T('host HIntU64w <= HInt8', 'begin' + #10 + 'RB(HIntU64w <= HInt8);' + #10 + 'end.', 'F');
@@ -4119,11 +3931,9 @@ begin
   T('host HIntU64w >= HIntU32', 'begin' + #10 + 'RB(HIntU64w >= HIntU32);' + #10 + 'end.', 'T');
   T('host HIntU64w = HInt32', 'begin' + #10 + 'RB(HIntU64w = HInt32);' + #10 + 'end.', 'F');
   T('host HIntU64w <> HInt32', 'begin' + #10 + 'RB(HIntU64w <> HInt32);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_126;
 begin
-{$ENDIF}
   T('host HIntU64w < HInt32', 'begin' + #10 + 'RB(HIntU64w < HInt32);' + #10 + 'end.', 'F');
   T('host HIntU64w <= HInt32', 'begin' + #10 + 'RB(HIntU64w <= HInt32);' + #10 + 'end.', 'F');
   T('host HIntU64w > HInt32', 'begin' + #10 + 'RB(HIntU64w > HInt32);' + #10 + 'end.', 'T');
@@ -4149,11 +3959,9 @@ begin
   T('host decl HXSingle - 1', 'const C = HXSingle - 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.5');
   T('host HXSingle * 1', 'begin' + #10 + 'RF(HXSingle * 1);' + #10 + 'end.', '1.5');
   T('host decl HXSingle * 1', 'const C = HXSingle * 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '1.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_127;
 begin
-{$ENDIF}
   T('host HXSingle = 1', 'begin' + #10 + 'RB(HXSingle = 1);' + #10 + 'end.', 'F');
   T('host decl HXSingle = 1', 'const C = HXSingle = 1;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('host 1 = HXSingle', 'begin' + #10 + 'RB(1 = HXSingle);' + #10 + 'end.', 'F');
@@ -4207,11 +4015,9 @@ begin
   T('host not HXExt', 'const C = not HXExt;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('host HXExt + 1', 'begin' + #10 + 'RF(HXExt + 1);' + #10 + 'end.', '2.5');
   T('host decl HXExt + 1', 'const C = HXExt + 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '2.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_129;
 begin
-{$ENDIF}
   T('host HXExt - 1', 'begin' + #10 + 'RF(HXExt - 1);' + #10 + 'end.', '0.5');
   T('host decl HXExt - 1', 'const C = HXExt - 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '0.5');
   T('host HXExt * 1', 'begin' + #10 + 'RF(HXExt * 1);' + #10 + 'end.', '1.5');
@@ -4237,11 +4043,9 @@ begin
   T('host minus HXCur', 'const C = -HXCur;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '-1.5');
   T('host minus expr HXCur', 'begin' + #10 + 'RF(-HXCur);' + #10 + 'end.', '-1.5');
   T('host not HXCur', 'const C = not HXCur;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_130;
 begin
-{$ENDIF}
   T('host HXCur + 1', 'begin' + #10 + 'RF(HXCur + 1);' + #10 + 'end.', '2.5');
   T('host decl HXCur + 1', 'const C = HXCur + 1;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '2.5');
   T('host HXCur - 1', 'begin' + #10 + 'RF(HXCur - 1);' + #10 + 'end.', '0.5');
@@ -4267,11 +4071,9 @@ begin
   T('host decl HXCur >= 1', 'const C = HXCur >= 1;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('host 1 >= HXCur', 'begin' + #10 + 'RB(1 >= HXCur);' + #10 + 'end.', 'F');
   T('host cur min read', 'begin' + #10 + 'RF(HCurMin);' + #10 + 'end.', '-922337203685478');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_131;
 begin
-{$ENDIF}
   T('host cur min minus', 'begin' + #10 + 'RF(-HCurMin);' + #10 + 'end.', '#C:ecCustomError@2:12');
   T('host cur min decl minus', 'const C = -HCurMin;' + #10 + 'begin' + #10 + 'RF(C);' + #10 + 'end.', '#C:ecCustomError@1:19');
 {$IFNDEF CPUX64}
@@ -4371,11 +4173,9 @@ begin
   T('text decl HStChar <> HStAnsi', 'const C = HStChar <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar < HStAnsi', 'begin' + #10 + 'RB(HStChar < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStChar < HStAnsi', 'const C = HStChar < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_133;
 begin
-{$ENDIF}
   T('text HStChar <= HStAnsi', 'begin' + #10 + 'RB(HStChar <= HStAnsi);' + #10 + 'end.', 'T');
   T('text decl HStChar <= HStAnsi', 'const C = HStChar <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStChar > HStAnsi', 'begin' + #10 + 'RB(HStChar > HStAnsi);' + #10 + 'end.', 'F');
@@ -4401,11 +4201,9 @@ begin
   T('text HStChar = HStStr', 'begin' + #10 + 'RB(HStChar = HStStr);' + #10 + 'end.', 'F');
   T('text decl HStChar = HStStr', 'const C = HStChar = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar <> HStStr', 'begin' + #10 + 'RB(HStChar <> HStStr);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_134;
 begin
-{$ENDIF}
   T('text decl HStChar <> HStStr', 'const C = HStChar <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStChar < HStStr', 'begin' + #10 + 'RB(HStChar < HStStr);' + #10 + 'end.', 'T');
   T('text decl HStChar < HStStr', 'const C = HStChar < HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4431,11 +4229,9 @@ begin
   T('text decl HStChar >= HStAStr', 'const C = HStChar >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar + HStAStr', 'begin' + #10 + 'RS(HStChar + HStAStr);' + #10 + 'end.', 'xxy');
   T('text decl HStChar + HStAStr', 'const C = HStChar + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_135;
 begin
-{$ENDIF}
   T('text HStChar = HStWStr', 'begin' + #10 + 'RB(HStChar = HStWStr);' + #10 + 'end.', 'F');
   T('text decl HStChar = HStWStr', 'const C = HStChar = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar <> HStWStr', 'begin' + #10 + 'RB(HStChar <> HStWStr);' + #10 + 'end.', 'T');
@@ -4489,11 +4285,9 @@ begin
   T('text decl HStChar < ''x''', 'const C = HStChar < ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar <= ''x''', 'begin' + #10 + 'RB(HStChar <= ''x'');' + #10 + 'end.', 'T');
   T('text decl HStChar <= ''x''', 'const C = HStChar <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_137;
 begin
-{$ENDIF}
   T('text HStChar > ''x''', 'begin' + #10 + 'RB(HStChar > ''x'');' + #10 + 'end.', 'F');
   T('text decl HStChar > ''x''', 'const C = HStChar > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStChar >= ''x''', 'begin' + #10 + 'RB(HStChar >= ''x'');' + #10 + 'end.', 'T');
@@ -4519,11 +4313,9 @@ begin
   T('text decl HStChar / 2', 'const C = HStChar / 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('text decl HStChar div 2', 'const C = HStChar div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStChar mod 2', 'const C = HStChar mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_138;
 begin
-{$ENDIF}
   T('text decl HStChar and 2', 'const C = HStChar and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStChar or 2', 'const C = HStChar or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('text decl HStChar xor 2', 'const C = HStChar xor 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
@@ -4549,11 +4341,9 @@ begin
   T('text decl HStAnsi <> HStAnsi', 'const C = HStAnsi <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi < HStAnsi', 'begin' + #10 + 'RB(HStAnsi < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStAnsi < HStAnsi', 'const C = HStAnsi < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_139;
 begin
-{$ENDIF}
   T('text HStAnsi <= HStAnsi', 'begin' + #10 + 'RB(HStAnsi <= HStAnsi);' + #10 + 'end.', 'T');
   T('text decl HStAnsi <= HStAnsi', 'const C = HStAnsi <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAnsi > HStAnsi', 'begin' + #10 + 'RB(HStAnsi > HStAnsi);' + #10 + 'end.', 'F');
@@ -4607,11 +4397,9 @@ begin
   T('text decl HStAnsi >= HStAStr', 'const C = HStAnsi >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi + HStAStr', 'begin' + #10 + 'RS(HStAnsi + HStAStr);' + #10 + 'end.', 'xxy');
   T('text decl HStAnsi + HStAStr', 'const C = HStAnsi + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_141;
 begin
-{$ENDIF}
   T('text HStAnsi = HStWStr', 'begin' + #10 + 'RB(HStAnsi = HStWStr);' + #10 + 'end.', 'F');
   T('text decl HStAnsi = HStWStr', 'const C = HStAnsi = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi <> HStWStr', 'begin' + #10 + 'RB(HStAnsi <> HStWStr);' + #10 + 'end.', 'T');
@@ -4637,11 +4425,9 @@ begin
   T('text HStAnsi > HStUStr', 'begin' + #10 + 'RB(HStAnsi > HStUStr);' + #10 + 'end.', 'F');
   T('text decl HStAnsi > HStUStr', 'const C = HStAnsi > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi >= HStUStr', 'begin' + #10 + 'RB(HStAnsi >= HStUStr);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_142;
 begin
-{$ENDIF}
   T('text decl HStAnsi >= HStUStr', 'const C = HStAnsi >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi + HStUStr', 'begin' + #10 + 'RS(HStAnsi + HStUStr);' + #10 + 'end.', 'xxy');
   T('text decl HStAnsi + HStUStr', 'const C = HStAnsi + HStUStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xxy');
@@ -4667,11 +4453,9 @@ begin
   T('text decl HStAnsi < ''x''', 'const C = HStAnsi < ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi <= ''x''', 'begin' + #10 + 'RB(HStAnsi <= ''x'');' + #10 + 'end.', 'T');
   T('text decl HStAnsi <= ''x''', 'const C = HStAnsi <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_143;
 begin
-{$ENDIF}
   T('text HStAnsi > ''x''', 'begin' + #10 + 'RB(HStAnsi > ''x'');' + #10 + 'end.', 'F');
   T('text decl HStAnsi > ''x''', 'const C = HStAnsi > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAnsi >= ''x''', 'begin' + #10 + 'RB(HStAnsi >= ''x'');' + #10 + 'end.', 'T');
@@ -4725,11 +4509,9 @@ begin
   T('text decl HStWide <> HStAnsi', 'const C = HStWide <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide < HStAnsi', 'begin' + #10 + 'RB(HStWide < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStWide < HStAnsi', 'const C = HStWide < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_145;
 begin
-{$ENDIF}
   T('text HStWide <= HStAnsi', 'begin' + #10 + 'RB(HStWide <= HStAnsi);' + #10 + 'end.', 'T');
   T('text decl HStWide <= HStAnsi', 'const C = HStWide <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWide > HStAnsi', 'begin' + #10 + 'RB(HStWide > HStAnsi);' + #10 + 'end.', 'F');
@@ -4755,11 +4537,9 @@ begin
   T('text HStWide = HStStr', 'begin' + #10 + 'RB(HStWide = HStStr);' + #10 + 'end.', 'F');
   T('text decl HStWide = HStStr', 'const C = HStWide = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide <> HStStr', 'begin' + #10 + 'RB(HStWide <> HStStr);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_146;
 begin
-{$ENDIF}
   T('text decl HStWide <> HStStr', 'const C = HStWide <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWide < HStStr', 'begin' + #10 + 'RB(HStWide < HStStr);' + #10 + 'end.', 'T');
   T('text decl HStWide < HStStr', 'const C = HStWide < HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -4785,11 +4565,9 @@ begin
   T('text decl HStWide >= HStAStr', 'const C = HStWide >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide + HStAStr', 'begin' + #10 + 'RS(HStWide + HStAStr);' + #10 + 'end.', 'xxy');
   T('text decl HStWide + HStAStr', 'const C = HStWide + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_147;
 begin
-{$ENDIF}
   T('text HStWide = HStWStr', 'begin' + #10 + 'RB(HStWide = HStWStr);' + #10 + 'end.', 'F');
   T('text decl HStWide = HStWStr', 'const C = HStWide = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide <> HStWStr', 'begin' + #10 + 'RB(HStWide <> HStWStr);' + #10 + 'end.', 'T');
@@ -4843,11 +4621,9 @@ begin
   T('text decl HStWide < ''x''', 'const C = HStWide < ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide <= ''x''', 'begin' + #10 + 'RB(HStWide <= ''x'');' + #10 + 'end.', 'T');
   T('text decl HStWide <= ''x''', 'const C = HStWide <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_149;
 begin
-{$ENDIF}
   T('text HStWide > ''x''', 'begin' + #10 + 'RB(HStWide > ''x'');' + #10 + 'end.', 'F');
   T('text decl HStWide > ''x''', 'const C = HStWide > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWide >= ''x''', 'begin' + #10 + 'RB(HStWide >= ''x'');' + #10 + 'end.', 'T');
@@ -4873,11 +4649,9 @@ begin
   T('text decl HStWide / 2', 'const C = HStWide / 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('text decl HStWide div 2', 'const C = HStWide div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStWide mod 2', 'const C = HStWide mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_150;
 begin
-{$ENDIF}
   T('text decl HStWide and 2', 'const C = HStWide and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStWide or 2', 'const C = HStWide or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('text decl HStWide xor 2', 'const C = HStWide xor 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
@@ -4903,11 +4677,9 @@ begin
   T('text decl HStStr <> HStAnsi', 'const C = HStStr <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStStr < HStAnsi', 'begin' + #10 + 'RB(HStStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStStr < HStAnsi', 'const C = HStStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_151;
 begin
-{$ENDIF}
   T('text HStStr <= HStAnsi', 'begin' + #10 + 'RB(HStStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStStr <= HStAnsi', 'const C = HStStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStStr > HStAnsi', 'begin' + #10 + 'RB(HStStr > HStAnsi);' + #10 + 'end.', 'T');
@@ -4961,11 +4733,9 @@ begin
   T('text decl HStStr >= HStAStr', 'const C = HStStr >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStStr + HStAStr', 'begin' + #10 + 'RS(HStStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStStr + HStAStr', 'const C = HStStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_153;
 begin
-{$ENDIF}
   T('text HStStr = HStWStr', 'begin' + #10 + 'RB(HStStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStStr = HStWStr', 'const C = HStStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStStr <> HStWStr', 'begin' + #10 + 'RB(HStStr <> HStWStr);' + #10 + 'end.', 'F');
@@ -4991,11 +4761,9 @@ begin
   T('text HStStr > HStUStr', 'begin' + #10 + 'RB(HStStr > HStUStr);' + #10 + 'end.', 'F');
   T('text decl HStStr > HStUStr', 'const C = HStStr > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStStr >= HStUStr', 'begin' + #10 + 'RB(HStStr >= HStUStr);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_154;
 begin
-{$ENDIF}
   T('text decl HStStr >= HStUStr', 'const C = HStStr >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStStr + HStUStr', 'begin' + #10 + 'RS(HStStr + HStUStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStStr + HStUStr', 'const C = HStStr + HStUStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
@@ -5021,11 +4789,9 @@ begin
   T('text decl HStStr < ''x''', 'const C = HStStr < ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStStr <= ''x''', 'begin' + #10 + 'RB(HStStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStStr <= ''x''', 'const C = HStStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_155;
 begin
-{$ENDIF}
   T('text HStStr > ''x''', 'begin' + #10 + 'RB(HStStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStStr > ''x''', 'const C = HStStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStStr >= ''x''', 'begin' + #10 + 'RB(HStStr >= ''x'');' + #10 + 'end.', 'T');
@@ -5079,11 +4845,9 @@ begin
   T('text decl HStAStr <> HStAnsi', 'const C = HStAStr <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAStr < HStAnsi', 'begin' + #10 + 'RB(HStAStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStAStr < HStAnsi', 'const C = HStAStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_157;
 begin
-{$ENDIF}
   T('text HStAStr <= HStAnsi', 'begin' + #10 + 'RB(HStAStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStAStr <= HStAnsi', 'const C = HStAStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAStr > HStAnsi', 'begin' + #10 + 'RB(HStAStr > HStAnsi);' + #10 + 'end.', 'T');
@@ -5109,11 +4873,9 @@ begin
   T('text HStAStr = HStStr', 'begin' + #10 + 'RB(HStAStr = HStStr);' + #10 + 'end.', 'T');
   T('text decl HStAStr = HStStr', 'const C = HStAStr = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAStr <> HStStr', 'begin' + #10 + 'RB(HStAStr <> HStStr);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_158;
 begin
-{$ENDIF}
   T('text decl HStAStr <> HStStr', 'const C = HStAStr <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAStr < HStStr', 'begin' + #10 + 'RB(HStAStr < HStStr);' + #10 + 'end.', 'F');
   T('text decl HStAStr < HStStr', 'const C = HStAStr < HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -5139,11 +4901,9 @@ begin
   T('text decl HStAStr >= HStAStr', 'const C = HStAStr >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAStr + HStAStr', 'begin' + #10 + 'RS(HStAStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStAStr + HStAStr', 'const C = HStAStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_159;
 begin
-{$ENDIF}
   T('text HStAStr = HStWStr', 'begin' + #10 + 'RB(HStAStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStAStr = HStWStr', 'const C = HStAStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAStr <> HStWStr', 'begin' + #10 + 'RB(HStAStr <> HStWStr);' + #10 + 'end.', 'F');
@@ -5197,11 +4957,9 @@ begin
   T('text decl HStAStr < ''x''', 'const C = HStAStr < ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStAStr <= ''x''', 'begin' + #10 + 'RB(HStAStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStAStr <= ''x''', 'const C = HStAStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_161;
 begin
-{$ENDIF}
   T('text HStAStr > ''x''', 'begin' + #10 + 'RB(HStAStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStAStr > ''x''', 'const C = HStAStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStAStr >= ''x''', 'begin' + #10 + 'RB(HStAStr >= ''x'');' + #10 + 'end.', 'T');
@@ -5227,11 +4985,9 @@ begin
   T('text decl HStAStr / 2', 'const C = HStAStr / 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('text decl HStAStr div 2', 'const C = HStAStr div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStAStr mod 2', 'const C = HStAStr mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_162;
 begin
-{$ENDIF}
   T('text decl HStAStr and 2', 'const C = HStAStr and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStAStr or 2', 'const C = HStAStr or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('text decl HStAStr xor 2', 'const C = HStAStr xor 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
@@ -5257,11 +5013,9 @@ begin
   T('text decl HStWStr <> HStAnsi', 'const C = HStWStr <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWStr < HStAnsi', 'begin' + #10 + 'RB(HStWStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStWStr < HStAnsi', 'const C = HStWStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_163;
 begin
-{$ENDIF}
   T('text HStWStr <= HStAnsi', 'begin' + #10 + 'RB(HStWStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStWStr <= HStAnsi', 'const C = HStWStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWStr > HStAnsi', 'begin' + #10 + 'RB(HStWStr > HStAnsi);' + #10 + 'end.', 'T');
@@ -5315,11 +5069,9 @@ begin
   T('text decl HStWStr >= HStAStr', 'const C = HStWStr >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWStr + HStAStr', 'begin' + #10 + 'RS(HStWStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStWStr + HStAStr', 'const C = HStWStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_165;
 begin
-{$ENDIF}
   T('text HStWStr = HStWStr', 'begin' + #10 + 'RB(HStWStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStWStr = HStWStr', 'const C = HStWStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWStr <> HStWStr', 'begin' + #10 + 'RB(HStWStr <> HStWStr);' + #10 + 'end.', 'F');
@@ -5345,11 +5097,9 @@ begin
   T('text HStWStr > HStUStr', 'begin' + #10 + 'RB(HStWStr > HStUStr);' + #10 + 'end.', 'F');
   T('text decl HStWStr > HStUStr', 'const C = HStWStr > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWStr >= HStUStr', 'begin' + #10 + 'RB(HStWStr >= HStUStr);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_166;
 begin
-{$ENDIF}
   T('text decl HStWStr >= HStUStr', 'const C = HStWStr >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWStr + HStUStr', 'begin' + #10 + 'RS(HStWStr + HStUStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStWStr + HStUStr', 'const C = HStWStr + HStUStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
@@ -5375,11 +5125,9 @@ begin
   T('text decl HStWStr < ''x''', 'const C = HStWStr < ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStWStr <= ''x''', 'begin' + #10 + 'RB(HStWStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStWStr <= ''x''', 'const C = HStWStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_167;
 begin
-{$ENDIF}
   T('text HStWStr > ''x''', 'begin' + #10 + 'RB(HStWStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStWStr > ''x''', 'const C = HStWStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStWStr >= ''x''', 'begin' + #10 + 'RB(HStWStr >= ''x'');' + #10 + 'end.', 'T');
@@ -5433,11 +5181,9 @@ begin
   T('text decl HStUStr <> HStAnsi', 'const C = HStUStr <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStUStr < HStAnsi', 'begin' + #10 + 'RB(HStUStr < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStUStr < HStAnsi', 'const C = HStUStr < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_169;
 begin
-{$ENDIF}
   T('text HStUStr <= HStAnsi', 'begin' + #10 + 'RB(HStUStr <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl HStUStr <= HStAnsi', 'const C = HStUStr <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStUStr > HStAnsi', 'begin' + #10 + 'RB(HStUStr > HStAnsi);' + #10 + 'end.', 'T');
@@ -5463,11 +5209,9 @@ begin
   T('text HStUStr = HStStr', 'begin' + #10 + 'RB(HStUStr = HStStr);' + #10 + 'end.', 'T');
   T('text decl HStUStr = HStStr', 'const C = HStUStr = HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStUStr <> HStStr', 'begin' + #10 + 'RB(HStUStr <> HStStr);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_170;
 begin
-{$ENDIF}
   T('text decl HStUStr <> HStStr', 'const C = HStUStr <> HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStUStr < HStStr', 'begin' + #10 + 'RB(HStUStr < HStStr);' + #10 + 'end.', 'F');
   T('text decl HStUStr < HStStr', 'const C = HStUStr < HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
@@ -5493,11 +5237,9 @@ begin
   T('text decl HStUStr >= HStAStr', 'const C = HStUStr >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStUStr + HStAStr', 'begin' + #10 + 'RS(HStUStr + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl HStUStr + HStAStr', 'const C = HStUStr + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_171;
 begin
-{$ENDIF}
   T('text HStUStr = HStWStr', 'begin' + #10 + 'RB(HStUStr = HStWStr);' + #10 + 'end.', 'T');
   T('text decl HStUStr = HStWStr', 'const C = HStUStr = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStUStr <> HStWStr', 'begin' + #10 + 'RB(HStUStr <> HStWStr);' + #10 + 'end.', 'F');
@@ -5551,11 +5293,9 @@ begin
   T('text decl HStUStr < ''x''', 'const C = HStUStr < ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text HStUStr <= ''x''', 'begin' + #10 + 'RB(HStUStr <= ''x'');' + #10 + 'end.', 'F');
   T('text decl HStUStr <= ''x''', 'const C = HStUStr <= ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_173;
 begin
-{$ENDIF}
   T('text HStUStr > ''x''', 'begin' + #10 + 'RB(HStUStr > ''x'');' + #10 + 'end.', 'T');
   T('text decl HStUStr > ''x''', 'const C = HStUStr > ''x'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text HStUStr >= ''x''', 'begin' + #10 + 'RB(HStUStr >= ''x'');' + #10 + 'end.', 'T');
@@ -5581,11 +5321,9 @@ begin
   T('text decl HStUStr / 2', 'const C = HStUStr / 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('text decl HStUStr div 2', 'const C = HStUStr div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStUStr mod 2', 'const C = HStUStr mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_174;
 begin
-{$ENDIF}
   T('text decl HStUStr and 2', 'const C = HStUStr and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('text decl HStUStr or 2', 'const C = HStUStr or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('text decl HStUStr xor 2', 'const C = HStUStr xor 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
@@ -5611,11 +5349,9 @@ begin
   T('text decl ''xy'' <> HStAnsi', 'const C = ''xy'' <> HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''xy'' < HStAnsi', 'begin' + #10 + 'RB(''xy'' < HStAnsi);' + #10 + 'end.', 'F');
   T('text decl ''xy'' < HStAnsi', 'const C = ''xy'' < HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_175;
 begin
-{$ENDIF}
   T('text ''xy'' <= HStAnsi', 'begin' + #10 + 'RB(''xy'' <= HStAnsi);' + #10 + 'end.', 'F');
   T('text decl ''xy'' <= HStAnsi', 'const C = ''xy'' <= HStAnsi;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''xy'' > HStAnsi', 'begin' + #10 + 'RB(''xy'' > HStAnsi);' + #10 + 'end.', 'T');
@@ -5669,11 +5405,9 @@ begin
   T('text decl ''xy'' >= HStAStr', 'const C = ''xy'' >= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''xy'' + HStAStr', 'begin' + #10 + 'RS(''xy'' + HStAStr);' + #10 + 'end.', 'xyxy');
   T('text decl ''xy'' + HStAStr', 'const C = ''xy'' + HStAStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_177;
 begin
-{$ENDIF}
   T('text ''xy'' = HStWStr', 'begin' + #10 + 'RB(''xy'' = HStWStr);' + #10 + 'end.', 'T');
   T('text decl ''xy'' = HStWStr', 'const C = ''xy'' = HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''xy'' <> HStWStr', 'begin' + #10 + 'RB(''xy'' <> HStWStr);' + #10 + 'end.', 'F');
@@ -5699,11 +5433,9 @@ begin
   T('text ''xy'' > HStUStr', 'begin' + #10 + 'RB(''xy'' > HStUStr);' + #10 + 'end.', 'F');
   T('text decl ''xy'' > HStUStr', 'const C = ''xy'' > HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''xy'' >= HStUStr', 'begin' + #10 + 'RB(''xy'' >= HStUStr);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_178;
 begin
-{$ENDIF}
   T('text decl ''xy'' >= HStUStr', 'const C = ''xy'' >= HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''xy'' + HStUStr', 'begin' + #10 + 'RS(''xy'' + HStUStr);' + #10 + 'end.', 'xyxy');
   T('text decl ''xy'' + HStUStr', 'const C = ''xy'' + HStUStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xyxy');
@@ -5729,11 +5461,9 @@ begin
   T('text decl ''x'' > HStChar', 'const C = ''x'' > HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''x'' >= HStChar', 'begin' + #10 + 'RB(''x'' >= HStChar);' + #10 + 'end.', 'T');
   T('text decl ''x'' >= HStChar', 'const C = ''x'' >= HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_179;
 begin
-{$ENDIF}
   T('text ''x'' + HStChar', 'begin' + #10 + 'RS(''x'' + HStChar);' + #10 + 'end.', 'xx');
   T('text decl ''x'' + HStChar', 'const C = ''x'' + HStChar;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'xx');
   T('text ''x'' = HStAnsi', 'begin' + #10 + 'RB(''x'' = HStAnsi);' + #10 + 'end.', 'T');
@@ -5787,11 +5517,9 @@ begin
   T('text decl ''x'' <> HStAStr', 'const C = ''x'' <> HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''x'' < HStAStr', 'begin' + #10 + 'RB(''x'' < HStAStr);' + #10 + 'end.', 'T');
   T('text decl ''x'' < HStAStr', 'const C = ''x'' < HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_181;
 begin
-{$ENDIF}
   T('text ''x'' <= HStAStr', 'begin' + #10 + 'RB(''x'' <= HStAStr);' + #10 + 'end.', 'T');
   T('text decl ''x'' <= HStAStr', 'const C = ''x'' <= HStAStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''x'' > HStAStr', 'begin' + #10 + 'RB(''x'' > HStAStr);' + #10 + 'end.', 'F');
@@ -5817,11 +5545,9 @@ begin
   T('text ''x'' = HStUStr', 'begin' + #10 + 'RB(''x'' = HStUStr);' + #10 + 'end.', 'F');
   T('text decl ''x'' = HStUStr', 'const C = ''x'' = HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''x'' <> HStUStr', 'begin' + #10 + 'RB(''x'' <> HStUStr);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_182;
 begin
-{$ENDIF}
   T('text decl ''x'' <> HStUStr', 'const C = ''x'' <> HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''x'' < HStUStr', 'begin' + #10 + 'RB(''x'' < HStUStr);' + #10 + 'end.', 'T');
   T('text decl ''x'' < HStUStr', 'const C = ''x'' < HStUStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5847,11 +5573,9 @@ begin
   T('text decl ''z'' = HStChar', 'const C = ''z'' = HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''z'' <> HStChar', 'begin' + #10 + 'RB(''z'' <> HStChar);' + #10 + 'end.', 'T');
   T('text decl ''z'' <> HStChar', 'const C = ''z'' <> HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_183;
 begin
-{$ENDIF}
   T('text ''z'' < HStChar', 'begin' + #10 + 'RB(''z'' < HStChar);' + #10 + 'end.', 'F');
   T('text decl ''z'' < HStChar', 'const C = ''z'' < HStChar;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''z'' <= HStChar', 'begin' + #10 + 'RB(''z'' <= HStChar);' + #10 + 'end.', 'F');
@@ -5905,11 +5629,9 @@ begin
   T('text decl ''z'' > HStStr', 'const C = ''z'' > HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''z'' >= HStStr', 'begin' + #10 + 'RB(''z'' >= HStStr);' + #10 + 'end.', 'T');
   T('text decl ''z'' >= HStStr', 'const C = ''z'' >= HStStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_185;
 begin
-{$ENDIF}
   T('text ''z'' + HStStr', 'begin' + #10 + 'RS(''z'' + HStStr);' + #10 + 'end.', 'zxy');
   T('text decl ''z'' + HStStr', 'const C = ''z'' + HStStr;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', 'zxy');
   T('text ''z'' = HStAStr', 'begin' + #10 + 'RB(''z'' = HStAStr);' + #10 + 'end.', 'F');
@@ -5935,11 +5657,9 @@ begin
   T('text ''z'' <= HStWStr', 'begin' + #10 + 'RB(''z'' <= HStWStr);' + #10 + 'end.', 'F');
   T('text decl ''z'' <= HStWStr', 'const C = ''z'' <= HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'F');
   T('text ''z'' > HStWStr', 'begin' + #10 + 'RB(''z'' > HStWStr);' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_186;
 begin
-{$ENDIF}
   T('text decl ''z'' > HStWStr', 'const C = ''z'' > HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
   T('text ''z'' >= HStWStr', 'begin' + #10 + 'RB(''z'' >= HStWStr);' + #10 + 'end.', 'T');
   T('text decl ''z'' >= HStWStr', 'const C = ''z'' >= HStWStr;' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', 'T');
@@ -5965,11 +5685,9 @@ begin
   T('text decl ''z'' div 2', 'const C = ''z'' div 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('text decl ''z'' mod 2', 'const C = ''z'' mod 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('text decl ''z'' and 2', 'const C = ''z'' and 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_187;
 begin
-{$ENDIF}
   T('text decl ''z'' or 2', 'const C = ''z'' or 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('text decl ''z'' xor 2', 'const C = ''z'' xor 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('text decl ''z'' shl 2', 'const C = ''z'' shl 2;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
@@ -6023,11 +5741,9 @@ begin
   T('kinds decl 1.5 shl 2.5', 'const C = 1.5 shl 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 shr 2.5', 'const C = 1.5 shr 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:22');
   T('kinds decl 1.5 = 2.5', 'const C = 1.5 = 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_189;
 begin
-{$ENDIF}
   T('kinds decl 1.5 <> 2.5', 'const C = 1.5 <> 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl 1.5 < 2.5', 'const C = 1.5 < 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl 1.5 <= 2.5', 'const C = 1.5 <= 2.5;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
@@ -6053,11 +5769,9 @@ begin
   T('kinds decl 1.5 + oa', 'const C = 1.5 + oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl 1.5 - oa', 'const C = 1.5 - oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl 1.5 * oa', 'const C = 1.5 * oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_190;
 begin
-{$ENDIF}
   T('kinds decl 1.5 / oa', 'const C = 1.5 / oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
   T('kinds decl 1.5 div oa', 'const C = 1.5 div oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl 1.5 mod oa', 'const C = 1.5 mod oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
@@ -6083,11 +5797,9 @@ begin
   T('kinds decl True xor 2', 'const C = True xor 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '3');
   T('kinds decl True shl 2', 'const C = True shl 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl True shr 2', 'const C = True shr 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_191;
 begin
-{$ENDIF}
   T('kinds decl True = 2', 'const C = True = 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
   T('kinds decl True <> 2', 'const C = True <> 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl True < 2', 'const C = True < 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:19');
@@ -6141,11 +5853,9 @@ begin
   T('kinds decl True or True', 'const C = True or True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl True xor True', 'const C = True xor True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
   T('kinds decl True shl True', 'const C = True shl True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_193;
 begin
-{$ENDIF}
   T('kinds decl True shr True', 'const C = True shr True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('kinds decl True = True', 'const C = True = True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl True <> True', 'const C = True <> True;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
@@ -6171,11 +5881,9 @@ begin
   T('kinds decl True > oa', 'const C = True > oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl True >= oa', 'const C = True >= oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:21');
   T('kinds decl HIntE + 2', 'const C = HIntE + 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_194;
 begin
-{$ENDIF}
   T('kinds decl HIntE - 2', 'const C = HIntE - 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '-1');
   T('kinds decl HIntE * 2', 'const C = HIntE * 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('kinds decl HIntE / 2', 'const C = HIntE / 2;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
@@ -6201,11 +5909,9 @@ begin
   T('kinds decl HIntE and ''b''', 'const C = HIntE and ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
   T('kinds decl HIntE or ''b''', 'const C = HIntE or ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '99');
   T('kinds decl HIntE xor ''b''', 'const C = HIntE xor ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '99');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_195;
 begin
-{$ENDIF}
   T('kinds decl HIntE shl ''b''', 'const C = HIntE shl ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('kinds decl HIntE shr ''b''', 'const C = HIntE shr ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('kinds decl HIntE = ''b''', 'const C = HIntE = ''b'';' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
@@ -6259,11 +5965,9 @@ begin
   T('kinds decl HIntE mod oa', 'const C = HIntE mod oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('kinds decl HIntE and oa', 'const C = HIntE and oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '0');
   T('kinds decl HIntE or oa', 'const C = HIntE or oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_197;
 begin
-{$ENDIF}
   T('kinds decl HIntE xor oa', 'const C = HIntE xor oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '1');
   T('kinds decl HIntE shl oa', 'const C = HIntE shl oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
   T('kinds decl HIntE shr oa', 'const C = HIntE shr oa;' + #10 + 'begin' + #10 + 'RI(Ord(C));' + #10 + 'end.', '#C:ecTypeMismatch@1:23');
@@ -6289,11 +5993,9 @@ begin
   T('int decl 7 - #$20AC', 'const C = 7 - #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 7 * #$20AC', 'const C = 7 * #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 7 div #$20AC', 'const C = 7 div #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_198;
 begin
-{$ENDIF}
   T('int decl 7 and #$20AC', 'const C = 7 and #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 7 < #$20AC', 'const C = 7 < #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 7 + True', 'const C = 7 + True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6319,11 +6021,9 @@ begin
   T('int decl 4000000000 * ''ab''', 'const C = 4000000000 * ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:28');
   T('int decl 4000000000 div ''ab''', 'const C = 4000000000 div ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecDivideByZero@1:30');
   T('int decl 4000000000 and ''ab''', 'const C = 4000000000 and ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:30');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_199;
 begin
-{$ENDIF}
   T('int decl 4000000000 < ''ab''', 'const C = 4000000000 < ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:28');
   T('int decl 4000000000 + #$20AC', 'const C = 4000000000 + #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl 4000000000 - #$20AC', 'const C = 4000000000 - #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6383,11 +6083,9 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_201;
 begin
-{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -6563,11 +6261,9 @@ begin
 {$ENDIF}
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_202;
 begin
-{$ENDIF}
 {$IFNDEF VER150}
 {$IFNDEF VER200}
 {$IFNDEF VER200}
@@ -6617,11 +6313,9 @@ begin
   T('int decl HIntU8 + True', 'const C = HIntU8 + True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HIntU8 - True', 'const C = HIntU8 - True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HIntU8 * True', 'const C = HIntU8 * True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_203;
 begin
-{$ENDIF}
   T('int decl HIntU8 div True', 'const C = HIntU8 div True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HIntU8 and True', 'const C = HIntU8 and True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HIntU8 < True', 'const C = HIntU8 < True;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6675,11 +6369,9 @@ begin
   T('int decl HIntU16 * ''ab''', 'const C = HIntU16 * ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:25');
   T('int decl HIntU16 div ''ab''', 'const C = HIntU16 div ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecDivideByZero@1:27');
   T('int decl HIntU16 and ''ab''', 'const C = HIntU16 and ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:27');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_205;
 begin
-{$ENDIF}
   T('int decl HIntU16 < ''ab''', 'const C = HIntU16 < ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:25');
   T('int decl HIntU16 + #$20AC', 'const C = HIntU16 + #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HIntU16 - #$20AC', 'const C = HIntU16 - #$20AC;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
@@ -6705,11 +6397,9 @@ begin
   T('int decl HInt16 div ''a''', 'const C = HInt16 div ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HInt16 and ''a''', 'const C = HInt16 and ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HInt16 < ''a''', 'const C = HInt16 < ''a'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_206;
 begin
-{$ENDIF}
   T('int decl HInt16 + ''ab''', 'const C = HInt16 + ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('int decl HInt16 - ''ab''', 'const C = HInt16 - ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
   T('int decl HInt16 * ''ab''', 'const C = HInt16 * ''ab'';' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:24');
@@ -6735,11 +6425,9 @@ begin
   T('int decl HInt16 and oa', 'const C = HInt16 and oa;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('int decl HInt16 < oa', 'const C = HInt16 < oa;' + #10 + 'begin' + #10 + 'RS(C);' + #10 + 'end.', '#C:ecTypeMismatch@3:6');
   T('host set plus', 'begin' + #10 + 'RB(oa in (HSet + HSetB)); RB(ob in (HSet + HSetB)); RB(oc in (HSet + HSetB));' + #10 + 'end.', 'T,T,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_ops_const_207;
 begin
-{$ENDIF}
   T('host set minus', 'begin' + #10 + 'RB(oa in (HSet - HSetB)); RB(oc in (HSet - HSetB));' + #10 + 'end.', 'T,T');
   T('host set times', 'begin' + #10 + 'RB(oa in (HSet * HSetB)); RB(oc in (HSet * HSetB));' + #10 + 'end.', 'F,F');
   T('host set = set', 'begin' + #10 + 'RB(HSet = HSet); RB(HSet = HSetB); RB(HSet <> HSet); RB(HSet <> HSetB);' + #10 + 'end.', 'T,F,F,T');
@@ -6797,212 +6485,212 @@ end;
 procedure GenSec_ops_const;
 begin
   GenSec_ops_const_0;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_3;{$ENDIF}
+  GenSec_ops_const_1;
+  GenSec_ops_const_2;
+  GenSec_ops_const_3;
   GenSec_ops_const_4;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_7;{$ENDIF}
+  GenSec_ops_const_5;
+  GenSec_ops_const_6;
+  GenSec_ops_const_7;
   GenSec_ops_const_8;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_11;{$ENDIF}
+  GenSec_ops_const_9;
+  GenSec_ops_const_10;
+  GenSec_ops_const_11;
   GenSec_ops_const_12;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_15;{$ENDIF}
+  GenSec_ops_const_13;
+  GenSec_ops_const_14;
+  GenSec_ops_const_15;
   GenSec_ops_const_16;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_19;{$ENDIF}
+  GenSec_ops_const_17;
+  GenSec_ops_const_18;
+  GenSec_ops_const_19;
   GenSec_ops_const_20;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_23;{$ENDIF}
+  GenSec_ops_const_21;
+  GenSec_ops_const_22;
+  GenSec_ops_const_23;
   GenSec_ops_const_24;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_27;{$ENDIF}
+  GenSec_ops_const_25;
+  GenSec_ops_const_26;
+  GenSec_ops_const_27;
   GenSec_ops_const_28;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_31;{$ENDIF}
+  GenSec_ops_const_29;
+  GenSec_ops_const_30;
+  GenSec_ops_const_31;
   GenSec_ops_const_32;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_33;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_34;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_35;{$ENDIF}
+  GenSec_ops_const_33;
+  GenSec_ops_const_34;
+  GenSec_ops_const_35;
   GenSec_ops_const_36;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_37;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_38;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_39;{$ENDIF}
+  GenSec_ops_const_37;
+  GenSec_ops_const_38;
+  GenSec_ops_const_39;
   GenSec_ops_const_40;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_41;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_42;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_43;{$ENDIF}
+  GenSec_ops_const_41;
+  GenSec_ops_const_42;
+  GenSec_ops_const_43;
   GenSec_ops_const_44;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_45;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_46;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_47;{$ENDIF}
+  GenSec_ops_const_45;
+  GenSec_ops_const_46;
+  GenSec_ops_const_47;
   GenSec_ops_const_48;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_49;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_50;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_51;{$ENDIF}
+  GenSec_ops_const_49;
+  GenSec_ops_const_50;
+  GenSec_ops_const_51;
   GenSec_ops_const_52;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_53;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_54;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_55;{$ENDIF}
+  GenSec_ops_const_53;
+  GenSec_ops_const_54;
+  GenSec_ops_const_55;
   GenSec_ops_const_56;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_57;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_58;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_59;{$ENDIF}
+  GenSec_ops_const_57;
+  GenSec_ops_const_58;
+  GenSec_ops_const_59;
   GenSec_ops_const_60;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_61;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_62;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_63;{$ENDIF}
+  GenSec_ops_const_61;
+  GenSec_ops_const_62;
+  GenSec_ops_const_63;
   GenSec_ops_const_64;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_65;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_66;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_67;{$ENDIF}
+  GenSec_ops_const_65;
+  GenSec_ops_const_66;
+  GenSec_ops_const_67;
   GenSec_ops_const_68;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_69;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_70;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_71;{$ENDIF}
+  GenSec_ops_const_69;
+  GenSec_ops_const_70;
+  GenSec_ops_const_71;
   GenSec_ops_const_72;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_73;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_74;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_75;{$ENDIF}
+  GenSec_ops_const_73;
+  GenSec_ops_const_74;
+  GenSec_ops_const_75;
   GenSec_ops_const_76;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_77;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_78;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_79;{$ENDIF}
+  GenSec_ops_const_77;
+  GenSec_ops_const_78;
+  GenSec_ops_const_79;
   GenSec_ops_const_80;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_81;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_82;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_83;{$ENDIF}
+  GenSec_ops_const_81;
+  GenSec_ops_const_82;
+  GenSec_ops_const_83;
   GenSec_ops_const_84;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_85;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_86;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_87;{$ENDIF}
+  GenSec_ops_const_85;
+  GenSec_ops_const_86;
+  GenSec_ops_const_87;
   GenSec_ops_const_88;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_89;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_90;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_91;{$ENDIF}
+  GenSec_ops_const_89;
+  GenSec_ops_const_90;
+  GenSec_ops_const_91;
   GenSec_ops_const_92;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_93;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_94;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_95;{$ENDIF}
+  GenSec_ops_const_93;
+  GenSec_ops_const_94;
+  GenSec_ops_const_95;
   GenSec_ops_const_96;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_97;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_98;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_99;{$ENDIF}
+  GenSec_ops_const_97;
+  GenSec_ops_const_98;
+  GenSec_ops_const_99;
   GenSec_ops_const_100;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_101;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_102;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_103;{$ENDIF}
+  GenSec_ops_const_101;
+  GenSec_ops_const_102;
+  GenSec_ops_const_103;
   GenSec_ops_const_104;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_105;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_106;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_107;{$ENDIF}
+  GenSec_ops_const_105;
+  GenSec_ops_const_106;
+  GenSec_ops_const_107;
   GenSec_ops_const_108;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_109;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_110;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_111;{$ENDIF}
+  GenSec_ops_const_109;
+  GenSec_ops_const_110;
+  GenSec_ops_const_111;
   GenSec_ops_const_112;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_113;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_114;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_115;{$ENDIF}
+  GenSec_ops_const_113;
+  GenSec_ops_const_114;
+  GenSec_ops_const_115;
   GenSec_ops_const_116;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_117;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_118;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_119;{$ENDIF}
+  GenSec_ops_const_117;
+  GenSec_ops_const_118;
+  GenSec_ops_const_119;
   GenSec_ops_const_120;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_121;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_122;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_123;{$ENDIF}
+  GenSec_ops_const_121;
+  GenSec_ops_const_122;
+  GenSec_ops_const_123;
   GenSec_ops_const_124;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_125;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_126;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_127;{$ENDIF}
+  GenSec_ops_const_125;
+  GenSec_ops_const_126;
+  GenSec_ops_const_127;
   GenSec_ops_const_128;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_129;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_130;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_131;{$ENDIF}
+  GenSec_ops_const_129;
+  GenSec_ops_const_130;
+  GenSec_ops_const_131;
   GenSec_ops_const_132;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_133;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_134;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_135;{$ENDIF}
+  GenSec_ops_const_133;
+  GenSec_ops_const_134;
+  GenSec_ops_const_135;
   GenSec_ops_const_136;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_137;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_138;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_139;{$ENDIF}
+  GenSec_ops_const_137;
+  GenSec_ops_const_138;
+  GenSec_ops_const_139;
   GenSec_ops_const_140;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_141;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_142;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_143;{$ENDIF}
+  GenSec_ops_const_141;
+  GenSec_ops_const_142;
+  GenSec_ops_const_143;
   GenSec_ops_const_144;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_145;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_146;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_147;{$ENDIF}
+  GenSec_ops_const_145;
+  GenSec_ops_const_146;
+  GenSec_ops_const_147;
   GenSec_ops_const_148;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_149;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_150;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_151;{$ENDIF}
+  GenSec_ops_const_149;
+  GenSec_ops_const_150;
+  GenSec_ops_const_151;
   GenSec_ops_const_152;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_153;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_154;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_155;{$ENDIF}
+  GenSec_ops_const_153;
+  GenSec_ops_const_154;
+  GenSec_ops_const_155;
   GenSec_ops_const_156;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_157;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_158;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_159;{$ENDIF}
+  GenSec_ops_const_157;
+  GenSec_ops_const_158;
+  GenSec_ops_const_159;
   GenSec_ops_const_160;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_161;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_162;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_163;{$ENDIF}
+  GenSec_ops_const_161;
+  GenSec_ops_const_162;
+  GenSec_ops_const_163;
   GenSec_ops_const_164;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_165;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_166;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_167;{$ENDIF}
+  GenSec_ops_const_165;
+  GenSec_ops_const_166;
+  GenSec_ops_const_167;
   GenSec_ops_const_168;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_169;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_170;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_171;{$ENDIF}
+  GenSec_ops_const_169;
+  GenSec_ops_const_170;
+  GenSec_ops_const_171;
   GenSec_ops_const_172;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_173;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_174;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_175;{$ENDIF}
+  GenSec_ops_const_173;
+  GenSec_ops_const_174;
+  GenSec_ops_const_175;
   GenSec_ops_const_176;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_177;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_178;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_179;{$ENDIF}
+  GenSec_ops_const_177;
+  GenSec_ops_const_178;
+  GenSec_ops_const_179;
   GenSec_ops_const_180;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_181;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_182;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_183;{$ENDIF}
+  GenSec_ops_const_181;
+  GenSec_ops_const_182;
+  GenSec_ops_const_183;
   GenSec_ops_const_184;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_185;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_186;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_187;{$ENDIF}
+  GenSec_ops_const_185;
+  GenSec_ops_const_186;
+  GenSec_ops_const_187;
   GenSec_ops_const_188;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_189;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_190;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_191;{$ENDIF}
+  GenSec_ops_const_189;
+  GenSec_ops_const_190;
+  GenSec_ops_const_191;
   GenSec_ops_const_192;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_193;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_194;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_195;{$ENDIF}
+  GenSec_ops_const_193;
+  GenSec_ops_const_194;
+  GenSec_ops_const_195;
   GenSec_ops_const_196;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_197;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_198;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_199;{$ENDIF}
+  GenSec_ops_const_197;
+  GenSec_ops_const_198;
+  GenSec_ops_const_199;
   GenSec_ops_const_200;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_201;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_202;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_203;{$ENDIF}
+  GenSec_ops_const_201;
+  GenSec_ops_const_202;
+  GenSec_ops_const_203;
   GenSec_ops_const_204;
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_205;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_206;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_ops_const_207;{$ENDIF}
+  GenSec_ops_const_205;
+  GenSec_ops_const_206;
+  GenSec_ops_const_207;
   GenSec_ops_const_208;
 end;

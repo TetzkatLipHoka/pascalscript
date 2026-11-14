@@ -135,11 +135,9 @@ begin
     'd := CreateOleObject(''Scripting.Dictionary'');' + #10 + 'x := 1.5; d.Add(''a'', x); x := d.Item(''a''); RF(x); d.Add(''l'', 2.5); x := d.Item(''l''); RF(x);' + #10 + 'end.', '1.5,2.5');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_comobj_1;
 begin
-{$ENDIF}
 {$IFDEF MSWINDOWS}
 {$IFNDEF FPC}
   T('direct Single', 'var d, d2, v: Variant; s: string; w: WideString; x: Double; cu: Currency; b: Boolean; dt: TDateTime; k: Int64; n: Integer; by: Byte; wd: Word; si: Single;' + #10 + 'begin' + #10 +
@@ -276,11 +274,9 @@ begin
   T('IsEqualGUID', 'var g, h: TGUID;' + #10 + 'begin' + #10 + 'g := StringToGUID(''{01234567-89AB-CDEF-0123-456789ABCDEF}''); h := g; RB(IsEqualGUID(g, h)); h.D1 := 1; RB(IsEqualGUID(g, h));' + #10 + 'end.', 'T,F');
 {$ENDIF}
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_comobj_2;
 begin
-{$ENDIF}
 {$IFDEF MSWINDOWS}
 {$IFNDEF FPC}
 {$IFNDEF LIBG_50c38b25}
@@ -307,6 +303,6 @@ end;
 procedure GenSec_libs_comobj;
 begin
   GenSec_libs_comobj_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_comobj_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_comobj_2;{$ENDIF}
+  GenSec_libs_comobj_1;
+  GenSec_libs_comobj_2;
 end;

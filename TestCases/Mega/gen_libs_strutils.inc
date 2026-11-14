@@ -48,11 +48,9 @@ begin
     'p0 := ''World''; SetLength(p1, 1); p1[0] := ''X'';' + #10 + 'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''lo''; SetLength(p1, 2); p1[0] := ''a''; p1[1] := ''b'';' + #10 + 'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; SetLength(p1, 0);' + #10 +
     'try res := AnsiIndexText(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '-1,-1,2,-1,-1,-1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_1;
 begin
-{$ENDIF}
   T('f.AnsiContainsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 +
     'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := ''''; p1 := ''World'';' + #10 + 'try res := AnsiContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''World''; p1 := ''lo'';' + #10 +
@@ -102,11 +100,9 @@ begin
     #10 + 'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := '''';' + #10 + 'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''World'';' + #10 +
     'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo'';' + #10 + 'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc'';' + #10 +
     'try res := ReverseString(p0); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'dlroW olleH,olleh,,dlroW,ol,cXbXa');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_2;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.StuffString', 'var p0: string; p1: Cardinal; p2: Cardinal; p3: string; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 1; p3 := ''hello'';' + #10 +
     'try res := StuffString(p0, p1, p2, p3); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0; p3 := '''';' + #10 +
@@ -167,11 +163,9 @@ begin
     'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'p0 := ''lo''; p1 := 3; p2 := 5;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 +
     'p0 := ''aXbXc''; p1 := 1; p2 := 2;' + #10 + 'try res := MidBStr(p0, p1, p2); RA(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'a:He,a:,a:,a:,a:,a:aX');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_3;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
   T('f.Soundex', 'var p0: string; p1: TSoundexLength; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 4;' + #10 + 'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''hello''; p1 := 1;' + #10 + 'try res := Soundex(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := 8;' + #10 +
@@ -301,11 +295,9 @@ begin
     'p0 := ''aXbXc''; p1 := ''Hello World'';' + #10 + 'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''Hello World''; p1 := ''Hello World'';' + #10 +
     'try res := ContainsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,F,F,T');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_5;
 begin
-{$ENDIF}
 {$IF defined(FPC) or ((CompilerVersion >= 20))}
   T('f.StartsStr', 'var p0: string; p1: string; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := ''hello'';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' +
     #10 + 'p0 := ''hello''; p1 := '''';' + #10 + 'try res := StartsStr(p0, p1); RB(res); except RN(''exc''); end;' + #10 + 'p0 := ''''; p1 := ''World'';' + #10 +
@@ -369,11 +361,9 @@ begin
     'p0 := ''lo''; p1 := 5;' + #10 + 'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''aXbXc''; p1 := 2;' + #10 +
     'try res := AnsiRightStr(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'ld,,,World,lo,Xc');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_6;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   T('f.AnsiMidStr', 'var p0: string; p1: Integer; p2: Integer; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''Hello World''; p1 := 1; p2 := 2;' + #10 +
     'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''hello''; p1 := 0; p2 := 0;' + #10 + 'try res := AnsiMidStr(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 +
@@ -428,11 +418,9 @@ begin
     'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''9223372036854775807'';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''18446744073709551615'';' + #10 + 'try res := LiteralToInt(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '123,31,31,exc,-5,exc,exc,exc,exc,exc');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_7;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 37)))}
   T('f.LiteralToIntDef', 'var p0: string; p1: Integer; res: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''123''; p1 := -1;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := ''$1F''; p1 := 0;' + #10 + 'try res := LiteralToIntDef(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := ''0x1F''; p1 := 7;' + #10 +
@@ -563,11 +551,9 @@ begin
 {$IFDEF UNICODE}
   T('lit.IndexStr', 'begin' + #10 + 'RI(IndexStr(''b'', [''a'', ''B'', ''b''])); RI(IndexStr(''x'', [''a'']));' + #10 + 'end.', '2,-1');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_strutils_9;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('lit.IndexText', 'begin' + #10 + 'RI(IndexText(''b'', [''a'', ''B'', ''b''])); RI(IndexText(''x'', [''a'']));' + #10 + 'end.', '1,-1');
 {$ENDIF}
@@ -575,13 +561,13 @@ end;
 procedure GenSec_libs_strutils;
 begin
   GenSec_libs_strutils_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_3;{$ENDIF}
+  GenSec_libs_strutils_1;
+  GenSec_libs_strutils_2;
+  GenSec_libs_strutils_3;
   GenSec_libs_strutils_4;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_7;{$ENDIF}
+  GenSec_libs_strutils_5;
+  GenSec_libs_strutils_6;
+  GenSec_libs_strutils_7;
   GenSec_libs_strutils_8;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_strutils_9;{$ENDIF}
+  GenSec_libs_strutils_9;
 end;

@@ -46,11 +46,9 @@ begin
     #10 + 'p0 := 1; p1 := 1; p2 := 1;' + #10 + 'try res := IsValidDateWeek(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 9999; p1 := 54; p2 := 8;' + #10 +
     'try res := IsValidDateWeek(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0;' + #10 + 'try res := IsValidDateWeek(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 +
     'p0 := 10000; p1 := 9; p2 := 4;' + #10 + 'try res := IsValidDateWeek(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,T,T,F,F,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_1;
 begin
-{$ENDIF}
   T('f.IsValidDateMonthWeek', 'var p0: Word; p1: Word; p2: Word; p3: Word; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2024; p1 := 2; p2 := 2; p3 := 4;' + #10 +
     'try res := IsValidDateMonthWeek(p0, p1, p2, p3); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2023; p1 := 12; p2 := 5; p3 := 7;' + #10 +
     'try res := IsValidDateMonthWeek(p0, p1, p2, p3); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1; p2 := 1; p3 := 1;' + #10 +
@@ -99,11 +97,9 @@ begin
     'try res := MonthOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := MonthOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := MonthOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := MonthOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := MonthOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := MonthOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2,12,1,12,12,12,12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_2;
 begin
-{$ENDIF}
   T('f.WeekOf', 'var p0: TDateTime; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := WeekOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := WeekOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := WeekOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := WeekOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := WeekOf(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
@@ -147,11 +143,9 @@ begin
     'try res := EndOfAYear(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 + 'try res := EndOfAYear(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 10000;' + #10 +
     'try res := EndOfAYear(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45657.9999999884,45291.9999999884,-693229.999999988,2958465.99999999,exc,exc');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_3;
 begin
-{$ENDIF}
   T('f.StartOfTheMonth', 'var p0: TDateTime; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := StartOfTheMonth(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := StartOfTheMonth(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := StartOfTheMonth(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := StartOfTheMonth(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := StartOfTheMonth(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
@@ -262,11 +256,9 @@ begin
     'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := DayOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '60,364,1,363,366,364,365');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_5;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_1c984234}
   T('f.HourOfTheYear', 'var p0: TDateTime; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := HourOfTheYear(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -317,11 +309,9 @@ begin
     'try res := HourOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := HourOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := HourOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := HourOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := HourOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := HourOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '84,120,138,108,42,126,108');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_6;
 begin
-{$ENDIF}
   T('f.MinuteOfTheWeek', 'var p0: TDateTime; res: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := MinuteOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := MinuteOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := MinuteOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
     'try res := MinuteOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := MinuteOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
@@ -365,11 +355,9 @@ begin
     'try res := WithinPastYears(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5; p2 := 1;' + #10 +
     'try res := WithinPastYears(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 45351.5; p1 := 45351.5; p2 := 1;' + #10 +
     'try res := WithinPastYears(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,F,F,F,T,T,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_7;
 begin
-{$ENDIF}
   T('f.WithinPastMonths', 'var p0: TDateTime; p1: TDateTime; p2: Integer; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0; p2 := 1;' + #10 +
     'try res := WithinPastMonths(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 36526.75; p2 := -1;' + #10 +
     'try res := WithinPastMonths(p0, p1, p2); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5; p2 := 0;' + #10 +
@@ -481,11 +469,9 @@ begin
     'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := MinutesBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '65306160,52598520,52599240,65747880,65746800,4260189960,4194884160,0');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_9;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_1c984234}
   T('f.SecondsBetween', 'var p0: TDateTime; p1: TDateTime; res: Int64;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := SecondsBetween(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
@@ -542,11 +528,9 @@ begin
     'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 45351.5;' + #10 + 'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 45351.5; p1 := 45351.5;' + #10 + 'try res := HourSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '1088436,876642,876678,1095822,1095780,71003166,69914736,0');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_10;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.MinuteSpan', 'var p0: TDateTime; p1: TDateTime; res: Double;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 + 'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := 36526.75;' + #10 + 'try res := MinuteSpan(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := -1.5;' + #10 +
@@ -614,11 +598,9 @@ begin
     'p0 := 2958465.5; p1 := -1;' + #10 + 'try res := IncMinute(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351.5006944444,-1.99930555555556,36526.75,68.9444444444444,6295657.75,0.250694444444444,2958465.49930556');
 {$ENDIF}
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_11;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
 {$IFNDEF LIBG_50c38b25}
   T('f.IncSecond', 'var p0: TDateTime; p1: Int64; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 1;' + #10 + 'try res := IncSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
@@ -724,11 +706,9 @@ begin
     'try res := TryEncodeDateWeek(p0, p1, p2, p3); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 10000; p1 := 9; p2 := 0; p3 := 4;' + #10 +
     'try res := TryEncodeDateWeek(p0, p1, p2, p3); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,45351,T,45291,T,-693593,F,0,F,0,F,0');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_13;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.TryEncodeDateDay', 'var p0: Word; p1: Word; p2: TDateTime; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2024; p1 := 60; p2 := 0;' + #10 +
     'try res := TryEncodeDateDay(p0, p1, p2); RB(res); RF(p2); except RN(''exc''); end;' + #10 + 'p0 := 2023; p1 := 366; p2 := 0;' + #10 +
@@ -786,11 +766,9 @@ begin
     'p0 := 45657.75; p1 := 30;' + #10 + 'try res := RecodeSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25; p1 := 59;' + #10 +
     'try res := RecodeSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5; p1 := 0;' + #10 + 'try res := RecodeSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' +
     #10 + 'end.', '45351.5003472222,0.00068287037037037,36526.75,exc,45657.7503472222,0.25068287037037,2958465.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_14;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.RecodeMilliSecond', 'var p0: TDateTime; p1: Word; res: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 500;' + #10 + 'try res := RecodeMilliSecond(p0, p1); RF(res); except RN(''exc''); end;' +
     #10 + 'p0 := 0; p1 := 999;' + #10 + 'try res := RecodeMilliSecond(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := 0;' + #10 +
@@ -841,11 +819,9 @@ begin
     'try res := TryRecodeDateTime(p0, p1, p2, p3, p4, p5, p6, p7, p8); RB(res); RF(p8); except RN(''exc''); end;' + #10 +
     'p0 := 2958465.5; p1 := 2024; p2 := 12; p3 := 31; p4 := 0; p5 := 0; p6 := 0; p7 := 0; p8 := 0;' + #10 +
     'try res := TryRecodeDateTime(p0, p1, p2, p3, p4, p5, p6, p7, p8); RB(res); RF(p8); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,45351.5211863426,T,45291.9999999884,T,-693593,F,0,F,0,F,0,T,45657');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_15;
 begin
-{$ENDIF}
   T('f.CompareDateTime', 'var p0: TDateTime; p1: TDateTime; res: TValueRelationship;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0;' + #10 +
     'try res := CompareDateTime(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 36526.75;' + #10 + 'try res := CompareDateTime(p0, p1); RI(res); except RN(''exc''); end;' + #10 +
     'p0 := 36526.75; p1 := -1.5;' + #10 + 'try res := CompareDateTime(p0, p1); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5; p1 := 45657.75;' + #10 +
@@ -934,11 +910,9 @@ begin
     'try InvalidDateDayError(p0, p1);  except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1;' + #10 + 'try InvalidDateDayError(p0, p1);  except RN(''exc''); end;' + #10 + 'p0 := 9999; p1 := 367;' + #10 +
     'try InvalidDateDayError(p0, p1);  except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0;' + #10 + 'try InvalidDateDayError(p0, p1);  except RN(''exc''); end;' + #10 + 'p0 := 10000; p1 := 60;' + #10 +
     'try InvalidDateDayError(p0, p1);  except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'exc,exc,exc,exc,exc,exc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_17;
 begin
-{$ENDIF}
   T('f.InvalidDateMonthWeekError', 'var p0: Word; p1: Word; p2: Word; p3: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2024; p1 := 2; p2 := 2; p3 := 4;' + #10 +
     'try InvalidDateMonthWeekError(p0, p1, p2, p3);  except RN(''exc''); end;' + #10 + 'p0 := 2023; p1 := 12; p2 := 5; p3 := 7;' + #10 +
     'try InvalidDateMonthWeekError(p0, p1, p2, p3);  except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1; p2 := 1; p3 := 1;' + #10 + 'try InvalidDateMonthWeekError(p0, p1, p2, p3);  except RN(''exc''); end;' +
@@ -992,11 +966,9 @@ begin
     'try res := IsAM(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 45657.75;' + #10 + 'try res := IsAM(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25;' + #10 +
     'try res := IsAM(p0); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 + 'try res := IsAM(p0); RB(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'F,T,F,F,F,T,F');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_18;
 begin
-{$ENDIF}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
   T('f.DateTimeInRange', 'var p0: TDateTime; p1: TDateTime; p2: TDateTime; p3: Boolean; res: Boolean;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0; p2 := 36526.75; p3 := True;' + #10 +
     'try res := DateTimeInRange(p0, p1, p2, p3); RB(res); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 36526.75; p2 := -1.5; p3 := False;' + #10 +
@@ -1064,11 +1036,9 @@ begin
     'p0 := 0.25;' + #10 + 'try res := MilliSecondOfTheMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 2958465.5;' + #10 +
     'try res := MilliSecondOfTheMonth(p0); RI(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2462400000,2505600000,64800000,2462400000,2656800000,2527200000,2635200000');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_19;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 32)))}
   T('f.SecondOfTheWeek', 'var p0: TDateTime; res: Cardinal;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5;' + #10 + 'try res := SecondOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 0;' + #10 +
     'try res := SecondOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75;' + #10 + 'try res := SecondOfTheWeek(p0); RI(res); except RN(''exc''); end;' + #10 + 'p0 := -1.5;' + #10 +
@@ -1195,11 +1165,9 @@ begin
     'try res := RFC822ToDate(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := [roReturnUTC];' + #10 + 'try res := RFC822ToDate(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := ''1''; p1 := [];' + #10 + 'try res := RFC822ToDate(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'exc,exc,exc,exc,exc,exc,exc,exc,exc');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_21;
 begin
-{$ENDIF}
 {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
   T('f.DateToRFC822', 'var p0: TDateTime; p1: Boolean; res: string;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := True;' + #10 + 'try res := DateToRFC822(p0, p1); RS(res); except RN(''exc''); end;' + #10 +
     'p0 := 0; p1 := False;' + #10 + 'try res := DateToRFC822(p0, p1); RS(res); except RN(''exc''); end;' + #10 + 'p0 := 36526.75; p1 := True;' + #10 +
@@ -1248,11 +1216,9 @@ begin
     'try res := TryEncodeTime(p0, p1, p2, p3, p4); RB(res); RF(p4); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0; p3 := 0; p4 := 0;' + #10 +
     'try res := TryEncodeTime(p0, p1, p2, p3, p4); RB(res); RF(p4); except RN(''exc''); end;' + #10 + 'p0 := 24; p1 := 60; p2 := 60; p3 := 1000; p4 := 0;' + #10 +
     'try res := TryEncodeTime(p0, p1, p2, p3, p4); RB(res); RF(p4); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', 'T,0.521186342592593,T,0.999999988425926,T,0,F,0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_22;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
   T('f.DecodeDate', 'var p0: TDateTime; p1: Word; p2: Word; p3: Word;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 45351.5; p1 := 0; p2 := 0; p3 := 0;' + #10 +
     'try DecodeDate(p0, p1, p2, p3); RI(p1); RI(p2); RI(p3); except RN(''exc''); end;' + #10 + 'p0 := 0; p1 := 0; p2 := 0; p3 := 0;' + #10 +
@@ -1314,11 +1280,9 @@ begin
     'try res := IncMonth(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := 0.25; p1 := 100000;' + #10 + 'try res := IncMonth(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := 2958465.5; p1 := 1;' + #10 + 'try res := IncMonth(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45380.5,-30,36526.75,364.5,76092.75,exc,exc');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_23;
 begin
-{$ENDIF}
   T('f.IncAMonth', 'var p0: Word; p1: Word; p2: Word; p3: Integer;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := 2024; p1 := 2; p2 := 29; p3 := 1;' + #10 +
     'try IncAMonth(p0, p1, p2, p3); RI(p0); RI(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 2023; p1 := 12; p2 := 31; p3 := -1;' + #10 +
     'try IncAMonth(p0, p1, p2, p3); RI(p0); RI(p1); RI(p2); except RN(''exc''); end;' + #10 + 'p0 := 1; p1 := 1; p2 := 1; p3 := 0;' + #10 +
@@ -1411,11 +1375,9 @@ begin
     #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''12:30:15'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00'';' + #10 +
     'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''1'';' + #10 + 'try res := StrToDate(p0); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351,exc,exc,exc,exc,exc,exc,exc,exc');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_25;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
 {$IFNDEF LIBG_e3d5723c}
   T('f.StrToDate(string,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
@@ -1469,11 +1431,9 @@ begin
     'try res := TryStrToDate(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0;' + #10 + 'try res := TryStrToDate(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 +
     'LibFmtOff;' + #10 + 'end.', 'T,45351,F,0,F,0,F,0,F,45351,F,0,F,0,F,0,F,0');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_26;
 begin
-{$ENDIF}
 {$IFNDEF LIBG_e3d5723c}
   T('f.TryStrToDate(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -1523,11 +1483,9 @@ begin
     'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'p0 := ''25:00''; p1 := 45351.5;' + #10 + 'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 +
     'p0 := ''1''; p1 := 0;' + #10 + 'try res := StrToTimeDef(p0, p1); RF(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '45351.5,0,36526.75,-1.5,45657.75,0.520833333333333,0.521006944444444,45351.5,0.0416666666666667');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_27;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
   T('f.StrToTimeDef(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
@@ -1642,11 +1600,9 @@ begin
     'try res := TryStrToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' + #10 + 'p0 := ''1''; p1 := 0;' + #10 + 'try res := TryStrToDateTime(p0, p1); RB(res); RF(p1); except RN(''exc''); end;' +
     #10 + 'LibFmtOff;' + #10 + 'end.', 'T,45351,F,0,F,0,F,0,T,45351.5210069444,T,0.520833333333333,T,0.521006944444444,F,0,T,0.0416666666666667');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_29;
 begin
-{$ENDIF}
   {$IFDEF LIBG_e3d5723c}K('overload: @TryStrToDateTime is the first overload, not the one TryStrToDateTime declares'); {$ENDIF} T('f.TryStrToDateTime(string,TDateTime,TFormatSettings)', 'procedure InitFS(var f: TFormatSettings);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  f.CurrencyString := ''EUR''; f.CurrencyFormat := 3; f.NegCurrFormat := 8; f.CurrencyDecimals := 3;' + #10 +
     '  f.ThousandSeparator := ''.''; f.DecimalSeparator := '','';' + #10 + '  f.DateSeparator := ''.''; f.TimeSeparator := ''-''; f.ListSeparator := '';'';' + #10 +
     '  f.ShortDateFormat := ''dd/mm/yyyy''; f.LongDateFormat := ''dddd d mmmm yyyy'';' + #10 +
@@ -1693,11 +1649,9 @@ begin
     'try res := FormatDateTime(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'p0 := ''ampm''; p1 := -1.5; InitFS(p2);' + #10 +
     'try res := FormatDateTime(p0, p1, p2); RS(res); except RN(''exc''); end;' + #10 + 'LibFmtOff;' + #10 + 'end.', '2024-02-29 12-00-00.000,30.12.1899,01.01.2000 18-00-00,29.12.1899,Day3 31 Month12 2024,06-00,12-00-00,pm 12,Day7 Month12 30,x00,nm');
 {$IFEND}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_30;
 begin
-{$ENDIF}
 {$IF not defined(FPC)}
 {$IFNDEF LIBG_5a742da7}
   T('f.DateTimeToString(string,string,TDateTime)', 'var p0: string; p1: string; p2: TDateTime;' + #10 + 'begin' + #10 + 'LibFmtOn;' + #10 + 'p0 := ''2024-02-29''; p1 := ''yyyy-mm-dd hh:nn:ss.zzz''; p2 := 45351.5;' + #10 +
@@ -1769,11 +1723,9 @@ begin
   T('f.ISO8601ToDate', 'begin' + #10 + 'try RF(ISO8601ToDate(''2024-02-29T12:00:00.000Z'', True)); RF(ISO8601ToDate(''2000-01-01T00:00:00Z'', True)); except RN(''exc''); end; try RF(ISO8601ToDate(''x'', True)); except RN' +
     '(''exc''); end; RB(ISO8601ToDate(''2024-02-29T12:00:00.000Z'', False) > 0);' + #10 + 'end.', '45351.5,36526,exc,T');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_31;
 begin
-{$ENDIF}
 {$IFDEF LIB_CV24}
   T('f.TryISO8601ToDate', 'var d: TDateTime;' + #10 + 'begin' + #10 + 'RB(TryISO8601ToDate(''2024-02-29T12:00:00.000Z'', d, True)); RF(d); RB(TryISO8601ToDate(''x'', d, True));' + #10 + 'end.', 'T,45351.5,F');
 {$ENDIF}
@@ -1888,11 +1840,9 @@ begin
   T('c.OneSecond', 'begin' + #10 + 'RF(OneSecond);' + #10 + 'end.', '1.15740740740741E-5');
 {$ENDIF}
   T('c.OneMillisecond', 'begin' + #10 + 'RF(OneMillisecond);' + #10 + 'end.', '1.15740740740741E-8');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dateutils_33;
 begin
-{$ENDIF}
   T('c.ApproxDaysPerMonth', 'begin' + #10 + 'RF(ApproxDaysPerMonth);' + #10 + 'end.', '30.4375');
   T('c.ApproxDaysPerYear', 'begin' + #10 + 'RF(ApproxDaysPerYear);' + #10 + 'end.', '365.25');
 {$IFDEF LIB_CV28}
@@ -1926,37 +1876,37 @@ end;
 procedure GenSec_libs_dateutils;
 begin
   GenSec_libs_dateutils_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_3;{$ENDIF}
+  GenSec_libs_dateutils_1;
+  GenSec_libs_dateutils_2;
+  GenSec_libs_dateutils_3;
   GenSec_libs_dateutils_4;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_7;{$ENDIF}
+  GenSec_libs_dateutils_5;
+  GenSec_libs_dateutils_6;
+  GenSec_libs_dateutils_7;
   GenSec_libs_dateutils_8;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_11;{$ENDIF}
+  GenSec_libs_dateutils_9;
+  GenSec_libs_dateutils_10;
+  GenSec_libs_dateutils_11;
   GenSec_libs_dateutils_12;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_15;{$ENDIF}
+  GenSec_libs_dateutils_13;
+  GenSec_libs_dateutils_14;
+  GenSec_libs_dateutils_15;
   GenSec_libs_dateutils_16;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_19;{$ENDIF}
+  GenSec_libs_dateutils_17;
+  GenSec_libs_dateutils_18;
+  GenSec_libs_dateutils_19;
   GenSec_libs_dateutils_20;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_23;{$ENDIF}
+  GenSec_libs_dateutils_21;
+  GenSec_libs_dateutils_22;
+  GenSec_libs_dateutils_23;
   GenSec_libs_dateutils_24;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_27;{$ENDIF}
+  GenSec_libs_dateutils_25;
+  GenSec_libs_dateutils_26;
+  GenSec_libs_dateutils_27;
   GenSec_libs_dateutils_28;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_31;{$ENDIF}
+  GenSec_libs_dateutils_29;
+  GenSec_libs_dateutils_30;
+  GenSec_libs_dateutils_31;
   GenSec_libs_dateutils_32;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dateutils_33;{$ENDIF}
+  GenSec_libs_dateutils_33;
 end;

@@ -27,11 +27,9 @@ begin
   T('integer -$7FFFFFFF', 'begin' + #10 + 'RI(-$7FFFFFFF);' + #10 + 'end.', '-2147483647');
   T('integer - 1', 'begin' + #10 + 'RI(- 1);' + #10 + 'end.', '-1');
   T('integer +1', 'begin' + #10 + 'RI(+1);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_1;
 begin
-{$ENDIF}
   T('integer + 1', 'begin' + #10 + 'RI(+ 1);' + #10 + 'end.', '1');
   T('integer - - 1', 'begin' + #10 + 'RI(- - 1);' + #10 + 'end.', '1');
   T('integer -(-1)', 'begin' + #10 + 'RI(-(-1));' + #10 + 'end.', '1');
@@ -73,11 +71,9 @@ begin
   T('real 1E2', 'begin' + #10 + 'RF(1E2);' + #10 + 'end.', '100');
   T('real 1eplus2', 'begin' + #10 + 'RF(1e+2);' + #10 + 'end.', '100');
   T('real 1Eplus2', 'begin' + #10 + 'RF(1E+2);' + #10 + 'end.', '100');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_2;
 begin
-{$ENDIF}
   T('real 1e-2', 'begin' + #10 + 'RF(1e-2);' + #10 + 'end.', '0.01');
   T('real 1E-2', 'begin' + #10 + 'RF(1E-2);' + #10 + 'end.', '0.01');
   T('real 1.5e2', 'begin' + #10 + 'RF(1.5e2);' + #10 + 'end.', '150');
@@ -103,11 +99,9 @@ begin
   T('a number then two periods', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [1..2]; RB(2 in s);' + #10 + 'end.', 'T');
   T('a real then two periods', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [1.5..2];' + #10 + 'end.', '#C:ecTypeMismatch@4:13');
   T('a leading period', 'begin' + #10 + 'RF(.5);' + #10 + 'end.', '#C:ecSyntaxError@2:4');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_3;
 begin
-{$ENDIF}
   T('a bare hex sign in an expression', 'begin' + #10 + 'RI($ + 1);' + #10 + 'end.', '1');
   T('string empty', 'begin' + #10 + 'RS('''');' + #10 + 'end.', '');
   T('string one char', 'begin' + #10 + 'RS(''a'');' + #10 + 'end.', 'a');
@@ -163,11 +157,9 @@ begin
   T('string a space between codes', 'begin' + #10 + 'RS(#65 #66);' + #10 + 'end.', 'AB');
   T('string a double quote string', 'begin' + #10 + 'RS("a");' + #10 + 'end.', '#C:ecSyntaxError@2:4');
   T('string char from two chars', 'var c: Char;' + #10 + 'begin' + #10 + 'c := ''ab'';' + #10 + 'end.', '#C:ecTypeMismatch@3:10');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_5;
 begin
-{$ENDIF}
   T('string char from an empty string', 'var c: Char;' + #10 + 'begin' + #10 + 'c := '''';' + #10 + 'end.', '#C:ecTypeMismatch@3:8');
   T('string string with a line break', 'begin' + #10 + 'RS(''a' + #10 + 'b'');' + #10 + 'end.', '#C:ecStringError@2:4');
 {$IFDEF UNICODE}
@@ -197,11 +189,9 @@ begin
   T('comment a star alone in a star', 'begin' + #10 + 'RI(1); (* * *) RI(2);' + #10 + 'end.', '1,2');
   T('comment stars in a star', 'begin' + #10 + 'RI(1); (*** ***) RI(2);' + #10 + 'end.', '1,2');
   T('comment a paren in a star', 'begin' + #10 + 'RI(1); (* ) *) RI(2);' + #10 + 'end.', '1,2');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_6;
 begin
-{$ENDIF}
   T('comment a star paren is not the end of a brace', 'begin' + #10 + 'RI(1); { *) } RI(2);' + #10 + 'end.', '1,2');
   T('comment a closing brace in a star', 'begin' + #10 + 'RI(1); (* } *) RI(2);' + #10 + 'end.', '1,2');
   T('comment an opening brace in a brace', 'begin' + #10 + 'RI(1); { { } RI(2);' + #10 + 'end.', '1,2');
@@ -227,11 +217,9 @@ begin
   T('text a directive is a comment', '{$I nothing.inc} begin RI(1); end.', '1');
   T('text a star directive is a comment', '(*$I nothing.inc*) begin RI(1); end.', '1');
   T('text an ifdef is a comment', 'begin {$IFDEF NOTHING} RI(1); {$ELSE} RI(2); {$ENDIF} RI(3); end.', '1,2,3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_7;
 begin
-{$ENDIF}
   T('text an ifndef is a comment', 'begin {$IFNDEF NOTHING} RI(1); {$ENDIF} RI(3); end.', '1,3');
   T('text a define is a comment', '{$DEFINE X} begin {$IFDEF X} RI(1); {$ENDIF} end.', '1');
   T('text the bool switch does nothing', '{$B+} function F(x: Integer): Boolean; begin RI(x); Result := False; end; begin if F(1) and F(2) then ; end.', '1,2');
@@ -286,11 +274,9 @@ begin
   T('no semicolon after a try', 'begin' + #10 + 'try finally end RI(1);' + #10 + 'end.', '1');
   T('no semicolon after a case', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := 1; case i of 1: ; end RI(1);' + #10 + 'end.', '1');
   T('no semicolon after a while', 'begin' + #10 + 'while False do begin end RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@2:26');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_9;
 begin
-{$ENDIF}
   T('no semicolon after a repeat', 'begin' + #10 + 'repeat until True RI(1);' + #10 + 'end.', '1');
   T('no semicolon after a with', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'with r do begin end RI(1);' + #10 + 'end.', '#C:ecSemicolonExpected@4:21');
   T('no semicolon after an exit', 'begin' + #10 + 'if False then Exit; RI(1); Exit RI(2);' + #10 + 'end.', '1');
@@ -316,11 +302,9 @@ begin
   T('a percent binary', 'begin' + #10 + 'RI(%101);' + #10 + 'end.', '#C:ecSyntaxError@2:4');
   T('an underscore in a number', 'begin' + #10 + 'RI(1_000);' + #10 + 'end.', '#C:ecCommaExpected@2:5');
   T('a hex with a binary marker', 'begin' + #10 + 'RI($FF_FF);' + #10 + 'end.', '#C:ecCommaExpected@2:7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_10;
 begin
-{$ENDIF}
   T('a unit-qualified type', 'var x: System.Integer;' + #10 + 'begin' + #10 + 'x := 1; RI(x);' + #10 + 'end.', '#C:ecUnknownType@1:8');
   T('a unit-qualified call', 'begin' + #10 + 'System.RI(1);' + #10 + 'end.', '#C:ecUnknownIdentifier@2:1');
   T('a label as a value', 'label L;' + #10 + 'begin' + #10 + 'RI(L);' + #10 + 'end.', '#C:ecUnknownIdentifier@3:4');
@@ -346,11 +330,9 @@ begin
   T('chr of a big number', 'begin' + #10 + 'RI(Ord(Chr(70000)));' + #10 + 'end.', '4464');
   T('succ of a string', 'begin' + #10 + 'RS(Succ(''a''));' + #10 + 'end.', '#C:ecTypeMismatch@2:12');
   T('pred of a char', 'begin' + #10 + 'RC(Pred(''b''));' + #10 + 'end.', '#C:ecTypeMismatch@2:12');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_lang_parse_11;
 begin
-{$ENDIF}
   T('succ of a char', 'begin' + #10 + 'RC(Succ(''a''));' + #10 + 'end.', '#C:ecTypeMismatch@2:12');
   T('succ of a boolean', 'begin' + #10 + 'RB(Succ(False));' + #10 + 'end.', 'T');
   T('succ of an enum literal', 'type TE = (e0, e1);' + #10 + 'begin' + #10 + 'RI(Ord(Succ(e0)));' + #10 + 'end.', '1');
@@ -365,15 +347,15 @@ end;
 procedure GenSec_lang_parse;
 begin
   GenSec_lang_parse_0;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_3;{$ENDIF}
+  GenSec_lang_parse_1;
+  GenSec_lang_parse_2;
+  GenSec_lang_parse_3;
   GenSec_lang_parse_4;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_7;{$ENDIF}
+  GenSec_lang_parse_5;
+  GenSec_lang_parse_6;
+  GenSec_lang_parse_7;
   GenSec_lang_parse_8;
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_lang_parse_11;{$ENDIF}
+  GenSec_lang_parse_9;
+  GenSec_lang_parse_10;
+  GenSec_lang_parse_11;
 end;

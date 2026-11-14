@@ -32,11 +32,9 @@ begin
   T('erInvalidOpcode uncaught', 'begin' + #10 + 'RI(1); RaiseException(erInvalidOpcode, ''p''); RI(2);' + #10 + 'end.', '1#R:erInvalidOpcode');
   T('erInvalidOpcode caught', 'begin' + #10 + 'try RaiseException(erInvalidOpcode, ''p''); RN(''no''); except RI(Ord(ExceptionType)); RS(ExceptionParam); RS(ExceptionToString(ExceptionType, ExceptionParam)); end; RN(''after'');' +
     #10 + 'end.', '5,p,Invalid Opcode,after');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_1;
 begin
-{$ENDIF}
   T('erInvalidOpcode ExceptionToString', 'begin' + #10 + 'RS(ExceptionToString(erInvalidOpcode, ''p''));' + #10 + 'end.', 'Invalid Opcode');
   T('erInvalidOpcode ExceptionToString no parameter', 'begin' + #10 + 'RS(ExceptionToString(erInvalidOpcode, ''''));' + #10 + 'end.', 'Invalid Opcode');
   T('erInvalidOpcode caught no parameter', 'begin' + #10 + 'try RaiseException(erInvalidOpcode, ''''); except RS(ExceptionParam); end;' + #10 + 'end.', 'Invalid Opcode');
@@ -67,11 +65,9 @@ begin
   T('ErOutOfRange uncaught', 'begin' + #10 + 'RI(1); RaiseException(ErOutOfRange, ''p''); RI(2);' + #10 + 'end.', '1#R:ErOutOfRange');
   T('ErOutOfRange caught', 'begin' + #10 + 'try RaiseException(ErOutOfRange, ''p''); RN(''no''); except RI(Ord(ExceptionType)); RS(ExceptionParam); RS(ExceptionToString(ExceptionType, ExceptionParam)); end; RN(''after'');' + #10 +
     'end.', '10,p,Out Of Range,after');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_2;
 begin
-{$ENDIF}
   T('ErOutOfRange ExceptionToString', 'begin' + #10 + 'RS(ExceptionToString(ErOutOfRange, ''p''));' + #10 + 'end.', 'Out Of Range');
   T('ErOutOfRange ExceptionToString no parameter', 'begin' + #10 + 'RS(ExceptionToString(ErOutOfRange, ''''));' + #10 + 'end.', 'Out Of Range');
   T('ErOutOfRange caught no parameter', 'begin' + #10 + 'try RaiseException(ErOutOfRange, ''''); except RS(ExceptionParam); end;' + #10 + 'end.', 'Out Of Range');
@@ -102,11 +98,9 @@ begin
   T('ErDivideByZero uncaught', 'begin' + #10 + 'RI(1); RaiseException(ErDivideByZero, ''p''); RI(2);' + #10 + 'end.', '1#R:ErDivideByZero');
   T('ErDivideByZero caught', 'begin' + #10 + 'try RaiseException(ErDivideByZero, ''p''); RN(''no''); except RI(Ord(ExceptionType)); RS(ExceptionParam); RS(ExceptionToString(ExceptionType, ExceptionParam)); end; RN(''after'');' + #10 +
     'end.', '15,p,divide by Zero,after');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_3;
 begin
-{$ENDIF}
   T('ErDivideByZero ExceptionToString', 'begin' + #10 + 'RS(ExceptionToString(ErDivideByZero, ''p''));' + #10 + 'end.', 'divide by Zero');
   T('ErDivideByZero ExceptionToString no parameter', 'begin' + #10 + 'RS(ExceptionToString(ErDivideByZero, ''''));' + #10 + 'end.', 'divide by Zero');
   T('ErDivideByZero caught no parameter', 'begin' + #10 + 'try RaiseException(ErDivideByZero, ''''); except RS(ExceptionParam); end;' + #10 + 'end.', 'divide by Zero');
@@ -169,11 +163,9 @@ begin
   T('erCustomError caught no parameter', 'begin' + #10 + 'try RaiseException(erCustomError, ''''); except RS(ExceptionParam); end;' + #10 + 'end.', '');
   T('erCouldNotCallProc text within', 'begin' + #10 + 'RS(ExceptionToString(erCouldNotCallProc, ''x Could not call proc y''));' + #10 + 'end.', 'x Could not call proc y');
   T('past the last error', 'begin' + #10 + 'RS(ExceptionToString(TIFException(25), ''p''));' + #10 + 'end.', 'Unknown error');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_5;
 begin
-{$ENDIF}
   T('far past the last error', 'begin' + #10 + 'RS(ExceptionToString(TIFException(200), ''p''));' + #10 + 'end.', 'Unknown error');
   T('cannot import cuts control characters', 'begin' + #10 + 'RS(ExceptionToString(erCannotImport, ''ab'' + #1 + ''cd''));' + #10 + 'end.', 'Cannot Import ab');
   T('error past the enumeration raised', 'begin' + #10 + 'RaiseException(TIFException(25), ''p'');' + #10 + 'end.', '#R:erOutOfArrayRange');
@@ -201,11 +193,9 @@ begin
   T('ExceptionType in a finally with error', 'begin' + #10 + 'try try RaiseException(erCustomError, ''a''); finally RI(Ord(ExceptionType)); RI(Length(ExceptionParam)); end; except RS(ExceptionParam); end;' + #10 + 'end.', '0,0,a');
   T('RaiseLastException outside', 'begin' + #10 + 'RaiseLastException; RI(1);' + #10 + 'end.', '1');
   T('RaiseLastException in a try without error', 'begin' + #10 + 'try RaiseLastException; RI(1); except RI(2); end;' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_6;
 begin
-{$ENDIF}
   T('RaiseLastException in a handler', 'begin' + #10 + 'try try RaiseException(erCustomError, ''a''); except RaiseLastException; RN(''no''); end; except RS(ExceptionParam); end;' + #10 + 'end.', 'a');
   T('RaiseLastException uncaught', 'begin' + #10 + 'try RaiseException(erCustomError, ''a''); except RI(1); RaiseLastException; RI(2); end; RI(3);' + #10 + 'end.', '1#R:erCustomError:a');
   T('RaiseLastException keeps the type', 'begin' + #10 + 'try try RaiseException(ErMathError, ''a''); except RaiseLastException; end; except RI(Ord(ExceptionType)); end;' + #10 + 'end.', '16');
@@ -233,11 +223,9 @@ begin
   T('mod by zero ShortInt', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 7; b := 0; try RI(a mod b); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('div by zero uncaught ShortInt', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 7; b := 0; RI(a div b);' + #10 + 'end.', '#R:ErDivideByZero');
   T('mod by zero uncaught ShortInt', 'var a, b: ShortInt;' + #10 + 'begin' + #10 + 'a := 7; b := 0; RI(a mod b);' + #10 + 'end.', '#R:ErDivideByZero');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_7;
 begin
-{$ENDIF}
   T('div by zero SmallInt', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 7; b := 0; try RI(a div b); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('mod by zero SmallInt', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 7; b := 0; try RI(a mod b); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('div by zero uncaught SmallInt', 'var a, b: SmallInt;' + #10 + 'begin' + #10 + 'a := 7; b := 0; RI(a div b);' + #10 + 'end.', '#R:ErDivideByZero');
@@ -291,24 +279,22 @@ begin
   T('finally runs for an uncaught error', 'begin' + #10 + 'try RaiseException(erCustomError, ''x''); finally RI(1); end; RI(2);' + #10 + 'end.', '1#R:erCustomError:x');
   T('finally of each level', 'begin' + #10 + 'try try RaiseException(erCustomError, ''x''); finally RI(1); end; finally RI(2); end; RI(3);' + #10 + 'end.', '1,2#R:erCustomError:x');
   T('error in a finally replaces', 'begin' + #10 + 'try RaiseException(erCustomError, ''a''); finally RaiseException(erCustomError, ''b''); end;' + #10 + 'end.', '#R:erCustomError:b');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_errors_9;
 begin
-{$ENDIF}
   T('error in a handler replaces', 'begin' + #10 + 'try RaiseException(erCustomError, ''a''); except RaiseException(erCustomError, ''b''); end;' + #10 + 'end.', '#R:erCustomError:b');
   T('error in a handler goes to the outer', 'begin' + #10 + 'try try RaiseException(erCustomError, ''a''); except RaiseException(erCustomError, ''b''); end; except RS(ExceptionParam); end;' + #10 + 'end.', 'b');
 end;
 procedure GenSec_rt_errors;
 begin
   GenSec_rt_errors_0;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_3;{$ENDIF}
+  GenSec_rt_errors_1;
+  GenSec_rt_errors_2;
+  GenSec_rt_errors_3;
   GenSec_rt_errors_4;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_7;{$ENDIF}
+  GenSec_rt_errors_5;
+  GenSec_rt_errors_6;
+  GenSec_rt_errors_7;
   GenSec_rt_errors_8;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_errors_9;{$ENDIF}
+  GenSec_rt_errors_9;
 end;

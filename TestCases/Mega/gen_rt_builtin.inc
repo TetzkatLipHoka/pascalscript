@@ -37,11 +37,9 @@ begin
   T('Int64ToStr 0', 'var i: Int64;' + #10 + 'begin' + #10 + 'i := 0; RS(Int64ToStr(i));' + #10 + 'end.', '0');
   T('Int64ToStr -1', 'var i: Int64;' + #10 + 'begin' + #10 + 'i := -1; RS(Int64ToStr(i));' + #10 + 'end.', '-1');
   T('Int64ToStr 9223372036854775807', 'var i: Int64;' + #10 + 'begin' + #10 + 'i := 9223372036854775807; RS(Int64ToStr(i));' + #10 + 'end.', '9223372036854775807');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_1;
 begin
-{$ENDIF}
   T('StrToInt 0', 'begin' + #10 + 'RI(StrToInt(''0''));' + #10 + 'end.', '0');
   T('StrToInt -5', 'begin' + #10 + 'RI(StrToInt(''-5''));' + #10 + 'end.', '-5');
   T('StrToInt +7', 'begin' + #10 + 'RI(StrToInt(''+7''));' + #10 + 'end.', '7');
@@ -71,11 +69,9 @@ begin
   T('StrToInt uncaught $', 'begin' + #10 + 'RI(1); RI(StrToInt(''$'')); RI(2);' + #10 + 'end.', '1#R:erException');
   T('StrToInt refuses -', 'begin' + #10 + 'try RI(StrToInt(''-'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToInt uncaught -', 'begin' + #10 + 'RI(1); RI(StrToInt(''-'')); RI(2);' + #10 + 'end.', '1#R:erException');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_2;
 begin
-{$ENDIF}
   T('StrToIntDef 5 9', 'begin' + #10 + 'RI(StrToIntDef(''5'', 9));' + #10 + 'end.', '5');
   T('StrToIntDef x 9', 'begin' + #10 + 'RI(StrToIntDef(''x'', 9));' + #10 + 'end.', '9');
   T('StrToIntDef  -9', 'begin' + #10 + 'RI(StrToIntDef('''', -9));' + #10 + 'end.', '-9');
@@ -109,11 +105,9 @@ begin
   T('StrToUInt64 refuses ', 'begin' + #10 + 'try RU(StrToUInt64('''')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToUInt64 refuses -1', 'begin' + #10 + 'try RU(StrToUInt64(''-1'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
   T('StrToUInt64 refuses 18446744073709551616', 'begin' + #10 + 'try RU(StrToUInt64(''18446744073709551616'')); except RN(''caught''); end;' + #10 + 'end.', 'caught');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_3;
 begin
-{$ENDIF}
   T('StrToUInt64Def 5 9', 'begin' + #10 + 'RU(StrToUInt64Def(''5'', 9));' + #10 + 'end.', '5');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -229,11 +223,9 @@ begin
   T('Int 1.5', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5; RF(Int(d));' + #10 + 'end.', '1');
   T('Abs 1.5', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1.5; RF(Abs(d));' + #10 + 'end.', '1.5');
   T('Round 2.5', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 2.5; RI(Round(d));' + #10 + 'end.', '2');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_5;
 begin
-{$ENDIF}
   T('Trunc 2.5', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 2.5; RI(Trunc(d));' + #10 + 'end.', '2');
   T('Int 2.5', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 2.5; RF(Int(d));' + #10 + 'end.', '2');
   T('Abs 2.5', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 2.5; RF(Abs(d));' + #10 + 'end.', '2.5');
@@ -259,11 +251,9 @@ begin
   T('Abs 3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 3000000000; RF(Abs(d));' + #10 + 'end.', '3000000000');
   T('Round -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RI(Round(d));' + #10 + 'end.', '-3000000000');
   T('Trunc -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RI(Trunc(d));' + #10 + 'end.', '-3000000000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_6;
 begin
-{$ENDIF}
   T('Int -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RF(Int(d));' + #10 + 'end.', '-3000000000');
   T('Abs -3000000000', 'var d: Double;' + #10 + 'begin' + #10 + 'd := -3000000000; RF(Abs(d));' + #10 + 'end.', '3000000000');
   T('Round 1e15', 'var d: Double;' + #10 + 'begin' + #10 + 'd := 1e15; RI(Round(d));' + #10 + 'end.', '1000000000000000');
@@ -325,11 +315,9 @@ begin
   T('Copy string -1 2', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, -1, 2));' + #10 + 'end.', 'ab');
   T('Copy string 3 100', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 3, 100));' + #10 + 'end.', 'c');
   T('Copy string 4 1', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 4, 1));' + #10 + 'end.', '');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_7;
 begin
-{$ENDIF}
   T('Copy string 5 1', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 5, 1));' + #10 + 'end.', '');
   T('Copy string 2 0', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 2, 0));' + #10 + 'end.', '');
   T('Copy string 2 -1', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 2, -1));' + #10 + 'end.', '');
@@ -383,11 +371,9 @@ begin
   T('SetLength string negative', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''ab''; SetLength(x, -1); RI(Length(x));' + #10 + 'end.', '0');
   T('SetLength string grows', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''ab''; SetLength(x, 40); RI(Length(x)); RS(Copy(x, 1, 2));' + #10 + 'end.', '40,ab');
   T('index string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Ord(x[1])); RI(Ord(x[3]));' + #10 + 'end.', '97,99');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_9;
 begin
-{$ENDIF}
   T('index store string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; x[2] := ''Q''; RS(x);' + #10 + 'end.', 'aQc');
   T('index store unique string', 'var x, y: string;' + #10 + 'begin' + #10 + 'x := ''abc''; y := x; y[1] := ''Q''; RS(x); RS(y);' + #10 + 'end.', 'abc,Qbc');
   T('index 0 string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Ord(x[0]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
@@ -413,11 +399,9 @@ begin
   T('Copy tbtString 2 0', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 2, 0));' + #10 + 'end.', '');
   T('Copy tbtString 2 -1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 2, -1));' + #10 + 'end.', '');
   T('Copy tbtString 1 2147483647', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(Copy(x, 1, 2147483647));' + #10 + 'end.', 'abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_10;
 begin
-{$ENDIF}
   T('Copy tbtString of empty', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(Copy(x, 1, 1));' + #10 + 'end.', '');
   T('Delete tbtString 1 1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, 1, 1); RS(x);' + #10 + 'end.', 'bc');
   T('Delete tbtString 2 1', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, 2, 1); RS(x);' + #10 + 'end.', 'ac');
@@ -443,11 +427,9 @@ begin
   T('Insert tbtString from a variable', 'var x, y: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''Z''; Insert(y, x, 2); RS(x);' + #10 + 'end.', 'aZbc');
   T('UpperCase tbtString ', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(UpperCase(x));' + #10 + 'end.', '');
   T('LowerCase tbtString ', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''''; RS(LowerCase(x));' + #10 + 'end.', '');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_11;
 begin
-{$ENDIF}
   T('UpperCase tbtString abc', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(UpperCase(x));' + #10 + 'end.', 'ABC');
   T('LowerCase tbtString abc', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''abc''; RS(LowerCase(x));' + #10 + 'end.', 'abc');
   T('UpperCase tbtString ABC', 'var x: tbtString;' + #10 + 'begin' + #10 + 'x := ''ABC''; RS(UpperCase(x));' + #10 + 'end.', 'ABC');
@@ -501,11 +483,9 @@ begin
   T('Delete AnsiString 1 1', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, 1, 1); RA(x);' + #10 + 'end.', 'a:bc');
   T('Delete AnsiString 2 1', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, 2, 1); RA(x);' + #10 + 'end.', 'a:ac');
   T('Delete AnsiString 3 1', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, 3, 1); RA(x);' + #10 + 'end.', 'a:ab');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_13;
 begin
-{$ENDIF}
   T('Delete AnsiString 2 100', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, 2, 100); RA(x);' + #10 + 'end.', 'a:a');
   T('Delete AnsiString 0 1', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, 0, 1); RA(x);' + #10 + 'end.', 'a:abc');
   T('Delete AnsiString -1 1', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; Delete(x, -1, 1); RA(x);' + #10 + 'end.', 'a:abc');
@@ -531,11 +511,9 @@ begin
   T('LowerCase AnsiString abc', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; RA(LowerCase(x));' + #10 + 'end.', 'a:abc');
   T('UpperCase AnsiString ABC', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''ABC''; RA(UpperCase(x));' + #10 + 'end.', 'a:ABC');
   T('LowerCase AnsiString ABC', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''ABC''; RA(LowerCase(x));' + #10 + 'end.', 'a:abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_14;
 begin
-{$ENDIF}
   T('UpperCase AnsiString aBc1 ', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''aBc1 ''; RA(UpperCase(x));' + #10 + 'end.', 'a:ABC1 ');
   T('LowerCase AnsiString aBc1 ', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''aBc1 ''; RA(LowerCase(x));' + #10 + 'end.', 'a:abc1 ');
   T('Trim AnsiString blanks', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''  a  ''; RA(Trim(x));' + #10 + 'end.', 'a:a');
@@ -561,11 +539,9 @@ begin
   T('index store 0 AnsiString', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; x[0] := ''Q'';' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index store past AnsiString', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; x[4] := ''Q'';' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index in try AnsiString', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''abc''; try RI(Ord(x[9])); except RI(Ord(ExceptionType)); RS(ExceptionParam); end;' + #10 + 'end.', '24,Out of string range');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_15;
 begin
-{$ENDIF}
   T('Pos WideString b in abc', 'var x, y: WideString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''b''; RI(Pos(y, x));' + #10 + 'end.', '2');
   T('Pos WideString c in abc', 'var x, y: WideString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''c''; RI(Pos(y, x));' + #10 + 'end.', '3');
   T('Pos WideString x in abc', 'var x, y: WideString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''x''; RI(Pos(y, x));' + #10 + 'end.', '0');
@@ -619,11 +595,9 @@ begin
   T('LowerCase WideString aBc1 ', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''aBc1 ''; RW(LowerCase(x));' + #10 + 'end.', 'w:abc1 ');
   T('Trim WideString blanks', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''  a  ''; RW(Trim(x));' + #10 + 'end.', 'w:a');
   T('Trim WideString empty', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''''; RW(Trim(x));' + #10 + 'end.', 'w:');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_17;
 begin
-{$ENDIF}
   T('Trim WideString only blanks', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''   ''; RW(Trim(x));' + #10 + 'end.', 'w:');
   T('Trim WideString controls', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := #9#10''a b''#13#0; RW(Trim(x));' + #10 + 'end.', 'w:a b');
   T('Trim WideString nothing', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''a''; RW(Trim(x));' + #10 + 'end.', 'w:a');
@@ -657,11 +631,9 @@ begin
 {$IFDEF UNICODE}
   T('Pos UnicodeString x in ', 'var x, y: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''''; y := ''x''; RI(Pos(y, x));' + #10 + 'end.', '0');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_18;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('Pos UnicodeString  in abc', 'var x, y: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''abc''; y := ''''; RI(Pos(y, x));' + #10 + 'end.', '0');
 {$ENDIF}
@@ -737,11 +709,9 @@ begin
 {$IFDEF UNICODE}
   T('Delete UnicodeString of empty', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''''; Delete(x, 1, 1); RS(x);' + #10 + 'end.', '');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_19;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('Insert UnicodeString X at 1', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''abc''; Insert(''X'', x, 1); RS(x);' + #10 + 'end.', 'Xabc');
 {$ENDIF}
@@ -879,11 +849,9 @@ begin
   T('LowerCase leaves non-ASCII in string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''A'' + #196; RS(LowerCase(x));' + #10 + 'end.', 'a\C4');
   T('AnsiUpperCase', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''a'' + #228 + ''b''; RS(AnsiUpperCase(x));' + #10 + 'end.', {$IFDEF MSWINDOWS}'A\C4B'{$ELSE}'A\E4B'{$ENDIF});
   T('AnsiLowerCase', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''A'' + #196 + ''B''; RS(AnsiLowerCase(x));' + #10 + 'end.', {$IFDEF MSWINDOWS}'a\E4b'{$ELSE}'a\C4b'{$ENDIF});
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_21;
 begin
-{$ENDIF}
   T('AnsiUpperCase empty', 'begin' + #10 + 'RS(AnsiUpperCase(''''));' + #10 + 'end.', '');
   T('AnsiLowerCase empty', 'begin' + #10 + 'RS(AnsiLowerCase(''''));' + #10 + 'end.', '');
   T('Delete of a record field', 'var r: record s: string; end;' + #10 + 'begin' + #10 + 'r.s := ''abc''; Delete(r.s, 1, 1); RS(r.s);' + #10 + 'end.', 'bc');
@@ -909,11 +877,9 @@ begin
   T('StrGet2', 'begin' + #10 + 'RI(Ord(StrGet2(''abc'', 3)));' + #10 + 'end.', '99');
   T('StrGet 0', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Ord(StrGet(x, 0)));' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('StrGet2 past', 'begin' + #10 + 'RI(Ord(StrGet2(''abc'', 4)));' + #10 + 'end.', '#R:erCustomError:Out of string range');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_22;
 begin
-{$ENDIF}
   T('StrGet past Longint', 'var x: string; i: Int64;' + #10 + 'begin' + #10 + 'x := ''abc''; i := 4294967297; RI(Ord(StrGet(x, i)));' + #10 + 'end.', '97');
   T('index past Longint', 'var x: string; i: Int64;' + #10 + 'begin' + #10 + 'x := ''abc''; i := 4294967297; RI(Ord(x[i]));' + #10 + 'end.', '#R:erCustomError:Out of string range');
   T('index store past Longint', 'var x: string; i: Int64;' + #10 + 'begin' + #10 + 'x := ''abc''; i := 4294967297; x[i] := ''Q'';' + #10 + 'end.', '#R:erCustomError:Out of string range');
@@ -947,11 +913,9 @@ begin
   T('PadL string ab 4', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadL(x, 4));' + #10 + 'end.', '  ab');
   T('PadL string ab 2', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadL(x, 2));' + #10 + 'end.', 'ab');
   T('PadL string ab 1', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadL(x, 1));' + #10 + 'end.', 'ab');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_23;
 begin
-{$ENDIF}
   T('PadL string ab 0', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadL(x, 0));' + #10 + 'end.', 'ab');
   T('PadL string ab -1', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadL(x, -1));' + #10 + 'end.', 'ab');
   T('PadL string  2', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''''; RS(PadL(x, 2));' + #10 + 'end.', '  ');
@@ -1005,11 +969,9 @@ begin
   T('PadR AnsiString ab 2', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''ab''; RA(PadR(x, 2));' + #10 + 'end.', 'a:ab');
   T('PadR AnsiString ab 1', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''ab''; RA(PadR(x, 1));' + #10 + 'end.', 'a:ab');
   T('PadR AnsiString ab 0', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''ab''; RA(PadR(x, 0));' + #10 + 'end.', 'a:ab');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_25;
 begin
-{$ENDIF}
   T('PadR AnsiString ab -1', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''ab''; RA(PadR(x, -1));' + #10 + 'end.', 'a:ab');
   T('PadR AnsiString  2', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''''; RA(PadR(x, 2));' + #10 + 'end.', 'a:  ');
   T('PadR AnsiString  0', 'var x: AnsiString;' + #10 + 'begin' + #10 + 'x := ''''; RA(PadR(x, 0));' + #10 + 'end.', 'a:');
@@ -1053,11 +1015,9 @@ begin
 {$IFNDEF VER150}
   T('PadR WideString ab 0', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 0));' + #10 + 'end.', 'w:ab');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_26;
 begin
-{$ENDIF}
 {$IFDEF VER150}
   T('PadR WideString ab 0 on 7', 'var x: WideString;' + #10 + 'begin' + #10 + 'x := ''ab''; RW(PadR(x, 0));' + #10 + 'end.', 'w:ab');
 {$ENDIF}
@@ -1121,11 +1081,9 @@ begin
 {$IFDEF UNICODE}
   T('PadR UnicodeString ab 1', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 1));' + #10 + 'end.', 'ab');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_27;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('PadR UnicodeString ab 0', 'var x: UnicodeString;' + #10 + 'begin' + #10 + 'x := ''ab''; RS(PadR(x, 0));' + #10 + 'end.', 'ab');
 {$ENDIF}
@@ -1209,11 +1167,9 @@ begin
   T('Low of a AnsiChar', 'var x: AnsiChar;' + #10 + 'begin' + #10 + 'RI(Ord(Low(x)));' + #10 + 'end.', '0');
   T('High of a AnsiChar', 'var x: AnsiChar;' + #10 + 'begin' + #10 + 'RI(Ord(High(x)));' + #10 + 'end.', '255');
   T('Low of a WideChar', 'var x: WideChar;' + #10 + 'begin' + #10 + 'RI(Ord(Low(x)));' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_29;
 begin
-{$ENDIF}
   T('High of a WideChar', 'var x: WideChar;' + #10 + 'begin' + #10 + 'RI(Ord(High(x)));' + #10 + 'end.', '65535');
   T('Low of a string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(Low(x));' + #10 + 'end.', '1');
   T('High of a string', 'var x: string;' + #10 + 'begin' + #10 + 'x := ''abc''; RI(High(x));' + #10 + 'end.', '3');
@@ -1239,11 +1195,9 @@ begin
   T('High of a type', 'begin' + #10 + 'RI(High(Byte));' + #10 + 'end.', '#C:ecTypeMismatch@2:15');
   T('Low of a type', 'begin' + #10 + 'RI(Low(ShortInt));' + #10 + 'end.', '#C:ecTypeMismatch@2:18');
   T('Inc Byte 0', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 0; Inc(x); RI(x);' + #10 + 'end.', '1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_30;
 begin
-{$ENDIF}
   T('Dec Byte 0', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 0; Dec(x); RI(x);' + #10 + 'end.', '255');
   T('Inc Byte 255', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 255; Inc(x); RI(x);' + #10 + 'end.', '0');
   T('Dec Byte 255', 'var x: Byte;' + #10 + 'begin' + #10 + 'x := 255; Dec(x); RI(x);' + #10 + 'end.', '254');
@@ -1269,11 +1223,9 @@ begin
   T('Dec SmallInt 5', 'var x: SmallInt;' + #10 + 'begin' + #10 + 'x := 5; Dec(x); RI(x);' + #10 + 'end.', '4');
   T('Inc Cardinal 0', 'var x: Cardinal;' + #10 + 'begin' + #10 + 'x := 0; Inc(x); RI(x);' + #10 + 'end.', '1');
   T('Dec Cardinal 0', 'var x: Cardinal;' + #10 + 'begin' + #10 + 'x := 0; Dec(x); RI(x);' + #10 + 'end.', '4294967295');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_31;
 begin
-{$ENDIF}
   T('Inc Cardinal 4294967295', 'var x: Cardinal;' + #10 + 'begin' + #10 + 'x := 4294967295; Inc(x); RI(x);' + #10 + 'end.', '0');
   T('Dec Cardinal 4294967295', 'var x: Cardinal;' + #10 + 'begin' + #10 + 'x := 4294967295; Dec(x); RI(x);' + #10 + 'end.', '4294967294');
   T('Inc Cardinal 5', 'var x: Cardinal;' + #10 + 'begin' + #10 + 'x := 5; Inc(x); RI(x);' + #10 + 'end.', '6');
@@ -1337,11 +1289,9 @@ begin
   T('Exclude Char set', 'var x: set of AnsiChar;' + #10 + 'begin' + #10 + 'x := [''a'', ''b'']; Exclude(x, ''a''); RB(''a'' in x); RB(''b'' in x);' + #10 + 'end.', 'F,T');
   T('Include record field', 'type TE = (e0, e1);' + #10 + 'var r: record x: set of TE; end;' + #10 + 'begin' + #10 + 'r.x := []; Include(r.x, e1); RB(e1 in r.x);' + #10 + 'end.', 'T');
   T('Include past the enum set', 'type TE = (e0, e1, e2, e3);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'x := []; b := 200; Include(x, TE(b));' + #10 + 'end.', '#R:erException');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_33;
 begin
-{$ENDIF}
   T('Exclude past the enum set', 'type TE = (e0, e1, e2, e3);' + #10 + 'var x: set of TE; b: Byte;' + #10 + 'begin' + #10 + 'x := []; b := 200; Exclude(x, TE(b));' + #10 + 'end.', '#R:erException');
   T('Include of a ShortInt, negative', 'var x: set of Byte; s8: ShortInt;' + #10 + 'begin' + #10 + 's8 := -1; x := []; Include(x, s8);' + #10 + 'end.', '#R:erException');
   T('Exclude of a ShortInt, negative', 'var x: set of Byte; s8: ShortInt;' + #10 + 'begin' + #10 + 's8 := -1; x := []; Exclude(x, s8);' + #10 + 'end.', '#R:erException');
@@ -1367,11 +1317,9 @@ begin
   T('SizeOf SmallInt variable', 'var x: SmallInt;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '2');
   T('SizeOf Cardinal variable', 'var x: Cardinal;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
   T('SizeOf Integer variable', 'var x: Integer;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_34;
 begin
-{$ENDIF}
   T('SizeOf Int64 variable', 'var x: Int64;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
   T('SizeOf UInt64 variable', 'var x: UInt64;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
   T('SizeOf Single variable', 'var x: Single;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
@@ -1399,11 +1347,9 @@ begin
   T('SizeOf record of two Integers', 'var x: record a, b: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
   T('SizeOf record with a gap', 'var x: record a: Byte; b: Integer; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
   T('SizeOf record with a gap at the end', 'var x: record a: Integer; b: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '8');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_35;
 begin
-{$ENDIF}
   T('SizeOf record of a Word and a Byte', 'var x: record a: Word; b: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '4');
   T('SizeOf record with a Double', 'var x: record a: Byte; b: Double; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '16');
   T('SizeOf record with an Int64 between', 'var x: record a: Byte; b: Int64; c: Byte; end;' + #10 + 'begin' + #10 + 'RI(SizeOf(x));' + #10 + 'end.', '24');
@@ -1461,11 +1407,9 @@ begin
   T('Assigned interface without the class library', 'var x: IUnknown;' + #10 + 'begin' + #10 + 'x := nil; RB(Assigned(x));' + #10 + 'end.', '#L:erCannotImport');
   T('Assigned fresh interface', 'var x: IUnknown;' + #10 + 'begin' + #10 + 'RB(Assigned(x));' + #10 + 'end.', 'F');
   T('VarIsEmpty fresh', 'var v: Variant;' + #10 + 'begin' + #10 + 'RB(VarIsEmpty(v));' + #10 + 'end.', 'T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_37;
 begin
-{$ENDIF}
   T('VarIsEmpty set', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RB(VarIsEmpty(v));' + #10 + 'end.', 'F');
   T('VarIsEmpty Unassigned', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; v := Unassigned; RB(VarIsEmpty(v));' + #10 + 'end.', 'T');
   T('VarIsEmpty Null', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := Null; RB(VarIsEmpty(v));' + #10 + 'end.', 'F');
@@ -1501,11 +1445,9 @@ begin
   T('VarType from Double', 'var x: Double; v: Variant;' + #10 + 'begin' + #10 + 'x := 1.5; v := x; RI(VarType(v));' + #10 + 'end.', '5');
   T('VarType from Currency', 'var x: Currency; v: Variant;' + #10 + 'begin' + #10 + 'x := 1.5; v := x; RI(VarType(v));' + #10 + 'end.', '6');
   T('VarType from AnsiString', 'var x: AnsiString; v: Variant;' + #10 + 'begin' + #10 + 'x := ''a''; v := x; RI(VarType(v));' + #10 + 'end.', '256');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_38;
 begin
-{$ENDIF}
   T('VarType from WideString', 'var x: WideString; v: Variant;' + #10 + 'begin' + #10 + 'x := ''a''; v := x; RI(VarType(v));' + #10 + 'end.', '8');
   T('VarToStr Empty', 'var v: Variant;' + #10 + 'begin' + #10 + 'RS(VarToStr(v));' + #10 + 'end.', '');
   T('VarToStr Null', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := Null; RS(VarToStr(v));' + #10 + 'end.', '');
@@ -1531,11 +1473,9 @@ begin
   T('VarArraySet leaves the array', 'var v: Variant; a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 1; v := a; VarArraySet(7, 0, v); RI(a[0]);' + #10 + 'end.', '1');
   T('GetArrayLength', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(x, 3); RI(GetArrayLength(x));' + #10 + 'end.', '3');
   T('GetArrayLength empty', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'RI(GetArrayLength(x));' + #10 + 'end.', '0');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_builtin_39;
 begin
-{$ENDIF}
   T('GetArrayLength static', 'var x: array[1..7] of Integer;' + #10 + 'begin' + #10 + 'RI(GetArrayLength(x));' + #10 + 'end.', '7');
   T('SetArrayLength', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetArrayLength(x, 3); RI(Length(x));' + #10 + 'end.', '3');
   T('SetArrayLength to 0', 'var x: array of Integer;' + #10 + 'begin' + #10 + 'SetArrayLength(x, 3); SetArrayLength(x, 0); RI(Length(x));' + #10 + 'end.', '0');
@@ -1577,44 +1517,44 @@ end;
 procedure GenSec_rt_builtin;
 begin
   GenSec_rt_builtin_0;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_3;{$ENDIF}
+  GenSec_rt_builtin_1;
+  GenSec_rt_builtin_2;
+  GenSec_rt_builtin_3;
   GenSec_rt_builtin_4;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_7;{$ENDIF}
+  GenSec_rt_builtin_5;
+  GenSec_rt_builtin_6;
+  GenSec_rt_builtin_7;
   GenSec_rt_builtin_8;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_11;{$ENDIF}
+  GenSec_rt_builtin_9;
+  GenSec_rt_builtin_10;
+  GenSec_rt_builtin_11;
   GenSec_rt_builtin_12;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_15;{$ENDIF}
+  GenSec_rt_builtin_13;
+  GenSec_rt_builtin_14;
+  GenSec_rt_builtin_15;
   GenSec_rt_builtin_16;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_19;{$ENDIF}
+  GenSec_rt_builtin_17;
+  GenSec_rt_builtin_18;
+  GenSec_rt_builtin_19;
   GenSec_rt_builtin_20;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_23;{$ENDIF}
+  GenSec_rt_builtin_21;
+  GenSec_rt_builtin_22;
+  GenSec_rt_builtin_23;
   GenSec_rt_builtin_24;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_27;{$ENDIF}
+  GenSec_rt_builtin_25;
+  GenSec_rt_builtin_26;
+  GenSec_rt_builtin_27;
   GenSec_rt_builtin_28;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_31;{$ENDIF}
+  GenSec_rt_builtin_29;
+  GenSec_rt_builtin_30;
+  GenSec_rt_builtin_31;
   GenSec_rt_builtin_32;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_33;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_34;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_35;{$ENDIF}
+  GenSec_rt_builtin_33;
+  GenSec_rt_builtin_34;
+  GenSec_rt_builtin_35;
   GenSec_rt_builtin_36;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_37;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_38;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_builtin_39;{$ENDIF}
+  GenSec_rt_builtin_37;
+  GenSec_rt_builtin_38;
+  GenSec_rt_builtin_39;
   GenSec_rt_builtin_40;
 end;

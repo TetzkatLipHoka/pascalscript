@@ -37,11 +37,9 @@ begin
     'end.', '200,7');
   T('A Byte array of record', 'type TR = record f: Byte; end;' + #10 + 'var a: array of TR; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].f := 200; i := 1; RI(a[i].f);' + #10 + 'end.', '200');
   T('A Byte record of array', 'var r: record a: array of Byte; end; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(r.a, 2); r.a[1] := 200; i := 1; RI(r.a[i]);' + #10 + 'end.', '200');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_1;
 begin
-{$ENDIF}
   T('A Byte record of static array', 'type TR = record a: array[0..1] of Byte; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := 200; i := 1; RI(r.a[i]);' + #10 + 'end.', '200');
   T('A Byte array of array', 'var a: array of array of Byte; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := 200; i := 1; RI(a[i][i]);' + #10 + 'end.', '200');
   T('A Byte static of static', 'var a: array[0..1] of array[0..1] of Byte; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := 200; i := 1; RI(a[i][i]);' + #10 + 'end.', '200');
@@ -75,11 +73,9 @@ begin
   T('A ShortInt record whole', 'type TR = record f: ShortInt; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := -100; q := r; r.f := 7; RI(q.f); RI(r.f);' + #10 + 'end.', '-100,7');
   T('A ShortInt record var parameter', 'type TR = record f: ShortInt; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(var x: TR);' + #10 + 'begin' + #10 + '  RI(x.f);' + #10 + '  x.f := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'r.f := -100; P(r); RI(r.f);' + #10 + 'end.', '-100,7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_2;
 begin
-{$ENDIF}
   T('A ShortInt record value parameter', 'type TR = record f: ShortInt; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(x: TR);' + #10 + 'begin' + #10 + '  x.f := 7;' + #10 + '  RI(x.f);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'r.f := -100; P(r); RI(r.f);' + #10 + 'end.', '7,-100');
   T('A ShortInt record result', 'type TR = record f: ShortInt; end;' + #10 + 'var r: TR;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.f := -100;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'r := F; RI(r.f);' + #10 +
@@ -114,11 +110,9 @@ begin
   T('A ShortInt record over a filled one', 'type TR = record f: ShortInt; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := -100; q.f := 7; q := r; RI(q.f);' + #10 + 'end.', '-100');
   T('A ShortInt array of record made unique', 'type TR = record f: ShortInt; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0].f := -100; b := a; SetLength(b, 2); b[0].f := 7; RI(a[0].f); RI(b[0].f);' + #10 +
     'end.', '-100,7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_3;
 begin
-{$ENDIF}
   T('A ShortInt array of static made unique', 'type TS = array[0..1] of ShortInt;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := -100; b := a; SetLength(b, 2); b[0][1] := 7; RI(a[0][1]); RI(b[0][1]);' + #10 +
     'end.', '-100,7');
   T('A Word constant into global', 'var g, h: Word;' + #10 + 'begin' + #10 + 'g := 60000; RI(g);' + #10 + 'end.', '60000');
@@ -191,11 +185,9 @@ begin
   T('A SmallInt local record field', 'procedure P;' + #10 + 'var r: record a: Integer; f: SmallInt; end;' + #10 + 'begin' + #10 + '  r.a := 1;' + #10 + '  r.f := -30000;' + #10 + '  RI(r.f);' + #10 + '  RI(r.a);' + #10 + 'end;' + #10 + #10 +
     'begin' + #10 + 'P;' + #10 + 'end.', '-30000,1');
   T('A SmallInt record whole', 'type TR = record f: SmallInt; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := -30000; q := r; r.f := 7; RI(q.f); RI(r.f);' + #10 + 'end.', '-30000,7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_5;
 begin
-{$ENDIF}
   T('A SmallInt record var parameter', 'type TR = record f: SmallInt; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(var x: TR);' + #10 + 'begin' + #10 + '  RI(x.f);' + #10 + '  x.f := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'r.f := -30000; P(r); RI(r.f);' + #10 + 'end.', '-30000,7');
   T('A SmallInt record value parameter', 'type TR = record f: SmallInt; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(x: TR);' + #10 + 'begin' + #10 + '  x.f := 7;' + #10 + '  RI(x.f);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
@@ -230,11 +222,9 @@ begin
   T('A SmallInt static array onto itself', 'type TS = array[0..1] of SmallInt;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := -30000; a := a; RI(a[1]);' + #10 + 'end.', '-30000');
   T('A SmallInt record onto itself', 'type TR = record f: SmallInt; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := -30000; r := r; RI(r.f);' + #10 + 'end.', '-30000');
   T('A SmallInt record over a filled one', 'type TR = record f: SmallInt; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := -30000; q.f := 7; q := r; RI(q.f);' + #10 + 'end.', '-30000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_6;
 begin
-{$ENDIF}
   T('A SmallInt array of record made unique', 'type TR = record f: SmallInt; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0].f := -30000; b := a; SetLength(b, 2); b[0].f := 7; RI(a[0].f); RI(b[0].f);' + #10 +
     'end.', '-30000,7');
   T('A SmallInt array of static made unique', 'type TS = array[0..1] of SmallInt;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := -30000; b := a; SetLength(b, 2); b[0][1] := 7; RI(a[0][1]); RI(b[0][1]);' + #10 +
@@ -273,11 +263,9 @@ begin
     'SetLength(a, 2); a[1] := 4000000000; P(a[1]); RI(a[1]);' + #10 + 'end.', '4000000000,7');
   T('A Cardinal record field into a var parameter', 'var r: record f: Cardinal; end;' + #10 + 'procedure P(var x: Cardinal);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + '  x := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'r.f := 4000000000; P(r.f); RI(r.f);' + #10 + 'end.', '4000000000,7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_7;
 begin
-{$ENDIF}
   T('A Cardinal array of record', 'type TR = record f: Cardinal; end;' + #10 + 'var a: array of TR; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].f := 4000000000; i := 1; RI(a[i].f);' + #10 + 'end.', '4000000000');
   T('A Cardinal record of array', 'var r: record a: array of Cardinal; end; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(r.a, 2); r.a[1] := 4000000000; i := 1; RI(r.a[i]);' + #10 + 'end.', '4000000000');
   T('A Cardinal record of static array', 'type TR = record a: array[0..1] of Cardinal; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := 4000000000; i := 1; RI(r.a[i]);' + #10 + 'end.', '4000000000');
@@ -348,11 +336,9 @@ begin
   T('A Integer static array over a filled one', 'type TS = array[0..1] of Integer;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := -2000000000; b[1] := 7; b := a; RI(b[1]);' + #10 + 'end.', '-2000000000');
   T('A Integer static array onto itself', 'type TS = array[0..1] of Integer;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := -2000000000; a := a; RI(a[1]);' + #10 + 'end.', '-2000000000');
   T('A Integer record onto itself', 'type TR = record f: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := -2000000000; r := r; RI(r.f);' + #10 + 'end.', '-2000000000');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_9;
 begin
-{$ENDIF}
   T('A Integer record over a filled one', 'type TR = record f: Integer; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := -2000000000; q.f := 7; q := r; RI(q.f);' + #10 + 'end.', '-2000000000');
   T('A Integer array of record made unique', 'type TR = record f: Integer; end;' + #10 + 'var a, b: array of TR;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0].f := -2000000000; b := a; SetLength(b, 2); b[0].f := 7; RI(a[0].f); RI(b[0].f);' + #10 +
     'end.', '-2000000000,7');
@@ -390,11 +376,9 @@ begin
     'P;' + #10 + 'end.', '5000000000');
   T('A Int64 array element into a var parameter', 'var a: array of Int64;' + #10 + 'procedure P(var x: Int64);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + '  x := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'SetLength(a, 2); a[1] := 5000000000; P(a[1]); RI(a[1]);' + #10 + 'end.', '5000000000,7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_10;
 begin
-{$ENDIF}
   T('A Int64 record field into a var parameter', 'var r: record f: Int64; end;' + #10 + 'procedure P(var x: Int64);' + #10 + 'begin' + #10 + '  RI(x);' + #10 + '  x := 7;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'r.f := 5000000000; P(r.f); RI(r.f);' + #10 + 'end.', '5000000000,7');
   T('A Int64 array of record', 'type TR = record f: Int64; end;' + #10 + 'var a: array of TR; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].f := 5000000000; i := 1; RI(a[i].f);' + #10 + 'end.', '5000000000');
@@ -428,11 +412,9 @@ begin
     #10 + 'begin' + #10 + 'g := 6000000000; P(g); RU(g);' + #10 + 'end.', '7');
   T('A UInt64 function result', 'function F: UInt64;' + #10 + 'begin' + #10 + '  Result := 6000000000;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RU(F);' + #10 + 'end.', '6000000000');
   T('A UInt64 record field', 'var g: UInt64; r: record a: Integer; f: UInt64; end;' + #10 + 'begin' + #10 + 'r.a := 1; r.f := 6000000000; g := r.f; r.f := 7; RU(g); RU(r.f); RI(r.a);' + #10 + 'end.', '6000000000,7,1');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_11;
 begin
-{$ENDIF}
   T('A UInt64 local record field', 'procedure P;' + #10 + 'var r: record a: Integer; f: UInt64; end;' + #10 + 'begin' + #10 + '  r.a := 1;' + #10 + '  r.f := 6000000000;' + #10 + '  RU(r.f);' + #10 + '  RI(r.a);' + #10 + 'end;' + #10 +
     #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '6000000000,1');
   T('A UInt64 record whole', 'type TR = record f: UInt64; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := 6000000000; q := r; r.f := 7; RU(q.f); RU(r.f);' + #10 + 'end.', '6000000000,7');
@@ -507,11 +489,9 @@ begin
     'begin' + #10 + 'P;' + #10 + 'end.', '1.5');
   T('A Single local static array', 'procedure P;' + #10 + 'var a: array[0..1] of Single; i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  a[i] := 1.5;' + #10 + '  RF(a[1]);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' +
     #10 + 'end.', '1.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_13;
 begin
-{$ENDIF}
   T('A Single array element into a var parameter', 'var a: array of Single;' + #10 + 'procedure P(var x: Single);' + #10 + 'begin' + #10 + '  RF(x);' + #10 + '  x := 2.5;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'SetLength(a, 2); a[1] := 1.5; P(a[1]); RF(a[1]);' + #10 + 'end.', '1.5,2.5');
   T('A Single record field into a var parameter', 'var r: record f: Single; end;' + #10 + 'procedure P(var x: Single);' + #10 + 'begin' + #10 + '  RF(x);' + #10 + '  x := 2.5;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'r.f := 1.5; P(r.f); RF(r.f);' +
@@ -546,11 +526,9 @@ begin
   T('A Double var parameter passed on', 'var g: Double;' + #10 + 'procedure Q(var y: Double);' + #10 + 'begin' + #10 + '  y := 2.5;' + #10 + 'end;' + #10 + 'procedure P(var x: Double);' + #10 + 'begin' + #10 + '  Q(x);' + #10 + 'end;' + #10 +
     #10 + 'begin' + #10 + 'g := 1.5; P(g); RF(g);' + #10 + 'end.', '2.5');
   T('A Double function result', 'function F: Double;' + #10 + 'begin' + #10 + '  Result := 1.5;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RF(F);' + #10 + 'end.', '1.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_14;
 begin
-{$ENDIF}
   T('A Double record field', 'var g: Double; r: record a: Integer; f: Double; end;' + #10 + 'begin' + #10 + 'r.a := 1; r.f := 1.5; g := r.f; r.f := 2.5; RF(g); RF(r.f); RI(r.a);' + #10 + 'end.', '1.5,2.5,1');
   T('A Double local record field', 'procedure P;' + #10 + 'var r: record a: Integer; f: Double; end;' + #10 + 'begin' + #10 + '  r.a := 1;' + #10 + '  r.f := 1.5;' + #10 + '  RF(r.f);' + #10 + '  RI(r.a);' + #10 + 'end;' + #10 + #10 +
     'begin' + #10 + 'P;' + #10 + 'end.', '1.5,1');
@@ -586,11 +564,9 @@ begin
   T('A Double array made unique', 'var a, b: array of Double;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 1.5; b := a; SetLength(b, 3); b[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '1.5,2.5');
   T('A Double static array whole', 'type TS = array[0..1] of Double;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b := a; a[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '2.5,1.5');
   T('A Double static array over a filled one', 'type TS = array[0..1] of Double;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b[1] := 2.5; b := a; RF(b[1]);' + #10 + 'end.', '1.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_15;
 begin
-{$ENDIF}
   T('A Double static array onto itself', 'type TS = array[0..1] of Double;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; a := a; RF(a[1]);' + #10 + 'end.', '1.5');
   T('A Double record onto itself', 'type TR = record f: Double; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := 1.5; r := r; RF(r.f);' + #10 + 'end.', '1.5');
   T('A Double record over a filled one', 'type TR = record f: Double; end;' + #10 + 'var r, q: TR;' + #10 + 'begin' + #10 + 'r.f := 1.5; q.f := 2.5; q := r; RF(q.f);' + #10 + 'end.', '1.5');
@@ -664,11 +640,9 @@ begin
     #10 + 'g := 1.5; P(g); RF(g);' + #10 + 'end.', '1.5,2.5');
   T('A Currency var parameter passed on', 'var g: Currency;' + #10 + 'procedure Q(var y: Currency);' + #10 + 'begin' + #10 + '  y := 2.5;' + #10 + 'end;' + #10 + 'procedure P(var x: Currency);' + #10 + 'begin' + #10 + '  Q(x);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'g := 1.5; P(g); RF(g);' + #10 + 'end.', '2.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_17;
 begin
-{$ENDIF}
   T('A Currency function result', 'function F: Currency;' + #10 + 'begin' + #10 + '  Result := 1.5;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RF(F);' + #10 + 'end.', '1.5');
   T('A Currency record field', 'var g: Currency; r: record a: Integer; f: Currency; end;' + #10 + 'begin' + #10 + 'r.a := 1; r.f := 1.5; g := r.f; r.f := 2.5; RF(g); RF(r.f); RI(r.a);' + #10 + 'end.', '1.5,2.5,1');
   T('A Currency local record field', 'procedure P;' + #10 + 'var r: record a: Integer; f: Currency; end;' + #10 + 'begin' + #10 + '  r.a := 1;' + #10 + '  r.f := 1.5;' + #10 + '  RF(r.f);' + #10 + '  RI(r.a);' + #10 + 'end;' + #10 + #10 +
@@ -704,11 +678,9 @@ begin
     #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 1.5; P(a);' + #10 + 'end.', '1.5,1.5');
   T('A Currency array made unique', 'var a, b: array of Currency;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 1.5; b := a; SetLength(b, 3); b[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '1.5,2.5');
   T('A Currency static array whole', 'type TS = array[0..1] of Currency;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b := a; a[1] := 2.5; RF(a[1]); RF(b[1]);' + #10 + 'end.', '2.5,1.5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_18;
 begin
-{$ENDIF}
   T('A Currency static array over a filled one', 'type TS = array[0..1] of Currency;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; b[1] := 2.5; b := a; RF(b[1]);' + #10 + 'end.', '1.5');
   T('A Currency static array onto itself', 'type TS = array[0..1] of Currency;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := 1.5; a := a; RF(a[1]);' + #10 + 'end.', '1.5');
   T('A Currency record onto itself', 'type TR = record f: Currency; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.f := 1.5; r := r; RF(r.f);' + #10 + 'end.', '1.5');
@@ -743,11 +715,9 @@ begin
   T('A string static constant index', 'var a: array[0..2] of string;' + #10 + 'begin' + #10 + 'a[1] := ''abc''; a[2] := ''de''; RS(a[1]); RS(a[2]);' + #10 + 'end.', 'abc,de');
   T('A string static variable index', 'var a: array[0..2] of string; i: Integer;' + #10 + 'begin' + #10 + 'i := 1; a[i] := ''abc''; i := 2; a[i] := ''de''; RS(a[1]); RS(a[i]);' + #10 + 'end.', 'abc,de');
   T('A string static with offset', 'var a: array[5..7] of string; i: Integer;' + #10 + 'begin' + #10 + 'i := 6; a[i] := ''abc''; a[7] := ''de''; RS(a[6]); RS(a[7]);' + #10 + 'end.', 'abc,de');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_19;
 begin
-{$ENDIF}
   T('A string local array', 'procedure P;' + #10 + 'var a: array of string; i: Integer;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  i := 1;' + #10 + '  a[i] := ''abc'';' + #10 + '  RS(a[1]);' + #10 + 'end;' + #10 + #10 +
     'begin' + #10 + 'P;' + #10 + 'end.', 'abc');
   T('A string local static array', 'procedure P;' + #10 + 'var a: array[0..1] of string; i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  a[i] := ''abc'';' + #10 + '  RS(a[1]);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' +
@@ -822,11 +792,9 @@ begin
   T('A tbtString element of value parameter array', 'type TA = array of tbtString;' + #10 + 'var a: TA;' + #10 + 'procedure P(x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  RS(x[i]);' + #10 + '  RS(x[1]);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := ''abc''; P(a);' + #10 + 'end.', 'abc,abc');
   T('A tbtString array made unique', 'var a, b: array of tbtString;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := ''abc''; b := a; SetLength(b, 3); b[1] := ''de''; RS(a[1]); RS(b[1]);' + #10 + 'end.', 'abc,de');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_21;
 begin
-{$ENDIF}
   T('A tbtString static array whole', 'type TS = array[0..1] of tbtString;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := ''abc''; b := a; a[1] := ''de''; RS(a[1]); RS(b[1]);' + #10 + 'end.', 'de,abc');
   T('A tbtString static array over a filled one', 'type TS = array[0..1] of tbtString;' + #10 + 'var a, b: TS;' + #10 + 'begin' + #10 + 'a[1] := ''abc''; b[1] := ''de''; b := a; RS(b[1]);' + #10 + 'end.', 'abc');
   T('A tbtString static array onto itself', 'type TS = array[0..1] of tbtString;' + #10 + 'var a: TS;' + #10 + 'begin' + #10 + 'a[1] := ''abc''; a := a; RS(a[1]);' + #10 + 'end.', 'abc');
@@ -861,11 +829,9 @@ begin
   T('A AnsiString array variable index', 'var a: array of AnsiString; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); i := 1; a[i] := ''abc''; i := 2; a[i] := ''de''; RA(a[1]); RA(a[i]);' + #10 + 'end.', 'a:abc,a:de');
   T('A AnsiString static constant index', 'var a: array[0..2] of AnsiString;' + #10 + 'begin' + #10 + 'a[1] := ''abc''; a[2] := ''de''; RA(a[1]); RA(a[2]);' + #10 + 'end.', 'a:abc,a:de');
   T('A AnsiString static variable index', 'var a: array[0..2] of AnsiString; i: Integer;' + #10 + 'begin' + #10 + 'i := 1; a[i] := ''abc''; i := 2; a[i] := ''de''; RA(a[1]); RA(a[i]);' + #10 + 'end.', 'a:abc,a:de');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_22;
 begin
-{$ENDIF}
   T('A AnsiString static with offset', 'var a: array[5..7] of AnsiString; i: Integer;' + #10 + 'begin' + #10 + 'i := 6; a[i] := ''abc''; a[7] := ''de''; RA(a[6]); RA(a[7]);' + #10 + 'end.', 'a:abc,a:de');
   T('A AnsiString local array', 'procedure P;' + #10 + 'var a: array of AnsiString; i: Integer;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  i := 1;' + #10 + '  a[i] := ''abc'';' + #10 + '  RA(a[1]);' + #10 + 'end;' + #10 +
     #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'a:abc');
@@ -900,11 +866,9 @@ begin
   T('A WideString parameter', 'var g: WideString;' + #10 + 'procedure P(x: WideString);' + #10 + 'var l: WideString;' + #10 + 'begin' + #10 + '  l := x;' + #10 + '  RW(l);' + #10 + '  x := ''de'';' + #10 + '  RW(x);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'g := ''abc''; P(g);' + #10 + 'end.', 'w:abc,w:de');
   T('A WideString const parameter', 'var g: WideString;' + #10 + 'procedure P(const x: WideString);' + #10 + 'begin' + #10 + '  RW(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := ''abc''; P(g);' + #10 + 'end.', 'w:abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_23;
 begin
-{$ENDIF}
   T('A WideString var parameter', 'var g: WideString;' + #10 + 'procedure P(var x: WideString);' + #10 + 'var l: WideString;' + #10 + 'begin' + #10 + '  l := x;' + #10 + '  RW(l);' + #10 + '  x := ''de'';' + #10 + 'end;' + #10 + #10 +
     'begin' + #10 + 'g := ''abc''; P(g); RW(g);' + #10 + 'end.', 'w:abc,w:de');
   T('A WideString var parameter passed on', 'var g: WideString;' + #10 + 'procedure Q(var y: WideString);' + #10 + 'begin' + #10 + '  y := ''de'';' + #10 + 'end;' + #10 + 'procedure P(var x: WideString);' + #10 + 'begin' + #10 + '  Q(x);' + #10 +
@@ -979,11 +943,9 @@ begin
   T('A Char array constant index', 'var a: array of Char;' + #10 + 'begin' + #10 + 'SetLength(a, 3); a[1] := ''a''; a[2] := ''b''; RC(a[1]); RC(a[2]);' + #10 + 'end.', 'c:a,c:b');
   T('A Char array variable index', 'var a: array of Char; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); i := 1; a[i] := ''a''; i := 2; a[i] := ''b''; RC(a[1]); RC(a[i]);' + #10 + 'end.', 'c:a,c:b');
   T('A Char static constant index', 'var a: array[0..2] of Char;' + #10 + 'begin' + #10 + 'a[1] := ''a''; a[2] := ''b''; RC(a[1]); RC(a[2]);' + #10 + 'end.', 'c:a,c:b');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_25;
 begin
-{$ENDIF}
   T('A Char static variable index', 'var a: array[0..2] of Char; i: Integer;' + #10 + 'begin' + #10 + 'i := 1; a[i] := ''a''; i := 2; a[i] := ''b''; RC(a[1]); RC(a[i]);' + #10 + 'end.', 'c:a,c:b');
   T('A Char static with offset', 'var a: array[5..7] of Char; i: Integer;' + #10 + 'begin' + #10 + 'i := 6; a[i] := ''a''; a[7] := ''b''; RC(a[6]); RC(a[7]);' + #10 + 'end.', 'c:a,c:b');
   T('A Char local array', 'procedure P;' + #10 + 'var a: array of Char; i: Integer;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  i := 1;' + #10 + '  a[i] := ''a'';' + #10 + '  RC(a[1]);' + #10 + 'end;' + #10 + #10 +
@@ -1026,11 +988,9 @@ begin
   T('A RtbChar parameter', 'var g: RtbChar;' + #10 + 'procedure P(x: RtbChar);' + #10 + 'var l: RtbChar;' + #10 + 'begin' + #10 + '  l := x;' + #10 + '  RC(l);' + #10 + '  x := ''b'';' + #10 + '  RC(x);' + #10 + 'end;' + #10 + #10 +
     'begin' + #10 + 'g := ''a''; P(g);' + #10 + 'end.', 'c:a,c:b');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_26;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('A RtbChar const parameter', 'var g: RtbChar;' + #10 + 'procedure P(const x: RtbChar);' + #10 + 'begin' + #10 + '  RC(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := ''a''; P(g);' + #10 + 'end.', 'c:a');
 {$ENDIF}
@@ -1117,11 +1077,9 @@ begin
   T('A RtbChar element of var parameter array', 'type TA = array of RtbChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := ''a'';' + #10 + '  x[0] := ''b'';' +
     #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); P(a); RC(a[1]);' + #10 + 'end.', 'c:a');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_27;
 begin
-{$ENDIF}
 {$IFDEF UNICODE}
   T('A RtbChar element of value parameter array', 'type TA = array of RtbChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  RC(x[i]);' + #10 + '  RC(x[1]);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := ''a''; P(a);' + #10 + 'end.', 'c:a,c:a');
@@ -1211,11 +1169,9 @@ begin
   T('A WideChar constant into global', 'var g, h: WideChar;' + #10 + 'begin' + #10 + 'g := ''a''; RS(g);' + #10 + 'end.', 'a');
   T('A WideChar global into global', 'var g, h: WideChar;' + #10 + 'begin' + #10 + 'g := ''a''; h := g; g := ''b''; RS(h); RS(g);' + #10 + 'end.', 'a,b');
   T('A WideChar into local', 'procedure P;' + #10 + 'var l, m: WideChar;' + #10 + 'begin' + #10 + '  l := ''a'';' + #10 + '  m := l;' + #10 + '  RS(m);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'a');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_29;
 begin
-{$ENDIF}
   T('A WideChar parameter', 'var g: WideChar;' + #10 + 'procedure P(x: WideChar);' + #10 + 'var l: WideChar;' + #10 + 'begin' + #10 + '  l := x;' + #10 + '  RS(l);' + #10 + '  x := ''b'';' + #10 + '  RS(x);' + #10 + 'end;' + #10 +
     #10 + 'begin' + #10 + 'g := ''a''; P(g);' + #10 + 'end.', 'a,b');
   T('A WideChar const parameter', 'var g: WideChar;' + #10 + 'procedure P(const x: WideChar);' + #10 + 'begin' + #10 + '  RS(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := ''a''; P(g);' + #10 + 'end.', 'a');
@@ -1252,11 +1208,9 @@ begin
   T('A WideChar record of static array', 'type TR = record a: array[0..1] of WideChar; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := ''a''; i := 1; RS(r.a[i]);' + #10 + 'end.', 'a');
   T('A WideChar array of array', 'var a: array of array of WideChar; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := ''a''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'a');
   T('A WideChar static of static', 'var a: array[0..1] of array[0..1] of WideChar; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := ''a''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'a');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_30;
 begin
-{$ENDIF}
   T('A WideChar element of var parameter array', 'type TA = array of WideChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := ''a'';' + #10 + '  x[0] := ''b'';' +
     #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); P(a); RS(a[1]);' + #10 + 'end.', 'a');
   T('A WideChar element of value parameter array', 'type TA = array of WideChar;' + #10 + 'var a: TA;' + #10 + 'procedure P(x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  RS(x[i]);' + #10 + '  RS(x[1]);' + #10 + 'end;' +
@@ -1293,11 +1247,9 @@ begin
   T('A Boolean record result', 'type TR = record f: Boolean; end;' + #10 + 'var r: TR;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.f := True;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'r := F; RB(r.f);' + #10 +
     'end.', 'T');
   T('A Boolean array constant index', 'var a: array of Boolean;' + #10 + 'begin' + #10 + 'SetLength(a, 3); a[1] := True; a[2] := False; RB(a[1]); RB(a[2]);' + #10 + 'end.', 'T,F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_31;
 begin
-{$ENDIF}
   T('A Boolean array variable index', 'var a: array of Boolean; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); i := 1; a[i] := True; i := 2; a[i] := False; RB(a[1]); RB(a[i]);' + #10 + 'end.', 'T,F');
   T('A Boolean static constant index', 'var a: array[0..2] of Boolean;' + #10 + 'begin' + #10 + 'a[1] := True; a[2] := False; RB(a[1]); RB(a[2]);' + #10 + 'end.', 'T,F');
   T('A Boolean static variable index', 'var a: array[0..2] of Boolean; i: Integer;' + #10 + 'begin' + #10 + 'i := 1; a[i] := True; i := 2; a[i] := False; RB(a[1]); RB(a[i]);' + #10 + 'end.', 'T,F');
@@ -1370,11 +1322,9 @@ begin
   T('A Variant record of array', 'var r: record a: array of Variant; end; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(r.a, 2); r.a[1] := 5; i := 1; RS(r.a[i]);' + #10 + 'end.', '5');
   T('A Variant record of static array', 'type TR = record a: array[0..1] of Variant; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := 5; i := 1; RS(r.a[i]);' + #10 + 'end.', '5');
   T('A Variant array of array', 'var a: array of array of Variant; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := 5; i := 1; RS(a[i][i]);' + #10 + 'end.', '5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_33;
 begin
-{$ENDIF}
   T('A Variant static of static', 'var a: array[0..1] of array[0..1] of Variant; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := 5; i := 1; RS(a[i][i]);' + #10 + 'end.', '5');
   T('A Variant element of var parameter array', 'type TA = array of Variant;' + #10 + 'var a: TA;' + #10 + 'procedure P(var x: TA);' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := 1;' + #10 + '  x[i] := 5;' + #10 + '  x[0] := ''x'';' + #10 +
     'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); P(a); RS(a[1]);' + #10 + 'end.', '5');
@@ -1411,11 +1361,9 @@ begin
     'r.f := ''abc''; P(r); RS(r.f);' + #10 + 'end.', 'de,abc');
   T('A PChar record result', 'type TR = record f: PChar; end;' + #10 + 'var r: TR;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.f := ''abc'';' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'r := F; RS(r.f);' + #10 +
     'end.', 'abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_34;
 begin
-{$ENDIF}
   T('A PChar array constant index', 'var a: array of PChar;' + #10 + 'begin' + #10 + 'SetLength(a, 3); a[1] := ''abc''; a[2] := ''de''; RS(a[1]); RS(a[2]);' + #10 + 'end.', 'abc,de');
   T('A PChar array variable index', 'var a: array of PChar; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 3); i := 1; a[i] := ''abc''; i := 2; a[i] := ''de''; RS(a[1]); RS(a[i]);' + #10 + 'end.', 'abc,de');
   T('A PChar static constant index', 'var a: array[0..2] of PChar;' + #10 + 'begin' + #10 + 'a[1] := ''abc''; a[2] := ''de''; RS(a[1]); RS(a[2]);' + #10 + 'end.', 'abc,de');
@@ -1449,11 +1397,9 @@ begin
   T('A PChar array of static made unique', 'type TS = array[0..1] of PChar;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := ''abc''; b := a; SetLength(b, 2); b[0][1] := ''de''; RS(a[0][1]); RS(b[0][1]);' +
     #10 + 'end.', 'abc,de');
   T('A RtbPChar constant into global', 'var g, h: RtbPChar;' + #10 + 'begin' + #10 + 'g := ''abc''; RS(g);' + #10 + 'end.', 'abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_35;
 begin
-{$ENDIF}
   T('A RtbPChar global into global', 'var g, h: RtbPChar;' + #10 + 'begin' + #10 + 'g := ''abc''; h := g; g := ''de''; RS(h); RS(g);' + #10 + 'end.', 'abc,de');
   T('A RtbPChar into local', 'procedure P;' + #10 + 'var l, m: RtbPChar;' + #10 + 'begin' + #10 + '  l := ''abc'';' + #10 + '  m := l;' + #10 + '  RS(m);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'abc');
   T('A RtbPChar parameter', 'var g: RtbPChar;' + #10 + 'procedure P(x: RtbPChar);' + #10 + 'var l: RtbPChar;' + #10 + 'begin' + #10 + '  l := x;' + #10 + '  RS(l);' + #10 + '  x := ''de'';' + #10 + '  RS(x);' + #10 + 'end;' + #10 +
@@ -1528,11 +1474,9 @@ begin
     'r.f := ''abc''; P(r); RS(r.f);' + #10 + 'end.', 'abc,de');
   T('A PAnsiChar record value parameter', 'type TR = record f: PAnsiChar; end;' + #10 + 'var r: TR;' + #10 + 'procedure P(x: TR);' + #10 + 'begin' + #10 + '  x.f := ''de'';' + #10 + '  RS(x.f);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'r.f := ''abc''; P(r); RS(r.f);' + #10 + 'end.', 'de,abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_37;
 begin
-{$ENDIF}
   T('A PAnsiChar record result', 'type TR = record f: PAnsiChar; end;' + #10 + 'var r: TR;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.f := ''abc'';' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'r := F; RS(r.f);' + #10 +
     'end.', 'abc');
   T('A PAnsiChar array constant index', 'var a: array of PAnsiChar;' + #10 + 'begin' + #10 + 'SetLength(a, 3); a[1] := ''abc''; a[2] := ''de''; RS(a[1]); RS(a[2]);' + #10 + 'end.', 'abc,de');
@@ -1567,11 +1511,9 @@ begin
     #10 + 'end.', 'abc,de');
   T('A PAnsiChar array of static made unique', 'type TS = array[0..1] of PAnsiChar;' + #10 + 'var a, b: array of TS;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0][1] := ''abc''; b := a; SetLength(b, 2); b[0][1] := ''de''; RS(a[0][1]); RS(b[0][1]);' +
     #10 + 'end.', 'abc,de');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_38;
 begin
-{$ENDIF}
   T('A PWideChar constant into global', 'var g, h: PWideChar;' + #10 + 'begin' + #10 + 'g := ''abc''; RS(g);' + #10 + 'end.', 'abc');
   T('A PWideChar global into global', 'var g, h: PWideChar;' + #10 + 'begin' + #10 + 'g := ''abc''; h := g; g := ''de''; RS(h); RS(g);' + #10 + 'end.', 'abc,de');
   T('A PWideChar into local', 'procedure P;' + #10 + 'var l, m: PWideChar;' + #10 + 'begin' + #10 + '  l := ''abc'';' + #10 + '  m := l;' + #10 + '  RS(m);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'abc');
@@ -1608,11 +1550,9 @@ begin
     'r.f := ''abc''; P(r.f); RS(r.f);' + #10 + 'end.', 'abc,de');
   T('A PWideChar array of record', 'type TR = record f: PWideChar; end;' + #10 + 'var a: array of TR; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1].f := ''abc''; i := 1; RS(a[i].f);' + #10 + 'end.', 'abc');
   T('A PWideChar record of array', 'var r: record a: array of PWideChar; end; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(r.a, 2); r.a[1] := ''abc''; i := 1; RS(r.a[i]);' + #10 + 'end.', 'abc');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_39;
 begin
-{$ENDIF}
   T('A PWideChar record of static array', 'type TR = record a: array[0..1] of PWideChar; end;' + #10 + 'var r: TR; i: Integer;' + #10 + 'begin' + #10 + 'r.a[1] := ''abc''; i := 1; RS(r.a[i]);' + #10 + 'end.', 'abc');
   T('A PWideChar array of array', 'var a: array of array of PWideChar; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); SetLength(a[1], 2); a[1][1] := ''abc''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'abc');
   T('A PWideChar static of static', 'var a: array[0..1] of array[0..1] of PWideChar; i: Integer;' + #10 + 'begin' + #10 + 'a[1][1] := ''abc''; i := 1; RS(a[i][i]);' + #10 + 'end.', 'abc');
@@ -1684,11 +1624,9 @@ begin
   T('index Word local', 'var a: array of Integer;' + #10 + 'procedure P;' + #10 + 'var i: Word;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  a[1] := 42;' + #10 + '  i := 1;' + #10 + '  RI(a[i]);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '42');
   T('index Word value parameter', 'var a: array of Integer;' + #10 + 'procedure P(i: Word);' + #10 + 'begin' + #10 + '  RI(a[i]);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 42; P(1);' + #10 + 'end.', '42');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_41;
 begin
-{$ENDIF}
   T('index Word var parameter', 'var a: array of Integer; j: Word;' + #10 + 'procedure P(var i: Word);' + #10 + 'begin' + #10 + '  RI(a[i]);' + #10 + '  a[i] := 43;' + #10 + '  RI(a[1]);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'SetLength(a, 2); a[1] := 42; j := 1; P(j);' + #10 + 'end.', '42,43');
   T('index Word var parameter, static', 'var a: array[0..1] of Integer; j: Word;' + #10 + 'procedure P(var i: Word);' + #10 + 'begin' + #10 + '  RI(a[i]);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'a[1] := 42; j := 1; P(j);' + #10 + 'end.', '42');
@@ -1728,11 +1666,9 @@ begin
   T('index Integer into a record', 'type TR = record f: Integer; end;' + #10 + 'var a: array of TR; j: Integer;' + #10 + 'procedure P(var i: Integer);' + #10 + 'begin' + #10 + '  RI(a[i].f);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'SetLength(a, 2); a[1].f := 42; j := 1; P(j);' + #10 + 'end.', '42');
   T('index Int64 global, dynamic', 'var a: array of Integer; i: Int64;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[1] := 42; i := 1; RI(a[i]); a[i] := 43; RI(a[1]);' + #10 + 'end.', '42,43');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_42;
 begin
-{$ENDIF}
   T('index Int64 global, static', 'var a: array[0..1] of Integer; i: Int64;' + #10 + 'begin' + #10 + 'a[1] := 42; i := 1; RI(a[i]); a[i] := 43; RI(a[1]);' + #10 + 'end.', '42,43');
   T('index Int64 local', 'var a: array of Integer;' + #10 + 'procedure P;' + #10 + 'var i: Int64;' + #10 + 'begin' + #10 + '  SetLength(a, 2);' + #10 + '  a[1] := 42;' + #10 + '  i := 1;' + #10 + '  RI(a[i]);' + #10 + 'end;' +
     #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '42');
@@ -1768,11 +1704,9 @@ begin
     'end.', '4');
   T('CA - var parameter', 'var g: Integer;' + #10 + 'procedure P(var v: Integer);' + #10 + 'begin' + #10 + '  v := v - 3;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := 7; P(g); RI(g);' + #10 + 'end.', '4');
   T('CA - array element', 'var a: array of Integer; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); i := 1; a[i] := 7; a[i] := a[i] - 3; RI(a[1]);' + #10 + 'end.', '4');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_43;
 begin
-{$ENDIF}
   T('CA - record field', 'var r: record f: Integer; end;' + #10 + 'begin' + #10 + 'r.f := 7; r.f := r.f - 3; RI(r.f);' + #10 + 'end.', '4');
   T('CA - right side a function', 'var g: Integer;' + #10 + 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 3;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := 7; g := g - F; RI(g);' + #10 + 'end.', '4');
   T('CA * global, constant', 'var g: Integer;' + #10 + 'begin' + #10 + 'g := 7; g := g * 3; RI(g);' + #10 + 'end.', '21');
@@ -1833,11 +1767,9 @@ begin
   T('CA or var parameter', 'var g: Integer;' + #10 + 'procedure P(var v: Integer);' + #10 + 'begin' + #10 + '  v := v or 3;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := 4; P(g); RI(g);' + #10 + 'end.', '7');
   T('CA or array element', 'var a: array of Integer; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); i := 1; a[i] := 4; a[i] := a[i] or 3; RI(a[1]);' + #10 + 'end.', '7');
   T('CA or record field', 'var r: record f: Integer; end;' + #10 + 'begin' + #10 + 'r.f := 4; r.f := r.f or 3; RI(r.f);' + #10 + 'end.', '7');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_45;
 begin
-{$ENDIF}
   T('CA or right side a function', 'var g: Integer;' + #10 + 'function F: Integer;' + #10 + 'begin' + #10 + '  Result := 3;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'g := 4; g := g or F; RI(g);' + #10 + 'end.', '7');
   T('CA xor global, constant', 'var g: Integer;' + #10 + 'begin' + #10 + 'g := 7; g := g xor 3; RI(g);' + #10 + 'end.', '4');
   T('CA xor global, global', 'var g, h: Integer;' + #10 + 'begin' + #10 + 'g := 7; h := 3; g := g xor h; RI(g);' + #10 + 'end.', '4');
@@ -1865,11 +1797,9 @@ begin
   T('CO eq strings', 'var x, y: string;' + #10 + 'begin' + #10 + 'x := ''a''; y := ''b''; RB(x = y); RB(x = ''a'');' + #10 + 'end.', 'F,T');
   T('CO eq floats', 'var x, y: Double;' + #10 + 'begin' + #10 + 'x := 1.5; y := 2.5; RB(x = y); RB(x = 1.5);' + #10 + 'end.', 'F,T');
   T('CO eq array elements', 'var a: array of Integer; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 1; a[1] := 2; i := 1; RB(a[i] = a[0]);' + #10 + 'end.', 'F');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_46;
 begin
-{$ENDIF}
   T('CO ne global, constant', 'var g: Integer; b: Boolean;' + #10 + 'begin' + #10 + 'g := 2; b := g <> 2; RB(b); b := g <> 3; RB(b); b := g <> 1; RB(b);' + #10 + 'end.', 'F,T,T');
   T('CO ne into a local', 'procedure P;' + #10 + 'var l: Integer; b: Boolean;' + #10 + 'begin' + #10 + '  l := 2;' + #10 + '  b := l <> 3;' + #10 + '  RB(b);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'T');
   T('CO ne into a record field', 'var g: Integer; r: record b: Boolean; end;' + #10 + 'begin' + #10 + 'g := 2; r.b := g <> 3; RB(r.b);' + #10 + 'end.', 'T');
@@ -1898,11 +1828,9 @@ begin
   T('CO le floats', 'var x, y: Double;' + #10 + 'begin' + #10 + 'x := 1.5; y := 2.5; RB(x <= y); RB(x <= 1.5);' + #10 + 'end.', 'T,T');
   T('CO le array elements', 'var a: array of Integer; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 2); a[0] := 1; a[1] := 2; i := 1; RB(a[i] <= a[0]);' + #10 + 'end.', 'F');
   T('CO gt global, constant', 'var g: Integer; b: Boolean;' + #10 + 'begin' + #10 + 'g := 2; b := g > 2; RB(b); b := g > 3; RB(b); b := g > 1; RB(b);' + #10 + 'end.', 'F,F,T');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_47;
 begin
-{$ENDIF}
   T('CO gt into a local', 'procedure P;' + #10 + 'var l: Integer; b: Boolean;' + #10 + 'begin' + #10 + '  l := 2;' + #10 + '  b := l > 3;' + #10 + '  RB(b);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', 'F');
   T('CO gt into a record field', 'var g: Integer; r: record b: Boolean; end;' + #10 + 'begin' + #10 + 'g := 2; r.b := g > 3; RB(r.b);' + #10 + 'end.', 'F');
   T('CO gt into an array element', 'var g: Integer; a: array of Boolean;' + #10 + 'begin' + #10 + 'g := 2; SetLength(a, 1); a[0] := g > 3; RB(a[0]);' + #10 + 'end.', 'F');
@@ -1976,11 +1904,9 @@ begin
   T('if of a var parameter', 'var b: Boolean;' + #10 + 'procedure P(var x: Boolean);' + #10 + 'begin' + #10 + '  if x then RI(1) else RI(2);' + #10 + '  if not x then RI(3) else RI(4);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'b := True; P(b);' + #10 + 'end.', '1,4');
   T('while', 'var g: Integer;' + #10 + 'begin' + #10 + 'g := 0; while g < 3 do begin RI(g); g := g + 1; end;' + #10 + 'end.', '0,1,2');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_49;
 begin
-{$ENDIF}
   T('while never', 'var g: Integer;' + #10 + 'begin' + #10 + 'g := 5; while g < 3 do RI(g); RI(9);' + #10 + 'end.', '9');
   T('while Boolean', 'var b: Boolean;' + #10 + 'begin' + #10 + 'b := True; while b do begin RI(1); b := False; end;' + #10 + 'end.', '1');
   T('while break', 'var g: Integer;' + #10 + 'begin' + #10 + 'g := 0; while True do begin g := g + 1; if g = 3 then Break; end; RI(g);' + #10 + 'end.', '3');
@@ -2006,11 +1932,9 @@ begin
   T('for downto Int64 to its start', 'var g: Int64; c: Integer;' + #10 + 'begin' + #10 + 'c := 0; for g := 3 downto 1 do c := c + 1; RI(c);' + #10 + 'end.', '3');
   T('for downto UInt64 to its start', 'var g: UInt64; c: Integer;' + #10 + 'begin' + #10 + 'c := 0; for g := 3 downto 1 do c := c + 1; RI(c);' + #10 + 'end.', '3');
   T('for to', 'var g: Integer;' + #10 + 'begin' + #10 + 'for g := 1 to 3 do RI(g);' + #10 + 'end.', '1,2,3');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_50;
 begin
-{$ENDIF}
   T('for downto', 'var g: Integer;' + #10 + 'begin' + #10 + 'for g := 3 downto 1 do RI(g);' + #10 + 'end.', '3,2,1');
   T('for never', 'var g: Integer;' + #10 + 'begin' + #10 + 'for g := 3 to 1 do RI(g); RI(9);' + #10 + 'end.', '9');
   T('for once', 'var g: Integer;' + #10 + 'begin' + #10 + 'for g := 3 to 3 do RI(g);' + #10 + 'end.', '3');
@@ -2038,11 +1962,9 @@ begin
   T('minus ShortInt', 'var x: ShortInt;' + #10 + 'begin' + #10 + 'x := 5; x := -x; RI(x);' + #10 + 'end.', '-5');
   T('not ShortInt element', 'var a: array of ShortInt;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; a[0] := not a[0]; RI(a[0]);' + #10 + 'end.', '-6');
   T('minus ShortInt element', 'var a: array of ShortInt;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a[0] := 5; a[0] := -a[0]; RI(a[0]);' + #10 + 'end.', '-5');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_51;
 begin
-{$ENDIF}
   T('not ShortInt parameter', 'procedure P(x: ShortInt);' + #10 + 'begin' + #10 + '  x := not x;' + #10 + '  RI(x);' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P(5);' + #10 + 'end.', '-6');
   T('minus ShortInt var parameter', 'var x: ShortInt;' + #10 + 'procedure P(var y: ShortInt);' + #10 + 'begin' + #10 + '  y := -y;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'x := 5; P(x); RI(x);' + #10 + 'end.', '-5');
   T('not Word', 'var x: Word;' + #10 + 'begin' + #10 + 'x := 5; x := not x; RI(x);' + #10 + 'end.', '65530');
@@ -2110,11 +2032,9 @@ begin
   T('minus Currency', 'var x: Currency;' + #10 + 'begin' + #10 + 'x := 1.5; x := -x; RF(x);' + #10 + 'end.', '-1.5');
   T('minus Variant', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 5; v := -v; RS(v);' + #10 + 'end.', '-5');
   T('not Variant', 'var v: Variant; i: Integer;' + #10 + 'begin' + #10 + 'i := 5; v := i; v := not v; RS(v);' + #10 + 'end.', '-6');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_53;
 begin
-{$ENDIF}
   T('not Variant Boolean', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := True; v := not v; RB(v);' + #10 + 'end.', 'F');
 {$IFNDEF VER150}
 {$IFNDEF VER200}
@@ -2173,11 +2093,9 @@ begin
   T('raise through two levels with finally', 'procedure Boom;' + #10 + 'begin' + #10 + '  StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure Q;' + #10 + 'begin' + #10 + '  try' + #10 + '    Boom;' + #10 + '  finally' + #10 + '    RN(''q'');' + #10 +
     '  end;' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'begin' + #10 + '  try' + #10 + '    Q;' + #10 + '  finally' + #10 + '    RN(''p'');' + #10 + '  end;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 +
     'try P; except RN(''c''); end;' + #10 + 'end.', 'q,p,c');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_54;
 begin
-{$ENDIF}
   T('raise leaves locals behind', 'procedure Boom;' + #10 + 'begin' + #10 + '  StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'var s: string; a: array of string;' + #10 + 'begin' + #10 + '  s := ''x'';' + #10 +
     '  SetLength(a, 2);' + #10 + '  a[1] := s;' + #10 + '  Boom;' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'try P; except RN(''c''); end; RN(''d'');' + #10 + 'end.', 'c,d');
   T('raise with parameters on the stack', 'function G: Integer;' + #10 + 'begin' + #10 + '  Result := StrToInt(''x'');' + #10 + 'end;' + #10 + 'procedure F(s: string; i: Integer);' + #10 + 'begin' + #10 + '  RN(''no'');' + #10 + 'end;' + #10 +
@@ -2219,11 +2137,9 @@ begin
     'end.', 'a,b,c');
   T('exit in one statement try finally except', 'procedure P;' + #10 + 'begin' + #10 + '  try' + #10 + '    Exit;' + #10 + '  finally' + #10 + '    RN(''a'');' + #10 + '  except' + #10 + '    RN(''b'');' + #10 + '  end;' + #10 + '  RN(''c'');' + #10 +
     'end;' + #10 + #10 + 'begin' + #10 + 'P; RN(''d'');' + #10 + 'end.', 'a,d');
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_rt_ops_55;
 begin
-{$ENDIF}
   T('exit in one statement try except finally', 'procedure P;' + #10 + 'begin' + #10 + '  try' + #10 + '    Exit;' + #10 + '  except' + #10 + '    RN(''b'');' + #10 + '  finally' + #10 + '    RN(''a'');' + #10 + '  end;' + #10 + '  RN(''c'');' + #10 +
     'end;' + #10 + #10 + 'begin' + #10 + 'P; RN(''d'');' + #10 + 'end.', 'a,d');
   T('break in one statement try except finally', 'var g: Integer;' + #10 + 'begin' + #10 + 'for g := 1 to 2 do begin try Break; except RN(''b''); finally RN(''a''); end; end; RN(''c'');' + #10 + 'end.', 'a,c');
@@ -2235,59 +2151,59 @@ end;
 procedure GenSec_rt_ops;
 begin
   GenSec_rt_ops_0;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_2;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_3;{$ENDIF}
+  GenSec_rt_ops_1;
+  GenSec_rt_ops_2;
+  GenSec_rt_ops_3;
   GenSec_rt_ops_4;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_5;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_6;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_7;{$ENDIF}
+  GenSec_rt_ops_5;
+  GenSec_rt_ops_6;
+  GenSec_rt_ops_7;
   GenSec_rt_ops_8;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_9;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_10;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_11;{$ENDIF}
+  GenSec_rt_ops_9;
+  GenSec_rt_ops_10;
+  GenSec_rt_ops_11;
   GenSec_rt_ops_12;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_13;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_14;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_15;{$ENDIF}
+  GenSec_rt_ops_13;
+  GenSec_rt_ops_14;
+  GenSec_rt_ops_15;
   GenSec_rt_ops_16;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_17;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_18;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_19;{$ENDIF}
+  GenSec_rt_ops_17;
+  GenSec_rt_ops_18;
+  GenSec_rt_ops_19;
   GenSec_rt_ops_20;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_21;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_22;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_23;{$ENDIF}
+  GenSec_rt_ops_21;
+  GenSec_rt_ops_22;
+  GenSec_rt_ops_23;
   GenSec_rt_ops_24;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_25;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_26;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_27;{$ENDIF}
+  GenSec_rt_ops_25;
+  GenSec_rt_ops_26;
+  GenSec_rt_ops_27;
   GenSec_rt_ops_28;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_29;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_30;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_31;{$ENDIF}
+  GenSec_rt_ops_29;
+  GenSec_rt_ops_30;
+  GenSec_rt_ops_31;
   GenSec_rt_ops_32;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_33;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_34;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_35;{$ENDIF}
+  GenSec_rt_ops_33;
+  GenSec_rt_ops_34;
+  GenSec_rt_ops_35;
   GenSec_rt_ops_36;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_37;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_38;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_39;{$ENDIF}
+  GenSec_rt_ops_37;
+  GenSec_rt_ops_38;
+  GenSec_rt_ops_39;
   GenSec_rt_ops_40;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_41;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_42;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_43;{$ENDIF}
+  GenSec_rt_ops_41;
+  GenSec_rt_ops_42;
+  GenSec_rt_ops_43;
   GenSec_rt_ops_44;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_45;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_46;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_47;{$ENDIF}
+  GenSec_rt_ops_45;
+  GenSec_rt_ops_46;
+  GenSec_rt_ops_47;
   GenSec_rt_ops_48;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_49;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_50;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_51;{$ENDIF}
+  GenSec_rt_ops_49;
+  GenSec_rt_ops_50;
+  GenSec_rt_ops_51;
   GenSec_rt_ops_52;
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_53;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_54;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_rt_ops_55;{$ENDIF}
+  GenSec_rt_ops_53;
+  GenSec_rt_ops_54;
+  GenSec_rt_ops_55;
 end;

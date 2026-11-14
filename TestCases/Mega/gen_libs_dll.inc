@@ -80,11 +80,9 @@ begin
 {$IFDEF MSWINDOWS}
   T('PChar matches the script', 'function atoi(s: PAnsiChar): Integer; external ''atoi@msvcrt.dll cdecl'';' + #10 + #10 + 'begin' + #10 + 'RI(atoi(''42'')); RI(atoi(''x''));' + #10 + 'end.', '42,0');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dll_1;
 begin
-{$ENDIF}
 {$IFDEF MSWINDOWS}
   T('Byte and Word', 'function toupper(c: Integer): Integer; external ''toupper@msvcrt.dll cdecl'';' + #10 + 'function LOWORD_(a, b, c: Word): Integer; external ''MulDiv@kernel32.dll stdcall'';' + #10 + #10 + 'begin' + #10 +
     'RI(toupper(97)); RI(LOWORD_(6, 7, 2));' + #10 + 'end.', '65,21');
@@ -178,11 +176,9 @@ begin
 {$IFDEF MSWINDOWS}
   T('compile: two unknown options', 'function MulDiv(a, b, c: Integer): Integer; external ''MulDiv@kernel32.dll stdcall delayload nonsense'';' + #10 + 'begin' + #10 + '  RN(''ran'');' + #10 + 'end.', '#C:ecCustomError@2:1');
 {$ENDIF}
-{$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_dll_2;
 begin
-{$ENDIF}
 {$IFDEF MSWINDOWS}
   T('compile: procedure', 'procedure SetLastError(c: Cardinal); external ''SetLastError@kernel32.dll stdcall'';' + #10 + 'begin' + #10 + '  SetLastError(0); RN(''ok'');' + #10 + 'end.', 'ok');
 {$ENDIF}
@@ -197,6 +193,6 @@ end;
 procedure GenSec_libs_dll;
 begin
   GenSec_libs_dll_0;
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dll_1;{$ENDIF}
-  {$IFNDEF MEGA_MERGE}GenSec_libs_dll_2;{$ENDIF}
+  GenSec_libs_dll_1;
+  GenSec_libs_dll_2;
 end;

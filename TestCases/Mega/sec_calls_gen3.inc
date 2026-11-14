@@ -12822,7 +12822,6 @@ begin
   CaFire16576(ev);
 end;
 {$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16577 = procedure(a0: TCaRcrab) of object;
@@ -12834,8 +12833,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16578 = procedure(const a0: TCaRcrab) of object;
@@ -12847,8 +12844,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16579 = procedure(var a0: TCaRcrab) of object;
@@ -12861,8 +12856,6 @@ begin
   RI(l0.f0); RI(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16580 = procedure(out a0: TCaRcrab) of object;
@@ -12874,8 +12867,6 @@ begin
   RI(l0.f0); RI(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16581 = function: TCaRcrab of object;
@@ -12887,8 +12878,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16582 = procedure(a0: Integer; a1: TCaRcrab; a2: Integer) of object;
@@ -12900,8 +12889,6 @@ begin
   ev(101, l1, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16583 = procedure(a0: Integer; a1: Integer; a2: TCaRcrab; a3: Integer) of object;
@@ -12913,8 +12900,6 @@ begin
   ev(101, 102, l2, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16584 = function(a0: Integer; a1: Integer; a2: Integer): TCaRcrab of object;
@@ -12926,8 +12911,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16585 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrab; a4: Integer) of object;
@@ -12939,8 +12922,6 @@ begin
   ev(101, 102, 103, l3, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16586 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrab of object;
@@ -12952,8 +12933,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16587 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrab; a5: Integer) of object;
@@ -12965,8 +12944,6 @@ begin
   ev(101, 102, 103, 104, l4, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16588 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrab of object;
@@ -12978,8 +12955,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16589 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrab; a7: Integer) of object;
@@ -12991,8 +12966,6 @@ begin
   ev(101, 102, 103, 104, 105, 106, l6, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16590 = procedure(a0: TCaRcrab) of object;
@@ -13011,8 +12984,6 @@ begin
   CaFire16590(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16591 = function: TCaRcrab of object;
@@ -13031,8 +13002,6 @@ begin
   CaFire16591(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16592 = procedure(a0: TCaRcrabd) of object;
@@ -13044,8 +13013,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16593 = procedure(const a0: TCaRcrabd) of object;
@@ -13057,8 +13024,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16594 = procedure(var a0: TCaRcrabd) of object;
@@ -13071,8 +13036,6 @@ begin
   RI(l0.f0); RF(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16595 = procedure(out a0: TCaRcrabd) of object;
@@ -13084,8 +13047,6 @@ begin
   RI(l0.f0); RF(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16596 = function: TCaRcrabd of object;
@@ -13097,8 +13058,6 @@ begin
   RI(r.f0); RF(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16597 = procedure(a0: Integer; a1: TCaRcrabd; a2: Integer) of object;
@@ -13110,8 +13069,6 @@ begin
   ev(101, l1, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16598 = procedure(a0: Integer; a1: Integer; a2: TCaRcrabd; a3: Integer) of object;
@@ -13123,8 +13080,6 @@ begin
   ev(101, 102, l2, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16599 = function(a0: Integer; a1: Integer; a2: Integer): TCaRcrabd of object;
@@ -13136,8 +13091,6 @@ begin
   RI(r.f0); RF(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16600 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrabd; a4: Integer) of object;
@@ -13149,8 +13102,6 @@ begin
   ev(101, 102, 103, l3, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16601 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrabd of object;
@@ -13162,8 +13113,6 @@ begin
   RI(r.f0); RF(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16602 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrabd; a5: Integer) of object;
@@ -13175,8 +13124,6 @@ begin
   ev(101, 102, 103, 104, l4, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16603 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrabd of object;
@@ -13188,8 +13135,6 @@ begin
   RI(r.f0); RF(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16604 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrabd; a7: Integer) of object;
@@ -13201,8 +13146,6 @@ begin
   ev(101, 102, 103, 104, 105, 106, l6, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16605 = procedure(a0: TCaRcrabd) of object;
@@ -13221,8 +13164,6 @@ begin
   CaFire16605(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16606 = function: TCaRcrabd of object;
@@ -13241,8 +13182,6 @@ begin
   CaFire16606(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16607 = procedure(a0: TCaRcraib) of object;
@@ -13254,8 +13193,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16608 = procedure(const a0: TCaRcraib) of object;
@@ -13267,8 +13204,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16609 = procedure(var a0: TCaRcraib) of object;
@@ -13281,8 +13216,6 @@ begin
   RI(l0.f0); RI(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16610 = procedure(out a0: TCaRcraib) of object;
@@ -13294,8 +13227,6 @@ begin
   RI(l0.f0); RI(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16611 = function: TCaRcraib of object;
@@ -13307,8 +13238,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16612 = procedure(a0: Integer; a1: TCaRcraib; a2: Integer) of object;
@@ -13320,8 +13249,6 @@ begin
   ev(101, l1, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16613 = procedure(a0: Integer; a1: Integer; a2: TCaRcraib; a3: Integer) of object;
@@ -13333,8 +13260,6 @@ begin
   ev(101, 102, l2, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16614 = function(a0: Integer; a1: Integer; a2: Integer): TCaRcraib of object;
@@ -13346,8 +13271,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16615 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcraib; a4: Integer) of object;
@@ -13359,8 +13282,6 @@ begin
   ev(101, 102, 103, l3, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16616 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcraib of object;
@@ -13372,8 +13293,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16617 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcraib; a5: Integer) of object;
@@ -13385,8 +13304,6 @@ begin
   ev(101, 102, 103, 104, l4, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16618 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcraib of object;
@@ -13398,8 +13315,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16619 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcraib; a7: Integer) of object;
@@ -13411,8 +13326,6 @@ begin
   ev(101, 102, 103, 104, 105, 106, l6, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16620 = procedure(a0: TCaRcraib) of object;
@@ -13431,8 +13344,6 @@ begin
   CaFire16620(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16621 = function: TCaRcraib of object;
@@ -13451,8 +13362,6 @@ begin
   CaFire16621(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16622 = procedure(a0: TCaRcrawb) of object;
@@ -13464,8 +13373,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16623 = procedure(const a0: TCaRcrawb) of object;
@@ -13477,8 +13384,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16624 = procedure(var a0: TCaRcrawb) of object;
@@ -13491,8 +13396,6 @@ begin
   RI(l0.f0); RI(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16625 = procedure(out a0: TCaRcrawb) of object;
@@ -13504,8 +13407,6 @@ begin
   RI(l0.f0); RI(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16626 = function: TCaRcrawb of object;
@@ -13517,8 +13418,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16627 = procedure(a0: Integer; a1: TCaRcrawb; a2: Integer) of object;
@@ -13530,8 +13429,6 @@ begin
   ev(101, l1, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16628 = procedure(a0: Integer; a1: Integer; a2: TCaRcrawb; a3: Integer) of object;
@@ -13543,8 +13440,6 @@ begin
   ev(101, 102, l2, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16629 = function(a0: Integer; a1: Integer; a2: Integer): TCaRcrawb of object;
@@ -13556,8 +13451,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16630 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrawb; a4: Integer) of object;
@@ -13569,8 +13462,6 @@ begin
   ev(101, 102, 103, l3, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16631 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrawb of object;
@@ -13582,8 +13473,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16632 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrawb; a5: Integer) of object;
@@ -13595,8 +13484,6 @@ begin
   ev(101, 102, 103, 104, l4, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16633 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrawb of object;
@@ -13608,8 +13495,6 @@ begin
   RI(r.f0); RI(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16634 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrawb; a7: Integer) of object;
@@ -13621,8 +13506,6 @@ begin
   ev(101, 102, 103, 104, 105, 106, l6, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16635 = procedure(a0: TCaRcrawb) of object;
@@ -13641,8 +13524,6 @@ begin
   CaFire16635(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16636 = function: TCaRcrawb of object;
@@ -13661,8 +13542,6 @@ begin
   CaFire16636(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16637 = procedure(a0: TCaRcrabs) of object;
@@ -13674,8 +13553,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16638 = procedure(const a0: TCaRcrabs) of object;
@@ -13687,8 +13564,6 @@ begin
   ev(l0);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16639 = procedure(var a0: TCaRcrabs) of object;
@@ -13701,8 +13576,6 @@ begin
   RI(l0.f0); RS(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16640 = procedure(out a0: TCaRcrabs) of object;
@@ -13714,8 +13587,6 @@ begin
   RI(l0.f0); RS(l0.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16641 = function: TCaRcrabs of object;
@@ -13727,8 +13598,6 @@ begin
   RI(r.f0); RS(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16642 = procedure(a0: Integer; a1: TCaRcrabs; a2: Integer) of object;
@@ -13740,8 +13609,6 @@ begin
   ev(101, l1, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16643 = procedure(a0: Integer; a1: Integer; a2: TCaRcrabs; a3: Integer) of object;
@@ -13753,8 +13620,6 @@ begin
   ev(101, 102, l2, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16644 = function(a0: Integer; a1: Integer; a2: Integer): TCaRcrabs of object;
@@ -13766,8 +13631,6 @@ begin
   RI(r.f0); RS(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16645 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrabs; a4: Integer) of object;
@@ -13779,8 +13642,6 @@ begin
   ev(101, 102, 103, l3, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16646 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrabs of object;
@@ -13792,8 +13653,6 @@ begin
   RI(r.f0); RS(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16647 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrabs; a5: Integer) of object;
@@ -13805,8 +13664,6 @@ begin
   ev(101, 102, 103, 104, l4, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16648 = function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrabs of object;
@@ -13818,8 +13675,6 @@ begin
   RI(r.f0); RS(r.f1);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16649 = procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrabs; a7: Integer) of object;
@@ -13831,8 +13686,6 @@ begin
   ev(101, 102, 103, 104, 105, 106, l6, 151);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16650 = procedure(a0: TCaRcrabs) of object;
@@ -13851,8 +13704,6 @@ begin
   CaFire16650(ev);
 end;
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
 type
   TCaE16651 = function: TCaRcrabs of object;
@@ -13870,7 +13721,6 @@ begin
   TMethod(ev) := GCaExec.GetProcAsMethodN('EV');
   CaFire16651(ev);
 end;
-{$ENDIF}
 {$ENDIF}
 {$IFDEF CA_HANDLER}
 type
@@ -23351,7 +23201,7 @@ begin
     'w:rone');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW9);{$ENDIF}
   CaGo('event.pwch.var', 1, cfEvent,
     'procedure(var a0: PWideChar)',
     @CaFire15904, cdRegister,
@@ -27851,7 +27701,7 @@ begin
     'w:ra0');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW9);{$ENDIF}
   CaGo('event.rr.var', 43, cfEvent,
     'procedure(var a0: TCaRcrr)',
     @CaFire16549, cdRegister,
@@ -28045,7 +27895,6 @@ begin
     'function Ev: TCaRcrpi; begin Result.f0 := ''pb0''; Result.f1 := 410001; end; begin Fire; end.',
     'pb0,410001');
 {$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.val', 45, cfEvent,
     'procedure(a0: TCaRcrab)',
@@ -28053,8 +27902,6 @@ begin
     'procedure Ev(a0: TCaRcrab); begin RI(a0.f0); RI(a0.f1); end; begin Fire(@Ev); end.',
     '11,110001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.const', 45, cfEvent,
     'procedure(const a0: TCaRcrab)',
@@ -28062,8 +27909,6 @@ begin
     'procedure Ev(const a0: TCaRcrab); begin RI(a0.f0); RI(a0.f1); end; begin Fire(@Ev); end.',
     '11,110001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.var', 45, cfEvent,
     'procedure(var a0: TCaRcrab)',
@@ -28071,8 +27916,6 @@ begin
     'procedure Ev(var a0: TCaRcrab); begin RI(a0.f0); RI(a0.f1); a0.f0 := 41; a0.f1 := 410001; end; begin Fire(@Ev); end.',
     '11,110001,41,410001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.out', 45, cfEvent,
     'procedure(out a0: TCaRcrab)',
@@ -28080,8 +27923,6 @@ begin
     'procedure Ev(out a0: TCaRcrab); begin a0.f0 := 41; a0.f1 := 410001; end; begin Fire(@Ev); end.',
     '41,410001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.ret', 45, cfEvent,
     'function: TCaRcrab',
@@ -28089,8 +27930,6 @@ begin
     'function Ev: TCaRcrab; begin Result.f0 := 41; Result.f1 := 410001; end; begin Fire(@Ev); end.',
     '41,410001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.val.p1', 45, cfEvent,
     'procedure(a0: Integer; a1: TCaRcrab; a2: Integer)',
@@ -28098,8 +27937,6 @@ begin
     'procedure Ev(a0: Integer; a1: TCaRcrab; a2: Integer); begin RI(a0); RI(a1.f0); RI(a1.f1); RI(a2); end; begin Fire(@Ev); end.',
     '101,11,110001,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.val.p2', 45, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: TCaRcrab; a3: Integer)',
@@ -28107,8 +27944,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: TCaRcrab; a3: Integer); begin RI(a0); RI(a1); RI(a2.f0); RI(a2.f1); RI(a3); end; begin Fire(@Ev); end.',
     '101,102,11,110001,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.ret.p2', 45, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaRcrab',
@@ -28116,8 +27951,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer): TCaRcrab; begin RI(a0); RI(a1); RI(a2); Result.f0 := 41; Result.f1 := 410001; end; begin Fire(@Ev); end.',
     '101,102,151,41,410001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.val.p3', 45, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrab; a4: Integer)',
@@ -28125,8 +27958,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrab; a4: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3.f0); RI(a3.f1); RI(a4); end; begin Fire(@Ev); end.',
     '101,102,103,11,110001,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.ret.p3', 45, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrab',
@@ -28134,8 +27965,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrab; begin RI(a0); RI(a1); RI(a2); RI(a3); Result.f0 := 41; Result.f1 := 410001; end; begin Fire(@Ev); end.',
     '101,102,103,151,41,410001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.val.p4', 45, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrab; a5: Integer)',
@@ -28143,8 +27972,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrab; a5: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4.f0); RI(a4.f1); RI(a5); end; begin Fire(@Ev' + '); end.',
     '101,102,103,104,11,110001,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.ret.p4', 45, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrab',
@@ -28153,8 +27980,6 @@ begin
     'in Fire(@Ev); end.',
     '101,102,103,104,151,41,410001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rab.val.p6', 45, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrab; a7: Integer)',
@@ -28163,25 +27988,19 @@ begin
     '0); RI(a6.f1); RI(a7); end; begin Fire(@Ev); end.',
     '101,102,103,104,105,106,11,110001,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rab.val', 45, @CaFireN16590,
     'procedure Ev(a0: TCaRcrab); begin RI(a0.f0); RI(a0.f1); end; begin Fire; end.',
     '11,110001');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rab.ret', 45, @CaFireN16591,
     'function Ev: TCaRcrab; begin Result.f0 := 41; Result.f1 := 410001; end; begin Fire; end.',
     '41,410001');
 {$ENDIF}
-{$ENDIF}
 end;
 procedure CaB_gen3_1080;
 begin
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.val', 46, cfEvent,
     'procedure(a0: TCaRcrabd)',
@@ -28189,8 +28008,6 @@ begin
     'procedure Ev(a0: TCaRcrabd); begin RI(a0.f0); RF(a0.f1); end; begin Fire(@Ev); end.',
     '11,2.5');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.const', 46, cfEvent,
     'procedure(const a0: TCaRcrabd)',
@@ -28198,8 +28015,6 @@ begin
     'procedure Ev(const a0: TCaRcrabd); begin RI(a0.f0); RF(a0.f1); end; begin Fire(@Ev); end.',
     '11,2.5');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.var', 46, cfEvent,
     'procedure(var a0: TCaRcrabd)',
@@ -28207,8 +28022,6 @@ begin
     'procedure Ev(var a0: TCaRcrabd); begin RI(a0.f0); RF(a0.f1); a0.f0 := 41; a0.f1 := 5.25; end; begin Fire(@Ev); end.',
     '11,2.5,41,5.25');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.out', 46, cfEvent,
     'procedure(out a0: TCaRcrabd)',
@@ -28216,8 +28029,6 @@ begin
     'procedure Ev(out a0: TCaRcrabd); begin a0.f0 := 41; a0.f1 := 5.25; end; begin Fire(@Ev); end.',
     '41,5.25');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.ret', 46, cfEvent,
     'function: TCaRcrabd',
@@ -28225,8 +28036,6 @@ begin
     'function Ev: TCaRcrabd; begin Result.f0 := 41; Result.f1 := 5.25; end; begin Fire(@Ev); end.',
     '41,5.25');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.val.p1', 46, cfEvent,
     'procedure(a0: Integer; a1: TCaRcrabd; a2: Integer)',
@@ -28234,8 +28043,6 @@ begin
     'procedure Ev(a0: Integer; a1: TCaRcrabd; a2: Integer); begin RI(a0); RI(a1.f0); RF(a1.f1); RI(a2); end; begin Fire(@Ev); end.',
     '101,11,2.5,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.val.p2', 46, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: TCaRcrabd; a3: Integer)',
@@ -28243,8 +28050,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: TCaRcrabd; a3: Integer); begin RI(a0); RI(a1); RI(a2.f0); RF(a2.f1); RI(a3); end; begin Fire(@Ev); end.',
     '101,102,11,2.5,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.ret.p2', 46, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaRcrabd',
@@ -28252,8 +28057,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer): TCaRcrabd; begin RI(a0); RI(a1); RI(a2); Result.f0 := 41; Result.f1 := 5.25; end; begin Fire(@Ev); end.',
     '101,102,151,41,5.25');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.val.p3', 46, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrabd; a4: Integer)',
@@ -28261,8 +28064,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrabd; a4: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3.f0); RF(a3.f1); RI(a4); end; begin Fire(@Ev); end.',
     '101,102,103,11,2.5,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.ret.p3', 46, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrabd',
@@ -28270,8 +28071,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrabd; begin RI(a0); RI(a1); RI(a2); RI(a3); Result.f0 := 41; Result.f1 := 5.25; end; begin Fire(@Ev); end.',
     '101,102,103,151,41,5.25');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.val.p4', 46, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrabd; a5: Integer)',
@@ -28279,8 +28078,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrabd; a5: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4.f0); RF(a4.f1); RI(a5); end; begin Fire(@E' + 'v); end.',
     '101,102,103,104,11,2.5,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.ret.p4', 46, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrabd',
@@ -28289,8 +28086,6 @@ begin
     'n Fire(@Ev); end.',
     '101,102,103,104,151,41,5.25');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabd.val.p6', 46, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrabd; a7: Integer)',
@@ -28299,22 +28094,16 @@ begin
     'f0); RF(a6.f1); RI(a7); end; begin Fire(@Ev); end.',
     '101,102,103,104,105,106,11,2.5,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rabd.val', 46, @CaFireN16605,
     'procedure Ev(a0: TCaRcrabd); begin RI(a0.f0); RF(a0.f1); end; begin Fire; end.',
     '11,2.5');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rabd.ret', 46, @CaFireN16606,
     'function Ev: TCaRcrabd; begin Result.f0 := 41; Result.f1 := 5.25; end; begin Fire; end.',
     '41,5.25');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.val', 47, cfEvent,
     'procedure(a0: TCaRcraib)',
@@ -28322,8 +28111,6 @@ begin
     'procedure Ev(a0: TCaRcraib); begin RI(a0.f0); RI(a0.f1); end; begin Fire(@Ev); end.',
     '110000,12');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.const', 47, cfEvent,
     'procedure(const a0: TCaRcraib)',
@@ -28331,8 +28118,6 @@ begin
     'procedure Ev(const a0: TCaRcraib); begin RI(a0.f0); RI(a0.f1); end; begin Fire(@Ev); end.',
     '110000,12');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.var', 47, cfEvent,
     'procedure(var a0: TCaRcraib)',
@@ -28340,8 +28125,6 @@ begin
     'procedure Ev(var a0: TCaRcraib); begin RI(a0.f0); RI(a0.f1); a0.f0 := 410000; a0.f1 := 42; end; begin Fire(@Ev); end.',
     '110000,12,410000,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.out', 47, cfEvent,
     'procedure(out a0: TCaRcraib)',
@@ -28349,8 +28132,6 @@ begin
     'procedure Ev(out a0: TCaRcraib); begin a0.f0 := 410000; a0.f1 := 42; end; begin Fire(@Ev); end.',
     '410000,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.ret', 47, cfEvent,
     'function: TCaRcraib',
@@ -28358,8 +28139,6 @@ begin
     'function Ev: TCaRcraib; begin Result.f0 := 410000; Result.f1 := 42; end; begin Fire(@Ev); end.',
     '410000,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.val.p1', 47, cfEvent,
     'procedure(a0: Integer; a1: TCaRcraib; a2: Integer)',
@@ -28367,8 +28146,6 @@ begin
     'procedure Ev(a0: Integer; a1: TCaRcraib; a2: Integer); begin RI(a0); RI(a1.f0); RI(a1.f1); RI(a2); end; begin Fire(@Ev); end.',
     '101,110000,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.val.p2', 47, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: TCaRcraib; a3: Integer)',
@@ -28376,8 +28153,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: TCaRcraib; a3: Integer); begin RI(a0); RI(a1); RI(a2.f0); RI(a2.f1); RI(a3); end; begin Fire(@Ev); end.',
     '101,102,110000,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.ret.p2', 47, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaRcraib',
@@ -28385,8 +28160,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer): TCaRcraib; begin RI(a0); RI(a1); RI(a2); Result.f0 := 410000; Result.f1 := 42; end; begin Fire(@Ev); end.',
     '101,102,151,410000,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.val.p3', 47, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcraib; a4: Integer)',
@@ -28394,8 +28167,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcraib; a4: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3.f0); RI(a3.f1); RI(a4); end; begin Fire(@Ev); end.',
     '101,102,103,110000,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.ret.p3', 47, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcraib',
@@ -28403,8 +28174,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcraib; begin RI(a0); RI(a1); RI(a2); RI(a3); Result.f0 := 410000; Result.f1 := 42; end; begin Fire(@Ev); end.',
     '101,102,103,151,410000,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.val.p4', 47, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcraib; a5: Integer)',
@@ -28412,8 +28181,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcraib; a5: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4.f0); RI(a4.f1); RI(a5); end; begin Fire(@E' + 'v); end.',
     '101,102,103,104,110000,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.ret.p4', 47, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcraib',
@@ -28422,8 +28189,6 @@ begin
     'gin Fire(@Ev); end.',
     '101,102,103,104,151,410000,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.raib.val.p6', 47, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcraib; a7: Integer)',
@@ -28432,22 +28197,16 @@ begin
     'f0); RI(a6.f1); RI(a7); end; begin Fire(@Ev); end.',
     '101,102,103,104,105,106,110000,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.raib.val', 47, @CaFireN16620,
     'procedure Ev(a0: TCaRcraib); begin RI(a0.f0); RI(a0.f1); end; begin Fire; end.',
     '110000,12');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.raib.ret', 47, @CaFireN16621,
     'function Ev: TCaRcraib; begin Result.f0 := 410000; Result.f1 := 42; end; begin Fire; end.',
     '410000,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.val', 48, cfEvent,
     'procedure(a0: TCaRcrawb)',
@@ -28455,8 +28214,6 @@ begin
     'procedure Ev(a0: TCaRcrawb); begin RI(a0.f0); RI(a0.f1); end; begin Fire(@Ev); end.',
     '1100,12');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.const', 48, cfEvent,
     'procedure(const a0: TCaRcrawb)',
@@ -28464,8 +28221,6 @@ begin
     'procedure Ev(const a0: TCaRcrawb); begin RI(a0.f0); RI(a0.f1); end; begin Fire(@Ev); end.',
     '1100,12');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.var', 48, cfEvent,
     'procedure(var a0: TCaRcrawb)',
@@ -28473,8 +28228,6 @@ begin
     'procedure Ev(var a0: TCaRcrawb); begin RI(a0.f0); RI(a0.f1); a0.f0 := 4100; a0.f1 := 42; end; begin Fire(@Ev); end.',
     '1100,12,4100,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.out', 48, cfEvent,
     'procedure(out a0: TCaRcrawb)',
@@ -28482,8 +28235,6 @@ begin
     'procedure Ev(out a0: TCaRcrawb); begin a0.f0 := 4100; a0.f1 := 42; end; begin Fire(@Ev); end.',
     '4100,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.ret', 48, cfEvent,
     'function: TCaRcrawb',
@@ -28491,8 +28242,6 @@ begin
     'function Ev: TCaRcrawb; begin Result.f0 := 4100; Result.f1 := 42; end; begin Fire(@Ev); end.',
     '4100,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.val.p1', 48, cfEvent,
     'procedure(a0: Integer; a1: TCaRcrawb; a2: Integer)',
@@ -28500,8 +28249,6 @@ begin
     'procedure Ev(a0: Integer; a1: TCaRcrawb; a2: Integer); begin RI(a0); RI(a1.f0); RI(a1.f1); RI(a2); end; begin Fire(@Ev); end.',
     '101,1100,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.val.p2', 48, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: TCaRcrawb; a3: Integer)',
@@ -28509,8 +28256,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: TCaRcrawb; a3: Integer); begin RI(a0); RI(a1); RI(a2.f0); RI(a2.f1); RI(a3); end; begin Fire(@Ev); end.',
     '101,102,1100,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.ret.p2', 48, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaRcrawb',
@@ -28518,8 +28263,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer): TCaRcrawb; begin RI(a0); RI(a1); RI(a2); Result.f0 := 4100; Result.f1 := 42; end; begin Fire(@Ev); end.',
     '101,102,151,4100,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.val.p3', 48, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrawb; a4: Integer)',
@@ -28527,8 +28270,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrawb; a4: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3.f0); RI(a3.f1); RI(a4); end; begin Fire(@Ev); end.',
     '101,102,103,1100,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.ret.p3', 48, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrawb',
@@ -28536,11 +28277,9 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrawb; begin RI(a0); RI(a1); RI(a2); RI(a3); Result.f0 := 4100; Result.f1 := 42; end; begin Fire(@Ev); end.',
     '101,102,103,151,4100,42');
 {$ENDIF}
-{$ENDIF}
 end;
 procedure CaB_gen3_1120;
 begin
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.val.p4', 48, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrawb; a5: Integer)',
@@ -28548,8 +28287,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrawb; a5: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4.f0); RI(a4.f1); RI(a5); end; begin Fire(@E' + 'v); end.',
     '101,102,103,104,1100,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.ret.p4', 48, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrawb',
@@ -28558,8 +28295,6 @@ begin
     'n Fire(@Ev); end.',
     '101,102,103,104,151,4100,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rawb.val.p6', 48, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrawb; a7: Integer)',
@@ -28568,22 +28303,16 @@ begin
     'f0); RI(a6.f1); RI(a7); end; begin Fire(@Ev); end.',
     '101,102,103,104,105,106,1100,12,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rawb.val', 48, @CaFireN16635,
     'procedure Ev(a0: TCaRcrawb); begin RI(a0.f0); RI(a0.f1); end; begin Fire; end.',
     '1100,12');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rawb.ret', 48, @CaFireN16636,
     'function Ev: TCaRcrawb; begin Result.f0 := 4100; Result.f1 := 42; end; begin Fire; end.',
     '4100,42');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.val', 49, cfEvent,
     'procedure(a0: TCaRcrabs)',
@@ -28591,8 +28320,6 @@ begin
     'procedure Ev(a0: TCaRcrabs); begin RI(a0.f0); RS(a0.f1); end; begin Fire(@Ev); end.',
     '11,sa1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.const', 49, cfEvent,
     'procedure(const a0: TCaRcrabs)',
@@ -28600,8 +28327,6 @@ begin
     'procedure Ev(const a0: TCaRcrabs); begin RI(a0.f0); RS(a0.f1); end; begin Fire(@Ev); end.',
     '11,sa1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.var', 49, cfEvent,
     'procedure(var a0: TCaRcrabs)',
@@ -28609,8 +28334,6 @@ begin
     'procedure Ev(var a0: TCaRcrabs); begin RI(a0.f0); RS(a0.f1); a0.f0 := 41; a0.f1 := ''sb1''; end; begin Fire(@Ev); end.',
     '11,sa1,41,sb1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.out', 49, cfEvent,
     'procedure(out a0: TCaRcrabs)',
@@ -28618,8 +28341,6 @@ begin
     'procedure Ev(out a0: TCaRcrabs); begin a0.f0 := 41; a0.f1 := ''sb1''; end; begin Fire(@Ev); end.',
     '41,sb1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.ret', 49, cfEvent,
     'function: TCaRcrabs',
@@ -28627,8 +28348,6 @@ begin
     'function Ev: TCaRcrabs; begin Result.f0 := 41; Result.f1 := ''sb1''; end; begin Fire(@Ev); end.',
     '41,sb1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.val.p1', 49, cfEvent,
     'procedure(a0: Integer; a1: TCaRcrabs; a2: Integer)',
@@ -28636,8 +28355,6 @@ begin
     'procedure Ev(a0: Integer; a1: TCaRcrabs; a2: Integer); begin RI(a0); RI(a1.f0); RS(a1.f1); RI(a2); end; begin Fire(@Ev); end.',
     '101,11,sa1,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.val.p2', 49, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: TCaRcrabs; a3: Integer)',
@@ -28645,8 +28362,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: TCaRcrabs; a3: Integer); begin RI(a0); RI(a1); RI(a2.f0); RS(a2.f1); RI(a3); end; begin Fire(@Ev); end.',
     '101,102,11,sa1,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.ret.p2', 49, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaRcrabs',
@@ -28654,8 +28369,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer): TCaRcrabs; begin RI(a0); RI(a1); RI(a2); Result.f0 := 41; Result.f1 := ''sb1''; end; begin Fire(@Ev); end.',
     '101,102,151,41,sb1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.val.p3', 49, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrabs; a4: Integer)',
@@ -28663,8 +28376,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: TCaRcrabs; a4: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3.f0); RS(a3.f1); RI(a4); end; begin Fire(@Ev); end.',
     '101,102,103,11,sa1,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.ret.p3', 49, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrabs',
@@ -28672,8 +28383,6 @@ begin
     'function Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRcrabs; begin RI(a0); RI(a1); RI(a2); RI(a3); Result.f0 := 41; Result.f1 := ''sb1''; end; begin Fire(@Ev); end.',
     '101,102,103,151,41,sb1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.val.p4', 49, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrabs; a5: Integer)',
@@ -28681,8 +28390,6 @@ begin
     'procedure Ev(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: TCaRcrabs; a5: Integer); begin RI(a0); RI(a1); RI(a2); RI(a3); RI(a4.f0); RS(a4.f1); RI(a5); end; begin Fire(@E' + 'v); end.',
     '101,102,103,104,11,sa1,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.ret.p4', 49, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRcrabs',
@@ -28691,8 +28398,6 @@ begin
     'egin Fire(@Ev); end.',
     '101,102,103,104,151,41,sb1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGo('event.rabs.val.p6', 49, cfEvent,
     'procedure(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer; a5: Integer; a6: TCaRcrabs; a7: Integer)',
@@ -28701,20 +28406,15 @@ begin
     'f0); RS(a6.f1); RI(a7); end; begin Fire(@Ev); end.',
     '101,102,103,104,105,106,11,sa1,151');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rabs.val', 49, @CaFireN16650,
     'procedure Ev(a0: TCaRcrabs); begin RI(a0.f0); RS(a0.f1); end; begin Fire; end.',
     '11,sa1');
 {$ENDIF}
-{$ENDIF}
-{$IFNDEF CA_FPCW64}
 {$IFDEF CA_HANDLER}
   CaGoN('named.rabs.ret', 49, @CaFireN16651,
     'function Ev: TCaRcrabs; begin Result.f0 := 41; Result.f1 := ''sb1''; end; begin Fire; end.',
     '41,sb1');
-{$ENDIF}
 {$ENDIF}
 {$IFDEF CA_HANDLER}
   CaGo('event.a1.val', 50, cfEvent,
@@ -30570,7 +30270,7 @@ begin
     'pb0,pb1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret', 67, cfEvent,
     'function: TCaArap2',
     @CaFire16911, cdRegister,
@@ -30595,7 +30295,7 @@ begin
     '101,102,pa0,pa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret.p2', 67, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaArap2',
     @CaFire16914, cdRegister,
@@ -30610,7 +30310,7 @@ begin
     '101,102,103,pa0,pa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret.p3', 67, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArap2',
     @CaFire16916, cdRegister,
@@ -30625,7 +30325,7 @@ begin
     '101,102,103,104,pa0,pa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGo('event.ap2.ret.p4', 67, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArap2',
     @CaFire16918, cdRegister,
@@ -30647,7 +30347,7 @@ begin
     'pa0,pa1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S14}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGoN('named.ap2.ret', 67, @CaFireN16921,
     'function Ev: TCaArap2; begin Result[0] := ''pb0''; Result[1] := ''pb1''; end; begin Fire; end.',
     'pb0,pb1');
@@ -30681,7 +30381,7 @@ begin
     'a:qb0,a:qb1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret', 68, cfEvent,
     'function: TCaAraq2',
     @CaFire16926, cdRegister,
@@ -30703,7 +30403,7 @@ begin
     '101,102,a:qa0,a:qa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret.p2', 68, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaAraq2',
     @CaFire16929, cdRegister,
@@ -30718,7 +30418,7 @@ begin
     '101,102,103,a:qa0,a:qa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret.p3', 68, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaAraq2',
     @CaFire16931, cdRegister,
@@ -30733,7 +30433,7 @@ begin
     '101,102,103,104,a:qa0,a:qa1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGo('event.aq2.ret.p4', 68, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaAraq2',
     @CaFire16933, cdRegister,
@@ -30755,7 +30455,7 @@ begin
     'a:qa0,a:qa1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S14}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGoN('named.aq2.ret', 68, @CaFireN16936,
     'function Ev: TCaAraq2; begin Result[0] := ''qb0''; Result[1] := ''qb1''; end; begin Fire; end.',
     'a:qb0,a:qb1');
@@ -30775,7 +30475,7 @@ begin
     'w:ra0,w:ra1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S10}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.var', 69, cfEvent,
     'procedure(var a0: TCaArar2)',
     @CaFire16939, cdRegister,
@@ -30790,7 +30490,7 @@ begin
     'w:rb0,w:rb1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret', 69, cfEvent,
     'function: TCaArar2',
     @CaFire16941, cdRegister,
@@ -30812,7 +30512,7 @@ begin
     '101,102,w:ra0,w:ra1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret.p2', 69, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaArar2',
     @CaFire16944, cdRegister,
@@ -30827,7 +30527,7 @@ begin
     '101,102,103,w:ra0,w:ra1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S11}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret.p3', 69, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaArar2',
     @CaFire16946, cdRegister,
@@ -30842,7 +30542,7 @@ begin
     '101,102,103,104,w:ra0,w:ra1,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGo('event.ar2.ret.p4', 69, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaArar2',
     @CaFire16948, cdRegister,
@@ -30864,7 +30564,7 @@ begin
     'w:ra0,w:ra1');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S14}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGoN('named.ar2.ret', 69, @CaFireN16951,
     'function Ev: TCaArar2; begin Result[0] := ''rb0''; Result[1] := ''rb1''; end; begin Fire; end.',
     'w:rb0,w:rb1');
@@ -31007,7 +30707,7 @@ begin
     '41,42,43,44,pb4,pb5');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S14}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret', 71, cfEvent,
     'function: TCaRarr',
     @CaFire16971, cdRegister,
@@ -31030,7 +30730,7 @@ begin
     '101,102,11,12,13,14,pa4,pa5,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S14}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret.p2', 71, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer): TCaRarr',
     @CaFire16974, cdRegister,
@@ -31047,7 +30747,7 @@ begin
     '101,102,103,11,12,13,14,pa4,pa5,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S14}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret.p3', 71, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer): TCaRarr',
     @CaFire16976, cdRegister,
@@ -31064,7 +30764,7 @@ begin
     '101,102,103,104,11,12,13,14,pa4,pa5,151');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S14}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
   CaGo('event.rarr.ret.p4', 71, cfEvent,
     'function(a0: Integer; a1: Integer; a2: Integer; a3: Integer; a4: Integer): TCaRarr',
     @CaFire16978, cdRegister,
@@ -31086,7 +30786,7 @@ begin
     '11,12,13,14,pa4,pa5');
 {$ENDIF}
 {$IFDEF CA_HANDLER}
-{$IFDEF CA_S13}CaK(CaW9);{$ENDIF}
+{$IFDEF CA_S12}CaK(CaW9);{$ENDIF}
   CaGoN('named.rarr.ret', 71, @CaFireN16981,
     'function Ev: TCaRarr; begin Result.b := 41; Result.a[0] := 42; Result.a[1] := 43; Result.a[2] := 44; Result.p[0] := ''pb4''; Result.p[1] := ''pb5''; end; begin Fire; end.',
     '41,42,43,44,pb4,pb5');
