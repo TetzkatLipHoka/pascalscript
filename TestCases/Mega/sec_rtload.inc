@@ -167,6 +167,32 @@ begin
   P(Name, RtLayoutRun, Want);
 end;
 
+{ the bounds the loader gives type 1 of the image, a static array, and how many types it read }
+procedure RtStaticRun;
+var
+  E: TPSExec;
+  A: TPSTypeRec_StaticArray;
+begin
+  E := TPSExec.Create;
+  try
+    if not E.LoadData(GRtImage) then
+      RN(ErrName(E.ExceptionCode))
+    else
+    begin
+      A := TPSTypeRec_StaticArray(E.GetTypeNo(1));
+      RN(IntToStr(A.StartOffset) + '..' + IntToStr(A.StartOffset + A.Size - 1) + ' of ' + IntToStr(E.GetTypeCount));
+    end;
+  finally
+    E.Free;
+  end;
+end;
+
+procedure RtStatic(const Name: string; const Image: TbtAnsiString; const Want: string);
+begin
+  GRtImage := Image;
+  P(Name, RtStaticRun, Want);
+end;
+
 { a header with this type table and nothing else }
 function RtOneType(const T: TbtAnsiString): TbtAnsiString;
 begin
@@ -338,6 +364,13 @@ begin
   RtLoad('static array size cut', RtTwoTypes(RtTy(btS32), RtB(btStaticArray) + RtL(0) + 'x'), 'erUnexpectedEof');
   RtLoad('static array size too large', RtTwoTypes(RtTy(btS32), RtB(btStaticArray) + RtL(0) + RtL(Cardinal(MaxInt) div 4 + 1)), 'erUnexpectedEof');
   RtLoad('static array start cut', RtTwoTypes(RtTy(btS32), RtB(btStaticArray) + RtL(0) + RtL(1) + 'x'), 'erUnexpectedEof');
+  { the start index came with build 23: before it a static array starts at 0, and its attributes follow its length }
+  RtStatic('static array of build 22', RtHdr(3, 0, 0, InvalidVal, 22) + RtTy(btS32) + RtB(btStaticArray) + RtL(0) + RtL(3) +
+    RtL(0) + RtTy(btU8), '0..2 of 3');
+  RtStatic('static array of build 23', RtHdr(3, 0, 0, InvalidVal, 23) + RtTy(btS32) + RtB(btStaticArray) + RtL(0) + RtL(3) +
+    RtL(5) + RtL(0) + RtTy(btU8), '5..7 of 3');
+  RtStatic('static array of build 22, a start index', RtHdr(2, 0, 0, InvalidVal, 22) + RtTy(btS32) + RtB(btStaticArray) +
+    RtL(0) + RtL(3) + RtL(5) + RtL(0), 'ErOutOfRange');
   RtLoad('static array too large for a Longint',
     RtTwoTypes(RtTy(btS64), RtB(btStaticArray) + RtL(0) + RtL(Cardinal(MaxInt) div 4) + RtL(0) + RtL(0)), 'erInvalidType');
   { a dynamic array }

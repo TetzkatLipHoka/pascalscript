@@ -377,6 +377,70 @@ begin
     C.Free;
   end;
 end;
+
+{ a string of the bytecode: its length, its characters }
+function LibName(const S: TbtString): TbtAnsiString;
+var
+  L: Cardinal;
+begin
+  L := Length(S);
+  SetLength(Result, 4 + Length(S) * SizeOf(TbtChar));
+  Move(L, Result[1], 4);
+  if S <> '' then
+    Move(S[1], Result[5], Length(S) * SizeOf(TbtChar));
+end;
+
+{ a DLL import of bytecode before build 23, which has no search-path byte in its declaration (Inno Setup's of its
+  time): the compiled image made one of build 22, which the run time calls as declared there }
+procedure LibP_DllBuild22;
+const
+  SRC = 'function MulDiv(a, b, c: Integer): Integer; external ''MulDiv@kernel32.dll stdcall'';' + #10 + 'begin' + #10 + 'RI(MulDiv(6, 7, 2));' + #10 + 'end.';
+var
+  E: TPSExec;
+  Data, lOld, lNew: TbtAnsiString;
+  Obs: string;
+  Decl: TbtString;
+  i, k, lTab: Integer;
+begin
+  if not CompileOnly(SRC, Data, Obs) then
+  begin
+    GOut := Obs;
+    Exit;
+  end;
+  E := TPSExec.Create;
+  try
+    E.RegisterDelphiFunction(@RI, 'RI', cdRegister);
+    RegisterDLLRuntimeEx(E, True, False);
+    RB(E.LoadData(Data));
+    Decl := '';
+    for i := 0 to E.GetProcCount - 1 do
+      if (E.GetProcNo(i) is TPSExternalProcRec) and (Copy(TPSExternalProcRec(E.GetProcNo(i)).Decl, 1, 4) = 'dll:') then
+        Decl := TPSExternalProcRec(E.GetProcNo(i)).Decl;
+    { dll:<library>#0<routine>#0, the convention, the delay, the search path: that one out, and the build 22 }
+    k := 4 + Pos(TbtChar(#0), Copy(Decl, 5, MaxInt));
+    k := k + Pos(TbtChar(#0), Copy(Decl, k + 1, MaxInt));
+    lOld := LibName(Decl);
+    lNew := LibName(Copy(Decl, 1, k + 2) + Copy(Decl, k + 4, MaxInt));
+    k := 0;
+    for i := 1 to Length(Data) - Length(lOld) + 1 do
+      if Copy(Data, i, Length(lOld)) = lOld then
+        k := i;
+    RB(k > 0);
+    { the code of the routines ends the image, at offsets the tables give: the tables are a character shorter now,
+      which as much padding before the code makes up }
+    lTab := Length(Data);
+    for i := 0 to E.GetProcCount - 1 do
+      if E.GetProcNo(i) is TPSInternalProcRec then
+        Dec(lTab, TPSInternalProcRec(E.GetProcNo(i)).Length);
+    Data := Copy(Data, 1, 4) + #22#0#0#0 + Copy(Data, 9, k - 9) + lNew + Copy(Data, k + Length(lOld), lTab + 1 - k - Length(lOld)) +
+      Copy(TbtAnsiString(#0#0), 1, SizeOf(TbtChar)) + Copy(Data, lTab + 1, MaxInt);
+    RB(E.LoadData(Data));
+    RI(E.BuildNo);
+    RB(E.RunScript);
+  finally
+    E.Free;
+  end;
+end;
 {$ENDIF}
 
 procedure Sec_libs;
@@ -412,6 +476,7 @@ begin
   Section('libs_dllhost', CompDll, ExecDll);
   P('declaration too short', LibP_DllDecl, 'F,11,T,T,T,F,T,F');
   P('UnloadAll', LibP_DllUnloadAll, 'T,21,T,T,21,T,T,T');
+  P('bytecode of build 22', LibP_DllBuild22, 'T,T,T,22,21,T');
   {$ENDIF}
   LibTempDel; { what a test that stopped early left behind }
 end;

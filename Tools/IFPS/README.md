@@ -126,15 +126,14 @@ chars. With flag 4 the attributes.
 **Bodies**: an internal function's instructions at its offset. The compiler writes them right after the globals, one
 after the other in the order of the functions, and the file ends with the last; the reader requires that. A body
 that does not decode is kept as its bytes (`RawCode`), so that such a file still reads and saves; only when no
-Char and Extended size reads it otherwise. The compiler writes such bodies for a host's constant of type PChar or of
-a record, of which it writes the type but no value (MegaSuite pins the runtime's errors on them: `host P-char`, `a
-constant of a record as a value`).
+Char and Extended size reads it otherwise. The compiler wrote such bodies until 2026-11 for a host's constant of type
+PChar or of a record, of which it wrote the type but no value; it writes the empty text and a fresh variable now.
 
 **Declarations.** An external function's is one of
 
 | Text | Kind |
 |---|---|
-| `dll:` dll #0 procedure #0 cc flags result modes | a DLL's routine. Flags: DelayLoad, and AlteredSearchPath since 2009, inside build 23: a file of build 23 has one or two flag bytes, nothing tells which; the toolkit reads one before build 23, two from it (bytes stay exact either way) |
+| `dll:` dll #0 procedure #0 cc flags result modes | a DLL's routine. Flags: DelayLoad, and AlteredSearchPath since 2009, inside build 23: a file of build 23 has one or two flag bytes, nothing tells which; the toolkit reads one before build 23, two from it (bytes stay exact either way), as `uPSR_dll` does |
 | `class:` class `\|` function [`@`] `\|` cc result modes | a class's method; `@`: a property's setter. A property's getter and setter have a `L` (parameters + 1) in place of cc, result and the first mode |
 | `class:+`, `class:-` | the cast to a class, setting to nil |
 | `intf:.` vtable cc result modes | an interface's method, the vtable index in four chars |
@@ -231,9 +230,8 @@ printable ASCII (`\xNN` up to 255, `\uNNNN` beyond); the assembler also reads UT
   layouts and variant structures, names and declarations of every length and form, attributes of any type,
   flags, globals of any type, the version, the main function, bodies of no code (some 35000 cases, two seconds). An
   exception out of `LoadData`, a case it accepts that breaks a rule it checks, or a sound file it refuses is a
-  `FINDING` line; findings do not fail the program, failed round trips do. Known: the runtime reads a static
-  array's start index in every build, so it refuses a file before build 23 with a static array
-  (`CompiledCode_v22` on an Ansi runtime). `-fuzz 0` leaves the cases out, `-fuzz n` tries every n-th.
+  `FINDING` line; findings do not fail the program, failed round trips do. `-fuzz 0` leaves the cases out,
+  `-fuzz n` tries every n-th.
 
 MegaSuite writes its bytecode as a corpus: `MegaSuite -bcdump <dir>`, then `IFPSCheck -corpus <dir> -fuzz 0`.
 

@@ -2307,6 +2307,9 @@ begin
       if Length(TbtAnsiString(p^.tstring)) > 0 then
         BlockWriteData(BlockInfo, TbtAnsiString(p^.tstring)[1], Length(TbtAnsiString(p^.tstring)));
     end;
+  { a host's constant of a P-char has no text it could be given: nil, which the
+    run time reads as the empty text }
+  btPChar, btPAnsiChar{$IFNDEF PS_NOWIDESTRING}, btPWideChar{$ENDIF}: BlockWriteLong(BlockInfo, 0);
      btenum:
        { its low bytes, in the size of its type }
        BlockWriteData(BlockInfo, p^.tu32, TPSEnumType(p^.FType).OrdSize);
@@ -10478,6 +10481,21 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       begin
         inc(TPSValueReplace(x).FReplaceTimes);
       end;
+    end else
+    if (x.ClassType = TPSValueData) and (TPSValueData(x).Data.FType.BaseType in [btRecord, btStaticArray, btArray,
+      btClass, btPointer, btVariant{$IFNDEF PS_NOINTERFACES}, btInterface{$ENDIF}]) then
+    begin
+      { a host's constant of a type no constant in the bytecode holds: the value
+        it was given, which is none, as a fresh variable -- zero, nil, Unassigned }
+      tmpp := AllocStackReg(TPSValueData(x).Data.FType);
+      tmpc := TPSValueReplace.Create;
+      with TPSValueReplace(tmpc) do
+      begin
+        PreWriteAllocated := True;
+        OldValue := x;
+        NewValue := tmpp;
+      end;
+      x := tmpc;
     end else
     if x.ClassType = TPSValueProcPtr then
     begin

@@ -85,18 +85,25 @@ end;
 { the bytes of a declaration after its library and routine names -- the
   convention, delay-load and search-path bytes, the result's and one per
   parameter -- or '' where it does not hold the first four; the names
-  follow the four-byte prefix ('dll:'), as LoadDll and UnloadDLL take them }
-function _DllDeclTail(const aDecl: tbtstring): tbtstring;
+  follow the four-byte prefix ('dll:'), as LoadDll and UnloadDLL take them.
+  Bytecode before build 23 has no search-path byte: it reads as 0 }
+function _DllDeclTail(Caller: TPSExec; const aDecl: tbtstring): tbtstring;
 var
   lAt: Longint;
 begin
   Result := Copy(aDecl, 5, MaxInt);
   Result := Copy(Result, Pos(tbtchar(#0), Result) + 1, MaxInt);
   lAt := Pos(tbtchar(#0), Result);
-  if (lAt = 0) or (Length(Result) - lAt < 4) then
-    Result := ''
-  else
-    Delete(Result, 1, lAt);
+  if lAt = 0 then
+  begin
+    Result := '';
+    exit;
+  end;
+  Delete(Result, 1, lAt);
+  if (Caller.BuildNo < 23) and (Length(Result) >= 2) then
+    Insert(tbtchar(#0), Result, 3);
+  if Length(Result) < 4 then
+    Result := '';
 end;
 
 function LoadDll(Caller: TPSExec; P: TPSExternalProcRec; var ErrorCode: LongInt): Boolean;
@@ -124,7 +131,7 @@ begin
   s3 := copy(s, 1, pos(#0, s)-1);
   delete(s, 1, length(s3)+1);
   {$IFDEF MSWINDOWS}
-  loadwithalteredsearchpath := bytebool(s[3]);
+  loadwithalteredsearchpath := bytebool(_DllDeclTail(Caller, p.Decl)[3]);
   {$ENDIF}
   i := 2147483647; // maxint
   dllhandle := 0;
@@ -234,7 +241,7 @@ begin
     Result := false;
     exit;
   end;
-  s := _DllDeclTail(p.Decl);
+  s := _DllDeclTail(Caller, p.Decl);
   if s = '' then
   begin
     Result := False;
@@ -300,7 +307,7 @@ var
   s: tbtstring;
 begin
   if not ForceDelayLoad then begin
-    s := _DllDeclTail(p.Decl);
+    s := _DllDeclTail(Caller, p.Decl);
     if s = '' then
     begin
       p.Ext2 := Pointer(1);

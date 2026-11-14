@@ -6771,7 +6771,7 @@ begin
   T('host one char string', 'const D = HOneChar;' + #10 + 'begin' + #10 + 'RS(D); RI(Length(D));' + #10 + 'end.', 'q,1');
   T('host one char tbtString', 'const D = HOneTbt;' + #10 + 'begin' + #10 + 'RS(D); RI(Length(D));' + #10 + 'end.', 'q,1');
   T('host tbtString setters', 'begin' + #10 + 'RS(HTbtChar); RS(HTbtStr); RS(HTbtWide);' + #10 + 'end.', 'x,xy,x');
-  T('host P-char', 'begin' + #10 + 'RS(HPc);' + #10 + 'end.', '#R:ErOutOfRange');
+  T('host P-char', 'begin' + #10 + 'RS(HPc);' + #10 + 'end.', '');
   T('host P-char compare', 'begin' + #10 + 'RB(HPc = ''a'');' + #10 + 'end.', '#C:ecTypeMismatch@2:13');
   T('host P-char decl', 'const C = HPc = ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');
   T('host P-char decl lt', 'const C = HPc < ''a'';' + #10 + 'begin' + #10 + 'RB(C);' + #10 + 'end.', '#C:ecTypeMismatch@1:20');

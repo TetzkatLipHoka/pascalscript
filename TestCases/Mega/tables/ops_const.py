@@ -347,7 +347,7 @@ TESTS += [
     S('host one char string', 'RS(D); RI(Length(D));', 'const D = HOneChar;', want='q,1'),
     S('host one char tbtString', 'RS(D); RI(Length(D));', 'const D = HOneTbt;', want='q,1'),
     S('host tbtString setters', 'RS(HTbtChar); RS(HTbtStr); RS(HTbtWide);', want='x,xy,x'),
-    S('host P-char', 'RS(HPc);'),
+    S('host P-char', 'RS(HPc);', want=''),       # nil: the host gives a P-char constant no text
     S('host P-char compare', "RB(HPc = 'a');"),
     S('host P-char decl', 'RB(C);', "const C = HPc = 'a';"),
     S('host P-char decl lt', 'RB(C);', "const C = HPc < 'a';"),

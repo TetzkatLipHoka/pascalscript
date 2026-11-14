@@ -720,6 +720,7 @@ type
     { bytecode build 24 and later: / of a Variant divides as Delphi does, its div
       has calc code 11; before, / of a Variant was a div unless it held a real }
     FVariantSlash: Boolean;
+    FBuildNo: Cardinal;
     FOnException: TPSOnException;
     function ReadData(var Data; Len: Cardinal): Boolean;
     function ReadLong(var b: Cardinal): Boolean;
@@ -874,6 +875,9 @@ type
     property CallCleanup: Boolean read FCallCleanup write FCallCleanup;
 
     property Status: TPSStatus Read FStatus;
+    { the bytecode build of what LoadData took last, PSCurrentBuildNo before:
+      what an import handler reads from a declaration may differ by it }
+    property BuildNo: Cardinal Read FBuildNo;
     { True when the last run RunScript began ended on an exception no frame
       took: Status stays isPaused then, as at a pause, so that a host can look
       at the state; the next run or Clear sets it back }
@@ -3481,6 +3485,7 @@ begin
   FTempVars := TPSStack.Create;
   FMainProc := 0;
   FStatus := isNotLoaded;
+  FBuildNo := PSCurrentBuildNo;
   FRegProcs := TPSList.Create;
   FExportedVars := TPSList.create;
   FSpecialProcList := TPSList.Create;
@@ -4435,14 +4440,17 @@ var
               exit;
             end;
             TPSTypeRec_StaticArray(curr).Size := d;
-            if not Read(d,4) then                                             //<-additional StartOffset
+            if HDR.PSBuildNo >= 23 then                       { the start index since build 23, before it 0 }
             begin
-              curr.Free;
-              cmd_err(erUnexpectedEof);
-              LoadTypes:=false;
-              Exit;
+              if not Read(d,4) then
+              begin
+                curr.Free;
+                cmd_err(erUnexpectedEof);
+                LoadTypes:=false;
+                Exit;
+              end;
+              TPSTypeRec_StaticArray(curr).StartOffset:=d;
             end;
-            TPSTypeRec_StaticArray(curr).StartOffset:=d;
 
             Curr.BaseType := currf.BaseType;
             FTypes.Add(Curr);
@@ -4806,6 +4814,7 @@ begin
     exit;
   end;
   FVariantSlash := HDR.PSBuildNo >= 24;
+  FBuildNo := HDR.PSBuildNo;
   { every entry takes bytes; a count past 2^31 would also wrap the loops }
   if (HDR.TypeCount > Cardinal(Length(s))) or (HDR.ProcCount > Cardinal(Length(s))) or
     (HDR.VarCount > Cardinal(Length(s))) then begin

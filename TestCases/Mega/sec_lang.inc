@@ -752,8 +752,10 @@ begin
   T('a routine without its name', 'begin NoExport; end.', '#L:erCannotImport');
   P('a shared variable', LangSharedRun, '5,6');
   M('a variable by pointer', 'var i: Integer; begin i := GPointed; RI(i); end.', 'ehVariableNotUsed@0:0');
-  T('a constant of a record as a value', 'var r: THostRec; begin r := CHostRec; RI(r.a); end.', '#R:erInvalidType');
-  T('a constant of a record in a with', 'begin with CHostRec do RI(a); end.', '#C:ecVariableExpected@1:21');
+  { the host gave it no value, which it cannot: zero, as a constant of an Integer it gave none (the compiler wrote
+    its type and no value, which the run time refused) }
+  T('a constant of a record as a value', 'var r: THostRec; begin r := CHostRec; RI(r.a); end.', '0');
+  T('a constant of a record in a with', 'begin with CHostRec do RI(a); end.', '0');
   T('a constant of a record, a field', 'begin RI(CHostRec.a); end.', '#C:ecVariableExpected@1:19');
   M('nothing used of it', 'begin end.', 'ehVariableNotUsed@0:0');
   T('array bounds: a byte', 'var a: array[CU8..CU8] of Byte; begin RI(Low(a)); RI(Length(a)); end.', '3,1');
