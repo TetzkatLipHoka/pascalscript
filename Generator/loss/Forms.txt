@@ -2,7 +2,7 @@
 TApplication.TDropFilesEvent (fpc-w32, fpc-w64, fpc-lx64)
     PascalScript refuses it: FAIL Unable to register type OnDropFiles: TDropFilesEvent / 
 TApplication.procedure AddOnDropFilesHandler(Handler: TDropFilesEvent; AsFirst: Boolean = true); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure AddOnDropFilesHandler(Handler: TDropFilesEvent; AsFirst: Boolean = true); / 
 TApplication.procedure AddOnShowHintHandler(Handler: TShowHintEvent; AsFirst: Boolean = true);
     a type not imported: TShowHintEvent
 TApplication.procedure CreateForm(InstanceClass: TComponentClass; out Reference);
@@ -10,7 +10,7 @@ TApplication.procedure CreateForm(InstanceClass: TComponentClass; out Reference)
 TApplication.procedure CreateForm(InstanceClass: TComponentClass; var Reference);
     an untyped parameter: Reference
 TApplication.procedure RemoveOnDropFilesHandler(Handler: TDropFilesEvent); (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure RemoveOnDropFilesHandler(Handler: TDropFilesEvent); / 
 TApplication.procedure RemoveOnShowHintHandler(Handler: TShowHintEvent);
     a type not imported: TShowHintEvent
 TApplication.procedure ShowException(E: Exception);

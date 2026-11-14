@@ -300,6 +300,83 @@ procedure LibP_StrTwice; begin LibAlone(LibReg_StrTwice); end;
 procedure LibP_All; begin LibAlone(LibReg_All); end;
 procedure LibP_UsesAll; begin LibAlone(LibReg_UsesAll); end;
 
+{ the generated libraries drop nothing they declare: under StrictPropertyRegistration a property of a type not
+  registered, or a method the compiler cannot parse, raises. Each alone, with what it registers itself, and all. }
+const
+  LIB_STRICT_COUNT = {$IFNDEF FPC}16{$ELSE}6{$ENDIF};
+var
+  GLibStrict: Integer = -1;
+
+procedure LibReg_Strict(S: TPSPascalCompiler);
+var
+  i: Integer;
+begin
+  S.StrictPropertyRegistration := True;
+  for i := 0 to LIB_STRICT_COUNT - 1 do
+    if (GLibStrict < 0) or (GLibStrict = i) then
+      case i of
+        0: SIRegister_Std(S);
+        1: SIRegister_Classes(S, True);
+        2: RegisterDateTimeLibrary_C(S);
+        3: RegisterSysUtilsLibrary_C(S);
+        4: RegisterMathLibrary_C(S);
+        5: RegisterStrUtilsLibrary_C(S);
+        {$IFNDEF FPC}
+        6: SIRegister_Graphics(S, True);
+        7: SIRegister_Controls(S);
+        8: SIRegister_Forms(S);
+        9: SIRegister_StdCtrls(S);
+        10: SIRegister_ExtCtrls(S);
+        11: SIRegister_Buttons(S);
+        12: SIRegister_Menus(S);
+        13: SIRegister_Grids(S);
+        14: SIRegister_DB(S);
+        15: SIRegister_ComObj(S);
+        {$ENDIF}
+      end;
+end;
+
+procedure LibP_StrictEach;
+var
+  i: Integer;
+  lOut: string;
+begin
+  lOut := '';
+  for i := 0 to LIB_STRICT_COUNT - 1 do
+  begin
+    GLibStrict := i;
+    LibAlone(LibReg_Strict);
+    if GOut <> '' then
+      lOut := lOut + IntToStr(i) + ': ' + GOut + ',';
+  end;
+  GLibStrict := -1;
+  GOut := lOut;
+end;
+
+procedure LibP_StrictAll; begin GLibStrict := -1; LibAlone(LibReg_Strict); end;
+
+{ what the two tests above would see of a loss }
+procedure LibReg_StrictProp(S: TPSPascalCompiler);
+begin
+  S.StrictPropertyRegistration := True;
+  S.AddClassN(nil, 'TLibLoss').RegisterProperty('Lost', 'TNoSuchType', iptR);
+end;
+
+procedure LibReg_StrictMethod(S: TPSPascalCompiler);
+begin
+  S.StrictPropertyRegistration := True;
+  S.AddClassN(nil, 'TLibLoss').RegisterMethod('procedure Lost(A: TNoSuchType)');
+end;
+
+procedure LibReg_LaxMethod(S: TPSPascalCompiler);
+begin
+  RB(S.AddClassN(nil, 'TLibLoss').RegisterMethod('procedure Lost(A: TNoSuchType)'));
+end;
+
+procedure LibP_StrictProp; begin LibAlone(LibReg_StrictProp); end;
+procedure LibP_StrictMethod; begin LibAlone(LibReg_StrictMethod); end;
+procedure LibP_LaxMethod; begin LibAlone(LibReg_LaxMethod); end;
+
 procedure LibP_Handles;
 begin
   RB(StdLibHandlesUses('SYSTEM'));
@@ -471,6 +548,11 @@ begin
   P('strutils twice', LibP_StrTwice, '');
   P('StdLibRegisterCompiletime', LibP_All, '');
   P('StdLibRegisterUses for each', LibP_UsesAll, '');
+  P('each generated library alone, strictly', LibP_StrictEach, '');
+  P('all generated libraries, strictly', LibP_StrictAll, '');
+  P('a property lost, strictly', LibP_StrictProp, '#C:ecCustomError@1:1');
+  P('a method lost, strictly', LibP_StrictMethod, '#C:ecCustomError@1:1');
+  P('a method lost', LibP_LaxMethod, 'F'); { without it: the method is not there, nothing said }
   P('StdLibHandlesUses', LibP_Handles, 'T,T,T,T,T,T,F,F,T,F');
   {$IFDEF MSWINDOWS}
   Section('libs_dllhost', CompDll, ExecDll);

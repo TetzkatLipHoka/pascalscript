@@ -368,8 +368,7 @@ def finish(section, tests):
             g = [] if t.guard is None else ([t.guard] if isinstance(t.guard, str) else list(t.guard))
             t.guard = g + ['!' + group_name(sorted(skips))]
         if not fails:
-            if 'LIB_HEAPWRITE' not in str(t.guard):  # that one nobody measures: it ruins what runs behind it
-                t.known = None  # measured: it passes wherever it runs
+            t.known = None  # measured: it passes wherever it runs
             continue
         t.known = t.known or libs_known.REASON.get(tid, 'UNCLASSIFIED')
         ran = [c for c in CONFIGS if c not in (skips or ())]

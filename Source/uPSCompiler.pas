@@ -1456,8 +1456,10 @@ type
     property ScopedEnums: Boolean read FScopedEnums write FScopedEnums;
     property MinEnumSize: Byte read FMinEnumSize write FMinEnumSize;
     {Let RegisterProperty raise when a property's type is not registered, instead of
-     dropping the property. For checking a host's own registrations: enable it around
-     those calls only, the stock import units rely on dropping (see RegisterProperty)}
+     dropping the property, and RegisterMethod when it cannot parse the declaration.
+     For checking a host's own registrations: enable it around those calls only, the
+     hand-written import units rely on dropping (see RegisterProperty); the generated
+     ones drop nothing}
     property StrictPropertyRegistration: Boolean read FStrictPropertyRegistration write FStrictPropertyRegistration;
 
     property UTF8Decode: Boolean read FUtf8Decode write FUtf8Decode;
@@ -2125,9 +2127,7 @@ const
   RPS_AbstractClass = 'Abstract Class Construction';
   RPS_UnknownWarning = 'Unknown warning';
 
-  {$IFDEF DEBUG }
   RPS_UnableToRegister = 'Unable to register %s';
-  {$ENDIF}
 
   RPS_NotArrayProperty = 'Not an array property : ''%s''';
   RPS_NotProperty = 'Not a property : ''%s''';
@@ -22486,7 +22486,9 @@ begin
     result := ParseMethod(FOwner, FClassName, Decl, DOrgName, DDecl, FT);
     if not result then
     begin
-      {$IFDEF DEBUG} raise EPSCompilerException.CreateFmt(RPS_UnableToRegister, [Decl]); {$ENDIF}
+      { a host that asks for it learns what it could not register, as of a property }
+      {$IFNDEF DEBUG}if FOwner.FStrictPropertyRegistration then{$ENDIF}
+        raise EPSCompilerException.CreateFmt(RPS_UnableToRegister, [Decl]);
       exit;
     end;
     if ft = mftConstructor then

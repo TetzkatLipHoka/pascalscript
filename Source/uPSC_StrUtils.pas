@@ -640,6 +640,7 @@ begin
   {$IFEND}
 end;
 
+
 procedure RegisterStrUtilsLibrary_C(S: TPSPascalCompiler);
 begin
   if S.GetConstant('!LIB_STRUTILS') <> nil then

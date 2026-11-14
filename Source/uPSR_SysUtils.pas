@@ -25,6 +25,93 @@ uses
 
 { one typed constant per overload: it binds that overload and no other }
 
+{ StrAlloc, StrBufSize, StrNew and StrDispose on the script's side: its P-char is a text it owns, of which a
+  native call sees a copy. A buffer of Size characters is a text of Size - 1 characters #0 and the #0 every text
+  ends in, as Delphi's holds Size - 1 and the #0; StrBufSize counts them, StrNew copies the text up to its #0,
+  StrDispose leaves it to the script }
+function PS_PCharLength(const V: TPSVariantIFC): Cardinal;
+begin
+  case V.aType.BaseType of
+    btPChar: Result := Length(tbtString(V.Dta^));
+    btPAnsiChar: Result := Length(TbtAnsiString(V.Dta^));
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar: Result := Length(tbtUnicodeString(V.Dta^));
+    {$ENDIF}
+  else
+    Result := 0;
+  end;
+end;
+
+function PS_StrAlloc(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+var
+  lSize: Cardinal;
+  lRes: TPSVariantIFC;
+begin
+  Result := True;
+  lSize := Stack.GetUInt(-2);
+  if lSize > 0 then
+    Dec(lSize);
+  lRes := NewTPSVariantIFC(Stack[Stack.Count - 1], True);
+  case lRes.aType.BaseType of
+    btPChar:
+      begin
+        SetLength(tbtString(lRes.Dta^), lSize);
+        if lSize > 0 then
+          FillChar(tbtString(lRes.Dta^)[1], lSize * SizeOf(tbtChar), 0);
+      end;
+    btPAnsiChar:
+      begin
+        SetLength(TbtAnsiString(lRes.Dta^), lSize);
+        if lSize > 0 then
+          FillChar(TbtAnsiString(lRes.Dta^)[1], lSize, 0);
+      end;
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar:
+      begin
+        SetLength(tbtUnicodeString(lRes.Dta^), lSize);
+        if lSize > 0 then
+          FillChar(tbtUnicodeString(lRes.Dta^)[1], lSize * 2, 0);
+      end;
+    {$ENDIF}
+  else
+    Result := False;
+  end;
+end;
+
+function PS_StrBufSize(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+begin
+  Result := True;
+  Stack.SetUInt(-1, PS_PCharLength(NewTPSVariantIFC(Stack[Stack.Count - 2], False)) + 1);
+end;
+
+function PS_StrNew(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+var
+  lStr, lRes: TPSVariantIFC;
+begin
+  Result := True;
+  lRes := NewTPSVariantIFC(Stack[Stack.Count - 1], True);
+  lStr := NewTPSVariantIFC(Stack[Stack.Count - 2], False);
+  if lRes.aType.BaseType <> lStr.aType.BaseType then
+  begin
+    Result := False;
+    Exit;
+  end;
+  case lStr.aType.BaseType of
+    btPChar: tbtString(lRes.Dta^) := tbtString(TbtPChar(lStr.Dta^));
+    btPAnsiChar: TbtAnsiString(lRes.Dta^) := TbtAnsiString(PAnsiChar(lStr.Dta^));
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar: tbtUnicodeString(lRes.Dta^) := tbtUnicodeString(PWideChar(lStr.Dta^));
+    {$ENDIF}
+  else
+    Result := False;
+  end;
+end;
+
+function PS_StrDispose(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+begin
+  Result := True;
+end;
+
 {$IFNDEF FPC}
 const B1: function(AMajor: Integer; AMinor: Integer): Boolean = SysUtils.CheckWin32Version;
 {$ENDIF}
@@ -331,16 +418,6 @@ const B121: function(p: pchar): pchar = SysUtils.strlower;
 {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
 const B122: function(const Str: PChar): string = SysUtils.StrPas;
 {$IFEND}
-const B123: function(Size: Cardinal): PChar = SysUtils.StrAlloc;
-{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B124: function(const Str: PChar): Cardinal = SysUtils.StrBufSize;
-{$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-const B125: function(const Str: PChar): PChar = SysUtils.StrNew;
-{$IFEND}
-{$IF defined(FPC) or ((CompilerVersion < 20))}
-const B126: procedure(Str: PChar) = SysUtils.StrDispose;
-{$IFEND}
 const B127: function(const Format: string; const Args: array of const): string = SysUtils.Format;
 const B128: function(const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings): string = SysUtils.Format;
 const B129: procedure(var Result: string; const Format: string; const Args: array of const) = SysUtils.FmtStr;
@@ -526,19 +603,19 @@ const B215: function(const Guid: System.TGUID): string = SysUtils.GUIDToString;
 const B216: function(const guid1: TGUID; const guid2: TGUID): Boolean; stdcall = SysUtils.IsEqualGUID;
 {$IFEND}
 {$IFNDEF FPC}
-const B217: function(const Name: string): System.HMODULE = SysUtils.LoadPackage;
+const B217: function(const Name: string): Windows.HMODULE = SysUtils.LoadPackage;
 {$ENDIF}
 {$IFNDEF FPC}
-const B218: procedure(Module: System.HMODULE) = SysUtils.UnloadPackage;
+const B218: procedure(Module: Windows.HMODULE) = SysUtils.UnloadPackage;
 {$ENDIF}
 {$IFNDEF FPC}
 const B219: function(ModuleName: PChar): string = SysUtils.GetPackageDescription;
 {$ENDIF}
 {$IFNDEF FPC}
-const B220: procedure(Module: System.HMODULE) = SysUtils.InitializePackage;
+const B220: procedure(Module: Windows.HMODULE) = SysUtils.InitializePackage;
 {$ENDIF}
 {$IFNDEF FPC}
-const B221: procedure(Module: System.HMODULE) = SysUtils.FinalizePackage;
+const B221: procedure(Module: Windows.HMODULE) = SysUtils.FinalizePackage;
 {$ENDIF}
 const B222: procedure = SysUtils.RaiseLastOSError;
 {$IF not defined(FPC) or (defined(WIN32) or defined(WIN64))}
@@ -789,30 +866,6 @@ const B304: function(const Str: PAnsiChar): AnsiString = SysUtils.StrPas;
 const B305: function(const Str: PWideChar): UnicodeString = SysUtils.StrPas;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B306: function(Size: Cardinal): PAnsiChar = SysUtils.AnsiStrAlloc;
-{$IFEND}
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-const B307: function(Size: Cardinal): PWideChar = SysUtils.WideStrAlloc;
-{$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B308: function(const Str: PAnsiChar): Cardinal = SysUtils.StrBufSize;
-{$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B309: function(const Str: PWideChar): Cardinal = SysUtils.StrBufSize;
-{$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B310: function(const Str: PAnsiChar): PAnsiChar = SysUtils.StrNew;
-{$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B311: function(const Str: PWideChar): PWideChar = SysUtils.StrNew;
-{$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-const B312: procedure(Str: PAnsiChar) = SysUtils.StrDispose;
-{$IFEND}
-{$IF defined(FPC) or ((CompilerVersion >= 20))}
-const B313: procedure(Str: PWideChar) = SysUtils.StrDispose;
-{$IFEND}
-{$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
 const B314: function(Buffer: PAnsiChar; Format: PAnsiChar; const Args: array of const): PAnsiChar = SysUtils.StrFmt;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
@@ -1014,16 +1067,16 @@ const B379: function(Ident: NativeUInt): string = SysUtils.LoadStr;
 const B380: function(Ident: NativeUInt; const Args: array of const): string = SysUtils.FmtLoadStr;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B381: function(const FileName: string; Mode: LongWord): System.THandle = SysUtils.FileOpen;
+const B381: function(const FileName: string; Mode: LongWord): Windows.THandle = SysUtils.FileOpen;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B382: function(const FileName: string): System.THandle = SysUtils.FileCreate;
+const B382: function(const FileName: string): Windows.THandle = SysUtils.FileCreate;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B383: function(const FileName: string; Rights: Integer): System.THandle = SysUtils.FileCreate;
+const B383: function(const FileName: string; Rights: Integer): Windows.THandle = SysUtils.FileCreate;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B384: function(const FileName: string; Mode: LongWord; Rights: Integer): System.THandle = SysUtils.FileCreate;
+const B384: function(const FileName: string; Mode: LongWord; Rights: Integer): Windows.THandle = SysUtils.FileCreate;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 const B385: function(const Link: string; const Target: string): Boolean = SysUtils.FileCreateSymLink;
@@ -1038,16 +1091,16 @@ const B387: function(const FileName: string; var TargetName: string): Boolean = 
 const B388: function(const Path: string): TFileSystemAttributes = SysUtils.FileSystemAttributes;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B389: function(Handle: System.THandle; var Buffer: TBytes; Offset: LongWord; Count: LongWord): Integer = SysUtils.FileRead;
+const B389: function(Handle: Windows.THandle; var Buffer: TBytes; Offset: LongWord; Count: LongWord): Integer = SysUtils.FileRead;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B390: function(Handle: System.THandle; const Buffer: TBytes; Offset: LongWord; Count: LongWord): Integer = SysUtils.FileWrite;
+const B390: function(Handle: Windows.THandle; const Buffer: TBytes; Offset: LongWord; Count: LongWord): Integer = SysUtils.FileWrite;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B391: function(Handle: System.THandle; Offset: Integer; Origin: Integer): Integer = SysUtils.FileSeek;
+const B391: function(Handle: Windows.THandle; Offset: Integer; Origin: Integer): Integer = SysUtils.FileSeek;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B392: function(Handle: System.THandle; const Offset: Int64; Origin: Integer): Int64 = SysUtils.FileSeek;
+const B392: function(Handle: Windows.THandle; const Offset: Int64; Origin: Integer): Int64 = SysUtils.FileSeek;
 {$IFEND}
 {$IF defined(FPC) or ((CompilerVersion >= 30))}
 const B393: procedure(Handle: System.THandle) = SysUtils.FileClose;
@@ -1074,7 +1127,7 @@ const B399: function(const FileName: string; out DateTime: TDateTimeInfoRec; Fol
 const B400: function(const FileName: string; Age: LongInt): Integer = SysUtils.FileSetDate;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B401: function(Handle: System.THandle; Age: Integer): Integer = SysUtils.FileSetDate;
+const B401: function(Handle: Windows.THandle; Age: Integer): Integer = SysUtils.FileSetDate;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 const B402: function(const FileName: string; FollowLink: Boolean): Integer = SysUtils.FileGetAttr;
@@ -1107,7 +1160,7 @@ const B410: function(const S: string; var Value: Currency): Boolean = SysUtils.T
 const B411: function(const S: string; var Value: Currency; const AFormatSettings: TFormatSettings): Boolean = SysUtils.TextToFloat;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-const B412: function(ErrorCode: Cardinal; AModuleHandle: System.THandle): string = SysUtils.SysErrorMessage;
+const B412: function(ErrorCode: Cardinal; AModuleHandle: Windows.THandle): string = SysUtils.SysErrorMessage;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 const B413: procedure(Locale: TLocaleID; var AFormatSettings: TFormatSettings) = SysUtils.GetLocaleFormatSettings;
@@ -1134,7 +1187,7 @@ const B419: function(out Guid: TGUID): HResult = SysUtils.CreateGUID;
 const B420: function(const Guid1: System.TGUID; const Guid2: System.TGUID): Boolean = SysUtils.IsEqualGUID;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30) and (CompilerVersion < 35)))}
-const B421: function(Module: System.HMODULE): Word = SysUtils.GetPackageTargets;
+const B421: function(Module: Windows.HMODULE): Word = SysUtils.GetPackageTargets;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
 const B422: procedure(LastError: Integer; const AdditionalInfo: string) = SysUtils.RaiseLastOSError;
@@ -1248,7 +1301,7 @@ const B457: function(const Format: string; const AFormatSettings: TFormatSetting
 const B458: function(S: PChar): TGUID = SysUtils.StrToGUID;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
-const B459: function(Module: System.HMODULE): UInt32 = SysUtils.GetPackageTargets;
+const B459: function(Module: Windows.HMODULE): UInt32 = SysUtils.GetPackageTargets;
 {$IFEND}
 {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
 const B460: function(const S: RawByteString): Integer = SysUtils.ByteLength;
@@ -1623,16 +1676,10 @@ const B582: function(str1: pchar; str2: pchar; l: SizeInt): SizeInt = SysUtils.s
 const B583: function(str1: pchar; str2: pchar): pchar = SysUtils.strpos;
 {$ENDIF}
 {$IFDEF FPC}
-const B584: function(p: pchar): pchar = SysUtils.strnew;
-{$ENDIF}
-{$IFDEF FPC}
 const B585: function(Str: PChar): string = SysUtils.StrPas;
 {$ENDIF}
 {$IFDEF FPC}
 const B586: function(Dest: PChar; const Source: string; MaxLen: SizeUInt): PChar = SysUtils.StrPLCopy;
-{$ENDIF}
-{$IFDEF FPC}
-const B587: function(Str: PChar): Cardinal = SysUtils.StrBufSize;
 {$ENDIF}
 {$IFDEF FPC}
 const B588: function(const S1: string; const S2: string): SizeInt = SysUtils.AnsiCompareFileName;
@@ -1725,9 +1772,6 @@ const B616: function(Dest: PWideChar; const Source: UnicodeString; MaxLen: SizeU
 const B617: function(P: PWideChar; C: WideChar): PWideChar = SysUtils.StrScan;
 {$ENDIF}
 {$IFDEF FPC}
-const B618: function(p: PWideChar): PWideChar = SysUtils.strnew;
-{$ENDIF}
-{$IFDEF FPC}
 const B619: function(Str: PWideChar): UnicodeString = SysUtils.StrPas;
 {$ENDIF}
 {$IFDEF FPC}
@@ -1759,9 +1803,6 @@ const B628: function(str1: pwidechar; str2: pwidechar; l: SizeInt): SizeInt = Sy
 {$ENDIF}
 {$IFDEF FPC}
 const B629: function(str1: pwidechar; str2: pwidechar): pwidechar = SysUtils.strpos;
-{$ENDIF}
-{$IFDEF FPC}
-const B630: function(str: pwidechar): Cardinal = SysUtils.StrBufSize;
 {$ENDIF}
 {$IFDEF FPC}
 const B631: function(const S: UnicodeString): Integer = SysUtils.ByteLength;
@@ -2441,15 +2482,15 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
   S.RegisterDelphiFunction(@B122, 'StrPas', cdRegister);
   {$IFEND}
-  S.RegisterDelphiFunction(@B123, 'StrAlloc', cdRegister);
+  S.RegisterFunctionName('StrAlloc', PS_StrAlloc, nil, nil);
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B124, 'StrBufSize', cdRegister);
+  S.RegisterFunctionName('StrBufSize', PS_StrBufSize, nil, nil);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
-  S.RegisterDelphiFunction(@B125, 'StrNew', cdRegister);
+  S.RegisterFunctionName('StrNew', PS_StrNew, nil, nil);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 20))}
-  S.RegisterDelphiFunction(@B126, 'StrDispose', cdRegister);
+  S.RegisterFunctionName('StrDispose', PS_StrDispose, nil, nil);
   {$IFEND}
   S.RegisterDelphiFunction(@B127, 'Format', cdRegister);
   S.RegisterDelphiFunction(@B128, 'FormatS', cdRegister);
@@ -2899,28 +2940,28 @@ begin
   S.RegisterDelphiFunction(@B305, 'SysUtils.STRPAS$2', cdRegister);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B306, 'SysUtils.ANSISTRALLOC', cdRegister);
+  S.RegisterFunctionName('SysUtils.ANSISTRALLOC', PS_StrAlloc, nil, nil);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  S.RegisterDelphiFunction(@B307, 'SysUtils.WIDESTRALLOC', cdRegister);
+  S.RegisterFunctionName('SysUtils.WIDESTRALLOC', PS_StrAlloc, nil, nil);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B308, 'SysUtils.STRBUFSIZE', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRBUFSIZE', PS_StrBufSize, nil, nil);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B309, 'SysUtils.STRBUFSIZE$2', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRBUFSIZE$2', PS_StrBufSize, nil, nil);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B310, 'SysUtils.STRNEW', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRNEW', PS_StrNew, nil, nil);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B311, 'SysUtils.STRNEW$2', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRNEW$2', PS_StrNew, nil, nil);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
-  S.RegisterDelphiFunction(@B312, 'SysUtils.STRDISPOSE', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRDISPOSE', PS_StrDispose, nil, nil);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
-  S.RegisterDelphiFunction(@B313, 'SysUtils.STRDISPOSE$2', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRDISPOSE$2', PS_StrDispose, nil, nil);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   S.RegisterDelphiFunction(@B314, 'SysUtils.STRFMT', cdRegister);
@@ -3733,7 +3774,7 @@ begin
   S.RegisterDelphiFunction(@B583, 'StrPos', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B584, 'StrNew', cdRegister);
+  S.RegisterFunctionName('StrNew', PS_StrNew, nil, nil);
   {$ENDIF}
   {$IFDEF FPC}
   S.RegisterDelphiFunction(@B585, 'StrPas', cdRegister);
@@ -3742,7 +3783,7 @@ begin
   S.RegisterDelphiFunction(@B586, 'SysUtils.STRPLCOPY', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B587, 'StrBufSize', cdRegister);
+  S.RegisterFunctionName('StrBufSize', PS_StrBufSize, nil, nil);
   {$ENDIF}
   {$IFDEF FPC}
   S.RegisterDelphiFunction(@B588, 'AnsiCompareFileName', cdRegister);
@@ -3835,7 +3876,7 @@ begin
   S.RegisterDelphiFunction(@B617, 'SysUtils.STRSCAN$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B618, 'SysUtils.STRNEW$2', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRNEW$2', PS_StrNew, nil, nil);
   {$ENDIF}
   {$IFDEF FPC}
   S.RegisterDelphiFunction(@B619, 'SysUtils.STRPAS$2', cdRegister);
@@ -3871,7 +3912,7 @@ begin
   S.RegisterDelphiFunction(@B629, 'SysUtils.STRPOS$2', cdRegister);
   {$ENDIF}
   {$IFDEF FPC}
-  S.RegisterDelphiFunction(@B630, 'SysUtils.STRBUFSIZE$2', cdRegister);
+  S.RegisterFunctionName('SysUtils.STRBUFSIZE$2', PS_StrBufSize, nil, nil);
   {$ENDIF}
   {$IFDEF FPC}
   S.RegisterDelphiFunction(@B631, 'SysUtils.BYTELENGTH', cdRegister);

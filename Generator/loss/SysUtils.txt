@@ -231,13 +231,7 @@ type FILEREC (fpc-lx64, fpc-w32, fpc-w64)
     a field of a type not imported: _private: array[1..3 * SizeOf(SizeInt) + 5 * SizeOf(pointer)] of byte
 type IDisposer
     a interface type is not imported yet
-type IInterface
-    a interface type is not imported yet
 type ILanguageEnumerable
-    a interface type is not imported yet
-type IUnknown
-    a forward type is not imported yet
-type IUnknown
     a interface type is not imported yet
 type PAnsiString
     a pointer type is not imported yet

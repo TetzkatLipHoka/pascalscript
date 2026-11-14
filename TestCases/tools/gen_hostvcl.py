@@ -1,5 +1,7 @@
 """Generates TestCases/Mega/sec_hostvcl.inc from the import units: every class the VCL imports declare, every property
 read and written, the methods, each against the same statements compiled by the running compiler in the same process.
+The members are those the hand-written units bound and those of the generated units' model (Generator/emitted), each
+of the latter under the guard of the Delphi versions that have it.
 
 usage: python TestCases/tools/gen_hostvcl.py
 
@@ -62,6 +64,71 @@ def parse():
     return classes, types
 
 
+# the generated units' members (Generator/emitted/<Lib>.txt) beside the hand-written units' above: every property of a
+# class a test can make, under the guard of the Delphi versions that have it (sec_hostvcl runs on no Free Pascal)
+MODEL_LIBS = ['Graphics', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Menus', 'Grids']
+
+
+def parse_model(classes, types):
+    """adds the model's classes and properties to those parse() found; returns the parents, NAME -> PARENT"""
+    rows = []
+    for lib in MODEL_LIBS:
+        for line in open(os.path.join(ROOT, 'Generator', 'emitted', lib + '.txt'), encoding='utf-8'):
+            if not line.startswith('#'):
+                rows.append((lib, line.rstrip('\n').split('\t')))
+    delphi = {sp for _, f in rows for sp in f[-1].split(',') if sp.startswith('d')}
+
+    def guard(f):
+        have = [sp for sp in f[-1].split(',') if sp in delphi]
+        if not have:
+            return False
+        return None if len(have) == len(delphi) else '?' + f[1]
+
+    by_name = {c['name'].upper(): c for c in classes}
+    old = {(c['name'].upper(), p[0].upper()) for c in classes for p in c['props']}
+    parents = {}
+    model_types = {}
+    for lib, f in rows:
+        g = guard(f)
+        if g is False:
+            continue
+        if f[0] == 'K':
+            m = re.match(r'(\w+)\((\w+)\)', f[2])
+            parents.setdefault(m.group(1).upper(), m.group(2).upper())
+            if m.group(1).upper() not in by_name:
+                c = {'name': m.group(1), 'props': [], 'unit': lib}
+                classes.append(c)
+                by_name[m.group(1).upper()] = c
+        elif f[0] == 'T':
+            n, decl = f[2].split('=', 1)
+            # the declaration of the newest Delphi, where they differ
+            if 'd13.2-w32' in f[-1] or n.strip().upper() not in model_types:
+                model_types[n.strip().upper()] = decl.strip()
+        elif f[0] == 'P':
+            cls, rest, acc = f[2].split('|')
+            name, typ = rest.split(':', 1)
+            name = name.strip()
+            if (cls.upper(), name.upper()) in old or cls.upper() not in by_name:
+                continue
+            by_name[cls.upper()]['props'].append((name, typ.strip(), acc.lower(), g))
+    for k, v in model_types.items():
+        types.setdefault(k, v)
+    return parents
+
+
+def is_a(parents, name, anc):
+    n = name.upper()
+    while n:
+        if n == anc:
+            return True
+        n = parents.get(n)
+    return False
+
+
+# a class of the model a test makes as it makes its kind; the others, not components, only as MAKE has them
+MODEL_SKIP = {'TScreen', 'TApplication', 'TTaskbarHandler', 'TCustomActiveForm', 'TCustomDockForm', 'TCustomHintShowHideThread'}
+
+
 # what stands for a class: concrete class of the object, the statements making it. f is a form that owns it, set up
 # by the template where 'form' is True
 PANEL = 'o := TPanel.Create(f); o.Parent := f;'
@@ -117,6 +184,42 @@ MAKE = {
     'TPageSetupDialog': cmp_('TPageSetupDialog'),
     'TFindDialog': cmp_('TFindDialog'),
     'TReplaceDialog': cmp_('TReplaceDialog'),
+    'TCustomForm': ('TForm', 'o := f;', True),
+    'TCustomFrame': ctl('TFrame'),
+    'TIcon': ('TIcon', 'o := TIcon.Create;', False, 'o.Free;'),
+    'TMetafile': ('TMetafile', 'o := TMetafile.Create;', False, 'o.Free;'),
+    'TControlCanvas': ('TControlCanvas', 'o := TControlCanvas.Create;', False, 'o.Free;'),
+    'TCustomCanvas': ('TCanvas', 'b := TBitmap.Create; b.Width := 20; b.Height := 20; o := b.Canvas;', False, 'b.Free;', 'b: TBitmap;'),
+    'TMargins': ('TMargins', 'o := f.Margins;', True),
+    'TPadding': ('TPadding', 'o := f.Padding;', True),
+    'TGlassFrame': ('TGlassFrame', 'o := f.GlassFrame;', True),
+    # a base of the model by the class the VCL makes of it
+    'TCustomCombo': ctl('TComboBox'),
+    'TCustomListControl': ctl('TListBox'),
+    'TCustomMultiSelectListControl': ctl('TListBox'),
+    'TCustomStaticText': ctl('TStaticText'),
+    'TCustomButton': ctl('TButton'),
+    'TCustomSpeedButton': ctl('TSpeedButton'),
+    'TCustomColorBox': ctl('TColorBox'),
+    'TCustomColorListBox': ctl('TColorListBox'),
+    'TCustomButtonedEdit': ctl('TButtonedEdit'),
+    'TCustomLabeledEdit': ctl('TLabeledEdit'),
+    'TCustomFlowPanel': ctl('TFlowPanel'),
+    'TCustomGridPanel': ctl('TGridPanel'),
+    'TCustomControlBar': ctl('TControlBar'),
+    'TCustomDrawGrid': ctl('TDrawGrid'),
+    'TCustomGrid': ctl('TStringGrid'),
+    'TCustomCategoryPanelGroup': ctl('TCategoryPanelGroup'),
+    'TCustomTrayIcon': cmp_('TTrayIcon'),
+    'TCustomHint': cmp_('TBalloonHint'),
+    'TBaseImageList': cmp_('TImageList'),
+    'TCustomImageList': cmp_('TImageList'),
+    'TDragImageList': cmp_('TImageList'),
+    # a category panel lives in its group only (TCustomCategoryPanel.SetParent)
+    'TCustomCategoryPanel': ('TCategoryPanel', 'n := TCategoryPanelGroup.Create(f); n.Parent := f; o := TCategoryPanel.Create(f); '
+                             'o.Parent := n; o.PanelGroup := n;', True, '', 'n: TCategoryPanelGroup;'),
+    'TCategoryPanel': ('TCategoryPanel', 'n := TCategoryPanelGroup.Create(f); n.Parent := f; o := TCategoryPanel.Create(f); '
+                       'o.Parent := n; o.PanelGroup := n;', True, '', 'n: TCategoryPanelGroup;'),
 }
 NO_INSTANCE = {'TMenuItemStack', 'EMenuError', 'TMenuActionLink', 'TCustomGroupBox', 'TGraphicControl', 'TCustomControl', 'TCustomPanel',
                'TButtonControl', 'TCustomCheckBox', 'TCustomRadioGroup'}
@@ -157,6 +260,8 @@ INT_VALUE = {'Color': 'clRed', 'NumGlyphs': '2', 'Margin': '4', 'Spacing': '2', 
 OVERRIDE = {
     'TFont.Handle': "RB(o.Handle <> 0); o.Handle := o.Handle; RB(o.Handle <> 0);",
     'TFont.Name': "o.Name := 'Arial'; RS(o.Name);",
+    # the brush keeps the bitmap it is given, it copies nothing: freed under it only after
+    'TBrush.Bitmap': "RB(o.Bitmap = nil); x := TBitmap.Create; x.Width := 3; x.Height := 2; o.Bitmap := x; RB(o.Bitmap = x); RI(o.Bitmap.Width); o.Bitmap := nil; RB(o.Bitmap = nil); x.Free;|x: TBitmap;",
     'TCanvas.Handle': "RB(o.Handle <> 0); o.Handle := o.Handle; RB(o.Handle <> 0);",
     'TCanvas.Pixels': "o.Pixels[2, 3] := clRed; RI(o.Pixels[2, 3]); RI(o.Pixels[4, 4]);",
     'TCanvas.CopyMode': "o.CopyMode := 8913094; RI(o.CopyMode);",
@@ -589,31 +694,129 @@ def stmts_for(cls, prop, typ, access, types):
     return f"RB(o.{p} <> nil);", ''
 
 
+FLOAT = {'SINGLE', 'DOUBLE', 'EXTENDED', 'REAL'}
+# a handle is one of this instance: that there is one
+HANDLE_MODEL = HANDLE | {'HBRUSH', 'HPEN', 'HRGN', 'HMETAFILE', 'HENHMETAFILE', 'HGDIOBJ', 'HMONITOR', 'HINST', 'HMODULE', 'HCURSOR',
+                         'HGLOBAL', 'HIMAGELIST', 'HTHEME', 'TLCLHANDLE'}
+CHAR = {'CHAR', 'WIDECHAR'}
+INT_MODEL = INT | {'SHORTINT', 'SMALLINT', 'NATIVEINT', 'NATIVEUINT', 'UINT'}
+
+
+def model_kind(typ, types, classes):
+    """what a type of the model is, through its aliases: bool, str, int, float, char, enum, set, event, class, or
+    None for what a test cannot tell (a record, a pointer, an Int64)"""
+    t = typ.strip().upper()
+    for _ in range(10):
+        if t in HANDLE_MODEL:
+            return 'handle'
+        if t in BOOL:
+            return 'bool'
+        if t in STR:
+            return 'str'
+        if t in INT_MODEL:
+            return 'int'
+        if t in FLOAT:
+            return 'float'
+        if t in CHAR:
+            return 'char'
+        if t in classes:
+            return 'class'
+        d = types.get(t)
+        if d is None:
+            return None
+        ds = d.strip()
+        low = ds.lower()
+        if ds.startswith('('):
+            return 'enum'
+        if low.startswith('set of'):
+            return 'set'
+        if low.startswith('procedure') or low.startswith('function'):
+            return 'event'
+        if '..' in ds and not low.startswith('array'):
+            return 'int'
+        if low.startswith('type '):
+            ds = ds[5:].strip()
+        if not ds.replace('.', '').replace('_', '').isalnum():
+            return None
+        t = ds.split('.')[-1].upper()
+    return None
+
+
+def model_stmts(prop, typ, access, types, classes):
+    """statements for a property of the model: no value of its type by name (an enumeration may be scoped, its unit
+    not in the uses); None where the kind does not say what to do"""
+    k = model_kind(typ, types, classes)
+    p = PAS_KEYWORDS.get(prop, prop)
+    wr = 'w' in access
+    if k == 'handle':
+        return f"RB(o.{p} <> 0);", ''
+    if k == 'bool':
+        return (f"RB(o.{p}); o.{p} := True; RB(o.{p}); o.{p} := False; RB(o.{p});" if wr else f"RB(o.{p});"), ''
+    if k == 'str':
+        return (f"RS(o.{p}); o.{p} := 'abc'; RS(o.{p}); o.{p} := ''; RS(o.{p});" if wr else f"RS(o.{p});"), ''
+    if k == 'int':
+        return (f"RI(o.{p}); o.{p} := {INT_VALUE.get(prop, '7')}; RI(o.{p});" if wr else f"RI(o.{p});"), ''
+    if k == 'float':
+        return (f"RF(o.{p}); o.{p} := 1.5; RF(o.{p});" if wr else f"RF(o.{p});"), ''
+    if k == 'char':
+        return (f"RI(Ord(o.{p})); o.{p} := 'x'; RI(Ord(o.{p}));" if wr else f"RI(Ord(o.{p}));"), ''
+    if k == 'enum':
+        return (f"RI(Ord(o.{p})); o.{p} := o.{p}; RI(Ord(o.{p}));" if wr else f"RI(Ord(o.{p}));"), ''
+    if k == 'set':
+        return (f"RB(o.{p} = []); o.{p} := []; RB(o.{p} = []);" if wr else f"RB(o.{p} = []);"), ''
+    if k == 'event':
+        t = typ.strip().upper()
+        d = types.get(t)
+        while d is not None and d.strip().upper() in types:
+            d = types[d.strip().upper()]
+        return 'EVENT', d.strip()
+    if k == 'class':
+        t = typ.strip().upper()
+        if t in CLASS_WRITE and wr:
+            st, x = CLASS_WRITE[t]
+            return st.replace('{p}', p), x
+        return f"RB(o.{p} <> nil);", ''
+    return None
+
+
 def build():
     classes, types = parse()
+    parents = parse_model(classes, types)
+    known_classes = set(parents) | {c['name'].upper() for c in classes} | {
+        'TSTRINGS', 'TSTRINGLIST', 'TCOMPONENT', 'TPERSISTENT', 'TOBJECT', 'TLIST', 'TCOLLECTION', 'TBASICACTION'}
     types.setdefault('TNOTIFYEVENT', 'procedure (Sender: TObject)')
     types['THELPEVENT'] = 'function (Command: Word; Data: NativeInt; var CallHelp: Boolean): Boolean'
     g = Gen()
     seen = set()
     for c in classes:
         name = c['name']
-        if name in NO_INSTANCE or name in seen:
+        if name in NO_INSTANCE or name in seen or name in MODEL_SKIP:
             continue
         seen.add(name)
         if not c['props']:
             continue
+        if name not in MAKE and not is_a(parents, name, 'TCONTROL'):
+            if not is_a(parents, name, 'TCOMPONENT'):
+                continue
+            MAKE[name] = cmp_(name)
         con, setup, form, teardown, extra = maker(name)
-        for prop, typ, access in c['props']:
+        for prop, typ, access, *mg in c['props']:
             key = name + '.' + prop
             if key in SKIP:
                 continue
-            r = stmts_for(name, prop, typ, access, types)
+            if mg and key not in OVERRIDE:
+                r = model_stmts(prop, typ, access, types, known_classes)
+            else:
+                r = stmts_for(name, prop, typ, access, types)
             if r is None:
                 continue
             s, x = r
             guard = GUARD.get(key) or CLASS_GUARD.get(name)
+            if mg and mg[0]:
+                guard = ([guard] if guard else []) + [mg[0]]
             if s == 'EVENT':
-                add_event(g, name, prop, typ, x, con, setup, form, teardown, extra, guard)
+                # an event of the model may be public, which RTTI does not see: that it is set and read back
+                add_event(g, name, prop, typ, x, con, setup, form, teardown, extra, guard, rtti=not mg)
                 continue
             decls = f'o: {name}; {extra} {x}'.strip()
             decld = f'o: {con}; {extra} {x}'.strip()
@@ -872,12 +1075,30 @@ GRIDS = [
 ]
 
 
+# the example Block C was to pass: a form made by code that shows a CSV file in a grid and a memo
+CSV_FORM = (
+    "x := TStringList.Create; y := TStringList.Create; x.Add('name,qty,price'); x.Add('apple,3,1.20'); "
+    "x.Add('\"pear, ripe\",5,0.80'); x.Add('plum,12,2.05'); x.SaveToFile(HVTemp('fruit.csv')); x.Clear; "
+    "fm := TForm.CreateNew(nil, 0);",
+    "fm.Caption := 'fruit.csv'; fm.ClientWidth := 360; fm.ClientHeight := 240; "
+    "m := TMemo.Create(fm); m.Parent := fm; m.Align := alBottom; m.Height := 80; "
+    "gr := TStringGrid.Create(fm); gr.Parent := fm; gr.Align := alClient; "
+    "x.LoadFromFile(HVTemp('fruit.csv')); m.Lines := x; "
+    "gr.RowCount := x.Count; gr.ColCount := 3; gr.FixedCols := 0; gr.FixedRows := 1; "
+    "for i := 0 to x.Count - 1 do begin y.CommaText := x[i]; for j := 0 to y.Count - 1 do gr.Cells[j, i] := y[j]; end; "
+    "RS(gr.Cells[0, 2]); RS(gr.Cells[2, 3]); RS(gr.Rows[0].CommaText); RI(gr.RowCount); RI(m.Lines.Count); RS(m.Lines[2]); "
+    "RI(m.Top); RI(gr.Width); RI(gr.Height); RI(fm.ControlCount);",
+    "fm.Free; x.Free; y.Free; HVDel('fruit.csv');")
+
+
 def add_grids(g):
     g.tests.append(dict(kind='SECTION', name='hostgrids'))
     for title, body in GRIDS:
         st, x = (body.rsplit('|', 1) + [''])[:2]
         g.both(f'TStringGrid: {title}', f'o: TStringGrid; {x}', f'o: TStringGrid; {x}',
                'o := TStringGrid.Create(f); o.Parent := f;', st, '', True)
+    decl = 'fm: TForm; gr: TStringGrid; m: TMemo; x, y: TStringList; i, j: Integer;'
+    g.both('a form made by code: a CSV file in a grid and a memo', decl, decl, CSV_FORM[0], CSV_FORM[1], CSV_FORM[2], False)
 
 
 def add_ini(g):
@@ -914,7 +1135,7 @@ MSGDLG = 'BUG: @CreateMessageDialog binds an overload of five parameters from De
 REG_KNOWN = {}
 
 
-def add_event(g, cls, prop, typ, sig, con, setup, form, teardown, extra, guard):
+def add_event(g, cls, prop, typ, sig, con, setup, form, teardown, extra, guard, rtti=True):
     key = cls + '.' + prop
     # script only: Delphi needs another syntax for a method; the value is judged by RTTI or by reading it back
     sig = sig.strip().rstrip(';').strip()
@@ -925,7 +1146,7 @@ def add_event(g, cls, prop, typ, sig, con, setup, form, teardown, extra, guard):
     decl = f"var o: {cls}; {extra} {fv} e: {typ};\n"
     p = prop
     body = f"o.{p} := @H; e := o.{p}; o.{p} := nil; o.{p} := e; RN('set');"
-    rtti = cls not in NO_RTTI
+    rtti = rtti and cls not in NO_RTTI
     if rtti:
         body += f" RB(HVEv(o, '{p}')); o.{p} := nil; RB(HVEv(o, '{p}'));"
     else:
@@ -1442,6 +1663,9 @@ def wrap_guard(guard, text):
         return text
     gs = [guard] if isinstance(guard, str) else guard
     for g in reversed(gs):
+        if g.startswith('?'):  # a condition of the generated units, as it stands
+            text = '{$IF ' + g[1:] + '}\n' + text + '\n{$IFEND}'
+            continue
         d = '{$IFNDEF ' + g[1:] + '}' if g.startswith('!') else '{$IFDEF ' + g + '}'
         text = d + '\n' + text + '\n{$ENDIF}'
     return text

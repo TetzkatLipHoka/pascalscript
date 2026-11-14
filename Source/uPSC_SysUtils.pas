@@ -285,12 +285,6 @@ begin
   if S.FindType('TReplaceFlag') = nil then S.AddTypeS('TReplaceFlag', '(rfReplaceAll, rfIgnoreCase)');
   {$IFEND}
   if S.FindType('TReplaceFlags') = nil then S.AddTypeS('TReplaceFlags', 'set of TReplaceFlag');
-  {$IFNDEF FPC}
-  if S.FindType('IUnknown') = nil then S.AddTypeS('IUnknown', 'IInterface');
-  {$ENDIF}
-  {$IFDEF FPC}
-  if S.FindType('IInterface') = nil then S.AddTypeS('IInterface', 'IUnknown');
-  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   if S.FindType('TGUID') = nil then S.AddTypeS('TGUID', 'packed record D1: LongWord; D2: Word; D3: Word; D4: array[0..7] of Byte; end');
   {$IFEND}
@@ -372,16 +366,16 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('TFileSystemAttribute') = nil then S.AddTypeS('TFileSystemAttribute', '(fsCaseSensitive, fsCasePreserving, fsLocal, fsNetwork, fsRemovable, fsSymLink)');
   {$IFEND}
-end;
-
-procedure Register2(S: TPSPascalCompiler);
-begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('TFileSystemAttributes') = nil then S.AddTypeS('TFileSystemAttributes', 'set of TFileSystemAttribute');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30) and (CompilerVersion < 36)))}
   if S.FindType('TCmdLineSwitchType') = nil then S.AddTypeS('TCmdLineSwitchType', '(clstValueNextParam, clstValueAppended)');
   {$IFEND}
+end;
+
+procedure Register2(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 36)))}
   if S.FindType('TCmdLineSwitchType') = nil then S.AddTypeS('TCmdLineSwitchType', '(clstValueNextParam, clstValueAppended, clstValueNextParamForce)');
   {$IFEND}
@@ -709,12 +703,12 @@ begin
   S.AddDelphiFunction('function CompareMem(P1: Pointer; P2: Pointer; Length: Integer): Boolean; overload;').ImportName := 'CompareMem';
   {$IFEND}
   S.AddDelphiFunction('function CompareText(const S1: string; const S2: string): Integer; overload;').ImportName := 'CompareText';
+  S.AddDelphiFunction('function SameText(const S1: string; const S2: string): Boolean; overload;').ImportName := 'SameText';
+  S.AddDelphiFunction('function AnsiUpperCase(const S: string): string;').ImportName := 'SysUtils.ANSIUPPERCASE';
 end;
 
 procedure Register3(S: TPSPascalCompiler);
 begin
-  S.AddDelphiFunction('function SameText(const S1: string; const S2: string): Boolean; overload;').ImportName := 'SameText';
-  S.AddDelphiFunction('function AnsiUpperCase(const S: string): string;').ImportName := 'SysUtils.ANSIUPPERCASE';
   S.AddDelphiFunction('function AnsiLowerCase(const S: string): string;').ImportName := 'SysUtils.ANSILOWERCASE';
   S.AddDelphiFunction('function AnsiCompareStr(const S1: string; const S2: string): Integer;').ImportName := 'AnsiCompareStr';
   S.AddDelphiFunction('function AnsiSameStr(const S1: string; const S2: string): Boolean;').ImportName := 'AnsiSameStr';
@@ -1015,12 +1009,12 @@ begin
   {$IFEND}
   S.AddDelphiFunction('function Format(const Format: string; const Args: array of const): string; overload;').ImportName := 'Format';
   S.AddDelphiFunction('function Format(const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings): string; overload;').ImportName := 'FormatS';
+  S.AddDelphiFunction('procedure FmtStr(var Result: string; const Format: string; const Args: array of const); overload;').ImportName := 'FmtStr';
+  S.AddDelphiFunction('procedure FmtStr(var Result: string; const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings); overload;').ImportName := 'FmtStrS';
 end;
 
 procedure Register4(S: TPSPascalCompiler);
 begin
-  S.AddDelphiFunction('procedure FmtStr(var Result: string; const Format: string; const Args: array of const); overload;').ImportName := 'FmtStr';
-  S.AddDelphiFunction('procedure FmtStr(var Result: string; const Format: string; const Args: array of const; const AFormatSettings: TFormatSettings); overload;').ImportName := 'FmtStrS';
   {$IF defined(FPC) or ((CompilerVersion < 20))}
   S.AddDelphiFunction('function StrFmt(Buffer: PChar; Format: PChar; const Args: array of const): PChar; overload;').ImportName := 'StrFmt';
   {$IFEND}
@@ -1198,7 +1192,7 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddDelphiFunction('function CreateGUID(out Guid: TGUID): HResult; overload;').ImportName := 'SysUtils.CREATEGUID';
   {$IFEND}
-  S.AddDelphiFunction('function StringToGUID(const S: string): TGUID;').ImportName := 'SysUtils.STRINGTOGUID';
+  S.AddDelphiFunction('function StringToGUID(const S: string): TGUID; overload;').ImportName := 'SysUtils.STRINGTOGUID';
   S.AddDelphiFunction('function GUIDToString(const Guid: TGUID): string; overload;').ImportName := 'SysUtils.GUIDTOSTRING';
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddDelphiFunction('function IsEqualGUID(const guid1: TGUID; const guid2: TGUID): Boolean; overload;').ImportName := 'SysUtils.ISEQUALGUID';
@@ -1251,16 +1245,16 @@ begin
   {$IFNDEF FPC}
   S.AddDelphiFunction('procedure RCS;').ImportName := 'SysUtils.RCS';
   {$ENDIF}
-end;
-
-procedure Register5(S: TPSPascalCompiler);
-begin
   {$IFNDEF FPC}
   S.AddDelphiFunction('procedure RPR;').ImportName := 'SysUtils.RPR';
   {$ENDIF}
   {$IFNDEF FPC}
   S.AddDelphiFunction('function GetEnvironmentVariable(const Name: string): string; overload;').ImportName := 'SysUtils.GETENVIRONMENTVARIABLE';
   {$ENDIF}
+end;
+
+procedure Register5(S: TPSPascalCompiler);
+begin
   {$IF defined(FPC) or ((CompilerVersion >= 20))}
   S.AddConstant('faNormal', SysUtils.faNormal);
   {$IFEND}
@@ -1615,16 +1609,16 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   S.AddDelphiFunction('function StrCharLength(const Str: PWideChar): Integer; overload;').ImportName := 'SysUtils.STRCHARLENGTH$2';
   {$IFEND}
-end;
-
-procedure Register6(S: TPSPascalCompiler);
-begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   S.AddDelphiFunction('function StrNextChar(const Str: PAnsiChar): PAnsiChar; overload;').ImportName := 'SysUtils.STRNEXTCHAR';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   S.AddDelphiFunction('function StrNextChar(const Str: PWideChar): PWideChar; overload;').ImportName := 'SysUtils.STRNEXTCHAR$2';
   {$IFEND}
+end;
+
+procedure Register6(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   S.AddDelphiFunction('function CharLength(const S: AnsiString; Index: Integer): Integer; overload;').ImportName := 'SysUtils.CHARLENGTH';
   {$IFEND}
@@ -1979,16 +1973,16 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   S.AddDelphiFunction('function Win32OSVersion: string;').ImportName := 'SysUtils.WIN32OSVERSION';
   {$IFEND}
-end;
-
-procedure Register7(S: TPSPascalCompiler);
-begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   S.AddDelphiFunction('function Win32UpdateBuildRevision: Integer;').ImportName := 'SysUtils.WIN32UPDATEBUILDREVISION';
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   S.AddDelphiFunction('function DateTimeFormatToNative(const Format: string): string; overload;').ImportName := 'SysUtils.DATETIMEFORMATTONATIVE$2';
   {$IFEND}
+end;
+
+procedure Register7(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 35)))}
   S.AddDelphiFunction('function DateTimeFormatToNative(const Format: string; const AFormatSettings: TFormatSettings): string; overload;').ImportName := 'SysUtils.DATETIMEFORMATTONATIVE';
   {$IFEND}
@@ -2343,16 +2337,16 @@ begin
   {$IFDEF FPC}
   S.AddDelphiFunction('function strlcopy(dest: pchar; source: pchar; maxlen: SizeInt): pchar; overload;').ImportName := 'SysUtils.STRLCOPY';
   {$ENDIF}
-end;
-
-procedure Register8(S: TPSPascalCompiler);
-begin
   {$IFDEF FPC}
   S.AddDelphiFunction('function strecopy(dest: pchar; source: pchar): pchar; overload;').ImportName := 'StrECopy';
   {$ENDIF}
   {$IFDEF FPC}
   S.AddDelphiFunction('function strend(p: pchar): pchar; overload;').ImportName := 'StrEnd';
   {$ENDIF}
+end;
+
+procedure Register8(S: TPSPascalCompiler);
+begin
   {$IFDEF FPC}
   S.AddDelphiFunction('function strcat(dest: pchar; source: pchar): pchar; overload;').ImportName := 'StrCat';
   {$ENDIF}
@@ -2707,16 +2701,16 @@ begin
   {$IFDEF FPC}
   S.AddDelphiFunction('function DeleteFile(const FileName: UnicodeString): Boolean; overload;').ImportName := 'SysUtils.DELETEFILE$2';
   {$ENDIF}
-end;
-
-procedure Register9(S: TPSPascalCompiler);
-begin
   {$IFDEF FPC}
   S.AddDelphiFunction('function RenameFile(const OldName: UnicodeString; const NewName: UnicodeString): Boolean; overload;').ImportName := 'SysUtils.RENAMEFILE$2';
   {$ENDIF}
   {$IFDEF FPC}
   S.AddDelphiFunction('function FindFirst(const Path: UnicodeString; Attr: Longint; out Rslt: TUnicodeSearchRec): Longint; overload;').ImportName := 'SysUtils.FINDFIRST$2';
   {$ENDIF}
+end;
+
+procedure Register9(S: TPSPascalCompiler);
+begin
   {$IFDEF FPC}
   S.AddDelphiFunction('function FindNext(var Rslt: TUnicodeSearchRec): Longint; overload;').ImportName := 'SysUtils.FINDNEXT$2';
   {$ENDIF}
@@ -2934,6 +2928,7 @@ begin
   S.AddDelphiFunction('procedure UnhookSignal(RtlSigNum: Integer; OnlyIfHooked: Boolean = True);').ImportName := 'SysUtils.UNHOOKSIGNAL';
   {$IFEND}
 end;
+
 
 procedure RegisterSysUtilsLibrary_C(S: TPSPascalCompiler);
 begin

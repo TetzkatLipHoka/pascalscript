@@ -189,7 +189,7 @@ CUSTOM = {
     'FileRead', 'FileWrite', 'FileSeek', 'FileClose', 'FileSetAttr', 'FileCreateSymLink', 'FileGetSymLinkTarget', 'FileSystemAttributes',
     'FileGetDateTimeInfo', 'GetLocaleFormatSettings', 'Sleep',
     'LCIDToCodePage',            # its LCID is Windows', which the oracle does not use
-    'WideStrAlloc', 'AnsiStrAlloc',  # a buffer of garbage, as StrAlloc's
+    'WideStrAlloc', 'AnsiStrAlloc',  # written out below, with StrAlloc
     'GetLocaleFile', 'GetLocaleDirectory',  # they look in the current folder
 }
 
@@ -231,12 +231,17 @@ C('AnsiStrPos', "p := 'abcd'; q := 'bc'; RS(AnsiStrPos(p, q)); q := 'x'; RS(Ansi
 for nm, txt in (('StrUpper', 'abC'), ('StrLower', 'ABc'), ('AnsiStrUpper', 'abC'), ('AnsiStrLower', 'ABc')):
     C(nm, BUF + f" q := '{txt}'; StrCopy(p, q); RS({nm}(p)); RS(p);", PC)
 C('StrPas', "p := 'abc'; RS(StrPas(p)); p := ''; RS(StrPas(p));", PC)
-# StrDispose frees the copy a P-char slot holds, not what StrAlloc or StrNew returned: the heap breaks under what runs after
-# it, on a dirty heap the next tests fail. Kept out until the import gives these routines a form that can work
-C('StrAlloc', "p := StrAlloc(16); RI(StrBufSize(p)); StrDispose(p);", PC, guard='LIB_HEAPWRITE')
-C('StrBufSize', "p := StrAlloc(1); RI(StrBufSize(p)); StrDispose(p); p := StrAlloc(100); RI(StrBufSize(p)); StrDispose(p);", PC, guard='LIB_HEAPWRITE')
-C('StrNew', "q := 'abc'; p := StrNew(q); RS(p); StrDispose(p); q := ''; p := StrNew(q); RS(p); StrDispose(p);", PC, guard='LIB_HEAPWRITE')
-C('StrDispose', "p := StrAlloc(4); StrDispose(p); RN('ok');", PC, guard='LIB_HEAPWRITE')
+# a script's P-char is a text it owns, of which a native call sees a copy: the import runs these four on the script's
+# side. A buffer of n characters is a text of n - 1 characters #0, as Delphi's holds n - 1 and the #0
+C('StrAlloc', "p := StrAlloc(16); RI(StrBufSize(p)); StrDispose(p);", PC)
+C('StrBufSize', "p := StrAlloc(1); RI(StrBufSize(p)); StrDispose(p); p := StrAlloc(100); RI(StrBufSize(p)); StrDispose(p);"
+                " q := 'abc'; p := StrNew(q); RI(StrBufSize(p)); StrDispose(p);", PC)
+C('StrNew', "q := 'abc'; p := StrNew(q); RS(p); StrDispose(p); q := ''; p := StrNew(q); RS(p); StrDispose(p);", PC)
+C('StrDispose', "p := StrAlloc(4); StrDispose(p); RN('ok');", PC)
+C('StrAlloc, a buffer', "p := StrAlloc(8); q := 'ab'; StrCopy(p, q); RS(p); RI(StrLen(p)); RI(StrBufSize(p)); q := p; RS(q); StrDispose(p);", PC)
+C('StrNew of a buffer', "p := StrAlloc(8); q := 'abc'; StrCopy(p, q); q := StrNew(p); RS(q); RI(StrBufSize(q)); StrDispose(q); StrDispose(p);", PC)
+C('AnsiStrAlloc', "pa := AnsiStrAlloc(16); RI(StrBufSize(pa)); StrDispose(pa);", 'var pa: PAnsiChar;', guard='UNICODE')
+C('WideStrAlloc', "pw := WideStrAlloc(16); RI(StrBufSize(pw)); StrDispose(pw);", 'var pw: PWideChar;', guard='!VER150')
 C('AnsiLastChar', "s := 'abc'; RS(AnsiLastChar(s)); s := ''; RS(AnsiLastChar(s));", PC)
 C('AnsiStrLastChar', "p := 'abc'; RS(AnsiStrLastChar(p)); p := ''; RS(AnsiStrLastChar(p));", PC)
 C('AnsiExtractQuotedStr', "s := '''a''''b''c'; p := PChar(s); RS(AnsiExtractQuotedStr(p, '''')); RS(p);\n"

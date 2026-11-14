@@ -1594,6 +1594,7 @@ begin
   {$ENDIF}
 end;
 
+
 procedure RegisterMathLibrary_C(S: TPSPascalCompiler);
 begin
   if S.GetConstant('!LIB_MATH') <> nil then

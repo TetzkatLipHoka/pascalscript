@@ -206,7 +206,7 @@ TThread.class procedure Synchronize(AThread: TThread; AThreadProc: TThreadProced
 TThread.class procedure Synchronize(const AThread: TThread; AThreadProc: TThreadProcedure); overload; static;
     a type not imported: TThreadProcedure
 TThread.procedure GetSystemTimes(out aSystemTimes: TThread_TSystemTimes); overload; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure GetSystemTimes(out aSystemTimes: TThread_TSystemTimes); overload; / 
 class ComponentPlatformsAttribute (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
     its parent is not imported: TCUSTOMATTRIBUTE
 class DefaultAttribute (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)

@@ -67,9 +67,18 @@ does since Build 24); array bounds that name constants are evaluated (`MAX_PATH 
 through a bridge with an Int64 (a Comp travels on the FPU stack). `FIXES` in `emit.py` binds an overload whose
 RTL code is wrong through a bridge that does it right, where it is wrong (LnXP1 of Delphi Win32, DateTimeToUnix
 of Delphi 7 and 2009). Defaults are kept as declared, a set too (`Options: TStringSearchOptions = [soDown]`).
+`SCRIPT_SIDE` runs a routine on the script's side instead: StrAlloc, AnsiStrAlloc, WideStrAlloc, StrBufSize,
+StrNew and StrDispose. A script's P-char is a text it owns, of which a native call sees a copy: a native buffer
+would leave it, StrDispose free what the script still holds. A buffer of n characters is a text of n - 1
+characters #0 (Delphi's holds n - 1 and the #0), StrBufSize counts them and the #0, StrNew copies up to the #0,
+StrDispose leaves the text to the script.
 
 The tests (`TestCases/Mega/tables/libs_*.py`) read a generated library's routines from `emitted/`, not from the
-unit's text, each under the guard of the spaces it is in.
+unit's text, each under the guard of the spaces it is in. What a generated unit leaves out is in `loss/`, with
+the reason; nothing else is dropped: `libs_register` registers each library alone and all of them under
+`StrictPropertyRegistration`, which makes the compiler refuse a property of an unknown type and a method it
+cannot parse instead of dropping them. `sec_hostvcl` reads and writes every property of the VCL's classes in
+`emitted/` against Delphi.
 
 ## Class libraries
 

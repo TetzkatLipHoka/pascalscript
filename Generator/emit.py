@@ -58,6 +58,99 @@ FIXES = {
         'as from Delphi 10 on'),
 }
 
+# routines that run on the script's side: a script's P-char is a text it owns, a native buffer would leave it (the
+# slot takes a copy) and StrDispose would free what the script still holds. (unit, NAME) -> handler in SCRIPT_SIDE_CODE
+SCRIPT_SIDE = {('SysUtils', n): h for h, names in (
+    ('PS_StrAlloc', ('STRALLOC', 'ANSISTRALLOC', 'WIDESTRALLOC')), ('PS_StrBufSize', ('STRBUFSIZE',)),
+    ('PS_StrNew', ('STRNEW',)), ('PS_StrDispose', ('STRDISPOSE',))) for n in names}
+SCRIPT_SIDE_CODE = r'''{ StrAlloc, StrBufSize, StrNew and StrDispose on the script's side: its P-char is a text it owns, of which a
+  native call sees a copy. A buffer of Size characters is a text of Size - 1 characters #0 and the #0 every text
+  ends in, as Delphi's holds Size - 1 and the #0; StrBufSize counts them, StrNew copies the text up to its #0,
+  StrDispose leaves it to the script }
+function PS_PCharLength(const V: TPSVariantIFC): Cardinal;
+begin
+  case V.aType.BaseType of
+    btPChar: Result := Length(tbtString(V.Dta^));
+    btPAnsiChar: Result := Length(TbtAnsiString(V.Dta^));
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar: Result := Length(tbtUnicodeString(V.Dta^));
+    {$ENDIF}
+  else
+    Result := 0;
+  end;
+end;
+
+function PS_StrAlloc(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+var
+  lSize: Cardinal;
+  lRes: TPSVariantIFC;
+begin
+  Result := True;
+  lSize := Stack.GetUInt(-2);
+  if lSize > 0 then
+    Dec(lSize);
+  lRes := NewTPSVariantIFC(Stack[Stack.Count - 1], True);
+  case lRes.aType.BaseType of
+    btPChar:
+      begin
+        SetLength(tbtString(lRes.Dta^), lSize);
+        if lSize > 0 then
+          FillChar(tbtString(lRes.Dta^)[1], lSize * SizeOf(tbtChar), 0);
+      end;
+    btPAnsiChar:
+      begin
+        SetLength(TbtAnsiString(lRes.Dta^), lSize);
+        if lSize > 0 then
+          FillChar(TbtAnsiString(lRes.Dta^)[1], lSize, 0);
+      end;
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar:
+      begin
+        SetLength(tbtUnicodeString(lRes.Dta^), lSize);
+        if lSize > 0 then
+          FillChar(tbtUnicodeString(lRes.Dta^)[1], lSize * 2, 0);
+      end;
+    {$ENDIF}
+  else
+    Result := False;
+  end;
+end;
+
+function PS_StrBufSize(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+begin
+  Result := True;
+  Stack.SetUInt(-1, PS_PCharLength(NewTPSVariantIFC(Stack[Stack.Count - 2], False)) + 1);
+end;
+
+function PS_StrNew(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+var
+  lStr, lRes: TPSVariantIFC;
+begin
+  Result := True;
+  lRes := NewTPSVariantIFC(Stack[Stack.Count - 1], True);
+  lStr := NewTPSVariantIFC(Stack[Stack.Count - 2], False);
+  if lRes.aType.BaseType <> lStr.aType.BaseType then
+  begin
+    Result := False;
+    Exit;
+  end;
+  case lStr.aType.BaseType of
+    btPChar: tbtString(lRes.Dta^) := tbtString(TbtPChar(lStr.Dta^));
+    btPAnsiChar: TbtAnsiString(lRes.Dta^) := TbtAnsiString(PAnsiChar(lStr.Dta^));
+    {$IFNDEF PS_NOWIDESTRING}
+    btPWideChar: tbtUnicodeString(lRes.Dta^) := tbtUnicodeString(PWideChar(lStr.Dta^));
+    {$ENDIF}
+  else
+    Result := False;
+  end;
+end;
+
+function PS_StrDispose(Caller: TPSExec; p: TPSExternalProcRec; Global, Stack: TPSStack): Boolean;
+begin
+  Result := True;
+end;
+'''
+
 # the types of a typed constant that is imported as its value
 SIMPLE_TYPED = {'TDATETIME', 'INTEGER', 'CARDINAL', 'DOUBLE', 'EXTENDED', 'SINGLE', 'BYTE', 'WORD', 'INT64', 'CURRENCY'}
 
@@ -1186,11 +1279,21 @@ class Emitter:
         """the typed constants that bind the routines, added to r, and their registrations on S"""
         reg = []
         n = 0
+        if any(it[0] == 'F' and (it[1].home, it[1].name.upper()) in SCRIPT_SIDE for it in self.items):
+            r.extend(SCRIPT_SIDE_CODE.splitlines() + [''])
         for it in self.items:
             if it[0] != 'F':
                 continue
             _, d, sset, imp, ov, alias = it
             n += 1
+            side = SCRIPT_SIDE.get((d.home, d.name.upper()))
+            if side:
+                body = ["S.RegisterFunctionName('%s', %s, nil, nil);" % (imp, side)]
+                if alias:
+                    body.append("S.RegisterFunctionName('%s', %s, nil, nil); { the hand-written unit's name }"
+                                % (alias, side))
+                self.guarded(reg, sset, self.universe, body)
+                continue
             pt, cc = self.native_type(d, sset)
             # qualified: Free Pascal takes the first unit's routine of that name for a procedural constant, not
             # the overload of another unit (StrUtils.StringReplace, not SysUtils')

@@ -8,11 +8,11 @@ TCanvas.procedure Polyline(Points: PPoint; NumPts: Integer); virtual;
 TCustomIcon.function ExportImage(AIndex: Integer; AImageClass: TFPImageBitmapClass): TFPImageBitmap;
     a type not imported: TFPImageBitmapClass
 TFont.procedure Assign(const ALogFont: TLogFont); (fpc-w32, fpc-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure Assign(const ALogFont: TLogFont); / 
 TFontHandleCache.function Add(TheFont: TLCLHandle; const LogFont: TLogFont; const LongFontName: string): TFontHandleCacheDescriptor; (fpc-w32, fpc-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register function Add(TheFont: TLCLHandle; const LogFont: TLogFont; const LongFontName: AnsiString): TFontHandleCacheDescriptor; / 
 TFontHandleCache.function FindFontDesc(const LogFont: TLogFont; const LongFontName: string): TFontHandleCacheDescriptor; (fpc-w32, fpc-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register function FindFontDesc(const LogFont: TLogFont; const LongFontName: AnsiString): TFontHandleCacheDescriptor; / 
 TGraphic.procedure EnableScaledDrawer(AGraphicScalerClass: TScaledGraphicDrawerClass; AInitialize: Boolean = True); virtual;
     a type not imported: TScaledGraphicDrawerClass
 TIcnsList.function Add(AIconType: TicnsIconType; ARawImage: TRawImage): Integer; reintroduce;
@@ -20,9 +20,9 @@ TIcnsList.function Add(AIconType: TicnsIconType; ARawImage: TRawImage): Integer;
 TIconImage.constructor Create(const AImage: TRawImage);
     a type not imported: TRawImage
 TPenHandleCache.function Add(APen: TLCLHandle; const AExtPen: TExtLogPen; const APattern: TPenPattern): TPenHandleCacheDescriptor; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register function Add(APen: TLCLHandle; const AExtPen: TExtLogPen; const APattern: TPenPattern): TPenHandleCacheDescriptor; / 
 TPenHandleCache.function FindPenDesc(const AExtPen: TExtLogPen; const APattern: TPenPattern): TPenHandleCacheDescriptor; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register function FindPenDesc(const AExtPen: TExtLogPen; const APattern: TPenPattern): TPenHandleCacheDescriptor; / 
 TPicture.class function FindGraphicClassWithFileExt(const Ext: string; ExceptionOnNotFound: boolean = true): TGraphicClass;
     a type not imported: TGraphicClass
 TPicture.class procedure RegisterClipboardFormat(AFormat: Word; AGraphicClass: TGraphicClass);

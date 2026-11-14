@@ -14,15 +14,15 @@ TDBBitConverter.class procedure UnsafeFromVariant(const Value: Variant; var B: T
 TDBDataset.destructor destroy; override;
     a destructor: a script frees an object with Free or TObject's Destroy
 TDataSet.function ActiveBuffer: TRecordBuffer; overload; (d2009-w32)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register function ActiveBuffer: TRecordBuffer; overload; / 
 TDataSet.function GetCurrentRecord(Buffer: TRecordBuffer): Boolean; overload; (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register function GetCurrentRecord(Buffer: TRecordBuffer): Boolean; overload; / 
 TDataSet.procedure GetDetailDataSets(List: TList<TDataSet>); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure GetDetailDataSets(List: TList<TDataSet>); overload; / 
 TDataSet.procedure GetDetailLinkFields(MasterFields: TList<TField>; DetailFields: TList<TField>); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure GetDetailLinkFields(MasterFields: TList<TField>; DetailFields: TList<TField>); overload; / 
 TDataSet.procedure GetFieldList(List: TList<TField>; const FieldNames: string); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure GetFieldList(List: TList<TField>; const FieldNames: string); overload; / 
 TDefCollection.constructor Create(ADataSet: TDataSet; AOwner: TPersistent; AClass: TCollectionItemClass);
     a type not imported: TCollectionItemClass
 TDefCollection.constructor create(ADataset: TDataset; AOwner: TPersistent; AClass: TCollectionItemClass);
@@ -30,7 +30,7 @@ TDefCollection.constructor create(ADataset: TDataset; AOwner: TPersistent; AClas
 TFMTBCDField.TBcd (fpc-w32, fpc-w64, fpc-lx64)
     PascalScript refuses it: FAIL Unable to register type Value: TBcd / 
 TFMTBCDField.function CheckRange(AValue: TBCD): Boolean; (fpc-w32, fpc-w64, fpc-lx64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register function CheckRange(AValue: TBCD): Boolean; / 
 TField.TBcd (fpc-w32, fpc-w64, fpc-lx64)
     PascalScript refuses it: FAIL Unable to register type AsBCD: TBcd / 
 TField.procedure AssignValue(const Value: TVarRec); virtual;
@@ -42,7 +42,7 @@ TParam.function SetObjectValue(const AInstance: TObject; const ADataType: TField
 TParams.constructor Create(AOwner: TPersistent; AItemClass: TCollectionItemClass); overload;
     a type not imported: TCollectionItemClass
 TParams.procedure GetParamList(List: TList<TParam>; const ParamNames: string); overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
-    PascalScript refuses it: FAIL RegisterMethod refused / 
+    PascalScript refuses it: FAIL Unable to register procedure GetParamList(List: TList<TParam>; const ParamNames: string); overload; / 
 TPlatformValueBuffer.class procedure Copy(Buffer: TValueBuffer; const Dest: TArray<Byte>; Offset: Integer; Count: Integer); overload; static; inline;
     a type not imported: TArray
 TPlatformValueBuffer.class procedure Copy(const Source: TArray<Byte>; Offset: Integer; Buffer: Pointer; Count: Integer); overload; static; inline;

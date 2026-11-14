@@ -1771,19 +1771,19 @@ begin
   T('f.AnsiStrUpper', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''abC''; StrCopy(p, q); RS(AnsiStrUpper(p)); RS(p);' + #10 + 'end.', 'ABC,ABC');
   T('f.AnsiStrLower', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'SetLength(s, 32); p := PChar(s); q := ''ABc''; StrCopy(p, q); RS(AnsiStrLower(p)); RS(p);' + #10 + 'end.', 'abc,abc');
   T('f.StrPas', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(StrPas(p)); p := ''''; RS(StrPas(p));' + #10 + 'end.', 'abc,');
-{$IFDEF LIB_HEAPWRITE}
-  {$IFDEF LIBG_dec6cacd}K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); {$ENDIF} T('f.StrAlloc', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(16); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '16');
+  T('f.StrAlloc', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(16); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '16');
+  T('f.StrBufSize', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 +
+    'p := StrAlloc(1); RI(StrBufSize(p)); StrDispose(p); p := StrAlloc(100); RI(StrBufSize(p)); StrDispose(p); q := ''abc''; p := StrNew(q); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '1,100,4');
+  T('f.StrNew', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'q := ''abc''; p := StrNew(q); RS(p); StrDispose(p); q := ''''; p := StrNew(q); RS(p); StrDispose(p);' + #10 + 'end.', 'abc,');
+  T('f.StrDispose', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(4); StrDispose(p); RN(''ok'');' + #10 + 'end.', 'ok');
+  T('f.StrAlloc, a buffer', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(8); q := ''ab''; StrCopy(p, q); RS(p); RI(StrLen(p)); RI(StrBufSize(p)); q := p; RS(q); StrDispose(p);' + #10 + 'end.', 'ab,2,8,ab');
+  T('f.StrNew of a buffer', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(8); q := ''abc''; StrCopy(p, q); q := StrNew(p); RS(q); RI(StrBufSize(q)); StrDispose(q); StrDispose(p);' + #10 +
+    'end.', 'abc,4');
+{$IFDEF UNICODE}
+  T('f.AnsiStrAlloc', 'var pa: PAnsiChar;' + #10 + 'begin' + #10 + 'pa := AnsiStrAlloc(16); RI(StrBufSize(pa)); StrDispose(pa);' + #10 + 'end.', '16');
 {$ENDIF}
-{$IFDEF LIB_HEAPWRITE}
-  {$IFDEF LIBG_dec6cacd}K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); {$ENDIF} T('f.StrBufSize', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(1); RI(StrBufSize(p)); StrDispose(p); p := StrAlloc(100); RI(StrBufSize(p)); StrDispose(p);' + #10 + 'end.', '1,100');
-{$ENDIF}
-{$IFDEF LIB_HEAPWRITE}
-  {$IFDEF LIBG_dec6cacd}K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); {$ENDIF} T('f.StrNew', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'q := ''abc''; p := StrNew(q); RS(p); StrDispose(p); q := ''''; p := StrNew(q); RS(p); StrDispose(p);' + #10 + 'end.', 'abc,');
-{$ENDIF}
-{$IFDEF LIB_HEAPWRITE}
-{$IFNDEF LIBG_eab836d2}
-  {$IFDEF LIBG_b358270f}K('a P-char slot holds a copy of what StrAlloc returns, and @StrBufSize and @StrDispose are the PAnsiChar overloads: they get memory StrAlloc did not allocate'); {$ENDIF} T('f.StrDispose', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := StrAlloc(4); StrDispose(p); RN(''ok'');' + #10 + 'end.', 'ok');
-{$ENDIF}
+{$IFNDEF VER150}
+  T('f.WideStrAlloc', 'var pw: PWideChar;' + #10 + 'begin' + #10 + 'pw := WideStrAlloc(16); RI(StrBufSize(pw)); StrDispose(pw);' + #10 + 'end.', '16');
 {$ENDIF}
   {$IFDEF LIBG_e3d5723c}K('overload: @AnsiLastChar is the first overload, not the one AnsiLastChar declares'); {$ENDIF} T('f.AnsiLastChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 's := ''abc''; RS(AnsiLastChar(s)); s := ''''; RS(AnsiLastChar(s));' + #10 + 'end.', 'c,');
   {$IFDEF LIBG_846c77d7}K('overload: @AnsiStrLastChar is the first overload, not the one AnsiStrLastChar declares'); {$ENDIF} T('f.AnsiStrLastChar', 'var p, q: PChar; s, s2: string; i: Integer;' + #10 + 'begin' + #10 + 'p := ''abc''; RS(AnsiStrLastChar(p)); p := ''''; RS(AnsiStrLastChar(p));' + #10 + 'end.', 'c,');
@@ -1826,6 +1826,11 @@ begin
 {$IFDEF LIB_CV28}
   T('f.GetHomePath', 'begin' + #10 + 'RB(Length(GetHomePath) > 0);' + #10 + 'end.', 'T');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_sysutils_30;
+begin
+{$ENDIF}
   T('f.GetModuleName', 'begin' + #10 + 'RB(Length(GetModuleName(0)) >= 0);' + #10 + 'end.', 'T');
 {$IFNDEF LIBG_e3d5723c}
   T('f.GetFileVersion', 'begin' + #10 + 'RB(GetFileVersion(''kernel32.dll'') > 0); RI(GetFileVersion(''C:\nonexistent_megalib.dll''));' + #10 + 'end.', 'T,4294967295');
@@ -1834,11 +1839,6 @@ begin
   T('f.GetProductVersion', 'var a, b, c: Cardinal;' + #10 + 'begin' + #10 + 'RB(GetProductVersion(''kernel32.dll'', a, b, c)); RB(a > 0); RB(GetProductVersion(''C:\nonexistent_megalib.dll'', a, b, c));' + #10 + 'end.', 'T,T,F');
 {$ENDIF}
   T('f.DiskFree', 'begin' + #10 + 'RB(DiskFree(0) > -2); RI(DiskFree(26 + 1));' + #10 + 'end.', 'T,-1');
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_sysutils_30;
-begin
-{$ENDIF}
   T('f.DiskSize', 'begin' + #10 + 'RB(DiskSize(0) > -2); RI(DiskSize(26 + 1));' + #10 + 'end.', 'T,-1');
   T('f.LoadStr', 'begin' + #10 + 'RS(LoadStr(1));' + #10 + 'end.', '');
 {$IFNDEF LIBG_e3d5723c}
@@ -1900,6 +1900,11 @@ begin
     's := LibTouch(''o.txt'', 0); RB(FileIsReadOnly(s)); RB(FileSetReadOnly(s, True)); RB(FileIsReadOnly(s)); RB(FileSetReadOnly(s, False)); RB(FileIsReadOnly(s)); DeleteFile(s); LibTem' + 'pDel;' + #10 +
     'end.', 'F,T,T,T,F');
 {$ENDIF}
+{$IFNDEF MEGA_MERGE}
+end;
+procedure GenSec_libs_sysutils_31;
+begin
+{$ENDIF}
 {$IFDEF LIB_CV28}
   T('f.FileSetAttr', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     's := LibTouch(''p.txt'', 0); RI(FileSetAttr(s, faReadOnly, True)); RB(FileGetAttr(s, True) and faReadOnly <> 0); RI(FileSetAttr(s, 0, True)); RB(FileGetAttr(s, True) and faReadOnly' +
@@ -1917,11 +1922,6 @@ begin
 {$IFNDEF FPC}
   T('f.FindClose', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
     'LibTouch(''s.txt'', 0); RI(FindFirst(LibTemp(''s.txt''), faAnyFile, sr)); FindClose(sr); RN(''ok''); DeleteFile(LibTemp(''s.txt'')); LibTempDel;' + #10 + 'end.', '0,ok');
-{$ENDIF}
-{$IFNDEF MEGA_MERGE}
-end;
-procedure GenSec_libs_sysutils_31;
-begin
 {$ENDIF}
 {$IFNDEF LIBG_8b1185f8}
   T('f.ExtractShortPathName', 'var h: THandle; s, s2: string; i: Integer; b: TBytes; sr: TSearchRec; k: Int64;' + #10 + 'begin' + #10 +
@@ -1989,15 +1989,15 @@ begin
   T('c.fmShareExclusive', 'begin' + #10 + 'RI(fmShareExclusive);' + #10 + 'end.', '16');
   T('c.fmShareDenyWrite', 'begin' + #10 + 'RI(fmShareDenyWrite);' + #10 + 'end.', '32');
   T('c.fmShareDenyRead', 'begin' + #10 + 'RI(fmShareDenyRead);' + #10 + 'end.', '48');
+end;
+procedure GenSec_libs_sysutils_32;
+begin
   T('c.fmShareDenyNone', 'begin' + #10 + 'RI(fmShareDenyNone);' + #10 + 'end.', '64');
 {$IFNDEF LIBG_1c984234}
   T('c.faInvalid', 'begin' + #10 + 'RI(faInvalid);' + #10 + 'end.', '-1');
 {$ENDIF}
   T('c.faReadOnly', 'begin' + #10 + 'RI(faReadOnly);' + #10 + 'end.', '1');
   T('c.faHidden', 'begin' + #10 + 'RI(faHidden);' + #10 + 'end.', '2');
-end;
-procedure GenSec_libs_sysutils_32;
-begin
   T('c.faSysFile', 'begin' + #10 + 'RI(faSysFile);' + #10 + 'end.', '4');
   T('c.faVolumeID', 'begin' + #10 + 'RI(faVolumeID);' + #10 + 'end.', '8');
   T('c.faDirectory', 'begin' + #10 + 'RI(faDirectory);' + #10 + 'end.', '16');
@@ -2049,15 +2049,15 @@ begin
   T('c.MaxCurrency', 'begin' + #10 + 'LibFmtOn; RF(MaxCurrency); LibFmtOff;' + #10 + 'end.', '922337203685478');
 {$ENDIF}
   T('t.TSysCharSet', 'var s: TSysCharSet;' + #10 + 'begin' + #10 + 's := [''a'', ''c''..''e'']; RB(''a'' in s); RB(''b'' in s); RB(''d'' in s); s := []; RB(''a'' in s);' + #10 + 'end.', 'T,F,T,F');
-  T('t.TByteArray', 'var a: TByteArray;' + #10 + 'begin' + #10 + 'a[0] := 1; a[32767] := 255; RI(a[0]); RI(a[32767]);' + #10 + 'end.', '1,255');
-  T('t.TWordArray', 'var a: TWordArray;' + #10 + 'begin' + #10 + 'a[0] := 1; a[16383] := 65535; RI(a[0]); RI(a[16383]);' + #10 + 'end.', '1,65535');
-  T('t.TFileName', 'var f: TFileName;' + #10 + 'begin' + #10 + 'f := ''x.txt''; RS(f); RS(ExtractFileExt(f));' + #10 + 'end.', 'x.txt,.txt');
-  T('t.TFloatValue', 'var v: TFloatValue;' + #10 + 'begin' + #10 + 'v := fvCurrency; RI(Ord(v)); v := fvExtended; RI(Ord(v));' + #10 + 'end.', '1,0');
 {$IFNDEF MEGA_MERGE}
 end;
 procedure GenSec_libs_sysutils_33;
 begin
 {$ENDIF}
+  T('t.TByteArray', 'var a: TByteArray;' + #10 + 'begin' + #10 + 'a[0] := 1; a[32767] := 255; RI(a[0]); RI(a[32767]);' + #10 + 'end.', '1,255');
+  T('t.TWordArray', 'var a: TWordArray;' + #10 + 'begin' + #10 + 'a[0] := 1; a[16383] := 65535; RI(a[0]); RI(a[16383]);' + #10 + 'end.', '1,65535');
+  T('t.TFileName', 'var f: TFileName;' + #10 + 'begin' + #10 + 'f := ''x.txt''; RS(f); RS(ExtractFileExt(f));' + #10 + 'end.', 'x.txt,.txt');
+  T('t.TFloatValue', 'var v: TFloatValue;' + #10 + 'begin' + #10 + 'v := fvCurrency; RI(Ord(v)); v := fvExtended; RI(Ord(v));' + #10 + 'end.', '1,0');
   T('t.TFloatFormat', 'var f: TFloatFormat;' + #10 + 'begin' + #10 + 'f := ffCurrency; RI(Ord(f)); f := ffGeneral; RI(Ord(f)); f := ffExponent; RI(Ord(f)); f := ffFixed; RI(Ord(f)); f := ffNumber; RI(Ord(f));' + #10 + 'end.', '4,0,1,2,3');
   T('t.TFloatRec', 'var r: TFloatRec;' + #10 + 'begin' + #10 + 'r.Exponent := -3; r.Negative := True; r.Digits[0] := r.Digits[1]; RI(r.Exponent); RB(r.Negative); RI(Low(r.Digits));' + #10 + 'end.', '-3,T,0');
   T('t.TTimeStamp', 'var r: TTimeStamp;' + #10 + 'begin' + #10 + 'r.Time := 1; r.Date := 2; RI(r.Time); RI(r.Date);' + #10 + 'end.', '1,2');
