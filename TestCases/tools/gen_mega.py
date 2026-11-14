@@ -133,9 +133,11 @@ UNITS = 'SysUtils, Classes, Types, Math, StrUtils, DateUtils, Variants, MegaSink
 ERR = re.compile(r'MegaOracle\.dpr\((\d+)\)\s+(?:Fehler|Error|Schwerwiegend|Fatal)\w*:\s*(.*)')
 
 
-def oracle(tests, bits):
-    """Runs the statements compiled by Delphi. Returns {index: output}, {index: compiler's objection}."""
-    d = os.path.join(WORK, f'oracle{bits}')
+def oracle(tests, bits, units=None, k=0):
+    """Runs the statements compiled by Delphi, a program using units (a table's ORACLE_UNITS, UNITS otherwise). Returns
+    {index: output}, {index: compiler's objection}."""
+    units = units or UNITS
+    d = os.path.join(WORK, f'oracle{bits}' + (f'_{k}' if k else ''))
     os.makedirs(d, exist_ok=True)
     live = list(tests)
     refused = {}
@@ -143,7 +145,7 @@ def oracle(tests, bits):
     for _ in range(200):
         if not live:
             return {}, refused
-        src, where = native_source(live, UNITS)
+        src, where = native_source(live, units)
         open(os.path.join(d, 'MegaOracle.dpr'), 'w', encoding='latin1', errors='replace', newline='\r\n').write(src)
         r = subprocess.run([f'C:/Delphi/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-U{MEGA};{lib}', f'-I{lib}', f'-R{lib}',
                             f'-E{d}', f'-N{d}', 'MegaOracle.dpr'], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -374,10 +376,19 @@ def main():
         alltests[n] = mod.TESTS
     nat = [(t.index, t) for ts in alltests.values() for t in ts if t.kind in ('N', 'A')]
     print(f'{idx} Tests, davon {len(nat)} gegen Delphi', flush=True)
+    # one oracle per set of units the tables name: the VCL's units in all of them would change what a name means
+    groups = {}
+    for n, ts in alltests.items():
+        u = getattr(mods[n], 'ORACLE_UNITS', UNITS)
+        groups.setdefault(u, []).extend((t.index, t) for t in ts if t.kind in ('N', 'A'))
     res = {}
     ref = {}
     for bits in ('32', '64'):
-        res[bits], ref[bits] = oracle(nat, bits)
+        res[bits], ref[bits] = {}, {}
+        for k, (u, g) in enumerate(sorted(groups.items(), key=lambda x: x[0] != UNITS)):
+            r, f = oracle(g, bits, u, k)
+            res[bits].update(r)
+            ref[bits].update(f)
         print(f'Orakel Win{bits}: {len(res[bits])} gemessen, {len(ref[bits])} von Delphi abgelehnt', flush=True)
     problems = []
     for ts in alltests.values():

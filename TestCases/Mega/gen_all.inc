@@ -35,6 +35,7 @@
 {$I gen_libs_stdlib.inc}
 {$I gen_libs_strutils.inc}
 {$I gen_libs_sysutils.inc}
+{$I gen_libs_vcl.inc}
 {$I gen_ops_arith.inc}
 {$I gen_ops_assign.inc}
 {$I gen_ops_cast.inc}
@@ -68,6 +69,7 @@ begin
   GenSec_libs_stdlib;
   GenSec_libs_strutils;
   GenSec_libs_sysutils;
+  GenSec_libs_vcl;
   GenSec_ops_arith;
   GenSec_ops_assign;
   GenSec_ops_cast;

@@ -9,7 +9,7 @@ unit MegaLibs0;
 interface
 
 uses
-  SysUtils, Classes, Types, Math{$IFDEF MSWINDOWS}, Windows{$ENDIF};
+  SysUtils, Classes, Types, Math{$IFDEF MSWINDOWS}, Windows{$ENDIF}{$IFNDEF FPC}, Controls{$ENDIF};
 
 type
   TStringDynArray = Types.TStringDynArray;
@@ -41,6 +41,9 @@ function LibDirExists(const Name: string): Boolean;
 function LibPtr(const s: string): Pointer;
 function LibCollection: TCollection;
 function LibCollectionA: TCollection;
+{$IFNDEF FPC}
+function LibFindControl(Handle: HWND): TObject;
+{$ENDIF}
 
 implementation
 

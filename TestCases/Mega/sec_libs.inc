@@ -111,6 +111,23 @@ begin
   Exec.RegisterDelphiFunction(@LibCollectionA, 'LibCollectionA', cdRegister);
 end;
 
+{ libs_vcl, the routines of the class libraries of the VCL: the host of sec_hostvcl; Free Pascal's LCL not yet }
+procedure CompVclT(Sender: TPSPascalCompiler);
+begin
+  {$IFNDEF FPC}
+  HV_Comp(Sender);
+  Sender.AddDelphiFunction('function LibFindControl(Handle: HWND): TObject');
+  {$ENDIF}
+end;
+
+procedure ExecVclT(Exec: TPSExec);
+begin
+  {$IFNDEF FPC}
+  HV_Exec(Exec);
+  Exec.RegisterDelphiFunction(@LibFindControl, 'LibFindControl', cdRegister);
+  {$ENDIF}
+end;
+
 { the resolver alone decides what a script sees, as in a host of uPSStdLib }
 function LibStdUses(Sender: TPSPascalCompiler; const Name: TbtString): Boolean;
 begin

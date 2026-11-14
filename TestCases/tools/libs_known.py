@@ -1,5 +1,9 @@
 """Written by libs_survey.py: what the matrix measured for the tests of the import libraries."""
 FAILS = {
+    'libs_vcl.f.VarTypeToDataType': ['D7'],
+    'libs_vcl.f.TextToShortCut': ['D7'],
+    'libs_vcl.f.ShortCutToText': ['D7'],
+    'libs_vcl.f.Imm32ReleaseContext': ['D7'],
     'libs_classes.f.ReadComponentRes': ['fpc-lx64', 'fpc-w32', 'fpc-w64'],
     'libs_classes.f.ReadComponentResEx': ['fpc-lx64', 'fpc-w32', 'fpc-w64'],
     'libs_all.RandomFrom of Math beside StrUtils': ['fpc-lx64', 'fpc-w32', 'fpc-w64'],
@@ -48,6 +52,10 @@ FAILS = {
     'libs_sysutils.f.TryStrToFloat(string,Extended)': ['fpc-w64'],
 }
 REASON = {
+    'libs_vcl.f.VarTypeToDataType': 'its RTL answers differently: varOleStr is ftString in Delphi 7',
+    'libs_vcl.f.TextToShortCut': "its RTL answers differently: Delphi 7's key names are those of its language (Strg+A), Ctrl+A is none",
+    'libs_vcl.f.ShortCutToText': "its RTL answers differently: Delphi 7's key names are those of its language (Strg+A)",
+    'libs_vcl.f.Imm32ReleaseContext': 'its RTL answers differently: False for no context in Delphi 7',
     'libs_classes.f.ReadComponentRes': 'its RTL answers differently: no exception for a resource it does not find',
     'libs_classes.f.ReadComponentResEx': 'its RTL answers differently: nil for a resource it does not find',
     'libs_all.RandomFrom of Math beside StrUtils': "BUG: uPSC_Math and uPSC_StrUtils both register this name, the compiler finds only the later one: Math's cannot be called beside StrUtils",
