@@ -103,10 +103,9 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_rout
 
-### Delphi nimmt an, Script lehnt ab (25)
+### Delphi nimmt an, Script lehnt ab (24)
 
 - `set of char`: `x := ['a']; RB('a' in x);`: #C:ecTypeMismatch@1:18
-- `result element`: `RI(F[1]);`: #C:ecSemicolonExpected@7:5
 - `local shadows a function`: `P;`: #C:ecDuplicateIdentifier@7:3
 - `local shadows a constant`: `P; RI(C);`: #C:ecDuplicateIdentifier@4:3
 - `name as result`: `RI(F);`: #C:ecIdentifierExpected@3:5
@@ -134,7 +133,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 ### Script nimmt an, Delphi lehnt ab (10)
 
 - `host function as a statement`: `Length('a'); RI(1);`: E2014 Statement expected, but expression of type 'Integer' found
-- `other array to var`: `P(q);`: E2033 Types of actual and formal var parameters must be identical: MegaOracle.N1386.TR and MegaOracle.N1386.TQ
+- `other array to var`: `P(q);`: E2033 Types of actual and formal var parameters must be identical: MegaOracle.N1373.TR and MegaOracle.N1373.TQ
 - `inline array parameter`: `P(a);`: E2029 'OF' expected but '[' found
 - `inline enum parameter`: `P(b);`: E2029 Identifier expected but '(' found
 - `inline set result`: `F;`: E2029 Identifier expected but 'SET' found
@@ -150,7 +149,7 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_stmt
 
-### Delphi nimmt an, Script lehnt ab (21)
+### Delphi nimmt an, Script lehnt ab (19)
 
 - `for char`: `for c := 'a' to 'c' do RC(c);`: #C:ecTypeMismatch@3:7
 - `for char down`: `for c := 'c' downto 'a' do RC(c);`: #C:ecTypeMismatch@3:7
@@ -168,11 +167,9 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 - `goto numeric label`: `goto 1; RI(1); 1: RI(2);`: #C:ecIdentifierExpected@1:7
 - `goto unset label`: `RI(1);`: #C:ecUnSetLabel@4:5
 - `with subject in a subject`: `with r, i do begin a := 1; x := 2; y := 3; end; RI(r.a); RI(r.i.x); RI(r.i.y);`: #C:ecUnknownIdentifier@5:9
-- `assign element of function result`: `RI(F[1]);`: #C:ecSemicolonExpected@8:5
-- `assign field of element of function result`: `RI(F[1].a);`: #C:ecSemicolonExpected@9:5
 - `assign nil to array`: `SetLength(a, 1); a := nil; RI(Length(a));`: #C:ecTypeMismatch@3:26
 - `assign two dimensions, comma`: `SetLength(m, 2); SetLength(m[1], 2); m[1, 1].a := 7; RI(m[1, 1].a);`: #C:ecCloseBlockExpected@4:41
-- `assign to a function result element`: `F[0] := 1;`: #C:ecSemicolonExpected@7:2
+- `assign to a function result element`: `F[0] := 1;`: #C:ecVariableExpected@7:6
 
 ### Script nimmt an, Delphi lehnt ab (43)
 
@@ -222,11 +219,8 @@ Alles hier ist gemessen, nicht jede Abweichung ist ein Fehler.
 
 ## lang_type
 
-### Delphi nimmt an, Script lehnt ab (72)
+### Delphi nimmt an, Script lehnt ab (69)
 
-- `record function result deep field`: `RI(F.i.a);`: #C:ecVariableExpected@8:8
-- `record function result static element`: `RI(F.v[1]);`: #C:ecSemicolonExpected@7:7
-- `record function result dynamic element`: `RI(F.d[0]);`: #C:ecSemicolonExpected@8:7
 - `record empty`: `RI(1);`: #C:ecIdentifierExpected@1:18
 - `record last field without semicolon`: `r.a := 1; RI(r.a);`: #C:ecSemicolonExpected@1:29
 - `record const with a record value`: `RI(C.a);`: #C:ecIsExpected@2:8

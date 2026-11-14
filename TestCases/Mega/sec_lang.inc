@@ -664,6 +664,10 @@ begin
   { a constant of a record }
   lRec := Sender.AddTypeS('THostRec', 'record a: Integer; end');
   Sender.AddConstantN('CHostRec', 'THostRec');
+  Sender.AddTypeS('THostRec2', 'record b: Byte; r: THostRec; end');
+  Sender.AddConstantN('CHostRec2', 'THostRec2');
+  Sender.AddTypeS('THostArr', 'array[1..3] of THostRec');
+  Sender.AddConstantN('CHostArr', 'THostArr');
   { constants of every integer type }
   Sender.AddConstantN('CU8', 'Byte').Value^.tu8 := 3;
   Sender.AddConstantN('CS8', 'ShortInt').Value^.ts8 := 3;
@@ -753,10 +757,21 @@ begin
   P('a shared variable', LangSharedRun, '5,6');
   M('a variable by pointer', 'var i: Integer; begin i := GPointed; RI(i); end.', 'ehVariableNotUsed@0:0');
   { the host gave it no value, which it cannot: zero, as a constant of an Integer it gave none (the compiler wrote
-    its type and no value, which the run time refused) }
+    its type and no value, which the run time refused); a field of it reads as Delphi reads one of a typed constant,
+    and cannot be written or passed by reference (Delphi: E2064, E2197) }
   T('a constant of a record as a value', 'var r: THostRec; begin r := CHostRec; RI(r.a); end.', '0');
   T('a constant of a record in a with', 'begin with CHostRec do RI(a); end.', '0');
-  T('a constant of a record, a field', 'begin RI(CHostRec.a); end.', '#C:ecVariableExpected@1:19');
+  T('a constant of a record, a field', 'begin RI(CHostRec.a); end.', '0');
+  T('a constant of a record, a field of a field', 'begin RI(CHostRec2.r.a); RI(CHostRec2.b); end.', '0,0');
+  T('a constant of a record, a field written', 'begin CHostRec.a := 5; end.', '#C:ecVariableExpected@1:18');
+  T('a constant of a record, a field passed by reference', 'procedure P(var i: Integer); begin end; begin P(CHostRec.a); end.', '#C:ecVariableExpected@1:59');
+  T('a call''s result, a field of a field', 'function F: THostRec2; begin Result.r.a := 4; end; begin RI(F.r.a); end.', '4');
+  T('fields of results and constants in a loop', 'var i, s: Integer; function F(x: Integer): THostRec2; begin Result.r.a := x; end; begin s := 0; for i := 1 to 3 do s := s + F(i).r.a + CHostRec2.r.a; RI(s); end.', '6');
+  T('a call''s result, three fields deep', 'type T3 = record x: THostRec2; end; function G: T3; begin Result.x.r.a := 9; end; begin RI(G.x.r.a); end.', '9');
+  T('a constant of an array, an element', 'begin RI(CHostArr[2].a); RI(Length(CHostArr)); end.', '0,3');
+  T('a call''s result, an element of a field of an element', 'type TA = array of THostRec2; function F: TA; begin SetLength(Result, 2); Result[1].r.a := 3; end; var i: Integer; begin i := 1; RI(F[i].r.a); RI(F[0].r.a); end.', '3,0');
+  T('a call''s result, an element out of range', 'type TA = array of Integer; function F: TA; begin SetLength(Result, 1); end; begin try RI(F[5]); except RN(''exc''); end; end.', 'exc');
+  T('a call''s result, a string two fields deep', 'type TS = record s: string; end; TS2 = record n: Integer; t: TS; end; function H(const v: string): TS2; begin Result.t.s := v + ''!''; end; var i: Integer; begin for i := 1 to 2 do RS(H(''ab'').t.s); end.', 'ab!,ab!');
   M('nothing used of it', 'begin end.', 'ehVariableNotUsed@0:0');
   T('array bounds: a byte', 'var a: array[CU8..CU8] of Byte; begin RI(Low(a)); RI(Length(a)); end.', '3,1');
   T('array bounds: a shortint', 'var a: array[CS8..CS8] of Byte; begin RI(Low(a)); RI(Length(a)); end.', '3,1');

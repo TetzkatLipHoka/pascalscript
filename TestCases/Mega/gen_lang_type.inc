@@ -39,13 +39,13 @@ begin
     '  Result := x + 1;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(G(F.a));' + #10 + 'end.', '3');
   T('record function result after a parameter list', 'type TR = record a: Integer; end;' + #10 + 'function F(x: Integer): TR;' + #10 + 'begin' + #10 + '  Result.a := x;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F(1).a);' + #10 + 'end.', '1');
   T('record function result deep field', 'type TI = record a: Integer; end;' + #10 + '  TR = record i: TI; end;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.i.a := 2;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F.i.a);' + #10 +
-    'end.', '#C:ecVariableExpected@8:8');
+    'end.', '2');
 end;
 procedure GenSec_lang_type_1;
 begin
-  T('record function result static element', 'type TR = record v: array[0..1] of Integer; end;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.v[1] := 2;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F.v[1]);' + #10 + 'end.', '#C:ecSemicolonExpected@7:7');
+  T('record function result static element', 'type TR = record v: array[0..1] of Integer; end;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  Result.v[1] := 2;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F.v[1]);' + #10 + 'end.', '2');
   T('record function result dynamic element', 'type TR = record d: array of Integer; end;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + '  SetLength(Result.d, 1);' + #10 + '  Result.d[0] := 2;' + #10 + 'end;' + #10 + 'begin' + #10 +
-    'RI(F.d[0]);' + #10 + 'end.', '#C:ecSemicolonExpected@8:7');
+    'RI(F.d[0]);' + #10 + 'end.', '2');
   T('record empty', 'type TR = record end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecIdentifierExpected@1:18');
   T('record last field without semicolon', 'type TR = record a: Integer end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + 'r.a := 1; RI(r.a);' + #10 + 'end.', '#C:ecSemicolonExpected@1:29');
   T('record field twice', 'type TR = record a: Integer; a: Byte; end;' + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@1:30');

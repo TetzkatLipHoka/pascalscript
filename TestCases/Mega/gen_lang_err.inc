@@ -915,7 +915,7 @@ begin
   T('SemicolonExpected: var i: Integer; begin i := i[0]; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i := i[0];' + #10 + 'end.', '#C:ecSemicolonExpected@3:9');
   T('SemicolonExpected: type TR = record a: Integer; end; var r: TR; begin r[0] := 1; end.', 'type TR = record a: Integer; end;' + #10 + 'var r: TR;' + #10 + 'begin' + #10 + '  r[0] := 1;' + #10 + 'end.', '#C:ecSemicolonExpected@4:4');
   T('SemicolonExpected: const c = 1; var i: Integer; begin i := c[0]; end.', 'const c = 1;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := c[0];' + #10 + 'end.', '#C:ecSemicolonExpected@4:9');
-  T('SemicolonExpected: type TA = array of Integer; function F: TA; begin end; var i: Integer;', 'type TA = array of Integer;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + 'end;' + #10 + 'var i: Integer;' + #10 + 'begin' + #10 + '  i := F[0];' + #10 + 'end.', '#C:ecSemicolonExpected@7:9');
+  T('VariableExpected: type TA = array of Integer; function F: TA; begin end; begin F[0] := 1', 'type TA = array of Integer;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + '  F[0] := 1;' + #10 + 'end.', '#C:ecVariableExpected@6:8');
   T('SemicolonExpected: var i: Integer; begin i.a := 1; end.', 'var i: Integer;' + #10 + 'begin' + #10 + '  i.a := 1;' + #10 + 'end.', '#C:ecSemicolonExpected@3:5');
   T('SemicolonExpected: var a: array[0..1] of Integer; begin a.x := 1; end.', 'var a: array[0..1] of Integer;' + #10 + 'begin' + #10 + '  a.x := 1;' + #10 + 'end.', '#C:ecSemicolonExpected@3:5');
   T('SemicolonExpected: var s: string; begin s.x := 1; end.', 'var s: string;' + #10 + 'begin' + #10 + '  s.x := 1;' + #10 + 'end.', '#C:ecSemicolonExpected@3:5');

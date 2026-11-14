@@ -1048,9 +1048,9 @@ begin
   T('assign set', 'type TS = set of Byte;' + #10 + 'var s: TS;' + #10 + 'begin' + #10 + 's := [1, 2]; if 2 in s then RI(1);' + #10 + 'end.', '1');
   T('assign variant', 'var v: Variant;' + #10 + 'begin' + #10 + 'v := 1; RI(v); v := 2; RI(v);' + #10 + 'end.', '1,2');
   T('assign parenthesized source', 'var i: Integer;' + #10 + 'begin' + #10 + 'i := (1 + 2) * 3; RI(i);' + #10 + 'end.', '9');
-  T('assign element of function result', 'type TA = array of Integer;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + '  SetLength(Result, 2);' + #10 + '  Result[1] := 5;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F[1]);' + #10 + 'end.', '#C:ecSemicolonExpected@8:5');
+  T('assign element of function result', 'type TA = array of Integer;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + '  SetLength(Result, 2);' + #10 + '  Result[1] := 5;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F[1]);' + #10 + 'end.', '5');
   T('assign field of element of function result', 'type TR = record a, b: Integer; end;' + #10 + '  TA = array of TR;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + '  SetLength(Result, 2);' + #10 + '  Result[1].a := 5;' + #10 + 'end;' + #10 +
-    'begin' + #10 + 'RI(F[1].a);' + #10 + 'end.', '#C:ecSemicolonExpected@9:5');
+    'begin' + #10 + 'RI(F[1].a);' + #10 + 'end.', '5');
   T('assign nil to array', 'var a: array of Integer;' + #10 + 'begin' + #10 + 'SetLength(a, 1); a := nil; RI(Length(a));' + #10 + 'end.', '#C:ecTypeMismatch@3:26');
   T('assign two dimensions, comma', 'type TR = record a, b: Integer; end;' + #10 + 'var m: array of array of TR;' + #10 + 'begin' + #10 + 'SetLength(m, 2); SetLength(m[1], 2); m[1, 1].a := 7; RI(m[1, 1].a);' + #10 + 'end.', '#C:ecCloseBlockExpected@4:41');
   T('assign to a constant', 'const c = 1;' + #10 + 'begin' + #10 + 'c := 1;' + #10 + 'end.', '#C:ecVariableExpected@3:3');
@@ -1061,7 +1061,7 @@ begin
   T('assign to a string literal', 'begin' + #10 + '''a'' := ''b'';' + #10 + 'end.', '#C:ecIdentifierExpected@2:1');
   T('assign to a parenthesized variable', 'var i: Integer;' + #10 + 'begin' + #10 + '(i) := 1;' + #10 + 'end.', '?');
   T('assign to a function result field', 'type TR = record a, b: Integer; end;' + #10 + 'function F: TR;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'F.a := 1;' + #10 + 'end.', '#C:ecVariableExpected@6:5');
-  T('assign to a function result element', 'type TA = array of Integer;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + '  SetLength(Result, 1);' + #10 + 'end;' + #10 + 'begin' + #10 + 'F[0] := 1;' + #10 + 'end.', '#C:ecSemicolonExpected@7:2');
+  T('assign to a function result element', 'type TA = array of Integer;' + #10 + 'function F: TA;' + #10 + 'begin' + #10 + '  SetLength(Result, 1);' + #10 + 'end;' + #10 + 'begin' + #10 + 'F[0] := 1;' + #10 + 'end.', '#C:ecVariableExpected@7:6');
   T('assign to a function result char', 'function F: string;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'F[1] := ''a'';' + #10 + 'end.', '#C:ecVariableExpected@5:6');
   T('assign to a call of a function result char', 'function F: string;' + #10 + 'begin' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(1); F()[1] := ''a'';' + #10 + 'end.', '#C:ecVariableExpected@5:15');
   T('assign to a call', 'function F(x: Integer): Integer;' + #10 + 'begin' + #10 + '  Result := x;' + #10 + 'end;' + #10 + 'begin' + #10 + 'F(1) := 1;' + #10 + 'end.', '#C:ecIdentifierExpected@6:6');

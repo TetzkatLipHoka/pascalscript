@@ -11052,6 +11052,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       tmp3: TPSValueProcNo;
       tmp2: Boolean;
       tmpTypeNo: TPSType;
+      lKeep: TPSValue;
       function FindSubR(const n: tbtString; FType: TPSType): Cardinal;
       var
         h, I: Longint;
@@ -11241,13 +11242,32 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               x := tmp3;
             end;
             Break;
-          end else if ((u.BaseType = btArray) or (u.BaseType = btStaticArray)) and (x is TPSValueVar) then
+          end else if ((u.BaseType = btArray) or (u.BaseType = btStaticArray)) and ((x is TPSValueVar) or
+            (x is TPSValueProcNo) or (x is TPSValueReplace) or (x.ClassType = TPSValueData)) then
           begin
+            { an element of a call's result (F[1], F.v[1]) or of a host's constant: the value in a fresh variable,
+              indexed there, the element read as a value, as for a field of one }
+            lKeep := nil;
+            if not (x is TPSValueVar) then
+            begin
+              tmp := AllocStackReg(u);
+              if (x.ClassType <> TPSValueData) and not WriteCalculation(x, tmp) then
+              begin
+                tmp.Free;
+                x.Free;
+                x := nil;
+                exit;
+              end;
+              TPSVar(BlockInfo.Proc.FProcVars[TPSValueAllocatedStackVar(tmp).LocalVarNo]).Use;
+              lKeep := x;
+              x := tmp;
+            end;
             FParser.Next;
             tmp := calc(CSTI_CloseBlock);
             if tmp = nil then
             begin
               x.Free;
+              lKeep.Free;
               x := nil;
               exit;
             end;
@@ -11257,6 +11277,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               MakeError('', ecTypeMismatch, '');
               tmp.Free;
               x.Free;
+              lKeep.Free;
               x := nil;
               exit;
             end;
@@ -11319,10 +11340,33 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
             begin
               MakeError('', ecCloseBlockExpected, '');
               x.Free;
+              lKeep.Free;
               x := nil;
               exit;
             end;
             Fparser.Next;
+            if lKeep <> nil then
+            begin
+              tmpn := TPSValueReplace.Create;
+              with TPSValueReplace(tmpn) do
+              begin
+                FreeOldValue := true;
+                FreeNewValue := true;
+                OldValue := x;
+                NewValue := AllocStackReg(u);
+                PreWriteAllocated := true;
+                ValuesAllocatedBeforeOutput := true;
+              end;
+              if not WriteCalculation(x, TPSValueReplace(tmpn).NewValue) then
+              begin
+                tmpn.Free;
+                lKeep.Free;
+                x := nil;
+                exit;
+              end;
+              TPSValueReplace(tmpn).Keep := lKeep;
+              x := tmpn;
+            end;
           end else begin
             MakeError('', ecSemicolonExpected, '');
             x.Free;
@@ -11354,7 +11398,10 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               x := nil;
               exit;
             end;
-            if (x is TPSValueProcNo) then
+            { a field of a call's result or of a field read so (F.r.a), or of a host's constant of a record, which
+              has no value a script could be given (PreWriteOutRec): a fresh variable, zero, as Delphi reads a field
+              of a typed constant }
+            if (x is TPSValueProcNo) or (x is TPSValueReplace) or (x.ClassType = TPSValueData) then
             begin
               ImplicitPeriod := False;
               FParser.Next;
@@ -11362,7 +11409,7 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
               tmp := AllocStackReg(u);
               { a call that fails to compile stops the expression: its error was recorded, the compile went on
                 and the field of the uncalled result was read }
-              if not WriteCalculation(x,tmp) then
+              if (x.ClassType <> TPSValueData) and not WriteCalculation(x,tmp) then
               begin
                 tmp.Free;
                 x.Free;

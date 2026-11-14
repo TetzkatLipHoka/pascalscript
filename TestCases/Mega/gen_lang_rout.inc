@@ -563,7 +563,7 @@ begin
 end;
 procedure GenSec_lang_rout_12;
 begin
-  T('result element', 'type TF = array[0..1] of Integer;' + #10 + 'function F: TF;' + #10 + 'begin' + #10 + '  Result[1] := 3;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F[1]);' + #10 + 'end.', '#C:ecSemicolonExpected@7:5');
+  T('result element', 'type TF = array[0..1] of Integer;' + #10 + 'function F: TF;' + #10 + 'begin' + #10 + '  Result[1] := 3;' + #10 + 'end;' + #10 + 'begin' + #10 + 'RI(F[1]);' + #10 + 'end.', '3');
   T('local shadows a function', 'function G: Integer;' + #10 + 'begin' + #10 + '  Result := 1;' + #10 + 'end;' + #10 + 'procedure P;' + #10 + 'var' + #10 + '  G: Integer;' + #10 + 'begin' + #10 + '  G := 3;' + #10 + '  RI(G);' + #10 +
     'end;' + #10 + 'begin' + #10 + 'P;' + #10 + 'end.', '#C:ecDuplicateIdentifier@7:3');
   T('local shadows a constant', 'const C = 1;' + #10 + 'procedure P;' + #10 + 'var' + #10 + '  C: Integer;' + #10 + 'begin' + #10 + '  C := 3;' + #10 + '  RI(C);' + #10 + 'end;' + #10 + 'begin' + #10 + 'P; RI(C);' + #10 + 'end.', '#C:ecDuplicateIdentifier@4:3');
