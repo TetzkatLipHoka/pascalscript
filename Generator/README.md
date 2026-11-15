@@ -99,7 +99,9 @@ those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObj
 - `<Unit>_TypesAndConsts` alone registers what names no class (TCMCancelMode's Sender: TControl waits for TControl).
 - Free Pascal's VCL is the LCL of Lazarus 4.8 (`spaces.LAZARUS`): the units are generated and checked by
   `build.py` for it too (compiled and loaded), and `sec_hostlcl` reads and writes every property of its classes in
-  `emitted/` against Free Pascal on Win32, Win64 and Linux (gtk2); a library of the RTL takes no type of the LCL.
+  `emitted/` against Free Pascal on Win32, Win64 and Linux (gtk2), `sec_hostlclr` calls each of its routines so (one
+  that takes a method by a script alone, a few left out with the reason: `LCL_ROUTINE_SKIP`); a library of the RTL
+  takes no type of the LCL.
 
 - A class is imported in each space whose declaration has a parent imported there (Exception's descendants are
   not: SysUtils' Exception is no script class); generic and sealed ones are not. A parent of a unit no library

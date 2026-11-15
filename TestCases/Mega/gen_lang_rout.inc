@@ -1179,6 +1179,15 @@ begin
     #10 + 'end.', '#C:ecDuplicateIdentifier@5:11');
   T('overload: of a variable name', 'var P: Integer;' + #10 + 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'RI(1);' + #10 + 'end.', '#C:ecDuplicateIdentifier@2:11');
   T('overload: alone', 'procedure P(a: Integer); overload;' + #10 + 'begin' + #10 + '  RS(''I'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'P(2);' + #10 + 'end.', 'I');
+  T('overload: the nearest ancestor', 'var o: TStringList;' + #10 + 'procedure P(a: TObject); overload;' + #10 + 'begin' + #10 + '  RS(''O'');' + #10 + 'end;' + #10 + 'procedure P(a: TStrings); overload;' + #10 + 'begin' + #10 +
+    '  RS(''S'');' + #10 + 'end;' + #10 + 'procedure Q(a: TPersistent); overload;' + #10 + 'begin' + #10 + '  RS(''P'');' + #10 + 'end;' + #10 + 'procedure Q(a: TObject); overload;' + #10 + 'begin' + #10 +
+    '  RS(''O'');' + #10 + 'end;' + #10 + 'begin' + #10 + 'o := TStringList.Create; P(o); Q(o); o.Free;' + #10 + 'end.', 'S,P');
+  T('overload: the class itself before its ancestor', 'var o: TStringList;' + #10 + 'procedure P(a: TStrings); overload;' + #10 + 'begin' + #10 + '  RS(''S'');' + #10 + 'end;' + #10 + 'procedure P(a: TStringList); overload;' + #10 + 'begin' + #10 +
+    '  RS(''L'');' + #10 + 'end;' + #10 + 'begin' + #10 + 'o := TStringList.Create; P(o); o.Free;' + #10 + 'end.', 'L');
+  T('overload: a set by its elements', 'type' + #10 + '  TA = (a1, a2);' + #10 + '  TB = (b1, b2);' + #10 + '  TSA = set of TA;' + #10 + '  TSB = set of TB;' + #10 + 'procedure P(s: TSA); overload;' + #10 + 'begin' + #10 + '  RS(''A'');' +
+    #10 + 'end;' + #10 + 'procedure P(s: TSB); overload;' + #10 + 'begin' + #10 + '  RS(''B'');' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([a1]); P([b2, b1]); P([a2, a1]);' + #10 + 'end.', 'A,B,A');
+  T('overload: an empty set for two sets', 'type' + #10 + '  TA = (a1, a2);' + #10 + '  TB = (b1, b2);' + #10 + '  TSA = set of TA;' + #10 + '  TSB = set of TB;' + #10 + 'procedure P(s: TSA); overload;' + #10 + 'begin' + #10 + '  RS(''A'');' +
+    #10 + 'end;' + #10 + 'procedure P(s: TSB); overload;' + #10 + 'begin' + #10 + '  RS(''B'');' + #10 + 'end;' + #10 + 'begin' + #10 + 'P([]);' + #10 + 'end.', '#C:ecCustomError@15:6');
   K('by intent: @P of an overloaded routine is the overload that fits the procedural type, Delphi takes the first one'); T('overload: @P into a procedural type', 'type' + #10 + '  TQ = procedure(a: Integer);' + #10 + '  TR = procedure(a: string);' + #10 + 'var' + #10 + '  q: TQ;' + #10 + '  r: TR;' + #10 + 'procedure P(a: Integer); overload;' + #10 + 'begin' +
     #10 + '  RS(''I'');' + #10 + 'end;' + #10 + 'procedure P(a: string); overload;' + #10 + 'begin' + #10 + '  RS(''S'');' + #10 + 'end;' + #10 + #10 + 'begin' + #10 + 'q := @P; q(1); r := @P; r(''a'');' +
     #10 + 'end.', 'I,I');

@@ -14767,6 +14767,59 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       Result := ValCost(lTo, aVal);
     end;
 
+    { a set constructor into a set: its elements' types decide, an empty one fits every set (ambiguous where two
+      sets take it, as in Delphi) }
+    function SetCost(aSet: TPSSetType; aVal: TPSValueArray): Longint;
+    var
+      i: Longint;
+      lElem, lItem: TPSType;
+    begin
+      Result := 10;
+      lElem := aSet.SetType;
+      if lElem = nil then
+        Exit;
+      lElem := GetTypeCopyLink(lElem);
+      for i := 0 to Longint(aVal.Count) - 1 do
+      begin
+        lItem := GetTypeNo(BlockInfo, aVal.Item[i]);
+        if lItem = nil then
+          Continue;                   { a range: its bounds are told where the set is made }
+        lItem := GetTypeCopyLink(lItem);
+        if (lItem = lElem) or IsSameScriptType(lItem, lElem) then
+          Continue;
+        { a value of another enumeration, or a number for an enumeration's set, fits not }
+        if (lItem.BaseType = btEnum) or (lElem.BaseType = btEnum) or not IsCompatibleType(lElem, lItem, False) then
+        begin
+          Result := cNone;
+          Exit;
+        end;
+      end;
+    end;
+
+    { a class into a class: the nearer the parameter's class is an ancestor of the argument's, the better (Delphi
+      takes GetDesignerForm(Control: TControl) for a TPanel, not GetDesignerForm(APersistent: TPersistent)) }
+    function ClassCost(lTo, lFrom: TPSType): Longint;
+    var
+      c: TPSCompileTimeClass;
+      n: Longint;
+    begin
+      Result := -1;
+      if not (lTo is TPSClassType) or not (lFrom is TPSClassType) then
+        Exit;
+      c := TPSClassType(lFrom).Cl;
+      n := 0;
+      while (c <> nil) and (n < 19) do
+      begin
+        if c = TPSClassType(lTo).Cl then
+        begin
+          Result := 10 + n;
+          Exit;
+        end;
+        c := c.ClassInheritsFrom;
+        Inc(n);
+      end;
+    end;
+
     function ValCost(lTo: TPSType; aVal: TPSValue): Longint;
     var
       lFrom, lElemTo, lElemFrom: TPSType;
@@ -14793,7 +14846,7 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
       if aVal is TPSValueArray then
       begin
         if lToB = btSet then
-          Result := 10
+          Result := SetCost(TPSSetType(lTo), TPSValueArray(aVal))
         else if lToB = btArray then
           Result := ArrayCost(lTo, TPSValueArray(aVal));
         exit;
@@ -14862,6 +14915,8 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
         Result := 2 + StrRank(lFromB, lToB)
       else if IsStringType(lFromB) and IsChar(lToB) then
         Result := cNone
+      else if (lFromB = btClass) and (lToB = btClass) and (ClassCost(lTo, lFrom) >= 0) then
+        Result := ClassCost(lTo, lFrom)
       else if IsCompatibleType(lTo, lFrom, False) then
         Result := 30;
     end;

@@ -1,6 +1,6 @@
 """The routines of the VCL's class libraries (RIRegister_<Unit>_Routines of uPSR_graphics, controls, forms, menus,
 extctrls, buttons, DB), one test per overload of Delphi 13.2 under the guard of the spaces it is in, against Delphi.
-The host is sec_hostvcl's; Free Pascal's LCL is not run here yet. A routine that takes a method (TGetStrProc) is a
+The host is sec_hostvcl's; the LCL's routines are sec_hostlclr's (gen_hostvcl.py), against Free Pascal. A routine that takes a method (TGetStrProc) is a
 script test with its value by hand: Delphi writes a method of an object there."""
 from libsig import finish, routines, unique_names
 from megagen import N, S

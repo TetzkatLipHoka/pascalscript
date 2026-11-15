@@ -102,6 +102,8 @@ uses
   {$ELSE}
   { the LCL, its widgetset first: the generated VCL libraries are the LCL's here (sec_hostlcl) }
   Interfaces,
+  LMessages, // TLastMouseInfo and TFPColor of sec_hostlclr, before the rest, whose names win
+  FPImage,
   DB,
   Graphics,
   Controls,

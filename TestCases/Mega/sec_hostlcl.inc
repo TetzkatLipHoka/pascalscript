@@ -19,6 +19,7 @@ begin
   SIRegister_Buttons(Sender);
   SIRegister_Menus(Sender);
   SIRegister_Grids(Sender);
+  SIRegister_DB(Sender);
 end;
 
 procedure HL_Exec(Exec: TPSExec);
@@ -36,6 +37,7 @@ begin
     RIRegister_Forms(HL_RT);
     RIRegister_Menus(HL_RT);
     RIRegister_Grids(HL_RT);
+    RIRegister_DB(HL_RT);
   end;
   RegisterClassLibraryRuntime(Exec, HL_RT);
   RegisterDateTimeLibrary_R(Exec);
@@ -48,6 +50,7 @@ begin
   RIRegister_Buttons_Routines(Exec);
   RIRegister_Menus_Routines(Exec);
   RIRegister_Grids_Routines(Exec);
+  RIRegister_DB_Routines(Exec);
 end;
 
 procedure HL_Free;

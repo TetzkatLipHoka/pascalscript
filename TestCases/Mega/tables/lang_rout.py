@@ -443,6 +443,18 @@ for name, body, decl in [
     ('overload: a var and a value parameter', 'RI(1);', I + "procedure P(var a: Integer); overload;\nbegin\nend;"),
     ('overload: of a variable name', 'RI(1);', "var P: Integer;\n" + I),
     ('overload: alone', 'P(2);', I),
+    # a class argument takes the parameter of its nearest ancestor, a set constructor a set its elements fit
+    ('overload: the nearest ancestor', 'o := TStringList.Create; P(o); Q(o); o.Free;',
+     "var o: TStringList;\nprocedure P(a: TObject); overload;\nbegin\n  RS('O');\nend;\nprocedure P(a: TStrings); overload;\nbegin\n  RS('S');\nend;\n"
+     "procedure Q(a: TPersistent); overload;\nbegin\n  RS('P');\nend;\nprocedure Q(a: TObject); overload;\nbegin\n  RS('O');\nend;"),
+    ('overload: the class itself before its ancestor', 'o := TStringList.Create; P(o); o.Free;',
+     "var o: TStringList;\nprocedure P(a: TStrings); overload;\nbegin\n  RS('S');\nend;\nprocedure P(a: TStringList); overload;\nbegin\n  RS('L');\nend;"),
+    ('overload: a set by its elements', 'P([a1]); P([b2, b1]); P([a2, a1]);',
+     "type\n  TA = (a1, a2);\n  TB = (b1, b2);\n  TSA = set of TA;\n  TSB = set of TB;\nprocedure P(s: TSA); overload;\nbegin\n  RS('A');\nend;\n"
+     "procedure P(s: TSB); overload;\nbegin\n  RS('B');\nend;"),
+    ('overload: an empty set for two sets', 'P([]);',
+     "type\n  TA = (a1, a2);\n  TB = (b1, b2);\n  TSA = set of TA;\n  TSB = set of TB;\nprocedure P(s: TSA); overload;\nbegin\n  RS('A');\nend;\n"
+     "procedure P(s: TSB); overload;\nbegin\n  RS('B');\nend;"),
 ]:
     add(A(name, body, decl))
 
