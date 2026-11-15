@@ -228,6 +228,18 @@ LIBS['DB'] = Lib('DB', 'uPSC_DB', 'uPSR_DB', 'SIRegister_DB', 'RIRegister_DB', [
 LIBS['ComObj'] = Lib('ComObj', 'uPSC_comobj', 'uPSR_comobj', 'SIRegister_ComObj', 'RIRegister_ComObj', ['ComObj'],
                      deps=['SysUtils'])
 
+# SynEdit's core, in its three lines (spaces.synedit_dirs): its classes on the VCL's, Free Pascal's on the LCL's
+SYNEDIT_UNITS = ['SynEdit', 'SynEditTypes', 'SynEditKeyCmds', 'SynEditMiscClasses', 'SynEditHighlighter',
+                 'SynEditTextBuffer', 'SynGutterBase', 'SynGutter', 'SynEditMarks']     # the last three Lazarus' only
+LIBS['SynEdit'] = Lib('SynEdit', 'uPSC_SynEdit', 'uPSR_SynEdit', 'SIRegister_SynEdit', 'RIRegister_SynEdit',
+                      SYNEDIT_UNITS + ['SynUnicode'],
+                      # SynUnicode: its types, the classic line's TUnicodeStrings (TSynEdit.Lines in Delphi 7), not its
+                      # routines, which SysUtils' are
+                      parts=[(u, None) for u in SYNEDIT_UNITS] + [('SynUnicode', lambda g: g.key[0] == 'T')],
+                      kind='classes',
+                      deps=['Std', 'Classes'] + _VCL)
+VCL_UNITS.add('SynEdit')               # it takes the LCL's types
+
 
 for _k, _l in LIBS.items():
     _l.name = _k
@@ -342,6 +354,36 @@ def _index():
                                 _CONSTS.setdefault(g.key[1], {}).setdefault(sp, d.value)
 
 
+_VISIBLE = {}
+
+
+def visible_units(lib):
+    """the units, lower case, a library's own units see: System and their interfaces' uses, transitively, in any
+    space"""
+    if lib.name not in _VISIBLE:
+        _index()
+        by_lower = {u.lower(): u for u in _UNITS}
+        seen = {'system'}
+        todo = [p[0] for p in lib.parts]
+        while todo:
+            k = spaces.short(todo.pop()).lower()
+            if k in seen:
+                continue
+            seen.add(k)
+            for um in _UNITS.get(by_lower.get(k, ''), {}).values():
+                todo.extend(um.uses)
+        _VISIBLE[lib.name] = seen
+    return _VISIBLE[lib.name]
+
+
+def synedit_only_units():
+    """the units, lower case, SynEdit's units see and no other library's"""
+    if 'SYNEDIT_ONLY' not in _VISIBLE:
+        others = set().union(*[visible_units(lib) for lib in LIBS.values() if lib.name != 'SynEdit'])
+        _VISIBLE['SYNEDIT_ONLY'] = visible_units(LIBS['SynEdit']) - others
+    return _VISIBLE['SYNEDIT_ONLY']
+
+
 _NODES = {}
 
 
@@ -366,6 +408,33 @@ def const_index():
     """upper-case constant name -> {space: its value's text}, the untyped constants of every unit"""
     _index()
     return _CONSTS
+
+
+def is_set_value(v, sset):
+    """whether a constant's value is a set: a [...] outside a string literal (SynEdit's DefaultBrackets = '()[]{}'
+    is a string), or another constant that is one in a space of sset (SynEdit.SYNEDIT_DEFAULT_OPTIONS =
+    SynEditTypes.SYNEDIT_DEFAULT_OPTIONS); each value text once"""
+    todo, seen = [v], set()
+    while todo:
+        x = todo.pop()
+        if x in seen:
+            continue
+        seen.add(x)
+        if '[' in re.sub(r"'(?:[^']|'')*'", "''", x):
+            return True
+        if re.fullmatch(r'[A-Za-z_][\w.]*', x):
+            m = re.fullmatch(r'([A-Za-z_][\w.]*)\.([A-Za-z_]\w*)', x)
+            if m:
+                # Unit.Name: that unit's own constant (const_index has one per name and space, the other unit's alias
+                # of it may be what it kept)
+                for sp in sset:
+                    um = _UNITS.get(spaces.short(m.group(1)), {}).get(sp)
+                    todo.extend(d.value for d in (um.decls if um else ())
+                                if d.kind == 'const' and (d.name or '').upper() == m.group(2).upper() and d.get('value'))
+                continue
+            vals = const_index().get(x.upper(), {})
+            todo.extend(vals[sp] for sp in sset if sp in vals)
+    return False
 
 
 def const_eval(text, sp, depth=0):
@@ -435,6 +504,22 @@ def enum_flags(flags):
 
 
 _LCL = {}
+
+
+def pointer_type(n, depth=0):
+    """whether type name n is a pointer in the model: Pointer, a ^T, or an alias of one"""
+    n = bare(n).upper()
+    if n == 'POINTER':
+        return True
+    if depth > 8:
+        return False
+    for u, g, _ in type_index().get(n, []):
+        for x, ss, d in g.variants:
+            if d.kind == 'pointer':
+                return True
+            if d.kind in ('alias', 'strong') and isinstance(d.get('target'), str) and pointer_type(d.target, depth + 1):
+                return True
+    return False
 
 
 def lcl_spaces(u):
@@ -590,7 +675,10 @@ class Emitter:
             self.types.append((bare(name), INTRINSIC[n], set(s.name for s in spaces.SPACES), {}, True,
                                set(s.name for s in spaces.SPACES)))
             return True
-        hit = type_index().get(n)
+        # a library other than SynEdit takes no type of a unit only SynEdit sees (its TDropFilesEvent is no type of the
+        # VCL's Forms), as one of the RTL takes none of the LCL below
+        own = synedit_only_units() if self.lib.name != 'SynEdit' else set()
+        hit = [h for h in type_index().get(n, []) if h[0].lower() not in own] or None
         if hit is None:
             self.typed[n] = False
             return False
@@ -1013,7 +1101,7 @@ class Emitter:
             v = d.value.strip()
             # an expression the host's compiler evaluates (NaN = 0.0 / 0.0, OneHour = TDateTime(1) / HoursPerDay)
             # goes through AddConstant's overload of its type, as a literal does; a set does not
-            if '[' in v:
+            if is_set_value(v, sset):
                 self.lose('const ' + d.name, 'a set constant is not imported yet: ' + v)
                 continue
             if re.fullmatch(r'[A-Za-z_][\w.]*', v) and v.lower() not in ('true', 'false') and \
@@ -1113,9 +1201,10 @@ class Emitter:
             return '%s: Int64; begin Result := Trunc(%s); end;' % (head, call)
         return '%s: %s; begin Result := %s; end;' % (head, d.result, call)
 
-    def qualified(self, t, sset):
+    def qualified(self, t, sset, home=None):
         """type name t, qualified by its unit where two units the binding unit uses declare it there (Linux'
-        UnixType has a TTime = Int64 of its own beside System's): the library's own, else System's"""
+        UnixType has a TTime = Int64 of its own beside System's): the library's own, else System's. home: the unit
+        whose declaration names t (a library of several units: SynEditMiscClasses sees Graphics' TBitmap)"""
         if not hasattr(self, '_used'):
             self._used = self.uses()
         m = re.fullmatch(r'([A-Za-z_][\w.]*)\.([A-Za-z_]\w*)', t)
@@ -1137,17 +1226,17 @@ class Emitter:
         if not both:
             return t                          # ponytail: no unit has it in every space of the variant
         # the one the library's unit sees (the LCL's Forms: LMessages' TWindowPos, not LCLType's)
-        sc = {self.scope_unit(t, sp) for sp in sset}
+        sc = {self.scope_unit(t, sp, home) for sp in sset}
         hit = [u for u in both if len(sc) == 1 and u.lower() == (next(iter(sc)) or '').lower()]
         if hit:
             return '%s.%s' % (hit[0], t)
         pref = [p[0] for p in self.lib.parts] + ['System'] + list(snapshot.TARGETS)
         return '%s.%s' % (min(both, key=lambda u: pref.index(u) if u in pref else len(pref)), t)
 
-    def scope_unit(self, t, sp):
-        """the unit whose type t the library's (first) unit sees in space sp: its own, else the last unit of its
-        interface's uses that declares t; None where it has no model there"""
-        home = self.lib.parts[0][0]
+    def scope_unit(self, t, sp, home=None):
+        """the unit whose type t the library's (first) unit, or home, sees in space sp: its own, else the last unit
+        of its interface's uses that declares t; None where it has no model there"""
+        home = home or self.lib.parts[0][0]
         um = _UNITS.get(home, {}).get(sp)
         if um is None:
             return None
@@ -1163,12 +1252,12 @@ class Emitter:
         """the procedural type of d's own signature, for the typed constant that binds it"""
         ps = []
         for p in d.params:
-            ps.append((p.mode + ' ' if p.mode else '') + p.name + ': ' + self.qualified(p.type, sset))
+            ps.append((p.mode + ' ' if p.mode else '') + p.name + ': ' + self.qualified(p.type, sset, d.home))
         s = d.rkind
         if ps:
             s += '(' + '; '.join(ps) + ')'
         if d.result is not None:
-            s += ': ' + self.qualified(d.result, sset)
+            s += ': ' + self.qualified(d.result, sset, d.home)
         cc = [x for x in d.dirs if x in pasread.CALLCONV]
         if cc:
             s += '; ' + cc[0]
@@ -1781,6 +1870,16 @@ class ClassEmitter(Emitter):
                         c.nodes[sp] = node
                         c.name = node.name
                 if c.nodes:
+                    old = per.get(g.key[1])
+                    if old is not None and not set(old.nodes) & set(c.nodes):
+                        # one name in two units of the library, each in other spaces (SynEdit's TSynGutter:
+                        # SynEditMiscClasses' in the Delphi lines, SynGutter's in Lazarus'): one class, its unit in each
+                        # space where its ancestors are looked up (unit_in), the first unit's for the rest
+                        n = g.key[1]
+                        units = self.bunits.setdefault(n, {sp: self.cunit[n] for sp in old.nodes})
+                        units.update({sp: g.unit for sp in c.nodes})
+                        old.nodes.update(c.nodes)
+                        continue
                     per[g.key[1]] = c
                     self.cunit[g.key[1]] = g.unit
 
@@ -2345,6 +2444,9 @@ class ClassEmitter(Emitter):
                 self.lose('const ' + d.name, 'a value of an enumeration, which its type registers: ' + v)
             elif any(bare(n).upper() in self.known for n in names_in(v)):
                 self.lose('const ' + d.name, 'an object, which no AddConstant takes: ' + v)
+            elif re.fullmatch(r'[A-Za-z_][\w.]*\s*\(.*\)', v) and pointer_type(re.match(r'[A-Za-z_][\w.]*', v).group(0)):
+                # SynEdit's NullRange = TSynEditRange(-1), a Pointer
+                self.lose('const ' + d.name, 'a pointer, which no AddConstant takes: ' + v)
             else:
                 keep.append([t, sset, d])
         ng = merge.Group(g.key)
@@ -2581,7 +2683,7 @@ class ClassEmitter(Emitter):
     def used_libs(self):
         return self.dep_plan()[0]
 
-    def wrapper_params(self, d, sset):
+    def wrapper_params(self, d, sset, home=None):
         """the wrapper's parameters and the call's arguments"""
         ps, args = [], []
         for i, p in enumerate(d.params, 1):
@@ -2590,7 +2692,8 @@ class ClassEmitter(Emitter):
                 ps.append(n + ': Pointer')
                 args.append(n + '^')
             else:
-                ps.append('%s%s: %s' % (p.mode + ' ' if p.mode else '', n, wrapper_type(self.qualified(p.type, sset))))
+                ps.append('%s%s: %s' % (p.mode + ' ' if p.mode else '', n,
+                                        wrapper_type(self.qualified(p.type, sset, home))))
                 args.append(n)
         return ps, args
 
@@ -2602,15 +2705,15 @@ class ClassEmitter(Emitter):
             if m.wrap is None:
                 continue
             d = m.d
-            ps, args = self.wrapper_params(d, m.sset)
+            ps, args = self.wrapper_params(d, m.sset, c.unit)
             ps = [renamed(m, x, 1) for x in ps]
             call = d.name + ('(%s)' % ', '.join(args) if args else '')
             kind = 'procedure' if d.rkind == 'destructor' else d.rkind
             sig = '%s %%s%s%s;' % (kind, '(%s)' % '; '.join(ps) if ps else '',
-                                   ': ' + renamed(m, wrapper_type(self.qualified(d.result, m.sset)), 1)
+                                   ': ' + renamed(m, wrapper_type(self.qualified(d.result, m.sset, c.unit)), 1)
                                    if d.result is not None else '')
             body = ('Result := %s;' % call) if d.result is not None else call + ';'
-            checks = [self.check_line('PSA%d' % i, renamed(m, wrapper_type(self.qualified(p.type, m.sset)), 1))
+            checks = [self.check_line('PSA%d' % i, renamed(m, wrapper_type(self.qualified(p.type, m.sset, c.unit)), 1))
                       for i, p in enumerate(d.params, 1)
                       if p.type is not None and p.mode not in ('var', 'out') and self.enum_like(p.type, m)]
             if checks:
@@ -2630,7 +2733,7 @@ class ClassEmitter(Emitter):
                         any(node_in(home, sp, t) is not None for sp in m.sset) and \
                         any(node_in(c.unit, sp, t) is not None for sp in m.sset):
                     return '%s.%s' % (home, t)    # TControlBar's OnCanResize: Controls', not ExtCtrls' own
-                return self.qualified(t, m.sset)
+                return self.qualified(t, m.sset, c.unit)
             idx = ['const PSA%d: %s' % (i, q(p.type)) for i, p in enumerate(d.params, 1)]
             sub = '[%s]' % ', '.join('PSA%d' % i for i in range(1, len(d.params) + 1)) if d.params else ''
             t = wrapper_type(q(d.type))
@@ -2726,7 +2829,8 @@ class ClassEmitter(Emitter):
         per = 100
         head = ['{ generated by Generator/emit.py from the interfaces of Delphi 7 to 13.2 and FPC 3.2.2 (api/merged);',
                 '  do not edit: change the generator and run it again }']
-        streams_arg = lib.streams
+        # a library with a stream class takes Streams too (SynEdit's TWideFileStream of the classic line's SynUnicode)
+        streams_arg = lib.streams or any(k.stream for k in self.classes)
         sig_main = 'procedure %s(Cl: TPSPascalCompiler%s)' % (lib.centry, '; Streams: Boolean = True' if streams_arg
                                                                 else '')
         rsig_main = 'procedure %s(Cl: TPSRuntimeClassImporter%s)' % (lib.rentry, '; Streams: Boolean = True'

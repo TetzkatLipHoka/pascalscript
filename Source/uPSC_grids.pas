@@ -455,6 +455,9 @@ begin
   {$IF (defined(FPC) and (defined(LINUX)))}
   if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'record Msg: Cardinal; UnusedMsg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); end');
   {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'TLMessage');
+  {$IFEND}
   {$IFDEF FPC}
   if (S.FindClass('TCustomGrid') <> nil) then if S.FindType('TGridMessage') = nil then S.AddTypeS('TGridMessage', 'record LclMsg: TLMessage; Grid: TCustomGrid; Col: Integer; Row: Integer; Value: string; CellRect: TRect; Options: Integer; end');
   {$ENDIF}
@@ -697,13 +700,13 @@ begin
   {$IFDEF FPC}
   S.AddConstant('GM_GETVALUE', Grids.GM_GETVALUE);
   {$ENDIF}
-  {$IFDEF FPC}
-  S.AddConstant('GM_SETGRID', Grids.GM_SETGRID);
-  {$ENDIF}
 end;
 
 procedure TypesAndConsts3(S: TPSPascalCompiler);
 begin
+  {$IFDEF FPC}
+  S.AddConstant('GM_SETGRID', Grids.GM_SETGRID);
+  {$ENDIF}
   {$IFDEF FPC}
   S.AddConstant('GM_SETBOUNDS', Grids.GM_SETBOUNDS);
   {$ENDIF}

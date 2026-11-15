@@ -28,6 +28,18 @@ uses
   uPSC_dll,
   uPSR_dll,
   {$ENDIF}
+  {$IFDEF MEGA_SYNEDIT}{$IFNDEF FPC}
+  { SynEdit's generated import, the line of the compiler on its path (sec_hostsyn), before the VCL's units, whose
+    names win (SynEdit's TScrollCode is not Forms') }
+  SynEdit,
+  SynEditTypes,
+  SynEditKeyCmds,
+  SynEditMiscClasses,
+  SynEditHighlighter,
+  SynEditTextBuffer,
+  uPSC_SynEdit,
+  uPSR_SynEdit,
+  {$ENDIF}{$ENDIF}
   {$IFNDEF FPC}
   DB,
   FMTBcd,
@@ -104,6 +116,20 @@ uses
   uPSC_grids,
   uPSR_grids,
   {$ENDIF}
+  {$IFDEF MEGA_SYNEDIT}{$IFDEF FPC}
+  { Lazarus' SynEdit and its generated import (sec_hostsynl): behind the LCL, its widgetset first }
+  SynEdit,
+  SynEditTypes,
+  SynEditKeyCmds,
+  SynEditMiscClasses,
+  SynEditHighlighter,
+  SynEditTextBuffer,
+  SynGutterBase,
+  SynGutter,
+  SynEditMarks,
+  uPSC_SynEdit,
+  uPSR_SynEdit,
+  {$ENDIF}{$ENDIF}
   MegaSink,
   MegaCallTypes,
   MegaCore,

@@ -37,7 +37,10 @@ LAZ=${LAZ:-$HOME/lazarus}
 LCLWS=${LCLWS:-gtk2}
 LCL=""
 for d in lcl/units/x86_64-linux lcl/units/x86_64-linux/$LCLWS components/lazutils/lib/x86_64-linux \
-         components/freetype/lib/x86_64-linux packager/units/x86_64-linux; do LCL="$LCL -Fu$LAZ/$d"; done
+         components/freetype/lib/x86_64-linux packager/units/x86_64-linux \
+         components/lazedit/lib/x86_64-linux components/synedit/units/x86_64-linux/$LCLWS; do LCL="$LCL -Fu$LAZ/$d"; done
+# SynEdit's generated import on Lazarus' SynEdit (sec_hostsynl), built like the LCL (Generator/README.md)
+LCL="$LCL -dMEGA_SYNEDIT"
 "$FPC" -n -Aas -Mdelphi $LCL -Fu"$UNITS/*" -Fu"$T" -Fi"$T" -FD"$(dirname "$FPC")" -FE"$O" -FU"$O" -dPS_NATIVESTRINGS MegaSuite.dpr > "$O/build.txt" 2>&1 \
   || { grep -E "Error|Fatal" "$O/build.txt" | head -20; exit 1; }
 [ -n "$NORUN" ] && exit 0

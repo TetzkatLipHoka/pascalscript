@@ -14,7 +14,13 @@ import pasread  # noqa: E402
 import spaces  # noqa: E402
 
 TARGETS = ['System', 'Types', 'SysUtils', 'Classes', 'Math', 'StrUtils', 'DateUtils', 'Graphics', 'Controls',
-           'StdCtrls', 'ExtCtrls', 'Buttons', 'Forms', 'Menus', 'Grids', 'DB', 'ComObj']
+           'StdCtrls', 'ExtCtrls', 'Buttons', 'Forms', 'Menus', 'Grids', 'DB', 'ComObj',
+           # SynEdit: its core, alike in name in its three lines (spaces.synedit_dirs)
+           'SynEdit', 'SynEditTypes', 'SynEditKeyCmds', 'SynEditMiscClasses', 'SynEditHighlighter', 'SynEditTextBuffer',
+           # Lazarus' only: its gutter and marks have units of their own
+           'SynGutterBase', 'SynGutter', 'SynEditMarks',
+           # the classic line's own TUnicodeStrings, its Lines in Delphi 7 (its types only: emit.py)
+           'SynUnicode']
 # Free Pascal's Graphics, Controls ... Grids are the LCL's (spaces.LAZARUS)
 
 

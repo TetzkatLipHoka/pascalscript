@@ -107,6 +107,7 @@ T	(defined(FPC) and (defined(WIN32)))	TMessage = record msg: UINT; case longint 
 T	(defined(FPC) and (defined(WIN64)))	TMessage = record msg: UINT; case longint of 0: (wParam: WPARAM; lParam: LPARAM; Result: LRESULT); 1: (wParamlo: HALFPARAM; wParamhi: HALFPARAM; wParamFiller: TDwordFiller; lParamlo: HALFPARAM; lParamhi: HALFPARAM; lParamFiller: TDwordFiller; Resultlo: HALFLRESULT; Resulthi: HALFLRESULT; ResultFiller: TDwordFiller); end		fpc-w64
 T	(defined(FPC) and (defined(WIN32) or defined(WIN64)))	TLMessage = TMessage		fpc-w32,fpc-w64
 T	(defined(FPC) and (defined(LINUX)))	TLMessage = record Msg: Cardinal; UnusedMsg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); end		fpc-lx64
+T	(defined(FPC) and (defined(LINUX)))	TMessage = TLMessage		fpc-lx64
 T	defined(FPC)	TGridMessage = record LclMsg: TLMessage; Grid: TCustomGrid; Col: Integer; Row: Integer; Value: string; CellRect: TRect; Options: Integer; end		fpc-lx64,fpc-w32,fpc-w64
 T		TAlign = (alNone, alTop, alBottom, alLeft, alRight, alClient, alCustom)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TEditorItem = record Editor: TWinControl; Align: TAlign; ActiveControl: boolean; end		fpc-lx64,fpc-w32,fpc-w64

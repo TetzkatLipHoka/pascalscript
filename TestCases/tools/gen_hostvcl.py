@@ -69,12 +69,12 @@ def parse():
 MODEL_LIBS = ['Graphics', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Menus', 'Grids']
 
 
-def parse_model(classes, types, which='d', by_space=None):
+def parse_model(classes, types, which='d', by_space=None, libs=None):
     """adds the model's classes and properties to those parse() found; returns the parents, NAME -> PARENT. which: the
     spaces, 'd' Delphi's, 'fpc' Free Pascal's (the LCL). by_space, if given, gets each type's declarations with their
     spaces, NAME -> [(spaces, declaration)], and each property's spaces, (CLASS, PROPERTY, TYPE) -> spaces"""
     rows = []
-    for lib in MODEL_LIBS:
+    for lib in libs or MODEL_LIBS:
         for line in open(os.path.join(ROOT, 'Generator', 'emitted', lib + '.txt'), encoding='utf-8'):
             if not line.startswith('#'):
                 rows.append((lib, line.rstrip('\n').split('\t')))
@@ -107,7 +107,7 @@ def parse_model(classes, types, which='d', by_space=None):
             if 'd13.2-w32' in f[-1] or n.strip().upper() not in model_types:
                 model_types[n.strip().upper()] = decl.strip()
             if by_space is not None:
-                by_space.setdefault(n.strip().upper(), []).append((set(f[-1].split(',')) & delphi, decl.strip()))
+                by_space.setdefault(n.strip().upper(), []).append((set(f[-1].split(',')) & delphi, decl.strip(), f[1]))
         elif f[0] == 'P':
             cls, rest, acc = f[2].split('|')
             name, typ = rest.split(':', 1)
@@ -754,6 +754,11 @@ def model_stmts(prop, typ, access, types, classes):
     k = model_kind(typ, types, classes)
     p = PAS_KEYWORDS.get(prop, prop)
     wr = 'w' in access
+    if 'r' not in access:
+        # write-only (SynEdit's TSynEditSearchCustom.Options): written, a mark that it took it
+        val = {'bool': 'True', 'str': "'abc'", 'int': INT_VALUE.get(prop, '7'), 'float': '1.5', 'char': "'x'",
+               'set': '[]'}.get(k)
+        return (f"o.{p} := {val}; RN('w');", '') if val else None
     if k == 'handle':
         return f"RB(o.{p} <> 0);", ''
     if k == 'bool':
@@ -1812,17 +1817,22 @@ LCL_MAKE = {
 }
 
 
-def build_lcl():
+def build_model(section, which, make, skip, refused, libs=None, only=None):
+    """the tests of a section from the model alone: the classes of the spaces which ('d' Delphi's, 'fpc' Free Pascal's)
+    of libs, those of library only if given; make, skip, refused: the section's makers, the classes it does not make
+    and the properties the compiler does not take there"""
     classes, types, by_space = [], {}, {}
-    parents = parse_model(classes, types, which='fpc', by_space=by_space)
+    parents = parse_model(classes, types, which=which, by_space=by_space, libs=libs)
     known_classes = set(parents) | {'TSTRINGS', 'TSTRINGLIST', 'TCOMPONENT', 'TPERSISTENT', 'TOBJECT', 'TLIST', 'TCOLLECTION'}
     g = Gen()
-    g.tests.append(dict(kind='SECTION', name='hostlcl'))
+    g.tests.append(dict(kind='SECTION', name=section))
     for c in classes:
         name = c['name']
-        if name in NO_INSTANCE or name in LCL_SKIP or name in MODEL_SKIP or not c['props']:
+        if only and c['unit'] != only:
             continue
-        m = LCL_MAKE.get(name) or MAKE.get(name)
+        if name in NO_INSTANCE or name in skip or name in MODEL_SKIP or not c['props']:
+            continue
+        m = make.get(name) or MAKE.get(name)
         if m is not None and 'HV' in m[1]:
             continue
         if m is None and not is_a(parents, name, 'TCONTROL'):
@@ -1833,12 +1843,13 @@ def build_lcl():
             else maker(name)
         for prop, typ, access, mg in c['props']:
             key = name + '.' + prop
-            if key in LCL_REFUSED:
+            if key in refused:
                 continue
             # the declaration of its type on its spaces, where the platforms differ
             ty = types
             sp = by_space.get((name.upper(), prop.upper(), typ.strip().upper()))
-            for tsp, d in by_space.get(typ.strip().upper(), []):
+            decls = [v for v in by_space.get(typ.strip().upper(), []) if sp and v[0] & sp]
+            for tsp, d, _ in decls:
                 if sp and sp <= tsp and types.get(typ.strip().upper()) != d:
                     ty = dict(types)
                     ty[typ.strip().upper()] = d
@@ -1848,11 +1859,25 @@ def build_lcl():
             st, x = r
             guard = [mg] if mg else []
             if st == 'EVENT':
+                if len({d for _, d, _ in decls}) > 1 and not any(sp <= tsp for tsp, _, _ in decls):
+                    # one property, its event type declared otherwise in the lines (SynEdit's TReplaceTextEvent:
+                    # Integer in the classic one, TSynNativeInt in the fork): a test per declaration, under its guard
+                    for tsp, d, tg in decls:
+                        ty = dict(types)
+                        ty[typ.strip().upper()] = d
+                        r = model_stmts(prop, typ, access, ty, known_classes)
+                        add_event(g, name, prop, typ, r[1], con, setup, form, teardown, extra,
+                                  guard + (['?' + tg] if tg else []) or None, rtti=False)
+                    continue
                 add_event(g, name, prop, typ, x, con, setup, form, teardown, extra, guard or None, rtti=False)
                 continue
             g.both(key, f'o: {name}; {extra} {x}'.strip(), f'o: {con}; {extra} {x}'.strip(), setup, st, teardown, form,
                    guard=guard or None)
     return g
+
+
+def build_lcl():
+    return build_model('hostlcl', 'fpc', LCL_MAKE, LCL_SKIP, LCL_REFUSED)
 
 
 def write_lcl(g):
@@ -1866,7 +1891,125 @@ HEAD_DB = """{ GENERATED by TestCases/tools/gen_hostvcl.py, do not edit.  uPSC_D
 """
 
 
+# ---------- SynEdit, its three lines ----------
+
+HEAD_SYN = """{ GENERATED by TestCases/tools/gen_hostvcl.py, do not edit.  SynEdit's generated import (uPSC_SynEdit, uPSR_SynEdit)
+  in its three lines: every property of the model's SynEdit classes read and written, against the same statements
+  compiled by the running compiler, as sec_hostvcl does for the VCL; the Delphi lines here, Lazarus' in
+  sec_hostsynl.inc. Built with MEGA_SYNEDIT, the compiler's line of SynEdit on the path (matrix.py, linux_subset.sh). }
+
+{$IFDEF MEGA_SYNEDIT}
+  {$IFDEF FPC}{$DEFINE MEGA_SYNL}{$ELSE}{$DEFINE MEGA_SYND}{$ENDIF}
+var
+  HS_RT: TPSRuntimeClassImporter = nil;
+
+procedure HS_Comp(Sender: TPSPascalCompiler);
+begin
+  SIRegister_Std(Sender);
+  SIRegister_Classes(Sender, True);
+  RegisterDateTimeLibrary_C(Sender);
+  SIRegister_Graphics(Sender, True);
+  SIRegister_Controls(Sender);
+  SIRegister_Forms(Sender);
+  SIRegister_StdCtrls(Sender);
+  SIRegister_ExtCtrls(Sender);
+  SIRegister_Buttons(Sender);
+  SIRegister_Menus(Sender);
+  SIRegister_SynEdit(Sender);
+end;
+
+procedure HS_Exec(Exec: TPSExec);
+begin
+  if HS_RT = nil then
+  begin
+    HS_RT := TPSRuntimeClassImporter.Create;
+    RIRegister_Std(HS_RT);
+    RIRegister_Classes(HS_RT, True);
+    RIRegister_Graphics(HS_RT, True);
+    RIRegister_Controls(HS_RT);
+    RIRegister_StdCtrls(HS_RT);
+    RIRegister_ExtCtrls(HS_RT);
+    RIRegister_Buttons(HS_RT);
+    RIRegister_Forms(HS_RT);
+    RIRegister_Menus(HS_RT);
+    RIRegister_SynEdit(HS_RT);
+  end;
+  RegisterClassLibraryRuntime(Exec, HS_RT);
+  RegisterDateTimeLibrary_R(Exec);
+  RIRegister_Classes_Routines(Exec);
+  RIRegister_Graphics_Routines(Exec);
+  RIRegister_Controls_Routines(Exec);
+  RIRegister_Forms_Routines(Exec);
+  RIRegister_StdCtrls_Routines(Exec);
+  RIRegister_ExtCtrls_Routines(Exec);
+  RIRegister_Buttons_Routines(Exec);
+  RIRegister_Menus_Routines(Exec);
+  RIRegister_SynEdit_Routines(Exec);
+end;
+
+procedure HS_Free;
+begin
+  FreeAndNil(HS_RT);
+end;
+{$ENDIF}
+
+"""
+
+HEAD_SYNL = """{ GENERATED by TestCases/tools/gen_hostvcl.py, do not edit.  SynEdit's generated import in Lazarus' line: every
+  property of the model's SynEdit classes of the Free Pascal spaces read and written, against the same statements
+  compiled by the running compiler; the hooks are sec_hostsyn.inc's. }
+
+"""
+
+# a class of SynEdit the tests make: the editor, and what it owns, from one on a form (se: an event's test names its
+# variable e)
+SYN_E = 'se := TSynEdit.Create(f); se.Parent := f; '
+
+
+def syn_sub(cls, prop):
+    return (cls, SYN_E + 'o := se.%s;' % prop, True, '', 'se: TSynEdit;')
+
+
+SYN_MAKE = {
+    'TCustomSynEdit': ctl('TSynEdit'),
+    'TSynEditBase': ctl('TSynEdit'),
+    'TSynGutter': syn_sub('TSynGutter', 'Gutter'),
+    'TSynSelectedColor': syn_sub('TSynSelectedColor', 'SelectedColor'),
+    'TSynBookMarkOpt': syn_sub('TSynBookMarkOpt', 'BookMarkOptions'),
+    'TSynEditKeyStrokes': syn_sub('TSynEditKeyStrokes', 'Keystrokes'),
+    'TSynEditMarkList': syn_sub('TSynEditMarkList', 'Marks'),
+    'TSynIndentGuides': syn_sub('TSynIndentGuides', 'IndentGuides'),
+    'TSynCodeFolding': syn_sub('TSynCodeFolding', 'CodeFolding'),
+    'TSynDisplayFlowControl': syn_sub('TSynDisplayFlowControl', 'DisplayFlowControl'),
+    'TSynScrollbarAnnotations': syn_sub('TSynScrollbarAnnotations', 'ScrollbarAnnotations'),
+    'TSynEditMouseActions': syn_sub('TSynEditMouseActions', 'MouseActions'),
+    # Lazarus' gutter parts, which the gutter owns (made with another owner they fail natively too)
+    'TSynObjectList': syn_sub('TSynObjectList', 'Gutter.Parts'),
+    'TSynObjectListItem': syn_sub('TSynObjectListItem', 'Gutter.Parts.Part[0]'),
+    'TSynGutterPartBase': syn_sub('TSynGutterPartBase', 'Gutter.Parts.Part[0]'),
+    'TSynGutterSeparator': syn_sub('TSynGutterSeparator', 'Gutter.SeparatorPart(0)'),
+}
+SYN_SKIP = set()
+# a property of SynEdit whose test the compiler does not take (in a line at least): the message beside it
+SYN_REFUSED = {
+# SYNREFUSED
+}
+
+
+def build_syn(which):
+    return build_model('hostsyn' if which == 'd' else 'hostsynl', which, SYN_MAKE, SYN_SKIP, SYN_REFUSED,
+                       libs=MODEL_LIBS + ['SynEdit'], only='SynEdit')
+
+
+def write_syn():
+    write_to(build_syn('d'), HEAD_SYN, 'HS', 'hostsyn', 'sec_hostsyn.inc', hooks=('HS_Comp', 'HS_Exec', 'HS_Free'),
+             only='{$IFDEF MEGA_SYND}')
+    write_to(build_syn('fpc'), HEAD_SYNL, 'HT', 'hostsynl', 'sec_hostsynl.inc', hooks=('HS_Comp', 'HS_Exec', 'HS_Free'),
+             only='{$IFDEF MEGA_SYNL}')
+
+
 if __name__ == '__main__':
     write(build())
     write_db(build_db())
     write_lcl(build_lcl())
+    write_syn()

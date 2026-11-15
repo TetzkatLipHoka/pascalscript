@@ -716,6 +716,12 @@ begin
   if S.FindType('tagLOGFONTA') = nil then S.AddTypeS('tagLOGFONTA', 'packed record lfHeight: Longint; lfWidth: Longint; lfEscapement: Longint; lfOrientation: Longint; lfWeight: Longint; lfItalic: Byte; lfUnderline: Byte; lfStrikeOut: Byte; lfCharSet: Byte; lfOutPrecisi' +
       'on: Byte; lfClipPrecision: Byte; lfQuality: Byte; lfPitchAndFamily: Byte; lfFaceName: array[0..31] of AnsiChar; end');
   {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  if S.FindType('TLogFontW') = nil then S.AddTypeS('TLogFontW', 'tagLOGFONTW');
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  if S.FindType('TLogFont') = nil then S.AddTypeS('TLogFont', 'TLogFontW');
+  {$IFEND}
   {$IFDEF FPC}
   if S.FindType('TClipboardType') = nil then S.AddTypeS('TClipboardType', '(ctPrimarySelection, ctSecondarySelection, ctClipboard)');
   {$ENDIF}
@@ -848,19 +854,19 @@ begin
   {$IF (defined(FPC) and (defined(LINUX))) or (not defined(FPC) and ((CompilerVersion < 20)))}
   if S.FindType('TLogFontA') = nil then S.AddTypeS('TLogFontA', 'tagLOGFONTA');
   {$IFEND}
-  {$IF (defined(FPC) and (defined(LINUX)))}
+  {$IF (defined(FPC) and (defined(LINUX))) or (not defined(FPC) and ((CompilerVersion < 20)))}
   if S.FindType('TLogFont') = nil then S.AddTypeS('TLogFont', 'TLogFontA');
   {$IFEND}
+end;
+
+procedure TypesAndConsts3(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddConstant('clSystemColor', Graphics.clSystemColor);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clSystemColor', Graphics.clSystemColor);
   {$IFEND}
-end;
-
-procedure TypesAndConsts3(S: TPSPascalCompiler);
-begin
   {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
   S.AddConstant('clScrollBar', Graphics.clScrollBar);
   {$IFEND}
@@ -1155,16 +1161,16 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clOlive', Graphics.clOlive);
   {$IFEND}
+end;
+
+procedure TypesAndConsts4(S: TPSPascalCompiler);
+begin
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   S.AddConstant('clNavy', Graphics.clNavy);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clNavy', Graphics.clNavy);
   {$IFEND}
-end;
-
-procedure TypesAndConsts4(S: TPSPascalCompiler);
-begin
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   S.AddConstant('clPurple', Graphics.clPurple);
   {$IFEND}
@@ -1427,17 +1433,17 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebMintcream', Graphics.clWebMintcream);
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  S.AddConstant('clWebHoneydew', Graphics.clWebHoneydew);
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('clWebHoneydew', Graphics.clWebHoneydew);
-  {$IFEND}
 end;
 
 procedure TypesAndConsts5(S: TPSPascalCompiler);
 begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddConstant('clWebHoneydew', Graphics.clWebHoneydew);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddConstant('clWebHoneydew', Graphics.clWebHoneydew);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   S.AddConstant('clWebLinen', Graphics.clWebLinen);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
@@ -1730,18 +1736,18 @@ begin
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebDarkGoldenRod', Graphics.clWebDarkGoldenRod);
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  S.AddConstant('clWebDarkKhaki', Graphics.clWebDarkKhaki);
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('clWebDarkKhaki', Graphics.clWebDarkKhaki);
   {$IFEND}
 end;
 
 procedure TypesAndConsts6(S: TPSPascalCompiler);
 begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddConstant('clWebDarkKhaki', Graphics.clWebDarkKhaki);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddConstant('clWebDarkKhaki', Graphics.clWebDarkKhaki);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   S.AddConstant('clWebDarkOliveGreen', Graphics.clWebDarkOliveGreen);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
@@ -2034,17 +2040,17 @@ begin
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('clWebThistle', Graphics.clWebThistle);
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
-  S.AddConstant('clWebHotPink', Graphics.clWebHotPink);
-  {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
-  S.AddConstant('clWebHotPink', Graphics.clWebHotPink);
   {$IFEND}
 end;
 
 procedure TypesAndConsts7(S: TPSPascalCompiler);
 begin
+  {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
+  S.AddConstant('clWebHotPink', Graphics.clWebHotPink);
+  {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
+  S.AddConstant('clWebHotPink', Graphics.clWebHotPink);
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   S.AddConstant('clWebPink', Graphics.clWebPink);
   {$IFEND}

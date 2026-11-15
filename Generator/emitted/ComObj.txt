@@ -25,6 +25,7 @@ T	defined(FPC)	TCoReleaseServerProcessProc = function: ULONG; stdcall		fpc-w32,f
 T		TCoResumeClassObjectsProc = function: HResult; stdcall		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-w32,fpc-w64
 T		TCoSuspendClassObjectsProc = function: HResult; stdcall		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-w32,fpc-w64
 T	(not defined(FPC) and ((CompilerVersion >= 30)))	TConnectionKind = (ckSingle, ckMulti)		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
+T	(not defined(FPC) and ((CompilerVersion < 30)))	HKEY = LongWord		d2009-w32,d7-w32
 T	(not defined(FPC) and ((CompilerVersion >= 30)))	UIntPtr = NativeUInt		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 T	(defined(FPC) and (defined(WIN32)))	PtrUInt = DWord		fpc-w32
 T		QWord = UInt64		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32,d7-w32,fpc-lx64,fpc-w32,fpc-w64

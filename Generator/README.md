@@ -186,6 +186,29 @@ controls (`libgtk2.0-dev`, WSLg's display; `TestCases/tools/linux_subset.sh` tak
 needs FPC's `fpcres` beside the compiler (utils-fpcres of the FPC Linux packages). `build.py` searches the LCL's
 units before FPC's packages: Free Vision has a Dialogs of its own.
 
+## SynEdit
+
+SynEdit is a library of its own (`uPSC_SynEdit`, `uPSR_SynEdit`, `SIRegister_SynEdit`, `RIRegister_SynEdit`), from the
+line each compiler has (`spaces.synedit_dirs`): the classic one for Delphi 7 and 2009, the maintained fork (VSoft) from
+10 on, both as `git archive` of a commit of the user's trees (`C:/SynEdit/classic-7794c59`, `C:/SynEdit/vsoft-3f64367`),
+and Lazarus' `components/synedit` for Free Pascal, built with LazEdit like the LCL (`make -C components/lazedit`,
+`make -C components/synedit LCL_PLATFORM=win32`, in WSL with `nogui` and `gtk2`; `spaces.synedit_units`). Its units are
+the core the three lines share (SynEdit, SynEditTypes, SynEditKeyCmds, SynEditMiscClasses, SynEditHighlighter,
+SynEditTextBuffer), Lazarus' SynGutterBase, SynGutter and SynEditMarks, and the types of the classic line's SynUnicode
+(TUnicodeStrings, TSynEdit.Lines in Delphi 7), not its routines.
+
+- A class of one name in two units of a library, each in other spaces, is one class (TSynGutter: SynEditMiscClasses'
+  in the Delphi lines, SynGutter's in Lazarus'), its ancestors looked up in each space's unit.
+- A library other than SynEdit takes no type of a unit only SynEdit sees (its TDropFilesEvent is no type of Forms).
+- A library with a stream class takes `Streams` (TWideFileStream of the classic SynUnicode); a constant that is a set
+  by reference to another (`SYNEDIT_DEFAULT_OPTIONS = SynEditTypes.SYNEDIT_DEFAULT_OPTIONS`) or a cast to a pointer type
+  (`NullRange = TSynEditRange(-1)`) is left out, a string with brackets (`DefaultBrackets = '()[]{}'`) is a string.
+- `uPSI_SynEdit` is the TPSScript plugin around it (TPSImport_SynEdit), with the entry points the UnitParser unit had.
+- The tests: `sec_hostsyn` (the Delphi lines) and `sec_hostsynl` (Lazarus') read and write every property of its
+  classes in `emitted/` against the same statements compiled natively, built with `MEGA_SYNEDIT` and the line on the
+  path (`TestCases/tools/matrix.py`, `linux_subset.sh`); an event whose type the lines declare otherwise is tested once
+  per declaration, under its guard.
+
 ## A new compiler
 
 Add its space to `spaces.py`, then `predef.py <space>`, `snapshot.py <space>`, `roundtrip.py <space>`,

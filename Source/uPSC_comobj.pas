@@ -92,6 +92,9 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddTypeS('TConnectionKind', '(ckSingle, ckMulti)');
   {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 30)))}
+  if S.FindType('HKEY') = nil then S.AddTypeS('HKEY', 'LongWord');
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('UIntPtr') = nil then S.AddTypeS('UIntPtr', 'NativeUInt');
   {$IFEND}

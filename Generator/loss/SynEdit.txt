@@ -1,0 +1,311 @@
+# what of SynEdit is not imported, and why
+TCustomSynEdit.TDropFilesEvent (d2009-w32)
+    PascalScript refuses it: FAIL Unable to register type OnDropFiles: TDropFilesEvent / 
+TCustomSynEdit.TProcessCommandEvent (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type OnCommandProcessed: TProcessCommandEvent / 
+TCustomSynEdit.TProcessCommandEvent (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type OnProcessCommand: TProcessCommandEvent / 
+TCustomSynEdit.TProcessCommandEvent (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register type OnProcessUserCommand: TProcessCommandEvent / 
+TCustomSynEdit.function CharIndexToRowCol(Index: TSynNativeInt; LineBreak: string = SLineBreak): TBufferCoord;
+    from LineBreak on left to the defaults: of a type or a default a script has not
+TCustomSynEdit.function IsIdentChar(const c: TUTF8Char): boolean;
+    a type not imported: TUTF8Char
+TCustomSynEdit.function RowColToCharIndex(RowCol: TBufferCoord; LineBreak: string = SLineBreak): TSynNativeInt;
+    from LineBreak on left to the defaults: of a type or a default a script has not
+TCustomSynEdit.procedure CommandProcessor(Command: TSynEditorCommand; AChar: TUTF8Char; Data: pointer; ASkipHooks: THookedCommandFlags = []); virtual;
+    a type not imported: TUTF8Char
+TCustomSynEdit.procedure ExecuteCommand(Command: TSynEditorCommand; const AChar: TUTF8Char; Data: pointer); virtual;
+    a type not imported: TUTF8Char
+TCustomSynEdit.procedure HookTextBuffer(aBuffer: TSynEditStringList; aUndoRedo: ISynEditUndo);
+    a type not imported: ISynEditUndo
+TCustomSynEdit.procedure PaintText(S: string; P: TPoint; ClipR: TRect; FontStyle: TFontStyles; FontColor: TColor; BkgColor: TColor = clNone);
+    from BkgColor on left to the defaults: of a type or a default a script has not
+TLazSynUtf8KeyPressEventList.procedure CallUtf8KeyPressHandlers(Sender: TObject; var UTF8Key: TUTF8Char);
+    a type not imported: TUTF8Char
+TSynCustomHighlighter.function AddSpecialAttribute(const aCaption: PString; const aStoredName: string = ''): TSynHighlighterAttributes;
+    a type not imported: PString
+TSynEditBase.procedure RegisterBeforeUtf8KeyPressHandler(AHandlerProc: TUTF8KeyPressEvent); virtual; abstract;
+    a type not imported: TUTF8KeyPressEvent
+TSynEditBase.procedure RegisterCommandHandler(AHandlerProc: THookedCommandEvent; AHandlerData: pointer; AFlags: THookedCommandFlags = [hcfPreExec, hcfPostExec]); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register procedure RegisterCommandHandler(AHandlerProc: THookedCommandEvent; AHandlerData: pointer; AFlags: THookedCommandFlags = [hcfPreExec, hcfPostExec]); / 
+TSynEditBase.procedure RegisterUndoRedoItemHandler(AHandlerProc: TSynUndoRedoItemEvent); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register procedure RegisterUndoRedoItemHandler(AHandlerProc: TSynUndoRedoItemEvent); / 
+TSynEditBase.procedure UnRegisterUndoRedoItemHandler(AHandlerProc: TSynUndoRedoItemEvent); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register procedure UnRegisterUndoRedoItemHandler(AHandlerProc: TSynUndoRedoItemEvent); / 
+TSynEditBase.procedure UnregisterBeforeUtf8KeyPressHandler(AHandlerProc: TUTF8KeyPressEvent); virtual; abstract;
+    a type not imported: TUTF8KeyPressEvent
+TSynEditBase.procedure UnregisterCommandHandler(AHandlerProc: THookedCommandEvent); (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses it: FAIL Unable to register procedure UnregisterCommandHandler(AHandlerProc: THookedCommandEvent); / 
+TSynEditStringList.procedure EditRedo(Item: TSynEditUndoItem); override;
+    a class not imported in its spaces: TSynEditUndoItem
+TSynEditStringList.procedure EditUndo(Item: TSynEditUndoItem); override;
+    a class not imported in its spaces: TSynEditUndoItem
+TSynEditStringList.procedure InsertStrings(Index: TSynNativeInt; Strings: TArray<string>; FromIndex: TSynNativeInt = 0);
+    a type not imported: TArray
+TSynEditStringList.procedure SetEncoding(const Value: TEncoding); override;
+    a type not imported: TEncoding
+TSynGlyph.function D2D1Bitmap(RT: ID2D1RenderTarget): ID2D1Bitmap;
+    a type not imported: ID2D1RenderTarget
+TSynGutterBand.procedure PaintLines(RT: ID2D1RenderTarget; ClipR: TRect; const FirstRow: TSynNativeInt; const LastRow: TSynNativeInt);
+    a type not imported: ID2D1RenderTarget
+TSynHighlighterAttributes.constructor Create(aCaption: PString; aStoredName: string = '');
+    a type not imported: PString
+TSynIndicators.class procedure Paint(RT: ID2D1RenderTarget; Spec: TSynIndicatorSpec; const ClipR: TRect; StartOffset: TSynNativeInt);
+    a type not imported: ID2D1RenderTarget
+TSynIndicators.function GetById(const Id: TGUID): TArray<TPair<TSynNativeInt, TSynIndicator >>; overload;
+    a type not imported: TArray
+TSynIndicators.function GetById(const Ids: TArray<TGUID>): TArray<TPair<TSynNativeInt, TSynIndicator >>; overload;
+    a type not imported: TArray
+TSynIndicators.function IndicatorAtPos(Pos: TBufferCoord; const Ids: TArray<TGUID>; var Indicator: TSynIndicator): Boolean; overload;
+    a type not imported: TArray
+TSynIndicators.function LineIndicators(Line: TSynNativeInt): TArray<TSynIndicator>;
+    a type not imported: TArray
+TSynInternalImage.procedure Draw(RT: ID2D1RenderTarget; Number: TSynNativeInt; X: TSynNativeInt; Y: TSynNativeInt; LineHeight: TSynNativeInt);
+    a type not imported: ID2D1RenderTarget
+TSynScrollbarAnnItem.procedure GetInfo(out Rows: TArray<TSynNativeInt>; out Colors: TArray<TColor>);
+    a type not imported: TArray
+TSynSelections.procedure Clear(KeepSelection: TKeepSelection = ksKeepActive);
+    from KeepSelection on left to the defaults: of a type or a default a script has not
+TSynSelections.procedure Restore(const [Ref] Sel: TSynSelection; EnsureVisible: Boolean = True); overload;
+    a [ref] parameter: Sel
+TSynSelections.procedure Restore(const [Ref] SelStorage: TSynSelStorage); overload;
+    a [ref] parameter: SelStorage
+TSynUndoRedoItemHandlerList.function CallUndoRedoItemHandlers(Caller: TObject; Item: TSynEditUndoItem): Boolean;
+    a class not imported in its spaces: TSynEditUndoItem
+TUnicodeStringList.procedure CustomSort(Compare: TUnicodeStringListSortCompare); virtual;
+    a procedural parameter: native code cannot call a script routine
+class ESynEditError (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: ESYNERROR
+class ESynEditError (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+class ESynEditStringList (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+class ESynError (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: EXCEPTION
+class ESynKeyError (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+class ESynMethodChain (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: EXCEPTION
+class TSynEditMarkList (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TOBJECTLIST<TSYNEDITMARK>
+class TSynEditStringList (d2009-w32)
+    its parent is not imported: TUNICODESTRINGS
+class TSynHighlighterList (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: TLIST<TSYNCUSTOMHIGHLIGHTERCLASS>
+const NullRange
+    a pointer, which no AddConstant takes: TSynEditRange(-1)
+const SYNEDIT_DEFAULT_MOUSE_OPTIONS
+    a set constant is not imported yet: []
+const SYNEDIT_DEFAULT_OPTIONS
+    a set constant is not imported yet: SynEditTypes.SYNEDIT_DEFAULT_OPTIONS
+const SYNEDIT_DEFAULT_OPTIONS
+    a set constant is not imported yet: [eoAutoIndent, eoDragDropEditing, eoEnhanceEndKey, eoScrollPastEol, eoShowScrollHint, eoSmartTabs, eoTabsToSpaces, eoSmartTabDelete, eoGroupUndo]
+const SYNEDIT_DEFAULT_OPTIONS
+    a set constant is not imported yet: [eoAutoIndent, eoDragDropEditing, eoKeepCaretX, eoEnhanceHomeKey, eoEnhanceEndKey, eoTabIndent, eoTabsToSpaces, eoSmartTabDelete, eoGroupUndo, eoDropFiles, eoShowLigatures, eoBracketsHighlight, eoAccessibility, eoCompleteBrackets, eoCompleteQuotes]
+const SYNEDIT_DEFAULT_OPTIONS
+    a set constant is not imported yet: [eoAutoIndent, eoScrollPastEol, eoSmartTabs, eoTabsToSpaces, eoTrimTrailingSpaces, eoGroupUndo, eoBracketHighlight]
+const SYNEDIT_DEFAULT_OPTIONS2
+    a set constant is not imported yet: [eoFoldedCopyPaste, eoOverwriteBlock, eoAcceptDragDropEditing]
+const SYNEDIT_DEFAULT_SCROLLOPTIONS
+    a set constant is not imported yet: SynEditTypes.SYNEDIT_DEFAULT_SCROLLOPTIONS
+const SYNEDIT_DEFAULT_SCROLLOPTIONS
+    a set constant is not imported yet: [eoHideShowScrollbars, eoDisableScrollArrows, eoShowScrollHint]
+const SYNEDIT_DEFAULT_SHARE_OPTIONS
+    a set constant is not imported yet: [eosShareMarks]
+const SYNEDIT_DEFAULT_VISIBLESPECIALCHARS
+    a set constant is not imported yet: [vscSpace, vscTabAtLast]
+const SYNEDIT_OLD_MOUSE_OPTIONS
+    a set constant is not imported yet: [eoAltSetsColumnMode, eoDragDropEditing, eoRightMouseMovesCursor, eoDoubleClickSelectsLine, eoShowCtrlMouseLinks]
+const SYNEDIT_OLD_MOUSE_OPTIONS_MAP
+    a typed constant is not imported yet
+const SYNEDIT_UNIMPLEMENTED_OPTIONS
+    a set constant is not imported yet: [eoAutoSizeMaxScrollWidth, eoDisableScrollArrows, eoDropFiles, eoHideShowScrollbars, eoSmartTabDelete, eoAutoIndentOnPaste, eoSpacesToTabs]
+const SynDefaultFontName
+    a typed constant is not imported yet
+const SynDefaultFontPitch
+    a typed constant is not imported yet
+const SynDefaultFontQuality
+    a typed constant is not imported yet
+const SynEmptyDividerDrawConfigSetting
+    a typed constant is not imported yet
+const SynFrameEdgePriorities
+    a typed constant is not imported yet
+const SynFrameEdgeToSides
+    a typed constant is not imported yet
+const TSynSpecialChars
+    a set constant is not imported yet: [#128..#255]
+const TSynValidStringChars
+    a set constant is not imported yet: ['_', '0'..'9', 'A'..'Z', 'a'..'z'] + TSynSpecialChars
+const TSynWhiteChars
+    a set constant is not imported yet: [' ', #9]
+const TSynWordBreakChars
+    a set constant is not imported yet: ['.', ',', ';', ':', '"', '''', '`', '!', '?', '[', ']', '(', ')', '{', '}', '@', '^', '-', '=', '+', '*', '/', '\', '|', '<', '>', '%', '&', '~']
+const scTextCleared
+    a set constant is not imported yet: [scCaretX, scCaretY, scLeftChar, scTopLine, scModified, scSelection]
+field TSynCarets.CaretRects
+    a public field is not imported yet
+field TSynCarets.CaretSize
+    a public field is not imported yet
+field TSynCarets.Shape
+    a public field is not imported yet
+field TSynEditStringList.PaintLockOwner
+    a public field is not imported yet
+field TSynEditUndoItem.ChangeEndPos
+    a public field is not imported yet
+field TSynEditUndoItem.ChangeNumber
+    a public field is not imported yet
+field TSynEditUndoItem.ChangeReason
+    a public field is not imported yet
+field TSynEditUndoItem.ChangeStartPos
+    a public field is not imported yet
+field TSynEditUndoItem.ChangeStr
+    a public field is not imported yet
+field TSynEditUndoItem.GroupBreak
+    a public field is not imported yet
+field TSynGutter.AssignableBands
+    a public field is not imported yet
+function GetPlaceableHighlighters: TSynHighlighterList; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses function GetPlaceableHighlighters: TSynHighlighterList;: FAIL Unable to register function function GetPlaceableHighlighters: TSynHighlighterList; / 
+methods and properties of TBufferBlock
+    not imported yet
+methods and properties of TBufferCoord
+    not imported yet
+methods and properties of TCaretShape
+    not imported yet
+methods and properties of TDisplayCoord
+    not imported yet
+methods and properties of TGUID
+    not imported yet
+methods and properties of TMethod
+    not imported yet
+methods and properties of TPoint
+    not imported yet
+methods and properties of TRect
+    not imported yet
+methods and properties of TSize
+    not imported yet
+methods and properties of TSynCommandInfo
+    not imported yet
+methods and properties of TSynIndicator
+    not imported yet
+methods and properties of TSynIndicatorSpec
+    not imported yet
+methods and properties of TSynSelStorage
+    not imported yet
+methods and properties of TSynSelection
+    not imported yet
+procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
+    Graphics's registers it: one routine to a script
+procedure RegisterExtraGetEditorCommandValues(AProc: TGetEditorCommandValuesProc);
+    a procedural parameter: native code cannot call a script routine
+procedure RegisterKeyCmdIdentProcs(IdentToIntFn: TIdentToInt; IntToIdentFn: TIntToIdent);
+    a procedural parameter: native code cannot call a script routine
+procedure RegisterPlaceableHighlighter(highlighter: TSynCustomHighlighterClass);
+    a type not imported: TSynCustomHighlighterClass
+property TCustomSynEdit.MarkupByClass
+    a type not imported: TSynEditMarkupClass
+property TCustomSynEdit.OnGetLineIndicators
+    a type not imported: TGetLineIndicatorsEvent
+property TCustomSynEdit.OnShowHint
+    a type not imported: TShowHintEvent
+property TCustomSynEdit.TabViewClass
+    a type not imported: TSynEditStringTabExpanderClass
+property TCustomSynEdit.TextFormat
+    a type not imported: TSynTextFormat
+property TCustomSynEdit.UndoRedo
+    a type not imported: ISynEditUndo
+property TSynEditStringList.OnInfoLoss
+    a type not imported: TSynInfoLossEvent
+property TSynEditStringList.RedoList
+    a class not imported in its spaces: TSynEditUndoList
+property TSynEditStringList.UndoList
+    a class not imported in its spaces: TSynEditUndoList
+property TSynGutterBand.OnPaintLines
+    a type not imported: TGutterBandPaintEvent
+property TSynGutterPartListBase.ByClass
+    a type not imported: TSynGutterPartBaseClass
+property TSynGutterPartListBase.ByClassCount
+    a type not imported: TSynGutterPartBaseClass
+property TSynHighlighterAttributes.Caption
+    a type not imported: PString
+property TSynHighlighterList.Items
+    a type not imported: TSynCustomHighlighterClass
+property TSynScrollbarAnnItem.OnGetInfo
+    a type not imported: TScrollbarAnnotationInfoEvent
+type ID2D1RenderTarget
+    a forward type is not imported yet
+type ID2D1RenderTarget
+    a interface type is not imported yet
+type IDWriteTextFormat
+    a forward type is not imported yet
+type IDWriteTextFormat
+    a interface type is not imported yet
+type ISynEditUndo
+    a interface type is not imported yet
+type PAnsiString
+    a pointer type is not imported yet
+type PString
+    uses a type not imported: PAnsiString
+type PString
+    uses a type not imported: PUnicodeString
+type PUnicodeString
+    a pointer type is not imported yet
+type TArray
+    a class type is not imported yet
+type TArray
+    uses a type not imported: array of T
+type TDWORDFILLER (d10-w32, d10.1-w32, d10.2-w32, d10.3-w32, d10.4-w32, d11.3-w32, d12.3-w32, d13.2-w32)
+    a record of no fields
+type TDWORDFILLER (fpc-w32)
+    a record of no fields
+type TDropFilesEvent (d2009-w32)
+    PascalScript refuses procedure(Sender: TObject; X: Integer; Y: Integer; AFiles: TUnicodeStrings): FAIL Unable to register type TDropFilesEvent / 
+type TDropFilesEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure(Sender: TObject; const FileNames: array of string): FAIL Unable to register type TDropFilesEvent / 
+type TEncoding
+    a class type is not imported yet
+type TGetLineIndicatorsEvent
+    uses a type not imported: procedure(Sender: TObject; const Line: TSynNativeInt; var LineIndicators: TArray<TSynIndicator>)
+type TGutterBandPaintEvent
+    uses a type not imported: procedure(RT: ID2D1RenderTarget; ClipR: TRect; const FirstRow: TSynNativeInt; const LastRow: TSynNativeInt; var DoDefaultPainting: Boolean)
+type THINTINFO (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, d2009-w32)
+    a field of a type not imported: HintWindowClass: THintWindowClass
+type THINTINFO (d7-w32)
+    a field of a type not imported: HintWindowClass: THintWindowClass
+type THINTINFO (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: HintWindowClass: TWinControlClass
+type THintWindowClass
+    a classref type is not imported yet
+type THookedCommandEvent
+    uses a type not imported: procedure(Sender: TObject; AfterProcessing: boolean; var Handled: boolean; var Command: TSynEditorCommand; var AChar: TUtf8Char; Data: pointer; HandlerData: pointer)
+type TProcessCommandEvent
+    uses a type not imported: procedure(Sender: TObject; var Command: TSynEditorCommand; var AChar: TUTF8Char; Data: pointer)
+type TSYNTEXTFORMAT (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    a field of a type not imported: FIDW: IDWriteTextFormat
+type TScrollbarAnnotationInfoEvent
+    uses a type not imported: procedure(Sender: TObject; AnnType: TSynScrollbarAnnType; var Rows: TArray<TSynNativeInt>; var Colors: TArray<TColor>)
+type TShowHintEvent
+    uses a type not imported: procedure(var HintStr: string; var CanShow: Boolean; var HintInfo: THintInfo)
+type TShowHintEvent
+    uses a type not imported: procedure(var HintStr: string; var CanShow: Boolean; var HintInfo: Vcl.Controls.THintInfo)
+type TSynCustomHighlighterClass
+    a classref type is not imported yet
+type TSynEditMarkupClass
+    a classref type is not imported yet
+type TSynEditStringRecList
+    an array of bounds not known: [0..MaxSynEditStrings - 1]
+type TSynEditStringTabExpanderClass
+    a classref type is not imported yet
+type TSynGutterPartBaseClass
+    a classref type is not imported yet
+type TSynInfoLossEvent
+    uses a type not imported: procedure(var Encoding: TEncoding; Cancel: Boolean)
+type TSynUndoRedoItemEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses function(Caller: TObject; Item: TSynEditUndoItem): Boolean: FAIL Unable to register type TSynUndoRedoItemEvent / 
+type TUTF8Char
+    no such type in a script: string[7]
+type TUTF8KeyPressEvent
+    uses a type not imported: procedure(Sender: TObject; var UTF8Key: TUTF8Char)
+type TWinControlClass
+    a classref type is not imported yet

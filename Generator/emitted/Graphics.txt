@@ -151,6 +151,8 @@ T	(not defined(FPC) and ((CompilerVersion >= 20)))	LOGFONTW = tagLOGFONTW		d10-w
 T	(not defined(FPC) and ((CompilerVersion >= 20)))	LOGFONT = LOGFONTW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
 T	(defined(FPC) and (defined(LINUX)))	LOGFONTA = record lfHeight: Longint; lfWidth: Longint; lfEscapement: Longint; lfOrientation: Longint; lfWeight: Longint; lfItalic: Byte; lfUnderline: Byte; lfStrikeOut: Byte; lfCharSet: Byte; lfOutPrecision: Byte; lfClipPrecision: Byte; lfQuality: Byte; lfPitchAndFamily: Byte; lfFaceName: array[0..31] of AnsiChar; end		fpc-lx64
 T	(not defined(FPC) and ((CompilerVersion < 20)))	tagLOGFONTA = packed record lfHeight: Longint; lfWidth: Longint; lfEscapement: Longint; lfOrientation: Longint; lfWeight: Longint; lfItalic: Byte; lfUnderline: Byte; lfStrikeOut: Byte; lfCharSet: Byte; lfOutPrecision: Byte; lfClipPrecision: Byte; lfQuality: Byte; lfPitchAndFamily: Byte; lfFaceName: array[0..31] of AnsiChar; end		d7-w32
+T	(not defined(FPC) and ((CompilerVersion >= 20)))	TLogFontW = tagLOGFONTW		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64,d2009-w32
+T	(not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))	TLogFont = TLogFontW		d2009-w32
 T	defined(FPC)	TClipboardType = (ctPrimarySelection, ctSecondarySelection, ctClipboard)		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TClipboardFormat = PtrUInt		fpc-lx64,fpc-w32,fpc-w64
 T	defined(FPC)	TOnLoadGraphicFromClipboardFormat = procedure(Dest: TGraphic; ClipboardType: TClipboardType; FormatID: TClipboardFormat)		fpc-lx64,fpc-w32,fpc-w64
@@ -196,7 +198,7 @@ T		TDateTime = Double		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d
 T	defined(FPC)	TTiffRational = packed record Numerator: DWord; Denominator: DWord; end		fpc-lx64,fpc-w32,fpc-w64
 T	(defined(FPC) and (defined(LINUX)))	tagLOGFONTA = LOGFONTA		fpc-lx64
 T	(defined(FPC) and (defined(LINUX))) or (not defined(FPC) and ((CompilerVersion < 20)))	TLogFontA = tagLOGFONTA		d7-w32,fpc-lx64
-T	(defined(FPC) and (defined(LINUX)))	TLogFont = TLogFontA		fpc-lx64
+T	(defined(FPC) and (defined(LINUX))) or (not defined(FPC) and ((CompilerVersion < 20)))	TLogFont = TLogFontA		d7-w32,fpc-lx64
 C	(not defined(FPC) and ((CompilerVersion < 30)))	clSystemColor: int		d2009-w32,d7-w32
 C	(not defined(FPC) and ((CompilerVersion >= 30)))	clSystemColor: expr tcolors.systemcolor		d10-w32,d10-w64,d10.1-w32,d10.1-w64,d10.2-w32,d10.2-w64,d10.3-w32,d10.3-w64,d10.4-w32,d10.4-w64,d11.3-w32,d11.3-w64,d12.3-w32,d12.3-w64,d13.2-w32,d13.2-w64
 C	(not defined(FPC) and ((CompilerVersion < 30)))	clScrollBar: expr tcolor(clsystemcolororcolor_scrollbar)		d2009-w32,d7-w32

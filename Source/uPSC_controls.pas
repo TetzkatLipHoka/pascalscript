@@ -817,6 +817,12 @@ begin
   if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record Msg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); 1: (WParamLo: Word; WParamHi: Word; WParamFiller: TDWordFiller; LParamLo: Word; LParamHi: Word; LParamFiller' +
       ': TDWordFiller; ResultLo: Word; ResultHi: Word; ResultFiller: TDWordFiller); end');
   {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'record Msg: Cardinal; UnusedMsg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); end');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'TLMessage');
+  {$IFEND}
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('HALFPARAM') = nil then S.AddTypeS('HALFPARAM', 'WORD');
   {$IFEND}
@@ -831,17 +837,14 @@ begin
   if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record msg: UINT; case longint of 0: (wParam: WPARAM; lParam: LPARAM; Result: LRESULT); 1: (wParamlo: HALFPARAM; wParamhi: HALFPARAM; wParamFiller: TDwordFiller; lParamlo: HALFPARAM; lParamhi: HALFPAR' +
       'AM; lParamFiller: TDwordFiller; Resultlo: HALFLRESULT; Resulthi: HALFLRESULT; ResultFiller: TDwordFiller); end');
   {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'TMessage');
+  {$IFEND}
   {$IFNDEF FPC}
   if S.FindType('TWndMethod') = nil then S.AddTypeS('TWndMethod', 'procedure(var Message: TMessage)');
   {$ENDIF}
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('TWndMethod') = nil then S.AddTypeS('TWndMethod', 'procedure(var msg: TMessage)');
-  {$IFEND}
-  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
-  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'TMessage');
-  {$IFEND}
-  {$IF (defined(FPC) and (defined(LINUX)))}
-  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'record Msg: Cardinal; UnusedMsg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); end');
   {$IFEND}
   {$IF (defined(FPC) and (defined(LINUX)))}
   if S.FindType('TWndMethod') = nil then S.AddTypeS('TWndMethod', 'procedure(var TheMessage: TLMessage)');
@@ -925,6 +928,10 @@ begin
   {$IF defined(FPC) or ((CompilerVersion < 20))}
   if S.FindType('TWndClass') = nil then S.AddTypeS('TWndClass', 'TWndClassA');
   {$IFEND}
+  {$IF (not defined(FPC) and ((CompilerVersion < 20)))}
+  if S.FindType('tagWNDCLASSW') = nil then S.AddTypeS('tagWNDCLASSW', 'packed record style: UINT; lpfnWndProc: TFNWndProc; cbClsExtra: Integer; cbWndExtra: Integer; hInstance: HINST; hIcon: HICON; hCursor: HCURSOR; hbrBackground: HBRUSH; lpszMenuName: PWideChar; lpszClas' +
+      'sName: PWideChar; end');
+  {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('LPCWSTR') = nil then S.AddTypeS('LPCWSTR', 'PWideChar');
   {$IFEND}
@@ -936,9 +943,9 @@ begin
   if S.FindType('tagWNDCLASSW') = nil then S.AddTypeS('tagWNDCLASSW', 'record style: UINT; lpfnWndProc: TFNWndProc; cbClsExtra: Integer; cbWndExtra: Integer; hInstance: HINST; hIcon: HICON; hCursor: HCURSOR; hbrBackground: HBRUSH; lpszMenuName: PWideChar; lpszClassName: ' +
       'PWideChar; end');
   {$IFEND}
-  {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
+  {$IFNDEF FPC}
   if S.FindType('TWndClassW') = nil then S.AddTypeS('TWndClassW', 'tagWNDCLASSW');
-  {$IFEND}
+  {$ENDIF}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if S.FindType('TWndClass') = nil then S.AddTypeS('TWndClass', 'TWndClassW');
   {$IFEND}
@@ -1094,16 +1101,16 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if S.FindType('TDragTarget') = nil then S.AddTypeS('TDragTarget', 'Pointer');
   {$IFEND}
+end;
+
+procedure TypesAndConsts4(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 20)))}
   if S.FindType('TCanvasDC') = nil then S.AddTypeS('TCanvasDC', 'HDC');
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 20) and (CompilerVersion < 30)))}
   if S.FindType('TMouseActivate') = nil then S.AddTypeS('TMouseActivate', '(maDefault, maActivate, maActivateAndEat, maNoActivate, maNoActivateAndEat)');
   {$IFEND}
-end;
-
-procedure TypesAndConsts4(S: TPSPascalCompiler);
-begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.ScopedEnums := True;
   if S.FindType('TMouseActivate') = nil then S.AddTypeS('TMouseActivate', '(maDefault, maActivate, maActivateAndEat, maNoActivate, maNoActivateAndEat)');
@@ -1396,16 +1403,16 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('TSize') = nil then S.AddTypeS('TSize', 'record cx: FixedInt; cy: FixedInt; end');
   {$IFEND}
+end;
+
+procedure TypesAndConsts5(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('tagSize') = nil then S.AddTypeS('tagSize', 'TSize');
   {$IFEND}
   {$IFDEF FPC}
   if S.FindType('TSize') = nil then S.AddTypeS('TSize', 'packed record cx: Longint; cy: Longint; end');
   {$ENDIF}
-end;
-
-procedure TypesAndConsts5(S: TPSPascalCompiler);
-begin
   {$IF (defined(FPC) and (defined(LINUX)))}
   if S.FindType('TagSize') = nil then S.AddTypeS('TagSize', 'tSize');
   {$IFEND}
@@ -1626,12 +1633,12 @@ begin
   {$IFDEF FPC}
   S.AddConstant('CM_INVALIDATE', Controls.CM_INVALIDATE);
   {$ENDIF}
-  S.AddConstant('CM_SYSFONTCHANGED', Controls.CM_SYSFONTCHANGED);
-  S.AddConstant('CM_CONTROLCHANGE', Controls.CM_CONTROLCHANGE);
 end;
 
 procedure TypesAndConsts6(S: TPSPascalCompiler);
 begin
+  S.AddConstant('CM_SYSFONTCHANGED', Controls.CM_SYSFONTCHANGED);
+  S.AddConstant('CM_CONTROLCHANGE', Controls.CM_CONTROLCHANGE);
   S.AddConstant('CM_CHANGED', Controls.CM_CHANGED);
   {$IFNDEF FPC}
   S.AddConstant('CM_DOCKCLIENT', Controls.CM_DOCKCLIENT);
@@ -1906,16 +1913,16 @@ begin
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   S.AddConstant('crIBeam', Controls.crIBeam);
   {$IFEND}
+end;
+
+procedure TypesAndConsts7(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('crIBeam', Controls.crIBeam);
   {$IFEND}
   {$IF defined(FPC) or ((CompilerVersion < 30))}
   S.AddConstant('crSize', Controls.crSize);
   {$IFEND}
-end;
-
-procedure TypesAndConsts7(S: TPSPascalCompiler);
-begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('crSize', Controls.crSize);
   {$IFEND}
@@ -2210,16 +2217,16 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('sgiDownRight', Controls.sgiDownRight);
   {$IFEND}
+end;
+
+procedure TypesAndConsts8(S: TPSPascalCompiler);
+begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('sgiLeftUp', Controls.sgiLeftUp);
   {$IFEND}
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('sgiLeftDown', Controls.sgiLeftDown);
   {$IFEND}
-end;
-
-procedure TypesAndConsts8(S: TPSPascalCompiler);
-begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   S.AddConstant('sgiRightUp', Controls.sgiRightUp);
   {$IFEND}

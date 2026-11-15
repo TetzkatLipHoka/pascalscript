@@ -10,6 +10,8 @@
 {$I sec_hostpp.inc}
 {$I sec_hostrec.inc}
 {$I sec_hoststatic.inc}
+{$I sec_hostsyn.inc}
+{$I sec_hostsynl.inc}
 {$I sec_hostvcl.inc}
 {$I sec_lang.inc}
 {$I sec_libs.inc}
@@ -100,6 +102,8 @@ begin
   Sec_hostpp;
   Sec_hostrec;
   Sec_hoststatic;
+  Sec_hostsyn;
+  Sec_hostsynl;
   Sec_hostvcl;
   Sec_lang_probes;
   Sec_lang_options;

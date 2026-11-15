@@ -460,6 +460,12 @@ begin
   if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record Msg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); 1: (WParamLo: Word; WParamHi: Word; WParamFiller: TDWordFiller; LParamLo: Word; LParamHi: Word; LParamFiller' +
       ': TDWordFiller; ResultLo: Word; ResultHi: Word; ResultFiller: TDWordFiller); end');
   {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'record Msg: Cardinal; UnusedMsg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); end');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(LINUX)))}
+  if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'TLMessage');
+  {$IFEND}
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('HALFPARAM') = nil then S.AddTypeS('HALFPARAM', 'WORD');
   {$IFEND}
@@ -473,6 +479,9 @@ begin
   {$IF (defined(FPC) and (defined(WIN64)))}
   if S.FindType('TMessage') = nil then S.AddTypeS('TMessage', 'record msg: UINT; case longint of 0: (wParam: WPARAM; lParam: LPARAM; Result: LRESULT); 1: (wParamlo: HALFPARAM; wParamhi: HALFPARAM; wParamFiller: TDwordFiller; lParamlo: HALFPARAM; lParamhi: HALFPAR' +
       'AM; lParamFiller: TDwordFiller; Resultlo: HALFLRESULT; Resulthi: HALFLRESULT; ResultFiller: TDwordFiller); end');
+  {$IFEND}
+  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
+  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'TMessage');
   {$IFEND}
   {$IFNDEF FPC}
   if S.FindType('TWindowHook') = nil then S.AddTypeS('TWindowHook', 'function(var Message: TMessage): Boolean');
@@ -714,6 +723,10 @@ begin
   {$IF (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('tagSize') = nil then S.AddTypeS('tagSize', 'TSize');
   {$IFEND}
+end;
+
+procedure TypesAndConsts3(S: TPSPascalCompiler);
+begin
   {$IFDEF FPC}
   if S.FindType('TSize') = nil then S.AddTypeS('TSize', 'packed record cx: Longint; cy: Longint; end');
   {$ENDIF}
@@ -723,10 +736,6 @@ begin
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64))) or (not defined(FPC) and ((CompilerVersion >= 30)))}
   if S.FindType('SIZE') = nil then S.AddTypeS('SIZE', 'TSize');
   {$IFEND}
-end;
-
-procedure TypesAndConsts3(S: TPSPascalCompiler);
-begin
   {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
   if S.FindType('tagSIZE') = nil then S.AddTypeS('tagSIZE', 'SIZE');
   {$IFEND}
@@ -763,12 +772,6 @@ begin
   {$IFEND}
   if (S.FindClass('TObject') <> nil) then if S.FindType('TNotifyEvent') = nil then S.AddTypeS('TNotifyEvent', 'procedure(Sender: TObject)');
   if S.FindType('TAlignment') = nil then S.AddTypeS('TAlignment', '(taLeftJustify, taRightJustify, taCenter)');
-  {$IF (defined(FPC) and (defined(WIN32) or defined(WIN64)))}
-  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'TMessage');
-  {$IFEND}
-  {$IF (defined(FPC) and (defined(LINUX)))}
-  if S.FindType('TLMessage') = nil then S.AddTypeS('TLMessage', 'record Msg: Cardinal; UnusedMsg: Cardinal; case Integer of 0: (WParam: WPARAM; LParam: LPARAM; Result: LRESULT); end');
-  {$IFEND}
   if S.FindType('TOperation') = nil then S.AddTypeS('TOperation', '(opInsert, opRemove)');
   {$IFDEF FPC}
   if S.FindType('TTranslateString') = nil then S.AddTypeS('TTranslateString', 'string');

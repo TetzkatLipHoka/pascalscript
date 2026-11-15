@@ -22,7 +22,7 @@ import vclatoms  # noqa: E402
 
 ROOT = emit.ROOT
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
-VCL = {'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Grids'}
+VCL = {'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Grids', 'SynEdit'}
 
 
 lcl_dirs = spaces.lcl_dirs
@@ -256,6 +256,8 @@ def build_in(e, sp, d):
                 if f.endswith(('.pas', '.inc')):
                     shutil.copy(os.path.join(ROOT, f), d)
             lib_ = '%s/%s/lib' % (spaces.DELPHI, sp.ver)
+            if lib.unit == 'SynEdit':
+                lib_ = ';'.join([lib_] + spaces.synedit_dirs(sp))
             cmd = ['%s/%s/bin/dcc32.exe' % (spaces.DELPHI, sp.ver), '-B', '-Q', '-U' + lib_, '-I' + lib_, '-R' + lib_]
             if sp.ver != '7':
                 cmd.append('-DPS_NATIVESTRINGS')
@@ -263,13 +265,16 @@ def build_in(e, sp, d):
         else:
             dc = 'dcc32' if sp.plat == 'w32' else 'dcc64'
             lib_ = '%s/%s/lib/%s/release' % (spaces.DELPHI, sp.ver, 'win32' if dc == 'dcc32' else 'win64')
-            cmd = ['%s/%s/bin/%s.exe' % (spaces.DELPHI, sp.ver, dc), '-B', '-Q', NS, '-I%s;%s' % (ROOT, lib_),
-                   '-U%s;%s' % (ROOT, lib_), '-R' + lib_, '-DPS_NATIVESTRINGS', 'ck.dpr']
+            syn = ''.join(';' + x for x in spaces.synedit_dirs(sp)) if lib.unit == 'SynEdit' else ''
+            cmd = ['%s/%s/bin/%s.exe' % (spaces.DELPHI, sp.ver, dc), '-B', '-Q', NS, '-I%s;%s%s' % (ROOT, lib_, syn),
+                   '-U%s;%s%s' % (ROOT, lib_, syn), '-R' + lib_ + syn, '-DPS_NATIVESTRINGS', 'ck.dpr']
         rc, t = run(cmd, d)
     elif sp.plat == 'lx64':
         wd = '/mnt/' + d[0].lower() + d[2:].replace('\\', '/')
         root = '/mnt/' + ROOT[0].lower() + ROOT[2:].replace('\\', '/')
         lcl = ''.join(" -Fu'%s'" % x for x in lcl_dirs('lx64', '$HOME/lazarus')) if lib.unit in VCL else ''
+        if lib.unit == 'SynEdit':
+            lcl += ''.join(" -Fu'%s'" % x for x in spaces.synedit_units('lx64', '$HOME/lazarus'))
         # the LCL's before the packages': Free Vision (units/*/fv) has a Dialogs of its own; -FD: fpcres for
         # the LCL's resources
         rc, t = run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -Mdelphi -dPS_NATIVESTRINGS -Fu'%s' "
@@ -281,6 +286,8 @@ def build_in(e, sp, d):
         extra = ['-Twin64', '-Px86_64'] if sp.plat == 'w64' else []
         if lib.unit in VCL:
             extra += ['-Fu' + x for x in lcl_dirs(sp.plat, spaces.LAZARUS)]
+        if lib.unit == 'SynEdit':
+            extra += ['-Fu' + x for x in spaces.synedit_units(sp.plat)]
         # -FU: the units' .ppu go beside the program, not beside the sources
         rc, t = run([spaces.FPC_BIN, '-Mdelphi', '-dPS_NATIVESTRINGS', '-Fu' + ROOT, '-Fi' + ROOT, '-FU' + d] + extra +
                     ['ck.dpr'], d)

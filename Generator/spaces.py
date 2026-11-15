@@ -12,6 +12,26 @@ FPC_SRC = 'C:/FPC/3.2.2/src/fpc-3.2.2'
 # Free Pascal's VCL: the LCL of Lazarus 4.8 (its units built for each FPC space: lazbuild-free, see README)
 LAZARUS = 'C:/Lazarus/4.8/src/lazarus'
 FPC_BIN = 'C:/FPC/3.2.2/bin/i386-Win32/fpc.exe'
+# SynEdit, a library of its own per line: the classic one for Delphi 7 and 2009, the maintained fork (VSoft) from 10,
+# Lazarus' for Free Pascal; the two Delphi lines as committed (git archive of the user's trees, the commit in the name)
+SYNEDIT_CLASSIC = 'C:/SynEdit/classic-7794c59'
+SYNEDIT_VSOFT = 'C:/SynEdit/vsoft-3f64367'
+
+
+def synedit_dirs(sp):
+    """the sources of a space's SynEdit, after the compiler's own: a unit of both is the compiler's"""
+    if sp.family == 'fpc':
+        return [os.path.join(LAZARUS, d) for d in ('components/synedit', 'components/lazedit')]
+    if sp.ver in ('7', '2009'):
+        return [os.path.join(SYNEDIT_CLASSIC, d) for d in ('Source', 'Source/Highlighters')]
+    return [os.path.join(SYNEDIT_VSOFT, d) for d in ('Source', 'Source/Highlighters')]
+
+
+def synedit_units(plat, root=LAZARUS, ws=None):
+    """Free Pascal: Lazarus' LazEdit and SynEdit built for a platform (make in each, README), with a widgetset"""
+    t = {'w32': 'i386-win32', 'w64': 'x86_64-win64', 'lx64': 'x86_64-linux'}[plat]
+    ws = ws or ('nogui' if plat == 'lx64' else 'win32')
+    return ['%s/components/lazedit/lib/%s' % (root, t), '%s/components/synedit/units/%s/%s' % (root, t, ws)]
 
 
 def lcl_dirs(plat, root=LAZARUS):
@@ -63,7 +83,7 @@ class Space:
             laz = ['lcl', 'lcl/widgetset', 'lcl/include', 'components/lazutils']
             if self.plat == 'lx64':
                 laz.append('lcl/nonwin32')
-            return [os.path.join(r, d) for d in dirs] + [os.path.join(LAZARUS, d) for d in laz]
+            return [os.path.join(r, d) for d in dirs] + [os.path.join(LAZARUS, d) for d in laz] + synedit_dirs(self)
         r = os.path.join(DELPHI, self.ver, 'source')
         if self.ver == '7':
             subs = ['RTL/Win', 'RTL/Sys', 'RTL/Common', 'VCL']
@@ -71,7 +91,7 @@ class Space:
             subs = ['Win32/rtl/win', 'Win32/rtl/sys', 'Win32/rtl/common', 'Win32/vcl', 'Win32/db']
         else:
             subs = ['rtl/win', 'rtl/sys', 'rtl/common', 'vcl', 'data']
-        return [os.path.join(r, s) for s in subs]
+        return [os.path.join(r, s) for s in subs] + synedit_dirs(self)
 
     def files(self):
         """short unit name (lower case) -> path; the first root wins, so a platform's folder before common."""
