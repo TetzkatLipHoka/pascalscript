@@ -26,8 +26,8 @@ MERGED = sys.argv[3] if len(sys.argv) > 3 else subprocess.run(
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data'
 TREES = [('upstream', fork, 'upstream/master', 'Source', []),
          ('pr333', fork, 'refs/pr/333', 'Source', []),
-         ('workdir', None, None, '', ['-DPS_NATIVESTRINGS']),
-         ('merged', workdir_tree, MERGED, '', ['-DPS_NATIVESTRINGS'])]
+         ('workdir', None, None, 'Source', ['-DPS_NATIVESTRINGS']),
+         ('merged', workdir_tree, MERGED, 'Source', ['-DPS_NATIVESTRINGS'])]
 PLATS = [('32', DELPHI + '/12.3/bin/dcc32.exe'), ('64', DELPHI + '/12.3/bin/dcc64.exe')]
 CONFIGS = [('default', []), ('classic', ['-DPS_USECLASSICINVOKE', '-DPS_USESSUPPORT'])]
 AREAS = [('C', 'Compiler'), ('U', 'uPSUtils'), ('R', 'Runtime'), ('K', 'Call layer'), ('D', 'Debugger'),
@@ -38,7 +38,7 @@ LINE = re.compile(r'^(PASS|FAIL|SKIP): (\w+) (\w+) \| (.*?)(?: \[(.*)\])?$')
 
 def tree_dir(name, repo, ref, sub):
     if ref is None:
-        return workdir_tree
+        return os.path.join(workdir_tree, sub)
     d = os.path.join(work, 'tree-' + name)
     if not os.path.isdir(d):
         os.makedirs(d)

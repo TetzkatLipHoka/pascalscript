@@ -50,15 +50,15 @@ The files in `fixtures/` are IFPSTools.NET's, under the same notice.
 
 ## Building and running
 
-Plain console programs: the repository's root in the unit and include path. They build with Delphi 7, 2009, 10 to
+Plain console programs: `Source` in the unit and include path. They build with Delphi 7, 2009, 10 to
 13.2 for Win32 and Win64 and Free Pascal 3.2.2 for Win32 and Win64, without warnings of their own.
 
 ```bash
-dcc32 -B -Q -NSSystem -I../.. -U../.. psdasm.dpr
+dcc32 -B -Q -NSSystem -I../../Source -U../../Source psdasm.dpr
 ```
 
 ```bash
-fpc -Mdelphi -Fu../.. -Fi../.. psasm.dpr
+fpc -Mdelphi -Fu../../Source -Fi../../Source psasm.dpr
 ```
 
 ```bash

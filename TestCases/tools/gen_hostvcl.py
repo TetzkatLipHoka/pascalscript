@@ -25,15 +25,15 @@ rx_type = re.compile(r"AddTypeS\s*\(\s*'(\w+)'\s*,\s*'([^']*)'", re.I)
 
 # the hand-written VCL units' last commit: the tests are made of the members they bound, which the generated units
 # (Generator/emit.py) must keep; uPSI_Dialogs is still hand-written
-BASE = '3a34da5'
+BASE = '515514a'
 
 
 def source(u):
     if u.startswith('uPSC_'):
-        text = subprocess.run(['git', 'show', '%s:%s.pas' % (BASE, u)], cwd=ROOT, capture_output=True,
+        text = subprocess.run(['git', 'show', '%s:Source/%s.pas' % (BASE, u)], cwd=ROOT, capture_output=True,
                               check=True).stdout.decode('latin1')
     else:
-        text = open(os.path.join(ROOT, u + '.pas'), encoding='latin1').read()
+        text = open(os.path.join(ROOT, 'Source', 'ThirdParty', u + '.pas'), encoding='latin1').read()
     # a declaration written over several lines, in pieces
     return re.sub(r"'\s*\n\s*\+\s*'", '', text.replace('\r\n', '\n'))
 

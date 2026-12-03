@@ -14,12 +14,14 @@ import vclatoms
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
 from spaces import DELPHI, FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+import spaces  # noqa: E402  the engine's folder
 
 wd = os.path.abspath(sys.argv[1])
 out = os.path.abspath(sys.argv[2])
 jobs = int(sys.argv[3]) if len(sys.argv) > 3 else 8
 TOOLS = os.path.join(wd, 'TestCases', 'tools')
 MEGA = os.path.join(wd, 'TestCases', 'Mega')
+SRC, UNITS = spaces.src(wd), spaces.src_units(wd)  # the engine's include folder and unit path
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 TAGS = ['D7', 'D2009'] + [f'{v}-{b}' for v in ('10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2') for b in ('32', '64')] + ['12.3c-32', '12.3c-64', 'fpc32', 'fpc64', 'lx64']
 WSL_WD = '/mnt/' + wd[0].lower() + wd[2:].replace(os.sep, '/')
@@ -62,7 +64,7 @@ def build(tag, round_):
     os.makedirs(o)
     if tag in ('D7', 'D2009'):
         ver = tag[1:]
-        for src in (wd, MEGA):
+        for src in UNITS.split(';') + [MEGA]:
             for f in os.listdir(src):
                 if f.endswith(('.pas', '.inc')):
                     shutil.copy(os.path.join(src, f), o)
@@ -72,7 +74,7 @@ def build(tag, round_):
         rc, t = run([f'{DELPHI}/{ver}/bin/dcc32.exe', '-B', '-U' + lib, '-I' + lib] + extra + ['MegaSuite.dpr'], o)
     elif tag.startswith('fpc'):
         drv = ['-Twin64', '-Px86_64'] if tag == 'fpc64' else []
-        rc, t = run([FPC_BIN, '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv +
+        rc, t = run([FPC_BIN, '-Mdelphi', f'-Fu{UNITS}', f'-Fi{SRC}', f'-FE{o}', f'-FU{o}'] + drv +
                     ['-dPS_NATIVESTRINGS', 'MegaSuite.dpr'], MEGA)
     else:
         ver, bits = tag.split('-')
@@ -81,7 +83,7 @@ def build(tag, round_):
             ver = ver[:-1]
             defs = ['-DPS_USECLASSICINVOKE']
         lib = f'{DELPHI}/{ver}/lib/win{bits}/release'
-        rc, t = run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}',
+        rc, t = run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{SRC};{lib}', f'-U{UNITS};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}',
                      '-DPS_NATIVESTRINGS'] + defs + ['MegaSuite.dpr'], MEGA)
     exe = os.path.join(o, 'MegaSuite.exe')
     if rc or not os.path.exists(exe):

@@ -1,4 +1,4 @@
-# the constants uPSC_Math.pas registered at 3a34da5
+# the constants uPSC_Math.pas registered at 515514a
 Infinity
 MaxComp
 MaxDouble

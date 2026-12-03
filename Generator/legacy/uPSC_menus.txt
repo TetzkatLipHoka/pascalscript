@@ -1,4 +1,4 @@
-# script name, run time name, parameter types of uPSC_menus.pas at 3a34da5
+# script name, run time name, parameter types of uPSC_menus.pas at 515514a
 ShortCut	ShortCut	word,tshiftstate
 ShortCutToKey	ShortCutToKey	tshortcut,word,tshiftstate
 ShortCutToText	ShortCutToText	tshortcut

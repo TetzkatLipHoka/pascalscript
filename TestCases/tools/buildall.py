@@ -11,9 +11,11 @@ import subprocess
 import vclatoms
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
-from spaces import DELPHI, FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+from spaces import DELPHI as DELPHI_ROOT, FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+import spaces  # noqa: E402  the engine's folder
 
 src, work = sys.argv[1:3]
+src = spaces.src(src)  # the tree's engine units
 flt = sys.argv[3] if len(sys.argv) > 3 else ''
 os.makedirs(work, exist_ok=True)
 for f in os.listdir(src):
@@ -57,7 +59,7 @@ def report(tag, rc, out):
 
 
 for v, comps in DELPHI:
-    root = f'{DELPHI}/{v}'
+    root = f'{DELPHI_ROOT}/{v}'
     for dc in comps:
         tag = f'{v}/{dc}'
         if flt and flt not in tag:

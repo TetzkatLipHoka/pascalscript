@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spaces  # noqa: E402
 
-BASE = '3a34da5'
+BASE = '515514a'
 FILES = ['uPSC_Math.pas', 'uPSC_SysUtils.pas', 'uPSC_dateutils.pas', 'uPSC_StrUtils.pas', 'uPSC_std.pas',
          'uPSC_classes.pas', 'uPSC_graphics.pas', 'uPSC_menus.pas', 'uPSC_controls.pas', 'uPSC_forms.pas',
          'uPSC_stdctrls.pas', 'uPSC_extctrls.pas', 'uPSC_buttons.pas', 'uPSC_DB.pas', 'uPSC_comobj.pas']
@@ -38,7 +38,7 @@ def param_types(sig):
 
 
 def extract(fn):
-    text = subprocess.run(['git', 'show', '%s:%s' % (BASE, fn)], cwd=os.path.dirname(spaces.HERE),
+    text = subprocess.run(['git', 'show', '%s:Source/%s' % (BASE, fn)], cwd=os.path.dirname(spaces.HERE),
                           capture_output=True, check=True).stdout.decode('latin-1')
     text = re.sub(r'\(\*.*?\*\)', '', text, flags=re.S)
     rows = []
@@ -57,7 +57,7 @@ def extract(fn):
 
 
 def extract_consts(fn):
-    text = subprocess.run(['git', 'show', '%s:%s' % (BASE, fn)], cwd=os.path.dirname(spaces.HERE),
+    text = subprocess.run(['git', 'show', '%s:Source/%s' % (BASE, fn)], cwd=os.path.dirname(spaces.HERE),
                           capture_output=True, check=True).stdout.decode('latin-1')
     text = re.sub(r'\(\*.*?\*\)', '', text, flags=re.S)
     text = '\n'.join(x for x in text.splitlines() if not x.strip().startswith('//'))

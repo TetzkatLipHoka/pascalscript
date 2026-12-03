@@ -1,4 +1,4 @@
-# script name, run time name, parameter types of uPSC_StrUtils.pas at 3a34da5
+# script name, run time name, parameter types of uPSC_StrUtils.pas at 515514a
 ResemblesText	ResemblesText	string,string
 AnsiResemblesText	AnsiResemblesText	string,string
 ContainsText	ContainsText	string,string

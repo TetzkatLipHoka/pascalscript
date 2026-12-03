@@ -30,6 +30,7 @@ import subprocess
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
 from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+import spaces  # noqa: E402  the engine's folder
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -315,7 +316,7 @@ def build_suite(bits):
     d = os.path.join(WORK, f'suite{bits}')
     os.makedirs(d, exist_ok=True)
     lib = f'{DELPHI}/{ver}/lib/win{bits}/release'
-    r = subprocess.run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{ROOT};{lib};{MEGA}', f'-U{ROOT};{lib};{MEGA}', f'-R{lib}',
+    r = subprocess.run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{spaces.src(ROOT)};{lib};{MEGA}', f'-U{spaces.src_units(ROOT)};{lib};{MEGA}', f'-R{lib}',
                         f'-E{d}', f'-N{d}', '-DPS_NATIVESTRINGS', 'MegaSuite.dpr'], cwd=MEGA, stdout=subprocess.PIPE,
                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     if r.returncode:

@@ -7,8 +7,10 @@ import subprocess
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
 from spaces import FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+import spaces  # noqa: E402  the engine's folder
 
 src, work = sys.argv[1:3]
+src = spaces.src(src)  # the tree's engine units
 extra = ['-Twin64', '-Px86_64'] if 'win64' in sys.argv[3:] else []
 defs = [a for a in sys.argv[3:] if a.startswith('-d')]
 os.makedirs(work, exist_ok=True)

@@ -8,8 +8,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from blocks import BLOCK, install  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+import spaces  # noqa: E402  the engine's folder
 
 C, WD = sys.argv[1:3]
+WD = spaces.src(WD)  # the tree's engine units
 
 CLEAN = '''uPSC_DB uPSC_classes uPSC_controls uPSC_dll uPSC_forms uPSC_graphics uPSC_menus uPSC_std
 uPSC_stdctrls uPSDisassembly uPSR_DB uPSR_classes uPSR_controls uPSR_extctrls uPSR_forms uPSR_graphics

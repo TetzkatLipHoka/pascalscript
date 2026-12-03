@@ -1,4 +1,4 @@
-# the constants uPSC_dateutils.pas registered at 3a34da5
+# the constants uPSC_dateutils.pas registered at 515514a
 ApproxDaysPerMonth
 ApproxDaysPerYear
 DateDelta

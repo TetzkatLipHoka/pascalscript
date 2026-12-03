@@ -7,7 +7,7 @@ Every path of the engine, table by table. It complements the older programs in `
 Build `MegaSuite.dpr` like any console program, with the library and this folder in the unit path, and on Unicode Delphi with `-DPS_NATIVESTRINGS`. It needs no arguments, prints what fails and a last line `Total: ...`, and its exit code is 0 when nothing failed.
 
 ```bash
-fpc -Mdelphi -Aas -Fu../.. -Fi../.. -dPS_NATIVESTRINGS MegaSuite.dpr && ./MegaSuite
+fpc -Mdelphi -Aas -Fu../../Source -Fi../../Source -dPS_NATIVESTRINGS MegaSuite.dpr && ./MegaSuite
 ```
 
 ```bash

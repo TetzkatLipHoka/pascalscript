@@ -11,6 +11,7 @@ import vclatoms
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
 from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+import spaces  # noqa: E402  the engine's folder
 
 base, cur, tests, out = sys.argv[1:5]
 TESTS = ['MiniTest', 'TestWide', 'TestRec', 'TestSysUtils', 'TestDump', 'TestPChar', 'TestDll',
@@ -35,7 +36,7 @@ def ansi_copy(src, name):
 def build_run(test, tree, dcc, defines, tag):
     o = os.path.join(out, tag, test)
     os.makedirs(o, exist_ok=True)
-    cmd = [dcc, '-B', '-Q', NS, '-I' + tree, '-U' + tree, '-E' + o, '-N' + o] + defines + [test + '.dpr']
+    cmd = [dcc, '-B', '-Q', NS, '-I' + spaces.src(tree), '-U' + spaces.src(tree), '-E' + o, '-N' + o] + defines + [test + '.dpr']
     r = subprocess.run(cmd, cwd=tests, capture_output=True, stdin=subprocess.DEVNULL, timeout=180)
     exe = os.path.join(o, test + '.exe')
     if not os.path.exists(exe):
@@ -62,8 +63,8 @@ CONFIGS = [
     ('w32a', f'{DELPHI}/12.3/bin/dcc32.exe', []),
     ('w64a', f'{DELPHI}/12.3/bin/dcc64.exe', []),
 ]
-base_a = ansi_copy(base, 'tree_base_ansi')
-cur_a = ansi_copy(cur, 'tree_cur_ansi')
+base_a = ansi_copy(spaces.src(base), 'tree_base_ansi')
+cur_a = ansi_copy(spaces.src(cur), 'tree_cur_ansi')
 bad = 0
 for cfg, dcc, d in CONFIGS:
     bt, ct = (base_a, cur_a) if cfg.endswith('a') else (base, cur)

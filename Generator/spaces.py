@@ -43,6 +43,21 @@ def lcl_dirs(plat, root=LAZARUS):
     return ['%s/lcl/units/%s' % (root, t), '%s/lcl/units/%s/%s' % (root, t, ws), '%s/components/lazutils/lib/%s' % (root, t),
             '%s/components/freetype/lib/%s' % (root, t), '%s/packager/units/%s' % (root, t)]
 
+
+def src(tree):
+    """the folder of a tree's engine units and includes: <tree>/Source (upstream's layout), else the tree itself (an
+    old flat tree)"""
+    s = os.path.join(tree, 'Source')
+    return s if os.path.isdir(s) else tree
+
+
+def src_units(tree):
+    """a tree's engine unit path, ';'-separated (dcc -U, fpc -Fu): src(tree) and its ThirdParty (uPSI_Dialogs,
+    uPSI_Registry), where there is one"""
+    t = os.path.join(src(tree), 'ThirdParty')
+    return src(tree) + ';' + t if os.path.isdir(t) else src(tree)
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # the namespaces a unit's short name is found under (System.SysUtils is SysUtils)

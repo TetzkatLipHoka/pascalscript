@@ -45,10 +45,10 @@ written where they change. Diffing two spaces' snapshots shows how an API change
 
 | Tool | Does |
 |---|---|
-| `emit.py [Lib ...]` | writes `../uPSC_<x>.pas` and `../uPSR_<x>.pas` of a library (`LIBS`: Math, StrUtils, SysUtils, DateUtils, ComObj and the class libraries) from its merged model; `emitted/<Lib>.txt` lists what it imported (for the tests), `loss/<Lib>.txt` what it left out and why |
+| `emit.py [Lib ...]` | writes `../Source/uPSC_<x>.pas` and `../Source/uPSR_<x>.pas` of a library (`LIBS`: Math, StrUtils, SysUtils, DateUtils, ComObj and the class libraries) from its merged model; `emitted/<Lib>.txt` lists what it imported (for the tests), `loss/<Lib>.txt` what it left out and why |
 | `pshost/psaccept.dpr` | a host that runs registrations on one PascalScript compiler and says which it refuses: the emitter runs it once per space with what that space has, and a space that refuses a declaration goes without it (built with 13.2 dcc32, `-DPS_NATIVESTRINGS`, when it or the compiler changed) |
 | `build.py <Lib> [space ...]` | builds the generated units in each space, registers both sides, compiles a script that calls every overload the space has, and loads it: each ImportName must be one the run time side registered |
-| `legacy.py` | the run time names and constants the hand-written units used (`legacy/*.txt`, read from commit 3a34da5): an overload keeps its old name (`MinF`, `Hypot_`, `FormatS`), so bytecode compiled with those units still loads |
+| `legacy.py` | the run time names and constants the hand-written units used (`legacy/*.txt`, read from commit 515514a): an overload keeps its old name (`MinF`, `Hypot_`, `FormatS`), so bytecode compiled with those units still loads |
 
 A library is a unit or parts of units: the date and time library (`uPSC_dateutils`) is DateUtils and the date
 and time of SysUtils, as the hand-written units split them (`date_part`), SysUtils is the rest. ComObj is its

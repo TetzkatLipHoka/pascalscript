@@ -13,6 +13,7 @@ import vclatoms
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
 from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+import spaces  # noqa: E402  the engine's folder
 import xml.etree.ElementTree as ET
 
 args = sys.argv[1:]
@@ -33,6 +34,7 @@ ver = opt('--ver', '12.3')
 wd, out = (os.path.abspath(a) for a in args[:2])
 flt = args[2] if len(args) > 2 else ''
 os.makedirs(out, exist_ok=True)
+SRC, UNITS = spaces.src(wd), spaces.src_units(wd)  # the engine's include folder and unit path
 
 TOOL = os.environ.get('PS_COVERAGE', 'DelphiCodeCoverage') + f'/Win{bits}/CodeCoverage.exe'
 DCC = f'{DELPHI}/{ver}/bin/dcc{bits}.exe'
@@ -55,14 +57,14 @@ PROGS = [('TestCases/Mega', 'MegaSuite', ['-strict']),
 
 
 def units():
-    return sorted(f[:-4] for f in os.listdir(wd) if f.endswith('.pas') and f.startswith('uPS'))
+    return sorted(f[:-4] for f in os.listdir(SRC) if f.endswith('.pas') and f.startswith('uPS'))
 
 
 def build(d, prog):
     o = os.path.join(out, 'b_' + prog)
     os.makedirs(o, exist_ok=True)
     defs = ['-DPS_NATIVESTRINGS'] + (['-DPS_USECLASSICINVOKE'] if config == 'classic' else [])
-    r = subprocess.run([DCC, '-B', '-Q', '-GD', '-$D+', '-$L+', '-$O-', NS, f'-I{wd};{LIB}', f'-U{wd};{LIB};{os.path.join(wd, d)}',
+    r = subprocess.run([DCC, '-B', '-Q', '-GD', '-$D+', '-$L+', '-$O-', NS, f'-I{SRC};{LIB}', f'-U{UNITS};{LIB};{os.path.join(wd, d)}',
                         f'-R{LIB}', f'-E{o}', f'-N{o}'] + defs + [prog + '.dpr'],
                        cwd=os.path.join(wd, d), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     if r.returncode:
@@ -77,7 +79,7 @@ def run_cov(o, prog, a, tag):
     os.makedirs(od, exist_ok=True)
     lst = os.path.join(o, 'units.lst')
     cmd = [TOOL, '-e', os.path.join(o, prog + '.exe'), '-m', os.path.join(o, prog + '.map'), '-uf', lst,
-           '-sp', wd, '-od', od, '-xml', '-xmllines']
+           '-sp', SRC, '-od', od, '-xml', '-xmllines']
     if a:
         cmd += ['-a'] + [('^' + x if x.startswith('-') else x) for x in a]  # the tool takes a leading - as its own switch
     p = subprocess.Popen(cmd, cwd=o, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
@@ -136,7 +138,7 @@ with open(os.path.join(out, 'summary.txt'), 'w') as s, open(os.path.join(out, 'u
     for f, m in sorted(total.items()):
         n, c = len(m), sum(1 for h in m.values() if h)
         rows.append((f, n, c))
-        p = os.path.join(wd, f)
+        p = os.path.join(SRC, f)
         src = open(p, 'rb').read().decode('latin1').splitlines() if os.path.exists(p) else []
         names = {}
         cur = '?'

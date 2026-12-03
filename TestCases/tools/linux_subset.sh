@@ -15,6 +15,8 @@
 # internal error 2012101204 or writes an object without PASCALMAIN; GNU as writes it.
 T=$1; O=$2; FPC=$3; shift 3
 M="$T/TestCases/Mega"
+# the engine's units: Source in upstream's layout, the tree itself in an old flat one (Generator/spaces.py src)
+S="$T/Source"; [ -d "$S" ] || S="$T"
 UNITS=$(dirname "$(dirname "$FPC")")/lib/fpc/$("$FPC" -iV)/units/$("$FPC" -iTP)-$("$FPC" -iTO)
 [ $# -gt 0 ] && {
   echo '{$I hosts.inc}'
@@ -41,7 +43,7 @@ for d in lcl/units/x86_64-linux lcl/units/x86_64-linux/$LCLWS components/lazutil
          components/lazedit/lib/x86_64-linux components/synedit/units/x86_64-linux/$LCLWS; do LCL="$LCL -Fu$LAZ/$d"; done
 # SynEdit's generated import on Lazarus' SynEdit (sec_hostsynl), built like the LCL (Generator/README.md)
 LCL="$LCL -dMEGA_SYNEDIT"
-"$FPC" -n -Aas -Mdelphi $LCL -Fu"$UNITS/*" -Fu"$T" -Fi"$T" -FD"$(dirname "$FPC")" -FE"$O" -FU"$O" -dPS_NATIVESTRINGS MegaSuite.dpr > "$O/build.txt" 2>&1 \
+"$FPC" -n -Aas -Mdelphi $LCL -Fu"$UNITS/*" -Fu"$S" -Fi"$S" -FD"$(dirname "$FPC")" -FE"$O" -FU"$O" -dPS_NATIVESTRINGS MegaSuite.dpr > "$O/build.txt" 2>&1 \
   || { grep -E "Error|Fatal" "$O/build.txt" | head -20; exit 1; }
 [ -n "$NORUN" ] && exit 0
 cd "$O" && python3 "$T/TestCases/tools/megarun.py" ./MegaSuite > run.txt 2>&1

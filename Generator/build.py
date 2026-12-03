@@ -20,7 +20,7 @@ import merge  # noqa: E402
 import spaces  # noqa: E402
 import vclatoms  # noqa: E402
 
-ROOT = emit.ROOT
+SRC = emit.SRC  # the engine's units
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 VCL = {'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Grids', 'SynEdit'}
 
@@ -252,9 +252,9 @@ def build_in(e, sp, d):
     exe = os.path.join(d, 'ck.exe')
     if sp.family == 'delphi':
         if sp.ver in ('7', '2009'):
-            for f in os.listdir(ROOT):
+            for f in os.listdir(SRC):
                 if f.endswith(('.pas', '.inc')):
-                    shutil.copy(os.path.join(ROOT, f), d)
+                    shutil.copy(os.path.join(SRC, f), d)
             lib_ = '%s/%s/lib' % (spaces.DELPHI, sp.ver)
             if lib.unit == 'SynEdit':
                 lib_ = ';'.join([lib_] + spaces.synedit_dirs(sp))
@@ -266,12 +266,12 @@ def build_in(e, sp, d):
             dc = 'dcc32' if sp.plat == 'w32' else 'dcc64'
             lib_ = '%s/%s/lib/%s/release' % (spaces.DELPHI, sp.ver, 'win32' if dc == 'dcc32' else 'win64')
             syn = ''.join(';' + x for x in spaces.synedit_dirs(sp)) if lib.unit == 'SynEdit' else ''
-            cmd = ['%s/%s/bin/%s.exe' % (spaces.DELPHI, sp.ver, dc), '-B', '-Q', NS, '-I%s;%s%s' % (ROOT, lib_, syn),
-                   '-U%s;%s%s' % (ROOT, lib_, syn), '-R' + lib_ + syn, '-DPS_NATIVESTRINGS', 'ck.dpr']
+            cmd = ['%s/%s/bin/%s.exe' % (spaces.DELPHI, sp.ver, dc), '-B', '-Q', NS, '-I%s;%s%s' % (SRC, lib_, syn),
+                   '-U%s;%s%s' % (SRC, lib_, syn), '-R' + lib_ + syn, '-DPS_NATIVESTRINGS', 'ck.dpr']
         rc, t = run(cmd, d)
     elif sp.plat == 'lx64':
         wd = '/mnt/' + d[0].lower() + d[2:].replace('\\', '/')
-        root = '/mnt/' + ROOT[0].lower() + ROOT[2:].replace('\\', '/')
+        root = '/mnt/' + SRC[0].lower() + SRC[2:].replace('\\', '/')
         lcl = ''.join(' -Fu"%s"' % x for x in lcl_dirs('lx64', '$HOME/lazarus')) if lib.unit in VCL else ''
         if lib.unit == 'SynEdit':
             lcl += ''.join(' -Fu"%s"' % x for x in spaces.synedit_units('lx64', '$HOME/lazarus'))
@@ -289,7 +289,7 @@ def build_in(e, sp, d):
         if lib.unit == 'SynEdit':
             extra += ['-Fu' + x for x in spaces.synedit_units(sp.plat)]
         # -FU: the units' .ppu go beside the program, not beside the sources
-        rc, t = run([spaces.FPC_BIN, '-Mdelphi', '-dPS_NATIVESTRINGS', '-Fu' + ROOT, '-Fi' + ROOT, '-FU' + d] + extra +
+        rc, t = run([spaces.FPC_BIN, '-Mdelphi', '-dPS_NATIVESTRINGS', '-Fu' + SRC, '-Fi' + SRC, '-FU' + d] + extra +
                     ['ck.dpr'], d)
     if not os.path.isfile(exe):
         return False, n, t

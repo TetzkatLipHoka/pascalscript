@@ -100,7 +100,7 @@ def base(typ):
 
 
 def routines(unit, kinds=('AddDelphiFunction',)):
-    text = open(os.path.join(ROOT, unit), 'rb').read().decode('latin1')
+    text = open(os.path.join(ROOT, 'Source', unit), 'rb').read().decode('latin1')
     if GENERATED in text[:400]:
         # the routines Delphi 13.2 Win32 has, each under the guard of the spaces it is in
         rows = emitted(unit)
@@ -152,7 +152,7 @@ def routines(unit, kinds=('AddDelphiFunction',)):
 
 def runtime_targets(unit):
     """script name -> the name behind the @ in a uPSR_*.pas."""
-    text = open(os.path.join(ROOT, unit), 'rb').read().decode('latin1')
+    text = open(os.path.join(ROOT, 'Source', unit), 'rb').read().decode('latin1')
     res = {}
     for m in re.finditer(r"(?m)^\s*(?!//)\s*\w+\.RegisterDelphiFunction\(\s*@(\w+)\s*,\s*'(\w+)'", text):
         res[m.group(2).upper()] = m.group(1)

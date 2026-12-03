@@ -7,7 +7,7 @@ Checks the roughly 690 fixes of the NexusDB series ([remobjects/pascalscript#325
 The entry point is `NexusChecks.dpr`; the checks are in `chk_*.inc` (one file per area). Build like the other test programs, with the source tree in the search and include path:
 
 ```bash
-C:/Delphi/12.3/bin/dcc32.exe -B -Q "-NSSystem.Win;Winapi;System;Vcl;Data" -I<tree> -U<tree> -E<out> -N<out> [-DPS_NATIVESTRINGS] NexusChecks.dpr
+C:/Delphi/12.3/bin/dcc32.exe -B -Q "-NSSystem.Win;Winapi;System;Vcl;Data" -I<tree>/Source -U<tree>/Source -E<out> -N<out> [-DPS_NATIVESTRINGS] NexusChecks.dpr
 ```
 
 | Switch | Effect |
@@ -33,7 +33,7 @@ The script extracts the trees with `git archive` into the work folder, builds th
 
 ## Result
 
-Status: Delphi 12.3, `-strict`, 328 checks. Workdir `30498a5` and combined tree `f644b3c` (the commit that added ProbeNexusNonCore), both with `-DPS_NATIVESTRINGS`; upstream `20c4c18`, #333 `ffbea65`. Each cell is PASS/FAIL/SKIP. The letter of an id names the area: C compiler, U uPSUtils, R runtime, K call layer, D debugger, L DLL, B DB, P preprocessor, H Classes/DateUtils, V VCL, M components.
+Status: Delphi 12.3, `-strict`, 328 checks. Workdir `6401752` and combined tree `8a101b6` (the commit that added ProbeNexusNonCore), both with `-DPS_NATIVESTRINGS`; upstream `20c4c18`, #333 `ffbea65`. Each cell is PASS/FAIL/SKIP. The letter of an id names the area: C compiler, U uPSUtils, R runtime, K call layer, D debugger, L DLL, B DB, P preprocessor, H Classes/DateUtils, V VCL, M components.
 
 **Standard configuration** (on D12 the RTTI call path `InvokeCall.inc`):
 
@@ -78,12 +78,12 @@ How to read the numbers:
 
 ## Combined tree vs. #333
 
-The combined tree (`f644b3c`) fails 17 checks in the standard configuration and 14 in the NexusDB configuration, each on Win32 and Win64. **Not a single one fails because of the width of the script Char.** The causes were checked in the source, the proposals measured in a scratch copy.
+The combined tree (`8a101b6`) fails 17 checks in the standard configuration and 14 in the NexusDB configuration, each on Win32 and Win64. **Not a single one fails because of the width of the script Char.** The causes were checked in the source, the proposals measured in a scratch copy.
 
 | Checks | Observation | Kind | Cause and measured proposal |
 |---|---|---|---|
 | R49, B11, V11 | Reading an event property stops with "Could not call proc", all configurations | **Gap in the merge**, consequence of `PS_NATIVESTRINGS` | `uPSRuntime.pas:14854` takes `FindType2(btPChar)` as a raw pointer carrier. In native mode a script does not have this type. The adopted nil fix only turns the AV of the Workdir into a refusal. With `btPWideChar` in native mode all three pass. |
-| C42, C72–C78, C83 | `if wb`, `b := wb`, `RB(wb)` and `[wb]` report Type mismatch, all configurations | **Tree rule, not the series:** the rule was there before the merge | `uPSCompiler.pas:4047` allows enums only with the same name (`p1.Name = p2.Name`, since the baseline `b08915f`). Upstream and #333 allow any enum to any enum. The WordBool fixes of the series therefore have no effect. Delphi accepts `if wb` (measured). With `(p1.Name = p2.Name) or (IsBoolean(p1) and IsBoolean(p2))` all nine pass, and different enums stay separate. This is a decision about your strict rule. |
+| C42, C72–C78, C83 | `if wb`, `b := wb`, `RB(wb)` and `[wb]` report Type mismatch, all configurations | **Tree rule, not the series:** the rule was there before the merge | `uPSCompiler.pas:4047` allows enums only with the same name (`p1.Name = p2.Name`, since the baseline `cd9f820`). Upstream and #333 allow any enum to any enum. The WordBool fixes of the series therefore have no effect. Delphi accepts `if wb` (measured). With `(p1.Name = p2.Name) or (IsBoolean(p1) and IsBoolean(p2))` all nine pass, and different enums stay separate. This is a decision about your strict rule. |
 | R08 | `array of const` with an unset element: AV, standard configuration only | **Tree code without nil check** | `InvokeCall.inc:360` reads `elemIFC.aType.BaseType` without a check. The line comes from the tree's own `elemTypes` code, which #333 does not have. With a nil check, the check reports "Could not call proc" like #333, so it stays red as it does there. |
 | R23, R25 | `b div i` and `c div i` | bug of the series, adopted with it | see "Bugs in the series", item 2 |
 | R07, K20 | "Could not call proc", standard configuration only | limit of the series, adopted with it | see "Bugs in the series", item 3 |
@@ -96,7 +96,7 @@ Because of the wide script Char, these checks already pass on the Workdir before
 
 ## Bugs that exist in the Workdir today
 
-As of `30498a5`, i.e. before the merge. What of this is still open in the combined tree is in the previous section. Sorted by severity. Measured on Win32 and Win64 in both configurations; deviations are stated. The ids lead to the exact observation in [matrix.md](matrix.md).
+As of `6401752`, i.e. before the merge. What of this is still open in the combined tree is in the previous section. Sorted by severity. Measured on Win32 and Win64 in both configurations; deviations are stated. The ids lead to the exact observation in [matrix.md](matrix.md).
 
 ### 1. Crash, overwritten memory, hang with valid scripts
 
@@ -217,7 +217,7 @@ These checks pass on upstream in all four configurations, so there they are no e
 ## What is not verified
 
 - Only D12.3 Win32 and Win64. Not D7, FPC or other Delphis.
-- The combined tree is measured as `f644b3c`. The three proposals are checked only with this suite, not with `PascalScriptTestSuite` and not on D7 or FPC. `btPWideChar` as the carrier ran on Win32 and Win64 without a crash; there is no leak check for it.
+- The combined tree is measured as `8a101b6`. The three proposals are checked only with this suite, not with `PascalScriptTestSuite` and not on D7 or FPC. `btPWideChar` as the carrier ran on Win32 and Win64 without a crash; there is no leak check for it.
 - V21 and V22 need code page 1252, otherwise they report SKIP. This machine has 1252.
 - Expectations come from the fix descriptions. Only R22–R25 and the `if wb` behavior are measured against Delphi itself.
 - The leak checks measure the growth over repeated runs, with a limit of 8 bytes per run. Smaller leaks stay invisible.
@@ -226,7 +226,7 @@ These checks pass on upstream in all four configurations, so there they are no e
 
 ## Addendum: state after the corrections
 
-The tables above are the measured state `f644b3c`. After that, the following came into this repo:
+The tables above are the measured state `8a101b6`. After that, the following came into this repo:
 
 - the Boolean rule (every Boolean type accepts every other one by its truth value, also mixed in `and`, `or`, `xor`, `=`, `<>`, checked against Delphi in `TestCases/Probe/ProbeBooleans.dpr`);
 - the integer rule: operators compute in the type that Delphi uses instead of the left type (R23, R25, checked in `TestCases/Probe/ProbeIntOps.dpr`, generated by `TestCases/tools/gen_intops.py`, 2886 combinations against the compiler);

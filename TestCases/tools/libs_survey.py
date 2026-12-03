@@ -29,7 +29,7 @@ import subprocess
 import vclatoms
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
-from spaces import DELPHI, FPC, FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+from spaces import DELPHI, FPC, FPC_BIN, src  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC), the engine's folder
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -106,7 +106,7 @@ def overloaded():
 def targets():
     res = {}
     for u in ['uPSR_SysUtils', 'uPSR_Math', 'uPSR_StrUtils', 'uPSR_dateutils']:
-        text = open(os.path.join(ROOT, u + '.pas'), 'rb').read().decode('latin1')
+        text = open(os.path.join(src(ROOT), u + '.pas'), 'rb').read().decode('latin1')
         for m in re.finditer(r"(?m)^\s*\w+\.RegisterDelphiFunction\(\s*@(\w+)\s*,\s*'(\w+)'", text):
             res.setdefault(m.group(2).upper(), m.group(1))
     return res

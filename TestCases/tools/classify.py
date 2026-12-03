@@ -11,6 +11,8 @@ import os
 import re
 import subprocess
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+import spaces  # noqa: E402  the engine's folder
 
 fork, wd, ref, out = sys.argv[1:5]
 base_ref = subprocess.run(['git', '-C', fork, 'merge-base', ref, 'upstream/master'], capture_output=True).stdout.decode().strip()
@@ -34,7 +36,7 @@ for n in names:
     if not n.startswith('Source/'):
         continue
     rel = n[len('Source/'):]
-    ours = os.path.join(wd, rel)
+    ours = os.path.join(spaces.src(wd), rel)
     if not os.path.exists(ours):
         print(f'{rel:30} new, only in the PR')
         continue

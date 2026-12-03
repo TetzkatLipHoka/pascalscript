@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(ROOT, 'Generator'))
 import spaces  # noqa: E402
 
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
+SRC, UNITS = spaces.src(ROOT), spaces.src_units(ROOT)  # the engine's include folder and unit path
 
 
 def err_re(inc):
@@ -42,7 +43,7 @@ def build(plat, syn):
     d = tempfile.mkdtemp(prefix=f'hostnative_{plat}_')
     if plat in ('w32', 'w64'):
         drv = ['-Twin64', '-Px86_64'] if plat == 'w64' else []
-        cmd = [spaces.FPC_BIN, '-Mdelphi', '-Se10000', f'-Fu{ROOT}', f'-Fi{ROOT}', f'-FE{d}', f'-FU{d}'] + drv + \
+        cmd = [spaces.FPC_BIN, '-Mdelphi', '-Se10000', f'-Fu{UNITS}', f'-Fi{SRC}', f'-FE{d}', f'-FU{d}'] + drv + \
             ['-Fu' + x for x in spaces.lcl_dirs(plat) + spaces.synedit_units(plat)] + \
             ['-dPS_NATIVESTRINGS', '-dMEGA_SYNEDIT', 'MegaSuite.dpr']
         r = subprocess.run(cmd, cwd=MEGA, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
@@ -51,7 +52,7 @@ def build(plat, syn):
     syn_dirs = ';'.join(spaces.synedit_dirs(sp))
     if sp.ver in ('7', '2009'):
         # a local copy, as matrix.py builds them (long paths can hang Delphi 7)
-        for s in (ROOT, MEGA):
+        for s in UNITS.split(';') + [MEGA]:
             for f in os.listdir(s):
                 if f.endswith(('.pas', '.inc', '.dpr')):
                     shutil.copy(os.path.join(s, f), d)
@@ -62,7 +63,7 @@ def build(plat, syn):
     else:
         dc = 'dcc32' if sp.plat == 'w32' else 'dcc64'
         lib = f'{spaces.DELPHI}/{sp.ver}/lib/{"win32" if dc == "dcc32" else "win64"}/release;{syn_dirs}'
-        cmd = [f'{spaces.DELPHI}/{sp.ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{ROOT};{lib}', f'-U{ROOT};{lib}', f'-R{lib}',
+        cmd = [f'{spaces.DELPHI}/{sp.ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{SRC};{lib}', f'-U{UNITS};{lib}', f'-R{lib}',
                f'-E{d}', f'-N{d}', '-DPS_NATIVESTRINGS', '-DMEGA_SYNEDIT', 'MegaSuite.dpr']
         cwd = MEGA
     r = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)

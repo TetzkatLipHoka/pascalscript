@@ -11,6 +11,7 @@ import vclatoms
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
 from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
+import spaces  # noqa: E402  the engine's folder
 
 args = sys.argv[1:]
 
@@ -28,6 +29,7 @@ ver = opt('--ver', '13.2')
 bits = opt('--bits', '32')
 wd, out = (os.path.abspath(a) for a in args[:2])
 flt = args[2] if len(args) > 2 else ''
+SRC, UNITS = spaces.src(wd), spaces.src_units(wd)  # the engine's include folder and unit path
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 LIB = f'{DELPHI}/{ver}/lib/win{bits}/release'
 PROGS = [('TestCases', 'PascalScriptTestSuite', ['-strict']), ('TestCases/NexusDB', 'NexusChecks', ['-strict']),
@@ -68,7 +70,7 @@ for d, prog, a in PROGS:
     new = re.sub(r'(?mi)^program\s+\w+', f'program {prog}_dirty', new, count=1)
     open(copy, 'wb').write(new.encode('latin1'))
     try:
-        rc, t = run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{wd};{LIB};{wd}/TestCases/Mega', f'-U{wd};{LIB};{wd}/TestCases/Mega;{wd}/{d}',
+        rc, t = run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{SRC};{LIB};{wd}/TestCases/Mega', f'-U{UNITS};{LIB};{wd}/TestCases/Mega;{wd}/{d}',
                      f'-R{LIB}', f'-E{o}', f'-N{o}', '-DPS_NATIVESTRINGS', prog + '_dirty.dpr'], os.path.join(wd, d))
     finally:
         os.remove(copy)

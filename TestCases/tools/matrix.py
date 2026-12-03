@@ -24,6 +24,7 @@ out = os.path.abspath(sys.argv[2])
 flt = sys.argv[3] if len(sys.argv) > 3 else ''
 only = sys.argv[4] if len(sys.argv) > 4 else ''
 os.makedirs(out, exist_ok=True)
+SRC, UNITS = spaces.src(wd), spaces.src_units(wd)  # the engine's include folder and unit path
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 MEGA = 'MegaSuite'
 PROGS = [('TestCases/Mega', MEGA, ['-strict']),
@@ -116,7 +117,7 @@ def delphi(ver, dc, defs=()):
         if prog == MEGA:   # SynEdit's generated import, the line of this compiler (sec_hostsyn)
             lib = ';'.join([lib] + spaces.synedit_dirs(spaces.BY_NAME[f'd{ver}-{"w32" if dc == "dcc32" else "w64"}']))
             extra.append('-DMEGA_SYNEDIT')
-        rc, t = run([f'{spaces.DELPHI}/{ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}'] + extra + list(defs) +
+        rc, t = run([f'{spaces.DELPHI}/{ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{SRC};{lib}', f'-U{UNITS};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}'] + extra + list(defs) +
                     [prog + '.dpr'], cwd=os.path.join(wd, d))
         report(tag, prog, os.path.join(o, prog + '.exe'), args, t)
 
@@ -127,7 +128,7 @@ def classic_compiler(ver):
         return
     d0 = os.path.join(out, 'local_' + ver)
     os.makedirs(d0, exist_ok=True)
-    for src in (wd, os.path.join(wd, 'TestCases', 'Mega'), os.path.join(wd, 'Tools', 'IFPS')):
+    for src in UNITS.split(';') + [os.path.join(wd, 'TestCases', 'Mega'), os.path.join(wd, 'Tools', 'IFPS')]:
         for f in os.listdir(src):
             if f.endswith(('.pas', '.inc')):
                 shutil.copy(os.path.join(src, f), d0)
@@ -156,7 +157,7 @@ def fpc(name, drv):
         plat = 'w64' if '-Twin64' in drv else 'w32'
         # and SynEdit's generated import on Lazarus' SynEdit (sec_hostsynl)
         lcl = ['-Fu' + x for x in spaces.lcl_dirs(plat) + spaces.synedit_units(plat)] + ['-dMEGA_SYNEDIT'] if prog == MEGA else []
-        rc, t = run([spaces.FPC_BIN, '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv + lcl +
+        rc, t = run([spaces.FPC_BIN, '-Mdelphi', f'-Fu{UNITS}', f'-Fi{SRC}', f'-FE{o}', f'-FU{o}'] + drv + lcl +
                     ['-dPS_NATIVESTRINGS'] * (prog in NATIVE) + [prog + '.dpr'], cwd=os.path.join(wd, d))
         report(name, prog, os.path.join(o, prog + '.exe') if rc == 0 else '', args, t)
 

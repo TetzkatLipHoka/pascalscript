@@ -1,4 +1,4 @@
-# script name, run time name, parameter types of uPSC_dateutils.pas at 3a34da5
+# script name, run time name, parameter types of uPSC_dateutils.pas at 515514a
 DateTimeToTimeStamp	DateTimeToTimeStamp	tdatetime
 TimeStampToDateTime	TimeStampToDateTime	ttimestamp
 MSecsToTimeStamp	MSecsToTimeStamp	comp
