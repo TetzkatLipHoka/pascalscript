@@ -76,7 +76,7 @@ for d, prog, a in PROGS:
         os.remove(copy)
     exe = os.path.join(o, prog + '_dirty.exe')
     if rc or not os.path.exists(exe):
-        print(f'{prog:26} KEIN BUILD {t[-200:]!r}', flush=True)
+        print(f'{prog:26} NO BUILD {t[-200:]!r}', flush=True)
         continue
     env_clean = dict(os.environ)
     env_dirty = dict(os.environ, PS_DIRTYHEAP='1')

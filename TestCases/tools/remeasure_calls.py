@@ -50,7 +50,7 @@ def build_lx64(round_):
                 + ' '.join(CALL_INCS))
     if rc:
         open(os.path.join(out, 'lx64', f'build{round_}.log'), 'w', encoding='latin1', errors='replace').write(t)
-        print('lx64 KEIN BUILD', round_, flush=True)
+        print('lx64 NO BUILD', round_, flush=True)
         return None
     return o + '/MegaSuite'
 
@@ -88,7 +88,7 @@ def build(tag, round_):
     exe = os.path.join(o, 'MegaSuite.exe')
     if rc or not os.path.exists(exe):
         open(os.path.join(out, tag, f'build{round_}.log'), 'w', encoding='latin1', errors='replace').write(t)
-        print(tag, 'KEIN BUILD', round_, flush=True)
+        print(tag, 'NO BUILD', round_, flush=True)
         return None
     return exe
 

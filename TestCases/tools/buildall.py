@@ -53,7 +53,7 @@ def report(tag, rc, out):
         return
     errs = [x.strip() for x in out.splitlines() if ERR.search(x) and 'Warn' not in x]
     errs = [re.sub(r'^.*[\\/]', '', x) for x in errs]
-    print(f'{tag:14} FEHLER ({len(errs)})')
+    print(f'{tag:14} ERRORS ({len(errs)})')
     for x in errs[:30]:
         print('    ' + x[:150])
 

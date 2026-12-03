@@ -72,7 +72,7 @@ for n in names:
         tot[k] += stats[k]
     if sum(stats.values()):
         print(f"{rel:24} echt={stats['real']:3} nimm-PR={stats['theirs']:3} nimm-unser={stats['ours']:3} gleich={stats['same']:3}")
-print('GESAMT', tot)
+print('TOTAL', tot)
 big = sorted(real_sizes, key=lambda x: -(x[1] + x[3]))[:12]
 print('largest real blocks (file, ours, base, theirs):', big)
 small = sum(1 for x in real_sizes if x[1] + x[3] <= 12)

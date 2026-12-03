@@ -73,7 +73,7 @@ def report(tag, prog, exe, args, build_out, cwd=None):
     global bad
     if not os.path.exists(exe):
         e = [re.sub(r'^.*[\\/]', '', x.strip()) for x in build_out.splitlines() if ERR.search(x) and 'Warn' not in x][:3]
-        print(f'{tag:24}{prog:24} KEIN BUILD {e}'[:220], flush=True)
+        print(f'{tag:24}{prog:24} NO BUILD {e}'[:220], flush=True)
         bad += 1
         return
     if prog.startswith(MEGA):
@@ -172,4 +172,4 @@ for dc in ['dcc32', 'dcc64']:
     delphi('12.3', dc, ['-DPS_USECLASSICINVOKE'])
 fpc('fpc-w32', [])
 fpc('fpc-w64', ['-Twin64', '-Px86_64'])
-print('Auffaellig:', bad, flush=True)
+print('Flagged:', bad, flush=True)

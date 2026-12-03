@@ -68,7 +68,7 @@ def build(d, prog):
                         f'-R{LIB}', f'-E{o}', f'-N{o}'] + defs + [prog + '.dpr'],
                        cwd=os.path.join(wd, d), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     if r.returncode:
-        print('KEIN BUILD', prog, r.stdout.decode('latin1')[-300:], flush=True)
+        print('NO BUILD', prog, r.stdout.decode('latin1')[-300:], flush=True)
         return None
     return o
 

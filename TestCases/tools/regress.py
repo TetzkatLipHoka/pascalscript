@@ -72,7 +72,7 @@ for cfg, dcc, d in CONFIGS:
         rb_, ob = build_run(t, bt, dcc, d, 'b_' + cfg)
         rc, oc = build_run(t, ct, dcc, d, 'c_' + cfg)
         same = ADDR.sub(b'@', ob) == ADDR.sub(b'@', oc)
-        flag = '' if same and rb_ == rc else '  <-- ANDERS'
+        flag = '' if same and rb_ == rc else '  <-- DIFFERS'
         if flag or (rc not in (0,)) or fails(oc):
             bad += 1
             print(f'{cfg:5}{t:14} base rc={rb_} fail={fails(ob)}  cur rc={rc} fail={fails(oc)}{flag}')
@@ -85,4 +85,4 @@ for cfg, dcc, d in CONFIGS:
                         break
                 else:
                     print('      lines:', len(la), len(lb), (la or lb)[-1:][:1])
-print('Auffaellig:', bad, 'von', len(CONFIGS) * len(TESTS))
+print('Flagged:', bad, 'of', len(CONFIGS) * len(TESTS))

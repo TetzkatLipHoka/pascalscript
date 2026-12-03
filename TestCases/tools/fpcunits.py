@@ -30,7 +30,7 @@ for u in UNITS:
     lines = r.stdout.decode('latin1', 'replace').splitlines()
     errs = [re.sub(r'^.*[\\/]', '', x) for x in lines if re.search(r'Error:|Fatal:', x)
             and not re.search(r'returned an error|Compilation aborted|There were \d+ errors', x)]
-    print(f'{u:18} {"OK" if r.returncode == 0 else f"FEHLER ({len(errs)})"}')
+    print(f'{u:18} {"OK" if r.returncode == 0 else f"ERRORS ({len(errs)})"}')
     for x in errs[:40]:
         print('    ' + x[:140])
     total += len(errs)

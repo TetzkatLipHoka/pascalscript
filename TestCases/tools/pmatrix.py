@@ -43,7 +43,7 @@ def one(f):
 bad = 0
 with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
     for f, t in zip(QUICK if quick else FULL, pool.map(one, QUICK if quick else FULL)):
-        lines = [x for x in t.splitlines() if not x.startswith('Auffaellig')]
-        bad += sum(1 for x in lines if x.endswith('<--') or 'KEIN BUILD' in x)
+        lines = [x for x in t.splitlines() if not x.startswith('Flagged')]
+        bad += sum(1 for x in lines if x.endswith('<--') or 'NO BUILD' in x)
         print('\n'.join(lines), flush=True)
-print('Auffaellig:', bad, flush=True)
+print('Flagged:', bad, flush=True)
