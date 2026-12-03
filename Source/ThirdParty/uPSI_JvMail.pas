@@ -557,7 +557,7 @@ procedure RIRegister_TJvMailRecipient(CL: TPSRuntimeClassImporter);
 begin
   with CL.Add(TJvMailRecipient) do
   begin
-    RegisterPropertyHelper(@TJvMailRecipient.AddressAndName_R,nil,'AddressAndName');
+    RegisterPropertyHelper(@TJvMailRecipientAddressAndName_R,nil,'AddressAndName');
     RegisterPropertyHelper(@TJvMailRecipient.Address_R,@TJvMailRecipient.Address_W,'Address');
     RegisterPropertyHelper(@TJvMailRecipient.Name_R,@TJvMailRecipient.Name_W,'Name');
     RegisterPropertyHelper(@TJvMailRecipient.Valid_R,nil,'Valid');
