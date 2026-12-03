@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import vclatoms
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI, FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 
 wd = os.path.abspath(sys.argv[1])
 out = os.path.abspath(sys.argv[2])
@@ -65,12 +67,12 @@ def build(tag, round_):
                 if f.endswith(('.pas', '.inc')):
                     shutil.copy(os.path.join(src, f), o)
         shutil.copy(os.path.join(MEGA, 'MegaSuite.dpr'), o)
-        lib = f'C:/Delphi/{ver}/lib'
+        lib = f'{DELPHI}/{ver}/lib'
         extra = ['-DPS_NATIVESTRINGS'] if ver != '7' else []
-        rc, t = run([f'C:/Delphi/{ver}/bin/dcc32.exe', '-B', '-U' + lib, '-I' + lib] + extra + ['MegaSuite.dpr'], o)
+        rc, t = run([f'{DELPHI}/{ver}/bin/dcc32.exe', '-B', '-U' + lib, '-I' + lib] + extra + ['MegaSuite.dpr'], o)
     elif tag.startswith('fpc'):
         drv = ['-Twin64', '-Px86_64'] if tag == 'fpc64' else []
-        rc, t = run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv +
+        rc, t = run([FPC_BIN, '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv +
                     ['-dPS_NATIVESTRINGS', 'MegaSuite.dpr'], MEGA)
     else:
         ver, bits = tag.split('-')
@@ -78,8 +80,8 @@ def build(tag, round_):
         if ver.endswith('c'):
             ver = ver[:-1]
             defs = ['-DPS_USECLASSICINVOKE']
-        lib = f'C:/Delphi/{ver}/lib/win{bits}/release'
-        rc, t = run([f'C:/Delphi/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}',
+        lib = f'{DELPHI}/{ver}/lib/win{bits}/release'
+        rc, t = run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}',
                      '-DPS_NATIVESTRINGS'] + defs + ['MegaSuite.dpr'], MEGA)
     exe = os.path.join(o, 'MegaSuite.exe')
     if rc or not os.path.exists(exe):
@@ -133,4 +135,4 @@ generate('--collect', out)
 with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
     list(pool.map(dirty_round, TAGS))
 generate('--collect', out)
-print('fertig', flush=True)
+print('done', flush=True)

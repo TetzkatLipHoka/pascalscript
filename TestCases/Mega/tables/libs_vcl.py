@@ -75,7 +75,7 @@ for nm in ('IsPositiveResult', 'IsNegativeResult', 'IsAbortResult', 'IsAnAllResu
 R('StripAllFromResult', 'RI(StripAllFromResult(mrYesToAll)); RI(StripAllFromResult(mrNoToAll)); RI(StripAllFromResult(mrOk));')
 # of nil Delphi reads the class of nothing (an access violation)
 R('IsDragObject', 'o := TObject.Create; RB(IsDragObject(o)); o.Free; d := TDragObject.Create; RB(IsDragObject(d)); d.Free;', 'var o: TObject; d: TDragObject;')
-# against the VCL's own answer in the process: its FindControl misses the program's own form in many runs (Delphi_Eigenheiten)
+# against the VCL's own answer in the process: its FindControl misses the program's own form in many runs (measured on 12.3 and 13.2)
 R('FindControl', 'RB(FindControl(0) = nil); f := TForm.CreateNew(nil, 0); RB(FindControl(f.Handle) = LibFindControl(f.Handle)); f.Free;', FV)
 R('FindVCLWindow', 'RB(FindVCLWindow(Point(-30000, -30000)) = nil);')
 R('FindDragTarget', 'RB(FindDragTarget(Point(-30000, -30000), False) = nil);')

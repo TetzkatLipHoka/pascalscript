@@ -82,8 +82,8 @@ def measure(sp):
         rc, out = run([exe], d)
     elif sp.plat == 'lx64':
         wd = '/mnt/' + d[0].lower() + d[2:].replace('\\', '/')
-        rc, t = run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -n -Fu'$HOME/fpc/lib/fpc/3.2.2/units/"
-                     "x86_64-linux/*' pd.dpr >build.txt 2>&1; ./pd" % wd], d)
+        rc, t = run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -n -Fu\"$HOME/fpc/lib/fpc/3.2.2/units/"
+                     "x86_64-linux/*\" pd.dpr >build.txt 2>&1; ./pd" % wd], d)
         out = t
     else:
         extra = ['-Twin64', '-Px86_64'] if sp.plat == 'w64' else []

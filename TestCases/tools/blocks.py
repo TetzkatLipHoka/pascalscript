@@ -20,7 +20,7 @@ def show(path, first=0, last=10**9, maxc=1500):
         if i < first or i > last:
             continue
         ln = b.count(b'\n', 0, m.start()) + 1
-        print(f'===== [{i}] Zeile {ln}')
+        print(f'===== [{i}] line {ln}')
         before = b[:m.start()].split(b'\n')[-3:-1]
         print('  ctx:', b' | '.join(x.strip() for x in before).decode('latin1')[:150])
         for name, g in (('OURS', 1), ('BASE', 2), ('THEIRS', 3)):
@@ -54,7 +54,7 @@ def apply(path, target, respath):
     assert idx[0] == len(res), (idx[0], len(res))
     assert b'<<<<<<< workdir' not in out
     install(out, target)
-    print('ok', target, 'Bloecke', idx[0])
+    print('ok', target, 'blocks', idx[0])
 
 
 def install(lf_text, target):

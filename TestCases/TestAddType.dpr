@@ -33,7 +33,7 @@ type
   TFull = packed record
     A: AnsiChar;
     N: Integer;
-    Buf: TBuf8; // benannter Typ: anonyme Array-Felder haben keine RTTI
+    Buf: TBuf8; // a named type: anonymous array fields have no RTTI
 
     D: Double;
     Fr: TFruit;
@@ -41,12 +41,12 @@ type
     Inner: TInner;
     Arr: TIntArr;
   end;
-  TBad = record // nicht packed: Padding zwischen B und D, seit Bytecode-Build 24 so ausgerichtet wie hier
+  TBad = record // not packed: padding between B and D, aligned as here since bytecode build 24
     B: Byte;
     D: Double;
   end;
   TAnon = packed record
-    Buf: array[0..3] of Byte; // anonymer Feldtyp: keine RTTI
+    Buf: array[0..3] of Byte; // an anonymous field type: no RTTI
   end;
 
 var
@@ -92,7 +92,7 @@ begin
   if Name = 'SYSTEM' then
   begin
     Sender.AddDelphiFunction('procedure Check(b: Boolean; const msg: string)');
-    // Set zuerst: registriert TFruit rekursiv mit
+    // the set first: registers TFruit along with it
     Sender.AddType(TypeInfo(TFruits));
     Sender.AddType(TypeInfo(TIntArr));
     Sender.AddType(TypeInfo(TMyInt));
@@ -109,7 +109,7 @@ begin
     Sender.AddType('TMyVar', TypeInfo(Variant)); // expliziter Name (Alias)
     Sender.AddType(TypeInfo(TMyEvent));
     Sender.AddType(TypeInfo(TMyFunc));
-    Sender.AddType(TypeInfo(TFull)); // tkRecord: registriert TInner rekursiv mit
+    Sender.AddType(TypeInfo(TFull)); // tkRecord: registers TInner along with it
     try
       Sender.AddType(TypeInfo(TBad));
     except
@@ -160,7 +160,7 @@ const
     '  f := frBanana;'#13#10 +
     '  Check(Ord(f) = 1, ''tkEnumeration'');'#13#10 +
     '  fs := [frApple, frCherry];'#13#10 +
-    '  Check((frApple in fs) and not (frBanana in fs), ''tkSet mit rekursivem Elementtyp'');'#13#10 +
+    '  Check((frApple in fs) and not (frBanana in fs), ''tkSet with its element type registered along'');'#13#10 +
     '  SetLength(ia, 2);'#13#10 +
     '  ia[0] := 5;'#13#10 +
     '  ia[1] := 7;'#13#10 +
@@ -183,7 +183,7 @@ const
     '  sh := ''short'';'#13#10 +
     '  Check(sh = ''short'', ''tkString (ShortString->AnsiString)'');'#13#10 +
     '  v := 7;'#13#10 +
-    '  Check(v = 7, ''tkVariant mit explizitem Namen'');'#13#10 +
+    '  Check(v = 7, ''tkVariant with an explicit name'');'#13#10 +
     '  ev := @H;'#13#10 +
     '  s := '''';'#13#10 +
     '  ev(3, s);'#13#10 +
@@ -196,7 +196,7 @@ const
     '  Check((r.Inner.X = 11) and (r.Inner.Y = 22), ''tkRecord: nested record (rekursiv)'');'#13#10 +
     '  Check(r.Arr[0] + r.Arr[1] = 17, ''tkRecord: dynarray field'');'#13#10 +
     '  FillBad(b);'#13#10 +
-    '  Check((b.B = 7) and (b.D = 1.5) and (SizeOf(b) = 16), ''tkRecord mit Luecke: Delphis Offsets und Groesse'');'#13#10 +
+    '  Check((b.B = 7) and (b.D = 1.5) and (SizeOf(b) = 16), ''tkRecord with a gap: the offsets and size of Delphi'');'#13#10 +
     'end.';
 
 var
@@ -242,6 +242,6 @@ begin
   finally
     Exec.Free;
   end;
-  Check(not GBadRejected, 'Record mit Luecken via RTTI angenommen');
-  Check(GAnonRejected, 'anonymer Feldtyp via RTTI abgelehnt (klare Meldung)');
+  Check(not GBadRejected, 'a record with gaps accepted via RTTI');
+  Check(GAnonRejected, 'an anonymous field type refused via RTTI (a clear message)');
 end.

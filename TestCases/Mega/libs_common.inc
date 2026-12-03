@@ -256,7 +256,7 @@ end;
 
 {$IFNDEF FPC}
 { the VCL's own answer for a window: its FindControl does not know the program's own new form in many runs of a
-  program (Delphi_Eigenheiten), so a test compares the import's answer with it, in the same process }
+  program (measured on 12.3 and 13.2), so a test compares the import's answer with it, in the same process }
 function LibFindControl(Handle: HWND): TObject;
 begin
   Result := Controls.FindControl(Handle);

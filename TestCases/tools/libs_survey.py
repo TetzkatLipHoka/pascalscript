@@ -1,8 +1,8 @@
 """What the tables libs_*.py cannot know beforehand: on which compiler which test of the import libraries fails, and why.
 
 The tests hold Delphi 13.2's values. A routine can be missing elsewhere, the RTL can answer differently, and about 40 %
-of the entries of the runtime libraries take the first overload of an overloaded routine (Docs/ImportAnalyse.md 3.4a,
-put off on purpose), so that a test fails on the compilers where that overload is the wrong one and passes on the others.
+of the entries of the runtime libraries take the first overload of an overloaded routine (found by the import analysis
+before the generator, put off on purpose), so that a test fails on the compilers where that overload is the wrong one and passes on the others.
 This tool measures that per test and writes it down, so that the suite stays quiet and -strict still notices a change:
 
   python TestCases/tools/matrix.py <worktree> <out> '' MegaSuite     builds and runs every configuration
@@ -18,7 +18,7 @@ A test that fails where Delphi itself says what the script says there (it asks a
 nothing about the engine and stays off there. A failure this tool has no reason for is printed and stands as
 UNCLASSIFIED: look at it, and add a rule to REASONS.
 Run gen_mega.py on the libs_ tables afterwards. The classification of the overloads reads the
-RTL sources of C:/Delphi/<version>/source; FPC has none here, so there a rule goes by what Delphi overloads.
+RTL sources of <PS_DELPHI>/<version>/source; FPC has none here, so there a rule goes by what Delphi overloads.
 """
 import glob
 import hashlib
@@ -28,6 +28,8 @@ import shutil
 import subprocess
 import vclatoms
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI, FPC, FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -81,7 +83,7 @@ def overloaded():
     pats = ['System.SysUtils.pas', 'System.Math.pas', 'System.StrUtils.pas', 'System.DateUtils.pas', 'SysUtils.pas', 'Math.pas', 'StrUtils.pas', 'DateUtils.pas']
     for ver in RTLS:
         for pat in pats:
-            for f in glob.glob(f'C:/Delphi/{ver}/source/**/{pat}', recursive=True):
+            for f in glob.glob(f'{DELPHI}/{ver}/source/**/{pat}', recursive=True):
                 t = open(f, 'rb').read().decode('latin1')
                 i = re.search(r'(?im)^implementation\b', t)
                 t = t[:i.start()] if i else t
@@ -90,10 +92,10 @@ def overloaded():
     # Free Pascal's sources are not here, but its compiled units name every form of a routine
     for u in ('sysutils', 'math', 'strutils', 'dateutils'):
         for bits in ('i386-win32', 'x86_64-win64'):
-            found = glob.glob(f'C:/FPC/3.2.2/units/{bits}/**/{u}.ppu', recursive=True)
+            found = glob.glob(f'{FPC}/units/{bits}/**/{u}.ppu', recursive=True)
             if not found:
                 continue
-            o = subprocess.run(['C:/FPC/3.2.2/bin/i386-Win32/ppudump.exe', found[0]], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.decode('latin1', 'replace')
+            o = subprocess.run([FPC + '/bin/i386-Win32/ppudump.exe', found[0]], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.decode('latin1', 'replace')
             seen = {}
             for m in re.finditer(r'Alias names : \w+_\$\$_(\w+?)(?:\$|\s)', o):
                 seen[m.group(1)] = seen.get(m.group(1), 0) + 1
@@ -147,18 +149,18 @@ def native_values(cfg, out, tids, tests):
         shutil.copy(os.path.join(mega, f), d)
     uses = 'SysUtils, Classes, Math, StrUtils, DateUtils, Variants, MegaSink, MegaLibs0'
     if cfg == 'D7' or cfg == 'D2009':
-        lib = f'C:/Delphi/{cfg[1:]}/lib'
-        cmd = [f'C:/Delphi/{cfg[1:]}/bin/dcc32.exe', '-B', '-Q', '-U' + lib, '-I' + lib, 'Native.dpr']
+        lib = f'{DELPHI}/{cfg[1:]}/lib'
+        cmd = [f'{DELPHI}/{cfg[1:]}/bin/dcc32.exe', '-B', '-Q', '-U' + lib, '-I' + lib, 'Native.dpr']
     elif cfg == 'fpc-lx64':
         uses = 'cwstring, ' + uses
         cmd = wsl('FPC=~/fpc/bin/fpc; U=$(dirname $(dirname $FPC))/lib/fpc/$($FPC -iV)/units/$($FPC -iTP)-$($FPC -iTO); '
                   '$FPC -n -Fu"$U/*" -Mdelphi -Sh Native.dpr', d)
     elif cfg.startswith('fpc'):
-        cmd = ['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', '-Sh', 'Native.dpr'] + (['-Twin64', '-Px86_64'] if '64' in cfg else [])
+        cmd = [FPC_BIN, '-Mdelphi', '-Sh', 'Native.dpr'] + (['-Twin64', '-Px86_64'] if '64' in cfg else [])
     else:
         ver, dc = cfg.split('/')[:2]
-        lib = f'C:/Delphi/{ver}/lib/{"win32" if dc == "dcc32" else "win64"}/release'
-        cmd = [f'C:/Delphi/{ver}/bin/{dc}.exe', '-B', '-Q', '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win', f'-U{lib}', f'-I{lib}', f'-R{lib}', 'Native.dpr']
+        lib = f'{DELPHI}/{ver}/lib/{"win32" if dc == "dcc32" else "win64"}/release'
+        cmd = [f'{DELPHI}/{ver}/bin/{dc}.exe', '-B', '-Q', '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win', f'-U{lib}', f'-I{lib}', f'-R{lib}', 'Native.dpr']
     for _ in range(60):
         if not live:
             return {}

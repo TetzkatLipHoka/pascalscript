@@ -1,243 +1,243 @@
-# NexusDB-Serie: unabhängige Prüf-Suite
+# NexusDB series: independent check suite
 
-Prüft die rund 690 Fixes der NexusDB-Serie ([remobjects/pascalscript#325](https://github.com/remobjects/pascalscript/pull/325) bis #333, Ref `refs/pr/333`). Die Serie bringt selbst keine Tests mit. Die Erwartungen stammen aus den Fix-Beschreibungen, nicht aus einem Merge-Ergebnis. Dieselbe Quelle läuft auf Upstream, #333, dem Workdir und dem Gesamtstand, der die Serie übernommen hat.
+Checks the roughly 690 fixes of the NexusDB series ([remobjects/pascalscript#325](https://github.com/remobjects/pascalscript/pull/325) to #333, ref `refs/pr/333`). The series itself brings no tests. The expectations come from the fix descriptions, not from a merge result. The same source runs on upstream, #333, the Workdir and the combined tree that adopted the series.
 
-## Aufruf
+## Usage
 
-Eintrag ist `NexusChecks.dpr`, die Checks stehen in `chk_*.inc` (je Bereich eine Datei). Bauen wie die übrigen Testprogramme, mit dem Quellbaum im Such- und Include-Pfad:
+The entry point is `NexusChecks.dpr`; the checks are in `chk_*.inc` (one file per area). Build like the other test programs, with the source tree in the search and include path:
 
 ```bash
 C:/Delphi/12.3/bin/dcc32.exe -B -Q "-NSSystem.Win;Winapi;System;Vcl;Data" -I<tree> -U<tree> -E<out> -N<out> [-DPS_NATIVESTRINGS] NexusChecks.dpr
 ```
 
-| Schalter | Wirkung |
+| Switch | Effect |
 |---|---|
-| (keiner) | alle Checks; ein gefundener Fehler meldet `SKIP [bug: ...]`, Exit-Code 0 |
-| `-strict` | ein gefundener Fehler ist `FAIL`, Exit-Code 1 |
-| `-only C24` | ein Check |
-| `-list` | Ids und Titel |
-| `-eval f.pas` | ein Skript mit dem Host der Checks ausführen und seine Ausgabe zeigen |
-| `-timeout 30` | Sekunden je Check, Standard 20 |
+| (none) | all checks; a bug found reports `SKIP [bug: ...]`, exit code 0 |
+| `-strict` | a bug found is `FAIL`, exit code 1 |
+| `-only C24` | one check |
+| `-list` | ids and titles |
+| `-eval f.pas` | run a script with the host of the checks and show its output |
+| `-timeout 30` | seconds per check, default 20 |
 
-Jeder Check läuft in einem eigenen Kindprozess. Ein Absturz, ein zerstörter Stack oder ein Hänger trifft deshalb nur diesen Check. Ein `SKIP` ohne `bug:` heißt, dass der Check hier nicht anwendbar ist (Plattform, fehlende API).
+Each check runs in its own child process. A crash, a corrupted stack or a hang therefore affects only that check. A `SKIP` without `bug:` means that the check does not apply here (platform, missing API).
 
-Eine Zeile lautet `FAIL: C24 f0c425e | Titel [Beobachtung]`: Id, Commit der Fix-Liste, Titel. Im Quelltext steht über jedem Check die zitierte Fix-Zeile.
+A line reads `FAIL: C24 f0c425e | Title [observation]`: id, commit of the fix list, title. In the source, the quoted fix line stands above each check.
 
-Die ganze Messung wiederholt:
+To repeat the whole measurement:
 
 ```bash
-python TestCases/NexusDB/measure.py "<fork-clone>" <leerer-arbeitsordner>
+python TestCases/NexusDB/measure.py <fork-clone> <empty-work-folder>
 ```
 
-Das Skript extrahiert die Bäume per `git archive` in den Arbeitsordner, baut dort und schreibt die Rohausgaben. Ein dritter Parameter ersetzt den Ref des Gesamtstands. Einzelergebnisse aller Konfigurationen stehen in [matrix.md](matrix.md).
+The script extracts the trees with `git archive` into the work folder, builds there and writes the raw outputs. A third parameter replaces the ref of the combined tree. Individual results of all configurations are in [matrix.md](matrix.md).
 
-## Ergebnis
+## Result
 
-Stand: Delphi 12.3, `-strict`, 328 Checks. Workdir `30498a5` und Gesamtstand `f644b3c` (`claude/nexusdb-noncore-786374`), beide mit `-DPS_NATIVESTRINGS`; Upstream `20c4c18`, #333 `ffbea65`. Jede Zelle ist PASS/FAIL/SKIP. Der Buchstabe einer Id nennt den Bereich: C Compiler, U uPSUtils, R Runtime, K Aufrufschicht, D Debugger, L DLL, B DB, P Präprozessor, H Classes/DateUtils, V VCL, M Komponenten.
+Status: Delphi 12.3, `-strict`, 328 checks. Workdir `30498a5` and combined tree `f644b3c` (the commit that added ProbeNexusNonCore), both with `-DPS_NATIVESTRINGS`; upstream `20c4c18`, #333 `ffbea65`. Each cell is PASS/FAIL/SKIP. The letter of an id names the area: C compiler, U uPSUtils, R runtime, K call layer, D debugger, L DLL, B DB, P preprocessor, H Classes/DateUtils, V VCL, M components.
 
-**Standardkonfiguration** (auf D12 der RTTI-Aufrufpfad `InvokeCall.inc`):
+**Standard configuration** (on D12 the RTTI call path `InvokeCall.inc`):
 
-| Bereich | Checks | Upstream 32 | Upstream 64 | #333 32 | #333 64 | Workdir 32 | Workdir 64 | Gesamtstand 32 | Gesamtstand 64 |
+| Area | Checks | Upstream 32 | Upstream 64 | #333 32 | #333 64 | Workdir 32 | Workdir 64 | Combined 32 | Combined 64 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Compiler | 132 | 13/115/4 | 10/119/3 | 127/1/4 | 128/1/3 | 21/110/1 | 18/114/0 | 122/9/1 | 123/9/0 |
 | uPSUtils | 4 | 0/4/0 | 0/4/0 | 4/0/0 | 4/0/0 | 4/0/0 | 4/0/0 | 4/0/0 | 4/0/0 |
 | Runtime | 71 | 12/59/0 | 10/60/1 | 67/4/0 | 66/4/1 | 14/57/0 | 14/56/1 | 66/5/0 | 65/5/1 |
-| Aufrufschicht | 22 | 15/7/0 | 15/7/0 | 18/4/0 | 18/4/0 | 15/7/0 | 15/7/0 | 21/1/0 | 21/1/0 |
+| Call layer | 22 | 15/7/0 | 15/7/0 | 18/4/0 | 18/4/0 | 15/7/0 | 15/7/0 | 21/1/0 | 21/1/0 |
 | Debugger | 9 | 4/5/0 | 4/5/0 | 9/0/0 | 9/0/0 | 5/4/0 | 5/4/0 | 9/0/0 | 9/0/0 |
 | DLL | 7 | 2/4/1 | 2/4/1 | 7/0/0 | 7/0/0 | 2/4/1 | 2/4/1 | 7/0/0 | 7/0/0 |
 | DB | 11 | 1/10/0 | 1/10/0 | 11/0/0 | 11/0/0 | 0/11/0 | 0/11/0 | 10/1/0 | 10/1/0 |
-| Präprozessor | 20 | 3/17/0 | 3/17/0 | 20/0/0 | 20/0/0 | 4/16/0 | 4/16/0 | 20/0/0 | 20/0/0 |
+| Preprocessor | 20 | 3/17/0 | 3/17/0 | 20/0/0 | 20/0/0 | 4/16/0 | 4/16/0 | 20/0/0 | 20/0/0 |
 | Classes/DateUtils | 17 | 1/16/0 | 1/16/0 | 17/0/0 | 17/0/0 | 4/13/0 | 4/13/0 | 17/0/0 | 17/0/0 |
 | VCL | 23 | 2/21/0 | 2/21/0 | 23/0/0 | 23/0/0 | 6/17/0 | 6/17/0 | 22/1/0 | 22/1/0 |
-| Komponenten | 12 | 0/12/0 | 0/12/0 | 12/0/0 | 12/0/0 | 1/11/0 | 1/11/0 | 12/0/0 | 12/0/0 |
-| **Summe** | **328** | **53/270/5** | **48/275/5** | **315/9/4** | **315/9/4** | **76/250/2** | **73/253/2** | **310/17/1** | **310/17/1** |
+| Components | 12 | 0/12/0 | 0/12/0 | 12/0/0 | 12/0/0 | 1/11/0 | 1/11/0 | 12/0/0 | 12/0/0 |
+| **Total** | **328** | **53/270/5** | **48/275/5** | **315/9/4** | **315/9/4** | **76/250/2** | **73/253/2** | **310/17/1** | **310/17/1** |
 
-**Konfiguration der NexusDB-Hosts** (`-DPS_USECLASSICINVOKE -DPS_USESSUPPORT`, Aufrufpfad `x86.inc`/`x64.inc`):
+**Configuration of the NexusDB hosts** (`-DPS_USECLASSICINVOKE -DPS_USESSUPPORT`, call path `x86.inc`/`x64.inc`):
 
-| Bereich | Checks | Upstream 32 | Upstream 64 | #333 32 | #333 64 | Workdir 32 | Workdir 64 | Gesamtstand 32 | Gesamtstand 64 |
+| Area | Checks | Upstream 32 | Upstream 64 | #333 32 | #333 64 | Workdir 32 | Workdir 64 | Combined 32 | Combined 64 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Compiler | 132 | 11/120/1 | 8/124/0 | 131/0/1 | 132/0/0 | 21/110/1 | 18/114/0 | 122/9/1 | 123/9/0 |
 | uPSUtils | 4 | 0/4/0 | 0/4/0 | 4/0/0 | 4/0/0 | 4/0/0 | 4/0/0 | 4/0/0 | 4/0/0 |
 | Runtime | 71 | 11/60/0 | 9/61/1 | 69/2/0 | 68/2/1 | 15/56/0 | 15/55/1 | 68/3/0 | 67/3/1 |
-| Aufrufschicht | 22 | 9/13/0 | 14/8/0 | 22/0/0 | 22/0/0 | 9/13/0 | 14/8/0 | 22/0/0 | 22/0/0 |
+| Call layer | 22 | 9/13/0 | 14/8/0 | 22/0/0 | 22/0/0 | 9/13/0 | 14/8/0 | 22/0/0 | 22/0/0 |
 | Debugger | 9 | 4/5/0 | 4/5/0 | 9/0/0 | 9/0/0 | 5/4/0 | 5/4/0 | 9/0/0 | 9/0/0 |
 | DLL | 7 | 2/4/1 | 2/4/1 | 7/0/0 | 7/0/0 | 2/4/1 | 2/4/1 | 7/0/0 | 7/0/0 |
 | DB | 11 | 1/10/0 | 1/10/0 | 11/0/0 | 11/0/0 | 0/11/0 | 0/11/0 | 10/1/0 | 10/1/0 |
-| Präprozessor | 20 | 3/17/0 | 3/17/0 | 20/0/0 | 20/0/0 | 4/16/0 | 4/16/0 | 20/0/0 | 20/0/0 |
+| Preprocessor | 20 | 3/17/0 | 3/17/0 | 20/0/0 | 20/0/0 | 4/16/0 | 4/16/0 | 20/0/0 | 20/0/0 |
 | Classes/DateUtils | 17 | 1/16/0 | 1/16/0 | 17/0/0 | 17/0/0 | 4/13/0 | 4/13/0 | 17/0/0 | 17/0/0 |
 | VCL | 23 | 2/21/0 | 2/21/0 | 23/0/0 | 23/0/0 | 6/17/0 | 6/17/0 | 22/1/0 | 22/1/0 |
-| Komponenten | 12 | 0/12/0 | 0/12/0 | 12/0/0 | 12/0/0 | 1/11/0 | 1/11/0 | 12/0/0 | 12/0/0 |
-| **Summe** | **328** | **44/282/2** | **44/282/2** | **325/2/1** | **325/2/1** | **71/255/2** | **73/253/2** | **313/14/1** | **313/14/1** |
+| Components | 12 | 0/12/0 | 0/12/0 | 12/0/0 | 12/0/0 | 1/11/0 | 1/11/0 | 12/0/0 | 12/0/0 |
+| **Total** | **328** | **44/282/2** | **44/282/2** | **325/2/1** | **325/2/1** | **71/255/2** | **73/253/2** | **313/14/1** | **313/14/1** |
 
-So lesen sich die Zahlen:
+How to read the numbers:
 
-- #333 besteht in der NexusDB-Konfiguration alles bis auf zwei Checks (R23, R25). In der Standardkonfiguration kommen die Lücken im RTTI-Pfad dazu, siehe „Fehler in der Serie".
-- Das Workdir hat bisher nur uPSUtils aus der Serie übernommen, was man an der Zeile uPSUtils sieht. Der Kern der Serie fehlt noch, deshalb liegt es nahe bei Upstream.
-- Der Gesamtstand liegt nahe bei #333. Die verbleibenden Unterschiede erklärt der nächste Abschnitt.
-- Mehrere Läufe hintereinander ergaben dieselben Urteile für alle Checks.
+- In the NexusDB configuration, #333 passes everything except two checks (R23, R25). In the standard configuration the gaps in the RTTI path come on top, see "Bugs in the series".
+- So far the Workdir has adopted only uPSUtils from the series, which can be seen in the uPSUtils row. The core of the series is still missing, which is why it is close to upstream.
+- The combined tree is close to #333. The next section explains the remaining differences.
+- Several consecutive runs gave the same verdicts for all checks.
 
-## Gesamtstand gegen #333
+## Combined tree vs. #333
 
-Der Gesamtstand (`f644b3c`) scheitert an 17 Checks in der Standardkonfiguration und an 14 in der NexusDB-Konfiguration, jeweils auf Win32 und Win64. **Kein einziger scheitert an der Breite des Script-Char.** Die Ursachen sind nachgelesen, die Vorschläge in einer Scratch-Kopie gemessen.
+The combined tree (`f644b3c`) fails 17 checks in the standard configuration and 14 in the NexusDB configuration, each on Win32 and Win64. **Not a single one fails because of the width of the script Char.** The causes were checked in the source, the proposals measured in a scratch copy.
 
-| Checks | Beobachtung | Art | Ursache und gemessener Vorschlag |
+| Checks | Observation | Kind | Cause and measured proposal |
 |---|---|---|---|
-| R49, B11, V11 | Event-Property lesen stoppt mit „Could not call proc", alle Konfigurationen | **Lücke im Merge**, Folge von `PS_NATIVESTRINGS` | `uPSRuntime.pas:14854` nimmt `FindType2(btPChar)` als rohen Zeigerträger. Im Native-Modus hat ein Skript diesen Typ nicht. Der übernommene nil-Fix macht aus der AV des Workdirs nur eine Weigerung. Mit `btPWideChar` im Native-Modus bestehen alle drei. |
-| C42, C72–C78, C83 | `if wb`, `b := wb`, `RB(wb)` und `[wb]` melden Type mismatch, alle Konfigurationen | **Baum-Regel, nicht die Serie:** die Regel stand schon vor dem Merge da | `uPSCompiler.pas:4047` lässt Enums nur bei gleichem Namen zu (`p1.Name = p2.Name`, seit dem Baseline `b08915f`). Upstream und #333 erlauben jedes Enum auf jedes Enum. Die WordBool-Fixes der Serie laufen dadurch ins Leere. Delphi nimmt `if wb` (gemessen). Mit `(p1.Name = p2.Name) or (IsBoolean(p1) and IsBoolean(p2))` bestehen alle neun, verschiedene Enums bleiben getrennt. Das ist eine Entscheidung über eure strenge Regel. |
-| R08 | `array of const` mit nicht gesetztem Element: AV, nur Standardkonfiguration | **Baum-Code ohne nil-Prüfung** | `InvokeCall.inc:360` liest `elemIFC.aType.BaseType` ohne Prüfung. Die Zeile stammt aus dem eigenen `elemTypes`-Code, den #333 nicht hat. Mit einer Prüfung meldet der Check „Could not call proc" wie #333, bleibt also rot wie dort. |
-| R23, R25 | `b div i` und `c div i` | Fehler der Serie, mitübernommen | siehe „Fehler in der Serie", Punkt 2 |
-| R07, K20 | „Could not call proc", nur Standardkonfiguration | Grenze der Serie, mitübernommen | siehe „Fehler in der Serie", Punkt 3 |
+| R49, B11, V11 | Reading an event property stops with "Could not call proc", all configurations | **Gap in the merge**, consequence of `PS_NATIVESTRINGS` | `uPSRuntime.pas:14854` takes `FindType2(btPChar)` as a raw pointer carrier. In native mode a script does not have this type. The adopted nil fix only turns the AV of the Workdir into a refusal. With `btPWideChar` in native mode all three pass. |
+| C42, C72–C78, C83 | `if wb`, `b := wb`, `RB(wb)` and `[wb]` report Type mismatch, all configurations | **Tree rule, not the series:** the rule was there before the merge | `uPSCompiler.pas:4047` allows enums only with the same name (`p1.Name = p2.Name`, since the baseline `b08915f`). Upstream and #333 allow any enum to any enum. The WordBool fixes of the series therefore have no effect. Delphi accepts `if wb` (measured). With `(p1.Name = p2.Name) or (IsBoolean(p1) and IsBoolean(p2))` all nine pass, and different enums stay separate. This is a decision about your strict rule. |
+| R08 | `array of const` with an unset element: AV, standard configuration only | **Tree code without nil check** | `InvokeCall.inc:360` reads `elemIFC.aType.BaseType` without a check. The line comes from the tree's own `elemTypes` code, which #333 does not have. With a nil check, the check reports "Could not call proc" like #333, so it stays red as it does there. |
+| R23, R25 | `b div i` and `c div i` | bug of the series, adopted with it | see "Bugs in the series", item 2 |
+| R07, K20 | "Could not call proc", standard configuration only | limit of the series, adopted with it | see "Bugs in the series", item 3 |
 
-Mit diesen drei Änderungen (Trägertyp, Boolean-Ausnahme, nil-Prüfung) ergibt die Scratch-Kopie 322/5/1 in der Standardkonfiguration und 325/2/1 in der NexusDB-Konfiguration, auf Win32 und Win64. Der zweite Wert ist genau der von #333. Die Kopie liegt nicht im Repo, und `PascalScriptTestSuite` ist darauf nicht gelaufen.
+With these three changes (carrier type, Boolean exception, nil check) the scratch copy gives 322/5/1 in the standard configuration and 325/2/1 in the NexusDB configuration, on Win32 and Win64. The second value is exactly that of #333. The copy is not in the repo, and `PascalScriptTestSuite` has not run on it.
 
-Der Gesamtstand ist an einer Stelle besser als #333: C11, K09, K10 und K16 bestehen auch im RTTI-Pfad, Punkt 1 unter „Fehler in der Serie" ist dort also behoben.
+The combined tree is better than #333 in one place: C11, K09, K10 and K16 also pass in the RTTI path, so item 1 under "Bugs in the series" is fixed there.
 
-Wegen des breiten Script-Char bestehen diese Checks schon auf dem Workdir vor dem Merge. Sie belegen dort nichts über die übernommenen Fixes, weil die ANSI-Umwandlung, die sie prüfen, im Native-Modus wegfällt: C02, C34, C36, C46, C47, C49, H10–H12, R19, V13, V21–V23.
+Because of the wide script Char, these checks already pass on the Workdir before the merge. There they prove nothing about the adopted fixes, because the ANSI conversion they check does not happen in native mode: C02, C34, C36, C46, C47, C49, H10–H12, R19, V13, V21–V23.
 
-## Fehler, die im Workdir heute bestehen
+## Bugs that exist in the Workdir today
 
-Stand `30498a5`, also vor dem Merge. Was davon im Gesamtstand noch offen ist, steht im Abschnitt davor. Sortiert nach Schwere. Gemessen auf Win32 und Win64 in beiden Konfigurationen, Abweichungen sind genannt. Die Ids führen zur genauen Beobachtung in [matrix.md](matrix.md).
+As of `30498a5`, i.e. before the merge. What of this is still open in the combined tree is in the previous section. Sorted by severity. Measured on Win32 and Win64 in both configurations; deviations are stated. The ids lead to the exact observation in [matrix.md](matrix.md).
 
-### 1. Absturz, überschriebener Speicher, Hänger bei gültigen Skripten
+### 1. Crash, overwritten memory, hang with valid scripts
 
-| Fehler | Checks |
+| Bug | Checks |
 |---|---|
-| **Nur im Workdir, Upstream nicht betroffen:** Das Lesen einer Event-Property über ihren Helper (`e := sl.OnChange`) löst eine AV aus. `uPSRuntime.pas:13424` holt `FindType2(btPChar)`. Unter `PS_NATIVESTRINGS` hat ein Skript diesen Typ nicht, die Rückgabe ist nil, und `CreateHeapVariant(nil)` liest die Größe von nil (gemessen: nil im Workdir, gesetzt auf Upstream und #333). Der Fix der Serie an `CreateHeapVariant` macht daraus nur eine Weigerung; das Lesen braucht einen Trägertyp, den es im Native-Modus gibt. | R49, B11, V11 |
-| `SetLength` über die Longint-Größe hinaus: Der Prozess stirbt am Heap-Überlauf | R09 |
-| `TStringStream.Create`, `TParser.Create`: AV durch Sprung auf eine Stack-Adresse | H06, H07, H09 |
-| Native Routine ruft das Skript zurück und der Stack wächst: Ergebnis und var-Parameter landen in freigegebenem Speicher und gehen verloren | R32, K17, K18, K19 |
-| `Include`/`Exclude` jenseits der Set-Größe überschreibt das nächste Feld; `ShortCutToKey` schreibt ein Byte hinter die Variable | R16, R17, V04 |
-| Index vom Typ Int64 wird auf 32 Bit gekürzt: Schreibt `a[0]` statt die Grenze zu prüfen | C48, C51, C52, R31 |
-| `TParams.Create`, `TCollection.Create`, `TParam.AsBlob`: AV beim ersten Zugriff | B01, H05, B10 |
-| `case F.N of` (Feld eines Record-Ergebnisses): AV in `Compile` | C71 |
-| `while F.N < 3` (Feld eines Record-Ergebnisses) liest den Wert einmal: Endlosschleife | C69 |
-| Aufruf über eine nil-Prozedurvariable startet den Hauptblock neu: Endlosschleife (Upstream nur in der klassischen Konfiguration, im Workdir in beiden) | R45 |
-| Script-Prozedur als Methode: Der native Aufrufer bekommt seinen Record überschrieben, weil der Wert-Parameter keine eigene Kopie ist | R68 |
-| `array of const` mit nicht gesetztem Element: AV beim Aufräumen (Standardkonfiguration) | R08 |
-| Nur klassischer Aufrufpfad: cdecl-Methode bekommt Self an falscher Stelle, Open Array unter cdecl/stdcall/safecall, Int64-Ergebnis unter cdecl ohne Parameter, Ergebnis ohne Result-Zeiger | K02, K05, K06, K07, K11, K21, K22 |
+| **Only in the Workdir, upstream not affected:** Reading an event property via its helper (`e := sl.OnChange`) raises an AV. `uPSRuntime.pas:13424` fetches `FindType2(btPChar)`. Under `PS_NATIVESTRINGS` a script does not have this type, the return value is nil, and `CreateHeapVariant(nil)` reads the size of nil (measured: nil in the Workdir, set on upstream and #333). The fix of the series to `CreateHeapVariant` only turns this into a refusal; reading needs a carrier type that exists in native mode. | R49, B11, V11 |
+| `SetLength` beyond the Longint size: the process dies from a heap overflow | R09 |
+| `TStringStream.Create`, `TParser.Create`: AV from a jump to a stack address | H06, H07, H09 |
+| Native routine calls back into the script and the stack grows: result and var parameters end up in freed memory and are lost | R32, K17, K18, K19 |
+| `Include`/`Exclude` beyond the set size overwrites the next field; `ShortCutToKey` writes one byte past the variable | R16, R17, V04 |
+| Index of type Int64 is truncated to 32 bits: writes `a[0]` instead of checking the bound | C48, C51, C52, R31 |
+| `TParams.Create`, `TCollection.Create`, `TParam.AsBlob`: AV on first access | B01, H05, B10 |
+| `case F.N of` (field of a record result): AV in `Compile` | C71 |
+| `while F.N < 3` (field of a record result) reads the value once: endless loop | C69 |
+| Call via a nil procedure variable restarts the main block: endless loop (upstream only in the classic configuration, in the Workdir in both) | R45 |
+| Script procedure as a method: the native caller gets its record overwritten because the value parameter is not a copy of its own | R68 |
+| `array of const` with an unset element: AV during cleanup (standard configuration) | R08 |
+| Classic call path only: cdecl method gets Self in the wrong place, open array under cdecl/stdcall/safecall, Int64 result under cdecl without parameters, result without result pointer | K02, K05, K06, K07, K11, K21, K22 |
 
-### 2. Host-API: AV oder Hänger bei legaler Benutzung
+### 2. Host API: AV or hang with legal use
 
-| Fehler | Checks |
+| Bug | Checks |
 |---|---|
-| `GetProcAsMethodN` einer Host-Routine, Script-Methode nach dem Skriptende aufgerufen | R58, R59 |
-| Class-Importer mit `CreateAndRegister`/AutoFree: Zweites `LoadData` löst eine AV aus | R63 |
-| Gespeicherte native Methode, die wirft: AV statt Exception im Skript | R70, R71 |
+| `GetProcAsMethodN` of a host routine, script method called after the end of the script | R58, R59 |
+| Class importer with `CreateAndRegister`/AutoFree: a second `LoadData` raises an AV | R63 |
+| Stored native method that raises: AV instead of an exception in the script | R70, R71 |
 | `CreateHeapVariant(nil)` | R65 |
-| Fortgesetzter Lauf endet pausiert, der nächste Lauf geht hinter das Skriptende; `Pause` in `RunProc` verliert den Rest der Routine; `RunProcP` mit Record-Ergebnis liefert Müll statt Null | R60, R61, R66 |
-| AV in `Compile` bei fehlerhaftem Skript: `[nil]`, `a[nil]`, `s[nil]`, `s[1] := nil`, `Pos(nil, ...)`, `Length(nil)`, `Low(nil)`, `High(nil)`, `Include(s, nil)`, Array-Element als Aufruf ohne Ergebnis; `AddDelphiFunction` außerhalb einer Kompilierung | C15–C23, C115, C132 |
-| `1e5000` bei unmaskierten FP-Exceptions: Exception aus `Compile` | C91 |
+| A resumed run ends paused, the next run goes past the end of the script; `Pause` in `RunProc` loses the rest of the routine; `RunProcP` with a record result returns garbage instead of zero | R60, R61, R66 |
+| AV in `Compile` with a faulty script: `[nil]`, `a[nil]`, `s[nil]`, `s[1] := nil`, `Pos(nil, ...)`, `Length(nil)`, `Low(nil)`, `High(nil)`, `Include(s, nil)`, array element as a call without a result; `AddDelphiFunction` outside a compilation | C15–C23, C115, C132 |
+| `1e5000` with unmasked FP exceptions: exception from `Compile` | C91 |
 
-### 3. Falsches Ergebnis ohne Fehlermeldung
+### 3. Wrong result without an error message
 
-| Fehler | Checks |
+| Bug | Checks |
 |---|---|
-| Casts: `i := Byte(x)` ergibt 300, `g := Integer(c)` ergibt 4294967295, leerer Variant bleibt leer | C24–C28 |
-| `Round`/`Trunc` über 32 Bit: 705032704 statt 5000000000 | C55 |
-| Vergleiche ganzer Zahlen lesen rechts in der Breite von links: `Byte(0) < Integer(-1)` ist True | C31, R12 |
-| `div`/`mod` mit gemischter Breite oder Vorzeichen | C37–C39, R21–R26 |
-| Negation und `not` in fremder Breite: `-Byte(1)` ist 255, `(-b) < 0` ist False, `Ord(a) - Ord(b)` nie negativ | C32, C40, C41, C44, C45, C50, C53, C56, C57 |
-| `for`: Endwert wird je Durchlauf neu berechnet, Reihenfolge Start/Ende falsch, `F.N` als Grenze stoppt mit Out Of Stack Range | C58, C59, C66–C68 |
-| `Break` in try/finally oder Except läuft weiter; `Break` aus `with`/`case` lässt Werte auf dem Stack, lokale Variable liest danach falsch | C60, C62–C64, R29, R30 |
-| `High` eines Enums mit zwei Werten ist 255; Enum-Cast behält 32 Bit; Konstantenausdruck liest die letzte statt die erste Registrierung eines Namens | C03, C30, C43 |
-| Unit-Text ohne Unit-Kopf: Der Hauptblock des Programms läuft nicht | C119 |
-| `with a[i].S, b[i].U` in einer Schleife: Zweiter Durchlauf stoppt mit Null Pointer Exception | C118 |
-| `Copy(c, 2, 1)` eines Char liefert ein Zeichen statt leer; `UnixToDateTime` vor 1899 einen Tag daneben | C33, H17 |
-| Exceptions: `ExceptionParam` und `RaiseLastException` im verschachtelten try des Handlers leer oder wirkungslos; `Exit`/`Break` aus finally lässt die Exception wieder auftauchen; zweites finally vom eigenen except gefangen; Host behandelt die Exception einer Script-Routine, und das Skript läuft kaputt weiter | R33–R41 |
-| Dynamische Arrays: Selbstzuweisung über var-Parameter leert, `SetLength` auf gleiche Länge teilt weiter, negatives `SetLength` leert | R02, R03, R10 |
-| Vergleich Currency/Real und AnsiString/Wide falsch; Text gegen numerischen Variant vergleicht als Text | R14, R15, R48 |
-| `[wb]` für `array of Boolean`, `wb or WordBool(0)`, gescheitertes `as` überschreibt das Ziel, Host-Set-Konstante wird verändert, `#$1F600` wird abgeschnitten | C76, C83, C99, C117, C93 |
-| Nur Win64: Currency-Konstanten verlieren Nachkommastellen, `Single`-Cast | C29, C35, C54, C96 |
-| Published-Fallback speichert Enum-Wert außerhalb des Delphi-Typs, schiebt zu breites Set durch vier Bytes, leert ein zurückgeschriebenes Event | R55, R56, R69 |
-| `TStream.Position`/`Size` über 2 GB abgeschnitten, `fmCreate` falsch ($FFFF statt $FF00, laut Fix-Zeile in 13 Florence exklusives Anlegen), virtuelle Methoden am Override vorbei | H01, H04, H13, H14 |
-| VCL: `mrAll`-Konstanten falsch, `AutoHotkeys` nimmt Wert außerhalb des Bereichs, HelpContext auf 16 Bit, `TCanvas.Create` ohne Font | V01, V10, V16, V17 |
-| `ptInput`..`ptResult` sind Bitmasken statt Ordinalzahlen, `ptInput` erreicht Delphi als `ptOutput` | B02 |
-| Präprozessor aktiviert falschen Code: `UNDEF` nach zwei `DEFINE`, `(*)`, `(*$IFDEF*)` | P01–P03 |
-| Präprozessor sonst: Tab als Trenner, `{$DEFINE}` ohne Symbol, Zustand nach Ablehnung, `Defines` teilt die Liste, Zeile/Spalte/Position nach Include, Scanner läuft hinter das Textende, `// ` am Include-Ende, Include gleichen Namens | P05, P07–P10, P12–P15, P17–P20 |
-| DLL: `DllGetLastError` nach Ladefehler, verweigerter Aufruf läuft stillschweigend weiter, `UnloadDll` lädt nicht neu, `@` im Bibliothekspfad | L01, L04–L06 |
-| Debugger: `Pause` und `StepInto` ohne Idle-Call laufen weiter und hinterlassen den Debugger pausiert, Positionssuche je Instruktion (quadratische Laufzeit), `GetCallStack` nennt den Hauptblock nicht | D01, D02, D06, D09 |
-| TPSScript: Fehler in `SuppressLoadData`, alte Ausgabe nach Präprozessor-Ablehnung, `Script := Script` leert, `Plugins` übernimmt die fremde Collection, `TranslatePositionPos` ignoriert die Position, Kompilieren unter laufendem Skript, `SetCompiled`-Zustand | M01–M06, M08–M12 |
+| Casts: `i := Byte(x)` gives 300, `g := Integer(c)` gives 4294967295, an empty Variant stays empty | C24–C28 |
+| `Round`/`Trunc` beyond 32 bits: 705032704 instead of 5000000000 | C55 |
+| Integer comparisons read the right side in the width of the left side: `Byte(0) < Integer(-1)` is True | C31, R12 |
+| `div`/`mod` with mixed width or sign | C37–C39, R21–R26 |
+| Negation and `not` in the wrong width: `-Byte(1)` is 255, `(-b) < 0` is False, `Ord(a) - Ord(b)` never negative | C32, C40, C41, C44, C45, C50, C53, C56, C57 |
+| `for`: end value is recomputed on each iteration, start/end order wrong, `F.N` as a bound stops with Out Of Stack Range | C58, C59, C66–C68 |
+| `Break` in try/finally or except keeps running; `Break` out of `with`/`case` leaves values on the stack, a local variable reads wrong afterwards | C60, C62–C64, R29, R30 |
+| `High` of an enum with two values is 255; an enum cast keeps 32 bits; a constant expression reads the last instead of the first registration of a name | C03, C30, C43 |
+| Unit text without a unit header: the main block of the program does not run | C119 |
+| `with a[i].S, b[i].U` in a loop: the second pass stops with Null Pointer Exception | C118 |
+| `Copy(c, 2, 1)` of a Char returns a character instead of empty; `UnixToDateTime` before 1899 is one day off | C33, H17 |
+| Exceptions: `ExceptionParam` and `RaiseLastException` empty or without effect in the nested try of the handler; `Exit`/`Break` out of finally makes the exception reappear; a second finally is caught by its own except; the host handles the exception of a script routine, and the script continues in a broken state | R33–R41 |
+| Dynamic arrays: self-assignment via a var parameter empties, `SetLength` to the same length keeps sharing, negative `SetLength` empties | R02, R03, R10 |
+| Comparison Currency/Real and AnsiString/Wide wrong; text against a numeric Variant compares as text | R14, R15, R48 |
+| `[wb]` for `array of Boolean`, `wb or WordBool(0)`, a failed `as` overwrites the target, a host set constant is modified, `#$1F600` is truncated | C76, C83, C99, C117, C93 |
+| Win64 only: Currency constants lose decimal places, `Single` cast | C29, C35, C54, C96 |
+| Published fallback stores an enum value outside the Delphi type, pushes a too-wide set through four bytes, empties an event that is written back | R55, R56, R69 |
+| `TStream.Position`/`Size` truncated above 2 GB, `fmCreate` wrong ($FFFF instead of $FF00, according to the fix line exclusive creation in 13 Florence), virtual methods bypass the override | H01, H04, H13, H14 |
+| VCL: `mrAll` constants wrong, `AutoHotkeys` accepts a value out of range, HelpContext at 16 bits, `TCanvas.Create` without a font | V01, V10, V16, V17 |
+| `ptInput`..`ptResult` are bit masks instead of ordinals, `ptInput` reaches Delphi as `ptOutput` | B02 |
+| Preprocessor activates the wrong code: `UNDEF` after two `DEFINE`, `(*)`, `(*$IFDEF*)` | P01–P03 |
+| Preprocessor, other: tab as a separator, `{$DEFINE}` without a symbol, state after a rejection, `Defines` shares the list, line/column/position after an include, the scanner runs past the end of the text, `// ` at the end of an include, include with the same name | P05, P07–P10, P12–P15, P17–P20 |
+| DLL: `DllGetLastError` after a load error, a refused call silently continues, `UnloadDll` does not reload, `@` in the library path | L01, L04–L06 |
+| Debugger: `Pause` and `StepInto` without an idle call keep running and leave the debugger paused, position lookup per instruction (quadratic run time), `GetCallStack` does not list the main block | D01, D02, D06, D09 |
+| TPSScript: bug in `SuppressLoadData`, old output after a preprocessor rejection, `Script := Script` empties, `Plugins` takes over the foreign collection, `TranslatePositionPos` ignores the position, compiling while a script is running, `SetCompiled` state | M01–M06, M08–M12 |
 
-### 4. Gültiges Skript abgelehnt, Deklaration fehlt
+### 4. Valid script rejected, declaration missing
 
-| Fehler | Checks |
+| Bug | Checks |
 |---|---|
-| **Nur im Workdir, Upstream akzeptiert es:** `if wb` und `b := wb` mit `WordBool` melden Type mismatch. Upstream erlaubt jedes Enum auf jedes Enum (gemessen: Delphi `if wb` geht in den then-Zweig) | C78, dazu C42, C72–C75, C77 |
-| `IUnknown`/`IInterface`, var-Parameter und Prozedurtypen bei Aliasen; `Assigned` von Prozedurvariable und dynamischem Array; var Open Array nativer Routinen | C04–C12 |
-| Laufzeit stoppt mit Type Mismatch oder verweigert den Aufruf: `Take([[e1]])`, `s := -v`, verschachtelter Array-Konstruktor, Vergleich Integer/Real und Integer/Currency, `Include` eines Char, gescheiterte Variant-Array-Zuweisung, nil-Interface-Casts, Array of Records an Open Array | C88, C89, C107, R07, R13, R27, R46, R47, R50–R53 |
-| `StrGet2` lädt nicht, `nil.Free` stoppt, Skript darf `Succ`/`Assigned` nicht deklarieren, `repeat ... until F.Done` mit `Continue` scheitert ohne Meldung | R01, R06, C112, C113, C70 |
-| Fehlende oder falsche Deklarationen: DB (`FilterOptions`, `ftSingle`, `TFieldChars`, `TFieldAttributes`, `TGuidField`, `AssignValues`, `TLookupList`), Classes (`TBits`-Default, `TParser.Error`, `CopyFrom`), VCL (`alCustom`, `ssTouch`, `PopupMenu`, `TScrollBar.Kind`, `TForm.Menu`, `lbVirtualOwnerDraw`, `BorderStyle`, `PixelsPerInch`, Menüs vor StdCtrls) | B03–B09, H03, H08, H15, V02, V03, V05–V09, V12, V15, V20 |
+| **Only in the Workdir, upstream accepts it:** `if wb` and `b := wb` with `WordBool` report Type mismatch. Upstream allows any enum to any enum (measured: in Delphi, `if wb` takes the then branch) | C78, plus C42, C72–C75, C77 |
+| `IUnknown`/`IInterface`, var parameters and procedural types with aliases; `Assigned` of a procedure variable and a dynamic array; var open array of native routines | C04–C12 |
+| Run time stops with Type Mismatch or refuses the call: `Take([[e1]])`, `s := -v`, nested array constructor, comparison Integer/Real and Integer/Currency, `Include` of a Char, failed Variant array assignment, nil interface casts, array of records to open array | C88, C89, C107, R07, R13, R27, R46, R47, R50–R53 |
+| `StrGet2` does not load, `nil.Free` stops, a script may not declare `Succ`/`Assigned`, `repeat ... until F.Done` with `Continue` fails without a message | R01, R06, C112, C113, C70 |
+| Missing or wrong declarations: DB (`FilterOptions`, `ftSingle`, `TFieldChars`, `TFieldAttributes`, `TGuidField`, `AssignValues`, `TLookupList`), Classes (`TBits` default, `TParser.Error`, `CopyFrom`), VCL (`alCustom`, `ssTouch`, `PopupMenu`, `TScrollBar.Kind`, `TForm.Menu`, `lbVirtualOwnerDraw`, `BorderStyle`, `PixelsPerInch`, menus before StdCtrls) | B03–B09, H03, H08, H15, V02, V03, V05–V09, V12, V15, V20 |
 
-### 5. Fehlerhaftes Skript angenommen, Meldungen, Leaks
+### 5. Faulty script accepted, messages, leaks
 
-| Fehler | Checks |
+| Bug | Checks |
 |---|---|
-| Kompiliert, obwohl falsch: `F("x").N`, `with F("x")`, `Exit(F())` verwirft den Aufruf, Operand mit Fehler, `[256]` und `[e1]` in Open Arrays, `[TObject.Create]` und `[v]` für Klassen-Arrays, Char in Enum- oder Byte-Set, Literale und Konstanten außerhalb des Bereichs, `for f(7) :=`, Array-Grenze über 32 Bit, Konstruktor für statisches Array, doppelte Parameter- und Enum-Namen, Forward mit anderen Namen, `TSizeConstraints.Create` | C79–C82, C84–C86, C90, C92, C94, C95, C97, C100, C101, C104, C106, C108, C110, C111, C114, R28, V18, H16 |
-| Meldungen: `external` ohne Handler und doppelt gemeldet, unbekannter Name ohne Namen, lexikalischer Fehler und Forward in Units, `uses System` importiert doppelt, Modulname `System` bleibt hängen | C102, C105, C120–C122, C124, C125 |
-| Leaks je abgelehnter Kompilierung: `AddTypeS`, berechneter Index, `with` auf zwei berechneten Zielen | C127–C129 |
-| `AddClass`/`AddClassN` bei vorab deklarierter Klasse und doppelter Registrierung | C130, C131 |
+| Compiles although wrong: `F("x").N`, `with F("x")`, `Exit(F())` discards the call, operand with an error, `[256]` and `[e1]` in open arrays, `[TObject.Create]` and `[v]` for class arrays, Char in an enum or byte set, literals and constants out of range, `for f(7) :=`, array bound beyond 32 bits, constructor for a static array, duplicate parameter and enum names, forward with different names, `TSizeConstraints.Create` | C79–C82, C84–C86, C90, C92, C94, C95, C97, C100, C101, C104, C106, C108, C110, C111, C114, R28, V18, H16 |
+| Messages: `external` without a handler and reported twice, unknown name without the name, lexical error and forward in units, `uses System` imports twice, module name `System` sticks | C102, C105, C120–C122, C124, C125 |
+| Leaks per rejected compilation: `AddTypeS`, computed index, `with` on two computed targets | C127–C129 |
+| `AddClass`/`AddClassN` with a previously declared class and with a duplicate registration | C130, C131 |
 
-## Fehler in der Serie selbst
+## Bugs in the series itself
 
-Diese Punkte bestehen auf #333. Die Checks sind nachgeprüft, das Delphi-Verhalten ist gemessen, wo es genannt ist.
+These items persist on #333. The checks have been re-verified; the Delphi behavior is measured where it is stated.
 
-1. **Var Open Array im RTTI-Pfad: AV (C11, K09, K10, K16).** Der Compiler-Fix lässt `var a: array of T` für native Routinen zu, Upstream lehnte das beim Kompilieren ab. Der Aufruf ist nur in `x86.inc`/`x64.inc` nachgezogen. `InvokeCall.inc:423` übergibt `btArray` als einzelnen Zeiger, ohne Daten und High. In der Standardkonfiguration auf D12 wird aus der Ablehnung beim Kompilieren also eine AV zur Laufzeit, Win32 und Win64. Mit `PS_USECLASSICINVOKE` korrekt. Im Gesamtstand behoben.
-2. **`b div i` und `c div i` behalten den Typ des linken Operanden (R23, R25).** `b: Byte = 10`, `i: Integer = -3`, `g := b div i` ergibt 253 statt -3, `c: Cardinal = 10` ergibt 4294967293 statt -3. Delphi 12.3 liefert auf Win32 und Win64 jeweils -3 (gemessen). Die Fix-Zeilen behandeln nur das Lesen des Divisors; `mod` stimmt (R22, R24). Alle Konfigurationen.
-3. **Fixes, die den RTTI-Pfad nicht erreichen (R07, R08, K20).** Array of Records an Open Array, `array of const` mit nicht gesetztem Element und ein Event-Wert als Argument einer nativen Routine laufen nur klassisch. Im RTTI-Pfad stoppt das Skript sauber mit „Could not call proc". Das ist kein Absturz, aber die Fix-Zeilen nennen die Einschränkung nicht.
+1. **Var open array in the RTTI path: AV (C11, K09, K10, K16).** The compiler fix allows `var a: array of T` for native routines; upstream rejected this at compile time. The call was updated only in `x86.inc`/`x64.inc`. `InvokeCall.inc:423` passes `btArray` as a single pointer, without data and High. In the standard configuration on D12 the rejection at compile time thus becomes an AV at run time, Win32 and Win64. Correct with `PS_USECLASSICINVOKE`. Fixed in the combined tree.
+2. **`b div i` and `c div i` keep the type of the left operand (R23, R25).** `b: Byte = 10`, `i: Integer = -3`, `g := b div i` gives 253 instead of -3, `c: Cardinal = 10` gives 4294967293 instead of -3. Delphi 12.3 returns -3 in each case on Win32 and Win64 (measured). The fix lines only address reading the divisor; `mod` is correct (R22, R24). All configurations.
+3. **Fixes that do not reach the RTTI path (R07, R08, K20).** Array of records to open array, `array of const` with an unset element and an event value as an argument of a native routine work only in the classic path. In the RTTI path the script stops cleanly with "Could not call proc". That is not a crash, but the fix lines do not mention the restriction.
 
-Nebenbefunde auf allen Bäumen, nicht von der Serie verursacht:
+Side findings on all trees, not caused by the series:
 
-- `TPSScript.Compile` beachtet `SuppressLoadData` nur im Präprozessor-Zweig.
-- Der RTTI-Pfad sucht Klassen- und Record-Ergebnisse per Name in der erweiterten RTTI. Findet er den Typ nicht, ruft er die Routine still nicht auf und das Ergebnis bleibt nil oder leer.
+- `TPSScript.Compile` honors `SuppressLoadData` only in the preprocessor branch.
+- The RTTI path looks up class and record results by name in the extended RTTI. If it does not find the type, it silently does not call the routine, and the result stays nil or empty.
 
-## Kein Beleg auf Upstream
+## No evidence on upstream
 
-Diese Checks bestehen auf Upstream in allen vier Konfigurationen, sind dort also kein Beleg für den Fehler. Sie bleiben als Regressionsschutz.
+These checks pass on upstream in all four configurations, so there they are no evidence of the bug. They stay as regression protection.
 
-- **Kontrollen ohne Fix-Bezug:** K01, K03, K04, K08, K12, K13, K14, K15, R54, R57.
-- **Fix behebt einen Rückschritt innerhalb der Entwicklung der Serie** („the previous release", „since"): C65, C78, C87, R20, L02, L03.
-- **Upstream verhält sich hier schon richtig oder der Fehler braucht eine Lage, die der Check nicht herstellt:** C61, C98, C103, C109, R42, R43, R44, R62, R64, D03, D04, D07, D08, P04, P06, P16, H02, V14, V19. B11 und R49 bestehen auf Upstream, belegen aber den Workdir-Fehler.
-- **Nur auf einer Plattform oder in einer Konfiguration Beleg:** C29, C35, C54, C96, R05 (Win64); C119–C121, C123, R45, K02, K05–K07, K11, K22 (klassisch beziehungsweise `PS_USESSUPPORT`); K21 (Win64 klassisch).
+- **Control checks without a fix reference:** K01, K03, K04, K08, K12, K13, K14, K15, R54, R57.
+- **Fix repairs a regression within the development of the series** ("the previous release", "since"): C65, C78, C87, R20, L02, L03.
+- **Upstream already behaves correctly here, or the bug needs a situation that the check does not set up:** C61, C98, C103, C109, R42, R43, R44, R62, R64, D03, D04, D07, D08, P04, P06, P16, H02, V14, V19. B11 and R49 pass on upstream, but they prove the Workdir bug.
+- **Evidence only on one platform or in one configuration:** C29, C35, C54, C96, R05 (Win64); C119–C121, C123, R45, K02, K05–K07, K11, K22 (classic or `PS_USESSUPPORT`, respectively); K21 (Win64 classic).
 
-## Was ausgelassen ist
+## What is left out
 
-| Bereich | Fix-Zeilen | Checks | Ausgelassen, und warum |
+| Area | Fix lines | Checks | Left out, and why |
 |---|---|---|---|
-| Compiler + uPSUtils (f0c425e, d984b75) | 202 + 13 | 132 + 4 | Free-Pascal-Zeilen und ältere Delphis. Zeilen, die nur Hilfsvariablen zum nächsten Eintrag benennen. Attribute, Namensauflösung über mehrere Module, AnyString-Property-Getter, NaN-Faltung. Listenwachstum bei Speichermangel, weil ein versagender Allokator fehlt. |
-| Runtime (42ab35c) | 203 | 71 | Free-Pascal-Zeilen, ältere Delphis, Allokationsfehler-Pfade, Variablen nahe 2 GB. Freigabe-Reihenfolgen, die Host-Ereignisse während der Freigabe bräuchten. Manipulierter Bytecode, Debugger-Text. |
-| Aufrufschicht (4866578) | 45 | 22 | Etwa die Hälfte betrifft nur Free Pascal, `arm.inc`, `arm64.inc`, `powerpc.inc` sind hier nicht baubar. Records mit 5–7 Bytes und Sets vor 10.3/10.4 sind auf D12 nicht beobachtbar (K12, K13 als Kontrolle). |
-| Debugger/Disassembly (a094458) | 12 | 9 | `uPSDisassembly` hat nur eine Zeile für XE3–XE5. StepOver über eine native Routine ist nicht geprüft. |
-| DLL (dae50a7) | 13 | 7 | Free-Pascal-Zeilen, `<utf8>`-Präfix vor 2009, manipulierte Deklarationsbytes. |
-| DB (41c1150) | 49 | 11 | Nur, was ohne Datenquelle geht. `MoveBy`-Overrides, `TBlobField` und Lookups brauchen ein Dataset. Dazu rund 30 Free-Pascal-Zeilen. |
-| Präprozessor (b5e78a8) | 20 | 20 | Modul-Zuordnung in der Zeileninformation bei Units; nur indirekt über Meldungspositionen erfasst. |
-| Classes/DateUtils/std/ComObj (86293ed) | 46 | 17 | `uPSC_std` und `uPSR_comobj` haben nur Free-Pascal-Zeilen. Positionen über 2 GB im `TParser`, negative `ReadBuffer`-Länge auf Win64. `TResourceStream`, weil ohne Ressource nicht zu unterscheiden. |
-| VCL (6a5f527) | 44 | 23 | Alles mit Fenster, Handle oder Zeichnen. `BeginDrag`, `GetTextBuf`, Clipboard, Fokus, geteilte Adapter zwischen Controls. Nur Deklarationen und fensterlose Objekte, plus Tastendruck und `ClientWidth`. |
-| Komponenten (8b5a0b2) | 40 | 12 | `GetCodeProps` und das Befüllen gebundener Events in `uPSComponentExt`. Meldungspositionen von Units über TPSScript. |
+| Compiler + uPSUtils (f0c425e, d984b75) | 202 + 13 | 132 + 4 | Free Pascal lines and older Delphis. Lines that only name helper variables for the next entry. Attributes, name resolution across several modules, AnyString property getters, NaN folding. List growth under memory shortage, because there is no failing allocator. |
+| Runtime (42ab35c) | 203 | 71 | Free Pascal lines, older Delphis, allocation failure paths, variables near 2 GB. Freeing orders that would need host events during freeing. Manipulated bytecode, debugger text. |
+| Call layer (4866578) | 45 | 22 | About half concern only Free Pascal; `arm.inc`, `arm64.inc`, `powerpc.inc` cannot be built here. Records of 5–7 bytes and sets before 10.3/10.4 are not observable on D12 (K12, K13 as controls). |
+| Debugger/Disassembly (a094458) | 12 | 9 | `uPSDisassembly` has only one line, for XE3–XE5. StepOver across a native routine is not checked. |
+| DLL (dae50a7) | 13 | 7 | Free Pascal lines, `<utf8>` prefix before 2009, manipulated declaration bytes. |
+| DB (41c1150) | 49 | 11 | Only what works without a data source. `MoveBy` overrides, `TBlobField` and lookups need a dataset. Plus about 30 Free Pascal lines. |
+| Preprocessor (b5e78a8) | 20 | 20 | Module assignment in the line information for units; covered only indirectly via message positions. |
+| Classes/DateUtils/std/ComObj (86293ed) | 46 | 17 | `uPSC_std` and `uPSR_comobj` have only Free Pascal lines. Positions beyond 2 GB in `TParser`, negative `ReadBuffer` length on Win64. `TResourceStream`, because it cannot be told apart without a resource. |
+| VCL (6a5f527) | 44 | 23 | Everything with a window, handle or drawing. `BeginDrag`, `GetTextBuf`, clipboard, focus, shared adapters between controls. Only declarations and windowless objects, plus keystrokes and `ClientWidth`. |
+| Components (8b5a0b2) | 40 | 12 | `GetCodeProps` and filling bound events in `uPSComponentExt`. Message positions of units via TPSScript. |
 
-## Was nicht verifiziert ist
+## What is not verified
 
-- Nur D12.3 Win32 und Win64. D7, FPC und andere Delphis nicht.
-- Der Gesamtstand ist als `f644b3c` gemessen. Die drei Vorschläge sind nur mit dieser Suite geprüft, nicht mit `PascalScriptTestSuite` und nicht auf D7 oder FPC. `btPWideChar` als Träger ist auf Win32 und Win64 ohne Absturz gelaufen; einen Leak-Check dafür gibt es nicht.
-- V21 und V22 brauchen Code Page 1252, sonst melden sie SKIP. Dieser Rechner hat 1252.
-- Erwartungen stammen aus den Fix-Beschreibungen. Gegen Delphi selbst gemessen sind nur R22–R25 und das `if wb`-Verhalten.
-- Die Leak-Checks messen das Wachstum über wiederholte Läufe, mit Grenze 8 Bytes je Lauf. Kleinere Leaks bleiben unsichtbar.
-- D09 vergleicht Laufzeiten (Faktor 8 bei flachen Kosten, Grenze 24, schnellster von drei Läufen).
-- Die Reihenfolge in der Schwere-Liste ist meine Einschätzung, nicht gemessen.
+- Only D12.3 Win32 and Win64. Not D7, FPC or other Delphis.
+- The combined tree is measured as `f644b3c`. The three proposals are checked only with this suite, not with `PascalScriptTestSuite` and not on D7 or FPC. `btPWideChar` as the carrier ran on Win32 and Win64 without a crash; there is no leak check for it.
+- V21 and V22 need code page 1252, otherwise they report SKIP. This machine has 1252.
+- Expectations come from the fix descriptions. Only R22–R25 and the `if wb` behavior are measured against Delphi itself.
+- The leak checks measure the growth over repeated runs, with a limit of 8 bytes per run. Smaller leaks stay invisible.
+- D09 compares run times (factor 8 at flat cost, limit 24, fastest of three runs).
+- The order in the severity list is my assessment, not measured.
 
-## Nachtrag: Stand nach den Korrekturen
+## Addendum: state after the corrections
 
-Die Tabellen oben sind der Messstand `f644b3c`. Danach kamen in dieses Repo:
+The tables above are the measured state `f644b3c`. After that, the following came into this repo:
 
-- die Boolean-Regel (jeder Boolean-Typ nimmt jeden anderen über seine Wahrheit, auch gemischt in `and`, `or`, `xor`, `=`, `<>`, geprüft gegen Delphi in `TestCases/Probe/ProbeBooleans.dpr`);
-- die Integer-Regel: Operatoren rechnen im Typ, den Delphi nimmt, statt im linken Typ (R23, R25, geprüft in `TestCases/Probe/ProbeIntOps.dpr`, generiert von `TestCases/tools/gen_intops.py`, 2886 Kombinationen gegen den Compiler);
-- im Rtti-Pfad: der Träger `btPWideChar` beim Lesen von Event-Properties (R49, B11, V11), ein leeres Element in `array of const` als nil-Zeiger (R08), offene Arrays von Records (R07), Event-Werte als Argument (K20, auf Win64 per Referenz);
-- ein Leak-Check fürs Lesen von Events (329 Checks).
+- the Boolean rule (every Boolean type accepts every other one by its truth value, also mixed in `and`, `or`, `xor`, `=`, `<>`, checked against Delphi in `TestCases/Probe/ProbeBooleans.dpr`);
+- the integer rule: operators compute in the type that Delphi uses instead of the left type (R23, R25, checked in `TestCases/Probe/ProbeIntOps.dpr`, generated by `TestCases/tools/gen_intops.py`, 2886 combinations against the compiler);
+- in the Rtti path: the carrier `btPWideChar` when reading event properties (R49, B11, V11), an empty element in `array of const` as a nil pointer (R08), open arrays of records (R07), event values as arguments (K20, by reference on Win64);
+- a leak check for reading events (329 checks).
 
 | `-strict` | PASS | FAIL | SKIP |
 |---|---:|---:|---:|
-| D12.3 und D13.2, Win32 und Win64, Standard | 328 | 0 | 1 |
-| D12.3, Win32 und Win64, klassisch | 328 | 0 | 1 |
+| D12.3 and D13.2, Win32 and Win64, standard | 328 | 0 | 1 |
+| D12.3, Win32 and Win64, classic | 328 | 0 | 1 |
 
-`TestCases/tools/matrix.py` wiederholt diese Abnahme samt Suite und Probes, auch auf D7.
+`TestCases/tools/matrix.py` repeats this acceptance run including the suite and the probes, also on D7.
 
-Kein Fehler, aber wissenswert: Jede Script-Routine, die einmal einem nativen Event zugewiesen wurde, hinterlässt einen Datensatz von 12 Byte (Win32) bzw. 24 Byte (Win64) je Lauf und Routine. Die Serie gibt ihn absichtlich nie frei (`PFree`), damit ein Event, das das Script überlebt, sauber abgelehnt wird, statt ins Leere zu springen. Gemessen auf diesem Baum und auf `refs/pr/333`.
+Not a bug, but worth knowing: every script routine that was once assigned to a native event leaves a record of 12 bytes (Win32) or 24 bytes (Win64) per run and routine. The series intentionally never frees it (`PFree`), so that an event that outlives the script is cleanly rejected instead of jumping into nowhere. Measured on this tree and on `refs/pr/333`.

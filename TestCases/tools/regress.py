@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import vclatoms
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 
 base, cur, tests, out = sys.argv[1:5]
 TESTS = ['MiniTest', 'TestWide', 'TestRec', 'TestSysUtils', 'TestDump', 'TestPChar', 'TestDll',
@@ -53,12 +55,12 @@ def fails(s):
 
 
 CONFIGS = [
-    ('w32', 'C:/Delphi/12.3/bin/dcc32.exe', []),
-    ('w64', 'C:/Delphi/12.3/bin/dcc64.exe', []),
-    ('w32c', 'C:/Delphi/12.3/bin/dcc32.exe', ['-DPS_USECLASSICINVOKE']),
-    ('w64c', 'C:/Delphi/12.3/bin/dcc64.exe', ['-DPS_USECLASSICINVOKE']),
-    ('w32a', 'C:/Delphi/12.3/bin/dcc32.exe', []),
-    ('w64a', 'C:/Delphi/12.3/bin/dcc64.exe', []),
+    ('w32', f'{DELPHI}/12.3/bin/dcc32.exe', []),
+    ('w64', f'{DELPHI}/12.3/bin/dcc64.exe', []),
+    ('w32c', f'{DELPHI}/12.3/bin/dcc32.exe', ['-DPS_USECLASSICINVOKE']),
+    ('w64c', f'{DELPHI}/12.3/bin/dcc64.exe', ['-DPS_USECLASSICINVOKE']),
+    ('w32a', f'{DELPHI}/12.3/bin/dcc32.exe', []),
+    ('w64a', f'{DELPHI}/12.3/bin/dcc64.exe', []),
 ]
 base_a = ansi_copy(base, 'tree_base_ansi')
 cur_a = ansi_copy(cur, 'tree_cur_ansi')
@@ -81,5 +83,5 @@ for cfg, dcc, d in CONFIGS:
                         print('      cur :', y[:110])
                         break
                 else:
-                    print('      Zeilen:', len(la), len(lb), (la or lb)[-1:][:1])
+                    print('      lines:', len(la), len(lb), (la or lb)[-1:][:1])
 print('Auffaellig:', bad, 'von', len(CONFIGS) * len(TESTS))

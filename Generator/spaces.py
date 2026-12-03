@@ -7,15 +7,17 @@ predef/<space>.txt), its CompilerVersion and the folders its units' sources are 
 import glob
 import os
 
-DELPHI = 'C:/Delphi'
-FPC_SRC = 'C:/FPC/3.2.2/src/fpc-3.2.2'
+# where the compilers are; each can be moved with an environment variable
+DELPHI = os.environ.get('PS_DELPHI', 'C:/Delphi')  # <DELPHI>/<version>/bin, lib, source
+FPC = os.environ.get('PS_FPC', 'C:/FPC/3.2.2')  # Free Pascal for Windows: bin/i386-Win32, units, src
+FPC_SRC = FPC + '/src/fpc-3.2.2'
 # Free Pascal's VCL: the LCL of Lazarus 4.8 (its units built for each FPC space: lazbuild-free, see README)
-LAZARUS = 'C:/Lazarus/4.8/src/lazarus'
-FPC_BIN = 'C:/FPC/3.2.2/bin/i386-Win32/fpc.exe'
+LAZARUS = os.environ.get('PS_LAZARUS', 'C:/Lazarus/4.8/src/lazarus')
+FPC_BIN = FPC + '/bin/i386-Win32/fpc.exe'
 # SynEdit, a library of its own per line: the classic one for Delphi 7 and 2009, the maintained fork (VSoft) from 10,
-# Lazarus' for Free Pascal; the two Delphi lines as committed (git archive of the user's trees, the commit in the name)
-SYNEDIT_CLASSIC = 'C:/SynEdit/classic-7794c59'
-SYNEDIT_VSOFT = 'C:/SynEdit/vsoft-3f64367'
+# Lazarus' for Free Pascal; the two Delphi lines as committed (a git archive of each tree, the commit in the name)
+SYNEDIT_CLASSIC = os.environ.get('PS_SYNEDIT_CLASSIC', 'C:/SynEdit/classic-7794c59')
+SYNEDIT_VSOFT = os.environ.get('PS_SYNEDIT_VSOFT', 'C:/SynEdit/vsoft-3f64367')
 
 
 def synedit_dirs(sp):

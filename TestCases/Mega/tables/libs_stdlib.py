@@ -1,5 +1,5 @@
 """uPSStdLib: the uses resolver. The host hands the script's uses to StdLibRegisterUses and nothing else, as the unit's
-header shows, and registers the run time with StdLibRegisterRuntime. Docs/ImportAnalyse.md 6.5 found that this fails
+header shows, and registers the run time with StdLibRegisterRuntime. The import analysis before the generator found that this fails
 for Classes, as StdLibRegisterUses does not call SIRegister_Std: those tests hold what a host would expect."""
 from libsig import finish
 from megagen import E

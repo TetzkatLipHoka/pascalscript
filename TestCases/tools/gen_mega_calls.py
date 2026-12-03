@@ -719,7 +719,7 @@ def collect(d):
             path = os.path.join(d, tag, fn)
             if not os.path.exists(path):
                 if fn == 'out.txt':
-                    print('kein Lauf:', tag)
+                    print('no run:', tag)
                 continue
             for line in open(path, encoding='latin1', errors='replace'):
                 m = re.match(r'(FAIL|LEAK|XFAIL): calls\.(\S+)\s*(.*)', line)
@@ -751,7 +751,7 @@ def collect(d):
         out.append(f'{name}\t{",".join(sorted(fails))}\t{",".join(sorted(skips))}\t{",".join(sorted(quiet))}')
     with open(KNOWN_FILE, 'w', encoding='ascii', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
-    print(len(out), 'Tests mit Befund')
+    print(len(out), 'tests with a finding')
 
 
 def write_known(hand):
@@ -1601,12 +1601,12 @@ def main():
     write_host_units()
     hand = [n for n in MEASURED if n not in EMITTED]
     write_known(hand)
-    print('Tests', total, 'Hosts', Out.n, 'mit Befund', len(MEASURED))
+    print('tests', total, 'hosts', Out.n, 'with a finding', len(MEASURED))
     if SEEN_UNEXPLAINED:
         rows = {}
         for name, tag in SEEN_UNEXPLAINED:
             rows.setdefault(name, []).append(tag)
-        print(len(rows), 'Befunde ohne Grund, zum Beispiel:')
+        print(len(rows), 'findings without a reason, for example:')
         for name in list(rows)[:60]:
             print('  ', name, ','.join(rows[name]))
 

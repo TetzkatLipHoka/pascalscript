@@ -272,13 +272,13 @@ def build_in(e, sp, d):
     elif sp.plat == 'lx64':
         wd = '/mnt/' + d[0].lower() + d[2:].replace('\\', '/')
         root = '/mnt/' + ROOT[0].lower() + ROOT[2:].replace('\\', '/')
-        lcl = ''.join(" -Fu'%s'" % x for x in lcl_dirs('lx64', '$HOME/lazarus')) if lib.unit in VCL else ''
+        lcl = ''.join(' -Fu"%s"' % x for x in lcl_dirs('lx64', '$HOME/lazarus')) if lib.unit in VCL else ''
         if lib.unit == 'SynEdit':
-            lcl += ''.join(" -Fu'%s'" % x for x in spaces.synedit_units('lx64', '$HOME/lazarus'))
+            lcl += ''.join(' -Fu"%s"' % x for x in spaces.synedit_units('lx64', '$HOME/lazarus'))
         # the LCL's before the packages': Free Vision (units/*/fv) has a Dialogs of its own; -FD: fpcres for
         # the LCL's resources
         rc, t = run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -Mdelphi -dPS_NATIVESTRINGS -Fu'%s' "
-                     "-Fi'%s' -FU.%s -Fu'$HOME/fpc/lib/fpc/3.2.2/units/x86_64-linux/*' -FD$HOME/fpc/bin ck.dpr && ./ck"
+                     "-Fi'%s' -FU.%s -Fu\"$HOME/fpc/lib/fpc/3.2.2/units/x86_64-linux/*\" -FD$HOME/fpc/bin ck.dpr && ./ck"
                      % (wd, root, root, lcl)], d)
         ok = any(x.strip() == 'OK' for x in t.splitlines())
         return ok, n, t if not ok else ''

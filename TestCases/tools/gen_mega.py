@@ -28,6 +28,8 @@ import os
 import re
 import subprocess
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -141,13 +143,13 @@ def oracle(tests, bits, units=None, k=0):
     os.makedirs(d, exist_ok=True)
     live = list(tests)
     refused = {}
-    lib = f'C:/Delphi/{ver}/lib/win{bits}/release'
+    lib = f'{DELPHI}/{ver}/lib/win{bits}/release'
     for _ in range(200):
         if not live:
             return {}, refused
         src, where = native_source(live, units)
         open(os.path.join(d, 'MegaOracle.dpr'), 'w', encoding='latin1', errors='replace', newline='\r\n').write(src)
-        r = subprocess.run([f'C:/Delphi/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-U{MEGA};{lib}', f'-I{lib}', f'-R{lib}',
+        r = subprocess.run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-U{MEGA};{lib}', f'-I{lib}', f'-R{lib}',
                             f'-E{d}', f'-N{d}', 'MegaOracle.dpr'], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            stdin=subprocess.DEVNULL)
         o = r.stdout.decode('latin1', 'replace')
@@ -312,8 +314,8 @@ def write_calls_unit(calls):
 def build_suite(bits):
     d = os.path.join(WORK, f'suite{bits}')
     os.makedirs(d, exist_ok=True)
-    lib = f'C:/Delphi/{ver}/lib/win{bits}/release'
-    r = subprocess.run([f'C:/Delphi/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{ROOT};{lib};{MEGA}', f'-U{ROOT};{lib};{MEGA}', f'-R{lib}',
+    lib = f'{DELPHI}/{ver}/lib/win{bits}/release'
+    r = subprocess.run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{ROOT};{lib};{MEGA}', f'-U{ROOT};{lib};{MEGA}', f'-R{lib}',
                         f'-E{d}', f'-N{d}', '-DPS_NATIVESTRINGS', 'MegaSuite.dpr'], cwd=MEGA, stdout=subprocess.PIPE,
                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     if r.returncode:
@@ -343,7 +345,7 @@ def engine_observations(bits):
         runs = re.findall(r'(?m)^RUN (\d+) (.*?)(?: ~known)?\s*$', o)
         if not runs:
             sys.exit(f'MegaSuite ran no test (exit {p.returncode}):\n{o[-800:]}')
-        print(f'  Absturz bei {runs[-1][1]} (Win{bits})', flush=True)
+        print(f'  crash at {runs[-1][1]} (Win{bits})', flush=True)
         crashed[runs[-1][1]] = '#CRASH'
         start = int(runs[-1][0]) + 1
     res = {}
@@ -375,7 +377,7 @@ def main():
             idx += 1
         alltests[n] = mod.TESTS
     nat = [(t.index, t) for ts in alltests.values() for t in ts if t.kind in ('N', 'A')]
-    print(f'{idx} Tests, davon {len(nat)} gegen Delphi', flush=True)
+    print(f'{idx} tests, {len(nat)} of them against Delphi', flush=True)
     # one oracle per set of units the tables name: the VCL's units in all of them would change what a name means
     groups = {}
     for n, ts in alltests.items():
@@ -389,7 +391,7 @@ def main():
             r, f = oracle(g, bits, u, k)
             res[bits].update(r)
             ref[bits].update(f)
-        print(f'Orakel Win{bits}: {len(res[bits])} gemessen, {len(ref[bits])} von Delphi abgelehnt', flush=True)
+        print(f'oracle Win{bits}: {len(res[bits])} measured, {len(ref[bits])} refused by Delphi', flush=True)
     problems = []
     for ts in alltests.values():
         for t in ts:
@@ -399,7 +401,7 @@ def main():
                 t.refused = r32 or r64
                 if t.refused:
                     if t.kind == 'N':
-                        problems.append(f'{t.name}: Delphi lehnt ab: {t.refused}')
+                        problems.append(f'{t.name}: Delphi refuses: {t.refused}')
                     t.want32 = t.want64 = '?'
                     t.pinned = True
                 else:
@@ -433,19 +435,19 @@ def main():
                 if t.refused:
                     t.want32, t.want64 = o32 or '?', o64 or '?'
                     if not (o32 or '').startswith('#C:'):
-                        conf.append(('Script nimmt an, Delphi lehnt ab', sec, t, t.refused))
+                        conf.append(('Script accepts, Delphi refuses', sec, t, t.refused))
                 else:
                     if (o32 or '').startswith('#C:'):
-                        conf.append(('Delphi nimmt an, Script lehnt ab', sec, t, o32))
+                        conf.append(('Delphi accepts, Script refuses', sec, t, o32))
                         t.want32, t.want64 = o32, o64 or o32
                     elif o32 != t.want32 or o64 != t.want64:
-                        conf.append(('Wert weicht ab', sec, t, f'Script {o32} / {o64}, Delphi {t.want32} / {t.want64}'))
+                        conf.append(('Value differs', sec, t, f'Script {o32} / {o64}, Delphi {t.want32} / {t.want64}'))
             elif t.pinned:
                 t.want32, t.want64 = o32 or '?', o64 or '?'
         write_table(n, mods[n], ts)
     write_all()
     path = os.path.join(MEGA, 'conformance.md')
-    head = '# Script gegen Delphi\n\nGeneriert von `TestCases/tools/gen_mega.py`: Ausdrücke, die Script und Delphi verschieden behandeln.\nAlles hier ist gemessen, nicht jede Abweichung ist ein Fehler.\n'
+    head = '# Script against Delphi\n\nGenerated by `TestCases/tools/gen_mega.py`: expressions that the script and Delphi treat differently.\nEverything here is measured; not every difference is a bug.\n'
     old = {}
     if os.path.exists(path):
         for m in re.finditer(r'(?ms)^## (\S+)\n(.*?)(?=^## |\Z)', open(path, encoding='utf-8').read()):
@@ -469,7 +471,7 @@ def main():
             f.write(f'\n## {sec}\n{old[sec].rstrip()}\n')
     for p in problems:
         print('PROBLEM', p)
-    print(f'fertig: {idx} Tests, {len(problems)} Probleme, {len(conf)} Abweichungen in conformance.md', flush=True)
+    print(f'done: {idx} tests, {len(problems)} problems, {len(conf)} differences in conformance.md', flush=True)
 
 
 main()

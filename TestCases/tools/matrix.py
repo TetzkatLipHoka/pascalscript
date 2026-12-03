@@ -112,11 +112,11 @@ def delphi(ver, dc, defs=()):
         o = os.path.join(out, f'{ver}_{dc}_{"c" if defs else "r"}_{prog}')
         os.makedirs(o, exist_ok=True)
         extra = ['-DPS_NATIVESTRINGS'] if prog in NATIVE else []
-        lib = f'C:/Delphi/{ver}/lib/{"win32" if dc == "dcc32" else "win64"}/release'  # not every dcc32.cfg names it
+        lib = f'{spaces.DELPHI}/{ver}/lib/{"win32" if dc == "dcc32" else "win64"}/release'  # not every dcc32.cfg names it
         if prog == MEGA:   # SynEdit's generated import, the line of this compiler (sec_hostsyn)
             lib = ';'.join([lib] + spaces.synedit_dirs(spaces.BY_NAME[f'd{ver}-{"w32" if dc == "dcc32" else "w64"}']))
             extra.append('-DMEGA_SYNEDIT')
-        rc, t = run([f'C:/Delphi/{ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}'] + extra + list(defs) +
+        rc, t = run([f'{spaces.DELPHI}/{ver}/bin/{dc}.exe', '-B', '-Q', NS, f'-I{wd};{lib}', f'-U{wd};{lib}', f'-R{lib}', f'-E{o}', f'-N{o}'] + extra + list(defs) +
                     [prog + '.dpr'], cwd=os.path.join(wd, d))
         report(tag, prog, os.path.join(o, prog + '.exe'), args, t)
 
@@ -135,12 +135,12 @@ def classic_compiler(ver):
         if prog in OLD_SKIP:
             continue
         shutil.copy(os.path.join(wd, d, prog + '.dpr'), d0)
-        lib = f'C:/Delphi/{ver}/lib'
+        lib = f'{spaces.DELPHI}/{ver}/lib'
         extra = ['-DPS_NATIVESTRINGS'] if (prog in NATIVE and ver != '7') else []
         if prog == MEGA:   # SynEdit's generated import, the classic line (sec_hostsyn)
             lib = ';'.join([lib] + spaces.synedit_dirs(spaces.BY_NAME[f'd{ver}-w32']))
             extra.append('-DMEGA_SYNEDIT')
-        rc, t = run([f'C:/Delphi/{ver}/bin/dcc32.exe', '-B', '-U' + lib, '-I' + lib] + extra + [prog + '.dpr'], cwd=d0)
+        rc, t = run([f'{spaces.DELPHI}/{ver}/bin/dcc32.exe', '-B', '-U' + lib, '-I' + lib] + extra + [prog + '.dpr'], cwd=d0)
         report(tag, prog, os.path.join(d0, prog + '.exe') if rc == 0 else '', args, t, cwd=d0)
 
 
@@ -156,7 +156,7 @@ def fpc(name, drv):
         plat = 'w64' if '-Twin64' in drv else 'w32'
         # and SynEdit's generated import on Lazarus' SynEdit (sec_hostsynl)
         lcl = ['-Fu' + x for x in spaces.lcl_dirs(plat) + spaces.synedit_units(plat)] + ['-dMEGA_SYNEDIT'] if prog == MEGA else []
-        rc, t = run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv + lcl +
+        rc, t = run([spaces.FPC_BIN, '-Mdelphi', f'-Fu{wd}', f'-Fi{wd}', f'-FE{o}', f'-FU{o}'] + drv + lcl +
                     ['-dPS_NATIVESTRINGS'] * (prog in NATIVE) + [prog + '.dpr'], cwd=os.path.join(wd, d))
         report(name, prog, os.path.join(o, prog + '.exe') if rc == 0 else '', args, t)
 

@@ -5,6 +5,8 @@ import re
 import shutil
 import subprocess
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 
 src, work = sys.argv[1:3]
 extra = ['-Twin64', '-Px86_64'] if 'win64' in sys.argv[3:] else []
@@ -21,7 +23,7 @@ UNITS = ['uPSUtils', 'uPSCompiler', 'uPSRuntime', 'uPSPreProcessor', 'uPSDebugge
          'uPSC_dll', 'uPSR_dll', 'uPSStdLib']
 total = 0
 for u in UNITS:
-    r = subprocess.run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', '-Se50', '-FU' + o] + extra + defs + [u + '.pas'],
+    r = subprocess.run([FPC_BIN, '-Mdelphi', '-Se50', '-FU' + o] + extra + defs + [u + '.pas'],
                        cwd=work, capture_output=True, stdin=subprocess.DEVNULL, timeout=200)
     lines = r.stdout.decode('latin1', 'replace').splitlines()
     errs = [re.sub(r'^.*[\\/]', '', x) for x in lines if re.search(r'Error:|Fatal:', x)
@@ -30,4 +32,4 @@ for u in UNITS:
     for x in errs[:40]:
         print('    ' + x[:140])
     total += len(errs)
-print('Fehler gesamt:', total)
+print('errors in all:', total)

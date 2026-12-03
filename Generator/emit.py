@@ -3100,9 +3100,9 @@ def build_accept():
     if os.path.isfile(ACCEPT) and os.path.getmtime(ACCEPT) > max(os.path.getmtime(x) for x in srcs):
         return
     import tempfile
-    lib = 'C:/Delphi/13.2/lib/win32/release'
+    lib = spaces.DELPHI + '/13.2/lib/win32/release'
     d = tempfile.mkdtemp(prefix='psaccept_')
-    subprocess.run(['C:/Delphi/13.2/bin/dcc32.exe', '-B', '-Q', '-DPS_NATIVESTRINGS',
+    subprocess.run([spaces.DELPHI + '/13.2/bin/dcc32.exe', '-B', '-Q', '-DPS_NATIVESTRINGS',
                     '-NSSystem.Win;Winapi;System;Vcl;Data', '-I%s;%s' % (ROOT, lib), '-U%s;%s' % (ROOT, lib),
                     '-R' + lib, '-E' + os.path.dirname(ACCEPT), '-N' + d, 'psaccept.dpr'],
                    cwd=os.path.dirname(ACCEPT), check=True, capture_output=True)

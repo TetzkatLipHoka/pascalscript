@@ -1,7 +1,7 @@
 """Line coverage of the library over all test programs, merged, with what is still uncovered per routine.
 
 usage: python TestCases/tools/coverage.py <workdir> <out> [filter] [--config rtti|classic] [--bits 32|64] [--ver 12.3]
-filter: only programs whose name contains it. Needs DelphiCodeCoverage (<DelphiCodeCoverage>) and Delphi 12.3 by default.
+filter: only programs whose name contains it. Needs DelphiCodeCoverage (its folder in PS_COVERAGE) and Delphi 12.3 by default.
 Writes <out>/summary.txt and <out>/uncovered.txt. NexusChecks runs each check in a child process,
 which the tool cannot follow, so it is measured check by check through -run.
 """
@@ -11,6 +11,8 @@ import re
 import subprocess
 import vclatoms
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 import xml.etree.ElementTree as ET
 
 args = sys.argv[1:]
@@ -32,9 +34,9 @@ wd, out = (os.path.abspath(a) for a in args[:2])
 flt = args[2] if len(args) > 2 else ''
 os.makedirs(out, exist_ok=True)
 
-TOOL = f'<DelphiCodeCoverage>/1.0.15/Win{bits}/CodeCoverage.exe'
-DCC = f'C:/Delphi/{ver}/bin/dcc{bits}.exe'
-LIB = f'C:/Delphi/{ver}/lib/win{bits}/release'
+TOOL = os.environ.get('PS_COVERAGE', 'DelphiCodeCoverage') + f'/Win{bits}/CodeCoverage.exe'
+DCC = f'{DELPHI}/{ver}/bin/dcc{bits}.exe'
+LIB = f'{DELPHI}/{ver}/lib/win{bits}/release'
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
 PROGS = [('TestCases/Mega', 'MegaSuite', ['-strict']),
          ('TestCases', 'PascalScriptTestSuite', ['-strict']),
@@ -125,7 +127,7 @@ for d, prog, a in PROGS:
             for r in ex.map(lambda i: run_cov(o, prog, ['-run', str(i), '-strict'], str(i)), range(n)):
                 merge(part, r)
     per_prog[prog] = sum(1 for f in part.values() for h in f.values() if h)
-    print(f'{prog:26} {per_prog[prog]} Zeilen', flush=True)
+    print(f'{prog:26} {per_prog[prog]} lines', flush=True)
     merge(total, part)
 
 ROUTINE = re.compile(r'^(class\s+)?(function|procedure|constructor|destructor)\s+([\w.]+)', re.I)

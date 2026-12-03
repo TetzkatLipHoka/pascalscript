@@ -238,6 +238,6 @@ MegaSuite writes its bytecode as a corpus: `MegaSuite -bcdump <dir>`, then `IFPS
 ## uPSDisassembly
 
 `uPSDisassembly.IFPS3DataToText` stays as it is and does not call this disassembler. It shows what `TPSExec.LoadData`
-made of a file (the runtime's sizes, names and its view of each instruction); tests, HostApp and hosts depend on its
+made of a file (the runtime's sizes, names and its view of each instruction); tests, debuggers and hosts depend on its
 text; and an engine unit using this toolkit would turn the dependency around. The toolkit's text is the file's
 exact form instead, to be edited and assembled again.

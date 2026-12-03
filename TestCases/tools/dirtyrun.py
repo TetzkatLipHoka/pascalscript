@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import vclatoms
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 
 args = sys.argv[1:]
 
@@ -27,7 +29,7 @@ bits = opt('--bits', '32')
 wd, out = (os.path.abspath(a) for a in args[:2])
 flt = args[2] if len(args) > 2 else ''
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
-LIB = f'C:/Delphi/{ver}/lib/win{bits}/release'
+LIB = f'{DELPHI}/{ver}/lib/win{bits}/release'
 PROGS = [('TestCases', 'PascalScriptTestSuite', ['-strict']), ('TestCases/NexusDB', 'NexusChecks', ['-strict']),
          ('TestCases/Probe', 'ProbeIntOps', []), ('TestCases/Probe', 'ProbeBooleans', []),
          ('TestCases/Probe', 'ProbeNexusCore', []), ('TestCases/Probe', 'ProbeNexusNonCore', []),
@@ -66,7 +68,7 @@ for d, prog, a in PROGS:
     new = re.sub(r'(?mi)^program\s+\w+', f'program {prog}_dirty', new, count=1)
     open(copy, 'wb').write(new.encode('latin1'))
     try:
-        rc, t = run([f'C:/Delphi/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{wd};{LIB};{wd}/TestCases/Mega', f'-U{wd};{LIB};{wd}/TestCases/Mega;{wd}/{d}',
+        rc, t = run([f'{DELPHI}/{ver}/bin/dcc{bits}.exe', '-B', '-Q', NS, f'-I{wd};{LIB};{wd}/TestCases/Mega', f'-U{wd};{LIB};{wd}/TestCases/Mega;{wd}/{d}',
                      f'-R{LIB}', f'-E{o}', f'-N{o}', '-DPS_NATIVESTRINGS', prog + '_dirty.dpr'], os.path.join(wd, d))
     finally:
         os.remove(copy)
@@ -84,4 +86,4 @@ for d, prog, a in PROGS:
     for x in [x for x in f1 if x not in f0][:15]:
         print('    ' + x[:170], flush=True)
     if rc1 < 0 or rc1 > 255:
-        print('    letzte Zeilen: ' + ' | '.join(t1.splitlines()[-4:])[:300], flush=True)
+        print('    last lines: ' + ' | '.join(t1.splitlines()[-4:])[:300], flush=True)

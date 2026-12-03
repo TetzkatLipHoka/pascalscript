@@ -282,8 +282,8 @@ def compile_(sp, d, src):
         out = (p.stdout + p.stderr).decode('latin-1')
     elif sp.plat == 'lx64':
         wd = '/mnt/' + d[0].lower() + d[2:].replace('\\', '/')
-        p = subprocess.run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -Se200 -n -Fu'$HOME/fpc/lib/fpc/"
-                            "3.2.2/units/x86_64-linux/*' probe.dpr" % wd], cwd=d, capture_output=True, timeout=600)
+        p = subprocess.run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -Se200 -n -Fu\"$HOME/fpc/lib/fpc/"
+                            "3.2.2/units/x86_64-linux/*\" probe.dpr" % wd], cwd=d, capture_output=True, timeout=600)
         out = (p.stdout + p.stderr).decode('latin-1')
     else:
         extra = ['-Twin64', '-Px86_64'] if sp.plat == 'w64' else []

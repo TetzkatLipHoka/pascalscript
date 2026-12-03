@@ -36,7 +36,7 @@ for n in names:
     rel = n[len('Source/'):]
     ours = os.path.join(wd, rel)
     if not os.path.exists(ours):
-        print(f'{rel:30} neu, nur im PR')
+        print(f'{rel:30} new, only in the PR')
         continue
     d = os.path.join(out, '_x')
     os.makedirs(d, exist_ok=True)
@@ -72,6 +72,6 @@ for n in names:
         print(f"{rel:24} echt={stats['real']:3} nimm-PR={stats['theirs']:3} nimm-unser={stats['ours']:3} gleich={stats['same']:3}")
 print('GESAMT', tot)
 big = sorted(real_sizes, key=lambda x: -(x[1] + x[3]))[:12]
-print('groesste echte Bloecke (Datei, ours, base, theirs):', big)
+print('largest real blocks (file, ours, base, theirs):', big)
 small = sum(1 for x in real_sizes if x[1] + x[3] <= 12)
-print('echte Bloecke mit <=12 Zeilen ours+theirs:', small, 'von', len(real_sizes))
+print('real blocks of <=12 lines ours+theirs:', small, 'of', len(real_sizes))

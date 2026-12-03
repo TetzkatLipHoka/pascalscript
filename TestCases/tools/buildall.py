@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import vclatoms
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI, FPC_BIN  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 
 src, work = sys.argv[1:3]
 flt = sys.argv[3] if len(sys.argv) > 3 else ''
@@ -55,7 +57,7 @@ def report(tag, rc, out):
 
 
 for v, comps in DELPHI:
-    root = f'C:/Delphi/{v}'
+    root = f'{DELPHI}/{v}'
     for dc in comps:
         tag = f'{v}/{dc}'
         if flt and flt not in tag:
@@ -74,5 +76,5 @@ for name, drv in (('fpc-w32', []), ('fpc-w64', ['-Twin64', '-Px86_64'])):
         continue
     o = os.path.join(work, 'o_' + name)
     os.makedirs(o, exist_ok=True)
-    rc, out = run(['C:/FPC/3.2.2/bin/i386-Win32/fpc.exe', '-Mdelphi', '-FU' + o] + drv + ['PlatCore.pas'])
+    rc, out = run([FPC_BIN, '-Mdelphi', '-FU' + o] + drv + ['PlatCore.pas'])
     report(name, rc, out)

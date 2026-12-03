@@ -1579,7 +1579,7 @@ def build_db():
             else:
                 r = db_stmts(prop, typ, access, types, known_classes)
                 if r is None:
-                    print('  ohne Test:', key, typ)
+                    print('  without a test:', key, typ)
                     continue
                 st, x = r
             if typ.upper().endswith('EVENT'):

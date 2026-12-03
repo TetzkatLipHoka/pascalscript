@@ -49,8 +49,8 @@ begin
   Result := TbtString(UpperCase(string(s)));
 end;
 
-// Stack-Spill-Faelle (Params ab Position 4 liegen bei cdRegister auf dem Stack;
-// Int64/Double erzwingen den Stack-Pfad sogar in fruehen Positionen)
+// stack spill cases (under cdRegister parameters from position 4 on are on the stack;
+// Int64 and Double take the stack even in early positions)
 function Sum8(a, b, c, d, e, f, g, h: Integer): Integer;
 begin
   Result := a + 10*b + 100*c + 1000*d + 10000*e + 100000*f + 1000000*g + 10000000*h;

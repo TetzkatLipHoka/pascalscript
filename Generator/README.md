@@ -6,8 +6,18 @@ supported compiler declares. This folder holds that model and the tools around i
 ## Spaces
 
 A space is one compiler on one platform (`spaces.py`): Delphi 7 and 2009 on Win32, Delphi 10 to 13.2 on Win32
-and Win64, FPC 3.2.2 on Win32, Win64 and Linux x86_64. Sources: `C:\Delphi\<version>\source`, FPC's under
-`C:\FPC\3.2.2\src\fpc-3.2.2` (the source archive, not part of an FPC install).
+and Win64, FPC 3.2.2 on Win32, Win64 and Linux x86_64. Sources: `<PS_DELPHI>\<version>\source`, FPC's under
+`<PS_FPC>\src\fpc-3.2.2` (the source archive, not part of an FPC install).
+
+Where the compilers are is set in `spaces.py`, each by an environment variable: `PS_DELPHI` (default
+`C:/Delphi`, one folder per version: `7`, `2009`, `10` ... `13.2`), `PS_FPC` (default `C:/FPC/3.2.2`),
+`PS_LAZARUS`, `PS_SYNEDIT_CLASSIC`, `PS_SYNEDIT_VSOFT`; in WSL Free Pascal and Lazarus are expected in
+`$HOME/fpc` and `$HOME/lazarus`. The tools in `TestCases/tools` take the same variables.
+
+The snapshots (`api/`) are not part of the repository: they are the interfaces of the compilers' own units,
+and Embarcadero's license does not allow passing those on. `predef.py` and `snapshot.py` write them from the
+compilers installed; with them `merge.py` and `emit.py` make `api/merged`, `emitted/` and the import units
+again. `emitted/`, the model as text, is published; the tests read it, not the snapshots.
 
 ## Steps
 
@@ -192,7 +202,7 @@ units before FPC's packages: Free Vision has a Dialogs of its own.
 
 SynEdit is a library of its own (`uPSC_SynEdit`, `uPSR_SynEdit`, `SIRegister_SynEdit`, `RIRegister_SynEdit`), from the
 line each compiler has (`spaces.synedit_dirs`): the classic one for Delphi 7 and 2009, the maintained fork (VSoft) from
-10 on, both as `git archive` of a commit of the user's trees (`C:/SynEdit/classic-7794c59`, `C:/SynEdit/vsoft-3f64367`),
+10 on, both as `git archive` of a commit (`C:/SynEdit/classic-7794c59`, `C:/SynEdit/vsoft-3f64367` by default),
 and Lazarus' `components/synedit` for Free Pascal, built with LazEdit like the LCL (`make -C components/lazedit`,
 `make -C components/synedit LCL_PLATFORM=win32`, in WSL with `nogui` and `gtk2`; `spaces.synedit_units`). Its units are
 the core the three lines share (SynEdit, SynEditTypes, SynEditKeyCmds, SynEditMiscClasses, SynEditHighlighter,

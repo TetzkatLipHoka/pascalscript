@@ -106,49 +106,49 @@ const
     '  r, r2: TPRec;'#13#10 +
     '  i: Integer;'#13#10 +
     'begin'#13#10 +
-    // 1) Aliasing: zwei Variablen desselben P-Char-Typs
+    // 1) aliasing: two variables of the same P-Char type
     '  p1 := ''aaa'';'#13#10 +
     '  p2 := ''bbb'';'#13#10 +
     '  Check((p1 = ''aaa'') and (p2 = ''bbb''), ''PWideChar aliasing survives'');'#13#10 +
     '  a1 := ''xxx'';'#13#10 +
     '  a2 := ''yyy'';'#13#10 +
     '  Check((a1 = ''xxx'') and (a2 = ''yyy''), ''PAnsiChar aliasing survives'');'#13#10 +
-    // 2) Selbstzuweisung und Kreuz-Zuweisung
+    // 2) self-assignment and cross-assignment
     '  p1 := p1;'#13#10 +
     '  Check(p1 = ''aaa'', ''self assignment'');'#13#10 +
     '  p1 := p2;'#13#10 +
     '  p2 := ''ccc'';'#13#10 +
     '  Check((p1 = ''bbb'') and (p2 = ''ccc''), ''cross assignment independent'');'#13#10 +
-    // 3) Externe Resultate werden kopiert (Host-Puffer wird danach zerstoert)
+    // 3) external results are copied (the host buffer is destroyed afterwards)
     '  PrimeBufs;'#13#10 +
     '  p1 := GetPW;'#13#10 +
     '  a1 := GetPA;'#13#10 +
     '  TrashBufs;'#13#10 +
     '  Check(p1 = ''host'', ''extern PWideChar result owned copy'');'#13#10 +
     '  Check(a1 = ''host'', ''extern PAnsiChar result owned copy'');'#13#10 +
-    // 4) var-Param: Host schreibt fremden Pointer -> Re-Owning kopiert
+    // 4) var parameter: the host writes a foreign pointer -> re-owning copies it
     '  PrimeBufs;'#13#10 +
     '  SetPW(p2);'#13#10 +
     '  SetPA(a2);'#13#10 +
     '  TrashBufs;'#13#10 +
     '  Check(p2 = ''host'', ''var-param PWideChar re-owned'');'#13#10 +
     '  Check(a2 = ''host'', ''var-param PAnsiChar re-owned'');'#13#10 +
-    // 5) Record-Felder via var-Param
+    // 5) record fields via a var parameter
     '  PrimeBufs;'#13#10 +
     '  FillPRec(r);'#13#10 +
     '  TrashBufs;'#13#10 +
     '  ans := r.A;'#13#10 +
     '  ws2 := r.W;'#13#10 +
     '  Check((ans = ''host'') and (ws2 = ''host''), ''record P-Char fields re-owned'');'#13#10 +
-    // 6) Record-Kopie teilt sicher (managed copy)
+    // 6) a record copy shares safely (managed copy)
     '  r2 := r;'#13#10 +
     '  r.A := ''neu'';'#13#10 +
     '  ans := r2.A;'#13#10 +
     '  Check(ans = ''host'', ''record copy keeps own P-Char'');'#13#10 +
-    // 7) Concat/Vergleich auf P-Char-Slots
+    // 7) concatenation and comparison on P-Char slots
     '  s := p2 + ''!'';'#13#10 +
     '  Check(s = ''host!'', ''PWideChar concat'');'#13#10 +
-    // 8) Stress: viele Zuweisungen (Leaks/AVs)
+    // 8) stress: many assignments (leaks, AVs)
     '  for i := 1 to 20000 do'#13#10 +
     '  begin'#13#10 +
     '    p1 := ''stress'';'#13#10 +
@@ -224,14 +224,14 @@ begin
     Exec.Free;
   end;
   if Quiet then
-    ExitCode := OldExit; // Checks im Warmup nicht doppelt werten
+    ExitCode := OldExit; // checks of the warm-up do not count twice
   Result := True;
 end;
 
 var
   Before, After: NativeUInt;
 begin
-  // Warmup (fuellt RTL/PS-Caches), dann Leak-Messung ueber einen vollen Zyklus
+  // warm-up (fills the caches of the RTL and PS), then the leak measurement over a full cycle
   if not RunOnce(False) then
   begin
     if ExitCode = 0 then ExitCode := 2;

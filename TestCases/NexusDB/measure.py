@@ -3,7 +3,7 @@
 usage: measure.py <fork-repo> <work-dir> [<merged-ref>]
 
 Extracts upstream/master and refs/pr/333 from <fork-repo> and <merged-ref> (the absorbed series,
-default claude/nexusdb-noncore-786374) from this repo with git archive into <work-dir>, builds
+default the commit that added ProbeNexusNonCore) from this repo with git archive into <work-dir>, builds
 (-B, D12.3) with DCUs and exes under <work-dir>, runs NexusChecks -strict and writes
 <work-dir>/<tree>-<platform>-<config>.txt and <work-dir>/matrix.md.  Prints the area table.
 """
@@ -11,18 +11,24 @@ import os
 import re
 import subprocess
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Generator'))
+from spaces import DELPHI  # noqa: E402  where the compilers are (PS_DELPHI, PS_FPC)
 
 sys.stdout.reconfigure(errors='replace')
 fork, work = sys.argv[1:3]
-MERGED = sys.argv[3] if len(sys.argv) > 3 else 'claude/nexusdb-noncore-786374'
 here = os.path.dirname(os.path.abspath(__file__))
 workdir_tree = os.path.dirname(os.path.dirname(here))
+# the combined tree: found by its commit's subject, so that it holds in any copy of the history
+MERGED = sys.argv[3] if len(sys.argv) > 3 else subprocess.run(
+    ['git', '-C', workdir_tree, 'log', '-1', '--format=%H', '--fixed-strings',
+     '--grep=TestCases/Probe: ProbeNexusNonCore for the rest of the series'],
+    capture_output=True, text=True, check=True).stdout.strip()
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data'
 TREES = [('upstream', fork, 'upstream/master', 'Source', []),
          ('pr333', fork, 'refs/pr/333', 'Source', []),
          ('workdir', None, None, '', ['-DPS_NATIVESTRINGS']),
          ('merged', workdir_tree, MERGED, '', ['-DPS_NATIVESTRINGS'])]
-PLATS = [('32', 'C:/Delphi/12.3/bin/dcc32.exe'), ('64', 'C:/Delphi/12.3/bin/dcc64.exe')]
+PLATS = [('32', DELPHI + '/12.3/bin/dcc32.exe'), ('64', DELPHI + '/12.3/bin/dcc64.exe')]
 CONFIGS = [('default', []), ('classic', ['-DPS_USECLASSICINVOKE', '-DPS_USESSUPPORT'])]
 AREAS = [('C', 'Compiler'), ('U', 'uPSUtils'), ('R', 'Runtime'), ('K', 'Call layer'), ('D', 'Debugger'),
          ('L', 'DLL'), ('B', 'DB'), ('P', 'Preprocessor'), ('H', 'Classes/DateUtils'), ('V', 'VCL'),
