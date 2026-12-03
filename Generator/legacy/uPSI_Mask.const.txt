@@ -1,0 +1,19 @@
+# the constants uPSI_Mask.pas registered at 1ecc8dc
+DefaultBlank
+MaskFieldSeparator
+MaskNoSave
+mDirLiteral
+mDirLowerCase
+mDirReverse
+mDirUpperCase
+mMskAlpha
+mMskAlphaNum
+mMskAlphaNumOpt
+mMskAlphaOpt
+mMskAscii
+mMskAsciiOpt
+mMskDateSeparator
+mMskNumeric
+mMskNumericOpt
+mMskNumSymOpt
+mMskTimeSeparator

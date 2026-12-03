@@ -1,0 +1,45 @@
+# class, M|P, name, declaration (a property: type|access) of what uPSI_IniFiles.pas registered at 1ecc8dc
+TIniFile	K	TCustomIniFile	
+TIniFile	M	Create	Constructor Create( const FileName : string)
+TMemIniFile	K	TCustomIniFile	
+TMemIniFile	M	Create	Constructor Create( const FileName : string)
+TMemIniFile	M	Clear	Procedure Clear
+TMemIniFile	M	GetStrings	Procedure GetStrings( List : TStrings)
+TMemIniFile	M	Rename	Procedure Rename( const FileName : string; Reload : Boolean)
+TMemIniFile	M	SetStrings	Procedure SetStrings( List : TStrings)
+TMemIniFile	P	CaseSensitive	Boolean|iptrw
+THashedStringList	K	TStringList	
+TStringHash	K	TOBJECT	
+TStringHash	M	Create	Constructor Create( Size : Cardinal)
+TStringHash	M	Add	Procedure Add( const Key : string; Value : Integer)
+TStringHash	M	Clear	Procedure Clear
+TStringHash	M	Remove	Procedure Remove( const Key : string)
+TStringHash	M	Modify	Function Modify( const Key : string; Value : Integer) : Boolean
+TStringHash	M	ValueOf	Function ValueOf( const Key : string) : Integer
+TCustomIniFile	K	TObject	
+TCustomIniFile	M	Create	Constructor Create( const FileName : string)
+TCustomIniFile	M	SectionExists	Function SectionExists( const Section : string) : Boolean
+TCustomIniFile	M	ReadString	Function ReadString( const Section, Ident, Default : string) : string
+TCustomIniFile	M	WriteString	Procedure WriteString( const Section, Ident, Value : String)
+TCustomIniFile	M	ReadInteger	Function ReadInteger( const Section, Ident : string; Default : Longint) : Longint
+TCustomIniFile	M	WriteInteger	Procedure WriteInteger( const Section, Ident : string; Value : Longint)
+TCustomIniFile	M	ReadBool	Function ReadBool( const Section, Ident : string; Default : Boolean) : Boolean
+TCustomIniFile	M	WriteBool	Procedure WriteBool( const Section, Ident : string; Value : Boolean)
+TCustomIniFile	M	ReadBinaryStream	Function ReadBinaryStream( const Section, Name : string; Value : TStream) : Integer
+TCustomIniFile	M	ReadDate	Function ReadDate( const Section, Name : string; Default : TDateTime) : TDateTime
+TCustomIniFile	M	ReadDateTime	Function ReadDateTime( const Section, Name : string; Default : TDateTime) : TDateTime
+TCustomIniFile	M	ReadFloat	Function ReadFloat( const Section, Name : string; Default : Double) : Double
+TCustomIniFile	M	ReadTime	Function ReadTime( const Section, Name : string; Default : TDateTime) : TDateTime
+TCustomIniFile	M	WriteBinaryStream	Procedure WriteBinaryStream( const Section, Name : string; Value : TStream)
+TCustomIniFile	M	WriteDate	Procedure WriteDate( const Section, Name : string; Value : TDateTime)
+TCustomIniFile	M	WriteDateTime	Procedure WriteDateTime( const Section, Name : string; Value : TDateTime)
+TCustomIniFile	M	WriteFloat	Procedure WriteFloat( const Section, Name : string; Value : Double)
+TCustomIniFile	M	WriteTime	Procedure WriteTime( const Section, Name : string; Value : TDateTime)
+TCustomIniFile	M	ReadSection	Procedure ReadSection( const Section : string; Strings : TStrings)
+TCustomIniFile	M	ReadSections	Procedure ReadSections( Strings : TStrings)
+TCustomIniFile	M	ReadSectionValues	Procedure ReadSectionValues( const Section : string; Strings : TStrings)
+TCustomIniFile	M	EraseSection	Procedure EraseSection( const Section : string)
+TCustomIniFile	M	DeleteKey	Procedure DeleteKey( const Section, Ident : String)
+TCustomIniFile	M	UpdateFile	Procedure UpdateFile
+TCustomIniFile	M	ValueExists	Function ValueExists( const Section, Ident : string) : Boolean
+TCustomIniFile	P	FileName	string|iptr

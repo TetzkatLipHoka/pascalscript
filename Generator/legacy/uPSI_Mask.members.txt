@@ -1,0 +1,8 @@
+# class, M|P, name, declaration (a property: type|access) of what uPSI_Mask.pas registered at 1ecc8dc
+TMaskEdit	K	TCustomMaskEdit	
+TCustomMaskEdit	K	TCustomEdit	
+TCustomMaskEdit	M	ValidateEdit	procedure ValidateEdit
+TCustomMaskEdit	M	GetTextLen	function GetTextLen: Integer
+TCustomMaskEdit	P	IsMasked	Boolean|iptr
+TCustomMaskEdit	P	EditText	string|iptrw
+TCustomMaskEdit	P	Text	string|iptrw

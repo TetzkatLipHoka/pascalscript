@@ -1,0 +1,7 @@
+# the constants uPSI_Dialogs.pas registered at 1ecc8dc
+MaxCustomColors
+mbAbortIgnore
+mbAbortRetryIgnore
+mbOKCancel
+mbYesAllNoAllCancel
+mbYesNoCancel

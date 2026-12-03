@@ -1,0 +1,11 @@
+# script name, run time name, parameter types of uPSI_Dialogs.pas at 1ecc8dc
+CreateMessageDialog	CreateMessageDialog	string,tmsgdlgtype,tmsgdlgbuttons
+MessageDlg	MessageDlg	string,tmsgdlgtype,tmsgdlgbuttons,longint
+MessageDlgPos	MessageDlgPos	string,tmsgdlgtype,tmsgdlgbuttons,longint,integer,integer
+MessageDlgPosHelp	MessageDlgPosHelp	string,tmsgdlgtype,tmsgdlgbuttons,longint,integer,integer,string
+ShowMessage	ShowMessage	string
+ShowMessageFmt	ShowMessageFmt	string,arrayofconst
+ShowMessagePos	ShowMessagePos	string,integer,integer
+InputBox	InputBox	string,string,string
+InputQuery	InputQuery	string,string,string
+PromptForFileName	PromptForFileName	string,string,string,string,string,boolean

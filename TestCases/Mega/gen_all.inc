@@ -8,6 +8,9 @@
 {$I sec_hostlcl.inc}
 {$I sec_hostlclr.inc}
 {$I sec_hostov.inc}
+{$I sec_hostplug.inc}
+{$I sec_hostplugl.inc}
+{$I sec_hostplugo.inc}
 {$I sec_hostpp.inc}
 {$I sec_hostrec.inc}
 {$I sec_hoststatic.inc}
@@ -101,6 +104,9 @@ begin
   Sec_hostlcl;
   Sec_hostlclr;
   Sec_hostov;
+  Sec_hostplug;
+  Sec_hostplugl;
+  Sec_hostplugo;
   Sec_hostpp;
   Sec_hostrec;
   Sec_hoststatic;

@@ -1,0 +1,70 @@
+# class, M|P, name, declaration (a property: type|access) of what uPSI_Registry.pas registered at 1ecc8dc
+TRegistryIniFile	K	TCustomIniFile	
+TRegistryIniFile	M	Create	Constructor Create( const FileName : string);
+TRegistryIniFile	M	Create1	Constructor Create1( const FileName : string; AAccess : LongWord);
+TRegistryIniFile	P	RegIniFile	TRegIniFile|iptr
+TRegIniFile	K	TRegistry	
+TRegIniFile	M	Create	Constructor Create( const FileName : string);
+TRegIniFile	M	Create1	Constructor Create1( const FileName : string; AAccess : LongWord);
+TRegIniFile	M	ReadString	Function ReadString( const Section, Ident, Default : string) : string
+TRegIniFile	M	ReadInteger	Function ReadInteger( const Section, Ident : string; Default : Longint) : Longint
+TRegIniFile	M	WriteInteger	Procedure WriteInteger( const Section, Ident : string; Value : Longint)
+TRegIniFile	M	WriteString	Procedure WriteString( const Section, Ident, Value : String)
+TRegIniFile	M	ReadBool	Function ReadBool( const Section, Ident : string; Default : Boolean) : Boolean
+TRegIniFile	M	WriteBool	Procedure WriteBool( const Section, Ident : string; Value : Boolean)
+TRegIniFile	M	ReadSection	Procedure ReadSection( const Section : string; Strings : TStrings)
+TRegIniFile	M	ReadSections	Procedure ReadSections( Strings : TStrings)
+TRegIniFile	M	ReadSectionValues	Procedure ReadSectionValues( const Section : string; Strings : TStrings)
+TRegIniFile	M	EraseSection	Procedure EraseSection( const Section : string)
+TRegIniFile	M	DeleteKey	Procedure DeleteKey( const Section, Ident : String)
+TRegIniFile	P	FileName	string|iptr
+TRegistry	K	TObject	
+TRegistry	M	Create	Constructor Create;
+TRegistry	M	Create1	Constructor Create1( AAccess : LongWord);
+TRegistry	M	CloseKey	Procedure CloseKey
+TRegistry	M	CreateKey	Function CreateKey( const Key : string) : Boolean
+TRegistry	M	DeleteKey	Function DeleteKey( const Key : string) : Boolean
+TRegistry	M	DeleteValue	Function DeleteValue( const Name : string) : Boolean
+TRegistry	M	GetDataInfo	Function GetDataInfo( const ValueName : string; var Value : TRegDataInfo) : Boolean
+TRegistry	M	GetDataSize	Function GetDataSize( const ValueName : string) : Integer
+TRegistry	M	GetDataType	Function GetDataType( const ValueName : string) : TRegDataType
+TRegistry	M	GetKeyInfo	Function GetKeyInfo( var Value : TRegKeyInfo) : Boolean
+TRegistry	M	GetKeyNames	Procedure GetKeyNames( Strings : TStrings)
+TRegistry	M	GetValueNames	Procedure GetValueNames( Strings : TStrings)
+TRegistry	M	HasSubKeys	Function HasSubKeys : Boolean
+TRegistry	M	KeyExists	Function KeyExists( const Key : string) : Boolean
+TRegistry	M	LoadKey	Function LoadKey( const Key, FileName : string) : Boolean
+TRegistry	M	MoveKey	Procedure MoveKey( const OldName, NewName : string; Delete : Boolean)
+TRegistry	M	OpenKey	Function OpenKey( const Key : string; CanCreate : Boolean) : Boolean
+TRegistry	M	OpenKeyReadOnly	Function OpenKeyReadOnly( const Key : String) : Boolean
+TRegistry	M	ReadCurrency	Function ReadCurrency( const Name : string) : Currency
+TRegistry	M	ReadBinaryData	Function ReadBinaryData( const Name : string; var Buffer : Integer; BufSize : Integer) : Integer
+TRegistry	M	ReadBool	Function ReadBool( const Name : string) : Boolean
+TRegistry	M	ReadDate	Function ReadDate( const Name : string) : TDateTime
+TRegistry	M	ReadDateTime	Function ReadDateTime( const Name : string) : TDateTime
+TRegistry	M	ReadFloat	Function ReadFloat( const Name : string) : Double
+TRegistry	M	ReadInteger	Function ReadInteger( const Name : string) : Integer
+TRegistry	M	ReadString	Function ReadString( const Name : string) : string
+TRegistry	M	ReadTime	Function ReadTime( const Name : string) : TDateTime
+TRegistry	M	RegistryConnect	Function RegistryConnect( const UNCName : string) : Boolean
+TRegistry	M	RenameValue	Procedure RenameValue( const OldName, NewName : string)
+TRegistry	M	ReplaceKey	Function ReplaceKey( const Key, FileName, BackUpFileName : string) : Boolean
+TRegistry	M	RestoreKey	Function RestoreKey( const Key, FileName : string) : Boolean
+TRegistry	M	SaveKey	Function SaveKey( const Key, FileName : string) : Boolean
+TRegistry	M	UnLoadKey	Function UnLoadKey( const Key : string) : Boolean
+TRegistry	M	ValueExists	Function ValueExists( const Name : string) : Boolean
+TRegistry	M	WriteCurrency	Procedure WriteCurrency( const Name : string; Value : Currency)
+TRegistry	M	WriteBinaryData	Procedure WriteBinaryData( const Name : string; var Buffer : Integer; BufSize : Integer)
+TRegistry	M	WriteBool	Procedure WriteBool( const Name : string; Value : Boolean)
+TRegistry	M	WriteDate	Procedure WriteDate( const Name : string; Value : TDateTime)
+TRegistry	M	WriteDateTime	Procedure WriteDateTime( const Name : string; Value : TDateTime)
+TRegistry	M	WriteFloat	Procedure WriteFloat( const Name : string; Value : Double)
+TRegistry	M	WriteInteger	Procedure WriteInteger( const Name : string; Value : Integer)
+TRegistry	M	WriteString	Procedure WriteString( const Name, Value : string)
+TRegistry	M	WriteExpandString	Procedure WriteExpandString( const Name, Value : string)
+TRegistry	M	WriteTime	Procedure WriteTime( const Name : string; Value : TDateTime)
+TRegistry	P	CurrentKey	HKEY|iptr
+TRegistry	P	CurrentPath	string|iptr
+TRegistry	P	LazyWrite	Boolean|iptrw
+TRegistry	P	RootKey	HKEY|iptrw
+TRegistry	P	Access	LongWord|iptrw

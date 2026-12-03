@@ -113,6 +113,8 @@ uses
   Buttons,
   Menus,
   Grids,
+  IniFiles,
+  uPSI_IniFiles, // the late libraries through their plugins (sec_hostplug)
   uPSC_DB,
   uPSR_DB,
   uPSC_graphics,

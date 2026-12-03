@@ -20,7 +20,9 @@ TARGETS = ['System', 'Types', 'SysUtils', 'Classes', 'Math', 'StrUtils', 'DateUt
            # Lazarus' only: its gutter and marks have units of their own
            'SynGutterBase', 'SynGutter', 'SynEditMarks',
            # the classic line's own TUnicodeStrings, its Lines in Delphi 7 (its types only: emit.py)
-           'SynUnicode']
+           'SynUnicode',
+           # what the hand-written uPSI_ plugins had: Free Pascal's IniFiles is fcl-base's
+           'IniFiles']
 # Free Pascal's Graphics, Controls ... Grids are the LCL's (spaces.LAZARUS)
 
 

@@ -1,0 +1,5 @@
+# script name, run time name, parameter types of uPSI_Mask.pas at 1ecc8dc
+FormatMaskText	FormatMaskText	string,string
+MaskGetMaskSave	MaskGetMaskSave	string
+MaskGetMaskBlank	MaskGetMaskBlank	string
+MaskGetFldSeparator	MaskGetFldSeparator	string

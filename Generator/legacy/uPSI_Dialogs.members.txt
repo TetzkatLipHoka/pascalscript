@@ -1,0 +1,86 @@
+# class, M|P, name, declaration (a property: type|access) of what uPSI_Dialogs.pas registered at 1ecc8dc
+TReplaceDialog	K	TFindDialog	
+TReplaceDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TFindDialog	K	TCommonDialog	
+TFindDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TFindDialog	M	CloseDialog	Procedure CloseDialog
+TFindDialog	P	Left	Integer|iptrw
+TFindDialog	P	Position	TPoint|iptrw
+TFindDialog	P	Top	Integer|iptrw
+TFindDialog	P	FindText	string|iptrw
+TFindDialog	P	Options	TFindOptions|iptrw
+TFindDialog	P	OnFind	TNotifyEvent|iptrw
+TPageSetupDialog	K	TCommonDialog	
+TPageSetupDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TPageSetupDialog	M	GetDefaults	Function GetDefaults : Boolean
+TPageSetupDialog	P	PageSetupDlgRec	TPageSetupDlg|iptr
+TPageSetupDialog	P	MinMarginLeft	Integer|iptrw
+TPageSetupDialog	P	MinMarginTop	Integer|iptrw
+TPageSetupDialog	P	MinMarginRight	Integer|iptrw
+TPageSetupDialog	P	MinMarginBottom	Integer|iptrw
+TPageSetupDialog	P	MarginLeft	Integer|iptrw
+TPageSetupDialog	P	MarginTop	Integer|iptrw
+TPageSetupDialog	P	MarginRight	Integer|iptrw
+TPageSetupDialog	P	MarginBottom	Integer|iptrw
+TPageSetupDialog	P	Options	TPageSetupDialogOptions|iptrw
+TPageSetupDialog	P	PageWidth	Integer|iptrw
+TPageSetupDialog	P	PageHeight	Integer|iptrw
+TPageSetupDialog	P	Units	TPageMeasureUnits|iptrw
+TPageSetupDialog	P	BeforePaint	TPageSetupBeforePaintEvent|iptrw
+TPageSetupDialog	P	OnDrawFullPage	TPaintPageEvent|iptrw
+TPageSetupDialog	P	OnDrawMinMargin	TPaintPageEvent|iptrw
+TPageSetupDialog	P	OnDrawMargin	TPaintPageEvent|iptrw
+TPageSetupDialog	P	OnDrawGreekText	TPaintPageEvent|iptrw
+TPageSetupDialog	P	OnDrawEnvStamp	TPaintPageEvent|iptrw
+TPageSetupDialog	P	OnDrawRetAddress	TPaintPageEvent|iptrw
+TPrintDialog	K	TCommonDialog	
+TPrintDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TPrintDialog	P	Collate	Boolean|iptrw
+TPrintDialog	P	Copies	Integer|iptrw
+TPrintDialog	P	FromPage	Integer|iptrw
+TPrintDialog	P	MinPage	Integer|iptrw
+TPrintDialog	P	MaxPage	Integer|iptrw
+TPrintDialog	P	Options	TPrintDialogOptions|iptrw
+TPrintDialog	P	PrintToFile	Boolean|iptrw
+TPrintDialog	P	PrintRange	TPrintRange|iptrw
+TPrintDialog	P	ToPage	Integer|iptrw
+TPrinterSetupDialog	K	TCommonDialog	
+TFontDialog	K	TCommonDialog	
+TFontDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TFontDialog	P	Font	TFont|iptrw
+TFontDialog	P	Device	TFontDialogDevice|iptrw
+TFontDialog	P	MinFontSize	Integer|iptrw
+TFontDialog	P	MaxFontSize	Integer|iptrw
+TFontDialog	P	Options	TFontDialogOptions|iptrw
+TFontDialog	P	OnApply	TFDApplyEvent|iptrw
+TColorDialog	K	TCommonDialog	
+TColorDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TColorDialog	P	Color	TColor|iptrw
+TColorDialog	P	CustomColors	TStrings|iptrw
+TColorDialog	P	Options	TColorDialogOptions|iptrw
+TSaveDialog	K	TOpenDialog	
+TSaveDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TOpenDialog	K	TCommonDialog	
+TOpenDialog	M	Execute	function Execute( Parent : HWND ) : boolean;
+TOpenDialog	P	FileEditStyle	TFileEditStyle|iptrw
+TOpenDialog	P	Files	TStrings|iptr
+TOpenDialog	P	HistoryList	TStrings|iptrw
+TOpenDialog	P	DefaultExt	string|iptrw
+TOpenDialog	P	FileName	TFileName|iptrw
+TOpenDialog	P	Filter	string|iptrw
+TOpenDialog	P	FilterIndex	Integer|iptrw
+TOpenDialog	P	InitialDir	string|iptrw
+TOpenDialog	P	Options	TOpenOptions|iptrw
+TOpenDialog	P	OptionsEx	TOpenOptionsEx|iptrw
+TOpenDialog	P	Title	string|iptrw
+TOpenDialog	P	OnCanClose	TCloseQueryEvent|iptrw
+TOpenDialog	P	OnFolderChange	TNotifyEvent|iptrw
+TOpenDialog	P	OnSelectionChange	TNotifyEvent|iptrw
+TOpenDialog	P	OnTypeChange	TNotifyEvent|iptrw
+TCommonDialog	K	TComponent	
+TCommonDialog	M	Execute	Function Execute : Boolean
+TCommonDialog	P	Handle	HWnd|iptr
+TCommonDialog	P	Ctl3D	Boolean|iptrw
+TCommonDialog	P	HelpContext	THelpContext|iptrw
+TCommonDialog	P	OnClose	TNotifyEvent|iptrw
+TCommonDialog	P	OnShow	TNotifyEvent|iptrw

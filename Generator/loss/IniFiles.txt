@@ -1,0 +1,33 @@
+# what of IniFiles is not imported, and why
+TCustomIniFile.constructor Create(const AFileName: string; ADefaultEncoding: TEncoding; AOptions: TIniFileOptions = []);
+    a type not imported: TEncoding
+TCustomIniFile.constructor Create(const AFileName: string; ADefaultEncoding: TEncoding; AOwnsEncoding: Boolean; AOptions: TIniFileOptions = []);
+    a type not imported: TEncoding
+TIniFile.Create, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    its name is another member of the class there
+TIniFile.constructor Create(AStream: TStream; ADefaultEncoding: TEncoding; AOptions: TIniFileOptions = []);
+    a type not imported: TEncoding
+TIniFile.constructor Create(AStream: TStream; ADefaultEncoding: TEncoding; AOwnsEncoding: Boolean; AOptions: TIniFileOptions = []);
+    a type not imported: TEncoding
+TMemIniFile.constructor Create(Stream: TStream; const Encoding: TEncoding = nil; CaseSensitive: Boolean = False; UseLocale: Boolean = True); overload; virtual;
+    from Encoding on left to the defaults: of a type or a default a script has not
+TMemIniFile.constructor Create(const FileName: string; Encoding: TEncoding); overload;
+    a type not imported: TEncoding
+TMemIniFile.constructor Create(const FileName: string; const Encoding: TEncoding); overload;
+    a type not imported: TEncoding
+TMemIniFile.constructor Create(const FileName: string; const Encoding: TEncoding; CaseSensitive: Boolean); overload;
+    a type not imported: TEncoding
+TMemIniFile.constructor Create(const FileName: string; const Encoding: TEncoding; CaseSensitive: Boolean; UseLocale: Boolean); overload; virtual;
+    a type not imported: TEncoding
+class EIniFileException (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: EXCEPTION
+field TCustomIniFile.FormatSettings
+    a public field is not imported yet
+property TCustomIniFile.Encoding
+    a type not imported: TEncoding
+property TMemIniFile.Encoding
+    a type not imported: TEncoding
+type PHashItem
+    a pointer type is not imported yet
+type TEncoding
+    a class type is not imported yet

@@ -163,12 +163,18 @@ class Lib:
     """a function library: Delphi units or a part of one (parts: [(unit, which of its declarations)], the first
     unit names it), its two import units and their entry points"""
 
-    def __init__(self, unit, cfile, rfile, centry, rentry, uses, parts=None, kind='routines', deps=(), streams=False):
+    def __init__(self, unit, cfile, rfile, centry, rentry, uses, parts=None, kind='routines', deps=(), streams=False,
+                 late=False, legacy=None):
         self.unit, self.cfile, self.rfile, self.centry, self.rentry, self.uses = unit, cfile, rfile, centry, rentry, uses
         self.parts = parts or [(unit, None)]
         self.kind = kind          # routines (a TPSExec registers them) | classes (a TPSRuntimeClassImporter)
         self.deps = list(deps)    # the class libraries before this one: its compile side registers them first
         self.streams = streams    # its entries take Streams (the hand-written units' SIRegister_Classes ...)
+        # made after the others, from a hand-written uPSI_ plugin: a library before it that names one of its classes
+        # has that class bare (SynEdit's TCustomIniFile), and this one registers its members on the class there is
+        self.late = late
+        # the hand-written unit whose run time names it keeps (legacy.py): its compile side, or its plugin
+        self.legacy = legacy or cfile + '.pas'
 
 
 DATE_TYPES = re.compile(r'(?i)\b(TDateTime|TDate|TTime|TTimeStamp|TSystemTime)\b')
@@ -240,6 +246,10 @@ LIBS['SynEdit'] = Lib('SynEdit', 'uPSC_SynEdit', 'uPSR_SynEdit', 'SIRegister_Syn
                       kind='classes',
                       deps=['Std', 'Classes'] + _VCL)
 VCL_UNITS.add('SynEdit')               # it takes the LCL's types
+
+# the hand-written uPSI_ plugins' units, after the others (late): IniFiles (Free Pascal's is fcl-base's)
+LIBS['IniFiles'] = Lib('IniFiles', 'uPSC_IniFiles', 'uPSR_IniFiles', 'SIRegister_IniFiles', 'RIRegister_IniFiles',
+                       ['IniFiles'], kind='classes', deps=['Std', 'Classes'], late=True, legacy='uPSI_IniFiles.pas')
 
 
 for _k, _l in LIBS.items():
@@ -1039,7 +1049,7 @@ class Emitter:
         # (MinF for Min of Extended, Hypot_ for Hypot of three), so that bytecode compiled with it still loads;
         # else the name, then NAME$2, NAME$3 ... in a fixed order (oldest space first)
         old = {}
-        for sname, imp, types in legacy.load(self.lib.cfile + '.pas'):
+        for sname, imp, types in legacy.load(self.lib.legacy):
             old.setdefault(tuple(types), []).append((sname.upper(), imp))
         for name, gs in ordinal.items():
             gs.sort(key=lambda g: (first(g), str(g.key)))
@@ -1075,7 +1085,7 @@ class Emitter:
     def collect(self):
         self.twins()
         self.name_routines()
-        consts = legacy.load_consts(self.lib.cfile + '.pas')
+        consts = legacy.load_consts(self.lib.legacy)
         for g in self.groups:
             k = g.key[0]
             if k == 'C' or k == 'V' and g.key[1] in consts:
@@ -1595,9 +1605,17 @@ def script_type(t, uni):
 _SELECTED = {}
 
 
-def lib_units():
-    """the upper names of the units the libraries import from"""
-    return {u.upper() for x in LIBS.values() for u, _ in x.parts}
+def late_units():
+    """the upper names of the late libraries' units"""
+    return {u.upper() for x in LIBS.values() if x.late for u, _ in x.parts}
+
+
+def lib_units(lib):
+    """the upper names of the units the libraries import from, as library lib sees them: a late library after it
+    is none (SynEdit's TCustomIniFile, ExtCtrls' TCustomMaskEdit stay bare there)"""
+    order = list(LIBS)
+    return {u.upper() for k, x in LIBS.items() if not (x.late and order.index(k) > order.index(lib.name))
+            for u, _ in x.parts}
 
 
 def selected(name):
@@ -1619,6 +1637,7 @@ class Cls:
         self.nested = set()                 # upper names of the types nested in it or an ancestor
         self.bare = False                   # a parent of a unit no library imports: its name and parent only
         self.units = {}                     # a bare one's: space -> its unit there (Delphi's Mask, the LCL's MaskEdit)
+        self.aliases = []                   # [Member] the hand-written plugin's run time names only (legacy_aliases)
 
 
 class Member:
@@ -1627,6 +1646,7 @@ class Member:
         self.ren = {}                       # its own types: upper name -> (script name, Delphi name)
         self.imp, self.ov, self.wrap, self.event, self.streams = None, False, None, False, False
         self.decls = []                     # [(script declaration, spaces)]
+        self.alias = None                   # (Cls, Member): another name of that member (legacy_aliases)
 
 
 class ClassEmitter(Emitter):
@@ -1643,6 +1663,8 @@ class ClassEmitter(Emitter):
         self.dep_classes = []                # the classes of the libraries before this one, in their order
         self.cls_lib = {}                    # upper class name -> the earlier library that has it
         self.bunits, self.bare_names = {}, set()   # the bare classes': upper name -> {space: unit}; their names
+        self.my_bare = {}                    # the bare classes of a late library's unit: upper name -> (Cls, nodes,
+                                             # units of every space), late_bare
         self.event_types = set()
 
     @staticmethod
@@ -1653,15 +1675,24 @@ class ClassEmitter(Emitter):
 
     def need(self, name, owner_spaces):
         n = bare(name).upper()
-        if self.classes is not None and n in self.known or n in PS_INTERFACES:
+        if n in PS_INTERFACES:
             return True
-        if self.classes is not None and self.add_bare(n):
+        if self.classes is not None and n in self.my_bare:
+            if self.add_bare(n, sset=owner_spaces):  # where else a member names it
+                return True
+            return super().need(name, owner_spaces)
+        if self.classes is not None and n in self.known:
+            return True
+        if self.classes is not None and self.add_bare(n, sset=owner_spaces):
             return True
         return super().need(name, owner_spaces)
 
-    def add_bare(self, n, depth=0):
+    def add_bare(self, n, depth=0, sset=None):
         """a class of a unit no library imports that a member names (TMenu.Images: ImgList's TCustomImageList,
-        Menus comes before Controls), registered bare after its bare parents; False where there is none"""
+        Menus comes before Controls), registered bare after its bare parents; False where there is none. One of a
+        late library's unit (late_bare) only where what names it is (sset)"""
+        if n in self.my_bare:
+            return self.late_bare(n, depth, sset)
         if n in self.known:
             return bool(self.known[n])
         nob = self.__dict__.setdefault('no_bare', set())   # names that are no such class, or are in work
@@ -1671,6 +1702,10 @@ class ClassEmitter(Emitter):
         if b is None:
             nob.add(n)
             return False
+        if any(u.upper() in late_units() for u in b.units.values()):
+            self.my_bare[n] = (b, b.nodes, b.units)
+            b.nodes, b.units = {}, {}
+            return self.late_bare(n, depth, sset)
         nob.add(n)
         ok = set()
         for sp, node in b.nodes.items():
@@ -1685,6 +1720,41 @@ class ClassEmitter(Emitter):
         self.cunit[n], self.bunits[n] = b.unit, b.units
         self.bare_names.add(n)
         self.classes.append(b)
+        return True
+
+    def late_bare(self, n, depth, sset):
+        """add_bare of a class of a late library's unit (SynEdit's TIniFile): registered only where what names it is
+        (sset; all its spaces where None), as the snapshot of that unit had it while it was no target: it has every
+        class of the unit now, also those a space had none of (Free Pascal's TIniFile beside Delphi's)"""
+        b, nodes, units = self.my_bare[n]
+        nob = self.__dict__.setdefault('no_bare', set())
+        if n in nob or depth > 8:
+            return bool(b.sset)
+        want = [sp for sp in nodes if sp not in b.sset and (sset is None or sp in sset)]
+        if not want:
+            return bool(b.sset)
+        nob.add(n)
+        ok = set()
+        by_par = {}
+        for sp in want:
+            by_par.setdefault(self.parent(n, nodes[sp]), set()).add(sp)
+        for par, sps in by_par.items():
+            if not par:
+                ok |= sps
+            elif self.add_bare(par, depth + 1, sps):
+                ok |= sps & self.known.get(par, set())
+        nob.discard(n)
+        if not ok:
+            return bool(b.sset)
+        first = not b.sset
+        b.sset = b.sset | ok
+        b.nodes.update({sp: nodes[sp] for sp in nodes if sp in ok})
+        b.units.update({sp: units[sp] for sp in units if sp in ok})
+        self.known[n] = b.sset
+        if first:
+            self.cunit[n], self.bunits[n] = b.unit, b.units
+            self.bare_names.add(n)
+            self.classes.append(b)
         return True
 
     def foreign(self, u):
@@ -1933,7 +2003,7 @@ class ClassEmitter(Emitter):
         Delphi's TCustomMaskEdit of Mask, TInplaceEdit's): registered with its name and parent only, so that its
         descendants are classes of their own; None where no such unit declares it"""
         c = Cls(None)
-        own = lib_units()
+        own = lib_units(self.lib)
         hits = type_index().get(n, [])
         # a member's type that some unit declares generic is none (TArray<Byte>: System's TArray<T> beside
         # Generics.Collections' TArray); a parent is the class its unit declares (Contnrs' TStack, not TStack<T>)
@@ -2099,6 +2169,8 @@ class ClassEmitter(Emitter):
                 u = bare(n).upper()
                 if u in skip:
                     continue
+                if u in self.my_bare:
+                    self.add_bare(u, sset=sset)       # where else a member names it
                 if u in self.known:
                     sset = sset & self.known[u]
                     if not sset:
@@ -2458,7 +2530,7 @@ class ClassEmitter(Emitter):
         self.select()
         self.twins()
         self.name_routines()
-        consts = legacy.load_consts(self.lib.cfile + '.pas')
+        consts = legacy.load_consts(self.lib.legacy)
         for g in self.groups:
             k = g.key[0]
             if k == 'C' or k == 'V' and g.key[1] in consts:
@@ -2589,6 +2661,93 @@ class ClassEmitter(Emitter):
             if bad:
                 self.lose('%s.Create (%s)' % (c.name, ', '.join(sorted(bad))), 'PascalScript refuses the stub')
                 c.stubs -= set(bad)
+        if self.lib.late:
+            self.legacy_aliases()
+
+    # the parameter types the hand-written plugins wrote otherwise than the compilers' sources
+    LEGACY_SYN = {'longint': 'integer', 'longword': 'cardinal', 'dword': 'cardinal'}
+
+    def legacy_score(self, m, types):
+        """2 where method m takes the hand-written declaration's parameter types (some may take defaults), else 0"""
+        ps = m.d.params
+        if types is None or not sum(1 for p in ps if p.default is None) <= len(types) <= len(ps):
+            return 0
+
+        def syn(t):
+            return self.LEGACY_SYN.get(t, t)
+        gen = [syn(bare(merge.norm(p.type))) if p.type else '' for p in ps[:len(types)]]
+        return 2 if gen == [syn(t) for t in types] else 0
+
+    def legacy_target(self, by, h, kind, name, types, sp):
+        """(class, member, renamed) a call of the hand-written member resolves to in space sp: of h's class or its
+        nearest ancestor of this library, by its name, else by its name without UnitParser's overload number
+        (TRegistry.Create1: Create); None where none takes its parameters"""
+        chain = [x.name.upper() for x in self.chain(h.name.upper(), sp)]
+        base = re.sub(r'\d+$', '', name)
+        for renamed, nm in ((False, name.upper()), (True, base.upper())):
+            if renamed and base == name:
+                break
+            best = None
+            for cn in chain:
+                c = by.get(cn)
+                if c is None:
+                    break                     # an earlier library's: its members are bound there
+                for m in (c.props if kind == 'P' else c.methods):
+                    if m.d.name.upper() != nm or sp not in m.sset or m.alias:
+                        continue
+                    score = 2 if kind == 'P' else self.legacy_score(m, types)
+                    if score and (best is None or score > best[0]):
+                        best = (score, c, m)
+            if best:
+                return best[1], best[2], renamed
+        return None
+
+    def legacy_aliases(self):
+        """the members the hand-written plugin's compile side registered (legacy.load_members): compiled bytecode
+        names each by that class and that name. Where the member a script's call resolves to is bound on another
+        class (TIniFile.Create: TCustomIniFile's) or under another name (ReadInteger of Delphi 10: READINTEGER$2),
+        the run time registers it on that class under the old name too (Cls.aliases); a name no compiler declares
+        (UnitParser's TRegistry.Create1 for an overload of Create) is a member a script declares too"""
+        by = {c.name.upper(): c for c in self.classes if not c.bare}
+        acc, miss = {}, {}
+        for h, kind, name, decl in legacy.load_members(self.lib.legacy):
+            if kind == 'K':
+                continue                      # the class itself (its parent): the tests' old compile side
+            c = by.get(h.upper())
+            what = "%s.%s, the hand-written plugin's" % (h, name)
+            if c is None:
+                self.lose(what, 'no class of this library')
+                continue
+            types = legacy.param_types(decl)[1] if kind == 'M' else None
+            for sp in sorted(c.sset, key=ORDER.index):
+                t = self.legacy_target(by, c, kind, name, types, sp)
+                if t is None:
+                    miss.setdefault((what, 'no member takes its parameters: ' + decl), set()).add(sp)
+                    continue
+                x, m, renamed = t
+                imp = (m.d.name if kind == 'P' else m.imp).upper()
+                if x is c and imp == name.upper():
+                    continue
+                own = c.props if kind == 'P' else c.methods
+                if any(sp in y.sset and (y.d.name if kind == 'P' else y.imp or '').upper() == name.upper()
+                       for y in own if y is not m):
+                    miss.setdefault((what, 'its name is another member of the class there'), set()).add(sp)
+                    continue
+                acc.setdefault((h.upper(), kind, name.upper(), id(m)), [c, kind, name, x, m, renamed, set()])[6].add(sp)
+        for (what, why), sps in miss.items():
+            self.lose('%s (%s)' % (what, ', '.join(sorted(sps, key=ORDER.index))), why)
+        for c, kind, name, x, m, renamed, sset in acc.values():
+            a = Member(m.kind, m.d, sset)
+            a.alias, a.imp, a.wrap = (x, m), name.upper(), m.wrap
+            a.event, a.streams, a.ren = m.event, m.streams, m.ren
+            if renamed:
+                # its declaration is the member's, named so
+                pat = r'(?i)^(\w+\s+)%s\b' % re.escape(m.d.name)
+                a.decls = [(re.sub(pat, lambda r: r.group(1) + name, re.sub(r'\s*overload;$', '', d)), ss & sset)
+                           for d, ss in m.decls if ss & sset]
+                (c.props if kind == 'P' else c.methods).append(a)
+            else:
+                c.aliases.append(a)
 
     # ------------------------------------------------------------------ the units
 
@@ -2703,7 +2862,7 @@ class ClassEmitter(Emitter):
         decl, impl = [], []
         cn = '%s_PS' % c.name
         for m in c.methods:
-            if m.wrap is None:
+            if m.wrap is None or m.alias:
                 continue
             d = m.d
             ps, args = self.wrapper_params(d, m.sset, c.unit)
@@ -2724,6 +2883,8 @@ class ClassEmitter(Emitter):
             impl += [x for x in [o or None, sig % (cn + '.' + m.wrap), 'begin', '  ' + body, 'end;', cl or None, '']
                      if x is not None]
         for m in c.props:
+            if m.alias:
+                continue
             d = m.d
             home = self.home_unit(c, d)
 
@@ -2762,16 +2923,24 @@ class ClassEmitter(Emitter):
     def reg_class_lines(self, c):
         """the runtime registrations of c's members, in a with Cl.Add(c): one block of lines each"""
         out = []
-        cn = '%s_PS' % c.name
-        for m in c.methods:
-            ptr = '@%s.%s' % (c.name if m.wrap is None else cn, m.d.name if m.wrap is None else m.wrap)
-            how = 'RegisterConstructor' if m.d.rkind == 'constructor' else 'RegisterMethod'
-            out.append(self.block(m.sset, c.sset, ["%s(%s, '%s');" % (how, ptr, m.imp)]))
-        for m in c.props:
-            r = '@%s.PS_%s_R' % (cn, m.d.name) if m.d.get('read') else 'nil'
-            w = '@%s.PS_%s_W' % (cn, m.d.name) if m.d.get('write') else 'nil'
-            how = 'RegisterEventPropertyHelper' if m.event else 'RegisterPropertyHelper'
-            out.append(self.block(m.sset, c.sset, ["%s(%s, %s, '%s');" % (how, r, w, m.d.name.upper())]))
+        meth = [m for m in c.aliases if m.kind == 'M']
+        props = [m for m in c.aliases if m.kind == 'P']
+        for ms, ps in ((c.methods, c.props), (meth, props)):
+            if ms is meth and c.aliases:
+                out.append(["{ under the hand-written plugin's names too, which compiled bytecode names }"])
+            for m in ms:
+                # an alias binds its member, of the class that declares it (TIniFile's CREATE: TCustomIniFile's Create)
+                k = m.alias[0].name if m.alias else c.name
+                ptr = '@%s.%s' % (k if m.wrap is None else k + '_PS', m.d.name if m.wrap is None else m.wrap)
+                how = 'RegisterConstructor' if m.d.rkind == 'constructor' else 'RegisterMethod'
+                out.append(self.block(m.sset, c.sset, ["%s(%s, '%s');" % (how, ptr, m.imp)]))
+            for m in ps:
+                k = (m.alias[0].name if m.alias else c.name) + '_PS'
+                r = '@%s.PS_%s_R' % (k, m.d.name) if m.d.get('read') else 'nil'
+                w = '@%s.PS_%s_W' % (k, m.d.name) if m.d.get('write') else 'nil'
+                how = 'RegisterEventPropertyHelper' if m.event else 'RegisterPropertyHelper'
+                out.append(self.block(m.sset, c.sset, ["%s(%s, %s, '%s');" % (how, r, w,
+                                                                             (m.imp or m.d.name).upper())]))
         if c.stubs:
             out.append(self.block(c.stubs, c.sset, ["RegisterConstructor(@PS_Refuse_%s, 'CREATE');" % c.name]))
         return out
@@ -3078,6 +3247,11 @@ class ClassEmitter(Emitter):
             if k.stubs:
                 lines.append('S\t%s\t%s|constructor Create;\tCREATE\t%s' % (merge.guard(k.stubs, uni) or '', k.name,
                                                                          ','.join(sorted(k.stubs))))
+            # a run time name of the hand-written plugin: class|the member it binds, of the class that declares it
+            for m in k.aliases:
+                lines.append('A\t%s\t%s|%s.%s\t%s\t%s' % (merge.guard(m.sset, uni) or '', k.name, m.alias[0].name,
+                                                          m.alias[1].imp or m.d.name.upper(), m.imp,
+                                                          ','.join(sorted(m.sset))))
         for it in self.items:
             if it[0] == 'F':
                 _, d, sset, imp, ov, alias = it
