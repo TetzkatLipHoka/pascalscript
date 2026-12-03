@@ -131,7 +131,7 @@ type
     procedure ParseClassDef(const aClassName: string);
     // helper method which parses a routine decl (after the procedure name)
     function ParseProcDecl(var ProcName, decl, CallingConvention: string;
-      Options: TProcDeclOptions; OwnerClass:String=''): TProcDeclInfo;
+      AOptions: TProcDeclOptions; OwnerClass:String=''): TProcDeclInfo;
   public
     constructor Create(const IniFilename: string; aTokenHistoryLength: Integer = 5);
     destructor Destroy; override;
@@ -1310,7 +1310,7 @@ begin
 end; {ParseVariables}
 
 function TUnitParser.ParseProcDecl(var ProcName, decl, CallingConvention: string;
-  Options: TProcDeclOptions; OwnerClass:String=''): TProcDeclInfo;
+  AOptions: TProcDeclOptions; OwnerClass:String=''): TProcDeclInfo;
 var
   VarListFirst: boolean;
   FinishedProcDecl: boolean;
@@ -1331,14 +1331,14 @@ begin
     decl := 'Procedure '
   else if IfMatch(CSTII_Constructor) then
   begin
-    if not (IsMethod in Options) then
+    if not (IsMethod in AOptions) then
       RaiseError('Constructor directive only applies to methods: '+OwnerClass, TokenRow, TokenCol);
     Include(Result, IsConstructor);
     decl := 'Constructor '
   end
   else if IfMatch(CSTII_Destructor) then
   begin
-    if not (IsMethod in Options) then
+    if not (IsMethod in AOptions) then
       RaiseError('Destructor directive only applies to methods: '+OwnerClass, TokenRow, TokenCol);
     Include(Result, IsDestructor);
     decl := 'Destructor '
@@ -1346,7 +1346,7 @@ begin
   else
     Match(CSTII_Procedure, 'Function'' Or ''Procedure');
 
-  if not (Ispointer in Options) then
+  if not (Ispointer in AOptions) then
   begin
     Match(CSTI_Identifier);
     ProcName := PrevOrgToken;
@@ -1428,7 +1428,7 @@ begin
     CallingConvention := 'cdRegister';
     FinishedProcDecl := false;
 // check if we are a method pointer
-    if IsPointer in Options then
+    if IsPointer in AOptions then
     begin
       if Ifmatch(CSTII_of) then
       begin
@@ -1446,31 +1446,31 @@ begin
       case TokenID of
         CSTII_External:
           begin
-            if (IsPointer in Options) or
-              (IsMethod in Options) then
+            if (IsPointer in AOptions) or
+              (IsMethod in AOptions) then
               RaiseError('External directive only applies to routines ('+OwnerClass + ProcName + ')', TokenRow, TokenCol);
             NextToken;
             Match(CSTI_Semicolon);
           end;
         CSTII_Export:
           begin
-            if (IsPointer in Options) or
-              (IsMethod in Options) then
+            if (IsPointer in AOptions) or
+              (IsMethod in AOptions) then
               RaiseError('Export directive only applies to routines (' + OwnerClass +ProcName + ')', TokenRow, TokenCol);
             NextToken;
             Match(CSTI_Semicolon);
           end;
         CSTII_Forward:
           begin
-            if (IsPointer in Options) or
-              (IsMethod in Options) then
+            if (IsPointer in AOptions) or
+              (IsMethod in AOptions) then
               RaiseError('Forward directive only applies to routines (' + OwnerClass +ProcName + ')', TokenRow, TokenCol);
             NextToken;
             Match(CSTI_Semicolon);
           end;
         CSTII_Override:
           begin
-            if not (IsMethod in Options) then
+            if not (IsMethod in AOptions) then
               RaiseError('Override directive only applies to methods (' + OwnerClass +ProcName + ')', TokenRow, TokenCol);
             decl := '';
             NextToken;
@@ -1478,7 +1478,7 @@ begin
           end;
         CSTII_Virtual:
           begin
-            if not (IsMethod in Options) then
+            if not (IsMethod in AOptions) then
               RaiseError('Virtual directive only applies to methods (' + OwnerClass +ProcName + ')', TokenRow, TokenCol);
             NextToken;
             Match(CSTI_Semicolon);
@@ -1495,7 +1495,7 @@ begin
     // check for calling conversion
             if Token = 'MESSAGE' then
             begin
-              if not (IsMethod in Options) then
+              if not (IsMethod in AOptions) then
                 RaiseError('Override directive only applies to methods (' + OwnerClass +ProcName + ')', TokenRow, TokenCol);
               NextToken;
               Match(CSTI_Identifier);
@@ -1503,7 +1503,7 @@ begin
             end else
               if Token = 'DYNAMIC' then
               begin
-                if not (IsMethod in Options) then
+                if not (IsMethod in AOptions) then
                   RaiseError('Method directive only applies to methods (' + OwnerClass + ProcName + ')', TokenRow, TokenCol);
                 NextToken;
                 Match(CSTI_Semicolon);
@@ -1538,7 +1538,7 @@ begin
                 NextToken;
                 Match(CSTI_Semicolon);
 
-              end else if not (Ispointer in Options) then
+              end else if not (Ispointer in AOptions) then
               begin
                 if (token = 'OVERLOAD') then
                 begin
@@ -1562,7 +1562,7 @@ begin
                     // create a tmp procedure to handle the overload.
                     decl2 := decl;
 
-                    If (IsMethod in Options) then
+                    If (IsMethod in AOptions) then
                       if (Pos('(',decl)=0)then
                         decl2 := StringReplace(decl, OldProcName, OldProcName+'(Self: '+Ownerclass+')', [rfIgnoreCase])
                       else
@@ -1606,7 +1606,7 @@ begin
                     If (IsConstructor in Result) then
                       Add('Begin Result := '+OwnerClass+'.' + OldProcName+ParamStr+'; END;')
                     else
-                    If (IsMethod in Options) then
+                    If (IsMethod in AOptions) then
                       Add('Begin '+S+'Self.' + OldProcName+ParamStr+'; END;')
                     else
                       Add('Begin '+s+UnitName + '.' + OldProcName +ParamStr+ '; END;');

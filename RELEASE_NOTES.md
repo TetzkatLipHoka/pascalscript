@@ -278,7 +278,8 @@ says what changed, why, and how to get the old behavior where a switch exists.
 
 ## 6. Upstream issues and pull requests
 
-Issues fixed, as `Docs/UpstreamTriage.md` lists them, each with a test `upstream.i<n>` or another named test:
+Issues fixed, as `Docs/UpstreamTriage.md` lists them, each with a test `upstream.i<n>`, another named test or a
+build:
 
 - #2 BCD Variant: `/` of a Variant divides as Delphi does (bytecode build 24).
 - #6 PChar bug, also on Delphi 7 in Ansi mode.
@@ -313,6 +314,8 @@ Issues fixed, as `Docs/UpstreamTriage.md` lists them, each with a test `upstream
 - #246 `packed` records (`bitpacked` stays a feature request).
 - #255 a property of an unregistered type is reported instead of dropped in silence (opt-in).
 - #275 a dynamic method registered with `RegisterVirtualMethod`.
+- #279 the unit importer (`unit-importing`) builds on Delphi 7, 2009 and 10 to 13.2; on Unicode Delphi it failed
+  in `bigini.pas`, on 12.3 and 13.2 also in `ParserU`. Its parser is unchanged.
 - #286 Delphi 7 builds and runs the suite; `TPSDebugExec` translates a bytecode position to a line.
 - #296 `array of const` with items of registered `TStrings`, Win32 and Win64.
 
@@ -392,5 +395,5 @@ Pull requests taken in:
   tree's units (see the README); the Lazarus packages, the samples and the dunit tests are not built or run
   (issues #1, #4, #10, #54, #57, #59 concern them).
 - **Open feature requests** from upstream: #52, #74, #109 (COM enumerators), #131 (class property helpers),
-  #148 (class import through RTTI), #276 (any processor for Lazarus). #17 and #279 concern upstream's unit
-  importer, which the generator replaces for the libraries it covers.
+  #148 (class import through RTTI), #276 (any processor for Lazarus). #17 asks more of upstream's unit
+  importer; for the libraries it covers, the generator replaces it.

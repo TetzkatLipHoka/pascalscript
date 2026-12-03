@@ -57,7 +57,8 @@ packages (`Source/*.lpk`) are unchanged and not built.
 | `Generator/` | the generator of the import units, see its [README](Generator/README.md) |
 | `Tools/IFPS/` | bytecode reader, writer, disassembler and assembler, see its [README](Tools/IFPS/README.md) |
 | `Docs/` | [UpstreamTriage.md](Docs/UpstreamTriage.md): every open upstream issue and PR against this tree |
-| `Samples/`, `help/`, `unit-importing/`, `dunit/`, `Addon/`, `Articles/` | upstream's, unchanged |
+| `unit-importing/` | upstream's unit importer for one's own units (needs SynEdit); builds on Delphi 7, 2009 and 10 to 13.2 |
+| `Samples/`, `help/`, `dunit/`, `Addon/`, `Articles/` | upstream's, unchanged |
 
 ## Using it
 

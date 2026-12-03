@@ -62,7 +62,7 @@ Verdicts: **fixed** (with evidence), **persists** (with repro), **not reproducib
 |---|---|---|---|---|---|
 | #296 | Array of const broken in 32bit, Stack issue in 64bit | 2026 | fixed | `upstream.i296`: `Format` on items of registered `TStrings` variables, Rtti and classic, Win32 and Win64 (through `PS_NATIVESTRINGS` and the array-of-const fixes) | – |
 | #286 | Need Old Delphi 7 for Legacy App | 2025 | fixed (build), rest is a usage question | The MegaSuite builds and runs on D7 (matrix). The "strange number" is the bytecode position; `TPSDebugExec` provides the line: `hostcomp.script: TranslatePositionPos, TranslatePositionRC`, `hostdebug.table: TranslatePosition` | – |
-| #279 | Using unit-importer on newer delphi versions | 2025 | old importer | to the generator (`Generator/README.md`) | – |
+| #279 | Using unit-importer on newer delphi versions | 2025 | fixed (build) | `unit-importing` (`imp`, `CMDimp`) builds on Delphi 7, 2009 and 10 to 13.2: two Unicode fixes in `bigini.pas`, and `ParserU`'s parameter `Options` renamed, which inside a `with` met `TStrings.Options` on 12.3 and 13.2. The parser is unchanged: before the generator it parsed 45 % of Delphi 12.3's units, and 24 % of what it wrote compiled (measured 2026-11-06). The libraries that ship are generated (`Generator/README.md`) | – |
 | #276 | Universal support for any processor for Lazarus | 2025 | feature request, out of reach | needs FPC 3.3.1 (`ffi.manager` for `Rtti.Invoke`). `PascalScriptFPC.inc` already selects `InvokeCall.inc` on ARM; no FPC trunk, no ARM here | – |
 | #275 | Dynamic Method Not Support? AV occured | 2025 | fixed | `upstream.i275` ×2 (`TPersistent.GetNamePath`, plus via the override in `TComponent`): `RegisterVirtualMethod` searched only the VMT. What is missing there, it now searches in the DMT of the class and its parents; the call resolves the selector via the class of the object, like `System.GetDynaMethod` (D7 does not have it, hence a search of our own). FPC: `dynamic` is `virtual` there, nothing to do | upstream step |
 | #268 | Platform support FMX | 2023 | out of reach | Under Delphi only `cpuarm`/`cpuarm64` get `empty_methods_handler`; the target RTL of Android, iOS, macOS is missing here | – |
@@ -117,12 +117,12 @@ Verdicts: **fixed** (with evidence), **persists** (with repro), **not reproducib
 
 | Verdict | Number | Issues |
 |---|---|---|
-| fixed | 34 | #296, #286, #275, #255, #198, #154, #150, #145, #143, #136, #132, #121, #120, #112, #110, #100, #88, #85, #71, #35, #33, #27, #21, #20, #19, #16, #15, #14, #13, #12, #9, #8, #6, #2 |
+| fixed | 35 | #296, #286, #279, #275, #255, #198, #154, #150, #145, #143, #136, #132, #121, #120, #112, #110, #100, #88, #85, #71, #35, #33, #27, #21, #20, #19, #16, #15, #14, #13, #12, #9, #8, #6, #2 |
 | fixed except for one feature request | 1 | #246 (`packed` yes, `bitpacked` no) |
 | persists | 0 | |
 | not reproducible | 0 | |
 | feature request | 6 | #52, #74, #109, #131, #148, #276 |
-| old importer | 2 | #17, #279 |
+| old importer | 1 | #17 |
 | out of reach | 9 | #1, #4, #10, #54, #57, #59, #208, #242, #268 |
 
 ## What remains to be done
