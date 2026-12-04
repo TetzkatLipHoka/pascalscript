@@ -280,7 +280,8 @@ def main():
     unclassified = []
     sys.path.insert(0, os.path.join(ROOT, 'TestCases', 'Mega', 'tables'))
     tests = {}
-    for mod in ('libs_math', 'libs_sysutils', 'libs_strutils', 'libs_dateutils', 'libs_classes', 'libs_dll', 'libs_comobj', 'libs_stdlib', 'libs_all'):
+    # every table: what the files know of a test no table names goes at the end (libs_vcl's went, being none of a list)
+    for mod in sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(ROOT, 'TestCases', 'Mega', 'tables', 'libs_*.py'))):
         m = __import__(mod)
         tests.update({f'{m.SECTION}.{t.name}': t for t in m.TESTS})
     for cfg, (folder, _) in CONFIGS.items():

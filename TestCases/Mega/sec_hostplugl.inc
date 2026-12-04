@@ -2313,7 +2313,7 @@ begin
   try
     o := TOpenDialog.Create(f);
     try
-      s := 'Text' + #124 + '*.txt' + #124 + 'All' + #124 + '*.*'; RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); RI(o.FindMaskInFilter('Text' + #124 + '*.txt;*.text' + #124 + 'Pas' + #124 + '*.pas', '*.pas'));
+      s := 'Text' + #124 + '*.txt' + #124 + 'All' + #124 + '*.*' + #124; RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); RI(o.FindMaskInFilter('Text' + #124 + '*.txt;*.text' + #124 + 'Pas' + #124 + '*.pas', '*.pas'));
     except
       RN('!');
     end;
@@ -2468,7 +2468,7 @@ var L: TStringList; i: Integer; c: TColor;
 begin
     
     try
-      L := TStringList.Create; L.Add('ColorA=FF00'); L.Add('ColorQ=12'); RB(ExtractColorIndexAndColor(L, 0, i, c)); RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RB(ExtractColorIndexAndColor(L, 5, i, c)); L.Free;
+      L := TStringList.Create; L.Add('ColorA=FF00'); L.Add('ColorQ=12'); L.Add('Other=1'); RB(ExtractColorIndexAndColor(L, 0, i, c)); RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RI(i); RB(ExtractColorIndexAndColor(L, 2, i, c)); L.Free;
     except
       RN('!');
     end;
@@ -4334,9 +4334,9 @@ begin
     #10 + 'end.');
 {$IFEND}
   B('TOpenDialog.ExtractAllFilterMasks, FindMaskInFilter()', HJP_185, 'var o: TOpenDialog;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
-    '      s := ''Text'' + #124 + ''*.txt'' + #124 + ''All'' + #124 + ''*.*''; RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); RI(o.FindMaskInFilter(''Text'' + #1' +
-    '24 + ''*.txt;*.text'' + #124 + ''Pas'' + #124 + ''*.pas'', ''*.pas''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
-    #10 + 'end.');
+    '      s := ''Text'' + #124 + ''*.txt'' + #124 + ''All'' + #124 + ''*.*'' + #124; RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); RI(o.FindMaskInFilter(''Text' +
+    ''' + #124 + ''*.txt;*.text'' + #124 + ''Pas'' + #124 + ''*.pas'', ''*.pas''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
 {$IFDEF MSWINDOWS}
 {$IF defined(FPC) or (CompilerVersion >= 36)}
   B('TRegistry.ReadInt64, WriteInt64()', HJP_186, 'var o: TRegistry; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
@@ -4378,8 +4378,8 @@ begin
     '      f2 := CreateMessageDialog(''m'', mtInformation, [mbOK, mbCancel]); RS(f2.Caption); RB(f2.ComponentCount > 0); RB(f2.Visible); f2.Free; f2 := CreateMessageDialog(''c'', ''m'',' +
     ' mtError, [mbOK]); RS(f2.Caption); f2.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
   B('Dialogs: ExtractColorIndexAndColor', HJP_195, 'var L: TStringList; i: Integer; c: TColor; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
-    '      L := TStringList.Create; L.Add(''ColorA=FF00''); L.Add(''ColorQ=12''); RB(ExtractColorIndexAndColor(L, 0, i, c)); RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RB(' +
-    'ExtractColorIndexAndColor(L, 5, i, c)); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
+    '      L := TStringList.Create; L.Add(''ColorA=FF00''); L.Add(''ColorQ=12''); L.Add(''Other=1''); RB(ExtractColorIndexAndColor(L, 0, i, c)); RI(i); RI(c); RB(ExtractColorIndexAndCol' +
+    'or(L, 1, i, c)); RI(i); RB(ExtractColorIndexAndColor(L, 2, i, c)); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
   B('Dialogs: dbgs, GetDialogCaption', HJP_196, 'var i: Integer; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
     '      RS(dbgs(ofReadOnly)); RS(dbgs([ofReadOnly, ofHideReadOnly])); RS(DbgS(tfAllowDialogCancellation)); RS(DbgS([tfAllowDialogCancellation])); RS(GetDialogCaption(1));' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');

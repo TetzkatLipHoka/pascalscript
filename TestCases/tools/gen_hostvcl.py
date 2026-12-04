@@ -2589,8 +2589,10 @@ PLUG_METHODS = [
      "RS(o.Buttons.Items[0].Caption); b := o.RadioButtons.Add; b.Caption := 'y'; RI(o.RadioButtons.Count); o.ProgressBar.Max := 10; "
      "o.ProgressBar.Position := 5; RI(o.ProgressBar.Position);|b: TTaskDialogBaseButtonItem;", '?defined(FPC) or (CompilerVersion >= 20)'),
     ('d', 'TFindDialog', 'CloseDialog of one not shown', "o.FindText := 'a'; o.CloseDialog; RS(o.FindText);", None),
-    # the filters' bars as #124: a bar of the table ends the statements
-    ('fpc', 'TOpenDialog', 'ExtractAllFilterMasks, FindMaskInFilter', "s := 'Text' + #124 + '*.txt' + #124 + 'All' + #124 + '*.*'; "
+    # the filters' bars as #124: a bar of the table ends the statements. A filter ends with a bar: the LCL's
+    # ExtractAllFilterMasks reads on past the #0 of one ending with a mask (Lazarus 4.8, filedialog.inc:184), and
+    # takes what the heap has there for more masks
+    ('fpc', 'TOpenDialog', 'ExtractAllFilterMasks, FindMaskInFilter', "s := 'Text' + #124 + '*.txt' + #124 + 'All' + #124 + '*.*' + #124; "
      "RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); "
      "RI(o.FindMaskInFilter('Text' + #124 + '*.txt;*.text' + #124 + 'Pas' + #124 + '*.pas', '*.pas'));|s: string;", None),
     # Registry, on the section's key (Windows: PLUG_GUARD)
@@ -2676,8 +2678,9 @@ PLUG_ROUTINE_TESTS = [
     # the LCL's Dialogs: the routines that open no window (the others are build.py's only)
     ('fpc', 'Dialogs: CreateMessageDialog', "f2 := CreateMessageDialog('m', mtInformation, [mbOK, mbCancel]); RS(f2.Caption); RB(f2.ComponentCount > 0); "
      "RB(f2.Visible); f2.Free; f2 := CreateMessageDialog('c', 'm', mtError, [mbOK]); RS(f2.Caption); f2.Free;", 'f2: TForm;'),
-    ('fpc', 'Dialogs: ExtractColorIndexAndColor', "L := TStringList.Create; L.Add('ColorA=FF00'); L.Add('ColorQ=12'); RB(ExtractColorIndexAndColor(L, 0, i, c)); "
-     "RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RB(ExtractColorIndexAndColor(L, 5, i, c)); L.Free;", 'L: TStringList; i: Integer; c: TColor;'),
+    ('fpc', 'Dialogs: ExtractColorIndexAndColor', "L := TStringList.Create; L.Add('ColorA=FF00'); L.Add('ColorQ=12'); L.Add('Other=1'); "
+     "RB(ExtractColorIndexAndColor(L, 0, i, c)); RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RI(i); "
+     "RB(ExtractColorIndexAndColor(L, 2, i, c)); L.Free;", 'L: TStringList; i: Integer; c: TColor;'),
     ('fpc', 'Dialogs: dbgs, GetDialogCaption', "RS(dbgs(ofReadOnly)); RS(dbgs([ofReadOnly, ofHideReadOnly])); RS(DbgS(tfAllowDialogCancellation)); "
      "RS(DbgS([tfAllowDialogCancellation])); RS(GetDialogCaption(1));", 'i: Integer;'),
     ('fpc', 'Dialogs: the constants', "RB(mbYesNoCancel = [mbYes, mbNo, mbCancel]); RB(mbOKCancel = [mbOK, mbCancel]); RB(mbYesNo = [mbYes, mbNo]); "
