@@ -22,7 +22,9 @@ TARGETS = ['System', 'Types', 'SysUtils', 'Classes', 'Math', 'StrUtils', 'DateUt
            # the classic line's own TUnicodeStrings, its Lines in Delphi 7 (its types only: emit.py)
            'SynUnicode',
            # what the hand-written uPSI_ plugins had: Free Pascal's IniFiles is fcl-base's, its Registry fcl-registry's
-           'IniFiles', 'Registry']
+           'IniFiles', 'Registry',
+           # Delphi's Mask and MaskUtils, the LCL's MaskEdit
+           'Mask', 'MaskUtils', 'MaskEdit']
 # Free Pascal's Graphics, Controls ... Grids are the LCL's (spaces.LAZARUS)
 # what a library takes of a unit that is no target (emit.EXTRA_CONSTS): the root keys of Delphi's Windows, which the
 # hand-written uPSI_Registry registered (Free Pascal's registry declares its own)

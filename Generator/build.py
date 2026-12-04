@@ -22,7 +22,7 @@ import vclatoms  # noqa: E402
 
 SRC = emit.SRC  # the engine's units
 NS = '-NSSystem.Win;Winapi;System;Vcl;Data;Vcl.Imaging;Data.Win'
-VCL = {'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Grids', 'SynEdit'}
+VCL = {'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls', 'ExtCtrls', 'Buttons', 'Grids', 'SynEdit', 'Mask', 'Dialogs'}
 
 
 lcl_dirs = spaces.lcl_dirs

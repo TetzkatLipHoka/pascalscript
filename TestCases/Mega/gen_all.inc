@@ -38,6 +38,7 @@
 {$I gen_libs_comobj.inc}
 {$I gen_libs_dateutils.inc}
 {$I gen_libs_dll.inc}
+{$I gen_libs_mask.inc}
 {$I gen_libs_math.inc}
 {$I gen_libs_stdlib.inc}
 {$I gen_libs_strutils.inc}
@@ -72,6 +73,7 @@ begin
   GenSec_libs_comobj;
   GenSec_libs_dateutils;
   GenSec_libs_dll;
+  GenSec_libs_mask;
   GenSec_libs_math;
   GenSec_libs_stdlib;
   GenSec_libs_strutils;

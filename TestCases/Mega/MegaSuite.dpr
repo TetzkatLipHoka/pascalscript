@@ -54,6 +54,8 @@ uses
   Dialogs,
   IniFiles,
   Registry,
+  Mask,
+  MaskUtils,
   uPSC_comobj,
   uPSR_comobj,
   uPSC_DB,
@@ -77,6 +79,9 @@ uses
   uPSI_Dialogs,
   uPSI_IniFiles,
   uPSI_Registry,
+  uPSC_Mask, // the late libraries the plugins are around (sec_hostplug)
+  uPSR_Mask,
+  uPSI_Mask,
   uPSComponent,
   uPSComponentExt,
   uPSComponent_Default,
@@ -101,6 +106,10 @@ uses
   Grids,
   IniFiles,
   uPSI_IniFiles, // the late libraries through their plugins (sec_hostplug)
+  MaskEdit,
+  uPSC_Mask,
+  uPSR_Mask,
+  uPSI_Mask,
   {$IFDEF MSWINDOWS}
   Registry, // behind Windows: its HKEY and root keys
   uPSI_Registry,

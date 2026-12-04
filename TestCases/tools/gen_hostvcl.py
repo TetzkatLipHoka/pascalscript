@@ -25,8 +25,9 @@ rx_type = re.compile(r"AddTypeS\s*\(\s*'(\w+)'\s*,\s*'([^']*)'", re.I)
 
 
 # the hand-written VCL units' last commit: the tests are made of the members they bound, which the generated units
-# (Generator/emit.py) must keep; uPSI_Dialogs is still hand-written
+# (Generator/emit.py) must keep; uPSI_Dialogs's is PLUGIN_BASE (Generator/legacy.py)
 BASE = '515514a'
+PLUGIN_BASE = '1ecc8dc'
 
 
 def source(u):
@@ -34,7 +35,9 @@ def source(u):
         text = subprocess.run(['git', 'show', '%s:Source/%s.pas' % (BASE, u)], cwd=ROOT, capture_output=True,
                               check=True).stdout.decode('latin1')
     else:
-        text = open(os.path.join(ROOT, 'Source', 'ThirdParty', u + '.pas'), encoding='latin1').read()
+        # uPSI_Dialogs at its last hand-written commit (Generator/legacy.py): the generated unit keeps its members
+        text = subprocess.run(['git', 'show', '%s:Source/ThirdParty/%s.pas' % (PLUGIN_BASE, u)], cwd=ROOT,
+                              capture_output=True, check=True).stdout.decode('latin1')
     # a declaration written over several lines, in pieces
     return re.sub(r"'\s*\n\s*\+\s*'", '', text.replace('\r\n', '\n'))
 
@@ -2256,8 +2259,8 @@ sys.path.insert(0, os.path.join(ROOT, 'Generator'))
 import legacy  # noqa: E402  what the hand-written plugins' compile sides declared (Generator/legacy.py)
 
 # the libraries (Generator/emitted) and their plugins of old, in the order a compile side registers them
-PLUG_LIBS = ['IniFiles', 'Registry']
-PLUG_FILES = ['uPSI_IniFiles.pas', 'uPSI_Registry.pas']
+PLUG_LIBS = ['IniFiles', 'Registry', 'Mask']
+PLUG_FILES = ['uPSI_IniFiles.pas', 'uPSI_Registry.pas', 'uPSI_Mask.pas']
 # a plugin the suite registers, and a library's classes it tests, only where a define is (the registry is Windows':
 # Free Pascal's of Linux is an XML file in the user's folder)
 PLUG_GUARD = {'Registry': 'MSWINDOWS'}
@@ -2372,6 +2375,12 @@ begin
   SIRegister_Std(Sender);
   SIRegister_Classes(Sender, True);
   RegisterDateTimeLibrary_C(Sender);
+  { the VCL, the LCL on Free Pascal: Mask's TCustomMaskEdit is StdCtrls' TCustomEdit }
+  SIRegister_Graphics(Sender, True);
+  SIRegister_Controls(Sender);
+  SIRegister_Forms(Sender);
+  SIRegister_StdCtrls(Sender);
+  SIRegister_Menus(Sender);
   Sender.AddDelphiFunction('function HKTemp(const Name: string): string');
   Sender.AddDelphiFunction('procedure HKDel(const Name: string)');
 end;
@@ -2401,6 +2410,11 @@ begin
     HK_RT := TPSRuntimeClassImporter.Create;
     RIRegister_Std(HK_RT);
     RIRegister_Classes(HK_RT, True);
+    RIRegister_Graphics(HK_RT, True);
+    RIRegister_Controls(HK_RT);
+    RIRegister_Forms(HK_RT);
+    RIRegister_StdCtrls(HK_RT);
+    RIRegister_Menus(HK_RT);
 %s
   end;
   RegisterClassLibraryRuntime(Exec, HK_RT);
@@ -2476,7 +2490,7 @@ def plug_head():
 
 
 # the libraries with routines, which RIRegister_<x>_Routines registers
-PLUG_ROUTINES = set()
+PLUG_ROUTINES = {'Mask'}
 
 
 def hp(text):
@@ -2490,6 +2504,8 @@ def hp(text):
 INI_FILE = "HKDel('a.ini'); o := %s.Create(HKTemp('a.ini'));"
 PLUG_MAKE = {
     'TRegistry': ('TRegistry', 'HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;', False, 'o.CloseKey; o.Free; HKRegGone;'),
+    'TCustomMaskEdit': ctl('TMaskEdit'),
+    'TMaskEdit': ctl('TMaskEdit'),
     'TRegIniFile': ('TRegIniFile', 'HKRegGone; o := TRegIniFile.Create(HKRegKey);', False, 'o.Free; HKRegGone;'),
     'TRegistryIniFile': ('TRegistryIniFile', 'HKRegGone; o := TRegistryIniFile.Create(HKRegKey);', False, 'o.Free; HKRegGone;'),
     'TCustomIniFile': ('TMemIniFile', INI_FILE % 'TMemIniFile', False, "o.Free; HKDel('a.ini');"),
@@ -2530,6 +2546,14 @@ PLUG_METHODS = [
      "x.Free; HKDel('c.ini');|x: TIniFile;", None),
     ('fpc', 'TIniFile', 'CacheUpdates', "o.CacheUpdates := True; RB(o.CacheUpdates); o.WriteInteger('s', 'k', 1); o.CacheUpdates := False; RB(o.CacheUpdates); RI(o.ReadInteger('s', 'k', 0));", None),
     ('fpc', 'TIniFileSection', 'Empty', "RB(o.Empty); RS(o.Name); RI(o.KeyList.Count);", None),
+    # Mask: a TMaskEdit on a form
+    ('both', 'TMaskEdit', 'EditMask, Text, EditText, IsMasked', "RB(o.IsMasked); o.EditMask := '000;1;_'; RB(o.IsMasked); o.Text := '12'; "
+     "RS(o.Text); RS(o.EditText); o.EditText := '345'; RS(o.Text); o.EditMask := ''; RB(o.IsMasked); RS(o.Text);", None),
+    ('both', 'TMaskEdit', 'ValidateEdit of a full text', "o.EditMask := '00;1;_'; o.Text := '12'; o.ValidateEdit; RS(o.Text); "
+     "o.EditMask := ''; o.Text := 'free'; o.ValidateEdit; RS(o.Text);", None),
+    ('d', 'TMaskEdit', 'GetTextLen', "o.Text := 'abc'; RI(o.GetTextLen); o.EditMask := '000;1;_'; o.Text := '1'; RI(o.GetTextLen);", None),
+    ('fpc', 'TMaskEdit', 'Clear', "o.EditMask := '000;1;_'; o.Text := '12'; o.Clear; RS(o.Text); RS(o.EditText);", None),
+    ('fpc', 'TMaskEdit', 'SpaceChar', "o.EditMask := '000;1;_'; RC(o.SpaceChar); o.SpaceChar := '*'; RC(o.SpaceChar); RS(o.EditText);", None),
     # Registry, on the section's key (Windows: PLUG_GUARD)
     ('d', 'TRegistry', 'GetDataAsString', REG_OPEN + "o.WriteString('v', 'abc'); RS(o.GetDataAsString('v')); RS(o.GetDataAsString('v', True)); "
      "o.WriteInteger('i', 5); RS(o.GetDataAsString('i')); RS(o.GetDataAsString('i', True));", '?CompilerVersion >= 20'),
@@ -2601,10 +2625,23 @@ def plug_fpc_ini(g):
         g.both(title, f'{ds} {x}', f'{dd} {x}', hp(setup), st, hp(down), False, guard='MSWINDOWS')
 
 
+# the routines of the LCL's MaskEdit, against Free Pascal (Delphi's are libs_mask's, against Delphi)
+PLUG_ROUTINE_TESTS = [
+    ('fpc', 'MaskEdit: FormatMaskText', "RS(FormatMaskText('!99/99/00;1;_', '123456')); RS(FormatMaskText('000;0;_', '12')); "
+     "RS(FormatMaskText('>LL;1;_', 'ab')); RS(FormatMaskText('[abc]0;1;_', 'b1', True));", 'i: Integer;'),
+    ('fpc', 'MaskEdit: SplitEditMask', "SplitEditMask('!99/99/00;1;_', m, b, c); RS(m); RB(b); RC(c); SplitEditMask('000;0;*', m, b, c); RS(m); RB(b); RC(c); "
+     "SplitEditMask('000', m, b, c); RS(m); RB(b); RC(c);", 'm: string; b: Boolean; c: Char;'),
+    ('fpc', 'MaskEdit: the constants', "RC(DefaultBlank); RC(MaskFieldSeparator); RC(MaskNoSave); RC(cMask_Number); RC(cMask_SetStart);", 'i: Integer;'),
+]
+
+
 def build_plug(which):
     g = build_model('hostplug' if which == 'd' else 'hostplugl', which, PLUG_MAKE, set(), {}, libs=MODEL_LIBS + PLUG_LIBS,
                     only=PLUG_LIBS, lib_guard=PLUG_GUARD)
     plug_methods(g, which)
+    for w, title, body, decl in PLUG_ROUTINE_TESTS:
+        if w in (which, 'both'):
+            g.both(title, decl, decl, '', body, '', False)
     if which == 'fpc':
         plug_fpc_ini(g)
     return g

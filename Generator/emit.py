@@ -153,7 +153,8 @@ end;
 '''
 
 # the types of a typed constant that is imported as its value
-SIMPLE_TYPED = {'TDATETIME', 'INTEGER', 'CARDINAL', 'DOUBLE', 'EXTENDED', 'SINGLE', 'BYTE', 'WORD', 'INT64', 'CURRENCY'}
+SIMPLE_TYPED = {'TDATETIME', 'INTEGER', 'CARDINAL', 'DOUBLE', 'EXTENDED', 'SINGLE', 'BYTE', 'WORD', 'INT64', 'CURRENCY',
+                'CHAR'}
 
 # types a compiler knows without declaring them, and what PascalScript calls them
 INTRINSIC = {'QWORD': 'UInt64'}
@@ -164,7 +165,7 @@ class Lib:
     unit names it), its two import units and their entry points"""
 
     def __init__(self, unit, cfile, rfile, centry, rentry, uses, parts=None, kind='routines', deps=(), streams=False,
-                 late=False, legacy=None):
+                 late=False, legacy=None, part_family=None):
         self.unit, self.cfile, self.rfile, self.centry, self.rentry, self.uses = unit, cfile, rfile, centry, rentry, uses
         self.parts = parts or [(unit, None)]
         self.kind = kind          # routines (a TPSExec registers them) | classes (a TPSRuntimeClassImporter)
@@ -175,6 +176,7 @@ class Lib:
         self.late = late
         # the hand-written unit whose run time names it keeps (legacy.py): its compile side, or its plugin
         self.legacy = legacy or cfile + '.pas'
+        self.part_family = part_family or {}     # unit -> the family (delphi, fpc) whose spaces alone it is taken in
 
 
 DATE_TYPES = re.compile(r'(?i)\b(TDateTime|TDate|TTime|TTimeStamp|TSystemTime)\b')
@@ -254,6 +256,14 @@ LIBS['IniFiles'] = Lib('IniFiles', 'uPSC_IniFiles', 'uPSR_IniFiles', 'SIRegister
 LIBS['Registry'] = Lib('Registry', 'uPSC_Registry', 'uPSR_Registry', 'SIRegister_Registry', 'RIRegister_Registry',
                        ['Registry'], kind='classes', deps=['Std', 'Classes', 'IniFiles'], late=True,
                        legacy='uPSI_Registry.pas')
+# Mask: Delphi's Mask and MaskUtils (its routines and constants, as uPSI_Mask had them), the LCL's MaskEdit (not Free
+# Pascal's MaskUtils of fcl-base, which no unit of the LCL uses); on the VCL's StdCtrls (TCustomEdit), not on ExtCtrls
+# and Grids, whose TCustomMaskEdit is bare
+LIBS['Mask'] = Lib('Mask', 'uPSC_Mask', 'uPSR_Mask', 'SIRegister_Mask', 'RIRegister_Mask', ['Mask', 'MaskUtils', 'MaskEdit'],
+                   parts=[('Mask', None), ('MaskUtils', None), ('MaskEdit', None)], kind='classes',
+                   deps=['Std', 'Classes', 'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls'], late=True,
+                   legacy='uPSI_Mask.pas', part_family={'MaskUtils': 'delphi'})
+VCL_UNITS.add('Mask')
 # constants a library takes of a unit that is no part of it, where its own units declare none of the name (snapshot.KEEP
 # keeps them), each a constant of the script's type given: the root keys of Delphi's Windows, HKEYs as uPSI_Registry
 # registered them (Delphi 7 to XE take no AddConstant of a Cardinal); Free Pascal's registry has its own
@@ -306,7 +316,7 @@ def legacy_owners():
     global _LEGACY
     if _LEGACY is None:
         _LEGACY = {}
-        for fn in legacy.FILES:
+        for fn in legacy.FILES + list(legacy.PLUGINS):
             for sname, imp, types in legacy.load(fn):
                 _LEGACY.setdefault(imp.upper(), set()).add(fn)
     return _LEGACY
@@ -678,6 +688,14 @@ class Emitter:
         self.units, self.groups, self.part_units = None, [], []
         for unit, which in lib.parts:
             units, groups = merge.merge(unit)
+            fam = lib.part_family.get(unit)
+            if fam:
+                # a part of one compiler's spaces only (Delphi's MaskUtils: the LCL's MaskEdit has its own)
+                units = {sp: u for sp, u in units.items() if spaces.BY_NAME[sp].family == fam}
+                for g in groups:
+                    g.variants = [v for v in ([t, {s for s in ss if spaces.BY_NAME[s].family == fam}, d]
+                                              for t, ss, d in g.variants) if v[1]]
+                groups = [g for g in groups if g.variants]
             self.part_units.append((unit, units))
             if self.units is None:
                 self.units = units
@@ -685,7 +703,8 @@ class Emitter:
                 if which is None or which(g):
                     g.unit = unit
                     self.groups.append(g)
-        self.universe = set(self.units)
+        # the spaces of every part: Mask is Delphi's Mask and MaskUtils and the LCL's MaskEdit
+        self.universe = set().union(*[set(units) for _, units in self.part_units])
         self.nesting = {}        # (nested type, spaces) -> registered (True while it is being made)
         self.types = []          # [(name, ps decl, spaces, flags)] in registration order
         self.typed = {}          # upper name -> True when registered (or being), False when it cannot be
@@ -725,8 +744,6 @@ class Emitter:
         # a library other than SynEdit takes no type of a unit only SynEdit sees (its TDropFilesEvent is no type of the
         # VCL's Forms), as one of the RTL takes none of the LCL below
         own = synedit_only_units() if self.lib.name != 'SynEdit' else set()
-        # nor one of a late library after it (Free Pascal's registry declares an HKEY of Linux: none of ComObj)
-        own = own | {u.lower() for u in late_units() - lib_units(self.lib)}
         hit = [h for h in type_index().get(n, []) if h[0].lower() not in own] or None
         if hit and self.lib.late:
             # its own units' first, as a target's are (all_units has the late ones last)
@@ -738,9 +755,14 @@ class Emitter:
         self.typed[n] = True             # a recursion through itself is fine
         ok_any = False
         covered = set()                  # a space takes the first unit's declaration of the name
+        later = late_units() - lib_units(self.lib)
         for u, g, uni in hit:
             # a library of the RTL takes no type of the LCL (Free Pascal Linux' HINST is LCLType's only)
             ex = set() if self.lib.unit in VCL_UNITS else lcl_spaces(u)
+            if u.upper() in later:
+                # nor one of a late library after it where only a late root has its unit (Free Pascal's registry
+                # declares an HKEY of Linux: none of ComObj)
+                ex = ex | late_root_spaces(u)
             if ex:
                 c2 = covered | ex
                 ok_any = self.need_group(n, u, g, uni, c2) or ok_any
@@ -1401,13 +1423,26 @@ class Emitter:
         us = self.uses()
         own = {p[0].lower() for p in self.lib.parts}
         last = [n for n, sset in us if n.lower() in own and sset >= self.universe]
-        assert last, 'no unit of the library in every space'
+        tail = None
+        if not last:
+            # no unit of the library in every space (Mask: Delphi's Mask and MaskUtils, the LCL's MaskEdit): its units
+            # last, those of one set of spaces, else the others
+            groups = {}
+            for n, sset in us:
+                if n.lower() in own:
+                    groups.setdefault(frozenset(sset), []).append(n)
+            assert len(groups) == 2, 'the units of the library in more than two sets of spaces'
+            (a, na), (b, nb) = sorted(groups.items(), key=lambda kv: (min(ORDER.index(x) for x in kv[0])))
+            assert not a & b and a | b == self.universe, 'the units of the library overlap'
+            o, c = merge.directives(a, self.universe)
+            tail = '  %s%s{$ELSE}%s%s;' % (o, ', '.join(na), ', '.join(nb), c)
+            last = na + nb
         for n, sset in us:
             if n in last:
                 continue
             o, c = merge.directives(sset, self.universe)
             lines.append('  %s%s,%s' % (o, n, c))
-        lines.append('  %s;' % ', '.join(last))
+        lines.append(tail or '  %s;' % ', '.join(last))
         return lines
 
     def guarded(self, out, sset, uni, body, ind='  '):

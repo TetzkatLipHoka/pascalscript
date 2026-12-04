@@ -1,0 +1,27 @@
+# what of Mask is not imported, and why
+TCustomMaskEdit.EditText, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: string|iptrw
+TCustomMaskEdit.GetTextLen, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: function GetTextLen: Integer
+TCustomMaskEdit.IsMasked, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: Boolean|iptr
+TCustomMaskEdit.Text, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: string|iptrw
+class EDBEditError (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+class EInvalidCodePoint (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EINVALIDUTF8
+class EInvalidEditMask (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EDBEDITERROR
+class EInvalidUtf8 (fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+methods and properties of TPoint
+    not imported yet
+procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
+    Graphics's registers it: one routine to a script
+type TINTMASKREC (fpc-lx64, fpc-w32, fpc-w64)
+    a field of a type not imported: Literal: TUtf8Char
+type TInternalMask
+    uses a type not imported: array[1..255] of TIntMaskRec
+type TUTF8Char
+    no such type in a script: string[7]

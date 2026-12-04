@@ -39,6 +39,9 @@ begin
     '    o.WriteInteger(v2, v7);' + #10 + '    o.WriteString(v2, v2);' + #10 + '    o.WriteExpandString(v2, v2);' + #10 + '    o.WriteTime(v2, v9);' + #10 + '    v11 := o.CurrentKey;' + #10 +
     '    v2 := o.CurrentPath;' + #10 + '    v6 := o.LazyWrite;' + #10 + '    o.LazyWrite := v6;' + #10 + '    v11 := o.RootKey;' + #10 + '    o.RootKey := v11;' + #10 + '    v1 := o.Access;' + #10 +
     '    o.Access := v1;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Mask: TMaskEdit', 'var o: TMaskEdit;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Mask: TCustomMaskEdit', 'var o: TCustomMaskEdit; v1: boolean; v2: string;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.ValidateEdit;' + #10 + '    o.GetTextLen;' + #10 + '    v1 := o.IsMasked;' +
+    #10 + '    v2 := o.EditText;' + #10 + '    o.EditText := v2;' + #10 + '    v2 := o.Text;' + #10 + '    o.Text := v2;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
 end;
 
 {$ENDIF}

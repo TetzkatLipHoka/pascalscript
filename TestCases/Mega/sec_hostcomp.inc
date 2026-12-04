@@ -1765,6 +1765,44 @@ begin
   end;
 end;
 
+{ uPSI_Mask, around the generated Mask: its TMaskEdit on StdCtrls' TCustomEdit, the routines of MaskUtils }
+procedure HC_MaskPlugin;
+var
+  S: TPSScript;
+  Pc: TPSImport_Classes;
+  Pg: TPSImport_Controls;
+  Ps: TPSImport_StdCtrls;
+  Pf: TPSImport_Forms;
+  Pm: TPSImport_Mask;
+begin
+  S := HC_New('var f: TForm; e: TMaskEdit; begin f := TForm.CreateNew(nil, 0); e := TMaskEdit.Create(f); e.Parent := f;' +
+    ' e.EditMask := ''000;1;_''; e.Text := ''12''; RS(e.Text); RS(e.EditText); if e.IsMasked then RN(''masked''); f.Free;' +
+    ' RS(FormatMaskText(''000-00;1;_'', ''12345'')); RS(DefaultBlank); end.');
+  Pc := TPSImport_Classes.Create(nil);
+  Pg := TPSImport_Controls.Create(nil);
+  Ps := TPSImport_StdCtrls.Create(nil);
+  Pf := TPSImport_Forms.Create(nil);
+  Pm := TPSImport_Mask.Create(nil);
+  try
+    TPSPluginItem(S.Plugins.Add).Plugin := Pc;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pg;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pf;
+    TPSPluginItem(S.Plugins.Add).Plugin := Ps;
+    TPSPluginItem(S.Plugins.Add).Plugin := Pm;
+    RB(S.Compile);
+    HC_FirstMsg(S);
+    RB(S.Execute);
+    RS(string(S.ExecErrorToString));
+  finally
+    S.Free;
+    Pc.Free;
+    Pg.Free;
+    Ps.Free;
+    Pf.Free;
+    Pm.Free;
+  end;
+end;
+
 var
   HC_TypesWhich: Integer = 0;
 
@@ -3163,6 +3201,7 @@ begin
   P('plugin: uPSComponent_DB', HC_DBPlugin, 'F,T,0,0,T');
   P('plugin: uPSComponent_COM', HC_ComPlugin, 'F,T,0,no object,T');
   P('plugin: uPSI_Dialogs, uPSI_IniFiles, uPSI_Registry', HC_ImportPlugins, 'T,1,[Hint] (1:21): Variable ''I'' never used,t,key,T');
+  P('plugin: uPSI_Mask', HC_MaskPlugin, 'T,0,12 ,12_,masked,123-  ,_,T,No Error');
   P('import: the types of the controls and forms alone', HC_TypesAlone, 'T,T');
   P('plugin: the old names', HC_Aliases, 'T,T,T,T,T,T,T,T,T,T,T');
   { TPSScriptDebugger }
