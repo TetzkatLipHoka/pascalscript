@@ -1,0 +1,13 @@
+# what of Registry is not imported, and why
+TRegistry.function ReadMultiString(const Name: string): TArray<string>;
+    a type not imported: TArray
+TRegistry.procedure WriteMultiString(const Name: string; const Value: TArray<string>);
+    a type not imported: TArray
+TRegistryIniFile.destructor destroy; override;
+    a destructor: a script frees an object with Free or TObject's Destroy
+class ERegistryException (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64, fpc-w32, fpc-w64, fpc-lx64)
+    its parent is not imported: EXCEPTION
+type TArray
+    a class type is not imported yet
+type TArray
+    uses a type not imported: array of T

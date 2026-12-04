@@ -101,6 +101,10 @@ uses
   Grids,
   IniFiles,
   uPSI_IniFiles, // the late libraries through their plugins (sec_hostplug)
+  {$IFDEF MSWINDOWS}
+  Registry, // behind Windows: its HKEY and root keys
+  uPSI_Registry,
+  {$ENDIF}
   uPSC_DB,
   uPSR_DB,
   uPSC_graphics,

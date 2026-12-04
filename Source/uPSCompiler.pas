@@ -14971,7 +14971,11 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
     end;
 
     { the candidate the arguments call; nil and True where there is but one, so
-      that the call is read as ever; False, with an error, where none or a tie }
+      that the call is read as ever; False, with an error, where none or a tie.
+      A host class's method beats an ancestor's that costs as much (TB.Create(S)
+      before TA.Create(S; X: Integer = 0)), as in Delphi 7, 13.2 and FPC
+      (measured): MethodGroup lists the nearer class's first; a tie within one
+      class is ambiguous there too }
     function PickOverload(aCands: TPSList; const aName: tbtString; out aPick: TObject): Boolean;
     var
       lIdx, lCost, lBestCost: Longint;
@@ -14993,7 +14997,9 @@ if Val <> nil then CheckIntf(Val, vt, InvalidVal, False);
           aPick := aCands[lIdx];
           lBestCost := lCost;
           lTie := False;
-        end else if lCost = lBestCost then
+        end else if (lCost = lBestCost) and not ((aPick is TPSDelphiClassItem) and
+          (TObject(aCands[lIdx]) is TPSDelphiClassItem) and
+          (TPSDelphiClassItem(aPick).Owner <> TPSDelphiClassItem(aCands[lIdx]).Owner)) then
           lTie := True;
       end;
       Result := False;

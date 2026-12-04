@@ -905,12 +905,14 @@ begin
   RS(s);
 end;
 
+{ the suite's own key under HKEY_CURRENT_USER\Software\PascalScriptTests; suites that run at once keep apart }
 function HVRegKey: string;
 begin
-  Result := 'Software\PascalScriptMegaTest' + IntToStr(GetCurrentProcessId); { suites that run at once keep apart }
+  Result := 'Software\PascalScriptTests\Mega' + IntToStr(GetCurrentProcessId);
 end;
 
-{ the suite's own registry key gone, whatever a test left }
+{ the suite's own registry key gone, whatever a test left, and PascalScriptTests too where nothing else is in it
+  (RegDeleteKey leaves a key that has a subkey) }
 procedure HVRegGone;
 var
   R: TRegistry;
@@ -922,6 +924,7 @@ begin
   finally
     R.Free;
   end;
+  RegDeleteKey(HKEY_CURRENT_USER, 'Software\PascalScriptTests');
 end;
 
 procedure HVDel(const Name: string);

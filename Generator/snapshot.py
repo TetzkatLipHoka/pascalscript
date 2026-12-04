@@ -21,9 +21,13 @@ TARGETS = ['System', 'Types', 'SysUtils', 'Classes', 'Math', 'StrUtils', 'DateUt
            'SynGutterBase', 'SynGutter', 'SynEditMarks',
            # the classic line's own TUnicodeStrings, its Lines in Delphi 7 (its types only: emit.py)
            'SynUnicode',
-           # what the hand-written uPSI_ plugins had: Free Pascal's IniFiles is fcl-base's
-           'IniFiles']
+           # what the hand-written uPSI_ plugins had: Free Pascal's IniFiles is fcl-base's, its Registry fcl-registry's
+           'IniFiles', 'Registry']
 # Free Pascal's Graphics, Controls ... Grids are the LCL's (spaces.LAZARUS)
+# what a library takes of a unit that is no target (emit.EXTRA_CONSTS): the root keys of Delphi's Windows, which the
+# hand-written uPSI_Registry registered (Free Pascal's registry declares its own)
+KEEP = {'HKEY_CLASSES_ROOT', 'HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE', 'HKEY_USERS', 'HKEY_PERFORMANCE_DATA',
+        'HKEY_CURRENT_CONFIG', 'HKEY_DYN_DATA'}
 
 
 def targets(sp):
@@ -95,7 +99,7 @@ def prune(units, keep):
             if d.kind == 'enum':
                 for n, _ in d.items:
                     index.setdefault(n.upper(), []).append(d)
-    todo = set()
+    todo = set(KEEP)
     for key in keep:
         if key in units:
             refs(units[key].decls, todo)

@@ -250,6 +250,14 @@ VCL_UNITS.add('SynEdit')               # it takes the LCL's types
 # the hand-written uPSI_ plugins' units, after the others (late): IniFiles (Free Pascal's is fcl-base's)
 LIBS['IniFiles'] = Lib('IniFiles', 'uPSC_IniFiles', 'uPSR_IniFiles', 'SIRegister_IniFiles', 'RIRegister_IniFiles',
                        ['IniFiles'], kind='classes', deps=['Std', 'Classes'], late=True, legacy='uPSI_IniFiles.pas')
+# Registry (Free Pascal's is fcl-registry's, on Linux its XML registry): TRegistryIniFile is a TCustomIniFile
+LIBS['Registry'] = Lib('Registry', 'uPSC_Registry', 'uPSR_Registry', 'SIRegister_Registry', 'RIRegister_Registry',
+                       ['Registry'], kind='classes', deps=['Std', 'Classes', 'IniFiles'], late=True,
+                       legacy='uPSI_Registry.pas')
+# constants a library takes of a unit that is no part of it, where its own units declare none of the name (snapshot.KEEP
+# keeps them), each a constant of the script's type given: the root keys of Delphi's Windows, HKEYs as uPSI_Registry
+# registered them (Delphi 7 to XE take no AddConstant of a Cardinal); Free Pascal's registry has its own
+EXTRA_CONSTS = {'Registry': [('Windows', {n for n in snapshot.KEEP if n.startswith('HKEY_')}, 'HKEY')]}
 
 
 for _k, _l in LIBS.items():
@@ -337,7 +345,9 @@ _UNITS = {}                      # unit -> {space: its model}, of the index
 
 def all_units():
     """every unit of the snapshots: the target units first (their declaration wins where another unit of the
-    closure has one of the same name), then the rest of the closure"""
+    closure has one of the same name), then the rest of the closure; the late libraries' units last (a name another
+    unit declares too is that one's to the others: Free Pascal's HKEY is Windows' to ComObj, not registry's)"""
+    late = {u.lower() for x in LIBS.values() if x.late for u, _ in x.parts}
     seen = {t.lower(): t for t in snapshot.TARGETS}
     for sp in spaces.SPACES:
         d = os.path.join(spaces.HERE, 'api', sp.name)
@@ -345,7 +355,9 @@ def all_units():
             for f in os.listdir(d):
                 if f.endswith('.api'):
                     seen.setdefault(f[:-4].lower(), f[:-4])      # one unit, whatever its file's case
-    return list(snapshot.TARGETS) + sorted(v for k, v in seen.items() if v not in snapshot.TARGETS)
+    first = [t for t in snapshot.TARGETS if t.lower() not in late]
+    return first + sorted(v for k, v in seen.items() if v not in snapshot.TARGETS and k not in late) + \
+        [v for k, v in seen.items() if k in late]
 
 
 def _index():
@@ -549,6 +561,25 @@ def lcl_spaces(u):
     return _LCL[u]
 
 
+_LATE_ROOT = {}
+
+
+def late_root_spaces(u):
+    """the Free Pascal spaces whose unit u comes from a folder of spaces.LATE_ROOTS (its snapshot's source)"""
+    if u not in _LATE_ROOT:
+        out = set()
+        for sp in spaces.SPACES:
+            f = os.path.join(spaces.HERE, 'api', sp.name, u + '.api')
+            if sp.family == 'fpc' and os.path.isfile(f):
+                with open(f, encoding='utf-8') as h:
+                    h.readline()
+                    src = h.readline()
+                if any(' %s/' % r in src for r in spaces.LATE_ROOTS):
+                    out.add(sp.name)
+        _LATE_ROOT[u] = out
+    return _LATE_ROOT[u]
+
+
 def enum_subrange(t, sset):
     """whether type t is a subrange of an enum's values in spaces sset (TBorderStyle = bsNone..bsSingle)"""
     if not isinstance(t, str) or not re.fullmatch(r'[\w.]+', t):
@@ -566,6 +597,11 @@ def renamed(m, text, k):
     for n, names in getattr(m, 'ren', {}).items():
         text = re.sub(r'(?i)(?<![\w.])%s\b' % re.escape(n), names[k], text)
     return text
+
+
+def enum_type(name):
+    """whether type name is an enumeration in some space"""
+    return any(d.kind == 'enum' for u, g, _ in type_index().get(bare(name).upper(), []) for t, ss, d in g.variants)
 
 
 def scoped_enum(name):
@@ -689,7 +725,13 @@ class Emitter:
         # a library other than SynEdit takes no type of a unit only SynEdit sees (its TDropFilesEvent is no type of the
         # VCL's Forms), as one of the RTL takes none of the LCL below
         own = synedit_only_units() if self.lib.name != 'SynEdit' else set()
+        # nor one of a late library after it (Free Pascal's registry declares an HKEY of Linux: none of ComObj)
+        own = own | {u.lower() for u in late_units() - lib_units(self.lib)}
         hit = [h for h in type_index().get(n, []) if h[0].lower() not in own] or None
+        if hit and self.lib.late:
+            # its own units' first, as a target's are (all_units has the late ones last)
+            mine = {p[0].lower() for p in self.lib.parts}
+            hit = sorted(hit, key=lambda h: h[0].lower() not in mine)
         if hit is None:
             self.typed[n] = False
             return False
@@ -1242,7 +1284,8 @@ class Emitter:
         if hit:
             return '%s.%s' % (hit[0], t)
         pref = [p[0] for p in self.lib.parts] + ['System'] + list(snapshot.TARGETS)
-        return '%s.%s' % (min(both, key=lambda u: pref.index(u) if u in pref else len(pref)), t)
+        # by name among the rest: a set's order is the hash seed's (Buttons' TImageIndex of ImgList and of UITypes)
+        return '%s.%s' % (min(both, key=lambda u: (pref.index(u) if u in pref else len(pref), u)), t)
 
     def scope_unit(self, t, sp, home=None):
         """the unit whose type t the library's (first) unit, or home, sees in space sp: its own, else the last unit
@@ -2013,7 +2056,11 @@ class ClassEmitter(Emitter):
         for u, g, ss in hits:
             if u.upper() in own:
                 continue                      # SysUtils' Exception, System's TInterfacedObject: not this way
+            # a later late library's unit is none where only a late root has it (Free Pascal's registry)
+            gone = late_root_spaces(u) if u.upper() in late_units() else set()
             for sp in sorted(ss, key=ORDER.index):
+                if sp in gone:
+                    continue
                 node = node_in(u, sp, n)
                 if sp not in c.nodes and node is not None and node.kind == 'class' and not node.get('generic'):
                     c.nodes[sp], c.units[sp] = node, u      # not fgl's TFPGObjectList<T>: no class to a script
@@ -2520,6 +2567,14 @@ class ClassEmitter(Emitter):
             elif re.fullmatch(r'[A-Za-z_][\w.]*\s*\(.*\)', v) and pointer_type(re.match(r'[A-Za-z_][\w.]*', v).group(0)):
                 # SynEdit's NullRange = TSynEditRange(-1), a Pointer
                 self.lose('const ' + d.name, 'a pointer, which no AddConstant takes: ' + v)
+            elif re.fullmatch(r'[A-Za-z_][\w.]*\s*\(.*\)', v) and enum_type(re.match(r'[A-Za-z_][\w.]*', v).group(0)):
+                # a value of an enumeration by a cast (Registry's rdNone of Delphi 12 = TRegDataType(... + 1)): a
+                # constant of that type, of the host's value
+                et = bare(re.match(r'[A-Za-z_][\w.]*', v).group(0))
+                if self.need(et, sset):
+                    self.items.append(('C', d.name, 'enum:' + et, sset, g.unit))
+                else:
+                    self.lose('const ' + d.name, 'a value of an enumeration not imported: ' + v)
             else:
                 keep.append([t, sset, d])
         ng = merge.Group(g.key)
@@ -2541,6 +2596,14 @@ class ClassEmitter(Emitter):
                 for t, sset, d in g.variants:
                     if d.kind in ('enum', 'set', 'subrange', 'alias', 'strong', 'array', 'record', 'proc'):
                         self.need(d.name, None)
+        own = {g.key[1]: set(g.spaces()) for g in self.groups if g.key[0] == 'C'}
+        for unit, names, typ in EXTRA_CONSTS.get(self.lib.name, ()):
+            for g in merge.merge(unit)[1]:
+                if g.key[0] == 'C' and g.key[1] in names:
+                    for t, ss, d in g.variants:
+                        ss = (ss & self.universe) - own.get(g.key[1], set())
+                        if ss and self.need(typ, ss):
+                            self.items.append(('C', d.name, 'uint:' + typ, ss, unit))
         for n in EXTRA_TYPES.get(self.lib.name, []):
             self.need(n, None)
         for c in self.classes:
@@ -2668,15 +2731,22 @@ class ClassEmitter(Emitter):
     LEGACY_SYN = {'longint': 'integer', 'longword': 'cardinal', 'dword': 'cardinal'}
 
     def legacy_score(self, m, types):
-        """2 where method m takes the hand-written declaration's parameter types (some may take defaults), else 0"""
+        """(2, retyped) where method m takes the hand-written declaration's parameter types (some may take defaults),
+        retyped: [(index, type)] of the untyped ones it typed (TRegistry.ReadBinaryData's var Buffer: Integer); else
+        (0, None)"""
         ps = m.d.params
         if types is None or not sum(1 for p in ps if p.default is None) <= len(types) <= len(ps):
-            return 0
+            return 0, None
 
         def syn(t):
             return self.LEGACY_SYN.get(t, t)
-        gen = [syn(bare(merge.norm(p.type))) if p.type else '' for p in ps[:len(types)]]
-        return 2 if gen == [syn(t) for t in types] else 0
+        retyped = []
+        for i, (p, t) in enumerate(zip(ps, types)):
+            if p.type is None and p.mode in ('var', 'const', 'out'):
+                retyped.append((i, t))
+            elif p.type is None or syn(bare(merge.norm(p.type))) != syn(t):
+                return 0, None
+        return 2, retyped
 
     def legacy_target(self, by, h, kind, name, types, sp):
         """(class, member, renamed) a call of the hand-written member resolves to in space sp: of h's class or its
@@ -2695,11 +2765,11 @@ class ClassEmitter(Emitter):
                 for m in (c.props if kind == 'P' else c.methods):
                     if m.d.name.upper() != nm or sp not in m.sset or m.alias:
                         continue
-                    score = 2 if kind == 'P' else self.legacy_score(m, types)
+                    score, rt = (2, []) if kind == 'P' else self.legacy_score(m, types)
                     if score and (best is None or score > best[0]):
-                        best = (score, c, m)
+                        best = (score, c, m, rt)
             if best:
-                return best[1], best[2], renamed
+                return best[1], best[2], renamed, best[3]
         return None
 
     def legacy_aliases(self):
@@ -2724,30 +2794,52 @@ class ClassEmitter(Emitter):
                 if t is None:
                     miss.setdefault((what, 'no member takes its parameters: ' + decl), set()).add(sp)
                     continue
-                x, m, renamed = t
+                x, m, renamed, rt = t
                 imp = (m.d.name if kind == 'P' else m.imp).upper()
-                if x is c and imp == name.upper():
+                if x is c and imp == name.upper() and not rt:
                     continue
                 own = c.props if kind == 'P' else c.methods
                 if any(sp in y.sset and (y.d.name if kind == 'P' else y.imp or '').upper() == name.upper()
                        for y in own if y is not m):
                     miss.setdefault((what, 'its name is another member of the class there'), set()).add(sp)
                     continue
-                acc.setdefault((h.upper(), kind, name.upper(), id(m)), [c, kind, name, x, m, renamed, set()])[6].add(sp)
+                acc.setdefault((h.upper(), kind, name.upper(), id(m), tuple(rt)),
+                               [c, kind, name, x, m, renamed, rt, set()])[7].add(sp)
         for (what, why), sps in miss.items():
             self.lose('%s (%s)' % (what, ', '.join(sorted(sps, key=ORDER.index))), why)
-        for c, kind, name, x, m, renamed, sset in acc.values():
+        for c, kind, name, x, m, renamed, rt, sset in acc.values():
             a = Member(m.kind, m.d, sset)
             a.alias, a.imp, a.wrap = (x, m), name.upper(), m.wrap
             a.event, a.streams, a.ren = m.event, m.streams, m.ren
-            if renamed:
-                # its declaration is the member's, named so
-                pat = r'(?i)^(\w+\s+)%s\b' % re.escape(m.d.name)
-                a.decls = [(re.sub(pat, lambda r: r.group(1) + name, re.sub(r'\s*overload;$', '', d)), ss & sset)
-                           for d, ss in m.decls if ss & sset]
-                (c.props if kind == 'P' else c.methods).append(a)
-            else:
+            if not (renamed or rt):
                 c.aliases.append(a)
+                continue
+            # a member a script declares too: the member's declaration, named so, its untyped parameters typed as
+            # the hand-written one had them, an overload beside the member there
+            pat = r'(?i)^(\w+\s+)%s\b' % re.escape(m.d.name)
+            a.decls = []
+            for d, ss in m.decls:
+                if ss & sset:
+                    d = re.sub(r'\s*overload;$', '', d)
+                    if renamed:
+                        d = re.sub(pat, lambda r: r.group(1) + name, d)
+                    if rt:
+                        d = self.retype(d, rt) + ' overload;'
+                    a.decls.append((d, ss & sset))
+            if rt:
+                m.ov = True
+                m.decls = [(d if d.endswith(' overload;') else d + ' overload;', ss) for d, ss in m.decls]
+            (c.props if kind == 'P' else c.methods).append(a)
+
+    @staticmethod
+    def retype(decl, rt):
+        """a method's script declaration, the untyped parameters of rt [(index, type)] typed so, by reference: the
+        native call takes the variable's address (a script's AnyString passes its characters')"""
+        i, j = decl.index('('), decl.rindex(')')
+        ps = decl[i + 1:j].split('; ')
+        for k, t in rt:
+            ps[k] = 'var ' + re.sub(r':\s*AnyString$', ': ' + t, re.sub(r'^(var|const|out)\s+', '', ps[k]))
+        return decl[:i + 1] + '; '.join(ps) + decl[j:]
 
     # ------------------------------------------------------------------ the units
 
@@ -2929,6 +3021,8 @@ class ClassEmitter(Emitter):
             if ms is meth and c.aliases:
                 out.append(["{ under the hand-written plugin's names too, which compiled bytecode names }"])
             for m in ms:
+                if m.alias and m.alias[0] is c and m.imp == m.alias[1].imp:
+                    continue                  # a member's typed overload: the member's own registration binds it
                 # an alias binds its member, of the class that declares it (TIniFile's CREATE: TCustomIniFile's Create)
                 k = m.alias[0].name if m.alias else c.name
                 ptr = '@%s.%s' % (k if m.wrap is None else k + '_PS', m.d.name if m.wrap is None else m.wrap)
@@ -3080,6 +3174,11 @@ class ClassEmitter(Emitter):
                 et = cls[5:]
                 body = ["if S.FindType('%s') <> nil then S.AddConstantN('%s', '%s').SetUInt(Ord(%s.%s));"
                         % (et, name, et, unit, name)]
+            elif cls.startswith('uint:'):
+                # an unsigned integer of that type, of the pointer's size (EXTRA_CONSTS)
+                et = cls[5:]
+                body = ['{$IFDEF CPUX64}', "S.AddConstantN('%s', '%s').SetUInt64(%s.%s);" % (name, et, unit, name),
+                        '{$ELSE}', "S.AddConstantN('%s', '%s').SetUInt(%s.%s);" % (name, et, unit, name), '{$ENDIF}']
             else:
                 body = ["S.AddConstant('%s', %s.%s);" % (name, unit, name)]
             blocks.append([])

@@ -608,7 +608,7 @@ DIRECTIVES = CALLCONV | {
     'varargs', 'external', 'forward', 'export', 'far', 'near', 'local', 'deprecated', 'platform', 'experimental',
     'library', 'message', 'dispid', 'unsafe', 'delayed', 'noreturn', 'compilerproc', 'iocheck', 'rtlproc',
     'nostackframe', 'enumerator', 'cppdecl', 'cblock', 'weakexternal', 'public', 'alias', 'internproc',
-    'internconst', 'is_noreturn', 'winapi', 'mwpascal', 'noinline', 'nodefault', 'optional'}
+    'internconst', 'is_noreturn', 'winapi', 'mwpascal', 'noinline', 'nodefault', 'optional', 'unimplemented'}
 HINTS = {'deprecated', 'platform', 'experimental', 'library', 'unimplemented'}
 
 

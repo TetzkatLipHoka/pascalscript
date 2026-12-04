@@ -60,6 +60,10 @@ def src_units(tree):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+# Free Pascal's folders a late library's unit is found in, which the search had not before (fcl-registry's registry):
+# a unit of them is none to the libraries before that one (emit.late_root_spaces)
+LATE_ROOTS = ['packages/fcl-registry/src']
+
 # the namespaces a unit's short name is found under (System.SysUtils is SysUtils)
 PREFIXES = ('System.Win.', 'System.', 'Winapi.', 'Vcl.', 'Data.', 'Soap.', 'Xml.', 'Web.')
 
@@ -86,7 +90,7 @@ class Space:
             dirs = ['rtl/' + d for d in osdir] + ['rtl/' + cpu, 'rtl/inc', 'rtl/objpas', 'rtl/objpas/sysutils',
                                                    'rtl/objpas/classes', 'rtl/' + cpu.replace('i386', 'x86'),
                                                    'packages/rtl-objpas/src/inc', 'packages/fcl-base/src',
-                                                   'packages/fcl-db/src/base', 'packages/rtl-extra/src/inc']
+                                                   'packages/fcl-db/src/base', 'packages/rtl-extra/src/inc'] + LATE_ROOTS
             if self.plat != 'lx64':
                 dirs += ['packages/winunits-base/src', 'packages/rtl-objpas/src/win']
             else:

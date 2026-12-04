@@ -22,6 +22,23 @@ begin
     '    o.WriteDateTime(v1, v1, v5);' + #10 + '    o.WriteFloat(v1, v1, v6);' + #10 + '    o.WriteTime(v1, v1, v5);' + #10 + '    o.ReadSection(v1, v7);' + #10 + '    o.ReadSections(v7);' + #10 +
     '    o.ReadSectionValues(v1, v7);' + #10 + '    o.EraseSection(v1);' + #10 + '    o.DeleteKey(v1, v1);' + #10 + '    o.UpdateFile;' + #10 + '    o.ValueExists(v1, v1);' + #10 + '    v1 := o.FileName;' +
     #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Registry: TRegistryIniFile', 'var o: TRegistryIniFile; v1: string; v2: longword; v3: treginifile;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o := TRegistryIniFile.Create(v1);' + #10 +
+    '    o := TRegistryIniFile.Create1(v1, v2);' + #10 + '    v3 := o.RegIniFile;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Registry: TRegIniFile', 'var o: TRegIniFile; v1: string; v2: longword; v3: longint; v4: boolean; v5: tstrings;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o := TRegIniFile.Create(v1);' + #10 +
+    '    o := TRegIniFile.Create1(v1, v2);' + #10 + '    o.ReadString(v1, v1, v1);' + #10 + '    o.ReadInteger(v1, v1, v3);' + #10 + '    o.WriteInteger(v1, v1, v3);' + #10 + '    o.WriteString(v1, v1, v1);' +
+    #10 + '    o.ReadBool(v1, v1, v4);' + #10 + '    o.WriteBool(v1, v1, v4);' + #10 + '    o.ReadSection(v1, v5);' + #10 + '    o.ReadSections(v5);' + #10 + '    o.ReadSectionValues(v1, v5);' + #10 +
+    '    o.EraseSection(v1);' + #10 + '    o.DeleteKey(v1, v1);' + #10 + '    v1 := o.FileName;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Registry: TRegistry', 'var o: TRegistry; v1: longword; v2: string; v3: tregdatainfo; v4: tregkeyinfo; v5: tstrings; v6: boolean; v7: integer; v8: currency; v9: tdatetime; v10: double; v11: hkey;' + #10 + 'begin' + #10 +
+    '  if False then' + #10 + '  begin' + #10 + '    o := TRegistry.Create;' + #10 + '    o := TRegistry.Create1(v1);' + #10 + '    o.CloseKey;' + #10 + '    o.CreateKey(v2);' + #10 + '    o.DeleteKey(v2);' +
+    #10 + '    o.DeleteValue(v2);' + #10 + '    o.GetDataInfo(v2, v3);' + #10 + '    o.GetDataSize(v2);' + #10 + '    o.GetDataType(v2);' + #10 + '    o.GetKeyInfo(v4);' + #10 + '    o.GetKeyNames(v5);' +
+    #10 + '    o.GetValueNames(v5);' + #10 + '    o.HasSubKeys;' + #10 + '    o.KeyExists(v2);' + #10 + '    o.LoadKey(v2, v2);' + #10 + '    o.MoveKey(v2, v2, v6);' + #10 + '    o.OpenKey(v2, v6);' + #10 +
+    '    o.OpenKeyReadOnly(v2);' + #10 + '    o.ReadCurrency(v2);' + #10 + '    o.ReadBinaryData(v2, v7, v7);' + #10 + '    o.ReadBool(v2);' + #10 + '    o.ReadDate(v2);' + #10 + '    o.ReadDateTime(v2);' +
+    #10 + '    o.ReadFloat(v2);' + #10 + '    o.ReadInteger(v2);' + #10 + '    o.ReadString(v2);' + #10 + '    o.ReadTime(v2);' + #10 + '    o.RegistryConnect(v2);' + #10 + '    o.RenameValue(v2, v2);' + #10 +
+    '    o.ReplaceKey(v2, v2, v2);' + #10 + '    o.RestoreKey(v2, v2);' + #10 + '    o.SaveKey(v2, v2);' + #10 + '    o.UnLoadKey(v2);' + #10 + '    o.ValueExists(v2);' + #10 + '    o.WriteCurrency(v2, v8);' +
+    #10 + '    o.WriteBinaryData(v2, v7, v7);' + #10 + '    o.WriteBool(v2, v6);' + #10 + '    o.WriteDate(v2, v9);' + #10 + '    o.WriteDateTime(v2, v9);' + #10 + '    o.WriteFloat(v2, v10);' + #10 +
+    '    o.WriteInteger(v2, v7);' + #10 + '    o.WriteString(v2, v2);' + #10 + '    o.WriteExpandString(v2, v2);' + #10 + '    o.WriteTime(v2, v9);' + #10 + '    v11 := o.CurrentKey;' + #10 +
+    '    v2 := o.CurrentPath;' + #10 + '    v6 := o.LazyWrite;' + #10 + '    o.LazyWrite := v6;' + #10 + '    v11 := o.RootKey;' + #10 + '    o.RootKey := v11;' + #10 + '    v1 := o.Access;' + #10 +
+    '    o.Access := v1;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
 end;
 
 {$ENDIF}
