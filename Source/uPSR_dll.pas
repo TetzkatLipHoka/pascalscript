@@ -19,7 +19,7 @@ function UnloadAll(Caller: TPSExec): Boolean;
 
 implementation
 uses
-  {$IFNDEF UNIX}SysUtils{$ENDIF}
+  SysUtils
   {$IFDEF UNIX}
   , Unix, baseunix, dynlibs, termio, sockets
   {$ELSE}

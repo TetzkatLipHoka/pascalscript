@@ -425,7 +425,7 @@ def main():
     obs = {}
     for bits in ('32', '64'):
         obs[bits] = engine_observations(bits)
-        print(f'Engine Win{bits}: {len(obs[bits])} Beobachtungen', flush=True)
+        print(f'Engine Win{bits}: {len(obs[bits])} observations', flush=True)
     conf = []
     for n, ts in alltests.items():
         sec = mods[n].SECTION

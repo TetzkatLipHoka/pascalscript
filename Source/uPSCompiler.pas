@@ -2610,6 +2610,11 @@ begin
                 Owner.MakeError('', ecUnknownType, Parser.GetToken);
               exit;
             end;
+            { a script's Pointer is a number of an address's size to the case below: its open array is one of
+              Pointer, which takes the script's pointers as Delphi's does (an array of Cardinal took none) }
+            if Owner.IsScriptPointer(VCType) then
+              VCType := FindAndAddType(Owner, '!OPENARRAYOFPOINTER', 'array of Pointer')
+            else
             case VCType.BaseType of
               btU8: VCType := FindAndAddType(Owner, '!OPENARRAYOFU8', 'array of Byte');
               btS8: VCType := FindAndAddType(Owner, '!OPENARRAYOFS8', 'array of ShortInt');
@@ -9678,7 +9683,9 @@ function TPSPascalCompiler.ProcessSub(BlockInfo: TPSBlockInfo): Boolean;
       end;
       Result := False;
     end else
-    if (p1 <> nil) and (p1.BaseType = btSet) and (v2 is TPSValueArray) then
+    { an array constructor into a set or a dynamic array: its elements are checked one by one where it is built
+      (its own type, array of Variant, stands for any element; a script's Pointer takes no Variant) }
+    if (p1 <> nil) and (p1.BaseType in [btSet, btArray]) and (v2 is TPSValueArray) then
     begin
       Result := True;
     end else

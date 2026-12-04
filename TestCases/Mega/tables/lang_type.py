@@ -705,6 +705,9 @@ add(N('pointer nil and a value', 'p := Pointer(5); RB(p = nil); RB(p <> nil); q 
 add(N('pointer a text cast', "s := 'ab'; p := Pointer(s); RB(p <> nil); s := ''; p := Pointer(s); RB(p = nil); a := 'x'; p := Pointer(a); RB(p <> nil);", PV))
 add(N('pointer nil as an argument', 'Q(nil); Q(Pointer(1));', 'procedure Q(x: Pointer); begin RB(x = nil); end;'))
 add(N('pointer nil as a default', 'Q; Q(Pointer(1));', 'procedure Q(x: Pointer = nil); begin RB(x = nil); end;'))
+add(N('pointer an open array', 'p := nil; q := Pointer(5); QP([p, q]); SetLength(a, 3); a[0] := q; QP(a);',
+      'var p, q: Pointer; a: array of Pointer;\nprocedure QP(const x: array of Pointer); var k, n: Integer; begin n := 0; '
+      'for k := 0 to High(x) do if x[k] = nil then n := n + 1; RI(Length(x)); RI(n); end;'))
 add(N('pointer an object cast', 'o := TObject.Create; p := Pointer(o); RB(p <> nil); RB(TObject(p) = o); o.Free;', 'var o: TObject; p: Pointer;'))
 add(A('pointer nil to an integer', 'i := nil; RI(i);', PV))
 add(A('pointer a text cast to an integer', "s := 'ab'; i := Integer(s); RI(i);", PV))

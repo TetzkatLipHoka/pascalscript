@@ -38,6 +38,17 @@ function HO_AR_D(const a: array of Double): string; begin Result := 'D' + IntToS
 function HO_AR_E(const a: array of Extended): string; begin Result := 'E' + IntToStr(Length(a)); end;
 function HO_AR_S(const a: array of string): string; begin Result := 'S' + IntToStr(Length(a)); end;
 function HO_AF_F(const a: array of Single): string; begin Result := 'F'; end;
+{ an open array of Pointer: its length and how many are nil }
+function HO_AP(const a: array of Pointer): string;
+var
+  i, n: Integer;
+begin
+  n := 0;
+  for i := 0 to High(a) do
+    if a[i] = nil then
+      Inc(n);
+  Result := 'P' + IntToStr(Length(a)) + 'n' + IntToStr(n);
+end;
 function HO_AF_D(const a: array of Double): string; begin Result := 'D'; end;
 {$IF defined(UNICODE) or defined(FPC)}
 { strings: a character or string of its own width first, a UnicodeString before a WideString }
@@ -148,6 +159,7 @@ begin
   Sender.AddDelphiFunction('function HOAR(const a: array of string): string; overload').ImportName := 'HO_AR_S';
   Sender.AddDelphiFunction('function HOAF(const a: array of Single): string; overload').ImportName := 'HO_AF_F';
   Sender.AddDelphiFunction('function HOAF(const a: array of Double): string; overload').ImportName := 'HO_AF_D';
+  Sender.AddDelphiFunction('function HOAP(const a: array of Pointer): string');
   {$IF defined(UNICODE) or defined(FPC)}
   Sender.AddDelphiFunction('function HOST(const s: AnsiString): string; overload').ImportName := 'HO_ST_A';
   Sender.AddDelphiFunction('function HOST(const s: UnicodeString): string; overload').ImportName := 'HO_ST_U';
@@ -213,6 +225,7 @@ begin
   Exec.RegisterDelphiFunction(@HO_AR_E, 'HO_AR_E', cdRegister);
   Exec.RegisterDelphiFunction(@HO_AR_S, 'HO_AR_S', cdRegister);
   Exec.RegisterDelphiFunction(@HO_AF_F, 'HO_AF_F', cdRegister);
+  Exec.RegisterDelphiFunction(@HO_AP, 'HOAP', cdRegister);
   Exec.RegisterDelphiFunction(@HO_AF_D, 'HO_AF_D', cdRegister);
   {$IF defined(UNICODE) or defined(FPC)}
   Exec.RegisterDelphiFunction(@HO_ST_A, 'HO_ST_A', cdRegister);
@@ -259,6 +272,12 @@ begin
     'RS(HOAR(de)); RS(HOAR(ds)); RS(HOAR(sd)); end.', 'I0,D2,E0,S0,D2');
   T('overload: open arrays of constructors', 'begin RS(HOAR([1, 2])); RS(HOAR([1.5])); RS(HOAR([''a'', ''b'', ''c''])); ' +
     'RS(HOAR([1, 2.5])); RS(HOAF([1.5])); RS(HOAF([1])); end.', 'I2,E1,S3,E2,D,F');
+  { an open array of Pointer takes the script's pointers, as Delphi's does: it was an array of Cardinal (of
+    UInt64 on Win64), which took neither an array of Pointer nor a constructor of pointers }
+  T('open array of Pointer', 'var a: array of Pointer; p, q: Pointer; begin SetLength(a, 2); a[1] := Pointer(1); ' +
+    'RS(HOAP(a)); p := nil; q := Pointer(7); RS(HOAP([p, q])); RS(HOAP([q, Pointer(5), q])); end.', 'P2n1,P2n1,P3n0');
+  T('open array of Pointer: an integer needs a cast', 'var i: Integer; begin RS(HOAP([i])); end.',
+    '#C:ecTypeMismatch@1:36');
   {$IF defined(UNICODE) or defined(FPC)}
   { strings, as Delphi 13.2 and FPC choose (measured): a character or string of one byte into the AnsiString,
     one of two bytes into the UnicodeString, then the WideString; a literal is the compiler's own Char and string }

@@ -1,10 +1,11 @@
-r"""uPSStdLib with PS_STDLIB_ALL, built and run in every Windows space (the MegaSuite builds it without the
-PS_STDLIB_* defines): a script uses Mask, Dialogs, Registry and IniFiles through StdLibRegisterUses and
+r"""uPSStdLib with PS_STDLIB_ALL, built and run in every space (the MegaSuite builds it without the PS_STDLIB_*
+defines): a script uses Mask, Dialogs, Registry (Windows only) and IniFiles through StdLibRegisterUses and
 StdLibRegisterRuntime alone, and its result must equal the same calls made natively. No window opens; the
 registry is only read (HKEY_CURRENT_USER\Software).
 
 usage: python TestCases/tools/stdlib_all.py <tree> [filter]     (filter: part of a space's tag, e.g. 13.2-w64)
-A space's folder in %TEMP% (stdall_*) stays only where it failed. Free Pascal Linux is not covered."""
+A space's folder in %TEMP% (stdall_*) stays only where it failed. fpc-lx64 builds in WSL with Free Pascal and
+Lazarus in $HOME/fpc and $HOME/lazarus (the LCL's nogui widgetset), as Generator/build.py does."""
 import os, shutil, subprocess, sys, tempfile
 TREE = os.path.abspath(sys.argv[1])
 FLT = sys.argv[2] if len(sys.argv) > 2 else ''
@@ -19,7 +20,7 @@ HOST = r"""program ck;
 {$APPTYPE CONSOLE}
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
 uses
-  {$IFDEF FPC}Interfaces, {$ENDIF}SysUtils, Classes, Forms, Dialogs, Registry, IniFiles,
+  {$IFDEF FPC}Interfaces, {$ENDIF}SysUtils, Classes, Forms, Dialogs, {$IFDEF MSWINDOWS}Registry, {$ENDIF}IniFiles,
   {$IFDEF FPC}MaskEdit{$ELSE}MaskUtils{$ENDIF},
   uPSUtils, uPSCompiler, uPSRuntime, uPSStdLib;
 
@@ -43,16 +44,20 @@ end;
 
 function Native: string;
 var
+  {$IFDEF MSWINDOWS}
   r: TRegistry;
+  {$ENDIF}
   m: TMemIniFile;
 begin
   Result := FormatMaskText('000;0;_', '12');
+  {$IFDEF MSWINDOWS}
   r := TRegistry.Create;
   try
     Result := Result + ',' + IntToStr(Ord(r.KeyExists('Software')));
   finally
     r.Free;
   end;
+  {$ENDIF}
   m := TMemIniFile.Create('');
   try
     m.WriteString('a', 'b', 'c');
@@ -66,12 +71,19 @@ end;
 
 const
   Script =
+    {$IFDEF MSWINDOWS}
     'uses SysUtils, Classes, Mask, Dialogs, Registry, IniFiles;'#13#10 +
     'var r: TRegistry; m: TMemIniFile; s: string;'#13#10 +
+    {$ELSE}
+    'uses SysUtils, Classes, Mask, Dialogs, IniFiles;'#13#10 +
+    'var m: TMemIniFile; s: string;'#13#10 +
+    {$ENDIF}
     'begin'#13#10 +
     '  s := FormatMaskText(''000;0;_'', ''12'');'#13#10 +
+    {$IFDEF MSWINDOWS}
     '  r := TRegistry.Create;'#13#10 +
     '  try s := s + '','' + IntToStr(Ord(r.KeyExists(''Software''))); finally r.Free; end;'#13#10 +
+    {$ENDIF}
     '  m := TMemIniFile.Create('''');'#13#10 +
     '  try m.WriteString(''a'', ''b'', ''c''); s := s + '','' + m.ReadString(''a'', ''b'', ''''); finally m.Free; end;'#13#10 +
     '  if mbYesNoCancel = [mbYes, mbNo, mbCancel] then s := s + '',set'';'#13#10 +
@@ -137,7 +149,7 @@ def run(cmd, cwd, timeout=600):
 
 
 SPACES = [('7', 'w32'), ('2009', 'w32')] + [(v, p) for v in ('10', '10.1', '10.2', '10.3', '10.4', '11.3', '12.3', '13.2')
-                                             for p in ('w32', 'w64')] + [('fpc', 'w32'), ('fpc', 'w64')]
+                                             for p in ('w32', 'w64')] + [('fpc', 'w32'), ('fpc', 'w64'), ('fpc', 'lx64')]
 bad = 0
 for ver, plat in SPACES:
     tag = '%s-%s' % (ver, plat)
@@ -152,6 +164,22 @@ for ver, plat in SPACES:
         lib = '%s/%s/lib' % (spaces.DELPHI, ver)
         cmd = ['%s/%s/bin/dcc32.exe' % (spaces.DELPHI, ver), '-B', '-Q', '-U' + lib, '-I' + lib, '-R' + lib,
                '-DPS_STDLIB_ALL'] + ([] if ver == '7' else ['-DPS_NATIVESTRINGS']) + ['ck.dpr']
+    elif plat == 'lx64':
+        wd = '/mnt/' + d[0].lower() + d[2:].replace('\\', '/')
+        root = '/mnt/' + SRC[0].lower() + SRC[2:].replace('\\', '/')
+        lcl = ''.join(' -Fu"%s"' % x for x in spaces.lcl_dirs('lx64', '$HOME/lazarus'))
+        rc, t = run(['wsl', '-e', 'bash', '-lc', "cd '%s' && ~/fpc/bin/fpc -Mdelphi -dPS_NATIVESTRINGS -dPS_STDLIB_ALL "
+                     "-Fu'%s' -Fi'%s' -FU.%s -Fu\"$HOME/fpc/lib/fpc/3.2.2/units/x86_64-linux/*\" -FD$HOME/fpc/bin ck.dpr "
+                     "> build.txt 2>&1; [ -x ck ] && ./ck || grep -E 'Error|Fatal' build.txt" % (wd, root, root, lcl)], d)
+        ok = t.startswith('OK')
+        print('%-12s %s' % (tag, t.strip().splitlines()[0] if t.strip() else 'NO OUTPUT'))
+        if ok:
+            shutil.rmtree(d, ignore_errors=True)
+        else:
+            bad += 1
+            print('\n'.join('    ' + x[:170] for x in t.strip().splitlines()[1:12]))
+            print('    (kept: %s)' % d)
+        continue
     elif ver == 'fpc':
         extra = (['-Twin64', '-Px86_64'] if plat == 'w64' else []) + ['-Fu' + x for x in spaces.lcl_dirs(plat, spaces.LAZARUS)]
         cmd = [spaces.FPC_BIN, '-Mdelphi', '-dPS_NATIVESTRINGS', '-dPS_STDLIB_ALL', '-Fu' + SRC, '-Fi' + SRC, '-FU' + d] + extra + ['ck.dpr']

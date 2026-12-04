@@ -960,6 +960,9 @@ begin
     's := ''ab''; p := Pointer(s); RB(p <> nil); s := ''''; p := Pointer(s); RB(p = nil); a := ''x''; p := Pointer(a); RB(p <> nil);' + #10 + 'end.', 'T,T,T');
   T('pointer nil as an argument', 'procedure Q(x: Pointer); begin RB(x = nil); end;' + #10 + 'begin' + #10 + 'Q(nil); Q(Pointer(1));' + #10 + 'end.', 'T,F');
   T('pointer nil as a default', 'procedure Q(x: Pointer = nil); begin RB(x = nil); end;' + #10 + 'begin' + #10 + 'Q; Q(Pointer(1));' + #10 + 'end.', 'T,F');
+  T('pointer an open array', 'var p, q: Pointer; a: array of Pointer;' + #10 +
+    'procedure QP(const x: array of Pointer); var k, n: Integer; begin n := 0; for k := 0 to High(x) do if x[k] = nil then n := n + 1; RI(Length(x)); RI(n); end;' + #10 + 'begin' + #10 +
+    'p := nil; q := Pointer(5); QP([p, q]); SetLength(a, 3); a[0] := q; QP(a);' + #10 + 'end.', '2,1,3,2');
   T('pointer an object cast', 'var o: TObject; p: Pointer;' + #10 + 'begin' + #10 + 'o := TObject.Create; p := Pointer(o); RB(p <> nil); RB(TObject(p) = o); o.Free;' + #10 + 'end.', 'T,T');
   T('pointer nil to an integer', 'var p, q: Pointer; s: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 + 'i := nil; RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:9');
   T('pointer a text cast to an integer', 'var p, q: Pointer; s: string; a: AnsiString; i: Integer;' + #10 + 'begin' + #10 + 's := ''ab''; i := Integer(s); RI(i);' + #10 + 'end.', '#C:ecTypeMismatch@3:26');

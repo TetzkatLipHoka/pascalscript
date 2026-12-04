@@ -76,7 +76,9 @@ says what changed, why, and how to get the old behavior where a switch exists.
   takes `nil`, a P-char, an object and a dynamic array; `=` and `<>` compare it with any pointer; `Pointer(i)`,
   `Integer(p)`, `Pointer(o)`, `TObject(p)`, `Pointer(s)` of a string and `Pointer(a)` of a dynamic array are
   casts as in Delphi. A number needs a cast: `p := 5`, `i := p` and `p + 1` are type mismatches. A `var`
-  parameter of type `Pointer` takes a `Pointer` only. No switch.
+  parameter of type `Pointer` takes a `Pointer` only. A host's `array of Pointer` parameter is an open array of
+  `Pointer` and takes an array of pointers or a constructor of them (`[p, Pointer(o)]`); it was an array of
+  Cardinal, or of a 64-bit integer on 64-bit targets, which took neither. No switch.
 - **Variant and character conversions.** A Variant assigned to a narrow integer raises when the value does not
   fit, as in Delphi. Integers go into a character as Delphi casts them.
 - **Character literals up to `#255`.** `#n` from `$80` to `$FF` is the byte n for an `AnsiChar` and an
@@ -223,7 +225,8 @@ says what changed, why, and how to get the old behavior where a switch exists.
   upstream PR #324 (Extended, Currency, records of up to 16 bytes in registers by their eightbyte classes) and
   corrected by the call matrix (methods, packed and managed records, sets, `const` records of class MEMORY under
   cdecl); a script method as a native event (`x64sysvhandler.inc`); `Extended` constants in their 10 bytes; the
-  x87 control word masked with MXCSR; interface methods compile there (upstream issue #121). What the platform
+  x87 control word masked with MXCSR; interface methods compile there (upstream issue #121); the DLL import
+  (`uPSR_dll`) builds there, which upstream's had and this tree's had lost. What the platform
   has: `THandle` is a Longint, `DriveDelim` is empty, `GetFileSize` asks `FindFirst`, the Windows-only SysUtils
   routines are left out.
 - **`FPC_UNICODE`:** the core units build (from upstream PR #324). `uPSR_SysUtils` and `uPSR_dateutils` do not
@@ -368,8 +371,8 @@ Pull requests taken in:
   what the platform answers otherwise is written as such", a run counted 63922 tests on Delphi 13.2 Win32,
   64085 on Win64, 61845 on Delphi 7 and 60948 on Free Pascal Win32. Line coverage of the library over all test
   programs was 95 % on Delphi 12.3, both call layers (measured 2026-11-07, per the suite's README).
-- **Linux x86_64:** the whole suite with Free Pascal 3.2.2, 60817 tests, 0 failed (as of "x64.inc, System V: a
-  const record of class MEMORY as a copy under cdecl").
+- **Linux x86_64:** the whole suite with Free Pascal 3.2.2 and the LCL on gtk2, 62721 tests, 0 failed, on a
+  dirty heap too (as of "Linux measured again: an open array of Pointer takes pointers; uPSR_dll builds on Unix").
 - **NexusChecks** (`TestCases/NexusDB`): 328 checks derived from the fix descriptions of the NexusDB series, not
   from a merge result. On Delphi 12.3 Win32 with `-strict` upstream 20c4c18 passed 53 of them. They pass on all
   17 Delphi configurations of the matrix (as of "Tests: no tool leaves the VCL's global atoms behind").
@@ -399,7 +402,8 @@ Pull requests taken in:
   that fits, where Delphi takes the first one.
 - **Calls.** A record with managed fields passed by value (not `const`) under cdecl, stdcall or safecall on
   Delphi Win32 is not passed as Delphi passes it; the call matrix keeps those calls out. The compiler refuses
-  `nil` as an element of an `array of const` and a static array for a `var` open array, and passes a Boolean
+  `nil` as an element of an array constructor (for an `array of const` or of `Pointer`) and a static array for a
+  `var` open array, and passes a Boolean
   in an `array of const` as an integer. On Win64 at most 64 parameters go to a native routine. `System.Rtti` of
   Delphi 10 to 10.4 Win32 loses a real result under safecall. `TestCases/tools/gen_mega_calls_known.txt` lists
   every known call failure per compiler.
