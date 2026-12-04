@@ -1,0 +1,131 @@
+# what of Dialogs is not imported, and why
+TColorDialog.Execute, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: function Execute( Parent : HWND ) : boolean;
+TCommonDialog.Ctl3D, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: Boolean|iptrw
+TFindDialog.Execute, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: function Execute( Parent : HWND ) : boolean;
+TFontDialog.Device, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: TFontDialogDevice|iptrw
+TFontDialog.Execute, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: function Execute( Parent : HWND ) : boolean;
+TFontDialog.OnApply, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: TFDApplyEvent|iptrw
+TOpenDialog.Execute, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: function Execute( Parent : HWND ) : boolean;
+TOpenDialog.FileEditStyle, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: TFileEditStyle|iptrw
+TPageSetupDialog.PageSetupDlgRec, the hand-written plugin's (d7-w32, d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    no member takes its parameters: TPageSetupDlg|iptr
+TReplaceDialog.Execute, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: function Execute( Parent : HWND ) : boolean;
+TSaveDialog.Execute, the hand-written plugin's (fpc-w32, fpc-w64, fpc-lx64)
+    no member takes its parameters: function Execute( Parent : HWND ) : boolean;
+TTaskDialogButtons.function Buttons: PTaskDialogButton;
+    a type not imported: PTaskDialogButton
+class EPlatformVersionException (d2009-w32, d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    its parent is not imported: EXCEPTION
+const BitBtnKindToMsgDlgBtn
+    a typed constant is not imported yet
+const MsgDlgBtnToBitBtnKind
+    a typed constant is not imported yet
+const ofExNoPlacesBar
+    a constant of an enumeration is not imported yet: ofHidePinnedPlaces
+field TCommonDialog.FCompStyle
+    a public field is not imported yet
+function DefaultPromptDialog(const DialogCaption: string; const DialogMessage: string; DialogType: longint; Buttons: PLongint; ButtonCount: Longint; DefaultIndex: Longint; EscapeResult: Longint; UseDefaultPos: Boolean; X: Longint; Y: Longint): Longint;
+    a type not imported: PLongint
+function InputQuery(const ACaption: string; const APrompts: array of string; var AValues: array of string; ACloseEvent: TInputCloseQueryEvent = nil): Boolean; (fpc-w32, fpc-w64, fpc-lx64)
+    PascalScript refuses function InputQuery(const ACaption: string; const APrompts: array of string; var AValues: array of string; ACloseEvent: TInputCloseQueryEvent = nil): Boolean; overload;: FAIL Unable to register function function InputQuery(const ACaption: AnsiString; const APrompts: array of AnsiString; var AValues: array of AnsiString; ACloseEvent: TInputCloseQueryEvent = nil): Boolean; overload; / 
+function InputQuery(const ACaption: string; const APrompts: array of string; var AValues: array of string; CloseQueryEvent: TInputCloseQueryEvent; Context: TObject = nil): Boolean; overload; (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses function InputQuery(const ACaption: string; const APrompts: array of string; var AValues: array of string; CloseQueryEvent: TInputCloseQueryEvent; Context: TObject = nil): Boolean; overload;: FAIL Unable to register function function InputQuery(const ACaption: string; const APrompts: array of string; var AValues: array of string; CloseQueryEvent: TInputCloseQueryEvent; Context: TObject = nil): Boolean; overload; / 
+function InputQuery(const ACaption: string; const APrompts: array of string; var AValues: array of string; CloseQueryFunc: TInputCloseQueryFunc = nil): Boolean; overload;
+    a type not imported: TInputCloseQueryFunc
+methods and properties of TPoint
+    not imported yet
+methods and properties of TRect
+    not imported yet
+procedure Register; (fpc-w32, fpc-w64, fpc-lx64)
+    Graphics's registers it: one routine to a script
+property TCustomFileDialog.Dialog
+    a type not imported: IFileDialog
+property TCustomFileDialog.ShellItem
+    a type not imported: IShellItem
+property TCustomFileDialog.ShellItems
+    a type not imported: IShellItemArray
+property TOpenDialog.OnIncludeItem
+    a type not imported: TIncludeItemEvent
+property TPageSetupDialog.PageSetupDlgRec
+    a type not imported: TPageSetupDlg
+type IFileDialog
+    a forward type is not imported yet
+type IFileDialog
+    a interface type is not imported yet
+type IShellFolder
+    a interface type is not imported yet
+type IShellItem
+    a interface type is not imported yet
+type IShellItemArray
+    a interface type is not imported yet
+type PLongInt
+    a pointer type is not imported yet
+type PLongint
+    a pointer type is not imported yet
+type POpenFilenameA
+    a pointer type is not imported yet
+type POpenFilenameW
+    a pointer type is not imported yet
+type PTaskDialogButton
+    a pointer type is not imported yet
+type TAGFINDREPLACEA (d7-w32)
+    a field of a type not imported: lpfnHook: function(Wnd: HWND; Message: UINT; wParam: WPARAM; lParam: LPARAM): UINT; stdcall
+type TAGFINDREPLACEW (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    a field of a type not imported: lpfnHook: function(Wnd: HWND; Message: UINT; wParam: WPARAM; lParam: LPARAM): UINT_PTR; stdcall
+type TAGFINDREPLACEW (d2009-w32)
+    a field of a type not imported: lpfnHook: function(Wnd: HWND; Message: UINT; wParam: WPARAM; lParam: LPARAM): UINT; stdcall
+type TAGPSDA (d7-w32)
+    a field of a type not imported: lpfnPageSetupHook: function(Wnd: HWND; Message: UINT; wParam: WPARAM; lParam: LPARAM): UINT; stdcall
+type TAGPSDW (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    a field of a type not imported: lpfnPageSetupHook: function(Wnd: HWND; Message: UINT; wParam: WPARAM; lParam: LPARAM): UINT_PTR; stdcall
+type TAGPSDW (d2009-w32)
+    a field of a type not imported: lpfnPageSetupHook: function(Wnd: HWND; Message: UINT; wParam: WPARAM; lParam: LPARAM): UINT; stdcall
+type TFindReplace
+    uses a type not imported: TFindReplaceA
+type TFindReplace
+    uses a type not imported: TFindReplaceW
+type TFindReplaceA
+    uses a type not imported: tagFINDREPLACEA
+type TFindReplaceFunc
+    uses a type not imported: function(var FindReplace: TFindReplace): HWnd; stdcall
+type TFindReplaceW
+    uses a type not imported: tagFINDREPLACEW
+type TIncludeItemEvent
+    uses a type not imported: procedure(const OFN: TOFNotifyEx; var Include: Boolean)
+type TInputCloseQueryEvent (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    PascalScript refuses procedure(Sender: TObject; const Values: array of string; var CanClose: Boolean): FAIL Unable to register type TInputCloseQueryEvent / 
+type TInputCloseQueryEvent (fpc-lx64, fpc-w32, fpc-w64)
+    PascalScript refuses procedure(Sender: TObject; const AValues: array of string; var ACanClose: Boolean): FAIL Unable to register type TInputCloseQueryEvent / 
+type TInputCloseQueryFunc
+    a method or reference type is not imported yet
+type TOFNotifyEx
+    uses a type not imported: TOFNotifyExA
+type TOFNotifyEx
+    uses a type not imported: TOFNotifyExW
+type TOFNotifyExA
+    uses a type not imported: _OFNOTIFYEXA
+type TOFNotifyExW
+    uses a type not imported: _OFNOTIFYEXW
+type TPageSetupDlg
+    uses a type not imported: TPageSetupDlgA
+type TPageSetupDlg
+    uses a type not imported: TPageSetupDlgW
+type TPageSetupDlgA
+    uses a type not imported: tagPSDA
+type TPageSetupDlgW
+    uses a type not imported: tagPSDW
+type _OFNOTIFYEXA (d7-w32)
+    a field of a type not imported: psf: IShellFolder
+type _OFNOTIFYEXW (d10-w32, d10-w64, d10.1-w32, d10.1-w64, d10.2-w32, d10.2-w64, d10.3-w32, d10.3-w64, d10.4-w32, d10.4-w64, d11.3-w32, d11.3-w64, d12.3-w32, d12.3-w64, d13.2-w32, d13.2-w64)
+    a field of a type not imported: psf: IShellFolder
+type _OFNOTIFYEXW (d2009-w32)
+    a field of a type not imported: psf: IShellFolder

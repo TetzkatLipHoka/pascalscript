@@ -264,6 +264,12 @@ LIBS['Mask'] = Lib('Mask', 'uPSC_Mask', 'uPSR_Mask', 'SIRegister_Mask', 'RIRegis
                    deps=['Std', 'Classes', 'Graphics', 'Menus', 'Controls', 'Forms', 'StdCtrls'], late=True,
                    legacy='uPSI_Mask.pas', part_family={'MaskUtils': 'delphi'})
 VCL_UNITS.add('Mask')
+# Dialogs, Delphi's and the LCL's: its dialogs on Classes' TComponent (the LCL's on TLCLComponent), the LCL's
+# TColorButton on Buttons' TCustomSpeedButton; a routine that opens a window is registered as any (build.py compiles a
+# call of each), the tests call none of them
+LIBS['Dialogs'] = Lib('Dialogs', 'uPSC_Dialogs', 'uPSR_Dialogs', 'SIRegister_Dialogs', 'RIRegister_Dialogs', ['Dialogs'],
+                      kind='classes', deps=['Std', 'Classes'] + _VCL, late=True, legacy='uPSI_Dialogs.pas')
+VCL_UNITS.add('Dialogs')
 # constants a library takes of a unit that is no part of it, where its own units declare none of the name (snapshot.KEEP
 # keeps them), each a constant of the script's type given: the root keys of Delphi's Windows, HKEYs as uPSI_Registry
 # registered them (Delphi 7 to XE take no AddConstant of a Cardinal); Free Pascal's registry has its own
@@ -590,6 +596,25 @@ def late_root_spaces(u):
     return _LATE_ROOT[u]
 
 
+_FIRST = None
+
+
+def late_first_spaces(u, n, later):
+    """the spaces where unit u (no target) has its declaration of name n for a unit of later only, a late library's
+    after the one emitted (api/<space>/first.txt): the library takes none there (Dialogs' LONG_PTR of Win32)"""
+    global _FIRST
+    if _FIRST is None:
+        _FIRST = {}
+        for sp in spaces.SPACES:
+            f = os.path.join(spaces.HERE, 'api', sp.name, 'first.txt')
+            if os.path.isfile(f):
+                with open(f, encoding='utf-8') as h:
+                    for line in h:
+                        un, dn, t = line.rstrip('\n').split('\t')
+                        _FIRST.setdefault((un.upper(), dn.upper()), {})[sp.name] = t.upper()
+    return {s for s, t in _FIRST.get((u.upper(), n.upper()), {}).items() if t in later}
+
+
 def enum_subrange(t, sset):
     """whether type t is a subrange of an enum's values in spaces sset (TBorderStyle = bsNone..bsSingle)"""
     if not isinstance(t, str) or not re.fullmatch(r'[\w.]+', t):
@@ -763,6 +788,9 @@ class Emitter:
                 # nor one of a late library after it where only a late root has its unit (Free Pascal's registry
                 # declares an HKEY of Linux: none of ComObj)
                 ex = ex | late_root_spaces(u)
+            if later:
+                # nor a declaration the snapshot keeps in a space for such a library only
+                ex = ex | late_first_spaces(u, n, later)
             if ex:
                 c2 = covered | ex
                 ok_any = self.need_group(n, u, g, uni, c2) or ok_any
@@ -2602,6 +2630,14 @@ class ClassEmitter(Emitter):
             elif re.fullmatch(r'[A-Za-z_][\w.]*\s*\(.*\)', v) and pointer_type(re.match(r'[A-Za-z_][\w.]*', v).group(0)):
                 # SynEdit's NullRange = TSynEditRange(-1), a Pointer
                 self.lose('const ' + d.name, 'a pointer, which no AddConstant takes: ' + v)
+            elif self.lib.late and re.fullmatch(r'\[\s*[A-Za-z_][\w.]*(\s*,\s*[A-Za-z_][\w.]*)*\s*\]', v):
+                # a set of an enumeration's values (Dialogs' mbYesNoCancel = [mbYes, mbNo, mbCancel]): a constant of
+                # the set type of that enumeration, of the host's value
+                st = self.set_type_of(enum_of(v.strip('[] ').split(',')[0].strip()), sset)
+                if st:
+                    self.items.append(('C', d.name, 'set:' + st, sset, g.unit))
+                else:
+                    self.lose('const ' + d.name, 'a set of no set type imported: ' + v)
             elif re.fullmatch(r'[A-Za-z_][\w.]*\s*\(.*\)', v) and enum_type(re.match(r'[A-Za-z_][\w.]*', v).group(0)):
                 # a value of an enumeration by a cast (Registry's rdNone of Delphi 12 = TRegDataType(... + 1)): a
                 # constant of that type, of the host's value
@@ -2615,6 +2651,17 @@ class ClassEmitter(Emitter):
         ng = merge.Group(g.key)
         ng.variants, ng.unit = keep, g.unit
         super().const(ng)
+
+    def set_type_of(self, en, sset):
+        """the name of a set type of enumeration en that the script has in the spaces sset, or None"""
+        if not en:
+            return None
+        for n, hits in sorted(type_index().items()):
+            for u, g, _ in hits:
+                if any(d.kind == 'set' and bare(d.of.strip()).upper() == en.upper() for t, ss, d in g.variants
+                       if ss & sset) and self.need(n, sset):
+                    return next(d.name for t, ss, d in g.variants if d.kind == 'set')
+        return None
 
     def collect(self):
         self.select()
@@ -2765,11 +2812,22 @@ class ClassEmitter(Emitter):
     # the parameter types the hand-written plugins wrote otherwise than the compilers' sources
     LEGACY_SYN = {'longint': 'integer', 'longword': 'cardinal', 'dword': 'cardinal'}
 
-    def legacy_score(self, m, types):
+    # what a register of Win32 holds: a parameter of these types a method does not read
+    REGISTER_TYPES = {'hwnd', 'thandle', 'integer', 'longint', 'cardinal', 'longword', 'boolean', 'word', 'byte'}
+
+    def legacy_score(self, m, types, sp=None):
         """(2, retyped) where method m takes the hand-written declaration's parameter types (some may take defaults),
         retyped: [(index, type)] of the untyped ones it typed (TRegistry.ReadBinaryData's var Buffer: Integer); else
-        (0, None)"""
+        (0, None). (1, []) where m takes the declaration's first ones only, in space sp of Delphi Win32, and the rest
+        is in a register m does not read (Self, then two; a result in EAX, none by a hidden parameter): the
+        hand-written plugin bound it so (Delphi 7's TOpenDialog.Execute, of no parameter, as Execute(Parent: HWND))"""
         ps = m.d.params
+        if types is not None and sp is not None and spaces.BY_NAME[sp].family == 'delphi' and sp.endswith('-w32') and \
+                len(ps) < len(types) <= 2 and all(t in self.REGISTER_TYPES for t in types[len(ps):]) and \
+                m.d.rkind != 'constructor' and not any(d in pasread.CALLCONV and d != 'register' for d in m.d.dirs) and \
+                (m.d.result is None or bare(merge.norm(m.d.result)) in self.REGISTER_TYPES) and \
+                self.legacy_score(m, types[:len(ps)])[0] == 2:
+            return 1, []
         if types is None or not sum(1 for p in ps if p.default is None) <= len(types) <= len(ps):
             return 0, None
 
@@ -2800,7 +2858,7 @@ class ClassEmitter(Emitter):
                 for m in (c.props if kind == 'P' else c.methods):
                     if m.d.name.upper() != nm or sp not in m.sset or m.alias:
                         continue
-                    score, rt = (2, []) if kind == 'P' else self.legacy_score(m, types)
+                    score, rt = (2, []) if kind == 'P' else self.legacy_score(m, types, sp)
                     if score and (best is None or score > best[0]):
                         best = (score, c, m, rt)
             if best:
@@ -3209,6 +3267,10 @@ class ClassEmitter(Emitter):
                 et = cls[5:]
                 body = ["if S.FindType('%s') <> nil then S.AddConstantN('%s', '%s').SetUInt(Ord(%s.%s));"
                         % (et, name, et, unit, name)]
+            elif cls.startswith('set:'):
+                st = cls[4:]
+                body = ["if S.FindType('%s') <> nil then S.AddConstantN('%s', '%s').SetSet(%s.%s);"
+                        % (st, name, st, unit, name)]
             elif cls.startswith('uint:'):
                 # an unsigned integer of that type, of the pointer's size (EXTRA_CONSTS)
                 et = cls[5:]

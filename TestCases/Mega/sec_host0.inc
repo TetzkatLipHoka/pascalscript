@@ -47,9 +47,6 @@ end;
 {$IF CompilerVersion >= 33}{$DEFINE HOST103UP}{$IFEND}
 {$IF CompilerVersion >= 34}{$DEFINE HOST104UP}{$IFEND}
 {$IF CompilerVersion >= 35}{$DEFINE HOST11UP}{$IFEND}
-{ uPSI_Dialogs takes @CreateMessageDialog, and that is the overload of 3 parameters on 7 and 10 to 10.3, of 5 from 10.4,
-  of 4 on 2009, measured.  The script declares 3: on 2009 the callee's ret 4 takes the process with it, so no test there }
-{$IF (CompilerVersion < 20) or (CompilerVersion >= 30)}{$DEFINE HOST_MSGDLG}{$IFEND}
 {$IF Defined(CPUX64) and (CompilerVersion < 33)}{$DEFINE HOST_POINT64}{$IFEND}
 {$IF Defined(CPUX64) or (CompilerVersion < 20)}{$DEFINE HOST_HKEYCONST}{$IFEND}
 

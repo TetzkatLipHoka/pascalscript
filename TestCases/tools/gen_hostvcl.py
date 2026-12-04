@@ -1142,11 +1142,10 @@ def add_ini(g):
     for i, src in enumerate(REG_DECLARED):
         g.compile_only.append((f'hostreg: declared {i}', src, None))
     g.tests.append(dict(kind='SECTION', name='hostdlg'))
-    g.both('CreateMessageDialog', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtInformation, [mbOK, mbCancel]); RS(o.Caption); RI(o.ComponentCount); RB(o.Visible); o.Free;", '', False, guard='HOST_MSGDLG', known=MSGDLG)
-    g.both('CreateMessageDialog without buttons', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtError, []); RB(o.ComponentCount > 0); o.Free;", '', False, guard='HOST_MSGDLG', known=MSGDLG)
+    g.both('CreateMessageDialog', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtInformation, [mbOK, mbCancel]); RS(o.Caption); RI(o.ComponentCount); RB(o.Visible); o.Free;", '', False)
+    g.both('CreateMessageDialog without buttons', 'o: TForm;', 'o: TForm;', "o := nil;", "o := CreateMessageDialog('m', mtError, []); RB(o.ComponentCount > 0); o.Free;", '', False)
 
 
-MSGDLG = 'BUG: @CreateMessageDialog binds an overload of five parameters from Delphi 10.4 on while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847'
 REG_KNOWN = {}
 
 
@@ -1658,8 +1657,7 @@ def db_stmts(prop, typ, access, types, known_classes):
 
 
 # known only on the compilers that have the fault
-KNOWN_ONLY_IF = {'CreateMessageDialog': 'HOST104UP', 'CreateMessageDialog without buttons': 'HOST104UP',
-                 'TDataSet.ActiveBuffer()': ['HOST2009UP', '!HOST2010UP']}
+KNOWN_ONLY_IF = {'TDataSet.ActiveBuffer()': ['HOST2009UP', '!HOST2010UP']}
 
 # what does not build on an old compiler: Delphi's class lacks the member there, measured
 AUTO_GUARD = {
@@ -2259,8 +2257,8 @@ sys.path.insert(0, os.path.join(ROOT, 'Generator'))
 import legacy  # noqa: E402  what the hand-written plugins' compile sides declared (Generator/legacy.py)
 
 # the libraries (Generator/emitted) and their plugins of old, in the order a compile side registers them
-PLUG_LIBS = ['IniFiles', 'Registry', 'Mask']
-PLUG_FILES = ['uPSI_IniFiles.pas', 'uPSI_Registry.pas', 'uPSI_Mask.pas']
+PLUG_LIBS = ['IniFiles', 'Registry', 'Mask', 'Dialogs']
+PLUG_FILES = ['uPSI_IniFiles.pas', 'uPSI_Registry.pas', 'uPSI_Mask.pas', 'uPSI_Dialogs.pas']
 # a plugin the suite registers, and a library's classes it tests, only where a define is (the registry is Windows':
 # Free Pascal's of Linux is an XML file in the user's folder)
 PLUG_GUARD = {'Registry': 'MSWINDOWS'}
@@ -2381,6 +2379,8 @@ begin
   SIRegister_Forms(Sender);
   SIRegister_StdCtrls(Sender);
   SIRegister_Menus(Sender);
+  { the LCL's TColorButton of Dialogs is Buttons' TCustomSpeedButton }
+  SIRegister_Buttons(Sender);
   Sender.AddDelphiFunction('function HKTemp(const Name: string): string');
   Sender.AddDelphiFunction('procedure HKDel(const Name: string)');
 end;
@@ -2415,6 +2415,7 @@ begin
     RIRegister_Forms(HK_RT);
     RIRegister_StdCtrls(HK_RT);
     RIRegister_Menus(HK_RT);
+    RIRegister_Buttons(HK_RT);
 %s
   end;
   RegisterClassLibraryRuntime(Exec, HK_RT);
@@ -2444,6 +2445,8 @@ end;
 procedure HKO_Comp(Sender: TPSPascalCompiler);
 begin
   HK_Base(Sender);
+  { uPSI_Dialogs names TFileName, uPSC_SysUtils declares it }
+  Sender.AddTypeS('TFileName', 'string');
 %s
   HK_Helpers(Sender);
 end;
@@ -2490,7 +2493,7 @@ def plug_head():
 
 
 # the libraries with routines, which RIRegister_<x>_Routines registers
-PLUG_ROUTINES = {'Mask'}
+PLUG_ROUTINES = {'Mask', 'Dialogs'}
 
 
 def hp(text):
@@ -2505,6 +2508,30 @@ INI_FILE = "HKDel('a.ini'); o := %s.Create(HKTemp('a.ini'));"
 PLUG_MAKE = {
     'TRegistry': ('TRegistry', 'HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;', False, 'o.CloseKey; o.Free; HKRegGone;'),
     'TCustomMaskEdit': ctl('TMaskEdit'),
+    'TCustomFileDialog': cmp_('TFileOpenDialog'),
+    'TFileOpenDialog': cmp_('TFileOpenDialog'),
+    'TTaskDialog': cmp_('TTaskDialog'),
+    'TCustomFileOpenDialog': cmp_('TFileOpenDialog'),
+    'TCustomFileSaveDialog': cmp_('TFileSaveDialog'),
+    'TCustomTaskDialog': cmp_('TTaskDialog'),
+    'TFileDialog': cmp_('TOpenDialog'),
+    'TCustomPrinterSetupDialog': cmp_('TCustomPrinterSetupDialog'),
+    'TFileTypeItems': ('TFileTypeItems', 'd := TFileOpenDialog.Create(f); o := d.FileTypes;', True, '', 'd: TFileOpenDialog;'),
+    'TFileTypeItem': ('TFileTypeItem', 'd := TFileOpenDialog.Create(f); o := d.FileTypes.Add;', True, '', 'd: TFileOpenDialog;'),
+    'TFavoriteLinkItems': ('TFavoriteLinkItems', 'd := TFileOpenDialog.Create(f); o := d.FavoriteLinks;', True, '', 'd: TFileOpenDialog;'),
+    'TFavoriteLinkItem': ('TFavoriteLinkItem', 'd := TFileOpenDialog.Create(f); o := d.FavoriteLinks.Add;', True, '', 'd: TFileOpenDialog;'),
+    'TTaskDialogButtons': ('TTaskDialogButtons', 'd := TTaskDialog.Create(f); o := d.Buttons;', True, '', 'd: TTaskDialog;'),
+    'TTaskDialogBaseButtonItem': ('TTaskDialogButtonItem', 'd := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);', True, '',
+                                  'd: TTaskDialog;'),
+    'TTaskDialogButtonItem': ('TTaskDialogButtonItem', 'd := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);', True, '',
+                              'd: TTaskDialog;'),
+    'TTaskDialogRadioButtonItem': ('TTaskDialogRadioButtonItem', 'd := TTaskDialog.Create(f); o := TTaskDialogRadioButtonItem(d.RadioButtons.Add);',
+                                   True, '', 'd: TTaskDialog;'),
+    'TTaskDialogProgressBar': ('TTaskDialogProgressBar', 'd := TTaskDialog.Create(f); o := d.ProgressBar;', True, '', 'd: TTaskDialog;'),
+    'TFavoriteLinkItemsEnumerator': ('TFavoriteLinkItemsEnumerator', 'd := TFileOpenDialog.Create(f); d.FavoriteLinks.Add; '
+                                     'o := d.FavoriteLinks.GetEnumerator; o.MoveNext;', True, 'o.Free;', 'd: TFileOpenDialog;'),
+    'TTaskDialogButtonsEnumerator': ('TTaskDialogButtonsEnumerator', 'd := TTaskDialog.Create(f); d.Buttons.Add; '
+                                     'o := d.Buttons.GetEnumerator; o.MoveNext;', True, 'o.Free;', 'd: TTaskDialog;'),
     'TMaskEdit': ctl('TMaskEdit'),
     'TRegIniFile': ('TRegIniFile', 'HKRegGone; o := TRegIniFile.Create(HKRegKey);', False, 'o.Free; HKRegGone;'),
     'TRegistryIniFile': ('TRegistryIniFile', 'HKRegGone; o := TRegistryIniFile.Create(HKRegKey);', False, 'o.Free; HKRegGone;'),
@@ -2554,6 +2581,18 @@ PLUG_METHODS = [
     ('d', 'TMaskEdit', 'GetTextLen', "o.Text := 'abc'; RI(o.GetTextLen); o.EditMask := '000;1;_'; o.Text := '1'; RI(o.GetTextLen);", None),
     ('fpc', 'TMaskEdit', 'Clear', "o.EditMask := '000;1;_'; o.Text := '12'; o.Clear; RS(o.Text); RS(o.EditText);", None),
     ('fpc', 'TMaskEdit', 'SpaceChar', "o.EditMask := '000;1;_'; RC(o.SpaceChar); o.SpaceChar := '*'; RC(o.SpaceChar); RS(o.EditText);", None),
+    # Dialogs: none shown (Execute is build.py's only, and libs_dialogs' under if False)
+    ('d', 'TFileOpenDialog', 'FileTypes, FavoriteLinks', "x := o.FileTypes.Add; x.DisplayName := 'Text'; x.FileMask := '*.txt'; "
+     "RI(o.FileTypes.Count); RS(o.FileTypes.Items[0].FileMask); y := o.FavoriteLinks.Add; y.Location := 'c:\\'; RI(o.FavoriteLinks.Count); "
+     "RS(o.FavoriteLinks.Items[0].Location);|x: TFileTypeItem; y: TFavoriteLinkItem;", '?CompilerVersion >= 20'),
+    ('both', 'TTaskDialog', 'Buttons, RadioButtons, ProgressBar', "b := o.Buttons.Add; b.Caption := 'x'; RI(o.Buttons.Count); "
+     "RS(o.Buttons.Items[0].Caption); b := o.RadioButtons.Add; b.Caption := 'y'; RI(o.RadioButtons.Count); o.ProgressBar.Max := 10; "
+     "o.ProgressBar.Position := 5; RI(o.ProgressBar.Position);|b: TTaskDialogBaseButtonItem;", '?defined(FPC) or (CompilerVersion >= 20)'),
+    ('d', 'TFindDialog', 'CloseDialog of one not shown', "o.FindText := 'a'; o.CloseDialog; RS(o.FindText);", None),
+    # the filters' bars as #124: a bar of the table ends the statements
+    ('fpc', 'TOpenDialog', 'ExtractAllFilterMasks, FindMaskInFilter', "s := 'Text' + #124 + '*.txt' + #124 + 'All' + #124 + '*.*'; "
+     "RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); "
+     "RI(o.FindMaskInFilter('Text' + #124 + '*.txt;*.text' + #124 + 'Pas' + #124 + '*.pas', '*.pas'));|s: string;", None),
     # Registry, on the section's key (Windows: PLUG_GUARD)
     ('d', 'TRegistry', 'GetDataAsString', REG_OPEN + "o.WriteString('v', 'abc'); RS(o.GetDataAsString('v')); RS(o.GetDataAsString('v', True)); "
      "o.WriteInteger('i', 5); RS(o.GetDataAsString('i')); RS(o.GetDataAsString('i', True));", '?CompilerVersion >= 20'),
@@ -2581,6 +2620,8 @@ PLUG_METHODS = [
 ]
 
 
+# a class the tests do not make: the LCL's dialog form of Dialogs, a form of its own
+PLUG_SKIP = {'TCustomCopyToClipboardDialog'}
 # the classes of each late library that a test names (PLUG_GUARD)
 PLUG_CLASSES = {'Registry': {'TRegistry', 'TRegIniFile', 'TRegistryIniFile'}}
 # what the script's compiler takes otherwise than the running one: section -> {test: the reason}
@@ -2591,7 +2632,7 @@ def plug_methods(g, which):
     for w, cls, title, body, guard in PLUG_METHODS:
         if w not in (which, 'both'):
             continue
-        con, setup, form, teardown, extra = (lambda m: (m[0], m[1], m[2], m[3] if len(m) > 3 else '', m[4] if len(m) > 4 else ''))(PLUG_MAKE[cls])
+        con, setup, form, teardown, extra = (lambda m: (m[0], m[1], m[2], m[3] if len(m) > 3 else '', m[4] if len(m) > 4 else ''))(PLUG_MAKE.get(cls) or MAKE[cls])
         st, x = (hp(body).rsplit('|', 1) + [''])[:2]
         lg = next((PLUG_GUARD[lib] for lib, names in PLUG_CLASSES.items() if cls in names and lib in PLUG_GUARD), None)
         guards = ([lg] if lg else []) + ([guard] if guard else [])
@@ -2632,11 +2673,20 @@ PLUG_ROUTINE_TESTS = [
     ('fpc', 'MaskEdit: SplitEditMask', "SplitEditMask('!99/99/00;1;_', m, b, c); RS(m); RB(b); RC(c); SplitEditMask('000;0;*', m, b, c); RS(m); RB(b); RC(c); "
      "SplitEditMask('000', m, b, c); RS(m); RB(b); RC(c);", 'm: string; b: Boolean; c: Char;'),
     ('fpc', 'MaskEdit: the constants', "RC(DefaultBlank); RC(MaskFieldSeparator); RC(MaskNoSave); RC(cMask_Number); RC(cMask_SetStart);", 'i: Integer;'),
+    # the LCL's Dialogs: the routines that open no window (the others are build.py's only)
+    ('fpc', 'Dialogs: CreateMessageDialog', "f2 := CreateMessageDialog('m', mtInformation, [mbOK, mbCancel]); RS(f2.Caption); RB(f2.ComponentCount > 0); "
+     "RB(f2.Visible); f2.Free; f2 := CreateMessageDialog('c', 'm', mtError, [mbOK]); RS(f2.Caption); f2.Free;", 'f2: TForm;'),
+    ('fpc', 'Dialogs: ExtractColorIndexAndColor', "L := TStringList.Create; L.Add('ColorA=FF00'); L.Add('ColorQ=12'); RB(ExtractColorIndexAndColor(L, 0, i, c)); "
+     "RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RB(ExtractColorIndexAndColor(L, 5, i, c)); L.Free;", 'L: TStringList; i: Integer; c: TColor;'),
+    ('fpc', 'Dialogs: dbgs, GetDialogCaption', "RS(dbgs(ofReadOnly)); RS(dbgs([ofReadOnly, ofHideReadOnly])); RS(DbgS(tfAllowDialogCancellation)); "
+     "RS(DbgS([tfAllowDialogCancellation])); RS(GetDialogCaption(1));", 'i: Integer;'),
+    ('fpc', 'Dialogs: the constants', "RB(mbYesNoCancel = [mbYes, mbNo, mbCancel]); RB(mbOKCancel = [mbOK, mbCancel]); RB(mbYesNo = [mbYes, mbNo]); "
+     "RB(mbAbortRetryIgnore = [mbAbort, mbRetry, mbIgnore]); RB(ofReadOnly in DefaultOpenDialogOptions); RI(PB_DEFMAX);", 'i: Integer;'),
 ]
 
 
 def build_plug(which):
-    g = build_model('hostplug' if which == 'd' else 'hostplugl', which, PLUG_MAKE, set(), {}, libs=MODEL_LIBS + PLUG_LIBS,
+    g = build_model('hostplug' if which == 'd' else 'hostplugl', which, PLUG_MAKE, PLUG_SKIP, {}, libs=MODEL_LIBS + PLUG_LIBS,
                     only=PLUG_LIBS, lib_guard=PLUG_GUARD)
     plug_methods(g, which)
     for w, title, body, decl in PLUG_ROUTINE_TESTS:
@@ -2647,12 +2697,28 @@ def build_plug(which):
     return g
 
 
+# the members of the plugins of old a script cannot name: their type is none the old compile side declared
+PLUG_OLD_SKIP = {('TPageSetupDialog', 'PageSetupDlgRec')}
+
+
 def build_plug_old():
     """each class of the plugins of old: its members as their compile side declared them, called under if False: the
-    bytecode loads where the run time side has each under the class and the name that compile side gave it"""
+    bytecode loads where the run time side has each under the class and the name that compile side gave it; so the
+    routines, by the names that compile side gave them"""
     g = Gen()
     g.tests.append(dict(kind='SECTION', name='hostplugo'))
     for fn in PLUG_FILES:
+        rs = legacy.load(fn)
+        if rs:
+            vars_ = {}
+            calls = []
+            for name, imp, types in rs:
+                args = ['[]' if t == 'arrayofconst' else vars_.setdefault(t, 'v%d' % (len(vars_) + 1)) for t in types]
+                calls.append(name + ('(%s)' % ', '.join(args) if args else '') + ';')
+            decl = ''.join(f' {v}: {t};' for t, v in vars_.items())
+            src = f"var{decl}\nbegin\n  if False then\n  begin\n" + ''.join(f'    {x}\n' for x in calls) + \
+                "  end;\n  RN('loaded');\nend."
+            g.script_only(f'{os.path.splitext(fn)[0]}: the routines', src, 'loaded')
         rows = legacy.load_members(fn)
         for cls in [r[0] for r in rows if r[1] == 'K']:
             vars_, lines = {}, []
@@ -2660,7 +2726,7 @@ def build_plug_old():
             def var(t):
                 return vars_.setdefault(t.lower(), 'v%d' % (len(vars_) + 1))
             for c, kind, name, decl in rows:
-                if c != cls or kind == 'K':
+                if c != cls or kind == 'K' or (c, name) in PLUG_OLD_SKIP:
                     continue
                 if kind == 'P':
                     typ, acc = decl.split('|')

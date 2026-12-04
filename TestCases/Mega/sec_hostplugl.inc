@@ -639,9 +639,1458 @@ begin
   end;
 end;
 
+{ T: TCommonDialog.HelpContext }
+procedure HJP_54;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RI(o.HelpContext); o.HelpContext := 70000; RI(o.HelpContext);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCommonDialog.Handle }
+procedure HJP_57;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RB(o.Handle <> 0);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCommonDialog.UserChoice }
+procedure HJP_58;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RI(o.UserChoice); o.UserChoice := 7; RI(o.UserChoice);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCommonDialog.Width }
+procedure HJP_59;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RI(o.Width); o.Width := 40; RI(o.Width);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCommonDialog.Height }
+procedure HJP_60;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RI(o.Height); o.Height := 30; RI(o.Height);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCommonDialog.Title }
+procedure HJP_62;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RS(o.Title); o.Title := 'abc'; RS(o.Title); o.Title := ''; RS(o.Title);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Button }
+procedure HJP_63;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.Button <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Buttons }
+procedure HJP_64;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.Buttons <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.CommonButtons }
+procedure HJP_65;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.CommonButtons = []); o.CommonButtons := []; RB(o.CommonButtons = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.CustomFooterIcon }
+procedure HJP_66;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.CustomFooterIcon <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.CustomMainIcon }
+procedure HJP_67;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.CustomMainIcon <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.DefaultButton }
+procedure HJP_68;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RI(Ord(o.DefaultButton)); o.DefaultButton := o.DefaultButton; RI(Ord(o.DefaultButton));
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Expanded }
+procedure HJP_69;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.Expanded);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Flags }
+procedure HJP_70;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.Flags = []); o.Flags := []; RB(o.Flags = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.FooterIcon }
+procedure HJP_71;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RI(Ord(o.FooterIcon)); o.FooterIcon := o.FooterIcon; RI(Ord(o.FooterIcon));
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.MainIcon }
+procedure HJP_72;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RI(Ord(o.MainIcon)); o.MainIcon := o.MainIcon; RI(Ord(o.MainIcon));
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.ModalResult }
+procedure HJP_73;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RI(o.ModalResult); o.ModalResult := mrCancel; RI(o.ModalResult);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.ProgressBar }
+procedure HJP_74;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.ProgressBar <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.RadioButton }
+procedure HJP_75;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.RadioButton <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.RadioButtons }
+procedure HJP_76;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.RadioButtons <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.URL }
+procedure HJP_77;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.URL);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Caption }
+procedure HJP_88;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.Caption); o.Caption := 'abc'; RS(o.Caption); o.Caption := ''; RS(o.Caption);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.CollapseButtonCaption }
+procedure HJP_89;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.CollapseButtonCaption); o.CollapseButtonCaption := 'abc'; RS(o.CollapseButtonCaption); o.CollapseButtonCaption := ''; RS(o.CollapseButtonCaption);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.ExpandButtonCaption }
+procedure HJP_90;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.ExpandButtonCaption); o.ExpandButtonCaption := 'abc'; RS(o.ExpandButtonCaption); o.ExpandButtonCaption := ''; RS(o.ExpandButtonCaption);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.ExpandedText }
+procedure HJP_91;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.ExpandedText); o.ExpandedText := 'abc'; RS(o.ExpandedText); o.ExpandedText := ''; RS(o.ExpandedText);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.FooterText }
+procedure HJP_92;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.FooterText); o.FooterText := 'abc'; RS(o.FooterText); o.FooterText := ''; RS(o.FooterText);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Handle }
+procedure HJP_93;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RB(o.Handle <> 0);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.QueryChoices }
+procedure HJP_94;
+var o: TTaskDialog;  x: TStringList; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      x := TStringList.Create; x.Add('l1'); x.Add('l2'); o.QueryChoices := x; x.Free; RI(o.QueryChoices.Count); RS(o.QueryChoices[1]);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.QueryItemIndex }
+procedure HJP_95;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RI(o.QueryItemIndex); o.QueryItemIndex := 7; RI(o.QueryItemIndex);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.QueryResult }
+procedure HJP_96;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.QueryResult); o.QueryResult := 'abc'; RS(o.QueryResult); o.QueryResult := ''; RS(o.QueryResult);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.SimpleQuery }
+procedure HJP_97;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.SimpleQuery); o.SimpleQuery := 'abc'; RS(o.SimpleQuery); o.SimpleQuery := ''; RS(o.SimpleQuery);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.SimpleQueryPasswordChar }
+procedure HJP_98;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RI(Ord(o.SimpleQueryPasswordChar)); o.SimpleQueryPasswordChar := 'x'; RI(Ord(o.SimpleQueryPasswordChar));
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Text }
+procedure HJP_99;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.Text); o.Text := 'abc'; RS(o.Text); o.Text := ''; RS(o.Text);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Title }
+procedure HJP_100;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.Title); o.Title := 'abc'; RS(o.Title); o.Title := ''; RS(o.Title);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.VerificationText }
+procedure HJP_101;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RS(o.VerificationText); o.VerificationText := 'abc'; RS(o.VerificationText); o.VerificationText := ''; RS(o.VerificationText);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomTaskDialog.Width }
+procedure HJP_102;
+var o: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      RI(o.Width); o.Width := 40; RI(o.Width);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogProgressBar.MarqueeSpeed }
+procedure HJP_104;
+var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := d.ProgressBar;
+    try
+      RI(o.MarqueeSpeed); o.MarqueeSpeed := 7; RI(o.MarqueeSpeed);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogProgressBar.Max }
+procedure HJP_105;
+var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := d.ProgressBar;
+    try
+      RI(o.Max); o.Max := 50; RI(o.Max);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogProgressBar.Min }
+procedure HJP_106;
+var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := d.ProgressBar;
+    try
+      RI(o.Min); o.Min := 1; RI(o.Min);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogProgressBar.Position }
+procedure HJP_107;
+var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := d.ProgressBar;
+    try
+      RI(o.Position); o.Position := 3; RI(o.Position);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogProgressBar.State }
+procedure HJP_108;
+var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := d.ProgressBar;
+    try
+      RI(Ord(o.State)); o.State := o.State; RI(Ord(o.State));
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogBaseButtonItem.ModalResult }
+procedure HJP_109;
+var o: TTaskDialogButtonItem; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);
+    try
+      RI(o.ModalResult); o.ModalResult := mrCancel; RI(o.ModalResult);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogBaseButtonItem.Default }
+procedure HJP_110;
+var o: TTaskDialogButtonItem; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);
+    try
+      RB(o.Default); o.Default := True; RB(o.Default); o.Default := False; RB(o.Default);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogBaseButtonItem.CommandLinkHint }
+procedure HJP_111;
+var o: TTaskDialogButtonItem; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);
+    try
+      RS(o.CommandLinkHint); o.CommandLinkHint := 'abc'; RS(o.CommandLinkHint); o.CommandLinkHint := ''; RS(o.CommandLinkHint);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogBaseButtonItem.Caption }
+procedure HJP_112;
+var o: TTaskDialogButtonItem; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);
+    try
+      RS(o.Caption); o.Caption := 'abc'; RS(o.Caption); o.Caption := ''; RS(o.Caption);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogButtons.DefaultButton }
+procedure HJP_113;
+var o: TTaskDialogButtons; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    d := TTaskDialog.Create(f); o := d.Buttons;
+    try
+      RB(o.DefaultButton <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TTaskDialogButtonsEnumerator.Current }
+procedure HJP_114;
+var o: TTaskDialogButtonsEnumerator; d: TTaskDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    try
+      d := TTaskDialog.Create(f); d.Buttons.Add; o := d.Buttons.GetEnumerator; o.MoveNext;
+    try
+      RB(o.Current <> nil);
+    except
+      RN('!');
+    end;
+    finally
+      o.Free;
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorButton.BorderWidth }
+procedure HJP_115;
+var o: TColorButton; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorButton.Create(f); o.Parent := f;
+    try
+      RI(o.BorderWidth); o.BorderWidth := 2; RI(o.BorderWidth);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorButton.ButtonColorAutoSize }
+procedure HJP_116;
+var o: TColorButton; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorButton.Create(f); o.Parent := f;
+    try
+      RB(o.ButtonColorAutoSize); o.ButtonColorAutoSize := True; RB(o.ButtonColorAutoSize); o.ButtonColorAutoSize := False; RB(o.ButtonColorAutoSize);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorButton.ButtonColorSize }
+procedure HJP_117;
+var o: TColorButton; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorButton.Create(f); o.Parent := f;
+    try
+      RI(o.ButtonColorSize); o.ButtonColorSize := 7; RI(o.ButtonColorSize);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorButton.ButtonColor }
+procedure HJP_118;
+var o: TColorButton; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorButton.Create(f); o.Parent := f;
+    try
+      RI(o.ButtonColor); o.ButtonColor := 7; RI(o.ButtonColor);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorButton.ColorDialog }
+procedure HJP_119;
+var o: TColorButton; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorButton.Create(f); o.Parent := f;
+    try
+      RB(o.ColorDialog <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorButton.ParentFont }
+procedure HJP_131;
+var o: TColorButton; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorButton.Create(f); o.Parent := f;
+    try
+      RB(o.ParentFont); o.ParentFont := True; RB(o.ParentFont); o.ParentFont := False; RB(o.ParentFont);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorButton.ParentShowHint }
+procedure HJP_132;
+var o: TColorButton; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorButton.Create(f); o.Parent := f;
+    try
+      RB(o.ParentShowHint); o.ParentShowHint := True; RB(o.ParentShowHint); o.ParentShowHint := False; RB(o.ParentShowHint);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorDialog.Color }
+procedure HJP_133;
+var o: TColorDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorDialog.Create(f);
+    try
+      RI(o.Color); o.Color := clRed; RI(o.Color);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorDialog.CustomColors }
+procedure HJP_134;
+var o: TColorDialog;  x: TStringList; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorDialog.Create(f);
+    try
+      x := TStringList.Create; x.Add('l1'); x.Add('l2'); o.CustomColors := x; x.Free; RI(o.CustomColors.Count); RS(o.CustomColors[1]);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TColorDialog.Options }
+procedure HJP_135;
+var o: TColorDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TColorDialog.Create(f);
+    try
+      RB(o.Options = []); o.Options := []; RB(o.Options = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFontDialog.Font }
+procedure HJP_136;
+var o: TFontDialog;  x: TFont; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFontDialog.Create(f);
+    try
+      x := TFont.Create; x.Size := 33; o.Font := x; x.Free; RI(o.Font.Size);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFontDialog.MinFontSize }
+procedure HJP_137;
+var o: TFontDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFontDialog.Create(f);
+    try
+      RI(o.MinFontSize); o.MinFontSize := 8; RI(o.MinFontSize);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFontDialog.MaxFontSize }
+procedure HJP_138;
+var o: TFontDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFontDialog.Create(f);
+    try
+      RI(o.MaxFontSize); o.MaxFontSize := 20; RI(o.MaxFontSize);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFontDialog.Options }
+procedure HJP_139;
+var o: TFontDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFontDialog.Create(f);
+    try
+      RB(o.Options = []); o.Options := []; RB(o.Options = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFontDialog.PreviewText }
+procedure HJP_141;
+var o: TFontDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFontDialog.Create(f);
+    try
+      RS(o.PreviewText); o.PreviewText := 'abc'; RS(o.PreviewText); o.PreviewText := ''; RS(o.PreviewText);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFindDialog.Left }
+procedure HJP_142;
+var o: TFindDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFindDialog.Create(f);
+    try
+      RI(o.Left); o.Left := 5; RI(o.Left);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFindDialog.Top }
+procedure HJP_143;
+var o: TFindDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFindDialog.Create(f);
+    try
+      RI(o.Top); o.Top := 6; RI(o.Top);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFindDialog.FindText }
+procedure HJP_144;
+var o: TFindDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFindDialog.Create(f);
+    try
+      RS(o.FindText); o.FindText := 'abc'; RS(o.FindText); o.FindText := ''; RS(o.FindText);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFindDialog.Options }
+procedure HJP_145;
+var o: TFindDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TFindDialog.Create(f);
+    try
+      RB(o.Options = []); o.Options := []; RB(o.Options = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFileDialog.Files }
+procedure HJP_148;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RB(o.Files <> nil);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFileDialog.HistoryList }
+procedure HJP_149;
+var o: TOpenDialog;  x: TStringList; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      x := TStringList.Create; x.Add('l1'); x.Add('l2'); o.HistoryList := x; x.Free; RI(o.HistoryList.Count); RS(o.HistoryList[1]);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFileDialog.DefaultExt }
+procedure HJP_150;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RS(o.DefaultExt); o.DefaultExt := 'abc'; RS(o.DefaultExt); o.DefaultExt := ''; RS(o.DefaultExt);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFileDialog.FileName }
+procedure HJP_151;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RS(o.FileName); o.FileName := 'abc'; RS(o.FileName); o.FileName := ''; RS(o.FileName);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFileDialog.Filter }
+procedure HJP_152;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RS(o.Filter); o.Filter := 'abc'; RS(o.Filter); o.Filter := ''; RS(o.Filter);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFileDialog.FilterIndex }
+procedure HJP_153;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RI(o.FilterIndex); o.FilterIndex := 2; RI(o.FilterIndex);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TFileDialog.InitialDir }
+procedure HJP_154;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RS(o.InitialDir); o.InitialDir := 'abc'; RS(o.InitialDir); o.InitialDir := ''; RS(o.InitialDir);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.Collate }
+procedure HJP_157;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RB(o.Collate); o.Collate := True; RB(o.Collate); o.Collate := False; RB(o.Collate);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.Copies }
+procedure HJP_158;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RI(o.Copies); o.Copies := 2; RI(o.Copies);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.FromPage }
+procedure HJP_159;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RI(o.FromPage); o.FromPage := 2; RI(o.FromPage);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.MinPage }
+procedure HJP_160;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RI(o.MinPage); o.MinPage := 1; RI(o.MinPage);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.MaxPage }
+procedure HJP_161;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RI(o.MaxPage); o.MaxPage := 9; RI(o.MaxPage);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.Options }
+procedure HJP_162;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RB(o.Options = []); o.Options := []; RB(o.Options = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.PrintToFile }
+procedure HJP_163;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RB(o.PrintToFile); o.PrintToFile := True; RB(o.PrintToFile); o.PrintToFile := False; RB(o.PrintToFile);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.PrintRange }
+procedure HJP_164;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RI(Ord(o.PrintRange)); o.PrintRange := o.PrintRange; RI(Ord(o.PrintRange));
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TCustomPrintDialog.ToPage }
+procedure HJP_165;
+var o: TCustomPrintDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TCustomPrintDialog.Create(f);
+    try
+      RI(o.ToPage); o.ToPage := 3; RI(o.ToPage);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TOpenDialog.Options }
+procedure HJP_166;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RB(o.Options = []); o.Options := []; RB(o.Options = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TOpenDialog.OptionsEx }
+procedure HJP_167;
+var o: TOpenDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      RB(o.OptionsEx = []); o.OptionsEx := []; RB(o.OptionsEx = []);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{ T: TReplaceDialog.ReplaceText }
+procedure HJP_170;
+var o: TReplaceDialog; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TReplaceDialog.Create(f);
+    try
+      RS(o.ReplaceText); o.ReplaceText := 'abc'; RS(o.ReplaceText); o.ReplaceText := ''; RS(o.ReplaceText);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
 {$IF defined(FPC) or (CompilerVersion >= 34)}
 { T: TMemIniFile.ReadInt64, WriteInt64() }
-procedure HJP_54;
+procedure HJP_172;
 var o: TMemIniFile; 
 begin
     try
@@ -658,7 +2107,7 @@ end;
 
 {$IFEND}
 { T: TMemIniFile.SetBoolStringValues() }
-procedure HJP_55;
+procedure HJP_173;
 var o: TMemIniFile; 
 begin
     try
@@ -674,7 +2123,7 @@ begin
 end;
 
 { T: TMemIniFile.ReadSectionValues with options() }
-procedure HJP_56;
+procedure HJP_174;
 var o: TMemIniFile;  L: TStringList; 
 begin
     try
@@ -690,7 +2139,7 @@ begin
 end;
 
 { T: TIniFile.Create of a stream, ReadSectionRaw, Stream() }
-procedure HJP_57;
+procedure HJP_175;
 var o: TIniFile;  m: TStringStream; x: TIniFile; L: TStringList; 
 begin
     try
@@ -706,7 +2155,7 @@ begin
 end;
 
 { T: TIniFile.Create with options() }
-procedure HJP_58;
+procedure HJP_176;
 var o: TIniFile;  x: TIniFile; 
 begin
     try
@@ -722,7 +2171,7 @@ begin
 end;
 
 { T: TIniFile.Create with line feeds escaped() }
-procedure HJP_59;
+procedure HJP_177;
 var o: TIniFile;  x: TIniFile; 
 begin
     try
@@ -738,7 +2187,7 @@ begin
 end;
 
 { T: TIniFile.CacheUpdates() }
-procedure HJP_60;
+procedure HJP_178;
 var o: TIniFile; 
 begin
     try
@@ -754,7 +2203,7 @@ begin
 end;
 
 { T: TIniFileSection.Empty() }
-procedure HJP_61;
+procedure HJP_179;
 var o: TIniFileSection; 
 begin
     try
@@ -770,7 +2219,7 @@ begin
 end;
 
 { T: TMaskEdit.EditMask, Text, EditText, IsMasked() }
-procedure HJP_62;
+procedure HJP_180;
 var o: TMaskEdit; f: TForm;
 begin
   f := TForm.CreateNew(nil, 0);
@@ -787,7 +2236,7 @@ begin
 end;
 
 { T: TMaskEdit.ValidateEdit of a full text() }
-procedure HJP_63;
+procedure HJP_181;
 var o: TMaskEdit; f: TForm;
 begin
   f := TForm.CreateNew(nil, 0);
@@ -804,7 +2253,7 @@ begin
 end;
 
 { T: TMaskEdit.Clear() }
-procedure HJP_64;
+procedure HJP_182;
 var o: TMaskEdit; f: TForm;
 begin
   f := TForm.CreateNew(nil, 0);
@@ -821,7 +2270,7 @@ begin
 end;
 
 { T: TMaskEdit.SpaceChar() }
-procedure HJP_65;
+procedure HJP_183;
 var o: TMaskEdit; f: TForm;
 begin
   f := TForm.CreateNew(nil, 0);
@@ -837,10 +2286,46 @@ begin
   end;
 end;
 
+{$IF defined(FPC) or (CompilerVersion >= 20)}
+{ T: TTaskDialog.Buttons, RadioButtons, ProgressBar() }
+procedure HJP_184;
+var o: TTaskDialog;  b: TTaskDialogBaseButtonItem; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TTaskDialog.Create(f);
+    try
+      b := o.Buttons.Add; b.Caption := 'x'; RI(o.Buttons.Count); RS(o.Buttons.Items[0].Caption); b := o.RadioButtons.Add; b.Caption := 'y'; RI(o.RadioButtons.Count); o.ProgressBar.Max := 10; o.ProgressBar.Position := 5; RI(o.ProgressBar.Position);
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
+{$IFEND}
+{ T: TOpenDialog.ExtractAllFilterMasks, FindMaskInFilter() }
+procedure HJP_185;
+var o: TOpenDialog;  s: string; f: TForm;
+begin
+  f := TForm.CreateNew(nil, 0);
+  try
+    o := TOpenDialog.Create(f);
+    try
+      s := 'Text' + #124 + '*.txt' + #124 + 'All' + #124 + '*.*'; RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); RI(o.FindMaskInFilter('Text' + #124 + '*.txt;*.text' + #124 + 'Pas' + #124 + '*.pas', '*.pas'));
+    except
+      RN('!');
+    end;
+  finally
+    f.Free;
+  end;
+end;
+
 {$IFDEF MSWINDOWS}
 {$IF defined(FPC) or (CompilerVersion >= 36)}
 { T: TRegistry.ReadInt64, WriteInt64() }
-procedure HJP_66;
+procedure HJP_186;
 var o: TRegistry; 
 begin
     try
@@ -859,7 +2344,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry.WriteStringList, ReadStringList() }
-procedure HJP_67;
+procedure HJP_187;
 var o: TRegistry;  L: TStringList; 
 begin
     try
@@ -877,7 +2362,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegIniFile.ReadInteger, WriteInteger() }
-procedure HJP_68;
+procedure HJP_188;
 var o: TRegIniFile; 
 begin
     try
@@ -895,7 +2380,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegIniFile.the dates and floats() }
-procedure HJP_69;
+procedure HJP_189;
 var o: TRegIniFile; 
 begin
     try
@@ -913,7 +2398,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistryIniFile.the strings and numbers of TCustomIniFile() }
-procedure HJP_70;
+procedure HJP_190;
 var o: TRegistryIniFile;  L: TStringList; 
 begin
     try
@@ -930,7 +2415,7 @@ end;
 
 {$ENDIF}
 { T: MaskEdit: FormatMaskText }
-procedure HJP_71;
+procedure HJP_191;
 var i: Integer; 
 begin
     
@@ -942,7 +2427,7 @@ begin
 end;
 
 { T: MaskEdit: SplitEditMask }
-procedure HJP_72;
+procedure HJP_192;
 var m: string; b: Boolean; c: Char; 
 begin
     
@@ -954,7 +2439,7 @@ begin
 end;
 
 { T: MaskEdit: the constants }
-procedure HJP_73;
+procedure HJP_193;
 var i: Integer; 
 begin
     
@@ -965,8 +2450,56 @@ begin
     end;
 end;
 
+{ T: Dialogs: CreateMessageDialog }
+procedure HJP_194;
+var f2: TForm; 
+begin
+    
+    try
+      f2 := CreateMessageDialog('m', mtInformation, [mbOK, mbCancel]); RS(f2.Caption); RB(f2.ComponentCount > 0); RB(f2.Visible); f2.Free; f2 := CreateMessageDialog('c', 'm', mtError, [mbOK]); RS(f2.Caption); f2.Free;
+    except
+      RN('!');
+    end;
+end;
+
+{ T: Dialogs: ExtractColorIndexAndColor }
+procedure HJP_195;
+var L: TStringList; i: Integer; c: TColor; 
+begin
+    
+    try
+      L := TStringList.Create; L.Add('ColorA=FF00'); L.Add('ColorQ=12'); RB(ExtractColorIndexAndColor(L, 0, i, c)); RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RB(ExtractColorIndexAndColor(L, 5, i, c)); L.Free;
+    except
+      RN('!');
+    end;
+end;
+
+{ T: Dialogs: dbgs, GetDialogCaption }
+procedure HJP_196;
+var i: Integer; 
+begin
+    
+    try
+      RS(dbgs(ofReadOnly)); RS(dbgs([ofReadOnly, ofHideReadOnly])); RS(DbgS(tfAllowDialogCancellation)); RS(DbgS([tfAllowDialogCancellation])); RS(GetDialogCaption(1));
+    except
+      RN('!');
+    end;
+end;
+
+{ T: Dialogs: the constants }
+procedure HJP_197;
+var i: Integer; 
+begin
+    
+    try
+      RB(mbYesNoCancel = [mbYes, mbNo, mbCancel]); RB(mbOKCancel = [mbOK, mbCancel]); RB(mbYesNo = [mbYes, mbNo]); RB(mbAbortRetryIgnore = [mbAbort, mbRetry, mbIgnore]); RB(ofReadOnly in DefaultOpenDialogOptions); RI(PB_DEFMAX);
+    except
+      RN('!');
+    end;
+end;
+
 { T: TIniFile: strings }
-procedure HJP_74;
+procedure HJP_198;
 var o: TIniFile;  
 begin
     try
@@ -982,7 +2515,7 @@ begin
 end;
 
 { T: TIniFile: integers }
-procedure HJP_75;
+procedure HJP_199;
 var o: TIniFile;  
 begin
     try
@@ -998,7 +2531,7 @@ begin
 end;
 
 { T: TIniFile: integers from text }
-procedure HJP_76;
+procedure HJP_200;
 var o: TIniFile;  
 begin
     try
@@ -1014,7 +2547,7 @@ begin
 end;
 
 { T: TIniFile: booleans }
-procedure HJP_77;
+procedure HJP_201;
 var o: TIniFile;  
 begin
     try
@@ -1030,7 +2563,7 @@ begin
 end;
 
 { T: TIniFile: floats }
-procedure HJP_78;
+procedure HJP_202;
 var o: TIniFile;  
 begin
     try
@@ -1046,7 +2579,7 @@ begin
 end;
 
 { T: TIniFile: floats from text }
-procedure HJP_79;
+procedure HJP_203;
 var o: TIniFile;  
 begin
     try
@@ -1062,7 +2595,7 @@ begin
 end;
 
 { T: TIniFile: dates }
-procedure HJP_80;
+procedure HJP_204;
 var o: TIniFile;  
 begin
     try
@@ -1078,7 +2611,7 @@ begin
 end;
 
 { T: TIniFile: dates from text }
-procedure HJP_81;
+procedure HJP_205;
 var o: TIniFile;  
 begin
     try
@@ -1094,7 +2627,7 @@ begin
 end;
 
 { T: TIniFile: times }
-procedure HJP_82;
+procedure HJP_206;
 var o: TIniFile;  
 begin
     try
@@ -1110,7 +2643,7 @@ begin
 end;
 
 { T: TIniFile: date times }
-procedure HJP_83;
+procedure HJP_207;
 var o: TIniFile;  
 begin
     try
@@ -1126,7 +2659,7 @@ begin
 end;
 
 { T: TIniFile: exists }
-procedure HJP_84;
+procedure HJP_208;
 var o: TIniFile;  
 begin
     try
@@ -1142,7 +2675,7 @@ begin
 end;
 
 { T: TIniFile: sections }
-procedure HJP_85;
+procedure HJP_209;
 var o: TIniFile; L: TStringList; 
 begin
     try
@@ -1158,7 +2691,7 @@ begin
 end;
 
 { T: TIniFile: erase, delete }
-procedure HJP_86;
+procedure HJP_210;
 var o: TIniFile;  
 begin
     try
@@ -1174,7 +2707,7 @@ begin
 end;
 
 { T: TIniFile: update file }
-procedure HJP_87;
+procedure HJP_211;
 var o: TIniFile;  
 begin
     try
@@ -1190,7 +2723,7 @@ begin
 end;
 
 { T: TIniFile: file name }
-procedure HJP_88;
+procedure HJP_212;
 var o: TIniFile;  
 begin
     try
@@ -1206,7 +2739,7 @@ begin
 end;
 
 { T: TIniFile: binary }
-procedure HJP_89;
+procedure HJP_213;
 var o: TIniFile; x: TStringStream; m: TMemoryStream; 
 begin
     try
@@ -1222,7 +2755,7 @@ begin
 end;
 
 { T: TMemIniFile: strings }
-procedure HJP_90;
+procedure HJP_214;
 var o: TMemIniFile;  
 begin
     try
@@ -1238,7 +2771,7 @@ begin
 end;
 
 { T: TMemIniFile: integers }
-procedure HJP_91;
+procedure HJP_215;
 var o: TMemIniFile;  
 begin
     try
@@ -1254,7 +2787,7 @@ begin
 end;
 
 { T: TMemIniFile: integers from text }
-procedure HJP_92;
+procedure HJP_216;
 var o: TMemIniFile;  
 begin
     try
@@ -1270,7 +2803,7 @@ begin
 end;
 
 { T: TMemIniFile: booleans }
-procedure HJP_93;
+procedure HJP_217;
 var o: TMemIniFile;  
 begin
     try
@@ -1286,7 +2819,7 @@ begin
 end;
 
 { T: TMemIniFile: floats }
-procedure HJP_94;
+procedure HJP_218;
 var o: TMemIniFile;  
 begin
     try
@@ -1302,7 +2835,7 @@ begin
 end;
 
 { T: TMemIniFile: floats from text }
-procedure HJP_95;
+procedure HJP_219;
 var o: TMemIniFile;  
 begin
     try
@@ -1318,7 +2851,7 @@ begin
 end;
 
 { T: TMemIniFile: dates }
-procedure HJP_96;
+procedure HJP_220;
 var o: TMemIniFile;  
 begin
     try
@@ -1334,7 +2867,7 @@ begin
 end;
 
 { T: TMemIniFile: dates from text }
-procedure HJP_97;
+procedure HJP_221;
 var o: TMemIniFile;  
 begin
     try
@@ -1350,7 +2883,7 @@ begin
 end;
 
 { T: TMemIniFile: times }
-procedure HJP_98;
+procedure HJP_222;
 var o: TMemIniFile;  
 begin
     try
@@ -1366,7 +2899,7 @@ begin
 end;
 
 { T: TMemIniFile: date times }
-procedure HJP_99;
+procedure HJP_223;
 var o: TMemIniFile;  
 begin
     try
@@ -1382,7 +2915,7 @@ begin
 end;
 
 { T: TMemIniFile: exists }
-procedure HJP_100;
+procedure HJP_224;
 var o: TMemIniFile;  
 begin
     try
@@ -1398,7 +2931,7 @@ begin
 end;
 
 { T: TMemIniFile: sections }
-procedure HJP_101;
+procedure HJP_225;
 var o: TMemIniFile; L: TStringList; 
 begin
     try
@@ -1414,7 +2947,7 @@ begin
 end;
 
 { T: TMemIniFile: erase, delete }
-procedure HJP_102;
+procedure HJP_226;
 var o: TMemIniFile;  
 begin
     try
@@ -1430,7 +2963,7 @@ begin
 end;
 
 { T: TMemIniFile: update file }
-procedure HJP_103;
+procedure HJP_227;
 var o: TMemIniFile;  
 begin
     try
@@ -1446,7 +2979,7 @@ begin
 end;
 
 { T: TMemIniFile: file name }
-procedure HJP_104;
+procedure HJP_228;
 var o: TMemIniFile;  
 begin
     try
@@ -1462,7 +2995,7 @@ begin
 end;
 
 { T: TMemIniFile: binary }
-procedure HJP_105;
+procedure HJP_229;
 var o: TMemIniFile; x: TStringStream; m: TMemoryStream; 
 begin
     try
@@ -1478,7 +3011,7 @@ begin
 end;
 
 { T: TCustomIniFile: strings }
-procedure HJP_106;
+procedure HJP_230;
 var o: TMemIniFile;  
 begin
     try
@@ -1494,7 +3027,7 @@ begin
 end;
 
 { T: TCustomIniFile: integers }
-procedure HJP_107;
+procedure HJP_231;
 var o: TMemIniFile;  
 begin
     try
@@ -1510,7 +3043,7 @@ begin
 end;
 
 { T: TCustomIniFile: integers from text }
-procedure HJP_108;
+procedure HJP_232;
 var o: TMemIniFile;  
 begin
     try
@@ -1526,7 +3059,7 @@ begin
 end;
 
 { T: TCustomIniFile: booleans }
-procedure HJP_109;
+procedure HJP_233;
 var o: TMemIniFile;  
 begin
     try
@@ -1542,7 +3075,7 @@ begin
 end;
 
 { T: TCustomIniFile: floats }
-procedure HJP_110;
+procedure HJP_234;
 var o: TMemIniFile;  
 begin
     try
@@ -1558,7 +3091,7 @@ begin
 end;
 
 { T: TCustomIniFile: floats from text }
-procedure HJP_111;
+procedure HJP_235;
 var o: TMemIniFile;  
 begin
     try
@@ -1574,7 +3107,7 @@ begin
 end;
 
 { T: TCustomIniFile: dates }
-procedure HJP_112;
+procedure HJP_236;
 var o: TMemIniFile;  
 begin
     try
@@ -1590,7 +3123,7 @@ begin
 end;
 
 { T: TCustomIniFile: dates from text }
-procedure HJP_113;
+procedure HJP_237;
 var o: TMemIniFile;  
 begin
     try
@@ -1606,7 +3139,7 @@ begin
 end;
 
 { T: TCustomIniFile: times }
-procedure HJP_114;
+procedure HJP_238;
 var o: TMemIniFile;  
 begin
     try
@@ -1622,7 +3155,7 @@ begin
 end;
 
 { T: TCustomIniFile: date times }
-procedure HJP_115;
+procedure HJP_239;
 var o: TMemIniFile;  
 begin
     try
@@ -1638,7 +3171,7 @@ begin
 end;
 
 { T: TCustomIniFile: exists }
-procedure HJP_116;
+procedure HJP_240;
 var o: TMemIniFile;  
 begin
     try
@@ -1654,7 +3187,7 @@ begin
 end;
 
 { T: TCustomIniFile: sections }
-procedure HJP_117;
+procedure HJP_241;
 var o: TMemIniFile; L: TStringList; 
 begin
     try
@@ -1670,7 +3203,7 @@ begin
 end;
 
 { T: TCustomIniFile: erase, delete }
-procedure HJP_118;
+procedure HJP_242;
 var o: TMemIniFile;  
 begin
     try
@@ -1686,7 +3219,7 @@ begin
 end;
 
 { T: TCustomIniFile: update file }
-procedure HJP_119;
+procedure HJP_243;
 var o: TMemIniFile;  
 begin
     try
@@ -1702,7 +3235,7 @@ begin
 end;
 
 { T: TCustomIniFile: file name }
-procedure HJP_120;
+procedure HJP_244;
 var o: TMemIniFile;  
 begin
     try
@@ -1718,7 +3251,7 @@ begin
 end;
 
 { T: TCustomIniFile: binary }
-procedure HJP_121;
+procedure HJP_245;
 var o: TMemIniFile; x: TStringStream; m: TMemoryStream; 
 begin
     try
@@ -1734,7 +3267,7 @@ begin
 end;
 
 { T: TMemIniFile: Clear }
-procedure HJP_122;
+procedure HJP_246;
 var o: TMemIniFile;  
 begin
     try
@@ -1750,7 +3283,7 @@ begin
 end;
 
 { T: TMemIniFile: GetStrings, SetStrings }
-procedure HJP_123;
+procedure HJP_247;
 var o: TMemIniFile; L: TStringList; 
 begin
     try
@@ -1766,7 +3299,7 @@ begin
 end;
 
 { T: TMemIniFile: Rename }
-procedure HJP_124;
+procedure HJP_248;
 var o: TMemIniFile;  
 begin
     try
@@ -1782,7 +3315,7 @@ begin
 end;
 
 { T: TMemIniFile: CaseSensitive }
-procedure HJP_125;
+procedure HJP_249;
 var o: TMemIniFile;  
 begin
     try
@@ -1798,7 +3331,7 @@ begin
 end;
 
 { T: TMemIniFile: a second object reads what the first wrote }
-procedure HJP_126;
+procedure HJP_250;
 var o: TMemIniFile; x: TMemIniFile; 
 begin
     try
@@ -1814,7 +3347,7 @@ begin
 end;
 
 { T: THashedStringList }
-procedure HJP_127;
+procedure HJP_251;
 var o: THashedStringList; 
 begin
     try
@@ -1830,7 +3363,7 @@ begin
 end;
 
 { T: TStringHash }
-procedure HJP_128;
+procedure HJP_252;
 var o: TStringHash; 
 begin
     try
@@ -1847,7 +3380,7 @@ end;
 
 {$IFDEF MSWINDOWS}
 { T: TRegistry: OpenKey, CloseKey }
-procedure HJP_129;
+procedure HJP_253;
 var o: TRegistry;  
 begin
     try
@@ -1865,7 +3398,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: CreateKey, KeyExists, DeleteKey }
-procedure HJP_130;
+procedure HJP_254;
 var o: TRegistry;  
 begin
     try
@@ -1883,7 +3416,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: strings }
-procedure HJP_131;
+procedure HJP_255;
 var o: TRegistry;  
 begin
     try
@@ -1901,7 +3434,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: expand strings }
-procedure HJP_132;
+procedure HJP_256;
 var o: TRegistry;  
 begin
     try
@@ -1919,7 +3452,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: integers }
-procedure HJP_133;
+procedure HJP_257;
 var o: TRegistry;  
 begin
     try
@@ -1937,7 +3470,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: booleans }
-procedure HJP_134;
+procedure HJP_258;
 var o: TRegistry;  
 begin
     try
@@ -1955,7 +3488,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: floats }
-procedure HJP_135;
+procedure HJP_259;
 var o: TRegistry;  
 begin
     try
@@ -1973,7 +3506,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: dates }
-procedure HJP_136;
+procedure HJP_260;
 var o: TRegistry;  
 begin
     try
@@ -1991,7 +3524,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: values }
-procedure HJP_137;
+procedure HJP_261;
 var o: TRegistry; i: TRegDataInfo; 
 begin
     try
@@ -2009,7 +3542,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: key info, names }
-procedure HJP_138;
+procedure HJP_262;
 var o: TRegistry; k: TRegKeyInfo; L: TStringList; 
 begin
     try
@@ -2027,7 +3560,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: MoveKey }
-procedure HJP_139;
+procedure HJP_263;
 var o: TRegistry;  
 begin
     try
@@ -2045,7 +3578,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: LazyWrite, RootKey, Access }
-procedure HJP_140;
+procedure HJP_264;
 var o: TRegistry;  
 begin
     try
@@ -2063,7 +3596,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: the root key constants }
-procedure HJP_141;
+procedure HJP_265;
 var o: TRegistry;  
 begin
     try
@@ -2081,7 +3614,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: an unknown value raises }
-procedure HJP_142;
+procedure HJP_266;
 var o: TRegistry;  
 begin
     try
@@ -2099,7 +3632,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry: binary data }
-procedure HJP_143;
+procedure HJP_267;
 var o: TRegistry; b, c, n: Integer; 
 begin
     try
@@ -2117,7 +3650,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistry.Create with an access }
-procedure HJP_144;
+procedure HJP_268;
 var o: TRegistry;  
 begin
     try
@@ -2135,7 +3668,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegIniFile }
-procedure HJP_145;
+procedure HJP_269;
 var o: TRegIniFile; L: TStringList; 
 begin
     try
@@ -2153,7 +3686,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegIniFile with an access }
-procedure HJP_146;
+procedure HJP_270;
 var o: TRegIniFile;  
 begin
     try
@@ -2171,7 +3704,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistryIniFile }
-procedure HJP_147;
+procedure HJP_271;
 var o: TRegistryIniFile;  
 begin
     try
@@ -2189,7 +3722,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistryIniFile strings }
-procedure HJP_148;
+procedure HJP_272;
 var o: TRegistryIniFile;  
 begin
     try
@@ -2207,7 +3740,7 @@ end;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
 { T: TRegistryIniFile with an access }
-procedure HJP_149;
+procedure HJP_273;
 var o: TRegistryIniFile;  
 begin
     try
@@ -2409,358 +3942,727 @@ begin
   TE('TMaskEdit.OnMouseWheelUp', 'var o: TMaskEdit;  f: TForm; e: TMouseWheelUpDownEvent;' + #10 + 'procedure H(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);' + #10 + 'begin' + #10 + '  RN(''fired'');' +
     #10 + 'end;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TMaskEdit.Create(f); o.Parent := f;' + #10 +
     'o.OnMouseWheelUp := @H; e := o.OnMouseWheelUp; o.OnMouseWheelUp := nil; o.OnMouseWheelUp := e; RN(''set''); o.OnMouseWheelUp := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  B('TCommonDialog.HelpContext', HJP_54, 'var o: TCommonDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.HelpContext); o.HelpContext := 70000; RI(o.HelpContext);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  TE('TCommonDialog.OnClose', 'var o: TCommonDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TOpenDialog.Create(f);' + #10 + 'o.OnClose := @H; e := o.OnClose; o.OnClose := nil; o.OnClose := e; RN(''set''); o.OnClose := nil;' + #10 + '  f.Free;' +
+    #10 + 'end.', 'set');
+  TE('TCommonDialog.OnShow', 'var o: TCommonDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TOpenDialog.Create(f);' + #10 + 'o.OnShow := @H; e := o.OnShow; o.OnShow := nil; o.OnShow := e; RN(''set''); o.OnShow := nil;' + #10 + '  f.Free;' + #10 +
+    'end.', 'set');
+  B('TCommonDialog.Handle', HJP_57, 'var o: TCommonDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 + '      RB(o.Handle <> 0);' +
+    #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCommonDialog.UserChoice', HJP_58, 'var o: TCommonDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.UserChoice); o.UserChoice := 7; RI(o.UserChoice);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCommonDialog.Width', HJP_59, 'var o: TCommonDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.Width); o.Width := 40; RI(o.Width);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCommonDialog.Height', HJP_60, 'var o: TCommonDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.Height); o.Height := 30; RI(o.Height);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  TE('TCommonDialog.OnCanClose', 'var o: TCommonDialog;  f: TForm; e: TCloseQueryEvent;' + #10 + 'procedure H(Sender: TObject; var CanClose: Boolean);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TOpenDialog.Create(f);' + #10 + 'o.OnCanClose := @H; e := o.OnCanClose; o.OnCanClose := nil; o.OnCanClose := e; RN(''set''); o.OnCanClose := nil;' + #10 +
+    '  f.Free;' + #10 + 'end.', 'set');
+  B('TCommonDialog.Title', HJP_62, 'var o: TCommonDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.Title); o.Title := ''abc''; RS(o.Title); o.Title := ''''; RS(o.Title);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.Button', HJP_63, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Button <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.Buttons', HJP_64, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Buttons <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.CommonButtons', HJP_65, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.CommonButtons = []); o.CommonButtons := []; RB(o.CommonButtons = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.CustomFooterIcon', HJP_66, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.CustomFooterIcon <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.CustomMainIcon', HJP_67, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.CustomMainIcon <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.DefaultButton', HJP_68, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(Ord(o.DefaultButton)); o.DefaultButton := o.DefaultButton; RI(Ord(o.DefaultButton));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
+    '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.Expanded', HJP_69, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 + '      RB(o.Expanded);' +
+    #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.Flags', HJP_70, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Flags = []); o.Flags := []; RB(o.Flags = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.FooterIcon', HJP_71, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(Ord(o.FooterIcon)); o.FooterIcon := o.FooterIcon; RI(Ord(o.FooterIcon));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.MainIcon', HJP_72, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(Ord(o.MainIcon)); o.MainIcon := o.MainIcon; RI(Ord(o.MainIcon));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
+    #10 + 'end.');
+  B('TCustomTaskDialog.ModalResult', HJP_73, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.ModalResult); o.ModalResult := mrCancel; RI(o.ModalResult);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
+    #10 + 'end.');
+  B('TCustomTaskDialog.ProgressBar', HJP_74, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.ProgressBar <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+end;
+
+procedure HJB_75;
+begin
+  B('TCustomTaskDialog.RadioButton', HJP_75, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.RadioButton <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.RadioButtons', HJP_76, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.RadioButtons <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.URL', HJP_77, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 + '      RS(o.URL);' +
+    #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  TE('TCustomTaskDialog.OnButtonClicked', 'var o: TCustomTaskDialog;  f: TForm; e: TTaskDlgClickEvent;' + #10 + 'procedure H(Sender: TObject; AModalResult: TModalResult; var ACanClose: Boolean);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 +
+    'end;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 +
+    'o.OnButtonClicked := @H; e := o.OnButtonClicked; o.OnButtonClicked := nil; o.OnButtonClicked := e; RN(''set''); o.OnButtonClicked := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnDialogConstructed', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 +
+    'o.OnDialogConstructed := @H; e := o.OnDialogConstructed; o.OnDialogConstructed := nil; o.OnDialogConstructed := e; RN(''set''); o.OnDialogConstructed := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnDialogCreated', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 +
+    'o.OnDialogCreated := @H; e := o.OnDialogCreated; o.OnDialogCreated := nil; o.OnDialogCreated := e; RN(''set''); o.OnDialogCreated := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnDialogDestroyed', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 +
+    'o.OnDialogDestroyed := @H; e := o.OnDialogDestroyed; o.OnDialogDestroyed := nil; o.OnDialogDestroyed := e; RN(''set''); o.OnDialogDestroyed := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnExpanded', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 + 'o.OnExpanded := @H; e := o.OnExpanded; o.OnExpanded := nil; o.OnExpanded := e; RN(''set''); o.OnExpanded := nil;' + #10 +
+    '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnHyperlinkClicked', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 +
+    'o.OnHyperlinkClicked := @H; e := o.OnHyperlinkClicked; o.OnHyperlinkClicked := nil; o.OnHyperlinkClicked := e; RN(''set''); o.OnHyperlinkClicked := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnNavigated', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 + 'o.OnNavigated := @H; e := o.OnNavigated; o.OnNavigated := nil; o.OnNavigated := e; RN(''set''); o.OnNavigated := nil;' +
+    #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnRadioButtonClicked', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 +
+    'o.OnRadioButtonClicked := @H; e := o.OnRadioButtonClicked; o.OnRadioButtonClicked := nil; o.OnRadioButtonClicked := e; RN(''set''); o.OnRadioButtonClicked := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnTimer', 'var o: TCustomTaskDialog;  f: TForm; e: TTaskDlgTimerEvent;' + #10 + 'procedure H(Sender: TObject; TickCount: Cardinal; var Reset: Boolean);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' +
+    #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 + 'o.OnTimer := @H; e := o.OnTimer; o.OnTimer := nil; o.OnTimer := e; RN(''set''); o.OnTimer := nil;' +
+    #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TCustomTaskDialog.OnVerificationClicked', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 +
+    'o.OnVerificationClicked := @H; e := o.OnVerificationClicked; o.OnVerificationClicked := nil; o.OnVerificationClicked := e; RN(''set''); o.OnVerificationClicked := nil;' + #10 + '  f.Free;' + #10 +
+    'end.', 'set');
+  B('TCustomTaskDialog.Caption', HJP_88, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.Caption); o.Caption := ''abc''; RS(o.Caption); o.Caption := ''''; RS(o.Caption);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' +
+    #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.CollapseButtonCaption', HJP_89, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.CollapseButtonCaption); o.CollapseButtonCaption := ''abc''; RS(o.CollapseButtonCaption); o.CollapseButtonCaption := ''''; RS(o.CollapseButtonCaption);' + #10 + '    except' + #10 +
+    '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.ExpandButtonCaption', HJP_90, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.ExpandButtonCaption); o.ExpandButtonCaption := ''abc''; RS(o.ExpandButtonCaption); o.ExpandButtonCaption := ''''; RS(o.ExpandButtonCaption);' + #10 + '    except' + #10 + '      RN(''!'');' +
+    #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.ExpandedText', HJP_91, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.ExpandedText); o.ExpandedText := ''abc''; RS(o.ExpandedText); o.ExpandedText := ''''; RS(o.ExpandedText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
+    '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.FooterText', HJP_92, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.FooterText); o.FooterText := ''abc''; RS(o.FooterText); o.FooterText := ''''; RS(o.FooterText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
+    '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.Handle', HJP_93, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Handle <> 0);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.QueryChoices', HJP_94, 'var o: TCustomTaskDialog;  x: TStringList; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      x := TStringList.Create; x.Add(''l1''); x.Add(''l2''); o.QueryChoices := x; x.Free; RI(o.QueryChoices.Count); RS(o.QueryChoices[1]);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.QueryItemIndex', HJP_95, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.QueryItemIndex); o.QueryItemIndex := 7; RI(o.QueryItemIndex);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
+    #10 + 'end.');
+  B('TCustomTaskDialog.QueryResult', HJP_96, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.QueryResult); o.QueryResult := ''abc''; RS(o.QueryResult); o.QueryResult := ''''; RS(o.QueryResult);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' +
+    #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.SimpleQuery', HJP_97, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.SimpleQuery); o.SimpleQuery := ''abc''; RS(o.SimpleQuery); o.SimpleQuery := ''''; RS(o.SimpleQuery);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' +
+    #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.SimpleQueryPasswordChar', HJP_98, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(Ord(o.SimpleQueryPasswordChar)); o.SimpleQueryPasswordChar := ''x''; RI(Ord(o.SimpleQueryPasswordChar));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' +
+    #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.Text', HJP_99, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.Text); o.Text := ''abc''; RS(o.Text); o.Text := ''''; RS(o.Text);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+end;
+
+procedure HJB_100;
+begin
+  B('TCustomTaskDialog.Title', HJP_100, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.Title); o.Title := ''abc''; RS(o.Title); o.Title := ''''; RS(o.Title);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.VerificationText', HJP_101, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.VerificationText); o.VerificationText := ''abc''; RS(o.VerificationText); o.VerificationText := ''''; RS(o.VerificationText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomTaskDialog.Width', HJP_102, 'var o: TCustomTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.Width); o.Width := 40; RI(o.Width);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  TE('TCustomTaskDialog.OnHelp', 'var o: TCustomTaskDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TTaskDialog.Create(f);' + #10 + 'o.OnHelp := @H; e := o.OnHelp; o.OnHelp := nil; o.OnHelp := e; RN(''set''); o.OnHelp := nil;' + #10 + '  f.Free;' + #10 +
+    'end.', 'set');
+  B('TTaskDialogProgressBar.MarqueeSpeed', HJP_104, 'var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    d := TTaskDialog.Create(f); o := d.ProgressBar;' + #10 +
+    '    try' + #10 + '      RI(o.MarqueeSpeed); o.MarqueeSpeed := 7; RI(o.MarqueeSpeed);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TTaskDialogProgressBar.Max', HJP_105, 'var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    d := TTaskDialog.Create(f); o := d.ProgressBar;' + #10 +
+    '    try' + #10 + '      RI(o.Max); o.Max := 50; RI(o.Max);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TTaskDialogProgressBar.Min', HJP_106, 'var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    d := TTaskDialog.Create(f); o := d.ProgressBar;' + #10 +
+    '    try' + #10 + '      RI(o.Min); o.Min := 1; RI(o.Min);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TTaskDialogProgressBar.Position', HJP_107, 'var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    d := TTaskDialog.Create(f); o := d.ProgressBar;' + #10 +
+    '    try' + #10 + '      RI(o.Position); o.Position := 3; RI(o.Position);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
+    #10 + 'end.');
+  B('TTaskDialogProgressBar.State', HJP_108, 'var o: TTaskDialogProgressBar; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    d := TTaskDialog.Create(f); o := d.ProgressBar;' + #10 +
+    '    try' + #10 + '      RI(Ord(o.State)); o.State := o.State; RI(Ord(o.State));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TTaskDialogBaseButtonItem.ModalResult', HJP_109, 'var o: TTaskDialogBaseButtonItem; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 +
+    '    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);' + #10 + '    try' + #10 + '      RI(o.ModalResult); o.ModalResult := mrCancel; RI(o.ModalResult);' + #10 + '    except' + #10 +
+    '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TTaskDialogBaseButtonItem.Default', HJP_110, 'var o: TTaskDialogBaseButtonItem; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 +
+    '    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);' + #10 + '    try' + #10 + '      RB(o.Default); o.Default := True; RB(o.Default); o.Default := False; RB(o.Default);' + #10 +
+    '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TTaskDialogBaseButtonItem.CommandLinkHint', HJP_111, 'var o: TTaskDialogBaseButtonItem; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 +
+    '    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);' + #10 + '    try' + #10 +
+    '      RS(o.CommandLinkHint); o.CommandLinkHint := ''abc''; RS(o.CommandLinkHint); o.CommandLinkHint := ''''; RS(o.CommandLinkHint);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
+    #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TTaskDialogBaseButtonItem.Caption', HJP_112, 'var o: TTaskDialogBaseButtonItem; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 +
+    '    d := TTaskDialog.Create(f); o := TTaskDialogButtonItem(d.Buttons.Add);' + #10 + '    try' + #10 + '      RS(o.Caption); o.Caption := ''abc''; RS(o.Caption); o.Caption := ''''; RS(o.Caption);' + #10 +
+    '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TTaskDialogButtons.DefaultButton', HJP_113, 'var o: TTaskDialogButtons; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    d := TTaskDialog.Create(f); o := d.Buttons;' + #10 +
+    '    try' + #10 + '      RB(o.DefaultButton <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TTaskDialogButtonsEnumerator.Current', HJP_114, 'var o: TTaskDialogButtonsEnumerator; d: TTaskDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    try' + #10 +
+    '      d := TTaskDialog.Create(f); d.Buttons.Add; o := d.Buttons.GetEnumerator; o.MoveNext;' + #10 + '    try' + #10 + '      RB(o.Current <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TColorButton.BorderWidth', HJP_115, 'var o: TColorButton; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorButton.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+    '      RI(o.BorderWidth); o.BorderWidth := 2; RI(o.BorderWidth);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TColorButton.ButtonColorAutoSize', HJP_116, 'var o: TColorButton; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorButton.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+    '      RB(o.ButtonColorAutoSize); o.ButtonColorAutoSize := True; RB(o.ButtonColorAutoSize); o.ButtonColorAutoSize := False; RB(o.ButtonColorAutoSize);' + #10 + '    except' + #10 + '      RN(''!'');' +
+    #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TColorButton.ButtonColorSize', HJP_117, 'var o: TColorButton; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorButton.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+    '      RI(o.ButtonColorSize); o.ButtonColorSize := 7; RI(o.ButtonColorSize);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
+    #10 + 'end.');
+  B('TColorButton.ButtonColor', HJP_118, 'var o: TColorButton; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorButton.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+    '      RI(o.ButtonColor); o.ButtonColor := 7; RI(o.ButtonColor);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TColorButton.ColorDialog', HJP_119, 'var o: TColorButton; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorButton.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+    '      RB(o.ColorDialog <> nil);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  TE('TColorButton.OnColorChanged', 'var o: TColorButton;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnColorChanged := @H; e := o.OnColorChanged; o.OnColorChanged := nil; o.OnColorChanged := e; RN(''set''); o.OnColorChanged := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnDblClick', 'var o: TColorButton;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnDblClick := @H; e := o.OnDblClick; o.OnDblClick := nil; o.OnDblClick := e; RN(''set''); o.OnDblClick := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnMouseDown', 'var o: TColorButton;  f: TForm; e: TMouseEvent;' + #10 + 'procedure H(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X: Integer; Y: Integer);' + #10 + 'begin' + #10 + '  RN(''fired'');' +
+    #10 + 'end;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseDown := @H; e := o.OnMouseDown; o.OnMouseDown := nil; o.OnMouseDown := e; RN(''set''); o.OnMouseDown := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnMouseEnter', 'var o: TColorButton;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseEnter := @H; e := o.OnMouseEnter; o.OnMouseEnter := nil; o.OnMouseEnter := e; RN(''set''); o.OnMouseEnter := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnMouseLeave', 'var o: TColorButton;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseLeave := @H; e := o.OnMouseLeave; o.OnMouseLeave := nil; o.OnMouseLeave := e; RN(''set''); o.OnMouseLeave := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+end;
+
+procedure HJB_125;
+begin
+  TE('TColorButton.OnMouseMove', 'var o: TColorButton;  f: TForm; e: TMouseMoveEvent;' + #10 + 'procedure H(Sender: TObject; Shift: TShiftState; X: Integer; Y: Integer);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 +
+    'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseMove := @H; e := o.OnMouseMove; o.OnMouseMove := nil; o.OnMouseMove := e; RN(''set''); o.OnMouseMove := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnMouseUp', 'var o: TColorButton;  f: TForm; e: TMouseEvent;' + #10 + 'procedure H(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X: Integer; Y: Integer);' + #10 + 'begin' + #10 + '  RN(''fired'');' +
+    #10 + 'end;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseUp := @H; e := o.OnMouseUp; o.OnMouseUp := nil; o.OnMouseUp := e; RN(''set''); o.OnMouseUp := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnMouseWheel', 'var o: TColorButton;  f: TForm; e: TMouseWheelEvent;' + #10 + 'procedure H(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean);' + #10 + 'begin' + #10 +
+    '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseWheel := @H; e := o.OnMouseWheel; o.OnMouseWheel := nil; o.OnMouseWheel := e; RN(''set''); o.OnMouseWheel := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnMouseWheelDown', 'var o: TColorButton;  f: TForm; e: TMouseWheelUpDownEvent;' + #10 + 'procedure H(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);' + #10 + 'begin' + #10 + '  RN(''fired'');' +
+    #10 + 'end;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseWheelDown := @H; e := o.OnMouseWheelDown; o.OnMouseWheelDown := nil; o.OnMouseWheelDown := e; RN(''set''); o.OnMouseWheelDown := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnMouseWheelUp', 'var o: TColorButton;  f: TForm; e: TMouseWheelUpDownEvent;' + #10 + 'procedure H(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);' + #10 + 'begin' + #10 + '  RN(''fired'');' +
+    #10 + 'end;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 +
+    'o.OnMouseWheelUp := @H; e := o.OnMouseWheelUp; o.OnMouseWheelUp := nil; o.OnMouseWheelUp := e; RN(''set''); o.OnMouseWheelUp := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TColorButton.OnPaint', 'var o: TColorButton;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TColorButton.Create(f); o.Parent := f;' + #10 + 'o.OnPaint := @H; e := o.OnPaint; o.OnPaint := nil; o.OnPaint := e; RN(''set''); o.OnPaint := nil;' + #10 +
+    '  f.Free;' + #10 + 'end.', 'set');
+  B('TColorButton.ParentFont', HJP_131, 'var o: TColorButton; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorButton.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+    '      RB(o.ParentFont); o.ParentFont := True; RB(o.ParentFont); o.ParentFont := False; RB(o.ParentFont);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
+    '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TColorButton.ParentShowHint', HJP_132, 'var o: TColorButton; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorButton.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+    '      RB(o.ParentShowHint); o.ParentShowHint := True; RB(o.ParentShowHint); o.ParentShowHint := False; RB(o.ParentShowHint);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
+    '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TColorDialog.Color', HJP_133, 'var o: TColorDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.Color); o.Color := clRed; RI(o.Color);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TColorDialog.CustomColors', HJP_134, 'var o: TColorDialog;  x: TStringList; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorDialog.Create(f);' + #10 + '    try' + #10 +
+    '      x := TStringList.Create; x.Add(''l1''); x.Add(''l2''); o.CustomColors := x; x.Free; RI(o.CustomColors.Count); RS(o.CustomColors[1]);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TColorDialog.Options', HJP_135, 'var o: TColorDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TColorDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Options = []); o.Options := []; RB(o.Options = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TFontDialog.Font', HJP_136, 'var o: TFontDialog;  x: TFont; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFontDialog.Create(f);' + #10 + '    try' + #10 +
+    '      x := TFont.Create; x.Size := 33; o.Font := x; x.Free; RI(o.Font.Size);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TFontDialog.MinFontSize', HJP_137, 'var o: TFontDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFontDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.MinFontSize); o.MinFontSize := 8; RI(o.MinFontSize);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TFontDialog.MaxFontSize', HJP_138, 'var o: TFontDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFontDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.MaxFontSize); o.MaxFontSize := 20; RI(o.MaxFontSize);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TFontDialog.Options', HJP_139, 'var o: TFontDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFontDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Options = []); o.Options := []; RB(o.Options = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  TE('TFontDialog.OnApplyClicked', 'var o: TFontDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TFontDialog.Create(f);' + #10 +
+    'o.OnApplyClicked := @H; e := o.OnApplyClicked; o.OnApplyClicked := nil; o.OnApplyClicked := e; RN(''set''); o.OnApplyClicked := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  B('TFontDialog.PreviewText', HJP_141, 'var o: TFontDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFontDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.PreviewText); o.PreviewText := ''abc''; RS(o.PreviewText); o.PreviewText := ''''; RS(o.PreviewText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' +
+    #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TFindDialog.Left', HJP_142, 'var o: TFindDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFindDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.Left); o.Left := 5; RI(o.Left);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TFindDialog.Top', HJP_143, 'var o: TFindDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFindDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.Top); o.Top := 6; RI(o.Top);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TFindDialog.FindText', HJP_144, 'var o: TFindDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFindDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.FindText); o.FindText := ''abc''; RS(o.FindText); o.FindText := ''''; RS(o.FindText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
+    '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TFindDialog.Options', HJP_145, 'var o: TFindDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TFindDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Options = []); o.Options := []; RB(o.Options = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  TE('TFindDialog.OnFind', 'var o: TFindDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TFindDialog.Create(f);' + #10 + 'o.OnFind := @H; e := o.OnFind; o.OnFind := nil; o.OnFind := e; RN(''set''); o.OnFind := nil;' + #10 + '  f.Free;' + #10 +
+    'end.', 'set');
+  TE('TFindDialog.OnHelpClicked', 'var o: TFindDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TFindDialog.Create(f);' + #10 +
+    'o.OnHelpClicked := @H; e := o.OnHelpClicked; o.OnHelpClicked := nil; o.OnHelpClicked := e; RN(''set''); o.OnHelpClicked := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  B('TFileDialog.Files', HJP_148, 'var o: TFileDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 + '      RB(o.Files <> nil);' +
+    #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TFileDialog.HistoryList', HJP_149, 'var o: TFileDialog;  x: TStringList; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      x := TStringList.Create; x.Add(''l1''); x.Add(''l2''); o.HistoryList := x; x.Free; RI(o.HistoryList.Count); RS(o.HistoryList[1]);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
+    '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+end;
+
+procedure HJB_150;
+begin
+  B('TFileDialog.DefaultExt', HJP_150, 'var o: TFileDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.DefaultExt); o.DefaultExt := ''abc''; RS(o.DefaultExt); o.DefaultExt := ''''; RS(o.DefaultExt);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
+    '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TFileDialog.FileName', HJP_151, 'var o: TFileDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.FileName); o.FileName := ''abc''; RS(o.FileName); o.FileName := ''''; RS(o.FileName);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
+    '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TFileDialog.Filter', HJP_152, 'var o: TFileDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.Filter); o.Filter := ''abc''; RS(o.Filter); o.Filter := ''''; RS(o.Filter);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TFileDialog.FilterIndex', HJP_153, 'var o: TFileDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.FilterIndex); o.FilterIndex := 2; RI(o.FilterIndex);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TFileDialog.InitialDir', HJP_154, 'var o: TFileDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.InitialDir); o.InitialDir := ''abc''; RS(o.InitialDir); o.InitialDir := ''''; RS(o.InitialDir);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
+    '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  TE('TFileDialog.OnHelpClicked', 'var o: TFileDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TOpenDialog.Create(f);' + #10 +
+    'o.OnHelpClicked := @H; e := o.OnHelpClicked; o.OnHelpClicked := nil; o.OnHelpClicked := e; RN(''set''); o.OnHelpClicked := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TFileDialog.OnTypeChange', 'var o: TFileDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TOpenDialog.Create(f);' + #10 +
+    'o.OnTypeChange := @H; e := o.OnTypeChange; o.OnTypeChange := nil; o.OnTypeChange := e; RN(''set''); o.OnTypeChange := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  B('TCustomPrintDialog.Collate', HJP_157, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Collate); o.Collate := True; RB(o.Collate); o.Collate := False; RB(o.Collate);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' +
+    #10 + '  end;' + #10 + 'end.');
+  B('TCustomPrintDialog.Copies', HJP_158, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.Copies); o.Copies := 2; RI(o.Copies);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomPrintDialog.FromPage', HJP_159, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.FromPage); o.FromPage := 2; RI(o.FromPage);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomPrintDialog.MinPage', HJP_160, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.MinPage); o.MinPage := 1; RI(o.MinPage);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomPrintDialog.MaxPage', HJP_161, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.MaxPage); o.MaxPage := 9; RI(o.MaxPage);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomPrintDialog.Options', HJP_162, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Options = []); o.Options := []; RB(o.Options = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TCustomPrintDialog.PrintToFile', HJP_163, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.PrintToFile); o.PrintToFile := True; RB(o.PrintToFile); o.PrintToFile := False; RB(o.PrintToFile);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' +
+    #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TCustomPrintDialog.PrintRange', HJP_164, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(Ord(o.PrintRange)); o.PrintRange := o.PrintRange; RI(Ord(o.PrintRange));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 +
+    '  end;' + #10 + 'end.');
+  B('TCustomPrintDialog.ToPage', HJP_165, 'var o: TCustomPrintDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TCustomPrintDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RI(o.ToPage); o.ToPage := 3; RI(o.ToPage);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  B('TOpenDialog.Options', HJP_166, 'var o: TOpenDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.Options = []); o.Options := []; RB(o.Options = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  B('TOpenDialog.OptionsEx', HJP_167, 'var o: TOpenDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RB(o.OptionsEx = []); o.OptionsEx := []; RB(o.OptionsEx = []);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 +
+    'end.');
+  TE('TOpenDialog.OnFolderChange', 'var o: TOpenDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TOpenDialog.Create(f);' + #10 +
+    'o.OnFolderChange := @H; e := o.OnFolderChange; o.OnFolderChange := nil; o.OnFolderChange := e; RN(''set''); o.OnFolderChange := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  TE('TOpenDialog.OnSelectionChange', 'var o: TOpenDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TOpenDialog.Create(f);' + #10 +
+    'o.OnSelectionChange := @H; e := o.OnSelectionChange; o.OnSelectionChange := nil; o.OnSelectionChange := e; RN(''set''); o.OnSelectionChange := nil;' + #10 + '  f.Free;' + #10 + 'end.', 'set');
+  B('TReplaceDialog.ReplaceText', HJP_170, 'var o: TReplaceDialog; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TReplaceDialog.Create(f);' + #10 + '    try' + #10 +
+    '      RS(o.ReplaceText); o.ReplaceText := ''abc''; RS(o.ReplaceText); o.ReplaceText := ''''; RS(o.ReplaceText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' +
+    #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+  TE('TReplaceDialog.OnReplace', 'var o: TReplaceDialog;  f: TForm; e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 +
+    '  f := TForm.CreateNew(nil, 0);' + #10 + 'o := TReplaceDialog.Create(f);' + #10 + 'o.OnReplace := @H; e := o.OnReplace; o.OnReplace := nil; o.OnReplace := e; RN(''set''); o.OnReplace := nil;' + #10 +
+    '  f.Free;' + #10 + 'end.', 'set');
 {$IF defined(FPC) or (CompilerVersion >= 34)}
-  B('TMemIniFile.ReadInt64, WriteInt64()', HJP_54, 'var o: TMemIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile.ReadInt64, WriteInt64()', HJP_172, 'var o: TMemIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInt64(''s'', ''k'', 5000000000); RB(o.ReadInt64(''s'', ''k'', 0) = 5000000000); RI(o.ReadInt64(''s'', ''none'', -1)); o.WriteInteger(''s'', ''i'', 7); RI(o.ReadInt64(''' +
     's'', ''i'', 0));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
 {$IFEND}
-  B('TMemIniFile.SetBoolStringValues()', HJP_55, 'var o: TMemIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile.SetBoolStringValues()', HJP_173, 'var o: TMemIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.SetBoolStringValues(True, [''yes'', ''on'']); o.SetBoolStringValues(False, [''no'']); o.WriteBool(''s'', ''k'', True); RS(o.ReadString(''s'', ''k'', '''')); o.WriteString(''' +
     's'', ''j'', ''on''); RB(o.ReadBool(''s'', ''j'', False)); o.WriteString(''s'', ''n'', ''no''); RB(o.ReadBool(''s'', ''n'', True));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
     #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile.ReadSectionValues with options()', HJP_56, 'var o: TMemIniFile;  L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile.ReadSectionValues with options()', HJP_174, 'var o: TMemIniFile;  L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''a'', ''x''); L := TStringList.Create; o.ReadSectionValues(''s'', L, [svoIncludeQuotes]); RS(L.Text); o.ReadSectionValues(''s'', L, []); RS(L.Text); L.F' + 'ree;' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile.Create of a stream, ReadSectionRaw, Stream()', HJP_57, 'var o: TIniFile;  m: TStringStream; x: TIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+end;
+
+procedure HJB_175;
+begin
+  B('TIniFile.Create of a stream, ReadSectionRaw, Stream()', HJP_175, 'var o: TIniFile;  m: TStringStream; x: TIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      m := TStringStream.Create(''[s]'' + #10 + ''a=1'' + #10 + '';c'' + #10); x := TIniFile.Create(m); L := TStringList.Create; x.ReadSectionRaw(''s'', L); RS(L.Text); RB(x.Stream' +
     ' = m); x.Free; L.Free; m.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile.Create with options()', HJP_58, 'var o: TIniFile;  x: TIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile.Create with options()', HJP_176, 'var o: TIniFile;  x: TIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      HKDel(''c.ini''); x := TIniFile.Create(HKTemp(''c.ini''), [ifoCaseSensitive]); RB(ifoCaseSensitive in x.Options); RB(x.CaseSensitive); x.Free; HKDel(''c.ini'');' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile.Create with line feeds escaped()', HJP_59, 'var o: TIniFile;  x: TIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile.Create with line feeds escaped()', HJP_177, 'var o: TIniFile;  x: TIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      HKDel(''c.ini''); x := TIniFile.Create(HKTemp(''c.ini''), True); RB(x.EscapeLineFeeds); x.Free; HKDel(''c.ini'');' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile.CacheUpdates()', HJP_60, 'var o: TIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile.CacheUpdates()', HJP_178, 'var o: TIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.CacheUpdates := True; RB(o.CacheUpdates); o.WriteInteger(''s'', ''k'', 1); o.CacheUpdates := False; RB(o.CacheUpdates); RI(o.ReadInteger(''s'', ''k'', 0));' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFileSection.Empty()', HJP_61, 'var o: TIniFileSection; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TIniFileSection.Create(''s'');' + #10 + '    try' + #10 + '      RB(o.Empty); RS(o.Name); RI(o.KeyList.Count);' + #10 +
+  B('TIniFileSection.Empty()', HJP_179, 'var o: TIniFileSection; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TIniFileSection.Create(''s'');' + #10 + '    try' + #10 + '      RB(o.Empty); RS(o.Name); RI(o.KeyList.Count);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
-  B('TMaskEdit.EditMask, Text, EditText, IsMasked()', HJP_62, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+  B('TMaskEdit.EditMask, Text, EditText, IsMasked()', HJP_180, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      RB(o.IsMasked); o.EditMask := ''000;1;_''; RB(o.IsMasked); o.Text := ''12''; RS(o.Text); RS(o.EditText); o.EditText := ''345''; RS(o.Text); o.EditMask := ''''; RB(o.IsMasked)' + '; RS(o.Text);' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  B('TMaskEdit.ValidateEdit of a full text()', HJP_63, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+  B('TMaskEdit.ValidateEdit of a full text()', HJP_181, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.EditMask := ''00;1;_''; o.Text := ''12''; o.ValidateEdit; RS(o.Text); o.EditMask := ''''; o.Text := ''free''; o.ValidateEdit; RS(o.Text);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' + #10 + 'end.');
-  B('TMaskEdit.Clear()', HJP_64, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+  B('TMaskEdit.Clear()', HJP_182, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.EditMask := ''000;1;_''; o.Text := ''12''; o.Clear; RS(o.Text); RS(o.EditText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' +
     #10 + '  end;' + #10 + 'end.');
-  B('TMaskEdit.SpaceChar()', HJP_65, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
+  B('TMaskEdit.SpaceChar()', HJP_183, 'var o: TMaskEdit; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TMaskEdit.Create(f); o.Parent := f;' + #10 + '    try' + #10 +
     '      o.EditMask := ''000;1;_''; RC(o.SpaceChar); o.SpaceChar := ''*''; RC(o.SpaceChar); RS(o.EditText);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 +
     '    f.Free;' + #10 + '  end;' + #10 + 'end.');
+{$IF defined(FPC) or (CompilerVersion >= 20)}
+  B('TTaskDialog.Buttons, RadioButtons, ProgressBar()', HJP_184, 'var o: TTaskDialog;  b: TTaskDialogBaseButtonItem; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TTaskDialog.Create(f);' + #10 + '    try' + #10 +
+    '      b := o.Buttons.Add; b.Caption := ''x''; RI(o.Buttons.Count); RS(o.Buttons.Items[0].Caption); b := o.RadioButtons.Add; b.Caption := ''y''; RI(o.RadioButtons.Count); o.Progress' +
+    'Bar.Max := 10; o.ProgressBar.Position := 5; RI(o.ProgressBar.Position);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
+    #10 + 'end.');
+{$IFEND}
+  B('TOpenDialog.ExtractAllFilterMasks, FindMaskInFilter()', HJP_185, 'var o: TOpenDialog;  s: string; f: TForm;' + #10 + 'begin' + #10 + '  f := TForm.CreateNew(nil, 0);' + #10 + '  try' + #10 + '    o := TOpenDialog.Create(f);' + #10 + '    try' + #10 +
+    '      s := ''Text'' + #124 + ''*.txt'' + #124 + ''All'' + #124 + ''*.*''; RS(o.ExtractAllFilterMasks(s)); RS(o.ExtractAllFilterMasks(s, False)); RI(o.FindMaskInFilter(''Text'' + #1' +
+    '24 + ''*.txt;*.text'' + #124 + ''Pas'' + #124 + ''*.pas'', ''*.pas''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '  finally' + #10 + '    f.Free;' + #10 + '  end;' +
+    #10 + 'end.');
 {$IFDEF MSWINDOWS}
 {$IF defined(FPC) or (CompilerVersion >= 36)}
-  B('TRegistry.ReadInt64, WriteInt64()', HJP_66, 'var o: TRegistry; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry.ReadInt64, WriteInt64()', HJP_186, 'var o: TRegistry; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteInt64(''v'', 5000000000); RB(o.ReadInt64(''v'') = 5000000000); RI(Ord(o.GetDataType(''v''))); RI(o.GetDataSize(''v''));' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$IFEND}
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry.WriteStringList, ReadStringList()', HJP_67, 'var o: TRegistry;  L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry.WriteStringList, ReadStringList()', HJP_187, 'var o: TRegistry;  L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); L := TStringList.Create; L.Add(''a''); L.Add(''b''); o.WriteStringList(''m'', L); L.Clear; o.ReadStringList(''m'', L); RS(L.Text); RI(Ord(o.Get' +
     'DataType(''m''))); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegIniFile.ReadInteger, WriteInteger()', HJP_68, 'var o: TRegIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
+  B('TRegIniFile.ReadInteger, WriteInteger()', HJP_188, 'var o: TRegIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''i'', -3); RI(o.ReadInteger(''s'', ''i'', 9)); RI(o.ReadInteger(''s'', ''none'', 9));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '    finally' + #10 + '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegIniFile.the dates and floats()', HJP_69, 'var o: TRegIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
+  B('TRegIniFile.the dates and floats()', HJP_189, 'var o: TRegIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
     '      o.WriteFloat(''s'', ''f'', 2.5); RF(o.ReadFloat(''s'', ''f'', 1)); o.WriteDate(''s'', ''d'', 36526); RF(o.ReadDate(''s'', ''d'', 0)); o.WriteTime(''s'', ''t'', 0.5); RF(o.Rea' +
     'dTime(''s'', ''t'', 0)); o.WriteDateTime(''s'', ''x'', 36526.5); RF(o.ReadDateTime(''s'', ''x'', 0));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistryIniFile.the strings and numbers of TCustomIniFile()', HJP_70, 'var o: TRegistryIniFile;  L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
+  B('TRegistryIniFile.the strings and numbers of TCustomIniFile()', HJP_190, 'var o: TRegistryIniFile;  L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''k'', ''v''); RS(o.ReadString(''s'', ''k'', ''d'')); o.WriteFloat(''s'', ''f'', 2.5); RF(o.ReadFloat(''s'', ''f'', 1)); o.DeleteKey(''s'', ''f''); L := ' +
     'TStringList.Create; o.ReadSection(''s'', L); RS(L.Text); o.ReadSections(L); RS(L.Text); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
-  B('MaskEdit: FormatMaskText', HJP_71, 'var i: Integer; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
+  B('MaskEdit: FormatMaskText', HJP_191, 'var i: Integer; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
     '      RS(FormatMaskText(''!99/99/00;1;_'', ''123456'')); RS(FormatMaskText(''000;0;_'', ''12'')); RS(FormatMaskText(''>LL;1;_'', ''ab'')); RS(FormatMaskText(''[abc]0;1;_'', ''b1'',' + ' True));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
-  B('MaskEdit: SplitEditMask', HJP_72, 'var m: string; b: Boolean; c: Char; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
+  B('MaskEdit: SplitEditMask', HJP_192, 'var m: string; b: Boolean; c: Char; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
     '      SplitEditMask(''!99/99/00;1;_'', m, b, c); RS(m); RB(b); RC(c); SplitEditMask(''000;0;*'', m, b, c); RS(m); RB(b); RC(c); SplitEditMask(''000'', m, b, c); RS(m); RB(b); RC(c)' + ';' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
-  B('MaskEdit: the constants', HJP_73, 'var i: Integer; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 + '      RC(DefaultBlank); RC(MaskFieldSeparator); RC(MaskNoSave); RC(cMask_Number); RC(cMask_SetStart);' + #10 + '    except' +
+  B('MaskEdit: the constants', HJP_193, 'var i: Integer; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 + '      RC(DefaultBlank); RC(MaskFieldSeparator); RC(MaskNoSave); RC(cMask_Number); RC(cMask_SetStart);' + #10 + '    except' +
     #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: strings', HJP_74, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('Dialogs: CreateMessageDialog', HJP_194, 'var f2: TForm; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
+    '      f2 := CreateMessageDialog(''m'', mtInformation, [mbOK, mbCancel]); RS(f2.Caption); RB(f2.ComponentCount > 0); RB(f2.Visible); f2.Free; f2 := CreateMessageDialog(''c'', ''m'',' +
+    ' mtError, [mbOK]); RS(f2.Caption); f2.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
+  B('Dialogs: ExtractColorIndexAndColor', HJP_195, 'var L: TStringList; i: Integer; c: TColor; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
+    '      L := TStringList.Create; L.Add(''ColorA=FF00''); L.Add(''ColorQ=12''); RB(ExtractColorIndexAndColor(L, 0, i, c)); RI(i); RI(c); RB(ExtractColorIndexAndColor(L, 1, i, c)); RB(' +
+    'ExtractColorIndexAndColor(L, 5, i, c)); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
+  B('Dialogs: dbgs, GetDialogCaption', HJP_196, 'var i: Integer; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
+    '      RS(dbgs(ofReadOnly)); RS(dbgs([ofReadOnly, ofHideReadOnly])); RS(DbgS(tfAllowDialogCancellation)); RS(DbgS([tfAllowDialogCancellation])); RS(GetDialogCaption(1));' + #10 + '    except' + #10 +
+    '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
+  B('Dialogs: the constants', HJP_197, 'var i: Integer; ' + #10 + 'begin' + #10 + '    ' + #10 + '    try' + #10 +
+    '      RB(mbYesNoCancel = [mbYes, mbNo, mbCancel]); RB(mbOKCancel = [mbOK, mbCancel]); RB(mbYesNo = [mbYes, mbNo]); RB(mbAbortRetryIgnore = [mbAbort, mbRetry, mbIgnore]); RB(ofReadO' +
+    'nly in DefaultOpenDialogOptions); RI(PB_DEFMAX);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
+  B('TIniFile: strings', HJP_198, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''k'', ''v1''); RS(o.ReadString(''s'', ''k'', ''d'')); RS(o.ReadString(''s'', ''none'', ''d'')); RS(o.ReadString(''none'', ''k'', ''d'')); o.WriteString(' +
     '''s'', ''k'', ''''); RS(o.ReadString(''s'', ''k'', ''d''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 +
     '    end;' + #10 + 'end.');
+  B('TIniFile: integers', HJP_199, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+    '      o.WriteInteger(''s'', ''k'', -5); RI(o.ReadInteger(''s'', ''k'', 9)); RI(o.ReadInteger(''s'', ''none'', 9)); o.WriteInteger(''s'', ''k'', 0); RI(o.ReadInteger(''s'', ''k'', 9' + '));' + #10 +
+    '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
 end;
 
-procedure HJB_75;
+procedure HJB_200;
 begin
-  B('TIniFile: integers', HJP_75, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
-    '      o.WriteInteger(''s'', ''k'', -5); RI(o.ReadInteger(''s'', ''k'', 9)); RI(o.ReadInteger(''s'', ''none'', 9)); o.WriteInteger(''s'', ''k'', 0); RI(o.ReadInteger(''s'', ''k'', 9' + '));' + #10 +
-    '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: integers from text', HJP_76, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: integers from text', HJP_200, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RI(o.ReadInteger(''s'', ''g'', 9)); o.WriteString(''s'', ''h'', ''$10''); RI(o.ReadInteger(''s'', ''h'', 9));' + #10 + '    except' + #10 + '      RN(''!'');' +
     #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: booleans', HJP_77, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: booleans', HJP_201, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteBool(''s'', ''k'', True); RB(o.ReadBool(''s'', ''k'', False)); o.WriteBool(''s'', ''k'', False); RB(o.ReadBool(''s'', ''k'', True)); RB(o.ReadBool(''s'', ''none'', Tru' + 'e));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: floats', HJP_78, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: floats', HJP_202, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteFloat(''s'', ''k'', 2.5); RF(o.ReadFloat(''s'', ''k'', 1)); RF(o.ReadFloat(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
     #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: floats from text', HJP_79, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: floats from text', HJP_203, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RF(o.ReadFloat(''s'', ''g'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: dates', HJP_80, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: dates', HJP_204, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteDate(''s'', ''k'', 36526); RF(o.ReadDate(''s'', ''k'', 0)); RF(o.ReadDate(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
     #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: dates from text', HJP_81, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: dates from text', HJP_205, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RF(o.ReadDate(''s'', ''g'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: times', HJP_82, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: times', HJP_206, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteTime(''s'', ''k'', 0.5); RF(o.ReadTime(''s'', ''k'', 0)); RF(o.ReadTime(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: date times', HJP_83, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: date times', HJP_207, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteDateTime(''s'', ''k'', 36526.5); RF(o.ReadDateTime(''s'', ''k'', 0)); RF(o.ReadDateTime(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: exists', HJP_84, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: exists', HJP_208, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); o.WriteInteger(''s'', ''a'', 1); RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); RB(o.ValueExists(''' + 's'', ''x''));' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: sections', HJP_85, 'var o: TIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: sections', HJP_209, 'var o: TIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.WriteInteger(''s'', ''b'', 2); o.WriteInteger(''t'', ''c'', 3); L := TStringList.Create; o.ReadSection(''s'', L); RS(L.Text); o.ReadSection' +
     's(L); RS(L.Text); o.ReadSectionValues(''s'', L); RS(L.Text); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' +
     #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: erase, delete', HJP_86, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: erase, delete', HJP_210, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.WriteInteger(''s'', ''b'', 2); o.DeleteKey(''s'', ''a''); RB(o.ValueExists(''s'', ''a'')); RB(o.ValueExists(''s'', ''b'')); o.DeleteKey(''s' +
     ''', ''none''); o.EraseSection(''s''); RB(o.SectionExists(''s'')); o.EraseSection(''none'');' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: update file', HJP_87, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: update file', HJP_211, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.UpdateFile; RB(o.FileName = HKTemp(''a.ini''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: file name', HJP_88, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 + '      RB(o.FileName = HKTemp(''a.ini''));' +
+  B('TIniFile: file name', HJP_212, 'var o: TIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 + '      RB(o.FileName = HKTemp(''a.ini''));' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TIniFile: binary', HJP_89, 'var o: TIniFile; x: TStringStream; m: TMemoryStream; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TIniFile: binary', HJP_213, 'var o: TIniFile; x: TStringStream; m: TMemoryStream; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      x := TStringStream.Create(''abc''); o.WriteBinaryStream(''s'', ''b'', x); x.Free; m := TMemoryStream.Create; RI(o.ReadBinaryStream(''s'', ''b'', m)); RI(m.Size); RI(o.ReadBin' +
     'aryStream(''s'', ''none'', m)); m.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 +
     'end.');
-  B('TMemIniFile: strings', HJP_90, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: strings', HJP_214, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''k'', ''v1''); RS(o.ReadString(''s'', ''k'', ''d'')); RS(o.ReadString(''s'', ''none'', ''d'')); RS(o.ReadString(''none'', ''k'', ''d'')); o.WriteString(' +
     '''s'', ''k'', ''''); RS(o.ReadString(''s'', ''k'', ''d''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 +
     '    end;' + #10 + 'end.');
-  B('TMemIniFile: integers', HJP_91, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: integers', HJP_215, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''k'', -5); RI(o.ReadInteger(''s'', ''k'', 9)); RI(o.ReadInteger(''s'', ''none'', 9)); o.WriteInteger(''s'', ''k'', 0); RI(o.ReadInteger(''s'', ''k'', 9' + '));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: integers from text', HJP_92, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: integers from text', HJP_216, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RI(o.ReadInteger(''s'', ''g'', 9)); o.WriteString(''s'', ''h'', ''$10''); RI(o.ReadInteger(''s'', ''h'', 9));' + #10 + '    except' + #10 + '      RN(''!'');' +
     #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: booleans', HJP_93, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: booleans', HJP_217, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteBool(''s'', ''k'', True); RB(o.ReadBool(''s'', ''k'', False)); o.WriteBool(''s'', ''k'', False); RB(o.ReadBool(''s'', ''k'', True)); RB(o.ReadBool(''s'', ''none'', Tru' + 'e));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: floats', HJP_94, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: floats', HJP_218, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteFloat(''s'', ''k'', 2.5); RF(o.ReadFloat(''s'', ''k'', 1)); RF(o.ReadFloat(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
     #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: floats from text', HJP_95, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: floats from text', HJP_219, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RF(o.ReadFloat(''s'', ''g'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: dates', HJP_96, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: dates', HJP_220, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteDate(''s'', ''k'', 36526); RF(o.ReadDate(''s'', ''k'', 0)); RF(o.ReadDate(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
     #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: dates from text', HJP_97, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: dates from text', HJP_221, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RF(o.ReadDate(''s'', ''g'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: times', HJP_98, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: times', HJP_222, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteTime(''s'', ''k'', 0.5); RF(o.ReadTime(''s'', ''k'', 0)); RF(o.ReadTime(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: date times', HJP_99, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: date times', HJP_223, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteDateTime(''s'', ''k'', 36526.5); RF(o.ReadDateTime(''s'', ''k'', 0)); RF(o.ReadDateTime(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
+  B('TMemIniFile: exists', HJP_224, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+    '      RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); o.WriteInteger(''s'', ''a'', 1); RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); RB(o.ValueExists(''' + 's'', ''x''));' +
+    #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
 end;
 
-procedure HJB_100;
+procedure HJB_225;
 begin
-  B('TMemIniFile: exists', HJP_100, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
-    '      RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); o.WriteInteger(''s'', ''a'', 1); RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); RB(o.ValueExists(''' + 's'', ''x''));' +
-    #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: sections', HJP_101, 'var o: TMemIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: sections', HJP_225, 'var o: TMemIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.WriteInteger(''s'', ''b'', 2); o.WriteInteger(''t'', ''c'', 3); L := TStringList.Create; o.ReadSection(''s'', L); RS(L.Text); o.ReadSection' +
     's(L); RS(L.Text); o.ReadSectionValues(''s'', L); RS(L.Text); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' +
     #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: erase, delete', HJP_102, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: erase, delete', HJP_226, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.WriteInteger(''s'', ''b'', 2); o.DeleteKey(''s'', ''a''); RB(o.ValueExists(''s'', ''a'')); RB(o.ValueExists(''s'', ''b'')); o.DeleteKey(''s' +
     ''', ''none''); o.EraseSection(''s''); RB(o.SectionExists(''s'')); o.EraseSection(''none'');' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: update file', HJP_103, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: update file', HJP_227, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.UpdateFile; RB(o.FileName = HKTemp(''a.ini''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: file name', HJP_104, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: file name', HJP_228, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      RB(o.FileName = HKTemp(''a.ini''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 +
     'end.');
-  B('TMemIniFile: binary', HJP_105, 'var o: TMemIniFile; x: TStringStream; m: TMemoryStream; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: binary', HJP_229, 'var o: TMemIniFile; x: TStringStream; m: TMemoryStream; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      x := TStringStream.Create(''abc''); o.WriteBinaryStream(''s'', ''b'', x); x.Free; m := TMemoryStream.Create; RI(o.ReadBinaryStream(''s'', ''b'', m)); RI(m.Size); RI(o.ReadBin' +
     'aryStream(''s'', ''none'', m)); m.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 +
     'end.');
-  B('TCustomIniFile: strings', HJP_106, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: strings', HJP_230, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''k'', ''v1''); RS(o.ReadString(''s'', ''k'', ''d'')); RS(o.ReadString(''s'', ''none'', ''d'')); RS(o.ReadString(''none'', ''k'', ''d'')); o.WriteString(' +
     '''s'', ''k'', ''''); RS(o.ReadString(''s'', ''k'', ''d''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 +
     '    end;' + #10 + 'end.');
-  B('TCustomIniFile: integers', HJP_107, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: integers', HJP_231, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''k'', -5); RI(o.ReadInteger(''s'', ''k'', 9)); RI(o.ReadInteger(''s'', ''none'', 9)); o.WriteInteger(''s'', ''k'', 0); RI(o.ReadInteger(''s'', ''k'', 9' + '));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: integers from text', HJP_108, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: integers from text', HJP_232, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RI(o.ReadInteger(''s'', ''g'', 9)); o.WriteString(''s'', ''h'', ''$10''); RI(o.ReadInteger(''s'', ''h'', 9));' + #10 + '    except' + #10 + '      RN(''!'');' +
     #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: booleans', HJP_109, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: booleans', HJP_233, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteBool(''s'', ''k'', True); RB(o.ReadBool(''s'', ''k'', False)); o.WriteBool(''s'', ''k'', False); RB(o.ReadBool(''s'', ''k'', True)); RB(o.ReadBool(''s'', ''none'', Tru' + 'e));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: floats', HJP_110, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: floats', HJP_234, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteFloat(''s'', ''k'', 2.5); RF(o.ReadFloat(''s'', ''k'', 1)); RF(o.ReadFloat(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
     #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: floats from text', HJP_111, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: floats from text', HJP_235, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RF(o.ReadFloat(''s'', ''g'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: dates', HJP_112, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: dates', HJP_236, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteDate(''s'', ''k'', 36526); RF(o.ReadDate(''s'', ''k'', 0)); RF(o.ReadDate(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' +
     #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: dates from text', HJP_113, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: dates from text', HJP_237, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''g'', ''x''); RF(o.ReadDate(''s'', ''g'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: times', HJP_114, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: times', HJP_238, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteTime(''s'', ''k'', 0.5); RF(o.ReadTime(''s'', ''k'', 0)); RF(o.ReadTime(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: date times', HJP_115, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: date times', HJP_239, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteDateTime(''s'', ''k'', 36526.5); RF(o.ReadDateTime(''s'', ''k'', 0)); RF(o.ReadDateTime(''s'', ''none'', 1));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 +
     '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: exists', HJP_116, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: exists', HJP_240, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); o.WriteInteger(''s'', ''a'', 1); RB(o.SectionExists(''s'')); RB(o.ValueExists(''s'', ''a'')); RB(o.ValueExists(''' + 's'', ''x''));' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: sections', HJP_117, 'var o: TCustomIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: sections', HJP_241, 'var o: TCustomIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.WriteInteger(''s'', ''b'', 2); o.WriteInteger(''t'', ''c'', 3); L := TStringList.Create; o.ReadSection(''s'', L); RS(L.Text); o.ReadSection' +
     's(L); RS(L.Text); o.ReadSectionValues(''s'', L); RS(L.Text); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' +
     #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: erase, delete', HJP_118, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: erase, delete', HJP_242, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.WriteInteger(''s'', ''b'', 2); o.DeleteKey(''s'', ''a''); RB(o.ValueExists(''s'', ''a'')); RB(o.ValueExists(''s'', ''b'')); o.DeleteKey(''s' +
     ''', ''none''); o.EraseSection(''s''); RB(o.SectionExists(''s'')); o.EraseSection(''none'');' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: update file', HJP_119, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: update file', HJP_243, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.UpdateFile; RB(o.FileName = HKTemp(''a.ini''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TCustomIniFile: file name', HJP_120, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: file name', HJP_244, 'var o: TCustomIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      RB(o.FileName = HKTemp(''a.ini''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 +
     'end.');
-  B('TCustomIniFile: binary', HJP_121, 'var o: TCustomIniFile; x: TStringStream; m: TMemoryStream; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TCustomIniFile: binary', HJP_245, 'var o: TCustomIniFile; x: TStringStream; m: TMemoryStream; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      x := TStringStream.Create(''abc''); o.WriteBinaryStream(''s'', ''b'', x); x.Free; m := TMemoryStream.Create; RI(o.ReadBinaryStream(''s'', ''b'', m)); RI(m.Size); RI(o.ReadBin' +
     'aryStream(''s'', ''none'', m)); m.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini'');' + #10 + '    end;' + #10 +
     'end.');
-  B('TMemIniFile: Clear', HJP_122, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: Clear', HJP_246, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.Clear; RB(o.SectionExists(''s''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.Free; HKDel(''a.ini''); HKDel(''b.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('TMemIniFile: GetStrings, SetStrings', HJP_123, 'var o: TMemIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: GetStrings, SetStrings', HJP_247, 'var o: TMemIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); L := TStringList.Create; o.GetStrings(L); RS(L.Text); L.Text := ''[t]''#13#10''b=2''; o.SetStrings(L); RI(o.ReadInteger(''t'', ''b'', 9)); RB' +
     '(o.SectionExists(''s'')); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini''); HKDel(''b.ini'');' + #10 + '    end;' +
     #10 + 'end.');
-  B('TMemIniFile: Rename', HJP_124, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: Rename', HJP_248, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.Rename(HKTemp(''b.ini''), False); RB(o.FileName = HKTemp(''b.ini'')); RI(o.ReadInteger(''s'', ''a'', 9)); o.Rename(HKTemp(''b.ini''), True)' +
     '; RI(o.ReadInteger(''s'', ''a'', 9));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini''); HKDel(''b.ini'');' + #10 +
     '    end;' + #10 + 'end.');
-end;
-
-procedure HJB_125;
-begin
-  B('TMemIniFile: CaseSensitive', HJP_125, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+  B('TMemIniFile: CaseSensitive', HJP_249, 'var o: TMemIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      RB(o.CaseSensitive); o.WriteInteger(''s'', ''a'', 1); RI(o.ReadInteger(''S'', ''A'', 9)); o.CaseSensitive := True; RB(o.CaseSensitive); RI(o.ReadInteger(''S'', ''A'', 9)); o.' +
     'CaseSensitive := False;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini''); HKDel(''b.ini'');' + #10 + '    end;' + #10 +
     'end.');
-  B('TMemIniFile: a second object reads what the first wrote', HJP_126, 'var o: TMemIniFile; x: TMemIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
+end;
+
+procedure HJB_250;
+begin
+  B('TMemIniFile: a second object reads what the first wrote', HJP_250, 'var o: TMemIniFile; x: TMemIniFile; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKDel(''a.ini''); HKDel(''b.ini''); o := TMemIniFile.Create(HKTemp(''a.ini''));' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''a'', 1); o.UpdateFile; x := TMemIniFile.Create(HKTemp(''a.ini'')); RI(x.ReadInteger(''s'', ''a'', 9)); x.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.Free; HKDel(''a.ini''); HKDel(''b.ini'');' + #10 + '    end;' + #10 + 'end.');
-  B('THashedStringList', HJP_127, 'var o: THashedStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := THashedStringList.Create;' + #10 + '    try' + #10 +
+  B('THashedStringList', HJP_251, 'var o: THashedStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := THashedStringList.Create;' + #10 + '    try' + #10 +
     '      o.Add(''a=1''); o.Add(''b=2''); RI(o.IndexOf(''b=2'')); RI(o.IndexOfName(''b'')); RS(o.Values[''a'']); o.Clear; RI(o.IndexOfName(''a''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
-  B('TStringHash', HJP_128, 'var o: TStringHash; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TStringHash.Create(16);' + #10 + '    try' + #10 +
+  B('TStringHash', HJP_252, 'var o: TStringHash; ' + #10 + 'begin' + #10 + '    try' + #10 + '      o := TStringHash.Create(16);' + #10 + '    try' + #10 +
     '      RI(o.ValueOf(''a'')); o.Add(''a'', 7); RI(o.ValueOf(''a'')); RB(o.Modify(''a'', 8)); RI(o.ValueOf(''a'')); RB(o.Modify(''b'', 8)); o.Remove(''a''); RI(o.ValueOf(''a'')); o.Ad' +
     'd(''c'', 1); o.Clear; RI(o.ValueOf(''c''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free;' + #10 + '    end;' + #10 + 'end.');
 {$IFDEF MSWINDOWS}
-  B('TRegistry: OpenKey, CloseKey', HJP_129, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: OpenKey, CloseKey', HJP_253, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey + ''\none'', False)); RB(o.OpenKey(HKRegKey, True)); RS(o.CurrentPath); RB(o.CurrentKey <> 0); o.CloseKey; RB(o.CurrentKey = 0); RB(o.OpenKeyReadOnly(HK' + 'RegKey));' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: CreateKey, KeyExists, DeleteKey', HJP_130, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: CreateKey, KeyExists, DeleteKey', HJP_254, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.KeyExists(HKRegKey)); RB(o.CreateKey(HKRegKey)); RB(o.KeyExists(HKRegKey)); RB(o.CreateKey(HKRegKey + ''\sub'')); RB(o.DeleteKey(HKRegKey + ''\sub'')); RB(o.KeyExists(HK' +
     'RegKey + ''\sub'')); RB(o.DeleteKey(HKRegKey + ''\sub''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 +
     '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: strings', HJP_131, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: strings', HJP_255, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteString(''v'', ''abc''); RS(o.ReadString(''v'')); RS(o.ReadString(''none'')); o.WriteString(''v'', ''''); RS(o.ReadString(''v''));' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: expand strings', HJP_132, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: expand strings', HJP_256, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteExpandString(''v'', ''abc''); RS(o.ReadString(''v'')); RI(Ord(o.GetDataType(''v'')));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
     #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: integers', HJP_133, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: integers', HJP_257, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteInteger(''v'', -5); RI(o.ReadInteger(''v'')); try RI(o.ReadInteger(''none'')); except RN(''none''); end;' + #10 + '    except' + #10 + '      RN(''!'');' +
     #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: booleans', HJP_134, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: booleans', HJP_258, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteBool(''v'', True); RB(o.ReadBool(''v'')); o.WriteBool(''v'', False); RB(o.ReadBool(''v''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: floats', HJP_135, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: floats', HJP_259, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteFloat(''v'', 2.5); RF(o.ReadFloat(''v'')); o.WriteCurrency(''c'', 1.25); RF(o.ReadCurrency(''c''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: dates', HJP_136, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: dates', HJP_260, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteDate(''v'', 36526); RF(o.ReadDate(''v'')); o.WriteTime(''t'', 0.5); RF(o.ReadTime(''t'')); o.WriteDateTime(''d'', 36526.5); RF(o.ReadDat' + 'eTime(''d''));' +
     #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: values', HJP_137, 'var o: TRegistry; i: TRegDataInfo; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: values', HJP_261, 'var o: TRegistry; i: TRegDataInfo; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); RB(o.ValueExists(''v'')); o.WriteInteger(''v'', 1); RB(o.ValueExists(''v'')); RI(o.GetDataSize(''v'')); RI(o.GetDataSize(''none'')); RI(Ord(o.G' +
     'etDataType(''v''))); RB(o.GetDataInfo(''v'', i)); RI(Ord(i.RegData)); RI(i.DataSize); RB(o.GetDataInfo(''none'', i)); o.RenameValue(''v'', ''w''); RB(o.ValueExists(''v'')); RB(o.Va' +
     'lueExists(''w'')); RB(o.DeleteValue(''w'')); RB(o.DeleteValue(''w''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: key info, names', HJP_138, 'var o: TRegistry; k: TRegKeyInfo; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: key info, names', HJP_262, 'var o: TRegistry; k: TRegKeyInfo; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteInteger(''v'', 1); o.CreateKey(''sub''); RB(o.HasSubKeys); RB(o.GetKeyInfo(k)); RI(k.NumSubKeys); RI(k.NumValues); L := TStringList.Crea' +
     'te; o.GetKeyNames(L); RS(L.Text); o.GetValueNames(L); RS(L.Text); L.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: MoveKey', HJP_139, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: MoveKey', HJP_263, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey + ''\a'', True)); o.WriteInteger(''v'', 3); o.CloseKey; RB(o.OpenKey(HKRegKey, False)); o.MoveKey(''a'', ''b'', True); RB(o.KeyExists(''a'')); RB(o.KeyE' +
     'xists(''b'')); RB(o.OpenKey(''b'', False)); RI(o.ReadInteger(''v''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: LazyWrite, RootKey, Access', HJP_140, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: LazyWrite, RootKey, Access', HJP_264, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.LazyWrite); o.LazyWrite := False; RB(o.LazyWrite); o.LazyWrite := True; RB(o.RootKey = HKHKCU); o.RootKey := 1; RB(o.RootKey = HKHKCU); o.RootKey := HKHKCU; RI(o.Access)' +
     '; o.Access := 1; RI(o.Access);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: the root key constants', HJP_141, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: the root key constants', HJP_265, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RI(HKEY_CURRENT_USER); RB(HKEY_CURRENT_USER = HKHKCU); RB(HKEY_LOCAL_MACHINE <> HKHKCU); o.RootKey := HKEY_CURRENT_USER; RB(o.RootKey = HKHKCU);' + #10 + '    except' + #10 + '      RN(''!'');' +
     #10 + '    end;' + #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: an unknown value raises', HJP_142, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: an unknown value raises', HJP_266, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); o.WriteString(''v'', ''x''); RI(o.ReadInteger(''v''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 +
     '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry: binary data', HJP_143, 'var o: TRegistry; b, c, n: Integer; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
+  B('TRegistry: binary data', HJP_267, 'var o: TRegistry; b, c, n: Integer; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create; o.RootKey := HKHKCU;' + #10 + '    try' + #10 +
     '      RB(o.OpenKey(HKRegKey, True)); b := 7; n := 4; o.WriteBinaryData(''v'', b, n); c := 0; RI(o.ReadBinaryData(''v'', c, n)); RI(c);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
     #10 + '    finally' + #10 + '      o.CloseKey; o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistry.Create with an access', HJP_144, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create1(983103);' + #10 + '    try' + #10 + '      RI(o.Access); RB(o.RootKey = HKHKCU);' + #10 +
+  B('TRegistry.Create with an access', HJP_268, 'var o: TRegistry;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistry.Create1(983103);' + #10 + '    try' + #10 + '      RI(o.Access); RB(o.RootKey = HKHKCU);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegIniFile', HJP_145, 'var o: TRegIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
+  B('TRegIniFile', HJP_269, 'var o: TRegIniFile; L: TStringList; ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''k'', ''v1''); RS(o.ReadString(''s'', ''k'', ''d'')); RS(o.ReadString(''s'', ''none'', ''d'')); o.WriteInteger(''s'', ''i'', 5); RI(o.ReadInteger(''s'',' +
     ' ''i'', 9)); RI(o.ReadInteger(''s'', ''none'', 9)); o.WriteBool(''s'', ''b'', True); RB(o.ReadBool(''s'', ''b'', False)); RB(o.ReadBool(''s'', ''none'', True)); L := TStringList.Cr' +
     'eate; o.ReadSection(''s'', L); RS(L.Text); o.ReadSections(L); RS(L.Text); o.ReadSectionValues(''s'', L); RS(L.Text); L.Free; o.DeleteKey(''s'', ''k''); RS(o.ReadString(''s'', ''k''' +
@@ -2768,21 +4670,21 @@ begin
     '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegIniFile with an access', HJP_146, 'var o: TRegIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create1(HKRegKey, 983103);' + #10 + '    try' + #10 + '      RI(o.Access); RS(o.FileName);' + #10 +
+  B('TRegIniFile with an access', HJP_270, 'var o: TRegIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegIniFile.Create1(HKRegKey, 983103);' + #10 + '    try' + #10 + '      RI(o.Access); RS(o.FileName);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistryIniFile', HJP_147, 'var o: TRegistryIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
+  B('TRegistryIniFile', HJP_271, 'var o: TRegistryIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
     '      o.WriteInteger(''s'', ''i'', 5); RI(o.ReadInteger(''s'', ''i'', 9)); RB(o.SectionExists(''s'')); RB(o.RegIniFile <> nil); RS(o.FileName);' + #10 + '    except' + #10 + '      RN(''!'');' + #10 +
     '    end;' + #10 + '    finally' + #10 + '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistryIniFile strings', HJP_148, 'var o: TRegistryIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
+  B('TRegistryIniFile strings', HJP_272, 'var o: TRegistryIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create(HKRegKey);' + #10 + '    try' + #10 +
     '      o.WriteString(''s'', ''k'', ''v1''); RS(o.ReadString(''s'', ''k'', ''d'')); o.EraseSection(''s''); RB(o.SectionExists(''s''));' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
     #10 + '    finally' + #10 + '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 {$IFDEF MSWINDOWS}
-  B('TRegistryIniFile with an access', HJP_149, 'var o: TRegistryIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create1(HKRegKey, 983103);' + #10 + '    try' + #10 + '      RS(o.FileName);' + #10 +
+  B('TRegistryIniFile with an access', HJP_273, 'var o: TRegistryIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HKRegGone; o := TRegistryIniFile.Create1(HKRegKey, 983103);' + #10 + '    try' + #10 + '      RS(o.FileName);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HKRegGone;' + #10 + '    end;' + #10 + 'end.');
 {$ENDIF}
 end;
@@ -2799,6 +4701,11 @@ begin
   HJB_75;
   HJB_100;
   HJB_125;
+  HJB_150;
+  HJB_175;
+  HJB_200;
+  HJB_225;
+  HJB_250;
   HK_Free;
   {$ENDIF}
 end;

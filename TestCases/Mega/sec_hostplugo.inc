@@ -39,9 +39,53 @@ begin
     '    o.WriteInteger(v2, v7);' + #10 + '    o.WriteString(v2, v2);' + #10 + '    o.WriteExpandString(v2, v2);' + #10 + '    o.WriteTime(v2, v9);' + #10 + '    v11 := o.CurrentKey;' + #10 +
     '    v2 := o.CurrentPath;' + #10 + '    v6 := o.LazyWrite;' + #10 + '    o.LazyWrite := v6;' + #10 + '    v11 := o.RootKey;' + #10 + '    o.RootKey := v11;' + #10 + '    v1 := o.Access;' + #10 +
     '    o.Access := v1;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Mask: the routines', 'var v1: string;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    FormatMaskText(v1, v1);' + #10 + '    MaskGetMaskSave(v1);' + #10 + '    MaskGetMaskBlank(v1);' + #10 +
+    '    MaskGetFldSeparator(v1);' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
   T('uPSI_Mask: TMaskEdit', 'var o: TMaskEdit;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
   T('uPSI_Mask: TCustomMaskEdit', 'var o: TCustomMaskEdit; v1: boolean; v2: string;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.ValidateEdit;' + #10 + '    o.GetTextLen;' + #10 + '    v1 := o.IsMasked;' +
     #10 + '    v2 := o.EditText;' + #10 + '    o.EditText := v2;' + #10 + '    v2 := o.Text;' + #10 + '    o.Text := v2;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: the routines', 'var v1: string; v2: tmsgdlgtype; v3: tmsgdlgbuttons; v4: longint; v5: integer; v6: boolean;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    CreateMessageDialog(v1, v2, v3);' +
+    #10 + '    MessageDlg(v1, v2, v3, v4);' + #10 + '    MessageDlgPos(v1, v2, v3, v4, v5, v5);' + #10 + '    MessageDlgPosHelp(v1, v2, v3, v4, v5, v5, v1);' + #10 + '    ShowMessage(v1);' + #10 +
+    '    ShowMessageFmt(v1, []);' + #10 + '    ShowMessagePos(v1, v5, v5);' + #10 + '    InputBox(v1, v1, v1);' + #10 + '    InputQuery(v1, v1, v1);' + #10 + '    PromptForFileName(v1, v1, v1, v1, v1, v6);' +
+    #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TReplaceDialog', 'var o: TReplaceDialog; v1: hwnd;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.Execute(v1);' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TFindDialog', 'var o: TFindDialog; v1: hwnd; v2: integer; v3: tpoint; v4: string; v5: tfindoptions; v6: tnotifyevent;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.Execute(v1);' + #10 +
+    '    o.CloseDialog;' + #10 + '    v2 := o.Left;' + #10 + '    o.Left := v2;' + #10 + '    v3 := o.Position;' + #10 + '    o.Position := v3;' + #10 + '    v2 := o.Top;' + #10 + '    o.Top := v2;' + #10 +
+    '    v4 := o.FindText;' + #10 + '    o.FindText := v4;' + #10 + '    v5 := o.Options;' + #10 + '    o.Options := v5;' + #10 + '    v6 := o.OnFind;' + #10 + '    o.OnFind := v6;' + #10 + '  end;' + #10 +
+    '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TPageSetupDialog', 'var o: TPageSetupDialog; v1: hwnd; v2: integer; v3: tpagesetupdialogoptions; v4: tpagemeasureunits; v5: tpagesetupbeforepaintevent; v6: tpaintpageevent;' + #10 + 'begin' + #10 + '  if False then' + #10 +
+    '  begin' + #10 + '    o.Execute(v1);' + #10 + '    o.GetDefaults;' + #10 + '    v2 := o.MinMarginLeft;' + #10 + '    o.MinMarginLeft := v2;' + #10 + '    v2 := o.MinMarginTop;' + #10 +
+    '    o.MinMarginTop := v2;' + #10 + '    v2 := o.MinMarginRight;' + #10 + '    o.MinMarginRight := v2;' + #10 + '    v2 := o.MinMarginBottom;' + #10 + '    o.MinMarginBottom := v2;' + #10 +
+    '    v2 := o.MarginLeft;' + #10 + '    o.MarginLeft := v2;' + #10 + '    v2 := o.MarginTop;' + #10 + '    o.MarginTop := v2;' + #10 + '    v2 := o.MarginRight;' + #10 + '    o.MarginRight := v2;' + #10 +
+    '    v2 := o.MarginBottom;' + #10 + '    o.MarginBottom := v2;' + #10 + '    v3 := o.Options;' + #10 + '    o.Options := v3;' + #10 + '    v2 := o.PageWidth;' + #10 + '    o.PageWidth := v2;' + #10 +
+    '    v2 := o.PageHeight;' + #10 + '    o.PageHeight := v2;' + #10 + '    v4 := o.Units;' + #10 + '    o.Units := v4;' + #10 + '    v5 := o.BeforePaint;' + #10 + '    o.BeforePaint := v5;' + #10 +
+    '    v6 := o.OnDrawFullPage;' + #10 + '    o.OnDrawFullPage := v6;' + #10 + '    v6 := o.OnDrawMinMargin;' + #10 + '    o.OnDrawMinMargin := v6;' + #10 + '    v6 := o.OnDrawMargin;' + #10 +
+    '    o.OnDrawMargin := v6;' + #10 + '    v6 := o.OnDrawGreekText;' + #10 + '    o.OnDrawGreekText := v6;' + #10 + '    v6 := o.OnDrawEnvStamp;' + #10 + '    o.OnDrawEnvStamp := v6;' + #10 +
+    '    v6 := o.OnDrawRetAddress;' + #10 + '    o.OnDrawRetAddress := v6;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TPrintDialog', 'var o: TPrintDialog; v1: hwnd; v2: boolean; v3: integer; v4: tprintdialogoptions; v5: tprintrange;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.Execute(v1);' + #10 +
+    '    v2 := o.Collate;' + #10 + '    o.Collate := v2;' + #10 + '    v3 := o.Copies;' + #10 + '    o.Copies := v3;' + #10 + '    v3 := o.FromPage;' + #10 + '    o.FromPage := v3;' + #10 +
+    '    v3 := o.MinPage;' + #10 + '    o.MinPage := v3;' + #10 + '    v3 := o.MaxPage;' + #10 + '    o.MaxPage := v3;' + #10 + '    v4 := o.Options;' + #10 + '    o.Options := v4;' + #10 +
+    '    v2 := o.PrintToFile;' + #10 + '    o.PrintToFile := v2;' + #10 + '    v5 := o.PrintRange;' + #10 + '    o.PrintRange := v5;' + #10 + '    v3 := o.ToPage;' + #10 + '    o.ToPage := v3;' + #10 +
+    '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TPrinterSetupDialog', 'var o: TPrinterSetupDialog;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TFontDialog', 'var o: TFontDialog; v1: hwnd; v2: tfont; v3: tfontdialogdevice; v4: integer; v5: tfontdialogoptions; v6: tfdapplyevent;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 +
+    '    o.Execute(v1);' + #10 + '    v2 := o.Font;' + #10 + '    o.Font := v2;' + #10 + '    v3 := o.Device;' + #10 + '    o.Device := v3;' + #10 + '    v4 := o.MinFontSize;' + #10 +
+    '    o.MinFontSize := v4;' + #10 + '    v4 := o.MaxFontSize;' + #10 + '    o.MaxFontSize := v4;' + #10 + '    v5 := o.Options;' + #10 + '    o.Options := v5;' + #10 + '    v6 := o.OnApply;' + #10 +
+    '    o.OnApply := v6;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TColorDialog', 'var o: TColorDialog; v1: hwnd; v2: tcolor; v3: tstrings; v4: tcolordialogoptions;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.Execute(v1);' + #10 + '    v2 := o.Color;' +
+    #10 + '    o.Color := v2;' + #10 + '    v3 := o.CustomColors;' + #10 + '    o.CustomColors := v3;' + #10 + '    v4 := o.Options;' + #10 + '    o.Options := v4;' + #10 + '  end;' + #10 +
+    '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TSaveDialog', 'var o: TSaveDialog; v1: hwnd;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.Execute(v1);' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TOpenDialog', 'var o: TOpenDialog; v1: hwnd; v2: tfileeditstyle; v3: tstrings; v4: string; v5: tfilename; v6: integer; v7: topenoptions; v8: topenoptionsex; v9: tclosequeryevent; v10: tnotifyeven' + 't;' + #10 +
+    'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.Execute(v1);' + #10 + '    v2 := o.FileEditStyle;' + #10 + '    o.FileEditStyle := v2;' + #10 + '    v3 := o.Files;' + #10 +
+    '    v3 := o.HistoryList;' + #10 + '    o.HistoryList := v3;' + #10 + '    v4 := o.DefaultExt;' + #10 + '    o.DefaultExt := v4;' + #10 + '    v5 := o.FileName;' + #10 + '    o.FileName := v5;' + #10 +
+    '    v4 := o.Filter;' + #10 + '    o.Filter := v4;' + #10 + '    v6 := o.FilterIndex;' + #10 + '    o.FilterIndex := v6;' + #10 + '    v4 := o.InitialDir;' + #10 + '    o.InitialDir := v4;' + #10 +
+    '    v7 := o.Options;' + #10 + '    o.Options := v7;' + #10 + '    v8 := o.OptionsEx;' + #10 + '    o.OptionsEx := v8;' + #10 + '    v4 := o.Title;' + #10 + '    o.Title := v4;' + #10 +
+    '    v9 := o.OnCanClose;' + #10 + '    o.OnCanClose := v9;' + #10 + '    v10 := o.OnFolderChange;' + #10 + '    o.OnFolderChange := v10;' + #10 + '    v10 := o.OnSelectionChange;' + #10 +
+    '    o.OnSelectionChange := v10;' + #10 + '    v10 := o.OnTypeChange;' + #10 + '    o.OnTypeChange := v10;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
+  T('uPSI_Dialogs: TCommonDialog', 'var o: TCommonDialog; v1: hwnd; v2: boolean; v3: thelpcontext; v4: tnotifyevent;' + #10 + 'begin' + #10 + '  if False then' + #10 + '  begin' + #10 + '    o.Execute;' + #10 + '    v1 := o.Handle;' + #10 +
+    '    v2 := o.Ctl3D;' + #10 + '    o.Ctl3D := v2;' + #10 + '    v3 := o.HelpContext;' + #10 + '    o.HelpContext := v3;' + #10 + '    v4 := o.OnClose;' + #10 + '    o.OnClose := v4;' + #10 +
+    '    v4 := o.OnShow;' + #10 + '    o.OnShow := v4;' + #10 + '  end;' + #10 + '  RN(''loaded'');' + #10 + 'end.', 'loaded');
 end;
 
 {$ENDIF}

@@ -124,6 +124,8 @@ uses
   uPSC_Mask,
   uPSR_Mask,
   uPSI_Mask,
+  Dialogs,
+  uPSI_Dialogs,
   {$IFDEF MSWINDOWS}
   Registry, // behind Windows: its HKEY and root keys
   uPSI_Registry,

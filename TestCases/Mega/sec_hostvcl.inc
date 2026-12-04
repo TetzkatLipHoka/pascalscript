@@ -26052,7 +26052,6 @@ begin
     end;
 end;
 
-{$IFDEF HOST_MSGDLG}
 { T: CreateMessageDialog }
 procedure HVP_2323;
 var o: TForm; 
@@ -26065,8 +26064,6 @@ begin
     end;
 end;
 
-{$ENDIF}
-{$IFDEF HOST_MSGDLG}
 { T: CreateMessageDialog without buttons }
 procedure HVP_2324;
 var o: TForm; 
@@ -26079,7 +26076,6 @@ begin
     end;
 end;
 
-{$ENDIF}
 procedure HVB_0;
 begin
   TE('TGraphicsObject.OnChange', 'var o: TGraphicsObject;   e: TNotifyEvent;' + #10 + 'procedure H(Sender: TObject);' + #10 + 'begin' + #10 + '  RN(''fired'');' + #10 + 'end;' + #10 + 'begin' + #10 + 'o := TFont.Create;' + #10 +
@@ -34756,21 +34752,11 @@ begin
   B('TRegistryIniFile with an access', HVP_2321, 'var o: TRegistryIniFile;  ' + #10 + 'begin' + #10 + '    try' + #10 + '      HVRegGone; o := TRegistryIniFile.Create1(HVRegKey, 983103);' + #10 + '    try' + #10 + '      RS(o.FileName);' + #10 +
     '    except' + #10 + '      RN(''!'');' + #10 + '    end;' + #10 + '    finally' + #10 + '      o.Free; HVRegGone;' + #10 + '    end;' + #10 + 'end.');
   Section('hostdlg', HV_Comp, HV_Exec);
-{$IFDEF HOST_MSGDLG}
-  {$IFDEF HOST104UP}
-K('BUG: @CreateMessageDialog binds an overload of five parameters from Delphi 10.4 on while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847');
-{$ENDIF}
   B('CreateMessageDialog', HVP_2323, 'var o: TForm; ' + #10 + 'begin' + #10 + '    o := nil;' + #10 + '    try' + #10 +
     '      o := CreateMessageDialog(''m'', mtInformation, [mbOK, mbCancel]); RS(o.Caption); RI(o.ComponentCount); RB(o.Visible); o.Free;' + #10 + '    except' + #10 + '      RN(''!'');' + #10 + '    end;' +
     #10 + 'end.');
-{$ENDIF}
-{$IFDEF HOST_MSGDLG}
-  {$IFDEF HOST104UP}
-K('BUG: @CreateMessageDialog binds an overload of five parameters from Delphi 10.4 on while the script declares three: an access violation in the call, uPSI_Dialogs.pas:847');
-{$ENDIF}
   B('CreateMessageDialog without buttons', HVP_2324, 'var o: TForm; ' + #10 + 'begin' + #10 + '    o := nil;' + #10 + '    try' + #10 + '      o := CreateMessageDialog(''m'', mtError, []); RB(o.ComponentCount > 0); o.Free;' + #10 + '    except' + #10 +
     '      RN(''!'');' + #10 + '    end;' + #10 + 'end.');
-{$ENDIF}
 end;
 
 procedure HVB_2325;
