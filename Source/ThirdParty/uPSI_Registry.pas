@@ -91,6 +91,7 @@ end;
 procedure TPSImport_Registry.ExecImport1(CompExec: TPSScript; const ri: TPSRuntimeClassImporter);
 begin
   RIRegister_Registry(ri);
+  RIRegister_Registry_Routines(CompExec.Exec);
 end;
 
 end.

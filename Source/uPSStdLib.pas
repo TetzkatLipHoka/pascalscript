@@ -14,7 +14,7 @@
   console build:
 
     PS_STDLIB_VCL        Graphics, Controls, Forms, StdCtrls, ExtCtrls,
-                         Buttons, Menus, Grids, Dialogs
+                         Buttons, Menus, Grids, Dialogs, Mask
     PS_STDLIB_DB         DB
     PS_STDLIB_COMOBJ     ComObj            (Windows)
     PS_STDLIB_REGISTRY   Registry          (Windows)
@@ -77,7 +77,8 @@ uses
   , uPSC_buttons, uPSR_buttons
   , uPSC_menus, uPSR_menus
   , uPSC_grids, uPSR_grids
-  , uPSI_Dialogs
+  , uPSC_Dialogs, uPSR_Dialogs
+  , uPSC_Mask, uPSR_Mask
   {$ENDIF}
   {$IFDEF PS_STDLIB_DB}
   , uPSC_DB, uPSR_DB
@@ -86,10 +87,10 @@ uses
   , uPSC_comobj, uPSR_comobj
   {$ENDIF}
   {$IFDEF PS_STDLIB_REGISTRY}
-  , uPSI_Registry
+  , uPSC_Registry, uPSR_Registry
   {$ENDIF}
   {$IFDEF PS_STDLIB_INIFILES}
-  , uPSI_IniFiles
+  , uPSC_IniFiles, uPSR_IniFiles
   {$ENDIF}
   ;
 
@@ -245,6 +246,10 @@ begin
       SIRegister_Dialogs(Comp);
     end;
   end
+  else if (N = 'MASK') then
+  begin
+    if Comp <> nil then SIRegister_Mask(Comp);
+  end
   {$ENDIF PS_STDLIB_VCL}
   {$IFDEF PS_STDLIB_DB}
   else if (N = 'DB') then
@@ -294,6 +299,7 @@ begin
   SIRegister_Menus(Comp);
   SIRegister_Grids(Comp);
   SIRegister_Dialogs(Comp);
+  SIRegister_Mask(Comp);
   {$ENDIF}
   {$IFDEF PS_STDLIB_DB}
   SIRegister_DB(Comp);
@@ -330,6 +336,7 @@ begin
   { the routines of the class libraries: their compile sides declare them }
   RIRegister_Graphics_Routines(Exec);
   RIRegister_Controls_Routines(Exec);
+  RIRegister_StdCtrls_Routines(Exec);
   RIRegister_ExtCtrls_Routines(Exec);
   RIRegister_Buttons_Routines(Exec);
   RIRegister_Forms_Routines(Exec);
@@ -337,6 +344,8 @@ begin
   RIRegister_Grids_Routines(Exec);
   RIRegister_Dialogs(RCI);
   RIRegister_Dialogs_Routines(Exec);
+  RIRegister_Mask(RCI);
+  RIRegister_Mask_Routines(Exec);
   {$ENDIF}
   {$IFDEF PS_STDLIB_DB}
   RIRegister_DB(RCI);
@@ -347,6 +356,7 @@ begin
   {$ENDIF}
   {$IFDEF PS_STDLIB_REGISTRY}
   RIRegister_Registry(RCI);
+  RIRegister_Registry_Routines(Exec);
   {$ENDIF}
   {$IFDEF PS_STDLIB_INIFILES}
   RIRegister_IniFiles(RCI);

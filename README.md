@@ -19,8 +19,10 @@ existing scripts and hosts first):
   at calls into native code, `div` and `/` of a Variant divide as in Delphi.
 - Language additions: overloads, default parameter values, enumerations with values, static members, record
   methods and helpers of host types, variant records, `goto` out of loops.
-- The import units for the RTL, the VCL, the LCL, DB and SynEdit are generated from the compilers' own sources
-  ([Generator](Generator/README.md)).
+- The import units for the RTL, the VCL and the LCL (Dialogs and Mask among them), DB, IniFiles, Registry and
+  SynEdit are generated from the compilers' own sources ([Generator](Generator/README.md)); the old plugins
+  (`uPSI_Dialogs`, `uPSI_Registry`, `uPSI_IniFiles`, `uPSI_Mask`, `uPSI_SynEdit`) keep their entry points around
+  them.
 - Free Pascal 3.2.2 on Linux x86_64 (System V calls) and script methods as native events on Free Pascal Win64
   and Linux x86_64.
 - A bytecode disassembler and assembler ([Tools/IFPS](Tools/IFPS/README.md)).
@@ -49,7 +51,8 @@ packages (`Source/*.lpk`) are unchanged and not built.
 
 | Folder | Holds |
 |---|---|
-| `Source/` | the engine (`uPSCompiler`, `uPSRuntime`, `uPSUtils`, `uPSPreProcessor`, `uPSDebugger`, `uPSDisassembly`, `uPSComponent*`), the call layers (`*.inc`), the import units (`uPSC_*` compile side, `uPSR_*` run time side), the plugins (`uPSI_*`), `uPSStdLib`, upstream's packages |
+| `Source/` | the engine (`uPSCompiler`, `uPSRuntime`, `uPSUtils`, `uPSPreProcessor`, `uPSDebugger`, `uPSDisassembly`, `uPSComponent*`), the call layers (`*.inc`), the import units (`uPSC_*` compile side, `uPSR_*` run time side), the plugins `uPSI_IniFiles` and `uPSI_SynEdit`, `uPSStdLib`, upstream's packages |
+| `Source/ThirdParty/` | the plugins `uPSI_Dialogs`, `uPSI_Registry`, `uPSI_Mask`, `uPSI_JvMail` (needs the JCL and JVCL), `uPS_ExtReg` and its package |
 | `TestCases/Mega/` | the MegaSuite, see its [README](TestCases/Mega/README.md) |
 | `TestCases/NexusDB/` | independent checks of the NexusDB series, see its [README](TestCases/NexusDB/README.md) |
 | `TestCases/Probe/`, `TestCases/*.dpr` | probe programs and the older test programs |
@@ -62,9 +65,9 @@ packages (`Source/*.lpk`) are unchanged and not built.
 
 ## Using it
 
-Put `Source` on the unit search path (Free Pascal: `-Fu` and `-Fi`), and `Source/ThirdParty` too where the
-Dialogs or Registry plugin is used (`uPSStdLib` with `PS_STDLIB_VCL` or `PS_STDLIB_REGISTRY`). Every unit
-includes `Source/PascalScript.inc`, which sets the defines below. To change a default, edit that file.
+Put `Source` on the unit search path (Free Pascal: `-Fu` and `-Fi`), and `Source/ThirdParty` too where a plugin
+of that folder is used. Every unit includes `Source/PascalScript.inc`, which sets the defines below. To change a
+default, edit that file.
 
 | Define | Default | Effect |
 |---|---|---|
@@ -85,7 +88,7 @@ console host does not link the VCL:
 
 | Define | Libraries |
 |---|---|
-| `PS_STDLIB_VCL` | Graphics, Controls, Forms, StdCtrls, ExtCtrls, Buttons, Menus, Grids, Dialogs |
+| `PS_STDLIB_VCL` | Graphics, Controls, Forms, StdCtrls, ExtCtrls, Buttons, Menus, Grids, Dialogs, Mask |
 | `PS_STDLIB_DB` | DB |
 | `PS_STDLIB_COMOBJ` | ComObj (Windows only) |
 | `PS_STDLIB_REGISTRY` | Registry (Windows only) |
@@ -117,7 +120,7 @@ the suite needs neither Python nor Delphi 13.2. Its [README](TestCases/Mega/READ
 run it, what it holds and how to measure again. `TestCases/tools/matrix.py` builds and runs every test
 program on every installed compiler, `pmatrix.py` runs all configurations at once, `linux_subset.sh` builds
 and runs the suite with Free Pascal on Linux, `regress.py` compares the older programs between two trees,
-`coverage.py` measures line coverage. Each tool says more in its head.
+`coverage.py` measures line coverage, `stdlib_all.py` builds and runs `uPSStdLib` with all its libraries. Each tool says more in its head.
 
 `TestCases/NexusDB` holds 328 checks derived from the fix descriptions of the NexusDB series, each run in a
 child process ([README](TestCases/NexusDB/README.md)). `Generator` writes the import units from a model of

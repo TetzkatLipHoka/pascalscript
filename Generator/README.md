@@ -94,7 +94,7 @@ cannot parse instead of dropping them. `sec_hostvcl` reads and writes every prop
 
 `Std` (TObject, TPersistent, TComponent, as `uPSC_std` had them), `Classes` (the rest of the unit), the VCL,
 `Graphics`, `Menus`, `Controls`, `Forms`, `StdCtrls`, `ExtCtrls`, `Buttons`, `Grids` (new: no hand-written unit
-had it), and `DB` are class libraries: a
+had it), `DB`, `SynEdit` and the late libraries (below) are class libraries: a
 `TPSRuntimeClassImporter` registers their run time side, the old entry points stay (`SIRegister_Classes(Cl,
 Streams)`, `SIRegisterTStrings(Cl, Streams)`, `RIRegisterTComponent(Cl)`, `RIRegister_Menus_Routines(S)` ...);
 those the classes do not give are kept as `LEGACY_ENTRIES` (`RIRegister_TDragObject`, the no-op
@@ -220,6 +220,33 @@ SynEditTextBuffer), Lazarus' SynGutterBase, SynGutter and SynEditMarks, and the 
   classes in `emitted/` against the same statements compiled natively, built with `MEGA_SYNEDIT` and the line on the
   path (`TestCases/tools/matrix.py`, `linux_subset.sh`); an event whose type the lines declare otherwise is tested once
   per declaration, under its guard.
+
+## Late libraries
+
+`IniFiles`, `Registry`, `Mask` and `Dialogs` had hand-written plugins (`uPSI_*`, UnitParser's output) and are
+generated after the others (`Lib.late`), so that the libraries before them stay byte-identical:
+
+- Their units come last in the model's index, and a library before them takes no type of theirs. A folder the
+  search gains for one (`spaces.LATE_ROOTS`: fcl-registry) is none to the libraries before it. A class an earlier
+  library names stays bare there (SynEdit's TCustomIniFile and TIniFile, ExtCtrls' and Grids' TCustomMaskEdit);
+  the late library registers its members on that class.
+- `snapshot.py` writes `api/<space>/first.txt`: the first target that needs a declaration of a unit that is no
+  target. A library takes none that only a late library after it needs (Dialogs needs Windows' LONG_PTR on
+  Win32, which Classes and the others do not).
+- `legacy.py` reads the hand-written plugins as they were at 1ecc8dc (`legacy/uPSI_*.txt`, `*.members.txt`,
+  `*.const.txt`). Bytecode names a member by its class and name; where the member a call resolves to is bound
+  elsewhere now, the run time side registers it under the old name on that class too (`A` rows in `emitted/`). A
+  name no compiler declares (UnitParser's `Create1` of an overload) is declared for scripts too.
+- A library with no unit in every space ends its uses with them under a guard (`{$IFNDEF FPC}MaskUtils,
+  Mask{$ELSE}MaskEdit{$ENDIF}`); `Lib.part_family` takes a part in one compiler's spaces only.
+- The `uPSI_*` unit stays as the plugin around the generated units, with every entry point it had. The tests:
+  `sec_hostplug` (Delphi) and `sec_hostplugl` (Free Pascal) against the same statements compiled natively,
+  `sec_hostplugo` compiles scripts with the old compile sides and loads the bytecode with the generated run time
+  sides, `libs_mask` and `libs_dialogs` against Delphi 13.2. No test opens a window: a dialog routine is compiled
+  and loaded under `if False`. Registry tests write only under `HKEY_CURRENT_USER\Software\PascalScriptTests`
+  and delete what they wrote.
+- The LCL's TColorButton (Dialogs) is a Buttons' TCustomSpeedButton: like any class whose parent is all it needs of
+  a library, it waits for a host that registers Buttons.
 
 ## A new compiler
 

@@ -148,6 +148,14 @@ says what changed, why, and how to get the old behavior where a switch exists.
   Delphi's warning and `EAbstractError`; the list is `TDefaultLookupList`).
 - **ComObj** leaves `TGUID`, `HResult`, `StringToGUID` and `GUIDToString` to SysUtils where SysUtils is
   registered.
+- **Dialogs' button sets** (`mbYesNoCancel`, `mbOKCancel`, `mbAbortRetryIgnore` ...) are constants of
+  `TMsgDlgButtons` with Delphi's values. The hand-written `uPSI_Dialogs` registered them as LongInts, which no
+  `MessageDlg` call took; a script that used them as integers no longer compiles. `CreateMessageDialog` calls the
+  overload it names; on Delphi 2009 and from 10.4 on it called another and crashed.
+- **Mask's `mMskAlphaOpt`** is Delphi's `'l'`; `uPSI_Mask` had `'L'`.
+- **Removed:** `uPSI_IBX` (InterBase Express), which compiled on none of the listed compilers: it was written for
+  an IBX that is no more. `unit-importing/Import`, the importer's output from the IFPS3 days, which used units
+  that are long gone; the plugins in `Source` and `Source/ThirdParty` replace it.
 - **`StrictPropertyRegistration`** (new, off by default): the compiler refuses a property of a type it does not
   know and a method declaration it cannot parse, instead of dropping them. `RegisterPublishedProperty` answers
   False for a type scripts do not know.
@@ -160,7 +168,8 @@ says what changed, why, and how to get the old behavior where a switch exists.
   measured on Delphi 13.2: an exact type first; an integer constant the smallest type that holds it, signed
   before unsigned; an integer before a real; a character before a string; a Variant last; open arrays by their
   element type; strings by the width of their characters; a class argument the parameter of its nearest
-  ancestor; a set constructor only a set its elements fit. A tie is ambiguous. An overload after the first is
+  ancestor; a set constructor only a set its elements fit; a host class's own method before an ancestor's that
+  fits as well (measured on Delphi 7, 13.2 and Free Pascal). A tie is ambiguous. An overload after the first is
   bound by `TPSRegProc.ImportName` (`Name$2` unless the host gives one) and a script's is exported as `NAME$n`,
   so `GetProc` and `ExecuteFunction` find the first by its name. `@P` of an overloaded script routine into a
   procedural type is the overload that fits the type (Delphi takes the first one).
@@ -233,8 +242,9 @@ says what changed, why, and how to get the old behavior where a switch exists.
   10 to 13.2 (Win32 and Win64) and Free Pascal 3.2.2 (Win32, Win64, Linux x86_64) declare, 21 spaces, each
   declaration under the `{$IF}` guard of the spaces it is in. Libraries: Math, SysUtils, the date and time library
   (DateUtils and the date and time of SysUtils), StrUtils, ComObj, Std, Classes, Graphics, Menus, Controls,
-  Forms, StdCtrls, ExtCtrls, Buttons, Grids (new: `uPSC_grids`, `uPSR_grids`), DB and SynEdit (new:
-  `uPSC_SynEdit`, `uPSR_SynEdit`, plugin `uPSI_SynEdit`). On Free Pascal the VCL libraries are the LCL of
+  Forms, StdCtrls, ExtCtrls, Buttons, Grids (new: `uPSC_grids`, `uPSR_grids`), DB, SynEdit (new:
+  `uPSC_SynEdit`, `uPSR_SynEdit`, plugin `uPSI_SynEdit`), and IniFiles, Registry, Mask and Dialogs (new
+  `uPSC_*`/`uPSR_*` units; on Free Pascal fcl-base's IniFiles, fcl-registry and the LCL's MaskEdit and Dialogs). On Free Pascal the VCL libraries are the LCL of
   Lazarus 4.8. SynEdit comes from the line each compiler has: the classic one for Delphi 7 and 2009, VSoft's
   fork from Delphi 10, Lazarus' for Free Pascal. `build.py` builds each library in each of its spaces,
   registers both sides and loads a script that uses each member.
@@ -251,12 +261,22 @@ says what changed, why, and how to get the old behavior where a switch exists.
   `StrDispose` run on the script's side: a script's P-char is a text it owns, so a buffer of n characters is a
   text of n - 1 characters #0 (`StrBufSize(StrAlloc(16))` is 16, as in Delphi), and `StrDispose` leaves the
   text to the script.
-- **Plugins:** `uPSI_IniFiles` registers `TCustomIniFile`'s abstract methods at run time; `uPSI_Registry` uses
-  Delphi's `HKEY` (NativeUInt) and `TRegDataInfo` layout; `uPSI_Dialogs` binds events through the event helper.
+- **Plugins:** `uPSI_IniFiles`, `uPSI_Registry`, `uPSI_Mask` and `uPSI_Dialogs` are thin units around the
+  generated libraries now. Each keeps every entry point it had (`SIRegister_*`, `RIRegister_*`, `TPSImport_*`,
+  `Register`), and the run time names their old compile sides gave members and overloads stay registered, so
+  bytecode compiled with them still loads (`sec_hostplugo` loads it). They build on Free Pascal now; there the
+  LCL has no `TPrintDialog`, `TPrinterSetupDialog` and `TPageSetupDialog`, so their entry points are left out.
+  What they import against the hand-written units: IniFiles 80 members (was 39), Registry 153 (63), Mask 67
+  members and 14 routines (5 and 4), Dialogs 247 members of 36 classes and 73 routines (75 of 10 and 10).
+  `TPSImport_Registry` registers Registry's routines too (Delphi 12.3 on).
+- **`uPSI_JvMail`** builds again on Delphi 7, 2009 and 10 to 13.2 with the JCL and JVCL; it registered a helper
+  method its class helper does not declare.
 - **DLL import** (from the NexusDB series): a quoted library name may hold an `@`; a failed call or load reports
   through `DLLGetLastError`; `UnloadAll`; `UnloadDLL` forgets a failed load.
 - **`uPSStdLib`** resolves a script's `uses` to these libraries; the VCL, DB, ComObj, Registry and IniFiles are
-  opt-in by `PS_STDLIB_*` defines (see README). With `PS_STDLIB_VCL` it also registers Grids.
+  opt-in by `PS_STDLIB_*` defines (see README). With `PS_STDLIB_VCL` it also registers Grids, Dialogs and Mask,
+  and on the run time side StdCtrls' routines. It takes the generated units directly, so it needs no
+  `Source/ThirdParty` on the path.
 
 ## 5. Host, debugger and tooling APIs
 
